@@ -6,8 +6,10 @@ command-line arguments (split on '+', each URL-decoded). With
 `-d auto_prepend_file=php://input` it then runs the request body as PHP before
 the requested script.
 
-vuln    : /cgi-bin/php5 parses the query as argv; when auto_prepend_file is
-          php://input, the body is "executed". Only the inert expression
+vuln    : /cgi-bin/php5 parses the query as argv. Requested directly, it
+          answers "Security Alert!" unless `-d cgi.force_redirect=0`; with
+          allow_url_include on and auto_prepend_file=php://input, the body is
+          "executed". Only the inert expression
           `<?php echo "<marker>".(A*B);?>` is understood (evaluated with a regex,
           never with eval); any other body yields nothing.
 patched : the query is never turned into argv; the script runs normally and the
@@ -77,7 +79,13 @@ class Handler(BaseHTTPRequestHandler):
         prepend = b""
         if VULN_MODE:
             ini = ini_overrides(cgi_argv(query))
-            if ini.get("auto_prepend_file") == "php://input":
+            # Binary requested directly: no REDIRECT_STATUS, so php-cgi only runs
+            # when force_redirect is switched off. php://input as a prepend file
+            # also needs allow_url_include.
+            if ini.get("cgi.force_redirect") != "0":
+                self._send(200, b"<b>Security Alert!</b> The PHP CGI cannot be accessed directly.\n")
+                return
+            if ini.get("allow_url_include") in ("on", "1") and ini.get("auto_prepend_file") == "php://input":
                 m = ARITH.search(body)
                 if m:
                     prepend = m.group(1) + str(int(m.group(2)) * int(m.group(3))).encode()

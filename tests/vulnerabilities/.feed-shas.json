@@ -289,7 +289,7 @@
   "peoplesoft/CVE-2026-35273.yaml": "54de22ead8baee6669db0e6b622ad00d9558b4486aaf0096bbe9f5f6fa3aa456",
   "peplink-balance/CVE-2017-8835.yaml": "b3a909f8a306ea48c245b5bda4cf6110e7216e65e1ce5b17c0ae2b43fa69122d",
   "php-cgi/CVE-2024-4577.yaml": "390c33789d075267e212b7ff4774b66bb370c0addd11593193c2a7fb15333004",
-  "php-cgi/php-cgi-query-string-arg-injection.yaml": "98747fa30e40a3d3d4b356e67d76609e6b4a0dbb4d26a6c57e0f832f03d03ae9",
+  "php-cgi/php-cgi-query-string-arg-injection.yaml": "da4b9beded9f366bd0fde88e37e5922791adb6cb4d0390e6e6e53f33ec18e4e1",
   "php-nuke/CVE-2001-0320.yaml": "17fcf1c61d7f142052f02508fa0d6afeb8ca05f3ad3522e5a1dc9904f9e2efc7",
   "phplinkadmin/CVE-2009-1024.yaml": "8b796362215fbc433c3d735b97ee075702fef48efd867a66fa1bd1c73773f34a",
   "phpmailer/CVE-2016-10033.yaml": "5c452a308e554d2e250c31d8a89116ba6be4bd2a132237525490d3c9c8d71a52",
