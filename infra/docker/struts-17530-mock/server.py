@@ -15,6 +15,8 @@
 #                   #arglist holds "echo <WORD>"+(C*D) or "echo <WORD>"
 #                                             -> renders id="<WORD><C*D>\n"
 #               Any other value is rendered literally.
+# vuln_noexec:  (container_env) arithmetic is double-evaluated but the exec chain
+#               is not — the feed's QoD-75 branch.
 # Patched mode: no second evaluation — the submitted value is always rendered
 #               literally (HTML-escaped), so neither the product nor the echo
 #               output can appear.
@@ -27,7 +29,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 from mocklib import serve   # provided by noctis/py-mock-base
 
-VULN_MODE = os.environ.get("STRUTS_17530_MODE", "patched") == "vuln"
+MODE = os.environ.get("STRUTS_17530_MODE", "patched")
+# vuln_noexec: double evaluation still happens but the sandbox-bypass chain does
+# not execute (Struts 2.5.26-2.5.29 style) — exercises the feed's QoD-75 branch.
+VULN_MODE = MODE in ("vuln", "vuln_noexec")
+EXEC_ENABLED = MODE == "vuln"
 
 ARITH_RE = re.compile(r"^%\{\((\d+)\*(\d+)\)\}$")
 ECHO_CONCAT_RE = re.compile(r'#arglist\.add\("echo (\w+)"\+\((\d+)\*(\d+)\)\)')
@@ -48,7 +54,7 @@ def second_evaluation(value):
     m = ARITH_RE.match(v)
     if m:
         return str(int(m.group(1)) * int(m.group(2)))
-    if v.startswith("%{") and all(k in v for k in CHAIN_MARKERS):
+    if EXEC_ENABLED and v.startswith("%{") and all(k in v for k in CHAIN_MARKERS):
         m = ECHO_CONCAT_RE.search(v)
         if m:
             return "%s%d\n" % (m.group(1), int(m.group(2)) * int(m.group(3)))
