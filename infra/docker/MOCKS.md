@@ -155,6 +155,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-rv-mock
 - cisco-rv/CVE-2019-1653
 
+## cisco-smart-install-mock
+- cisco-smart-install/CVE-2018-0171
+- cisco-smart-install/smart-install-protocol-misuse
+
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
 
@@ -296,6 +300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-exportsettings-mock
 - dlink-exportsettings/CVE-2018-17786
+
+## dlink-nas-sharing-mock
+- dlink-dns320/dlink-nas-sharing-backdoor-rce
 
 ## dlink-routers-16920-mock
 - dlink-routers/CVE-2019-16920
@@ -503,6 +510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ivanti-vtm-mock
 - ivanti-vtm/CVE-2024-7593
 
+## jboss-mock
+- jboss/CVE-2017-12149
+
 ## jenkins-1000861-mock
 - jenkins/CVE-2018-1000861
 
@@ -566,6 +576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lexmark-mock
 - lexmark/CVE-2021-44736
+
+## liferay-mock
+- liferay/CVE-2020-7961
 
 ## linear-emerge-7256-mock
 - linear-emerge/CVE-2019-7256
@@ -641,6 +654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
+
+## mobileiron-mock
+- mobileiron/CVE-2020-15505
 
 ## mongodb-mock
 - general/mongodb-unauth
@@ -735,6 +751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-ebs-mock
 - oracle-ebs/CVE-2017-3549
+
+## oracle-oam-mock
+- oracle-oam/CVE-2021-35587
 
 ## oracle-reports-3152-mock
 - oracle-reports/CVE-2012-3152
@@ -846,6 +865,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quest-kace-11138-mock
 - kace/CVE-2018-11138
+
+## rails-mock
+- rails/CVE-2019-5418
 
 ## rconfig-mock
 - rconfig/CVE-2019-16662
@@ -988,6 +1010,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-2248-mock
 - struts/struts-s2-016-s2-017-ognl-redirect
 
+## struts-3081-mock
+- struts/CVE-2016-3081
+
 ## struts-31805-mock
 - struts/CVE-2021-31805
 
@@ -1049,8 +1074,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-admin-mock
 - tomcat/CVE-2009-3099
 
+## tomcat-ajp-mock
+- tomcat/CVE-2020-1938
+
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
+
+## tp-link-mock
+- tp-link/CVE-2015-3035
 
 ## tp-link-wr841n-mock
 - tp-link-wr841n/CVE-2012-5687
@@ -1115,6 +1146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webmin-mock
 - webmin/CVE-2019-15107
+
+## websphere-mock
+- websphere/CVE-2015-7450
 
 ## whatsupgold-mock
 - whatsupgold/CVE-2024-4885
