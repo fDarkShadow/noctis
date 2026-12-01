@@ -181,6 +181,26 @@ def check_categories(paths: list[str]) -> list[str]:
 _IDENT_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*\b")
 _ASSIGN_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)")
 _STRING_RE = re.compile(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|`[^`]*`")
+_COMMENT_RE = re.compile(r"//[^\n]*|/\*.*?\*/", re.DOTALL)
+
+
+def _strip(expr: str) -> str:
+    """Drop string literals and comments so only code identifiers remain."""
+    return _COMMENT_RE.sub(" ", _STRING_RE.sub('""', expr))
+
+
+def _var_refs(expr: str) -> set[str]:
+    """Identifiers read as variables: not a field after `.` (`sig.smi_enabled`),
+    not a key of a `#{ key: ... }` map literal."""
+    code = _strip(expr)
+    refs = set()
+    for m in _IDENT_RE.finditer(code):
+        before = code[:m.start()].rstrip()
+        after = code[m.end():]
+        if before.endswith(".") or re.match(r"\s*:(?!:)", after):
+            continue
+        refs.add(m.group(0))
+    return refs
 
 
 def _walk(node, fn):
@@ -233,7 +253,7 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
         for doc in docs:
             _walk(doc, collect)
         for _, expr in exprs:
-            defined.update(_ASSIGN_RE.findall(_STRING_RE.sub('""', expr)))
+            defined.update(_ASSIGN_RE.findall(_strip(expr)))
 
         # Only the including feed's own expressions are reported; an include's
         # expressions are checked when the include itself is.
@@ -242,7 +262,7 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
             (k, d[k]) for k in ("condition", "code") if isinstance(d.get(k), str)
         ))
         for key, expr in own:
-            for ident in sorted(set(_IDENT_RE.findall(_STRING_RE.sub('""', expr)))):
+            for ident in sorted(_var_refs(expr)):
                 if ident in defined:
                     continue
                 for name in stored:
