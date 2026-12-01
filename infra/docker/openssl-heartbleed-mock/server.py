@@ -144,7 +144,10 @@ def heartbeat_response(version: int, data: bytes):
             return None
         payload = actual[:declared]
     body = b"\x02" + struct.pack(">H", declared) + payload + padding
-    return record(0x18, version, body)
+    # Like OpenSSL, fragment at the 16384-byte TLS record limit (16384 + 19).
+    return b"".join(
+        record(0x18, version, body[i:i + 16384]) for i in range(0, len(body), 16384)
+    )
 
 
 def handle(conn):
