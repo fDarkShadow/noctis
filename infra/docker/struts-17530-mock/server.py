@@ -17,6 +17,9 @@
 #               Any other value is rendered literally.
 # vuln_noexec:  (container_env) arithmetic is double-evaluated but the exec chain
 #               is not — the feed's QoD-75 branch.
+# vuln_windows: (container_env) Windows host — `echo` is a cmd.exe builtin, so
+#               only "cmd /c echo <WORD>"+(C*D) executes; plain "echo" does not.
+# All modes answer on /, *.action, *.do, /struts2-showcase/ and /statsreport/.
 # Patched mode: no second evaluation — the submitted value is always rendered
 #               literally (HTML-escaped), so neither the product nor the echo
 #               output can appear.
@@ -32,12 +35,16 @@ from mocklib import serve   # provided by noctis/py-mock-base
 MODE = os.environ.get("STRUTS_17530_MODE", "patched")
 # vuln_noexec: double evaluation still happens but the sandbox-bypass chain does
 # not execute (Struts 2.5.26-2.5.29 style) — exercises the feed's QoD-75 branch.
-VULN_MODE = MODE in ("vuln", "vuln_noexec")
-EXEC_ENABLED = MODE == "vuln"
+# vuln_windows: like vuln, but only `cmd /c echo …` runs (cmd.exe builtin echo).
+VULN_MODE = MODE in ("vuln", "vuln_noexec", "vuln_windows")
+EXEC_ENABLED = MODE in ("vuln", "vuln_windows")
+WINDOWS = MODE == "vuln_windows"
 
 ARITH_RE = re.compile(r"^%\{\((\d+)\*(\d+)\)\}$")
-ECHO_CONCAT_RE = re.compile(r'#arglist\.add\("echo (\w+)"\+\((\d+)\*(\d+)\)\)')
-ECHO_PLAIN_RE = re.compile(r'#arglist\.add\("echo (\w+)"\)')
+CMD_PREFIX = "cmd /c " if WINDOWS else ""
+ECHO_CONCAT_RE = re.compile(
+    r'#arglist\.add\("' + re.escape(CMD_PREFIX) + r'echo (\w+)"\+\((\d+)\*(\d+)\)\)')
+ECHO_PLAIN_RE = re.compile(r'#arglist\.add\("' + re.escape(CMD_PREFIX) + r'echo (\w+)"\)')
 CHAIN_MARKERS = (
     'org.apache.tomcat.InstanceManager',
     'org.apache.commons.collections.BeanMap',
@@ -86,7 +93,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _is_app(self, path):
-        return path in ("/", "/index.action") or path.endswith((".action", ".do"))
+        return (path in ("/", "/struts2-showcase/", "/statsreport/")
+                or path.endswith((".action", ".do")))
 
     def _render(self, id_value):
         if id_value is None:
