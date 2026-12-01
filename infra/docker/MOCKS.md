@@ -692,6 +692,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - netgear-readynas/netgear-readynas-cmd-injection
 
 ## netgear-routers-mock
+- netgear-routers/CVE-2016-10174
 - netgear-routers/CVE-2016-6277
 
 ## netgear-wnap320-1555-mock
