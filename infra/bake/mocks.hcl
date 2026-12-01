@@ -352,6 +352,7 @@ group "default" {
     "tomcat-12617-mock",
     "tomcat-admin-mock",
     "tomcat-put-mock",
+    "tp-link-mock",
     "tp-link-wr841n-mock",
     "trombinoscope-mock",
     "twonky-mock",
@@ -3461,6 +3462,15 @@ target "tomcat-put-mock" {
   context    = "../docker/tomcat-put-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-put-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tp-link-mock" {
+  name       = "tp-link-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tp-link-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tp-link-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
