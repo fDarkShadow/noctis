@@ -2,7 +2,8 @@
 """Feed tree integrity: sha256 lockfile + uid uniqueness + resolvable includes +
 no `{{...}}` template in a step field the engine reads literally + `general/`
 feeds use one of the agreed categories, and every feed's category is in the shared
-vocabulary (see CLAUDE.md, "TestDef (YAML)").
+vocabulary (see CLAUDE.md, "TestDef (YAML)") + no `condition:` / `code:` reads a
+stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`).
 
 Run via `task feeds-check` (from infra/). Pass --write to regenerate the lockfile
 after an intentional feed edit — do that as part of the same commit, never separately.
@@ -13,6 +14,8 @@ import json
 import os
 import re
 import sys
+
+import yaml
 
 REPO_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 FEEDS_DIR = os.path.join(REPO_ROOT, "tests", "vulnerabilities")
@@ -171,6 +174,89 @@ def check_categories(paths: list[str]) -> list[str]:
     return errors
 
 
+# A stored result is exposed to Rhai under its `store_as` name only — its fields
+# are reached with dot notation (`resp.status`). The engine never flattens them
+# into `resp_status`, so such a name is undefined, the Rhai error is swallowed as
+# "condition false" and the guarded step / finding silently never fires (#1103).
+_IDENT_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*\b")
+_ASSIGN_RE = re.compile(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)")
+_STRING_RE = re.compile(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|`[^`]*`")
+
+
+def _walk(node, fn):
+    if isinstance(node, dict):
+        fn(node)
+        for v in node.values():
+            _walk(v, fn)
+    elif isinstance(node, list):
+        for v in node:
+            _walk(v, fn)
+
+
+def _load_with_includes(path: str) -> list:
+    docs = []
+    with open(path) as f:
+        doc = yaml.safe_load(f)
+    docs.append(doc)
+    if isinstance(doc, dict):
+        for inc in doc.get("includes") or []:
+            target = os.path.normpath(os.path.join(os.path.dirname(path), inc))
+            if os.path.isfile(target):  # a missing include is check_includes' job
+                docs.extend(_load_with_includes(target))
+    return docs
+
+
+def check_flattened_result_refs(paths: list[str]) -> list[str]:
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        docs = _load_with_includes(path)
+        stored: set[str] = set()
+        defined: set[str] = set()
+        exprs: list[tuple[str, str]] = []
+
+        def collect(d):
+            if isinstance(d.get("store_as"), str):
+                stored.add(d["store_as"])
+                defined.add(d["store_as"])
+            if isinstance(d.get("var_name"), str):
+                defined.add(d["var_name"])
+            if isinstance(d.get("loop"), dict) and isinstance(d["loop"].get("var"), str):
+                defined.add(d["loop"]["var"])
+            for key in ("vars", "set_vars"):
+                if isinstance(d.get(key), dict):
+                    defined.update(str(k).replace(".", "_") for k in d[key])
+            for key in ("condition", "code"):
+                if isinstance(d.get(key), str):
+                    exprs.append((key, d[key]))
+
+        for doc in docs:
+            _walk(doc, collect)
+        for _, expr in exprs:
+            defined.update(_ASSIGN_RE.findall(_STRING_RE.sub('""', expr)))
+
+        # Only the including feed's own expressions are reported; an include's
+        # expressions are checked when the include itself is.
+        own: list[tuple[str, str]] = []
+        _walk(docs[0], lambda d: own.extend(
+            (k, d[k]) for k in ("condition", "code") if isinstance(d.get(k), str)
+        ))
+        for key, expr in own:
+            for ident in sorted(set(_IDENT_RE.findall(_STRING_RE.sub('""', expr)))):
+                if ident in defined:
+                    continue
+                for name in stored:
+                    if ident.startswith(name + "_"):
+                        field = ident[len(name) + 1:]
+                        errors.append(
+                            f"{rel}: `{key}:` reads `{ident}`, which the engine never defines — "
+                            f"a stored result's fields are reached with dot notation: "
+                            f"`{name}.{field}`"
+                        )
+                        break
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -197,6 +283,7 @@ def main() -> int:
     errors.extend(check_includes(feed_paths()))
     errors.extend(check_literal_fields(feed_paths() + common_paths()))
     errors.extend(check_categories(feed_paths()))
+    errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
 
     if errors:
         print(f"feeds-check: {len(errors)} problem(s):", file=sys.stderr)
@@ -204,7 +291,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories valid.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories valid, no flattened stored-result refs.")
     return 0
 
 

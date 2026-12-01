@@ -29,7 +29,7 @@ steps:
     pattern: "strict-transport-security"
     case_insensitive: true
     negate: true
-    condition: "probe_status >= 200 && probe_status < 400"
+    condition: "probe.status >= 200 && probe.status < 400"
     on_match:
       finding:
         title: "Missing Strict-Transport-Security (HSTS)"

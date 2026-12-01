@@ -87,7 +87,10 @@ jobs:
             ys -f schemas/feed.schema.json "$f"
           done
 
-      - name: Feed integrity (sha lockfile + uid uniqueness)
+      - name: Install PyYAML
+        run: python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+
+      - name: Feed integrity (sha lockfile + uid uniqueness + feed lint)
         run: python3 scripts/check_feeds.py
 
       - name: Mock manifest up to date

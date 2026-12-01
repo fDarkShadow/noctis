@@ -97,6 +97,12 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 Expression helpers available in `match`/`script` include string/regex/byte functions, crypto
 (`md5`, `sha256`, `hmac_sha256`, `base64_*`), binary `pack`/`unpack`, and `rand_*`.
 
+{: .note }
+> In `condition:` and `script` code, read a stored result with dot notation —
+> `resp.status == 200`, `resp.headers["content-type"]`. There is no flattened
+> `resp_status` / `resp_body`: such a name is undefined, the condition evaluates to
+> false and the step silently never runs. `scripts/check_feeds.py` rejects it.
+
 ## Automatic variables
 
 | Variable | Value |

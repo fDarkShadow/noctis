@@ -40,7 +40,7 @@ steps:
         - /server-status
       var: current_path
     on_success:
-      condition: "path_response_status == 200"
+      condition: "path_response.status == 200"
       finding:
         title: "Exposed sensitive path: {{current_path}}"
         description: "Path returned HTTP 200 — may expose sensitive information."
