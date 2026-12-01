@@ -52,6 +52,7 @@ group "default" {
     "cisco-hyperflex-1498-mock",
     "cisco-ise-mock",
     "cisco-rv-mock",
+    "cisco-smart-install-mock",
     "cisco-wsma-mock",
     "civicrm-mock",
     "cleo-55956-mock",
@@ -331,6 +332,7 @@ group "default" {
     "struts-11776-mock",
     "struts-1965-mock",
     "struts-2248-mock",
+    "struts-3081-mock",
     "struts-31805-mock",
     "struts-50164-mock",
     "struts-5638-mock",
@@ -840,6 +842,14 @@ target "cisco-rv-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-rv-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-smart-install-mock" {
+  name       = "cisco-smart-install-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-smart-install-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-smart-install-mock:${variant}"]
 }
 
 target "cisco-wsma-mock" {
@@ -3278,6 +3288,15 @@ target "struts-2248-mock" {
   context    = "../docker/struts-2248-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/struts-2248-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "struts-3081-mock" {
+  name       = "struts-3081-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/struts-3081-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/struts-3081-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
