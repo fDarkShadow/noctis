@@ -379,6 +379,7 @@ group "default" {
     "webjump-mock",
     "weblogic-14750-mock",
     "weblogic-2725-mock",
+    "weblogic-4852-mock",
     "weblogic-mock",
     "webmin-mock",
     "websphere-mock",
@@ -3707,6 +3708,15 @@ target "weblogic-2725-mock" {
   context    = "../docker/weblogic-2725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weblogic-2725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weblogic-4852-mock" {
+  name       = "weblogic-4852-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-4852-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-4852-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
