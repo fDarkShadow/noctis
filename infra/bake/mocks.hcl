@@ -250,6 +250,7 @@ group "default" {
     "ofbiz-mock",
     "oim-mock",
     "open-web-analytics-mock",
+    "openmrs-mock",
     "opennms-mock",
     "openssl-heartbleed-mock",
     "opmanager-mock",
@@ -2590,6 +2591,15 @@ target "open-web-analytics-mock" {
   context    = "../docker/open-web-analytics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-web-analytics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmrs-mock" {
+  name       = "openmrs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmrs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmrs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
