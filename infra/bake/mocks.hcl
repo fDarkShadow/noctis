@@ -181,6 +181,7 @@ group "default" {
     "joomla-mock",
     "joomla-sqli-may17-mock",
     "juniper-junos-mock",
+    "juniper-screenos-mock",
     "jupyter-mock",
     "kace-mock",
     "kentico-mock",
@@ -1981,6 +1982,14 @@ target "juniper-junos-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/juniper-junos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "juniper-screenos-mock" {
+  name       = "juniper-screenos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/juniper-screenos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/juniper-screenos-mock:${variant}"]
 }
 
 target "jupyter-mock" {
