@@ -1,0 +1,9 @@
+- name: "CVE-2024-3272 / CVE-2024-3273 — dlink-dns320 (nas_sharing.cgi backdoor + command injection)"
+  hosts: dlink_nas_sharing_backdoor_rce
+  gather_facts: false
+  vars:
+    cve_id: "dlink-nas-sharing-backdoor-rce"
+    expected_cves: ["CVE-2024-3272", "CVE-2024-3273"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dns320/dlink-nas-sharing-backdoor-rce.yaml"
+  roles:
+    - common_docker
