@@ -248,6 +248,7 @@ group "default" {
     "oim-mock",
     "open-web-analytics-mock",
     "opennms-mock",
+    "openssl-heartbleed-mock",
     "opmanager-mock",
     "oracle-ebs-mock",
     "oracle-oam-mock",
@@ -2565,6 +2566,15 @@ target "opennms-mock" {
   context    = "../docker/opennms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opennms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openssl-heartbleed-mock" {
+  name       = "openssl-heartbleed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openssl-heartbleed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openssl-heartbleed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
