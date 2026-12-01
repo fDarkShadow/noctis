@@ -23,8 +23,8 @@ PASSWD = (
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "Router Webserver"
-    sys_version = ""
+    def version_string(self):
+        return "Router Webserver"
 
     def log_message(self, *args):
         pass
