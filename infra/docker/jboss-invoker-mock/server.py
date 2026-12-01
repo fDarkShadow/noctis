@@ -15,6 +15,8 @@
 #     fails with ClassNotFoundException(<class name>), which is serialized back. Anything
 #     else -> StreamCorruptedException / EOFException. Nothing is ever instantiated.
 #
+# Other modes (see MODE below) open only one of the two methods.
+#
 # Patched mode (invoker secured with a security-constraint on every method):
 #   * any method on either servlet -> 401 + WWW-Authenticate, the body is never read as an
 #     object stream and nothing is echoed.
@@ -23,7 +25,14 @@ import struct
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("JBOSS_INVOKER_MODE", "patched") == "vuln"
+MODE = os.environ.get("JBOSS_INVOKER_MODE", "patched")
+# vuln          — both GET and POST reach the invoker (default vulnerable install).
+# exposed_only  — GET reaches the invoker, POST is blocked (exercises the QoD 75 branch).
+# get_protected — security-constraint covers GET only; POST still reaches the invoker
+#                 (verb-tampering style misconfiguration the NASL misses).
+# patched       — every method requires authentication.
+GET_OPEN = MODE in ("vuln", "exposed_only")
+POST_OPEN = MODE in ("vuln", "get_protected")
 
 INVOKER_PATHS = ("/invoker/EJBInvokerServlet", "/invoker/JMXInvokerServlet")
 SER_MAGIC = b"\xac\xed\x00\x05"
@@ -77,6 +86,15 @@ def deserialize_first_class(body):
     if len(rest) < 4 + n:
         return "java.io.EOFException", None
     cls = rest[4:4 + n].decode("utf-8", "replace")
+    # The rest of the class descriptor must be well-formed too (serialVersionUID, flags,
+    # field count, TC_ENDBLOCKDATA, superclass desc), or readObject() fails before it
+    # ever resolves the class. Fields are not supported by the mock (the probe has none).
+    tail = rest[4 + n:]
+    if len(tail) < 13:
+        return "java.io.EOFException", None
+    flags, nfields = tail[8], struct.unpack(">H", tail[9:11])[0]
+    if not flags & 0x02 or nfields != 0 or tail[11] != 0x78 or tail[12] not in (0x70, 0x72):
+        return "java.io.StreamCorruptedException", "invalid class descriptor"
     if cls in KNOWN_CLASSES:
         # A real MarshalledInvocation would be processed; the mock never does.
         return "java.io.EOFException", None
@@ -116,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self._path()
         if path in INVOKER_PATHS:
-            if VULN_MODE:
+            if GET_OPEN:
                 self._invoke(b"")
             else:
                 self._unauthorized()
@@ -130,7 +148,7 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0) or 0)
         body = self.rfile.read(length) if length else b""
         if path in INVOKER_PATHS:
-            if VULN_MODE:
+            if POST_OPEN:
                 self._invoke(body)
             else:
                 self._unauthorized()

@@ -129,7 +129,9 @@ steps:
       body += "70";
       let blen = strlen(body) / 2;
       let hdr = " HTTP/1.1\r\n";
-      hdr += "Host: " + target_host + ":" + port.to_string() + "\r\n";
+      let h = target_host;
+      if h.contains(":") && !h.starts_with("[") { h = "[" + h + "]"; }   // IPv6 literal
+      hdr += "Host: " + h + ":" + port.to_string() + "\r\n";
       hdr += "Content-Type: application/x-java-serialized-object; class=org.jboss.invocation.MarshalledInvocation\r\n";
       hdr += "Content-Length: " + blen.to_string() + "\r\n";
       hdr += "Connection: close\r\n";
@@ -138,6 +140,10 @@ steps:
       let jmx = hexstr("POST /invoker/JMXInvokerServlet" + hdr) + body;
       #{ cls: cls, cls_hex: hexstr(cls), ejb_frame: ejb, jmx_frame: jmx }
 
+  # Engine limit: tcp_dialogue stops reading if no byte arrives within 500 ms of the
+  # write (src/checks/dialogue.rs READ_IDLE_MS), so a target slower than that to answer
+  # only gets the QoD 75 exposure finding (or none if GET is protected) — see the issue
+  # #1417.
   - id: post-ejb
     action: tcp_dialogue
     port: "{{port}}"
