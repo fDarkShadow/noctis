@@ -755,6 +755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opennms-mock
 - opennms/CVE-2015-0975
 
+## openssl-heartbleed-mock
+- openssl/CVE-2014-0160
+
 ## opmanager-mock
 - manageengine/CVE-2015-7765
 
