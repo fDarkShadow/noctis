@@ -1003,6 +1003,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-2248-mock
 - struts/struts-s2-016-s2-017-ognl-redirect
 
+## struts-3081-mock
+- struts/CVE-2016-3081
+
 ## struts-31805-mock
 - struts/CVE-2021-31805
 
