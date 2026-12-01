@@ -11,7 +11,8 @@
 #   * the filter reflectively invokes <class>.<name>() on the inner iterator's element;
 #     only java.lang.ProcessBuilder.start on a ProcessBuilder element executes a command,
 #     which the mock emulates by GETting the http:// URL found in the command (the
-#     benign curl/wget OOB beacon) — nothing else is run;
+#     benign curl/wget OOB beacon) — nothing else is run; java.net.URL.openStream on a
+#     URL element makes the "JVM" fetch that URL (the OS-independent sink);
 #   * the chain always ends with Cipher casting the "foo" String, so the response is the
 #     500 ConversionException carrying "java.lang.String cannot be cast to
 #     java.security.Provider$Service".
@@ -26,6 +27,10 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("STRUTS_MODE", "patched") == "vuln"
+# STRUTS_SHELL_TOOLS=none emulates a minimal/Windows host with no curl/wget: a
+# ProcessBuilder command still "runs" but cannot fetch anything, so only the pure-JVM
+# java.net.URL.openStream() sink can call back.
+SHELL_TOOLS = os.environ.get("STRUTS_SHELL_TOOLS", "curl,wget") != "none"
 
 ORDERS_RE = re.compile(r"^(/struts2-rest-showcase)?/orders(/[^/?]*)?(\?.*)?$")
 URL_RE = re.compile(r"https?://[^\s'\"<>|;&]+")
@@ -86,7 +91,13 @@ def _run_gadget(root):
     m_class = (flt.findtext("method/class") or "").strip()
     m_name = (flt.findtext("method/name") or "").strip()
     elem = inner.find("next")
-    if (elem is not None and elem.get("class") == "java.lang.ProcessBuilder"
+    if (elem is not None and elem.get("class") == "url"
+            and m_class == "java.net.URL" and m_name == "openStream"):
+        # The filter reflectively calls URL.openStream(): the JVM itself issues a GET.
+        url = (elem.text or "").strip()
+        if URL_RE.fullmatch(url):
+            threading.Thread(target=_beacon, args=(url,), daemon=True).start()
+    elif (SHELL_TOOLS and elem is not None and elem.get("class") == "java.lang.ProcessBuilder"
             and m_class == "java.lang.ProcessBuilder" and m_name == "start"):
         argv = [(s.text or "") for s in elem.findall("command/string")]
         # Only emulate the benign beacon: fetch an http(s) URL named in the command.
