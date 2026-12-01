@@ -20,6 +20,7 @@ import os
 import socket
 import struct
 import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 VULN_MODE = os.environ.get("TOMCAT_AJP_MODE", "patched") == "vuln"
 PORT = int(os.environ.get("AJP_PORT", "8009"))
@@ -125,7 +126,21 @@ def handle(conn: socket.socket) -> None:
         conn.close()
 
 
-def main() -> None:
+class Handler(BaseHTTPRequestHandler):
+    """HTTP:80/HTTPS:443 side (repo convention); the detection only uses AJP."""
+
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Content-Length", str(len(INDEX_HTML)))
+        self.end_headers()
+        self.wfile.write(INDEX_HTML)
+
+
+def serve_ajp() -> None:
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind(("0.0.0.0", PORT))
@@ -136,4 +151,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    threading.Thread(target=serve_ajp, daemon=True).start()
+    if os.environ.get("AJP_ONLY") != "1":
+        from mocklib import serve  # provided by noctis/py-mock-base
+        serve(Handler, HTTPServer)
+    else:
+        threading.Event().wait()
