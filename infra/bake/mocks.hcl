@@ -107,6 +107,7 @@ group "default" {
     "dokeos-mock",
     "dolibarr-mock",
     "draytek-8515-mock",
+    "drupal-6340-mock",
     "drupal-7600-mock",
     "drupal-sqli-mock",
     "efront-mock",
@@ -1331,6 +1332,15 @@ target "draytek-8515-mock" {
   context    = "../docker/draytek-8515-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/draytek-8515-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "drupal-6340-mock" {
+  name       = "drupal-6340-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drupal-6340-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drupal-6340-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
