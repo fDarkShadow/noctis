@@ -4,8 +4,19 @@
 vuln:    answers PING/INFO without auth (INFO returns redis_version ...).
 patched: requirepass set -> every command returns "-NOAUTH Authentication required.".
 Speaks just enough of the inline RESP protocol for the check.
+
+EVAL (CVE-2022-0543, Debian Lua sandbox escape), in vuln (unauthenticated) mode only:
+  REDIS_LUA_ESCAPE_LIB=<path>  -> simulates a Debian/Ubuntu build whose Lua `package`
+      table is reachable: an EVAL that package.loadlib()s exactly <path> with
+      "luaopen_io" and io.popen()s `echo <arg>` returns the shell output of the echo
+      (empty `$()` collapsed, trailing newline) as a bulk reply. Any other lib path
+      fails like a missing .so does on the real server.
+  unset (default)              -> sandboxed Lua (upstream / fixed package): every EVAL
+      touching `package` fails with "attempt to index global 'package' (a nil value)".
+Only `echo` is simulated; nothing is ever executed.
 """
 import os
+import re
 import socket
 import threading
 
@@ -20,6 +31,29 @@ INFO_BODY = (
     "tcp_port:6379\r\n"
 )
 NOAUTH = b"-NOAUTH Authentication required.\r\n"
+LUA_ESCAPE_LIB = os.environ.get("REDIS_LUA_ESCAPE_LIB", "")
+
+LOADLIB_RE = re.compile(r'package\.loadlib\("([^"]*)",\s*"luaopen_io"\)')
+POPEN_ECHO_RE = re.compile(r'io\.popen\("echo ([^"]*)",\s*"r"\)')
+
+
+def eval_reply(cmd):
+    """Reply to an inline EVAL — see the module docstring."""
+    if "package" not in cmd:
+        return b"+OK\r\n"
+    if not LUA_ESCAPE_LIB:
+        return (b"-ERR Error running script (call to f_0): @user_script:1: "
+                b"user_script:1: attempt to index global 'package' (a nil value)\r\n")
+    lib = LOADLIB_RE.search(cmd)
+    if not lib or lib.group(1) != LUA_ESCAPE_LIB:
+        return (b"-ERR Error running script (call to f_0): @user_script:1: "
+                b"user_script:1: attempt to call local 'io_l' (a nil value)\r\n")
+    echo = POPEN_ECHO_RE.search(cmd)
+    if not echo:
+        return b"$-1\r\n"
+    # What /bin/sh would print for `echo <arg>`: the empty $() collapses.
+    out = (echo.group(1).replace("$()", "") + "\n").encode()
+    return f"${len(out)}\r\n".encode() + out + b"\r\n"
 
 
 def handle(conn):
@@ -41,6 +75,8 @@ def handle(conn):
             elif word == "INFO":
                 body = INFO_BODY.encode()
                 conn.sendall(f"${len(body)}\r\n".encode() + body + b"\r\n")
+            elif word == "EVAL":
+                conn.sendall(eval_reply(cmd))
             elif word == "QUIT":
                 conn.sendall(b"+OK\r\n")
                 break

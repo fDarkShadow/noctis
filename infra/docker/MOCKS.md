@@ -877,6 +877,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## redis-mock
 - general/redis-unauthenticated
+- redis/CVE-2022-0543
 
 ## refbase-mock
 - refbase/CVE-2015-6007
