@@ -287,6 +287,7 @@ group "default" {
     "qnap-qts-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
+    "rails-mock",
     "rconfig-mock",
     "redis-mock",
     "refbase-mock",
@@ -2899,6 +2900,15 @@ target "quest-kace-11138-mock" {
   context    = "../docker/quest-kace-11138-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quest-kace-11138-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rails-mock" {
+  name       = "rails-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rails-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rails-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
