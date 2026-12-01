@@ -8,8 +8,8 @@ handled as HTTP.
 After the HELO the mock reads one T3 message (4-byte big-endian length, then
 the body). The vulnerable mode stands in for WebLogic + Commons Collections
 3.1: when the body holds a Java serialization stream (ac ed 00 05) with a
-Commons Collections InvokerTransformer chain, it "runs" the chain the way the
-noctis feed builds it — it performs an HTTP GET of the http(s) URL passed as a
+Commons Collections InvokerTransformer chain (URL constructor + openStream),
+it "runs" the chain the way the noctis feed builds it — it performs an HTTP GET of the http(s) URL passed as a
 TC_STRING argument in the stream.
 
 WEBLOGIC_MODE:
@@ -33,6 +33,8 @@ VERSION = "12.2.1.4.0" if MODE == "patched" else "10.3.6.0"
 
 JAVA_MAGIC = b"\xac\xed\x00\x05"
 GADGET_CLASS = b"org.apache.commons.collections.functors.InvokerTransformer"
+# The feed's chain: URL.class.getConstructor(String).newInstance(url).openStream()
+CHAIN_MARKERS = (b"java.net.URL", b"getConstructor", b"newInstance", b"openStream")
 # TC_STRING (0x74) + u16 length + "http://" or "https://"
 URL_STRING = re.compile(rb"\x74(..)(https?://)", re.S)
 MAX_MSG = 1 << 20
@@ -41,7 +43,10 @@ MAX_MSG = 1 << 20
 def gadget_url(body):
     """URL argument of a Commons Collections chain in a T3 message, or None."""
     start = body.find(JAVA_MAGIC)
-    if start < 0 or GADGET_CLASS not in body[start:]:
+    if start < 0:
+        return None
+    stream = body[start:]
+    if GADGET_CLASS not in stream or not all(k in stream for k in CHAIN_MARKERS):
         return None
     for m in URL_STRING.finditer(body, start):
         n = int.from_bytes(m.group(1), "big")
