@@ -1,13 +1,27 @@
 #!/usr/bin/env python3
-"""Inert mock for CVE-2021-35587 (Oracle Access Manager OpenSSO Agent exposure).
+"""Mock for CVE-2021-35587 (Oracle Access Manager OpenSSO Agent).
 
-Pure string simulation — no subprocess/exec/eval/file I/O/sockets/real
-deserialization. The vulnerable mode reproduces the observable exposure the inert
-feed keys on: the unauthenticated OpenSSO/OAM endpoint fails open and REFLECTS the
-per-run nonce carried in the request, while normal paths do not. It never performs
-or simulates Java deserialization.
+Two behaviours the feed keys on, by mode:
+
+  * OOB real-exploit path (vuln): on a POST carrying the benign JNDI/LDAP
+    deserialization gadget to the unauthenticated OpenSSO session service, the
+    vulnerable mock parses the ldap://host:port/token coordinates from the
+    payload and performs a single outbound HTTP GET to http://host:port/token —
+    simulating the JNDI lookup a vulnerable OAM would perform when it
+    deserializes the gadget. This is the ONLY effect; it never execs a command,
+    never writes/reads/deletes a file, never exfiltrates anything. Models the
+    Log4Shell mock's `_jndi_callback`.
+
+  * Inert exposure path (vuln / reflect_all / constant_marker / endpoint_404):
+    the unauthenticated OpenSSO GET endpoint fails open and REFLECTS the per-run
+    nonce carried in the request; normal paths do not. No deserialization is
+    performed or simulated.
+
+A patched target rejects the OpenSSO endpoint (403) and never beacons.
 """
 import os
+import re
+import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -17,7 +31,7 @@ MODE = os.environ.get("ORACLE_OAM_MODE", "patched")
 VULN_MODE = MODE == "vuln"
 
 # Static product marker (issue convention). The feed does NOT key on this; it keys
-# on reflection of the per-run nonce. It is here only for realism / fingerprinting.
+# on reflection of the per-run nonce / on the OOB callback. Here for realism only.
 STATIC_MARKER = "NOCTIS_ORACLE_OAM_CONFIRMED"
 
 _CSS = "/* OAM login page */\n.oam-login { color: #000; }\n"
@@ -27,6 +41,23 @@ _OAM_HEADERS = {
     "x-oracle-dms-ecid": "005xNOCTISdmsEcid0000000000",
     "x-oracle-dms-rid": "0:1",
 }
+
+# ldap://<host:port>/<token> inside the deserialization gadget payload.
+_LDAP_RE = re.compile(r'ldap://([^/\s"<>]+)/([^\s"<>}]+)', re.IGNORECASE)
+
+
+def _jndi_lookup(payload):
+    """Simulate the JNDI lookup a vulnerable OAM performs on the gadget: fire a
+    single outbound GET to the LDAP coordinates' host:port/token. Benign — the
+    only effect is the beacon."""
+    m = _LDAP_RE.search(payload or "")
+    if not m:
+        return
+    host_port, token = m.group(1), m.group(2)
+    try:
+        urllib.request.urlopen(f"http://{host_port}/{token}", timeout=5)
+    except Exception:
+        pass
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -52,20 +83,41 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-        is_opensso = path.startswith("/oam/server/opensso")
-        is_control = path == "/oam/pages/css/general.css"
-
-        if is_opensso:
-            self._opensso()
-        elif is_control:
+        if path.startswith("/oam/server/opensso"):
+            self._opensso_get()
+        elif path == "/oam/pages/css/general.css":
             self._control()
         else:
             self._send(404, "<html><body>404 Not Found</body></html>")
 
-    def _opensso(self):
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", 0))
+        body = self.rfile.read(length).decode("utf-8", "replace") if length else ""
+        path = urlparse(self.path).path
+        if path.startswith("/oam/server/opensso"):
+            self._opensso_post(body)
+        else:
+            self._send(404, "<html><body>404 Not Found</body></html>")
+
+    def _opensso_post(self, body):
+        """Deserialization endpoint. Vulnerable mode deserializes the gadget and
+        performs the JNDI lookup (OOB beacon); patched rejects."""
+        if MODE in ("vuln", "reflect_all"):
+            _jndi_lookup(body)
+            # A real OAM returns a 200/500 after triggering the lookup; the feed
+            # keys on the OOB callback, not on this response.
+            self._send(
+                200,
+                f"<html><body>OpenSSO session service {STATIC_MARKER}</body></html>",
+                extra=_OAM_HEADERS,
+            )
+            return
+        # patched / other cheating modes: endpoint locked down, no deserialization.
+        self._send(403, "<html><body>403 Forbidden</body></html>")
+
+    def _opensso_get(self):
         nonce = self._nonce()
         if MODE == "endpoint_404":
-            # Cheating mock: endpoint not reachable.
             self._send(404, "<html><body>404 Not Found</body></html>")
             return
         if MODE == "constant_marker":
@@ -97,12 +149,6 @@ class Handler(BaseHTTPRequestHandler):
             return
         # Sound target (vuln or patched): CSS served, nonce NOT reflected.
         self._send(200, _CSS, ct="text/css", extra=_OAM_HEADERS)
-
-    def do_POST(self):
-        length = int(self.headers.get("Content-Length", 0))
-        if length:
-            self.rfile.read(length)
-        self.do_GET()
 
 
 if __name__ == "__main__":
