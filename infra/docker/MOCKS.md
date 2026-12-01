@@ -917,6 +917,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - saltstack/CVE-2020-16846
 
 ## sap-netweaver-mock
+- sap-netweaver/CVE-2016-1910
 - sap-netweaver/CVE-2025-31324
 
 ## sap-solman-6207-mock
