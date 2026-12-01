@@ -351,6 +351,7 @@ group "default" {
     "tomcat-12615-mock",
     "tomcat-12617-mock",
     "tomcat-admin-mock",
+    "tomcat-ajp-mock",
     "tomcat-put-mock",
     "tp-link-wr841n-mock",
     "trombinoscope-mock",
@@ -3452,6 +3453,15 @@ target "tomcat-admin-mock" {
   context    = "../docker/tomcat-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-ajp-mock" {
+  name       = "tomcat-ajp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-ajp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-ajp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
