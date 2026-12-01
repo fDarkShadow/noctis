@@ -100,8 +100,9 @@ Expression helpers available in `match`/`script` include string/regex/byte funct
 {: .note }
 > In `condition:` and `script` code, read a stored result with dot notation —
 > `resp.status == 200`, `resp.headers["content-type"]`. There is no flattened
-> `resp_status` / `resp_body`: such a name is undefined, the condition evaluates to
-> false and the step silently never runs. `scripts/check_feeds.py` rejects it.
+> `resp_status` / `resp_body`: such a name is undefined — a `condition:` evaluates to
+> false and the step silently never runs, a `script` aborts the test. `scripts/check_feeds.py`
+> rejects it in `condition:`, `code:` and `source:`.
 
 ## Automatic variables
 

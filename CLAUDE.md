@@ -73,7 +73,7 @@ task test-all                          # all vulnerabilities
 task build                             # build local mock images (podman build)
 task mocks-manifest                    # regenerate infra/docker/MOCKS.md
 task bake-gen                          # regenerate infra/bake/mocks.hcl (-- --check to verify)
-task feeds-check                       # sha lockfile + uid-uniqueness check
+task feeds-check                       # sha lockfile, uid uniqueness, feed lint (includes, categories, refs)
 task feeds-check -- --write            # regenerate the lockfile after an intentional feed edit
 task feeds-stats                       # count feeds / CVEs / products
 task feeds-stats -- --write            # refresh the <!-- feed-stats:* --> counters in README.md + docs/
@@ -241,8 +241,10 @@ resp.duration_ms u64
 In `condition:` and `script` code, read a stored result with **dot notation**:
 `resp.status == 200`, `resp.headers["content-type"]`, `resp.body`. The engine does
 **not** flatten it into `resp_status` / `resp_body` / `resp_headers` — those names are
-undefined, the condition errors, and the step or finding silently never fires (#1103).
-`task feeds-check` rejects a `<store_as>_<field>` reference.
+undefined. In a `condition:` the error reads as false and the step or finding silently
+never fires; in `code:` the test aborts with an error; as a `source:` the literal
+`{{resp_body}}` text is matched (#1103). `task feeds-check` rejects a `<store_as>_<field>`
+reference in `condition:`, `code:` and `source:`.
 
 ### `ssh_check` — result fields
 ```
@@ -556,7 +558,7 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
 - **Debian Buster EOL** (httpd:2.4.49) — `apt-get update` fails. Prefix with: `sed -i 's|deb.debian.org|archive.debian.org|g; s|security.debian.org|archive.debian.org|g; /buster-updates/d' /etc/apt/sources.list`
 - **`rustls` CryptoProvider** — `ClientConfig::builder().dangerous()` panics unless the provider is set. Always use `ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))`
 - **Condition on undefined Rhai var** — accessing an undefined variable in a condition throws, `unwrap_or(false)` silently skips the step. Initialise with `action: set_var` before use
-- **`maven_resp_status`** does not exist — use `maven_resp.status` (dot notation into the stored result). A stored result is in scope under its `store_as` name only; `task feeds-check` fails on any `<store_as>_<field>` in a `condition:` / `code:`
+- **`maven_resp_status`** does not exist — use `maven_resp.status` (dot notation into the stored result). A stored result is in scope under its `store_as` name only; `task feeds-check` fails on any `<store_as>_<field>` in a `condition:` / `code:` / `source:`
 - **`http_request` without `port:`** — if `port:` is omitted the engine defaults to 80/443, ignoring the dynamically allocated test port. Always set `port: "{{port}}"` on every `http_request` step. Without it the request hits port 80/443 (which isn't listening in tests), the HTTP call silently fails, `store_as` is never set, and downstream match steps see the raw `{{resp.body}}` template string — producing 0 findings with no error.
 - **`evidence:` in `on_match.finding`** must be a string template, not a YAML list. The engine field is `Option<String>`. A YAML sequence causes serde deserialization to fail silently, dropping the finding. Use: `evidence: "label: {{resp.body}}"`. The correct QoD field name is `qod:` (not `quality_of_detection:`).
 - **Debian Bullseye EOL** (httpd:2.4.51, python images using bullseye) — `bullseye-security` does not exist at `archive.debian.org`. Drop the security repo entirely: replace `/etc/apt/sources.list` with `echo "deb http://archive.debian.org/debian bullseye main" > /etc/apt/sources.list`.
