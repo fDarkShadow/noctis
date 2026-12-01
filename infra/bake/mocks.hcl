@@ -266,6 +266,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "php-cgi-1823-mock",
     "php-cgi-mock",
     "php-nuke-mock",
     "phplinkadmin-mock",
@@ -2719,6 +2720,15 @@ target "peplink-balance-mock" {
   context    = "../docker/peplink-balance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/peplink-balance-mock:${variant}"]
+}
+
+target "php-cgi-1823-mock" {
+  name       = "php-cgi-1823-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-cgi-1823-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-cgi-1823-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "php-cgi-mock" {
