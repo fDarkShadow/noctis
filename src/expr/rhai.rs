@@ -175,6 +175,20 @@ mod tests {
     }
 
     #[test]
+    fn condition_stored_result_dot_notation() {
+        // A `store_as` result is pushed as one map under its own name: fields are
+        // reached with dot notation, never through a flattened `resp_status` (#1103).
+        let vars = v(&[(
+            "resp",
+            json!({"status": 200i64, "headers": {"content-type": "text/html"}}),
+        )]);
+        assert!(eval_condition("resp.status == 200", &vars).unwrap());
+        assert!(eval_condition(r#"resp.headers["content-type"] == "text/html""#, &vars).unwrap());
+        // `resp_status` is undefined: eval errors, which the runner treats as false.
+        assert!(eval_condition("resp_status == 200", &vars).is_err());
+    }
+
+    #[test]
     fn condition_syntax_error() {
         assert!(eval_condition("@!@#$", &HashMap::new()).is_err());
     }
