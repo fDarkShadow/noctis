@@ -28,6 +28,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("DRUPAL_MODE", "patched") == "vuln"
+# Optional variants (inventory `container_env`):
+#   DRUPAL_SHELL=cmd    — Windows host: system() runs cmd.exe instead of sh.
+#   DRUPAL_TLS_PROXY=1  — HTTPS terminated by an untrusted reverse proxy:
+#                         Drupal builds its links with http:// on both ports.
+SHELL = os.environ.get("DRUPAL_SHELL", "sh")
+TLS_PROXY = os.environ.get("DRUPAL_TLS_PROXY", "") == "1"
 
 FNSTREAM_PREFIX = (
     'O:24:"GuzzleHttp\\Psr7\\FnStream":2:{s:33:"\x00GuzzleHttp\\Psr7\\FnStream\x00methods";'
@@ -60,11 +66,18 @@ def parse_gadget(options):
 
 
 def emulate_shell(cmd):
-    """Emulate `sh -c` for the inert `echo` the feed sends; None otherwise."""
+    """Emulate `sh -c` / `cmd.exe /c` for the inert `echo` the feed sends.
+
+    sh drops an empty `$()` and keeps `^`; cmd.exe keeps `$()` and strips the
+    `^` escape character. Anything else returns None (not emulated).
+    """
     cmd = cmd.strip()
     if not cmd.startswith("echo "):
         return None
-    return cmd[len("echo "):].replace("$()", "").strip() + "\n"
+    args = cmd[len("echo "):].strip()
+    if SHELL == "cmd":
+        return re.sub(r"\^(.)", r"\1", args) + "\r\n"
+    return args.replace("$()", "") + "\n"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -81,7 +94,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _base_url(self):
-        scheme = "https" if isinstance(self.connection, ssl.SSLSocket) else "http"
+        tls = isinstance(self.connection, ssl.SSLSocket) and not TLS_PROXY
+        scheme = "https" if tls else "http"
         return f"{scheme}://{self.headers.get('Host', '')}"
 
     def do_GET(self):
