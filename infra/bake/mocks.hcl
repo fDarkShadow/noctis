@@ -413,6 +413,7 @@ group "default" {
     "zookeeper-mock",
     "zte-zxdsl-mock",
     "zyxel-30525-mock",
+    "zyxel-4473-mock",
     "zyxel-9054-mock",
   ]
 }
@@ -4016,6 +4017,15 @@ target "zyxel-30525-mock" {
   context    = "../docker/zyxel-30525-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-30525-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-4473-mock" {
+  name       = "zyxel-4473-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-4473-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-4473-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
