@@ -1,0 +1,212 @@
+uid: 6d3645a4-7151-4b55-b195-1781f77d1e3f
+name: "JBoss / Tomcat unauthenticated EJBInvokerServlet / JMXInvokerServlet deserialization RCE (CVE-2012-0874, CVE-2013-4810)"
+cves: [CVE-2012-0874, CVE-2013-4810]
+cvss: 10.0
+severity: critical
+confidence_base: 0.30
+category: rce
+tags:
+  - jboss
+  - tomcat
+  - http-invoker
+  - ejbinvokerservlet
+  - jmxinvokerservlet
+  - deserialization
+  - rce
+  - intrusive
+  - kev
+services:
+  - http
+  - https
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2012-0874"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2013-4810"
+  - "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+
+# CVE-2012-0874 / CVE-2013-4810 — JBoss AS (and the HP/Tomcat products that embed it)
+# expose the HTTP invoker servlets /invoker/EJBInvokerServlet and /invoker/JMXInvokerServlet
+# without authentication. Both read the request body with ObjectInputStream.readObject()
+# (expecting a MarshalledInvocation), so an unauthenticated attacker can POST a marshalled
+# object and get remote code execution (deploy an application, gadget chain, …).
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_jboss_tomcat_62854.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.103811, GPL-2.0-only), then strengthened.
+#
+# How a vulnerable invoker answers: the servlet wraps ANY failure of readObject() in an
+# InvocationException, puts it in a org.jboss.invocation.MarshalledValue and serializes
+# that back with Content-Type application/x-java-serialized-object. That is why the
+# NASL's bodyless GET already gets a MarshalledValue (the EOFException of the empty body).
+#
+# Two detection branches, both inert:
+#
+#   1. Deserialization-sink confirmation (QoD 97) — the real primitive, exercised
+#      benignly. POST a minimal, well-formed Java serialization stream (magic ac ed 00 05)
+#      whose single object is of a class that cannot exist: noctis.NoctisProbe<random hex>.
+#      A vulnerable servlet feeds it to readObject(), which resolves the class descriptor,
+#      fails with ClassNotFoundException("noctis.NoctisProbe<hex>") and serializes that
+#      exception back. Finding both our random class name and "ClassNotFoundException" in
+#      the reply proves the unauthenticated endpoint deserializes attacker-supplied object
+#      graphs. Nothing is instantiated, loaded, executed or written: the class does not
+#      exist and the object has no fields. The random name cannot appear unless the server
+#      parsed our stream, and "ClassNotFoundException" is not in what we send, so a server
+#      that merely echoes the request cannot match.
+#      Why not an OOB callback: the JDK-only URLDNS gadget triggers a DNS lookup, never the
+#      HTTP request noctis's OOB listener waits for, and an HTTP callback would need a
+#      code-execution gadget chain — not a benign probe. Not deployed via the servlet
+#      either (that would write on the target).
+#
+#   2. Exposure, faithful to the NASL (QoD 75) — GET each servlet: HTTP 200, body contains
+#      org.jboss.invocation.MarshalledValue, Content-Type contains x-java-serialized-object,
+#      no WWW-Authenticate header.
+#
+# Better than the NASL:
+#   - the POST probe runs even when the GET looks protected, so a security-constraint that
+#     only covers GET (verb-tampering style misconfiguration) is still caught;
+#   - the NASL's whole-response `"404" >!< res` test is dropped: a 404 inside the binary
+#     serialized body (or a Content-Length of 404) made it miss real exposures;
+#   - the higher-QoD branch proves the deserialization sink is live instead of inferring it.
+steps:
+  # ── Pre-initialise every stored result read by the evaluate script ─────────
+  # A failed request leaves store_as unset, and an undefined variable aborts the test.
+  - id: init-ejb-get
+    action: set_var
+    var_name: ejb_get
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-jmx-get
+    action: set_var
+    var_name: jmx_get
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ejb-post
+    action: set_var
+    var_name: ejb_post
+    var_value: {connected: false, response_hex: ""}
+
+  - id: init-jmx-post
+    action: set_var
+    var_name: jmx_post
+    var_value: {connected: false, response_hex: ""}
+
+  # ── Branch 2 inputs: benign GETs, exactly the NASL's requests ──────────────
+  - id: get-ejb
+    action: http_request
+    method: GET
+    path: /invoker/EJBInvokerServlet
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ejb_get
+
+  - id: get-jmx
+    action: http_request
+    method: GET
+    path: /invoker/JMXInvokerServlet
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: jmx_get
+
+  # ── Branch 1 inputs: POST an unresolvable-class serialization stream ───────
+  - id: build-probe
+    action: script
+    store_as: probe
+    code: |
+      let cls = "noctis.NoctisProbe" + rand_hex(8);
+      // ObjectOutputStream layout of one object of class `cls`, no fields, no superclass:
+      // STREAM_MAGIC/VERSION, TC_OBJECT, TC_CLASSDESC, name, serialVersionUID,
+      // SC_SERIALIZABLE, 0 fields, TC_ENDBLOCKDATA, TC_NULL (no superclass descriptor).
+      let body = "aced0005";
+      body += "7372";
+      body += p16be(strlen(cls));
+      body += hexstr(cls);
+      body += "0000000000000001";
+      body += "02";
+      body += "0000";
+      body += "78";
+      body += "70";
+      let blen = strlen(body) / 2;
+      let hdr = " HTTP/1.1\r\n";
+      hdr += "Host: " + target_host + ":" + port.to_string() + "\r\n";
+      hdr += "Content-Type: application/x-java-serialized-object; class=org.jboss.invocation.MarshalledInvocation\r\n";
+      hdr += "Content-Length: " + blen.to_string() + "\r\n";
+      hdr += "Connection: close\r\n";
+      hdr += "\r\n";
+      let ejb = hexstr("POST /invoker/EJBInvokerServlet" + hdr) + body;
+      let jmx = hexstr("POST /invoker/JMXInvokerServlet" + hdr) + body;
+      #{ cls: cls, cls_hex: hexstr(cls), ejb_frame: ejb, jmx_frame: jmx }
+
+  - id: post-ejb
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{probe.ejb_frame}}"
+    timeout_secs: 10
+    store_as: ejb_post
+
+  - id: post-jmx
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{probe.jmx_frame}}"
+    timeout_secs: 10
+    store_as: jmx_post
+
+  # ── Evaluate both branches for both servlets ───────────────────────────────
+  - id: evaluate
+    action: script
+    store_as: verdict
+    code: |
+      let cnfe = hexstr("ClassNotFoundException");
+      let deser = [];
+      let ejb_hex = "";
+      if type_of(ejb_post.response_hex) == "string" { ejb_hex = ejb_post.response_hex; }
+      if ejb_hex.contains(probe.cls_hex) && ejb_hex.contains(cnfe) { deser.push("/invoker/EJBInvokerServlet"); }
+      let jmx_hex = "";
+      if type_of(jmx_post.response_hex) == "string" { jmx_hex = jmx_post.response_hex; }
+      if jmx_hex.contains(probe.cls_hex) && jmx_hex.contains(cnfe) { deser.push("/invoker/JMXInvokerServlet"); }
+
+      let exposed = [];
+      let ejb_ct = "";
+      if "content-type" in ejb_get.headers { ejb_ct = ejb_get.headers["content-type"]; }
+      if ejb_get.status == 200 && ejb_ct.contains("x-java-serialized-object")
+         && ejb_get.body.contains("org.jboss.invocation.MarshalledValue")
+         && !("www-authenticate" in ejb_get.headers) { exposed.push("/invoker/EJBInvokerServlet"); }
+      let jmx_ct = "";
+      if "content-type" in jmx_get.headers { jmx_ct = jmx_get.headers["content-type"]; }
+      if jmx_get.status == 200 && jmx_ct.contains("x-java-serialized-object")
+         && jmx_get.body.contains("org.jboss.invocation.MarshalledValue")
+         && !("www-authenticate" in jmx_get.headers) { exposed.push("/invoker/JMXInvokerServlet"); }
+
+      #{
+        deserializes: deser.len() > 0,
+        deser_urls: deser.reduce(|s, v| if s == "" { v } else { s + ", " + v }, ""),
+        exposed: exposed.len() > 0,
+        exposed_urls: exposed.reduce(|s, v| if s == "" { v } else { s + ", " + v }, "")
+      }
+
+  # Branch 1 — deserialization sink confirmed (QoD 97: same proof level as the URLDNS
+  # OOB branch of jboss/CVE-2017-12149 — the server provably deserialized our object).
+  - id: confirm-deserialization
+    action: match
+    source: verdict.deserializes
+    pattern: "^true$"
+    on_match:
+      finding:
+        confidence_delta: 0.65   # 0.30 + 0.65 = 0.95
+        qod: 97
+        evidence: "Unauthenticated Java deserialization confirmed on {{verdict.deser_urls}}: a POSTed serialization stream naming the non-existent class {{probe.cls}} was passed to readObject() and answered with ClassNotFoundException for that class (inert probe, nothing loaded or executed)"
+      stop: true
+
+  # Branch 2 — NASL exposure signature (QoD 75).
+  - id: confirm-exposure
+    action: match
+    source: verdict.exposed
+    pattern: "^true$"
+    on_match:
+      finding:
+        confidence_delta: 0.50   # 0.30 + 0.50 = 0.80
+        qod: 75
+        evidence: "JBoss HTTP invoker servlet(s) reachable without authentication: {{verdict.exposed_urls}} answered HTTP 200 with a serialized org.jboss.invocation.MarshalledValue (Content-Type x-java-serialized-object, no WWW-Authenticate)"
