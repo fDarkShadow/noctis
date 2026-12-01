@@ -433,6 +433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlist-mock
 - gitlist/CVE-2014-4511
 
+## goahead-mock
+- goahead/CVE-2017-17562
+
 ## goanywhere-0669-mock
 - goanywhere/CVE-2023-0669
 

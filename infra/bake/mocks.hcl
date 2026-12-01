@@ -144,6 +144,7 @@ group "default" {
     "gitlab-mock",
     "gitlab-password-reset-mock",
     "gitlist-mock",
+    "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
     "grafana-mock",
@@ -1661,6 +1662,15 @@ target "gitlist-mock" {
   context    = "../docker/gitlist-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gitlist-mock:${variant}"]
+}
+
+target "goahead-mock" {
+  name       = "goahead-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goahead-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goahead-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "goanywhere-0669-mock" {
