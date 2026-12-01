@@ -1070,6 +1070,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-admin-mock
 - tomcat/CVE-2009-3099
 
+## tomcat-ajp-mock
+- tomcat/CVE-2020-1938
+
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
 
