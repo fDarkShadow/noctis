@@ -88,7 +88,10 @@ class Handler(BaseHTTPRequestHandler):
                     _, _, body = stdout.partition("\n\n")
                     self._send(200, body)
                     return
-            self._send(200, "false\n")
+            # Not evaluated: the CGI echoes the received User-Agent back (a
+            # reflection), so the patched hosts prove a reflected, unevaluated
+            # `NOCTIS$((A*B))` never matches the feed's computed token.
+            self._send(200, "false\nUA: " + self.headers.get("User-Agent", "") + "\n")
         elif path in ("/", "/ucsm/", "/ucsm/ucsm.jnlp"):
             self._send(200, LOGIN_PAGE, "text/html")
         else:

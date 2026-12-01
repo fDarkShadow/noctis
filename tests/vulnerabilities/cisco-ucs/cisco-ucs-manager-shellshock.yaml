@@ -26,9 +26,11 @@
 #     misses are still covered;
 #   - the NASL's `uid=[0-9]+.*gid=[0-9]+` match can fire on any page that
 #     happens to contain `id` output; the per-run arithmetic token cannot;
-#   - each payload reports the CVE it actually proves (6271 for the classic
-#     trailer, 6278 for the second form), so a 6271/7169-patched but
-#     6278-vulnerable bash is called out as such.
+#   - each payload reports what it proves: the classic trailer proves
+#     CVE-2014-6271 and implies CVE-2014-6278 (the same pre-patch bash also has
+#     the 6278 parser flaw, fixed only in bash43-027); the second form isolates
+#     CVE-2014-6278, so a 6271/7169-patched but 6278-vulnerable bash is called
+#     out as such.
 uid: 3e647f5d-f0c4-411a-93f7-a7278dce8b47
 name: "Cisco UCS Manager GNU Bash Shellshock RCE via isSamInstalled.cgi (CVE-2014-6271, CVE-2014-6278)"
 description: |
@@ -105,7 +107,7 @@ steps:
     pattern: "^true$"
     on_match:
       finding:
-        title: "Cisco UCS Manager Shellshock RCE via isSamInstalled.cgi (CVE-2014-6271)"
+        title: "Cisco UCS Manager Shellshock RCE via isSamInstalled.cgi (CVE-2014-6271, CVE-2014-6278)"
         description: "/ucsm/isSamInstalled.cgi runs through a GNU Bash that executes commands trailing a function definition in an environment variable. An inert `echo` of a per-run arithmetic expansion injected in the User-Agent header was evaluated by bash, confirming unauthenticated remote command execution."
         remediation: "Upgrade Cisco UCS Manager to a release fixed for cisco-sa-20140926-bash (patched GNU Bash)."
         cves: [CVE-2014-6271, CVE-2014-6278]
