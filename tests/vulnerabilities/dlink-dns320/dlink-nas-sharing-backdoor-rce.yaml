@@ -18,13 +18,16 @@
 #   1. `script` mints a per-run token `tok = rand_hex(16)` and the expected
 #      joined `marker = "NOCTIS" + tok`.
 #   2. The command is `echo<TAB>NOCTIS$()<tok>`. The TAB (0x09) separator is
-#      required, as in the NASL (the CGI mangles spaces). It is base64-encoded
-#      into `system=`, with `+ / =` percent-encoded so they survive the query.
+#      kept from the NASL, which notes it is needed to succeed. It is
+#      base64-encoded into `system=`; the `=` padding is percent-encoded (the
+#      fixed-length command never yields `+` or `/`, which are encoded anyway
+#      as a safeguard).
 #   3. GET /cgi-bin/nas_sharing.cgi?user=messagebus&passwd=&cmd=15&system=<b64>
 #   4. Only a real shell collapses `NOCTIS$()<tok>` into the joined marker. The
 #      marker never appears in the request (it is base64-encoded and split by
 #      `$()`), so neither a reflection of the raw parameter nor of its decoded
-#      value can match. A patched device rejects the backdoor login.
+#      value can match. A non-affected device rejects the backdoor login (the
+#      affected models are EOL: D-Link shipped no fix and advises retiring them).
 # The command is an inert `echo`: no file read or write, no network, nothing
 # persistent. It still executes on the target, hence `category: rce` +
 # `intrusive` so operators can exclude it.
@@ -68,8 +71,8 @@ steps:
       "NOCTIS" + tok
     store_as: marker
 
-  # base64("echo<TAB>NOCTIS$()<tok>"), then percent-encode the base64 chars that
-  # are not query-safe (`+` would otherwise decode to a space).
+  # base64("echo<TAB>NOCTIS$()<tok>"), then percent-encode the `=` padding
+  # (`+`/`/` cannot occur for this fixed-length command; encoded defensively).
   - id: gen-payload
     action: script
     code: |

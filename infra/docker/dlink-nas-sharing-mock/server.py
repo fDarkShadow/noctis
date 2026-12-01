@@ -9,7 +9,7 @@
 #             simulator (TAB/space word splitting, $() substitution, inert
 #             `echo` builtin), and the output is appended after the XML, as on a
 #             real device.
-#   patched — the backdoor login is refused (<auth_state>0</auth_state>);
+#   patched — non-affected device: the backdoor login is refused (<auth_state>0</auth_state>);
 #             `system` is never decoded or evaluated.
 #   reflect — a "cheating" device that accepts the login but echoes the DECODED
 #             `system` value back without evaluating it ($() stays intact). Used
@@ -76,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
 
         backdoor = user == "messagebus" and passwd == ""
         if MODE not in ("vuln", "reflect") or not backdoor:
-            # Patched firmware: the hard-coded account no longer logs in.
+            # Non-affected device: the hard-coded account does not log in.
             self._send(200, XML % 0)
             return
 
