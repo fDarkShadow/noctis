@@ -49,6 +49,37 @@ pub fn register(engine: &mut Engine) {
             .map(|b| String::from_utf8_lossy(&b).into_owned())
             .unwrap_or_default()
     });
+    // base64_encode_hex(hex) → base64 of the RAW bytes a hex string decodes to.
+    // Bridges the pack/`p*`/`hexstr` builtins (which all work in hex) to base64,
+    // so a feed can assemble a binary blob as hex and emit it base64-encoded in a
+    // text field (e.g. a serialized-object payload carried inside a SOAP body).
+    // Whitespace and `:` separators are ignored; malformed hex yields "".
+    engine.register_fn("base64_encode_hex", |h: &str| match decode_hex_strict(h) {
+        Some(bytes) => STANDARD.encode(&bytes),
+        None => String::new(),
+    });
+}
+
+/// Decode a hex string (whitespace/`:` ignored) into bytes; `None` on bad input.
+fn decode_hex_strict(s: &str) -> Option<Vec<u8>> {
+    let cleaned: String = s
+        .chars()
+        .filter(|c| !c.is_whitespace() && *c != ':')
+        .collect();
+    if !cleaned.len().is_multiple_of(2) {
+        return None;
+    }
+    let mut out = Vec::with_capacity(cleaned.len() / 2);
+    let bytes = cleaned.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() {
+        match u8::from_str_radix(&cleaned[i..i + 2], 16) {
+            Ok(b) => out.push(b),
+            Err(_) => return None,
+        }
+        i += 2;
+    }
+    Some(out)
 }
 
 #[cfg(test)]
@@ -98,5 +129,19 @@ mod tests {
         assert_eq!(eval_str(r#"base64_encode("hello")"#), "aGVsbG8=");
         assert_eq!(eval_str(r#"base64_decode("aGVsbG8=")"#), "hello");
         assert_eq!(eval_str(r#"base64_decode("!!not base64!!")"#), ""); // invalid → ""
+    }
+
+    #[test]
+    fn base64_encode_hex_known_vectors() {
+        // "hello" == 68656c6c6f → aGVsbG8=
+        assert_eq!(eval_str(r#"base64_encode_hex("68656c6c6f")"#), "aGVsbG8=");
+        // Raw binary that is NOT valid UTF-8 (Java serialization magic ac ed 00 05)
+        // still encodes correctly — this is the whole point of the builtin.
+        assert_eq!(eval_str(r#"base64_encode_hex("aced0005")"#), "rO0ABQ==");
+        // separators ignored
+        assert_eq!(eval_str(r#"base64_encode_hex("ac:ed 00 05")"#), "rO0ABQ==");
+        // odd length / bad hex → ""
+        assert_eq!(eval_str(r#"base64_encode_hex("abc")"#), "");
+        assert_eq!(eval_str(r#"base64_encode_hex("zz")"#), "");
     }
 }
