@@ -33,7 +33,7 @@ SSH_PORT = int(os.environ.get("SSH_PORT", "22"))
 BACKDOOR = "<<< %s(un='%s') = %u"
 SSH_EXEC = os.environ.get("JUNIPER_SSH_EXEC", "1") != "0"
 HOSTNAME = "ssg5-serial"
-HOST_KEY = paramiko.RSAKey.generate(2048)
+HOST_KEY = None  # generated in main(), after the ports are bound
 
 IAC, DO, WILL = 0xFF, 0xFD, 0xFB
 # WILL ECHO, WILL SUPPRESS-GO-AHEAD, DO NAWS — as ScreenOS' telnetd sends.
@@ -161,16 +161,24 @@ def ssh_handle(conn):
             pass
 
 
-def listen(port, handler):
+def bind(port):
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind(("0.0.0.0", port))
     srv.listen(16)
+    return srv
+
+
+def serve_forever(srv, handler):
     while True:
         conn, _ = srv.accept()
         threading.Thread(target=handler, args=(conn,), daemon=True).start()
 
 
 if __name__ == "__main__":
-    threading.Thread(target=listen, args=(SSH_PORT, ssh_handle), daemon=True).start()
-    listen(TELNET_PORT, telnet_handle)
+    # Bind both ports first; the slow RSA key generation happens before any
+    # connection is accepted, so early connections just wait in the backlog.
+    ssh_srv, telnet_srv = bind(SSH_PORT), bind(TELNET_PORT)
+    HOST_KEY = paramiko.RSAKey.generate(2048)
+    threading.Thread(target=serve_forever, args=(ssh_srv, ssh_handle), daemon=True).start()
+    serve_forever(telnet_srv, telnet_handle)
