@@ -1,0 +1,10 @@
+---
+- name: "Cisco Smart Install protocol misuse — unauthenticated command execution (no CVE)"
+  hosts: cisco_smart_install_misuse
+  gather_facts: false
+  vars:
+    cve_id: "smart-install-protocol-misuse"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-smart-install/smart-install-protocol-misuse.yaml"
+  roles:
+    - common_docker
