@@ -506,6 +506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ivanti-vtm-mock
 - ivanti-vtm/CVE-2024-7593
 
+## jboss-mock
+- jboss/CVE-2017-12149
+
 ## jenkins-1000861-mock
 - jenkins/CVE-2018-1000861
 
@@ -569,6 +572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lexmark-mock
 - lexmark/CVE-2021-44736
+
+## liferay-mock
+- liferay/CVE-2020-7961
 
 ## linear-emerge-7256-mock
 - linear-emerge/CVE-2019-7256
@@ -644,6 +650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
+
+## mobileiron-mock
+- mobileiron/CVE-2020-15505
 
 ## mongodb-mock
 - general/mongodb-unauth
@@ -738,6 +747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-ebs-mock
 - oracle-ebs/CVE-2017-3549
+
+## oracle-oam-mock
+- oracle-oam/CVE-2021-35587
 
 ## oracle-reports-3152-mock
 - oracle-reports/CVE-2012-3152
@@ -1118,6 +1130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webmin-mock
 - webmin/CVE-2019-15107
+
+## websphere-mock
+- websphere/CVE-2015-7450
 
 ## whatsupgold-mock
 - whatsupgold/CVE-2024-4885

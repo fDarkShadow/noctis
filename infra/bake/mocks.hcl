@@ -168,6 +168,7 @@ group "default" {
     "ivanti-sentry-38035-mock",
     "ivanti-sentry-mock",
     "ivanti-vtm-mock",
+    "jboss-mock",
     "jenkins-1000861-mock",
     "jenkins-cli-mock",
     "jenkins-mock",
@@ -189,6 +190,7 @@ group "default" {
     "ldap-mock",
     "leaguemanager-mock",
     "lexmark-mock",
+    "liferay-mock",
     "linear-emerge-7256-mock",
     "livelycart-mock",
     "livewire-mock",
@@ -214,6 +216,7 @@ group "default" {
     "microsoft-omi-38647-mock",
     "minio-mock",
     "mirth-connect-mock",
+    "mobileiron-mock",
     "mongodb-mock",
     "movabletype-mock",
     "moveit-mock",
@@ -245,6 +248,7 @@ group "default" {
     "opennms-mock",
     "opmanager-mock",
     "oracle-ebs-mock",
+    "oracle-oam-mock",
     "oracle-reports-3152-mock",
     "owncloud-graphapi-mock",
     "pandora-fms-mock",
@@ -370,6 +374,7 @@ group "default" {
     "weblogic-2725-mock",
     "weblogic-mock",
     "webmin-mock",
+    "websphere-mock",
     "whatsupgold-mock",
     "whatsupgold-sqli-mock",
     "whd-26399-mock",
@@ -1856,6 +1861,15 @@ target "ivanti-vtm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jboss-mock" {
+  name       = "jboss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jboss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jboss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jenkins-1000861-mock" {
   name       = "jenkins-1000861-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2036,6 +2050,15 @@ target "lexmark-mock" {
   context    = "../docker/lexmark-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lexmark-mock:${variant}"]
+}
+
+target "liferay-mock" {
+  name       = "liferay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "linear-emerge-7256-mock" {
@@ -2255,6 +2278,15 @@ target "mirth-connect-mock" {
   context    = "../docker/mirth-connect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mirth-connect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mobileiron-mock" {
+  name       = "mobileiron-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mobileiron-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mobileiron-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2526,6 +2558,15 @@ target "oracle-ebs-mock" {
   context    = "../docker/oracle-ebs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-ebs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-oam-mock" {
+  name       = "oracle-oam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-oam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-oam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3614,6 +3655,15 @@ target "webmin-mock" {
   context    = "../docker/webmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "websphere-mock" {
+  name       = "websphere-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websphere-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websphere-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -355,7 +355,8 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   `strstr`, `stridx`, `str_replace`, `hexstr`, `hex`, `ord`, `split`, `tolower`, `toupper`,
   `chomp`, `crap`, `int`
 - **crypto / encoding**: `md5`, `sha1`, `sha256`, `sha512`, `hmac_sha256`, `base64_encode`,
-  `base64_decode`
+  `base64_decode`, `base64_encode_hex` (base64 of the raw bytes a hex string decodes to — for
+  binary payloads such as serialized Java objects, built with `hexstr`/`p16be`)
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`
 
