@@ -8,7 +8,8 @@
 #             substituted, and only two inert commands are honoured: `echo`
 #             (its output is returned ahead of the login page, as the vulnerable
 #             CGI does) and `wget <http-url>` (fetches the URL, discards the
-#             body — this is the OOB callback). Nothing else runs.
+#             body — this is the OOB callback; $() in the URL is
+#             collapsed first, like a real shell). Nothing else runs.
 #   blind   — same as vuln, but command output is NOT put in the page (firmware
 #             that executes without echoing). Only the wget callback proves it.
 #   patched — `cli` is never evaluated; the plain login page is returned.
