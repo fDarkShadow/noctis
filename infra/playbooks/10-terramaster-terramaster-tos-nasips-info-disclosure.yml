@@ -1,0 +1,9 @@
+- name: "terramaster-tos-nasips-info-disclosure — terramaster"
+  hosts: terramaster_tos_nasips_info_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "terramaster-tos-nasips-info-disclosure"
+    expected_cves: ["CVE-2022-24990", "CVE-2021-45839", "CVE-2021-45842", "CVE-2022-24989"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/terramaster/terramaster-tos-nasips-info-disclosure.yaml"
+  roles:
+    - common_docker

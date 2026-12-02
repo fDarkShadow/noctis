@@ -1,0 +1,170 @@
+# TerraMaster TOS < 4.2.31 — unauthenticated `api.php?mobile/webNasIPS` /
+# `wapNasIPS` information disclosure (admin password hash, MAC, IP, firmware)
+# CVE-2022-24990 (CISA KEV, ransomware), CVE-2021-45839, CVE-2021-45842,
+# CVE-2022-24989
+#
+# Ported from OpenVAS/Greenbone NVT
+# `2023/terra-master/gb_terramaster_nas_info_discl_vuln_dec21_active.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.149351, GPL-2.0-only). Same requests: GET
+# `/module/api.php?mobile/webNasIPS` then `/module/api.php?mobile/wapNasIPS`
+# with `User-Agent: TNAS` (the mobile-app UA the endpoint trusts), same match
+# strings: the JSON-escaped `\"firmware\"` key or the JSON-escaped `\nPWD:` line
+# that the vulnerable endpoint returns inside its `data` string. The NASL lists
+# CVE-2022-24989 (createRaid PHP object instantiation) too: same fixed release
+# (4.2.31) and the hash this endpoint leaks is what the public chain uses to
+# reach it; this feed does NOT touch createRaid.
+#
+# Proof: the probe IS the exploitation of the disclosure (unauthenticated read
+# of the first administrator's password hash / device identity) and is
+# read-only. QoD 75 (response analysis). category: exposure.
+#
+# Improvements over the NASL (Flo: do better than OpenVAS when possible):
+#   - The NASL reports the whole response, admin password hash included. The
+#     engine copies a `match` step's source into the finding, so a `script`
+#     step reduces each response to a non-secret summary first (which field
+#     leaked, hash scheme, firmware string, endpoint); the PWD value never
+#     reaches a finding field or the evidence.
+#   - Two branches with distinct confidence: admin hash leaked (`PWD:` — the
+#     KEV CVE-2022-24990 condition, chain-enabling) vs. device information only
+#     (`\"firmware\"` — CVE-2021-45839/45842 era responses).
+#   - Requires HTTP 200 (the NASL matches on the body of any status).
+#   - Also accepts a raw (unescaped) `PWD:` line, for firmware that returns the
+#     `data` block as plain text instead of a JSON string.
+#   - The NASL only runs behind a TerraMaster CPE gate; this feed runs on every
+#     http/https service (2 GETs), so a TOS box the fingerprint missed is still
+#     tested.
+uid: 0c65c32c-429b-4bc3-a4ac-ae5d7eb3bb6e
+name: "TerraMaster TOS < 4.2.31 Unauthenticated webNasIPS Admin Hash Disclosure (CVE-2022-24990)"
+description: |
+  TerraMaster TOS 4.2.29 and earlier answer GET /module/api.php?mobile/webNasIPS
+  (and mobile/wapNasIPS) sent with `User-Agent: TNAS` without authentication,
+  returning the first administrator's password hash (PWD), MAC and internal IP
+  addresses and firmware version. The leaked hash lets an attacker forge the
+  API's authentication headers and chain to unauthenticated RCE as root
+  (CVE-2022-24989 createRaid). This feed sends the two read-only GETs and
+  reports which fields leaked, never the hash itself.
+cves: [CVE-2022-24990, CVE-2021-45839, CVE-2021-45842, CVE-2022-24989]
+cvss: 7.5
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [terramaster, tos, nas, info-disclosure, password-hash, cisa-kev, ransomware]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2022-24990"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2021-45839"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2021-45842"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2022-24989"
+  - "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  - "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-24990.yaml"
+  - "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/terramaster_unauth_rce_cve_2022_24990.rb"
+
+steps:
+  # Pre-initialise both results: a failed request leaves `store_as` unset, and an
+  # undefined variable in the `script` step would abort the whole test.
+  - id: init-web
+    action: set_var
+    var_name: web
+    var_value: {status: 0, body: null}
+
+  - id: init-wap
+    action: set_var
+    var_name: wap
+    var_value: {status: 0, body: null}
+
+  - id: probe-webnasips
+    action: http_request
+    method: GET
+    path: "/module/api.php?mobile/webNasIPS"
+    port: "{{port}}"
+    headers:
+      User-Agent: "TNAS"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: web
+
+  - id: probe-wapnasips
+    action: http_request
+    method: GET
+    path: "/module/api.php?mobile/wapNasIPS"
+    port: "{{port}}"
+    headers:
+      User-Agent: "TNAS"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wap
+
+  # Reduce both responses to a secret-free summary BEFORE any match step: the
+  # `match` source is copied verbatim into the finding, so it must never be a
+  # raw body carrying the admin hash.
+  - id: analyze
+    action: script
+    code: |
+      fn classify(r, url) {
+        let none = #{ kind: "none", detail: "" };
+        if type_of(r) != "map" || r.status != 200 || type_of(r.body) != "string" {
+          return none;
+        }
+        let b = r.body;
+        let pwd_json = b.contains("\\nPWD:");
+        let pwd_raw = ereg("(^|\n)PWD:", b);
+        let fw = b.contains("\\\"firmware\\\"");
+        if !pwd_json && !pwd_raw && !fw {
+          return none;
+        }
+        let fields = [];
+        for f in ["ADDR", "NAME", "IFC", "SAT", "DAT"] {
+          if ereg("(\\\\n|\"|^|\n)" + f + ":", b) { fields.push(f); }
+        }
+        let fields_txt = "";
+        for f in fields {
+          fields_txt += if fields_txt == "" { " and device fields " + f } else { "/" + f };
+        }
+        let fwv = eregmatch("\\\\\"firmware\\\\\"\\s*:\\s*\\\\\"([A-Za-z0-9_. -]{1,40})", b);
+        let fw_txt = if fwv.len() > 1 { ", firmware " + fwv[1] } else { "" };
+        if pwd_json || pwd_raw {
+          let scheme = if ereg("PWD:\\$1\\$", b) { "md5-crypt ($1$)" } else { "unknown scheme" };
+          return #{
+            kind: "pwd-hash-leak",
+            detail: "GET " + url + " with User-Agent TNAS returned HTTP 200 carrying the administrator password hash (PWD field, " + scheme + "; value withheld)" +
+              fields_txt + fw_txt
+          };
+        }
+        #{
+          kind: "device-info-leak",
+          detail: "GET " + url + " with User-Agent TNAS returned HTTP 200 carrying the device information block (firmware key" + fw_txt + ") without authentication"
+        }
+      }
+      let a = classify(web, "/module/api.php?mobile/webNasIPS");
+      let b = classify(wap, "/module/api.php?mobile/wapNasIPS");
+      if a.kind == "pwd-hash-leak" { a }
+      else if b.kind == "pwd-hash-leak" { b }
+      else if a.kind != "none" { a }
+      else { b }
+    store_as: leak
+
+  - id: detect-pwd-hash
+    action: match
+    source: leak.kind
+    pattern: "^pwd-hash-leak$"
+    on_match:
+      finding:
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "TerraMaster TOS unauthenticated NasIPS disclosure (CVE-2022-24990): {{leak.detail}}."
+      stop: true
+
+  - id: detect-device-info
+    action: match
+    source: leak.kind
+    pattern: "^device-info-leak$"
+    on_match:
+      finding:
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "TerraMaster TOS unauthenticated NasIPS disclosure (CVE-2021-45839/CVE-2021-45842): {{leak.detail}}."
+      stop: true

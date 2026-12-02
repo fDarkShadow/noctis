@@ -1087,6 +1087,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telnet-mock
 - general/telnet-exposed
 
+## terramaster-mock
+- terramaster/terramaster-tos-nasips-info-disclosure
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
