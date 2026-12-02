@@ -105,6 +105,7 @@ group "default" {
     "dahua-33045-mock",
     "dahua-mock",
     "dasan-gpon-10562-mock",
+    "datum-psm-mock",
     "deluxebb-mock",
     "distcc-mock",
     "dlink-dcs-1599-mock",
@@ -1433,6 +1434,15 @@ target "dasan-gpon-10562-mock" {
   context    = "../docker/dasan-gpon-10562-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dasan-gpon-10562-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datum-psm-mock" {
+  name       = "datum-psm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datum-psm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datum-psm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

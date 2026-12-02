@@ -101,6 +101,7 @@
   "dahua/CVE-2021-33045.yaml": "840d04d450224df336940cfa91157afd0b6e16564cce74eea66d829a40ad982d",
   "dahua/dahua-config-disclosure-pass-the-hash.yaml": "dd9c5f2bf75dc86008de7b546bed2b6c62270560b746e1301d0116c0ef9cb402",
   "dasan-gpon/CVE-2018-10562.yaml": "c57babd17bdb8f6ced8181573ce03e419e27c8c8dd1cfbb8902a72d4307994b5",
+  "datum-psm/datum-psm-default-credentials.yaml": "5af4eb498ebb4626f5d03970d78ca1877977eefba749ee4a70fe34e9a2749865",
   "deluxebb/CVE-2009-1033.yaml": "75a30d79913991340eab850a0932539814e5290491e645257fa94d746ff4259a",
   "distcc/CVE-2004-2687.yaml": "e91f95559f96e0d510c4ff111c0e8c3727c9d3e0ff36276d2f2c1639d22fb0cf",
   "dlink-dcs/CVE-2013-1599.yaml": "ae333ce324dbc9122bdf966c7e46e211890394f927120b19eebc2cac9ce1a669",
