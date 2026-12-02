@@ -8,6 +8,9 @@ a single-column SELECT whose value is echoed. The mock emulates that query: a
 `' union select concat(md5(<N>))#` injection makes the "database" return md5(<N>)
 — the digest is computed here from the operand, it never appears in the request.
 
+NAGIOSXI_MODE=vuln_info: commandline.php answers 403, only info.php is
+injectable (tests the feed's info.php fallback).
+
 Patched (5.4.13): unauthenticated requests are refused with 403 Forbidden. The
 403 page reflects the requested URI (HTML-escaped) to prove that plain
 reflection of the payload does not satisfy the feed.
@@ -21,7 +24,10 @@ from urllib.parse import urlsplit, parse_qs
 
 from mocklib import serve
 
-VULN_MODE = os.environ.get("NAGIOSXI_MODE", "patched") == "vuln"
+MODE = os.environ.get("NAGIOSXI_MODE", "patched")
+# vuln_info (inventory container_env): commandline.php refused, info.php injectable
+# — exercises the feed's second (CVE-2018-10736) branch.
+VULN_MODE = MODE in ("vuln", "vuln_info")
 
 # Stand-in rows of tbl_command / tbl_info (what a legit lookup would return).
 COMMANDS = {"1": "$USER1$/check_ping -H $HOSTADDRESS$ -w 3000.0,80% -c 5000.0,100% -p 5"}
@@ -64,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
         path = parts.path
 
         if path in ("/nagiosql/admin/commandline.php", "/nagiosql/admin/info.php"):
-            if not VULN_MODE:
+            if not VULN_MODE or (MODE == "vuln_info" and path.endswith("commandline.php")):
                 self._send(403, "<html><body><h1>Forbidden</h1><p>You don't have "
                                 "permission to access %s on this server.</p></body></html>"
                            % html.escape(self.path))
