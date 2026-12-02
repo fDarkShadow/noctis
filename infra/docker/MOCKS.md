@@ -1252,3 +1252,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-9054-mock
 - zyxel/CVE-2020-9054
+
+## zyxel-nas-29973-mock
+- zyxel/CVE-2024-29973
