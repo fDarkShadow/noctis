@@ -262,6 +262,7 @@ group "default" {
     "navis-webaccess-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
+    "netgear-routers-5649-mock",
     "netgear-routers-mock",
     "netgear-wnap320-1555-mock",
     "netgear-wnr1000-mock",
@@ -2753,6 +2754,15 @@ target "netgear-readynas-mock" {
   context    = "../docker/netgear-readynas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-readynas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-routers-5649-mock" {
+  name       = "netgear-routers-5649-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-routers-5649-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-routers-5649-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
