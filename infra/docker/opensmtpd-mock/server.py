@@ -15,6 +15,7 @@ patched: an invalid local part is rejected (553 5.1.0 Sender address syntax
 """
 import os
 import re
+import select
 import socket
 import subprocess
 import threading
@@ -23,6 +24,9 @@ import uuid
 
 VULN = os.environ.get("OPENSMTPD_MODE", "patched") == "vuln"
 PORT = int(os.environ.get("SMTP_PORT", "25"))
+# Optional delay before the greeting (reverse DNS on a real server); a command
+# sent before the greeting gets 503, as smtp_check_ehlo() does (!banner_sent).
+GREETING_DELAY = int(os.environ.get("SMTP_GREETING_DELAY_MS", "0")) / 1000
 HOSTNAME = "mail.noctis-mock"
 
 # RFC 5322 atext + '.', as OpenSMTPD's valid_localpart()
@@ -62,7 +66,8 @@ def deliver(sender, rcpt, body):
         f"Message-ID: <{msgid}@{HOSTNAME}>\n"
         f"Date: {now}\n"
     )
-    cmd = f"/bin/true -f {sender} -- {rcpt}"
+    # %{mbox.from} is user@smtpname; the user name follows it.
+    cmd = f"/bin/true -f {sender}@{HOSTNAME} {rcpt}"
     try:
         subprocess.run(["/bin/sh", "-c", cmd], input=(headers + body).encode(),
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
@@ -71,6 +76,10 @@ def deliver(sender, rcpt, body):
 
 
 def handle(conn):
+    early = False
+    if GREETING_DELAY:
+        time.sleep(GREETING_DELAY)
+        early = bool(select.select([conn], [], [], 0)[0])
     conn.sendall(f"220 {HOSTNAME} ESMTP OpenSMTPD\r\n".encode())
     f = conn.makefile("rb")
     helo = False
@@ -83,7 +92,10 @@ def handle(conn):
                 break
             cmd = line.decode("utf-8", "replace").rstrip("\r\n")
             upper = cmd.upper()
-            if upper.startswith("EHLO") or upper.startswith("HELO"):
+            if early:
+                early = False
+                conn.sendall(b"503 5.5.1 Invalid command: Command not allowed at this point.\r\n")
+            elif upper.startswith("EHLO") or upper.startswith("HELO"):
                 helo = True
                 sender, rcpts = None, []
                 conn.sendall(
