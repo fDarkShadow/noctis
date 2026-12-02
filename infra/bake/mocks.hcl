@@ -256,6 +256,7 @@ group "default" {
     "manageengine-44515-mock",
     "manageengine-5337-mock",
     "manageengine-mock",
+    "manageengine-netflow-mock",
     "manageengine-sdp-fosagent-mock",
     "mantisbt-mock",
     "memcached-mock",
@@ -2751,6 +2752,15 @@ target "manageengine-mock" {
   context    = "../docker/manageengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-netflow-mock" {
+  name       = "manageengine-netflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-netflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-netflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
