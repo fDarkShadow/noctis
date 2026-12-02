@@ -12,10 +12,16 @@ ZIMBRA_7091_MODE:
   patched       the skin value is validated: traversal is ignored and the
                 default message bundle is served.
 
+Like the real servlet, an included file is parsed as java.util.Properties and
+rendered as `a.key="value";` / `a["key"]="value";`, and a `.js.zgz` resource is
+always gzip-compressed (whatever Accept-Encoding says); `.js` is plain text.
+
 Without the traversal + NUL truncation the vuln modes serve the same default
 bundle as the patched mode, so a constant discloser is caught by the TN hosts.
 """
+import gzip
 import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import unquote_to_bytes
 
@@ -24,7 +30,8 @@ from mocklib import serve
 MODE = os.environ.get("ZIMBRA_7091_MODE", "patched")
 VULN = MODE in ("vuln", "vuln_noetc")
 
-RES_PREFIX = "/res/I18nMsg,AjxMsg,ZMsg,ZmMsg,AjxKeys,ZmKeys,ZdMsg,Ajx%20TemplateMsg.js.zgz"
+RES_PATH = "/res/I18nMsg,AjxMsg,ZMsg,ZmMsg,AjxKeys,ZmKeys,ZdMsg,Ajx%20TemplateMsg.js"
+RES_PATH_GZ = RES_PATH + ".zgz"
 
 DEFAULT_BUNDLE = (
     "// Basename: /messages/I18nMsg\n"
@@ -52,6 +59,29 @@ FAKE_LOCALCONFIG = (
 )
 
 
+_IDENT = re.compile(r"^[A-Za-z_$][A-Za-z0-9_$]*$")
+
+
+def _js(v):
+    return v.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def props2js(text):
+    """Render a file the way Props2Js does: java.util.Properties, then JS."""
+    out = ["a=I18nMsg;"]
+    for line in text.splitlines():
+        line = line.lstrip()
+        if not line or line[0] in "#!":
+            continue
+        m = re.match(r"((?:\\.|[^:=\s])*)\s*[:=]?\s*(.*)$", line)
+        key, val = m.group(1), m.group(2)
+        if _IDENT.match(key):
+            out.append('a.%s="%s";' % (key, _js(val)))
+        else:
+            out.append('a["%s"]="%s";' % (_js(key), _js(val)))
+    return "\n".join(out) + "\n"
+
+
 def _included_file(query):
     """Return the fabricated contents the vulnerable servlet would include."""
     for part in query.split("&"):
@@ -77,28 +107,34 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def _send(self, code, body, ct="application/x-javascript"):
+    def _send(self, code, body, ct="application/x-javascript", gz=False):
         if isinstance(body, str):
             body = body.encode()
+        if gz:
+            body = gzip.compress(body)
         self.send_response(code)
         self.send_header("Content-Type", ct)
+        if gz:
+            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self):
         path, _, query = self.path.partition("?")
-        if path != RES_PREFIX:
+        if path not in (RES_PATH, RES_PATH_GZ):
             self._send(404, "Not found", "text/plain")
             return
         if MODE == "vuln_noetc" and "etc/passwd" in query:
             self._send(403, "Forbidden", "text/plain")
             return
+        gz = path == RES_PATH_GZ
         included = _included_file(query) if VULN else None
         if included is None:
-            self._send(200, DEFAULT_BUNDLE)
+            self._send(200, DEFAULT_BUNDLE, gz=gz)
         else:
-            self._send(200, "// Basename: /skins/\n" + included + DEFAULT_BUNDLE)
+            body = "// Basename: /skins/\n" + props2js(included) + DEFAULT_BUNDLE
+            self._send(200, body, gz=gz)
 
 
 if __name__ == "__main__":
