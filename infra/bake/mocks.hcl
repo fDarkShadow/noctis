@@ -188,6 +188,7 @@ group "default" {
     "joomla-eq-calendar-mock",
     "joomla-mock",
     "joomla-sqli-may17-mock",
+    "jquery-file-upload-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "jupyter-mock",
@@ -2063,6 +2064,15 @@ target "joomla-sqli-may17-mock" {
   context    = "../docker/joomla-sqli-may17-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-sqli-may17-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jquery-file-upload-mock" {
+  name       = "jquery-file-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jquery-file-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jquery-file-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
