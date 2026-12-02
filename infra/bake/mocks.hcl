@@ -181,6 +181,7 @@ group "default" {
     "jobhut-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
+    "joomla-jimtawl-mock",
     "joomla-mock",
     "joomla-sqli-may17-mock",
     "juniper-junos-mock",
@@ -1987,6 +1988,15 @@ target "joomla-eq-calendar-mock" {
   context    = "../docker/joomla-eq-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-eq-calendar-mock:${variant}"]
+}
+
+target "joomla-jimtawl-mock" {
+  name       = "joomla-jimtawl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jimtawl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jimtawl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "joomla-mock" {

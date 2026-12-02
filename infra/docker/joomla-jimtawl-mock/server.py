@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Mock for CVE-2010-4769 — Joomla! com_jimtawl `task` local file inclusion.
+
+Ported detection: OpenVAS NASL 2010/gb_joomla_com_jimtawl_44992.nasl (GPL-2.0-only).
+
+Emulates com_jimtawl 1.0.2 doing
+    include(JPATH_COMPONENT . "/controllers/" . $task . ".php");
+on PHP < 5.3.4: the path is URL-decoded, a %00 truncates it (dropping ".php"),
+`../` segments are resolved, and the file is "included" (echoed) if it exists
+in the fake filesystem below; otherwise PHP's include warning is printed.
+
+Modes (JIMTAWL_MODE):
+  vuln    — the unsanitised include above.
+  patched — `task` is filtered like JRequest::getCmd() ([A-Za-z0-9._-], no
+            "/" and no NUL), so no traversal is possible.
+  decoy   — not the component at all: every page quotes passwd-like text
+            (tutorial / honeypot). Must stay clean thanks to the feed's
+            differential control request.
+"""
+import os
+import posixpath
+import re
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from mocklib import serve
+
+MODE = os.environ.get("JIMTAWL_MODE", "patched")
+
+COMPONENT_DIR = "/var/www/html/components/com_jimtawl/controllers"
+FAKE_FS = {
+    "/etc/passwd": (
+        "root:x:0:0:root:/root:/bin/bash\n"
+        "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+        "www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n"
+    ),
+    COMPONENT_DIR + "/default.php": "<div id=\"jimtawl\">Jimtawl default view</div>\n",
+}
+
+PAGE = "<html><head><title>Joomla! - Jimtawl</title></head><body>{}</body></html>"
+DECOY = PAGE.format(
+    "<h1>Securing Linux: what /etc/passwd looks like</h1>"
+    "<pre>root:x:0:0:root:/root:/bin/bash</pre>"
+)
+
+
+def php_include(task, sanitize):
+    if sanitize:
+        task = re.sub(r"[^A-Za-z0-9._-]", "", task).lstrip(".")
+    path = COMPONENT_DIR + "/" + task + ".php"
+    path = path.split("\x00", 1)[0]          # PHP < 5.3.4 null-byte truncation
+    resolved = posixpath.normpath(path)
+    if resolved in FAKE_FS:
+        return FAKE_FS[resolved]
+    return (
+        "<br />\n<b>Warning</b>:  include(" + path + ") "
+        "[<a href='function.include'>function.include</a>]: failed to open stream: "
+        "No such file or directory in <b>/var/www/html/components/com_jimtawl/jimtawl.php</b> "
+        "on line <b>14</b><br />\n"
+    )
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="text/html; charset=utf-8"):
+        if isinstance(body, str):
+            body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if MODE == "decoy":
+            return self._send(200, DECOY)
+        path, _, query = self.path.partition("?")
+        if path not in ("/index.php", "/"):
+            return self._send(404, "Not found", "text/plain")
+        params = urllib.parse.parse_qs(query, keep_blank_values=True)
+        if params.get("option", [""])[0] != "com_jimtawl":
+            return self._send(200, PAGE.format("Joomla! home"))
+        task = params.get("task", ["default"])[0] or "default"
+        out = php_include(task, sanitize=(MODE != "vuln"))
+        return self._send(200, PAGE.format(out))
+
+    def do_POST(self):
+        self.do_GET()
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)
