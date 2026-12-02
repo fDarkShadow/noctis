@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock for CVE-2016-6277. Ported alongside the OpenVAS NASL detection (GPL-2.0-only).
+"""Mock for CVE-2016-6277 and CVE-2016-10174/10175/10176 (WNR2000). Ported alongside the OpenVAS NASL detections (GPL-2.0-only).
 vuln and patched behaviours are both realistic so the TN is non-trivial."""
 import os, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -47,6 +47,28 @@ class Handler(BaseHTTPRequestHandler):
             self._start(200)
             self._h('Content-Type', 'text/html')
             self._finish('<html><head><title>NETGEAR Routers RCE Vulnerability</title></head><body><h1>Welcome</h1><p>Please sign in to continue.</p><form method=post action=/login><input name=user><input name=pass type=password></form></body></html>\n')
+            return
+        # CVE-2016-10174/10175/10176 (NETGEAR WNR2000): the setup-wizard success
+        # page is served without authentication and embeds the serial number.
+        # Patched firmware puts it behind HTTP Basic auth.
+        if path.split("?", 1)[0] == "/BRS_netgear_success.html":
+            if vuln:
+                self._start(200)
+                self._h("Content-Type", "text/html")
+                self._finish(
+                    '<html><head><title>NETGEAR Router WNR2000v5</title>\n'
+                    '<link rel="stylesheet" href="/style/form.css">\n'
+                    '<script>\nvar sn="4LG1234567890";\nvar model="wnr2000v5";\n'
+                    'var success_msg="Congratulations! You are connected to the Internet.";\n'
+                    '</script></head>\n<body><div id="netgear_genie">'
+                    'NETGEAR genie setup complete</div></body></html>\n'
+                )
+            else:
+                self._start(401)
+                self._h("WWW-Authenticate", 'Basic realm="NETGEAR WNR2000v5"')
+                self._h("Content-Type", "text/html")
+                self._finish("<html><head><title>401 Unauthorized</title></head>"
+                             "<body>NETGEAR wnr2000 - 401 Unauthorized</body></html>\n")
             return
         # default
         self._start(404)
