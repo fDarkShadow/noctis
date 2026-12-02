@@ -834,6 +834,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscaler-saml-mock
 - netscaler/CVE-2026-3055
 
+## nette-mock
+- nette/CVE-2020-15227
+
 ## nextjs-mock
 - nextjs/CVE-2025-29927
 
