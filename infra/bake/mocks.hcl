@@ -17,6 +17,7 @@ group "default" {
     "apisix-24112-mock",
     "apoll-mock",
     "apprain-mock",
+    "argus-dvr-mock",
     "articlefr-mock",
     "astium-mock",
     "asus-mock",
@@ -543,6 +544,15 @@ target "apprain-mock" {
   context    = "../docker/apprain-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apprain-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "argus-dvr-mock" {
+  name       = "argus-dvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/argus-dvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/argus-dvr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
