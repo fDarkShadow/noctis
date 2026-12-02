@@ -79,11 +79,15 @@ class Handler(BaseHTTPRequestHandler):
                 return FILES[target] + COMMENTS
         elif "\x00" not in path and posixpath.normpath(path) in CONTROLLERS:
             return COMMENTS
-        return (
+        # PHP >= 5.3.4 rejects a NUL-byte path outright (no open attempt, so no
+        # "failed to open stream" warning); a plain missing file warns first.
+        warning = "" if "\x00" in path else (
             "<br />\n<b>Warning</b>:  require_once(" + shown + ") [<a href='function.require-once'>"
             "function.require-once</a>]: failed to open stream: No such file or directory in <b>"
-            + COMPONENT + "/zimbcomment.php</b> on line <b>23</b><br />\n<br />\n"
-            "<b>Fatal error</b>:  require_once() [<a href='function.require'>function.require</a>]: "
+            + COMPONENT + "/zimbcomment.php</b> on line <b>23</b><br />\n"
+        )
+        return warning + (
+            "<br />\n<b>Fatal error</b>:  require_once() [<a href='function.require'>function.require</a>]: "
             "Failed opening required '" + shown + "' (include_path='.:/usr/share/php:/usr/share/pear') "
             "in <b>" + COMPONENT + "/zimbcomment.php</b> on line <b>23</b><br />\n"
         )
