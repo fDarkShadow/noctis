@@ -281,6 +281,7 @@ group "default" {
     "oracle-ebs-mock",
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
+    "oracle-reports-3153-mock",
     "owncloud-graphapi-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -2906,6 +2907,15 @@ target "oracle-reports-3152-mock" {
   context    = "../docker/oracle-reports-3152-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-reports-3152-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-reports-3153-mock" {
+  name       = "oracle-reports-3153-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-reports-3153-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-reports-3153-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
