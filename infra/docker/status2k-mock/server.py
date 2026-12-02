@@ -3,7 +3,7 @@
 
 The app is installed under STATUS2K_DIR (default /s2k, the directory used in the
 advisory). Vuln: includes/functions.php evaluates the `multies` expression
-`echo '<str>'.(<a>+<b>);` the way PHP's eval() would, and admin/login.php
+`echo(<a>*<b>);` the way PHP's eval() would, and admin/login.php
 reflects the posted username unescaped. Patched: functions.php has no eval (it
 only reflects the raw parameter text back, which must not be mistaken for code
 execution) and login.php HTML-encodes the username.
@@ -31,7 +31,7 @@ Password: <input type="password" name="password"><br>
 </form><div class="footer">Powered by <a href="http://www.status2k.com">Status2k</a></div>
 </body></html>"""
 
-ECHO_EXPR = re.compile(r"^\s*echo\s*'([A-Za-z0-9]*)'\s*\.\s*\(\s*(\d+)\s*\+\s*(\d+)\s*\)\s*;\s*$")
+ECHO_EXPR = re.compile(r"^\s*echo\s*\(\s*(\d+)\s*\*\s*(\d+)\s*\)\s*;\s*$")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -53,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
             code = parse_qs(u.query).get("multies", [""])[0]
             if EVAL_ON:
                 m = ECHO_EXPR.match(code)
-                out = (m.group(1) + str(int(m.group(2)) + int(m.group(3)))) if m else ""
+                out = str(int(m.group(1)) * int(m.group(2))) if m else ""
                 self._send(200, out)
             else:
                 # Fixed build: no eval(); echoing the raw text back must not match.
