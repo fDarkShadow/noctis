@@ -4,6 +4,8 @@
 vuln:    RESULTPAGE is URL-decoded and resolved against the web root with no
          sanitisation, so ..%2F sequences escape it and any file of the
          (simulated) Windows file system is returned with HTTP 200.
+vuln_nowinini: same as vuln but without windows/win.ini, so the feed's
+         Windows/system.ini fallback branch is exercised.
 patched: any RESULTPAGE that is not a plain page name inside the web root is
          refused — the account page is returned instead, with no file content.
 """
@@ -14,7 +16,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
-VULN_MODE = os.environ.get("ARGUS_DVR_MODE", "patched") == "vuln"
+MODE = os.environ.get("ARGUS_DVR_MODE", "patched")
+VULN_MODE = MODE in ("vuln", "vuln_nowinini")
 
 WEB_ROOT = "/program files/argus surveillance dvr/webroot"
 
@@ -28,6 +31,9 @@ FILES = {
                            "timer=timer.drv\r\n\r\n[mci]\r\n",
     WEB_ROOT + "/result.html": "<html><body>Account settings saved.</body></html>",
 }
+
+if MODE == "vuln_nowinini":
+    del FILES["/windows/win.ini"]
 
 ACCOUNT_PAGE = (
     "<html><head><title>Argus Surveillance DVR</title></head><body>"
