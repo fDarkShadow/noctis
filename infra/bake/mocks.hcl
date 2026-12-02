@@ -164,6 +164,7 @@ group "default" {
     "fortios-40684-mock",
     "fortios-ssl-vpn-mock",
     "fortiweb-25257-mock",
+    "freenas-mock",
     "freeswitch-mock",
     "fritzbox-mock",
     "ftp-mock",
@@ -1957,6 +1958,15 @@ target "fortiweb-25257-mock" {
   context    = "../docker/fortiweb-25257-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortiweb-25257-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freenas-mock" {
+  name       = "freenas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freenas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freenas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
