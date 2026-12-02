@@ -1,0 +1,9 @@
+- name: "ossim-av-centerd-soap-rce — alienvault-ossim"
+  hosts: ossim_av_centerd_soap_rce
+  gather_facts: false
+  vars:
+    cve_id: "ossim-av-centerd-soap-rce"
+    expected_cves: ["CVE-2014-3804", "CVE-2014-3805"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alienvault-ossim/ossim-av-centerd-soap-rce.yaml"
+  roles:
+    - common_docker
