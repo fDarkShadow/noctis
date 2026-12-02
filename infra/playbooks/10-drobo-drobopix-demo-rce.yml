@@ -1,0 +1,10 @@
+---
+- name: "drobopix-demo-rce — drobo"
+  hosts: drobo_drobopix_demo_rce
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2018-14706"
+    expected_cves: ["CVE-2018-14702", "CVE-2018-14706", "CVE-2018-14707"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drobo/drobopix-demo-rce.yaml"
+  roles:
+    - common_docker

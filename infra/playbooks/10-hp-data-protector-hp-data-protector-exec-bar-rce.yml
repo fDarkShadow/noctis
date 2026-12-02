@@ -1,0 +1,10 @@
+---
+- name: "HP Data Protector unauthenticated EXEC_BAR RCE (ZDI-14-001/002)"
+  hosts: hp_data_protector_exec_bar
+  gather_facts: false
+  vars:
+    cve_id: "hp-data-protector-exec-bar-rce"
+    expected_cves: [CVE-2013-2344, CVE-2013-2345, CVE-2013-2346, CVE-2013-2347, CVE-2013-2348, CVE-2013-2349, CVE-2013-2350, CVE-2013-6195, CVE-2011-0923, CVE-2014-2623]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-data-protector/hp-data-protector-exec-bar-rce.yaml"
+  roles:
+    - common_docker

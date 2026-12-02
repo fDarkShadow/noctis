@@ -1,0 +1,10 @@
+---
+- name: "Status2K multiple vulnerabilities — multies eval() RCE + login.php XSS"
+  hosts: status2k_multiple_vulnerabilities
+  gather_facts: false
+  vars:
+    cve_id: "status2k-multiple-vulnerabilities"
+    expected_cves: ["CVE-2014-5088", "CVE-2014-5089", "CVE-2014-5090", "CVE-2014-5091", "CVE-2014-5092", "CVE-2014-5093", "CVE-2014-5094"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/status2k/status2k-multiple-vulnerabilities.yaml"
+  roles:
+    - common_docker

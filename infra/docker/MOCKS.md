@@ -32,6 +32,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alcatel-omnipcx-3010-mock
 - alcatel-omnipcx/CVE-2007-3010
 
+## allegro-rompager-mock
+- allegro-rompager/CVE-2014-9222
+
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
@@ -320,6 +323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir3040-mock
 - dlink-dir3040/CVE-2021-21816
 
+## dlink-dir823g-mock
+- dlink-dir8xx/CVE-2023-26613
+
 ## dlink-dir8xx-mock
 - dlink-dir8xx/CVE-2018-6530
 
@@ -377,6 +383,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
+## drobo-drobopix-mock
+- drobo/drobopix-demo-rce
+
 ## drupal-3704-mock
 - drupal/CVE-2014-3704
 
@@ -415,6 +424,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
+
+## espocrm-mock
+- espocrm/espocrm-installer-reinstall-xss
 
 ## etcd-mock
 - general/etcd-unauth
@@ -474,6 +486,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freeswitch/CVE-2019-19492
 
 ## fritzbox-mock
+- fritzbox/CVE-2014-9727
 - fritzbox/CVE-2024-54767
 
 ## ftp-mock
@@ -540,15 +553,22 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-data-protector-mock
 - hp-data-protector/CVE-2016-2004
+- hp-data-protector/hp-data-protector-exec-bar-rce
 
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
+
+## ibm-symphony-mock
+- ibm-platform-symphony/CVE-2013-5400
 
 ## icingaweb2-mock
 - icingaweb2/CVE-2022-24716
 
 ## imap-mock
 - general/imap-cleartext-auth
+
+## infoblox-netmri-mock
+- infoblox-netmri/CVE-2014-3418
 
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
@@ -716,6 +736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linear-emerge-7256-mock
 - linear-emerge/CVE-2019-7256
 
+## linksys-mock
+- linksys/CVE-2013-5122
+
 ## livelycart-mock
 - livelycart/CVE-2015-5148
 
@@ -764,6 +787,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-mock
 - manageengine/CVE-2022-47966
+
+## manageengine-netflow-mock
+- manageengine/netflow-analyzer-file-download
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
@@ -842,6 +868,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
+
+## netatalk-mock
+- netatalk/CVE-2018-1160
 
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
@@ -1116,6 +1145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rsync-mock
 - general/rsync-anonymous-list
 
+## ruckus-unleashed-mock
+- ruckus-unleashed/CVE-2019-19843
+
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 
@@ -1128,6 +1160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
+
+## seagate-blackarmor-mock
+- seagate-blackarmor/seagate-blackarmor-backupmgt-rce
 
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
@@ -1227,6 +1262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ssh-terrapin-mock
 - ssh-terrapin/CVE-2023-48795
 
+## status2k-mock
+- status2k/status2k-multiple-vulnerabilities
+
 ## struts-11776-mock
 - struts/CVE-2018-11776
 
@@ -1275,6 +1313,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-sepm-mock
 - symantec-sepm/CVE-2014-3437
 
+## synology-6955-mock
+- synology/CVE-2013-6955
+
 ## synology-mock
 - synology/CVE-2024-50630
 - synology/beestation-sa-24-23
@@ -1300,6 +1341,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telerik-report-mock
 - telerik-report/CVE-2024-4358
+
+## telestar-radio-mock
+- telestar/CVE-2019-13473
 
 ## telnet-mock
 - general/telnet-exposed
