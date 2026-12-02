@@ -16,6 +16,10 @@ TELESTAR_MODE
              not this vulnerability; the feed's random-password control must
              suppress the finding.
 
+TELESTAR_SLOW_GREETING=1: telnetd's IAC negotiation goes out at once but the
+"(none) login: " prompt only ~1.5 s later (slow /bin/login start on the radio),
+so the prompt is not in the scanner's first read.
+
 TELESTAR_NOEXEC=1 (vuln only): the shell banner and prompt appear but command
 output never comes back (a slow / restricted shell) — the feed must then fall
 back to the NASL's login-banner evidence (QoD 75) instead of the command proof.
@@ -28,12 +32,13 @@ import time
 
 MODE = os.environ.get("TELESTAR_MODE", "patched")
 NOEXEC = os.environ.get("TELESTAR_NOEXEC", "0") == "1"
+SLOW_GREETING = os.environ.get("TELESTAR_SLOW_GREETING", "0") == "1"
 PORT = int(os.environ.get("TELNET_PORT", "23"))
 USER, PASSWORD = "root", "password"
 
 IAC, DO, WILL = 0xFF, 0xFD, 0xFB
-# BusyBox telnetd negotiation: WILL ECHO, WILL SUPPRESS-GO-AHEAD, DO NAWS.
-NEGOTIATION = bytes([IAC, WILL, 1, IAC, WILL, 3, IAC, DO, 31])
+# BusyBox telnetd negotiation: DO ECHO, DO NAWS, WILL ECHO, WILL SUPPRESS-GO-AHEAD.
+NEGOTIATION = bytes([IAC, DO, 1, IAC, DO, 31, IAC, WILL, 1, IAC, WILL, 3])
 SHELL_BANNER = (
     b"\r\n\r\nBusyBox v1.12.1 (2014-03-12 15:27:11 CST) built-in shell (ash)\r\n"
     b"Enter 'help' for a list of built-in commands.\r\n\r\n"
@@ -95,7 +100,10 @@ def run(cmd):
 
 def handle(conn):
     try:
-        conn.sendall(NEGOTIATION + b"\r\n(none) login: ")
+        conn.sendall(NEGOTIATION)
+        if SLOW_GREETING:
+            time.sleep(1.5)
+        conn.sendall(b"\r\n(none) login: ")
         while True:
             user = read_line(conn, echo=True)
             if user is None:
