@@ -654,6 +654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kloxo-mock
 - kloxo/CVE-2014-125124
 
+## kodi-mock
+- kodi/CVE-2017-5982
+
 ## kubernetes-mock
 - general/kubernetes-anonymous
 

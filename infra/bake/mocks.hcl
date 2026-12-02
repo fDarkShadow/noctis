@@ -216,6 +216,7 @@ group "default" {
     "kentico-mock",
     "kibana-mock",
     "kloxo-mock",
+    "kodi-mock",
     "kubernetes-mock",
     "langflow-mock",
     "laravel-mock",
@@ -2368,6 +2369,15 @@ target "kloxo-mock" {
   context    = "../docker/kloxo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kloxo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kodi-mock" {
+  name       = "kodi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kodi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kodi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
