@@ -4,6 +4,7 @@ vuln and patched behaviours are both realistic so the TN is non-trivial.
 
 Consumers (see infra/docker/MOCKS.md):
   - CVE-2016-6277 (/cgi-bin/;uname...) — CVE_2016_6277_MODE=vuln|patched
+  - CVE-2016-10174/10175/10176 WNR2000 (/BRS_netgear_success.html) — CVE_2016_6277_MODE=vuln|patched
   - CVE-2017-5521 (/ 401 token + /passwordrecovered.cgi) — CVE_2017_5521_MODE=
       vuln          token from the 401 page is required (strict token check)
       vuln_anytoken no token on /, any numeric id is accepted (pre-fix firmware variant)
@@ -84,6 +85,28 @@ class Handler(BaseHTTPRequestHandler):
             self._start(200)
             self._h('Content-Type', 'text/html')
             self._finish('<html><head><title>NETGEAR Routers RCE Vulnerability</title></head><body><h1>Welcome</h1><p>Please sign in to continue.</p><form method=post action=/login><input name=user><input name=pass type=password></form></body></html>\n')
+            return
+        # CVE-2016-10174/10175/10176 (NETGEAR WNR2000): the setup-wizard success
+        # page is served without authentication and embeds the serial number.
+        # Patched firmware puts it behind HTTP Basic auth.
+        if path.split("?", 1)[0] == "/BRS_netgear_success.html":
+            if vuln:
+                self._start(200)
+                self._h("Content-Type", "text/html")
+                self._finish(
+                    '<html><head><title>NETGEAR Router WNR2000v5</title>\n'
+                    '<link rel="stylesheet" href="/style/form.css">\n'
+                    '<script>\nvar sn="4LG1234567890";\nvar model="wnr2000v5";\n'
+                    'var success_msg="Congratulations! You are connected to the Internet.";\n'
+                    '</script></head>\n<body><div id="netgear_genie">'
+                    'NETGEAR genie setup complete</div></body></html>\n'
+                )
+            else:
+                self._start(401)
+                self._h("WWW-Authenticate", 'Basic realm="NETGEAR WNR2000v5"')
+                self._h("Content-Type", "text/html")
+                self._finish("<html><head><title>401 Unauthorized</title></head>"
+                             "<body>NETGEAR wnr2000 - 401 Unauthorized</body></html>\n")
             return
         # --- CVE-2017-5521 ---------------------------------------------------
         if path == "/":
