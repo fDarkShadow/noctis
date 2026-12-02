@@ -503,6 +503,7 @@ group "default" {
     "wso2-29464-mock",
     "x11-mock",
     "xwiki-mock",
+    "yealink-mock",
     "yii2-mock",
     "zabbix-mock",
     "zerocms-mock",
@@ -4926,6 +4927,15 @@ target "xwiki-mock" {
   context    = "../docker/xwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yealink-mock" {
+  name       = "yealink-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yealink-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yealink-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
