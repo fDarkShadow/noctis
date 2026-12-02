@@ -56,7 +56,7 @@ def extract_slice(body, boundary):
     if j < 0:
         return b""
     data = body[j + 4:]
-    for end in (b"\r\n  --" + boundary, b"\r\n--" + boundary):
+    for end in (b"\r\n  --" + boundary, b"  --" + boundary, b"\r\n--" + boundary):
         k = data.find(end)
         if k >= 0:
             return data[:k]
