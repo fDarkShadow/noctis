@@ -558,6 +558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ivanti-vtm-mock
 - ivanti-vtm/CVE-2024-7593
 
+## jboss-7501-mock
+- jboss/CVE-2015-7501
+
 ## jboss-invoker-mock
 - jboss/jboss-invoker-servlet-unauth-rce
 

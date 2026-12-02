@@ -185,6 +185,7 @@ group "default" {
     "ivanti-sentry-38035-mock",
     "ivanti-sentry-mock",
     "ivanti-vtm-mock",
+    "jboss-7501-mock",
     "jboss-invoker-mock",
     "jboss-mock",
     "jenkins-1000861-mock",
@@ -2063,6 +2064,15 @@ target "ivanti-vtm-mock" {
   context    = "../docker/ivanti-vtm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ivanti-vtm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jboss-7501-mock" {
+  name       = "jboss-7501-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jboss-7501-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jboss-7501-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
