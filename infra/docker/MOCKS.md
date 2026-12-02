@@ -543,6 +543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## imap-mock
 - general/imap-cleartext-auth
 
+## infoblox-netmri-mock
+- infoblox-netmri/CVE-2014-3418
+
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
 
