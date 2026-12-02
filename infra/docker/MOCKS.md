@@ -322,6 +322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-routers-16920-mock
 - dlink-routers/CVE-2019-16920
 
+## dlink-routers-17506-mock
+- dlink-routers/CVE-2019-17506
+
 ## dlink-routers-20017-mock
 - dlink-routers/CVE-2016-20017
 
