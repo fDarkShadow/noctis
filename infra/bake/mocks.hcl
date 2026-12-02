@@ -396,6 +396,7 @@ group "default" {
     "superset-mock",
     "symantec-epm-mock",
     "symantec-sepm-mock",
+    "synology-6955-mock",
     "synology-mock",
     "tapestry-mock",
     "tbk-dvr-mock",
@@ -3927,6 +3928,15 @@ target "symantec-sepm-mock" {
   context    = "../docker/symantec-sepm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-sepm-mock:${variant}"]
+}
+
+target "synology-6955-mock" {
+  name       = "synology-6955-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-6955-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-6955-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "synology-mock" {
