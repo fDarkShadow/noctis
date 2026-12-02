@@ -22,9 +22,10 @@ patched: the request is refused; the error frame echoes the argument back
 EXEC_BAR (CVE-2013-2347 & co.): [len:4 BE] + 0xFFFE + UTF-16LE fields, each
 NUL-terminated and prefixed by a space: "2", "hpdp1", "0", "", "", "ENU", "11",
 "EXEC_BAR", ten filler fields, <program>, "", <arguments>.
-vuln:    for cmd.exe with the arguments "/c echo <WORD>&set /a <A>*<B>" the
-         reply carries what cmd.exe prints ("<WORD>\r\n" then "<A*B>") as two
-         UTF-16LE frames, like a command whose output arrives in pieces.
+vuln:    for cmd.exe with the arguments "/c set /a <A>*<B>" the reply carries
+         what cmd.exe prints ("<A*B>", no newline) as a UTF-16LE frame, then a
+         short completion frame whose length prefix ends in an ASCII digit
+         (0x34 = "4"), so a feed that glues frames as text would misread it.
          DP_DELAY_MS delays the reply, as above.
 patched: refused; the error frame echoes the arguments back.
 """
@@ -41,7 +42,7 @@ DELAY = int(os.environ.get("DP_DELAY_MS", "0")) / 1000.0
 
 EXEC_HEADER = bytes.fromhex("32000101010101010001000100010001010020323800")
 PERL = b"\\perl.exe\x00 "
-BAR_ARG = re.compile(r"^/c echo ([A-Za-z0-9]{1,32})&set /a ([0-9]{1,6})\*([0-9]{1,6})$")
+BAR_ARG = re.compile(r"^/c set /a ([0-9]{1,6})\*([0-9]{1,6})$")
 PRINT_ARG = re.compile(r"^-eprint\(q\(([A-Za-z0-9]{1,32})\)\.\(([0-9]{1,6})\*([0-9]{1,6})\)\)$")
 
 
@@ -106,8 +107,12 @@ def handle_exec_bar(conn, payload):
     if not m:
         return
     time.sleep(DELAY)
-    conn.sendall(frame(m.group(1) + "\r\n", "9"))
-    conn.sendall(frame(str(int(m.group(2)) * int(m.group(3))), "9"))
+    out = str(int(m.group(1)) * int(m.group(2)))
+    body = b"\xff\xfe" + ("9\x00 " + out).encode("utf-16-le")
+    conn.sendall(struct.pack(">I", len(body)) + body)
+    done = b"\xff\xfe" + "0\x00 EXEC_BAR done".encode("utf-16-le")
+    done += b"\x00" * (0x34 - len(done))
+    conn.sendall(struct.pack(">I", len(done)) + done)
 
 
 def main():
