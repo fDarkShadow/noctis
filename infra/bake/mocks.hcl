@@ -237,6 +237,7 @@ group "default" {
     "liferay-mock",
     "lighttpd-mock",
     "linear-emerge-7256-mock",
+    "linksys-mock",
     "livelycart-mock",
     "livewire-mock",
     "loadmaster-mock",
@@ -2575,6 +2576,15 @@ target "linear-emerge-7256-mock" {
   context    = "../docker/linear-emerge-7256-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linear-emerge-7256-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-mock" {
+  name       = "linksys-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
