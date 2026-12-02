@@ -68,6 +68,7 @@ group "default" {
     "commvault-mock",
     "confluence-26084-mock",
     "confluence-3396-mock",
+    "confluence-8398-mock",
     "confluence-mock",
     "confluence-restore-mock",
     "confluence-setup-mock",
@@ -996,6 +997,15 @@ target "confluence-3396-mock" {
   context    = "../docker/confluence-3396-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/confluence-3396-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "confluence-8398-mock" {
+  name       = "confluence-8398-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/confluence-8398-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/confluence-8398-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
