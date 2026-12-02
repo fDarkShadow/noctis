@@ -399,6 +399,7 @@ group "default" {
     "wing-ftp-mock",
     "wordpress-dirtrav-mock",
     "workspace-one-mock",
+    "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
     "wp-symposium-mock",
     "wso2-29464-mock",
@@ -3894,6 +3895,15 @@ target "workspace-one-mock" {
   context    = "../docker/workspace-one-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/workspace-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-duplicator-17207-mock" {
+  name       = "wp-duplicator-17207-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-duplicator-17207-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-duplicator-17207-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
