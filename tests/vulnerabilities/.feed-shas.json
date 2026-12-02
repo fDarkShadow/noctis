@@ -239,6 +239,7 @@
   "manageengine/CVE-2022-47966.yaml": "03c7cf034c88b5377dfc96e1aa3488a8b48912de33d9f55e4a38759d5d9cd51b",
   "manageengine/manageengine-desktop-central-dbqueryexecutor.yaml": "09138d242972b4ebbe4054d97b97a228119ec65a731aeaac2e81359c26c7f688",
   "merak-webmail/CVE-2004-1719.yaml": "e2b1448c56e8a85bf5598448abdb1af0c0c0f9225e6dcb63fa9e3016145f2551",
+  "merak-webmail/CVE-2015-1503.yaml": "4dfe03d63223a0aaf8eafbff64e26830b158542f145e337e3f044ebd05410c0d",
   "metabase/CVE-2021-41277.yaml": "219dba6f83c0448b108c9e20e460dedaae5be255cc90e8cd7b955a2b13e03448",
   "micollab/CVE-2024-41713.yaml": "6a429154cd122ad066a13059ea3a45917eb58b301c48c99ffbd76987267ea5bf",
   "microfocus-obr/CVE-2021-22502.yaml": "9ffd6446e190894b1165a797e7a2f6049eefcf9f0842a9fb702bab87bd315e99",
