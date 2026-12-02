@@ -1,0 +1,18 @@
+FROM docker.io/library/php:7.4-apache
+
+# PrestaShop Responsive Mega Menu (bamegamenu) ajax_phpcode.php — patched
+# (CVE-2018-8823 / CVE-2018-8824). HTTP (80) + HTTPS (443), self-signed cert.
+# SSLSessionCache none + Mutex file: — shmcb crashes in rootless Podman.
+COPY ajax_phpcode.patched.php /var/www/html/modules/bamegamenu/ajax_phpcode.php
+RUN echo '<html><head><title>PrestaShop</title></head><body>PrestaShop</body></html>' > /var/www/html/index.html && \
+    a2enmod ssl && \
+    sed -i 's|^\s*SSLSessionCache\s.*|SSLSessionCache none|' /etc/apache2/mods-available/ssl.conf && \
+    mkdir -p /etc/apache2/ssl /var/run/apache2/ssl-mutex && \
+    openssl req -x509 -newkey rsa:2048 \
+        -keyout /etc/apache2/ssl/key.pem \
+        -out /etc/apache2/ssl/cert.pem \
+        -days 3650 -nodes -subj "/CN=localhost" && \
+    printf 'Mutex file:/var/run/apache2/ssl-mutex ssl-cache\n<VirtualHost *:443>\n  SSLEngine on\n  SSLCertificateFile /etc/apache2/ssl/cert.pem\n  SSLCertificateKeyFile /etc/apache2/ssl/key.pem\n  DocumentRoot /var/www/html\n</VirtualHost>\n' \
+      > /etc/apache2/sites-enabled/ssl.conf
+
+EXPOSE 80 443
