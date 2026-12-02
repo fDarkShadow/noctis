@@ -11,6 +11,10 @@ NETIS_MODE:
   vuln_unlocked already unlocked (a router a previous scan or attacker logged into):
                 "netcore" itself is run as a command -> "sh: netcore: not found",
                 so the login reply has no "Login successed" (the NASL misses it).
+  vuln_nomath   like vuln, but the shell has no $((...)) arithmetic (cut-down
+                busybox ash): only the quote-removal fallback proof works.
+  vuln_noexec   login accepted, but commands only return a shell error: only
+                the "Login successed" (QoD 75) branch can fire.
   patched       a plain UDP reflector on the same port (no backdoor): echoes every
                 datagram back, the worst case for reflection false positives.
 """
@@ -24,12 +28,20 @@ PORT = int(os.environ.get("NETIS_PORT", "53413"))
 HDR_OK = b"\x00\x00\x00\x05\x00\x01\x00\x00\x00\x00\x00\x00"
 HDR_AGAIN = b"\x00\x00\x00\x05\x00\x02\x00\x00\x00\x00\x00\x00"
 ECHO_ARITH = re.compile(r"^echo ([A-Za-z]*)\$\(\((\d+)\+(\d+)\)\)([A-Za-z]*)$")
+ECHO_QUOTED = re.compile(r"^echo ([A-Za-z0-9]*)''([A-Za-z0-9]*)$")
 
 
 def run_shell(cmd: str) -> bytes:
+    if MODE == "vuln_noexec":
+        return b"sh: syntax error\n"
     m = ECHO_ARITH.match(cmd)
     if m:
+        if MODE == "vuln_nomath":
+            return b"sh: arithmetic syntax error\n"
         return f"{m.group(1)}{int(m.group(2)) + int(m.group(3))}{m.group(4)}\n".encode()
+    m = ECHO_QUOTED.match(cmd)
+    if m:
+        return f"{m.group(1)}{m.group(2)}\n".encode()
     word = cmd.split(" ", 1)[0] if cmd else ""
     return f"sh: {word}: not found\n".encode()
 
@@ -40,7 +52,7 @@ def main():
     s.bind(("0.0.0.0", PORT))
     while True:
         data, addr = s.recvfrom(65535)
-        if MODE not in ("vuln", "vuln_unlocked"):
+        if not MODE.startswith("vuln"):
             s.sendto(data, addr)  # patched: dumb reflector
             continue
         if len(data) < 8:
