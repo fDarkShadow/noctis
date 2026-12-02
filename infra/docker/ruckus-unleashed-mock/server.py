@@ -6,13 +6,18 @@ Vuln: /web/user/wps_tool_cache -> /tmp and /var/run -> /tmp, so the rpmd registr
 The backup is binary; the admin account sits in clear text in the
 all_powerful_login_name / all_powerful_login_password records.
 Patched (200.7.10.202.92+): the symlink is gone — 404 for anything under wps_tool_cache.
+RUCKUS_MODE=login (inventory container_env): a patched box whose web server answers every
+unknown path with a 200 login page — the rev must not be lifted from page digits.
 """
 import os
 import struct
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("RUCKUS_MODE", "patched") == "vuln"
+MODE = os.environ.get("RUCKUS_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+LOGIN_PAGE = ("<html><head><title>Unleashed Login</title></head><body>Ruckus Unleashed "
+              "200.7.10.202.121 <form action=\"/admin/login.jsp\"></form></body></html>")
 REV = "17"
 CACHE = "/user/wps_tool_cache/var/run/"
 
@@ -54,8 +59,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, REV + "\n", "text/plain")
         elif VULN_MODE and path == CACHE + "rpmkey" + REV:
             self._send(200, RPMKEY, "application/octet-stream")
-        elif path in ("/", "/admin/login.jsp"):
-            self._send(200, "<html><head><title>Unleashed Login</title></head><body>Ruckus Unleashed</body></html>")
+        elif path in ("/", "/admin/login.jsp") or MODE == "login":
+            self._send(200, LOGIN_PAGE)
         else:
             self._send(404, "<html><body><h2>Access Error: 404 -- Not Found</h2><p>Cannot open URL</p></body></html>")
 
