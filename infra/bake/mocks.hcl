@@ -148,6 +148,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "grafana-26148-mock",
     "grafana-mock",
     "gravityboardx-mock",
     "hadoop-yarn-mock",
@@ -1699,6 +1700,15 @@ target "goanywhere-mock" {
   context    = "../docker/goanywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goanywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "grafana-26148-mock" {
+  name       = "grafana-26148-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grafana-26148-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grafana-26148-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
