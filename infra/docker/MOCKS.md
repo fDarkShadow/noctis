@@ -1482,6 +1482,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
 
+## zimbra-7091-mock
+- zimbra/CVE-2013-7091
+
 ## zimbra-9670-mock
 - zimbra/CVE-2019-9670
 
