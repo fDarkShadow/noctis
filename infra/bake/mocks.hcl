@@ -185,6 +185,7 @@ group "default" {
     "hikvision-7921-mock",
     "home-assistant-mock",
     "hp-data-protector-mock",
+    "httpdx-mock",
     "hugegraph-mock",
     "ibm-symphony-mock",
     "icingaweb2-mock",
@@ -2137,6 +2138,15 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+}
+
+target "httpdx-mock" {
+  name       = "httpdx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/httpdx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/httpdx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hugegraph-mock" {
