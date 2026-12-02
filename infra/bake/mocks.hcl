@@ -183,6 +183,7 @@ group "default" {
     "joomla-eq-calendar-mock",
     "joomla-mock",
     "joomla-sqli-may17-mock",
+    "joomla-zimbcomment-mock",
     "juniper-junos-mock",
     "jupyter-mock",
     "kace-mock",
@@ -2004,6 +2005,15 @@ target "joomla-sqli-may17-mock" {
   context    = "../docker/joomla-sqli-may17-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-sqli-may17-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-zimbcomment-mock" {
+  name       = "joomla-zimbcomment-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-zimbcomment-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-zimbcomment-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
