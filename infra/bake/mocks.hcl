@@ -175,6 +175,7 @@ group "default" {
     "home-assistant-mock",
     "hp-data-protector-mock",
     "hugegraph-mock",
+    "icingaweb2-mock",
     "imap-mock",
     "infusionsoft-gravityforms-mock",
     "ingress-nginx-mock",
@@ -2011,6 +2012,15 @@ target "hugegraph-mock" {
   context    = "../docker/hugegraph-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hugegraph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icingaweb2-mock" {
+  name       = "icingaweb2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icingaweb2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icingaweb2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
