@@ -467,6 +467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
 
+## hp-data-protector-mock
+- hp-data-protector/CVE-2016-2004
+
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
 
