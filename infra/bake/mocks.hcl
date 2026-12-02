@@ -248,6 +248,7 @@ group "default" {
     "movabletype-mock",
     "moveit-mock",
     "mqtt-mock",
+    "mysql-mock",
     "n8n-mock",
     "nakivo-mock",
     "navis-webaccess-mock",
@@ -2617,6 +2618,14 @@ target "mqtt-mock" {
   context    = "../docker/mqtt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mqtt-mock:${variant}"]
+}
+
+target "mysql-mock" {
+  name       = "mysql-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mysql-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mysql-mock:${variant}"]
 }
 
 target "n8n-mock" {
