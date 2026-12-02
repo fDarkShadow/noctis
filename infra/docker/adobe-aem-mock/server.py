@@ -9,7 +9,8 @@ vuln:    an anonymous :operation=delete with a wildcard :applyTo=/etc/* on
          the deletion had been committed, so a feed that dropped the fuse fails.
 patched: same request answers the Sling error page with HTTP 403 and an empty
          ChangeLog — what a current Apache Sling returns (checked on Sling 12).
-Both modes serve the fuse node (GET .../favicon.ico/jcr:content -> 200).
+Both modes serve the fuse node: favicon.ico.json says nt:file and
+.../favicon.ico/jcr:content answers 200 image/x-icon.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -21,6 +22,7 @@ VULN_MODE = os.environ.get("AEM_MODE", "patched") == "vuln"
 
 LOGIN_PATH = "/libs/granite/core/content/login.html"
 FUSE_PATH = "/libs/granite/core/content/login/favicon.ico/jcr:content"
+FUSE_META = "/libs/granite/core/content/login/favicon.ico.json"
 ETC_CHILDREN = ["blueprints", "cloudservices", "designs", "dam", "replication", "workflow"]
 
 PAGE = """<html>
@@ -84,7 +86,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
-        if path == FUSE_PATH:
+        if path == FUSE_META:
+            self._send(200, '{"jcr:primaryType":"nt:file","jcr:createdBy":"admin"}',
+                       "application/json;charset=utf-8")
+        elif path == FUSE_PATH:
             self._send(200, b"\x00\x00\x01\x00", "image/x-icon")
         elif path == LOGIN_PATH:
             self._send(200, "<html><body><form id=\"login\">AEM Sign In</form></body></html>",
