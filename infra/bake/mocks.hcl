@@ -145,6 +145,7 @@ group "default" {
     "gitlab-mock",
     "gitlab-password-reset-mock",
     "gitlist-mock",
+    "glassfish-mock",
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
@@ -1673,6 +1674,15 @@ target "gitlist-mock" {
   context    = "../docker/gitlist-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gitlist-mock:${variant}"]
+}
+
+target "glassfish-mock" {
+  name       = "glassfish-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glassfish-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glassfish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "goahead-mock" {
