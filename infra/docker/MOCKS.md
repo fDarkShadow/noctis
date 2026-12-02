@@ -1211,6 +1211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
 
+## wp-google-maps-10692-mock
+- wordpress/CVE-2019-10692
+
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
 
