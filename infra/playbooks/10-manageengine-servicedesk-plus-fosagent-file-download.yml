@@ -1,0 +1,10 @@
+---
+- name: "CVE-2017-11511 / CVE-2017-11512 — ManageEngine ServiceDesk Plus fosagent arbitrary file download"
+  hosts: servicedesk_plus_fosagent_file_download
+  gather_facts: false
+  vars:
+    cve_id: "servicedesk-plus-fosagent-file-download"
+    expected_cves: ["CVE-2017-11511", "CVE-2017-11512"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine/servicedesk-plus-fosagent-file-download.yaml"
+  roles:
+    - common_docker
