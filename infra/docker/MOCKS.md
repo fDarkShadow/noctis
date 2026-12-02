@@ -907,6 +907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-wnr1000-mock
 - netgear-wnr1000/CVE-2013-3316
 
+## netis-backdoor-mock
+- netis/CVE-2025-34117
+
 ## netscaler-19781-mock
 - netscaler/CVE-2019-19781
 
