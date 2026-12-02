@@ -196,6 +196,7 @@ group "default" {
     "juniper-screenos-mock",
     "jupyter-mock",
     "kace-mock",
+    "kentico-10068-mock",
     "kentico-mock",
     "kibana-mock",
     "kloxo-mock",
@@ -2143,6 +2144,15 @@ target "kace-mock" {
   context    = "../docker/kace-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kentico-10068-mock" {
+  name       = "kentico-10068-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kentico-10068-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kentico-10068-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
