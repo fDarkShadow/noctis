@@ -1,0 +1,10 @@
+---
+- name: "espocrm-installer-reinstall-xss — EspoCRM installer re-install access + reflected XSS"
+  hosts: espocrm_installer_reinstall_xss
+  gather_facts: false
+  vars:
+    cve_id: "espocrm-installer-reinstall-xss"
+    expected_cves: ["CVE-2014-7985", "CVE-2014-7986", "CVE-2014-7987"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/espocrm/espocrm-installer-reinstall-xss.yaml"
+  roles:
+    - common_docker

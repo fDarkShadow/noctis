@@ -141,6 +141,7 @@ group "default" {
     "elite-bulletin-board-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
+    "espocrm-mock",
     "etcd-mock",
     "exchange-34473-mock",
     "exchange-mock",
@@ -1745,6 +1746,15 @@ target "erlang-otp-ssh-mock" {
   context    = "../docker/erlang-otp-ssh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/erlang-otp-ssh-mock:${variant}"]
+}
+
+target "espocrm-mock" {
+  name       = "espocrm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/espocrm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/espocrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "etcd-mock" {
