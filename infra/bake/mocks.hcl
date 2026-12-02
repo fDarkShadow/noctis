@@ -400,6 +400,7 @@ group "default" {
     "wordpress-dirtrav-mock",
     "workspace-one-mock",
     "wp-file-manager-25213-mock",
+    "wp-spider-calendar-mock",
     "wp-symposium-mock",
     "wso2-29464-mock",
     "x11-mock",
@@ -3903,6 +3904,15 @@ target "wp-file-manager-25213-mock" {
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-spider-calendar-mock" {
+  name       = "wp-spider-calendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-spider-calendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-spider-calendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
