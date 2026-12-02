@@ -13,6 +13,8 @@ Request: [len:4 BE] + fixed Inet header ending in opcode "28" NUL +
 vuln:    unauthenticated EXEC_CMD accepted. For the argument
          -eprint(q(<WORD>).(<A>*<B>)) the reply carries the perl stdout
          "<WORD><A*B>" as UTF-16LE after a 0xFFFE mark, like the real agent.
+         DP_DELAY_MS delays that reply, like a slow perl start on a loaded
+         host (the feed must still collect it on the same socket).
 patched: the request is refused; the error frame echoes the argument back
          (so a feed matching on reflected request text would false-positive).
 """
@@ -21,9 +23,11 @@ import re
 import socket
 import struct
 import threading
+import time
 
 VULN = os.environ.get("DP_MODE", "patched") == "vuln"
 PORT = int(os.environ.get("DP_PORT", "5555"))
+DELAY = int(os.environ.get("DP_DELAY_MS", "0")) / 1000.0
 
 EXEC_HEADER = bytes.fromhex("32000101010101010001000100010001010020323800")
 PERL = b"\\perl.exe\x00 "
@@ -47,7 +51,7 @@ def recv_exact(conn, n):
 
 def handle(conn):
     try:
-        conn.settimeout(5)
+        conn.settimeout(10)
         head = recv_exact(conn, 4)
         if len(head) < 4:
             return
@@ -66,6 +70,7 @@ def handle(conn):
             return
         m = PRINT_ARG.match(arg)
         out = m.group(1) + str(int(m.group(2)) * int(m.group(3))) if m else ""
+        time.sleep(DELAY)
         conn.sendall(frame(out + "\n", "9"))
     except OSError:
         pass
