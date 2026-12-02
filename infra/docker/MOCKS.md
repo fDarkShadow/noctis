@@ -554,6 +554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
 
+## ibm-symphony-mock
+- ibm-platform-symphony/CVE-2013-5400
+
 ## icingaweb2-mock
 - icingaweb2/CVE-2022-24716
 
