@@ -50,10 +50,12 @@ class Handler(BaseHTTPRequestHandler):
         if VULN_MODE:
             # Vulnerable firmware: `cat /var/log/<log>` style command line —
             # a `;` ends the cat and starts an attacker-chosen command.
-            out = ""
+            # Like the real page, the raw `log` path is printed before the
+            # command output — the feed must not be fooled by this copy.
+            out = "/var/log/" + html.escape(log) + "\n\n"
             m = re.match(r"[^;]*;\s*echo\s+([^;|&]*)", log)
             if m:
-                out = simulate_echo(m.group(1).strip()) + "\n"
+                out += simulate_echo(m.group(1).strip()) + "\n"
             self._send(200, PAGE.format(out=out))
         else:
             # Patched firmware: the value is only reflected, never executed.
