@@ -141,6 +141,7 @@ group "default" {
     "fritzbox-mock",
     "ftp-mock",
     "geoserver-mock",
+    "gitlab-4191-mock",
     "gitlab-ci-mock",
     "gitlab-mock",
     "gitlab-password-reset-mock",
@@ -1639,6 +1640,15 @@ target "geoserver-mock" {
   context    = "../docker/geoserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geoserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gitlab-4191-mock" {
+  name       = "gitlab-4191-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-4191-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-4191-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
