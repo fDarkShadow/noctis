@@ -14,7 +14,7 @@ BLAZEDS_MODE:
                body verbatim, never the expanded entity, never a fetch.
 
 Only the ColdFusion /flex2gateway/* channel is served, so the feed has to walk
-its URL list past /flex2gateway/ to reach /flex2gateway/amf.
+its URL list past /flex2gateway/ to reach /flex2gateway/http.
 """
 import os
 import re
@@ -35,7 +35,8 @@ FAKE_PASSWD = (
 )
 
 ENTITY_RE = re.compile(r'<!ENTITY\s+(\w+)\s+SYSTEM\s+"([^"]*)"\s*>')
-CHANNEL_PATHS = ("/flex2gateway/amf",)
+# AMFX (XML) is parsed by the HTTPEndpoint channel, not the binary AMF one.
+CHANNEL_PATHS = ("/flex2gateway/http",)
 
 
 def resolve(system_id):
