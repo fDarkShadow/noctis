@@ -7,7 +7,9 @@
 # Patched mode: the traversed path is rejected with 403 (no listing).
 # Benign requests (real login portal) return the normal WebVPN page in both
 #   modes and never contain the listing content — the negative control.
+import html
 import os
+from urllib.parse import parse_qs, urlsplit
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -24,6 +26,29 @@ SESSIONS_JSON = (
     '{"name":".","type":"dir"},{"name":"..","type":"dir"}'
     '],"NOCTIS_CISCO_ASA_CONFIRMED":true}'
 )
+
+# CVE-2014-2120 — the password-recovery variant of the logon page
+# (logon.html?reason=2...) echoes the hidden `auth_handle` input back. A
+# vulnerable ASA escapes `"` as `\"` (a JavaScript escape, meaningless in an
+# HTML attribute) so the value breaks out of the attribute; a fixed ASA
+# HTML-encodes it as `&quot;`. Both are taken from the NASL's own comments.
+PWRECOVERY_PAGE = (
+    "<html><head><title>SSL VPN Service</title></head><body>"
+    "<form name=unicorn action=/+webvpn+/login/pwchange.html method=post>"
+    "<input type=hidden name=auth_handle    value=\"{handle}\">"
+    "<table><tr><td class=label>New Password</td>"
+    "<td><input type=password name=new_password></td></tr></table>"
+    "</form></body></html>"
+)
+
+
+def _escape_handle(value):
+    if VULN_MODE:
+        # Vulnerable: only backslash-escapes the double quote.
+        return value.replace('"', '\\"')
+    # Patched: proper HTML attribute encoding.
+    return html.escape(value, quote=True)
+
 
 # Normal WebVPN clientless SSL VPN login portal.
 LOGIN_PAGE = (
@@ -64,6 +89,18 @@ class Handler(BaseHTTPRequestHandler):
 
         # Benign WebVPN portal content (negative control).
         if path in ("/", "/+webvpn+/index.html", "/+CSCOE+/logon.html"):
+            self._send(200, LOGIN_PAGE, ct="text/html")
+            return
+
+        # CVE-2014-2120: password-recovery logon page reflecting auth_handle.
+        split = urlsplit(path)
+        if split.path == "/+CSCOE+/logon.html" and split.query:
+            qs = parse_qs(split.query, keep_blank_values=True)
+            if qs.get("reason") == ["2"] and "auth_handle" in qs:
+                handle = _escape_handle(qs["auth_handle"][0])
+                self._send(200, PWRECOVERY_PAGE.format(handle=handle),
+                           ct="text/html")
+                return
             self._send(200, LOGIN_PAGE, ct="text/html")
             return
 
