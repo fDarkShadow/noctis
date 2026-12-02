@@ -10,15 +10,26 @@ Modes (DRUPAL3704_MODE):
               PDOException message on the 500 maintenance page.
   vuln_blind  7.31, error display off (production): the 500 maintenance page
               only says "The website encountered an unexpected error".
-  patched     7.32: array keys never reach SQL, the login just fails (the form
-              API still emits the mb_strlen() array warning, which is what the
-              OpenVAS NASL keys on).
+  patched     7.32: expandArguments() iterates array_values(), so the keys never
+              reach SQL. `name` is still an array, though: the query becomes
+              `name = :name_0, :name_1`, a plain MySQL 1064 syntax error, so
+              7.32 answers the 500 "unexpected error" page to BOTH probes
+              (errors displayed, but no injected expression ever runs).
+
+DRUPAL3704_NOBLOCK=1 simulates a site whose theme has no login block: a POSTed
+form_id=user_login_block is ignored (Drupal only processes forms it builds on
+the page), so only POST /?q=user/login with form_id=user_login reaches the
+validator.
+
+Drupal HTML-escapes the exception message (check_plain), so quotes come out as
+&#039; exactly like on a real site.
 
 The MySQL side is simulated just enough for the feed: updatexml() with a
 non-XPath string raises error 1105 whose text is the (32 char max) offending
 string, and md5(<int>) is really computed.
 """
 import hashlib
+import html
 import os
 import re
 import urllib.parse
@@ -27,7 +38,8 @@ from mocklib import serve
 
 MODE = os.environ.get("DRUPAL3704_MODE", "patched")
 VULN = MODE in ("vuln", "vuln_blind")
-SHOW_ERRORS = MODE == "vuln"
+SHOW_ERRORS = MODE in ("vuln", "patched")
+NO_BLOCK = os.environ.get("DRUPAL3704_NOBLOCK", "") == "1"
 
 UPDATEXML_RE = re.compile(
     r"updatexml\(\s*0x23\s*,\s*concat\(\s*0x7e\s*,\s*md5\((\d+)\)\s*\)\s*,\s*1\s*\)", re.I
@@ -74,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
         if SHOW_ERRORS:
             content += (
                 '<div class="messages error"><h2 class="element-invisible">Error message</h2>'
-                "PDOException: " + pdo_message + ": " + query +
+                "PDOException: " + html.escape(pdo_message + ": " + query).replace("&#x27;", "&#039;") +
                 "; Array ( ) in user_login_authenticate_validate() (line 2149 of "
                 "/var/www/html/modules/user/user.module).</div>"
             )
@@ -90,12 +102,25 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length).decode("latin-1") if length > 0 else ""
         fields = urllib.parse.parse_qsl(raw, keep_blank_values=True)
         form = dict(fields)
-        if form.get("form_id") != "user_login_block":
+        route = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("q", [""])[0]
+        built = {"user_login"} if route == "user/login" else set()
+        if not NO_BLOCK:
+            built.add("user_login_block")
+        if form.get("form_id") not in built:
             self._send(200, PAGE.format(title="Welcome", content="<h1>Welcome to Drupal</h1>"))
             return
         keys = [k[len("name["):-1] for k, _ in fields if k.startswith("name[") and k.endswith("]")]
         injected = [k for k in keys if not k.isdigit()]
-        if not VULN or not injected:
+        if not VULN:
+            if len(keys) > 1:
+                placeholders = ", ".join(":name_%d" % i for i in range(len(keys)))
+                self._fatal("SQLSTATE[42000]: Syntax error or access violation: 1064 You have "
+                            "an error in your SQL syntax", "SELECT * FROM {users} WHERE name = "
+                            + placeholders + " AND status = 1")
+            else:
+                self._login_failed()
+            return
+        if not injected:
             self._login_failed()
             return
         # 7.31: every array key becomes part of the placeholder list.
