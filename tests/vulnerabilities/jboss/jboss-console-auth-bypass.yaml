@@ -10,9 +10,15 @@ description: |
   on read-only pages and reports only when a GET of the same resource is
   refused (401/403) while the other verb returns the protected content.
 cves: [CVE-2010-0738, CVE-2010-1428, CVE-2010-1429, CVE-2008-3273]
+# Severity reflects impact, not NVD's base score (NVD scores CVE-2010-0738 v3.1 5.3,
+# the others only v2 5.0): the jmx-console bypass lets HEAD invoke any MBean operation,
+# e.g. MainDeployer.deploy of a remote WAR -> unauthenticated RCE, exploited in the wild
+# (CISA KEV, ransomware). Per-finding cvss/severity below are noctis estimates.
 cvss: 9.8
 severity: critical
 confidence_base: 0.30
+# One category per feed: the /status disclosure finding is also tagged auth-bypass, so
+# exclude_categories: [auth-bypass] skips it too.
 category: auth-bypass
 tags: [jboss, jmx-console, web-console, verb-tampering, auth-bypass, info-disclosure, kev, intrusive]
 services: [http, https]
@@ -225,7 +231,7 @@ steps:
       let refused = web_get.status == 401 || web_get.status == 403;
       let b = if type_of(web_put.body) == "string" { web_put.body } else { "" };
       let ok = refused && web_put.status == 200
-        && (b.contains("JBoss Management Console") || b.contains("org.jboss.console"));
+        && (b.contains("JBoss Management Console") || b.contains("Application Server"));
       #{ vulnerable: ok, get_status: web_get.status, put_status: web_put.status }
 
   - id: web-report

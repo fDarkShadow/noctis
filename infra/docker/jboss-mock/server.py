@@ -26,7 +26,8 @@
 #     HtmlAdaptor answers, unknown console paths give 404. /status lists the deployed
 #     web contexts without authentication.
 #   * Vuln mode with JBOSS_CONSOLE_MODE=head_only: a jmx-console without checkJNDI.jsp
-#     (404), no web-console and no status servlet — only the HEAD-on-HtmlAdaptor bypass
+#     (404), a web-console without ServerInfo.jsp (GET still 401, other verbs 404) and no status
+#     servlet (404) — only the HEAD-on-HtmlAdaptor bypass
 #     remains, exercising the feed's fallback branch.
 #   * Patched mode: the constraint covers every verb — 401 for all methods on the
 #     consoles and on /status.
@@ -54,7 +55,7 @@ CHECK_JNDI_PAGE = (
 
 WEB_SERVERINFO_PAGE = (
     "<html><head><title>JBoss Management Console - Server Information</title></head>"
-    "<body><!-- org.jboss.console.ServerInfo --><h2>Server Info</h2>"
+    "<body><h2>Server Info</h2><p>JBoss Application Server</p>"
     "<p>Version: 4.2.3.GA</p></body></html>"
 )
 
