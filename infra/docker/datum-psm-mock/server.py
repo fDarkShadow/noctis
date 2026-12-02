@@ -2,13 +2,13 @@
 """Mock for the Datum Systems PSM satellite modem (SnIP) default web account.
 
 Feed: tests/vulnerabilities/datum-psm/datum-psm-default-credentials.yaml
-(CVE-2014-2950 / CVE-2014-2951, NASL 2014/gb_datum_systems_psm_mult_vuln.nasl).
+(CVE-2014-2951 default admin/admin; CVE-2014-2950 tracked, NASL 2014/gb_datum_systems_psm_mult_vuln.nasl).
 
 The whole web UI sits behind HTTP Basic auth, realm "SnIP" (all modes).
 DATUM_MODE:
   vuln     — admin:admin opens /sys-status.html (LAN Ethernet / SnIP Ver / HDLC_IPADDR)
   patched  — the default password was changed: admin:admin gets 401
-  anycred  — broken auth: any password for admin opens the status page
+  anycred  — broken auth: any password for admin opens the status page (feed must stay silent)
 """
 import base64
 import os
