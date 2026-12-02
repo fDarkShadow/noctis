@@ -6,6 +6,12 @@ vuln:    GET /cgi-bin/network_mgr.cgi?cmd=cgi_get_ipv6&flag=1 opens an admin
          POST /cgi-bin/home_mgr.cgi cmd=2 then returns the admin-only system
          status XML when the cookie carries username=admin.
 patched: cgi_get_ipv6 never opens a session; home_mgr.cgi stays denied (404).
+
+Extra modes (inventory container_env), exercising the feed's other branches:
+  open               home_mgr.cgi serves the status XML to everyone, no auth at
+                     all -> the no-cookie control must keep the feed silent.
+  session_preexisting an admin session is already bound to every client IP
+                     (cookie accepted before cgi_get_ipv6) -> QoD 75 fallback.
 """
 import os
 import threading
@@ -14,7 +20,10 @@ from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve  # provided by noctis/py-mock-base
 
-VULN_MODE = os.environ.get("WD_MYCLOUD_MODE", "patched") == "vuln"
+MODE = os.environ.get("WD_MYCLOUD_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+OPEN_MODE = MODE == "open"
+PRESESSION_MODE = MODE == "session_preexisting"
 
 _SESSIONS = set()  # client IPs holding an admin session
 _LOCK = threading.Lock()
@@ -74,8 +83,12 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(length).decode(errors="replace"))
         if url.path == "/cgi-bin/home_mgr.cgi" and form.get("cmd") == ["2"]:
             user = _cookies(self.headers.get("Cookie")).get("username")
+            if OPEN_MODE:
+                return self._send(200, STATUS_XML, "text/xml")
             with _LOCK:
                 has_session = self.client_address[0] in _SESSIONS
+            if PRESESSION_MODE and user == "admin":
+                return self._send(200, STATUS_XML, "text/xml")
             if VULN_MODE and user == "admin" and has_session:
                 return self._send(200, STATUS_XML, "text/xml")
             return self._not_found()
