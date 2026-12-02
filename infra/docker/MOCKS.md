@@ -470,6 +470,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
 
+## icingaweb2-mock
+- icingaweb2/CVE-2022-24716
+
 ## imap-mock
 - general/imap-cleartext-auth
 
