@@ -1357,6 +1357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whd-mock
 - whd/CVE-2024-28986
 
+## wificam-mock
+- wificam/CVE-2017-8225
+
 ## wikiwebhelp-mock
 - wikiwebhelp/CVE-2010-4970
 

@@ -446,6 +446,7 @@ group "default" {
     "whd-26399-mock",
     "whd-28987-mock",
     "whd-mock",
+    "wificam-mock",
     "wikiwebhelp-mock",
     "wincc-mock",
     "wing-ftp-mock",
@@ -4369,6 +4370,15 @@ target "whd-mock" {
   context    = "../docker/whd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/whd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wificam-mock" {
+  name       = "wificam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wificam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wificam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
