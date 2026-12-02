@@ -1,0 +1,10 @@
+---
+- name: "malicious-polyfill-cdn — web page embedding the malicious polyfill.io CDN (CVE-2024-38526, CVE-2024-38537)"
+  hosts: malicious_polyfill_cdn
+  gather_facts: false
+  vars:
+    cve_id: "malicious-polyfill-cdn"
+    expected_cves: ["CVE-2024-38526", "CVE-2024-38537"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/polyfill/malicious-polyfill-cdn.yaml"
+  roles:
+    - common_docker

@@ -839,6 +839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpunit-mock
 - phpunit/CVE-2017-9841
 
+## polyfill-cdn-mock
+- polyfill/malicious-polyfill-cdn
+
 ## pop3-mock
 - general/pop3-cleartext-auth
 
