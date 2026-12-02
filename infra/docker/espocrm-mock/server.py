@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mock EspoCRM — install/index.php (CVE-2014-7985 / -7986 / -7987).
 
-Models an *installed* EspoCRM, mounted under ESPOCRM_BASE (default "" = web
+Models an *installed* EspoCRM (ESPOCRM_INSTALLED=0: a fresh one), mounted under ESPOCRM_BASE (default "" = web
 root, e.g. "/crm" to exercise the feed's context-path loop).
 
 VULN_MODE (2.5.2): install/index.php stores every GET/POST parameter in the
@@ -24,6 +24,11 @@ from mocklib import serve
 
 VULN_MODE = os.environ.get("ESPOCRM_MODE", "patched") == "vuln"
 BASE = os.environ.get("ESPOCRM_BASE", "").rstrip("/")
+# ESPOCRM_INSTALLED=0 models a fresh, not-yet-installed instance: the installer is
+# legitimately open. On 2.6.0 it then renders the `main` page (action is read
+# from POST only), so the TN exercises a 200 EspoCRM installer page without the
+# reflection, not just a redirect.
+INSTALLED = os.environ.get("ESPOCRM_INSTALLED", "1") != "0"
 
 LANGS = {
     "labels": {
@@ -102,10 +107,11 @@ class Handler(BaseHTTPRequestHandler):
     def _installer(self, params):
         # Installed CRM: the guard redirects unless installProcess is set (2.5.2,
         # from GET or POST); 2.6.0 never honours it.
-        if not (VULN_MODE and "installProcess" in params):
+        if INSTALLED and not (VULN_MODE and "installProcess" in params):
             self._send(302, "", extra={"Location": f"http://{self.headers.get('Host', 'localhost')}{BASE}/"})
             return
-        action = params.get("action", ["main"])[0]
+        # 2.6.0 ignores the GET `action` (POST only) and no longer reads `desc`.
+        action = params.get("action", ["main"])[0] if VULN_MODE else "main"
         if action == "errors":
             desc = params.get("desc", [""])[0]
             errors = desc.replace("^^", "<br>")  # no escaping — CVE-2014-7987
