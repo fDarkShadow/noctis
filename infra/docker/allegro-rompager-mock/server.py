@@ -10,6 +10,10 @@ the path the client requested.
 ROMPAGER_MODE=vuln     RomPager/4.07 — `C107373883=<v>` replaces the request URL.
 ROMPAGER_MODE=patched  RomPager/4.34 — cookies never touch the URL; the 404 page
                        names the path actually requested.
+
+ROMPAGER_ERRPAGE=vendor  a vendor-rebranded error page (as on ZyXEL / TP-Link
+                       builds): 404 naming the URL without RomPager's stock
+                       "was not found on the RomPager server" sentence.
 """
 import os
 from http.cookies import SimpleCookie
@@ -21,11 +25,17 @@ from mocklib import serve  # provided by noctis/py-mock-base
 VULN_MODE = os.environ.get("ROMPAGER_MODE", "patched") == "vuln"
 SERVER = "RomPager/4.07 UPnP/1.0" if VULN_MODE else "RomPager/4.34 UPnP/1.0"
 OVERWRITE_INDEX = "C107373883"
+VENDOR_PAGE = os.environ.get("ROMPAGER_ERRPAGE", "stock") == "vendor"
 
 NOT_FOUND = (
     "<html>\n<head>\n<title>Object Not Found</title></head><body>\n"
     "<h1>Object Not Found</h1>The requested URL '{url}' was not found on the "
     "RomPager server.\n<p>Return to <A HREF=\"\">last page</A><p>\n</body></html>\n"
+)
+
+VENDOR_NOT_FOUND = (
+    "<html><head><title>404 Error</title></head><body>\n"
+    "<h2>Page not found</h2><p>{url}</p>\n</body></html>\n"
 )
 
 LOGIN = (
@@ -74,7 +84,8 @@ class Handler(BaseHTTPRequestHandler):
         if url == "/":
             self._send(401, LOGIN, extra={"WWW-Authenticate": 'Basic realm="RomPager"'})
         else:
-            self._send(404, NOT_FOUND.format(url=url))
+            page = VENDOR_NOT_FOUND if VENDOR_PAGE else NOT_FOUND
+            self._send(404, page.format(url=url))
 
     def do_POST(self):
         self.do_GET()
