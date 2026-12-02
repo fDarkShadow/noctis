@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Minimal HPE Data Protector Inet (TCP 5555) mock — CVE-2016-2004.
+"""Minimal HPE Data Protector Inet (TCP 5555) mock.
 
-Consumer: hp-data-protector/CVE-2016-2004.
+Consumers: hp-data-protector/CVE-2016-2004 (EXEC_CMD, opcode "28"),
+           hp-data-protector/hp-data-protector-exec-bar-rce (EXEC_BAR, opcode "11").
 
 Pure byte-string simulation of one Inet EXEC_CMD exchange. No subprocess,
 exec, eval or file I/O: the "command" is never run, the mock only recognises
@@ -17,6 +18,15 @@ vuln:    unauthenticated EXEC_CMD accepted. For the argument
          host (the feed must still collect it on the same socket).
 patched: the request is refused; the error frame echoes the argument back
          (so a feed matching on reflected request text would false-positive).
+
+EXEC_BAR (CVE-2013-2347 & co.): [len:4 BE] + 0xFFFE + UTF-16LE fields, each
+NUL-terminated and prefixed by a space: "2", "hpdp1", "0", "", "", "ENU", "11",
+"EXEC_BAR", ten filler fields, <program>, "", <arguments>.
+vuln:    for cmd.exe with the arguments "/c echo <WORD>&set /a <A>*<B>" the
+         reply carries what cmd.exe prints ("<WORD>\r\n" then "<A*B>") as two
+         UTF-16LE frames, like a command whose output arrives in pieces.
+         DP_DELAY_MS delays the reply, as above.
+patched: refused; the error frame echoes the arguments back.
 """
 import os
 import re
@@ -31,6 +41,7 @@ DELAY = int(os.environ.get("DP_DELAY_MS", "0")) / 1000.0
 
 EXEC_HEADER = bytes.fromhex("32000101010101010001000100010001010020323800")
 PERL = b"\\perl.exe\x00 "
+BAR_ARG = re.compile(r"^/c echo ([A-Za-z0-9]{1,32})&set /a ([0-9]{1,6})\*([0-9]{1,6})$")
 PRINT_ARG = re.compile(r"^-eprint\(q\(([A-Za-z0-9]{1,32})\)\.\(([0-9]{1,6})\*([0-9]{1,6})\)\)$")
 
 
@@ -59,6 +70,9 @@ def handle(conn):
         if n == 0 or n > 65536:
             return
         body = recv_exact(conn, n)
+        if body.startswith(b"\xff\xfe"):
+            handle_exec_bar(conn, body[2:])
+            return
         if not body.startswith(EXEC_HEADER):
             return
         rest = body[len(EXEC_HEADER):]
@@ -76,6 +90,24 @@ def handle(conn):
         pass
     finally:
         conn.close()
+
+
+def handle_exec_bar(conn, payload):
+    fields = [f.strip(" ") for f in payload.decode("utf-16-le", "replace").split("\x00")]
+    if len(fields) < 21 or fields[6] != "11" or fields[7] != "EXEC_BAR":
+        return
+    program, args = fields[18], fields[20].strip()
+    if not program.lower().endswith("cmd.exe"):
+        return
+    if not VULN:
+        conn.sendall(frame("[12:1625] Request denied, unauthenticated EXEC_BAR: " + args, "12"))
+        return
+    m = BAR_ARG.match(args)
+    if not m:
+        return
+    time.sleep(DELAY)
+    conn.sendall(frame(m.group(1) + "\r\n", "9"))
+    conn.sendall(frame(str(int(m.group(2)) * int(m.group(3))), "9"))
 
 
 def main():
