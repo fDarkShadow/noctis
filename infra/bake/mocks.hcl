@@ -420,6 +420,7 @@ group "default" {
     "tomcat-ajp-mock",
     "tomcat-jk-mock",
     "tomcat-put-mock",
+    "totaljs-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
     "trombinoscope-mock",
@@ -4149,6 +4150,15 @@ target "tomcat-put-mock" {
   context    = "../docker/tomcat-put-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-put-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "totaljs-mock" {
+  name       = "totaljs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totaljs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totaljs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
