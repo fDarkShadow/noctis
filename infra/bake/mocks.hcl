@@ -412,6 +412,7 @@ group "default" {
     "spring4shell-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
+    "status2k-mock",
     "struts-11776-mock",
     "struts-12611-mock",
     "struts-17530-mock",
@@ -4115,6 +4116,15 @@ target "ssh-terrapin-mock" {
   context    = "../docker/ssh-terrapin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ssh-terrapin-mock:${variant}"]
+}
+
+target "status2k-mock" {
+  name       = "status2k-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/status2k-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/status2k-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "struts-11776-mock" {

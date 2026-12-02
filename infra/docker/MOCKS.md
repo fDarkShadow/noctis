@@ -1256,6 +1256,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ssh-terrapin-mock
 - ssh-terrapin/CVE-2023-48795
 
+## status2k-mock
+- status2k/status2k-multiple-vulnerabilities
+
 ## struts-11776-mock
 - struts/CVE-2018-11776
 

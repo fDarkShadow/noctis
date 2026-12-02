@@ -437,6 +437,7 @@
   "spring-data/CVE-2018-1273.yaml": "2a9fc017ca6e7d29fc27d778dfc2c8ce16144e860aba427f2f2a74a65e29dd5f",
   "spring4shell/CVE-2022-22965.yaml": "1542a3f6d93f1fe40bc1b26ee98ed1427281feb9ece8344e8ab5d6cdd2a4870c",
   "ssh-terrapin/CVE-2023-48795.yaml": "265c67c7b84ee04b790d117504be5d543c0b7cbe90ef9d368fe49c71d9e66b4e",
+  "status2k/status2k-multiple-vulnerabilities.yaml": "64a35c8439d5f0c354d7c7f707c7e0f0a561c3a37258cab6c147cc24488eed7a",
   "struts/CVE-2010-1870.yaml": "9475cd7c704b284ec956466b9d38860e5c9f800ca3ef9cbb2dba6e88888daf38",
   "struts/CVE-2013-1965.yaml": "02093baf42108e0b93e7f8b2b76c58c1e142df8dd9667393a6cadb6ee372ee33",
   "struts/CVE-2016-3081.yaml": "0810f6157d0192c8a641f20f08d0ba426fa602db30cefd8b353302c7b600138d",
