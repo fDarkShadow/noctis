@@ -209,6 +209,7 @@ group "default" {
     "jenkins-1000861-mock",
     "jenkins-cli-mock",
     "jenkins-mock",
+    "jetty-2080-mock",
     "jetty-28169-mock",
     "jetty-webinf-mock",
     "jira-8442-mock",
@@ -2338,6 +2339,15 @@ target "jenkins-mock" {
   context    = "../docker/jenkins-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-mock:${variant}"]
+}
+
+target "jetty-2080-mock" {
+  name       = "jetty-2080-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetty-2080-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetty-2080-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jetty-28169-mock" {

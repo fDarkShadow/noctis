@@ -635,6 +635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/jenkins-anonymous
 - jenkins/CVE-2017-1000353
 
+## jetty-2080-mock
+- jetty/CVE-2015-2080
+
 ## jetty-28169-mock
 - jetty/CVE-2021-28169
 
