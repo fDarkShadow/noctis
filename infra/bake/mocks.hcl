@@ -156,6 +156,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "home-assistant-mock",
+    "hp-data-protector-mock",
     "hugegraph-mock",
     "imap-mock",
     "infusionsoft-gravityforms-mock",
@@ -1781,6 +1782,14 @@ target "home-assistant-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/home-assistant-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-data-protector-mock" {
+  name       = "hp-data-protector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-data-protector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-data-protector-mock:${variant}"]
 }
 
 target "hugegraph-mock" {
