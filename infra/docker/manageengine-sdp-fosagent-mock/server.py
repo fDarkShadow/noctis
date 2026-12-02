@@ -39,8 +39,12 @@ LOGIN_PAGE = (
 
 
 def _resolve(raw):
-    """Mimic java.io.File on the configured OS: '\\' and '/' are separators."""
-    norm = raw.replace("\\", "/").lower()
+    """Mimic java.io.File on the configured OS: '/' is always a separator,
+    '\\' only on Windows (on a Linux JVM it is an ordinary file-name character)."""
+    norm = raw.replace("\\", "/") if TARGET_OS == "windows" else raw
+    norm = norm.lower()
+    if TARGET_OS != "windows" and ".." not in norm.split("/"):
+        return ""  # no real traversal component on Linux → file not found
     if ".." not in norm:
         return None  # in-base file: not relevant to the probe
     if TARGET_OS == "windows" and norm.endswith("windows/win.ini"):
