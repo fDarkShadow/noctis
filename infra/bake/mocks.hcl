@@ -364,6 +364,7 @@ group "default" {
     "tomcat-12617-mock",
     "tomcat-admin-mock",
     "tomcat-ajp-mock",
+    "tomcat-jk-mock",
     "tomcat-put-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
@@ -3583,6 +3584,15 @@ target "tomcat-ajp-mock" {
   context    = "../docker/tomcat-ajp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-ajp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-jk-mock" {
+  name       = "tomcat-jk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-jk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-jk-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
