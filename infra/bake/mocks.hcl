@@ -178,6 +178,7 @@ group "default" {
     "home-assistant-mock",
     "hp-data-protector-mock",
     "hugegraph-mock",
+    "ibm-symphony-mock",
     "icingaweb2-mock",
     "imap-mock",
     "infusionsoft-gravityforms-mock",
@@ -2051,6 +2052,15 @@ target "hugegraph-mock" {
   context    = "../docker/hugegraph-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hugegraph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-symphony-mock" {
+  name       = "ibm-symphony-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-symphony-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-symphony-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
