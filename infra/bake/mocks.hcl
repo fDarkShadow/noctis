@@ -182,6 +182,7 @@ group "default" {
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-mock",
+    "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "juniper-junos-mock",
     "jupyter-mock",
@@ -1995,6 +1996,15 @@ target "joomla-mock" {
   context    = "../docker/joomla-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-session-rce-mock" {
+  name       = "joomla-session-rce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-session-rce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-session-rce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
