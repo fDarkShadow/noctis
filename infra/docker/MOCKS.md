@@ -737,6 +737,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nuuo-nvrmini2-11523-mock
 - nuuo/CVE-2018-11523
 
+## nuuo-nvrmini2-5674-mock
+- nuuo/CVE-2016-5674
+
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
 
