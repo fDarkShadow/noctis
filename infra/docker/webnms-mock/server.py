@@ -9,7 +9,7 @@ WEBNMS_OS=linux|windows  which fake filesystem the vuln mode exposes.
 import os
 import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
@@ -60,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(403, "<html><body>Access denied: invalid fileName</body></html>")
             return
         # 5.2 / 5.2 SP1: joined to the install dir, `..` resolved by the filesystem.
-        path = posixpath.normpath(posixpath.join(INSTALL_DIR, unquote(name).replace("\\", "/")))
+        path = posixpath.normpath(posixpath.join(INSTALL_DIR, name.replace("\\", "/")))
         content = FILES.get(path.lower())
         if content is None:
             self._send(404, "<html><body>File not found: %s</body></html>" % name.replace("<", "&lt;"))
@@ -80,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._send(404, "<html><body>Not found</body></html>")
 
-    def do_HEAD(self):
+    def do_POST(self):
         self.do_GET()
 
 
