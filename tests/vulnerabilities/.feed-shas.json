@@ -361,6 +361,7 @@
   "oracle-oam/CVE-2021-35587.yaml": "17b1b6f9e622be777dcbdba2d934732605bcd53c8fac5ef09d4af7b61eb4e973",
   "oracle-reports/CVE-2012-3152.yaml": "f301b89876b079a00112e67351920575d8ad98578acadee1b5284e6fc16c2c51",
   "oracle-reports/CVE-2012-3153.yaml": "aec9a63f480faf2719e0658ca8ab88f2352dbb2a89b91e9073b616d96bbfa9bb",
+  "ortro/CVE-2009-4519.yaml": "d6d7c04127f902ca15df91b0ece879cf2623b059c54c041e0c2c13c88fae3922",
   "owncloud-graphapi/CVE-2023-49103.yaml": "ff4bd3ec1baa3ba45626a61ec6a1c5a20c48e5f7e0d1d3b144bb5ba8db0460cf",
   "pandora-fms/CVE-2010-4278.yaml": "bc08bfc1a2a63f300b06a02bc043db16295d670ff9d053867fc0e373506d0c27",
   "pandora-fms/CVE-2014-125115.yaml": "6e28baa8b82672cd23172110a23e9240b344e27ee0a47f4d6afbfe9382f288d4",
