@@ -393,6 +393,7 @@
   "sap-netweaver/webdynpro-unauth-user-disclosure.yaml": "6da6c328f5e98cfab216ffc86941d7ed6e73b6c882788b652e18157a12a41383",
   "sap-solman/CVE-2020-6207.yaml": "30130b51683bc75ad1153ac01a14297c80e2437db44310758cc324230847cf9d",
   "screenconnect/CVE-2024-1709.yaml": "80cfa6cc3f8577b9216ec5dc8f6e6a0195f18bec36da354a089b724096c3067d",
+  "seagate-blackarmor/seagate-blackarmor-backupmgt-rce.yaml": "5c16e3d35ee8d2c5ceee6d4106b3e27cee2c542ff67b2fb07456199136a0587d",
   "servicenow/CVE-2024-4879.yaml": "e4b8412fc98d0e24320b0e841396543decf96c3a712a8d4d791810bdc71aeb74",
   "servicenow/CVE-2024-5217.yaml": "21bdd8a9952975effce9c7d022e1f0cc89de3a1397d6097577bc0a177ffd9aec",
   "servision/CVE-2015-0930.yaml": "7d0e46f105583b9047a532499fe1ed039bf1740bbab5f7bdbb6bba1852bfc2f4",
