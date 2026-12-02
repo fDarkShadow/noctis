@@ -63,6 +63,7 @@ group "default" {
     "coldfusion-15961-mock",
     "coldfusion-26360-mock",
     "coldfusion-2861-mock",
+    "coldfusion-3960-mock",
     "coldfusion-48282-mock",
     "coldfusion-authbypass-mock",
     "coldfusion-mock",
@@ -968,6 +969,15 @@ target "coldfusion-2861-mock" {
   context    = "../docker/coldfusion-2861-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldfusion-2861-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldfusion-3960-mock" {
+  name       = "coldfusion-3960-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-3960-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-3960-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
