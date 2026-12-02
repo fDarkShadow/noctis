@@ -1,0 +1,10 @@
+---
+- name: "Zyxel NAS /cmd,/ck6fup6/ favicon.ico authentication bypass (CVE-2023-4473, CVE-2023-4474)"
+  hosts: zyxel_nas_favicon_auth_bypass
+  gather_facts: false
+  vars:
+    cve_id: "zyxel-nas-favicon-auth-bypass"
+    expected_cves: ["CVE-2023-4473", "CVE-2023-4474"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zyxel/zyxel-nas-favicon-auth-bypass.yaml"
+  roles:
+    - common_docker
