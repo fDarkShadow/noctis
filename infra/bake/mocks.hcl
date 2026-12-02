@@ -111,6 +111,7 @@ group "default" {
     "dokeos-mock",
     "dolibarr-mock",
     "draytek-8515-mock",
+    "drobo-drobopix-mock",
     "drupal-3704-mock",
     "drupal-6340-mock",
     "drupal-7600-mock",
@@ -1395,6 +1396,15 @@ target "draytek-8515-mock" {
   context    = "../docker/draytek-8515-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/draytek-8515-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "drobo-drobopix-mock" {
+  name       = "drobo-drobopix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drobo-drobopix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drobo-drobopix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

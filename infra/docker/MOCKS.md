@@ -334,6 +334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
+## drobo-drobopix-mock
+- drobo/drobopix-demo-rce
+
 ## drupal-3704-mock
 - drupal/CVE-2014-3704
 
