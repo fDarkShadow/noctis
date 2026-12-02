@@ -16,12 +16,59 @@
 #
 # Patched mode simulates a server with the invoker war undeployed / ReadOnlyAccessFilter
 # removed: the invoker endpoints return 404 (GET) or 403 (POST) and NEVER beacon.
+#
+# Also mocks jboss/jboss-console-auth-bypass (CVE-2010-0738 / CVE-2010-1428 /
+# CVE-2010-1429 / CVE-2008-3273):
+#
+#   * Vuln mode: /jmx-console/* and /web-console/* sit behind a security-constraint that
+#     only lists GET and POST — those verbs get 401, every other verb (PUT, HEAD) reaches
+#     the page unauthenticated. checkJNDI.jsp / ServerInfo.jsp render their pages,
+#     HtmlAdaptor answers, unknown console paths give 404. /status lists the deployed
+#     web contexts without authentication.
+#   * Vuln mode with JBOSS_CONSOLE_MODE=head_only: a jmx-console without checkJNDI.jsp
+#     (404), no web-console and no status servlet — only the HEAD-on-HtmlAdaptor bypass
+#     remains, exercising the feed's fallback branch.
+#   * Patched mode: the constraint covers every verb — 401 for all methods on the
+#     consoles and on /status.
 import os
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("JBOSS_MODE", "patched") == "vuln"
+HEAD_ONLY = os.environ.get("JBOSS_CONSOLE_MODE", "full") == "head_only"
+
+CONSOLE_PREFIXES = ("/jmx-console", "/web-console")
+
+UNAUTH_PAGE = (
+    "<html><head><title>JBoss Web - Error report</title></head><body>"
+    "<h1>HTTP Status 401 - </h1><p>This request requires HTTP authentication ().</p>"
+    "</body></html>"
+)
+
+CHECK_JNDI_PAGE = (
+    "<html><head><title>JNDI Check</title></head><body>"
+    "<h1>JNDI Checking for host 127.0.0.1</h1>"
+    "<p>InitialContext: OK, java:comp/env lookup OK</p></body></html>"
+)
+
+WEB_SERVERINFO_PAGE = (
+    "<html><head><title>JBoss Management Console - Server Information</title></head>"
+    "<body><!-- org.jboss.console.ServerInfo --><h2>Server Info</h2>"
+    "<p>Version: 4.2.3.GA</p></body></html>"
+)
+
+HTMLADAPTOR_PAGE = (
+    "<html><head><title>MBean Inspector</title></head><body>"
+    "<h2>MBean Name: jboss.system:type=ServerInfo</h2></body></html>"
+)
+
+STATUS_PAGE = (
+    "<html><head><title>Tomcat Status</title></head><body>"
+    "<h1>JVM</h1><p>Free memory: 120 MB Total memory: 256 MB</p>"
+    "<h1>Application list</h1><p>localhost/jmx-console localhost/web-console "
+    "localhost/invoker</p></body></html>"
+)
 
 INVOKER_PATHS = ("/invoker/readonly", "/invoker/JMXInvokerServlet")
 
@@ -84,7 +131,71 @@ class Handler(BaseHTTPRequestHandler):
     def _path(self):
         return self.path.split("?", 1)[0].rstrip("/") or "/"
 
+    def _console(self, method):
+        """Console / status routing. Returns True when the request was handled."""
+        path = self._path()
+        in_console = any(path == p or path.startswith(p + "/") for p in CONSOLE_PREFIXES)
+        if not in_console and path != "/status":
+            return False
+        body_out = method != "HEAD"
+        if not VULN_MODE:
+            # Patched: the constraint covers every verb.
+            self._reply(401, UNAUTH_PAGE, body_out, auth=True)
+            return True
+        if path == "/status":
+            if HEAD_ONLY:
+                self._reply(404, "<html><body>Not Found</body></html>", body_out)
+            elif method == "GET":
+                self._reply(200, STATUS_PAGE, body_out)
+            else:
+                self._reply(405, "<html><body>Method Not Allowed</body></html>", body_out)
+            return True
+        if method in ("GET", "POST"):
+            # The only verbs the vulnerable security-constraint lists.
+            self._reply(401, UNAUTH_PAGE, body_out, auth=True)
+            return True
+        # Any other verb bypasses the constraint.
+        if path == "/jmx-console/checkJNDI.jsp" and not HEAD_ONLY:
+            self._reply(200, CHECK_JNDI_PAGE, body_out)
+        elif path == "/web-console/ServerInfo.jsp" and not HEAD_ONLY:
+            self._reply(200, WEB_SERVERINFO_PAGE, body_out)
+        elif path == "/jmx-console/HtmlAdaptor" and method == "HEAD":
+            # HtmlAdaptor only implements doGet/doPost; HEAD maps to doGet.
+            self._reply(200, HTMLADAPTOR_PAGE, body_out)
+        elif path == "/jmx-console/HtmlAdaptor":
+            self._reply(405, "<html><body>Method Not Allowed</body></html>", body_out)
+        else:
+            self._reply(404, "<html><body>Not Found</body></html>", body_out)
+        return True
+
+    def _reply(self, code, body, body_out, auth=False):
+        body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html")
+        if auth:
+            self.send_header("WWW-Authenticate", 'Basic realm="JBoss JMX Console"')
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if body_out:
+            self.wfile.write(body)
+
+    def _drain(self):
+        length = int(self.headers.get("Content-Length", 0) or 0)
+        if length:
+            self.rfile.read(length)
+
+    def do_HEAD(self):
+        if not self._console("HEAD"):
+            self._reply(404, "<html><body>Not Found</body></html>", False)
+
+    def do_PUT(self):
+        self._drain()
+        if not self._console("PUT"):
+            self._reply(404, "<html><body>Not Found</body></html>", True)
+
     def do_GET(self):
+        if self._console("GET"):
+            return
         path = self._path()
         if path in INVOKER_PATHS:
             if VULN_MODE:
@@ -103,6 +214,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self._path()
         length = int(self.headers.get("Content-Length", 0) or 0)
         body = self.rfile.read(length) if length else b""
+        if self._console("POST"):
+            return
         if path in INVOKER_PATHS:
             if VULN_MODE:
                 # ReadOnlyAccessFilter feeds the body to readObject(): deserializing the
