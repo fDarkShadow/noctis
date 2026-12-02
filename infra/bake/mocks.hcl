@@ -384,6 +384,7 @@ group "default" {
     "vnc-mock",
     "webjump-mock",
     "weblogic-14750-mock",
+    "weblogic-21371-mock",
     "weblogic-2725-mock",
     "weblogic-4852-mock",
     "weblogic-mock",
@@ -3759,6 +3760,15 @@ target "weblogic-14750-mock" {
   context    = "../docker/weblogic-14750-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weblogic-14750-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weblogic-21371-mock" {
+  name       = "weblogic-21371-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-21371-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-21371-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
