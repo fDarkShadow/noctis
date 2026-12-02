@@ -485,6 +485,7 @@ group "default" {
     "wp-spider-calendar-mock",
     "wp-symposium-mock",
     "wp-userpro-16562-mock",
+    "wp-videowhisper-1905-mock",
     "wso2-29464-mock",
     "x11-mock",
     "xwiki-mock",
@@ -4751,6 +4752,15 @@ target "wp-userpro-16562-mock" {
   context    = "../docker/wp-userpro-16562-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-userpro-16562-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-videowhisper-1905-mock" {
+  name       = "wp-videowhisper-1905-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-videowhisper-1905-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-videowhisper-1905-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
