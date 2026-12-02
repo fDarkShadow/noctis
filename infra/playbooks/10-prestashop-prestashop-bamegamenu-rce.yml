@@ -1,0 +1,10 @@
+---
+- name: "CVE-2018-8823 / CVE-2018-8824 — PrestaShop Responsive Mega Menu ajax_phpcode.php PHP code injection"
+  hosts: prestashop_bamegamenu_rce
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2018-8823"
+    expected_cves: ["CVE-2018-8823", "CVE-2018-8824"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/prestashop/prestashop-bamegamenu-rce.yaml"
+  roles:
+    - common_docker

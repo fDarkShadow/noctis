@@ -1,0 +1,10 @@
+---
+- name: "majordomo2-help-traversal — Majordomo2 mj_wwwusr help directory traversal (CVE-2011-0049 / CVE-2011-0063)"
+  hosts: majordomo2_help_traversal
+  gather_facts: false
+  vars:
+    cve_id: "majordomo2-help-traversal"
+    expected_cves: ["CVE-2011-0049", "CVE-2011-0063"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/majordomo2/majordomo2-help-traversal.yaml"
+  roles:
+    - common_docker
