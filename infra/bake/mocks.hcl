@@ -388,7 +388,6 @@ group "default" {
     "weblogic-4852-mock",
     "weblogic-mock",
     "webmin-mock",
-    "webnms-mock",
     "websphere-mock",
     "whatsupgold-mock",
     "whatsupgold-sqli-mock",
@@ -3796,15 +3795,6 @@ target "webmin-mock" {
   context    = "../docker/webmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webmin-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "webnms-mock" {
-  name       = "webnms-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/webnms-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/webnms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

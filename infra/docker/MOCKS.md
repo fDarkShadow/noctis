@@ -1175,9 +1175,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webmin-mock
 - webmin/CVE-2019-15107
 
-## webnms-mock
-- webnms/CVE-2016-6601
-
 ## websphere-mock
 - websphere/CVE-2015-7450
 
