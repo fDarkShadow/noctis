@@ -1,0 +1,9 @@
+- name: "CVE-2016-10107, CVE-2016-10108 — wd-mycloud"
+  hosts: wd_mycloud_unauth_cmd_injection
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2016-10107, CVE-2016-10108"
+    expected_cves: ["CVE-2016-10107", "CVE-2016-10108"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wd-mycloud/wd-mycloud-unauth-cmd-injection.yaml"
+  roles:
+    - common_docker

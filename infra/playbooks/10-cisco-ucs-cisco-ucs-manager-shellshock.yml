@@ -1,0 +1,10 @@
+---
+- name: "cisco-ucs-manager-shellshock — Cisco UCS Manager Shellshock RCE via isSamInstalled.cgi"
+  hosts: cisco_ucs_manager_shellshock
+  gather_facts: false
+  vars:
+    cve_id: "cisco-ucs-manager-shellshock"
+    expected_cves: ["CVE-2014-6271", "CVE-2014-6278"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-ucs/cisco-ucs-manager-shellshock.yaml"
+  roles:
+    - common_docker
