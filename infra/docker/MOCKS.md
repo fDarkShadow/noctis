@@ -535,6 +535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/jenkins-anonymous
 - jenkins/CVE-2017-1000353
 
+## jetty-webinf-mock
+- jetty/web-inf-dot-encoding-disclosure
+
 ## jira-mock
 - jira/CVE-2021-26086
 
