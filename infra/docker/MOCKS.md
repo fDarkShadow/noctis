@@ -1330,6 +1330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zerocms-mock
 - zerocms/CVE-2014-4034
 
+## zeroshell-12725-mock
+- zeroshell/CVE-2019-12725
+
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
 
