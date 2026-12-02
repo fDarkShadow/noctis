@@ -1,0 +1,10 @@
+---
+- name: "web-inf-dot-encoding-disclosure — '/%2e/WEB-INF/' information disclosure (Jetty / Jira)"
+  hosts: web_inf_dot_encoding_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "web-inf-dot-encoding-disclosure"
+    expected_cves: ["CVE-2020-29453", "CVE-2021-28164", "CVE-2021-34429"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jetty/web-inf-dot-encoding-disclosure.yaml"
+  roles:
+    - common_docker
