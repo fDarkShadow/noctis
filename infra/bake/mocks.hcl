@@ -7,6 +7,7 @@ group "default" {
     "activemq-3088-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
+    "adobe-aem-mock",
     "advantech-mock",
     "airflow-13927-mock",
     "ajaxportal-mock",
@@ -562,6 +563,15 @@ target "activemq-mock" {
   context    = "../docker/activemq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-mock:${variant}"]
+}
+
+target "adobe-aem-mock" {
+  name       = "adobe-aem-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adobe-aem-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adobe-aem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "advantech-mock" {
