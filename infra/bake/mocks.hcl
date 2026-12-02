@@ -219,6 +219,7 @@ group "default" {
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-7269-mock",
     "microsoft-omi-38647-mock",
+    "mikrotik-winbox-mock",
     "minio-mock",
     "mirth-connect-mock",
     "mobileiron-mock",
@@ -2320,6 +2321,14 @@ target "microsoft-omi-38647-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-omi-38647-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mikrotik-winbox-mock" {
+  name       = "mikrotik-winbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mikrotik-winbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mikrotik-winbox-mock:${variant}"]
 }
 
 target "minio-mock" {
