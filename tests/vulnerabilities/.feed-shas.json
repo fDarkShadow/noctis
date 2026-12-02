@@ -168,6 +168,7 @@
   "general/vnc-no-auth.yaml": "56d2c6d3cf62dfe6f071543c9e2dc424a0e66e9a87405aaf43b144683659eed9",
   "general/x11-open.yaml": "90e434a5326a58456da73cad8962f4d6a95b682900e53529022c6ef206fd4fd1",
   "general/zookeeper-4lw-exposed.yaml": "75d4276844060cda1b6b89fcae4af6bb8585b5484bd5a0d14469fd5a353f8335",
+  "generic-http/generic-http-param-dir-traversal.yaml": "16d12033270cefa6fc6de97b2a8b5e0638307c71962c7ef5a0aebffb0fc2325d",
   "geoserver/CVE-2024-36401.yaml": "8f565e947ea12d0c016756ad263e996bdd524da0f3cf61d67cca434955a62328",
   "gitlab/CVE-2021-22175.yaml": "c385a0d39e0acd80929ea35db07ca0bf5ae3e3f6d5a6953340012233dd2667b9",
   "gitlab/CVE-2021-22205.yaml": "388619520a3e002d3da00e8460f2085681a262d09128389b17aaae1a7e1d9c0f",
