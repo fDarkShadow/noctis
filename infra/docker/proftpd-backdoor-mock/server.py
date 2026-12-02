@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ProFTPD 1.3.3c backdoor control-channel mock for CVE-2010-20103.
+r"""ProFTPD 1.3.3c backdoor control-channel mock for CVE-2010-20103.
 
 Pure protocol simulation — no subprocess, no exec, no os.system. The "shell"
 below only understands `echo` with literal text and `$((A*B))` / `$((A+B))`
@@ -9,6 +9,9 @@ Modes (PROFTPD_MODE):
   vuln     backdoored 1.3.3c: `HELP ACIDBITCHEZ` gets no FTP reply and switches
            the connection to a (simulated) root shell that evaluates the
            arithmetic expansion of every following `echo` line.
+  PROFTPD_SHELL=bourne (with vuln) models a pre-POSIX Bourne /bin/sh
+           (e.g. Solaris 10): no $(( )) expansion, but `expr A \* B` in
+           backticks works — exercises the feed's legacy-shell command.
   patched  clean ProFTPD 1.3.3c (same banner): `HELP ACIDBITCHEZ` -> 502, and an
            `echo ...` line -> `500 ECHO ... not understood`, which reflects the
            literal `$((A*B))` text but never evaluates it.
@@ -24,7 +27,9 @@ VULN = os.environ.get("PROFTPD_MODE", "patched") == "vuln"
 PORT = int(os.environ.get("FTP_PORT", "21"))
 
 BANNER = b"220 ProFTPD 1.3.3c Server (NOCTIS backdoor mock) [127.0.0.1]\r\n"
+BOURNE = os.environ.get("PROFTPD_SHELL", "posix") == "bourne"
 ARITH = re.compile(r"\$\(\(\s*(\d+)\s*([*+])\s*(\d+)\s*\)\)")
+EXPR = re.compile(r"`expr\s+(\d+)\s+\\?\*\s+(\d+)\s*`")
 
 
 def fake_shell(line):
@@ -36,6 +41,11 @@ def fake_shell(line):
             continue
         if cmd == "echo" or cmd.startswith("echo "):
             arg = cmd[5:]
+            arg = EXPR.sub(lambda m: str(int(m.group(1)) * int(m.group(2))), arg)
+            if BOURNE:
+                if "$((" in arg:
+                    out.append("sh: syntax error: `(' unexpected\n")
+                    continue
             arg = ARITH.sub(
                 lambda m: str(int(m.group(1)) * int(m.group(3)) if m.group(2) == "*"
                               else int(m.group(1)) + int(m.group(3))),
