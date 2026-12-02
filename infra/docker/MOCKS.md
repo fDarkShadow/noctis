@@ -972,6 +972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## primefaces-1000486-mock
 - primefaces/CVE-2017-1000486
 
+## proftpd-backdoor-mock
+- proftpd/CVE-2010-20103
+
 ## proftpd-mock
 - proftpd/CVE-2015-3306
 

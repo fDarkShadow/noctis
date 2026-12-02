@@ -321,6 +321,7 @@ group "default" {
     "pragyan-cms-mock",
     "prestashop-bamegamenu-mock",
     "primefaces-1000486-mock",
+    "proftpd-backdoor-mock",
     "proftpd-mock",
     "projectsend-mock",
     "prometheus-mock",
@@ -3272,6 +3273,14 @@ target "primefaces-1000486-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/primefaces-1000486-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "proftpd-backdoor-mock" {
+  name       = "proftpd-backdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/proftpd-backdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/proftpd-backdoor-mock:${variant}"]
 }
 
 target "proftpd-mock" {
