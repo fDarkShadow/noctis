@@ -1,0 +1,284 @@
+uid: 926a29f4-aa15-4a76-ac0b-e88c6eeb8c79
+name: "JBoss jmx-console / web-console HTTP verb tampering auth bypass and status servlet disclosure"
+description: |
+  Red Hat JBoss AS / EAP protects the jmx-console and web-console with a
+  security-constraint that only lists the GET and POST methods, so any other
+  HTTP verb reaches the protected servlets and JSPs without authentication
+  (CVE-2010-0738 for jmx-console, CVE-2010-1428 for web-console). The status
+  servlet additionally lists the deployed web contexts to anyone
+  (CVE-2008-3273, regressed as CVE-2010-1429). Detection replays the bypass
+  on read-only pages and reports only when a GET of the same resource is
+  refused (401/403) while the other verb returns the protected content.
+cves: [CVE-2010-0738, CVE-2010-1428, CVE-2010-1429, CVE-2008-3273]
+# Severity reflects impact, not NVD's base score (NVD scores CVE-2010-0738 v3.1 5.3,
+# the others only v2 5.0): the jmx-console bypass lets HEAD invoke any MBean operation,
+# e.g. MainDeployer.deploy of a remote WAR -> unauthenticated RCE, exploited in the wild
+# (CISA KEV, ransomware). Per-finding cvss/severity below are noctis estimates.
+cvss: 9.8
+severity: critical
+confidence_base: 0.30
+# One category per feed: the /status disclosure finding is also tagged auth-bypass, so
+# exclude_categories: [auth-bypass] skips it too.
+category: auth-bypass
+tags: [jboss, jmx-console, web-console, verb-tampering, auth-bypass, info-disclosure, kev, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-0738"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-1428"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-1429"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2008-3273"
+  - "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  - "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/scanner/http/jboss_vulnscan.rb"
+
+# Ported from OpenVAS/Greenbone NVT 2010/gb_jboss_enterprise_application_server_39710.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.100610, GPL-2.0-only): GET /jmx-console must be refused,
+# then PUT /jmx-console/checkJNDI.jsp must return 200 with "JNDI Check</title>" and
+# "JNDI Checking for host".
+#
+# Proof of exploitation (benign): the auth bypass is exercised for real — the protected
+# JSP is executed and its dynamic output comes back without credentials. Only read-only
+# pages are requested (checkJNDI.jsp, ServerInfo.jsp, MBean inspection, /status); no
+# MBean operation is invoked, nothing is deployed or written. A blind OOB proof would
+# need an MBean operation that fetches a URL (MainDeployer.deploy), which leaves state
+# on the target, so it is deliberately not used.
+#
+# Improvements over the NASL:
+#   * The refusal baseline is a GET of the SAME resource that is then tampered with.
+#     The NASL checks GET /jmx-console (no trailing slash), which a real JBoss answers
+#     with a 302 to /jmx-console/ before the auth valve runs — the NASL then exits and
+#     misses the vulnerable host.
+#   * Fallback for consoles without checkJNDI.jsp: HEAD of the HtmlAdaptor MBean
+#     inspection page (the verb real exploits use) returns 200 while GET of the same URL
+#     is refused, and a HEAD of a non-existent console path is NOT 200 (rules out a server
+#     answering 200 to every HEAD). Status-only proof, so QoD 70.
+#   * CVE-2010-1428 (web-console) and CVE-2010-1429 / CVE-2008-3273 (status servlet),
+#     named by the NASL but never tested by it, are proved separately, each finding
+#     carrying only the CVE(s) it proves.
+
+steps:
+  # Pre-initialise every stored result read by a script: a failed request leaves
+  # `store_as` unset, and an undefined variable aborts the whole test.
+  - id: init-jmx-get
+    action: set_var
+    var_name: jmx_get
+    var_value: {status: 0, body: ""}
+  - id: init-jmx-put
+    action: set_var
+    var_name: jmx_put
+    var_value: {status: 0, body: ""}
+  - id: init-head
+    action: set_var
+    var_name: hta_head
+    var_value: {status: 0, body: ""}
+  - id: init-head-get
+    action: set_var
+    var_name: hta_get
+    var_value: {status: 0, body: ""}
+  - id: init-head-ctrl
+    action: set_var
+    var_name: hta_ctrl
+    var_value: {status: 0, body: ""}
+  - id: init-web-get
+    action: set_var
+    var_name: web_get
+    var_value: {status: 0, body: ""}
+  - id: init-web-put
+    action: set_var
+    var_name: web_put
+    var_value: {status: 0, body: ""}
+  - id: init-status
+    action: set_var
+    var_name: status_resp
+    var_value: {status: 0, body: ""}
+
+  # ── CVE-2010-0738 — jmx-console ───────────────────────────────────────────
+
+  # 1. Baseline: GET of the protected JSP must be refused.
+  - id: jmx-get
+    action: http_request
+    method: GET
+    path: /jmx-console/checkJNDI.jsp
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: jmx_get
+
+  # 2. Verb tampering: PUT is outside the GET/POST-only security-constraint, so the
+  #    JSP runs without authentication. The JSP only reads JNDI; the PUT carries no body.
+  - id: jmx-put
+    action: http_request
+    condition: "jmx_get.status == 401 || jmx_get.status == 403"
+    method: PUT
+    path: /jmx-console/checkJNDI.jsp
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: jmx_put
+
+  - id: jmx-eval
+    action: script
+    store_as: jmx
+    code: |
+      let refused = jmx_get.status == 401 || jmx_get.status == 403;
+      let b = if type_of(jmx_put.body) == "string" { jmx_put.body } else { "" };
+      let ok = refused && jmx_put.status == 200
+        && b.contains("JNDI Check</title>") && b.contains("JNDI Checking for host");
+      #{ vulnerable: ok, get_status: jmx_get.status, put_status: jmx_put.status }
+
+  - id: jmx-report
+    action: match
+    source: jmx.vulnerable
+    pattern: "^true$"
+    on_match:
+      finding:
+        cves: [CVE-2010-0738]
+        cvss: 9.8
+        severity: critical
+        title: "JBoss jmx-console authentication bypass via HTTP verb tampering (CVE-2010-0738)"
+        confidence_delta: 0.55   # 0.30 + 0.55 = 0.85
+        qod: 75
+        evidence: "GET /jmx-console/checkJNDI.jsp refused (HTTP {{jmx.get_status}}) but PUT returned HTTP {{jmx.put_status}} with the executed 'JNDI Check' page — protected jmx-console JSP ran without authentication"
+
+  # 3. Fallback when checkJNDI.jsp did not prove it: HEAD of the HtmlAdaptor MBean
+  #    inspection page (read-only) vs GET of the same URL, plus a HEAD control.
+  - id: hta-head
+    action: http_request
+    condition: "jmx.vulnerable == false"
+    method: HEAD
+    path: "/jmx-console/HtmlAdaptor?action=inspectMBean&name=jboss.system:type=ServerInfo"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hta_head
+
+  - id: hta-get
+    action: http_request
+    condition: "jmx.vulnerable == false && hta_head.status == 200"
+    method: GET
+    path: "/jmx-console/HtmlAdaptor?action=inspectMBean&name=jboss.system:type=ServerInfo"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hta_get
+
+  - id: hta-ctrl
+    action: http_request
+    condition: "jmx.vulnerable == false && hta_head.status == 200"
+    method: HEAD
+    path: "/jmx-console/noctis-{{oob_token}}.jsp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hta_ctrl
+
+  - id: hta-eval
+    action: script
+    store_as: hta
+    code: |
+      let ok = jmx.vulnerable == false && hta_head.status == 200
+        && (hta_get.status == 401 || hta_get.status == 403)
+        && hta_ctrl.status != 0 && hta_ctrl.status != 200;
+      #{ vulnerable: ok, head_status: hta_head.status, get_status: hta_get.status, ctrl_status: hta_ctrl.status }
+
+  - id: hta-report
+    action: match
+    source: hta.vulnerable
+    pattern: "^true$"
+    on_match:
+      finding:
+        cves: [CVE-2010-0738]
+        cvss: 9.8
+        severity: critical
+        title: "JBoss jmx-console authentication bypass via HTTP verb tampering (CVE-2010-0738)"
+        confidence_delta: 0.40   # 0.30 + 0.40 = 0.70
+        qod: 70
+        evidence: "HEAD /jmx-console/HtmlAdaptor?action=inspectMBean&name=jboss.system:type=ServerInfo answered HTTP {{hta.head_status}} while GET of the same URL was refused (HTTP {{hta.get_status}}); HEAD of a non-existent console path answered HTTP {{hta.ctrl_status}}"
+
+  # ── CVE-2010-1428 — web-console ───────────────────────────────────────────
+
+  - id: web-get
+    action: http_request
+    method: GET
+    path: /web-console/ServerInfo.jsp
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: web_get
+
+  - id: web-put
+    action: http_request
+    condition: "web_get.status == 401 || web_get.status == 403"
+    method: PUT
+    path: /web-console/ServerInfo.jsp
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: web_put
+
+  - id: web-eval
+    action: script
+    store_as: web
+    code: |
+      let refused = web_get.status == 401 || web_get.status == 403;
+      let b = if type_of(web_put.body) == "string" { web_put.body } else { "" };
+      let ok = refused && web_put.status == 200
+        && (b.contains("JBoss Management Console") || b.contains("Application Server"));
+      #{ vulnerable: ok, get_status: web_get.status, put_status: web_put.status }
+
+  - id: web-report
+    action: match
+    source: web.vulnerable
+    pattern: "^true$"
+    on_match:
+      finding:
+        cves: [CVE-2010-1428]
+        cvss: 7.5
+        severity: high
+        title: "JBoss web-console authentication bypass via HTTP verb tampering (CVE-2010-1428)"
+        confidence_delta: 0.55   # 0.30 + 0.55 = 0.85
+        qod: 75
+        evidence: "GET /web-console/ServerInfo.jsp refused (HTTP {{web.get_status}}) but PUT returned HTTP {{web.put_status}} with the JBoss Management Console server-info page — protected web-console JSP ran without authentication"
+
+  # ── CVE-2010-1429 / CVE-2008-3273 — status servlet ────────────────────────
+
+  - id: status-get
+    action: http_request
+    method: GET
+    path: "/status?full=true"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: status_resp
+
+  - id: status-eval
+    action: script
+    store_as: st
+    code: |
+      let b = if type_of(status_resp.body) == "string" { status_resp.body } else { "" };
+      let ok = status_resp.status == 200
+        && b.contains("<title>Tomcat Status</title>") && b.contains("localhost/");
+      #{ vulnerable: ok, status: status_resp.status }
+
+  - id: status-report
+    action: match
+    source: st.vulnerable
+    pattern: "^true$"
+    on_match:
+      finding:
+        cves: [CVE-2010-1429, CVE-2008-3273]
+        cvss: 5.3
+        severity: medium
+        title: "JBoss status servlet discloses deployed web contexts (CVE-2010-1429 / CVE-2008-3273)"
+        confidence_delta: 0.55   # 0.30 + 0.55 = 0.85
+        qod: 75
+        evidence: "GET /status?full=true answered HTTP {{st.status}} without authentication with the 'Tomcat Status' page listing the deployed web contexts"

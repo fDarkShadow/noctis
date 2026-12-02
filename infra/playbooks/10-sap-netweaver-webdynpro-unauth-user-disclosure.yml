@@ -1,0 +1,10 @@
+---
+- name: "SAP NetWeaver AS Java — unauthenticated Web Dynpro user disclosure (RTC chat / Universal Worklist)"
+  hosts: sap_webdynpro_unauth
+  gather_facts: false
+  vars:
+    cve_id: "webdynpro-unauth-user-disclosure"
+    expected_cves: ["CVE-2016-2388", "CVE-2016-3973"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sap-netweaver/webdynpro-unauth-user-disclosure.yaml"
+  roles:
+    - common_docker

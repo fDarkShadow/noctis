@@ -1,0 +1,9 @@
+- name: "dahua-config-disclosure-pass-the-hash — Dahua config download + pass-the-hash login (CVE-2017-7925, CVE-2017-7927)"
+  hosts: dahua_config_disclosure_pass_the_hash
+  gather_facts: false
+  vars:
+    cve_id: "dahua-config-disclosure-pass-the-hash"
+    expected_cves: ["CVE-2017-7925", "CVE-2017-7927"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dahua/dahua-config-disclosure-pass-the-hash.yaml"
+  roles:
+    - common_docker
