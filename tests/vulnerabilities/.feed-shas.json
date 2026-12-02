@@ -127,6 +127,7 @@
   "fortios/CVE-2024-21762.yaml": "deb34f5e67c66edd847d7f811db574a89fb1a0adf43ad2bd6f08d81c6c119011",
   "fortios/CVE-2024-55591.yaml": "6cf0c2da6b06bb25f2353c992eebb0bc09ded1d2178f3a9b5e650888bae2a2bc",
   "fortiweb/CVE-2025-25257.yaml": "0eaa3aedb9638c2dcb462e2230aad47a619969492ec7bc21d50bbb8b3ec1ebbc",
+  "freeswitch/CVE-2019-19492.yaml": "472bf6530489c4d5d42378e05a18d7ef3e54f3ec0f78751cf0b776e19fefef87",
   "fritzbox/CVE-2024-54767.yaml": "f0bcde038f9111057c6b417fa8891b1321b48cc23c422a3c87b62a5034b699f4",
   "general/CVE-2020-0796.yaml": "f4e99361f2243108571f747867b87ef959b1afc2ecac400cf4b705d91c6008a0",
   "general/cassandra-no-auth.yaml": "ef93169a30c1bdd8fbc3e41013632b4cb1185582ae332a625f2c95ee469c8184",
