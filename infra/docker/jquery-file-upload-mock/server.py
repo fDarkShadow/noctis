@@ -72,7 +72,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path in HANDLERS:
-            self._json({"files": []})
+            # Real handler: GET lists the stored files.
+            self._json({"files": [{"name": n, "size": len(d)} for n, d in STORE.items()]})
         elif path.startswith(FILES_DIR) and path[len(FILES_DIR):] in STORE:
             name = path[len(FILES_DIR):]
             data = STORE[name]
@@ -93,6 +94,9 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(length) if length else b""
         if path not in HANDLERS:
             self._send(404, "Not Found")
+            return
+        if parse_qs(urlparse(self.path).query).get("_method") == ["DELETE"]:
+            self.do_DELETE()
             return
         name, content = parse_upload(self.headers.get("Content-Type"), body)
         if name is None:
