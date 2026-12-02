@@ -310,6 +310,7 @@
   "nagios-xi/CVE-2018-10735.yaml": "5f1abe717db7058ac347af0ea4bdd441019bde130524139e64eaa2083b2dead9",
   "nakivo/CVE-2024-48248.yaml": "e770262f9e34d8d329f3c600de81c1cee8e9d7e22e3a90db7a53d12330136fe9",
   "navis-webaccess/CVE-2016-5817.yaml": "ba0c3fde54d29184f84b366862faec6c51c0cb020da53778389eb29839797875",
+  "netatalk/CVE-2018-1160.yaml": "c1b19aafc4bf5a611e55d06d3c80b38c0dd01b31d42697f3d311b3ddadd5f1d6",
   "netgear-prosafe/CVE-2013-4775.yaml": "55a40938544125151414b7ef6b976b28833dd1715ca9691096554a671c1e16f1",
   "netgear-readynas/netgear-readynas-cmd-injection.yaml": "a9d13aa655ddff8123d43e72ac392d37b9c188dbccfb9087d4e5c612cff8a49a",
   "netgear-routers/CVE-2016-10174.yaml": "89006deb5464d2faef735c32d6bbb91f5cdcdc912b9caffe671ca38ec22f59bb",

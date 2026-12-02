@@ -280,6 +280,7 @@ group "default" {
     "nagios-xi-mock",
     "nakivo-mock",
     "navis-webaccess-mock",
+    "netatalk-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-5649-mock",
@@ -2956,6 +2957,14 @@ target "navis-webaccess-mock" {
   context    = "../docker/navis-webaccess-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/navis-webaccess-mock:${variant}"]
+}
+
+target "netatalk-mock" {
+  name       = "netatalk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netatalk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netatalk-mock:${variant}"]
 }
 
 target "netgear-prosafe-mock" {

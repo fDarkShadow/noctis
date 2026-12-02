@@ -849,6 +849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
 
+## netatalk-mock
+- netatalk/CVE-2018-1160
+
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
 
