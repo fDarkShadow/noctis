@@ -487,6 +487,7 @@ group "default" {
     "wing-ftp-mock",
     "wordpress-dirtrav-mock",
     "workspace-one-mock",
+    "wp-cm-download-manager-mock",
     "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
     "wp-google-maps-10692-mock",
@@ -4776,6 +4777,15 @@ target "workspace-one-mock" {
   context    = "../docker/workspace-one-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/workspace-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-cm-download-manager-mock" {
+  name       = "wp-cm-download-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cm-download-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cm-download-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
