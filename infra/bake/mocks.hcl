@@ -30,6 +30,7 @@ group "default" {
     "bacula-web-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
+    "belkin-mock",
     "beyondtrust-mock",
     "bigip-22986-mock",
     "bigip-46747-mock",
@@ -659,6 +660,15 @@ target "barracuda-mock" {
   context    = "../docker/barracuda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "belkin-mock" {
+  name       = "belkin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/belkin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/belkin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
