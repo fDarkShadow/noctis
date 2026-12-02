@@ -368,6 +368,7 @@ group "default" {
     "roundcube-12641-mock",
     "roundcube-mock",
     "rsync-mock",
+    "ruckus-unleashed-mock",
     "saltstack-16846-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
@@ -3723,6 +3724,15 @@ target "rsync-mock" {
   context    = "../docker/rsync-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rsync-mock:${variant}"]
+}
+
+target "ruckus-unleashed-mock" {
+  name       = "ruckus-unleashed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruckus-unleashed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruckus-unleashed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "saltstack-16846-mock" {

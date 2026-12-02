@@ -1119,6 +1119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rsync-mock
 - general/rsync-anonymous-list
 
+## ruckus-unleashed-mock
+- ruckus-unleashed/CVE-2019-19843
+
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 
