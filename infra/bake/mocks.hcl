@@ -242,6 +242,7 @@ group "default" {
     "netscaler-mock",
     "netscaler-saml-mock",
     "nextjs-mock",
+    "nfs-mock",
     "nostromo-16278-mock",
     "ntp-mock",
     "nuuo-14933-mock",
@@ -2526,6 +2527,15 @@ target "nextjs-mock" {
   context    = "../docker/nextjs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextjs-mock:${variant}"]
+}
+
+target "nfs-mock" {
+  name       = "nfs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nfs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "nostromo-16278-mock" {

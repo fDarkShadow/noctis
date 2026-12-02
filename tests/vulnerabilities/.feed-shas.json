@@ -151,6 +151,7 @@
   "general/memcached-udp-exposed.yaml": "1748bfa4eb3679ccafdf505e4585087bc5624d34e219603d6a5077c6587b1524",
   "general/mongodb-unauth.yaml": "2ea4e944ba5b62cd84b98f8bbb76494587338b94db5f44699513c24841e1546f",
   "general/mqtt-anonymous.yaml": "d53a634bab5effa82c02b49540fe7ed69e229af6bfe14b91fddc9f234820dc2c",
+  "general/nfs-world-readable-export.yaml": "1776c278a89825d4d4cc0b052d097b261a48926274d7957c1dea0b7d2d190fd8",
   "general/ntp-monlist.yaml": "afc76feabcf801d493678dc3a8b2e86a2dbc441797a457f614e8380f6d1bd913",
   "general/pop3-cleartext-auth.yaml": "7e04511fbcb3c0f63fcb442562077663901cfe542e991f55cec83c0e51e1df73",
   "general/postgres-trust-auth.yaml": "6bd106f84c5dc03ae9229905ad0f02b8281cbb47126eeac7be854596c65eb06c",
