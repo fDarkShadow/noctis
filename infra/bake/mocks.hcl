@@ -196,6 +196,7 @@ group "default" {
     "leaguemanager-mock",
     "lexmark-mock",
     "liferay-mock",
+    "lighttpd-mock",
     "linear-emerge-7256-mock",
     "livelycart-mock",
     "livewire-mock",
@@ -2117,6 +2118,15 @@ target "liferay-mock" {
   context    = "../docker/liferay-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liferay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lighttpd-mock" {
+  name       = "lighttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lighttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lighttpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
