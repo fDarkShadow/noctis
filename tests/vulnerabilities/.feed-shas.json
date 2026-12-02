@@ -345,6 +345,7 @@
   "roundcube/CVE-2020-12641.yaml": "633b2718b1fbd94640c2ff297ac7989a108b86d71ed057199134c6b9e7e93034",
   "roundcube/CVE-2023-43770.yaml": "5ec68a8719241956b40502baf9cf67494147d566c1aade257f3af48ec6ce4479",
   "roundcube/CVE-2025-49113.yaml": "4081829d52cc4534ebad6dfdcb002cfa2976370f26a0e5bc102dae9dc58179cd",
+  "ruckus-unleashed/CVE-2019-19843.yaml": "e00cf0cccfafef13a0fc17a09df87e9606f0dfc739c552fe7bf1869bb1467af2",
   "saltstack/CVE-2020-16846.yaml": "9012b8aa9091578953ef840a01e302d8b53b5f56f86fe68be566b35fbefc618d",
   "sap-netweaver/CVE-2025-31324.yaml": "25a3069689d7fe572a88559865d77d46fd95d967c178578b55cb65b4ed1884a1",
   "sap-netweaver/webdynpro-unauth-user-disclosure.yaml": "6da6c328f5e98cfab216ffc86941d7ed6e73b6c882788b652e18157a12a41383",
