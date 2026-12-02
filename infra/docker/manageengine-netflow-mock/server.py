@@ -8,14 +8,22 @@ NETFLOW_MODE=patched  absolute paths and traversal sequences are rejected (403),
                       as in the fixed build.
 
 Run-time knobs for the vuln mode (inventory container_env):
-  NETFLOW_OS=windows|linux     which OS the JVM runs on (default windows): on
-                               Windows "\\" is a separator and "/x" resolves on
-                               the install drive; on Linux "\\" is a plain file-
-                               name character
+  NETFLOW_OS=windows|windows2000|linux   which OS the JVM runs on (default
+                               windows): on Windows "\\" is a separator and "/x"
+                               resolves on the install drive; on Linux "\\" is a
+                               plain file-name character. windows2000 has
+                               C:\\boot.ini and C:\\WINNT\\win.ini (no C:\\windows)
+  NETFLOW_DRIVE=C|D            Windows install drive (default C): drive-relative
+                               paths resolve there; OS files only exist on C:
   NETFLOW_VULN_ENDPOINTS=all|csv|pdf|chart   which servlet is vulnerable (default all)
   NETFLOW_REJECT_RAW=1         answer 400 to a raw "\\" or a literal "../" in the
                                request line (strict connector / WAF) — only the
                                percent-encoded payloads pass
+
+Patched-mode knob:
+  NETFLOW_PATCHED_STYLE=reject|login  reject (default) answers 403/404; login
+                               answers 200 with the login page (a build that
+                               bounces unauthenticated servlet calls to the UI)
 """
 import os
 import posixpath
@@ -28,6 +36,8 @@ VULN_MODE = os.environ.get("NETFLOW_MODE", "patched") == "vuln"
 TARGET_OS = os.environ.get("NETFLOW_OS", "windows").lower()
 VULN_ENDPOINTS = os.environ.get("NETFLOW_VULN_ENDPOINTS", "all").lower()
 REJECT_RAW = os.environ.get("NETFLOW_REJECT_RAW", "0") == "1"
+INSTALL_DRIVE = os.environ.get("NETFLOW_DRIVE", "C").lower()
+PATCHED_STYLE = os.environ.get("NETFLOW_PATCHED_STYLE", "reject").lower()
 
 # DisplayChartPDF resolves filename= under the product's chart directory.
 CHART_DIR = "/opt/ManageEngine/NetFlow/webapps/netflow/reports/charts"
@@ -45,15 +55,26 @@ LOGIN_PAGE = (
     "<html><head><title>Login - Netflow Analyzer</title></head>"
     "<body>ManageEngine NetFlow Analyzer login</body></html>"
 )
-FILES = {"windows": {"/windows/win.ini": WIN_INI}, "linux": {"/etc/passwd": PASSWD}}
+BOOT_INI = (
+    "[boot loader]\r\ntimeout=30\r\ndefault=multi(0)disk(0)rdisk(0)partition(1)\\WINNT\r\n"
+    "[operating systems]\r\nmulti(0)disk(0)rdisk(0)partition(1)\\WINNT=\"Windows 2000 Server\"\r\n"
+)
+FILES = {
+    "windows": {"/windows/win.ini": WIN_INI},
+    "windows2000": {"/winnt/win.ini": WIN_INI, "/boot.ini": BOOT_INI},
+    "linux": {"/etc/passwd": PASSWD},
+}
 
 
 def _open(path, relative_to=None):
     """Mimic java.io.File on the configured OS and return the file content."""
-    if TARGET_OS == "windows":
+    drive = INSTALL_DRIVE
+    if TARGET_OS.startswith("windows"):
         path = path.replace("\\", "/").lower()
         if len(path) > 1 and path[1] == ":":
-            path = path[2:]  # drive letter: single-drive install
+            drive, path = path[0], path[2:]
+        if drive != "c":
+            return None  # OS files live on C: only
     if relative_to is not None and not path.startswith("/"):
         path = posixpath.join(relative_to, path)
     if not path.startswith("/"):
@@ -96,6 +117,9 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         enabled = VULN_ENDPOINTS in ("all", kind)
+        if not VULN_MODE and PATCHED_STYLE == "login":
+            self._send(200, LOGIN_PAGE, "text/html")
+            return
         if not VULN_MODE or not enabled:
             # Fixed build: only report files under the product directory.
             if ".." in value or value.startswith(("/", "\\")) or ":" in value:
