@@ -331,6 +331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
+## drupal-3704-mock
+- drupal/CVE-2014-3704
+
 ## drupal-6340-mock
 - drupal/CVE-2019-6340
 
@@ -469,6 +472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
+
+## hp-data-protector-mock
+- hp-data-protector/CVE-2016-2004
 
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
@@ -746,6 +752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nuuo-nvrmini2-11523-mock
 - nuuo/CVE-2018-11523
+
+## nuuo-nvrmini2-5674-mock
+- nuuo/CVE-2016-5674
 
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
@@ -1101,6 +1110,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telnet-mock
 - general/telnet-exposed
 
+## terramaster-35665-mock
+- terramaster/terramaster-tos-makecvs-rce
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
@@ -1171,6 +1183,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## vsftpd-mock
+- vsftpd/CVE-2011-2523
+
 ## wd-mycloud-17153-mock
 - wd-mycloud/CVE-2018-17153
 
@@ -1230,6 +1245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
+
+## wp-google-maps-10692-mock
+- wordpress/CVE-2019-10692
 
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
