@@ -4,8 +4,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("SAP_NW_MODE", "patched") == "vuln"
-# CVE-2016-1910 / CVE-2016-2388: "0" simulates a system where the Instant
-# Messaging chat component is not deployed (only the Universal Worklist app).
+# CVE-2016-3973 / CVE-2016-2388: "0" simulates a system where the RTC chat
+# component is not deployed (only the Universal Worklist app).
 CHAT_DEPLOYED = os.environ.get("SAP_NW_CHAT", "1") != "0"
 # "0" makes the Universal Worklist app reachable only via /webdynpro/dispatcher/.
 JWF_RESOURCES = os.environ.get("SAP_NW_JWF_RESOURCES", "1") != "0"
