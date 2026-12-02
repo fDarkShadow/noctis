@@ -325,6 +325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolibarr-mock
 - dolibarr/dolibarr-404-mult-vuln
 
+## dragonfly-mock
+- dragonfly/CVE-2021-33564
+
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
