@@ -7,10 +7,13 @@
 # /struts2-blank/example/HelloWorld.action — the app is a precondition only.
 #
 # Vuln mode:    Struts 2.1.8.1 behaviour. Parameter names are OGNL: the mock
-#               decodes the \uXXXX escapes like the OGNL lexer does and, only
-#               when the full S2-005 chain is present (allowStaticMethodAccess
-#               set to true, denyMethodExecution set to false, the response
-#               writer obtained via ServletActionContext.getResponse()), runs
+#               drops names the 2.1 filter rejects (raw ',', '#', ':', '=',
+#               whitespace), decodes the \uXXXX escapes like the OGNL lexer and
+#               applies the names in sorted order with state; only when the full
+#               S2-005 chain is present (denyMethodExecution set to false, the
+#               response writer obtained via the static
+#               ServletActionContext.getResponse() after allowStaticMethodAccess
+#               =true, or via #context[...HttpServletResponse]), runs
 #               the println('NOCTIS'+(A*B)) expression: it COMPUTES A*B and
 #               writes NOCTIS<product> to the response. A partial chain or a
 #               plain request gets the ordinary page — so the TP proves the
@@ -26,6 +29,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve  # provided by noctis/py-mock-base
 
 VULN_MODE = os.environ.get("STRUTS_1870_MODE", "patched") == "vuln"
+# STRUTS_1870_STATIC=off: a vulnerable build where setting
+# allowStaticMethodAccess has no effect — only the #context writer variant works.
+STATIC_SETTABLE = os.environ.get("STRUTS_1870_STATIC", "on") != "off"
 
 ACTION = "/struts2-blank/example/HelloWorld.action"
 
@@ -43,26 +49,43 @@ def _ognl_unescape(name):
     return re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), name)
 
 
-def _evaluate(names):
-    """Emulate XWork 2.1 evaluating the S2-005 chain; return printed text or None."""
-    decoded = [_ognl_unescape(n).replace("\\'", "'") for n in names]
-    static_on = any("#_memberAccess['allowStaticMethodAccess']" in n for n in decoded)
-    deny_off = any(
-        "#context['xwork.MethodAccessor.denyMethodExecution']=#foo" in n
-        and "#foo=new java.lang.Boolean('false')" in n
-        for n in decoded
-    )
-    writer = any(
-        "#w=@org.apache.struts2.ServletActionContext@getResponse().getWriter()" in n
-        for n in decoded
-    )
-    if not (static_on and deny_off and writer):
-        return None
-    for n in decoded:
-        m = PRINTLN_RE.search(n)
-        if m:
-            return "NOCTIS%d\n" % (int(m.group(1)) * int(m.group(2)))
-    return None
+# XWork 2.1 acceptedParamNames: no ',', '#', ':', '=' and no whitespace in the
+# RAW name — the \u0023 escape is what slips '#' past it.
+REJECTED_NAME = re.compile(r"[,#:=\s]")
+
+STATIC_WRITER = "#w=@org.apache.struts2.ServletActionContext@getResponse().getWriter()"
+CONTEXT_WRITER = "#w=#context['com.opensymphony.xwork2.dispatcher.HttpServletResponse'].getWriter()"
+
+
+def _evaluate(params):
+    """Emulate XWork 2.1 applying the S2-005 chain; return printed text or None.
+
+    Parameters are applied one by one in TreeMap (sorted name) order, after the
+    raw-name filter, with state carried from one name to the next — so a chain
+    sent with a literal '#'/'=' or in the wrong order prints nothing, as on a
+    real server.
+    """
+    static_on = deny_off = False
+    writer = None
+    for raw, value in sorted(params):
+        if REJECTED_NAME.search(raw):
+            continue
+        n = _ognl_unescape(raw).replace("\\'", "'")
+        if "#_memberAccess['allowStaticMethodAccess']" in n and value == "true" and STATIC_SETTABLE:
+            static_on = True
+        elif ("#context['xwork.MethodAccessor.denyMethodExecution']=#foo" in n
+              and "#foo=new java.lang.Boolean('false')" in n):
+            deny_off = True
+        elif STATIC_WRITER in n and static_on and deny_off:
+            writer = []
+        elif CONTEXT_WRITER in n and deny_off:
+            writer = []
+        elif writer is not None and PRINTLN_RE.search(n):
+            m = PRINTLN_RE.search(n)
+            writer.append("NOCTIS%d\n" % (int(m.group(1)) * int(m.group(2))))
+        elif writer is not None and "#w.close()" in n:
+            return "".join(writer) or None
+    return "".join(writer) if writer else None
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -78,9 +101,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _handle(self, raw_query):
-        names = [k for k, _ in urllib.parse.parse_qsl(raw_query, keep_blank_values=True)]
+        params = urllib.parse.parse_qsl(raw_query, keep_blank_values=True)
+        names = [k for k, _ in params]
         if VULN_MODE:
-            printed = _evaluate(names)
+            printed = _evaluate(params)
             if printed is not None:
                 # #w.println(...) then #w.close(): only the printed line is sent.
                 self._send(200, printed, "text/plain")
