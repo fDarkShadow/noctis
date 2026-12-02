@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-import os, ssl, threading, json
+import os, re, ssl, threading, json, time
 import urllib.request
+from urllib.parse import urlsplit, parse_qs
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("MAGENTO_MODE", "patched") == "vuln"
+# CVE-2019-7139: "hidden" = SQL errors swallowed (HTTP 200), so only the
+# time-based SLEEP proof works — exercises the feed's fallback branch.
+SQLI_ERRORS = os.environ.get("MAGENTO_SQLI_ERRORS", "shown")
+
+SYNC_PATH = "/catalog/product_frontend_action/synchronize"
+SQL_ERROR = json.dumps({"message": "An error occurred while processing your request."})
 
 NOROUTE = json.dumps({"message": "no Route found with matching parameters"})
 SSRF_OK = json.dumps({"message": "Error processing request"})
@@ -55,7 +62,32 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._send(200, NOROUTE)
 
+    def _synchronize(self, query):
+        """CVE-2019-7139 — simulates the vulnerable range-filter SQL builder.
+
+        Vulnerable: with ids[0][product_id][from] == "?", the quoted `to` value
+        is substituted into the WHERE clause. A `WHERE x=y` sub-select returning
+        two rows (x == y) fails → 400; one row → 200 JSON. SLEEP((n)) delays n s.
+        Patched: `to` stays a quoted literal → always 200 JSON, no delay.
+        """
+        qs = parse_qs(query, keep_blank_values=True)
+        frm = qs.get("ids[0][product_id][from]", [""])[0]
+        to = qs.get("ids[0][product_id][to]", [""])[0]
+        if VULN_MODE and frm == "?" and to.startswith(")))"):
+            m = re.search(r"SLEEP\(\((\d+)\)\)", to)
+            if m:
+                time.sleep(min(int(m.group(1)), 10))
+            m = re.search(r"UNION SELECT 2 FROM DUAL WHERE (\d+)=(\d+)", to)
+            if m and m.group(1) == m.group(2) and SQLI_ERRORS != "hidden":
+                self._send(400, SQL_ERROR)
+                return
+        self._send(200, "[]")
+
     def do_GET(self):
+        parts = urlsplit(self.path)
+        if parts.path == SYNC_PATH:
+            self._synchronize(parts.query)
+            return
         self._send(404, '{"message": "Resource not found."}')
 
 
