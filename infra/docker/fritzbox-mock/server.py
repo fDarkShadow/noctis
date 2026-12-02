@@ -1,11 +1,79 @@
 #!/usr/bin/env python3
-"""Mock for CVE-2024-54767 — AVM FRITZ!Box (CVSS 7.5)
-Ported from OpenVAS NASL 2025/avm/gb_fritz_box_info_discl_vuln_nov24_active.nasl (GPL-2.0-only, Greenbone Community Feed)."""
-import os, ssl, threading
+"""Mock for AVM FRITZ!Box — consumers:
+  CVE-2024-54767  //juis_boxinfo.xml info disclosure
+                  (OpenVAS NASL 2025/avm/gb_fritz_box_info_discl_vuln_nov24_active.nasl, GPL-2.0-only)
+  CVE-2014-9727   /cgi-bin/webcm var:lang shell injection
+                  (OpenVAS NASL 2014/gb_avm_fritz_box_02_14_remote.nasl, GPL-2.0-only)
+
+FRITZBOX_MODE:
+  vuln          both bugs; webcm runs the injected commands (echo with $((a+b)),
+                allcfgconv -o FILE, cat FILE, rm -f FILE) like busybox sh
+  vuln_noarith  webcm injection only, but `echo` does not expand $((...))
+                — exercises the CVE-2014-9727 feed's config-read fallback
+  patched       //juis_boxinfo.xml 404; webcm only reflects var:lang as text
+"""
+import os, re, ssl, threading
+from urllib.parse import unquote
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("FRITZBOX_MODE", "patched") == "vuln"
+MODE = os.environ.get("FRITZBOX_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+WEBCM_VULN = MODE in ("vuln", "vuln_noarith")
+WEBCM_ARITH = MODE == "vuln"
+
+# Fake ar7.cfg excerpt as `allcfgconv -C ar7 -c` prints it. The password is a
+# canary: the feed must never copy it into a finding.
+AR7_CFG = """/*
+ * /var/flash/ar7.cfg
+ */
+ar7cfg {
+        mode = dsldmode_router;
+}
+servercfg {
+        hostname = "fritz.box";
+}
+websrv {
+        port = 80;
+        secureport = 443;
+}
+webui {
+        username = "admin";
+        password = "NOCTIS_CANARY_SECRET";
+        expert_mode = no;
+}
+"""
+
+_files = {}
+_lock = threading.Lock()
+
+
+def run_webcm(value):
+    """Busybox-sh-like evaluation of `<lang>&cmd1&&cmd2...`."""
+    out = []
+    for cmd in re.split(r"\s*&&?\s*", value):
+        argv = cmd.split()
+        if not argv:
+            continue
+        if argv[0] == "echo":
+            text = cmd.split(None, 1)[1] if len(argv) > 1 else ""
+            if WEBCM_ARITH:
+                text = re.sub(r"\$\(\((\d+)\+(\d+)\)\)",
+                              lambda m: str(int(m.group(1)) + int(m.group(2))), text)
+            out.append(text + "\n")
+        elif argv[0] == "allcfgconv" and "-o" in argv:
+            i = argv.index("-o")
+            if i + 1 < len(argv):
+                with _lock:
+                    _files[argv[i + 1]] = AR7_CFG
+        elif argv[0] == "cat" and len(argv) > 1:
+            with _lock:
+                out.append(_files.get(argv[1], ""))
+        elif argv[0] == "rm":
+            with _lock:
+                for f in argv[1:]:
+                    _files.pop(f, None)
+    return "".join(out)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -35,6 +103,17 @@ class Handler(BaseHTTPRequestHandler):
                    '<j:UpdateConfig>3</j:UpdateConfig>'
                    '</j:BoxInfo>')
             self._send(200, xml, ct="text/xml")
+        elif self.path.startswith("/cgi-bin/webcm?"):
+            query = self.path.split("?", 1)[1]
+            lang = ""
+            for part in query.split("&"):
+                if part.startswith("var:lang="):
+                    lang = unquote(part[len("var:lang="):])
+            page = ("<html><head><title>FRITZ!Box</title></head><body>"
+                    "<p>Sprache: %s</p></body></html>" % lang.replace("<", "&lt;"))
+            if WEBCM_VULN and "&" in lang:
+                page = run_webcm(lang.split("&", 1)[1]) + page
+            self._send(200, page, ct="text/html")
         else:
             self._send(404, "Not found")
 

@@ -1,0 +1,10 @@
+---
+- name: "CVE-2014-5445 / CVE-2014-5446 / CVE-2014-9373 — ManageEngine NetFlow Analyzer arbitrary file download"
+  hosts: netflow_analyzer_file_download
+  gather_facts: false
+  vars:
+    cve_id: "netflow-analyzer-file-download"
+    expected_cves: ["CVE-2014-5445", "CVE-2014-5446", "CVE-2014-9373"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine/netflow-analyzer-file-download.yaml"
+  roles:
+    - common_docker
