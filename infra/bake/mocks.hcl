@@ -204,6 +204,7 @@ group "default" {
     "log4shell-mock",
     "magento-mock",
     "magicinfo-mock",
+    "majordomo2-mock",
     "manageengine-37415-mock",
     "manageengine-40539-mock",
     "manageengine-44077-mock",
@@ -2187,6 +2188,15 @@ target "magicinfo-mock" {
   context    = "../docker/magicinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magicinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "majordomo2-mock" {
+  name       = "majordomo2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/majordomo2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/majordomo2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
