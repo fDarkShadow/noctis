@@ -1,0 +1,10 @@
+---
+- name: "terramaster-tos-makecvs-rce — terramaster"
+  hosts: terramaster_tos_makecvs_rce
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2020-35665"
+    expected_cves: ["CVE-2020-28184", "CVE-2020-28185", "CVE-2020-28186", "CVE-2020-28187", "CVE-2020-28188", "CVE-2020-28190", "CVE-2020-29189", "CVE-2020-35665"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/terramaster/terramaster-tos-makecvs-rce.yaml"
+  roles:
+    - common_docker
