@@ -327,6 +327,7 @@ group "default" {
     "quest-kace-11138-mock",
     "rails-mock",
     "rconfig-mock",
+    "rconfig-sqli-mock",
     "redis-mock",
     "refbase-mock",
     "regresshion-mock",
@@ -3313,6 +3314,15 @@ target "rconfig-mock" {
   context    = "../docker/rconfig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rconfig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rconfig-sqli-mock" {
+  name       = "rconfig-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rconfig-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rconfig-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
