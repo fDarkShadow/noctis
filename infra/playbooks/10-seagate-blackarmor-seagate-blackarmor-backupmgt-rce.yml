@@ -3,7 +3,7 @@
   gather_facts: false
   vars:
     cve_id: "seagate-blackarmor-backupmgt-rce"
-    expected_cves: ["CVE-2013-6922", "CVE-2013-6923", "CVE-2013-6924"]
+    expected_cves: ["CVE-2013-6922", "CVE-2013-6923", "CVE-2013-6924", "CVE-2014-3206"]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/seagate-blackarmor/seagate-blackarmor-backupmgt-rce.yaml"
   roles:
     - common_docker

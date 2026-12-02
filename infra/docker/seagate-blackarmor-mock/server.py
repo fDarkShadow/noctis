@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Seagate BlackArmor NAS mock — root command injection in /backupmgt/*.php
-(CVE-2013-6922, OpenVAS NVT 2014/gb_seagate_blackarmor_multiple_vulns.nasl).
+(killProcess.php: OpenVAS NVT 2014/gb_seagate_blackarmor_multiple_vulns.nasl,
+CVE-2013-6922/6923/6924 advisory; localJob.php / pre_connect_check.php: CVE-2014-3206).
 
 Every BlackArmor NAS (110/220/400/440) runs lighttpd + PHP as root and hands
 unsanitised GET parameters to a shell:
@@ -18,6 +19,10 @@ BLACKARMOR_MODE
   patched    nothing is executed; killProcess.php reflects the raw `session`
              value (HTML-escaped) in its reply — a reflector, to prove the
              in-band proof needs real shell arithmetic.
+
+BLACKARMOR_SINKS  comma list of the sinks that execute in a vuln mode:
+             kill, localjob, preconnect (default: all three). Lets a test prove
+             each blind sink's OOB payload on its own.
 
 The tiny shell simulator honours exactly two inert commands, after splitting
 on `;` and dropping a trailing `#` comment:
@@ -37,6 +42,7 @@ from mocklib import serve  # provided by noctis/py-mock-base
 MODE = os.environ.get("BLACKARMOR_MODE", "patched")
 EXEC = MODE in ("vuln", "vuln_blind")
 ECHO_KILL = MODE == "vuln"
+SINKS = set(os.environ.get("BLACKARMOR_SINKS", "kill,localjob,preconnect").split(","))
 
 ECHO_CMD = re.compile(r"^echo NOCTIS\$\(\((\d+)\+(\d+)\)\)$")
 LOGIN = ("<html><head><title>Login to BlackArmor</title></head><body>"
@@ -93,17 +99,17 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, LOGIN)
         if path == "/backupmgt/killProcess.php":
             session = q.get("session", "")
-            if EXEC:
+            if EXEC and "kill" in SINKS:
                 # system("ps | grep $session ...") — output flushed to the page
                 out = _shell("ps | grep " + session)
                 return self._send(200, out if ECHO_KILL else "")
             return self._send(200, "No process for session " + html.escape(session) + "\n")
         if path == "/backupmgt/localJob.php":
-            if EXEC:
+            if EXEC and "localjob" in SINKS:
                 _shell("cat /tmp/immedLog | grep " + q.get("session", "") + " | cut -f 3")
             return self._send(200, "")
         if path == "/backupmgt/pre_connect_check.php":
-            if EXEC:
+            if EXEC and "preconnect" in SINKS:
                 _shell("rsync -rnP /usr/sbin " + q.get("auth_name", "") + "@"
                        + q.get("server_ip", "") + "::" + q.get("alias_name", ""))
             return self._send(200, "fail")
