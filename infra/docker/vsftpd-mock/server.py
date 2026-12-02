@@ -9,9 +9,9 @@ The "shell" on 6200 is a tiny interpreter that only understands:
 Anything else gets "sh: 1: <cmd>: not found".
 
 Modes (VSFTPD_MODE):
-  vuln     USER containing ":)" makes the FTP session hang (like the real
-           trojan, which blocks in accept()) and opens the shell on 6200 for
-           one connection.
+  vuln     USER containing ":)" gets 331, then the FTP session hangs (like the
+           real trojan, which blocks in accept()) and the shell opens on 6200
+           for one connection.
   patched  normal vsftpd 2.3.4: 331 / 530 Login incorrect, nothing on 6200.
   echo     patched FTP + an unrelated echo service on 6200 that reflects every
            line verbatim (proves the feed cannot be fooled by a reflector).
@@ -120,14 +120,14 @@ def handle(conn):
             cmd = line.decode("utf-8", "replace").strip()
             verb = cmd.split(" ", 1)[0].upper()
             if verb == "USER":
+                conn.sendall(b"331 Please specify the password.\r\n")
                 if VULN and ":)" in cmd:
-                    # The trojaned child blocks in accept() on 6200 and never
-                    # answers on the FTP channel again.
+                    # Like the real trojan: 331 to USER, then the child binds
+                    # 6200 and blocks in accept(), never answering PASS.
                     threading.Thread(target=open_backdoor, daemon=True).start()
                     while f.readline():
                         pass
                     break
-                conn.sendall(b"331 Please specify the password.\r\n")
             elif verb == "PASS":
                 conn.sendall(b"530 Login incorrect.\r\n")
             elif verb == "QUIT":

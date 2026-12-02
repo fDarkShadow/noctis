@@ -27,6 +27,17 @@
     # ports published on the SAME fixed host port, for feeds that must reach a
     # hardcoded secondary port (e.g. the vsftpd 2.3.4 backdoor shell on 6200).
     # Fixed host ports collide between hosts, so such playbooks run `serial: 1`.
+    # The previous host's teardown is async (rm -f, poll: 0) and a python PID 1
+    # ignores SIGTERM, so its container can hold the fixed port for ~10 s: wait
+    # until the port is free before publishing it again.
+    - name: "{{ cve_id }} — Wait for fixed extra ports to be free"
+      ansible.builtin.wait_for:
+        host: 127.0.0.1
+        port: "{{ item }}"
+        state: stopped
+        timeout: 45
+      loop: "{{ container_extra_ports | default([]) }}"
+
     - name: "{{ cve_id }} — Start container {{ container_name }}"
       ansible.builtin.command:
         cmd: >-
