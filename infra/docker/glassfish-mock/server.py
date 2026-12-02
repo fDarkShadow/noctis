@@ -26,7 +26,7 @@ from mocklib import serve
 VULN_MODE = os.environ.get("GLASSFISH_MODE", "patched") == "vuln"
 WINDOWS = os.environ.get("GLASSFISH_OS", "unix") == "windows"
 
-# Seven directories deep: the feed's ten `..` segments clamp at the root.
+# Nine directories deep: the feed's ten `..` segments clamp at the root.
 DOCROOT = "/opt/glassfish4/glassfish/lib/install/applications/__admingui/theme/META-INF"
 
 FAKE_PASSWD = (
