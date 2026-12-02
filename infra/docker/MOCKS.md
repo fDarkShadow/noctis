@@ -729,6 +729,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## memcached-tcp-mock
 - general/memcached-tcp-exposed
 
+## merak-webmail-1503-mock
+- merak-webmail/CVE-2015-1503
+
 ## merak-webmail-mock
 - merak-webmail/CVE-2004-1719
 

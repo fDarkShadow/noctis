@@ -241,6 +241,7 @@ group "default" {
     "mantisbt-mock",
     "memcached-mock",
     "memcached-tcp-mock",
+    "merak-webmail-1503-mock",
     "merak-webmail-mock",
     "metabase-mock",
     "micollab-mock",
@@ -2579,6 +2580,15 @@ target "memcached-tcp-mock" {
   context    = "../docker/memcached-tcp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/memcached-tcp-mock:${variant}"]
+}
+
+target "merak-webmail-1503-mock" {
+  name       = "merak-webmail-1503-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/merak-webmail-1503-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/merak-webmail-1503-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "merak-webmail-mock" {
