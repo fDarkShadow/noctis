@@ -392,6 +392,7 @@ group "default" {
     "servision-mock",
     "servu-28318-mock",
     "servu-mock",
+    "shareaza-mock",
     "shellshock-mock",
     "siemens-scalance-mock",
     "simple-ads-manager-mock",
@@ -3953,6 +3954,15 @@ target "servu-mock" {
   context    = "../docker/servu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shareaza-mock" {
+  name       = "shareaza-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shareaza-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shareaza-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
