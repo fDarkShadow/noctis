@@ -707,6 +707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-omi-38647-mock
 - microsoft-omi/CVE-2021-38647
 
+## microsoft-ssrs-mock
+- microsoft-ssrs/CVE-2020-0618
+
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 

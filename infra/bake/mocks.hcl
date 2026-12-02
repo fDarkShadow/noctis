@@ -234,6 +234,7 @@ group "default" {
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-7269-mock",
     "microsoft-omi-38647-mock",
+    "microsoft-ssrs-mock",
     "mikrotik-winbox-mock",
     "minio-mock",
     "mirth-connect-mock",
@@ -2482,6 +2483,15 @@ target "microsoft-omi-38647-mock" {
   context    = "../docker/microsoft-omi-38647-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-omi-38647-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-ssrs-mock" {
+  name       = "microsoft-ssrs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-ssrs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-ssrs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
