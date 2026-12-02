@@ -73,12 +73,14 @@ class Handler(BaseHTTPRequestHandler):
         exp = int(time.time()) + 172800
         sec = self._https()
         auth_name = ("wordpress_sec_" if sec else "wordpress_") + COOKIEHASH
+        # Same user/expiry/token, different HMAC per scheme — as wp_generate_auth_cookie() does.
         value = "admin%%7C%d%%7C%s%%7C%s" % (exp, token, secrets.token_hex(32))
+        li_value = "admin%%7C%d%%7C%s%%7C%s" % (exp, token, secrets.token_hex(32))
         flags = "; secure; HttpOnly" if sec else "; HttpOnly"
         return [
             ("Set-Cookie", "%s=%s; path=%s/wp-content/plugins%s" % (auth_name, value, base, flags)),
             ("Set-Cookie", "%s=%s; path=%s/wp-admin%s" % (auth_name, value, base, flags)),
-            ("Set-Cookie", "wordpress_logged_in_%s=%s; path=%s/; HttpOnly" % (COOKIEHASH, value, base)),
+            ("Set-Cookie", "wordpress_logged_in_%s=%s; path=%s/; HttpOnly" % (COOKIEHASH, li_value, base)),
         ]
 
     def do_GET(self):
