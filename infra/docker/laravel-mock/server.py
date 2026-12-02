@@ -20,6 +20,31 @@ from mocklib import serve  # provided by noctis/py-mock-base
 
 VULN_MODE = os.environ.get("LARAVEL_MODE", "patched") == "vuln"
 
+# Laravel 5.5 default .env layout, with fake values (CVE-2017-16894).
+ENV_FILE = """APP_NAME=Laravel
+APP_ENV=production
+APP_KEY=base64:bm9jdGlzLWZha2UtYXBwLWtleS0wMDAwMDAwMDA=
+APP_DEBUG=false
+APP_LOG_LEVEL=debug
+APP_URL=http://localhost
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=homestead
+DB_USERNAME=homestead
+DB_PASSWORD=noctis-fake-db-password
+
+MAIL_DRIVER=smtp
+MAIL_PASSWORD=null
+"""
+
+NOT_FOUND_PAGE = (
+    "<!DOCTYPE html><html><head><title>Page Not Found</title></head>"
+    "<body><div class=\"title\">Sorry, the page you are looking for could "
+    "not be found.</div></body></html>"
+)
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -35,6 +60,16 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        # CVE-2017-16894 — .env disclosure. Vulnerable: the document root is the
+        # project root, so the static file server hands out /.env as is (fake
+        # values). Patched: document root is public/, /.env never reaches a file
+        # and Laravel's router answers its HTML 404 page.
+        if self.path == "/.env":
+            if VULN_MODE:
+                self._send(200, ENV_FILE, ct="application/octet-stream")
+            else:
+                self._send(404, NOT_FOUND_PAGE, ct="text/html; charset=UTF-8")
+            return
         self._send(404, "Not found", ct="text/plain")
 
     def do_POST(self):

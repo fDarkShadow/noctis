@@ -166,6 +166,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "grafana-26148-mock",
     "grafana-mock",
     "gravityboardx-mock",
     "hadoop-yarn-mock",
@@ -175,6 +176,7 @@ group "default" {
     "home-assistant-mock",
     "hp-data-protector-mock",
     "hugegraph-mock",
+    "icingaweb2-mock",
     "imap-mock",
     "infusionsoft-gravityforms-mock",
     "ingress-nginx-mock",
@@ -216,6 +218,7 @@ group "default" {
     "kentico-mock",
     "kibana-mock",
     "kloxo-mock",
+    "kodi-mock",
     "kubernetes-mock",
     "langflow-mock",
     "laravel-mock",
@@ -241,6 +244,7 @@ group "default" {
     "manageengine-44515-mock",
     "manageengine-5337-mock",
     "manageengine-mock",
+    "manageengine-sdp-fosagent-mock",
     "mantisbt-mock",
     "memcached-mock",
     "memcached-tcp-mock",
@@ -275,6 +279,7 @@ group "default" {
     "netscaler-5777-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
+    "nette-mock",
     "nextjs-mock",
     "nostromo-16278-mock",
     "ntp-mock",
@@ -419,6 +424,7 @@ group "default" {
     "tomcat-ajp-mock",
     "tomcat-jk-mock",
     "tomcat-put-mock",
+    "totaljs-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
     "trombinoscope-mock",
@@ -441,6 +447,7 @@ group "default" {
     "wd-mycloud-mock",
     "webjump-mock",
     "weblogic-14750-mock",
+    "weblogic-21371-mock",
     "weblogic-2725-mock",
     "weblogic-4852-mock",
     "weblogic-mock",
@@ -462,6 +469,7 @@ group "default" {
     "wp-file-manager-25213-mock",
     "wp-google-maps-10692-mock",
     "wp-symposium-mock",
+    "wp-userpro-16562-mock",
     "wso2-29464-mock",
     "x11-mock",
     "xwiki-mock",
@@ -1930,6 +1938,15 @@ target "goanywhere-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "grafana-26148-mock" {
+  name       = "grafana-26148-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grafana-26148-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grafana-26148-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "grafana-mock" {
   name       = "grafana-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2005,6 +2022,15 @@ target "hugegraph-mock" {
   context    = "../docker/hugegraph-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hugegraph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icingaweb2-mock" {
+  name       = "icingaweb2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icingaweb2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icingaweb2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2367,6 +2393,15 @@ target "kloxo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kodi-mock" {
+  name       = "kodi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kodi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kodi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kubernetes-mock" {
   name       = "kubernetes-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2584,6 +2619,15 @@ target "manageengine-mock" {
   context    = "../docker/manageengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-sdp-fosagent-mock" {
+  name       = "manageengine-sdp-fosagent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-sdp-fosagent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-sdp-fosagent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2879,6 +2923,15 @@ target "netscaler-saml-mock" {
   context    = "../docker/netscaler-saml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscaler-saml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nette-mock" {
+  name       = "nette-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nette-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nette-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4141,6 +4194,15 @@ target "tomcat-put-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "totaljs-mock" {
+  name       = "totaljs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totaljs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totaljs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tp-link-mock" {
   name       = "tp-link-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4334,6 +4396,15 @@ target "weblogic-14750-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weblogic-21371-mock" {
+  name       = "weblogic-21371-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-21371-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-21371-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "weblogic-2725-mock" {
   name       = "weblogic-2725-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4520,6 +4591,15 @@ target "wp-symposium-mock" {
   context    = "../docker/wp-symposium-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-symposium-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-userpro-16562-mock" {
+  name       = "wp-userpro-16562-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-userpro-16562-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-userpro-16562-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

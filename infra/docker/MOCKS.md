@@ -500,6 +500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
 
+## grafana-26148-mock
+- grafana/CVE-2022-26148
+
 ## grafana-mock
 - grafana/CVE-2021-43798
 
@@ -527,6 +530,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
+
+## icingaweb2-mock
+- icingaweb2/CVE-2022-24716
 
 ## imap-mock
 - general/imap-cleartext-auth
@@ -654,6 +660,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kloxo-mock
 - kloxo/CVE-2014-125124
 
+## kodi-mock
+- kodi/CVE-2017-5982
+
 ## kubernetes-mock
 - general/kubernetes-anonymous
 
@@ -661,6 +670,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - langflow/CVE-2025-3248
 
 ## laravel-mock
+- laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
 
 ## ldap-mock
@@ -700,6 +710,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - lucee/CVE-2021-21307
 
 ## magento-mock
+- magento/CVE-2019-7139
 - magento/CVE-2024-34102
 
 ## magicinfo-mock
@@ -728,6 +739,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-mock
 - manageengine/CVE-2022-47966
+
+## manageengine-sdp-fosagent-mock
+- manageengine/servicedesk-plus-fosagent-file-download
 
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
@@ -832,6 +846,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netscaler-saml-mock
 - netscaler/CVE-2026-3055
+
+## nette-mock
+- nette/CVE-2020-15227
 
 ## nextjs-mock
 - nextjs/CVE-2025-29927
@@ -1274,6 +1291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
 
+## totaljs-mock
+- totaljs/CVE-2019-8903
+
 ## tp-link-mock
 - tp-link/CVE-2015-3035
 
@@ -1342,6 +1362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weblogic-14750-mock
 - weblogic/CVE-2020-14750
 
+## weblogic-21371-mock
+- weblogic/CVE-2022-21371
+
 ## weblogic-2725-mock
 - weblogic/CVE-2019-2725
 
@@ -1404,6 +1427,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
+
+## wp-userpro-16562-mock
+- wordpress/CVE-2017-16562
 
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
