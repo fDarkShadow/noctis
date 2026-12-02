@@ -386,6 +386,7 @@ group "default" {
     "vigorconnect-mock",
     "vivotek-mock",
     "vnc-mock",
+    "wd-mycloud-mock",
     "webjump-mock",
     "weblogic-14750-mock",
     "weblogic-2725-mock",
@@ -3783,6 +3784,15 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "wd-mycloud-mock" {
+  name       = "wd-mycloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "webjump-mock" {
