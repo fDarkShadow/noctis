@@ -451,6 +451,7 @@
   "teamcity/CVE-2024-27198.yaml": "13f78223454ac945260088e8611f69ec02e7eb827e9231986b0038fb1c378216",
   "teamcity/CVE-2024-27199.yaml": "963a4bb39ca99d3b4e733d777cafca7783bada5af7a944a23ed1fbd0c9c422a1",
   "telerik-report/CVE-2024-4358.yaml": "bbd9aafd56826d91d7a18c1b9506e29c73779312dabde99c84819c669f6aa0f0",
+  "telestar/CVE-2019-13473.yaml": "b20a2a41c7423f96d6a1712b63702b58d0f7b72db9a82881f691d8383ba6eb6f",
   "terramaster/CVE-2020-15568.yaml": "816f4f70f8748b234b783ee73a9aa084490eb3a89becc72a77ef8ff65cfa5123",
   "terramaster/terramaster-tos-makecvs-rce.yaml": "0f3c100bdc9828d53744c8b0018469748f65562e27344509021ac99e01a09888",
   "terramaster/terramaster-tos-nasips-info-disclosure.yaml": "05dbffdc9ab4a59392856dae8f49cc5e25e3ff5a8271227e8f43e980dc345560",

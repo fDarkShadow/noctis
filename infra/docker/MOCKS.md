@@ -1298,6 +1298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telerik-report-mock
 - telerik-report/CVE-2024-4358
 
+## telestar-radio-mock
+- telestar/CVE-2019-13473
+
 ## telnet-mock
 - general/telnet-exposed
 
