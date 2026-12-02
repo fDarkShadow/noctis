@@ -185,6 +185,7 @@ group "default" {
     "hugegraph-mock",
     "icingaweb2-mock",
     "imap-mock",
+    "infoblox-netmri-mock",
     "infusionsoft-gravityforms-mock",
     "ingress-nginx-mock",
     "intel-amt-5689-mock",
@@ -2125,6 +2126,15 @@ target "imap-mock" {
   context    = "../docker/imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/imap-mock:${variant}"]
+}
+
+target "infoblox-netmri-mock" {
+  name       = "infoblox-netmri-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/infoblox-netmri-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/infoblox-netmri-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "infusionsoft-gravityforms-mock" {
