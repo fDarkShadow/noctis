@@ -32,6 +32,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alcatel-omnipcx-3010-mock
 - alcatel-omnipcx/CVE-2007-3010
 
+## alienvault-ossim-mock
+- alienvault-ossim/ossim-av-centerd-soap-rce
+
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
 
