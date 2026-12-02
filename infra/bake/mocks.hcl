@@ -177,6 +177,7 @@ group "default" {
     "jenkins-1000861-mock",
     "jenkins-cli-mock",
     "jenkins-mock",
+    "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
     "joomla-contenthistory-mock",
@@ -1953,6 +1954,15 @@ target "jenkins-mock" {
   context    = "../docker/jenkins-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-mock:${variant}"]
+}
+
+target "jira-8442-mock" {
+  name       = "jira-8442-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jira-8442-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jira-8442-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jira-mock" {
