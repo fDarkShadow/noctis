@@ -241,6 +241,7 @@
   "magento/CVE-2024-34102.yaml": "b4fb17d5f4aabc2d2602111f1ce059054792d850e91d8bbcc116c41bf163a4ba",
   "magicinfo/CVE-2024-7399.yaml": "0ce4c7429efe01ab0dbbe2a1324fc00259df1f052013dc95f2c9f694d5f2d598",
   "manageengine/CVE-2015-7765.yaml": "e8d282dc7a65db24350bdd93dd5170fea6b8835a7a29fbae9f181fec19f738ef",
+  "manageengine/CVE-2020-10189.yaml": "4dcfb3b8d6c6c52c978a964f72df98d0cf4a1290f5e67c79bde923940bf731c7",
   "manageengine/CVE-2021-37415.yaml": "01aa1cfa50f3b72ee7626579d3e220eaf4cf90198c71e276a3cacc1172ede8eb",
   "manageengine/CVE-2021-40539.yaml": "396e0c4759a8ca58b70e0bc70cb69514c32c42393d3cc0ffba4367b928644b24",
   "manageengine/CVE-2021-44077.yaml": "febbe66941357847411756b4854381084a1b2ab61407d6a95903dab1e655f3b6",
