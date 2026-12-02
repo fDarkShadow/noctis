@@ -6,12 +6,17 @@ against the official jetty:9.4.40-jre11 / 9.4.41-jre11 images):
 vuln    — 9.4.40: /concat?/%2557EB-INF/web.xml returns the deployment descriptor
           (application/xml, 200); every other WEB-INF request is refused with 404.
 patched — 9.4.41: the same request is rejected (500), plain WEB-INF stays 404.
+plain_exposure (container_env) — WEB-INF/web.xml served on every path → must stay clean.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("JETTY_MODE", "patched") == "vuln"
+MODE = os.environ.get("JETTY_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+# plain_exposure: WEB-INF served on every path (plain and encoded) — a plain exposure
+# the feed must NOT attribute to CVE-2021-28169 (exercises the NASL exclusion).
+PLAIN_MODE = MODE == "plain_exposure"
 
 WEBXML_BODY = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -45,7 +50,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         # self.path is the raw request target — nothing is percent-decoded.
-        if self.path == "/concat?/%2557EB-INF/web.xml":
+        if PLAIN_MODE and "EB-INF/web.xml" in self.path:
+            self._send(200, WEBXML_BODY, "application/xml")
+        elif self.path == "/concat?/%2557EB-INF/web.xml":
             if VULN_MODE:
                 self._send(200, WEBXML_BODY, "application/xml")
             else:
