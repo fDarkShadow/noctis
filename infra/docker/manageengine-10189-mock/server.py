@@ -55,6 +55,7 @@ MARKERS = (
 )
 # CONSTANT_String #10 → CONSTANT_Utf8 #10: the URL the translet opens.
 URL_CONST = b"\x08\x00\x0a\x01"
+STREAM_FOOTER = b"\x78\x71\x00\x7e\x00\x0d\x78"
 
 lock = threading.Lock()
 chart_files = {}  # filename -> bytes, i.e. <server_home>/webapps/DesktopCentral/_chart/<name>
@@ -88,6 +89,10 @@ def gadget_url(data):
     tail = data[start + length:]
     # After the byte[] comes TemplatesImpl._class (TC_NULL) then _name (TC_STRING).
     if len(cls) != length or not tail.startswith(b"\x70\x74"):
+        return None
+    # ...and the stream must be complete: TemplatesImpl writeObject block end,
+    # the second queue slot (back-reference) and the PriorityQueue footer.
+    if not tail.endswith(STREAM_FOOTER):
         return None
     pos = cls.find(URL_CONST)
     if pos < 0:
