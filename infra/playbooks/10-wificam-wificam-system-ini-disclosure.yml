@@ -1,0 +1,10 @@
+---
+- name: "wificam-system-ini-disclosure — WIFICAM pre-auth system.ini credential disclosure (CVE-2017-8221..8225)"
+  hosts: wificam_system_ini_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "wificam-system-ini-disclosure"
+    expected_cves: ["CVE-2017-8221", "CVE-2017-8222", "CVE-2017-8223", "CVE-2017-8224", "CVE-2017-8225"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wificam/wificam-system-ini-disclosure.yaml"
+  roles:
+    - common_docker
