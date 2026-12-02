@@ -665,6 +665,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-mock
 - manageengine/CVE-2022-47966
 
+## mantisbt-mock
+- mantisbt/CVE-2017-7615
+
 ## memcached-mock
 - general/memcached-udp-exposed
 
