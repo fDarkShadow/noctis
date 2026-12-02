@@ -1,7 +1,6 @@
 # TerraMaster TOS < 4.2.31 — unauthenticated `api.php?mobile/webNasIPS` /
 # `wapNasIPS` information disclosure (admin password hash, MAC, IP, firmware)
-# CVE-2022-24990 (CISA KEV, ransomware), CVE-2021-45839, CVE-2021-45842,
-# CVE-2022-24989
+# CVE-2022-24990 (CISA KEV, ransomware), CVE-2021-45839, CVE-2021-45842
 #
 # Ported from OpenVAS/Greenbone NVT
 # `2023/terra-master/gb_terramaster_nas_info_discl_vuln_dec21_active.nasl`
@@ -9,10 +8,12 @@
 # `/module/api.php?mobile/webNasIPS` then `/module/api.php?mobile/wapNasIPS`
 # with `User-Agent: TNAS` (the mobile-app UA the endpoint trusts), same match
 # strings: the JSON-escaped `\"firmware\"` key or the JSON-escaped `\nPWD:` line
-# that the vulnerable endpoint returns inside its `data` string. The NASL lists
-# CVE-2022-24989 (createRaid PHP object instantiation) too: same fixed release
-# (4.2.31) and the hash this endpoint leaks is what the public chain uses to
-# reach it; this feed does NOT touch createRaid.
+# that the vulnerable endpoint returns inside its `data` string.
+#
+# Related but NOT tested (so not in `cves:`): CVE-2022-24989, the createRaid PHP
+# object instantiation RCE. The NASL lists it, it is fixed in the same release
+# (4.2.31) and the public chain reaches it with the hash this endpoint leaks,
+# but this feed never touches createRaid, so it only claims what it proves.
 #
 # Proof: the probe IS the exploitation of the disclosure (unauthenticated read
 # of the first administrator's password hash / device identity) and is
@@ -43,7 +44,7 @@ description: |
   API's authentication headers and chain to unauthenticated RCE as root
   (CVE-2022-24989 createRaid). This feed sends the two read-only GETs and
   reports which fields leaked, never the hash itself.
-cves: [CVE-2022-24990, CVE-2021-45839, CVE-2021-45842, CVE-2022-24989]
+cves: [CVE-2022-24990, CVE-2021-45839, CVE-2021-45842]
 cvss: 7.5
 severity: high
 category: exposure
@@ -56,7 +57,6 @@ references:
   - "https://nvd.nist.gov/vuln/detail/CVE-2022-24990"
   - "https://nvd.nist.gov/vuln/detail/CVE-2021-45839"
   - "https://nvd.nist.gov/vuln/detail/CVE-2021-45842"
-  - "https://nvd.nist.gov/vuln/detail/CVE-2022-24989"
   - "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
   - "https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-24990.yaml"
   - "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/terramaster_unauth_rce_cve_2022_24990.rb"
