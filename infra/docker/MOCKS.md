@@ -541,6 +541,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
 
+## gscripts-dns-tools-mock
+- gscripts-dns-tools/gscripts-dns-tools-dig-rce
+
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
 

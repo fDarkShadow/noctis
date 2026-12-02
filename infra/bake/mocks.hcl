@@ -179,6 +179,7 @@ group "default" {
     "grafana-26148-mock",
     "grafana-mock",
     "gravityboardx-mock",
+    "gscripts-dns-tools-mock",
     "hadoop-yarn-mock",
     "hfs-mock",
     "hikvision-36260-mock",
@@ -2084,6 +2085,15 @@ target "gravityboardx-mock" {
   context    = "../docker/gravityboardx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gravityboardx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gscripts-dns-tools-mock" {
+  name       = "gscripts-dns-tools-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gscripts-dns-tools-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gscripts-dns-tools-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

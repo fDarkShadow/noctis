@@ -1,0 +1,9 @@
+- name: "gscripts-dns-tools-dig-rce — gscripts-dns-tools"
+  hosts: gscripts_dns_tools_dig_rce
+  gather_facts: false
+  vars:
+    cve_id: "gscripts-dns-tools-dig-rce"
+    expected_cves: ["CVE-2009-1361", "CVE-2009-1916"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/gscripts-dns-tools/gscripts-dns-tools-dig-rce.yaml"
+  roles:
+    - common_docker
