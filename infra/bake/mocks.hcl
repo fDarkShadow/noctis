@@ -273,6 +273,7 @@ group "default" {
     "peplink-balance-mock",
     "php-cgi-1823-mock",
     "php-cgi-mock",
+    "php-fusion-mock",
     "php-nuke-mock",
     "phplinkadmin-mock",
     "phpmailer-10033-mock",
@@ -2793,6 +2794,15 @@ target "php-cgi-mock" {
   context    = "../docker/php-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-cgi-mock:${variant}"]
+}
+
+target "php-fusion-mock" {
+  name       = "php-fusion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-fusion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-fusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "php-nuke-mock" {
