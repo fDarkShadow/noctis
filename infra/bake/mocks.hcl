@@ -365,6 +365,7 @@ group "default" {
     "teamcity-mock",
     "teamcity-token-mock",
     "telerik-report-mock",
+    "telestar-radio-mock",
     "telnet-mock",
     "terramaster-35665-mock",
     "thinkphp-20062-mock",
@@ -3604,6 +3605,15 @@ target "telerik-report-mock" {
   context    = "../docker/telerik-report-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telerik-report-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telestar-radio-mock" {
+  name       = "telestar-radio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telestar-radio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telestar-radio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
