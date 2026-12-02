@@ -13,6 +13,9 @@ Modes (JIMTAWL_MODE):
   vuln    — the unsanitised include above.
   patched — `task` is filtered like JRequest::getCmd() ([A-Za-z0-9._-], no
             "/" and no NUL), so no traversal is possible.
+  vuln_win_subdir — the same vulnerable include, but on a Windows host with
+            Joomla installed under /joomla (exercises the win.ini signature
+            and the second install directory of the feed).
   decoy   — not the component at all: every page quotes passwd-like text
             (tutorial / honeypot). Must stay clean thanks to the feed's
             differential control request.
@@ -35,6 +38,14 @@ FAKE_FS = {
     ),
     COMPONENT_DIR + "/default.php": "<div id=\"jimtawl\">Jimtawl default view</div>\n",
 }
+FAKE_FS_WINDOWS = {
+    "/windows/win.ini": (
+        "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n"
+    ),
+    COMPONENT_DIR + "/default.php": FAKE_FS[COMPONENT_DIR + "/default.php"],
+}
+FS = FAKE_FS_WINDOWS if MODE == "vuln_win_subdir" else FAKE_FS
+BASE = "/joomla" if MODE == "vuln_win_subdir" else ""
 
 PAGE = "<html><head><title>Joomla! - Jimtawl</title></head><body>{}</body></html>"
 DECOY = PAGE.format(
@@ -49,8 +60,8 @@ def php_include(task, sanitize):
     path = COMPONENT_DIR + "/" + task + ".php"
     path = path.split("\x00", 1)[0]          # PHP < 5.3.4 null-byte truncation
     resolved = posixpath.normpath(path)
-    if resolved in FAKE_FS:
-        return FAKE_FS[resolved]
+    if resolved in FS:
+        return FS[resolved]
     return (
         "<br />\n<b>Warning</b>:  include(" + path + ") "
         "[<a href='function.include'>function.include</a>]: failed to open stream: "
@@ -76,13 +87,13 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "decoy":
             return self._send(200, DECOY)
         path, _, query = self.path.partition("?")
-        if path not in ("/index.php", "/"):
+        if path not in (BASE + "/index.php", BASE + "/"):
             return self._send(404, "Not found", "text/plain")
         params = urllib.parse.parse_qs(query, keep_blank_values=True)
         if params.get("option", [""])[0] != "com_jimtawl":
             return self._send(200, PAGE.format("Joomla! home"))
         task = params.get("task", ["default"])[0] or "default"
-        out = php_include(task, sanitize=(MODE != "vuln"))
+        out = php_include(task, sanitize=(MODE not in ("vuln", "vuln_win_subdir")))
         return self._send(200, PAGE.format(out))
 
     def do_POST(self):
