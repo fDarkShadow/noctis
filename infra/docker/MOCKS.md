@@ -648,6 +648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-sqli-may17-mock
 - joomla/CVE-2017-8917
 
+## joomla-zimbcomment-mock
+- joomla/CVE-2010-1602
+
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
 
@@ -876,6 +879,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ntp-mock
 - general/ntp-monlist
+
+## nuuo-1338-mock
+- nuuo/CVE-2025-1338
 
 ## nuuo-14933-mock
 - nuuo/CVE-2018-14933
@@ -1478,6 +1484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
+
+## zimbra-7091-mock
+- zimbra/CVE-2013-7091
 
 ## zimbra-9670-mock
 - zimbra/CVE-2019-9670

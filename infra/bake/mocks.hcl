@@ -214,6 +214,7 @@ group "default" {
     "joomla-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
+    "joomla-zimbcomment-mock",
     "jquery-file-upload-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
@@ -289,6 +290,7 @@ group "default" {
     "nextjs-mock",
     "nostromo-16278-mock",
     "ntp-mock",
+    "nuuo-1338-mock",
     "nuuo-14933-mock",
     "nuuo-mock",
     "nuuo-nvrmini2-11523-mock",
@@ -486,6 +488,7 @@ group "default" {
     "zerocms-mock",
     "zeroshell-12725-mock",
     "zeroshell-mock",
+    "zimbra-7091-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
     "zimbra-xxe-mock",
@@ -2367,6 +2370,15 @@ target "joomla-sqli-may17-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-zimbcomment-mock" {
+  name       = "joomla-zimbcomment-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-zimbcomment-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-zimbcomment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jquery-file-upload-mock" {
   name       = "jquery-file-upload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3020,6 +3032,15 @@ target "ntp-mock" {
   context    = "../docker/ntp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ntp-mock:${variant}"]
+}
+
+target "nuuo-1338-mock" {
+  name       = "nuuo-1338-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuuo-1338-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuuo-1338-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "nuuo-14933-mock" {
@@ -4751,6 +4772,15 @@ target "zeroshell-mock" {
   context    = "../docker/zeroshell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeroshell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zimbra-7091-mock" {
+  name       = "zimbra-7091-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zimbra-7091-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zimbra-7091-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
