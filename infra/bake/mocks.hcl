@@ -225,6 +225,7 @@ group "default" {
     "loadmaster-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
+    "lucee-mock",
     "magento-mock",
     "magicinfo-mock",
     "majordomo2-mock",
@@ -2428,6 +2429,15 @@ target "log4shell-mock" {
   context    = "../docker/log4shell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/log4shell-mock:${variant}"]
+}
+
+target "lucee-mock" {
+  name       = "lucee-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lucee-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lucee-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "magento-mock" {
