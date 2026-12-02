@@ -20,8 +20,10 @@
 #
 # The two exception bodies are the exact bytes ObjectOutputStream produced on a real JDK
 # for the noctis gadget against commons-collections 3.1 / 3.2.2 (see gen/ for the
-# generator and the offline InvokerServlet stand-in). The real servlet wraps them in a
-# MarshalledValue byte[]; the exception bytes inside are the same.
+# generator and the offline InvokerServlet stand-in). Like the real servlet, the mock
+# wraps them in an Externalizable MarshalledValue, so they travel in block-data mode
+# (a TC_BLOCKDATALONG header every 1024 bytes), and sends the body with chunked
+# transfer-encoding: the feed must match across both kinds of framing.
 import base64
 import os
 import zlib
@@ -122,12 +124,39 @@ def _invoker_call(body):
     return method, arg
 
 
+# ObjectOutputStream header + class descriptor of org.jboss.invocation.MarshalledValue
+# (Externalizable, block data), as written by the stub in gen/MarshalledValue.java.
+MV_HEADER = bytes.fromhex(
+    "aced0005737200246f72672e6a626f73732e696e766f636174696f6e2e4d61727368616c6c65645661"
+    "6c7565eacce0d1f44ad08e0c00007870"
+)
+BLOCK = 1024  # ObjectOutputStream block-data buffer size
+
+
+def _marshalled_value(inner):
+    """Serialize MarshalledValue(inner) the way ObjectOutputStream does: writeInt(len),
+    write(inner), writeInt(hash), cut into block-data records of at most 1024 bytes."""
+    data = len(inner).to_bytes(4, "big") + inner + (0x4E4F4354).to_bytes(4, "big")
+    out = bytearray(MV_HEADER)
+    for i in range(0, len(data), BLOCK):
+        part = data[i:i + BLOCK]
+        if len(part) <= 0xFF:
+            out += b"\x77" + len(part).to_bytes(1, "big")
+        else:
+            out += b"\x7a" + len(part).to_bytes(4, "big")
+        out += part
+    out += b"\x78"  # TC_ENDBLOCKDATA
+    return bytes(out)
+
+
 def _class_not_found(arg):
     """The vuln template with the placeholder class name replaced by `arg`."""
     return VULN_EXC.replace(PLACEHOLDER, b"\x74" + len(arg).to_bytes(2, "big") + arg, 1)
 
 
 class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"  # needed for chunked replies
+
     def log_message(self, *args):
         pass
 
@@ -137,8 +166,21 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
+        self.send_header("Connection", "close")
         self.end_headers()
         self.wfile.write(body)
+
+    def _send_chunked(self, body, ct=SER_CT, size=0x800):
+        """200 with Transfer-Encoding: chunked, as Tomcat does for a large servlet reply."""
+        self.send_response(200)
+        self.send_header("Content-Type", ct)
+        self.send_header("Transfer-Encoding", "chunked")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        for i in range(0, len(body), size):
+            part = body[i:i + size]
+            self.wfile.write(b"%x\r\n" % len(part) + part + b"\r\n")
+        self.wfile.write(b"0\r\n\r\n")
 
     def _path(self):
         return self.path.split("?", 1)[0].rstrip("/") or "/"
@@ -165,10 +207,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(500, "java.lang.ClassCastException", ct=SER_CT)
         elif not VULN_MODE:
             # CC 3.2.2 refuses to deserialize InvokerTransformer at all.
-            self._send(200, PATCHED_EXC, ct=SER_CT)
+            self._send_chunked(_marshalled_value(PATCHED_EXC))
         elif call[0] == b"forName" and call[1].startswith(b"Noctis"):
             # CC 3.1: the chain runs Class.forName(<arg>) -> ClassNotFoundException.
-            self._send(200, _class_not_found(call[1]), ct=SER_CT)
+            self._send_chunked(_marshalled_value(_class_not_found(call[1])))
         else:
             # Any other method is never executed by this mock.
             self._send(500, "java.lang.ClassCastException", ct=SER_CT)
