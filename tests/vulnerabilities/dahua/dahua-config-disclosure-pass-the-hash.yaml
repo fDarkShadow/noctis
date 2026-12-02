@@ -104,7 +104,7 @@ steps:
     action: script
     store_as: cred
     code: |
-      let out = #{ found: false, gen: "", src: "", user: "", hash: "" };
+      let out = #{ found: false, gen: "", src: "", user: "", juser: "", hash: "" };
       let b3 = if type_of(acc3.body) == "string" { acc3.body } else { "" };
       let b2 = if type_of(acc2.body) == "string" { acc2.body } else { "" };
       if acc3.status == 200 && ereg("\"DevInformation\"\\s*:\\s*\\{", b3) {
@@ -130,6 +130,8 @@ steps:
           }
         }
       }
+      // JSON-escaped account name for the login bodies (a `"` or `\` would break them).
+      out.juser = str_replace(str_replace(out.user, "\\", "\\\\"), "\"", "\\\"");
       out
 
   # 3. First global.login (empty password) -> session id (+ challenge `random` on GEN3).
@@ -146,7 +148,7 @@ steps:
       X-Request: "JSON"
       X-Requested-With: "XMLHttpRequest"
       Content-Type: "application/x-www-form-urlencoded; charset=UTF-8"
-    body: '{"params": {"userName": "{{cred.user}}", "password": "", "clientType": "Web3.0"}, "method": "global.login", "id": 17331}'
+    body: '{"params": {"userName": "{{cred.juser}}", "password": "", "clientType": "Web3.0"}, "method": "global.login", "id": 17331}'
     store_as: l1
 
   # 4. Build the pass-the-hash login from the challenge.
@@ -176,7 +178,7 @@ steps:
         if pw != "" {
           out.ok = true;
           out.session = sraw;
-          out.body = "{\"session\": " + sj + ", \"params\": {\"userName\": \"" + cred.user + "\", \"authorityType\": \"" + auth + "\", \"password\": \"" + pw + "\", \"clientType\": \"Web3.0\"}, \"method\": \"global.login\", \"id\": 17331}";
+          out.body = "{\"session\": " + sj + ", \"params\": {\"userName\": \"" + cred.juser + "\", \"authorityType\": \"" + auth + "\", \"password\": \"" + pw + "\", \"clientType\": \"Web3.0\"}, \"method\": \"global.login\", \"id\": 17331}";
           out.logout = "{\"session\": " + sj + ", \"params\": \"null\", \"method\": \"global.logout\", \"id\": 17332}";
         }
       }
