@@ -267,6 +267,7 @@ group "default" {
     "mqtt-mock",
     "mysql-mock",
     "n8n-mock",
+    "nagios-xi-mock",
     "nakivo-mock",
     "navis-webaccess-mock",
     "netgear-prosafe-mock",
@@ -2821,6 +2822,15 @@ target "n8n-mock" {
   context    = "../docker/n8n-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/n8n-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nagios-xi-mock" {
+  name       = "nagios-xi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-xi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-xi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
