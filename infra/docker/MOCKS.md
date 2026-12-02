@@ -1145,6 +1145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
 
+## seagate-blackarmor-mock
+- seagate-blackarmor/seagate-blackarmor-backupmgt-rce
+
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
 

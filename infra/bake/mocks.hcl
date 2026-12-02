@@ -376,6 +376,7 @@ group "default" {
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "screenconnect-mock",
+    "seagate-blackarmor-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
@@ -3798,6 +3799,15 @@ target "screenconnect-mock" {
   context    = "../docker/screenconnect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/screenconnect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seagate-blackarmor-mock" {
+  name       = "seagate-blackarmor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-blackarmor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-blackarmor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
