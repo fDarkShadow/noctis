@@ -1,0 +1,10 @@
+---
+- name: "CVE-2012-0874 / CVE-2013-4810 — JBoss unauthenticated EJBInvokerServlet / JMXInvokerServlet deserialization"
+  hosts: jboss_invoker_servlet_unauth_rce
+  gather_facts: false
+  vars:
+    cve_id: "jboss-invoker-servlet-unauth-rce"
+    expected_cves: ["CVE-2012-0874", "CVE-2013-4810"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jboss/jboss-invoker-servlet-unauth-rce.yaml"
+  roles:
+    - common_docker
