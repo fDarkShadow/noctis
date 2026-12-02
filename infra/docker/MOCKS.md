@@ -1171,6 +1171,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## vsftpd-mock
+- vsftpd/CVE-2011-2523
+
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
 
