@@ -890,6 +890,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rconfig-mock
 - rconfig/CVE-2019-16662
 
+## rconfig-sqli-mock
+- rconfig/rconfig-search-sqli
+
 ## redis-mock
 - general/redis-unauthenticated
 - redis/CVE-2022-0543
