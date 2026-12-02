@@ -1,3 +1,4 @@
 FROM noctis/py-mock-base:latest
 COPY server.py /app/server.py
 ENV CVE_2016_6277_MODE=vuln
+ENV CVE_2017_5521_MODE=vuln
