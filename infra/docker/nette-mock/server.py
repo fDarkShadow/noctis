@@ -28,9 +28,9 @@ VULN = MODE in ("vuln", "vuln_noshell")
 SHELL = MODE == "vuln"
 ROUTER = os.environ.get("NETTE_ROUTER", "route")
 
-# `echo NOCTIS$()<hex>` as a POSIX shell would run it: the empty command
-# substitution collapses. Anything else is not emulated.
-ECHO_CMD = re.compile(r"^echo NOCTIS\$\(\)([0-9a-f]+)$")
+# `echo NOCTIS$((<a>+<b>))` as a POSIX shell would run it: the arithmetic is
+# evaluated. Anything else is not emulated.
+ECHO_CMD = re.compile(r"^echo NOCTIS\$\(\((\d+)\+(\d+)\)\)$")
 
 ERROR_500 = ("<!DOCTYPE html><html><head><title>Server Error</title></head><body>"
              "<h1>Server Error</h1><p>We're sorry! The server encountered an internal "
@@ -70,7 +70,8 @@ class Handler(BaseHTTPRequestHandler):
             if not SHELL:
                 return self._send(500, ERROR_500)  # disabled function
             m = ECHO_CMD.match(cmd)
-            return self._send(200, ("NOCTIS" + m.group(1) + "\n") if m else "")
+            out = "NOCTIS%d\n" % (int(m.group(1)) + int(m.group(2))) if m else ""
+            return self._send(200, out)
         if cb == "md5":
             s = params.get("string")  # PHP 8 parameter name
             if s is None:
