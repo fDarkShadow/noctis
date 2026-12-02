@@ -18,9 +18,8 @@ OpenVAS active check open `/////./..//////./..//////./../flash/rw/store/user.dat
            that session id) with a fake user.dat holding two records. The user
            names and the "encrypted" passwords are synthetic test values.
   patched: RouterOS >= 6.42.1 refuses the traversal. The mock answers both
-           frames with an M2 *error* frame (>= 39 bytes, so a scanner that only
-           checks the reply length and the presence of "M2" -- as the OpenVAS
-           NASL does -- would wrongly proceed and flag it).
+           frames with an M2 *error* frame (>= 39 bytes, so it passes the
+           reply-length and "M2" pre-checks; it carries no user record).
 
 Only enough of the M2 encoding to exercise the check is implemented.
 """
