@@ -1,0 +1,9 @@
+- name: "dlink-dsl-2888a-auth-bypass-rce — dlink-routers"
+  hosts: dlink_dsl_2888a_auth_bypass_rce
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dsl-2888a-auth-bypass-rce"
+    expected_cves: ["CVE-2020-24577", "CVE-2020-24578", "CVE-2020-24579", "CVE-2020-24580", "CVE-2020-24581"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-routers/dlink-dsl-2888a-auth-bypass-rce.yaml"
+  roles:
+    - common_docker
