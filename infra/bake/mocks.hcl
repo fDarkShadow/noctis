@@ -405,6 +405,7 @@ group "default" {
     "teamcity-token-mock",
     "telerik-report-mock",
     "telnet-mock",
+    "terramaster-15568-mock",
     "terramaster-35665-mock",
     "terramaster-mock",
     "thinkphp-20062-mock",
@@ -4008,6 +4009,15 @@ target "telnet-mock" {
   context    = "../docker/telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telnet-mock:${variant}"]
+}
+
+target "terramaster-15568-mock" {
+  name       = "terramaster-15568-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/terramaster-15568-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/terramaster-15568-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "terramaster-35665-mock" {
