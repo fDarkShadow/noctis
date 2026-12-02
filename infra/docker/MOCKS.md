@@ -50,6 +50,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apprain-mock
 - apprain/CVE-2011-5228
 
+## argus-dvr-mock
+- argus-surveillance-dvr/CVE-2018-15745
+
 ## articlefr-mock
 - articlefr/CVE-2014-5097
 
@@ -190,6 +193,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldfusion-2861-mock
 - coldfusion/CVE-2010-2861
 
+## coldfusion-3960-mock
+- coldfusion/CVE-2009-3960
+
 ## coldfusion-48282-mock
 - coldfusion/CVE-2026-48282
 
@@ -274,6 +280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyberpanel-mock
 - cyberpanel/CVE-2024-51567
 
+## dahua-2017-mock
+- dahua/dahua-config-disclosure-pass-the-hash
+
 ## dahua-33045-mock
 - dahua/CVE-2021-33045
 
@@ -285,6 +294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## deluxebb-mock
 - deluxebb/CVE-2009-1033
+
+## distcc-mock
+- distcc/CVE-2004-2687
 
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
@@ -310,8 +322,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-nas-sharing-mock
 - dlink-dns320/dlink-nas-sharing-backdoor-rce
 
+## dlink-routers-100005-mock
+- dlink-routers/CVE-2014-100005
+
 ## dlink-routers-16920-mock
 - dlink-routers/CVE-2019-16920
+
+## dlink-routers-17506-mock
+- dlink-routers/CVE-2019-17506
 
 ## dlink-routers-20017-mock
 - dlink-routers/CVE-2016-20017
@@ -328,8 +346,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolibarr-mock
 - dolibarr/dolibarr-404-mult-vuln
 
+## dotnetnuke-mock
+- dotnetnuke/CVE-2017-9822
+
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
+
+## drupal-3704-mock
+- drupal/CVE-2014-3704
 
 ## drupal-6340-mock
 - drupal/CVE-2019-6340
@@ -348,6 +372,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## elasticsearch-1427-mock
 - elasticsearch/CVE-2015-1427
+
+## elasticsearch-3120-mock
+- elasticsearch/CVE-2014-3120
 
 ## elasticsearch-mock
 - general/elasticsearch-unauth
@@ -439,6 +466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlist-mock
 - gitlist/CVE-2014-4511
 
+## glassfish-mock
+- glassfish/CVE-2017-1000028
+
 ## goahead-mock
 - goahead/CVE-2017-17562
 
@@ -469,6 +499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
+
+## hp-data-protector-mock
+- hp-data-protector/CVE-2016-2004
 
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
@@ -530,6 +563,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jboss-mock
 - jboss/CVE-2017-12149
+- jboss/jboss-console-auth-bypass
 
 ## jenkins-1000861-mock
 - jenkins/CVE-2018-1000861
@@ -556,8 +590,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-mock
 - joomla/CVE-2023-23752
 
+## joomla-session-rce-mock
+- joomla/CVE-2015-8562
+
 ## joomla-sqli-may17-mock
 - joomla/CVE-2017-8917
+
+## jquery-file-upload-mock
+- jquery-file-upload/CVE-2018-9206
 
 ## juniper-junos-mock
 - juniper-junos/CVE-2023-36845
@@ -570,6 +610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kace-mock
 - kace/CVE-2025-32975
+
+## kentico-10068-mock
+- kentico/CVE-2019-10068
 
 ## kentico-mock
 - kentico/CVE-2025-2747
@@ -625,6 +668,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
+## manageengine-10189-mock
+- manageengine/CVE-2020-10189
+
 ## manageengine-37415-mock
 - manageengine/CVE-2021-37415
 
@@ -642,6 +688,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-mock
 - manageengine/CVE-2022-47966
+
+## mantisbt-mock
+- mantisbt/CVE-2017-7615
 
 ## memcached-mock
 - general/memcached-udp-exposed
@@ -669,6 +718,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-omi-38647-mock
 - microsoft-omi/CVE-2021-38647
+
+## microsoft-ssrs-mock
+- microsoft-ssrs/CVE-2020-0618
+
+## mikrotik-winbox-mock
+- mikrotik/CVE-2018-14847
 
 ## minio-mock
 - minio/CVE-2023-28432
@@ -709,6 +764,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-routers-mock
 - netgear-routers/CVE-2016-10174
 - netgear-routers/CVE-2016-6277
+- netgear-routers/CVE-2017-5521
 
 ## netgear-wnap320-1555-mock
 - netgear-wnap320/CVE-2016-1555
@@ -747,6 +803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nuuo-nvrmini2-11523-mock
 - nuuo/CVE-2018-11523
 
+## nuuo-nvrmini2-5674-mock
+- nuuo/CVE-2016-5674
+
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
 
@@ -770,6 +829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opennms-mock
 - opennms/CVE-2015-0975
+
+## opensmtpd-mock
+- opensmtpd/CVE-2020-7247
 
 ## openssl-heartbleed-mock
 - openssl/CVE-2014-0160
@@ -837,6 +899,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-cgi-mock
 - php-cgi/CVE-2024-4577
 
+## php-fpm-mock
+- php-fpm/CVE-2019-11043
+
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
@@ -902,6 +967,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rconfig-mock
 - rconfig/CVE-2019-16662
+- rconfig/CVE-2020-10220
 
 ## redis-mock
 - general/redis-unauthenticated
@@ -966,6 +1032,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simplehelp-mock
 - simplehelp/CVE-2024-57727
 - simplehelp/CVE-2026-48558
+
+## sitecore-mock
+- sitecore/CVE-2021-42237
 
 ## smartermail-52691-mock
 - smartermail/CVE-2025-52691
@@ -1101,6 +1170,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telnet-mock
 - general/telnet-exposed
 
+## terramaster-35665-mock
+- terramaster/terramaster-tos-makecvs-rce
+
+## terramaster-mock
+- terramaster/terramaster-tos-nasips-info-disclosure
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
@@ -1115,6 +1190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-ajp-mock
 - tomcat/CVE-2020-1938
+
+## tomcat-jk-mock
+- tomcat/CVE-2018-11759
 
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
@@ -1171,6 +1249,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## vsftpd-mock
+- vsftpd/CVE-2011-2523
+
+## wd-mycloud-17153-mock
+- wd-mycloud/CVE-2018-17153
+
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
 
@@ -1191,6 +1275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webmin-mock
 - webmin/CVE-2019-15107
+
+## webnms-mock
+- webnms/CVE-2016-6601
 
 ## websphere-mock
 - websphere/CVE-2015-7450
@@ -1228,6 +1315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
 
+## wp-google-maps-10692-mock
+- wordpress/CVE-2019-10692
+
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
 
@@ -1249,6 +1339,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zerocms-mock
 - zerocms/CVE-2014-4034
 
+## zeroshell-12725-mock
+- zeroshell/CVE-2019-12725
+
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
 
@@ -1267,6 +1360,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
 
+## zte-f460-f660-mock
+- zte-f460-f660/CVE-2014-2321
+
 ## zte-zxdsl-mock
 - zte-zxdsl/CVE-2014-9183
 
@@ -1278,3 +1374,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-9054-mock
 - zyxel/CVE-2020-9054
+
+## zyxel-nas-29973-mock
+- zyxel/CVE-2024-29973
