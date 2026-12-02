@@ -12,7 +12,10 @@
 #   2. NFSPROC3_READDIR on that handle -> the first file names of the share.
 #   3. MOUNTPROC3_UMNT -> drops the scanner's entry from the server's rmtab.
 # A share whose ACL excludes the scanner's address (or that requires a privileged
-# source port) refuses step 1, and the feed falls back to the NASL-level finding.
+# source port) refuses step 1, and a Kerberos-only share (MNT auth_flavors without
+# AUTH_SYS/AUTH_NONE) is not counted as open: both fall back to the NASL-level
+# finding. Only world-listed shares are mounted: a share whose list names other
+# hosts may legitimately include the scanner's own network.
 #
 # Transport: ONC RPC over TCP with RFC 5531 record marking (4-byte header
 # 0x80000000 | length). The NASL defaults to UDP; noctis's udp_probe cannot target
@@ -52,6 +55,11 @@ references:
 
 steps:
   # ── 1. Export list ──────────────────────────────────────────────────────────
+  - id: init-export-direct
+    action: set_var
+    var_name: exd
+    var_value: {connected: false}
+
   # MOUNTPROC_EXPORT (100005 v3 proc 5), AUTH_NULL, xid "NOC\x01".
   - id: export-direct
     action: tcp_dialogue
@@ -133,7 +141,7 @@ steps:
   # Parse the exportnode list (RFC 1813 §5.2.5): repeated
   #   bool more | string ex_dir | (bool more | string gr_name)* | bool false
   # Returns `ex`:
-  #   ok        bool   — a valid EXPORT reply was parsed
+  #   ok        bool   — a valid, complete EXPORT reply was parsed
   #   count     int    — number of exports
   #   listing   str    — "dir (group, group); ..." for evidence
   #   world     bool   — at least one export open to everyone
@@ -144,17 +152,8 @@ steps:
     action: script
     store_as: ex
     code: |
-      fn dec(h) {
-        let t = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
-        let s = "";
-        let i = 0;
-        while i + 1 < strlen(h) {
-          let b = u8(substr(h, i, i + 1));
-          if b >= 32 && b < 127 { s += t[b - 32]; } else { s += "?"; }
-          i += 2;
-        }
-        s
-      }
+      // hex -> text at constant cost (a byte loop exhausts the Rhai op budget on big lists)
+      fn dec(h) { base64_decode(base64_encode_hex(h)) }
       let h = "";
       let xid = "";
       if d.ok && type_of(exd.response_hex) == "string" { h = tolower(exd.response_hex); xid = "4e4f4301"; }
@@ -173,6 +172,7 @@ steps:
       let parts = [];
       let world_dir = "";
       let world_xdr = "";
+      let complete = false;
       if ok {
         let more = u32be(substr(h, off, off + 7));
         off += 8;
@@ -204,11 +204,15 @@ steps:
                 || x == "0.0.0.0/0.0.0.0" || x == "::/0" { open = true; }
           }
           let gs = if groups.len() == 0 { "everyone" } else { groups.reduce(|sum, v| if sum == () { v } else { sum + ", " + v }) };
-          parts.push(dir + " (" + gs + ")");
+          // Keep evidence short on big NAS lists: every world export, 20 others.
+          if open || parts.len() < 20 { parts.push(dir + " (" + gs + ")"); }
           if open && world_dir == "" { world_dir = dir; world_xdr = dir_xdr; }
           more = u32be(substr(h, off, off + 7));
           off += 8;
         }
+        // Only trust the list (and an empty one) when its terminating FALSE was
+        // read inside the reply — a truncated or malformed list is not "no exports".
+        complete = more == 0 && off <= n;
       }
       // AUTH_UNIX credential: stamp "NOCT", machinename "noctis", uid/gid 65534, no gids.
       let cred = "000000010000001c" + "4e4f4354" + "000000066e6f637469730000" + "0000fffe0000fffe00000000";
@@ -216,9 +220,9 @@ steps:
       let mnt = "4e4f4304" + hdr + "00000001" + cred + "0000000000000000" + world_xdr;
       let umnt = "4e4f4307" + hdr + "00000003" + cred + "0000000000000000" + world_xdr;
       #{
-        ok: ok,
+        ok: ok && complete,
         count: count,
-        listing: if parts.len() == 0 { "(none)" } else { parts.reduce(|sum, v| if sum == () { v } else { sum + "; " + v }) },
+        listing: if parts.len() == 0 { "(none)" } else { parts.reduce(|sum, v| if sum == () { v } else { sum + "; " + v }) + (if count > parts.len() { " (+" + (count - parts.len()) + " more)" } else { "" }) },
         world: world_dir != "",
         world_dir: world_dir,
         port: mp.port,
@@ -252,6 +256,9 @@ steps:
       let h = if mnt.connected == true && type_of(mnt.response_hex) == "string" { tolower(mnt.response_hex) } else { "" };
       let ok = false;
       let fh = "";
+      let fh_len = 0;
+      let weak = false;
+      let flavors = [];
       if strlen(h) >= 64 && substr(h, 8, 15) == "4e4f4304"
           && u32be(substr(h, 16, 23)) == 1 && u32be(substr(h, 24, 31)) == 0 {
         let vl = u32be(substr(h, 40, 47));
@@ -260,7 +267,22 @@ steps:
           let fl = u32be(substr(h, off + 16, off + 23));
           if fl > 0 && fl <= 64 && off + 24 + fl * 2 <= strlen(h) {
             fh = substr(h, off + 16, off + 23 + ((fl + 3) / 4) * 8);
+            fh_len = fl;
             ok = true;
+            // auth_flavors<>: the security flavors the export accepts. Only
+            // AUTH_SYS (1) / AUTH_NONE (0) let an arbitrary client in; a
+            // Kerberos-only (sec=krb5*, 390003+) export hands out a handle too.
+            let ao = off + 24 + ((fl + 3) / 4) * 8;
+            let na = u32be(substr(h, ao, ao + 7));
+            let i = 0;
+            while i < na && i < 16 && ao + 16 + i * 8 <= strlen(h) {
+              let f = u32be(substr(h, ao + 8 + i * 8, ao + 15 + i * 8));
+              flavors.push(f);
+              if f == 0 || f == 1 { weak = true; }
+              i += 1;
+            }
+            // RFC 1813: an empty list means AUTH_UNIX is assumed.
+            if na == 0 { weak = true; }
           }
         }
       }
@@ -269,7 +291,9 @@ steps:
         + fh + "0000000000000000" + "0000000000000000" + "00001000";
       #{
         ok: ok,
-        fh_len: strlen(fh) / 2 - 4,
+        weak: weak,
+        flavors: if flavors.len() == 0 { "(none, AUTH_UNIX assumed)" } else { flavors.reduce(|sum, v| if sum == () { "" + v } else { sum + ", " + v }) },
+        fh_len: fh_len,
         rd_2049: p32be(0x80000000 + strlen(body) / 2 + 4) + "4e4f4305" + body,
         rd_mountd: p32be(0x80000000 + strlen(body) / 2 + 4) + "4e4f4306" + body
       }
@@ -326,17 +350,8 @@ steps:
     action: script
     store_as: ls
     code: |
-      fn dec(h) {
-        let t = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
-        let s = "";
-        let i = 0;
-        while i + 1 < strlen(h) {
-          let b = u8(substr(h, i, i + 1));
-          if b >= 32 && b < 127 { s += t[b - 32]; } else { s += "?"; }
-          i += 2;
-        }
-        s
-      }
+      // hex -> text at constant cost (a byte loop exhausts the Rhai op budget on big lists)
+      fn dec(h) { base64_decode(base64_encode_hex(h)) }
       let h = "";
       let xid = "";
       if rd2.connected == true && type_of(rd2.response_hex) == "string" {
@@ -398,9 +413,9 @@ steps:
   # ── 4. Findings ─────────────────────────────────────────────────────────────
   - id: world-mount-confirmed
     action: match
-    source: mt.ok
+    source: mt.weak
     pattern: "^true$"
-    condition: "mt.ok == true"
+    condition: "mt.ok == true && mt.weak == true"
     on_match:
       finding:
         cves: [CVE-1999-0554]
@@ -409,7 +424,7 @@ steps:
         remediation: "Restrict every entry in /etc/exports (or the NAS share ACL) to the hosts that need it instead of '*', export read-only with root_squash/all_squash where possible, and firewall rpcbind (111), mountd and nfs (2049) from untrusted networks."
         confidence_delta: 0.65
         qod: 97
-        evidence: "Exports: {{ex.listing}} | MNT {{ex.world_dir}} as nobody -> MNT3_OK, {{mt.fh_len}}-byte file handle | READDIR ok={{ls.ok}} (nfsstat {{ls.status}}): {{ls.files}} | unmounted"
+        evidence: "Exports: {{ex.listing}} | MNT {{ex.world_dir}} as nobody -> MNT3_OK, {{mt.fh_len}}-byte file handle, auth flavors {{mt.flavors}} | READDIR ok={{ls.ok}} (nfsstat {{ls.status}}): {{ls.files}} | unmounted"
       stop: true
 
   - id: world-export-listed
@@ -421,7 +436,7 @@ steps:
       finding:
         cves: [CVE-1999-0554]
         title: "NFS share exported to everyone"
-        description: "mountd's export list shows a file system exported to every host ('*'). The scanner could not mount it itself (address excluded by a narrower rule, privileged source port required, or mount refused), so access was not confirmed."
+        description: "mountd's export list shows a file system exported to every host ('*'). The scanner could not confirm access itself (mount refused, privileged source port required, or the export only accepts Kerberos), so this rests on the export list."
         remediation: "Restrict every entry in /etc/exports (or the NAS share ACL) to the hosts that need it instead of '*', and firewall rpcbind (111), mountd and nfs (2049) from untrusted networks."
         confidence_delta: 0.50
         qod: 75
@@ -438,8 +453,8 @@ steps:
         cves: [CVE-1999-0548]
         cvss: 5.0
         severity: low
-        title: "Superfluous NFS server (no exported file systems)"
-        description: "mountd answered with an empty export list: the NFS service runs but serves nothing to this client, needlessly exposing rpcbind/mountd/nfsd to the network."
+        title: "NFS server exports no file systems to the scanner"
+        description: "mountd answered with a complete, empty export list: the NFS service runs but serves nothing to this client. Either it is superfluous and needlessly exposes rpcbind/mountd/nfsd, or (some servers such as nfs-ganesha hide exports a client may not mount) everything is restricted to other hosts and the service should be firewalled from this network."
         remediation: "Stop and disable the NFS server (nfs-server, rpcbind) if it is not needed, or firewall its ports."
         confidence_delta: 0.50
         qod: 75

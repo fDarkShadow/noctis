@@ -15,6 +15,8 @@ NFS_MODE:
   patched      /srv/share exported to 10.0.0.0/8 only; MNT -> MNT3ERR_ACCES.
   world_nomount  /srv/share exported to "*", but MNT -> MNT3ERR_ACCES (e.g. a server
                that demands a privileged source port): only the export list proves it.
+  world_krb5   /srv/share exported to "*" with sec=krb5 only: MNT returns a handle
+               but auth_flavors = [390003] and READDIR as AUTH_SYS -> NFS3ERR_PERM.
   superfluous  empty export list (CVE-1999-0548: NFS server with nothing to serve).
 """
 import os
@@ -51,13 +53,18 @@ def accepted(xid, stat, body=b""):
 def exports_body():
     if MODE == "superfluous":
         return xdr_u32(0)
-    group = b"*" if MODE in ("vuln", "world_nomount") else b"10.0.0.0/8"
+    group = b"*" if MODE in ("vuln", "world_nomount", "world_krb5") else b"10.0.0.0/8"
     return (xdr_u32(1) + xdr_opaque(EXPORT_DIR) + xdr_u32(1) + xdr_opaque(group) + xdr_u32(0)
             + xdr_u32(0))
 
 
 def readdir_body():
-    body = xdr_u32(0) + xdr_u32(0) + b"\x00" * 8  # NFS3_OK, no dir attrs, cookieverf
+    # fattr3 of the directory (84 bytes): type NF3DIR, mode 0755, nlink, uid, gid,
+    # size, used, rdev, fsid, fileid, atime, mtime, ctime
+    fattr3 = (struct.pack(">IIIII", 2, 0o755, 2, 0, 0) + struct.pack(">QQ", 4096, 4096)
+              + struct.pack(">II", 0, 0) + struct.pack(">QQ", 1, 1000) + struct.pack(">II", 1700000000, 0) * 3)
+    assert len(fattr3) == 84
+    body = xdr_u32(0) + xdr_u32(1) + fattr3 + b"\x00" * 8  # NFS3_OK, dir attrs, cookieverf
     for i, name in enumerate(FILES, 1):
         body += xdr_u32(1) + struct.pack(">Q", 1000 + i) + xdr_opaque(name) + struct.pack(">Q", i)
     return body + xdr_u32(0) + xdr_u32(1)  # no more entries, eof
@@ -82,8 +89,9 @@ def dispatch(msg):
             return accepted(xid, 0, exports_body())
         if proc == 1 and vers == 3:  # MOUNTPROC3_MNT
             path, _ = read_opaque(args, 0)
-            if MODE == "vuln" and path == EXPORT_DIR:
-                return accepted(xid, 0, xdr_u32(0) + xdr_opaque(FHANDLE) + xdr_u32(1) + xdr_u32(1))
+            if MODE in ("vuln", "world_krb5") and path == EXPORT_DIR:
+                flavor = 1 if MODE == "vuln" else 390003  # AUTH_SYS / RPCSEC_GSS krb5
+                return accepted(xid, 0, xdr_u32(0) + xdr_opaque(FHANDLE) + xdr_u32(1) + xdr_u32(flavor))
             return accepted(xid, 0, xdr_u32(13))  # MNT3ERR_ACCES
         if proc == 3:  # MOUNTPROC_UMNT
             return accepted(xid, 0)
@@ -92,6 +100,8 @@ def dispatch(msg):
         fh, _ = read_opaque(args, 0)
         if MODE == "vuln" and fh == FHANDLE:
             return accepted(xid, 0, readdir_body())
+        if MODE == "world_krb5" and fh == FHANDLE:
+            return accepted(xid, 0, xdr_u32(1) + xdr_u32(0))  # NFS3ERR_PERM
         return accepted(xid, 0, xdr_u32(70) + xdr_u32(0))  # NFS3ERR_STALE
     return accepted(xid, 1)  # PROG_UNAVAIL
 
