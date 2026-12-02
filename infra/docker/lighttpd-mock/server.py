@@ -9,12 +9,16 @@ Emulates lighttpd's Host validation and virtual-host docroot selection:
   LIGHTTPD_MODE=patched  lighttpd/1.4.35 — anything after `]` other than
                          `:port` is rejected with 400 Bad Request.
 
-  LIGHTTPD_VHOST=simple  (default) mod_simple_vhost: docroot =
-                         server-root + hostname, falling back to the default
-                         host when that directory does not exist.
-  LIGHTTPD_VHOST=mysql   mod_mysql_vhost: docroot = result of
+  LIGHTTPD_VHOST=mysql   (default) mod_mysql_vhost: docroot = result of
                          SELECT docroot FROM domains WHERE domain='<host>'
                          (hostname pasted unescaped, as in 1.4.34).
+  LIGHTTPD_VHOST=simple  mod_simple_vhost as upstream 1.4.34 build_doc_root():
+                         server-root + hostname cut at the first ':' +
+                         document-root, stat()ed as is (no path
+                         simplification), default host when not a directory.
+                         `[::1]/../..` is cut to `[` there, so the malformed
+                         host is accepted but does not traverse — not
+                         exploitable by the feed's request.
   LIGHTTPD_VHOST=none    no vhost module — the hostname is never used, so the
                          malformed host is accepted (vuln) but not exploitable.
 
@@ -27,7 +31,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("LIGHTTPD_MODE", "patched") == "vuln"
-VHOST = os.environ.get("LIGHTTPD_VHOST", "simple")
+VHOST = os.environ.get("LIGHTTPD_VHOST", "mysql")
+SIMPLE_DOCUMENT_ROOT = "htdocs"
 VERSION = "1.4.34" if VULN_MODE else "1.4.35"
 
 SERVER_ROOT = "/srv/www/vhosts/"
@@ -81,8 +86,9 @@ def strip_port(host):
 def docroot_for(host):
     host = strip_port(host)
     if VHOST == "simple" and host:
-        # lighttpd simplifies the built path before stat()
-        candidate = os.path.normpath(SERVER_ROOT + host + "/")
+        # upstream: strchr(host, ':') cut, then document-root appended;
+        # the kernel resolves `..` component by component (no normpath).
+        candidate = SERVER_ROOT + host.split(":", 1)[0] + "/" + SIMPLE_DOCUMENT_ROOT + "/"
         if os.path.isdir(candidate):
             return candidate
         return DEFAULT_DOCROOT
@@ -113,7 +119,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Connection", "close")
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
         self.close_connection = True
 
     def do_GET(self):

@@ -1,5 +1,5 @@
 ---
-- name: "CVE-2014-2323 / CVE-2014-2324 — lighttpd Host header docroot traversal / mod_mysql_vhost SQLi file read"
+- name: "CVE-2014-2323 / CVE-2014-2324 — lighttpd unchecked Host header, mod_mysql_vhost SQLi file read"
   hosts: lighttpd_host_header_docroot_traversal
   gather_facts: false
   vars:
