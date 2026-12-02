@@ -17,6 +17,7 @@ group "default" {
     "apisix-24112-mock",
     "apoll-mock",
     "apprain-mock",
+    "arris-muhttpd-mock",
     "articlefr-mock",
     "astium-mock",
     "asus-mock",
@@ -543,6 +544,15 @@ target "apprain-mock" {
   context    = "../docker/apprain-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apprain-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arris-muhttpd-mock" {
+  name       = "arris-muhttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arris-muhttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arris-muhttpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

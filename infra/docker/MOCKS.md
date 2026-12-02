@@ -50,6 +50,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apprain-mock
 - apprain/CVE-2011-5228
 
+## arris-muhttpd-mock
+- arris/CVE-2022-31793
+
 ## articlefr-mock
 - articlefr/CVE-2014-5097
 
