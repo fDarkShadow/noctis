@@ -34,7 +34,7 @@
 #     http/https service (2 GETs), so a TOS box the fingerprint missed is still
 #     tested.
 uid: 0c65c32c-429b-4bc3-a4ac-ae5d7eb3bb6e
-name: "TerraMaster TOS < 4.2.31 Unauthenticated webNasIPS Admin Hash Disclosure (CVE-2022-24990)"
+name: "TerraMaster TOS < 4.2.31 Unauthenticated NasIPS Information Disclosure (admin hash, CVE-2022-24990)"
 description: |
   TerraMaster TOS 4.2.29 and earlier answer GET /module/api.php?mobile/webNasIPS
   (and mobile/wapNasIPS) sent with `User-Agent: TNAS` without authentication,
