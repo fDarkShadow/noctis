@@ -117,6 +117,7 @@ group "default" {
     "efront-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
+    "elasticsearch-3120-mock",
     "elasticsearch-mock",
     "elearning-server-mock",
     "elite-bulletin-board-mock",
@@ -1443,6 +1444,15 @@ target "elasticsearch-1427-mock" {
   context    = "../docker/elasticsearch-1427-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elasticsearch-1427-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elasticsearch-3120-mock" {
+  name       = "elasticsearch-3120-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elasticsearch-3120-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elasticsearch-3120-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
