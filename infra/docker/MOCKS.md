@@ -227,6 +227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## confluence-3396-mock
 - confluence/CVE-2019-3396
 
+## confluence-8398-mock
+- confluence/CVE-2015-8398
+
 ## confluence-mock
 - confluence/CVE-2022-26134
 
