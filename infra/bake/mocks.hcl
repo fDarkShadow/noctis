@@ -201,6 +201,7 @@ group "default" {
     "jenkins-cli-mock",
     "jenkins-mock",
     "jetty-webinf-mock",
+    "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
     "joomla-contenthistory-mock",
@@ -2240,6 +2241,15 @@ target "jetty-webinf-mock" {
   context    = "../docker/jetty-webinf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetty-webinf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jira-8442-mock" {
+  name       = "jira-8442-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jira-8442-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jira-8442-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
