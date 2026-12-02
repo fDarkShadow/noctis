@@ -397,6 +397,7 @@ group "default" {
     "symantec-epm-mock",
     "symantec-sepm-mock",
     "synology-mock",
+    "sysaid-mock",
     "tapestry-mock",
     "tbk-dvr-mock",
     "teamcity-27199-mock",
@@ -3936,6 +3937,15 @@ target "synology-mock" {
   context    = "../docker/synology-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synology-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sysaid-mock" {
+  name       = "sysaid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sysaid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sysaid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
