@@ -311,6 +311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
 
+## datum-psm-mock
+- datum-psm/datum-psm-default-credentials
+
 ## deluxebb-mock
 - deluxebb/CVE-2009-1033
 
