@@ -407,6 +407,7 @@ group "default" {
     "yii2-mock",
     "zabbix-mock",
     "zerocms-mock",
+    "zeroshell-12725-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
     "zimbra-xxe-mock",
@@ -3965,6 +3966,15 @@ target "zerocms-mock" {
   context    = "../docker/zerocms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zerocms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeroshell-12725-mock" {
+  name       = "zeroshell-12725-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeroshell-12725-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeroshell-12725-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
