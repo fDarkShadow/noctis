@@ -356,6 +356,7 @@
   "phpmailer/CVE-2016-10033.yaml": "5c452a308e554d2e250c31d8a89116ba6be4bd2a132237525490d3c9c8d71a52",
   "phprecipebook/CVE-2009-4883.yaml": "01e25344bc32cba72f00c75705b5ee2ef2d2bae607081bc567b58aaa9908d731",
   "phpunit/CVE-2017-9841.yaml": "8c9c8328da3c205b4878937702c4df66969e3a90035a853de85e1eb2aa870629",
+  "polyfill/malicious-polyfill-cdn.yaml": "10d5f31a54c03889f275e1e522c57f3a3a99f3de843a6c13dc92fc3d8ed28f18",
   "pragyan-cms/CVE-2015-1471.yaml": "2f16c91bb355f156a002070ede703cf7969e59b3a6f879ff309d84b68ecb5a85",
   "prestashop/prestashop-bamegamenu-rce.yaml": "65c0ffccc1428a8fc46a281ab9782c8a95ce7e0575bd996241f39ea9bda0d87c",
   "primefaces/CVE-2017-1000486.yaml": "7cf782d8ebac6ede828d59c373e99f666fb07958ff8025f8737c9087e0c77061",
