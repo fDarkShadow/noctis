@@ -8,7 +8,8 @@
 #             `type` value is handed to a tiny shell simulator: double quotes
 #             are dropped, `;` separates commands, $() and backticks are
 #             substituted, and only two inert commands are honoured: `echo`
-#             (its output is written into the page, as the vulnerable CGI does)
+#             and `expr <int> + <int>` (their output is written into the page, as the
+#             vulnerable CGI does)
 #             and `wget <http-url>` (fetches the URL, discards the body — this
 #             is the OOB callback; $() in the URL is collapsed first, like a
 #             real shell). Nothing else runs.
@@ -16,8 +17,10 @@
 #             wget callback proves it.
 #   patched — `type` is never evaluated; an empty x509 list page is returned.
 #   reflect — a "cheating" server that echoes the RAW `type` value back without
-#             shell evaluation ($() stays intact). Proves the feed keys on a
-#             genuine collapse, not on reflection.
+#             shell evaluation. Proves the feed keys on genuine execution, not
+#             on reflection.
+#   strip_reflect — reflects the `type` value after stripping quotes and shell
+#             metacharacters (a sanitising error/search page). Must stay clean.
 #
 # No subprocess / os.system / exec / eval / file I/O.
 import os
@@ -47,6 +50,9 @@ def _run_cmd(cmd):
     cmd = cmd.strip()
     if cmd == "echo" or cmd.startswith("echo "):
         return cmd[4:].strip()
+    m = re.fullmatch(r"expr\s+(\d+)\s+\+\s+(\d+)", cmd)
+    if m:
+        return str(int(m.group(1)) + int(m.group(2)))
     if cmd.startswith("wget "):
         m = re.search(r"http://[^\s\"']+", cmd)
         if m:
@@ -125,6 +131,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, X509_LIST)
         elif MODE == "reflect" and type_value:
             self._send(200, "<!-- type %s -->\n" % type_value + X509_LIST)
+        elif MODE == "strip_reflect" and type_value:
+            clean = re.sub(r"[^A-Za-z0-9 ]", "", type_value)
+            self._send(200, "<!-- type %s -->\n" % clean + X509_LIST)
         else:
             self._send(200, X509_LIST)
 
