@@ -428,6 +428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
 
+## espocrm-mock
+- espocrm/espocrm-installer-reinstall-xss
+
 ## etcd-mock
 - general/etcd-unauth
 
@@ -486,6 +489,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freeswitch/CVE-2019-19492
 
 ## fritzbox-mock
+- fritzbox/CVE-2014-9727
 - fritzbox/CVE-2024-54767
 
 ## ftp-mock
@@ -556,6 +560,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
+
+## ibm-symphony-mock
+- ibm-platform-symphony/CVE-2013-5400
 
 ## icingaweb2-mock
 - icingaweb2/CVE-2022-24716
@@ -732,6 +739,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linear-emerge-7256-mock
 - linear-emerge/CVE-2019-7256
 
+## linksys-mock
+- linksys/CVE-2013-5122
+
 ## livelycart-mock
 - livelycart/CVE-2015-5148
 
@@ -780,6 +790,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-mock
 - manageengine/CVE-2022-47966
+
+## manageengine-netflow-mock
+- manageengine/netflow-analyzer-file-download
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
@@ -1248,6 +1261,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ssh-terrapin-mock
 - ssh-terrapin/CVE-2023-48795
+
+## status2k-mock
+- status2k/status2k-multiple-vulnerabilities
 
 ## struts-11776-mock
 - struts/CVE-2018-11776

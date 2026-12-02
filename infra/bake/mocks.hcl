@@ -142,6 +142,7 @@ group "default" {
     "elite-bulletin-board-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
+    "espocrm-mock",
     "etcd-mock",
     "exchange-34473-mock",
     "exchange-mock",
@@ -184,6 +185,7 @@ group "default" {
     "home-assistant-mock",
     "hp-data-protector-mock",
     "hugegraph-mock",
+    "ibm-symphony-mock",
     "icingaweb2-mock",
     "imap-mock",
     "infoblox-netmri-mock",
@@ -241,6 +243,7 @@ group "default" {
     "liferay-mock",
     "lighttpd-mock",
     "linear-emerge-7256-mock",
+    "linksys-mock",
     "livelycart-mock",
     "livewire-mock",
     "loadmaster-mock",
@@ -257,6 +260,7 @@ group "default" {
     "manageengine-44515-mock",
     "manageengine-5337-mock",
     "manageengine-mock",
+    "manageengine-netflow-mock",
     "manageengine-sdp-fosagent-mock",
     "mantisbt-mock",
     "memcached-mock",
@@ -410,6 +414,7 @@ group "default" {
     "spring4shell-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
+    "status2k-mock",
     "struts-11776-mock",
     "struts-12611-mock",
     "struts-17530-mock",
@@ -1755,6 +1760,15 @@ target "erlang-otp-ssh-mock" {
   tags       = ["noctis/erlang-otp-ssh-mock:${variant}"]
 }
 
+target "espocrm-mock" {
+  name       = "espocrm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/espocrm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/espocrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "etcd-mock" {
   name       = "etcd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2119,6 +2133,15 @@ target "hugegraph-mock" {
   context    = "../docker/hugegraph-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hugegraph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-symphony-mock" {
+  name       = "ibm-symphony-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-symphony-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-symphony-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2622,6 +2645,15 @@ target "linear-emerge-7256-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "linksys-mock" {
+  name       = "linksys-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "livelycart-mock" {
   name       = "livelycart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2761,6 +2793,15 @@ target "manageengine-mock" {
   context    = "../docker/manageengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-netflow-mock" {
+  name       = "manageengine-netflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-netflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-netflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4095,6 +4136,15 @@ target "ssh-terrapin-mock" {
   context    = "../docker/ssh-terrapin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ssh-terrapin-mock:${variant}"]
+}
+
+target "status2k-mock" {
+  name       = "status2k-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/status2k-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/status2k-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "struts-11776-mock" {
