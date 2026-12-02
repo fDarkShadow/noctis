@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""SysAid Help Desk mock — CVE-2015-2996 (getGfiUpgradeFile path traversal).
+
+SYSAID_MODE=vuln     getGfiUpgradeFile joins the `fileName` parameter onto its
+                     upgrade directory without canonicalising it, so a `../`
+                     sequence escapes and the target file is returned.
+SYSAID_MODE=patched  (15.2+) any fileName that leaves the upgrade directory is
+                     rejected.
+
+SYSAID_OS=linux (default) serves /etc/passwd, under the default /sysaid context.
+SYSAID_OS=windows    serves C:\\Windows\\win.ini, with SysAid deployed at the
+                     web root (no /sysaid prefix) — exercises the second loop
+                     item and the win.ini branch of the feed.
+"""
+import os
+import posixpath
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlsplit, parse_qs
+
+from mocklib import serve  # provided by noctis/py-mock-base
+
+VULN_MODE = os.environ.get("SYSAID_MODE", "patched") == "vuln"
+WINDOWS = os.environ.get("SYSAID_OS", "linux") == "windows"
+CONTEXT = "" if WINDOWS else "/sysaid"
+
+# Upgrade directory the servlet reads from (7 levels deep, as on a default install).
+UPGRADE_DIR = "/opt/sysaid/tomcat/webapps/sysaid/WEB-INF/upgrade"
+
+PASSWD = (
+    "root:x:0:0:root:/root:/bin/bash\n"
+    "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+    "sysaid:x:1000:1000:SysAid:/opt/sysaid:/bin/bash\n"
+)
+WIN_INI = (
+    "; for 16-bit app support\r\n"
+    "[fonts]\r\n[extensions]\r\n[mci extensions]\r\n[files]\r\n[Mail]\r\nMAPI=1\r\n"
+)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="text/html; charset=UTF-8"):
+        if isinstance(body, str):
+            body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _file(self, body, name):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Content-Disposition", f'attachment; filename="{name}"')
+        body = body.encode()
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        parts = urlsplit(self.path)
+        if parts.path == CONTEXT + "/getGfiUpgradeFile":
+            name = parse_qs(parts.query).get("fileName", [""])[0].replace("\\", "/")
+            resolved = posixpath.normpath(posixpath.join(UPGRADE_DIR, name))
+            if not resolved.startswith(UPGRADE_DIR + "/"):
+                if not VULN_MODE:
+                    self._send(400, "<html><body>Illegal file name</body></html>")
+                    return
+                if not WINDOWS and resolved == "/etc/passwd":
+                    self._file(PASSWD, "passwd")
+                    return
+                if WINDOWS and resolved.lower() == "/windows/win.ini":
+                    self._file(WIN_INI, "win.ini")
+                    return
+            self._send(404, "<html><body>File not found</body></html>")
+        elif parts.path in ("/", CONTEXT + "/", CONTEXT + "/Login.jsp"):
+            self._send(200, "<html><head><title>SysAid Help Desk Software</title></head>"
+                            "<body>SysAid Login</body></html>")
+        else:
+            self._send(404, "<html><body>Not found</body></html>")
+
+    def do_POST(self):
+        self.do_GET()
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)
