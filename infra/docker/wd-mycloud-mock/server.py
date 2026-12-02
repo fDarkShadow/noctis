@@ -3,19 +3,22 @@
 # unauthenticated root command injection behind a forged admin cookie
 # (`isAdmin=1; username=admin; local_login=1`):
 #   - POST /web/google_analytics.php, `arg` parameter
-#     (`ganalytics.sh set cloud-device-num <arg>`, output echoed back);
+#     (`ganalytics.sh set cloud-device-num "<arg>"`, the substituted value is
+#     echoed back in the JSON reply — as Metasploit's check expects);
 #   - GET / (index.php), `username` cookie read by the login check
 #     (`wto -n "<username>" ...`, output not echoed back).
 #
 # Modes (WDMYCLOUD_MODE env):
-#   vuln    — both vectors run through a tiny shell simulator: `|` chains,
-#             ` #` comments out the rest, $() and backticks are substituted,
-#             and only two inert commands are honoured: `echo` (output) and
+#   vuln    — both vectors are evaluated as a double-quoted shell string:
+#             only $() and backticks are substituted (`|`, `#` and a bare
+#             command stay literal — the conservative model, so the feed must
+#             wrap its commands in backticks), and only two inert commands are
+#             honoured: `echo` (output) and
 #             `wget <http-url>` (fetches the URL, discards the body — the OOB
 #             callback; $() in the URL is collapsed first, like a real shell).
 #             Nothing else runs.
 #   blind   — same as vuln, but google_analytics.php does not echo the
-#             command output (only the OOB callback proves it).
+#             substituted value (only the OOB callback proves it).
 #   cookie  — google_analytics.php is fixed (forged cookie rejected), only the
 #             index.php `username` cookie vector is still injectable (OOB only).
 #   patched — forged cookie rejected, nothing is evaluated.
@@ -24,6 +27,7 @@
 #             genuine collapse, not on reflection.
 #
 # No subprocess / os.system / exec / eval / file I/O.
+import json
 import os
 import re
 import urllib.request
@@ -42,7 +46,7 @@ LOGIN_PAGE = (
     "<input name=\"username\"><input type=\"password\" name=\"pwd\"></form>\n"
     "</body></html>\n"
 )
-GA_OK = '<?xml version="1.0" encoding="UTF-8"?><config><res>1</res></config>\n'
+GA_OK = '{"success":true}\n'
 
 
 def _run_cmd(cmd):
@@ -52,6 +56,7 @@ def _run_cmd(cmd):
     if cmd == "echo" or cmd.startswith("echo "):
         return cmd[4:].strip()
     if cmd.startswith("wget "):
+        # `wget -q -O /dev/null <url> || curl ...`: the first URL is fetched.
         m = re.search(r"http://[^\s'\"`]+", cmd)
         if m:
             try:
@@ -77,17 +82,6 @@ def sh_subst(s):
         s = s[: m.start()] + _run_cmd(sh_subst(m.group(1))) + s[m.end():]
         guard += 1
     return s
-
-
-def sh_pipeline(line):
-    """Simulate `ganalytics.sh set cloud-device-num <arg>`: drop everything
-    after ` #`, split on `|`; the first segment is the legit argument, every
-    later one is a command. Returns the last command's output."""
-    line = line.split(" #", 1)[0]
-    out = ""
-    for segment in line.split("|")[1:]:
-        out = _run_cmd(sh_subst(segment))
-    return out
 
 
 def parse_cookies(header):
@@ -139,13 +133,13 @@ class Handler(BaseHTTPRequestHandler):
         jar = parse_cookies(self.headers.get("Cookie"))
 
         if GA_EXEC and forged_admin(jar):
-            out = sh_pipeline(arg)
-            if MODE == "vuln" and out:
-                self._send(200, out + "\n" + GA_OK, "text/xml")
+            val = sh_subst(arg)
+            if MODE == "vuln":
+                self._send(200, json.dumps({"success": True, "value": val}) + "\n", "application/json")
             else:
-                self._send(200, GA_OK, "text/xml")
+                self._send(200, GA_OK, "application/json")
         elif MODE == "reflect" and forged_admin(jar):
-            self._send(200, "<!-- arg %s -->\n" % arg + GA_OK, "text/xml")
+            self._send(200, json.dumps({"success": True, "value": arg}) + "\n", "application/json")
         else:
             self._send(403, "Not authorized", "text/plain")
 
