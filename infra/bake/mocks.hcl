@@ -313,6 +313,7 @@ group "default" {
     "pop3-mock",
     "postgres-mock",
     "pragyan-cms-mock",
+    "prestashop-bamegamenu-mock",
     "primefaces-1000486-mock",
     "proftpd-mock",
     "projectsend-mock",
@@ -3192,6 +3193,14 @@ target "pragyan-cms-mock" {
   context    = "../docker/pragyan-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pragyan-cms-mock:${variant}"]
+}
+
+target "prestashop-bamegamenu-mock" {
+  name       = "prestashop-bamegamenu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prestashop-bamegamenu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prestashop-bamegamenu-mock:${variant}"]
 }
 
 target "primefaces-1000486-mock" {
