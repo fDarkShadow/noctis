@@ -105,6 +105,7 @@ group "default" {
     "dasan-gpon-10562-mock",
     "deluxebb-mock",
     "distcc-mock",
+    "dlink-dcs-1599-mock",
     "dlink-dcs-mock",
     "dlink-dir3040-mock",
     "dlink-dir823g-mock",
@@ -1422,6 +1423,15 @@ target "distcc-mock" {
   context    = "../docker/distcc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/distcc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dcs-1599-mock" {
+  name       = "dlink-dcs-1599-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dcs-1599-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dcs-1599-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
