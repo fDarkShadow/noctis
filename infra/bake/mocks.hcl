@@ -11,6 +11,7 @@ group "default" {
     "airflow-13927-mock",
     "ajaxportal-mock",
     "alcatel-omnipcx-3010-mock",
+    "amcrest-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
     "apache-mod-proxy-mock",
@@ -491,6 +492,15 @@ target "alcatel-omnipcx-3010-mock" {
   context    = "../docker/alcatel-omnipcx-3010-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alcatel-omnipcx-3010-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amcrest-mock" {
+  name       = "amcrest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amcrest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amcrest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

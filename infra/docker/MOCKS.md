@@ -32,6 +32,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alcatel-omnipcx-3010-mock
 - alcatel-omnipcx/CVE-2007-3010
 
+## amcrest-mock
+- amcrest/amcrest-sha1account1-credential-disclosure
+
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
 
