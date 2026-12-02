@@ -1356,6 +1356,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weblogic-14750-mock
 - weblogic/CVE-2020-14750
 
+## weblogic-21371-mock
+- weblogic/CVE-2022-21371
+
 ## weblogic-2725-mock
 - weblogic/CVE-2019-2725
 
