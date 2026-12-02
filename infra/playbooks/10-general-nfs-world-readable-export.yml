@@ -1,0 +1,9 @@
+- name: "nfs-world-readable-export — NFS share exported to everyone / superfluous NFS server"
+  hosts: nfs_world_readable_export
+  gather_facts: false
+  vars:
+    cve_id: "nfs-world-readable-export"
+    expected_cves: [CVE-1999-0548, CVE-1999-0554]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/nfs-world-readable-export.yaml"
+  roles:
+    - common_docker
