@@ -98,6 +98,7 @@ group "default" {
     "dahua-mock",
     "dasan-gpon-10562-mock",
     "deluxebb-mock",
+    "distcc-mock",
     "dlink-dcs-mock",
     "dlink-dir3040-mock",
     "dlink-dir8xx-mock",
@@ -1299,6 +1300,15 @@ target "deluxebb-mock" {
   context    = "../docker/deluxebb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deluxebb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "distcc-mock" {
+  name       = "distcc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/distcc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/distcc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
