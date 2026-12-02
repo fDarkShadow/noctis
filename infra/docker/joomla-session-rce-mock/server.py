@@ -122,7 +122,8 @@ class Handler(BaseHTTPRequestHandler):
             if VULN_MODE:
                 out = self._execute(sid)
                 if out is not None:
-                    # assert() ran the code: its output, then exit before any page render.
+                    # assert() ran the code (real PHP 5 wraps it as `return print(...)`, so the
+                    # output is emitted alongside the page); the mock returns only the output.
                     self._send(200, out)
                     return
             self._send(200, HOME)
