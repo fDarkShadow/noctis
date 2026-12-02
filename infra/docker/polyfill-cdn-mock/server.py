@@ -9,7 +9,8 @@ feed's redirect following).
   pdoc < 14.5.1 rendered with `--math` did.
 - patched: the script comes from the Cloudflare mirror, and the page carries
   decoys the feed must NOT report (text link and dns-prefetch to polyfill.io,
-  polyfill-fastly.io mirror, look-alike hosts, the string in a path).
+  polyfill-fastly.io mirror, look-alike hosts, the string in a path,
+  a data-src lazy-load placeholder, commented-out scripts).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -26,7 +27,8 @@ HEAD = """<!doctype html>
     <title>mypkg API documentation</title>
 """
 
-VULN_SCRIPTS = """    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+VULN_SCRIPTS = """    <!-- math rendering (pdoc --math) -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 """
 
@@ -36,6 +38,9 @@ PATCHED_SCRIPTS = """    <link rel="dns-prefetch" href="//polyfill.io">
     <script src="https://notpolyfill.io/v3/polyfill.min.js"></script>
     <script src="https://polyfill.io.example.org/v3/polyfill.min.js"></script>
     <script src="/static/polyfill.io/polyfill.min.js"></script>
+    <script type="text/plain" data-src="https://polyfill.io/v3/polyfill.min.js"></script>
+    <!-- removed 2024-06: <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script> -->
+    <!--[if lt IE 9]><script src="https://cdn.bootcss.com/html5shiv/3.7.3/html5shiv.min.js"></script><![endif]-->
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 """
 

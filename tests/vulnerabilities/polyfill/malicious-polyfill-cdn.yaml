@@ -27,8 +27,9 @@
 #     (or a subdomain, e.g. cdn.polyfill.io) counts. A plain link/text mention
 #     of "polyfill.io", the safe mirrors (cdnjs.cloudflare.com/polyfill,
 #     polyfill-fastly.io, fastly-polyfill.io), look-alike hosts
-#     (notpolyfill.io, polyfill.io.example.org) and a path containing the
-#     string are all rejected: no script is loaded from the attacker there.
+#     (notpolyfill.io, polyfill.io.example.org), a path containing the
+#     string, a `data-src` lazy-load placeholder and a commented-out <script>
+#     are all rejected: no script is loaded from the attacker there.
 #   - The evidence is the offending script URL only, not the whole page.
 uid: c42c19b4-0817-4055-a722-d9bd14515aa7
 name: "Web Application Embedding JavaScript from the Malicious polyfill.io CDN (CVE-2024-38526, CVE-2024-38537)"
@@ -100,16 +101,23 @@ steps:
 
   # Find a <script … src=…> whose host is (a subdomain of) a malicious domain.
   # No on_match: the result is only stored, so the (possibly large) body is
-  # neither copied into a finding nor passed through Rhai. Capture group 1 is
-  # the script URL. The host must be followed by a port, path, query, fragment,
-  # quote, whitespace or `>`, so polyfill.io.example.org does not match, and
-  # must directly follow `//` or a label dot, so notpolyfill.io does not either.
+  # neither copied into a finding nor transformed in Rhai. Capture group 1 is
+  # the script URL.
+  #   - The anchored prefix walks the page from the start, consuming whole
+  #     HTML comments (`<!-- … -->`) as one unit and never entering them, so a
+  #     commented-out <script> (or an IE conditional comment) is not reported.
+  #     An unclosed comment hides the rest of the page, as in a browser.
+  #   - `src` must follow whitespace or a quote, so `data-src` / `data-lazy-src`
+  #     placeholders (consent managers, lazy loaders) do not count.
+  #   - The host must directly follow `//` or a label dot (notpolyfill.io does
+  #     not match) and be followed by a port, path, query, fragment, quote,
+  #     whitespace or `>` (polyfill.io.example.org does not match).
   - id: find-script
     action: match
     source: page.body
     case_insensitive: true
     pattern: |-
-      <script\b[^>]*?\bsrc\s*=\s*["']?((?:https?:)?//(?:[a-z0-9-]+\.)*(?:polyfill\.io|bootcdn\.net|bootcss\.com|staticfile\.net|staticfile\.org|unionadjs\.com|xhsbpza\.com|union\.macoms\.la|newcrbpc\.com)(?::[0-9]+)?(?:[/?#][^"'\s>]*)?)(?:["'\s>]|$)
+      ^(?s:<!--.*?-->|[^<]|<[^!]|<![^-]|<!-[^-])*?<script\b[^>]*?[\s"']src\s*=\s*["']?((?:https?:)?//(?:[a-z0-9-]+\.)*(?:polyfill\.io|bootcdn\.net|bootcss\.com|staticfile\.net|staticfile\.org|unionadjs\.com|xhsbpza\.com|union\.macoms\.la|newcrbpc\.com)(?::[0-9]+)?(?:[/?#][^"'\s>]*)?)(?:["'\s>]|$)
     store_as: pf
 
   - id: script-url
