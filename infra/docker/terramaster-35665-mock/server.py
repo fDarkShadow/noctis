@@ -9,7 +9,7 @@
 #             commands, all in memory:
 #               echo <text> > /usr/www/<name>   -> stores <text> as /<name>
 #               rm -f /usr/www/<name>           -> removes /<name>
-#               curl ... http://<url>           -> fetches the URL, discards
+#               curl|wget ... http://<url>      -> fetches the URL, discards
 #                                                  the body (OOB callback)
 #             Files "written" under /usr/www are then served by GET /<name>.
 #   blind   — same as vuln, but the web root is not /usr/www (writes land
@@ -57,7 +57,7 @@ def _run_cmd(cmd):
         if dest.startswith(WEBROOT):
             FILES.pop("/" + dest[len(WEBROOT):], None)
         return ""
-    if cmd.startswith("curl "):
+    if cmd.startswith("curl ") or cmd.startswith("wget "):
         u = re.search(r"http://\S+", cmd)
         if u:
             try:
