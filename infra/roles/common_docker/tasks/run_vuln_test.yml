@@ -23,6 +23,10 @@
       ansible.builtin.set_fact:
         target_port: "{{ free_port_reg.stdout | int }}"
 
+    # container_extra_ports (optional, per inventory host): extra container TCP
+    # ports published on the SAME fixed host port, for feeds that must reach a
+    # hardcoded secondary port (e.g. the vsftpd 2.3.4 backdoor shell on 6200).
+    # Fixed host ports collide between hosts, so such playbooks run `serial: 1`.
     - name: "{{ cve_id }} — Start container {{ container_name }}"
       ansible.builtin.command:
         cmd: >-
@@ -30,6 +34,7 @@
           --name {{ container_name }}
           --network {{ container_network }}
           -p 127.0.0.1:{{ target_port }}:{{ container_port | default(80) }}/{{ target_protocol | default('tcp') }}
+          {% for p in (container_extra_ports | default([])) %}-p 127.0.0.1:{{ p }}:{{ p }}/tcp {% endfor %}
           {% for k, v in (container_env | default({})).items() %}-e {{ (k ~ '=' ~ v) | quote }} {% endfor %}
           {{ docker_image }}
       changed_when: true

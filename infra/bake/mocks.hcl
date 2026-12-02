@@ -382,6 +382,7 @@ group "default" {
     "vigorconnect-mock",
     "vivotek-mock",
     "vnc-mock",
+    "vsftpd-mock",
     "webjump-mock",
     "weblogic-14750-mock",
     "weblogic-2725-mock",
@@ -3742,6 +3743,14 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "vsftpd-mock" {
+  name       = "vsftpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vsftpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vsftpd-mock:${variant}"]
 }
 
 target "webjump-mock" {
