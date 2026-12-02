@@ -739,6 +739,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-reports-3152-mock
 - oracle-reports/CVE-2012-3152
 
+## oracle-reports-3153-mock
+- oracle-reports/CVE-2012-3153
+
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
