@@ -1198,6 +1198,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tapestry/CVE-2021-27850
 
 ## tbk-dvr-mock
+- tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721
 
 ## teamcity-27199-mock
