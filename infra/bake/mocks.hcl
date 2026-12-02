@@ -204,6 +204,7 @@ group "default" {
     "log4shell-mock",
     "magento-mock",
     "magicinfo-mock",
+    "manageengine-10189-mock",
     "manageengine-37415-mock",
     "manageengine-40539-mock",
     "manageengine-44077-mock",
@@ -2187,6 +2188,15 @@ target "magicinfo-mock" {
   context    = "../docker/magicinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magicinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-10189-mock" {
+  name       = "manageengine-10189-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-10189-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-10189-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

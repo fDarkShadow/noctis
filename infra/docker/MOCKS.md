@@ -616,6 +616,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
+## manageengine-10189-mock
+- manageengine/CVE-2020-10189
+
 ## manageengine-37415-mock
 - manageengine/CVE-2021-37415
 
