@@ -877,6 +877,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ntp-mock
 - general/ntp-monlist
 
+## nuuo-1338-mock
+- nuuo/CVE-2025-1338
+
 ## nuuo-14933-mock
 - nuuo/CVE-2018-14933
 
