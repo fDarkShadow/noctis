@@ -4,6 +4,47 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("SAP_NW_MODE", "patched") == "vuln"
+# CVE-2016-3973 / CVE-2016-2388: "0" simulates a system where the RTC chat
+# component is not deployed (only the Universal Worklist app).
+CHAT_DEPLOYED = os.environ.get("SAP_NW_CHAT", "1") != "0"
+# "0" makes the Universal Worklist app reachable only via /webdynpro/dispatcher/.
+JWF_RESOURCES = os.environ.get("SAP_NW_JWF_RESOURCES", "1") != "0"
+
+WD_CHAT = "/webdynpro/resources/sap.com/tc~rtc~coll.appl.rtc~wd_chat/Chat"
+WD_JWF = (
+    "/webdynpro/resources/sap.com/tc~eu~jwf~wdgp/JWFTestAddAssignees",
+    "/webdynpro/dispatcher/sap.com/tc~eu~jwf~wdgp/com.sap.workflow.wdgp.general.test.JWFTestAddAssignees",
+)
+
+CHAT_PAGE = (
+    "<html><head><title>Instant Messaging</title></head><body>"
+    "<form id=\"sap.client.SsrClient.form\" action=\"" + WD_CHAT + "?sap-wd-cltwndid=WID1\">"
+    "<input type=\"hidden\" name=\"sap-wd-cltwndid\" value=\"WID1\">"
+    "<span>Chat</span><button>Add Participant</button><button>Send</button>"
+    "</form></body></html>"
+)
+
+JWF_PAGE = (
+    "<html><head><title>JWFTestAddAssignees</title></head><body>"
+    "<form id=\"sap.client.SsrClient.form\" action=\"?sap-wd-cltwndid=WID2\">"
+    "<input type=\"hidden\" name=\"sap-wd-cltwndid\" value=\"WID2\">"
+    "<span>Search users</span><button>Add Assignees</button>"
+    "</form></body></html>"
+)
+
+
+def logon_page(app_path):
+    # A patched AS Java renders the UME logon screen in place (200) for an
+    # application that requires authentication — it echoes the app URL.
+    return (
+        "<html><head><title>SAP NetWeaver Portal</title></head><body>"
+        "<form name=\"logonForm\" action=\"" + app_path + "\" method=\"post\">"
+        "<input type=\"hidden\" name=\"sap-system-login\" value=\"on\">"
+        "<div id=\"logon_preview\">User <input name=\"j_username\"> "
+        "Password <input type=\"password\" name=\"j_password\"></div>"
+        "<input type=\"hidden\" name=\"sap-wd-cltwndid\" value=\"WID0\">"
+        "<button>Log On</button></form></body></html>"
+    )
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -21,7 +62,23 @@ class Handler(BaseHTTPRequestHandler):
         return self.rfile.read(length).decode("latin-1") if length else ""
 
     def do_GET(self):
-        if self.path.startswith("/developmentserver/"):
+        path = self.path.split("?", 1)[0]
+        if path == WD_CHAT or path in WD_JWF:
+            if path == WD_CHAT:
+                deployed = CHAT_DEPLOYED
+            elif path == WD_JWF[0]:
+                deployed = JWF_RESOURCES
+            else:
+                deployed = True
+            if not deployed:
+                self._send(404, "Application not found", "text/html")
+            elif not VULN_MODE:
+                self._send(200, logon_page(path), "text/html; charset=utf-8")
+            elif path == WD_CHAT:
+                self._send(200, CHAT_PAGE, "text/html; charset=utf-8")
+            else:
+                self._send(200, JWF_PAGE, "text/html; charset=utf-8")
+        elif self.path.startswith("/developmentserver/"):
             if VULN_MODE:
                 self._send(200, "SAP NetWeaver Visual Composer developmentserver endpoint")
             else:
