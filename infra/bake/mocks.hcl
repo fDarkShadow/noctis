@@ -408,6 +408,7 @@ group "default" {
     "wordpress-dirtrav-mock",
     "workspace-one-mock",
     "wp-file-manager-25213-mock",
+    "wp-google-maps-10692-mock",
     "wp-symposium-mock",
     "wso2-29464-mock",
     "x11-mock",
@@ -3983,6 +3984,15 @@ target "wp-file-manager-25213-mock" {
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-google-maps-10692-mock" {
+  name       = "wp-google-maps-10692-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-google-maps-10692-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-google-maps-10692-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
