@@ -367,6 +367,7 @@ group "default" {
     "telerik-report-mock",
     "telnet-mock",
     "terramaster-35665-mock",
+    "terramaster-mock",
     "thinkphp-20062-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
@@ -3621,6 +3622,15 @@ target "terramaster-35665-mock" {
   context    = "../docker/terramaster-35665-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/terramaster-35665-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "terramaster-mock" {
+  name       = "terramaster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/terramaster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/terramaster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
