@@ -477,6 +477,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fritzbox/CVE-2024-54767
 
 ## ftp-mock
+- general/CVE-1999-0527
 - general/ftp-anonymous
 
 ## generic-http-dir-trav-mock
