@@ -461,6 +461,7 @@ group "default" {
     "wp-file-manager-25213-mock",
     "wp-google-maps-10692-mock",
     "wp-symposium-mock",
+    "wp-userpro-16562-mock",
     "wso2-29464-mock",
     "x11-mock",
     "xwiki-mock",
@@ -4510,6 +4511,15 @@ target "wp-symposium-mock" {
   context    = "../docker/wp-symposium-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-symposium-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-userpro-16562-mock" {
+  name       = "wp-userpro-16562-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-userpro-16562-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-userpro-16562-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
