@@ -108,6 +108,7 @@ group "default" {
     "docker-api-mock",
     "dokeos-mock",
     "dolibarr-mock",
+    "dotnetnuke-mock",
     "draytek-8515-mock",
     "drupal-6340-mock",
     "drupal-7600-mock",
@@ -1349,6 +1350,15 @@ target "dolibarr-mock" {
   context    = "../docker/dolibarr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dotnetnuke-mock" {
+  name       = "dotnetnuke-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotnetnuke-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotnetnuke-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
