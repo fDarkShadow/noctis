@@ -950,6 +950,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## password-protect-mock
 - password-protect/CVE-2004-1647
 
+## payara-mock
+- payara/CVE-2021-41381
+
 ## pentaho-43939-mock
 - pentaho/CVE-2022-43939
 

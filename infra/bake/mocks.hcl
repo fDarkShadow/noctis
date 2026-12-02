@@ -313,6 +313,7 @@ group "default" {
     "papercut-27350-mock",
     "papercut-mock",
     "password-protect-mock",
+    "payara-mock",
     "pentaho-43939-mock",
     "pentaho-mock",
     "peoplesoft-mock",
@@ -3225,6 +3226,15 @@ target "password-protect-mock" {
   context    = "../docker/password-protect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/password-protect-mock:${variant}"]
+}
+
+target "payara-mock" {
+  name       = "payara-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/payara-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/payara-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pentaho-43939-mock" {
