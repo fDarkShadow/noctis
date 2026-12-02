@@ -1511,6 +1511,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xwiki-mock
 - xwiki/CVE-2025-24893
 
+## yealink-mock
+- yealink/yealink-sip-t38g-default-credentials
+
 ## yii2-mock
 - yii2/CVE-2024-58136
 
