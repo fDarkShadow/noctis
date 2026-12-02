@@ -47,9 +47,9 @@ FILES = {
 
 ASSET_ROOTS = {
     "icinga/icinga-php-library": "/usr/share/icinga-php/ipl/asset/static",
-    # The real thirdparty bundle has no static asset directory (empty root);
-    # vuln_traversal / patched model an install where it has one.
-    "icinga/icinga-php-thirdparty": "" if MODE == "vuln" else "/usr/share/icinga-php/vendor/asset/static",
+    # The real thirdparty bundle has no static asset directory (empty root), in
+    # 2.9.5 and 2.9.6 alike; only vuln_traversal models an install where it has one.
+    "icinga/icinga-php-thirdparty": "/usr/share/icinga-php/vendor/asset/static" if MODE == "vuln_traversal" else "",
 }
 
 NOT_FOUND = "<!DOCTYPE html>\n<html><head><title>Icinga Web</title></head><body><h1>Page not found</h1></body></html>\n"
