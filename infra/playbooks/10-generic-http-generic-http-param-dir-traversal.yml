@@ -1,0 +1,10 @@
+---
+- name: "generic-http-param-dir-traversal — Generic HTTP directory traversal / file inclusion in URL parameters"
+  hosts: generic_http_param_dir_traversal
+  gather_facts: false
+  vars:
+    cve_id: "generic-http-param-dir-traversal"
+    expected_cves: ["CVE-2005-3947", "CVE-2009-3151", "CVE-2010-0759", "CVE-2010-0760", "CVE-2011-10009", "CVE-2014-125125", "CVE-2018-14957", "CVE-2018-25113", "CVE-2019-7254", "CVE-2020-13886", "CVE-2021-21234", "CVE-2021-41291", "CVE-2022-26271", "CVE-2023-22047", "CVE-2023-38879", "CVE-2023-49031", "CVE-2024-10100", "CVE-2024-21136", "CVE-2024-26291", "CVE-2024-26293", "CVE-2024-27292", "CVE-2024-3234", "CVE-2024-34470", "CVE-2024-36527", "CVE-2024-40422", "CVE-2024-45241", "CVE-2024-5334", "CVE-2024-55457", "CVE-2024-56198", "CVE-2024-5926", "CVE-2024-6911", "CVE-2024-7928", "CVE-2025-10708", "CVE-2025-10709", "CVE-2025-1743", "CVE-2025-24963", "CVE-2025-27956", "CVE-2025-28367", "CVE-2025-3021", "CVE-2025-31131", "CVE-2025-34031", "CVE-2025-34047", "CVE-2025-34048", "CVE-2025-44137", "CVE-2025-46002", "CVE-2025-47423", "CVE-2025-50971", "CVE-2025-55526", "CVE-2025-7488", "CVE-2025-7625"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/generic-http/generic-http-param-dir-traversal.yaml"
+  roles:
+    - common_docker
