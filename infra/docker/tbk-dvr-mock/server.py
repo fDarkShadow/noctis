@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Mock for CVE-2024-3721 — TBK DVR-4104 / DVR-4216 (CVSS 10.0)
-Ported from OpenVAS NASL 2024/tbk/gb_dvr_cmd_inj_vuln_apr24_active.nasl (GPL-2.0-only, Greenbone Community Feed)."""
+"""Mock for TBK DVR-4104 / DVR-4216: CVE-2024-3721 (device.rsp mdc command injection)
+and CVE-2018-9995 (uid=admin cookie authentication bypass on the user list).
+CVE-2024-3721 Ported from OpenVAS NASL 2024/tbk/gb_dvr_cmd_inj_vuln_apr24_active.nasl (GPL-2.0-only, Greenbone Community Feed)."""
 import os, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
