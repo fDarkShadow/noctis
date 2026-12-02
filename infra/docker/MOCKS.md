@@ -1157,6 +1157,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## wd-mycloud-17153-mock
+- wd-mycloud/CVE-2018-17153
+
 ## webjump-mock
 - webjump/CVE-2009-4892
 
