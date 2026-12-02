@@ -4,17 +4,24 @@
 # DNN renders its 404 page for an anonymous visitor.
 #
 # Modes (DNN_MODE env):
-#   vuln    — DNN 9.1.0: the cookie's <profile><item type="..."> is parsed and,
-#             when the type is ExpandedWrapper`2[[FileSystemUtils],[ObjectDataProvider]],
-#             the ObjectDataProvider's MethodName/MethodParameters are "invoked".
-#             Only FileSystemUtils.WriteFile is simulated, and only for
-#             C:\Windows\win.ini (canned default content, streamed ahead of the
-#             404 page as the real WriteFile does). Any other file → nothing.
-#   patched — DNN 9.1.1+: the type whitelist rejects the payload; the plain
-#             404 page is returned.
+#   vuln    — DNN 9.1.0: the plaintext cookie's <profile><item type="..."> is
+#             parsed and, when the type is
+#             ExpandedWrapper`2[[FileSystemUtils],[ObjectDataProvider]], the
+#             ObjectDataProvider's MethodName/MethodParameters are "invoked".
+#             Only FileSystemUtils.WriteFile is simulated: C:\Windows\win.ini
+#             yields canned default content, any other path yields
+#             "Error : Could not find file '<path>'." — both streamed ahead of
+#             the 404 page, as the real WriteFile and its catch block do.
+#   patched — DNN 9.1.1+: the cookie must decrypt with the site key; a
+#             plaintext cookie is discarded and the plain 404 page is returned.
+#   echo    — a site that reflects the raw cookie in an "Error : " line of its
+#             404 page without deserializing it. Must stay clean.
 #   decoy   — a site whose 404 page always shows win.ini-like section headers,
 #             cookie or not (honeypot / page publishing win.ini). The feed's
 #             cookie-less baseline must keep this clean.
+#
+# DNN_NO_WININI=1: vuln host without C:\Windows\win.ini (other system drive /
+# directory) — WriteFile errors on it too, only the random-file proof fires.
 #
 # DNN_NOTFOUND_STATUS env (default 404): status of the 404 page. 200 mimics a DNN
 # site with a custom "page not found" tab — still vulnerable.
@@ -26,6 +33,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("DNN_MODE", "patched")
+NO_WININI = os.environ.get("DNN_NO_WININI", "") == "1"
 NOTFOUND_STATUS = int(os.environ.get("DNN_NOTFOUND_STATUS", "404"))
 
 WIN_INI = (
@@ -88,9 +96,13 @@ def deserialize(profile_xml):
         if inst is None or inst.get(XSI) != "FileSystemUtils":
             continue
         params = [a.text or "" for a in prop.findall("./MethodParameters/anyType")]
-        if method == "WriteFile" and len(params) == 1 \
-                and params[0].strip().lower() == r"c:\windows\win.ini":
+        if method != "WriteFile" or len(params) != 1:
+            continue
+        path = params[0].strip()
+        if path.lower() == r"c:\windows\win.ini" and not NO_WININI:
             out.append(WIN_INI)
+        else:
+            out.append("Error : Could not find file '%s'." % path)
     return "".join(out)
 
 
@@ -115,6 +127,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, NOT_FOUND_PAGE.replace("404 Error Page", "Home"))
             return
         prefix = ""
+        if MODE == "echo":
+            prefix = "Error : invalid profile cookie: %s\n" % self.headers.get("Cookie", "")
         if MODE == "vuln":
             cookie = personalization_cookie(self.headers.get("Cookie", ""))
             if cookie:
