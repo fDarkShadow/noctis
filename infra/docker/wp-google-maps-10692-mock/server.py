@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Mock for CVE-2019-10692 — WordPress WP Google Maps < 7.11.18 REST API SQLi.
 
-Serves GET /index.php?rest_route=/wpgmza/v1/markers (also under /wordpress).
+Serves GET /index.php?rest_route=/wpgmza/v1/markers (also under /blog).
+
+Modes (WPGMZA_MODE): vuln, vuln_nosub, patched, echo — see below.
 
 VULN mode (7.11.17): the `fields` parameter is pasted into the SELECT column
 list. The mock simulates the two query shapes the feed sends, evaluating the
@@ -24,7 +26,11 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
 
-VULN_MODE = os.environ.get("WPGMZA_MODE", "patched") == "vuln"
+MODE = os.environ.get("WPGMZA_MODE", "patched")
+# vuln_nosub: vulnerable, but the derived-table probe errors (exercises the
+# NASL-shaped column fallback). echo: not vulnerable, answers 200 with the raw
+# `fields` value reflected under the alias (reflection without SQL evaluation).
+VULN_MODE = MODE in ("vuln", "vuln_nosub")
 
 MARKERS = [
     {"id": "1", "map_id": "1", "address": "Paris, France", "lat": "48.8566", "lng": "2.3522"},
@@ -56,6 +62,10 @@ class Handler(BaseHTTPRequestHandler):
     def _markers(self, fields):
         if fields is None:
             return self._json(200, MARKERS)
+        if MODE == "echo":
+            m = re.match(r"^.*\bas\s+(\w+)", fields, re.I)
+            alias = m.group(1) if m else "field"
+            return self._json(200, [{alias: fields}])
         if not VULN_MODE:
             cols = [c.strip() for c in fields.split(",")]
             if all(c in COLUMNS for c in cols):
@@ -65,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
                 "message": "Invalid field(s): " + fields,
                 "data": {"status": 400},
             })
-        m = ARITH_SUB.match(fields)
+        m = ARITH_SUB.match(fields) if MODE == "vuln" else None
         if m:
             return self._json(200, [{m.group(3): str(int(m.group(1)) * int(m.group(2)))}])
         m = ARITH.match(fields)
@@ -82,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         qs = parse_qs(url.query, keep_blank_values=True)
         route = qs.get("rest_route", [""])[0].rstrip("/")
-        if url.path in ("/index.php", "/wordpress/index.php") and route == "/wpgmza/v1/markers":
+        if url.path in ("/index.php", "/blog/index.php") and route == "/wpgmza/v1/markers":
             fields = qs.get("fields", [None])[0]
             return self._markers(fields)
         if url.path in ("/", "/index.php"):
