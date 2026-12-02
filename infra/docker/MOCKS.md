@@ -953,6 +953,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - simplehelp/CVE-2024-57727
 - simplehelp/CVE-2026-48558
 
+## sitecore-mock
+- sitecore/CVE-2021-42237
+
 ## smartermail-52691-mock
 - smartermail/CVE-2025-52691
 
