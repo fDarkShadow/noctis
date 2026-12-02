@@ -1,0 +1,10 @@
+---
+- name: "rconfig-search-sqli — rConfig <= 3.9.4 unauthenticated searchField SQL injections"
+  hosts: rconfig_search_sqli
+  gather_facts: false
+  vars:
+    cve_id: "rconfig-search-sqli"
+    expected_cves: ["CVE-2020-10546", "CVE-2020-10547", "CVE-2020-10548", "CVE-2020-10549"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/rconfig/rconfig-search-sqli.yaml"
+  roles:
+    - common_docker
