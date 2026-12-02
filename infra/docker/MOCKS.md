@@ -1342,6 +1342,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954
 
+## wp-duplicator-17207-mock
+- wordpress/CVE-2018-17207
+
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
 
