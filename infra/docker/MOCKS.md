@@ -928,6 +928,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
+- sap-netweaver/webdynpro-unauth-user-disclosure
 
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
