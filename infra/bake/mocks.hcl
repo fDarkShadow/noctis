@@ -117,6 +117,7 @@ group "default" {
     "dokeos-mock",
     "dolibarr-mock",
     "dotnetnuke-mock",
+    "dragonfly-mock",
     "draytek-8515-mock",
     "drupal-3704-mock",
     "drupal-6340-mock",
@@ -1484,6 +1485,15 @@ target "dotnetnuke-mock" {
   context    = "../docker/dotnetnuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dotnetnuke-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dragonfly-mock" {
+  name       = "dragonfly-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dragonfly-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dragonfly-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
