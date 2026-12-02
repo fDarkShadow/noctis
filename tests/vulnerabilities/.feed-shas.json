@@ -220,6 +220,7 @@
   "home-assistant/CVE-2023-27482.yaml": "06296c3be7a01329915ff11a0d2ba9e83456d88d157cf8af88ece69974a22ecc",
   "hp-data-protector/CVE-2016-2004.yaml": "3311c62d8b55a18c8cb304c3e0089c06a4afd220b13e00956f3e741d149fa5d4",
   "hp-data-protector/hp-data-protector-exec-bar-rce.yaml": "d185905289471256125db51f11b8f95d1d43c86bd0b88cbe9da99c409821caf4",
+  "httpdx/CVE-2009-3711.yaml": "47ddb8b0c16b863c90cc062f3f5bd9e5f980f8496e7ffb5df2b85374c305f7db",
   "hugegraph/CVE-2024-27348.yaml": "aa60df14681864719dfd8c175c2a824e254fd6abe40831a269a4da7132a14a61",
   "ibm-platform-symphony/CVE-2013-5400.yaml": "365f03fa16c4056cacf6e7203503ab6cf90334d3d4986cdfee0152ad1330213a",
   "icingaweb2/CVE-2022-24716.yaml": "6f36c9bc4a9ad6d5c603634d41af2e7caf7b86b9976821cecfc6212d7dbe1178",
