@@ -611,6 +611,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - log4shell/CVE-2021-44228
 
 ## magento-mock
+- magento/CVE-2019-7139
 - magento/CVE-2024-34102
 
 ## magicinfo-mock
