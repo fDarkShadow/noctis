@@ -7,7 +7,8 @@ Consumers (see infra/docker/MOCKS.md):
   - CVE-2017-5521 (/ 401 token + /passwordrecovered.cgi) — CVE_2017_5521_MODE=
       vuln          token from the 401 page is required (strict token check)
       vuln_anytoken no token on /, any numeric id is accepted (pre-fix firmware variant)
-      patched       recovery page refuses the token (security questions form)"""
+      patched       recovery page refuses the token (security questions form)
+      patched_notoken  no token on /, recovery page refuses any id (TN for the random-id branch)"""
 import os, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -89,7 +90,7 @@ class Handler(BaseHTTPRequestHandler):
             self._start(401)
             self._h("WWW-Authenticate", 'Basic realm="NETGEAR R7000"')
             self._h("Content-Type", "text/html")
-            if MODE_5521 == "vuln_anytoken":
+            if MODE_5521 in ("vuln_anytoken", "patched_notoken"):
                 self._finish("<html><head><title>401 Unauthorized</title></head><body>"
                              "<h1>401 Unauthorized</h1></body></html>\n")
             else:
