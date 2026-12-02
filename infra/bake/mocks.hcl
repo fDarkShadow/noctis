@@ -11,6 +11,7 @@ group "default" {
     "airflow-13927-mock",
     "ajaxportal-mock",
     "alcatel-omnipcx-3010-mock",
+    "allegro-rompager-mock",
     "amcrest-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
@@ -586,6 +587,15 @@ target "alcatel-omnipcx-3010-mock" {
   context    = "../docker/alcatel-omnipcx-3010-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alcatel-omnipcx-3010-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allegro-rompager-mock" {
+  name       = "allegro-rompager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allegro-rompager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allegro-rompager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
