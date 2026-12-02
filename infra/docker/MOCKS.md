@@ -765,6 +765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
 
+## openmrs-mock
+- openmrs/CVE-2018-19276
+
 ## opennms-mock
 - opennms/CVE-2015-0975
 
