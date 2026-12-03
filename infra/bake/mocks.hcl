@@ -528,6 +528,7 @@ group "default" {
     "wso2-29464-mock",
     "x11-mock",
     "xwiki-mock",
+    "yabb-mock",
     "yealink-mock",
     "yii2-mock",
     "zabbix-mock",
@@ -5177,6 +5178,15 @@ target "xwiki-mock" {
   context    = "../docker/xwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yabb-mock" {
+  name       = "yabb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yabb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yabb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
