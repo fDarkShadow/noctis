@@ -1,0 +1,9 @@
+- name: "homematic-ccu2-rega-script-rce — homematic"
+  hosts: homematic_ccu2_rega_script_rce
+  gather_facts: false
+  vars:
+    cve_id: "homematic-ccu2-rega-script-rce"
+    expected_cves: ["CVE-2018-7296", "CVE-2018-7297", "CVE-2018-7298", "CVE-2018-7299", "CVE-2018-7300", "CVE-2018-7301"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/homematic/homematic-ccu2-rega-script-rce.yaml"
+  roles:
+    - common_docker

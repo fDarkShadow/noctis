@@ -190,6 +190,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "home-assistant-mock",
+    "homematic-ccu-mock",
     "hp-data-protector-mock",
     "httpdx-mock",
     "hugegraph-mock",
@@ -2202,6 +2203,15 @@ target "home-assistant-mock" {
   context    = "../docker/home-assistant-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/home-assistant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "homematic-ccu-mock" {
+  name       = "homematic-ccu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/homematic-ccu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/homematic-ccu-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
