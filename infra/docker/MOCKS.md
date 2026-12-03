@@ -494,6 +494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortiweb-25257-mock
 - fortiweb/CVE-2025-25257
 
+## freenas-mock
+- freenas/CVE-2010-20059
+
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492
 
@@ -546,6 +549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
+
+## gscripts-dns-tools-mock
+- gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
@@ -1003,6 +1009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ortro-mock
 - ortro/CVE-2009-4519
+
+## oscommerce-mock
+- oscommerce/CVE-2009-20006
 
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
@@ -1577,6 +1586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
+
+## zeus-mock
+- zeus/CVE-2010-0359
 
 ## zimbra-7091-mock
 - zimbra/CVE-2013-7091

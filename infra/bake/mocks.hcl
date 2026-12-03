@@ -164,6 +164,7 @@ group "default" {
     "fortios-40684-mock",
     "fortios-ssl-vpn-mock",
     "fortiweb-25257-mock",
+    "freenas-mock",
     "freeswitch-mock",
     "fritzbox-mock",
     "ftp-mock",
@@ -181,6 +182,7 @@ group "default" {
     "grafana-26148-mock",
     "grafana-mock",
     "gravityboardx-mock",
+    "gscripts-dns-tools-mock",
     "hadoop-yarn-mock",
     "hfs-mock",
     "hikvision-36260-mock",
@@ -330,6 +332,7 @@ group "default" {
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
     "ortro-mock",
+    "oscommerce-mock",
     "owncloud-graphapi-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -518,6 +521,7 @@ group "default" {
     "zerocms-mock",
     "zeroshell-12725-mock",
     "zeroshell-mock",
+    "zeus-mock",
     "zimbra-7091-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
@@ -1965,6 +1969,15 @@ target "fortiweb-25257-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freenas-mock" {
+  name       = "freenas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freenas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freenas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freeswitch-mock" {
   name       = "freeswitch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2110,6 +2123,15 @@ target "gravityboardx-mock" {
   context    = "../docker/gravityboardx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gravityboardx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gscripts-dns-tools-mock" {
+  name       = "gscripts-dns-tools-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gscripts-dns-tools-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gscripts-dns-tools-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3419,6 +3441,15 @@ target "ortro-mock" {
   context    = "../docker/ortro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ortro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-mock" {
+  name       = "oscommerce-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5070,6 +5101,15 @@ target "zeroshell-mock" {
   context    = "../docker/zeroshell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeroshell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeus-mock" {
+  name       = "zeus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

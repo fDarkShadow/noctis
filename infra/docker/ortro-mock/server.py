@@ -64,11 +64,13 @@ HOME_PAGE = (
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
-    def _send(self, code, body, ct="text/html", headers=None):
+    def _send(self, code, body, ct="text/html", headers=None, extra_cookie=None):
         if isinstance(body, str): body = body.encode()
         self.send_response(code)
         for k, v in (headers or {}).items():
             self.send_header(k, v)
+        if extra_cookie:
+            self.send_header("Set-Cookie", extra_cookie)
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -97,10 +99,16 @@ class Handler(BaseHTTPRequestHandler):
 
         if not sess.get("username"):
             if "username" in q and "password" in q:
+                regen = None
                 if USERS.get(q["username"]) == q["password"]:
-                    sess["username"] = q["username"]
+                    # PEAR Auth: session_regenerate_id(true) on login, so PHP 5 sends a
+                    # second Set-Cookie with the new id (the old session is destroyed).
+                    del SESSIONS[sid]
+                    sid = secrets.token_hex(13)
+                    SESSIONS[sid] = sess = {"username": q["username"]}
+                    regen = "PHPSESSID=%s; path=/" % sid
                 hdrs["Location"] = "?mode=view" if sess.get("username") else "?"
-                self._send(302, "", headers=hdrs)
+                self._send(302, "", headers=hdrs, extra_cookie=regen)
             else:
                 self._send(200, LOGIN_PAGE, headers=hdrs)
             return
