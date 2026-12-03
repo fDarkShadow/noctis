@@ -1,5 +1,6 @@
 ---
 title: Contributing
+description: "Contribute to noctis, the open-source Rust vulnerability scanner: add detection feeds, test mocks, engine capabilities or documentation."
 nav_order: 6
 ---
 {% raw %}
