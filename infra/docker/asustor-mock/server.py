@@ -7,6 +7,13 @@ carries a `"&<cmd>&"` shell break-out "executes" the injected command (here
 Patched mode: the handler returns benign JS (200 `var launcher={};`) with no
 command output reflected → no finding.
 
+CVE-2018-12318 (feed asustor/asustor-adm-snmp-password-disclosure): an
+unauthenticated POST /portal/apis/services/snmp.cgi?act=get returns the SNMP
+settings JSON with the community names and the cleartext v3 password (vuln);
+patched ADM requires a session and answers `"success": false`.
+ASUSTOR_SNMP_JSON=compact serves the same settings as compact JSON
+(`"success":true`, no spaces), which the NASL's literal marker misses.
+
 The injection payload is URL-encoded (%22/%26/%20) and arrives via raw
 tcp_connect, so the handler inspects self.path verbatim (it is NOT decoded).
 """
@@ -17,6 +24,21 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("ASUSTOR_MODE", "patched") == "vuln"
+
+# SNMP settings returned by snmp.cgi?act=get (vuln) — ExtJS-style JSON with the
+# NASL markers `"success": true` and `"passwd":`.
+SNMP_SETTINGS = (
+    '{ "success": true, "data": { "enable": true, "v1v2": true, '
+    '"rocommunity": "public", "rwcommunity": "nocTisRw", "v3": true, '
+    '"username": "snmpadmin", "auth": "MD5", "passwd": "N0ctisSnmpPass!", '
+    '"privacy": "DES", "privpasswd": "N0ctisPriv!", "trap": false } }\n'
+)
+if os.environ.get("ASUSTOR_SNMP_JSON") == "compact":
+    SNMP_SETTINGS = (
+        '{"success":true,"data":{"enable":true,"rocommunity":"public",'
+        '"username":"snmpadmin","passwd":"N0ctisSnmpPass!"}}'
+    )
+SNMP_DENIED = '{ "success": false, "error_code": 5000, "error_msg": "Permission denied" }\n'
 
 # Realistic `ls -l` output reflected by the vulnerable CGI.
 LS_OUTPUT = (
@@ -49,6 +71,13 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 # Patched: injection stripped/rejected — benign JS, no listing.
                 self._send(200, "var launcher={};\n")
+            return
+        elif self.path.startswith("/portal/apis/services/snmp.cgi"):
+            # CVE-2018-12318: settings readable without a session (vuln only).
+            if VULN_MODE and "act=get" in self.path:
+                self._send(200, SNMP_SETTINGS, "application/json")
+            else:
+                self._send(200, SNMP_DENIED, "application/json")
             return
         self._send(404, "Not Found")
 
