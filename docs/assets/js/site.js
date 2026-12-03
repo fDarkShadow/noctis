@@ -106,10 +106,16 @@
       return loading;
     }
     function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    // A short token (≤ 4 chars) must start a word, so "rce" doesn't match "resource".
+    function tokenTest(t) {
+      if (t.length > 4) return function (k) { return k.indexOf(t) >= 0; };
+      var re = new RegExp('(^|[^a-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      return function (k) { return re.test(k); };
+    }
     function productHits(ql) {
-      var tokens = ql.split(/\s+/).filter(Boolean);
+      var tests = ql.split(/\s+/).filter(Boolean).map(tokenTest);
       return products.filter(function (p) {
-        return tokens.every(function (t) { return p.k.indexOf(t) >= 0; });
+        return tests.every(function (test) { return test(p.k); });
       }).map(function (p) {
         var n = p.n.toLowerCase();
         return { p: p, score: n === ql ? 0 : n.indexOf(ql) === 0 ? 1 : n.indexOf(ql) >= 0 ? 2 : 3 };
