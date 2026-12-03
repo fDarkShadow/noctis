@@ -8,7 +8,7 @@ repository = "https://github.com/fDarkShadow/noctis"
 homepage = "https://fdarkshadow.github.io/noctis/"
 documentation = "https://fdarkshadow.github.io/noctis/getting-started.html"
 readme = "README.md"
-keywords = ["security", "vulnerability-scanner", "pentesting", "cve", "scanner"]
+keywords = ["security", "vulnerability", "pentesting", "cve", "scanner"]
 categories = ["command-line-utilities", "network-programming"]
 # Only the engine goes to crates.io: the feeds (tests/), mocks and test infra
 # stay in the repository and the container image.
