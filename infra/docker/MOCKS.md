@@ -575,6 +575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
 
+## homematic-ccu-mock
+- homematic/homematic-ccu2-rega-script-rce
+
 ## hp-data-protector-mock
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
