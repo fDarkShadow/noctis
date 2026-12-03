@@ -1,5 +1,6 @@
 uid: 6d3645a4-7151-4b55-b195-1781f77d1e3f
 name: "JBoss / Tomcat unauthenticated EJBInvokerServlet / JMXInvokerServlet deserialization RCE (CVE-2012-0874, CVE-2013-4810)"
+description: "Reports when the EJBInvokerServlet / JMXInvokerServlet answer unauthenticated with a serialized object, and confirms the deserialization by POSTing a stream that names a non-existent class and observing the ClassNotFoundException reply."
 cves: [CVE-2012-0874, CVE-2013-4810]
 cvss: 10.0
 severity: critical
