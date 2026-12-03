@@ -103,6 +103,7 @@ group "default" {
     "cwp-44877-mock",
     "cwp-48703-mock",
     "cyberpanel-mock",
+    "cyberstrong-eshop-mock",
     "dahua-2017-mock",
     "dahua-33045-mock",
     "dahua-mock",
@@ -1441,6 +1442,15 @@ target "cyberpanel-mock" {
   context    = "../docker/cyberpanel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyberpanel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyberstrong-eshop-mock" {
+  name       = "cyberstrong-eshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyberstrong-eshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyberstrong-eshop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

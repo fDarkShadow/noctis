@@ -100,6 +100,7 @@
   "cwp/CVE-2022-44877.yaml": "9667bddfb50242c960361c5f5fe7f139c76bcc2a6dfc69ee0fcd2231bdafc9f8",
   "cwp/CVE-2025-48703.yaml": "7b813d5114788b271048bcfd4e75c2e460f40a0911c469fea298bcb2e1597db8",
   "cyberpanel/CVE-2024-51567.yaml": "bb8e847d906275a61a5db030ca3f6ff4e2880a769326b42ce3dc0ac2044b36de",
+  "cyberstrong-eshop/CVE-2003-0509.yaml": "d3dc30e6ddf23f30262bcd786ad643bebec7001f98f4e8ab87434b5c505480f8",
   "dahua/CVE-2021-33044.yaml": "51c9684be1ffc809637b8294fd5cf70b34474357bcdbb1fbf1825118a901345c",
   "dahua/CVE-2021-33045.yaml": "840d04d450224df336940cfa91157afd0b6e16564cce74eea66d829a40ad982d",
   "dahua/dahua-config-disclosure-pass-the-hash.yaml": "dd9c5f2bf75dc86008de7b546bed2b6c62270560b746e1301d0116c0ef9cb402",
