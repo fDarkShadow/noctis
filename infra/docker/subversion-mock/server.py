@@ -22,9 +22,13 @@ so a server built from a release tarball leaks its source tree path, e.g.
                      protocol-2-only greeting, empty file name in failures
                      ("0: 0")
 
-Like the real parser (read_item in libsvn_ra_svn/marshal.c), a string whose
-declared length does not end on whitespace is "Malformed network data": the
-server drops the connection without writing anything.
+String parsing follows read_item() in libsvn_ra_svn/marshal.c:
+  - 1.0.5+ (patched, modern): the byte after a string must be whitespace,
+    otherwise "Malformed network data" and the connection is dropped without
+    anything written;
+  - 1.0.4 and older (vuln): read_item() returns right after the string, so the
+    byte after it is consumed and never checked — `24:svn://host/svn/VT-Testr0x`
+    is accepted as 'svn://host/svn/VT-Testr0' and answered with a failure.
 """
 import os
 import re
@@ -83,8 +87,10 @@ def handle(conn: socket.socket) -> None:
         start = m.end()
         url = req[start:start + length]
         after = req[start + length:start + length + 1]
-        if len(url) != length or after not in (b" ", b"\n", b"\t", b"\r"):
-            return  # "Malformed network data": dropped, nothing written
+        if len(url) != length or len(after) != 1:
+            return
+        if MODE != "vuln" and after not in (b" ", b"\n", b"\t", b"\r"):
+            return  # 1.0.5+: "Malformed network data", dropped, nothing written
         if ver != 2:
             return
         url_s = url.decode(errors="replace")
