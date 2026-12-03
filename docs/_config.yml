@@ -32,7 +32,7 @@ social:
 
 # Google Search Console — paste the token of the "HTML tag" verification method
 # (content="…" only), then submit sitemap.xml in the console.
-# google_site_verification: XXXXXXXXXXXXXXXX
+google_site_verification: n11XyhLSnrwtCG1ZE5us7E9ii5DMmZr3dP7B5jVb-b0
 
 # Every page is a docs page unless its front matter says otherwise.
 defaults:
