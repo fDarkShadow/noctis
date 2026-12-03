@@ -21,6 +21,7 @@
 #   the NASL request with a per-run `return_page` marker. `action=test` is not
 #   a real ssid action: nothing is read, written or invoked (no dbus call, no
 #   parhand parameter), ssid only redirects.
+#   The marker may come back in a relative or absolute Location (proxy).
 #
 # Better than the NASL:
 #   * Per-run marker instead of the static `VT_Vulnerability_Test`, so the
@@ -113,7 +114,7 @@ steps:
       fn redirected(r, marker) {
         if r.connected != true || type_of(r.banner) != "string" { return false; }
         let b = tolower(r.banner);
-        ereg("^http/1\\.[01] 303", b) && stridx(b, "\nlocation: " + tolower(marker)) >= 0
+        ereg("^http/1\\.[01] 303", b) && ereg("\nlocation:[ \t]*[^\r\n]*" + tolower(marker), b)
       }
       let hit = redirected(bp, s.marker);
       let ctl_hit = redirected(ctl, s.marker);
