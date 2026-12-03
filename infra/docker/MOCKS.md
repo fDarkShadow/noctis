@@ -1455,6 +1455,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
 
+## vicon-mock
+- vicon/CVE-2018-14019
+
 ## vigorconnect-mock
 - vigorconnect/CVE-2021-20123
 
