@@ -20,13 +20,19 @@
   function apply(push) {
     var q = input.value.trim().toLowerCase();
     var tokens = q ? q.split(/\s+/) : [];
+    // A short token (≤ 4 chars) must start a word, so "rce" doesn't match "resource".
+    var tests = tokens.map(function (t) {
+      if (t.length > 4) return function (k) { return k.indexOf(t) >= 0; };
+      var re = new RegExp('(^|[^a-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      return function (k) { return re.test(k); };
+    });
     var cats = selected('data-cat');
     var sevs = selected('data-sev');
     var nProducts = 0, nChecks = 0, cves = {};
 
     rows.forEach(function (r) {
       var k = r.getAttribute('data-k');
-      var ok = tokens.every(function (t) { return k.indexOf(t) >= 0; });
+      var ok = tests.every(function (test) { return test(k); });
       if (ok && cats.length) {
         var rc = r.getAttribute('data-cats').split(' ');
         ok = cats.some(function (c) { return rc.indexOf(c) >= 0; });

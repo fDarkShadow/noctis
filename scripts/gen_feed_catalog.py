@@ -72,6 +72,30 @@ LABELS = {
     "wd-mybooklive": "WD My Book Live",
     "wd-mycloud": "WD My Cloud",
     "whd": "SolarWinds Web Help Desk",
+    # Vendor-qualified names: what people search for ("apache struts scanner").
+    "activemq": "Apache ActiveMQ",
+    "airflow": "Apache Airflow",
+    "apisix": "Apache APISIX",
+    "axis2": "Apache Axis2",
+    "bigip": "F5 BIG-IP",
+    "bluekeep": "Microsoft RDP (BlueKeep)",
+    "confluence": "Atlassian Confluence",
+    "couchdb": "Apache CouchDB",
+    "exchange": "Microsoft Exchange",
+    "jira": "Atlassian Jira",
+    "jetty": "Eclipse Jetty",
+    "log4shell": "Apache Log4j (Log4Shell)",
+    "ofbiz": "Apache OFBiz",
+    "rails": "Ruby on Rails",
+    "regresshion": "OpenSSH (regreSSHion)",
+    "shellshock": "GNU Bash (Shellshock)",
+    "spring4shell": "Spring Framework (Spring4Shell)",
+    "struts": "Apache Struts",
+    "superset": "Apache Superset",
+    "tapestry": "Apache Tapestry",
+    "tomcat": "Apache Tomcat",
+    "weblogic": "Oracle WebLogic",
+    "websphere": "IBM WebSphere",
 }
 
 CATEGORY_LABELS = {
@@ -165,6 +189,18 @@ def load():
             "source": open(path, encoding="utf-8").read(),
         })
     return products
+
+
+# "CVE-2017-3184 — " prefix, " (CVSS 10.0)" suffix, and a trailing "(CVE-…, CVE-…)"
+# made only of CVE IDs: the feed's table already shows them right under the heading.
+_CVE_PREFIX = re.compile(r"^CVE-\d{4}-\d+\s+—\s+")
+_CVSS_SUFFIX = re.compile(r"\s*\(CVSS [0-9.]+\)$")
+_CVE_ONLY_SUFFIX = re.compile(r"\s*\((?:CVE-\d{4}-\d+(?:\s*[,/]\s*|\s+and\s+)?)+\)$")
+
+
+def display_name(name: str) -> str:
+    out = _CVE_ONLY_SUFFIX.sub("", _CVSS_SUFFIX.sub("", _CVE_PREFIX.sub("", name)))
+    return out or name
 
 
 def esc(s) -> str:
@@ -315,7 +351,7 @@ def product_page(slug: str, label: str, feeds) -> str:
     if slug == "general":
         seo_title = f"Misconfiguration & exposure checks ({n})"
         desc = (f"{n} evidence-based checks for misconfigurations and exposed services: "
-                + ", ".join(f["name"] for f in feeds[:4]))
+                + ", ".join(display_name(f["name"]) for f in feeds[:4]))
     else:
         # Headline CVE: the first one of the highest-CVSS feed (file order breaks ties).
         lead = next((f["cves"][0] for f in sorted(feeds, key=lambda f: -(f["cvss"] or 0)) if f["cves"]), None)
@@ -325,7 +361,9 @@ def product_page(slug: str, label: str, feeds) -> str:
                    f"{label} vulnerability scanner — {lead}"] if lead else []
         options += [f"{label} vulnerability scanner", f"{label} vulnerability checks", label]
         seo_title = next((o for o in options if len(o) <= 58), label)
-        desc = (f"noctis detects {n} {label} vulnerabilit{'ies' if n > 1 else 'y'}"
+        only = feeds[0]["description"] if n == 1 else ""
+        desc = (f"{label}{' ' + lead if lead else ''}: {only}" if only else
+                f"noctis detects {n} {label} vulnerabilit{'ies' if n > 1 else 'y'}"
                 + (f" ({', '.join(cves[:4])}{'…' if len(cves) > 4 else ''})" if cves else "")
                 + " with open-source YAML checks that prove the bug on the live service.")
     out = [front_matter(
@@ -344,13 +382,12 @@ def product_page(slug: str, label: str, feeds) -> str:
     else:
         out.append(f"<p>noctis ships {checks} for {esc(label)}"
                    + (f", covering {len(cves)} CVE{'s' if len(cves) > 1 else ''}" if cves else "")
-                   + ". Each check is a YAML feed that has to <strong>observe</strong> the "
-                   "vulnerable behaviour on the live service before it reports a finding — no "
-                   "version-banner guessing — and grades the finding with a QoD score.</p>\n")
+                   + "; each one has to <strong>observe</strong> the bug on the live service "
+                   "before it reports a finding.</p>\n")
     out.append(f'<p><a href="./">← All products</a> · '
                f'<a href="{REPO}/tree/main/tests/vulnerabilities/{esc(slug)}">Feeds on GitHub</a></p>\n')
     for f in sorted(feeds, key=lambda f: (SEVERITIES.index(f["severity"]) if f["severity"] in SEVERITIES else 9, f["name"])):
-        out.append(f'\n<h2 id="{esc(f["id"])}">{esc(f["name"])}</h2>\n')
+        out.append(f'\n<h2 id="{esc(f["id"])}">{esc(display_name(f["name"]))}</h2>\n')
         out.append('<table class="feed-meta"><tbody>\n')
         if f["cves"]:
             out.append(f'<tr><th>CVE</th><td>{", ".join(cve_link(c) for c in f["cves"])}</td></tr>\n')
