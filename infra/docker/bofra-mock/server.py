@@ -9,8 +9,9 @@ Modes (BOFRA_MODE):
   vuln        — /reactor serves the exploit page in ASCII (`<IFRAME SRC=file://BBB…`)
   vuln_utf16  — /reactor serves the same page UTF-16LE encoded, no BOM (the
                 second marker the OpenVAS NASL looks for)
-  patched     — clean host: /reactor is 404; `/` and `/iframe.html` are benign
-                pages with ordinary <iframe> tags (http/https src, a `file://`
+  vuln_raw    — /reactor answers the ASCII exploit page with NO HTTP header
+                (minimal worm server), then closes
+  patched     — clean host: /reactor (and `/`) serve a benign page with ordinary <iframe> tags (http/https src, a `file://`
                 string in plain text) that must not trigger the feed
 """
 import os
@@ -56,7 +57,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, EXPLOIT)
         elif path == "/reactor" and MODE == "vuln_utf16":
             self._send(200, EXPLOIT.encode("utf-16-le"))
-        elif path in ("/", "/iframe.html"):
+        elif path == "/reactor" and MODE == "vuln_raw":
+            self.wfile.write(EXPLOIT.encode())
+            self.close_connection = True
+        elif path in ("/", "/reactor"):
             self._send(200, BENIGN)
         else:
             self._send(404, "<html><body>404 Not Found</body></html>")
