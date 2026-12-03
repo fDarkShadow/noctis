@@ -8,7 +8,7 @@
   "airflow/CVE-2020-13927.yaml": "3b4250d1ac0ccfe66a5c2fff5d12e7055338191a09c9993cf891ab700d047436",
   "ajaxportal/CVE-2009-1509.yaml": "c04c6ceb1fd29f5bb6ce155329e2d9e151d72721b924e3235b19aa6d30172520",
   "alcatel-omnipcx/CVE-2007-3010.yaml": "1522b895e9d1ad9f5748d9676b64bdec2eb512cf885042fc37d3f07c359557b4",
-  "alcatel-omniswitch/CVE-2002-1272.yaml": "e70e80153a91c49f4574bfefbba4ef9d0835cdba345013abe5544ed0cd70d0bc",
+  "alcatel-omniswitch/CVE-2002-1272.yaml": "51c35ff6f5b924db133ad6c7ed7649204a9d4f3a26ce086a089ba9ac123872e8",
   "alienvault-ossim/ossim-av-centerd-soap-rce.yaml": "4b7b601adca9f32065c406cfc791398d9bd289edcc4e802dc4fd1d7a583e34c1",
   "allegro-rompager/CVE-2014-9222.yaml": "eed618c18063d4304568dfa63f4106e4222d5e618f17ab91869cd16633c4ed49",
   "amcrest/amcrest-sha1account1-credential-disclosure.yaml": "f1a65aa55af1854db87ca723ef15ea8a69e362e33e3186636181f5f9d10da0d6",

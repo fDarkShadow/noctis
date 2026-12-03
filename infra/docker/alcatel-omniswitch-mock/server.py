@@ -11,8 +11,9 @@ OMNISWITCH_MODE
   vuln     backdoor shell, no login: "a*b" -> "value = <a*b> = 0x<hex>".
   slow     same shell, but nothing is sent on connect and every answer comes
            ~1.5 s after the command (output missed by the first 500 ms read).
-  patched  AOS 5.1.1.R02+: the debug shell now asks "login:" / "Password:" and
-           refuses every attempt; nothing typed is evaluated.
+  patched  a VxWorks shell with shellLogin enabled: "login:" / "Password:",
+           every attempt refused, nothing typed is evaluated. (AOS 5.1.1.R02+
+           simply drops the 6778 service; a closed port needs no mock.)
   echo     not this bug: a reflector that echoes each line back followed by a
            "-> " prompt (must stay clean — the product is never echoed).
 """
