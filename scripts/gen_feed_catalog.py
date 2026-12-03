@@ -215,8 +215,23 @@ def front_matter(**kv) -> str:
 
 
 def clip(text: str, n: int = 158) -> str:
-    text = re.sub(r"\s+", " ", text).strip()
-    return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+    """Meta-description text: plain, at most n chars, cut at a sentence end when one
+    lands late enough, else at a word."""
+    text = re.sub(r"\s+", " ", meta_safe(text)).strip()
+    if len(text) <= n:
+        return text
+    end = max(text.rfind(". ", 0, n), text.rfind(".) ", 0, n - 1))
+    if end >= 90:
+        return text[: end + 1 + (text[end + 1] == ")")].rstrip()
+    return text[: n - 1].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+
+
+def meta_safe(text: str) -> str:
+    """jekyll-seo-tag runs strip_html on the description, which eats everything from a
+    `<` to the next `>`: write tags as bare words and comparisons as words."""
+    text = re.sub(r"</?([A-Za-z][\w-]*)[^<>]*>", r"\1", text)
+    text = text.replace("<=", "up to").replace(">=", "from")
+    return re.sub(r"<\s*(?=v?\d)", "before ", text).replace("<", "‹").replace(">", "›")
 
 
 def sev_badge(sev: str) -> str:
@@ -362,7 +377,9 @@ def product_page(slug: str, label: str, feeds) -> str:
         options += [f"{label} vulnerability scanner", f"{label} vulnerability checks", label]
         seo_title = next((o for o in options if len(o) <= 58), label)
         only = feeds[0]["description"] if n == 1 else ""
-        desc = (f"{label}{' ' + lead if lead else ''}: {only}" if only else
+        # The lead CVE prefixes the description unless the description names it already.
+        cve_tag = f" {lead}" if lead and lead not in only else ""
+        desc = (f"{label}{cve_tag}: {only}" if only else
                 f"noctis detects {n} {label} vulnerabilit{'ies' if n > 1 else 'y'}"
                 + (f" ({', '.join(cves[:4])}{'…' if len(cves) > 4 else ''})" if cves else "")
                 + " with open-source YAML checks that prove the bug on the live service.")
@@ -386,8 +403,12 @@ def product_page(slug: str, label: str, feeds) -> str:
                    "before it reports a finding.</p>\n")
     out.append(f'<p><a href="./">← All products</a> · '
                f'<a href="{REPO}/tree/main/tests/vulnerabilities/{esc(slug)}">Feeds on GitHub</a></p>\n')
+    shown = collections.Counter(display_name(f["name"]) for f in feeds)
     for f in sorted(feeds, key=lambda f: (SEVERITIES.index(f["severity"]) if f["severity"] in SEVERITIES else 9, f["name"])):
-        out.append(f'\n<h2 id="{esc(f["id"])}">{esc(display_name(f["name"]))}</h2>\n')
+        heading = display_name(f["name"])
+        if shown[heading] > 1:  # two feeds that differ only by their CVE suffix: keep it
+            heading = _CVSS_SUFFIX.sub("", _CVE_PREFIX.sub("", f["name"]))
+        out.append(f'\n<h2 id="{esc(f["id"])}">{esc(heading)}</h2>\n')
         out.append('<table class="feed-meta"><tbody>\n')
         if f["cves"]:
             out.append(f'<tr><th>CVE</th><td>{", ".join(cve_link(c) for c in f["cves"])}</td></tr>\n')
