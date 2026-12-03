@@ -5,8 +5,11 @@
 <h1 align="center">noctis</h1>
 
 <p align="center">
-  <strong>A black-box vulnerability scanner driven by YAML feeds.</strong><br>
-  Detects CVEs, misconfigurations and exposed services on live targets — with evidence, not version guesses.
+  <strong>An open-source Rust black-box vulnerability scanner driven by YAML feeds.</strong><br>
+  Detects CVEs, misconfigurations and exposed services on live targets — with evidence, not version guesses.<br>
+  A <a href="https://fdarkshadow.github.io/noctis/comparison.html">Nuclei / OpenVAS alternative</a> ·
+  <a href="https://fdarkshadow.github.io/noctis/">Documentation</a> ·
+  <a href="https://fdarkshadow.github.io/noctis/feeds/">Feed catalog</a>
 </p>
 
 <p align="center">

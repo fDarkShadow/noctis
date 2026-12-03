@@ -24,6 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # docs/feeds/ (one page per product + the CVE index) is generated from
+      # tests/vulnerabilities/, never committed.
+      - name: Generate the feed catalog
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 scripts/gen_feed_catalog.py
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:

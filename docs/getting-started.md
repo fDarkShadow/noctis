@@ -1,5 +1,6 @@
 ---
-title: Getting started
+title: "Install noctis and run a first vulnerability scan"
+nav_title: "Getting started"
 description: "Install noctis (Docker image or cargo build), start the REST daemon and run your first black-box vulnerability scan against a live host in a few minutes."
 nav_order: 2
 ---

@@ -54,10 +54,20 @@ jobs:
           config: cliff.toml
           args: --latest --strip header
 
+      # The notes open on what grew (feeds / CVEs / products vs the previous
+      # tag, links to the catalog) rather than on the first changelog group.
+      - name: Assemble release notes
+        env:
+          CHANGELOG: ${{ steps.cliff.outputs.content }}
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 scripts/release_highlights.py --tag "$GITHUB_REF_NAME" > RELEASE_NOTES.md
+          printf '%s\n' "$CHANGELOG" >> RELEASE_NOTES.md
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          body: ${{ steps.cliff.outputs.content }}
+          body_path: RELEASE_NOTES.md
 
   # The docs site (docs/, Jekyll) is published only on release. A GitHub
   # Release created with GITHUB_TOKEN does not trigger other workflows, so the

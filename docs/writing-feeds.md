@@ -1,5 +1,6 @@
 ---
-title: Writing feeds
+title: "Write YAML vulnerability checks (feeds)"
+nav_title: "Writing feeds"
 description: "How to write a noctis YAML vulnerability feed: steps, HTTP/TCP/TLS/SSH/UDP actions, match conditions, Rhai scripts, OOB callbacks and QoD confidence grading."
 nav_order: 4
 ---
