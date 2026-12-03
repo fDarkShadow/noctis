@@ -105,6 +105,7 @@ group "default" {
     "dahua-2017-mock",
     "dahua-33045-mock",
     "dahua-mock",
+    "dangerous-cgis-mock",
     "dasan-gpon-10562-mock",
     "datum-psm-mock",
     "deluxebb-mock",
@@ -1455,6 +1456,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dangerous-cgis-mock" {
+  name       = "dangerous-cgis-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dangerous-cgis-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dangerous-cgis-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

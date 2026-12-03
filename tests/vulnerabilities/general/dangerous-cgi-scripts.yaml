@@ -1,0 +1,1223 @@
+# Detection of various dangerous (known-vulnerable) CGI scripts in /cgi-bin.
+#
+# Port of OpenVAS `pre2008/dangerous_cgis.nasl` (OID 1.3.6.1.4.1.25623.1.0.11748,
+# GPL-2.0-only, Copyright (C) 2003 John Lampe). Like the NASL (default preference),
+# it requests /cgi-bin/<script> for every script of its list and reports the ones
+# that are installed. All 56 script names and the CVE mapping come from the NASL.
+#
+# Detection is presence-only (QoD 70, the NASL is `remote_banner_unreliable`):
+# the list covers ~50 unrelated 1999-2004 products with as many different bugs
+# (command injection, traversal, XSS, overflows, weak storage), most with no
+# public request detail left; proving each one would mean 50 product-specific
+# exploits, several of them destructive (buffer overflows) or needing a login.
+# A script that answers 200 is reported with the CVE(s) and NVD score of that
+# script only (step-level `cves:`/`cvss:`), not the whole feed list.
+#
+# Better than the NASL:
+#  - Each finding names only the CVE(s) of the script that was found (the NASL
+#    report attaches all 52 CVEs to the host).
+#  - Fail-closed soft-404 control: a random /cgi-bin/noctis-<token>.cgi is
+#    requested first; when it also answers 200 (catch-all / custom error page
+#    with 200), nothing is reported. If the control request fails, nothing is
+#    reported either.
+#  - A 200 whose body starts with `#!` is the script SOURCE served as a static
+#    file (no ExecCGI): the CGI does not run, so it is not exploitable — the NASL
+#    reports it, we don't.
+#  - Redirects are not followed (a 302 to a login page is not the script).
+uid: 4aaac87b-0b9f-4729-8c1e-cc931e54dc9a
+name: "Dangerous CGI scripts installed in /cgi-bin"
+description: |
+  One or more CGI scripts with publicly known vulnerabilities (command execution,
+  arbitrary file read, cross-site scripting, buffer overflows, weak data storage)
+  are installed in /cgi-bin. Each finding names the script and the CVE(s) that
+  affect it. Remove the scripts or upgrade the products to a fixed release (see
+  each CVE); disable CGI execution where it is not needed.
+cves: [CVE-1999-0934, CVE-1999-0935, CVE-1999-0936, CVE-1999-0937, CVE-1999-1072, CVE-1999-1374, CVE-1999-1377, CVE-2000-0288, CVE-2000-0423, CVE-2000-0526, CVE-2000-0923, CVE-2000-0952, CVE-2000-0977, CVE-2000-1023, CVE-2000-1131, CVE-2000-1132, CVE-2001-0022, CVE-2001-0023, CVE-2001-0076, CVE-2001-0099, CVE-2001-0100, CVE-2001-0123, CVE-2001-0133, CVE-2001-0135, CVE-2001-0180, CVE-2001-0420, CVE-2001-0562, CVE-2001-1100, CVE-2001-1196, CVE-2001-1205, CVE-2001-1212, CVE-2001-1283, CVE-2001-1343, CVE-2002-0203, CVE-2002-0230, CVE-2002-0263, CVE-2002-0346, CVE-2002-0611, CVE-2002-0710, CVE-2002-0749, CVE-2002-0750, CVE-2002-0751, CVE-2002-0752, CVE-2002-0917, CVE-2002-0955, CVE-2002-1334, CVE-2002-1526, CVE-2003-0153, CVE-2004-0251, CVE-2004-0665, CVE-2004-0696, CVE-2004-0734]
+cvss: 10.0
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [http, cgi, legacy, openvas-port]
+services: [http, https]
+references:
+  - https://nvd.nist.gov/vuln/detail/CVE-1999-0934
+  - https://nvd.nist.gov/vuln/detail/CVE-2001-0022
+  - https://nvd.nist.gov/vuln/detail/CVE-2002-0749
+author: noctis
+version: "1.0.0"
+
+steps:
+  # Soft-404 control, fail-closed: only a non-200 answer for a random script
+  # name enables the probes below.
+  - id: init-control
+    action: set_var
+    var_name: control_ok
+    var_value: false
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/cgi-bin/noctis-{{oob_token}}.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: control
+    on_success:
+      condition: "control.status != 200"
+      set_vars:
+        control_ok: true
+
+  # One step per CVE group, so each finding carries only its own CVE(s) / CVSS.
+  # Generated from the NASL's cgi[]/cve[] table (CVSS = NVD v2 base score).
+  - id: cgi-01
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [AT-admin.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-1999-1072)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Excite for Web Servers admin CGI (password hash disclosure)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-1999-1072]
+        cvss: 7.2
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-02
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [CSMailto.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-0749, CVE-2002-0750, CVE-2002-0751, CVE-2002-0752)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: CGIscript.net csMailto (command execution, file read, spam relay)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-0749, CVE-2002-0750, CVE-2002-0751, CVE-2002-0752]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-03
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [UltraBoard.cgi, UltraBoard.pl]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0135)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: UltraBoard 2000 (world-writable data directories)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0135]
+        cvss: 2.1
+        severity: low
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-04
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [YaBB.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-0955)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: YaBB 1 Gold (cross-site scripting)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-0955]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-05
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [a1disp4.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0562)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: A1Stats (command execution / file read)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0562]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-06
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [alert.cgi, service.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-0346)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Cobalt RaQ 4 (cross-site scripting)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-0346]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-07
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [authenticate.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2000-0923)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Aplio PRO (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2000-0923]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-08
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [bbs_forum.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0123)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: eXtropia bbs_forum (directory traversal)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0123]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-09
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [bnbform.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-1999-0937)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: BNBForm (arbitrary file read)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-1999-0937]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-10
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [bsguest.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0099)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: bsguest guestbook (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0099]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-11
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [bslist.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0100)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: bslist mailing list (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0100]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-12
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [catgy.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-1212)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Aktivate (cross-site scripting)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-1212]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-13
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [cgforum.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2000-1132)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: DCForum (arbitrary file read)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2000-1132]
+        cvss: 6.4
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-14
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [classifieds.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-1999-0934, CVE-1999-0935)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: classifieds.cgi (file read / command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-1999-0934, CVE-1999-0935]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-15
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [csPassword.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-0917)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: CGIscript.net csPassword (.htpasswd under the web root)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-0917]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-16
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [cvsview2.cgi, cvslog.cgi, multidiff.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2003-0153)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Mozilla Bonsai (path disclosure)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2003-0153]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-17
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [dnewsweb.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2000-0423)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: NetWin DNEWSWEB (buffer overflow)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2000-0423]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-18
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [download.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-1999-1377)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Matt Wright download.cgi (directory traversal)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-1999-1377]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-19
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [edit_action.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-1196)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Webmin Directory (directory traversal)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-1196]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-20
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [emumail.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-1526)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: EMU Webmail (cross-site scripting)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-1526]
+        cvss: 4.3
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-21
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [everythingform.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0023)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: everythingform.cgi (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0023]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-22
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [ezadmin.cgi, ezboard.cgi, ezman.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-0263)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: EasyBoard 2000 (buffer overflow)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-0263]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-23
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [FileSeek.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-0611)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: FileSeek (directory traversal)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-0611]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-24
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [fom.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-0230)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Faq-O-Matic (cross-site scripting)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-0230]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-25
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [gbook.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2000-1131)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: GBook guestbook (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2000-1131]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-26
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [getdoc.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2000-0288)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Infonautics getdoc.cgi (payment bypass)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2000-0288]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-27
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [global.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2000-0952)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: GNU Global (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2000-0952]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-28
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [guestserver.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0180)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: guestserver.cgi (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0180]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-29
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [imageFolio.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-1334)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: BizDesign ImageFolio (cross-site scripting)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-1334]
+        cvss: 6.8
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-30
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [lastlines.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-1205)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Last Lines (directory traversal)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-1205]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-31
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [mailfile.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2000-0977)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: MailFile (arbitrary file read)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2000-0977]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-32
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [mailview.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2000-0526)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: MailStudio 2000 (arbitrary file read)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2000-0526]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-33
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [sendmessage.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-1100)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: W3Mail (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-1100]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-34
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [nsManager.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2000-1023)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Alabanza Control Panel (no authentication)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2000-1023]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-35
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [perlshop.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-1999-1374)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: PerlShop (customer data under the web root)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-1999-1374]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-36
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [readmail.cgi, printmail.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-1283)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Ipswitch IMail webmail."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-1283]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-37
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [register.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0076)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Ikonboard register.cgi (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0076]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-38
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [sendform.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-0710)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: sendform.cgi (directory traversal)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-0710]
+        cvss: 6.4
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-39
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [setpasswd.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0133)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: InterScan VirusWall web admin (cleartext admin password change)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0133]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-40
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [simplestmail.cgi, simplestguest.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0022)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Leif Wright simplest* scripts (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0022]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-41
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [talkback.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-0420)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: talkback.cgi (directory traversal)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-0420]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-42
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [ttawebtop.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2002-0203)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Tarantella Enterprise (information disclosure)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2002-0203]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-43
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [ws_mail.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2001-1343)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: WebStore 400 (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2001-1343]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-44
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [survey.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-1999-0936)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: BNBSurvey (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-1999-0936]
+        cvss: 10.0
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-45
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [rxgoogle.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2004-0251)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: rxgoogle.cgi (cross-site scripting)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2004-0251]
+        cvss: 6.8
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-46
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [ShellExample.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2004-0696)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: 4D WebSTAR (directory listing)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2004-0696]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-47
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [Web_Store.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2004-0734)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: Web_Store.cgi (command execution)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2004-0734]
+        cvss: 7.5
+        severity: high
+        confidence_delta: 0.40
+        qod: 70
+
+  - id: cgi-48
+    action: http_request
+    method: GET
+    path: "/cgi-bin/{{cgi}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cgi_resp
+    loop:
+      over: [csFAQ.cgi]
+      var: cgi
+    on_success:
+      condition: 'control_ok && cgi_resp.status == 200 && !ereg("^\\s*#!", cgi_resp.body)'
+      finding:
+        title: "Dangerous CGI script present: /cgi-bin/{{cgi}} (CVE-2004-0665)"
+        description: "/cgi-bin/{{cgi}} answers HTTP 200 while a random /cgi-bin/*.cgi path does not. Known-vulnerable script: csFAQ (path disclosure)."
+        evidence: "GET /cgi-bin/{{cgi}} -> {{cgi_resp.status}}; control /cgi-bin/noctis-<token>.cgi -> {{control.status}}"
+        cves: [CVE-2004-0665]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
