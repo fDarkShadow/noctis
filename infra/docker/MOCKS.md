@@ -754,6 +754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lantronix-mock
 - lantronix/CVE-2018-12925
 
+## lantronix-telnet-mock
+- lantronix/CVE-2018-14018
+
 ## laravel-mock
 - laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
