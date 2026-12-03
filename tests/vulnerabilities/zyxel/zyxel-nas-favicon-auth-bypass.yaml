@@ -41,14 +41,13 @@ uid: 4a757c5f-0e70-4db5-b375-23a35c902558
 name: "Zyxel NAS /cmd,/ck6fup6/ favicon.ico Authentication Bypass (CVE-2023-4473, CVE-2023-4474)"
 description: |
   Tests Zyxel NAS326 / NAS540 / NAS542 for the pre-authentication bypass of the
-  `/cmd,/ck6fup6/` command handlers: the authentication filter exempts URLs
-  ending in `favicon.ico`, so appending `/favicon.ico` to a handler URL reaches
-  it without a session. Chained with the command injection in the same
-  `configure_mail_syslog` handler this gives unauthenticated RCE (CVE-2023-4473).
-  The feed first confirms that the plain handler URL redirects an anonymous
-  caller (302), then that the same handler with the `/favicon.ico` suffix answers
-  200 `{"errorMsg":"OK"}`. No configuration parameter is sent (same request
-  as the OpenVAS NVT), but the handler is a configuration setter: intrusive.
+  `/cmd,/ck6fup6/` command handlers: the authentication filter exempts URLs ending in
+  `favicon.ico`, so appending `/favicon.ico` to a handler URL reaches it without a
+  session. Chained with the command injection in the same `configure_mail_syslog`
+  handler this gives unauthenticated RCE (CVE-2023-4473). The feed first confirms that
+  the plain handler URL redirects an anonymous caller (302), then that the same handler
+  with the `/favicon.ico` suffix answers 200 `{"errorMsg":"OK"}`. No configuration
+  parameter is sent, but the handler is a configuration setter: intrusive.
 cves: [CVE-2023-4473, CVE-2023-4474]
 cvss: 9.8
 severity: critical

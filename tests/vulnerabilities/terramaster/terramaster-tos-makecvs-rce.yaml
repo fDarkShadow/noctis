@@ -44,14 +44,12 @@
 uid: 81c5b96c-515d-4492-a732-e3dc6007b23f
 name: "TerraMaster TOS makecvs.php Unauthenticated Command Injection (CVE-2020-35665)"
 description: |
-  Detects the TerraMaster TOS (4.2.06 and earlier) unauthenticated OS command
-  injection in /include/makecvs.php via the `Event` parameter
-  (CVE-2020-35665 / CVE-2020-28188), reported together with the other TOS
-  December 2020 advisory CVEs as in the OpenVAS check. Confirmation writes an
-  inert per-run text marker whose content only a real shell can produce
-  (empty $() collapse), reads it back over HTTP, and removes it. When OOB is
-  configured, a blind curl callback covers devices where the read-back is not
-  possible.
+  Detects the TerraMaster TOS (4.2.06 and earlier) unauthenticated OS command injection
+  in /include/makecvs.php via the `Event` parameter (CVE-2020-35665 / CVE-2020-28188),
+  reported together with the other TOS December 2020 advisory CVEs. Confirmation writes
+  an inert per-run text marker whose content only a real shell can produce (empty $()
+  collapse), reads it back over HTTP, and removes it. When OOB is configured, a blind
+  curl callback covers devices where the read-back is not possible.
 cves:
   - CVE-2020-28184
   - CVE-2020-28185

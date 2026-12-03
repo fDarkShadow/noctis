@@ -48,14 +48,13 @@
 uid: 904e4e25-c712-4de6-bf6e-a027c7bc9000
 name: "D-Link DSL-2888A Authentication Bypass and execute_cmd.cgi RCE (CVE-2020-24579, CVE-2020-24581)"
 description: |
-  D-Link DSL-2888A firmware before AU_2.31_V1.1.47ae55 authenticates any `uid`
-  session cookie that visits /page/login/login_succ.html, and exposes a hidden
-  /cgi-bin/execute_cmd.cgi that runs arbitrary commands for an authenticated
-  session (Trustwave TWSL2020-011). The feed upgrades a random cookie the way
-  the OpenVAS check does, then proves command execution with an inert
-  `echo NOCTIS$((A+B))` whose evaluated sum must come back; when the CGI does
-  not answer, the authenticated dashboard reached with the forged cookie proves
-  the authentication bypass.
+  D-Link DSL-2888A firmware before AU_2.31_V1.1.47ae55 authenticates any `uid` session
+  cookie that visits /page/login/login_succ.html, and exposes a hidden
+  /cgi-bin/execute_cmd.cgi that runs arbitrary commands for an authenticated session
+  (Trustwave TWSL2020-011). The feed upgrades a random cookie, then proves command
+  execution with an inert `echo NOCTIS$((A+B))` whose evaluated sum must come back; when
+  the CGI does not answer, the authenticated dashboard reached with the forged cookie
+  proves the authentication bypass.
 cves: [CVE-2020-24577, CVE-2020-24578, CVE-2020-24579, CVE-2020-24580, CVE-2020-24581]
 cvss: 8.8
 severity: high
