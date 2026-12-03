@@ -417,6 +417,7 @@ group "default" {
     "snmp-mock",
     "snort-report-mock",
     "solarwinds-srm-mock",
+    "sollae-mock",
     "sonicwall-sma-20038-mock",
     "sonicwall-sma-mock",
     "sonicwall-sma1000-mock",
@@ -4189,6 +4190,15 @@ target "solarwinds-srm-mock" {
   context    = "../docker/solarwinds-srm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-srm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sollae-mock" {
+  name       = "sollae-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sollae-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sollae-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
