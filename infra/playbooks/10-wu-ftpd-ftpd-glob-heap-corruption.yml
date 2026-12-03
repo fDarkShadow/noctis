@@ -1,0 +1,10 @@
+---
+- name: "FTPD glob '~{' heap corruption (CVE-2001-0550, CVE-2001-0249)"
+  hosts: ftpd_glob_heap_corruption
+  gather_facts: false
+  vars:
+    cve_id: "ftpd-glob-heap-corruption"
+    expected_cves: [CVE-2001-0550, CVE-2001-0249]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wu-ftpd/ftpd-glob-heap-corruption.yaml"
+  roles:
+    - common_docker

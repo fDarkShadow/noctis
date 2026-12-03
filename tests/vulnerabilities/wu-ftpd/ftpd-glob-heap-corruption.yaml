@@ -1,0 +1,183 @@
+# FTPD glob heap corruption — CVE-2001-0550 (wu-ftpd <= 2.6.1) and CVE-2001-0249
+# (Solaris ftpd), the shared glob() flaw also present in BSD / AIX / Darwin ftpd.
+#
+# The ftpd glob code does not report an error on an unterminated '~{' brace, then
+# frees memory that may hold user data. Any user who can log in — anonymous
+# included — reaches it with a single `CWD ~{`, and a working exploit gives code
+# execution as the ftpd user (usually root).
+#
+# Port of OpenVAS `pre2008/ftpglob.nasl` (OID 1.3.6.1.4.1.25623.1.0.10821,
+# GPL-2.0-only), with fail-closed tightening:
+#
+#   1. Log in (scan credentials when given, else anonymous like the NASL's
+#      default KB login), send PWD, `CWD ~{`, `CWD ~*{`, NOOP on one session.
+#   2. Buggy-glob reply (QoD 75): the brace is mis-parsed into the AIX / Darwin
+#      glob replies "550 Unknown user name after ~" / "550 ~: No such file or
+#      directory".
+#   3. Session crash (QoD 75): PWD was answered, then a `CWD ~{`/`~*{` got no
+#      reply AND the trailing NOOP got none either (a merely slow reply would
+#      land in the NOOP read), AND a fresh connection still gets a 220 greeting
+#      — the per-session ftpd process died on the glob, the service did not.
+#      The NASL counts any missing reply as "exploitable", even a slow one.
+#   4. Banner fallback (QoD 70, CVE-2001-0550 only) when no login was possible:
+#      wu-ftpd <= 2.6.1 / BeroFTPD, minus the Red Hat wu-2.6.1-2x and HP-UX
+#      PHNE fixed builds the NASL also excludes.
+#
+# Deliberately dropped from the NASL (both flag patched servers):
+#   - its "250 CWD command successful" FreeBSD/OpenBSD test: current ProFTPD
+#     (1.3.8b, checked live) expands `CWD ~{` to the home directory and answers
+#     exactly that;
+#   - its "':' in the reply" NetBSD test: every normal glob error carries a colon
+#     ("550 ~*{: No such file or directory" on ProFTPD).
+#
+# Intrusive: on a vulnerable server `CWD ~{` corrupts the heap of (and usually
+# kills) the forked session process — never the listening daemon, and nothing is
+# written. Tagged `category: rce` + `intrusive` so it can be excluded.
+uid: 8441dc83-c9b3-40c2-891a-18df417e9e85
+name: "FTPD glob '~{' heap corruption (CVE-2001-0550, CVE-2001-0249)"
+description: |
+  wu-ftpd 2.6.1 and earlier, Solaris ftpd and the BSD / AIX / Darwin ftpd sharing
+  the same glob() code mishandle an unterminated '~{' brace and free memory that
+  may hold user data. Any user able to log in, including anonymous users, can
+  corrupt the heap with a CWD/LIST argument and execute code as the ftpd user
+  (typically root).
+cves: [CVE-2001-0550, CVE-2001-0249]
+cvss: 10.0
+severity: critical
+category: rce
+confidence_base: 0.10
+tags: [ftp, wu-ftpd, solaris, glob, heap-corruption, memory-corruption, rce, intrusive]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2001-0550"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2001-0249"
+  - "https://www.kb.cert.org/vuls/id/886083"
+  - "OpenVAS NVT pre2008/ftpglob.nasl (OID 1.3.6.1.4.1.25623.1.0.10821, GPL-2.0-only)"
+
+steps:
+  # ── 1. Which login: scan credentials (user + password) or anonymous ──────
+  - id: pick-login
+    action: script
+    code: |
+      cred_enabled && is_def_var("cred_username") && is_def_var("cred_password")
+    store_as: use_cred
+
+  - id: glob-session-cred
+    action: tcp_dialogue
+    condition: "use_cred == true"
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    commands:
+      - "USER {{cred_username}}"
+      - "PASS {{cred_password}}"
+      - "PWD"
+      - "CWD ~{"
+      - "CWD ~*{"
+      - "NOOP"
+    store_as: ftp
+
+  - id: glob-session-anon
+    action: tcp_dialogue
+    condition: "use_cred == false"
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    commands:
+      - "USER anonymous"
+      - "PASS noctis@example.com"
+      - "PWD"
+      - "CWD ~{"
+      - "CWD ~*{"
+      - "NOOP"
+    store_as: ftp
+
+  # ── 2. Classify the session ──────────────────────────────────────────────
+  - id: analyze
+    action: script
+    code: |
+      let have = is_def_var("ftp") && type_of(ftp) == "map";
+      let r = if have && type_of(ftp.responses) == "array" { ftp.responses } else { [] };
+      let banner = if have && type_of(ftp.banner) == "string" { ftp.banner } else { "" };
+      let pass = if r.len() > 1 { r[1] } else { "" };
+      let pwd  = if r.len() > 2 { r[2] } else { "" };
+      let b    = if r.len() > 3 { r[3] } else { "" };
+      let e    = if r.len() > 4 { r[4] } else { "" };
+      let noop = if r.len() > 5 { r[5] } else { "" };
+      let logged_in = ereg("(^|\n)230[ -]", pass);
+      let pwd_ok = ereg("(^|\n)257[ -]", pwd);
+      let marker = "550 Unknown user name after ~|550 ~: No such file or directory";
+      let buggy = logged_in && (ereg(marker, b) || ereg(marker, e));
+      let crashed = logged_in && pwd_ok && !buggy && (b == "" || e == "") && noop == "";
+      let wu_old = ereg("wu-([01]\\.|2\\.[0-5]\\.|2\\.6\\.[01]([^0-9]|$))", banner)
+        && !ereg("wu-2\\.6\\.1-[2-9][0-9]", banner);
+      let hpux_fixed = ereg("PHNE_(27765|29461|30432|31931|30990)", banner);
+      let banner_vuln = !logged_in && !hpux_fixed && (wu_old || ereg("BeroFTPD", banner));
+      #{
+        logged_in: logged_in,
+        buggy: buggy,
+        crashed: crashed,
+        banner_vuln: banner_vuln,
+        banner: banner,
+        cwd1: if b == "" { "<no reply>" } else { b },
+        cwd2: if e == "" { "<no reply>" } else { e }
+      }
+    store_as: glob
+
+  # ── 3a. Buggy glob reply ─────────────────────────────────────────────────
+  - id: detect-buggy-glob
+    action: match
+    condition: "glob.buggy == true"
+    source: glob.cwd1
+    pattern: ".*"
+    on_match:
+      finding:
+        title: "FTPD glob heap corruption — '~{' accepted by the glob code"
+        description: "After login, the server answered 'CWD ~{' / 'CWD ~*{' with the reply of the buggy AIX / Darwin glob() implementation (the brace is parsed as a user name / a bare '~') instead of a brace error, so the glob heap corruption (free of user-controlled memory) is reachable by any user able to log in."
+        remediation: "Upgrade wu-ftpd to 2.6.2 or later, or apply the vendor ftpd patch (Solaris, AIX, BSD, Mac OS X); disable anonymous FTP until then."
+        confidence_delta: 0.80
+        qod: 75
+        evidence: "{{glob.banner}} | CWD ~{ -> {{glob.cwd1}} | CWD ~*{ -> {{glob.cwd2}}"
+
+  # ── 3b. Session crash — confirm the daemon itself is still up ────────────
+  - id: alive-check
+    action: tcp_dialogue
+    condition: "glob.crashed == true"
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    commands:
+      - "QUIT"
+    store_as: alive
+
+  - id: detect-session-crash
+    action: match
+    condition: "glob.crashed == true && type_of(alive.banner) == \"string\""
+    source: alive.banner
+    pattern: "^220[ -]"
+    on_match:
+      finding:
+        title: "FTPD glob heap corruption — session process crashed on 'CWD ~{'"
+        description: "After a successful login and an answered PWD, the server dropped the session without replying to 'CWD ~{' / 'CWD ~*{' (and to a following NOOP), while a new connection is still greeted: the per-session ftpd process died in glob(), the exploitable heap corruption of wu-ftpd <= 2.6.1 / Solaris ftpd."
+        remediation: "Upgrade wu-ftpd to 2.6.2 or later, or apply the vendor ftpd patch (Solaris, AIX, BSD, Mac OS X); disable anonymous FTP until then."
+        confidence_delta: 0.80
+        qod: 75
+        evidence: "{{glob.banner}} | CWD ~{ -> {{glob.cwd1}} | CWD ~*{ -> {{glob.cwd2}} | NOOP -> <no reply> | reconnect -> {{alive.banner}}"
+
+  # ── 4. Banner fallback when no login was possible ────────────────────────
+  - id: detect-banner
+    action: match
+    condition: "glob.banner_vuln == true"
+    source: glob.banner
+    pattern: "wu-|BeroFTPD"
+    on_match:
+      finding:
+        title: "FTPD glob heap corruption — vulnerable wu-ftpd version in banner"
+        description: "The FTP banner announces wu-ftpd 2.6.1 or earlier (or BeroFTPD), affected by the glob '~{' heap corruption. No login was possible, so the flaw could not be triggered; this is a version fingerprint (backported vendor fixes are not visible in the banner)."
+        remediation: "Upgrade wu-ftpd to 2.6.2 or later (or the vendor's fixed package)."
+        confidence_delta: 0.70
+        qod: 70
+        cves: [CVE-2001-0550]
+        evidence: "Banner: {{glob.banner}}"
