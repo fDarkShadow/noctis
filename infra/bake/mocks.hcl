@@ -199,6 +199,7 @@ group "default" {
     "infusionsoft-gravityforms-mock",
     "ingress-nginx-mock",
     "intel-amt-5689-mock",
+    "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
     "invision-power-board-mock",
     "ivanti-csa-44529-mock",
@@ -2275,6 +2276,15 @@ target "intel-amt-5689-mock" {
   context    = "../docker/intel-amt-5689-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intel-amt-5689-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intelbras-ncloud-mock" {
+  name       = "intelbras-ncloud-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-ncloud-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-ncloud-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
