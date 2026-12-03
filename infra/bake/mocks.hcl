@@ -247,6 +247,7 @@ group "default" {
     "kodi-mock",
     "kubernetes-mock",
     "langflow-mock",
+    "lantronix-mock",
     "laravel-mock",
     "ldap-mock",
     "leaguemanager-mock",
@@ -2705,6 +2706,15 @@ target "langflow-mock" {
   context    = "../docker/langflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/langflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lantronix-mock" {
+  name       = "lantronix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
