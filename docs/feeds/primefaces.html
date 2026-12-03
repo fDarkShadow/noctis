@@ -1,0 +1,32 @@
+---
+layout: doc
+catalog: true
+title: "Primefaces vulnerability scanner — CVE-2017-1000486"
+nav_title: "Primefaces"
+description: "noctis detects 1 Primefaces vulnerability (CVE-2017-1000486) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/primefaces.html"
+source_path: "tests/vulnerabilities/primefaces"
+---
+{% raw %}
+<h1>Primefaces — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Primefaces, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/primefaces">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2017-1000486">Primetek Primefaces 5.x EL Injection RCE (CVE-2017-1000486)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-1000486" rel="nofollow">CVE-2017-1000486</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/primefaces/CVE-2017-1000486.yaml"><code>tests/vulnerabilities/primefaces/CVE-2017-1000486.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects Primefaces 5.x EL injection (CVE-2017-1000486) at the dynamic-content resource endpoint. A per-run marker is split into two EL string literals that only become contiguous when the server evaluates the expression; the contiguous marker in the response confirms server-side EL evaluation of attacker input (unauthenticated RCE primitive). A patched server reflects the payload unevaluated (or rejects it), so the contiguous marker never appears.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-1000486" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-1000486</a></li>
+<li><a href="https://github.com/pimps/CVE-2017-1000486" rel="nofollow">https://github.com/pimps/CVE-2017-1000486</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-1000486.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-1000486.yaml</a></li>
+<li><a href="https://www.rapid7.com/db/?q=CVE-2017-1000486" rel="nofollow">https://www.rapid7.com/db/?q=CVE-2017-1000486</a></li>
+</ul>
+{% endraw %}

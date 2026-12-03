@@ -1,0 +1,29 @@
+---
+layout: doc
+catalog: true
+title: "SerVision vulnerability scanner — CVE-2015-0930"
+nav_title: "SerVision"
+description: "noctis detects 1 SerVision vulnerability (CVE-2015-0930) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/servision.html"
+source_path: "tests/vulnerabilities/servision"
+---
+{% raw %}
+<h1>SerVision — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for SerVision, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/servision">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2015-0930">SerVision HVG Default Credentials (HTTP)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-0930" rel="nofollow">CVE-2015-0930</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>default-credentials</code> — Default credentials</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code>, <code>script</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/servision/CVE-2015-0930.yaml"><code>tests/vulnerabilities/servision/CVE-2015-0930.yaml</code></a></td></tr>
+</tbody></table>
+<p>Active detection of SerVision HVG Default Credentials (HTTP) — ported from OpenVAS NASL 2016/gb_servision_hvg_default_cred_vuln.nasl; sends the real exploit payload and confirms the response.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-0930" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-0930</a></li>
+</ul>
+{% endraw %}

@@ -1,0 +1,62 @@
+---
+layout: doc
+catalog: true
+title: "D-Link DIR-8xx vulnerability scanner — CVE-2017-14421"
+nav_title: "D-Link DIR-8xx"
+description: "noctis detects 3 D-Link DIR-8xx vulnerabilities (CVE-2023-26613, CVE-2018-6530, CVE-2017-14421) with open-source YAML checks that prove the bug on the live…"
+permalink: "/feeds/dlink-dir8xx.html"
+source_path: "tests/vulnerabilities/dlink-dir8xx"
+---
+{% raw %}
+<h1>D-Link DIR-8xx — 3 vulnerability checks</h1>
+<p>noctis ships 3 vulnerability checks for D-Link DIR-8xx, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/dlink-dir8xx">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2018-6530">CVE-2018-6530 — D-Link DIR-8xx unauthenticated SOAP command injection (CVSS 9.8)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-6530" rel="nofollow">CVE-2018-6530</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/dlink-dir8xx/CVE-2018-6530.yaml"><code>tests/vulnerabilities/dlink-dir8xx/CVE-2018-6530.yaml</code></a></td></tr>
+</tbody></table>
+<p>D-Link DIR-8xx routers expose /soap.cgi before authentication. The CGI parses the `service` query parameter and passes it into a shell, giving unauthenticated remote command execution (CISA KEV, known ransomware use).</p>
+<p>Detection is non-destructive: it does NOT execute any OS command. It sends a benign SOAP request whose `service` value carries a unique random token, then confirms two genuine, real-target consequences of the vulnerable code path — the endpoint is reachable pre-authentication and returns a SOAP-shaped response (HTTP 200), and the unauthenticated CGI parses and reflects the injected `service` token. A patched / non-vulnerable device requires auth or has no such handler, so it returns 403/404 and never reflects the token.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-6530" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-6530</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2018/CVE-2018-6530.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2018/CVE-2018-6530.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2023-26613">D-Link DIR-823G /EXCU_SHELL unauthenticated RCE (CVE-2023-26613)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-26613" rel="nofollow">CVE-2023-26613</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/dlink-dir8xx/CVE-2023-26613.yaml"><code>tests/vulnerabilities/dlink-dir8xx/CVE-2023-26613.yaml</code></a></td></tr>
+</tbody></table>
+<p>D-Link DIR-823G routers with firmware 1.0.2B05 (and other devices sharing the same web server) expose /EXCU_SHELL without authentication. It executes the OS command given in the `Command1` request header (with `Confirm1: apply`) with admin privileges and returns its output. This feed injects an inert arithmetic `echo` / `expr` and confirms that the target computed the per-run result.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-26613" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-26613</a></li>
+</ul>
+
+<h2 id="CVE-2017-14421">D-Link DIR-850L Telnet backdoor account Alphanetworks (CVE-2017-14421)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-14421" rel="nofollow">CVE-2017-14421</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>default-credentials</code> — Default credentials</td></tr>
+<tr><th>Services</th><td><code>telnet</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>script</code>, <code>tcp_open</code>, <code>sleep</code>, <code>tcp_send</code>, <code>tcp_close</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/dlink-dir8xx/CVE-2017-14421.yaml"><code>tests/vulnerabilities/dlink-dir8xx/CVE-2017-14421.yaml</code></a></td></tr>
+</tbody></table>
+<p>The Telnet service of a D-Link DIR-850L rev. B router (firmware through FW208WWb02) logged in the hardcoded backdoor account &quot;Alphanetworks&quot; with the firmware&#x27;s fixed password &quot;wrgac25_dlink.2013gui_dir850l&quot; and opened a BusyBox root shell, while a random password was rejected. An attacker on the network gets full control of the router.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-14421" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-14421</a></li>
+<li><a href="https://pierrekim.github.io/blog/2017-09-08-dlink-850l-mydlink-cloud-0days-vulnerabilities.html" rel="nofollow">https://pierrekim.github.io/blog/2017-09-08-dlink-850l-mydlink-cloud-0days-vulnerabilities.html</a></li>
+</ul>
+{% endraw %}

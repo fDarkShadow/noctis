@@ -1,0 +1,23 @@
+---
+layout: doc
+catalog: true
+title: "PeopleSoft vulnerability scanner — CVE-2026-35273"
+nav_title: "PeopleSoft"
+description: "noctis detects 1 PeopleSoft vulnerability (CVE-2026-35273) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/peoplesoft.html"
+source_path: "tests/vulnerabilities/peoplesoft"
+---
+{% raw %}
+<h1>PeopleSoft — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for PeopleSoft, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/peoplesoft">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2026-35273">Oracle PeopleSoft HttpListeningConnector SSRF via sourceURL XML Injection</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-35273" rel="nofollow">CVE-2026-35273</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/peoplesoft/CVE-2026-35273.yaml"><code>tests/vulnerabilities/peoplesoft/CVE-2026-35273.yaml</code></a></td></tr>
+</tbody></table>
+{% endraw %}

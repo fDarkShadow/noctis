@@ -1,0 +1,45 @@
+---
+layout: doc
+catalog: true
+title: "Crestron AirMedia vulnerability scanner — CVE-2016-5639"
+nav_title: "Crestron AirMedia"
+description: "noctis detects 2 Crestron AirMedia vulnerabilities (CVE-2019-3929, CVE-2016-5640, CVE-2016-5639) with open-source YAML checks that prove the bug on the live…"
+permalink: "/feeds/crestron-airmedia.html"
+source_path: "tests/vulnerabilities/crestron-airmedia"
+---
+{% raw %}
+<h1>Crestron AirMedia — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Crestron AirMedia, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/crestron-airmedia">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2019-3929">Barco/AWIND OEM (Crestron AirMedia) file_transfer.cgi Unauth Command Injection (CVE-2019-3929)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-3929" rel="nofollow">CVE-2019-3929</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/crestron-airmedia/CVE-2019-3929.yaml"><code>tests/vulnerabilities/crestron-airmedia/CVE-2019-3929.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests the Barco/AWIND OEM presentation platform (Crestron AirMedia AM-100 / AM-101, WePresent, Extron ShareLink and rebrands) for the unauthenticated OS command injection in /cgi-bin/file_transfer.cgi (CVE-2019-3929, CISA KEV). A POST injects an empty-command-substitution payload `;echo NOCTIS$()&lt;token&gt;` into the vulnerable parameter; a real shell collapses it to `NOCTIS&lt;token&gt;`, which the feed confirms by matching the per-run random token. Reflecting or constant-marker responses do not fire.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-3929" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2019-3929</a></li>
+<li><a href="https://github.com/xfox64x/CVE-2019-3929" rel="nofollow">https://github.com/xfox64x/CVE-2019-3929</a></li>
+<li><a href="https://www.tenable.com/security/research/tra-2019-20" rel="nofollow">https://www.tenable.com/security/research/tra-2019-20</a></li>
+</ul>
+
+<h2 id="CVE-2016-5639">CVE-2016-5639 — Crestron AirMedia AM-100 1.1.1.11 (CVSS 10.0)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-5639" rel="nofollow">CVE-2016-5639</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2016-5640" rel="nofollow">CVE-2016-5640</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/crestron-airmedia/CVE-2016-5639.yaml"><code>tests/vulnerabilities/crestron-airmedia/CVE-2016-5639.yaml</code></a></td></tr>
+</tbody></table>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-5639" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2016-5639</a></li>
+</ul>
+{% endraw %}

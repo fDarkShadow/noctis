@@ -1,0 +1,33 @@
+---
+layout: doc
+catalog: true
+title: "Ortro vulnerability scanner — CVE-2009-4519"
+nav_title: "Ortro"
+description: "noctis detects 1 Ortro vulnerability (CVE-2009-4519) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/ortro.html"
+source_path: "tests/vulnerabilities/ortro"
+---
+{% raw %}
+<h1>Ortro — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Ortro, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/ortro">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2009-4519">Ortro &lt; 1.3.4 Multiple Vulnerabilities (CVE-2009-4519)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2009-4519" rel="nofollow">CVE-2009-4519</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ortro/CVE-2009-4519.yaml"><code>tests/vulnerabilities/ortro/CVE-2009-4519.yaml</code></a></td></tr>
+</tbody></table>
+<p>Ortro (PHP job scheduler / system monitoring web UI) before 1.3.4 has &quot;multiple unspecified vulnerabilities&quot; (CVE-2009-4519, CVSS v2 10.0). Fixed in 1.3.4.</p>
+<p>Ported from the OpenVAS NVT `2010/gb_ortro_mult_vuln_jan10.nasl` (OID 1.3.6.1.4.1.25623.1.0.800981, GPL-2.0-only) and its detection plugin `gb_ortro_detect.nasl` (OID 1.3.6.1.4.1.25623.1.0.800980), which fetch `&lt;dir&gt;/index.php` for `/`, `/ortro`, `/ortro/www`, require &quot;Powered by&quot;, &quot;Ortro&quot; and `img/ortro-logo.png`, read the version from the footer (`Powered by &lt;a ...&gt;Ortro&lt;/a&gt; - v1.3.3`, www/template/footer.php, printed on the login page too) and flag anything below 1.3.4.</p>
+<p>Better than the NASL: diffing the upstream ortro-core 1.3.3 and 1.3.4 sources shows what 1.3.4 fixed. Every fix sits behind the login (index.php only reaches it after `$auth-&gt;isAuthorized()`), the most concrete one being a path traversal in the file manager download: 1.3.3 runs `httpDownload($_REQUEST[&#x27;download&#x27;], ORTRO_INCOMING . $id_system . DS . DS . $_REQUEST[&#x27;download&#x27;])` unfiltered, 1.3.4 adds `is_file($f) &amp;&amp; strpos($f, &#x27;..&#x27;) === false`. Any logged-in user (no admin role) can read files. So:</p>
+<p>- With credentials on the scan request (username + password), the feed logs in and reads /etc/passwd through `?cat=filemanager&amp;download=../../…/etc/passwd` (read-only, QoD 75). This proves the bug whatever the footer says (hidden or back-ported versions). - Without credentials no request distinguishes 1.3.3 from 1.3.4, so the feed falls back to the NASL&#x27;s footer version check (QoD 70) — the only method available without a login.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2009-4519" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2009-4519</a></li>
+<li><a href="https://sourceforge.net/projects/ortro/files/" rel="nofollow">https://sourceforge.net/projects/ortro/files/</a></li>
+</ul>
+{% endraw %}

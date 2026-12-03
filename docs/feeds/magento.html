@@ -1,0 +1,48 @@
+---
+layout: doc
+catalog: true
+title: "Magento vulnerability scanner — CVE-2019-7139 and 1 more"
+nav_title: "Magento"
+description: "noctis detects 2 Magento vulnerabilities (CVE-2024-34102, CVE-2019-7139) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/magento.html"
+source_path: "tests/vulnerabilities/magento"
+---
+{% raw %}
+<h1>Magento — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Magento, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/magento">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2024-34102">Adobe Commerce / Magento CosmicSting XXE / SSRF Pre-Auth RCE</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-34102" rel="nofollow">CVE-2024-34102</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/magento/CVE-2024-34102.yaml"><code>tests/vulnerabilities/magento/CVE-2024-34102.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects XXE/SSRF in Magento estimate-shipping-methods REST API with OOB confirmation.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-34102" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-34102</a></li>
+<li><a href="https://helpx.adobe.com/security/products/magento/apsb24-40.html" rel="nofollow">https://helpx.adobe.com/security/products/magento/apsb24-40.html</a></li>
+<li><a href="https://www.assetnote.io/resources/research/why-nested-deserialization-is-harmful-magento-xxe-cve-2024-34102" rel="nofollow">https://www.assetnote.io/resources/research/why-nested-deserialization-is-harmful-magento-xxe-cve-2024-34102</a></li>
+</ul>
+
+<h2 id="CVE-2019-7139">Magento Unauthenticated SQL Injection in Product Synchronize Action (CVE-2019-7139)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-7139" rel="nofollow">CVE-2019-7139</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/magento/CVE-2019-7139.yaml"><code>tests/vulnerabilities/magento/CVE-2019-7139.yaml</code></a></td></tr>
+</tbody></table>
+<p>Magento Open Source / Commerce 2.1 before 2.1.17, 2.2 before 2.2.8 and 2.3 before 2.3.1 let an unauthenticated user inject SQL through the `ids[0][product_id][to]` parameter of /catalog/product_frontend_action/synchronize. This check confirms the injection with a write-free boolean differential (a sub-select returning two rows makes the query fail with HTTP 400, one row makes it succeed with HTTP 200 JSON — random operands, TRUE condition re-tested), and falls back to a time-based SLEEP(2) / SLEEP(5) proof when SQL errors are suppressed.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-7139" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2019-7139</a></li>
+<li><a href="https://magento.com/security/patches/magento-2.3.1-2.2.8-and-2.1.17-security-update" rel="nofollow">https://magento.com/security/patches/magento-2.3.1-2.2.8-and-2.1.17-security-update</a></li>
+<li><a href="https://www.ambionics.io/blog/magento-sqli" rel="nofollow">https://www.ambionics.io/blog/magento-sqli</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-7139.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-7139.yaml</a></li>
+</ul>
+{% endraw %}

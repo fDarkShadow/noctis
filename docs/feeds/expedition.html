@@ -1,0 +1,56 @@
+---
+layout: doc
+catalog: true
+title: "Expedition vulnerability scanner — CVE-2024-9463"
+nav_title: "Expedition"
+description: "noctis detects 3 Expedition vulnerabilities (CVE-2024-9465, CVE-2024-9463, CVE-2024-5910) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/expedition.html"
+source_path: "tests/vulnerabilities/expedition"
+---
+{% raw %}
+<h1>Expedition — 3 vulnerability checks</h1>
+<p>noctis ships 3 vulnerability checks for Expedition, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/expedition">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2024-5910">Palo Alto Expedition Unauthenticated Admin Account Reset</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-5910" rel="nofollow">CVE-2024-5910</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.3</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/expedition/CVE-2024-5910.yaml"><code>tests/vulnerabilities/expedition/CVE-2024-5910.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2024-9463">Palo Alto Networks Expedition OS Command Injection Pre-Auth RCE (CVE-2024-9463)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-9463" rel="nofollow">CVE-2024-9463</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.9</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/expedition/CVE-2024-9463.yaml"><code>tests/vulnerabilities/expedition/CVE-2024-9463.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Palo Alto Networks Expedition (&lt; 1.2.96) for unauthenticated OS command injection via the /API/convertCSVtoParquet.php endpoint. The `ram` POST parameter is passed unsanitised to a system() call, allowing shell metacharacter injection (backtick or $() syntax) to achieve RCE as root. Expedition stores PAN-OS API keys, admin credentials, and full device configurations in cleartext, making it a critical lateral movement vector into Palo Alto Networks firewalls. Exploited in the wild; CISA KEV added 2024-11-14, chained with CVE-2024-9464. Disclosed by watchTowr Security. Detection: POST with backtick injection in ram parameter. Vulnerable instances return a PHP notice (&quot;Undefined index: taskID&quot;) confirming the post-injection code path was reached without authentication.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-9463" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-9463</a></li>
+<li><a href="https://security.paloaltonetworks.com/PAN-SA-2024-0010" rel="nofollow">https://security.paloaltonetworks.com/PAN-SA-2024-0010</a></li>
+<li><a href="https://github.com/momo1239/CVE-2024-9463-Proof-of-Concept" rel="nofollow">https://github.com/momo1239/CVE-2024-9463-Proof-of-Concept</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-9463.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-9463.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2024-9465">Palo Alto Networks Expedition Unauthenticated SQL Injection via CHECKPOINT.php</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-9465" rel="nofollow">CVE-2024-9465</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.2</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/expedition/CVE-2024-9465.yaml"><code>tests/vulnerabilities/expedition/CVE-2024-9465.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects CVE-2024-9465 by fingerpinting the CHECKPOINT.php endpoint then confirming blind SQLi with a time-based SLEEP payload.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-9465" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-9465</a></li>
+<li><a href="https://security.paloaltonetworks.com/PAN-SA-2024-0010" rel="nofollow">https://security.paloaltonetworks.com/PAN-SA-2024-0010</a></li>
+<li><a href="https://github.com/horizon3ai/CVE-2024-9465" rel="nofollow">https://github.com/horizon3ai/CVE-2024-9465</a></li>
+</ul>
+{% endraw %}

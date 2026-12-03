@@ -1,0 +1,32 @@
+---
+layout: doc
+catalog: true
+title: "OpenSSL vulnerability scanner — CVE-2014-0160"
+nav_title: "OpenSSL"
+description: "noctis detects 1 OpenSSL vulnerability (CVE-2014-0160) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/openssl.html"
+source_path: "tests/vulnerabilities/openssl"
+---
+{% raw %}
+<h1>OpenSSL — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for OpenSSL, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/openssl">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2014-0160">OpenSSL Heartbleed TLS heartbeat memory disclosure (CVE-2014-0160)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-0160" rel="nofollow">CVE-2014-0160</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>exposure</code> — Exposure</td></tr>
+<tr><th>Services</th><td><code>https</code>, <code>https-alt</code>, <code>ssl</code>, <code>imaps</code>, <code>pop3s</code>, <code>smtps</code>, <code>ftps</code>, <code>ldapssl</code>, <code>telnets</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_open</code>, <code>tcp_send</code>, <code>script</code>, <code>match</code>, <code>tcp_close</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/openssl/CVE-2014-0160.yaml"><code>tests/vulnerabilities/openssl/CVE-2014-0160.yaml</code></a></td></tr>
+</tbody></table>
+<p>The TLS server answered a malformed heartbeat request (declared payload length 16384, a few bytes actually sent) with a heartbeat response far larger than the request that echoes the scanner&#x27;s marker, proving the OpenSSL heartbeat out-of-bounds read (Heartbleed): any client can read up to 64 KB of process memory per request (private keys, session cookies, credentials).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-0160" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-0160</a></li>
+<li><a href="https://heartbleed.com/" rel="nofollow">https://heartbleed.com/</a></li>
+<li><a href="https://www.openssl.org/news/secadv/20140407.txt" rel="nofollow">https://www.openssl.org/news/secadv/20140407.txt</a></li>
+<li><a href="https://github.com/FiloSottile/Heartbleed" rel="nofollow">https://github.com/FiloSottile/Heartbleed</a></li>
+</ul>
+{% endraw %}

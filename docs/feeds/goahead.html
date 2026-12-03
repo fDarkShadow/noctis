@@ -1,0 +1,34 @@
+---
+layout: doc
+catalog: true
+title: "GoAhead vulnerability scanner — CVE-2017-17562"
+nav_title: "GoAhead"
+description: "noctis detects 1 GoAhead vulnerability (CVE-2017-17562) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/goahead.html"
+source_path: "tests/vulnerabilities/goahead"
+---
+{% raw %}
+<h1>GoAhead — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for GoAhead, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/goahead">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2017-17562">Embedthis GoAhead CGI LD_PRELOAD Environment Injection RCE (CVE-2017-17562)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-17562" rel="nofollow">CVE-2017-17562</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.1</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>script</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/goahead/CVE-2017-17562.yaml"><code>tests/vulnerabilities/goahead/CVE-2017-17562.yaml</code></a></td></tr>
+</tbody></table>
+<p>Embedthis GoAhead before 3.6.5, with CGI enabled and a dynamically linked CGI program, initialises the CGI environment from untrusted request parameters. Injecting LD_PRELOAD (e.g. `/proc/self/fd/0` with a shared object as the POST body) runs attacker code. This feed injects `LD_TRACE_LOADED_OBJECTS=1` then `LD_DEBUG=help` and confirms the CGI&#x27;s dynamic linker acted on them (library list / LD_DEBUG help in the response). No code is executed and nothing is written.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-17562" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-17562</a></li>
+<li><a href="https://www.elttam.com/blog/goahead/" rel="nofollow">https://www.elttam.com/blog/goahead/</a></li>
+<li><a href="https://github.com/embedthis/goahead/commit/6f786c123196eb622625a920d54048629a7caa74" rel="nofollow">https://github.com/embedthis/goahead/commit/6f786c123196eb622625a920d54048629a7caa74</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/goahead_ldpreload.rb" rel="nofollow">https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/goahead_ldpreload.rb</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-17562.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-17562.yaml</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+{% endraw %}

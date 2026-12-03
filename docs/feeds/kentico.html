@@ -1,0 +1,41 @@
+---
+layout: doc
+catalog: true
+title: "Kentico vulnerability scanner — CVE-2019-10068 and 1 more"
+nav_title: "Kentico"
+description: "noctis detects 2 Kentico vulnerabilities (CVE-2025-2747, CVE-2019-10068) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/kentico.html"
+source_path: "tests/vulnerabilities/kentico"
+---
+{% raw %}
+<h1>Kentico — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Kentico, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/kentico">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2019-10068">Kentico CMS Staging SyncServer .NET deserialization RCE (CVE-2019-10068)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-10068" rel="nofollow">CVE-2019-10068</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>wait_oob</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/kentico/CVE-2019-10068.yaml"><code>tests/vulnerabilities/kentico/CVE-2019-10068.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the unauthenticated .NET deserialization RCE in Kentico CMS&#x27;s Staging SyncServer web service (ProcessSynchronizationTaskData, Kentico &lt;= 12.0.14). With OOB configured the feed performs real, benign exploitation: a TypeConfuseDelegate gadget whose only effect is one HTTP GET (PowerShell Net.WebClient) to the noctis OOB server, confirmed by the callback (QoD 97). Without OOB it proves the deserialization sink inertly (QoD 75): a SOAP object from a non-existent per-run assembly makes the SoapFormatter fail and name it in the error, while a plain-text control with the same nonce does not. Nothing is written to the target.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-10068" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2019-10068</a></li>
+<li><a href="https://www.aon.com/cyber-solutions/aon_cyber_labs/unauthenticated-remote-code-execution-in-kentico-cms/" rel="nofollow">https://www.aon.com/cyber-solutions/aon_cyber_labs/unauthenticated-remote-code-execution-in-kentico-cms/</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-10068.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-10068.yaml</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/pull/13107" rel="nofollow">https://github.com/rapid7/metasploit-framework/pull/13107</a></li>
+</ul>
+
+<h2 id="CVE-2025-2747">Kentico Xperience CMS SOAP Staging Service Unauthenticated Access</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-2747" rel="nofollow">CVE-2025-2747</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/kentico/CVE-2025-2747.yaml"><code>tests/vulnerabilities/kentico/CVE-2025-2747.yaml</code></a></td></tr>
+</tbody></table>
+{% endraw %}

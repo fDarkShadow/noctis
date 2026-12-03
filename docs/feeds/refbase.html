@@ -1,0 +1,29 @@
+---
+layout: doc
+catalog: true
+title: "refbase vulnerability scanner — CVE-2015-6007 and 8 more"
+nav_title: "refbase"
+description: "noctis detects 1 refbase vulnerability (CVE-2015-7383, CVE-2015-7382, CVE-2015-7381, CVE-2015-6012…) with open-source YAML checks that prove the bug on the…"
+permalink: "/feeds/refbase.html"
+source_path: "tests/vulnerabilities/refbase"
+---
+{% raw %}
+<h1>refbase — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for refbase, covering 9 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/refbase">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2015-6007">refbase rss.php &#x27;where&#x27; SQL Injection (multiple CVEs)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-6007" rel="nofollow">CVE-2015-6007</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-6008" rel="nofollow">CVE-2015-6008</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-6009" rel="nofollow">CVE-2015-6009</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-6010" rel="nofollow">CVE-2015-6010</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-6011" rel="nofollow">CVE-2015-6011</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-6012" rel="nofollow">CVE-2015-6012</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7381" rel="nofollow">CVE-2015-7381</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7382" rel="nofollow">CVE-2015-7382</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7383" rel="nofollow">CVE-2015-7383</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/refbase/CVE-2015-6007.yaml"><code>tests/vulnerabilities/refbase/CVE-2015-6007.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the refbase SQL injection chain by sending the OpenVAS UNION ALL SELECT payload to rss.php, following the 302 redirect, and confirming the server-computed MySQL error string together with the SQL-INJECTION-TEST and refbase markers on the redirect target.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-6007" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-6007</a></li>
+</ul>
+{% endraw %}

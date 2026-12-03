@@ -1,0 +1,377 @@
+---
+layout: doc
+catalog: true
+title: "Vulnerability check catalog — 583 tests, 917 CVEs"
+nav_title: "Feed catalog"
+description: "Browse the 583 open-source YAML vulnerability checks bundled with noctis: 917 CVEs across 346 products, plus misconfiguration and exposure checks."
+nav_order: 4.5
+permalink: "/feeds/"
+source_path: "tests/vulnerabilities"
+---
+{% raw %}
+<h1>Feed catalog</h1>
+<p>Every check noctis runs is a YAML feed in <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities"><code>tests/vulnerabilities/</code></a>. This catalog lists the <strong>583 vulnerability tests</strong> bundled in the current release — <strong>917 distinct CVEs</strong> across 346 products. Looking for one CVE? See the <a href="cves.html">CVE index</a>.</p>
+<h2>By category</h2>
+<ul>
+<li><code>rce</code> — Remote code execution: 148</li>
+<li><code>exposure</code> — Exposure: 60</li>
+<li><code>auth-bypass</code> — Auth bypass: 55</li>
+<li><code>file-read</code> — File read: 51</li>
+<li><code>sqli</code> — SQL injection: 42</li>
+<li><code>default-credentials</code> — Default credentials: 22</li>
+<li><code>hardening</code> — Hardening: 9</li>
+<li><code>xss</code> — XSS: 6</li>
+<li><code>ssrf</code> — SSRF: 1</li>
+</ul>
+<h2>By product</h2>
+<p><label for="catalog-filter" class="sr-only">Filter products</label><input id="catalog-filter" type="search" placeholder="Filter products or CVEs…" autocomplete="off"></p>
+<table id="catalog"><thead><tr><th>Product</th><th>Checks</th><th>CVEs</th><th>Top severity</th></tr></thead><tbody>
+<tr data-k="acti acti cve-2017-3186 cve-2017-3185 cve-2017-3184"><td><a href="acti.html">ACTi</a></td><td>1</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="activemq activemq cve-2026-34197 cve-2023-46604 cve-2016-3088"><td><a href="activemq.html">ActiveMQ</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="adobe experience manager adobe-aem cve-2016-0956"><td><a href="adobe-aem.html">Adobe Experience Manager</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="advantech advantech cve-2013-1627"><td><a href="advantech.html">Advantech</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="airflow airflow cve-2020-13927"><td><a href="airflow.html">Airflow</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ajax portal ajaxportal cve-2009-1509"><td><a href="ajaxportal.html">Ajax Portal</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="alcatel omniswitch alcatel-omniswitch cve-2002-1272"><td><a href="alcatel-omniswitch.html">Alcatel OmniSwitch</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="alcatel-lucent omnipcx alcatel-omnipcx cve-2007-3010"><td><a href="alcatel-omnipcx.html">Alcatel-Lucent OmniPCX</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="alienvault ossim alienvault-ossim cve-2014-3805 cve-2014-3804"><td><a href="alienvault-ossim.html">AlienVault OSSIM</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="allegro rompager allegro-rompager cve-2014-9222"><td><a href="allegro-rompager.html">Allegro RomPager</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="amcrest amcrest cve-2017-13719 cve-2017-8230 cve-2017-8229 cve-2017-8228 cve-2017-8227 cve-2017-8226"><td><a href="amcrest.html">Amcrest</a></td><td>1</td><td>6</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="apache httpd apache-httpd cve-2021-42013 cve-2021-41773 cve-2021-40438"><td><a href="apache-httpd.html">Apache httpd</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="apache hugegraph hugegraph cve-2024-27348"><td><a href="hugegraph.html">Apache HugeGraph</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="apisix apisix cve-2022-24112"><td><a href="apisix.html">APISIX</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="apoll apoll cve-2008-6272 cve-2008-6270"><td><a href="apoll.html">Apoll</a></td><td>1</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="apprain apprain cve-2011-5229 cve-2011-5228"><td><a href="apprain.html">appRain</a></td><td>1</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="argus surveillance dvr argus-surveillance-dvr cve-2018-15745"><td><a href="argus-surveillance-dvr.html">Argus Surveillance DVR</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="arris arris cve-2022-31793"><td><a href="arris.html">ARRIS</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="articlefr articlefr cve-2014-5097"><td><a href="articlefr.html">ArticleFR</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="astium astium cve-2013-10043"><td><a href="astium.html">Astium</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="asus asus cve-2021-32030"><td><a href="asus.html">ASUS</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="asustor asustor cve-2018-12319 cve-2018-12318 cve-2018-12317 cve-2018-12316 cve-2018-12315 cve-2018-12314 cve-2018-12313 cve-2018-12312 cve-2018-12311 cve-2018-12310 cve-2018-12309 cve-2018-12308 cve-2018-12307 cve-2018-12306 cve-2018-12305 cve-2018-11511 cve-2018-11510 cve-2018-11509"><td><a href="asustor.html">ASUSTOR</a></td><td>2</td><td>18</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="atlassian crowd atlassian-crowd cve-2019-11580"><td><a href="atlassian-crowd.html">Atlassian Crowd</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="atomcms atomcms cve-2014-4852"><td><a href="atomcms.html">AtomCMS</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="aviatrix aviatrix cve-2024-50603"><td><a href="aviatrix.html">Aviatrix</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="awstats awstats cve-2017-1000501"><td><a href="awstats.html">AWStats</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="axis network cameras axis-camera cve-2018-10664 cve-2018-10663 cve-2018-10662 cve-2018-10661 cve-2018-10660 cve-2018-10659 cve-2018-10658"><td><a href="axis-camera.html">Axis network cameras</a></td><td>1</td><td>7</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="axis2 axis2 cve-2010-0219"><td><a href="axis2.html">Axis2</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="backupbuddy backupbuddy cve-2013-2744 cve-2013-2743 cve-2013-2742 cve-2013-2741"><td><a href="backupbuddy.html">Backupbuddy</a></td><td>1</td><td>4</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="bacula-web bacula-web cve-2014-8295"><td><a href="bacula-web.html">Bacula-Web</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="barracuda barracuda cve-2010-20109"><td><a href="barracuda.html">Barracuda</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="barracuda email security gateway barracuda-esg cve-2023-2868"><td><a href="barracuda-esg.html">Barracuda Email Security Gateway</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="belkin belkin cve-2014-2962"><td><a href="belkin.html">Belkin</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="beyondtrust beyondtrust cve-2024-12356"><td><a href="beyondtrust.html">BeyondTrust</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="big-ip bigip cve-2023-46747 cve-2022-1388 cve-2021-22986 cve-2020-5902"><td><a href="bigip.html">BIG-IP</a></td><td>4</td><td>4</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="bluekeep bluekeep cve-2019-0708"><td><a href="bluekeep.html">BlueKeep</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="boa boa cve-2017-9833"><td><a href="boa.html">Boa</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="bofra bofra cve-2004-1050"><td><a href="bofra.html">Bofra</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="brother brother cve-2017-7588"><td><a href="brother.html">Brother</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="buffalo buffalo cve-2021-20090"><td><a href="buffalo.html">Buffalo</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cacti cacti cve-2022-46169"><td><a href="cacti.html">Cacti</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="canon canon cve-2018-12049 cve-2018-11711 cve-2018-11692"><td><a href="canon.html">Canon</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="centreon centreon cve-2014-3829 cve-2014-3828"><td><a href="centreon.html">Centreon</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="centrestack centrestack cve-2025-30406"><td><a href="centrestack.html">CentreStack</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="chamilo chamilo cve-2023-34960"><td><a href="chamilo.html">Chamilo</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="check point checkpoint cve-2024-24919"><td><a href="checkpoint.html">Check Point</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="cisco asa cisco-asa cve-2018-0296 cve-2014-2120"><td><a href="cisco-asa.html">Cisco ASA</a></td><td>2</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="cisco hyperflex cisco-hyperflex cve-2021-1498 cve-2021-1497"><td><a href="cisco-hyperflex.html">Cisco HyperFlex</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cisco ios xe (wsma) cisco-wsma cve-2023-20198"><td><a href="cisco-wsma.html">Cisco IOS XE (WSMA)</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cisco ise cisco-ise cve-2025-20281"><td><a href="cisco-ise.html">Cisco ISE</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cisco small business rv routers cisco-rv cve-2019-1653"><td><a href="cisco-rv.html">Cisco Small Business RV routers</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="cisco smart install cisco-smart-install cve-2018-0171"><td><a href="cisco-smart-install.html">Cisco Smart Install</a></td><td>2</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cisco smart licensing utility cslu cve-2024-20439"><td><a href="cslu.html">Cisco Smart Licensing Utility</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cisco ucs cisco-ucs cve-2014-6278 cve-2014-6271"><td><a href="cisco-ucs.html">Cisco UCS</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cisco unified communications manager cucm cve-2026-20230 cve-2011-3315"><td><a href="cucm.html">Cisco Unified Communications Manager</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="civicrm civicrm cve-2013-5957"><td><a href="civicrm.html">CiviCRM</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="cleo cleo cve-2024-55956 cve-2024-50623"><td><a href="cleo.html">Cleo</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="clipbucket clipbucket cve-2012-6644 cve-2012-6643 cve-2012-6642 cve-2012-5849"><td><a href="clipbucket.html">ClipBucket</a></td><td>2</td><td>4</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="cohu cohu cve-2017-8864 cve-2017-8863 cve-2017-8862 cve-2017-8861 cve-2017-8860"><td><a href="cohu.html">Cohu</a></td><td>1</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="coldfusion coldfusion cve-2026-48282 cve-2024-20767 cve-2023-26360 cve-2018-15961 cve-2013-0632 cve-2010-2861 cve-2009-3960"><td><a href="coldfusion.html">ColdFusion</a></td><td>7</td><td>7</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="commvault commvault cve-2025-34028"><td><a href="commvault.html">Commvault</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="confluence confluence cve-2023-22527 cve-2023-22518 cve-2023-22515 cve-2022-26134 cve-2021-26084 cve-2019-3396 cve-2015-8399 cve-2015-8398"><td><a href="confluence.html">Confluence</a></td><td>7</td><td>8</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cotonti cotonti cve-2013-4789"><td><a href="cotonti.html">Cotonti</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="couchdb couchdb cve-2022-24706"><td><a href="couchdb.html">CouchDB</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cpanel &amp; whm cpanel-whm cve-2026-41940"><td><a href="cpanel-whm.html">cPanel &amp; WHM</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="craft cms craftcms cve-2025-32432 cve-2024-56145"><td><a href="craftcms.html">Craft CMS</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="crestron airmedia crestron-airmedia cve-2019-3929 cve-2016-5640 cve-2016-5639"><td><a href="crestron-airmedia.html">Crestron AirMedia</a></td><td>2</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="crushftp crushftp cve-2025-31161 cve-2024-4040"><td><a href="crushftp.html">CrushFTP</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cups cups cve-2015-1159 cve-2015-1158"><td><a href="cups.html">CUPS</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cwp cwp cve-2025-48703 cve-2022-44877"><td><a href="cwp.html">CWP</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cyberpanel cyberpanel cve-2024-51567"><td><a href="cyberpanel.html">CyberPanel</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="cyberstrong eshop cyberstrong-eshop cve-2003-0509"><td><a href="cyberstrong-eshop.html">Cyberstrong eShop</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="d-link / totolink (exportsettings) dlink-exportsettings cve-2022-32993 cve-2018-17786"><td><a href="dlink-exportsettings.html">D-Link / TOTOLINK (ExportSettings)</a></td><td>1</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="d-link dcs dlink-dcs cve-2020-25079 cve-2020-25078 cve-2013-1599"><td><a href="dlink-dcs.html">D-Link DCS</a></td><td>2</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="d-link dir-3040 dlink-dir3040 cve-2021-21820 cve-2021-21819 cve-2021-21818 cve-2021-21817 cve-2021-21816"><td><a href="dlink-dir3040.html">D-Link DIR-3040</a></td><td>1</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="d-link dir-8xx dlink-dir8xx cve-2023-26613 cve-2018-6530 cve-2017-14421"><td><a href="dlink-dir8xx.html">D-Link DIR-8xx</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="d-link dns-320 dlink-dns320 cve-2024-3273 cve-2024-3272 cve-2020-25506 cve-2019-16057"><td><a href="dlink-dns320.html">D-Link DNS-320</a></td><td>3</td><td>4</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="d-link dwr dlink-dwr cve-2018-19300"><td><a href="dlink-dwr.html">D-Link DWR</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="d-link routers dlink-routers cve-2020-24581 cve-2020-24580 cve-2020-24579 cve-2020-24578 cve-2020-24577 cve-2019-17506 cve-2019-16920 cve-2018-10822 cve-2016-20017 cve-2014-100005"><td><a href="dlink-routers.html">D-Link Routers</a></td><td>6</td><td>10</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="dahua dahua cve-2021-33045 cve-2021-33044 cve-2017-7927 cve-2017-7925"><td><a href="dahua.html">Dahua</a></td><td>3</td><td>4</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="dasan gpon dasan-gpon cve-2018-10562"><td><a href="dasan-gpon.html">Dasan GPON</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="datum systems psm datum-psm cve-2014-2951 cve-2014-2950"><td><a href="datum-psm.html">Datum Systems PSM</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="deluxebb deluxebb cve-2009-1033"><td><a href="deluxebb.html">DeluxeBB</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="distcc distcc cve-2004-2687"><td><a href="distcc.html">DistCC</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="dokeos dokeos cve-2013-6341"><td><a href="dokeos.html">Dokeos</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="dolibarr dolibarr cve-2017-8879 cve-2017-7888 cve-2017-7887 cve-2017-7886"><td><a href="dolibarr.html">Dolibarr</a></td><td>1</td><td>4</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="dotnetnuke dotnetnuke cve-2017-9822"><td><a href="dotnetnuke.html">DotNetNuke</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="dragonfly dragonfly cve-2021-33564"><td><a href="dragonfly.html">Dragonfly</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="draytek draytek cve-2020-8515"><td><a href="draytek.html">DrayTek</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="drobo drobo cve-2018-14707 cve-2018-14706 cve-2018-14702"><td><a href="drobo.html">Drobo</a></td><td>1</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="drupal drupal cve-2026-9082 cve-2019-6340 cve-2018-7600 cve-2014-3704"><td><a href="drupal.html">Drupal</a></td><td>4</td><td>4</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="efront efront cve-2010-1918"><td><a href="efront.html">eFront</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="ektron ektron cve-2012-5357"><td><a href="ektron.html">Ektron</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="elasticsearch elasticsearch cve-2015-1427 cve-2014-3120"><td><a href="elasticsearch.html">Elasticsearch</a></td><td>2</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="elearning server elearning-server cve-2012-2923"><td><a href="elearning-server.html">eLearning Server</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="elite bulletin board elite-bulletin-board cve-2012-5874"><td><a href="elite-bulletin-board.html">Elite Bulletin Board</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="erlang/otp ssh erlang-otp-ssh cve-2025-32433"><td><a href="erlang-otp-ssh.html">Erlang/OTP SSH</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="espocrm espocrm cve-2014-7987 cve-2014-7986 cve-2014-7985"><td><a href="espocrm.html">EspoCRM</a></td><td>1</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="exchange exchange cve-2021-34473 cve-2021-26855"><td><a href="exchange.html">Exchange</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="expedition expedition cve-2024-9465 cve-2024-9463 cve-2024-5910"><td><a href="expedition.html">Expedition</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="eyesofnetwork eyesofnetwork cve-2020-8657 cve-2020-8656"><td><a href="eyesofnetwork.html">EyesOfNetwork</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="forgerock openam forgerock-openam cve-2021-35464"><td><a href="forgerock-openam.html">ForgeRock OpenAM</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="forticlientems forticlientems cve-2026-21643 cve-2023-48788"><td><a href="forticlientems.html">FortiClientEMS</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="fortimanager fortimanager cve-2024-47575"><td><a href="fortimanager.html">FortiManager</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="fortios fortios cve-2024-55591 cve-2024-21762 cve-2022-40684 cve-2018-13379"><td><a href="fortios.html">FortiOS</a></td><td>4</td><td>4</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="fortiweb fortiweb cve-2025-25257"><td><a href="fortiweb.html">FortiWeb</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="freenas freenas cve-2010-20059"><td><a href="freenas.html">FreeNAS</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="freeswitch freeswitch cve-2019-19492"><td><a href="freeswitch.html">FreeSWITCH</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="fritz!box fritzbox cve-2024-54767 cve-2014-9727"><td><a href="fritzbox.html">FRITZ!Box</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="generic http generic-http cve-2025-55526 cve-2025-50971 cve-2025-47423 cve-2025-46002 cve-2025-44137 cve-2025-34048 cve-2025-34047 cve-2025-34031 cve-2025-31131 cve-2025-28367 cve-2025-27956 cve-2025-24963 cve-2025-10709 cve-2025-10708 cve-2025-7625 cve-2025-7488 cve-2025-3021 cve-2025-1743 cve-2024-56198 cve-2024-55457 cve-2024-45241 cve-2024-40422 cve-2024-36527 cve-2024-34470 cve-2024-27292 cve-2024-26293 cve-2024-26291 cve-2024-21136 cve-2024-10100 cve-2024-7928 cve-2024-6911 cve-2024-5926 cve-2024-5334 cve-2024-3234 cve-2023-49031 cve-2023-38879 cve-2023-22047 cve-2022-26271 cve-2021-41291 cve-2021-21234 cve-2020-13886 cve-2019-7254 cve-2018-25113 cve-2018-14957 cve-2014-125125 cve-2011-10009 cve-2010-0760 cve-2010-0759 cve-2009-3151 cve-2005-3947"><td><a href="generic-http.html">Generic HTTP</a></td><td>1</td><td>50</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="geoserver geoserver cve-2024-36401"><td><a href="geoserver.html">GeoServer</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="gitlab gitlab cve-2023-7028 cve-2021-22205 cve-2021-22175 cve-2021-4191"><td><a href="gitlab.html">GitLab</a></td><td>4</td><td>4</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="gitlist gitlist cve-2014-4511"><td><a href="gitlist.html">Gitlist</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="glassfish glassfish cve-2017-1000028"><td><a href="glassfish.html">GlassFish</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="goahead goahead cve-2017-17562"><td><a href="goahead.html">GoAhead</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="goanywhere goanywhere cve-2024-0204 cve-2023-0669"><td><a href="goanywhere.html">GoAnywhere</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="grafana grafana cve-2022-26148 cve-2021-43798"><td><a href="grafana.html">Grafana</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="gravity board x gravityboardx cve-2009-1277"><td><a href="gravityboardx.html">Gravity Board X</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="gscripts.net dns tools gscripts-dns-tools cve-2009-1916 cve-2009-1361"><td><a href="gscripts-dns-tools.html">GScripts.net DNS Tools</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="hfs hfs cve-2024-23692 cve-2014-6287"><td><a href="hfs.html">HFS</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="hikvision hikvision cve-2021-36260 cve-2017-7921"><td><a href="hikvision.html">Hikvision</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="home assistant home-assistant cve-2023-27482"><td><a href="home-assistant.html">Home Assistant</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="homematic homematic cve-2018-7301 cve-2018-7300 cve-2018-7299 cve-2018-7298 cve-2018-7297 cve-2018-7296"><td><a href="homematic.html">HomeMatic</a></td><td>1</td><td>6</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="hp data protector hp-data-protector cve-2016-2004 cve-2014-2623 cve-2013-6195 cve-2013-2350 cve-2013-2349 cve-2013-2348 cve-2013-2347 cve-2013-2346 cve-2013-2345 cve-2013-2344 cve-2011-0923"><td><a href="hp-data-protector.html">HP Data Protector</a></td><td>2</td><td>11</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="httpdx httpdx cve-2009-3711"><td><a href="httpdx.html">httpdx</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ibm platform symphony ibm-platform-symphony cve-2013-5400"><td><a href="ibm-platform-symphony.html">IBM Platform Symphony</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="icinga web 2 icingaweb2 cve-2022-24716"><td><a href="icingaweb2.html">Icinga Web 2</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="infoblox netmri infoblox-netmri cve-2014-3418"><td><a href="infoblox-netmri.html">Infoblox NetMRI</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="infusionsoft gravity forms infusionsoft-gravityforms cve-2014-6446"><td><a href="infusionsoft-gravityforms.html">Infusionsoft Gravity Forms</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="ingress-nginx ingress-nginx cve-2025-1974"><td><a href="ingress-nginx.html">Ingress-NGINX</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="intel amt intel-amt cve-2017-5689"><td><a href="intel-amt.html">Intel AMT</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="intelbras intelbras cve-2018-11094 cve-2017-14942"><td><a href="intelbras.html">Intelbras</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="interscan viruswall interscan-viruswall cve-2001-0432"><td><a href="interscan-viruswall.html">InterScan VirusWall</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="invision power board invision-power-board cve-2012-5692"><td><a href="invision-power-board.html">Invision Power Board</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ivanti cloud services appliance ivanti-csa cve-2024-8963 cve-2021-44529"><td><a href="ivanti-csa.html">Ivanti Cloud Services Appliance</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ivanti connect secure ivanti-ics cve-2025-22457 cve-2025-0282 cve-2024-21893 cve-2024-21887 cve-2023-46805"><td><a href="ivanti-ics.html">Ivanti Connect Secure</a></td><td>5</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ivanti epm ivanti-epm cve-2026-1603 cve-2024-29824"><td><a href="ivanti-epm.html">Ivanti EPM</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ivanti epmm ivanti-epmm cve-2025-4427 cve-2023-35082"><td><a href="ivanti-epmm.html">Ivanti EPMM</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ivanti sentry ivanti-sentry cve-2026-10520 cve-2023-38035"><td><a href="ivanti-sentry.html">Ivanti Sentry</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ivanti virtual traffic manager ivanti-vtm cve-2024-7593"><td><a href="ivanti-vtm.html">Ivanti Virtual Traffic Manager</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="jboss jboss cve-2017-12149 cve-2015-7501 cve-2013-4810 cve-2012-0874 cve-2010-1429 cve-2010-1428 cve-2010-0738 cve-2008-3273"><td><a href="jboss.html">JBoss</a></td><td>4</td><td>8</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="jenkins jenkins cve-2024-23897 cve-2018-1000861 cve-2017-1000353"><td><a href="jenkins.html">Jenkins</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="jetty jetty cve-2021-34429 cve-2021-28169 cve-2021-28164 cve-2020-29453 cve-2015-2080"><td><a href="jetty.html">Jetty</a></td><td>3</td><td>5</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="jira jira cve-2021-26086 cve-2019-8442"><td><a href="jira.html">Jira</a></td><td>2</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="jobhut jobhut cve-2009-4797"><td><a href="jobhut.html">JobHut</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="joomla! joomla cve-2023-23752 cve-2017-8917 cve-2015-8562 cve-2015-7899 cve-2015-7859 cve-2015-7858 cve-2015-7857 cve-2015-7297 cve-2015-4654 cve-2010-4769 cve-2010-1602"><td><a href="joomla.html">Joomla!</a></td><td>7</td><td>11</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="jquery-file-upload jquery-file-upload cve-2018-9206"><td><a href="jquery-file-upload.html">jQuery-File-Upload</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="juniper junos juniper-junos cve-2023-36845"><td><a href="juniper-junos.html">Juniper Junos</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="juniper screenos juniper-screenos cve-2015-7755 cve-2015-7754"><td><a href="juniper-screenos.html">Juniper ScreenOS</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="kace kace cve-2025-32975 cve-2018-11138"><td><a href="kace.html">KACE</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="kentico kentico cve-2025-2747 cve-2019-10068"><td><a href="kentico.html">Kentico</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="kibana kibana cve-2019-7609"><td><a href="kibana.html">Kibana</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="kloxo kloxo cve-2014-125124"><td><a href="kloxo.html">Kloxo</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="kodi kodi cve-2017-5982"><td><a href="kodi.html">Kodi</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="langflow langflow cve-2025-3248"><td><a href="langflow.html">Langflow</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="lantronix lantronix cve-2018-14018 cve-2018-12925"><td><a href="lantronix.html">Lantronix</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="laravel laravel cve-2021-3129 cve-2017-16894"><td><a href="laravel.html">Laravel</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="leaguemanager leaguemanager cve-2013-1852"><td><a href="leaguemanager.html">LeagueManager</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="lexmark lexmark cve-2021-44736"><td><a href="lexmark.html">Lexmark</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="liferay liferay cve-2020-7961"><td><a href="liferay.html">Liferay</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="lighttpd lighttpd cve-2014-2324 cve-2014-2323"><td><a href="lighttpd.html">Lighttpd</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="linear emerge linear-emerge cve-2019-7256"><td><a href="linear-emerge.html">Linear eMerge</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="linksys linksys cve-2013-5122"><td><a href="linksys.html">Linksys</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="livelycart livelycart cve-2015-5148"><td><a href="livelycart.html">LivelyCart</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="livewire livewire cve-2025-54068"><td><a href="livewire.html">Livewire</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="loadmaster loadmaster cve-2024-1212"><td><a href="loadmaster.html">LoadMaster</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="log4shell log4shell cve-2021-45046 cve-2021-44228"><td><a href="log4shell.html">Log4Shell</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="lucee lucee cve-2021-21307"><td><a href="lucee.html">Lucee</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="lutron lutron cve-2018-11682 cve-2018-11681 cve-2018-11629"><td><a href="lutron.html">Lutron</a></td><td>1</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="magento magento cve-2024-34102 cve-2019-7139"><td><a href="magento.html">Magento</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="magicinfo magicinfo cve-2024-7399"><td><a href="magicinfo.html">MagicINFO</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="majordomo2 majordomo2 cve-2011-0063 cve-2011-0049"><td><a href="majordomo2.html">Majordomo2</a></td><td>1</td><td>2</td><td><span class="sev sev-medium">medium</span></td></tr>
+<tr data-k="manageengine manageengine cve-2022-47966 cve-2021-44515 cve-2021-44077 cve-2021-40539 cve-2021-37415 cve-2020-10189 cve-2018-5341 cve-2018-5339 cve-2018-5338 cve-2018-5337 cve-2017-11512 cve-2017-11511 cve-2015-7766 cve-2015-7765 cve-2014-9373 cve-2014-5446 cve-2014-5445"><td><a href="manageengine.html">ManageEngine</a></td><td>10</td><td>17</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="mantisbt mantisbt cve-2017-7615"><td><a href="mantisbt.html">MantisBT</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="merak webmail merak-webmail cve-2015-1503 cve-2004-1722 cve-2004-1721 cve-2004-1720 cve-2004-1719"><td><a href="merak-webmail.html">Merak Webmail</a></td><td>2</td><td>5</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="metabase metabase cve-2021-41277"><td><a href="metabase.html">Metabase</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="micollab micollab cve-2024-41713"><td><a href="micollab.html">MiCollab</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="micro focus operations bridge reporter microfocus-obr cve-2021-22502"><td><a href="microfocus-obr.html">Micro Focus Operations Bridge Reporter</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="microsoft http.sys microsoft-httpsys cve-2015-1635"><td><a href="microsoft-httpsys.html">Microsoft HTTP.sys</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="microsoft iis microsoft-iis cve-2017-7269 cve-2001-0500"><td><a href="microsoft-iis.html">Microsoft IIS</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="microsoft omi microsoft-omi cve-2021-38647"><td><a href="microsoft-omi.html">Microsoft OMI</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="microsoft sql server reporting services microsoft-ssrs cve-2020-0618"><td><a href="microsoft-ssrs.html">Microsoft SQL Server Reporting Services</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="mikrotik mikrotik cve-2018-14847"><td><a href="mikrotik.html">MikroTik</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="minio minio cve-2023-28432"><td><a href="minio.html">MinIO</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="mirth connect mirth-connect cve-2023-43208"><td><a href="mirth-connect.html">Mirth Connect</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="misconfigurations &amp; exposures general cve-2020-0796 cve-2013-5211 cve-2004-0734 cve-2004-0696 cve-2004-0665 cve-2004-0251 cve-2003-0153 cve-2002-1526 cve-2002-1334 cve-2002-0955 cve-2002-0917 cve-2002-0752 cve-2002-0751 cve-2002-0750 cve-2002-0749 cve-2002-0710 cve-2002-0611 cve-2002-0346 cve-2002-0263 cve-2002-0230 cve-2002-0203 cve-2001-1343 cve-2001-1283 cve-2001-1212 cve-2001-1205 cve-2001-1196 cve-2001-1100 cve-2001-0562 cve-2001-0420 cve-2001-0180 cve-2001-0135 cve-2001-0133 cve-2001-0123 cve-2001-0100 cve-2001-0099 cve-2001-0076 cve-2001-0023 cve-2001-0022 cve-2000-1132 cve-2000-1131 cve-2000-1023 cve-2000-0977 cve-2000-0952 cve-2000-0923 cve-2000-0526 cve-2000-0423 cve-2000-0288 cve-1999-1377 cve-1999-1374 cve-1999-1072 cve-1999-0937 cve-1999-0936 cve-1999-0935 cve-1999-0934 cve-1999-0554 cve-1999-0548 cve-1999-0527"><td><a href="general.html">Misconfigurations &amp; exposures</a></td><td>43</td><td>57</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="mobileiron mobileiron cve-2020-15505"><td><a href="mobileiron.html">MobileIron</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="movable type movabletype cve-2021-20837"><td><a href="movabletype.html">Movable Type</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="moveit moveit cve-2023-34362"><td><a href="moveit.html">MOVEit</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="mysql mysql cve-2012-2122"><td><a href="mysql.html">MySQL</a></td><td>1</td><td>1</td><td><span class="sev sev-medium">medium</span></td></tr>
+<tr data-k="n8n n8n cve-2025-68613"><td><a href="n8n.html">n8n</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="nagios xi nagios-xi cve-2018-25122 cve-2018-25121 cve-2018-10738 cve-2018-10737 cve-2018-10736 cve-2018-10735 cve-2018-8736 cve-2018-8735 cve-2018-8734 cve-2018-8733"><td><a href="nagios-xi.html">Nagios XI</a></td><td>1</td><td>10</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="nakivo nakivo cve-2024-48248"><td><a href="nakivo.html">NAKIVO</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="navis webaccess navis-webaccess cve-2016-5817"><td><a href="navis-webaccess.html">Navis WebAccess</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="netatalk netatalk cve-2018-1160"><td><a href="netatalk.html">Netatalk</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="netgear prosafe netgear-prosafe cve-2013-4776 cve-2013-4775"><td><a href="netgear-prosafe.html">NetGear ProSafe</a></td><td>1</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="netgear readynas netgear-readynas cve-2013-2752 cve-2013-2751"><td><a href="netgear-readynas.html">NETGEAR ReadyNAS</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="netgear routers netgear-routers cve-2017-5521 cve-2016-10176 cve-2016-10175 cve-2016-10174 cve-2016-6277 cve-2016-5649"><td><a href="netgear-routers.html">NETGEAR Routers</a></td><td>4</td><td>6</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="netgear wnap320 netgear-wnap320 cve-2016-1555"><td><a href="netgear-wnap320.html">NETGEAR WNAP320</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="netgear wnr1000 netgear-wnr1000 cve-2013-3316"><td><a href="netgear-wnr1000.html">NETGEAR WNR1000</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="netis netis cve-2025-34117"><td><a href="netis.html">Netis</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="netscaler netscaler cve-2026-3055 cve-2025-5777 cve-2023-4966 cve-2019-19781"><td><a href="netscaler.html">NetScaler</a></td><td>4</td><td>4</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="nette nette cve-2020-15227"><td><a href="nette.html">Nette</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="next.js nextjs cve-2025-29927"><td><a href="nextjs.html">Next.js</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="nostromo nostromo cve-2019-16278"><td><a href="nostromo.html">Nostromo</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="nuuo nuuo cve-2025-1338 cve-2022-23227 cve-2018-14933 cve-2018-11523 cve-2018-1150 cve-2016-6553 cve-2016-5674 cve-2011-5325"><td><a href="nuuo.html">NUUO</a></td><td>7</td><td>8</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ofbiz ofbiz cve-2024-45195 cve-2024-38856 cve-2024-32113"><td><a href="ofbiz.html">OFBiz</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="open web analytics open-web-analytics cve-2014-1206"><td><a href="open-web-analytics.html">Open Web Analytics</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="openmrs openmrs cve-2018-19276"><td><a href="openmrs.html">OpenMRS</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="opennms opennms cve-2015-7856 cve-2015-0975"><td><a href="opennms.html">OpenNMS</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="opensmtpd opensmtpd cve-2020-7247"><td><a href="opensmtpd.html">OpenSMTPD</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="openssl openssl cve-2014-0160"><td><a href="openssl.html">OpenSSL</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="oracle access manager oracle-oam cve-2021-35587"><td><a href="oracle-oam.html">Oracle Access Manager</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="oracle e-business suite oracle-ebs cve-2017-3549"><td><a href="oracle-ebs.html">Oracle E-Business Suite</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="oracle identity manager oim cve-2025-61757"><td><a href="oim.html">Oracle Identity Manager</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="oracle reports oracle-reports cve-2012-3153 cve-2012-3152"><td><a href="oracle-reports.html">Oracle Reports</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="orange livebox orange-livebox cve-2018-20377"><td><a href="orange-livebox.html">Orange Livebox</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ortro ortro cve-2009-4519"><td><a href="ortro.html">Ortro</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="oscommerce oscommerce cve-2009-20006"><td><a href="oscommerce.html">osCommerce</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="owncloud graph api owncloud-graphapi cve-2023-49103"><td><a href="owncloud-graphapi.html">ownCloud Graph API</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="pan-os panos cve-2026-0257 cve-2025-0108 cve-2024-3400 cve-2024-0012 cve-2017-15944"><td><a href="panos.html">PAN-OS</a></td><td>5</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="pandora fms pandora-fms cve-2014-125115 cve-2010-4283 cve-2010-4282 cve-2010-4281 cve-2010-4280 cve-2010-4279 cve-2010-4278"><td><a href="pandora-fms.html">Pandora FMS</a></td><td>2</td><td>7</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="papercut papercut cve-2023-27351 cve-2023-27350"><td><a href="papercut.html">PaperCut</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="password protect password-protect cve-2004-1648 cve-2004-1647"><td><a href="password-protect.html">Password Protect</a></td><td>1</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="payara payara cve-2021-41381"><td><a href="payara.html">Payara</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="pentaho pentaho cve-2022-43939 cve-2022-43769"><td><a href="pentaho.html">Pentaho</a></td><td>2</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="peoplesoft peoplesoft cve-2026-35273"><td><a href="peoplesoft.html">PeopleSoft</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="peplink balance peplink-balance cve-2017-8841 cve-2017-8840 cve-2017-8839 cve-2017-8838 cve-2017-8837 cve-2017-8836 cve-2017-8835"><td><a href="peplink-balance.html">Peplink Balance</a></td><td>1</td><td>7</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="php-cgi php-cgi cve-2024-4577 cve-2012-2336 cve-2012-2335 cve-2012-2311 cve-2012-1823"><td><a href="php-cgi.html">PHP-CGI</a></td><td>2</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="php-fpm php-fpm cve-2019-11043"><td><a href="php-fpm.html">PHP-FPM</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="php-fusion php-fusion cve-2020-24949"><td><a href="php-fusion.html">PHP-Fusion</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="php-nuke php-nuke cve-2001-0320"><td><a href="php-nuke.html">PHP-Nuke</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="phplinkadmin phplinkadmin cve-2009-1024"><td><a href="phplinkadmin.html">PhpLinkAdmin</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="phpmailer phpmailer cve-2016-10033"><td><a href="phpmailer.html">PHPMailer</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="phprecipebook phprecipebook cve-2009-4883"><td><a href="phprecipebook.html">PHPRecipeBook</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="phpunit phpunit cve-2017-9841"><td><a href="phpunit.html">PHPUnit</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="planex planex cve-2017-12574"><td><a href="planex.html">PLANEX</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="polyfill.io cdn polyfill cve-2024-38537 cve-2024-38526"><td><a href="polyfill.html">polyfill.io CDN</a></td><td>1</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="pragyan cms pragyan-cms cve-2015-1471"><td><a href="pragyan-cms.html">Pragyan CMS</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="prestashop prestashop cve-2018-8824 cve-2018-8823"><td><a href="prestashop.html">PrestaShop</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="primefaces primefaces cve-2017-1000486"><td><a href="primefaces.html">Primefaces</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="proftpd proftpd cve-2015-3306 cve-2010-20103"><td><a href="proftpd.html">ProFTPD</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="projectsend projectsend cve-2024-11680"><td><a href="projectsend.html">ProjectSend</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ptzoptics ptzoptics cve-2024-8956"><td><a href="ptzoptics.html">PTZOptics</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="pulse connect secure pulse-secure cve-2019-11510"><td><a href="pulse-secure.html">Pulse Connect Secure</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="qlik sense qlik-sense cve-2023-41266"><td><a href="qlik-sense.html">Qlik Sense</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="qnap qts qnap-qts cve-2023-47218 cve-2019-7195 cve-2019-7192"><td><a href="qnap-qts.html">QNAP QTS</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="quantum quantum cve-2012-1844 cve-2012-1842 cve-2012-1841"><td><a href="quantum.html">Quantum</a></td><td>1</td><td>3</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="rails rails cve-2019-5418"><td><a href="rails.html">Rails</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="rconfig rconfig cve-2020-10549 cve-2020-10548 cve-2020-10547 cve-2020-10546 cve-2020-10220 cve-2019-16662"><td><a href="rconfig.html">rConfig</a></td><td>3</td><td>6</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="redis redis cve-2022-0543"><td><a href="redis.html">Redis</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="refbase refbase cve-2015-7383 cve-2015-7382 cve-2015-7381 cve-2015-6012 cve-2015-6011 cve-2015-6010 cve-2015-6009 cve-2015-6008 cve-2015-6007"><td><a href="refbase.html">refbase</a></td><td>1</td><td>9</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="regresshion regresshion cve-2024-6387"><td><a href="regresshion.html">regreSSHion</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="rips rips cve-2025-34126"><td><a href="rips.html">RIPS</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="roundcube roundcube cve-2025-49113 cve-2023-43770 cve-2020-12641"><td><a href="roundcube.html">Roundcube</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ruckus unleashed ruckus-unleashed cve-2019-19843"><td><a href="ruckus-unleashed.html">Ruckus Unleashed</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="saltstack saltstack cve-2020-16846"><td><a href="saltstack.html">SaltStack</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="sap netweaver sap-netweaver cve-2025-31324 cve-2016-3973 cve-2016-2388"><td><a href="sap-netweaver.html">SAP NetWeaver</a></td><td>2</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="sap solution manager sap-solman cve-2020-6207"><td><a href="sap-solman.html">SAP Solution Manager</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="screenconnect screenconnect cve-2024-1709"><td><a href="screenconnect.html">ScreenConnect</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="seagate blackarmor seagate-blackarmor cve-2014-3206 cve-2013-6924 cve-2013-6923 cve-2013-6922"><td><a href="seagate-blackarmor.html">Seagate BlackArmor</a></td><td>1</td><td>4</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="serv-u servu cve-2026-28318 cve-2024-28995"><td><a href="servu.html">Serv-U</a></td><td>2</td><td>2</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="servicenow servicenow cve-2024-5217 cve-2024-4879"><td><a href="servicenow.html">ServiceNow</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="servision servision cve-2015-0930"><td><a href="servision.html">SerVision</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="servletexec servletexec cve-2000-1024"><td><a href="servletexec.html">ServletExec</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="shareaza shareaza cve-2008-7164"><td><a href="shareaza.html">Shareaza</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="shellshock shellshock cve-2014-6271"><td><a href="shellshock.html">Shellshock</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="siemens scalance siemens-scalance cve-2013-5709"><td><a href="siemens-scalance.html">Siemens Scalance</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="simple ads manager simple-ads-manager cve-2015-2825"><td><a href="simple-ads-manager.html">Simple Ads Manager</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="simplehelp simplehelp cve-2026-48558 cve-2024-57727"><td><a href="simplehelp.html">SimpleHelp</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="sitecore sitecore cve-2021-42237"><td><a href="sitecore.html">Sitecore</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="smartermail smartermail cve-2026-23760 cve-2025-52691"><td><a href="smartermail.html">SmarterMail</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="snort report snort-report cve-2011-10017"><td><a href="snort-report.html">Snort Report</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="solarwinds storage resource monitor solarwinds-srm cve-2016-4350"><td><a href="solarwinds-srm.html">SolarWinds Storage Resource Monitor</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="solarwinds web help desk whd cve-2025-26399 cve-2024-28987 cve-2024-28986"><td><a href="whd.html">SolarWinds Web Help Desk</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="sollae sollae cve-2018-12924"><td><a href="sollae.html">sollae</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="sonicwall sma 100 sonicwall-sma cve-2024-38475 cve-2021-20038"><td><a href="sonicwall-sma.html">SonicWall SMA 100</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="sonicwall sma1000 sonicwall-sma1000 cve-2025-23006"><td><a href="sonicwall-sma1000.html">SonicWall SMA1000</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="sonicwall sra sonicwall-sra cve-2019-7481"><td><a href="sonicwall-sra.html">SonicWall SRA</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="sonicwall ssl vpn sonicwall-sslvpn cve-2024-53704"><td><a href="sonicwall-sslvpn.html">SonicWall SSL VPN</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="sophos utm sophos-utm cve-2020-25223"><td><a href="sophos-utm.html">Sophos UTM</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="splunk splunk cve-2026-20253 cve-2011-4778 cve-2011-4644 cve-2011-4643 cve-2011-4642"><td><a href="splunk.html">Splunk</a></td><td>2</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="spring cloud function spring-cloud-function cve-2022-22963"><td><a href="spring-cloud-function.html">Spring Cloud Function</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="spring cloud gateway spring-cloud-gateway cve-2022-22947"><td><a href="spring-cloud-gateway.html">Spring Cloud Gateway</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="spring data spring-data cve-2018-1273"><td><a href="spring-data.html">Spring Data</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="spring4shell spring4shell cve-2022-22965"><td><a href="spring4shell.html">Spring4Shell</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="ssh terrapin ssh-terrapin cve-2023-48795"><td><a href="ssh-terrapin.html">SSH Terrapin</a></td><td>1</td><td>1</td><td><span class="sev sev-medium">medium</span></td></tr>
+<tr data-k="status2k status2k cve-2014-5094 cve-2014-5093 cve-2014-5092 cve-2014-5091 cve-2014-5090 cve-2014-5089 cve-2014-5088"><td><a href="status2k.html">Status2K</a></td><td>1</td><td>7</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="struts struts cve-2024-53677 cve-2023-50164 cve-2021-31805 cve-2020-17530 cve-2018-11776 cve-2017-12611 cve-2017-9805 cve-2017-9791 cve-2017-5638 cve-2016-3081 cve-2013-2251 cve-2013-2248 cve-2013-1965 cve-2010-1870"><td><a href="struts.html">Struts</a></td><td>13</td><td>14</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="subversion subversion cve-2004-0413"><td><a href="subversion.html">Subversion</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="superset superset cve-2023-27524"><td><a href="superset.html">Superset</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="symantec endpoint protection manager symantec-sepm cve-2014-3439 cve-2014-3438 cve-2014-3437 cve-2013-5015 cve-2013-5014"><td><a href="symantec-sepm.html">Symantec Endpoint Protection Manager</a></td><td>2</td><td>5</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="synology synology cve-2024-50631 cve-2024-50630 cve-2024-50629 cve-2024-10445 cve-2024-10441 cve-2013-6955"><td><a href="synology.html">Synology</a></td><td>3</td><td>6</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="sysaid sysaid cve-2015-2996"><td><a href="sysaid.html">SysAid</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="tapestry tapestry cve-2021-27850"><td><a href="tapestry.html">Tapestry</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="tbk dvr tbk-dvr cve-2024-3721 cve-2018-9995"><td><a href="tbk-dvr.html">TBK DVR</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="teamcity teamcity cve-2024-27199 cve-2024-27198 cve-2023-42793"><td><a href="teamcity.html">TeamCity</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="telerik report telerik-report cve-2024-4358"><td><a href="telerik-report.html">Telerik Report</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="telestar telestar cve-2019-13473"><td><a href="telestar.html">TELESTAR</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="terramaster terramaster cve-2022-24990 cve-2021-45842 cve-2021-45839 cve-2020-35665 cve-2020-29189 cve-2020-28190 cve-2020-28188 cve-2020-28187 cve-2020-28186 cve-2020-28185 cve-2020-28184 cve-2020-15568 cve-2018-13418 cve-2018-13361 cve-2018-13360 cve-2018-13359 cve-2018-13358 cve-2018-13357 cve-2018-13356 cve-2018-13355 cve-2018-13354 cve-2018-13353 cve-2018-13352 cve-2018-13351 cve-2018-13350 cve-2018-13349 cve-2018-13338 cve-2018-13337 cve-2018-13336 cve-2018-13335 cve-2018-13334 cve-2018-13333 cve-2018-13332 cve-2018-13331 cve-2018-13330 cve-2018-13329"><td><a href="terramaster.html">TerraMaster</a></td><td>4</td><td>36</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="thinkphp thinkphp cve-2018-20062"><td><a href="thinkphp.html">ThinkPHP</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="tomcat tomcat cve-2025-24813 cve-2020-1938 cve-2018-11759 cve-2017-12617 cve-2017-12615 cve-2010-4094 cve-2010-0557 cve-2009-4189 cve-2009-4188 cve-2009-3843 cve-2009-3548 cve-2009-3099"><td><a href="tomcat.html">Tomcat</a></td><td>6</td><td>12</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="total.js totaljs cve-2019-8903"><td><a href="totaljs.html">Total.js</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="tp-link tp-link cve-2015-3035"><td><a href="tp-link.html">TP-LINK</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="tp-link tl-wr841n tp-link-wr841n cve-2012-5687"><td><a href="tp-link-wr841n.html">TP-Link TL-WR841N</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="trombinoscope trombinoscope cve-2012-4282"><td><a href="trombinoscope.html">Trombinoscope</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="twonky twonky cve-2025-13315"><td><a href="twonky.html">Twonky</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="unifi unifi cve-2026-34910 cve-2026-34909 cve-2026-34908"><td><a href="unifi.html">UniFi</a></td><td>1</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="unraid unraid cve-2020-5849 cve-2020-5847"><td><a href="unraid.html">Unraid</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="vacron vacron cve-2025-34043"><td><a href="vacron.html">Vacron</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="vbulletin vbulletin cve-2020-17496 cve-2019-16759 cve-2016-6195"><td><a href="vbulletin.html">vBulletin</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="veeam veeam cve-2024-40711"><td><a href="veeam.html">Veeam</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="versa concerto versa-concerto cve-2025-34026"><td><a href="versa-concerto.html">Versa Concerto</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="vicon vicon cve-2018-14019"><td><a href="vicon.html">Vicon</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="vigorconnect vigorconnect cve-2021-20123"><td><a href="vigorconnect.html">VigorConnect</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="vivotek vivotek cve-2013-1598 cve-2013-1597 cve-2013-1596 cve-2013-1595 cve-2013-1594"><td><a href="vivotek.html">Vivotek</a></td><td>1</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="vmware vcenter vcenter-vsan cve-2021-22005 cve-2021-21985 cve-2021-21972"><td><a href="vcenter-vsan.html">VMware vCenter</a></td><td>3</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="vsftpd vsftpd cve-2011-2523"><td><a href="vsftpd.html">vsftpd</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="wd my book live wd-mybooklive cve-2018-18472"><td><a href="wd-mybooklive.html">WD My Book Live</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="wd my cloud wd-mycloud cve-2018-17153 cve-2016-10108 cve-2016-10107"><td><a href="wd-mycloud.html">WD My Cloud</a></td><td>2</td><td>3</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="webjump! webjump cve-2009-4892"><td><a href="webjump.html">WEBJump!</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="weblogic weblogic cve-2024-21182 cve-2022-21371 cve-2020-14750 cve-2019-2725 cve-2015-4852"><td><a href="weblogic.html">WebLogic</a></td><td>5</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="webmin webmin cve-2019-15107"><td><a href="webmin.html">Webmin</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="webnms webnms cve-2016-6601"><td><a href="webnms.html">WebNMS</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="websphere websphere cve-2015-7450"><td><a href="websphere.html">WebSphere</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="whatsup gold whatsupgold cve-2024-6670 cve-2024-4885"><td><a href="whatsupgold.html">WhatsUp Gold</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="wificam wificam cve-2017-8225"><td><a href="wificam.html">WIFICAM</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="wiki web help wikiwebhelp cve-2010-4970"><td><a href="wikiwebhelp.html">Wiki Web Help</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="wincc wincc cve-2011-4879 cve-2011-4878 cve-2011-4512"><td><a href="wincc.html">WinCC</a></td><td>1</td><td>3</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="wing ftp wing-ftp cve-2015-4107"><td><a href="wing-ftp.html">Wing FTP</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="wordpress wordpress cve-2024-12209 cve-2022-1119 cve-2021-39316 cve-2020-25213 cve-2020-11738 cve-2019-14206 cve-2019-14205 cve-2019-10692 cve-2019-9618 cve-2018-17207 cve-2018-16299 cve-2018-16283 cve-2018-9118 cve-2018-7422 cve-2017-1002008 cve-2017-16562 cve-2016-10956 cve-2016-10924 cve-2015-1000012 cve-2015-1000010 cve-2015-1000007 cve-2015-1000006 cve-2015-1000005 cve-2015-9480 cve-2015-9470 cve-2015-9406 cve-2015-5609 cve-2015-5472 cve-2015-5471 cve-2015-5469 cve-2015-5468 cve-2015-4704 cve-2015-4703 cve-2015-4694 cve-2015-4414 cve-2015-2196 cve-2015-1579 cve-2014-9734 cve-2014-9119 cve-2014-8877 cve-2014-8799 cve-2014-5368 cve-2014-5187 cve-2014-4941 cve-2014-4940 cve-2014-4577 cve-2014-1908 cve-2014-1907 cve-2014-1906 cve-2014-1905 cve-2013-7240 cve-2012-0896 cve-2007-6369"><td><a href="wordpress.html">WordPress</a></td><td>8</td><td>53</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="workspace one workspace-one cve-2022-22954"><td><a href="workspace-one.html">Workspace ONE</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="wp symposium wp-symposium cve-2015-6522"><td><a href="wp-symposium.html">WP Symposium</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="wso2 wso2 cve-2022-29464"><td><a href="wso2.html">WSO2</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="xwiki xwiki cve-2025-24893"><td><a href="xwiki.html">XWiki</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="yabb yabb cve-2004-2403 cve-2004-2402"><td><a href="yabb.html">YaBB</a></td><td>1</td><td>2</td><td><span class="sev sev-medium">medium</span></td></tr>
+<tr data-k="yealink yealink cve-2013-5759 cve-2013-5758 cve-2013-5757 cve-2013-5756 cve-2013-5755"><td><a href="yealink.html">Yealink</a></td><td>1</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="yii2 yii2 cve-2024-58136"><td><a href="yii2.html">Yii2</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="zabbix zabbix cve-2013-5743"><td><a href="zabbix.html">Zabbix</a></td><td>1</td><td>1</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="zerocms zerocms cve-2014-4710 cve-2014-4195 cve-2014-4194 cve-2014-4034"><td><a href="zerocms.html">ZeroCMS</a></td><td>1</td><td>4</td><td><span class="sev sev-high">high</span></td></tr>
+<tr data-k="zeroshell zeroshell cve-2019-12725 cve-2009-0545"><td><a href="zeroshell.html">ZeroShell</a></td><td>2</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="zeus zeus cve-2010-0359"><td><a href="zeus.html">Zeus</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="zimbra zimbra cve-2024-45519 cve-2019-9670 cve-2019-9621 cve-2013-7091"><td><a href="zimbra.html">Zimbra</a></td><td>4</td><td>4</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="zte f460/f660 zte-f460-f660 cve-2014-2321"><td><a href="zte-f460-f660.html">ZTE F460/F660</a></td><td>1</td><td>1</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="zte zxdsl zte-zxdsl cve-2014-9184 cve-2014-9183"><td><a href="zte-zxdsl.html">ZTE ZXDSL</a></td><td>1</td><td>2</td><td><span class="sev sev-critical">critical</span></td></tr>
+<tr data-k="zyxel zyxel cve-2024-29973 cve-2023-4474 cve-2023-4473 cve-2022-30525 cve-2020-9054"><td><a href="zyxel.html">Zyxel</a></td><td>4</td><td>5</td><td><span class="sev sev-critical">critical</span></td></tr>
+</tbody></table>
+<script>(function(){var i=document.getElementById('catalog-filter'),r=document.querySelectorAll('#catalog tbody tr');i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();r.forEach(function(t){t.hidden=q&&t.getAttribute('data-k').indexOf(q)<0;});});})();</script>
+{% endraw %}

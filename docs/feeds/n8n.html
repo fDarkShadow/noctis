@@ -1,0 +1,23 @@
+---
+layout: doc
+catalog: true
+title: "n8n vulnerability scanner — CVE-2025-68613"
+nav_title: "n8n"
+description: "noctis detects 1 n8n vulnerability (CVE-2025-68613) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/n8n.html"
+source_path: "tests/vulnerabilities/n8n"
+---
+{% raw %}
+<h1>n8n — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for n8n, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/n8n">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2025-68613">n8n Expression Injection RCE — Vulnerable Version Detection (CVE-2025-68613)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-68613" rel="nofollow">CVE-2025-68613</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.9</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/n8n/CVE-2025-68613.yaml"><code>tests/vulnerabilities/n8n/CVE-2025-68613.yaml</code></a></td></tr>
+</tbody></table>
+{% endraw %}

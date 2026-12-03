@@ -1,0 +1,31 @@
+---
+layout: doc
+catalog: true
+title: "Cyberstrong eShop vulnerability scanner — CVE-2003-0509"
+nav_title: "Cyberstrong eShop"
+description: "noctis detects 1 Cyberstrong eShop vulnerability (CVE-2003-0509) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/cyberstrong-eshop.html"
+source_path: "tests/vulnerabilities/cyberstrong-eshop"
+---
+{% raw %}
+<h1>Cyberstrong eShop — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Cyberstrong eShop, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/cyberstrong-eshop">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2003-0509">Cyberstrong eShop &lt;= 4.2 ProductCode SQL Injection (CVE-2003-0509)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2003-0509" rel="nofollow">CVE-2003-0509</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/cyberstrong-eshop/CVE-2003-0509.yaml"><code>tests/vulnerabilities/cyberstrong-eshop/CVE-2003-0509.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Cyberstrong eShop for the unauthenticated SQL injection in the ProductCode parameter of 20review.asp, 10expand.asp and 10browse.asp. An error-based SQL Server payload makes the server cast a random marker concatenated with the product of two random integers to int; the ODBC error quoting that server-computed value proves the injected SQL ran (QoD 75). Without it, a lone quote raising the ODBC &quot;ORDER BY TypeID&quot; error while an escaped quote does not is reported at QoD 70.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2003-0509" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2003-0509</a></li>
+<li><a href="https://www.exploit-db.com/exploits/25922" rel="nofollow">https://www.exploit-db.com/exploits/25922</a></li>
+<li><a href="https://diswww.mit.edu/menelaus.mit.edu/bt/30569" rel="nofollow">https://diswww.mit.edu/menelaus.mit.edu/bt/30569</a></li>
+</ul>
+{% endraw %}

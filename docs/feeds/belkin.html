@@ -1,0 +1,31 @@
+---
+layout: doc
+catalog: true
+title: "Belkin vulnerability scanner — CVE-2014-2962"
+nav_title: "Belkin"
+description: "noctis detects 1 Belkin vulnerability (CVE-2014-2962) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/belkin.html"
+source_path: "tests/vulnerabilities/belkin"
+---
+{% raw %}
+<h1>Belkin — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Belkin, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/belkin">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2014-2962">Belkin Router webproc Directory Traversal (CVE-2014-2962)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-2962" rel="nofollow">CVE-2014-2962</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.8</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code>, <code>script</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/belkin/CVE-2014-2962.yaml"><code>tests/vulnerabilities/belkin/CVE-2014-2962.yaml</code></a></td></tr>
+</tbody></table>
+<p>Belkin N300/N150 (and other webproc-based) routers let an unauthenticated attacker read arbitrary files through the `getpage` parameter of /cgi-bin/webproc. Confirmed by reading /etc/passwd (benign, read-only).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-2962" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-2962</a></li>
+<li><a href="https://www.kb.cert.org/vuls/id/774788" rel="nofollow">https://www.kb.cert.org/vuls/id/774788</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2014/CVE-2014-2962.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2014/CVE-2014-2962.yaml</a></li>
+</ul>
+{% endraw %}

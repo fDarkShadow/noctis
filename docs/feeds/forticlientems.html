@@ -1,0 +1,39 @@
+---
+layout: doc
+catalog: true
+title: "FortiClientEMS vulnerability scanner — CVE-2023-48788"
+nav_title: "FortiClientEMS"
+description: "noctis detects 2 FortiClientEMS vulnerabilities (CVE-2026-21643, CVE-2023-48788) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/forticlientems.html"
+source_path: "tests/vulnerabilities/forticlientems"
+---
+{% raw %}
+<h1>FortiClientEMS — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for FortiClientEMS, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/forticlientems">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2023-48788">Fortinet FortiClientEMS SQL Injection (CVE-2023-48788)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-48788" rel="nofollow">CVE-2023-48788</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/forticlientems/CVE-2023-48788.yaml"><code>tests/vulnerabilities/forticlientems/CVE-2023-48788.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2026-21643">Fortinet FortiClientEMS Unauthenticated SQL Injection via Site Header</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21643" rel="nofollow">CVE-2026-21643</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/forticlientems/CVE-2026-21643.yaml"><code>tests/vulnerabilities/forticlientems/CVE-2026-21643.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests for CVE-2026-21643: FortiClientEMS ≤ 7.4.4 injects the Site HTTP header value unsanitized into a PostgreSQL search_path query at /api/v1/init_consts. Time-based blind detection via pg_sleep(8) — a ≥8s response delay + HTTP 500 confirms the injection executed on the backend database.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-21643" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2026-21643</a></li>
+<li><a href="https://www.fortiguard.com/psirt/FG-IR-2026-21643" rel="nofollow">https://www.fortiguard.com/psirt/FG-IR-2026-21643</a></li>
+<li><a href="https://github.com/0xBlackash/CVE-2026-21643" rel="nofollow">https://github.com/0xBlackash/CVE-2026-21643</a></li>
+</ul>
+{% endraw %}

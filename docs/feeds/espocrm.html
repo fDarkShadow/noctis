@@ -1,0 +1,32 @@
+---
+layout: doc
+catalog: true
+title: "EspoCRM vulnerability scanner — CVE-2014-7985 and 2 more"
+nav_title: "EspoCRM"
+description: "noctis detects 1 EspoCRM vulnerability (CVE-2014-7987, CVE-2014-7986, CVE-2014-7985) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/espocrm.html"
+source_path: "tests/vulnerabilities/espocrm"
+---
+{% raw %}
+<h1>EspoCRM — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for EspoCRM, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/espocrm">Feeds on GitHub</a></p>
+
+<h2 id="espocrm-installer-reinstall-xss">EspoCRM install/index.php Re-install Access and Reflected XSS (CVE-2014-7986, CVE-2014-7987)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-7985" rel="nofollow">CVE-2014-7985</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-7986" rel="nofollow">CVE-2014-7986</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-7987" rel="nofollow">CVE-2014-7987</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>xss</code> — XSS</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/espocrm/espocrm-installer-reinstall-xss.yaml"><code>tests/vulnerabilities/espocrm/espocrm-installer-reinstall-xss.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests EspoCRM before 2.6.0 for the installer that stays reachable through installProcess=1 (CVE-2014-7986) and the reflected XSS in its errors action (CVE-2014-7987, same script as the CVE-2014-7985 action LFI). Sends an inert per-run HTML tag in `desc` and confirms the installer page echoes it unescaped inside its error box.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-7985" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-7985</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-7986" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-7986</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-7987" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-7987</a></li>
+<li><a href="https://github.com/espocrm/espocrm/blob/2.5.2/install/index.php" rel="nofollow">https://github.com/espocrm/espocrm/blob/2.5.2/install/index.php</a></li>
+</ul>
+{% endraw %}

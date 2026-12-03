@@ -1,0 +1,30 @@
+---
+layout: doc
+catalog: true
+title: "Apoll vulnerability scanner — CVE-2008-6270 and 1 more"
+nav_title: "Apoll"
+description: "noctis detects 1 Apoll vulnerability (CVE-2008-6272, CVE-2008-6270) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/apoll.html"
+source_path: "tests/vulnerabilities/apoll"
+---
+{% raw %}
+<h1>Apoll — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Apoll, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/apoll">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2008-6270">Dragan Mitic Apoll admin/login.php SQL Injection (CVE-2008-6270)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2008-6270" rel="nofollow">CVE-2008-6270</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2008-6272" rel="nofollow">CVE-2008-6272</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/apoll/CVE-2008-6270.yaml"><code>tests/vulnerabilities/apoll/CVE-2008-6270.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests for CVE-2008-6270 / CVE-2008-6272: the Apoll admin login (admin/login.php) is vulnerable to a SQL-injection authentication bypass. After confirming the login page is present (GET -&gt; 200, no pre-existing redirect), the check POSTs the NASL tautology payload &quot;username=select username from ap_users&#x27; or &#x27; 1=1&#x27;-- &#x27;&amp;password=x&quot; and matches the &quot;Location: index.php&quot; admin-index redirect that a vulnerable install returns on a successful (injected) login. A patched install still serves the login page but rejects the injection (no redirect) -&gt; no finding.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2008-6270" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2008-6270</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2008-6272" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2008-6272</a></li>
+</ul>
+{% endraw %}

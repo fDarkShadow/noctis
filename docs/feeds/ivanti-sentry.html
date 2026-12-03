@@ -1,0 +1,46 @@
+---
+layout: doc
+catalog: true
+title: "Ivanti Sentry vulnerability scanner — CVE-2026-10520"
+nav_title: "Ivanti Sentry"
+description: "noctis detects 2 Ivanti Sentry vulnerabilities (CVE-2026-10520, CVE-2023-38035) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/ivanti-sentry.html"
+source_path: "tests/vulnerabilities/ivanti-sentry"
+---
+{% raw %}
+<h1>Ivanti Sentry — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Ivanti Sentry, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/ivanti-sentry">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2023-38035">Ivanti Sentry MICS Authentication Bypass (CVE-2023-38035)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-38035" rel="nofollow">CVE-2023-38035</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ivanti-sentry/CVE-2023-38035.yaml"><code>tests/vulnerabilities/ivanti-sentry/CVE-2023-38035.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Ivanti Sentry for CVE-2023-38035, an authentication bypass in the MICS System Manager administrative API caused by a permissive Apache configuration. Sends a benign unauthenticated request carrying a per-run nonce to a protected MICS admin endpoint; a vulnerable host returns a privileged response reflecting the nonce, a patched host returns 401/403. Detection only — no profile upload, no command execution, no file writes.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-38035" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-38035</a></li>
+<li><a href="https://github.com/horizon3ai/CVE-2023-38035" rel="nofollow">https://github.com/horizon3ai/CVE-2023-38035</a></li>
+<li><a href="https://www.rapid7.com/db/?q=CVE-2023-38035" rel="nofollow">https://www.rapid7.com/db/?q=CVE-2023-38035</a></li>
+</ul>
+
+<h2 id="CVE-2026-10520">Ivanti Sentry Unauthenticated OS Command Injection RCE</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10520" rel="nofollow">CVE-2026-10520</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ivanti-sentry/CVE-2026-10520.yaml"><code>tests/vulnerabilities/ivanti-sentry/CVE-2026-10520.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Ivanti Sentry for CVE-2026-10520 via unauthenticated command injection in the MICS management API. Posts a commandexec XML payload to /mics/api/v2/sentry/mics-config/handleMessage and checks whether the server executes and returns the injected echo command output. Versions below R10.5.2/R10.6.2/R10.7.1 are vulnerable.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-10520" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2026-10520</a></li>
+<li><a href="https://github.com/watchtowrlabs/watchTowr-vs-Ivanti-Sentry-RCE-CVE-2026-10520-CVE-2026-10523" rel="nofollow">https://github.com/watchtowrlabs/watchTowr-vs-Ivanti-Sentry-RCE-CVE-2026-10520-CVE-2026-10523</a></li>
+</ul>
+{% endraw %}

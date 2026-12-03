@@ -1,0 +1,28 @@
+---
+layout: doc
+catalog: true
+title: "Navis WebAccess vulnerability scanner — CVE-2016-5817"
+nav_title: "Navis WebAccess"
+description: "noctis detects 1 Navis WebAccess vulnerability (CVE-2016-5817) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/navis-webaccess.html"
+source_path: "tests/vulnerabilities/navis-webaccess"
+---
+{% raw %}
+<h1>Navis WebAccess — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Navis WebAccess, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/navis-webaccess">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2016-5817">Navis WebAccess SQL Injection Vulnerability</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-5817" rel="nofollow">CVE-2016-5817</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/navis-webaccess/CVE-2016-5817.yaml"><code>tests/vulnerabilities/navis-webaccess/CVE-2016-5817.yaml</code></a></td></tr>
+</tbody></table>
+<p>Active detection of Navis WebAccess SQL Injection Vulnerability — ported from OpenVAS NASL 2016/gb_navis_webaccess_sql_inj_vuln.nasl; sends the real exploit payload and confirms the response.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-5817" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2016-5817</a></li>
+</ul>
+{% endraw %}

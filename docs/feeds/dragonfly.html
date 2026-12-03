@@ -1,0 +1,32 @@
+---
+layout: doc
+catalog: true
+title: "Dragonfly vulnerability scanner — CVE-2021-33564"
+nav_title: "Dragonfly"
+description: "noctis detects 1 Dragonfly vulnerability (CVE-2021-33564) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/dragonfly.html"
+source_path: "tests/vulnerabilities/dragonfly"
+---
+{% raw %}
+<h1>Dragonfly — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Dragonfly, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/dragonfly">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2021-33564">Dragonfly Ruby Gem &lt; 1.4.0 Argument Injection Arbitrary File Read (CVE-2021-33564)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-33564" rel="nofollow">CVE-2021-33564</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/dragonfly/CVE-2021-33564.yaml"><code>tests/vulnerabilities/dragonfly/CVE-2021-33564.yaml</code></a></td></tr>
+</tbody></table>
+<p>An argument injection vulnerability in the Dragonfly gem for Ruby before 1.4.0 allows remote attackers to read and write arbitrary files via a crafted URL when the verify_url option is disabled, because the generate and process features mishandle use of the ImageMagick convert utility. This may lead to code execution. The check requests a Dragonfly job URL whose generate step makes convert read /etc/passwd as a raw image, and reports the vulnerability when the passwd content is returned.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-33564" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-33564</a></li>
+<li><a href="https://github.com/markevans/dragonfly/compare/v1.3.0...v1.4.0" rel="nofollow">https://github.com/markevans/dragonfly/compare/v1.3.0...v1.4.0</a></li>
+<li><a href="https://zxsecurity.co.nz/research/argunment_injection_ruby_dragonfly/" rel="nofollow">https://zxsecurity.co.nz/research/argunment_injection_ruby_dragonfly/</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-33564.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-33564.yaml</a></li>
+</ul>
+{% endraw %}

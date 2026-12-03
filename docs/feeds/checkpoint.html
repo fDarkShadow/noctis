@@ -1,0 +1,32 @@
+---
+layout: doc
+catalog: true
+title: "Check Point vulnerability scanner — CVE-2024-24919"
+nav_title: "Check Point"
+description: "noctis detects 1 Check Point vulnerability (CVE-2024-24919) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/checkpoint.html"
+source_path: "tests/vulnerabilities/checkpoint"
+---
+{% raw %}
+<h1>Check Point — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Check Point, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/checkpoint">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2024-24919">Check Point Quantum Security Gateway Information Disclosure (CVE-2024-24919)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-24919" rel="nofollow">CVE-2024-24919</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.6</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/checkpoint/CVE-2024-24919.yaml"><code>tests/vulnerabilities/checkpoint/CVE-2024-24919.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Check Point Security Gateways for unauthenticated arbitrary file read via path traversal in the /clients/MyCRL POST body. A vulnerable gateway returns the contents of /etc/passwd in the HTTP 200 response.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-24919" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-24919</a></li>
+<li><a href="https://support.checkpoint.com/results/sk/sk182337" rel="nofollow">https://support.checkpoint.com/results/sk/sk182337</a></li>
+<li><a href="https://labs.watchtowr.com/check-point-wrong-check-point-cve-2024-24919/" rel="nofollow">https://labs.watchtowr.com/check-point-wrong-check-point-cve-2024-24919/</a></li>
+<li><a href="https://github.com/seed1337/CVE-2024-24919-POC" rel="nofollow">https://github.com/seed1337/CVE-2024-24919-POC</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-24919.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-24919.yaml</a></li>
+</ul>
+{% endraw %}

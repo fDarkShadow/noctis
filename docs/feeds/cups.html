@@ -1,0 +1,30 @@
+---
+layout: doc
+catalog: true
+title: "CUPS vulnerability scanner — CVE-2015-1158 and 1 more"
+nav_title: "CUPS"
+description: "noctis detects 1 CUPS vulnerability (CVE-2015-1159, CVE-2015-1158) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/cups.html"
+source_path: "tests/vulnerabilities/cups"
+---
+{% raw %}
+<h1>CUPS — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for CUPS, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/cups">Feeds on GitHub</a></p>
+
+<h2 id="cups-webui-xss">CUPS &lt; 2.0.3 Multiple Vulnerabilities (CVE-2015-1158, CVE-2015-1159)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1158" rel="nofollow">CVE-2015-1158</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1159" rel="nofollow">CVE-2015-1159</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>xss</code> — XSS</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/cups/cups-webui-xss.yaml"><code>tests/vulnerabilities/cups/cups-webui-xss.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests the CUPS web interface for a reflected cross-site scripting flaw in the help page QUERY parameter (CVE-2015-1159), tracked together with CVE-2015-1158 as the CUPS &lt; 2.0.3 vulnerability chain. Confirms by sending the crafted GET request and checking the script payload is echoed back unescaped.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1158" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-1158</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1159" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-1159</a></li>
+</ul>
+{% endraw %}

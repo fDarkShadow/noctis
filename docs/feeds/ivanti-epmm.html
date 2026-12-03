@@ -1,0 +1,40 @@
+---
+layout: doc
+catalog: true
+title: "Ivanti EPMM vulnerability scanner — CVE-2025-4427"
+nav_title: "Ivanti EPMM"
+description: "noctis detects 2 Ivanti EPMM vulnerabilities (CVE-2025-4427, CVE-2023-35082) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/ivanti-epmm.html"
+source_path: "tests/vulnerabilities/ivanti-epmm"
+---
+{% raw %}
+<h1>Ivanti EPMM — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Ivanti EPMM, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/ivanti-epmm">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2023-35082">Ivanti EPMM Unauthenticated REST API Access — Admin User Disclosure (CVE-2023-35082)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-35082" rel="nofollow">CVE-2023-35082</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ivanti-epmm/CVE-2023-35082.yaml"><code>tests/vulnerabilities/ivanti-epmm/CVE-2023-35082.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2025-4427">Ivanti EPMM Unauthenticated SSTI RCE via featureusage API (CVE-2025-4427+4428)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4427" rel="nofollow">CVE-2025-4427</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.9</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ivanti-epmm/CVE-2025-4427.yaml"><code>tests/vulnerabilities/ivanti-epmm/CVE-2025-4427.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects auth bypass (CVE-2025-4427) + SSTI RCE (CVE-2025-4428) in Ivanti EPMM. An unauthenticated attacker passes adminDeviceSpaceId=131 to bypass auth, then injects a Java EL expression into the format parameter of featureusage_history. Error-based detection: vulnerable server leaks Process[pid=N] in the 400 response. OOB callback confirms code execution.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4427" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2025-4427</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-4428" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2025-4428</a></li>
+<li><a href="https://github.com/watchtowrlabs/watchTowr-vs-Ivanti-EPMM-CVE-2025-4427-CVE-2025-4428" rel="nofollow">https://github.com/watchtowrlabs/watchTowr-vs-Ivanti-EPMM-CVE-2025-4427-CVE-2025-4428</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4427.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-4427.yaml</a></li>
+</ul>
+{% endraw %}

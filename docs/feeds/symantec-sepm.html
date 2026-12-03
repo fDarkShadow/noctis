@@ -1,0 +1,47 @@
+---
+layout: doc
+catalog: true
+title: "Symantec Endpoint Protection Manager vulnerability scanner"
+nav_title: "Symantec Endpoint Protection Manager"
+description: "noctis detects 2 Symantec Endpoint Protection Manager vulnerabilities (CVE-2014-3439, CVE-2014-3438, CVE-2014-3437, CVE-2013-5015…) with open-source YAML…"
+permalink: "/feeds/symantec-sepm.html"
+source_path: "tests/vulnerabilities/symantec-sepm"
+---
+{% raw %}
+<h1>Symantec Endpoint Protection Manager — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Symantec Endpoint Protection Manager, covering 5 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/symantec-sepm">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2014-3437">Symantec Endpoint Protection Manager Multiple Vulnerabilities (Dec 2014)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-3437" rel="nofollow">CVE-2014-3437</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-3439" rel="nofollow">CVE-2014-3439</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-3438" rel="nofollow">CVE-2014-3438</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/symantec-sepm/CVE-2014-3437.yaml"><code>tests/vulnerabilities/symantec-sepm/CVE-2014-3437.yaml</code></a></td></tr>
+</tbody></table>
+<p>Active detection of Symantec Endpoint Protection Manager Multiple Vulnerabilities (Dec 2014) — ported from OpenVAS NASL 2014/gb_sepm_mult_vuln_dec14.nasl; sends the real exploit payload and confirms the response.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-3437" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-3437</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-3439" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-3439</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-3438" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-3438</a></li>
+</ul>
+
+<h2 id="CVE-2013-5014">Symantec Endpoint Protection Manager XXE -&gt; SQL Injection (CVE-2013-5014/CVE-2013-5015)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-5014" rel="nofollow">CVE-2013-5014</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2013-5015" rel="nofollow">CVE-2013-5015</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>script</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/symantec-sepm/CVE-2013-5014.yaml"><code>tests/vulnerabilities/symantec-sepm/CVE-2013-5014.yaml</code></a></td></tr>
+</tbody></table>
+<p>Confirms the Symantec Endpoint Protection Manager (SEPM) XXE + SQL injection chain in servlet/ConsoleServlet. An external XML entity reaches the internal ConfigServer test_av action, whose SequenceNum/Parameter is SQL-injectable and permits xp_cmdshell execution. Detection is time-based blind: the feed injects `ping -n 4` then `ping -n 6` and requires both responses to be delayed within the NASL&#x27;s [i, i+5] second windows, proving the injected command executed.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-5014" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2013-5014</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-5015" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2013-5015</a></li>
+<li><a href="https://www.exploit-db.com/exploits/31853" rel="nofollow">https://www.exploit-db.com/exploits/31853</a></li>
+</ul>
+{% endraw %}

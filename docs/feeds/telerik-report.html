@@ -1,0 +1,32 @@
+---
+layout: doc
+catalog: true
+title: "Telerik Report vulnerability scanner — CVE-2024-4358"
+nav_title: "Telerik Report"
+description: "noctis detects 1 Telerik Report vulnerability (CVE-2024-4358) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/telerik-report.html"
+source_path: "tests/vulnerabilities/telerik-report"
+---
+{% raw %}
+<h1>Telerik Report — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Telerik Report, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/telerik-report">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2024-4358">Progress Telerik Report Server Authentication Bypass (CVE-2024-4358)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4358" rel="nofollow">CVE-2024-4358</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/telerik-report/CVE-2024-4358.yaml"><code>tests/vulnerabilities/telerik-report/CVE-2024-4358.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Telerik Report Server for unauthenticated admin account registration via /Startup/Register. A vulnerable server accepts the registration and then issues a bearer access token via /Token, confirming full authentication bypass.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4358" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-4358</a></li>
+<li><a href="https://docs.telerik.com/report-server/knowledge-base/registration-auth-bypass-cve-2024-4358" rel="nofollow">https://docs.telerik.com/report-server/knowledge-base/registration-auth-bypass-cve-2024-4358</a></li>
+<li><a href="https://summoning.team/blog/progress-report-server-rce-cve-2024-4358-cve-2024-1800/" rel="nofollow">https://summoning.team/blog/progress-report-server-rce-cve-2024-4358-cve-2024-1800/</a></li>
+<li><a href="https://github.com/sinsinology/CVE-2024-4358" rel="nofollow">https://github.com/sinsinology/CVE-2024-4358</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-4358.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-4358.yaml</a></li>
+</ul>
+{% endraw %}

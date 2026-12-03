@@ -1,0 +1,31 @@
+---
+layout: doc
+catalog: true
+title: "Alcatel OmniSwitch vulnerability scanner — CVE-2002-1272"
+nav_title: "Alcatel OmniSwitch"
+description: "noctis detects 1 Alcatel OmniSwitch vulnerability (CVE-2002-1272) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/alcatel-omniswitch.html"
+source_path: "tests/vulnerabilities/alcatel-omniswitch"
+---
+{% raw %}
+<h1>Alcatel OmniSwitch — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Alcatel OmniSwitch, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/alcatel-omniswitch">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2002-1272">Alcatel OmniSwitch 7700/7800 Telnet backdoor on TCP 6778 (CVE-2002-1272)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2002-1272" rel="nofollow">CVE-2002-1272</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>telnet</code>, <code>unknown</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>script</code>, <code>tcp_open</code>, <code>tcp_send</code>, <code>sleep</code>, <code>tcp_close</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/alcatel-omniswitch/CVE-2002-1272.yaml"><code>tests/vulnerabilities/alcatel-omniswitch/CVE-2002-1272.yaml</code></a></td></tr>
+</tbody></table>
+<p>Alcatel OmniSwitch 7700/7800 switches running AOS 5.1.1 expose a development Telnet server on TCP port 6778 that gives access to the VxWorks operating system shell without any password. The shell evaluates arbitrary C expressions and calls, so any unauthenticated attacker on the network can take full control of the switch.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2002-1272" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2002-1272</a></li>
+<li><a href="https://kb.cert.org/vuls/id/181721" rel="nofollow">https://kb.cert.org/vuls/id/181721</a></li>
+<li><a href="https://vuls.cert.org/confluence/display/historical/CERT+Advisory+CA-2002-32+Backdoor+in+Alcatel+OmniSwitch+AOS" rel="nofollow">https://vuls.cert.org/confluence/display/historical/CERT+Advisory+CA-2002-32+Backdoor+in+Alcatel+OmniSwitch+AOS</a></li>
+</ul>
+{% endraw %}

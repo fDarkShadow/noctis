@@ -1,0 +1,67 @@
+---
+layout: doc
+catalog: true
+title: "Jetty vulnerability scanner — CVE-2015-2080 and 4 more"
+nav_title: "Jetty"
+description: "noctis detects 3 Jetty vulnerabilities (CVE-2021-34429, CVE-2021-28169, CVE-2021-28164, CVE-2020-29453…) with open-source YAML checks that prove the bug on…"
+permalink: "/feeds/jetty.html"
+source_path: "tests/vulnerabilities/jetty"
+---
+{% raw %}
+<h1>Jetty — 3 vulnerability checks</h1>
+<p>noctis ships 3 vulnerability checks for Jetty, covering 5 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/jetty">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2015-2080">Eclipse Jetty Shared Buffers Information Leakage — JetLeak (CVE-2015-2080)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-2080" rel="nofollow">CVE-2015-2080</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>exposure</code> — Exposure</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code>, <code>script</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/jetty/CVE-2015-2080.yaml"><code>tests/vulnerabilities/jetty/CVE-2015-2080.yaml</code></a></td></tr>
+</tbody></table>
+<p>Eclipse Jetty 9.2.3 to 9.2.8 and the 9.3.0 betas put a debug dump of the shared request buffer into the reason phrase of the 400 response sent for an illegal header character. The dump includes bytes beyond the current request (up to the buffer&#x27;s capacity), so any unauthenticated client can read fragments of other users&#x27; requests (session cookies, Authorization headers) from server memory. The feed sends a header holding a single 0x00 byte (read-only) and reports when the 400 reason carries the buffer dump with its past-the-limit region.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-2080" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-2080</a></li>
+<li><a href="https://github.com/eclipse/jetty.project/blob/jetty-9.2.x/advisories/2015-02-24-httpparser-error-buffer-bleed.md" rel="nofollow">https://github.com/eclipse/jetty.project/blob/jetty-9.2.x/advisories/2015-02-24-httpparser-error-buffer-bleed.md</a></li>
+<li><a href="https://blog.gdssecurity.com/labs/2015/2/25/jetleak-vulnerability-remote-leakage-of-shared-buffers-in-je.html" rel="nofollow">https://blog.gdssecurity.com/labs/2015/2/25/jetleak-vulnerability-remote-leakage-of-shared-buffers-in-je.html</a></li>
+</ul>
+
+<h2 id="web-inf-dot-encoding-disclosure">&#x27;/%2e/WEB-INF/&#x27; Information Disclosure (Jetty / Jira)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-29453" rel="nofollow">CVE-2020-29453</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-28164" rel="nofollow">CVE-2021-28164</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-34429" rel="nofollow">CVE-2021-34429</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-medium">medium</span> · CVSS 5.3</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/jetty/web-inf-dot-encoding-disclosure.yaml"><code>tests/vulnerabilities/jetty/web-inf-dot-encoding-disclosure.yaml</code></a></td></tr>
+</tbody></table>
+<p>Servlet containers must never serve /WEB-INF/ content. Eclipse Jetty 9.4.37-9.4.42 (CVE-2021-28164, CVE-2021-34429) and Atlassian Jira Server/DC (CVE-2020-29453) decode an encoded dot segment (`%2e`, `%u002e`, `.%00`) after the security check, so a request such as /%2e/WEB-INF/web.xml returns the deployment descriptor. The feed reads /WEB-INF/web.xml through each encoding (read-only) and reports only when the plain /WEB-INF/web.xml is NOT already readable, so the leak is attributable to the bypass.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-29453" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2020-29453</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-28164" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-28164</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-34429" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-34429</a></li>
+<li><a href="https://github.com/eclipse/jetty.project/security/advisories/GHSA-v7ff-8wcx-gmc5" rel="nofollow">https://github.com/eclipse/jetty.project/security/advisories/GHSA-v7ff-8wcx-gmc5</a></li>
+<li><a href="https://github.com/eclipse/jetty.project/security/advisories/GHSA-vjv5-gp2w-65vm" rel="nofollow">https://github.com/eclipse/jetty.project/security/advisories/GHSA-vjv5-gp2w-65vm</a></li>
+<li><a href="https://jira.atlassian.com/browse/JRASERVER-72014" rel="nofollow">https://jira.atlassian.com/browse/JRASERVER-72014</a></li>
+</ul>
+
+<h2 id="CVE-2021-28169">Eclipse Jetty &#x27;/%2557EB-INF/&#x27; Information Disclosure (ConcatServlet / WelcomeFilter)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-28169" rel="nofollow">CVE-2021-28169</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-medium">medium</span> · CVSS 5.3</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/jetty/CVE-2021-28169.yaml"><code>tests/vulnerabilities/jetty/CVE-2021-28169.yaml</code></a></td></tr>
+</tbody></table>
+<p>Servlet containers must never serve /WEB-INF/ content. Eclipse Jetty before 9.4.41, 10.0.3 and 11.0.3 (CVE-2021-28169): ConcatServlet and WelcomeFilter decode the request path a second time after the WEB-INF check, so a doubly-encoded `W` (`%2557`) in /concat?/%2557EB-INF/web.xml returns the web application&#x27;s deployment descriptor. The feed reads /WEB-INF/web.xml through the double encoding (read-only) and reports only when the plain /WEB-INF/web.xml is NOT already readable on the same directory, so the leak is attributable to the bypass.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-28169" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-28169</a></li>
+<li><a href="https://github.com/eclipse/jetty.project/security/advisories/GHSA-gwcr-j4wh-j3cq" rel="nofollow">https://github.com/eclipse/jetty.project/security/advisories/GHSA-gwcr-j4wh-j3cq</a></li>
+</ul>
+{% endraw %}

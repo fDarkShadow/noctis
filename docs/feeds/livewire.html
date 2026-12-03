@@ -1,0 +1,31 @@
+---
+layout: doc
+catalog: true
+title: "Livewire vulnerability scanner — CVE-2025-54068"
+nav_title: "Livewire"
+description: "noctis detects 1 Livewire vulnerability (CVE-2025-54068) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/livewire.html"
+source_path: "tests/vulnerabilities/livewire"
+---
+{% raw %}
+<h1>Livewire — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Livewire, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/livewire">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2025-54068">Laravel Livewire v3 Unauthenticated Deserialization RCE</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54068" rel="nofollow">CVE-2025-54068</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/livewire/CVE-2025-54068.yaml"><code>tests/vulnerabilities/livewire/CVE-2025-54068.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests for CVE-2025-54068: Livewire v3 before 3.6.4 deserializes client-submitted component snapshots without HMAC validation, allowing unauthenticated RCE via PHP gadget chains submitted to /livewire/update.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54068" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2025-54068</a></li>
+<li><a href="https://github.com/livewire/livewire/security/advisories/GHSA-29cq-5w36-x7w3" rel="nofollow">https://github.com/livewire/livewire/security/advisories/GHSA-29cq-5w36-x7w3</a></li>
+<li><a href="https://www.synacktiv.com/en/publications/livewire-remote-code-execution-through-unmarshaling" rel="nofollow">https://www.synacktiv.com/en/publications/livewire-remote-code-execution-through-unmarshaling</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+{% endraw %}

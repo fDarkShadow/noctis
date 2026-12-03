@@ -1,0 +1,23 @@
+---
+layout: doc
+catalog: true
+title: "Versa Concerto vulnerability scanner — CVE-2025-34026"
+nav_title: "Versa Concerto"
+description: "noctis detects 1 Versa Concerto vulnerability (CVE-2025-34026) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/versa-concerto.html"
+source_path: "tests/vulnerabilities/versa-concerto"
+---
+{% raw %}
+<h1>Versa Concerto — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Versa Concerto, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/versa-concerto">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2025-34026">Versa Concerto Spring Boot Actuator Authentication Bypass via X-Real-Ip Header Omission</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-34026" rel="nofollow">CVE-2025-34026</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/versa-concerto/CVE-2025-34026.yaml"><code>tests/vulnerabilities/versa-concerto/CVE-2025-34026.yaml</code></a></td></tr>
+</tbody></table>
+{% endraw %}

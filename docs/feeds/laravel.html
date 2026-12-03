@@ -1,0 +1,49 @@
+---
+layout: doc
+catalog: true
+title: "Laravel vulnerability scanner — CVE-2021-3129 and 1 more"
+nav_title: "Laravel"
+description: "noctis detects 2 Laravel vulnerabilities (CVE-2021-3129, CVE-2017-16894) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/laravel.html"
+source_path: "tests/vulnerabilities/laravel"
+---
+{% raw %}
+<h1>Laravel — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Laravel, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/laravel">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2021-3129">Laravel Ignition Debug Mode RCE (CVE-2021-3129)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-3129" rel="nofollow">CVE-2021-3129</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/laravel/CVE-2021-3129.yaml"><code>tests/vulnerabilities/laravel/CVE-2021-3129.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Laravel + Facade Ignition (&lt;= v8.4.2) for the unauthenticated php://filter chain RCE via POST /_ignition/execute-solution. Safe, read-only response-analysis probe: a vulnerable debug-mode Ignition reflects the supplied viewFile marker back in a verbose Illuminate exception (HTTP 500), which a patched / non-debug server does not. Does not perform the exploit write+execute chain, so it reports at QoD 75, not 97.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-3129" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-3129</a></li>
+<li><a href="https://github.com/zhzyker/vulmap" rel="nofollow">https://github.com/zhzyker/vulmap</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-3129.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-3129.yaml</a></li>
+<li><a href="https://www.rapid7.com/db/?q=CVE-2021-3129" rel="nofollow">https://www.rapid7.com/db/?q=CVE-2021-3129</a></li>
+</ul>
+
+<h2 id="CVE-2017-16894">Laravel .env environment file disclosure (CVE-2017-16894)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-16894" rel="nofollow">CVE-2017-16894</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/laravel/CVE-2017-16894.yaml"><code>tests/vulnerabilities/laravel/CVE-2017-16894.yaml</code></a></td></tr>
+</tbody></table>
+<p>Reads the Laravel environment file (/.env and common backup / sub-directory copies) over HTTP and confirms it is a Laravel .env (APP_KEY= plus another standard Laravel variable, each at the start of a line). The file exposes APP_KEY, database and mail credentials and API keys. Values are redacted in the finding — only the names of the leaked variables are reported.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-16894" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-16894</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-16894.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-16894.yaml</a></li>
+<li><a href="https://laravel.com/docs/5.5/configuration#environment-configuration" rel="nofollow">https://laravel.com/docs/5.5/configuration#environment-configuration</a></li>
+</ul>
+{% endraw %}

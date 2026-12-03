@@ -1,0 +1,39 @@
+---
+layout: doc
+catalog: true
+title: "Cleo vulnerability scanner — CVE-2024-50623 and 1 more"
+nav_title: "Cleo"
+description: "noctis detects 2 Cleo vulnerabilities (CVE-2024-55956, CVE-2024-50623) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/cleo.html"
+source_path: "tests/vulnerabilities/cleo"
+---
+{% raw %}
+<h1>Cleo — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Cleo, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/cleo">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2024-55956">Cleo Harmony/VLTrader/LexiCom Unauthenticated Autorun RCE</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-55956" rel="nofollow">CVE-2024-55956</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/cleo/CVE-2024-55956.yaml"><code>tests/vulnerabilities/cleo/CVE-2024-55956.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Cleo MFT products for CVE-2024-55956 via the VSYNC /Synchronization endpoint. Sends a VLSync identity probe and optionally uploads a malicious XML Host configuration that executes a curl callback via the Autorun mechanism. Versions below 5.8.0.24 are vulnerable.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-55956" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-55956</a></li>
+<li><a href="https://attackerkb.com/topics/geR0H8dgrE/cve-2024-55956/rapid7-analysis" rel="nofollow">https://attackerkb.com/topics/geR0H8dgrE/cve-2024-55956/rapid7-analysis</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-55956.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-55956.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2024-50623">Cleo MFT Unauthenticated File Upload RCE</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-50623" rel="nofollow">CVE-2024-50623</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/cleo/CVE-2024-50623.yaml"><code>tests/vulnerabilities/cleo/CVE-2024-50623.yaml</code></a></td></tr>
+</tbody></table>
+{% endraw %}

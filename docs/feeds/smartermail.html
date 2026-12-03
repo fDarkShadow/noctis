@@ -1,0 +1,39 @@
+---
+layout: doc
+catalog: true
+title: "SmarterMail vulnerability scanner — CVE-2026-23760"
+nav_title: "SmarterMail"
+description: "noctis detects 2 SmarterMail vulnerabilities (CVE-2026-23760, CVE-2025-52691) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/smartermail.html"
+source_path: "tests/vulnerabilities/smartermail"
+---
+{% raw %}
+<h1>SmarterMail — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for SmarterMail, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/smartermail">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2026-23760">SmarterMail Unauthenticated Admin Password Reset via force-reset-password</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23760" rel="nofollow">CVE-2026-23760</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/smartermail/CVE-2026-23760.yaml"><code>tests/vulnerabilities/smartermail/CVE-2026-23760.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects CVE-2026-23760 by posting a password reset request with IsSysAdmin:true and confirming the admin password was reset without authentication.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23760" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2026-23760</a></li>
+<li><a href="https://labs.watchtowr.com/attackers-with-decompilers-strike-again-smartertools-smartermail-wt-2026-0001-auth-bypass/" rel="nofollow">https://labs.watchtowr.com/attackers-with-decompilers-strike-again-smartertools-smartermail-wt-2026-0001-auth-bypass/</a></li>
+<li><a href="https://github.com/MaxMnMl/smartermail-CVE-2026-23760-poc" rel="nofollow">https://github.com/MaxMnMl/smartermail-CVE-2026-23760-poc</a></li>
+</ul>
+
+<h2 id="CVE-2025-52691">SmarterMail Unauthenticated File Upload via Path Traversal (CVE-2025-52691)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-52691" rel="nofollow">CVE-2025-52691</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/smartermail/CVE-2025-52691.yaml"><code>tests/vulnerabilities/smartermail/CVE-2025-52691.yaml</code></a></td></tr>
+</tbody></table>
+{% endraw %}

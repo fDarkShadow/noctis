@@ -1,0 +1,48 @@
+---
+layout: doc
+catalog: true
+title: "Hikvision vulnerability scanner — CVE-2017-7921 and 1 more"
+nav_title: "Hikvision"
+description: "noctis detects 2 Hikvision vulnerabilities (CVE-2021-36260, CVE-2017-7921) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/hikvision.html"
+source_path: "tests/vulnerabilities/hikvision"
+---
+{% raw %}
+<h1>Hikvision — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Hikvision, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/hikvision">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2017-7921">Hikvision Authentication Bypass (CVE-2017-7921)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-7921" rel="nofollow">CVE-2017-7921</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/hikvision/CVE-2017-7921.yaml"><code>tests/vulnerabilities/hikvision/CVE-2017-7921.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Hikvision IP cameras / NVRs for the CVE-2017-7921 authentication bypass. The magic query parameter auth=YWRtaW46MTEK discloses privileged device info (/system/deviceInfo) to an unauthenticated request. Detection is differential: the magic-param request returns 200 + application/xml + &lt;firmwareVersion&gt; on a vulnerable device and 401 on a patched one, with a per-run nonce echoed in the disclosed XML to defeat constant responses.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-7921" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-7921</a></li>
+<li><a href="https://github.com/jorhelp/Ingram" rel="nofollow">https://github.com/jorhelp/Ingram</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-7921.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-7921.yaml</a></li>
+<li><a href="https://www.rapid7.com/db/?q=CVE-2017-7921" rel="nofollow">https://www.rapid7.com/db/?q=CVE-2017-7921</a></li>
+</ul>
+
+<h2 id="CVE-2021-36260">Hikvision IP camera/NVR webLanguage Input-Handling Flaw (CVE-2021-36260)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-36260" rel="nofollow">CVE-2021-36260</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/hikvision/CVE-2021-36260.yaml"><code>tests/vulnerabilities/hikvision/CVE-2021-36260.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the unauthenticated PUT /SDK/webLanguage input-handling flaw in Hikvision IP cameras and NVRs. A per-run nonce is embedded in the `&lt;language&gt;` value with an empty `$()` group separating the literal marker from the nonce; a vulnerable device mishandles the value and reflects the two parts joined, which the feed confirms against the freshly minted nonce. Fully inert — no file read/write, no command run.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-36260" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-36260</a></li>
+<li><a href="https://watchfulip.github.io/2021/09/18/Hikvision-IP-Camera-Unauthenticated-RCE.html" rel="nofollow">https://watchfulip.github.io/2021/09/18/Hikvision-IP-Camera-Unauthenticated-RCE.html</a></li>
+</ul>
+{% endraw %}
