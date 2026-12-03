@@ -1085,6 +1085,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpunit-mock
 - phpunit/CVE-2017-9841
 
+## planex-mock
+- planex/CVE-2017-12574
+
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 
