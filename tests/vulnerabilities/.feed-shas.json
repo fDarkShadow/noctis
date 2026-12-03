@@ -522,6 +522,7 @@
   "vigorconnect/CVE-2021-20123.yaml": "5660910ef01d3c205df2a303431b2663387d542c13e0c50d3d18f85fa081f717",
   "vivotek/CVE-2013-1594.yaml": "b6519e4888941b324dc26c1960d84d8d268e3fd442b54fe3500788f30f207f5c",
   "vsftpd/CVE-2011-2523.yaml": "28a8cabeaa29add766238c44605e93b2dec948f7bdb9fe6d2292c94137f5aed8",
+  "wd-mybooklive/CVE-2018-18472.yaml": "16c8eb0d0a4a3bc145e6ec0c37c3500304a73cbc910c777b51bcb7b5fda14af7",
   "wd-mycloud/CVE-2018-17153.yaml": "1b252e357bc1e5930587a93dcecf8f805320edd0709edd77cc87710a7671b2dc",
   "wd-mycloud/wd-mycloud-unauth-cmd-injection.yaml": "bec2cc0d4212f7ea8ad1bb6368e131aed938edc4af5e61de050a7b3c9c2298e8",
   "webjump/CVE-2009-4892.yaml": "a5b5d639bcbee6fbfed30d45c0c696dd8ce6f0493adcc9d7e0ccc25dfd8d13a7",
