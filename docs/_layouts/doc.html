@@ -10,12 +10,14 @@
 {%- for p in docs -%}{%- if p.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
 {%- assign prev_i = idx | minus: 1 -%}
 {%- assign next_i = idx | plus: 1 -%}
-<div class="docs">
+<div class="docs{% if page.wide %} docs-wide{% endif %}">
   <main class="doc-main" id="content">
-    <details class="toc-inline">
+    {%- unless page.wide %}
+    <details class="toc-inline" hidden>
       <summary>On this page</summary>
       <nav class="toc-list" aria-label="On this page (inline)"></nav>
     </details>
+    {%- endunless %}
     <article class="prose">
 {{ content }}
     </article>
@@ -39,10 +41,12 @@
     {%- endif %}
   </main>
 
-  <aside class="toc">
+  {%- unless page.wide %}
+  <aside class="toc" hidden>
     <div class="toc-title">On this page</div>
     <nav class="toc-list" aria-label="On this page"></nav>
   </aside>
+  {%- endunless %}
 </div>
 {% include footer.html %}
 </body>

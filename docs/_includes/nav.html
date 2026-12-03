@@ -32,7 +32,7 @@
   <nav class="tabs" aria-label="Documentation">
     <div class="wrap">
       {%- for p in doc_pages %}
-      <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.nav_title | default: p.title }}</a>
+      <a href="{{ p.url | relative_url }}"{% if p.url == page.url or page.catalog and p.url == '/feeds/' %} aria-current="page"{% endif %}>{{ p.nav_title | default: p.title }}</a>
       {%- endfor %}
     </div>
   </nav>
