@@ -331,6 +331,7 @@ group "default" {
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
+    "ortro-mock",
     "oscommerce-mock",
     "owncloud-graphapi-mock",
     "pandora-fms-mock",
@@ -3433,6 +3434,15 @@ target "oracle-reports-3153-mock" {
   context    = "../docker/oracle-reports-3153-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-reports-3153-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ortro-mock" {
+  name       = "ortro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ortro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ortro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
