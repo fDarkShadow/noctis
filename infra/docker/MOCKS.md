@@ -575,6 +575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
 
+## homematic-ccu-mock
+- homematic/homematic-ccu2-rega-script-rce
+
 ## hp-data-protector-mock
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
@@ -746,6 +749,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## langflow-mock
 - langflow/CVE-2025-3248
+
+## lantronix-mock
+- lantronix/CVE-2018-12925
 
 ## lantronix-telnet-mock
 - lantronix/CVE-2018-14018
@@ -1019,6 +1025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-reports-3153-mock
 - oracle-reports/CVE-2012-3153
 
+## orange-livebox-mock
+- orange-livebox/CVE-2018-20377
+
 ## ortro-mock
 - ortro/CVE-2009-4519
 
@@ -1267,6 +1276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## solarwinds-srm-mock
 - solarwinds-srm/CVE-2016-4350
+
+## sollae-mock
+- sollae/CVE-2018-12924
 
 ## sonicwall-sma-20038-mock
 - sonicwall-sma/CVE-2021-20038

@@ -190,6 +190,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "home-assistant-mock",
+    "homematic-ccu-mock",
     "hp-data-protector-mock",
     "httpdx-mock",
     "hugegraph-mock",
@@ -246,6 +247,7 @@ group "default" {
     "kodi-mock",
     "kubernetes-mock",
     "langflow-mock",
+    "lantronix-mock",
     "lantronix-telnet-mock",
     "laravel-mock",
     "ldap-mock",
@@ -335,6 +337,7 @@ group "default" {
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
+    "orange-livebox-mock",
     "ortro-mock",
     "oscommerce-mock",
     "owncloud-graphapi-mock",
@@ -416,6 +419,7 @@ group "default" {
     "snmp-mock",
     "snort-report-mock",
     "solarwinds-srm-mock",
+    "sollae-mock",
     "sonicwall-sma-20038-mock",
     "sonicwall-sma-mock",
     "sonicwall-sma1000-mock",
@@ -2205,6 +2209,15 @@ target "home-assistant-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "homematic-ccu-mock" {
+  name       = "homematic-ccu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/homematic-ccu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/homematic-ccu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-data-protector-mock" {
   name       = "hp-data-protector-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2694,6 +2707,15 @@ target "langflow-mock" {
   context    = "../docker/langflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/langflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lantronix-mock" {
+  name       = "lantronix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3479,6 +3501,15 @@ target "oracle-reports-3153-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "orange-livebox-mock" {
+  name       = "orange-livebox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orange-livebox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orange-livebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ortro-mock" {
   name       = "ortro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4179,6 +4210,15 @@ target "solarwinds-srm-mock" {
   context    = "../docker/solarwinds-srm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-srm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sollae-mock" {
+  name       = "sollae-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sollae-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sollae-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
