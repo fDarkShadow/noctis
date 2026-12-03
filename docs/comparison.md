@@ -17,18 +17,22 @@ how to use it alongside the tools you already have.
 The table is deliberately broad-strokes: each tool covers a wide range. It's about how they
 *approach* detection, and it isn't a benchmark.
 
-| | Version-based<br>(OpenVAS, Nessus) | Template-based<br>(Nuclei) | **noctis** |
+<div class="cmp-table" markdown="1">
+
+| | **noctis** | Template-based<br>(Nuclei) | Version-based<br>(OpenVAS, Nessus) |
 |---|---|---|---|
-| **Primary detection signal** | version / CPE inference | template request → matcher | **observed vulnerable behaviour** |
-| **How a check is written** | NASL / compiled plugin | YAML template | **YAML feed (plain data)** |
-| **Auditable in code review** | hard (large DSL) | easy | **easy, one file per vulnerability** |
-| **Finding confidence** | QoD (OpenVAS) | match = hit | **QoD 0–100 on every finding** |
-| **False-positive posture** | higher (version guessing) | low–medium | **low: a step must prove it** |
-| **Blind / out-of-band** | limited | yes (interactsh) | **built-in callback server** |
-| **Protocol reach** | broad | HTTP, TCP, DNS, SSL, … | **HTTP, raw TCP / UDP, TLS, SSH, SNMP** |
-| **Shared state between checks** | knowledge base | none | **none: every feed is self-contained** |
-| **Runtime** | scanner stack / appliance | Go CLI | **Rust static binary + REST API** |
-| **License** | OpenVAS GPL · Nessus proprietary | MIT | **MIT** |
+| **Primary detection signal** | **observed vulnerable behaviour** | template request → matcher | version / CPE inference |
+| **How a check is written** | **YAML feed (plain data)** | YAML template | NASL / compiled plugin |
+| **Auditable in code review** | **easy, one file per vulnerability** | easy | hard (large DSL) |
+| **Finding confidence** | **QoD 0–100 on every finding** | match = hit | QoD (OpenVAS) |
+| **False-positive posture** | **low: a step must prove it** | low–medium | higher (version guessing) |
+| **Blind / out-of-band** | **built-in callback server** | yes (interactsh) | limited |
+| **Protocol reach** | **HTTP, raw TCP / UDP, TLS, SSH, SNMP** | HTTP, TCP, DNS, SSL, … | broad |
+| **Shared state between checks** | **none: every feed is self-contained** | none | knowledge base |
+| **Runtime** | **Rust static binary + REST API** | Go CLI | scanner stack / appliance |
+| **License** | **MIT** | MIT | OpenVAS GPL · Nessus proprietary |
+
+</div>
 
 ## noctis as a Nuclei alternative
 

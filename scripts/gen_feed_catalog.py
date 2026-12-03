@@ -29,6 +29,7 @@ import yaml
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 FEEDS_DIR = os.path.join(ROOT, "tests", "vulnerabilities")
 REPO = "https://github.com/fDarkShadow/noctis"
+SITE = "https://fdarkshadow.github.io/noctis"
 SEVERITIES = ["critical", "high", "medium", "low", "info"]
 
 # Display names the feed names can't give (see product_label): the directory
@@ -159,6 +160,8 @@ def load():
             "qod": max_qod(doc.get("steps")),
             "actions": actions(doc.get("steps")),
             "credentials": bool(doc.get("requires_credentials")),
+            "steps": doc.get("steps") or [],
+            "source": open(path, encoding="utf-8").read(),
         })
     return products
 
@@ -192,6 +195,118 @@ def cve_link(c: str) -> str:
     return f'<a href="https://nvd.nist.gov/vuln/detail/{esc(c)}" rel="nofollow">{esc(c)}</a>'
 
 
+SKIP_ACTIONS = {"set_var", "sleep", "tcp_close"}
+TEMPLATE = re.compile(r"\{\{\s*([^}]+?)\s*\}\}")
+
+
+def short(text, n: int = 90) -> str:
+    text = " ".join(str(text).split())
+    return text if len(text) <= n else text[: n - 1] + "…"
+
+
+def code(text, n: int = 90) -> str:
+    return "<code>" + esc(short(text, n)) + "</code>"
+
+
+def readable(text: str) -> str:
+    """An evidence template as prose: `{{var.field}}` placeholders become `…`."""
+    return " ".join(TEMPLATE.sub("…", str(text)).split())
+
+
+def step_line(st: dict) -> str | None:
+    """One human-readable line for a feed step, or None for plumbing steps."""
+    a = st.get("action")
+    if a in SKIP_ACTIONS or not a:
+        return None
+    if a == "http_request":
+        req = f"{st.get('method', 'GET')} {st.get('path', '/')}"
+        line = f"HTTP(S) request {code(req)}"
+        if st.get("body"):
+            line += " with a crafted body"
+    elif a == "tcp_connect":
+        if st.get("send_hex"):
+            line = "Raw TCP: sends a binary frame"
+        elif st.get("send"):
+            first = str(st["send"]).replace("\\r", "").split("\n")[0].split("\r")[0]
+            line = f"Raw TCP (TLS on HTTPS), sent verbatim: {code(first)}"
+        else:
+            line = "TCP connect and banner grab"
+    elif a == "tcp_dialogue":
+        if st.get("send_hex"):
+            line = "TCP dialogue: one binary protocol frame"
+        else:
+            cmds = [str(c) for c in st.get("commands") or []]
+            line = "TCP dialogue" + (": " + ", ".join(code(c, 40) for c in cmds[:4]) if cmds else "")
+            if len(cmds) > 4:
+                line += f" (+{len(cmds) - 4} more)"
+    elif a == "tcp_open":
+        line = "Opens a persistent TCP/TLS socket"
+    elif a == "tcp_send":
+        line = "Sends a binary frame on the open socket" if st.get("send_hex") else \
+            f"Sends {code(str(st.get('send', '')).splitlines()[0] if st.get('send') else '…')} on the open socket"
+    elif a == "udp_probe":
+        line = "UDP datagram probe"
+    elif a == "tls_check":
+        line = "TLS handshake: protocol version, cipher and certificate inspection"
+    elif a == "ssh_check":
+        line = "SSH banner and authentication-method probe"
+    elif a == "ssh_exec":
+        line = "SSH login" + (f" and command {code(st['command'], 50)}" if st.get("command") else "")
+    elif a == "snmp_get":
+        line = "SNMP v2c GET" + (" trying several community strings" if st.get("communities") else "")
+    elif a == "tcp_syn":
+        line = "Raw SYN half-open port probe"
+    elif a == "wait_oob":
+        line = "Waits for an out-of-band callback from the target (blind confirmation)"
+    elif a == "script":
+        line = "Parses / computes the next value with a Rhai script"
+    elif a == "match":
+        pat = str(st.get("pattern", ""))
+        if pat in ("", "^", "(?s)^", ".*", "(?s).*", "(?s).") and st.get("condition"):
+            line = f"Checks {code(st['condition'], 80)}"
+        else:
+            line = (f'Checks <code>{esc(st.get("source", "?"))}</code> '
+                    f'{"does not match" if st.get("negate") else "for"} {code(pat, 70)}')
+    else:
+        line = esc(a)
+    if st.get("loop"):
+        over = (st["loop"] or {}).get("over") if isinstance(st["loop"], dict) else None
+        if isinstance(over, list):
+            line += f", for each of {len(over)} values"
+    for branch in ("on_match", "on_success"):
+        f = (st.get(branch) or {}).get("finding") if isinstance(st.get(branch), dict) else None
+        if isinstance(f, dict):
+            ev = readable(f.get("title") or f.get("evidence") or "")
+            q = f.get("qod")
+            line += (' → <span class="fnd">finding' + (f" QoD {esc(q)}" if q is not None else "") + "</span>"
+                     + (f": {esc(short(ev, 140))}" if ev else ""))
+            break
+    return line
+
+
+def steps_html(feed: dict, limit: int = 14) -> str:
+    lines = [ln for ln in (step_line(st) for st in feed["steps"] if isinstance(st, dict)) if ln]
+    if not lines:
+        return ""
+    out = ['<p class="how-title">How noctis detects it</p>\n<ol class="how">\n']
+    out += [f"<li>{ln}</li>\n" for ln in lines[:limit]]
+    if len(lines) > limit:
+        out.append(f'<li class="more">… and {len(lines) - limit} more steps — see the feed source below</li>\n')
+    out.append("</ol>\n")
+    return "".join(out)
+
+
+def breadcrumb(slug: str, label: str) -> str:
+    items = [("Home", f"{SITE}/"), ("Feed catalog", f"{SITE}/feeds/"), (label, f"{SITE}/feeds/{slug}.html")]
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+    return ('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › '
+            f'<a href="./">Feed catalog</a> › <span aria-current="page">{esc(label)}</span></nav>\n'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+
+
+
+
 def product_page(slug: str, label: str, feeds) -> str:
     cves = sorted({c for f in feeds for c in f["cves"]}, key=cve_key, reverse=True)
     n = len(feeds)
@@ -219,6 +334,7 @@ def product_page(slug: str, label: str, feeds) -> str:
         permalink=f"/feeds/{slug}.html",
         source_path=f"tests/vulnerabilities/{slug}",
     )]
+    out.append(breadcrumb(slug, label))
     out.append(f"<h1>{esc(label)} — {checks}</h1>\n")
     if slug == "general":
         out.append("<p>Checks that are not tied to one product: exposed services, weak protocol "
@@ -230,7 +346,7 @@ def product_page(slug: str, label: str, feeds) -> str:
                    + ". Each check is a YAML feed that has to <strong>observe</strong> the "
                    "vulnerable behaviour on the live service before it reports a finding — no "
                    "version-banner guessing — and grades the finding with a QoD score.</p>\n")
-    out.append(f'<p><a href="index.html">← All products</a> · '
+    out.append(f'<p><a href="./">← All products</a> · '
                f'<a href="{REPO}/tree/main/tests/vulnerabilities/{esc(slug)}">Feeds on GitHub</a></p>\n')
     for f in sorted(feeds, key=lambda f: (SEVERITIES.index(f["severity"]) if f["severity"] in SEVERITIES else 9, f["name"])):
         out.append(f'\n<h2 id="{esc(f["id"])}">{esc(f["name"])}</h2>\n')
@@ -255,11 +371,14 @@ def product_page(slug: str, label: str, feeds) -> str:
         if f["description"]:
             paras = [p.strip() for p in re.split(r"\n\s*\n", f["description"]) if p.strip()]
             out += ["<p>" + esc(" ".join(p.split())) + "</p>\n" for p in paras]
+        out.append(steps_html(f))
         if f["references"]:
             out.append("<p>References:</p>\n<ul>\n")
             out += [f'<li><a href="{esc(r)}" rel="nofollow">{esc(r)}</a></li>\n'
                     for r in f["references"] if r.startswith(("http://", "https://"))]
             out.append("</ul>\n")
+        out.append(f'<details class="feed-src"><summary>Feed source — <code>{esc(f["path"])}</code></summary>'
+                   f'<pre><code class="language-yaml">{esc(f["source"].rstrip())}</code></pre></details>\n')
     out.append("{% endraw %}\n")
     return "".join(out)
 
