@@ -1374,6 +1374,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-mock
 - struts/CVE-2024-53677
 
+## subversion-mock
+- subversion/CVE-2004-0413
+
 ## superset-mock
 - superset/CVE-2023-27524
 
