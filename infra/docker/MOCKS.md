@@ -79,6 +79,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asustor-mock
 - asustor/CVE-2018-11509
+- asustor/asustor-adm-snmp-password-disclosure
 
 ## atlassian-crowd-11580-mock
 - atlassian-crowd/CVE-2019-11580
