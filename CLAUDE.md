@@ -46,7 +46,9 @@ noctis/
 │   ├── gen_mocks_manifest.py # generates infra/docker/MOCKS.md (mock → consumer feeds)
 │   ├── gen_bake.py           # generates infra/bake/mocks.hcl — task bake-gen
 │   ├── check_feeds.py        # sha lockfile + uid-uniqueness + feed lint — task feeds-check
-│   └── feed_stats.py         # feed / CVE counters for README + Pages — task feeds-stats
+│   ├── feed_stats.py         # feed / CVE counters for README + Pages — task feeds-stats
+│   ├── gen_feed_catalog.py   # Pages feed catalog docs/feeds/ (git-ignored, built by pages.yml) — task docs-catalog
+│   └── release_highlights.py # counts block at the top of the GitHub Release notes (release.yml)
 └── infra/                  # Reproducible test infrastructure
     ├── Taskfile.yml         # task test ID=CVE-XXXX / task test-all / task mocks-manifest
     ├── playbooks/           # 00-build / 01-start-servers / 10-<product>-<id> / 99-stop-servers
@@ -77,6 +79,7 @@ task feeds-check                       # sha lockfile, uid uniqueness, feed lint
 task feeds-check -- --write            # regenerate the lockfile after an intentional feed edit
 task feeds-stats                       # count feeds / CVEs / products
 task feeds-stats -- --write            # refresh the <!-- feed-stats:* --> counters in README.md + docs/
+task docs-catalog                      # generate the Pages feed catalog (docs/feeds/, git-ignored) for a local preview
 ```
 
 ## Key data model

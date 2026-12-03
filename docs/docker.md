@@ -1,5 +1,6 @@
 ---
-title: Docker
+title: "Run the noctis vulnerability scanner with Docker"
+nav_title: "Docker"
 description: "Run noctis from the GHCR Docker image (static scratch binary, linux/amd64 and arm64): tags, docker run and compose examples, OOB server and feed mounts."
 nav_order: 5
 ---

@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- if page.layout == 'landing' %}
-{%- comment -%} The home page's title is already the full search title; jekyll-seo-tag
+{%- if page.url == '/' %}
+{%- comment -%} The home title already names the product; jekyll-seo-tag
 would append " | noctis" to it. {%- endcomment %}
 <title>{{ page.title | escape }}</title>
 {% seo title=false %}
@@ -12,7 +12,7 @@ would append " | noctis" to it. {%- endcomment %}
 {%- assign seo_desc = page.description | default: site.description | strip_html | normalize_whitespace %}
 {%- assign seo_img = page.image.path | default: page.image | default: '/assets/images/noctis-social.png' %}
 <meta name="twitter:description" content="{{ seo_desc | escape }}">
-{%- if page.layout == 'landing' %}
+{%- if page.url == '/' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
