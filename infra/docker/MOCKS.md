@@ -1602,6 +1602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xwiki-mock
 - xwiki/CVE-2025-24893
 
+## yabb-mock
+- yabb/yabb-1-gold-imsend-xss
+
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
 
