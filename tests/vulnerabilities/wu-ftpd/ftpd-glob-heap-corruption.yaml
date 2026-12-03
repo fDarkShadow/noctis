@@ -9,15 +9,20 @@
 # Port of OpenVAS `pre2008/ftpglob.nasl` (OID 1.3.6.1.4.1.25623.1.0.10821,
 # GPL-2.0-only), with fail-closed tightening:
 #
-#   1. Log in (scan credentials when given, else anonymous like the NASL's
-#      default KB login), send PWD, `CWD ~{`, `CWD ~*{`, NOOP on one session.
+#   1. Log in on one persistent socket — scan credentials when given, and
+#      anonymous (the NASL's default KB login) when there are none or they are
+#      refused — then send PWD, `CWD ~{`, `CWD ~*{`, wait 5 s, send NOOP.
 #   2. Buggy-glob reply (QoD 75): the brace is mis-parsed into the AIX / Darwin
 #      glob replies "550 Unknown user name after ~" / "550 ~: No such file or
 #      directory".
-#   3. Session crash (QoD 75): PWD was answered, then a `CWD ~{`/`~*{` got no
-#      reply AND the trailing NOOP got none either (a merely slow reply would
-#      land in the NOOP read), AND a fresh connection still gets a 220 greeting
-#      — the per-session ftpd process died on the glob, the service did not.
+#   3. Session crash (QoD 75): PWD was answered, a `CWD ~{`/`~*{` got no reply,
+#      and the NOOP sent 5 s later on the SAME socket gets nothing either (a
+#      slow server's late CWD replies are buffered by then and come back on
+#      that read; a dead session gives EOF), AND a fresh connection still gets
+#      a 220 greeting — the per-session ftpd process died, the service did not.
+#      Skipped when the banner names an ftpd without this glob code (vsftpd,
+#      ProFTPD, Pure-FTPd, Microsoft FTP, FileZilla, Serv-U): an inline IPS
+#      dropping '~{' sessions (classic Snort rules 1377/1378) looks the same.
 #      The NASL counts any missing reply as "exploitable", even a slow one.
 #   4. Banner fallback (QoD 70, CVE-2001-0550 only) when no login was possible:
 #      wu-ftpd <= 2.6.1 / BeroFTPD, minus the Red Hat wu-2.6.1-2x and HP-UX
@@ -64,53 +69,132 @@ steps:
       cred_enabled && is_def_var("cred_username") && is_def_var("cred_password")
     store_as: use_cred
 
-  - id: glob-session-cred
-    action: tcp_dialogue
+  - id: open
+    action: tcp_open
+    handle: ftp
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    store_as: ftpo
+
+  - id: cred-user
+    action: tcp_send
     condition: "use_cred == true"
+    handle: ftp
+    send: "USER {{cred_username}}\r\n"
+    store_as: cuser
+
+  - id: cred-pass
+    action: tcp_send
+    condition: "use_cred == true"
+    handle: ftp
+    send: "PASS {{cred_password}}\r\n"
+    store_as: cpass
+
+  - id: login-state
+    action: script
+    code: |
+      use_cred && is_def_var("cpass") && type_of(cpass.response) == "string"
+        && ereg("(^|\n)230[ -]", cpass.response)
+    store_as: cred_ok
+
+  # Credentials absent or refused (they are request-wide and often meant for
+  # another service): fall back to anonymous on a fresh connection.
+  - id: reopen
+    action: tcp_close
+    condition: "cred_ok == false && use_cred == true"
+    handle: ftp
+
+  - id: reopen-anon
+    action: tcp_open
+    condition: "cred_ok == false && use_cred == true"
+    handle: ftp
     port: "{{port}}"
     read_banner: true
     timeout_secs: 10
-    commands:
-      - "USER {{cred_username}}"
-      - "PASS {{cred_password}}"
-      - "PWD"
-      - "CWD ~{"
-      - "CWD ~*{"
-      - "NOOP"
-    store_as: ftp
+    store_as: ftpo2
 
-  - id: glob-session-anon
-    action: tcp_dialogue
-    condition: "use_cred == false"
-    port: "{{port}}"
-    read_banner: true
-    timeout_secs: 10
-    commands:
-      - "USER anonymous"
-      - "PASS noctis@example.com"
-      - "PWD"
-      - "CWD ~{"
-      - "CWD ~*{"
-      - "NOOP"
-    store_as: ftp
+  - id: anon-user
+    action: tcp_send
+    condition: "cred_ok == false"
+    handle: ftp
+    send: "USER anonymous\r\n"
+    store_as: auser
 
-  # ── 2. Classify the session ──────────────────────────────────────────────
+  - id: anon-pass
+    action: tcp_send
+    condition: "cred_ok == false"
+    handle: ftp
+    send: "PASS noctis@example.com\r\n"
+    store_as: apass
+
+  - id: logged-in
+    action: script
+    code: |
+      cred_ok || (is_def_var("apass") && type_of(apass.response) == "string"
+        && ereg("(^|\n)230[ -]", apass.response))
+    store_as: logged_in
+
+  # ── 2. Glob probe on the logged-in session ───────────────────────────────
+  - id: pwd
+    action: tcp_send
+    condition: "logged_in == true"
+    handle: ftp
+    send: "PWD\r\n"
+    store_as: pwd
+
+  - id: cwd-brace
+    action: tcp_send
+    condition: "logged_in == true"
+    handle: ftp
+    send: "CWD ~{\r\n"
+    store_as: cwd1
+
+  - id: cwd-star-brace
+    action: tcp_send
+    condition: "logged_in == true"
+    handle: ftp
+    send: "CWD ~*{\r\n"
+    store_as: cwd2
+
+  # A slow server's late replies arrive in the socket buffer meanwhile.
+  - id: settle
+    action: sleep
+    condition: "logged_in == true"
+    duration_ms: 5000
+
+  - id: noop
+    action: tcp_send
+    condition: "logged_in == true"
+    handle: ftp
+    send: "NOOP\r\n"
+    store_as: noop
+
+  - id: close
+    action: tcp_close
+    handle: ftp
+
+  # ── 3. Classify ──────────────────────────────────────────────────────────
   - id: analyze
     action: script
     code: |
-      let have = is_def_var("ftp") && type_of(ftp) == "map";
-      let r = if have && type_of(ftp.responses) == "array" { ftp.responses } else { [] };
-      let banner = if have && type_of(ftp.banner) == "string" { ftp.banner } else { "" };
-      let pass = if r.len() > 1 { r[1] } else { "" };
-      let pwd  = if r.len() > 2 { r[2] } else { "" };
-      let b    = if r.len() > 3 { r[3] } else { "" };
-      let e    = if r.len() > 4 { r[4] } else { "" };
-      let noop = if r.len() > 5 { r[5] } else { "" };
-      let logged_in = ereg("(^|\n)230[ -]", pass);
-      let pwd_ok = ereg("(^|\n)257[ -]", pwd);
+      let banner = "";
+      if is_def_var("ftpo2") && type_of(ftpo2.banner) == "string" { banner = ftpo2.banner; }
+      else if is_def_var("ftpo") && type_of(ftpo.banner) == "string" { banner = ftpo.banner; }
+      let pwd_r = "";
+      if is_def_var("pwd") && type_of(pwd.response) == "string" { pwd_r = pwd.response; }
+      let b = "";
+      if is_def_var("cwd1") && type_of(cwd1.response) == "string" { b = cwd1.response; }
+      let e = "";
+      if is_def_var("cwd2") && type_of(cwd2.response) == "string" { e = cwd2.response; }
+      let noop_r = "";
+      if is_def_var("noop") && type_of(noop.response) == "string" { noop_r = noop.response; }
+      let pwd_ok = ereg("(^|\n)257[ -]", pwd_r);
       let marker = "550 Unknown user name after ~|550 ~: No such file or directory";
       let buggy = logged_in && (ereg(marker, b) || ereg(marker, e));
-      let crashed = logged_in && pwd_ok && !buggy && (b == "" || e == "") && noop == "";
+      let unaffected = ereg("(?i)vsftpd|proftpd|pure-ftpd|microsoft ftp|filezilla|serv-u", banner);
+      let crashed = logged_in && pwd_ok && !buggy && !unaffected
+        && (b == "" || e == "") && noop_r == "";
       let wu_old = ereg("wu-([01]\\.|2\\.[0-5]\\.|2\\.6\\.[01]([^0-9]|$))", banner)
         && !ereg("wu-2\\.6\\.1-[2-9][0-9]", banner);
       let hpux_fixed = ereg("PHNE_(27765|29461|30432|31931|30990)", banner);
@@ -160,11 +244,11 @@ steps:
     on_match:
       finding:
         title: "FTPD glob heap corruption — session process crashed on 'CWD ~{'"
-        description: "After a successful login and an answered PWD, the server dropped the session without replying to 'CWD ~{' / 'CWD ~*{' (and to a following NOOP), while a new connection is still greeted: the per-session ftpd process died in glob(), the exploitable heap corruption of wu-ftpd <= 2.6.1 / Solaris ftpd."
+        description: "After a successful login and an answered PWD, the server dropped the session without replying to 'CWD ~{' / 'CWD ~*{' and a NOOP sent 5 s later on the same socket got nothing either, while a new connection is still greeted: the per-session ftpd process died in glob(), the exploitable heap corruption of wu-ftpd <= 2.6.1 / Solaris ftpd."
         remediation: "Upgrade wu-ftpd to 2.6.2 or later, or apply the vendor ftpd patch (Solaris, AIX, BSD, Mac OS X); disable anonymous FTP until then."
         confidence_delta: 0.80
         qod: 75
-        evidence: "{{glob.banner}} | CWD ~{ -> {{glob.cwd1}} | CWD ~*{ -> {{glob.cwd2}} | NOOP -> <no reply> | reconnect -> {{alive.banner}}"
+        evidence: "{{glob.banner}} | CWD ~{ -> {{glob.cwd1}} | CWD ~*{ -> {{glob.cwd2}} | NOOP (5 s later) -> <no reply> | reconnect -> {{alive.banner}}"
 
   # ── 4. Banner fallback when no login was possible ────────────────────────
   - id: detect-banner
