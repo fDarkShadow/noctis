@@ -324,6 +324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dahua-mock
 - dahua/CVE-2021-33044
 
+## dangerous-cgis-mock
+- general/dangerous-cgi-scripts
+
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
 
