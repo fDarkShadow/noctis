@@ -3,7 +3,7 @@
 no `{{...}}` template in a step field the engine reads literally + `general/`
 feeds use one of the agreed categories, and every feed's category is in the shared
 vocabulary (see CLAUDE.md, "TestDef (YAML)") + every feed sets `category:` and
-`description:` (legacy exceptions: CATEGORY_EXEMPT, scripts/feed_description_backlog.txt) + no `condition:` / `code:` reads a
+`description:` (legacy exception: CATEGORY_EXEMPT) + no `condition:` / `code:` reads a
 stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`).
 
 Run via `task feeds-check` (from infra/). Pass --write to regenerate the lockfile
@@ -151,7 +151,6 @@ _CATEGORY_RE = re.compile(
 CATEGORY_EXEMPT = {
     "servu/CVE-2026-28318.yaml",  # denial of service, version check
 }
-DESCRIPTION_BACKLOG = os.path.join(REPO_ROOT, "scripts", "feed_description_backlog.txt")
 
 
 def check_categories(paths: list[str]) -> list[str]:
@@ -188,28 +187,16 @@ def check_categories(paths: list[str]) -> list[str]:
 
 
 def check_descriptions(paths: list[str]) -> list[str]:
-    """Every feed has a non-empty `description:` (it is the text of its catalog
-    page), except the legacy ones listed in DESCRIPTION_BACKLOG — a list that can
-    only shrink: a listed feed that gained a description must be removed from it."""
-    with open(DESCRIPTION_BACKLOG, encoding="utf-8") as fh:
-        backlog = {ln.strip() for ln in fh if ln.strip() and not ln.startswith("#")}
-    errors, seen = [], set()
+    """Every feed has a non-empty `description:` (it is the text of its catalog page)."""
+    errors = []
     for path in paths:
-        rel = os.path.relpath(path, FEEDS_DIR)
-        seen.add(rel)
         try:
             with open(path, encoding="utf-8") as fh:
                 doc = yaml.safe_load(fh) or {}
         except yaml.YAMLError:
             continue  # reported by check_flattened_result_refs
-        has = bool(str(doc.get("description") or "").strip())
-        if not has and rel not in backlog:
-            errors.append(f"{rel}: no description — say what the feed detects and how")
-        elif has and rel in backlog:
-            errors.append(f"{rel}: has a description now — delete its line from "
-                          f"{os.path.relpath(DESCRIPTION_BACKLOG, REPO_ROOT)}")
-    for rel in sorted(backlog - seen):
-        errors.append(f"{os.path.relpath(DESCRIPTION_BACKLOG, REPO_ROOT)}: {rel} no longer exists — delete its line")
+        if not str(doc.get("description") or "").strip():
+            errors.append(f"{os.path.relpath(path, FEEDS_DIR)}: no description — say what the feed detects and how")
     return errors
 
 

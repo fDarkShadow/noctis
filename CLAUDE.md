@@ -145,9 +145,8 @@ existing value, never a synonym (`filters.exclude_categories` matches the exact 
 Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`. Every feed
 sets a `category` — `task feeds-check` fails without one (only `CATEGORY_EXEMPT` in
 `scripts/check_feeds.py`, a DoS check no value fits, is exempt) — and a non-empty
-`description:`, which is the text of the feed's page in the Pages catalog. Feeds that
-predate that rule are listed in `scripts/feed_description_backlog.txt`: never add a new
-feed there; when you write a description for a listed one, delete its line. Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
+`description:`, which is the text of the feed's page in the Pages catalog: say what the
+feed sends and what confirms the finding. Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
 when a scan operator genuinely needs to exclude that group on its own.
 
 ### Service → port matching
