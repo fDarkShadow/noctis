@@ -80,7 +80,7 @@ def main() -> None:
           f"**{cves} distinct CVEs**{delta(cves, pc)} · "
           f"{products} products{delta(products, pp)}" + (f", compared with {prev}" if prev else ""))
     print()
-    print(f"[Feed catalog]({SITE}/feeds/) · [CVE index]({SITE}/feeds/cves.html) · "
+    print(f"[Feed catalog — search by product or CVE]({SITE}/feeds/) · "
           f"[Documentation]({SITE}/) · [noctis vs Nuclei & OpenVAS]({SITE}/comparison.html)")
     print()
     print("```sh")

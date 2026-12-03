@@ -3,8 +3,8 @@
 
 Reads every feed under tests/vulnerabilities/ and writes, under docs/feeds/:
 
-    index.html        the catalogue: one row per product directory
-    cves.html         every CVE the feeds cover, with a link to the feed
+    index.html        the catalogue: one row per product, searchable by product,
+                      check name and CVE ID, filterable by category and severity
     <product>.html    one page per product directory, one section per feed
 
 The output is generated, not committed (docs/feeds/ is git-ignored): the Pages
@@ -264,64 +264,80 @@ def product_page(slug: str, label: str, feeds) -> str:
     return "".join(out)
 
 
-def index_page(rows, n_feeds, n_cves, cat_counts) -> str:
+def index_page(rows, n_feeds, n_cves, cat_counts, sev_counts) -> str:
+    """The catalog: one row per product, filterable by text (product, check name,
+    CVE ID), category and severity. Works without JavaScript as a plain table."""
     out = [front_matter(
         title=f"Vulnerability check catalog — {n_feeds} tests, {n_cves} CVEs",
         nav_title="Feed catalog",
-        description=clip(f"Browse the {n_feeds} open-source YAML vulnerability checks bundled with "
-                         f"noctis: {n_cves} CVEs across {len(rows)} products, plus misconfiguration "
-                         "and exposure checks."),
+        description=clip(f"Search the {n_feeds} open-source YAML vulnerability checks bundled with "
+                         f"noctis by product, CVE ID, category or severity: {n_cves} CVEs across "
+                         f"{len(rows)} products."),
         nav_order=4.5,
         permalink="/feeds/",
         source_path="tests/vulnerabilities",
+        wide=True,
     )]
     out.append("<h1>Feed catalog</h1>\n")
     out.append(f"<p>Every check noctis runs is a YAML feed in "
                f'<a href="{REPO}/tree/main/tests/vulnerabilities"><code>tests/vulnerabilities/</code></a>. '
-               f"This catalog lists the <strong>{n_feeds} vulnerability tests</strong> bundled in the "
-               f"current release — <strong>{n_cves} distinct CVEs</strong> across {len(rows)} products. "
-               f'Looking for one CVE? See the <a href="cves.html">CVE index</a>.</p>\n')
-    out.append("<h2>By category</h2>\n<ul>\n")
+               f"The current release bundles <strong>{n_feeds} vulnerability tests</strong> covering "
+               f"<strong>{n_cves} distinct CVEs</strong> across {len(rows)} products. Search by product, "
+               f"check name or CVE ID, or narrow by category and severity.</p>\n")
+
+    out.append('<div class="catalog-controls">\n')
+    out.append('<label for="catalog-filter" class="sr-only">Search the catalog</label>'
+               '<input id="catalog-filter" type="search" placeholder="Product, check or CVE — e.g. '
+               'confluence, CVE-2021-44228, path traversal" autocomplete="off" spellcheck="false">\n')
+    out.append('<div class="chips-row" role="group" aria-label="Category">'
+               '<span class="chips-row-label">Category</span>')
     for cat, n in cat_counts:
-        out.append(f"<li><code>{esc(cat)}</code> — {esc(CATEGORY_LABELS.get(cat, cat))}: {n}</li>\n")
-    out.append("</ul>\n<h2>By product</h2>\n")
-    out.append('<p><label for="catalog-filter" class="sr-only">Filter products</label>'
-               '<input id="catalog-filter" type="search" placeholder="Filter products or CVEs…" '
-               'autocomplete="off"></p>\n')
-    out.append('<table id="catalog"><thead><tr><th>Product</th><th>Checks</th><th>CVEs</th>'
-               "<th>Top severity</th></tr></thead><tbody>\n")
-    for slug, label, n, cves, sev in rows:
-        out.append(f'<tr data-k="{esc((label + " " + slug + " " + " ".join(cves)).lower())}">'
-                   f'<td><a href="{esc(slug)}.html">{esc(label)}</a></td><td>{n}</td>'
-                   f"<td>{len(cves)}</td><td>{sev_badge(sev)}</td></tr>\n")
-    out.append("</tbody></table>\n")
-    out.append("<script>(function(){var i=document.getElementById('catalog-filter'),"
-               "r=document.querySelectorAll('#catalog tbody tr');i.addEventListener('input',function(){"
-               "var q=i.value.trim().toLowerCase();r.forEach(function(t){"
-               "t.hidden=q&&t.getAttribute('data-k').indexOf(q)<0;});});})();</script>\n")
-    out.append("{% endraw %}\n")
-    return "".join(out)
+        out.append(f'<button type="button" class="fchip" data-cat="{esc(cat)}" aria-pressed="false" '
+                   f'title="{esc(CATEGORY_LABELS.get(cat, cat))}">{esc(CATEGORY_LABELS.get(cat, cat))}'
+                   f" <span>{n}</span></button>")
+    out.append("</div>\n")
+    out.append('<div class="chips-row" role="group" aria-label="Severity">'
+               '<span class="chips-row-label">Severity</span>')
+    for sev, n in sev_counts:
+        out.append(f'<button type="button" class="fchip fchip-sev sev-{esc(sev)}" data-sev="{esc(sev)}" '
+                   f'aria-pressed="false">{esc(sev)} <span>{n}</span></button>')
+    out.append("</div>\n")
+    out.append('<p id="catalog-count" class="catalog-count" aria-live="polite">'
+               f"{len(rows)} products · {n_feeds} checks · {n_cves} CVEs</p>\n")
+    out.append("</div>\n")
 
-
-def cves_page(entries, n_cves) -> str:
-    out = [front_matter(
-        title=f"CVE detection index — {n_cves} CVEs",
-        nav_title="CVE index",
-        description=clip(f"Every CVE the noctis vulnerability scanner detects — {n_cves} CVEs, each "
-                         "with the open-source YAML check that proves it on a live service."),
-        permalink="/feeds/cves.html",
-        source_path="tests/vulnerabilities",
-    )]
-    out.append(f"<h1>CVE index — {n_cves} CVEs</h1>\n")
-    out.append('<p>Each CVE links to the noctis check that detects it. '
-               '<a href="index.html">← Browse by product</a></p>\n')
-    out.append('<table class="cve-index"><thead><tr><th>CVE</th><th>Check</th><th>Severity</th>'
+    out.append('<table id="catalog" class="catalog"><thead><tr>'
+               '<th data-sort="name" aria-sort="ascending"><button type="button">Product</button></th>'
+               '<th data-sort="checks" class="num"><button type="button">Checks</button></th>'
+               '<th>CVEs</th><th>Categories</th>'
+               '<th data-sort="sev"><button type="button">Severity</button></th>'
                "</tr></thead><tbody>\n")
-    for c, slug, label, f in entries:
-        out.append(f'<tr id="{esc(c)}"><td>{cve_link(c)}</td>'
-                   f'<td><a href="{esc(slug)}.html#{esc(f["id"])}">{esc(label)}: {esc(f["name"])}</a></td>'
-                   f'<td>{sev_badge(f["severity"])}</td></tr>\n')
-    out.append("</tbody></table>\n{% endraw %}\n")
+    for r in rows:
+        slug, label, feeds, cves, sev = r["slug"], r["label"], r["feeds"], r["cves"], r["sev"]
+        names = " ".join(f["name"] for f in feeds)
+        cats = sorted({f["category"] for f in feeds if f["category"]})
+        sevs = sorted({f["severity"] for f in feeds if f["severity"]})
+        key = " ".join([label, slug, names, " ".join(cves), " ".join(cats)]).lower()
+        shown, rest = cves[:3], cves[3:]
+        cve_html = " ".join(f'<span class="cve" data-cve="{esc(c.lower())}">{esc(c)}</span>' for c in shown)
+        if rest:
+            cve_html += (f' <details class="more"><summary>+{len(rest)}</summary>'
+                         + " ".join(f'<span class="cve" data-cve="{esc(c.lower())}">{esc(c)}</span>' for c in rest)
+                         + "</details>")
+        out.append(
+            f'<tr data-k="{esc(key)}" data-cats="{esc(" ".join(cats))}" data-sevs="{esc(" ".join(sevs))}" '
+            f'data-name="{esc(label.lower())}" data-checks="{len(feeds)}" data-ncves="{len(cves)}" '
+            f'data-sev="{SEVERITIES.index(sev) if sev in SEVERITIES else 9}">'
+            f'<td><a href="{esc(slug)}.html">{esc(label)}</a></td>'
+            f'<td class="num">{len(feeds)}</td>'
+            f'<td class="cves">{cve_html or "<span class=dim>—</span>"}</td>'
+            f'<td class="cats">{" ".join("<code>" + esc(c) + "</code>" for c in cats) or "<span class=dim>—</span>"}</td>'
+            f"<td>{sev_badge(sev)}</td></tr>\n")
+    out.append("</tbody></table>\n")
+    out.append('<p id="catalog-empty" class="catalog-empty" hidden>No check matches. '
+               f'<a href="{REPO}/issues/new?template=vulnerability.yml">Request one on GitHub</a>.</p>\n')
+    out.append('<script src="../assets/js/catalog.js" defer></script>\n')
+    out.append("{% endraw %}\n")
     return "".join(out)
 
 
@@ -336,34 +352,28 @@ def main() -> None:
     shutil.rmtree(args.out, ignore_errors=True)
     os.makedirs(args.out)
 
-    rows, entries, cats = [], [], collections.Counter()
+    rows, cves_all, cats, sevs = [], set(), collections.Counter(), collections.Counter()
     for slug, feeds in products.items():
         with open(os.path.join(args.out, f"{slug}.html"), "w", encoding="utf-8") as fh:
             fh.write(product_page(slug, labels[slug], feeds))
         cves = sorted({c for f in feeds for c in f["cves"]}, key=cve_key, reverse=True)
-        rows.append((slug, labels[slug], len(feeds), cves, top_severity(feeds)))
+        rows.append({"slug": slug, "label": labels[slug], "feeds": feeds, "cves": cves,
+                     "sev": top_severity(feeds)})
+        cves_all.update(cves)
         for f in feeds:
-            cats[f["category"] or "uncategorised"] += 1
-            entries += [(c, slug, labels[slug], f) for c in f["cves"]]
+            if f["category"]:
+                cats[f["category"]] += 1
+            if f["severity"] in SEVERITIES:
+                sevs[f["severity"]] += 1
 
-    rows.sort(key=lambda r: r[1].lower())
-    # One row per CVE: a CVE checked by several feeds keeps the first by severity.
-    seen, uniq = set(), []
-    rank = lambda sev: SEVERITIES.index(sev) if sev in SEVERITIES else len(SEVERITIES)
-    entries.sort(key=lambda e: rank(e[3]["severity"]))
-    entries.sort(key=lambda e: cve_key(e[0]), reverse=True)  # stable: severity order kept per CVE
-    for e in entries:
-        if e[0] not in seen:
-            seen.add(e[0])
-            uniq.append(e)
-    n_feeds = sum(r[2] for r in rows)
-    cat_counts = sorted(((c, n) for c, n in cats.items() if c != "uncategorised"), key=lambda x: -x[1])
+    rows.sort(key=lambda r: r["label"].lower())
+    n_feeds = sum(len(r["feeds"]) for r in rows)
+    cat_counts = sorted(cats.items(), key=lambda x: -x[1])
+    sev_counts = [(s, sevs[s]) for s in SEVERITIES if sevs[s]]
 
     with open(os.path.join(args.out, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(index_page(rows, n_feeds, len(seen), cat_counts))
-    with open(os.path.join(args.out, "cves.html"), "w", encoding="utf-8") as fh:
-        fh.write(cves_page(uniq, len(seen)))
-    print(f"feed catalog: {len(rows)} product pages, {n_feeds} feeds, {len(seen)} CVEs → "
+        fh.write(index_page(rows, n_feeds, len(cves_all), cat_counts, sev_counts))
+    print(f"feed catalog: {len(rows)} product pages, {n_feeds} feeds, {len(cves_all)} CVEs → "
           f"{os.path.relpath(args.out, ROOT)}/")
 
 

@@ -1,7 +1,7 @@
 ---
 title: "noctis vs Nuclei vs OpenVAS — an open-source alternative"
-nav_title: "vs Nuclei & OpenVAS"
-nav_order: 1.5
+nav_title: "Comparison"
+nav_order: 5.5
 description: "How noctis compares to Nuclei and OpenVAS: YAML checks like Nuclei, QoD-graded findings like OpenVAS, every finding backed by observed behaviour, in one Rust binary."
 ---
 {% raw %}
@@ -105,7 +105,7 @@ Yes. noctis is MIT-licensed, written in Rust, and its source and every check are
 [GitHub](https://github.com/fDarkShadow/noctis).
 
 ### Which CVEs does noctis detect?
-See the [CVE index](feeds/cves.html), or browse the [feed catalog](feeds/) by product.
+Search the [feed catalog](feeds/) by CVE ID, product or check name.
 
 <script type="application/ld+json">
 {
@@ -119,7 +119,7 @@ See the [CVE index](feeds/cves.html), or browse the [feed catalog](feeds/) by pr
     {"@type": "Question", "name": "Is noctis free and open source?",
      "acceptedAnswer": {"@type": "Answer", "text": "Yes. noctis is MIT-licensed, written in Rust, and its source and every check are on GitHub."}},
     {"@type": "Question", "name": "Which CVEs does noctis detect?",
-     "acceptedAnswer": {"@type": "Answer", "text": "See the CVE index or browse the feed catalog by product at https://fdarkshadow.github.io/noctis/feeds/."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "Search the feed catalog by CVE ID, product or check name at https://fdarkshadow.github.io/noctis/feeds/."}}
   ]
 }
 </script>
