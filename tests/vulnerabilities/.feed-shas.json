@@ -484,6 +484,7 @@
   "telerik-report/CVE-2024-4358.yaml": "bbd9aafd56826d91d7a18c1b9506e29c73779312dabde99c84819c669f6aa0f0",
   "telestar/CVE-2019-13473.yaml": "b20a2a41c7423f96d6a1712b63702b58d0f7b72db9a82881f691d8383ba6eb6f",
   "terramaster/CVE-2020-15568.yaml": "816f4f70f8748b234b783ee73a9aa084490eb3a89becc72a77ef8ff65cfa5123",
+  "terramaster/terramaster-tos-logtable-rce.yaml": "be46401e5413928b78a996541013fa102a2090c52ed8e921dd14c586a8835bee",
   "terramaster/terramaster-tos-makecvs-rce.yaml": "0f3c100bdc9828d53744c8b0018469748f65562e27344509021ac99e01a09888",
   "terramaster/terramaster-tos-nasips-info-disclosure.yaml": "05dbffdc9ab4a59392856dae8f49cc5e25e3ff5a8271227e8f43e980dc345560",
   "thinkphp/CVE-2018-20062.yaml": "822a570fcd7911fb6d69a1c9db4a18acd303c8fc0db4ce3609f7d85e48005319",

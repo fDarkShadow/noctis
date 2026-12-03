@@ -1393,6 +1393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telnet-mock
 - general/telnet-exposed
 
+## terramaster-13329-mock
+- terramaster/terramaster-tos-logtable-rce
+
 ## terramaster-15568-mock
 - terramaster/CVE-2020-15568
 

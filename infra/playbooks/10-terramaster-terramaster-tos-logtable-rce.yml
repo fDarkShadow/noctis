@@ -1,0 +1,10 @@
+---
+- name: "terramaster-tos-logtable-rce — terramaster"
+  hosts: terramaster_tos_logtable_rce
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2018-13354"
+    expected_cves: ["CVE-2018-13329", "CVE-2018-13330", "CVE-2018-13331", "CVE-2018-13332", "CVE-2018-13333", "CVE-2018-13334", "CVE-2018-13335", "CVE-2018-13336", "CVE-2018-13337", "CVE-2018-13338", "CVE-2018-13349", "CVE-2018-13350", "CVE-2018-13351", "CVE-2018-13352", "CVE-2018-13353", "CVE-2018-13354", "CVE-2018-13355", "CVE-2018-13356", "CVE-2018-13357", "CVE-2018-13358", "CVE-2018-13359", "CVE-2018-13360", "CVE-2018-13361", "CVE-2018-13418"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/terramaster/terramaster-tos-logtable-rce.yaml"
+  roles:
+    - common_docker
