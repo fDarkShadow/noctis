@@ -261,7 +261,7 @@ steps:
     on_match:
       finding:
         title: "FTPD glob heap corruption — session process crashed on a '~{' glob"
-        description: "After a successful login and an answered PWD, the server dropped the session without replying to 'CWD ~{' / 'CWD ~*{' a NOOP sent 5 s later on the same socket got nothing either and the socket was closed by the peer (broken pipe), while a new connection is still greeted: the per-session ftpd process died in glob(), the exploitable heap corruption of wu-ftpd <= 2.6.1 / Solaris ftpd."
+        description: "After a successful login and an answered PWD, the server dropped the session without replying to 'CWD ~{' / 'CWD ~*{', a NOOP sent 5 s later on the same socket got nothing either and the socket was closed by the peer (broken pipe), while a new connection is still greeted: the per-session ftpd process died in glob(), the exploitable heap corruption of wu-ftpd <= 2.6.1 / Solaris ftpd."
         remediation: "Upgrade wu-ftpd to 2.6.2 or later, or apply the vendor ftpd patch (Solaris, AIX, BSD, Mac OS X); disable anonymous FTP until then."
         confidence_delta: 0.80
         qod: 75

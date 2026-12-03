@@ -555,7 +555,7 @@
   "workspace-one/CVE-2022-22954.yaml": "f092138f6cb293c2f332298bfaf5f8b130ed0155d19ebb9e2c330fd084939ab4",
   "wp-symposium/CVE-2015-6522.yaml": "1d1aa6bc7989a499856e060b611813a5e07752717c1733d1b567a855d9e78293",
   "wso2/CVE-2022-29464.yaml": "9018339052a2b5ddbf0c6bd18426642e0cd55cf16fac8b684c913f130941d792",
-  "wu-ftpd/ftpd-glob-heap-corruption.yaml": "f109cc3a9f19045a7f6b69d89f9bce165166ef3a06d3ce20bb8d5807751890c7",
+  "wu-ftpd/ftpd-glob-heap-corruption.yaml": "470ca40e56544bfb4b56c018cca6b3f68562d6d1d4d80ff2bbf16c62c7191cad",
   "xwiki/CVE-2025-24893.yaml": "54a26cbbfed46db94bb4544b455bf554dc36353a000b58ace51ed43756b32e5e",
   "yabb/yabb-1-gold-imsend-xss.yaml": "330de9ffad3d4a3597b1e15445cd43c7c1d52609c2045d1a4edbf8e020357fa1",
   "yealink/yealink-sip-t38g-default-credentials.yaml": "d025cc5c299e1dba39bf8487f85ebc606b28875dfeee572cef27159a82d151a2",
