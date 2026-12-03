@@ -1,4 +1,5 @@
 title: noctis
+lang: en
 description: >-
   A Rust black-box vulnerability scanner driven by self-contained YAML feeds —
   evidence-graded CVE and misconfiguration detection for live services.
@@ -18,6 +19,20 @@ kramdown:
 
 plugins:
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+# jekyll-seo-tag: publisher logo + sameAs in its JSON-LD. The social card image is
+# set per page in `defaults` below (seo-tag then emits summary_large_image cards).
+# No site-level `twitter:` / `author:` — with no X handle they render `twitter:site "@"`.
+logo: /assets/images/noctis-logo.png
+social:
+  name: noctis
+  links:
+    - https://github.com/fDarkShadow/noctis
+
+# Google Search Console — paste the token of the "HTML tag" verification method
+# (content="…" only), then submit sitemap.xml in the console.
+# google_site_verification: XXXXXXXXXXXXXXXX
 
 # Every page is a docs page unless its front matter says otherwise.
 defaults:
@@ -25,5 +40,11 @@ defaults:
       path: ""
     values:
       layout: doc
+      # Social card (og:image / twitter:image) unless a page sets its own.
+      image:
+        path: /assets/images/noctis-social.png
+        width: 1200
+        height: 630
+        alt: "noctis — open-source Rust black-box vulnerability scanner"
 
 # GitHub Pages serves this folder (Settings → Pages → Source: main /docs).
