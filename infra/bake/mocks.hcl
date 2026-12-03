@@ -263,6 +263,7 @@ group "default" {
     "log4shell-45046-mock",
     "log4shell-mock",
     "lucee-mock",
+    "lutron-telnet-mock",
     "magento-mock",
     "magicinfo-mock",
     "majordomo2-mock",
@@ -2849,6 +2850,15 @@ target "lucee-mock" {
   context    = "../docker/lucee-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lucee-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lutron-telnet-mock" {
+  name       = "lutron-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lutron-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lutron-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
