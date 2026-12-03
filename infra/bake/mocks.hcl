@@ -406,6 +406,7 @@ group "default" {
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
+    "servletexec-mock",
     "servu-28318-mock",
     "servu-mock",
     "shareaza-mock",
@@ -4106,6 +4107,15 @@ target "servision-mock" {
   context    = "../docker/servision-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servision-mock:${variant}"]
+}
+
+target "servletexec-mock" {
+  name       = "servletexec-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/servletexec-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/servletexec-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "servu-28318-mock" {

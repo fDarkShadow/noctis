@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Unify eWave ServletExec 3.0C /servlet/ invoker mock — CVE-2000-1024.
+
+ServletExec runs any class named in /servlet/<class>, including the
+unregistered UploadServlet (multipart `uploadDir` + `File1` → file written
+anywhere). Unknown classes answer 404.
+
+Modes (SERVLETEXEC_MODE):
+  vuln          — com.unify.servletexec.UploadServlet answers GET with 200 and
+                  the upload form (the NASL's class name)
+  vuln_ewave    — only the advisory's class name
+                  com.unify.ewave.servletexec.UploadServlet is present and
+                  answers GET with 400 "HTTP method GET is not supported"
+  patched       — ServletExec 3.0E: UploadServlet is not invocable (404 like
+                  any unknown class)
+  patched_catchall — invoker that answers 200 for every /servlet/ path (the
+                  NASL's random-servlet control must stop the check)
+  patched_pkg500   — invoker that answers 500 "class not found" for every
+                  com.unify.* class (the same-package control must stop it)
+"""
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from mocklib import serve
+
+MODE = os.environ.get("SERVLETEXEC_MODE", "patched")
+
+UPLOAD_FORM = (
+    "<html><head><title>UploadServlet</title></head><body>\n"
+    "<form method=POST enctype='multipart/form-data'>\n"
+    "Upload Directory: <input type=text size=35 name=uploadDir><br>\n"
+    "File to Upload: <input type=file size=35 name=File1><br>\n"
+    "<input type=submit name=\"Upload Files\" value=\"Upload Files\">\n"
+    "</form></body></html>\n"
+)
+NOT_FOUND = "<html><body><h1>404 Not Found</h1>Servlet not found</body></html>"
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "ServletExec/3.0"
+    sys_version = ""
+
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="text/html"):
+        if isinstance(body, str):
+            body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        if MODE == "vuln" and path == "/servlet/com.unify.servletexec.UploadServlet":
+            self._send(200, UPLOAD_FORM)
+        elif MODE == "vuln_ewave" and path == "/servlet/com.unify.ewave.servletexec.UploadServlet":
+            self._send(400, "<html><body>HTTP method GET is not supported by this URL</body></html>")
+        elif MODE == "patched_catchall" and path.startswith("/servlet/"):
+            self._send(200, "<html><body>ServletExec</body></html>")
+        elif MODE == "patched_pkg500" and path.startswith("/servlet/com.unify."):
+            self._send(500, "<html><body>500 Internal Server Error: class not found</body></html>")
+        elif path == "/":
+            self._send(200, "<html><body>It works</body></html>")
+        else:
+            self._send(404, NOT_FOUND)
+
+    def do_HEAD(self):
+        self.do_GET()
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)
