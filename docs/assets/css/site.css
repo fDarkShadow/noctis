@@ -419,3 +419,25 @@ body > footer { margin-top: auto; }
   .prose table.catalog { display: block; overflow-x: auto; }
   .chips-row-label { width: 100%; }
 }
+
+/* ── product pages: breadcrumb, detection steps, feed source ── */
+.crumbs { font-size: 14px; color: var(--dim); margin-bottom: 14px; }
+.crumbs a { color: var(--muted); }
+.prose .how-title { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--dim); margin: 22px 0 8px; }
+.prose ol.how { padding-left: 22px; font-size: 15px; }
+.prose ol.how li { margin: 4px 0; }
+.prose ol.how li.more { list-style: none; color: var(--dim); }
+.prose ol.how .fnd { color: var(--teal); font-weight: 600; }
+.prose details.feed-src { margin: 0 0 30px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.prose details.feed-src summary { cursor: pointer; padding: 10px 14px; font-size: 14px; color: var(--muted); }
+.prose details.feed-src pre { margin: 0; padding: 14px; max-height: 520px; overflow: auto; font-size: 12.5px;
+  border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; }
+
+/* ── home: keyword kicker above the headline ── */
+.hero h1 .kicker { display: block; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 14px; -webkit-text-fill-color: currentColor; }
+
+/* ── comparison: label column stays visible while the table scrolls ── */
+.cmp-table table th:first-child, .cmp-table table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+.cmp-table table thead th:first-child { background: var(--panel); }
