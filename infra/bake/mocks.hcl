@@ -45,6 +45,7 @@ group "default" {
     "bigip-mock",
     "bluekeep-mock",
     "boa-camera-mock",
+    "bofra-mock",
     "brother-mock",
     "buffalo-20090-mock",
     "cacti-mock",
@@ -922,6 +923,15 @@ target "boa-camera-mock" {
   context    = "../docker/boa-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/boa-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bofra-mock" {
+  name       = "bofra-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bofra-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bofra-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

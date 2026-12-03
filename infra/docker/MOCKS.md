@@ -135,6 +135,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## boa-camera-mock
 - boa/CVE-2017-9833
 
+## bofra-mock
+- bofra/CVE-2004-1050
+
 ## brother-mock
 - brother/CVE-2017-7588
 
