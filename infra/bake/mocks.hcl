@@ -492,6 +492,7 @@ group "default" {
     "vivotek-mock",
     "vnc-mock",
     "vsftpd-mock",
+    "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-mock",
     "webjump-mock",
@@ -4852,6 +4853,15 @@ target "vsftpd-mock" {
   context    = "../docker/vsftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vsftpd-mock:${variant}"]
+}
+
+target "wd-mybooklive-mock" {
+  name       = "wd-mybooklive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mybooklive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mybooklive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "wd-mycloud-17153-mock" {
