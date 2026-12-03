@@ -49,6 +49,7 @@ group "default" {
     "bofra-mock",
     "brother-mock",
     "buffalo-20090-mock",
+    "ca-license-mock",
     "cacti-mock",
     "canon-11692-mock",
     "canon-lbp6030w-mock",
@@ -965,6 +966,15 @@ target "buffalo-20090-mock" {
   context    = "../docker/buffalo-20090-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-20090-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ca-license-mock" {
+  name       = "ca-license-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ca-license-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ca-license-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
