@@ -747,6 +747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## langflow-mock
 - langflow/CVE-2025-3248
 
+## lantronix-mock
+- lantronix/CVE-2018-12925
+
 ## laravel-mock
 - laravel/CVE-2017-16894
 - laravel/CVE-2021-3129
