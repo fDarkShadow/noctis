@@ -34,6 +34,7 @@ description: |
 cves: [CVE-2011-4642, CVE-2011-4643, CVE-2011-4644, CVE-2011-4778]
 cvss: 9.3
 severity: critical
+category: xss
 confidence_base: 0.25
 tags: [splunk, web, csrf, rce, xss, directory-traversal, intrusive]
 services: [http, https]

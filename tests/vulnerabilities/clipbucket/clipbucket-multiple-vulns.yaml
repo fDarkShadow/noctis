@@ -17,6 +17,7 @@ description: |
 cves: [CVE-2012-6642, CVE-2012-6643, CVE-2012-6644]
 cvss: 7.5
 severity: high
+category: sqli
 confidence_base: 0.30
 tags: [clipbucket, php, sqli, xss, web]
 services: [http, https]
