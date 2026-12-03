@@ -24,8 +24,9 @@
 #   vuln    — the language value is evaluated as above; /var/www is served.
 #   blind   — evaluated, but written files are not served (a model whose web
 #             root is elsewhere): only the OOB callback can prove it.
-#   patched — the fixed firmware: exec() removed, the value is validated
-#             (xx_YY) and stored as-is; nothing is evaluated.
+#   patched — a non-vulnerable device (WD never shipped a My Book Live fix;
+#             this stands in for one): the value is validated (xx_YY) and
+#             stored as-is; nothing is evaluated.
 #
 # GET /api/1.0/rest/language_configuration returns the current language, so a
 # harness can check that a scan left it unchanged.
