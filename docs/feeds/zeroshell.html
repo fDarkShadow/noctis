@@ -1,0 +1,46 @@
+---
+layout: doc
+catalog: true
+title: "ZeroShell vulnerability scanner — CVE-2009-0545 and 1 more"
+nav_title: "ZeroShell"
+description: "noctis detects 2 ZeroShell vulnerabilities (CVE-2019-12725, CVE-2009-0545) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/zeroshell.html"
+source_path: "tests/vulnerabilities/zeroshell"
+---
+{% raw %}
+<h1>ZeroShell — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for ZeroShell, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/zeroshell">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2019-12725">ZeroShell kerbynet Unauthenticated Command Injection (CVE-2019-12725)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-12725" rel="nofollow">CVE-2019-12725</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>tcp_connect</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/zeroshell/CVE-2019-12725.yaml"><code>tests/vulnerabilities/zeroshell/CVE-2019-12725.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the ZeroShell (&lt; 3.9.3) unauthenticated OS command injection in /cgi-bin/kerbynet through the `x509type` parameter of the NoAuthREQ x509view action and the `User` parameter of StartSessionSubmit (CVE-2019-12725). Confirmation is keyed on a per-run marker followed by the shell-computed sum of two random integers, which a server that merely reflects (or strips and reflects) the request cannot produce. When OOB is configured, a blind wget callback covers targets that execute the command without echoing its output.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-12725" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2019-12725</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-12725.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-12725.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2009-0545">ZeroShell kerbynet x509List Unauthenticated Command Injection (CVE-2009-0545)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2009-0545" rel="nofollow">CVE-2009-0545</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>tcp_connect</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/zeroshell/CVE-2009-0545.yaml"><code>tests/vulnerabilities/zeroshell/CVE-2009-0545.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the ZeroShell (&lt;= 1.0beta11) unauthenticated OS command injection in /cgi-bin/kerbynet via the `type` parameter of the NoAuthREQ x509List action (CVE-2009-0545). Confirmation is keyed on a per-run marker followed by the shell-computed sum of two random integers, which a server that merely reflects (or strips and reflects) the request cannot produce. When OOB is configured, a blind wget callback covers targets that execute the command without echoing its output.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2009-0545" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2009-0545</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2009/CVE-2009-0545.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2009/CVE-2009-0545.yaml</a></li>
+</ul>
+{% endraw %}

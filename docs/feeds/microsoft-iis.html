@@ -1,0 +1,48 @@
+---
+layout: doc
+catalog: true
+title: "Microsoft IIS vulnerability scanner — CVE-2001-0500"
+nav_title: "Microsoft IIS"
+description: "noctis detects 2 Microsoft IIS vulnerabilities (CVE-2017-7269, CVE-2001-0500) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/microsoft-iis.html"
+source_path: "tests/vulnerabilities/microsoft-iis"
+---
+{% raw %}
+<h1>Microsoft IIS — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Microsoft IIS, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/microsoft-iis">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2001-0500">Microsoft IIS .IDA ISAPI filter mapped (CVE-2001-0500)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2001-0500" rel="nofollow">CVE-2001-0500</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>exposure</code> — Exposure</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>script</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/microsoft-iis/CVE-2001-0500.yaml"><code>tests/vulnerabilities/microsoft-iis/CVE-2001-0500.yaml</code></a></td></tr>
+</tbody></table>
+<p>Requests a random, non-existent .ida file and checks that IIS hands it to the Indexing Service ISAPI extension (idq.dll), which answers &quot;The IDQ file &lt;path&gt;\&lt;name&gt;.ida could not be found&quot;. That DLL carries the MS01-033 buffer overflow (CVE-2001-0500, Code Red). The overflow is not sent.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2001-0500" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2001-0500</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-033" rel="nofollow">https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-033</a></li>
+<li><a href="https://seclists.org/bugtraq/2000/Jan/204" rel="nofollow">https://seclists.org/bugtraq/2000/Jan/204</a></li>
+</ul>
+
+<h2 id="CVE-2017-7269">Microsoft IIS 6.0 WebDAV ScStoragePathFromUrl RCE (CVE-2017-7269)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-7269" rel="nofollow">CVE-2017-7269</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/microsoft-iis/CVE-2017-7269.yaml"><code>tests/vulnerabilities/microsoft-iis/CVE-2017-7269.yaml</code></a></td></tr>
+</tbody></table>
+<p>Safe differential fingerprint for the IIS 6.0 WebDAV buffer overflow. Confirms a Microsoft-IIS/6.0 server with WebDAV enabled (PROPFIND -&gt; 207 Multi-Status) while a plain OPTIONS control does not return 207, without sending the overflow payload.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-7269" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-7269</a></li>
+<li><a href="https://github.com/zcgonvh/cve-2017-7269" rel="nofollow">https://github.com/zcgonvh/cve-2017-7269</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-7269.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-7269.yaml</a></li>
+</ul>
+{% endraw %}

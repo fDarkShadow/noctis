@@ -1,0 +1,31 @@
+---
+layout: doc
+catalog: true
+title: "Boa vulnerability scanner — CVE-2017-9833"
+nav_title: "Boa"
+description: "noctis detects 1 Boa vulnerability (CVE-2017-9833) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/boa.html"
+source_path: "tests/vulnerabilities/boa"
+---
+{% raw %}
+<h1>Boa — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Boa, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/boa">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2017-9833">IP Cameras (Boa) wapopen / wappwd Directory Traversal (CVE-2017-9833)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-9833" rel="nofollow">CVE-2017-9833</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/boa/CVE-2017-9833.yaml"><code>tests/vulnerabilities/boa/CVE-2017-9833.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests IP cameras running the Boa web server for the unauthenticated directory traversal in /cgi-bin/wapopen (FILECAMERA) and /cgi-bin/wappwd (FILEFAIL) (CVE-2017-9833). The feed reads /etc/passwd through the traversal, with and without a NUL-byte suffix cut, and confirms the root entry is disclosed only for the traversal and not for a harmless control file name.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-9833" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-9833</a></li>
+<li><a href="https://www.exploit-db.com/exploits/42290" rel="nofollow">https://www.exploit-db.com/exploits/42290</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-9833.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-9833.yaml</a></li>
+</ul>
+{% endraw %}

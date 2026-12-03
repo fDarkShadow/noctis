@@ -1,0 +1,215 @@
+---
+layout: doc
+catalog: true
+title: "Struts vulnerability scanner — CVE-2017-5638 and 13 more"
+nav_title: "Struts"
+description: "noctis detects 13 Struts vulnerabilities (CVE-2024-53677, CVE-2023-50164, CVE-2021-31805, CVE-2020-17530…) with open-source YAML checks that prove the bug…"
+permalink: "/feeds/struts.html"
+source_path: "tests/vulnerabilities/struts"
+---
+{% raw %}
+<h1>Struts — 13 vulnerability checks</h1>
+<p>noctis ships 13 vulnerability checks for Struts, covering 14 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/struts">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2023-50164">Apache Struts 2 File Upload Path Traversal RCE (S2-066)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-50164" rel="nofollow">CVE-2023-50164</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2023-50164.yaml"><code>tests/vulnerabilities/struts/CVE-2023-50164.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects CVE-2023-50164 by uploading a file with a traversal filename and confirming the file was written to the traversed path.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-50164" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-50164</a></li>
+<li><a href="https://struts.apache.org/announce-2023#a20231207-2" rel="nofollow">https://struts.apache.org/announce-2023#a20231207-2</a></li>
+<li><a href="https://github.com/jakabakos/CVE-2023-50164-Apache-Struts-RCE" rel="nofollow">https://github.com/jakabakos/CVE-2023-50164-Apache-Struts-RCE</a></li>
+</ul>
+
+<h2 id="CVE-2024-53677">Apache Struts 2 FileUploadInterceptor Path Traversal RCE (CVE-2024-53677 / S2-067)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-53677" rel="nofollow">CVE-2024-53677</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2024-53677.yaml"><code>tests/vulnerabilities/struts/CVE-2024-53677.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2017-5638">Apache Struts 2 Jakarta Multipart Parser OGNL RCE (CVE-2017-5638 / S2-045)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-5638" rel="nofollow">CVE-2017-5638</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2017-5638.yaml"><code>tests/vulnerabilities/struts/CVE-2017-5638.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2017-9805">Apache Struts 2 REST Plugin XStream Deserialization RCE (CVE-2017-9805 / S2-052)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-9805" rel="nofollow">CVE-2017-9805</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 8.1</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2017-9805.yaml"><code>tests/vulnerabilities/struts/CVE-2017-9805.yaml</code></a></td></tr>
+</tbody></table>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-9805" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-9805</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-052" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-052</a></li>
+<li><a href="https://github.com/mazen160/struts-pwn_CVE-2017-9805" rel="nofollow">https://github.com/mazen160/struts-pwn_CVE-2017-9805</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/struts2_rest_xstream.rb" rel="nofollow">https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/struts2_rest_xstream.rb</a></li>
+</ul>
+
+<h2 id="struts-s2-016-s2-017-ognl-redirect">Apache Struts DefaultActionMapper prefix injection (S2-016/S2-017)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-2248" rel="nofollow">CVE-2013-2248</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2013-2251" rel="nofollow">CVE-2013-2251</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.3</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/struts-s2-016-s2-017-ognl-redirect.yaml"><code>tests/vulnerabilities/struts/struts-s2-016-s2-017-ognl-redirect.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Apache Struts for the DefaultActionMapper prefix injection (S2-016/S2-017). After fingerprinting the Struts2 showcase app, sends two redirect: OGNL expressions %{2*5} and %{3*5} in the showcase action query string; a vulnerable instance evaluates both and returns 302 responses whose Location carries the computed values (10 then 15).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-2248" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2013-2248</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-2251" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2013-2251</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-016" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-016</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-017" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-017</a></li>
+</ul>
+
+<h2 id="CVE-2010-1870">Apache Struts2 S2-005 XWork OGNL Parameter Name Remote Code Execution (CVE-2010-1870)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2010-1870" rel="nofollow">CVE-2010-1870</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 5.0</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2010-1870.yaml"><code>tests/vulnerabilities/struts/CVE-2010-1870.yaml</code></a></td></tr>
+</tbody></table>
+<p>Apache Struts 2.0.0 through 2.1.8.1 is prone to remote code execution (S2-005, CVE-2010-1870): XWork&#x27;s ParametersInterceptor evaluates request parameter names as OGNL and its &#x27;#&#x27; protection is bypassed with the \u0023 unicode escape, which lets an unauthenticated attacker modify the server-side context (_memberAccess, xwork.MethodAccessor.denyMethodExecution) and call arbitrary Java methods. This check POSTs such parameter names to a few well-known Struts2 actions; the injected expressions obtain the servlet response writer and print NOCTIS&lt;n&gt;, where &lt;n&gt; is the product of two random numbers computed by OGNL. A response carrying the expected marker confirms remote code execution (in-JVM, no OS command, nothing written on the target).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2010-1870" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2010-1870</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-005" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-005</a></li>
+</ul>
+
+<h2 id="CVE-2013-1965">Apache Struts2 S2-012 Showcase OGNL Remote Code Execution (CVE-2013-1965)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-1965" rel="nofollow">CVE-2013-1965</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.3</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2013-1965.yaml"><code>tests/vulnerabilities/struts/CVE-2013-1965.yaml</code></a></td></tr>
+</tbody></table>
+<p>Apache Struts2 is prone to a remote code execution vulnerability (S2-012, CVE-2013-1965) through OGNL/Java method execution. This check first confirms the shipped Struts2 Showcase application is reachable (a precondition), then actively exploits it by POSTing an OGNL payload to skill/save.action that evaluates an in-JVM expression calling `println(&#x27;RCEWorked&#x27;)` on the response writer (no shell command is run). A vulnerable instance evaluates the payload and echoes the RCEWorked marker, confirming unauthenticated remote code execution.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-1965" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2013-1965</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-012" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-012</a></li>
+</ul>
+
+<h2 id="CVE-2017-12611">Apache Struts2 S2-053 Freemarker OGNL Injection Remote Code Execution (CVE-2017-12611)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-12611" rel="nofollow">CVE-2017-12611</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2017-12611.yaml"><code>tests/vulnerabilities/struts/CVE-2017-12611.yaml</code></a></td></tr>
+</tbody></table>
+<p>Apache Struts 2.0.0 through 2.3.33 and 2.5 through 2.5.10.1 are prone to remote code execution (S2-053, CVE-2017-12611) when a Freemarker tag uses an unintentional expression on request input: the submitted value is evaluated as OGNL. This check injects, into the `name` / `redirectUri` parameter of a few well-known Struts2 URLs, a benign OGNL arithmetic expression with random operands and verifies that the computed product is rendered; it then sends the S2-053 sandbox-bypass chain running the harmless command `echo NOCTIS&lt;n&gt;` (and `cmd.exe /c echo NOCTIS&lt;n&gt;` for Windows hosts) through java.lang.ProcessBuilder, where &lt;n&gt; is computed by OGNL. A rendered NOCTIS&lt;n&gt; confirms unauthenticated remote code execution.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-12611" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-12611</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-053" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-053</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-12611.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-12611.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2017-9791">Apache Struts2 S2-053 OGNL Expression Injection (CVE-2017-9791)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-9791" rel="nofollow">CVE-2017-9791</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2017-9791.yaml"><code>tests/vulnerabilities/struts/CVE-2017-9791.yaml</code></a></td></tr>
+</tbody></table>
+<p>Apache Struts2 is prone to an OGNL expression injection vulnerability in the Struts 1 plugin (S2-053, CVE-2017-9791). A Struts 1 action that uses a Freemarker tag with attacker-controllable message/key attributes performs a forced OGNL evaluation on the input. This check sends a benign arithmetic OGNL expression %{(A*B)} with per-run random operands in the `name` field of the Struts1 integration Gangster example (/integration/saveGangster.action) and recomputes the product locally. A vulnerable (unpatched) instance evaluates the expression and reflects the computed product; a patched instance echoes the literal expression or rejects the request. No command execution or file access is performed — only benign arithmetic confirms the OGNL evaluation primitive.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-9791" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-9791</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-053" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-053</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+
+<h2 id="CVE-2020-17530">Apache Struts2 S2-061 Forced Double OGNL Evaluation Remote Code Execution (CVE-2020-17530)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-17530" rel="nofollow">CVE-2020-17530</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2020-17530.yaml"><code>tests/vulnerabilities/struts/CVE-2020-17530.yaml</code></a></td></tr>
+</tbody></table>
+<p>Apache Struts2 2.0.0 through 2.5.25 is prone to remote code execution (S2-061, CVE-2020-17530): some tag attributes are evaluated twice when forced OGNL evaluation (%{...}) is applied to untrusted input. This check POSTs a multipart/form-data `id` field to a few well-known Struts2 URLs. It first injects a benign OGNL arithmetic expression with random operands and verifies that the computed product is rendered back; it then sends the S2-061 sandbox-bypass chain (InstanceManager + BeanMap clearing excludedClasses / excludedPackageNames) running the harmless command `echo NOCTIS&lt;n&gt;` (and `cmd /c echo NOCTIS&lt;n&gt;` for Windows hosts) through freemarker.template.utility.Execute, where &lt;n&gt; is computed by OGNL. A reflected NOCTIS&lt;n&gt; confirms unauthenticated remote code execution.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-17530" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2020-17530</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-061" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-061</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-17530.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-17530.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2021-31805">Apache Struts2 S2-062 Forced Double OGNL Evaluation Remote Code Execution (CVE-2021-31805)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-31805" rel="nofollow">CVE-2021-31805</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2021-31805.yaml"><code>tests/vulnerabilities/struts/CVE-2021-31805.yaml</code></a></td></tr>
+</tbody></table>
+<p>Apache Struts2 is prone to a remote code execution vulnerability (S2-062, CVE-2021-31805) — the incomplete fix of S2-061 (CVE-2020-17530). Under certain tag attributes Struts2 performs a second OGNL evaluation on attacker-controlled input. This check POSTs a multipart/form-data request to the Struts2 Showcase fallback path (/struts2-showcase/) whose `id` form field carries the S2-062 OGNL payload: it strips excludedPackageNames/excludedClasses from the member access map and executes the OS command `id` through freemarker.template.utility.Execute. A vulnerable (unpatched) instance evaluates the payload and reflects the command output (uid=.../gid=...), confirming unauthenticated remote code execution.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-31805" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-31805</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-062" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-062</a></li>
+</ul>
+
+<h2 id="CVE-2016-3081">Apache Struts2 S2-032 Dynamic Method Invocation OGNL Remote Code Execution (CVE-2016-3081)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-3081" rel="nofollow">CVE-2016-3081</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.1</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2016-3081.yaml"><code>tests/vulnerabilities/struts/CVE-2016-3081.yaml</code></a></td></tr>
+</tbody></table>
+<p>Apache Struts 2.3.20 through 2.3.28 (except 2.3.20.3 and 2.3.24.3) with Dynamic Method Invocation enabled evaluate the value following a `method:` request parameter prefix as an OGNL expression (S2-032, CVE-2016-3081), allowing unauthenticated remote code execution. This check sends the OpenVAS S2-032 active-check request to common Struts action URLs: an OGNL expression that resets the member access policy, grabs the servlet response writer and prints a random flag, the in-JVM sum of two random integers and the flag again. A vulnerable instance returns &lt;flag&gt;&lt;sum&gt;&lt;flag&gt;; a patched one ignores the `method:` prefix. The proof is arithmetic only — no OS command is run and nothing is written on the target.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-3081" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2016-3081</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-032" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-032</a></li>
+</ul>
+
+<h2 id="CVE-2018-11776">Apache Struts2 S2-057 OGNL namespace injection (CVE-2018-11776)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-11776" rel="nofollow">CVE-2018-11776</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.1</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/struts/CVE-2018-11776.yaml"><code>tests/vulnerabilities/struts/CVE-2018-11776.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Apache Struts2 for the S2-057 OGNL namespace injection. A benign OGNL arithmetic expression ${(A*B)} with random per-run operands is injected into the URL namespace of the showcase action chain. A vulnerable instance evaluates the arithmetic and returns a redirect whose Location reflects the computed product; the feed recomputes the product and compares, so a mock cannot pass with a hardcoded constant. No code execution is attempted.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-11776" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-11776</a></li>
+<li><a href="https://cwiki.apache.org/confluence/display/WW/S2-057" rel="nofollow">https://cwiki.apache.org/confluence/display/WW/S2-057</a></li>
+<li><a href="https://semmle.com/news/apache-struts-CVE-2018-11776" rel="nofollow">https://semmle.com/news/apache-struts-CVE-2018-11776</a></li>
+</ul>
+{% endraw %}

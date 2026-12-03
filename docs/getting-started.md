@@ -17,6 +17,19 @@ Prebuilt images are published to the GitHub Container Registry for `linux/amd64`
 docker pull ghcr.io/fdarkshadow/noctis:latest
 ```
 
+### With cargo
+
+The engine is published on [crates.io](https://crates.io/crates/noctis). It doesn't contain the
+detection feeds: clone the repository for those (they are the `tests/` tree), or use the Docker
+image, which bundles them.
+
+```sh
+sudo apt-get install -y pkg-config libssh2-1-dev   # Debian/Ubuntu build dependencies
+cargo install noctis --locked
+git clone --depth 1 https://github.com/fDarkShadow/noctis   # the feeds
+cd noctis && noctis serve --host 0.0.0.0 --port 8080
+```
+
 ### From source
 
 You need a recent stable Rust toolchain.

@@ -1,0 +1,30 @@
+---
+layout: doc
+catalog: true
+title: "Total.js vulnerability scanner — CVE-2019-8903"
+nav_title: "Total.js"
+description: "noctis detects 1 Total.js vulnerability (CVE-2019-8903) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/totaljs.html"
+source_path: "tests/vulnerabilities/totaljs"
+---
+{% raw %}
+<h1>Total.js — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Total.js, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/totaljs">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2019-8903">CVE-2019-8903 — Total.js Platform &lt; 3.2.3 static-file %2e%2e directory traversal (CVSS 7.5)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-8903" rel="nofollow">CVE-2019-8903</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/totaljs/CVE-2019-8903.yaml"><code>tests/vulnerabilities/totaljs/CVE-2019-8903.yaml</code></a></td></tr>
+</tbody></table>
+<p>Total.js Platform before 3.2.3 blocks path traversal on static files by looking for a literal &quot;./&quot; in the raw request path, then URL-decodes the path before mapping it into public/. An encoded &quot;%2e%2e/&quot; segment passes the check and is decoded into &quot;../&quot;, so any file with a static extension (.json, .js, .html, ...) under the application root — outside public/ — is served without authentication. The feed reads the application&#x27;s own package.json (and, as a fallback, databases/settings.json, the file the OpenVAS NASL reads) through that traversal.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-8903" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2019-8903</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-8903.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-8903.yaml</a></li>
+</ul>
+{% endraw %}

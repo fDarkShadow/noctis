@@ -1,0 +1,56 @@
+---
+layout: doc
+catalog: true
+title: "SolarWinds Web Help Desk vulnerability scanner"
+nav_title: "SolarWinds Web Help Desk"
+description: "noctis detects 3 SolarWinds Web Help Desk vulnerabilities (CVE-2025-26399, CVE-2024-28987, CVE-2024-28986) with open-source YAML checks that prove the bug…"
+permalink: "/feeds/whd.html"
+source_path: "tests/vulnerabilities/whd"
+---
+{% raw %}
+<h1>SolarWinds Web Help Desk — 3 vulnerability checks</h1>
+<p>noctis ships 3 vulnerability checks for SolarWinds Web Help Desk, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/whd">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2025-26399">SolarWinds Web Help Desk AjaxProxy Pre-Auth Deserialization RCE (CVE-2025-26399)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-26399" rel="nofollow">CVE-2025-26399</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/whd/CVE-2025-26399.yaml"><code>tests/vulnerabilities/whd/CVE-2025-26399.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2024-28987">SolarWinds Web Help Desk Hardcoded Credential Exposure</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-28987" rel="nofollow">CVE-2024-28987</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.1</td></tr>
+<tr><th>Category</th><td><code>default-credentials</code> — Default credentials</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/whd/CVE-2024-28987.yaml"><code>tests/vulnerabilities/whd/CVE-2024-28987.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects hardcoded helpdeskIntegrationUser credential giving unauthenticated REST API access.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-28987" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-28987</a></li>
+<li><a href="https://www.solarwinds.com/trust-center/security-advisories/cve-2024-28987" rel="nofollow">https://www.solarwinds.com/trust-center/security-advisories/cve-2024-28987</a></li>
+<li><a href="https://github.com/gh-ost00/CVE-2024-28987-POC" rel="nofollow">https://github.com/gh-ost00/CVE-2024-28987-POC</a></li>
+</ul>
+
+<h2 id="CVE-2024-28986">SolarWinds Web Help Desk Java Deserialization RCE</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-28986" rel="nofollow">CVE-2024-28986</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 50</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/whd/CVE-2024-28986.yaml"><code>tests/vulnerabilities/whd/CVE-2024-28986.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests SolarWinds Web Help Desk for CVE-2024-28986 via version detection. Fetches the WHD login page and extracts the build version from versioned asset URLs (?v=X_X_X_X). Versions below 12.8.3.0 are vulnerable to unauthenticated Java deserialization leading to arbitrary code execution.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-28986" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-28986</a></li>
+<li><a href="https://www.solarwinds.com/trust-center/security-advisories/cve-2024-28986" rel="nofollow">https://www.solarwinds.com/trust-center/security-advisories/cve-2024-28986</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-28986.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-28986.yaml</a></li>
+</ul>
+{% endraw %}

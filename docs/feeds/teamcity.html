@@ -1,0 +1,65 @@
+---
+layout: doc
+catalog: true
+title: "TeamCity vulnerability scanner — CVE-2023-42793 and 2 more"
+nav_title: "TeamCity"
+description: "noctis detects 3 TeamCity vulnerabilities (CVE-2024-27199, CVE-2024-27198, CVE-2023-42793) with open-source YAML checks that prove the bug on the live…"
+permalink: "/feeds/teamcity.html"
+source_path: "tests/vulnerabilities/teamcity"
+---
+{% raw %}
+<h1>TeamCity — 3 vulnerability checks</h1>
+<p>noctis ships 3 vulnerability checks for TeamCity, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/teamcity">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2023-42793">JetBrains TeamCity Pre-Auth Admin Token Creation (CVE-2023-42793)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-42793" rel="nofollow">CVE-2023-42793</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/teamcity/CVE-2023-42793.yaml"><code>tests/vulnerabilities/teamcity/CVE-2023-42793.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests JetBrains TeamCity Server for unauthenticated admin token creation via the REST API. Versions before 2023.05.4 allow any unauthenticated caller to DELETE then POST to /app/rest/users/id:1/tokens/RPC2, obtaining a persistent bearer token with full administrative access. Exploited by APT29 (SVR) and Lazarus Group for CI/CD supply-chain attacks within weeks of disclosure. Detection: POST the token endpoint without credentials; if a &lt;token&gt; XML element is returned, the server is vulnerable. A cleanup DELETE is sent before and after to leave the system in a consistent state.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-42793" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-42793</a></li>
+<li><a href="https://www.jetbrains.com/privacy-security/issues-fixed/" rel="nofollow">https://www.jetbrains.com/privacy-security/issues-fixed/</a></li>
+<li><a href="https://www.sonarsource.com/blog/teamcity-vulnerability" rel="nofollow">https://www.sonarsource.com/blog/teamcity-vulnerability</a></li>
+<li><a href="https://github.com/H454NSec/CVE-2023-42793" rel="nofollow">https://github.com/H454NSec/CVE-2023-42793</a></li>
+</ul>
+
+<h2 id="CVE-2024-27198">JetBrains TeamCity REST API Authentication Bypass (CVE-2024-27198)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-27198" rel="nofollow">CVE-2024-27198</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/teamcity/CVE-2024-27198.yaml"><code>tests/vulnerabilities/teamcity/CVE-2024-27198.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests JetBrains TeamCity for an authentication bypass in the REST API layer. Appending ;.jsp to a REST API path (via the jsp= query parameter) causes the JSP servlet container to route the request to the REST API while bypassing the authentication check that only inspects the outer path prefix. An unauthenticated attacker receives full server metadata (buildNumber, version, internalId) and can chain this to create admin accounts for pre-auth RCE. Affected: TeamCity &lt; 2023.11.4. CISA KEV, EPSS 0.999.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-27198" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-27198</a></li>
+<li><a href="https://www.rapid7.com/blog/post/2024/03/04/etr-cve-2024-27198-and-cve-2024-27199-jetbrains-teamcity-multiple-authentication-bypass-vulnerabilities-fixed/" rel="nofollow">https://www.rapid7.com/blog/post/2024/03/04/etr-cve-2024-27198-and-cve-2024-27199-jetbrains-teamcity-multiple-authentication-bypass-vulnerabilities-fixed/</a></li>
+<li><a href="https://github.com/W01fh4cker/CVE-2024-27198-RCE" rel="nofollow">https://github.com/W01fh4cker/CVE-2024-27198-RCE</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-27198.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2024/CVE-2024-27198.yaml</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+
+<h2 id="CVE-2024-27199">JetBrains TeamCity Path Traversal Authentication Bypass</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-27199" rel="nofollow">CVE-2024-27199</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.3</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/teamcity/CVE-2024-27199.yaml"><code>tests/vulnerabilities/teamcity/CVE-2024-27199.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests JetBrains TeamCity for CVE-2024-27199 via path traversal authentication bypass. Sends a raw HTTP request with /res/.%2e/admin/diagnostic.jsp to bypass auth and access the admin diagnostic page. Versions below 2023.11.4 are vulnerable. The diagnostic page returns debug logging controls and CPU/memory diagnostics without requiring a valid session.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-27199" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-27199</a></li>
+<li><a href="https://www.rapid7.com/blog/post/2024/03/04/etr-cve-2024-27198-and-cve-2024-27199-jetbrains-teamcity-multiple-authentication-bypass-vulnerabilities-fixed/" rel="nofollow">https://www.rapid7.com/blog/post/2024/03/04/etr-cve-2024-27198-and-cve-2024-27199-jetbrains-teamcity-multiple-authentication-bypass-vulnerabilities-fixed/</a></li>
+<li><a href="https://github.com/W01fh4cker/CVE-2024-27198-RCE" rel="nofollow">https://github.com/W01fh4cker/CVE-2024-27198-RCE</a></li>
+</ul>
+{% endraw %}

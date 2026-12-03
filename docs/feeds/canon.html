@@ -1,0 +1,59 @@
+---
+layout: doc
+catalog: true
+title: "Canon vulnerability scanner — CVE-2018-11692 and 2 more"
+nav_title: "Canon"
+description: "noctis detects 3 Canon vulnerabilities (CVE-2018-12049, CVE-2018-11711, CVE-2018-11692) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/canon.html"
+source_path: "tests/vulnerabilities/canon"
+---
+{% raw %}
+<h1>Canon — 3 vulnerability checks</h1>
+<p>noctis ships 3 vulnerability checks for Canon, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/canon">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2018-12049">Canon LBP6030w Printer Authentication Bypass (CVE-2018-12049)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-12049" rel="nofollow">CVE-2018-12049</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/canon/CVE-2018-12049.yaml"><code>tests/vulnerabilities/canon/CVE-2018-12049.yaml</code></a></td></tr>
+</tbody></table>
+<p>Canon LBP6030w printers accept an empty administrator PIN in the Remote UI. An unauthenticated POST to /checkLogin.cgi (iToken=&amp;i0012=1&amp;i0016=) returns a valid management session cookie; replaying it on GET /portal_top.html reaches the authenticated System Manager portal, so an attacker gains full administrative access without any credentials.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-12049" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-12049</a></li>
+</ul>
+
+<h2 id="CVE-2018-11711">Canon MF210/MF220 Printers Access Bypass (CVE-2018-11711)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-11711" rel="nofollow">CVE-2018-11711</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/canon/CVE-2018-11711.yaml"><code>tests/vulnerabilities/canon/CVE-2018-11711.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the Canon MF210/MF220 series printer access-bypass vulnerability. A POST to /tryLogin.cgi with empty credentials yields a 303 redirect and a fusion-http-session-id session cookie; that session then unlocks the authenticated administration portal at /portal_top.html without any valid credentials, proving the access bypass (CVE-2018-11711).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-11711" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-11711</a></li>
+</ul>
+
+<h2 id="CVE-2018-11692">Canon Printers Authentication Bypass (CVE-2018-11692)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-11692" rel="nofollow">CVE-2018-11692</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code>, <code>script</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/canon/CVE-2018-11692.yaml"><code>tests/vulnerabilities/canon/CVE-2018-11692.yaml</code></a></td></tr>
+</tbody></table>
+<p>Canon Printers LBP6650, LBP3370, LBP3460 and LBP7550C are prone to an authentication bypass. An unauthenticated POST to /tlogin.cgi (Action=LOGIN, empty user_name) yields an administrative session cookie; requesting the device-management page /frame.cgi?page=DevInfoSetDev with that cookie returns the administrative frameset, granting full control without credentials.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-11692" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-11692</a></li>
+</ul>
+{% endraw %}

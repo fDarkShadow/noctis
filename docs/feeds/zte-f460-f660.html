@@ -1,0 +1,30 @@
+---
+layout: doc
+catalog: true
+title: "ZTE F460/F660 vulnerability scanner — CVE-2014-2321"
+nav_title: "ZTE F460/F660"
+description: "noctis detects 1 ZTE F460/F660 vulnerability (CVE-2014-2321) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/zte-f460-f660.html"
+source_path: "tests/vulnerabilities/zte-f460-f660"
+---
+{% raw %}
+<h1>ZTE F460/F660 — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for ZTE F460/F660, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/zte-f460-f660">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2014-2321">ZTE F460/F660 web_shell_cmd.gch Unauthenticated Command Execution (CVE-2014-2321)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-2321" rel="nofollow">CVE-2014-2321</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>set_var</code>, <code>script</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/zte-f460-f660/CVE-2014-2321.yaml"><code>tests/vulnerabilities/zte-f460-f660/CVE-2014-2321.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the unauthenticated web shell backdoor /web_shell_cmd.gch on ZTE F460 / F660 devices (CVE-2014-2321). After confirming the backdoor page is exposed, the feed submits an inert echo command whose output is a per-run marker that only a real shell can assemble (an empty $() substitution separates a fixed prefix from a random token). The finding fires only when the joined marker comes back, proving command execution as root.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-2321" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-2321</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2014/CVE-2014-2321.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2014/CVE-2014-2321.yaml</a></li>
+</ul>
+{% endraw %}

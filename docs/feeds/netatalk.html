@@ -1,0 +1,32 @@
+---
+layout: doc
+catalog: true
+title: "Netatalk vulnerability scanner — CVE-2018-1160"
+nav_title: "Netatalk"
+description: "noctis detects 1 Netatalk vulnerability (CVE-2018-1160) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/netatalk.html"
+source_path: "tests/vulnerabilities/netatalk"
+---
+{% raw %}
+<h1>Netatalk — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Netatalk, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/netatalk">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2018-1160">Netatalk &lt; 3.1.12 DSI OpenSession out-of-bounds write (CVE-2018-1160)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-1160" rel="nofollow">CVE-2018-1160</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>afp</code>, <code>afpovertcp</code>, <code>appleshare</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>tcp_dialogue</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/netatalk/CVE-2018-1160.yaml"><code>tests/vulnerabilities/netatalk/CVE-2018-1160.yaml</code></a></td></tr>
+</tbody></table>
+<p>Netatalk before 3.1.12 does not bound-check the length of the attention quantum option in a DSI OpenSession request (dsi_opensess.c). An unauthenticated attacker overwrites the fields after dsi-&gt;attn_quantum in struct DSI, including the `commands` buffer pointer, which leads to remote code execution as root. The scan overwrites only the server quantum with a random value and observes it reflected back in the OpenSession reply.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-1160" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-1160</a></li>
+<li><a href="https://netatalk.io/security/CVE-2018-1160" rel="nofollow">https://netatalk.io/security/CVE-2018-1160</a></li>
+<li><a href="https://www.tenable.com/security/research/tra-2018-48" rel="nofollow">https://www.tenable.com/security/research/tra-2018-48</a></li>
+<li><a href="https://medium.com/tenable-techblog/exploiting-an-18-year-old-bug-b47afe54172" rel="nofollow">https://medium.com/tenable-techblog/exploiting-an-18-year-old-bug-b47afe54172</a></li>
+</ul>
+{% endraw %}

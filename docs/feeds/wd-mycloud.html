@@ -1,0 +1,48 @@
+---
+layout: doc
+catalog: true
+title: "WD My Cloud vulnerability scanner — CVE-2018-17153"
+nav_title: "WD My Cloud"
+description: "noctis detects 2 WD My Cloud vulnerabilities (CVE-2018-17153, CVE-2016-10108, CVE-2016-10107) with open-source YAML checks that prove the bug on the live…"
+permalink: "/feeds/wd-mycloud.html"
+source_path: "tests/vulnerabilities/wd-mycloud"
+---
+{% raw %}
+<h1>WD My Cloud — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for WD My Cloud, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/wd-mycloud">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2018-17153">Western Digital My Cloud Authentication Bypass (CVE-2018-17153)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-17153" rel="nofollow">CVE-2018-17153</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wd-mycloud/CVE-2018-17153.yaml"><code>tests/vulnerabilities/wd-mycloud/CVE-2018-17153.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the Western Digital My Cloud authentication bypass (CVE-2018-17153): calling `cgi_get_ipv6` with `flag=1` on /cgi-bin/network_mgr.cgi opens an admin session for the caller without a password, after which the forged `username=admin` cookie reaches admin-only CGI modules. Confirmed by reading the admin-only system status of /cgi-bin/home_mgr.cgi with the forged cookie, denied before the bypass request and granted after it (a no-cookie control rules out an endpoint open to everyone).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-17153" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-17153</a></li>
+<li><a href="https://www.securify.nl/advisory/authentication-bypass-vulnerability-in-western-digital-my-cloud-allows-escalation-to-admin-privileges/" rel="nofollow">https://www.securify.nl/advisory/authentication-bypass-vulnerability-in-western-digital-my-cloud-allows-escalation-to-admin-privileges/</a></li>
+</ul>
+
+<h2 id="wd-mycloud-unauth-cmd-injection">Western Digital My Cloud Unauthenticated Command Injection (CVE-2016-10107, CVE-2016-10108)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-10107" rel="nofollow">CVE-2016-10107</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2016-10108" rel="nofollow">CVE-2016-10108</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wd-mycloud/wd-mycloud-unauth-cmd-injection.yaml"><code>tests/vulnerabilities/wd-mycloud/wd-mycloud-unauth-cmd-injection.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the Western Digital My Cloud unauthenticated root command injection (CVE-2016-10107 / CVE-2016-10108): a forged admin cookie bypasses login and the `arg` parameter of /web/google_analytics.php (or the `username` cookie read by /index.php) reaches a shell. Confirmation is keyed on a per-run command-substitution collapse returned in the response; when OOB is configured, a blind wget callback covers builds that do not echo output and the cookie vector.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-10107" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2016-10107</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-10108" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2016-10108</a></li>
+<li><a href="https://web.archive.org/web/20170315123948/https://www.stevencampbell.info/2016/12/command-injection-in-western-digital-mycloud-nas/" rel="nofollow">https://web.archive.org/web/20170315123948/https://www.stevencampbell.info/2016/12/command-injection-in-western-digital-mycloud-nas/</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/wd_mycloud_unauthenticated_cmd_injection.rb" rel="nofollow">https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/wd_mycloud_unauthenticated_cmd_injection.rb</a></li>
+</ul>
+{% endraw %}

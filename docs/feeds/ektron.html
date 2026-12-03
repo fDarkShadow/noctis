@@ -1,0 +1,30 @@
+---
+layout: doc
+catalog: true
+title: "Ektron vulnerability scanner — CVE-2012-5357"
+nav_title: "Ektron"
+description: "noctis detects 1 Ektron vulnerability (CVE-2012-5357) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/ektron.html"
+source_path: "tests/vulnerabilities/ektron"
+---
+{% raw %}
+<h1>Ektron — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Ektron, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/ektron">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2012-5357">Ektron CMS &lt; 8.02 SP5 Remote Code Execution (CVE-2012-5357)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-5357" rel="nofollow">CVE-2012-5357</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ektron/CVE-2012-5357.yaml"><code>tests/vulnerabilities/ektron/CVE-2012-5357.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Ektron CMS for remote code execution via the ContentDesigner AJAX transform endpoint (ekajaxtransform.aspx). The NASL form body xml=AAA&amp;xslt=&lt;C# stylesheet&gt; is POSTed form-encoded; the stylesheet&#x27;s &lt;msxsl:script language=&quot;C#&quot;&gt; block runs ipconfig and the result is echoed in the HTTP response. Matching the injected &quot;Windows IP Configuration&quot; output confirms RCE. A patched (SP5) server serves the same endpoint but does not execute the script, so no output is reflected.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-5357" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2012-5357</a></li>
+<li><a href="https://learn.microsoft.com/en-us/security-updates/vulnerabilityresearchadvisories/2012/msvr12-016" rel="nofollow">https://learn.microsoft.com/en-us/security-updates/vulnerabilityresearchadvisories/2012/msvr12-016</a></li>
+</ul>
+{% endraw %}

@@ -1,0 +1,33 @@
+---
+layout: doc
+catalog: true
+title: "PHP-FPM vulnerability scanner — CVE-2019-11043"
+nav_title: "PHP-FPM"
+description: "noctis detects 1 PHP-FPM vulnerability (CVE-2019-11043) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/php-fpm.html"
+source_path: "tests/vulnerabilities/php-fpm"
+---
+{% raw %}
+<h1>PHP-FPM — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for PHP-FPM, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/php-fpm">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2019-11043">PHP-FPM env_path_info Underflow RCE (CVE-2019-11043)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-11043" rel="nofollow">CVE-2019-11043</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>script</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/php-fpm/CVE-2019-11043.yaml"><code>tests/vulnerabilities/php-fpm/CVE-2019-11043.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects nginx + PHP-FPM servers exposed to CVE-2019-11043. A control request for a non-existent /noctis-&lt;token&gt;.php/%0a must be answered by PHP-FPM itself (404 &quot;File not found.&quot; + X-Powered-By), proving nginx forwards newline PATH_INFO URIs to FPM without a file-existence check; the exploit&#x27;s trigger GET /index.php/%0a must then run PHP (200), with an affected PHP-FPM version (5.3.3-5.6, 7.0, 7.1 &lt; 7.1.33, 7.2 &lt; 7.2.24, 7.3 &lt; 7.3.11). Non-intrusive: the exploitation itself (worker crash / persistent PHP_VALUE injection) is not run.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-11043" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2019-11043</a></li>
+<li><a href="https://bugs.php.net/bug.php?id=78599" rel="nofollow">https://bugs.php.net/bug.php?id=78599</a></li>
+<li><a href="https://github.com/neex/phuip-fpizdam" rel="nofollow">https://github.com/neex/phuip-fpizdam</a></li>
+<li><a href="https://www.php.net/ChangeLog-7.php#7.3.11" rel="nofollow">https://www.php.net/ChangeLog-7.php#7.3.11</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+{% endraw %}

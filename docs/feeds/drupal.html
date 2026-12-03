@@ -1,0 +1,75 @@
+---
+layout: doc
+catalog: true
+title: "Drupal vulnerability scanner — CVE-2018-7600 and 3 more"
+nav_title: "Drupal"
+description: "noctis detects 4 Drupal vulnerabilities (CVE-2026-9082, CVE-2019-6340, CVE-2018-7600, CVE-2014-3704) with open-source YAML checks that prove the bug on the…"
+permalink: "/feeds/drupal.html"
+source_path: "tests/vulnerabilities/drupal"
+---
+{% raw %}
+<h1>Drupal — 4 vulnerability checks</h1>
+<p>noctis ships 4 vulnerability checks for Drupal, covering 4 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/drupal">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2014-3704">Drupal 7 &lt; 7.32 Drupalgeddon SQL Injection (SA-CORE-2014-005)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-3704" rel="nofollow">CVE-2014-3704</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/drupal/CVE-2014-3704.yaml"><code>tests/vulnerabilities/drupal/CVE-2014-3704.yaml</code></a></td></tr>
+</tbody></table>
+<p>Posts the anonymous user_login_block form with an SQL expression in an array key of `name`. Confirms the injection when MySQL evaluates md5() of a random integer inside updatexml() and the resulting XPath error echoes the digest (QoD 97); on sites that hide errors, confirms it from the differential 500 &quot;unexpected error&quot; page versus a syntactically valid control key (QoD 75). Probes the login block on /?q=node, then /?q=user/login when the block is absent.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-3704" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-3704</a></li>
+<li><a href="https://www.drupal.org/forum/newsletters/security-advisories-for-drupal-core/2014-10-15/sa-core-2014-005-drupal-core-sql" rel="nofollow">https://www.drupal.org/forum/newsletters/security-advisories-for-drupal-core/2014-10-15/sa-core-2014-005-drupal-core-sql</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2014/CVE-2014-3704.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2014/CVE-2014-3704.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2026-9082">Drupal Core Anonymous SQL Injection via PostgreSQL Entity Query</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-9082" rel="nofollow">CVE-2026-9082</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/drupal/CVE-2026-9082.yaml"><code>tests/vulnerabilities/drupal/CVE-2026-9082.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2018-7600">Drupal Core Form API Property Injection RCE (Drupalgeddon2, CVE-2018-7600)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-7600" rel="nofollow">CVE-2018-7600</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/drupal/CVE-2018-7600.yaml"><code>tests/vulnerabilities/drupal/CVE-2018-7600.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Drupal Core for the Drupalgeddon2 Form API property-injection RCE. Injects a #post_render callback via the user/register AJAX endpoint that executes `echo &lt;marker&gt;`; a vulnerable instance reflects the marker in the AJAX response, confirming unauthenticated remote code execution.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-7600" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-7600</a></li>
+<li><a href="https://www.drupal.org/sa-core-2018-002" rel="nofollow">https://www.drupal.org/sa-core-2018-002</a></li>
+<li><a href="https://github.com/dreadlocked/Drupalgeddon2" rel="nofollow">https://github.com/dreadlocked/Drupalgeddon2</a></li>
+</ul>
+
+<h2 id="CVE-2019-6340">Drupal 8 REST/HAL unserialize RCE (SA-CORE-2019-003, CVE-2019-6340)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-6340" rel="nofollow">CVE-2019-6340</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.1</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/drupal/CVE-2019-6340.yaml"><code>tests/vulnerabilities/drupal/CVE-2019-6340.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects CVE-2019-6340 by POSTing a HAL+JSON node whose link field `options` carries a Guzzle FnStream/HandlerStack PHP object-injection gadget calling system() with an inert `echo NOCTIS$()&lt;token&gt;` command (or the cmd.exe `echo NOCTIS^&lt;token&gt;` form on Windows), and confirming the shell-collapsed per-run marker in the response — proving unauthenticated remote code execution (Drupal 8.5.x &lt; 8.5.11, 8.6.x &lt; 8.6.10, REST/JSON:API).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-6340" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2019-6340</a></li>
+<li><a href="https://www.drupal.org/sa-core-2019-003" rel="nofollow">https://www.drupal.org/sa-core-2019-003</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-6340.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-6340.yaml</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/webapp/drupal_restws_unserialize.rb" rel="nofollow">https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/unix/webapp/drupal_restws_unserialize.rb</a></li>
+</ul>
+{% endraw %}

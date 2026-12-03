@@ -1,0 +1,30 @@
+---
+layout: doc
+catalog: true
+title: "Ruckus Unleashed vulnerability scanner — CVE-2019-19843"
+nav_title: "Ruckus Unleashed"
+description: "noctis detects 1 Ruckus Unleashed vulnerability (CVE-2019-19843) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/ruckus-unleashed.html"
+source_path: "tests/vulnerabilities/ruckus-unleashed"
+---
+{% raw %}
+<h1>Ruckus Unleashed — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Ruckus Unleashed, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/ruckus-unleashed">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2019-19843">CVE-2019-19843 — Ruckus Unleashed /user/wps_tool_cache unauthenticated admin credential disclosure (rpmkey)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-19843" rel="nofollow">CVE-2019-19843</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>exposure</code> — Exposure</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ruckus-unleashed/CVE-2019-19843.yaml"><code>tests/vulnerabilities/ruckus-unleashed/CVE-2019-19843.yaml</code></a></td></tr>
+</tbody></table>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-19843" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2019-19843</a></li>
+<li><a href="https://alephsecurity.com/2020/01/14/ruckus-wireless/" rel="nofollow">https://alephsecurity.com/2020/01/14/ruckus-wireless/</a></li>
+<li><a href="https://www.ruckuswireless.com/security/299/view/txt" rel="nofollow">https://www.ruckuswireless.com/security/299/view/txt</a></li>
+</ul>
+{% endraw %}

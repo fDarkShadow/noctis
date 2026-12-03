@@ -1,0 +1,64 @@
+---
+layout: doc
+catalog: true
+title: "GitLab vulnerability scanner — CVE-2021-22205 and 3 more"
+nav_title: "GitLab"
+description: "noctis detects 4 GitLab vulnerabilities (CVE-2023-7028, CVE-2021-22205, CVE-2021-22175, CVE-2021-4191) with open-source YAML checks that prove the bug on…"
+permalink: "/feeds/gitlab.html"
+source_path: "tests/vulnerabilities/gitlab"
+---
+{% raw %}
+<h1>GitLab — 4 vulnerability checks</h1>
+<p>noctis ships 4 vulnerability checks for GitLab, covering 4 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/gitlab">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2021-22205">GitLab CE/EE Pre-Auth RCE via ExifTool Image Processing</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-22205" rel="nofollow">CVE-2021-22205</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/gitlab/CVE-2021-22205.yaml"><code>tests/vulnerabilities/gitlab/CVE-2021-22205.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2023-7028">GitLab CE/EE Account Takeover via Password Reset Email Injection</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-7028" rel="nofollow">CVE-2023-7028</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>script</code> · highest QoD 50</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/gitlab/CVE-2023-7028.yaml"><code>tests/vulnerabilities/gitlab/CVE-2023-7028.yaml</code></a></td></tr>
+</tbody></table>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-7028" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-7028</a></li>
+<li><a href="https://about.gitlab.com/releases/2024/01/11/critical-security-release-gitlab-16-7-2-released/" rel="nofollow">https://about.gitlab.com/releases/2024/01/11/critical-security-release-gitlab-16-7-2-released/</a></li>
+<li><a href="https://hackerone.com/reports/2293343" rel="nofollow">https://hackerone.com/reports/2293343</a></li>
+</ul>
+
+<h2 id="CVE-2021-22175">GitLab CE/EE CI Lint API SSRF via Remote Include (CVE-2021-22175)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-22175" rel="nofollow">CVE-2021-22175</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.6</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/gitlab/CVE-2021-22175.yaml"><code>tests/vulnerabilities/gitlab/CVE-2021-22175.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2021-4191">GitLab GraphQL API Unauthenticated User Enumeration (CVE-2021-4191)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-4191" rel="nofollow">CVE-2021-4191</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-medium">medium</span> · CVSS 5.3</td></tr>
+<tr><th>Category</th><td><code>exposure</code> — Exposure</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/gitlab/CVE-2021-4191.yaml"><code>tests/vulnerabilities/gitlab/CVE-2021-4191.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects GitLab CE/EE instances (13.0 to 14.6.4, 14.7.0 to 14.7.3, 14.8.0 to 14.8.1) whose GraphQL API returns the user list to an unauthenticated `users` query (CVE-2021-4191). The feed runs that query, bounded to three users, and reports only when the reply carries GitLab user global ids and usernames, i.e. when the enumeration actually succeeded.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-4191" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-4191</a></li>
+<li><a href="https://about.gitlab.com/releases/2022/02/25/critical-security-release-gitlab-14-8-2-released/" rel="nofollow">https://about.gitlab.com/releases/2022/02/25/critical-security-release-gitlab-14-8-2-released/</a></li>
+<li><a href="https://www.rapid7.com/blog/post/2022/03/03/cve-2021-4191-gitlab-graphql-api-user-enumeration-fixed/" rel="nofollow">https://www.rapid7.com/blog/post/2022/03/03/cve-2021-4191-gitlab-graphql-api-user-enumeration-fixed/</a></li>
+</ul>
+{% endraw %}

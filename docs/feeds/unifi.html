@@ -1,0 +1,31 @@
+---
+layout: doc
+catalog: true
+title: "UniFi vulnerability scanner — CVE-2026-34908 and 2 more"
+nav_title: "UniFi"
+description: "noctis detects 1 UniFi vulnerability (CVE-2026-34910, CVE-2026-34909, CVE-2026-34908) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/unifi.html"
+source_path: "tests/vulnerabilities/unifi"
+---
+{% raw %}
+<h1>UniFi — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for UniFi, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/unifi">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2026-34910">Ubiquiti UniFi OS Server Unauthenticated RCE Chain (CVE-2026-34910)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34908" rel="nofollow">CVE-2026-34908</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34909" rel="nofollow">CVE-2026-34909</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34910" rel="nofollow">CVE-2026-34910</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>tcp_connect</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/unifi/CVE-2026-34910.yaml"><code>tests/vulnerabilities/unifi/CVE-2026-34910.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Ubiquiti UniFi OS Server for the unauthenticated RCE chain. The auth-gateway path traversal (CVE-2026-34909) is probed by sending a raw /api/auth/validate-sso/../../../proxy/users/api/v2/ucs/update/latest_package request: a vulnerable server routes it to the internal package-update service (200), a patched server rejects the traversal (400). QoD 75.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-34910" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2026-34910</a></li>
+<li><a href="https://bishopfox.com/blog/popping-root-on-unifi-os-server-unauthenticated-rce-chain-detection-analysis" rel="nofollow">https://bishopfox.com/blog/popping-root-on-unifi-os-server-unauthenticated-rce-chain-detection-analysis</a></li>
+<li><a href="https://www.cisa.gov/news-events/alerts/2026/06/23/cisa-adds-four-known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/news-events/alerts/2026/06/23/cisa-adds-four-known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+{% endraw %}

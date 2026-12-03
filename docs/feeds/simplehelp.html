@@ -1,0 +1,47 @@
+---
+layout: doc
+catalog: true
+title: "SimpleHelp vulnerability scanner — CVE-2026-48558"
+nav_title: "SimpleHelp"
+description: "noctis detects 2 SimpleHelp vulnerabilities (CVE-2026-48558, CVE-2024-57727) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/simplehelp.html"
+source_path: "tests/vulnerabilities/simplehelp"
+---
+{% raw %}
+<h1>SimpleHelp — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for SimpleHelp, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/simplehelp">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2026-48558">SimpleHelp RMM OIDC Authentication Bypass (CVE-2026-48558)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48558" rel="nofollow">CVE-2026-48558</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/simplehelp/CVE-2026-48558.yaml"><code>tests/vulnerabilities/simplehelp/CVE-2026-48558.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects SimpleHelp RMM instances exposing an OpenID Connect discovery document, i.e. OIDC technician login is configured on a build that does not verify ID token signatures (CVE-2026-48558, fixed in 5.5.16 / 6.0 RC2). The product is fingerprinted on GET /, then GET /.well-known/openid-configuration must return 200 with an OIDC discovery body. A fixed or non-OIDC instance returns 404 there and produces no finding.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48558" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2026-48558</a></li>
+<li><a href="https://horizon3.ai/attack-research/vulnerabilities/cve-2026-48558/" rel="nofollow">https://horizon3.ai/attack-research/vulnerabilities/cve-2026-48558/</a></li>
+<li><a href="https://arcticwolf.com/resources/blog/cve-2026-48558-critical-authentication-bypass-vulnerability-in-simplehelp-rmm-exploited-for-credential-theft-and-malware-delivery/" rel="nofollow">https://arcticwolf.com/resources/blog/cve-2026-48558-critical-authentication-bypass-vulnerability-in-simplehelp-rmm-exploited-for-credential-theft-and-malware-delivery/</a></li>
+</ul>
+
+<h2 id="CVE-2024-57727">SimpleHelp Unauthenticated Path Traversal to serverconfig.xml</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-57727" rel="nofollow">CVE-2024-57727</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/simplehelp/CVE-2024-57727.yaml"><code>tests/vulnerabilities/simplehelp/CVE-2024-57727.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects path traversal via /toolbox-resource/../serverconfig.xml to read hashed admin credentials.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-57727" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-57727</a></li>
+<li><a href="https://simple-help.com/kb---security-vulnerabilities-01-2025" rel="nofollow">https://simple-help.com/kb---security-vulnerabilities-01-2025</a></li>
+<li><a href="https://www.horizon3.ai/attack-research/disclosures/critical-vulnerabilities-in-simplehelp-remote-support-software/" rel="nofollow">https://www.horizon3.ai/attack-research/disclosures/critical-vulnerabilities-in-simplehelp-remote-support-software/</a></li>
+</ul>
+{% endraw %}

@@ -1,0 +1,31 @@
+---
+layout: doc
+catalog: true
+title: "XWiki vulnerability scanner — CVE-2025-24893"
+nav_title: "XWiki"
+description: "noctis detects 1 XWiki vulnerability (CVE-2025-24893) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/xwiki.html"
+source_path: "tests/vulnerabilities/xwiki"
+---
+{% raw %}
+<h1>XWiki — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for XWiki, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/xwiki">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2025-24893">XWiki Platform Unauthenticated Groovy RCE via SolrSearch Macro (CVE-2025-24893)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-24893" rel="nofollow">CVE-2025-24893</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/xwiki/CVE-2025-24893.yaml"><code>tests/vulnerabilities/xwiki/CVE-2025-24893.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects unauthenticated Groovy code execution in XWiki via the SolrSearch macro. An attacker injects a Groovy/Velocity expression into the text parameter of /bin/get/Main/SolrSearch, which is evaluated server-side and returns output in the RSS response. Confirmed by /etc/passwd content in the response body.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-24893" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2025-24893</a></li>
+<li><a href="https://github.com/advisories/GHSA-rr6p-3pfg-562j" rel="nofollow">https://github.com/advisories/GHSA-rr6p-3pfg-562j</a></li>
+<li><a href="https://github.com/gunzf0x/CVE-2025-24893" rel="nofollow">https://github.com/gunzf0x/CVE-2025-24893</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-24893.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2025/CVE-2025-24893.yaml</a></li>
+</ul>
+{% endraw %}

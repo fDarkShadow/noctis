@@ -1,0 +1,55 @@
+---
+layout: doc
+catalog: true
+title: "Apache httpd vulnerability scanner — CVE-2021-41773"
+nav_title: "Apache httpd"
+description: "noctis detects 3 Apache httpd vulnerabilities (CVE-2021-42013, CVE-2021-41773, CVE-2021-40438) with open-source YAML checks that prove the bug on the live…"
+permalink: "/feeds/apache-httpd.html"
+source_path: "tests/vulnerabilities/apache-httpd"
+---
+{% raw %}
+<h1>Apache httpd — 3 vulnerability checks</h1>
+<p>noctis ships 3 vulnerability checks for Apache httpd, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/apache-httpd">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2021-42013">Apache HTTP Server 2.4.49/2.4.50 Path Traversal via Double URL Encoding (CVE-2021-42013)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-42013" rel="nofollow">CVE-2021-42013</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/apache-httpd/CVE-2021-42013.yaml"><code>tests/vulnerabilities/apache-httpd/CVE-2021-42013.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2021-40438">Apache HTTP Server mod_proxy SSRF via unix: URI (CVE-2021-40438)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-40438" rel="nofollow">CVE-2021-40438</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/apache-httpd/CVE-2021-40438.yaml"><code>tests/vulnerabilities/apache-httpd/CVE-2021-40438.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Apache HTTP Server for SSRF via mod_proxy unix: URI scheme overflow. The unix: socket path overflows the proxy routing table, causing Apache to forward the request to an attacker-controlled HTTP origin. Detected by sending an oversized unix: URI path and matching the proxied response.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-40438" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-40438</a></li>
+<li><a href="https://httpd.apache.org/security/vulnerabilities_24.html" rel="nofollow">https://httpd.apache.org/security/vulnerabilities_24.html</a></li>
+<li><a href="https://firzen.de/building-a-poc-for-cve-2021-40438" rel="nofollow">https://firzen.de/building-a-poc-for-cve-2021-40438</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-40438.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-40438.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2021-41773">Apache httpd 2.4.49 Path Traversal / RCE (CVE-2021-41773)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-41773" rel="nofollow">CVE-2021-41773</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/apache-httpd/CVE-2021-41773.yaml"><code>tests/vulnerabilities/apache-httpd/CVE-2021-41773.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests active path traversal on Apache 2.4.49 via double-encoded dots. Uses raw TCP to bypass HTTP client URL normalization.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-41773" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-41773</a></li>
+<li><a href="https://httpd.apache.org/security/vulnerabilities_24.html" rel="nofollow">https://httpd.apache.org/security/vulnerabilities_24.html</a></li>
+</ul>
+{% endraw %}

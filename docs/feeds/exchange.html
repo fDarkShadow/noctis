@@ -1,0 +1,47 @@
+---
+layout: doc
+catalog: true
+title: "Exchange vulnerability scanner — CVE-2021-26855 and 1 more"
+nav_title: "Exchange"
+description: "noctis detects 2 Exchange vulnerabilities (CVE-2021-34473, CVE-2021-26855) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/exchange.html"
+source_path: "tests/vulnerabilities/exchange"
+---
+{% raw %}
+<h1>Exchange — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Exchange, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/exchange">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2021-26855">Microsoft Exchange ProxyLogon SSRF (CVE-2021-26855)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-26855" rel="nofollow">CVE-2021-26855</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/exchange/CVE-2021-26855.yaml"><code>tests/vulnerabilities/exchange/CVE-2021-26855.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Exchange Server for the ProxyLogon SSRF vulnerability by sending crafted cookies that trigger backend routing. Vulnerable servers expose internal routing headers (X-CalculatedBETarget, X-FEServer) in the response.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-26855" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-26855</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-26855" rel="nofollow">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-26855</a></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/" rel="nofollow">https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/</a></li>
+</ul>
+
+<h2 id="CVE-2021-34473">Microsoft Exchange ProxyShell pre-auth path confusion (CVE-2021-34473)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-34473" rel="nofollow">CVE-2021-34473</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.1</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/exchange/CVE-2021-34473.yaml"><code>tests/vulnerabilities/exchange/CVE-2021-34473.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the CVE-2021-34473 Autodiscover path-confusion / pre-auth SSRF that is the entry point of the ProxyShell chain. A per-run marker is sent through the &quot;@&quot;-confused Autodiscover URL; a vulnerable frontend fails open to the backend and reflects the marker, while a control request on the normal path does not. Fully inert — no exploitation of the downstream chain.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-34473" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-34473</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-34473" rel="nofollow">https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-34473</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-34473.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2021/CVE-2021-34473.yaml</a></li>
+</ul>
+{% endraw %}

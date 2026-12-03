@@ -1,0 +1,48 @@
+---
+layout: doc
+catalog: true
+title: "Cisco Smart Install vulnerability scanner — CVE-2018-0171"
+nav_title: "Cisco Smart Install"
+description: "noctis detects 2 Cisco Smart Install vulnerabilities (CVE-2018-0171) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/cisco-smart-install.html"
+source_path: "tests/vulnerabilities/cisco-smart-install"
+---
+{% raw %}
+<h1>Cisco Smart Install — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Cisco Smart Install, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/cisco-smart-install">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2018-0171">Cisco Smart Install (SMI) enabled — unauthenticated exposure</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-0171" rel="nofollow">CVE-2018-0171</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>exposure</code> — Exposure</td></tr>
+<tr><th>Services</th><td><code>smart-install</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_dialogue</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/cisco-smart-install/CVE-2018-0171.yaml"><code>tests/vulnerabilities/cisco-smart-install/CVE-2018-0171.yaml</code></a></td></tr>
+</tbody></table>
+<p>The device is running the Cisco Smart Install (SMI) protocol on TCP 4786 and answers the unauthenticated SMI identify frame. SMI enabled and unauthenticated is the precondition for the CVE-2018-0171 stack overflow (unpatched IOS/IOS-XE) and for unauthenticated config download/overwrite through SMI protocol misuse (cisco-sr-20170214-smi). This fingerprint does not distinguish patched from vulnerable firmware. Detection is inert: a single benign SMI identify/hello frame is sent and the structured SMI response is parsed — no configuration-download, tftp-ip-set or backup command is ever sent.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-0171" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-0171</a></li>
+<li><a href="https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-smi2" rel="nofollow">https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20180328-smi2</a></li>
+<li><a href="https://blog.talosintelligence.com/cisco-coverage-for-smart-install-client/" rel="nofollow">https://blog.talosintelligence.com/cisco-coverage-for-smart-install-client/</a></li>
+<li><a href="https://tools.cisco.com/security/center/content/CiscoSecurityResponse/cisco-sr-20170214-smi" rel="nofollow">https://tools.cisco.com/security/center/content/CiscoSecurityResponse/cisco-sr-20170214-smi</a></li>
+</ul>
+
+<h2 id="smart-install-protocol-misuse">Cisco Smart Install protocol misuse — unauthenticated command execution</h2>
+<table class="feed-meta"><tbody>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span></td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>smart-install</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_dialogue</code>, <code>script</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/cisco-smart-install/smart-install-protocol-misuse.yaml"><code>tests/vulnerabilities/cisco-smart-install/smart-install-protocol-misuse.yaml</code></a></td></tr>
+</tbody></table>
+<p>The device runs the Cisco Smart Install (SMI) client on TCP 4786 and accepts unauthenticated director messages (Cisco security response cisco-sr-20170214-smi). With OOB enabled, the feed proves it by having the switch run one benign IOS command, `copy http://&lt;oob&gt;/&lt;token&gt; null:`, which fetches the noctis OOB URL and discards it. No configuration or flash content is changed and no reload is scheduled. Without OOB, it falls back to the inert SMI identify probe.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://tools.cisco.com/security/center/content/CiscoSecurityResponse/cisco-sr-20170214-smi" rel="nofollow">https://tools.cisco.com/security/center/content/CiscoSecurityResponse/cisco-sr-20170214-smi</a></li>
+<li><a href="https://github.com/Sab0tag3d/SIET" rel="nofollow">https://github.com/Sab0tag3d/SIET</a></li>
+<li><a href="https://blog.talosintelligence.com/cisco-coverage-for-smart-install-client/" rel="nofollow">https://blog.talosintelligence.com/cisco-coverage-for-smart-install-client/</a></li>
+</ul>
+{% endraw %}

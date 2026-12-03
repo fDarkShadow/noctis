@@ -1,0 +1,85 @@
+---
+layout: doc
+catalog: true
+title: "Zyxel vulnerability scanner — CVE-2020-9054 and 4 more"
+nav_title: "Zyxel"
+description: "noctis detects 4 Zyxel vulnerabilities (CVE-2024-29973, CVE-2023-4474, CVE-2023-4473, CVE-2022-30525…) with open-source YAML checks that prove the bug on…"
+permalink: "/feeds/zyxel.html"
+source_path: "tests/vulnerabilities/zyxel"
+---
+{% raw %}
+<h1>Zyxel — 4 vulnerability checks</h1>
+<p>noctis ships 4 vulnerability checks for Zyxel, covering 5 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/zyxel">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2022-30525">Zyxel Firewall Unauthenticated ZTP Handler Command Injection (CVE-2022-30525)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-30525" rel="nofollow">CVE-2022-30525</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/zyxel/CVE-2022-30525.yaml"><code>tests/vulnerabilities/zyxel/CVE-2022-30525.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the unauthenticated /ztp/cgi-bin/handler endpoint on Zyxel firewalls that enables OS command injection (CVE-2022-30525). A benign, well-formed setWanPortSt command is submitted without credentials; a vulnerable device processes it through the ZTP CGI handler and returns the handler&#x27;s JSON response, whereas a patched device rejects the request (403/404/login). No command is executed and no device configuration is applied.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-30525" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2022-30525</a></li>
+<li><a href="https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls" rel="nofollow">https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-os-command-injection-vulnerability-of-firewalls</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-30525.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-30525.yaml</a></li>
+</ul>
+
+<h2 id="zyxel-nas-favicon-auth-bypass">Zyxel NAS /cmd,/ck6fup6/ favicon.ico Authentication Bypass (CVE-2023-4473, CVE-2023-4474)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-4473" rel="nofollow">CVE-2023-4473</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-4474" rel="nofollow">CVE-2023-4474</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/zyxel/zyxel-nas-favicon-auth-bypass.yaml"><code>tests/vulnerabilities/zyxel/zyxel-nas-favicon-auth-bypass.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Zyxel NAS326 / NAS540 / NAS542 for the pre-authentication bypass of the `/cmd,/ck6fup6/` command handlers: the authentication filter exempts URLs ending in `favicon.ico`, so appending `/favicon.ico` to a handler URL reaches it without a session. Chained with the command injection in the same `configure_mail_syslog` handler this gives unauthenticated RCE (CVE-2023-4473). The feed first confirms that the plain handler URL redirects an anonymous caller (302), then that the same handler with the `/favicon.ico` suffix answers 200 `{&quot;errorMsg&quot;:&quot;OK&quot;}`. No configuration parameter is sent (same request as the OpenVAS NVT), but the handler is a configuration setter: intrusive.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-4473" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-4473</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-4474" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-4474</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-27992" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-27992</a></li>
+<li><a href="https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-authentication-bypass-and-command-injection-vulnerabilities-in-nas-products" rel="nofollow">https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-authentication-bypass-and-command-injection-vulnerabilities-in-nas-products</a></li>
+<li><a href="https://www.ibm.com/think/x-force/ibm-identifies-zero-day-vulnerability-zyxel-nas-devices" rel="nofollow">https://www.ibm.com/think/x-force/ibm-identifies-zero-day-vulnerability-zyxel-nas-devices</a></li>
+<li><a href="https://isc.sans.edu/diary/30884" rel="nofollow">https://isc.sans.edu/diary/30884</a></li>
+</ul>
+
+<h2 id="CVE-2024-29973">Zyxel NAS setCookie Unauthenticated Code Injection (CVE-2024-29973)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-29973" rel="nofollow">CVE-2024-29973</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/zyxel/CVE-2024-29973.yaml"><code>tests/vulnerabilities/zyxel/CVE-2024-29973.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the unauthenticated Python code injection in the `c0` parameter of /cmd,/simZysh/register_main/setCookie on Zyxel NAS326 / NAS542 (CVE-2024-29973). Confirmation is keyed on a per-run command-substitution collapse: the injected eval runs `echo NOCTIS$()&lt;token&gt;` through a shell and the finding fires only when the reply carries the joined NOCTIS&lt;token&gt;. When OOB is configured, a blind wget callback covers builds that do not echo the eval result.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-29973" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-29973</a></li>
+<li><a href="https://outpost24.com/blog/zyxel-nas-critical-vulnerabilities/" rel="nofollow">https://outpost24.com/blog/zyxel-nas-critical-vulnerabilities/</a></li>
+<li><a href="https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-multiple-vulnerabilities-in-nas-products-06-04-2024" rel="nofollow">https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-multiple-vulnerabilities-in-nas-products-06-04-2024</a></li>
+</ul>
+
+<h2 id="CVE-2020-9054">Zyxel NAS weblogin.cgi Pre-Auth OS Command Injection (CVE-2020-9054)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-9054" rel="nofollow">CVE-2020-9054</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/zyxel/CVE-2020-9054.yaml"><code>tests/vulnerabilities/zyxel/CVE-2020-9054.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Zyxel NAS / firewall devices (firmware &lt;= 5.21) for the pre-auth OS command injection in /cgi-bin/weblogin.cgi. The unauthenticated `username` parameter reaches a shell command unsanitised. Detection injects an inert per-run echo whose fixed prefix and random token are separated by an empty command substitution — echo NOCTIS$()&lt;token&gt; — and confirms the vulnerability only when the response contains the collapsed, joined NOCTIS&lt;token&gt; for this exact run. A patched device (login form / 403) or a target that merely reflects the payload with $() intact does not fire. No real command is run and no file is read.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-9054" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2020-9054</a></li>
+<li><a href="https://www.kb.cert.org/vuls/id/498544" rel="nofollow">https://www.kb.cert.org/vuls/id/498544</a></li>
+<li><a href="https://www.zyxel.com/support/remote-code-execution-vulnerability-of-NAS-products.shtml" rel="nofollow">https://www.zyxel.com/support/remote-code-execution-vulnerability-of-NAS-products.shtml</a></li>
+</ul>
+{% endraw %}

@@ -1,0 +1,48 @@
+---
+layout: doc
+catalog: true
+title: "SAP NetWeaver vulnerability scanner — CVE-2025-31324"
+nav_title: "SAP NetWeaver"
+description: "noctis detects 2 SAP NetWeaver vulnerabilities (CVE-2025-31324, CVE-2016-3973, CVE-2016-2388) with open-source YAML checks that prove the bug on the live…"
+permalink: "/feeds/sap-netweaver.html"
+source_path: "tests/vulnerabilities/sap-netweaver"
+---
+{% raw %}
+<h1>SAP NetWeaver — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for SAP NetWeaver, covering 3 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/sap-netweaver">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2025-31324">SAP NetWeaver Visual Composer Unauthenticated File Upload RCE</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-31324" rel="nofollow">CVE-2025-31324</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/sap-netweaver/CVE-2025-31324.yaml"><code>tests/vulnerabilities/sap-netweaver/CVE-2025-31324.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects CVE-2025-31324 via Visual Composer metadata uploader endpoint fingerprint and OOB deserialization callback.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-31324" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2025-31324</a></li>
+<li><a href="https://me.sap.com/notes/3594142" rel="nofollow">https://me.sap.com/notes/3594142</a></li>
+</ul>
+
+<h2 id="webdynpro-unauth-user-disclosure">SAP NetWeaver AS Java Unauthenticated Web Dynpro User Disclosure (RTC Chat / Universal Worklist)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-2388" rel="nofollow">CVE-2016-2388</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2016-3973" rel="nofollow">CVE-2016-3973</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 5.3</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/sap-netweaver/webdynpro-unauth-user-disclosure.yaml"><code>tests/vulnerabilities/sap-netweaver/webdynpro-unauth-user-disclosure.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects SAP NetWeaver AS Java 7.10-7.50 systems missing SAP notes 2255990/2256846 by opening the Real-Time Collaboration chat and the Universal Worklist JWFTestAddAssignees Web Dynpro applications without authentication (CVE-2016-3973, CVE-2016-2388).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-2388" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2016-2388</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2016-3973" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2016-3973</a></li>
+<li><a href="https://lists.openwall.net/bugtraq/2016/06/21/4" rel="nofollow">https://lists.openwall.net/bugtraq/2016/06/21/4</a></li>
+<li><a href="https://github.com/vah13/SAP_exploit" rel="nofollow">https://github.com/vah13/SAP_exploit</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2016/CVE-2016-2388.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2016/CVE-2016-2388.yaml</a></li>
+</ul>
+{% endraw %}

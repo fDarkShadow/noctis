@@ -1,0 +1,33 @@
+---
+layout: doc
+catalog: true
+title: "Nagios XI vulnerability scanner — CVE-2018-10735"
+nav_title: "Nagios XI"
+description: "noctis detects 1 Nagios XI vulnerability (CVE-2018-25122, CVE-2018-25121, CVE-2018-10738, CVE-2018-10737…) with open-source YAML checks that prove the bug…"
+permalink: "/feeds/nagios-xi.html"
+source_path: "tests/vulnerabilities/nagios-xi"
+---
+{% raw %}
+<h1>Nagios XI — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Nagios XI, covering 10 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/nagios-xi">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2018-10735">Nagios XI &lt; 5.4.13 NagiosQL unauthenticated SQL injection (commandline.php / info.php)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-10735" rel="nofollow">CVE-2018-10735</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-10736" rel="nofollow">CVE-2018-10736</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-10737" rel="nofollow">CVE-2018-10737</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-10738" rel="nofollow">CVE-2018-10738</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-25121" rel="nofollow">CVE-2018-25121</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-25122" rel="nofollow">CVE-2018-25122</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-8733" rel="nofollow">CVE-2018-8733</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-8734" rel="nofollow">CVE-2018-8734</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-8735" rel="nofollow">CVE-2018-8735</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-8736" rel="nofollow">CVE-2018-8736</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.2</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/nagios-xi/CVE-2018-10735.yaml"><code>tests/vulnerabilities/nagios-xi/CVE-2018-10735.yaml</code></a></td></tr>
+</tbody></table>
+<p>Nagios XI before 5.4.13 lets an unauthenticated attacker reach the NagiosQL admin pages (auth redirect without exit, CVE-2018-8733) and inject SQL through the commandline.php `cname` (CVE-2018-10735) and info.php `key1` (CVE-2018-10736) parameters. Detection sends a read-only UNION SELECT md5(&lt;per-run random&gt;) and confirms the database-computed digest in the response, without the configuration rewrite the OpenVAS check performs.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-10735" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-10735</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-10736" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-10736</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-8733" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-8733</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2018/CVE-2018-10735.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2018/CVE-2018-10735.yaml</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/nagios_xi_chained_rce_2_electric_boogaloo.rb" rel="nofollow">https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/nagios_xi_chained_rce_2_electric_boogaloo.rb</a></li>
+</ul>
+{% endraw %}

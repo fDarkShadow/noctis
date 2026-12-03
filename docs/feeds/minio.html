@@ -1,0 +1,23 @@
+---
+layout: doc
+catalog: true
+title: "MinIO vulnerability scanner — CVE-2023-28432"
+nav_title: "MinIO"
+description: "noctis detects 1 MinIO vulnerability (CVE-2023-28432) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/minio.html"
+source_path: "tests/vulnerabilities/minio"
+---
+{% raw %}
+<h1>MinIO — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for MinIO, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/minio">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2023-28432">MinIO /minio/bootstrap/v1/verify information disclosure</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-28432" rel="nofollow">CVE-2023-28432</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/minio/CVE-2023-28432.yaml"><code>tests/vulnerabilities/minio/CVE-2023-28432.yaml</code></a></td></tr>
+</tbody></table>
+{% endraw %}

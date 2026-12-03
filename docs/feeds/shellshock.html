@@ -1,0 +1,30 @@
+---
+layout: doc
+catalog: true
+title: "Shellshock vulnerability scanner — CVE-2014-6271"
+nav_title: "Shellshock"
+description: "noctis detects 1 Shellshock vulnerability (CVE-2014-6271) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/shellshock.html"
+source_path: "tests/vulnerabilities/shellshock"
+---
+{% raw %}
+<h1>Shellshock — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Shellshock, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/shellshock">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2014-6271">GNU Bash Shellshock RCE via HTTP CGI (CVE-2014-6271)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-6271" rel="nofollow">CVE-2014-6271</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/shellshock/CVE-2014-6271.yaml"><code>tests/vulnerabilities/shellshock/CVE-2014-6271.yaml</code></a></td></tr>
+</tbody></table>
+<p>Probes common CGI endpoints with Shellshock payloads injected in HTTP headers. A vulnerable bash version echoes the injected marker back in the response body, confirming unauthenticated RCE.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-6271" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-6271</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-6278" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-6278</a></li>
+<li><a href="https://blog.qualys.com/vulnerabilities-threat-research/2014/09/24/bash-shellshock-vulnerability" rel="nofollow">https://blog.qualys.com/vulnerabilities-threat-research/2014/09/24/bash-shellshock-vulnerability</a></li>
+</ul>
+{% endraw %}

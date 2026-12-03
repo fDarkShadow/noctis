@@ -1,0 +1,83 @@
+---
+layout: doc
+catalog: true
+title: "Ivanti Connect Secure vulnerability scanner"
+nav_title: "Ivanti Connect Secure"
+description: "noctis detects 5 Ivanti Connect Secure vulnerabilities (CVE-2025-22457, CVE-2025-0282, CVE-2024-21893, CVE-2024-21887…) with open-source YAML checks that…"
+permalink: "/feeds/ivanti-ics.html"
+source_path: "tests/vulnerabilities/ivanti-ics"
+---
+{% raw %}
+<h1>Ivanti Connect Secure — 5 vulnerability checks</h1>
+<p>noctis ships 5 vulnerability checks for Ivanti Connect Secure, covering 5 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/ivanti-ics">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2025-0282">Ivanti Connect Secure / Policy Secure Stack Buffer Overflow Pre-Auth RCE (CVE-2025-0282)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-0282" rel="nofollow">CVE-2025-0282</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ivanti-ics/CVE-2025-0282.yaml"><code>tests/vulnerabilities/ivanti-ics/CVE-2025-0282.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2024-21887">Ivanti Connect Secure Command Injection RCE (CVE-2024-21887)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-21887" rel="nofollow">CVE-2024-21887</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.1</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ivanti-ics/CVE-2024-21887.yaml"><code>tests/vulnerabilities/ivanti-ics/CVE-2024-21887.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Ivanti Connect Secure for unauthenticated command injection via /api/v1/license/keys-status/ chained with the CVE-2023-46805 auth bypass. An echo probe confirms non-OOB RCE at QoD 75; OOB callback confirms at QoD 97.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-21887" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-21887</a></li>
+<li><a href="https://forums.ivanti.com/s/article/CVE-2023-46805-Authentication-Bypass-CVE-2024-21887-Command-Injection-for-Ivanti-Connect-Secure-and-Ivanti-Policy-Secure-Gateways" rel="nofollow">https://forums.ivanti.com/s/article/CVE-2023-46805-Authentication-Bypass-CVE-2024-21887-Command-Injection-for-Ivanti-Connect-Secure-and-Ivanti-Policy-Secure-Gateways</a></li>
+<li><a href="https://github.com/Chocapikk/CVE-2024-21887" rel="nofollow">https://github.com/Chocapikk/CVE-2024-21887</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+
+<h2 id="CVE-2025-22457">Ivanti Connect Secure Pre-Auth Stack Buffer Overflow (CVE-2025-22457)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-22457" rel="nofollow">CVE-2025-22457</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ivanti-ics/CVE-2025-22457.yaml"><code>tests/vulnerabilities/ivanti-ics/CVE-2025-22457.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2023-46805">Ivanti Connect Secure REST API Authentication Bypass (CVE-2023-46805)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-46805" rel="nofollow">CVE-2023-46805</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.2</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ivanti-ics/CVE-2023-46805.yaml"><code>tests/vulnerabilities/ivanti-ics/CVE-2023-46805.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Ivanti Connect Secure for unauthenticated access to admin API endpoints via path traversal in /api/v1/totp/user-backup-code/. A vulnerable device returns HTTP 200 with JSON containing build and system-information keys.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-46805" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-46805</a></li>
+<li><a href="https://forums.ivanti.com/s/article/CVE-2023-46805-Authentication-Bypass-CVE-2024-21887-Command-Injection-for-Ivanti-Connect-Secure-and-Ivanti-Policy-Secure-Gateways" rel="nofollow">https://forums.ivanti.com/s/article/CVE-2023-46805-Authentication-Bypass-CVE-2024-21887-Command-Injection-for-Ivanti-Connect-Secure-and-Ivanti-Policy-Secure-Gateways</a></li>
+<li><a href="https://github.com/duy-31/CVE-2023-46805_CVE-2024-21887" rel="nofollow">https://github.com/duy-31/CVE-2023-46805_CVE-2024-21887</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+
+<h2 id="CVE-2024-21893">Ivanti Connect Secure SAML SSRF (CVE-2024-21893)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-21893" rel="nofollow">CVE-2024-21893</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.2</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/ivanti-ics/CVE-2024-21893.yaml"><code>tests/vulnerabilities/ivanti-ics/CVE-2024-21893.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Ivanti Connect Secure for SSRF via the unauthenticated SAML 2.0 endpoint. A POST with a crafted SOAP envelope causes the appliance to fetch an attacker-controlled URI; OOB callback confirms exploitation.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-21893" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-21893</a></li>
+<li><a href="https://www.assetnote.io/resources/research/ivantis-pulse-connect-secure-auth-bypass-round-two" rel="nofollow">https://www.assetnote.io/resources/research/ivantis-pulse-connect-secure-auth-bypass-round-two</a></li>
+<li><a href="https://github.com/Chocapikk/CVE-2024-21893-to-CVE-2024-21887" rel="nofollow">https://github.com/Chocapikk/CVE-2024-21893-to-CVE-2024-21887</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+{% endraw %}

@@ -1,0 +1,27 @@
+---
+layout: doc
+catalog: true
+title: "Vacron vulnerability scanner — CVE-2025-34043"
+nav_title: "Vacron"
+description: "noctis detects 1 Vacron vulnerability (CVE-2025-34043) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/vacron.html"
+source_path: "tests/vulnerabilities/vacron"
+---
+{% raw %}
+<h1>Vacron — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Vacron, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/vacron">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2025-34043">CVE-2025-34043 — Vacron NVR (CVSS 10.0)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-34043" rel="nofollow">CVE-2025-34043</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/vacron/CVE-2025-34043.yaml"><code>tests/vulnerabilities/vacron/CVE-2025-34043.yaml</code></a></td></tr>
+</tbody></table>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-34043" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2025-34043</a></li>
+</ul>
+{% endraw %}

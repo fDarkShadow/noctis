@@ -1,0 +1,46 @@
+---
+layout: doc
+catalog: true
+title: "Cisco Unified Communications Manager vulnerability scanner"
+nav_title: "Cisco Unified Communications Manager"
+description: "noctis detects 2 Cisco Unified Communications Manager vulnerabilities (CVE-2026-20230, CVE-2011-3315) with open-source YAML checks that prove the bug on the…"
+permalink: "/feeds/cucm.html"
+source_path: "tests/vulnerabilities/cucm"
+---
+{% raw %}
+<h1>Cisco Unified Communications Manager — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Cisco Unified Communications Manager, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/cucm">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2026-20230">Cisco Unified CM WebDialer SSRF/RCE Exposure (CVE-2026-20230)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20230" rel="nofollow">CVE-2026-20230</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>ssrf</code> — SSRF</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 70</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/cucm/CVE-2026-20230.yaml"><code>tests/vulnerabilities/cucm/CVE-2026-20230.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Cisco Unified Communications Manager for the WebDialer SSRF→RCE. The CUCM identity is confirmed via /cucm-uds/version, then /WebDialer/ is probed for service availability — when reachable, the WebDialer SSRF primitive is exposed. Safe service-exposure check (no SSRF triggered), QoD 70.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-20230" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2026-20230</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-cucm-ssrf-cXPnHcW.html" rel="nofollow">https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-cucm-ssrf-cXPnHcW.html</a></li>
+<li><a href="https://horizon3.ai/attack-research/vulnerabilities/cve-2026-20230/" rel="nofollow">https://horizon3.ai/attack-research/vulnerabilities/cve-2026-20230/</a></li>
+</ul>
+
+<h2 id="CVE-2011-3315">Cisco Unified Communications IVRGetAudioFile Directory Traversal (CVE-2011-3315)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2011-3315" rel="nofollow">CVE-2011-3315</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.8</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>tcp_connect</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/cucm/CVE-2011-3315.yaml"><code>tests/vulnerabilities/cucm/CVE-2011-3315.yaml</code></a></td></tr>
+</tbody></table>
+<p>Checks whether the /ccmivr/IVRGetAudioFile.do servlet on a Cisco web interface (Unified CM, Unified Contact Center Express, Unified IP IVR) returns files from outside its audio directory when the &#x27;file&#x27; parameter contains ../ sequences. Confirmed by reading /etc/passwd.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2011-3315" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2011-3315</a></li>
+</ul>
+{% endraw %}

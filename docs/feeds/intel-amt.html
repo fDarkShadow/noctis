@@ -1,0 +1,31 @@
+---
+layout: doc
+catalog: true
+title: "Intel AMT vulnerability scanner — CVE-2017-5689"
+nav_title: "Intel AMT"
+description: "noctis detects 1 Intel AMT vulnerability (CVE-2017-5689) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/intel-amt.html"
+source_path: "tests/vulnerabilities/intel-amt"
+---
+{% raw %}
+<h1>Intel AMT — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Intel AMT, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/intel-amt">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2017-5689">Intel AMT Digest Authentication Bypass (CVE-2017-5689)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-5689" rel="nofollow">CVE-2017-5689</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/intel-amt/CVE-2017-5689.yaml"><code>tests/vulnerabilities/intel-amt/CVE-2017-5689.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Intel AMT/ISM/SBT for the empty-Digest-response authentication bypass. A Digest Authorization header with an empty response hash authenticates as the admin account. Proven as a differential: empty response accepted (200) while a non-empty wrong response is rejected (401).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-5689" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-5689</a></li>
+<li><a href="https://www.intel.com/content/www/us/en/support/articles/000025619/software.html" rel="nofollow">https://www.intel.com/content/www/us/en/support/articles/000025619/software.html</a></li>
+<li><a href="https://www.embedi.org/blog/silent-bob-is-silent/" rel="nofollow">https://www.embedi.org/blog/silent-bob-is-silent/</a></li>
+</ul>
+{% endraw %}

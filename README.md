@@ -156,6 +156,8 @@ cargo build --release
 
 # Start the daemon
 ./target/release/noctis serve --host 0.0.0.0 --port 8080
+# (or: `cargo install noctis --locked`, then run `noctis serve` from the clone — the
+#  crates.io package is the engine only, the feeds are the repository's tests/ tree)
 
 # Submit a scan (REST API)
 curl -s -X POST http://localhost:8080/scans \

@@ -1,0 +1,30 @@
+---
+layout: doc
+catalog: true
+title: "Elite Bulletin Board vulnerability scanner — CVE-2012-5874"
+nav_title: "Elite Bulletin Board"
+description: "noctis detects 1 Elite Bulletin Board vulnerability (CVE-2012-5874) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/elite-bulletin-board.html"
+source_path: "tests/vulnerabilities/elite-bulletin-board"
+---
+{% raw %}
+<h1>Elite Bulletin Board — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Elite Bulletin Board, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/elite-bulletin-board">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2012-5874">Elite Bulletin Board Multiple SQL Injection (CVE-2012-5874)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-5874" rel="nofollow">CVE-2012-5874</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/elite-bulletin-board/CVE-2012-5874.yaml"><code>tests/vulnerabilities/elite-bulletin-board/CVE-2012-5874.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Elite Bulletin Board for unauthenticated SQL injection via the URL path appended after viewtopic.php. The landing page identifies the product, then a URL-encoded SQLi payload triggers a MySQL backend error referencing includes/db.php and &quot;MySQL server&quot;, confirming the injection. QoD 75.</p>
+<p>Scope note: the upstream NASL also probes the &quot;/ebbv&quot; and &quot;/ebbv2&quot; install subdirectories and requires an HTTP 200 on the landing page before injecting. This feed probes the document root (&quot;/index.php&quot;) only, which covers the default (root) install; a non-default subdirectory install would not be detected. This is an accepted narrowing of the detection surface.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-5874" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2012-5874</a></li>
+</ul>
+{% endraw %}

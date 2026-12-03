@@ -1,0 +1,48 @@
+---
+layout: doc
+catalog: true
+title: "PaperCut vulnerability scanner — CVE-2023-27350 and 1 more"
+nav_title: "PaperCut"
+description: "noctis detects 2 PaperCut vulnerabilities (CVE-2023-27351, CVE-2023-27350) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/papercut.html"
+source_path: "tests/vulnerabilities/papercut"
+---
+{% raw %}
+<h1>PaperCut — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for PaperCut, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/papercut">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2023-27350">PaperCut MF/NG SetupCompleted Auth Bypass (CVE-2023-27350)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-27350" rel="nofollow">CVE-2023-27350</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/papercut/CVE-2023-27350.yaml"><code>tests/vulnerabilities/papercut/CVE-2023-27350.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests PaperCut MF/NG for the SetupCompleted authentication bypass. A benign, read-only GET of /app?service=page/SetupCompleted without any session cookie reaches the authenticated admin page on a vulnerable server, while a patched server redirects to the login form. Detection only — no settings are changed and the scripting/RCE chain is never exercised (QoD 75).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-27350" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-27350</a></li>
+<li><a href="https://www.zerodayinitiative.com/advisories/ZDI-23-233/" rel="nofollow">https://www.zerodayinitiative.com/advisories/ZDI-23-233/</a></li>
+<li><a href="https://www.papercut.com/kb/Main/PO-1216-and-PO-1219" rel="nofollow">https://www.papercut.com/kb/Main/PO-1216-and-PO-1219</a></li>
+</ul>
+
+<h2 id="CVE-2023-27351">PaperCut NG/MF Auth Bypass (CVE-2023-27351)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-27351" rel="nofollow">CVE-2023-27351</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.2</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/papercut/CVE-2023-27351.yaml"><code>tests/vulnerabilities/papercut/CVE-2023-27351.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests PaperCut NG/MF for the SecurityRequestFilter authentication bypass. Appending &quot;;/keepalive&quot; to privileged REST API paths bypasses auth, allowing unauthenticated user creation and export. Confirmed by a two-call bypass chain whose second call returns serialized user data (QoD 75).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-27351" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-27351</a></li>
+<li><a href="https://www.zerodayinitiative.com/advisories/ZDI-23-232/" rel="nofollow">https://www.zerodayinitiative.com/advisories/ZDI-23-232/</a></li>
+<li><a href="https://www.papercut.com/kb/Main/PO-1216-and-PO-1219" rel="nofollow">https://www.papercut.com/kb/Main/PO-1216-and-PO-1219</a></li>
+</ul>
+{% endraw %}

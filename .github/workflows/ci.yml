@@ -42,6 +42,10 @@ jobs:
         with:
           cache-on-failure: true
       - run: cargo test --locked
+      # The crate published to crates.io on release holds only what Cargo.toml's
+      # `include` lists: build it from that package so a missing file fails here.
+      - name: crates.io package builds
+        run: cargo package --locked
 
   audit:
     name: Dependency audit

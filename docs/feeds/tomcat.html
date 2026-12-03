@@ -1,0 +1,115 @@
+---
+layout: doc
+catalog: true
+title: "Tomcat vulnerability scanner — CVE-2009-3099 and 11 more"
+nav_title: "Tomcat"
+description: "noctis detects 6 Tomcat vulnerabilities (CVE-2025-24813, CVE-2020-1938, CVE-2018-11759, CVE-2017-12617…) with open-source YAML checks that prove the bug on…"
+permalink: "/feeds/tomcat.html"
+source_path: "tests/vulnerabilities/tomcat"
+---
+{% raw %}
+<h1>Tomcat — 6 vulnerability checks</h1>
+<p>noctis ships 6 vulnerability checks for Tomcat, covering 12 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/tomcat">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2020-1938">Apache Tomcat AJP Ghostcat file read (CVE-2020-1938)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-1938" rel="nofollow">CVE-2020-1938</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>ajp13</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>tcp_dialogue</code>, <code>sleep</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/tomcat/CVE-2020-1938.yaml"><code>tests/vulnerabilities/tomcat/CVE-2020-1938.yaml</code></a></td></tr>
+</tbody></table>
+<p>The Apache Tomcat AJP connector accepts unauthenticated requests carrying javax.servlet.include.* attributes, letting a remote attacker read (or, with an upload primitive, include as JSP) any file under a webapp directory. The feed reads /WEB-INF/web.xml through the AJP connector to confirm it.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-1938" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2020-1938</a></li>
+<li><a href="https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.31" rel="nofollow">https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.31</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+</ul>
+
+<h2 id="CVE-2025-24813">Apache Tomcat Partial PUT Session File Write (CVE-2025-24813)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-24813" rel="nofollow">CVE-2025-24813</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/tomcat/CVE-2025-24813.yaml"><code>tests/vulnerabilities/tomcat/CVE-2025-24813.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Apache Tomcat for the file-write phase of the partial PUT + session deserialization RCE chain. When DefaultServlet is configured with readonly=false (or partial PUT is enabled), a PUT request with a Content-Range header can write an arbitrary .session file into Tomcat&#x27;s session persistence store. A subsequent GET with a JSESSIONID cookie matching the filename triggers Java deserialization of that file, enabling remote code execution. Actively exploited by Chinese-nexus actors since March 2025; CISA KEV added 2025-04-01. Detection: send a partial PUT to a probe .session path — vulnerable servers accept it (201 Created); patched servers reject PUT entirely (405).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-24813" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2025-24813</a></li>
+<li><a href="https://lists.apache.org/thread/j5fkjv2k477os90nczf2v9l61fb0kkgq" rel="nofollow">https://lists.apache.org/thread/j5fkjv2k477os90nczf2v9l61fb0kkgq</a></li>
+<li><a href="https://scrapco.de/blog/analysis-of-cve-2025-24813-apache-tomcat-path-equivalence-rce.html" rel="nofollow">https://scrapco.de/blog/analysis-of-cve-2025-24813-apache-tomcat-path-equivalence-rce.html</a></li>
+<li><a href="https://github.com/absholi7ly/POC-CVE-2025-24813" rel="nofollow">https://github.com/absholi7ly/POC-CVE-2025-24813</a></li>
+</ul>
+
+<h2 id="CVE-2009-3099">Apache Tomcat Server Administration Default/Hardcoded Credentials (CVE-2009-3099)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2009-3099" rel="nofollow">CVE-2009-3099</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2009-3548" rel="nofollow">CVE-2009-3548</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2009-3843" rel="nofollow">CVE-2009-3843</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2009-4188" rel="nofollow">CVE-2009-4188</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2009-4189" rel="nofollow">CVE-2009-4189</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2010-0557" rel="nofollow">CVE-2010-0557</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2010-4094" rel="nofollow">CVE-2010-4094</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>default-credentials</code> — Default credentials</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code>, <code>script</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/tomcat/CVE-2009-3099.yaml"><code>tests/vulnerabilities/tomcat/CVE-2009-3099.yaml</code></a></td></tr>
+</tbody></table>
+<p>The Apache Tomcat Server Administration application accepts default or known hardcoded credentials. The check logs in to /admin/ via j_security_check with the default admin:admin credential and confirms it reaches the authenticated administration UI (/admin/banner.jsp), proving default-credential access rather than mere product presence.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2009-3099" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2009-3099</a></li>
+</ul>
+
+<h2 id="CVE-2018-11759">Apache Tomcat JK Connector (mod_jk) &lt; 1.2.46 Access Control Bypass (CVE-2018-11759)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-11759" rel="nofollow">CVE-2018-11759</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/tomcat/CVE-2018-11759.yaml"><code>tests/vulnerabilities/tomcat/CVE-2018-11759.yaml</code></a></td></tr>
+</tbody></table>
+<p>Apache Tomcat JK Connector (mod_jk) 1.2.0 through 1.2.44 normalises the request path incorrectly before matching it to the URI-worker map, so a specially crafted request bypasses the access controls configured in httpd and reaches functionality that was not meant to be exposed through the reverse proxy. The check confirms that a status worker (/jkstatus or /manager.jk) is denied by httpd (403/401), then requests the same URL with a trailing &#x27;;&#x27; and verifies that the protected JK Status Manager page is returned.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-11759" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-11759</a></li>
+<li><a href="https://tomcat.apache.org/connectors-doc/miscellaneous/changelog.html" rel="nofollow">https://tomcat.apache.org/connectors-doc/miscellaneous/changelog.html</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2018/CVE-2018-11759.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2018/CVE-2018-11759.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2017-12617">Apache Tomcat Writable DefaultServlet JSP Upload (CVE-2017-12617)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-12617" rel="nofollow">CVE-2017-12617</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.1</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/tomcat/CVE-2017-12617.yaml"><code>tests/vulnerabilities/tomcat/CVE-2017-12617.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the vulnerable condition behind CVE-2017-12617: Apache Tomcat with the DefaultServlet configured writable (readonly=false). On such a server an unauthenticated PUT to a `*.jsp/` path (the trailing-slash bypass of the JspServlet mapping) writes a file into the webroot, which an attacker uses to drop a JSP web shell and reach remote code execution.</p>
+<p>Detection is a benign write-then-read differential, not exploitation. The feed generates a per-run random token, PUTs an INERT text file (no scriptlet, no code) named `&lt;token&gt;.jsp/` whose body carries that token, then GETs the file back and confirms the server returned ITS OWN token. A vulnerable server accepts the PUT (201 Created) and serves the inert bytes back; a patched or read-only server rejects the PUT (403/409) and the subsequent GET is 404, so nothing matches. No code is written or executed on the target.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-12617" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-12617</a></li>
+<li><a href="https://github.com/cyberheartmi9/CVE-2017-12617" rel="nofollow">https://github.com/cyberheartmi9/CVE-2017-12617</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-12617.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-12617.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2017-12615">Apache Tomcat Writable DefaultServlet PUT (CVE-2017-12615)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-12615" rel="nofollow">CVE-2017-12615</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.1</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/tomcat/CVE-2017-12615.yaml"><code>tests/vulnerabilities/tomcat/CVE-2017-12615.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects Apache Tomcat configured with DefaultServlet readonly=false, which lets an unauthenticated HTTP PUT write a file into the webroot. On Windows this is escalated to remote code execution by uploading a JSP, but the root cause — and what this feed detects — is the write-enabled default servlet itself.</p>
+<p>Detection is non-exploitative: the feed PUTs a BENIGN, inert text file whose content is a unique per-run random token, then GETs it back. A vulnerable server accepts the PUT (2xx) and serves our exact token back on GET; a patched/default server rejects the PUT (403/404/405) and the file is not retrievable. The confirmed signal is that OUR uploaded benign content is reflected back (write capability proven) — no code is uploaded and no command is executed. The token is unique per run, so the match is on our reflected input rather than any server-side constant.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-12615" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-12615</a></li>
+<li><a href="https://lists.apache.org/thread/8gq7hf2j8o2bo6rpmodb7gxk8rw4q3vl" rel="nofollow">https://lists.apache.org/thread/8gq7hf2j8o2bo6rpmodb7gxk8rw4q3vl</a></li>
+</ul>
+{% endraw %}

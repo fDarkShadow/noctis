@@ -1,0 +1,46 @@
+---
+layout: doc
+catalog: true
+title: "ClipBucket vulnerability scanner — CVE-2012-5849"
+nav_title: "ClipBucket"
+description: "noctis detects 2 ClipBucket vulnerabilities (CVE-2012-6644, CVE-2012-6643, CVE-2012-6642, CVE-2012-5849) with open-source YAML checks that prove the bug on…"
+permalink: "/feeds/clipbucket.html"
+source_path: "tests/vulnerabilities/clipbucket"
+---
+{% raw %}
+<h1>ClipBucket — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for ClipBucket, covering 4 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/clipbucket">Feeds on GitHub</a></p>
+
+<h2 id="clipbucket-multiple-vulns">ClipBucket Multiple Vulnerabilities — videos.php SQL injection (CVE-2012-6642)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-6642" rel="nofollow">CVE-2012-6642</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2012-6643" rel="nofollow">CVE-2012-6643</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2012-6644" rel="nofollow">CVE-2012-6644</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/clipbucket/clipbucket-multiple-vulns.yaml"><code>tests/vulnerabilities/clipbucket/clipbucket-multiple-vulns.yaml</code></a></td></tr>
+</tbody></table>
+<p>Sends GET /videos.php?cat=all&amp;seo_cat_name=&amp;sort=most_recent&amp;time=1%27SQL-Injection-Test and reports when the response is a 200 containing a MySQL syntax error that reflects the injected marker, showing the `time` parameter reaches the SQL query.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-6642" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2012-6642</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-6643" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2012-6643</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-6644" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2012-6644</a></li>
+<li><a href="http://packetstormsecurity.org/files/108489" rel="nofollow">http://packetstormsecurity.org/files/108489</a></li>
+</ul>
+
+<h2 id="CVE-2012-5849">ClipBucket SQL Injection (view_page.php pid parameter)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-5849" rel="nofollow">CVE-2012-5849</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/clipbucket/CVE-2012-5849.yaml"><code>tests/vulnerabilities/clipbucket/CVE-2012-5849.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects CVE-2012-5849 by sending the OpenVAS UNION SELECT payload to the view_page.php endpoint and confirming the reflected SQL-Injection-Test marker on a 200 ClipBucket page.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2012-5849" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2012-5849</a></li>
+</ul>
+{% endraw %}

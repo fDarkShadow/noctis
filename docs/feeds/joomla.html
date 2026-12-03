@@ -1,0 +1,119 @@
+---
+layout: doc
+catalog: true
+title: "Joomla! vulnerability scanner — CVE-2010-1602 and 10 more"
+nav_title: "Joomla!"
+description: "noctis detects 7 Joomla! vulnerabilities (CVE-2023-23752, CVE-2017-8917, CVE-2015-8562, CVE-2015-7899…) with open-source YAML checks that prove the bug on…"
+permalink: "/feeds/joomla.html"
+source_path: "tests/vulnerabilities/joomla"
+---
+{% raw %}
+<h1>Joomla! — 7 vulnerability checks</h1>
+<p>noctis ships 7 vulnerability checks for Joomla!, covering 11 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/joomla">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2015-8562">CVE-2015-8562 — Joomla! 1.5.0 - 3.4.5 session object injection RCE (User-Agent / X-Forwarded-For)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-8562" rel="nofollow">CVE-2015-8562</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>tcp_connect</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/joomla/CVE-2015-8562.yaml"><code>tests/vulnerabilities/joomla/CVE-2015-8562.yaml</code></a></td></tr>
+</tbody></table>
+<p>Joomla! 1.5.0 through 3.4.5 store the unfiltered User-Agent / X-Forwarded-For header in the database-backed session. A header ending in a 4-byte UTF-8 character truncates the serialized session in MySQL, so the injected `}__…|O:21:&quot;JDatabaseDriverMysqli&quot;…` object is unserialized on the next request and its SimplePie gadget passes attacker code to assert(). The feed injects a benign `print(&quot;&lt;marker&gt;&quot;.(A*B));exit` and confirms the server-computed product.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-8562" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-8562</a></li>
+<li><a href="https://developer.joomla.org/security-centre/630-20151214-core-remote-code-execution-vulnerability.html" rel="nofollow">https://developer.joomla.org/security-centre/630-20151214-core-remote-code-execution-vulnerability.html</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/joomla_http_header_rce.rb" rel="nofollow">https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/joomla_http_header_rce.rb</a></li>
+</ul>
+
+<h2 id="CVE-2017-8917">CVE-2017-8917 — Joomla! &lt; 3.7.1 SQLi Vulnerability (CVSS 7.5)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-8917" rel="nofollow">CVE-2017-8917</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code>, <code>script</code>, <code>tcp_connect</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/joomla/CVE-2017-8917.yaml"><code>tests/vulnerabilities/joomla/CVE-2017-8917.yaml</code></a></td></tr>
+</tbody></table>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-8917" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-8917</a></li>
+</ul>
+
+<h2 id="CVE-2015-7297">Joomla! 3.2.0 - 3.4.4 SQLi Vulnerability - Active Check</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7297" rel="nofollow">CVE-2015-7297</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7857" rel="nofollow">CVE-2015-7857</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7858" rel="nofollow">CVE-2015-7858</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7859" rel="nofollow">CVE-2015-7859</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7899" rel="nofollow">CVE-2015-7899</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/joomla/CVE-2015-7297.yaml"><code>tests/vulnerabilities/joomla/CVE-2015-7297.yaml</code></a></td></tr>
+</tbody></table>
+<p>Active detection of Joomla! 3.2.0 - 3.4.4 SQLi Vulnerability - Active Check — ported from OpenVAS NASL 2015/joomla/gb_joomla_sqli_cve_2015_7297.nasl; sends the real exploit payload and confirms the response.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7297" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-7297</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7857" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-7857</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7858" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-7858</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7859" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-7859</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-7899" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-7899</a></li>
+</ul>
+
+<h2 id="CVE-2015-4654">Joomla! EQ Event Calendar component SQL Injection Vulnerability</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-4654" rel="nofollow">CVE-2015-4654</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/joomla/CVE-2015-4654.yaml"><code>tests/vulnerabilities/joomla/CVE-2015-4654.yaml</code></a></td></tr>
+</tbody></table>
+<p>Active detection of Joomla! EQ Event Calendar component SQL Injection Vulnerability — ported from OpenVAS NASL 2015/gb_joomla_eq_event_calendar_sql_inj_vuln.nasl; sends the real exploit payload and confirms the response.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-4654" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-4654</a></li>
+</ul>
+
+<h2 id="CVE-2010-1602">Joomla! ZiMB Comment component &#x27;controller&#x27; Local File Inclusion (CVE-2010-1602)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2010-1602" rel="nofollow">CVE-2010-1602</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/joomla/CVE-2010-1602.yaml"><code>tests/vulnerabilities/joomla/CVE-2010-1602.yaml</code></a></td></tr>
+</tbody></table>
+<p>Exploits the unauthenticated local file inclusion in the Joomla! ZiMB Comment component (com_zimbcomment &lt;= 0.8.1): a `controller=../…/etc/passwd%00` request either returns the file&#x27;s content, or — where PHP refuses the NUL byte — makes require_once fail with an error quoting the attacker-supplied include path.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2010-1602" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2010-1602</a></li>
+<li><a href="https://www.exploit-db.com/exploits/12283" rel="nofollow">https://www.exploit-db.com/exploits/12283</a></li>
+</ul>
+
+<h2 id="CVE-2010-4769">Joomla! com_jimtawl Local File Inclusion (CVE-2010-4769)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2010-4769" rel="nofollow">CVE-2010-4769</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/joomla/CVE-2010-4769.yaml"><code>tests/vulnerabilities/joomla/CVE-2010-4769.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests the Joomla! com_jimtawl component for the unauthenticated local file inclusion in its `task` parameter. A `../`-sequence payload terminated by a null byte includes a world-readable system file (/etc/passwd or win.ini / boot.ini); the leaked file content, absent from a control request for a non-existent file, confirms the vulnerability (CVE-2010-4769).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2010-4769" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2010-4769</a></li>
+<li><a href="http://www.securityfocus.com/bid/44992" rel="nofollow">http://www.securityfocus.com/bid/44992</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2010/CVE-2010-4769.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2010/CVE-2010-4769.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2023-23752">Joomla! Unauthenticated REST API Config Disclosure — DB Credentials (CVE-2023-23752)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-23752" rel="nofollow">CVE-2023-23752</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-medium">medium</span> · CVSS 5.3</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/joomla/CVE-2023-23752.yaml"><code>tests/vulnerabilities/joomla/CVE-2023-23752.yaml</code></a></td></tr>
+</tbody></table>
+{% endraw %}

@@ -1,0 +1,84 @@
+---
+layout: doc
+catalog: true
+title: "TerraMaster vulnerability scanner — CVE-2020-15568"
+nav_title: "TerraMaster"
+description: "noctis detects 4 TerraMaster vulnerabilities (CVE-2022-24990, CVE-2021-45842, CVE-2021-45839, CVE-2020-35665…) with open-source YAML checks that prove the…"
+permalink: "/feeds/terramaster.html"
+source_path: "tests/vulnerabilities/terramaster"
+---
+{% raw %}
+<h1>TerraMaster — 4 vulnerability checks</h1>
+<p>noctis ships 4 vulnerability checks for TerraMaster, covering 36 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/terramaster">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2020-15568">TerraMaster TOS exportUser.php Unauthenticated RCE (CVE-2020-15568)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-15568" rel="nofollow">CVE-2020-15568</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>tcp_connect</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/terramaster/CVE-2020-15568.yaml"><code>tests/vulnerabilities/terramaster/CVE-2020-15568.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the TerraMaster TOS (4.1.24 and earlier) unauthenticated code injection in /include/exportUser.php, where cla=application&amp;func=_exec passes the `opt` parameter to exec() as root. Confirmation writes an inert per-run text marker whose content only a real shell can produce (empty $() collapse), reads it back over HTTP, and removes it. When OOB is configured, a blind curl/wget callback covers devices where the read-back is not possible.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-15568" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2020-15568</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-15568.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-15568.yaml</a></li>
+</ul>
+
+<h2 id="terramaster-tos-logtable-rce">TerraMaster TOS logtable.php Unauthenticated Command Injection (CVE-2018-13354)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13329" rel="nofollow">CVE-2018-13329</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13330" rel="nofollow">CVE-2018-13330</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13331" rel="nofollow">CVE-2018-13331</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13332" rel="nofollow">CVE-2018-13332</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13333" rel="nofollow">CVE-2018-13333</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13334" rel="nofollow">CVE-2018-13334</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13335" rel="nofollow">CVE-2018-13335</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13336" rel="nofollow">CVE-2018-13336</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13337" rel="nofollow">CVE-2018-13337</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13338" rel="nofollow">CVE-2018-13338</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13349" rel="nofollow">CVE-2018-13349</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13350" rel="nofollow">CVE-2018-13350</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13351" rel="nofollow">CVE-2018-13351</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13352" rel="nofollow">CVE-2018-13352</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13353" rel="nofollow">CVE-2018-13353</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13354" rel="nofollow">CVE-2018-13354</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13355" rel="nofollow">CVE-2018-13355</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13356" rel="nofollow">CVE-2018-13356</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13357" rel="nofollow">CVE-2018-13357</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13358" rel="nofollow">CVE-2018-13358</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13359" rel="nofollow">CVE-2018-13359</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13360" rel="nofollow">CVE-2018-13360</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13361" rel="nofollow">CVE-2018-13361</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13418" rel="nofollow">CVE-2018-13418</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/terramaster/terramaster-tos-logtable-rce.yaml"><code>tests/vulnerabilities/terramaster/terramaster-tos-logtable-rce.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the TerraMaster TOS (3.1.03 and earlier) unauthenticated OS command injection in /include/ajax/logtable.php via the `Event` parameter (CVE-2018-13354), reported together with the other TOS 3.1.03 advisory CVEs as in the OpenVAS check. Confirmation writes an inert per-run text marker whose content only a real shell can compute (arithmetic expansion), reads it back over HTTP, and removes it. When OOB is configured, a blind curl/wget callback covers devices where the read-back is not possible.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13354" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-13354</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13329" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-13329</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-13418" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-13418</a></li>
+</ul>
+
+<h2 id="terramaster-tos-makecvs-rce">TerraMaster TOS makecvs.php Unauthenticated Command Injection (CVE-2020-35665)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-28184" rel="nofollow">CVE-2020-28184</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-28185" rel="nofollow">CVE-2020-28185</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-28186" rel="nofollow">CVE-2020-28186</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-28187" rel="nofollow">CVE-2020-28187</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-28188" rel="nofollow">CVE-2020-28188</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-28190" rel="nofollow">CVE-2020-28190</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-29189" rel="nofollow">CVE-2020-29189</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-35665" rel="nofollow">CVE-2020-35665</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>tcp_connect</code>, <code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/terramaster/terramaster-tos-makecvs-rce.yaml"><code>tests/vulnerabilities/terramaster/terramaster-tos-makecvs-rce.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects the TerraMaster TOS (4.2.06 and earlier) unauthenticated OS command injection in /include/makecvs.php via the `Event` parameter (CVE-2020-35665 / CVE-2020-28188), reported together with the other TOS December 2020 advisory CVEs as in the OpenVAS check. Confirmation writes an inert per-run text marker whose content only a real shell can produce (empty $() collapse), reads it back over HTTP, and removes it. When OOB is configured, a blind curl callback covers devices where the read-back is not possible.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-35665" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2020-35665</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-28188" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2020-28188</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/terramaster_unauth_rce_cve_2020_35665.rb" rel="nofollow">https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/terramaster_unauth_rce_cve_2020_35665.rb</a></li>
+</ul>
+
+<h2 id="terramaster-tos-nasips-info-disclosure">TerraMaster TOS &lt; 4.2.31 Unauthenticated NasIPS Information Disclosure (admin hash, CVE-2022-24990)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-24990" rel="nofollow">CVE-2022-24990</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-45839" rel="nofollow">CVE-2021-45839</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-45842" rel="nofollow">CVE-2021-45842</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>exposure</code> — Exposure</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/terramaster/terramaster-tos-nasips-info-disclosure.yaml"><code>tests/vulnerabilities/terramaster/terramaster-tos-nasips-info-disclosure.yaml</code></a></td></tr>
+</tbody></table>
+<p>TerraMaster TOS 4.2.29 and earlier answer GET /module/api.php?mobile/webNasIPS (and mobile/wapNasIPS) sent with `User-Agent: TNAS` without authentication, returning the first administrator&#x27;s password hash (PWD), MAC and internal IP addresses and firmware version. The leaked hash lets an attacker forge the API&#x27;s authentication headers and chain to unauthenticated RCE as root (CVE-2022-24989 createRaid). This feed sends the two read-only GETs and reports which fields leaked, never the hash itself.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-24990" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2022-24990</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-45839" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-45839</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-45842" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2021-45842</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="nofollow">https://www.cisa.gov/known-exploited-vulnerabilities-catalog</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-24990.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2022/CVE-2022-24990.yaml</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/terramaster_unauth_rce_cve_2022_24990.rb" rel="nofollow">https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/linux/http/terramaster_unauth_rce_cve_2022_24990.rb</a></li>
+</ul>
+{% endraw %}

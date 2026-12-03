@@ -1,0 +1,154 @@
+---
+layout: doc
+catalog: true
+title: "WordPress vulnerability scanner — CVE-2014-8877"
+nav_title: "WordPress"
+description: "noctis detects 8 WordPress vulnerabilities (CVE-2024-12209, CVE-2022-1119, CVE-2021-39316, CVE-2020-25213…) with open-source YAML checks that prove the bug…"
+permalink: "/feeds/wordpress.html"
+source_path: "tests/vulnerabilities/wordpress"
+---
+{% raw %}
+<h1>WordPress — 8 vulnerability checks</h1>
+<p>noctis ships 8 vulnerability checks for WordPress, covering 53 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/wordpress">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2014-8877">WordPress CM Download Manager CMDsearch PHP Code Injection (CVE-2014-8877)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-8877" rel="nofollow">CVE-2014-8877</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wordpress/CVE-2014-8877.yaml"><code>tests/vulnerabilities/wordpress/CVE-2014-8877.yaml</code></a></td></tr>
+</tbody></table>
+<p>The CM Download Manager plugin for WordPress (before 2.0.4) pastes the unauthenticated `CMDsearch` parameter of /cmdownloads/ into the body of a create_function() call, inside a double-quoted PHP string, after stripslashes(). A double quote breaks out of the string and arbitrary PHP code runs on the server (fixed in 2.0.4).</p>
+<p>This check injects &quot;.print(&quot;NOCTIS&quot;.(A*B)).&quot; with random A and B and confirms that the PHP-computed marker NOCTIS&lt;A*B&gt; is printed in the page.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-8877" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-8877</a></li>
+<li><a href="https://seclists.org/bugtraq/2014/Nov/103" rel="nofollow">https://seclists.org/bugtraq/2014/Nov/103</a></li>
+<li><a href="https://www.exploit-db.com/exploits/35324" rel="nofollow">https://www.exploit-db.com/exploits/35324</a></li>
+<li><a href="https://nmap.org/nsedoc/scripts/http-vuln-cve2014-8877" rel="nofollow">https://nmap.org/nsedoc/scripts/http-vuln-cve2014-8877</a></li>
+</ul>
+
+<h2 id="CVE-2018-17207">WordPress Duplicator Plugin &lt; 1.2.42 Leftover Installer Remote Code Execution (CVE-2018-17207)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-17207" rel="nofollow">CVE-2018-17207</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>script</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wordpress/CVE-2018-17207.yaml"><code>tests/vulnerabilities/wordpress/CVE-2018-17207.yaml</code></a></td></tr>
+</tbody></table>
+<p>Snap Creek Duplicator (WordPress plugin) before 1.2.42 leaves installer.php / installer-backup.php reachable after a migration. An unauthenticated attacker can run the installer&#x27;s database setup step and inject PHP code into wp-config.php, achieving remote code execution. This check requests both installer files under the web root and the common WordPress subdirectories (GET, then POST action_step=1), confirms the Duplicator installer page and extracts its version; an exposed installer older than 1.2.42 is reported. The code-injection step itself is not sent: it overwrites the site&#x27;s wp-config.php database settings and would break the target.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-17207" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2018-17207</a></li>
+<li><a href="https://www.synacktiv.com/posts/exploit/wordpress-duplicator-plugin-arbitrary-code-execution.html" rel="nofollow">https://www.synacktiv.com/posts/exploit/wordpress-duplicator-plugin-arbitrary-code-execution.html</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2018/CVE-2018-17207.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2018/CVE-2018-17207.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2020-25213">WordPress File Manager Plugin Unauthenticated Arbitrary File Upload (CVE-2020-25213)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-25213" rel="nofollow">CVE-2020-25213</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wordpress/CVE-2020-25213.yaml"><code>tests/vulnerabilities/wordpress/CVE-2020-25213.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests the WordPress File Manager plugin for the unauthenticated arbitrary file write that underpins CVE-2020-25213. The plugin ships the bundled elFinder library with its `connector.minimal.php` endpoint reachable without authentication; the vulnerable versions (&lt;= 6.8) accept elFinder `cmd=upload` requests, letting an unauthenticated attacker drop files under wp-content/plugins/wp-file-manager/lib/files/ — the real-world exploit uploads a PHP webshell there. Detection (inert, write-free of code): this feed performs a benign write-then-read differential. It uploads a harmless text file whose body is a per-run random token ({{oob_token}}, no PHP, no code) via the unauthenticated connector, then reads the file back from the plugin&#x27;s lib/files/ directory and matches the same token. Only a target where the unauthenticated connector genuinely accepted and stored the upload will echo the token back — a patched install (connector removed / access-restricted) returns 403/404 and the read-back fails, so no finding is produced. The match keys on the scanner-generated token, never on a mock-only marker. Actively exploited in the wild; CISA KEV added 2021-11-03.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-25213" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2020-25213</a></li>
+<li><a href="https://github.com/mansoorr123/wp-file-manager-CVE-2020-25213" rel="nofollow">https://github.com/mansoorr123/wp-file-manager-CVE-2020-25213</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-25213.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-25213.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2017-16562">WordPress UserPro Plugin &lt; 4.9.17.1 Authentication Bypass (CVE-2017-16562)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-16562" rel="nofollow">CVE-2017-16562</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>tcp_connect</code>, <code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wordpress/CVE-2017-16562.yaml"><code>tests/vulnerabilities/wordpress/CVE-2017-16562.yaml</code></a></td></tr>
+</tbody></table>
+<p>The UserPro plugin for WordPress (through 4.9.17) logs any visitor in as the `admin` account when the request carries `?up_auto_log=true`: the plugin calls wp_set_auth_cookie() for the user named `admin` without checking anything, so an unauthenticated attacker gets a full administrator session.</p>
+<p>Ported from the OpenVAS NVT `2017/wordpress/gb_wordpress_userpro_auth_bypass.nasl` (OID 1.3.6.1.4.1.25623.1.0.113055, GPL-2.0-only). The NASL stops at the `Set-Cookie: wordpress_logged_in...admin` header. This feed goes further and proves the bypass end to end, read-only: 1. GET &lt;dir&gt;/?up_auto_log=true without any cookie (raw HTTP/1.0, so every Set-Cookie header is kept) and collect the wordpress_* cookies issued. 2. Replay them on &lt;dir&gt;/wp-admin/profile.php: only a real admin session gets the profile form showing user_login &quot;admin&quot; (QoD 75). A server that issues the cookie but whose session does not open wp-admin still gets the NASL-level finding (QoD 70). 3. Log the session out with the nonce taken from the admin bar, so the session token the bypass created is destroyed (the evidence says whether it was). Better than the NASL: it does not depend on a prior WordPress detection (it tries the web root plus /wordpress and /blog), and its main finding is confirmed admin access rather than a cookie name. Only read-only pages are requested. The bypass itself makes WordPress store a session token for &#x27;admin&#x27;; it is removed by the logout on the confirmed path, but stays until expiry on the cookie-only path (no admin page, so no logout nonce).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2017-16562" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2017-16562</a></li>
+<li><a href="https://www.exploit-db.com/exploits/43117" rel="nofollow">https://www.exploit-db.com/exploits/43117</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-16562.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2017/CVE-2017-16562.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2019-10692">WordPress WP Google Maps Plugin &lt; 7.11.18 Unauthenticated SQL Injection (CVE-2019-10692)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-10692" rel="nofollow">CVE-2019-10692</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wordpress/CVE-2019-10692.yaml"><code>tests/vulnerabilities/wordpress/CVE-2019-10692.yaml</code></a></td></tr>
+</tbody></table>
+<p>The WP Google Maps plugin for WordPress before 7.11.18 does not sanitise the `fields` parameter of its REST API markers route (includes/class.rest-api.php) before using it in a SELECT statement, allowing unauthenticated SQL injection. This check injects a benign arithmetic expression with random operands as a column alias and reports only when the database-computed product is returned under that alias. QoD 75.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2019-10692" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2019-10692</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-10692.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2019/CVE-2019-10692.yaml</a></li>
+<li><a href="https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/wp_google_maps_sqli.rb" rel="nofollow">https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/admin/http/wp_google_maps_sqli.rb</a></li>
+</ul>
+
+<h2 id="CVE-2007-6369">WordPress Multiple Plugins / Themes Directory Traversal / File Download</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2007-6369" rel="nofollow">CVE-2007-6369</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2012-0896" rel="nofollow">CVE-2012-0896</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2013-7240" rel="nofollow">CVE-2013-7240</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-4577" rel="nofollow">CVE-2014-4577</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-4940" rel="nofollow">CVE-2014-4940</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-4941" rel="nofollow">CVE-2014-4941</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-5187" rel="nofollow">CVE-2014-5187</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-5368" rel="nofollow">CVE-2014-5368</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-8799" rel="nofollow">CVE-2014-8799</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-9119" rel="nofollow">CVE-2014-9119</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-9734" rel="nofollow">CVE-2014-9734</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1000005" rel="nofollow">CVE-2015-1000005</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1000006" rel="nofollow">CVE-2015-1000006</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1000007" rel="nofollow">CVE-2015-1000007</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1000010" rel="nofollow">CVE-2015-1000010</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1000012" rel="nofollow">CVE-2015-1000012</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-1579" rel="nofollow">CVE-2015-1579</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-4414" rel="nofollow">CVE-2015-4414</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-4694" rel="nofollow">CVE-2015-4694</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-4703" rel="nofollow">CVE-2015-4703</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-4704" rel="nofollow">CVE-2015-4704</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-5468" rel="nofollow">CVE-2015-5468</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-5469" rel="nofollow">CVE-2015-5469</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-5471" rel="nofollow">CVE-2015-5471</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-5472" rel="nofollow">CVE-2015-5472</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-5609" rel="nofollow">CVE-2015-5609</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-9406" rel="nofollow">CVE-2015-9406</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-9470" rel="nofollow">CVE-2015-9470</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-9480" rel="nofollow">CVE-2015-9480</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2016-10924" rel="nofollow">CVE-2016-10924</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2016-10956" rel="nofollow">CVE-2016-10956</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2017-1002008" rel="nofollow">CVE-2017-1002008</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-16283" rel="nofollow">CVE-2018-16283</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-16299" rel="nofollow">CVE-2018-16299</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-7422" rel="nofollow">CVE-2018-7422</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2018-9118" rel="nofollow">CVE-2018-9118</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2019-14205" rel="nofollow">CVE-2019-14205</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2019-14206" rel="nofollow">CVE-2019-14206</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2019-9618" rel="nofollow">CVE-2019-9618</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-11738" rel="nofollow">CVE-2020-11738</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-39316" rel="nofollow">CVE-2021-39316</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-1119" rel="nofollow">CVE-2022-1119</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-12209" rel="nofollow">CVE-2024-12209</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.8</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wordpress/CVE-2007-6369.yaml"><code>tests/vulnerabilities/wordpress/CVE-2007-6369.yaml</code></a></td></tr>
+</tbody></table>
+<p>Multiple WordPress plugins and themes are prone to a directory traversal / arbitrary file download vulnerability. An unauthenticated attacker supplies a URL-encoded traversal payload in the vulnerable plugin&#x27;s `file` query-string parameter and retrieves wp-config.php (disclosing the WordPress database credentials) or /etc/passwd.</p>
+<p>This check sends the real NASL request — an unauthenticated GET with the traversal in the `file` query parameter — and confirms the leak by requiring HTTP 200 plus DB_NAME, DB_USER and DB_PASSWORD together in the body, or a root:...:0:0 line from /etc/passwd.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2007-6369" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2007-6369</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-9119" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-9119</a></li>
+</ul>
+
+<h2 id="CVE-2015-2196">WordPress Spider Event Calendar cat_id SQL Injection (CVE-2015-2196)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-2196" rel="nofollow">CVE-2015-2196</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.5</td></tr>
+<tr><th>Category</th><td><code>sqli</code> — SQL injection</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wordpress/CVE-2015-2196.yaml"><code>tests/vulnerabilities/wordpress/CVE-2015-2196.yaml</code></a></td></tr>
+</tbody></table>
+<p>The Webdorado Spider Event Calendar plugin for WordPress (1.4.9 and earlier) does not sanitise the `cat_id` parameter of the unauthenticated admin-ajax.php?action=spiderbigcalendar_month view before using it in an SQL query, allowing unauthenticated SQL injection.</p>
+<p>This check UNION-injects one synthetic calendar event whose title is a marker computed by the database (CONCAT of a hex prefix and A*B, with random A and B) and confirms the marker is rendered back. When that UNION shape does not fit, it falls back to a row-independent time-based check (derived table SLEEP, two random delays against a baseline request).</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2015-2196" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2015-2196</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2015/CVE-2015-2196.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2015/CVE-2015-2196.yaml</a></li>
+</ul>
+
+<h2 id="CVE-2014-1905">WordPress VideoWhisper Live Streaming Integration &lt; 4.29.5 Multiple Vulnerabilities (CVE-2014-1905, CVE-2014-1906, CVE-2014-1907, CVE-2014-1908)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-1905" rel="nofollow">CVE-2014-1905</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-1906" rel="nofollow">CVE-2014-1906</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-1907" rel="nofollow">CVE-2014-1907</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2014-1908" rel="nofollow">CVE-2014-1908</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-medium">medium</span> · CVSS 4.3</td></tr>
+<tr><th>Category</th><td><code>xss</code> — XSS</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>set_var</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/wordpress/CVE-2014-1905.yaml"><code>tests/vulnerabilities/wordpress/CVE-2014-1905.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests the VideoWhisper Live Streaming Integration plugin for WordPress (before 4.29.5) for the unauthenticated reflected XSS in ls/channel.php (n) and ls/lb_logout.php (message), CVE-2014-1906. Sends an inert per-run HTML tag and confirms it is reflected unescaped in the vulnerable markup. The same release fixes the unrestricted snapshot upload (CVE-2014-1905), the rtmp_login/logout traversals (CVE-2014-1907) and the path disclosure (CVE-2014-1908), which are reported with it.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-1905" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-1905</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-1906" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-1906</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-1907" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-1907</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2014-1908" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2014-1908</a></li>
+</ul>
+{% endraw %}

@@ -1,0 +1,34 @@
+---
+layout: doc
+catalog: true
+title: "Subversion vulnerability scanner — CVE-2004-0413"
+nav_title: "Subversion"
+description: "noctis detects 1 Subversion vulnerability (CVE-2004-0413) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/subversion.html"
+source_path: "tests/vulnerabilities/subversion"
+---
+{% raw %}
+<h1>Subversion — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Subversion, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/subversion">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2004-0413">Subversion svnserve &lt; 1.0.5 svn:// protocol parser integer overflow (CVE-2004-0413)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2004-0413" rel="nofollow">CVE-2004-0413</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>svn</code>, <code>subversion</code>, <code>svnserve</code></td></tr>
+<tr><th>Detection</th><td><code>tcp_open</code>, <code>script</code>, <code>tcp_send</code>, <code>tcp_close</code>, <code>set_var</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/subversion/CVE-2004-0413.yaml"><code>tests/vulnerabilities/subversion/CVE-2004-0413.yaml</code></a></td></tr>
+</tbody></table>
+<p>libsvn_ra_svn in Subversion before 1.0.5 trusts the length prefix of every string in the svn:// protocol: read_item() allocates `length + 1` bytes and then reads `length` bytes into it, so a huge length wraps the allocation size and overflows the heap of svnserve. A remote unauthenticated client can crash svnserve and possibly run code. Fixed in 1.0.5.</p>
+<p>Ported from the OpenVAS NVT `pre2008/subversion_1_0_5.nasl` (OID 1.3.6.1.4.1.25623.1.0.12284, GPL-2.0-only). The NASL sends, after the greeting, `( 2 ( edit-pipeline ) 24:svn://host/svn/VT-Testr0x )` — a 25-byte URL behind a 24-byte length — and greps the reply for `subversion-1.0.[0-4]`.</p>
+<p>How the detection works (both checked against the 1.0.4 / 1.0.5 sources): - Parser behaviour (the decisive signal). The fix commit rewrote read_item(): before 1.0.5 the string branch returns right after reading the string, so the byte that follows is consumed and never checked; from 1.0.5 on it must be whitespace, otherwise &quot;Malformed network data&quot; and svnserve closes the connection without writing anything. So the NASL&#x27;s off-by-one request is answered (`( failure ( ( 210005 ...&#x27;svn://host/svn/VT-Testr0&#x27; ...`) only by the vulnerable parser. Read-only, nothing is allocated beyond the 24 bytes; the overflow itself (a huge length) is never sent. - Source path (supporting evidence). svnserve 1.0.x writes the svn_error_t&#x27;s __FILE__ in every failure tuple and Subversion compiles sources as `$(abs_srcdir)/subversion/...`, so a tarball build leaks e.g. `/usr/src/subversion-1.0.4/subversion/svnserve/serve.c`. A second, well-formed request (correct length 25) collects it for the evidence; it is not required.</p>
+<p>Better than the NASL: - the decision rests on the fixed parser&#x27;s behaviour, not on the build directory name, so builds from a checkout or a renamed directory are found, and a distro 1.0.x package with the fix backported (still built in `subversion-1.0.4/`) is not flagged; - the greeting must be an svn:// greeting (`( success (`) and the answer to the off-by-one request must be an svn `failure`/`success` tuple; - it runs on every port the service scan reports as svn, not only 3690. Limit: only protocol-2 servers (0.37 / 1.0.x) answer the probe; early 0.x pre-releases that speak protocol 1 only are not reported.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2004-0413" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2004-0413</a></li>
+<li><a href="https://subversion.apache.org/security/CAN-2004-0413-advisory.txt" rel="nofollow">https://subversion.apache.org/security/CAN-2004-0413-advisory.txt</a></li>
+<li><a href="https://security-tracker.debian.org/tracker/CVE-2004-0413" rel="nofollow">https://security-tracker.debian.org/tracker/CVE-2004-0413</a></li>
+</ul>
+{% endraw %}

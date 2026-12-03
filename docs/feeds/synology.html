@@ -1,0 +1,66 @@
+---
+layout: doc
+catalog: true
+title: "Synology vulnerability scanner — CVE-2013-6955 and 5 more"
+nav_title: "Synology"
+description: "noctis detects 3 Synology vulnerabilities (CVE-2024-50631, CVE-2024-50630, CVE-2024-50629, CVE-2024-10445…) with open-source YAML checks that prove the bug…"
+permalink: "/feeds/synology.html"
+source_path: "tests/vulnerabilities/synology"
+---
+{% raw %}
+<h1>Synology — 3 vulnerability checks</h1>
+<p>noctis ships 3 vulnerability checks for Synology, covering 6 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/synology">Feeds on GitHub</a></p>
+
+<h2 id="beestation-sa-24-23">Synology BeeStation (BSM) Multiple Vulnerabilities (Synology-SA-24:23) — Active Check</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10441" rel="nofollow">CVE-2024-10441</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10445" rel="nofollow">CVE-2024-10445</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-50629" rel="nofollow">CVE-2024-50629</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/synology/beestation-sa-24-23.yaml"><code>tests/vulnerabilities/synology/beestation-sa-24-23.yaml</code></a></td></tr>
+</tbody></table>
+<p>Synology BeeStation (BSM) is prone to multiple vulnerabilities in the bundled Synology Drive Server. The SYNO.API.Auth.RedirectURI handler reflects the attacker-controlled redirect_url into the nginx response headers without CRLF sanitisation, so an unauthenticated POST injecting an X-Accel-Redirect header makes nginx serve an internal file — the Drive worker log (cloud-workerd.log) — whose embedded source-file names (.cpp.o) confirm the file disclosure on an exposed, unpatched instance.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10441" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-10441</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10445" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-10445</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-50629" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-50629</a></li>
+<li><a href="https://www.synology.com/security/advisory/Synology_SA_24_23" rel="nofollow">https://www.synology.com/security/advisory/Synology_SA_24_23</a></li>
+</ul>
+
+<h2 id="CVE-2013-6955">Synology DiskStation Manager (DSM) &#x27;imageSelector.cgi&#x27; SLICEUPLOAD RCE (CVE-2013-6955)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-6955" rel="nofollow">CVE-2013-6955</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/synology/CVE-2013-6955.yaml"><code>tests/vulnerabilities/synology/CVE-2013-6955.yaml</code></a></td></tr>
+</tbody></table>
+<p>Synology DSM 4.x appends the body of an unauthenticated SLICEUPLOAD request to the file named by the X-TMP-FILE header (/webman/imageSelector.cgi), allowing shell lines to be appended to /usr/syno/synoman/redirect.cgi and executed as root. The probe appends a self-deleting `echo NOCTIS$((a+b))` line and confirms execution by fetching /redirect.cgi and finding the shell-computed sum.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2013-6955" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2013-6955</a></li>
+<li><a href="https://www.securityfocus.com/bid/64516" rel="nofollow">https://www.securityfocus.com/bid/64516</a></li>
+<li><a href="https://www.rapid7.com/db/modules/exploit/linux/http/synology_dsm_sliceupload_exec_noauth/" rel="nofollow">https://www.rapid7.com/db/modules/exploit/linux/http/synology_dsm_sliceupload_exec_noauth/</a></li>
+</ul>
+
+<h2 id="CVE-2024-50630">Synology BeeStation (BSM) Multiple Vulnerabilities (Synology-SA-24:21) — Active Check (CVE-2024-50630)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-50630" rel="nofollow">CVE-2024-50630</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-50631" rel="nofollow">CVE-2024-50631</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 7.8</td></tr>
+<tr><th>Category</th><td><code>file-read</code> — File read</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/synology/CVE-2024-50630.yaml"><code>tests/vulnerabilities/synology/CVE-2024-50630.yaml</code></a></td></tr>
+</tbody></table>
+<p>Synology BeeStation (BSM) is prone to multiple vulnerabilities in the bundled Synology Drive Server. The SYNO.API.Auth.RedirectURI handler reflects the attacker-controlled redirect_url into the nginx response headers without CRLF sanitisation, so an unauthenticated POST injecting an X-Accel-Redirect header makes nginx serve an internal file — the Drive worker log (cloud-workerd.log) — whose embedded source-file names (.cpp/.o) confirm the file disclosure on an exposed, unpatched instance.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-50630" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-50630</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-50631" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2024-50631</a></li>
+<li><a href="https://www.synology.com/security/advisory/Synology_SA_24_21" rel="nofollow">https://www.synology.com/security/advisory/Synology_SA_24_21</a></li>
+</ul>
+{% endraw %}

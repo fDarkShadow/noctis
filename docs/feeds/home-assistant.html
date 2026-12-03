@@ -1,0 +1,30 @@
+---
+layout: doc
+catalog: true
+title: "Home Assistant vulnerability scanner — CVE-2023-27482"
+nav_title: "Home Assistant"
+description: "noctis detects 1 Home Assistant vulnerability (CVE-2023-27482) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/home-assistant.html"
+source_path: "tests/vulnerabilities/home-assistant"
+---
+{% raw %}
+<h1>Home Assistant — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for Home Assistant, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/home-assistant">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2023-27482">Home Assistant Supervisor Auth Bypass (CVE-2023-27482)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-27482" rel="nofollow">CVE-2023-27482</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 10.0</td></tr>
+<tr><th>Category</th><td><code>auth-bypass</code> — Auth bypass</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>tcp_connect</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/home-assistant/CVE-2023-27482.yaml"><code>tests/vulnerabilities/home-assistant/CVE-2023-27482.yaml</code></a></td></tr>
+</tbody></table>
+<p>Tests Home Assistant Supervisor for the proxy authentication bypass. A raw request with an encoded traversal (/api/hassio/app/.%252e/supervisor/info) reaches a privileged endpoint unauthenticated on vulnerable Supervisor (200 + &quot;result&quot;:&quot;ok&quot;); patched rejects it. QoD 75.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-27482" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2023-27482</a></li>
+<li><a href="https://github.com/home-assistant/supervisor/security/advisories/GHSA-7jwv-x8pj-5qmh" rel="nofollow">https://github.com/home-assistant/supervisor/security/advisories/GHSA-7jwv-x8pj-5qmh</a></li>
+</ul>
+{% endraw %}

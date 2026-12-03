@@ -1,0 +1,39 @@
+---
+layout: doc
+catalog: true
+title: "Pentaho vulnerability scanner — CVE-2022-43769 and 1 more"
+nav_title: "Pentaho"
+description: "noctis detects 2 Pentaho vulnerabilities (CVE-2022-43939, CVE-2022-43769) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/pentaho.html"
+source_path: "tests/vulnerabilities/pentaho"
+---
+{% raw %}
+<h1>Pentaho — 2 vulnerability checks</h1>
+<p>noctis ships 2 vulnerability checks for Pentaho, covering 2 CVEs. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/pentaho">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2022-43939">Hitachi Pentaho BA Server Auth Bypass via Non-Canonical URL (CVE-2022-43939)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-43939" rel="nofollow">CVE-2022-43939</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.6</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>set_var</code>, <code>http_request</code>, <code>match</code> · highest QoD 75</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/pentaho/CVE-2022-43939.yaml"><code>tests/vulnerabilities/pentaho/CVE-2022-43939.yaml</code></a></td></tr>
+</tbody></table>
+
+<h2 id="CVE-2022-43769">Hitachi Pentaho BA Server SpEL Injection (CVE-2022-43769)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-43769" rel="nofollow">CVE-2022-43769</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-high">high</span> · CVSS 8.8</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>http_request</code>, <code>match</code>, <code>wait_oob</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/pentaho/CVE-2022-43769.yaml"><code>tests/vulnerabilities/pentaho/CVE-2022-43769.yaml</code></a></td></tr>
+</tbody></table>
+<p>Detects Spring EL injection in Pentaho LDAP config endpoint via fingerprint and OOB HTTP callback.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-43769" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2022-43769</a></li>
+<li><a href="https://support.pentaho.com/hc/en-us/articles/14099222497549" rel="nofollow">https://support.pentaho.com/hc/en-us/articles/14099222497549</a></li>
+<li><a href="https://github.com/mbadanoiu/CVE-2022-43769" rel="nofollow">https://github.com/mbadanoiu/CVE-2022-43769</a></li>
+</ul>
+{% endraw %}

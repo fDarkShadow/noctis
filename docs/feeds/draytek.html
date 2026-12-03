@@ -1,0 +1,31 @@
+---
+layout: doc
+catalog: true
+title: "DrayTek vulnerability scanner — CVE-2020-8515"
+nav_title: "DrayTek"
+description: "noctis detects 1 DrayTek vulnerability (CVE-2020-8515) with open-source YAML checks that prove the bug on the live service."
+permalink: "/feeds/draytek.html"
+source_path: "tests/vulnerabilities/draytek"
+---
+{% raw %}
+<h1>DrayTek — 1 vulnerability check</h1>
+<p>noctis ships 1 vulnerability check for DrayTek, covering 1 CVE. Each check is a YAML feed that has to <strong>observe</strong> the vulnerable behaviour on the live service before it reports a finding — no version-banner guessing — and grades the finding with a QoD score.</p>
+<p><a href="index.html">← All products</a> · <a href="https://github.com/fDarkShadow/noctis/tree/main/tests/vulnerabilities/draytek">Feeds on GitHub</a></p>
+
+<h2 id="CVE-2020-8515">DrayTek Vigor Unauthenticated OS Command Injection (CVE-2020-8515)</h2>
+<table class="feed-meta"><tbody>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-8515" rel="nofollow">CVE-2020-8515</a></td></tr>
+<tr><th>Severity</th><td><span class="sev sev-critical">critical</span> · CVSS 9.8</td></tr>
+<tr><th>Category</th><td><code>rce</code> — Remote code execution</td></tr>
+<tr><th>Services</th><td><code>http</code>, <code>https</code></td></tr>
+<tr><th>Detection</th><td><code>script</code>, <code>http_request</code>, <code>match</code> · highest QoD 97</td></tr>
+<tr><th>Feed</th><td><a href="https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/draytek/CVE-2020-8515.yaml"><code>tests/vulnerabilities/draytek/CVE-2020-8515.yaml</code></a></td></tr>
+</tbody></table>
+<p>Injects a benign, inert echo of a freshly generated random token into the unauthenticated keyPath parameter of /cgi-bin/mainfunction.cgi. The token is spliced across an empty `$()` so the joined marker can only appear if the device actually evaluated the injected construct, confirming the command injection while a patched device yields no marker.</p>
+<p>References:</p>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2020-8515" rel="nofollow">https://nvd.nist.gov/vuln/detail/CVE-2020-8515</a></li>
+<li><a href="https://github.com/imjdl/CVE-2020-8515-PoC" rel="nofollow">https://github.com/imjdl/CVE-2020-8515-PoC</a></li>
+<li><a href="https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-8515.yaml" rel="nofollow">https://github.com/projectdiscovery/nuclei-templates/blob/main/http/cves/2020/CVE-2020-8515.yaml</a></li>
+</ul>
+{% endraw %}
