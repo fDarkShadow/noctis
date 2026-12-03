@@ -363,6 +363,7 @@
   "oracle-oam/CVE-2021-35587.yaml": "17b1b6f9e622be777dcbdba2d934732605bcd53c8fac5ef09d4af7b61eb4e973",
   "oracle-reports/CVE-2012-3152.yaml": "f301b89876b079a00112e67351920575d8ad98578acadee1b5284e6fc16c2c51",
   "oracle-reports/CVE-2012-3153.yaml": "aec9a63f480faf2719e0658ca8ab88f2352dbb2a89b91e9073b616d96bbfa9bb",
+  "orange-livebox/CVE-2018-20377.yaml": "8e77e6690f8706a601c7270cb47ad4e9094ff488626991680a9e63cbc08d5b98",
   "ortro/CVE-2009-4519.yaml": "d9419f24b2e049ec03ab2eb60f0f467fbce5a8bf611ff3e46fd89816a1c16217",
   "oscommerce/CVE-2009-20006.yaml": "9adce311e3b49bd1b6549ddae83426963907134c9cbd2192dd80c43a015525b1",
   "owncloud-graphapi/CVE-2023-49103.yaml": "ff4bd3ec1baa3ba45626a61ec6a1c5a20c48e5f7e0d1d3b144bb5ba8db0460cf",

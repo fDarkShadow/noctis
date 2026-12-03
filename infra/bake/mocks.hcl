@@ -331,6 +331,7 @@ group "default" {
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
+    "orange-livebox-mock",
     "ortro-mock",
     "oscommerce-mock",
     "owncloud-graphapi-mock",
@@ -3434,6 +3435,15 @@ target "oracle-reports-3153-mock" {
   context    = "../docker/oracle-reports-3153-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-reports-3153-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orange-livebox-mock" {
+  name       = "orange-livebox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orange-livebox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orange-livebox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
