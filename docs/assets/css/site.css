@@ -250,6 +250,7 @@ footer a { color: var(--muted); }
 .search-results a:hover { background: rgba(45, 212, 191, .07); text-decoration: none; }
 .search-results a span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .search-results mark { background: rgba(45, 212, 191, .25); color: var(--text); border-radius: 3px; padding: 0 2px; }
+.search-results a.sr-catalog { color: var(--teal); font-weight: 600; background: rgba(45, 212, 191, .04); }
 .search-results .sr-none { margin: 0; padding: 11px 14px; color: var(--muted); font-size: 14px; }
 
 /* ── docs: tab bar under the header ──────────────────── */

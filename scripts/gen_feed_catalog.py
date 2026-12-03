@@ -3,6 +3,7 @@
 
 Reads every feed under tests/vulnerabilities/ and writes, under docs/feeds/:
 
+    products.json     product names / CVEs / check names for the header search
     index.html        the catalogue: one row per product, searchable by product,
                       check name and CVE ID, filterable by category and severity
     <product>.html    one page per product directory, one section per feed
@@ -490,6 +491,12 @@ def main() -> None:
     cat_counts = sorted(cats.items(), key=lambda x: -x[1])
     sev_counts = [(s, sevs[s]) for s in SEVERITIES if sevs[s]]
 
+    # Header search (docs/assets/js/site.js) loads this on first use to offer product pages.
+    products_json = [{"s": r["slug"], "n": r["label"], "c": len(r["feeds"]), "v": r["cves"][:2],
+                      "k": " ".join([r["label"], r["slug"], *r["cves"], *(f["name"] for f in r["feeds"])]).lower()}
+                     for r in rows]
+    with open(os.path.join(args.out, "products.json"), "w", encoding="utf-8") as fh:
+        json.dump(products_json, fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(args.out, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(index_page(rows, n_feeds, len(cves_all), cat_counts, sev_counts))
     print(f"feed catalog: {len(rows)} product pages, {n_feeds} feeds, {len(cves_all)} CVEs → "
