@@ -24,6 +24,10 @@ feed must fall back to the prompt evidence (QoD 75).
 
 LUTRON_SLOW_GREETING=1: "login: " is only sent ~1.5 s after the connect, so it
 misses the scanner's first read.
+
+LUTRON_SLOW_DEVICE=1: "password: " comes ~1 s after the user name and the
+`?HELP` answer ~2 s after the query (busy embedded processor), so both miss
+the scanner's first read of that reply.
 """
 import os
 import socket
@@ -34,6 +38,7 @@ MODE = os.environ.get("LUTRON_MODE", "patched")
 PRODUCT = os.environ.get("LUTRON_PRODUCT", "hwqs")
 NOHELP = os.environ.get("LUTRON_NOHELP", "0") == "1"
 SLOW_GREETING = os.environ.get("LUTRON_SLOW_GREETING", "0") == "1"
+SLOW_DEVICE = os.environ.get("LUTRON_SLOW_DEVICE", "0") == "1"
 PORT = int(os.environ.get("TELNET_PORT", "23"))
 
 ACCOUNTS = {
@@ -96,6 +101,8 @@ def handle(conn):
             user = read_line(conn)
             if user is None:
                 return
+            if SLOW_DEVICE:
+                time.sleep(1.0)
             conn.sendall(b"password: ")
             password = read_line(conn)
             if password is None:
@@ -112,6 +119,8 @@ def handle(conn):
             out = answer(line)
             if out is None:
                 continue
+            if SLOW_DEVICE:
+                time.sleep(2.0)
             conn.sendall(out + prompt)
     except OSError:
         pass
