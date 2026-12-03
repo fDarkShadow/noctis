@@ -20,6 +20,11 @@ LANTRONIX_MODE
 
 LANTRONIX_SLOW_GREETING=1: the IAC negotiation goes out at once but the banner
 and "Username> " prompt only ~1.5 s later, so they miss the scanner's first read.
+
+LANTRONIX_SINGLE_SESSION=1: only the first Telnet connection gets the console;
+every later one is closed at once (a device whose few console ports are taken),
+so the feed's random-password control cannot run and it must fall back to the
+unconfirmed login finding (QoD 75).
 """
 import os
 import socket
@@ -28,6 +33,7 @@ import time
 
 MODE = os.environ.get("LANTRONIX_MODE", "patched")
 SLOW_GREETING = os.environ.get("LANTRONIX_SLOW_GREETING", "0") == "1"
+SINGLE_SESSION = os.environ.get("LANTRONIX_SINGLE_SESSION", "0") == "1"
 PORT = int(os.environ.get("TELNET_PORT", "23"))
 PRIV_PASSWORD = "system"
 
@@ -119,6 +125,11 @@ if __name__ == "__main__":
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind(("0.0.0.0", PORT))
     srv.listen(16)
+    served = 0
     while True:
         c, _ = srv.accept()
+        served += 1
+        if SINGLE_SESSION and served > 1:
+            c.close()
+            continue
         threading.Thread(target=handle, args=(c,), daemon=True).start()
