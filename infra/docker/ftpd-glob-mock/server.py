@@ -11,6 +11,8 @@ tell-tale reply instead of a glob error.
 FTPGLOB_MODE
   vuln         banner wu-2.6.1(1); `CWD ~{` kills the session (connection
                closed, no reply) — the server keeps accepting new sessions.
+  vuln_star    like vuln, but `CWD ~{` is answered normally and only
+               `CWD ~*{` kills the session (crash on the second probe).
   vuln_aix     "550 Unknown user name after ~" (AIX buggy glob).
   vuln_darwin  "550 ~: No such file or directory" (Mac OS X buggy glob).
   vuln_banner  banner wu-2.6.1(1) but anonymous login refused → banner-only.
@@ -39,6 +41,7 @@ PORT = int(os.environ.get("FTP_PORT", "21"))
 
 BANNERS = {
     "vuln": "220 ftp.example.com FTP server (Version wu-2.6.1(1) Wed Aug 9 05:54:50 EDT 2000) ready.",
+    "vuln_star": "220 ftp.example.com FTP server (Version wu-2.6.1(1) Wed Aug 9 05:54:50 EDT 2000) ready.",
     "vuln_banner": "220 ftp.example.com FTP server (Version wu-2.6.1(1) Wed Aug 9 05:54:50 EDT 2000) ready.",
     "tilde_home": "220 ProFTPD Server (ProFTPD 1.3.8b) [192.0.2.10]",
     "ips_drop": "220 ProFTPD Server (ProFTPD 1.3.8b) [192.0.2.10]",
@@ -58,7 +61,7 @@ GLOB_REPLY = {
 def glob_reply(arg):
     """Reply to CWD <arg>, or None to kill the session (heap corruption)."""
     if "{" in arg and "}" not in arg and arg.startswith("~"):
-        if MODE in ("vuln", "ips_drop"):
+        if MODE in ("vuln", "ips_drop") or (MODE == "vuln_star" and "*" in arg):
             return None
         if MODE in GLOB_REPLY:
             return GLOB_REPLY[MODE]

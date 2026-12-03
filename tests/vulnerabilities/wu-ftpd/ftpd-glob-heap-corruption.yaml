@@ -16,10 +16,10 @@
 #      glob replies "550 Unknown user name after ~" / "550 ~: No such file or
 #      directory".
 #   3. Session crash (QoD 75): PWD was answered, a `CWD ~{`/`~*{` got no reply,
-#      and the NOOP sent 5 s later on the SAME socket gets nothing either (a
-#      slow server's late CWD replies are buffered by then and come back on
-#      that read; a dead session gives EOF), AND a fresh connection still gets
-#      a 220 greeting — the per-session ftpd process died, the service did not.
+#      the NOOP sent 5 s later on the SAME socket gets nothing either, AND a
+#      later write on that socket fails (broken pipe: the peer process is gone
+#      — a slow server, however slow, keeps accepting writes), AND a fresh
+#      connection still gets a 220 greeting — the per-session ftpd process died, the service did not.
 #      Skipped when the banner names an ftpd without this glob code (vsftpd,
 #      ProFTPD, Pure-FTPd, Microsoft FTP, FileZilla, Serv-U): an inline IPS
 #      dropping '~{' sessions (classic Snort rules 1377/1378) looks the same.
@@ -170,6 +170,21 @@ steps:
     send: "NOOP\r\n"
     store_as: noop
 
+  # Dead-socket proof: once the peer process is gone, the first write after its
+  # FIN draws a reset and the next write fails (sent == false, broken pipe). A
+  # merely slow server keeps accepting writes, however long its reply takes.
+  - id: settle-2
+    action: sleep
+    condition: "logged_in == true"
+    duration_ms: 1000
+
+  - id: noop-2
+    action: tcp_send
+    condition: "logged_in == true"
+    handle: ftp
+    send: "NOOP\r\n"
+    store_as: noop2
+
   - id: close
     action: tcp_close
     handle: ftp
@@ -189,12 +204,14 @@ steps:
       if is_def_var("cwd2") && type_of(cwd2.response) == "string" { e = cwd2.response; }
       let noop_r = "";
       if is_def_var("noop") && type_of(noop.response) == "string" { noop_r = noop.response; }
+      let session_closed = (is_def_var("noop") && noop.sent == false)
+        || (is_def_var("noop2") && noop2.sent == false);
       let pwd_ok = ereg("(^|\n)257[ -]", pwd_r);
       let marker = "550 Unknown user name after ~|550 ~: No such file or directory";
       let buggy = logged_in && (ereg(marker, b) || ereg(marker, e));
       let unaffected = ereg("(?i)vsftpd|proftpd|pure-ftpd|microsoft ftp|filezilla|serv-u", banner);
       let crashed = logged_in && pwd_ok && !buggy && !unaffected
-        && (b == "" || e == "") && noop_r == "";
+        && (b == "" || e == "") && noop_r == "" && session_closed;
       let wu_old = ereg("wu-([01]\\.|2\\.[0-5]\\.|2\\.6\\.[01]([^0-9]|$))", banner)
         && !ereg("wu-2\\.6\\.1-[2-9][0-9]", banner);
       let hpux_fixed = ereg("PHNE_(27765|29461|30432|31931|30990)", banner);
@@ -243,8 +260,8 @@ steps:
     pattern: "^220[ -]"
     on_match:
       finding:
-        title: "FTPD glob heap corruption — session process crashed on 'CWD ~{'"
-        description: "After a successful login and an answered PWD, the server dropped the session without replying to 'CWD ~{' / 'CWD ~*{' and a NOOP sent 5 s later on the same socket got nothing either, while a new connection is still greeted: the per-session ftpd process died in glob(), the exploitable heap corruption of wu-ftpd <= 2.6.1 / Solaris ftpd."
+        title: "FTPD glob heap corruption — session process crashed on a '~{' glob"
+        description: "After a successful login and an answered PWD, the server dropped the session without replying to 'CWD ~{' / 'CWD ~*{' a NOOP sent 5 s later on the same socket got nothing either and the socket was closed by the peer (broken pipe), while a new connection is still greeted: the per-session ftpd process died in glob(), the exploitable heap corruption of wu-ftpd <= 2.6.1 / Solaris ftpd."
         remediation: "Upgrade wu-ftpd to 2.6.2 or later, or apply the vendor ftpd patch (Solaris, AIX, BSD, Mac OS X); disable anonymous FTP until then."
         confidence_delta: 0.80
         qod: 75
