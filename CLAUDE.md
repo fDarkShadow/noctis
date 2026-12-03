@@ -123,7 +123,7 @@ cves: []                                       # misconfiguration / heuristic ch
 cves: [CVE-2021-44228]                         # the common case — exactly one CVE
 cves: [CVE-2023-46805, CVE-2024-21887]         # a chain tracked by multiple CVE IDs
 ```
-`category` (optional, closed vocabulary — see below) classifies a feed regardless of `cves` —
+`category` (required, closed vocabulary — see below) classifies a feed regardless of `cves` —
 e.g. `category: exposure` on a 0-CVE check, or `category: auth-bypass` alongside a CVE.
 
 `category` uses a **closed vocabulary**, enforced by `scripts/check_feeds.py` — pick an
@@ -142,9 +142,12 @@ existing value, never a synonym (`filters.exclude_categories` matches the exact 
 | `xss` | Cross-site scripting |
 | `ssrf` | Server-side request forgery |
 
-Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`. `category`
-stays optional elsewhere — so `exclude_categories` only skips feeds that carry it; many
-older feeds have none yet. Set it on every new feed. Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
+Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`. Every feed
+sets a `category` — `task feeds-check` fails without one (only `CATEGORY_EXEMPT` in
+`scripts/check_feeds.py`, a DoS check no value fits, is exempt) — and a non-empty
+`description:`, which is the text of the feed's page in the Pages catalog. Feeds that
+predate that rule are listed in `scripts/feed_description_backlog.txt`: never add a new
+feed there; when you write a description for a listed one, delete its line. Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
 when a scan operator genuinely needs to exclude that group on its own.
 
 ### Service → port matching
@@ -181,7 +184,9 @@ YAML feeds must not redefine `port:` or `scheme:` in their `vars:` section — t
 ### Required structure
 ```yaml
 uid: <uuid-v4>          # stable, unique, never change
-name: "..."
+name: "..."              # what is detected — e.g. "NUUO NVR users_xml.php backdoor account disclosure"
+description: "..."       # required: what the feed detects and how (shown on its catalog page)
+category: rce            # required — closed vocabulary, see above
 cves: [CVE-XXXX-XXXXX]  # [] if no CVE applies, or several for a chain
 cvss: 9.8               # omit if cves is empty
 severity: critical

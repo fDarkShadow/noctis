@@ -28,8 +28,12 @@ would append " | noctis" to it. {%- endcomment %}
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+{%- if site.data.release.version %}
+  "softwareVersion": {{ site.data.release.version | jsonify }},
+{%- endif %}
   "downloadUrl": "https://github.com/fDarkShadow/noctis/releases",
-  "sameAs": ["https://github.com/fDarkShadow/noctis"],
+  "installUrl": "https://crates.io/crates/noctis",
+  "sameAs": ["https://github.com/fDarkShadow/noctis", "https://crates.io/crates/noctis", "https://github.com/fDarkShadow/noctis/pkgs/container/noctis"],
   "author": { "@type": "Person", "name": "fDarkShadow", "url": "https://github.com/fDarkShadow" }
 }
 </script>

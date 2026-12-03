@@ -2,7 +2,7 @@
 title: "noctis vs Nuclei vs OpenVAS — an open-source alternative"
 nav_title: "Comparison"
 nav_order: 5.5
-description: "How noctis compares to Nuclei and OpenVAS: YAML checks like Nuclei, QoD-graded findings like OpenVAS, every finding backed by observed behaviour, in one Rust binary."
+description: "How noctis compares to Nuclei and OpenVAS: YAML checks like Nuclei, QoD-graded findings like OpenVAS, every finding backed by observed behaviour."
 ---
 {% raw %}
 # noctis vs Nuclei vs OpenVAS
