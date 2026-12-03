@@ -13,6 +13,8 @@ LANTRONIX_MODE
   vuln       greeting + "Username>"; any username opens "Local_2>".
   plainprompt  same, but the prompt is configured as plain "Local>" (the MSS
              manual's default) — the NASL's "Local_.+>" misses it.
+  renamed    same, but the prompt was renamed to "MSS_1>" — only the SHOW
+             SERVER output proves access.
   patched    login password set: "#" prompt; nothing but the right password
              gets in (the feed never sends one).
   userpw     greeting + "Username>", then "Password>" — a per-user password
@@ -33,7 +35,7 @@ SLOW_GREETING = os.environ.get("LANTRONIX_SLOW_GREETING", "0") == "1"
 PORT = int(os.environ.get("TELNET_PORT", "23"))
 
 IAC = 0xFF
-PROMPT = b"Local> " if MODE == "plainprompt" else b"Local_2> "
+PROMPT = {"plainprompt": b"Local> ", "renamed": b"MSS_1> "}.get(MODE, b"Local_2> ")
 
 GREETING = (
     b"\r\n\r\nLantronix ETS32PR Version V3.6/8(010807)\r\n\r\n"
