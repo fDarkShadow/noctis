@@ -23,7 +23,7 @@
 # Ported from OpenVAS/Greenbone NVT 2011/gb_splunk_multiple_vuln.nasl
 # (GPL-2.0-only). Request flow and payload taken from that plugin.
 uid: c8c19298-e8a0-4d9e-8089-cce22c1f89fe
-name: "Splunk 4.0 - 4.2.4 Multiple Vulnerabilities (Active Check)"
+name: "Splunk 4.0 - 4.2.4 search action command execution (CVE-2011-4642)"
 description: |
   Detects Splunk 4.0 through 4.2.4, affected by a search-action CSRF/RCE chain
   (CVE-2011-4642/4643/4644/4778). Requests the login page to obtain the

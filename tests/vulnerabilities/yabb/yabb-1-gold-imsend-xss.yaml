@@ -20,7 +20,7 @@
 # The payload is URL-encoded in the query, so it is sent verbatim with
 # tcp_connect (reqwest would re-encode it) and matched on resp.banner.
 uid: 598f89d8-8684-46d4-a78b-a95ffaede9c4
-name: "YaBB 1 GOLD SP 1.3.2 Multiple Vulnerabilities (CVE-2004-2402, CVE-2004-2403)"
+name: "YaBB 1 GOLD SP 1.3.2 imsend reflected XSS (CVE-2004-2402)"
 description: |
   Tests a YaBB (Yet another Bulletin Board) forum for the reflected cross-site
   scripting flaw in the YaBB.pl instant-message form `to` parameter
