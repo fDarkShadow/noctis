@@ -1458,6 +1458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-utm-25223-mock
 - sophos-utm/CVE-2020-25223
 
+## sophos-web-appliance-mock
+- sophos-web-appliance/CVE-2013-4983
+
 ## spark-mock
 - general/spark-master-exposed
 
