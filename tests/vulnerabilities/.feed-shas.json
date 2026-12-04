@@ -133,6 +133,7 @@
   "dlink-routers/CVE-2019-16920.yaml": "e157ef2d3229245cd97e6436c770b9ccb5ca1f10ecc9e575c2068893687968af",
   "dlink-routers/CVE-2019-17506.yaml": "1c967ea74926bb403654fd569de4bf8a6a62f865dca9032a76280decf758f65f",
   "dlink-routers/dlink-dsl-2888a-auth-bypass-rce.yaml": "d4504835ebe07125d9c48970fc0c415f5ebc0eefe6bee35a9033c95948923fcf",
+  "dlxspot/dlxspot-verify-sqli-login-bypass.yaml": "eb060cf0d13bfb568827ceddfc7409e76a5f760c38a2f5d5f5374acf12390da0",
   "dnalims/dnalims-sysadmin-shell-traversal.yaml": "3e3f65dc033e63272e2eba547df34972bff85086bdd276fbf24d9a20c6e17c0e",
   "dokeos/CVE-2013-6341.yaml": "90af0909f730a9fdf90369475f78f604f497583ffc26dec2901f2e3765b6f9f7",
   "dolibarr/dolibarr-404-mult-vuln.yaml": "a2a5a0c816d58845a635239cb19d3f853eb8fdc3fd40ffaccdf9e0ee875f0d52",
