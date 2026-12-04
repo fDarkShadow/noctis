@@ -612,6 +612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## grafana-mock
 - grafana/CVE-2021-43798
 
+## grandstream-telnet-mock
+- grandstream/CVE-2013-3542
+
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
 
