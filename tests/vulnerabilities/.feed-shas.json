@@ -137,6 +137,7 @@
   "dlink-routers/CVE-2018-10822.yaml": "4ad696430b1a01e52c2ce4185a41c8a86de7ec80ac18610e155ea0dc48ddac8e",
   "dlink-routers/CVE-2019-16920.yaml": "e157ef2d3229245cd97e6436c770b9ccb5ca1f10ecc9e575c2068893687968af",
   "dlink-routers/CVE-2019-17506.yaml": "1c967ea74926bb403654fd569de4bf8a6a62f865dca9032a76280decf758f65f",
+  "dlink-routers/dir300-dir600-command-php-rce.yaml": "3a352380d5a6e34f80d31546be6c658e63fdcb480b6c6992c81f74c514ef0aa3",
   "dlink-routers/dlink-dsl-2888a-auth-bypass-rce.yaml": "d4504835ebe07125d9c48970fc0c415f5ebc0eefe6bee35a9033c95948923fcf",
   "dlxspot/dlxspot-verify-sqli-login-bypass.yaml": "a5275d0b3a9561539ed0b0e276a6b9244e0e35599c0ad06047dad46f16edce6f",
   "dnalims/dnalims-sysadmin-shell-traversal.yaml": "3e3f65dc033e63272e2eba547df34972bff85086bdd276fbf24d9a20c6e17c0e",
