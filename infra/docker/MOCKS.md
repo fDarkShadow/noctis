@@ -1445,6 +1445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartermail-mock
 - smartermail/CVE-2026-23760
 
+## smarterstats-mock
+- smarterstats/smarterstats-6-2-4100-multiple-vulns
+
 ## smb-mock
 - general/smb-signing-not-required
 - general/smbv1-enabled

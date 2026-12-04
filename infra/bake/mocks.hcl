@@ -474,6 +474,7 @@ group "default" {
     "sitecore-mock",
     "smartermail-52691-mock",
     "smartermail-mock",
+    "smarterstats-mock",
     "smb-mock",
     "smbghost-mock",
     "smc8024l2-mock",
@@ -4791,6 +4792,15 @@ target "smartermail-mock" {
   context    = "../docker/smartermail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smartermail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smarterstats-mock" {
+  name       = "smarterstats-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smarterstats-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smarterstats-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
