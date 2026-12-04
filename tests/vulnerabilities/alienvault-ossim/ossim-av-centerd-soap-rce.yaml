@@ -39,12 +39,11 @@
 uid: 20d3a157-0a9a-4684-982d-190e99776ed8
 name: "AlienVault OSSIM av-centerd SOAP Unauthenticated Root Command Injection"
 description: |
-  Detects the unauthenticated root OS command injection in the av-centerd SOAP
-  service of AlienVault OSSIM <= 4.6.1 (AV/CC/Util update_system_info_debian_package,
-  as probed by the OpenVAS NVT). Confirmation is keyed on benign per-run proofs:
-  a shell-computed sum (expr) printed between two markers in the SOAP reply, or an
-  injected wget/curl fetching a per-run OOB URL whose token only a shell can
-  rebuild. Fixed in OSSIM 4.7.0.
+  Detects the unauthenticated root OS command injection in the av-centerd SOAP service
+  of AlienVault OSSIM <= 4.6.1 (AV/CC/Util update_system_info_debian_package).
+  Confirmation is keyed on benign per-run proofs: a shell-computed sum (expr) printed
+  between two markers in the SOAP reply, or an injected wget/curl fetching a per-run OOB
+  URL whose token only a shell can rebuild. Fixed in OSSIM 4.7.0.
 cves: [CVE-2014-3804, CVE-2014-3805]
 cvss: 10.0
 severity: critical

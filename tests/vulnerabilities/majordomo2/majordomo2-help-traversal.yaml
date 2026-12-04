@@ -1,5 +1,6 @@
 uid: c970df52-8331-4cca-9429-ebc215801e51
 name: "Majordomo2 mj_wwwusr help directory traversal file read (CVE-2011-0049 / CVE-2011-0063)"
+description: "Fingerprints Majordomo2's mj_wwwusr, then requests /etc/passwd through a help-parameter ../ traversal (and a filter-bypass variant) and reports when its root entry comes back without authentication."
 cves: [CVE-2011-0049, CVE-2011-0063]
 cvss: 5.0
 severity: medium

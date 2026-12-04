@@ -13,7 +13,7 @@
 #
 # Ported from OpenVAS/Greenbone NVT 2015/gb_cups_CVE_2015_1158.nasl (GPL-2.0-only).
 uid: 0d7ba9ba-c76d-423e-9ee6-6acadcf97d90
-name: "CUPS < 2.0.3 Multiple Vulnerabilities (CVE-2015-1158, CVE-2015-1159)"
+name: "CUPS < 2.0.3 help page QUERY reflected XSS (CVE-2015-1159)"
 description: |
   Tests the CUPS web interface for a reflected cross-site scripting flaw in the
   help page QUERY parameter (CVE-2015-1159), tracked together with CVE-2015-1158

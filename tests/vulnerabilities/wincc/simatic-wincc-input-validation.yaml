@@ -31,6 +31,7 @@ description: |
 cves: [CVE-2011-4512, CVE-2011-4878, CVE-2011-4879]
 cvss: 8.5
 severity: high
+category: file-read
 confidence_base: 0.30
 tags: [siemens, simatic, wincc, hmi, scada, ics, miniweb, input-validation, directory-traversal]
 services: [http, https]

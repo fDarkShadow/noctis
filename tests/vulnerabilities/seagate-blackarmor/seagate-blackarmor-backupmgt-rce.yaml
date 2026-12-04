@@ -44,13 +44,12 @@
 uid: 29674fae-6b57-4400-85f3-dbae53fb21fe
 name: "Seagate BlackArmor NAS backupmgt Unauthenticated Root Command Injection"
 description: |
-  Detects the unauthenticated root OS command injection in the backup-management
-  PHP scripts of Seagate BlackArmor NAS devices (/backupmgt/killProcess.php
-  session parameter, as probed by the OpenVAS NVT; plus localJob.php session and
-  pre_connect_check.php auth_name when OOB is configured). Confirmation is keyed
-  on benign per-run proofs: a shell-evaluated arithmetic echo (NOCTIS<a+b>) in the
-  reply, or an injected wget fetching a per-run OOB URL whose token only a shell
-  can rebuild. Seagate never released a fix.
+  Detects the unauthenticated root OS command injection in the backup-management PHP
+  scripts of Seagate BlackArmor NAS devices (/backupmgt/killProcess.php session
+  parameter; plus localJob.php session and pre_connect_check.php auth_name when OOB is
+  configured). Confirmation is keyed on benign per-run proofs: a shell-evaluated
+  arithmetic echo (NOCTIS<a+b>) in the reply, or an injected wget fetching a per-run OOB
+  URL whose token only a shell can rebuild. Seagate never released a fix.
 cves: [CVE-2013-6922, CVE-2013-6923, CVE-2013-6924, CVE-2014-3206]
 cvss: 9.8
 severity: critical

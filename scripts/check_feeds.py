@@ -2,7 +2,8 @@
 """Feed tree integrity: sha256 lockfile + uid uniqueness + resolvable includes +
 no `{{...}}` template in a step field the engine reads literally + `general/`
 feeds use one of the agreed categories, and every feed's category is in the shared
-vocabulary (see CLAUDE.md, "TestDef (YAML)") + no `condition:` / `code:` reads a
+vocabulary (see CLAUDE.md, "TestDef (YAML)") + every feed sets `category:` and
+`description:` (legacy exception: CATEGORY_EXEMPT) + no `condition:` / `code:` reads a
 stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`).
 
 Run via `task feeds-check` (from infra/). Pass --write to regenerate the lockfile
@@ -145,6 +146,13 @@ _CATEGORY_RE = re.compile(
 )
 
 
+# Feeds no category fits; every other feed must set one (the catalog filters and
+# `filters.exclude_categories` only see feeds that carry a category).
+CATEGORY_EXEMPT = {
+    "servu/CVE-2026-28318.yaml",  # denial of service, version check
+}
+
+
 def check_categories(paths: list[str]) -> list[str]:
     errors = []
     general = os.path.join(FEEDS_DIR, "general") + os.sep
@@ -161,7 +169,11 @@ def check_categories(paths: list[str]) -> list[str]:
         if cat is None:
             if in_general:
                 errors.append(f"{rel}: general/ feed has no category")
+            elif rel not in CATEGORY_EXEMPT:
+                errors.append(f"{rel}: no category — set one of {sorted(CATEGORIES)}")
             continue
+        if rel in CATEGORY_EXEMPT:
+            errors.append(f"{rel}: has a category now — remove it from CATEGORY_EXEMPT")
         if in_general and cat not in GENERAL_CATEGORIES:
             errors.append(
                 f"{rel}: category {cat!r} — general/ feeds use one of {sorted(GENERAL_CATEGORIES)}"
@@ -171,6 +183,20 @@ def check_categories(paths: list[str]) -> list[str]:
                 f"{rel}: unknown category {cat!r} — use one of {sorted(CATEGORIES)} "
                 "(or extend the schema enum and CLAUDE.md if a new group is really needed)"
             )
+    return errors
+
+
+def check_descriptions(paths: list[str]) -> list[str]:
+    """Every feed has a non-empty `description:` (it is the text of its catalog page)."""
+    errors = []
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                doc = yaml.safe_load(fh) or {}
+        except yaml.YAMLError:
+            continue  # reported by check_flattened_result_refs
+        if not str(doc.get("description") or "").strip():
+            errors.append(f"{os.path.relpath(path, FEEDS_DIR)}: no description — say what the feed detects and how")
     return errors
 
 
@@ -327,6 +353,7 @@ def main() -> int:
     errors.extend(check_includes(feed_paths()))
     errors.extend(check_literal_fields(feed_paths() + common_paths()))
     errors.extend(check_categories(feed_paths()))
+    errors.extend(check_descriptions(feed_paths()))
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
 
     if errors:
@@ -335,7 +362,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories valid, no flattened stored-result refs.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no flattened stored-result refs.")
     return 0
 
 

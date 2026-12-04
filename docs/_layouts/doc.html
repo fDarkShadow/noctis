@@ -10,33 +10,43 @@
 {%- for p in docs -%}{%- if p.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
 {%- assign prev_i = idx | minus: 1 -%}
 {%- assign next_i = idx | plus: 1 -%}
-<div class="docs">
+<div class="docs{% if page.wide %} docs-wide{% endif %}">
   <main class="doc-main" id="content">
-    <details class="toc-inline">
+    {%- unless page.wide %}
+    <details class="toc-inline" hidden>
       <summary>On this page</summary>
       <nav class="toc-list" aria-label="On this page (inline)"></nav>
     </details>
+    {%- endunless %}
     <article class="prose">
 {{ content }}
     </article>
 
+    {%- if page.nav_order %}
     <nav class="pager" aria-label="Previous and next page">
       {%- if idx > 0 -%}
       {%- assign prev = docs[prev_i] -%}
-      <a class="prev" href="{{ prev.url | relative_url }}"><span>Previous</span>{% if prev.layout == 'landing' %}Overview{% else %}{{ prev.title }}{% endif %}</a>
+      <a class="prev" href="{{ prev.url | relative_url }}"><span>Previous</span>{% if prev.layout == 'landing' %}Overview{% else %}{{ prev.nav_title | default: prev.title }}{% endif %}</a>
       {%- else -%}<span></span>{%- endif -%}
       {%- assign next = docs[next_i] -%}
       {%- if next -%}
-      <a class="next" href="{{ next.url | relative_url }}"><span>Next</span>{{ next.title }}</a>
+      <a class="next" href="{{ next.url | relative_url }}"><span>Next</span>{{ next.nav_title | default: next.title }}</a>
       {%- endif -%}
     </nav>
+    {%- endif %}
+    {%- if page.source_path %}
+    <p class="edit"><a href="https://github.com/fDarkShadow/noctis/tree/main/{{ page.source_path }}">View these feeds on GitHub</a></p>
+    {%- else %}
     <p class="edit"><a href="https://github.com/fDarkShadow/noctis/edit/main/docs/{{ page.path }}">Edit this page on GitHub</a></p>
+    {%- endif %}
   </main>
 
-  <aside class="toc">
+  {%- unless page.wide %}
+  <aside class="toc" hidden>
     <div class="toc-title">On this page</div>
     <nav class="toc-list" aria-label="On this page"></nav>
   </aside>
+  {%- endunless %}
 </div>
 {% include footer.html %}
 </body>

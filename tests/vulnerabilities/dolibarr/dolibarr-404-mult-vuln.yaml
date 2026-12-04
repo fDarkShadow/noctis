@@ -16,7 +16,7 @@
 # The NASL targets the detected install dir; we try "/" and "/dolibarr".
 # QoD 75 (response analysis).
 uid: 84d99471-9bbd-4c8d-a2bd-ef00c5d1e3c6
-name: "Dolibarr <= 4.0.4 Multiple Vulnerabilities (SQL error via style.css.php lang)"
+name: "Dolibarr <= 4.0.4 style.css.php lang SQL injection (CVE-2017-7886)"
 description: |
   Sends an SQL-breaking `lang` parameter to Dolibarr's theme stylesheet
   endpoint and checks whether the HTTP 200 response reflects the database
