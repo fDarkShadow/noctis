@@ -527,6 +527,7 @@ group "default" {
     "trombinoscope-mock",
     "twonky-mock",
     "unifi-mock",
+    "unitrends-bpserverd-mock",
     "unraid-mock",
     "vacron-mock",
     "vbulletin-16759-mock",
@@ -5230,6 +5231,14 @@ target "unifi-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unifi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "unitrends-bpserverd-mock" {
+  name       = "unitrends-bpserverd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/unitrends-bpserverd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/unitrends-bpserverd-mock:${variant}"]
 }
 
 target "unraid-mock" {
