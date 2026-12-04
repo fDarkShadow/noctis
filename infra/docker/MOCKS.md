@@ -225,6 +225,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## cobalt-raq-mock
+- cobalt-raq/CVE-2002-1361
+
 ## codesys-mock
 - codesys/codesys-runtime-unauthenticated-shell
 
