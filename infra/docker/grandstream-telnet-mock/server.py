@@ -27,6 +27,14 @@ the connect, so it misses the scanner's first read.
 GRANDSTREAM_SLOW_DEVICE=1: "Password:" comes ~1 s after the user name and the
 `help` answer ~2 s after the command (busy embedded CPU).
 
+GRANDSTREAM_ONE_CONNECTION=1: only the first Telnet connection is served,
+every later one is closed at once (rate limit / connection lockout) — the
+feed's control login cannot run → QoD 75. Restart the mock between scans.
+
+GRANDSTREAM_SLOW_SHELL=<seconds>: the shell prompt only comes that long after
+the password (slow accept-any login — the control must wait as long as the
+backdoor login before calling the random password rejected).
+
 Only `help`, `status` and `quit` do anything here; restart / restore / upgrade
 answer that they are not available in the mock.
 """
@@ -40,6 +48,9 @@ GREETING = os.environ.get("GRANDSTREAM_GREETING", "lower")
 NOHELP = os.environ.get("GRANDSTREAM_NOHELP", "0") == "1"
 SLOW_GREETING = os.environ.get("GRANDSTREAM_SLOW_GREETING", "0") == "1"
 SLOW_DEVICE = os.environ.get("GRANDSTREAM_SLOW_DEVICE", "0") == "1"
+ONE_CONNECTION = os.environ.get("GRANDSTREAM_ONE_CONNECTION", "0") == "1"
+SLOW_SHELL = float(os.environ.get("GRANDSTREAM_SLOW_SHELL", "0"))
+SERVED = threading.Semaphore(1)
 PORT = int(os.environ.get("TELNET_PORT", "23"))
 
 BACKDOOR = "!#/"
@@ -100,6 +111,9 @@ def answer(cmd):
 
 
 def handle(conn):
+    if ONE_CONNECTION and not SERVED.acquire(blocking=False):
+        conn.close()
+        return
     try:
         if SLOW_GREETING:
             time.sleep(1.5)
@@ -118,6 +132,8 @@ def handle(conn):
                 break
             time.sleep(0.3)
             conn.sendall(b"\r\nLogin incorrect\r\n" + BANNER.lstrip(b"\r\n").split(b"\r\n")[-1])
+        if SLOW_SHELL:
+            time.sleep(SLOW_SHELL)
         conn.sendall(b"\r\n" + PROMPT)
         while True:
             line = read_line(conn)
