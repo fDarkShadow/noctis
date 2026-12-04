@@ -22,6 +22,9 @@ XLWEB_ROOT_HASH=1  root's crypt hash sits in /etc/passwd (redaction check).
 XLWEB_NO_PASV=1    PASV is refused and EPSV answers (feed's EPSV fallback).
 XLWEB_ONE_TRANSFER=1  after the first transfer every PASV/EPSV gets 425, so
                    the feed's control cannot run (finding at QoD 70).
+XLWEB_GREETING_DELAY  seconds before the greeting (reverse-DNS lookup of
+                   the client with an unreachable resolver).
+XLWEB_REPLY_DELAY  seconds before every command reply (slow controller).
 XLWEB_PASV_ADDR    address announced in the 227 reply (default 10.0.0.5: a
                    NATed controller — the feed must ignore it).
 """
@@ -29,6 +32,7 @@ import os
 import posixpath
 import socket
 import threading
+import time
 
 MODE = os.environ.get("XLWEB_MODE", "patched")
 PORT = int(os.environ.get("FTP_PORT", "21"))
@@ -38,6 +42,8 @@ ROOT_HASH = os.environ.get("XLWEB_ROOT_HASH", "") == "1"
 NO_PASV = os.environ.get("XLWEB_NO_PASV", "") == "1"
 ONE_TRANSFER = os.environ.get("XLWEB_ONE_TRANSFER", "") == "1"
 PASV_ADDR = os.environ.get("XLWEB_PASV_ADDR", "10.0.0.5")
+GREETING_DELAY = float(os.environ.get("XLWEB_GREETING_DELAY", "0"))
+REPLY_DELAY = float(os.environ.get("XLWEB_REPLY_DELAY", "0"))
 
 GREETING = (
     "220- ###################################################\r\n"
@@ -113,8 +119,11 @@ def lookup(path):
 
 def session(conn):
     f = conn.makefile("rb")
-    send = lambda s: conn.sendall(s.encode())
-    send(GREETING)
+    def send(s, greeting=False):
+        time.sleep(GREETING_DELAY if greeting else REPLY_DELAY)
+        conn.sendall(s.encode())
+
+    send(GREETING, greeting=True)
     user, authed, pasv_ready, transfers = None, False, False, 0
     for raw in f:
         line = raw.decode("latin-1").rstrip("\r\n")
