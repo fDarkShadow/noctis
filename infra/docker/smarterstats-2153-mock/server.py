@@ -8,7 +8,7 @@ autologin shortcut's txtUser / txtPass values end up in the page.
 SMARTERSTATS_MODE=vuln    -> footer "SmarterStats Enterprise 6.0.3920"
 SMARTERSTATS_MODE=patched -> footer "SmarterStats Enterprise 7.0.4155"
 SMARTERSTATS_FOOTER=<text> overrides the footer link text ("" = no version).
-SMARTERSTATS_BRAND=SmarterMail serves a SmarterMail login page instead.
+SMARTERSTATS_BRAND=SmarterMail serves a SmarterMail login page instead (TN).
 SMARTERSTATS_REFLECT=0    -> form action without the query string.
 SMARTERSTATS_VDIR=1       -> serve the login page under /SmarterStats/ only.
 """
