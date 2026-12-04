@@ -1,0 +1,10 @@
+---
+- name: "dangerous-cgi-scripts — known-vulnerable CGI scripts in /cgi-bin"
+  hosts: dangerous_cgi_scripts
+  gather_facts: false
+  vars:
+    cve_id: "dangerous-cgi-scripts"
+    expected_cves: [CVE-1999-0934, CVE-1999-0935, CVE-2003-0153, CVE-2002-0749, CVE-2002-0750, CVE-2002-0751, CVE-2002-0752]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/dangerous-cgi-scripts.yaml"
+  roles:
+    - common_docker

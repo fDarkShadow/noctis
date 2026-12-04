@@ -43,12 +43,12 @@ uid: 9666646c-d4e4-4654-b58f-b638707ff222
 name: "Drobo NAS DroboPix Unauthenticated Command Injection (CVE-2018-14706)"
 description: |
   Detects the Drobo NAS DroboPix unauthenticated OS command injection in
-  /DroboPix/api/drobopix/demo via the JSON `enabled` field (CVE-2018-14706),
-  reported with the other DroboPix advisory CVEs (CVE-2018-14702,
-  CVE-2018-14707) as in the OpenVAS check. Confirmation writes an inert per-run
-  text marker whose content only a real shell can produce (arithmetic
-  expansion), reads it back over HTTP and removes it. When OOB is configured, a
-  blind wget/curl callback covers devices where the read-back is not possible.
+  /DroboPix/api/drobopix/demo via the JSON `enabled` field (CVE-2018-14706), reported
+  with the other DroboPix advisory CVEs (CVE-2018-14702, CVE-2018-14707). Confirmation
+  writes an inert per-run text marker whose content only a real shell can produce
+  (arithmetic expansion), reads it back over HTTP and removes it. When OOB is
+  configured, a blind wget/curl callback covers devices where the read-back is not
+  possible.
 cves:
   - CVE-2018-14702
   - CVE-2018-14706

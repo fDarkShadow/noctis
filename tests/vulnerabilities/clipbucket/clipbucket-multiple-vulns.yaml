@@ -9,7 +9,7 @@
 # The payload carries %27, so the request is sent verbatim via tcp_connect.
 # QoD 75 — response analysis (content match).
 uid: 744439a2-3ccd-4240-8012-c571ac7eb9ad
-name: "ClipBucket Multiple Vulnerabilities — videos.php SQL injection (CVE-2012-6642)"
+name: "ClipBucket videos.php time parameter SQL injection (CVE-2012-6642)"
 description: |
   Sends GET /videos.php?cat=all&seo_cat_name=&sort=most_recent&time=1%27SQL-Injection-Test
   and reports when the response is a 200 containing a MySQL syntax error that
@@ -17,6 +17,7 @@ description: |
 cves: [CVE-2012-6642, CVE-2012-6643, CVE-2012-6644]
 cvss: 7.5
 severity: high
+category: sqli
 confidence_base: 0.30
 tags: [clipbucket, php, sqli, xss, web]
 services: [http, https]

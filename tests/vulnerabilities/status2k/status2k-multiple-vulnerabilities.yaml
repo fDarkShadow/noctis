@@ -43,7 +43,7 @@
 # Ported from OpenVAS/Greenbone NVT 2014/gb_status2k_mult_vuln.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.804736, GPL-2.0-only).
 uid: 50e73258-7fb3-4f08-80af-5df2dc71416e
-name: "Status2K Multiple Vulnerabilities (multies eval() RCE, login.php XSS)"
+name: "Status2K multies eval() code execution and login.php XSS (CVE-2014-5091, CVE-2014-5088)"
 description: |
   Tests Status2K for the unauthenticated eval() backdoor in
   includes/functions.php (multies parameter, CVE-2014-5091) and the reflected

@@ -105,9 +105,11 @@ group "default" {
     "cwp-44877-mock",
     "cwp-48703-mock",
     "cyberpanel-mock",
+    "cyberstrong-eshop-mock",
     "dahua-2017-mock",
     "dahua-33045-mock",
     "dahua-mock",
+    "dangerous-cgis-mock",
     "dasan-gpon-10562-mock",
     "datum-psm-mock",
     "deluxebb-mock",
@@ -289,6 +291,7 @@ group "default" {
     "micollab-mock",
     "microfocus-obr-22502-mock",
     "microsoft-httpsys-1635-mock",
+    "microsoft-iis-0500-mock",
     "microsoft-iis-7269-mock",
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
@@ -408,6 +411,7 @@ group "default" {
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
+    "servletexec-mock",
     "servu-28318-mock",
     "servu-mock",
     "shareaza-mock",
@@ -454,6 +458,7 @@ group "default" {
     "struts-9791-mock",
     "struts-9805-mock",
     "struts-mock",
+    "subversion-mock",
     "superset-mock",
     "symantec-epm-mock",
     "symantec-sepm-mock",
@@ -1465,6 +1470,15 @@ target "cyberpanel-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cyberstrong-eshop-mock" {
+  name       = "cyberstrong-eshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyberstrong-eshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyberstrong-eshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dahua-2017-mock" {
   name       = "dahua-2017-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -1489,6 +1503,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dangerous-cgis-mock" {
+  name       = "dangerous-cgis-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dangerous-cgis-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dangerous-cgis-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3088,6 +3111,15 @@ target "microsoft-httpsys-1635-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-iis-0500-mock" {
+  name       = "microsoft-iis-0500-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0500-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0500-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-iis-7269-mock" {
   name       = "microsoft-iis-7269-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4128,6 +4160,15 @@ target "servision-mock" {
   tags       = ["noctis/servision-mock:${variant}"]
 }
 
+target "servletexec-mock" {
+  name       = "servletexec-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/servletexec-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/servletexec-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "servu-28318-mock" {
   name       = "servu-28318-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4527,6 +4568,15 @@ target "struts-mock" {
   context    = "../docker/struts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/struts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "subversion-mock" {
+  name       = "subversion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/subversion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/subversion-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

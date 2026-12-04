@@ -96,6 +96,12 @@ tasks:
     cmds:
       - python3 ../scripts/feed_stats.py {{.CLI_ARGS}}
 
+  docs-catalog:
+    desc: "Generate the Pages feed catalog (docs/feeds/, git-ignored) — the Pages workflow runs it before Jekyll"
+    dir: "{{.TASKFILE_DIR}}"
+    cmds:
+      - python3 ../scripts/gen_feed_catalog.py {{.CLI_ARGS}}
+
   clean:
     desc: "Remove all local noctis/* images"
     cmds:
