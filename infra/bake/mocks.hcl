@@ -242,6 +242,7 @@ group "default" {
     "ivanti-sentry-38035-mock",
     "ivanti-sentry-mock",
     "ivanti-vtm-mock",
+    "izon-telnet-mock",
     "jboss-7501-mock",
     "jboss-invoker-mock",
     "jboss-mock",
@@ -2729,6 +2730,15 @@ target "ivanti-vtm-mock" {
   context    = "../docker/ivanti-vtm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ivanti-vtm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "izon-telnet-mock" {
+  name       = "izon-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/izon-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/izon-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
