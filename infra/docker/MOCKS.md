@@ -1534,6 +1534,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
 
+## wago-758-mock
+- wago/CVE-2012-3013
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
