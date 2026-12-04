@@ -67,7 +67,7 @@ steps:
     var_name: fp
     var_value: {connected: false, banner: null}
     loop:
-      over: ["/adesk", "/support", "/hdesk", "/helpdesk", "/activdesk", "/cgi-bin/adesk", ""]
+      over: ["/adesk", "/support", "/hdesk", "/helpdesk", "/activdesk", "/cgi-bin/adesk", "/cgi-bin", "/scripts", ""]
       var: dir
 
   - id: init-resp
