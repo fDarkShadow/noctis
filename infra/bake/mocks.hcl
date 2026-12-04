@@ -152,6 +152,7 @@ group "default" {
     "elite-bulletin-board-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
+    "esesix-thintune-mock",
     "espocrm-mock",
     "etcd-mock",
     "exchange-34473-mock",
@@ -1887,6 +1888,15 @@ target "erlang-otp-ssh-mock" {
   context    = "../docker/erlang-otp-ssh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/erlang-otp-ssh-mock:${variant}"]
+}
+
+target "esesix-thintune-mock" {
+  name       = "esesix-thintune-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/esesix-thintune-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/esesix-thintune-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "espocrm-mock" {
