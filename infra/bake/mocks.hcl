@@ -567,6 +567,7 @@ group "default" {
     "vivotek-mock",
     "vnc-mock",
     "vsftpd-mock",
+    "vxworks-wdb-mock",
     "wago-758-mock",
     "wago-telnet-mock",
     "wanem-mock",
@@ -5609,6 +5610,14 @@ target "vsftpd-mock" {
   context    = "../docker/vsftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vsftpd-mock:${variant}"]
+}
+
+target "vxworks-wdb-mock" {
+  name       = "vxworks-wdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vxworks-wdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vxworks-wdb-mock:${variant}"]
 }
 
 target "wago-758-mock" {
