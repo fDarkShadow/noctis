@@ -69,6 +69,7 @@ group "default" {
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
     "cisco-ise-mock",
+    "cisco-prime-infrastructure-mock",
     "cisco-prime-lms-mock",
     "cisco-rv-mock",
     "cisco-smart-install-mock",
@@ -1231,6 +1232,15 @@ target "cisco-ise-mock" {
   context    = "../docker/cisco-ise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-prime-infrastructure-mock" {
+  name       = "cisco-prime-infrastructure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-prime-infrastructure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-prime-infrastructure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
