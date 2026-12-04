@@ -390,6 +390,87 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
     return errors
 
 
+_REGEX_FNS = {"ereg": 2, "egrep": 2, "eregmatch": 2, "ereg_replace": 3}
+_STR_LIT_RE = re.compile(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|`[^`]*`", re.DOTALL)
+
+
+def _call_args(code: str, start: int) -> list[str] | None:
+    """Top-level arguments of the call whose `(` is at `start`, or None when
+    the parenthesis never closes. String literals and nested brackets are
+    skipped, so a `,` inside them does not split."""
+    args, depth, cur, i = [], 0, start + 1, start + 1
+    while i < len(code):
+        c = code[i]
+        if c in "\"'`":
+            m = _STR_LIT_RE.match(code, i)
+            i = m.end() if m else i + 1
+            continue
+        if code.startswith("//", i):
+            nl = code.find("\n", i)
+            i = len(code) if nl < 0 else nl
+            continue
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            if depth == 0:
+                args.append(code[cur:i].strip())
+                return args
+            depth -= 1
+        elif c == "," and depth == 0:
+            args.append(code[cur:i].strip())
+            cur = i + 1
+        i += 1
+    return None
+
+
+def check_regex_arg_order(paths: list[str]) -> list[str]:
+    """`ereg` / `egrep` / `eregmatch` take `(pattern, string)` and
+    `ereg_replace` `(pattern, replace, string)` (src/expr/builtins.rs). A call
+    whose subject is a bare string literal while its pattern holds none is
+    almost certainly swapped — `egrep(out, "login:")` matches the text against
+    the literal and stays "" forever, silently killing the branch."""
+    errors = []
+    call_re = re.compile(r"(?<![A-Za-z0-9_.])(" + "|".join(_REGEX_FNS) + r")\s*\(")
+    # Method-call form: `out.egrep("x")` is `egrep(out, "x")`.
+    method_re = re.compile(r"\.\s*(ereg|egrep|eregmatch)\s*\(")
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                doc = yaml.safe_load(f)
+        except yaml.YAMLError as e:
+            errors.append(f"{rel}: YAML parse error: {e}")
+            continue
+        found: list[tuple[str, str]] = []
+
+        def visit(d):
+            for k in ("condition", "code"):
+                if isinstance(d.get(k), str):
+                    found.append((k, d[k]))
+
+        _walk(doc, visit)
+        for key, code in found:
+            for m in call_re.finditer(code):
+                args = _call_args(code, m.end() - 1)
+                if not args or len(args) < _REGEX_FNS[m.group(1)]:
+                    continue
+                pattern, subject = args[0], args[_REGEX_FNS[m.group(1)] - 1]
+                if _STR_LIT_RE.fullmatch(subject) and not _STR_LIT_RE.search(pattern):
+                    errors.append(
+                        f"{rel}: `{key}:` calls `{m.group(1)}({pattern}, …{subject})` — the pattern "
+                        f"comes first (`{m.group(1)}(pattern, string)`), so the literal {subject} "
+                        f"looks like the regex: swap the arguments"
+                    )
+            for m in method_re.finditer(code):
+                args = _call_args(code, m.end() - 1)
+                if args and len(args) == 1 and _STR_LIT_RE.fullmatch(args[0]):
+                    errors.append(
+                        f"{rel}: `{key}:` calls `.{m.group(1)}({args[0]})` on a value — the method "
+                        f"form passes the receiver as the pattern: write `{m.group(1)}({args[0]}, <text>)`"
+                    )
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -419,6 +500,7 @@ def main() -> int:
     errors.extend(check_descriptions(feed_paths()))
     errors.extend(check_provenance(feed_paths() + common_paths()))
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
+    errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
 
     if errors:
         print(f"feeds-check: {len(errors)} problem(s):", file=sys.stderr)
@@ -426,7 +508,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first.")
     return 0
 
 
