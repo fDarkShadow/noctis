@@ -28,9 +28,10 @@
 #   - No product-detection pre-gate: the NASL only runs when a prior D-Link
 #     detection identified a DIR-300/600 on the port; a rebranded or OEM build
 #     (Alpha Networks firmware is shared across vendors) is still tested here.
-# The body is sent raw, like the NASL and both Metasploit modules (no percent-
-# encoding: the device's form parser is not known to decode it), hence a product
-# rather than a sum — a raw `+` would decode to a space on a parser that does.
+# The body is sent raw, like the NASL and the Metasploit auxiliary module (the
+# exploit module percent-encodes, so the form parser decodes %XX; a raw body
+# without `+`, `&` or `%` reads the same either way), hence a product rather
+# than a sum — a raw `+` decodes to a space.
 # Operands stay in 20000..46000 so the product fits a signed 32-bit integer:
 # old 32-bit MIPS BusyBox builds compute expr / $((...)) in a C long.
 # Keeps the NASL's `Cookie: uid=<random>` and Referer headers (harmless; kept
