@@ -300,6 +300,7 @@ group "default" {
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0500-mock",
     "microsoft-iis-7269-mock",
+    "microsoft-iis-w3who-mock",
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
     "mikrotik-winbox-mock",
@@ -3201,6 +3202,15 @@ target "microsoft-iis-7269-mock" {
   context    = "../docker/microsoft-iis-7269-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-7269-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-iis-w3who-mock" {
+  name       = "microsoft-iis-w3who-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-w3who-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-w3who-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
