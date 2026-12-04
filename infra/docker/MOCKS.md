@@ -1321,6 +1321,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snmp-mock
 - general/snmp-default-community
 
+## snmpxdmid-mock
+- solaris/CVE-2001-0236
+
 ## snort-report-mock
 - snort-report/CVE-2011-10017
 

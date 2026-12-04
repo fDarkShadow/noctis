@@ -433,6 +433,7 @@ group "default" {
     "smbghost-mock",
     "smtp-mock",
     "snmp-mock",
+    "snmpxdmid-mock",
     "snort-report-mock",
     "solarwinds-srm-mock",
     "sollae-mock",
@@ -4356,6 +4357,15 @@ target "snmp-mock" {
   context    = "../docker/snmp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snmp-mock:${variant}"]
+}
+
+target "snmpxdmid-mock" {
+  name       = "snmpxdmid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snmpxdmid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snmpxdmid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "snort-report-mock" {
