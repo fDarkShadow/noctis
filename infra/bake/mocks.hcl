@@ -223,6 +223,7 @@ group "default" {
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
     "interscan-viruswall-mock",
+    "interspire-iem-mock",
     "invision-power-board-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -2549,6 +2550,15 @@ target "interscan-viruswall-mock" {
   context    = "../docker/interscan-viruswall-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interscan-viruswall-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interspire-iem-mock" {
+  name       = "interspire-iem-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interspire-iem-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interspire-iem-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
