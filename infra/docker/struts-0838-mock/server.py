@@ -16,6 +16,7 @@
 #               other non-integer value is rendered raw.
 #               STRUTS_0838_MODE=vuln_noexec evaluates the arithmetic but
 #               blocks the exec chain (empty field).
+#               STRUTS_0838_MODE=vuln_windows only runs the cmd /c variant.
 # Patched mode: every value is rendered raw (HTML-escaped), never evaluated.
 #
 # STRUTS_BASE sets the context path ("/struts2-showcase" by default, "" for a
@@ -28,10 +29,13 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("STRUTS_0838_MODE", "patched")
-VULN_MODE = MODE in ("vuln", "vuln_noexec")
+VULN_MODE = MODE in ("vuln", "vuln_noexec", "vuln_windows")
 # vuln_noexec: OGNL is evaluated but method execution is blocked (hardened
 # OGNL / filtered chain) — exercises the arithmetic-only QoD 75 branch.
 NO_EXEC = MODE == "vuln_noexec"
+# vuln_windows: a Windows host — Runtime.exec("echo …") fails (echo is a
+# cmd.exe builtin), only "cmd /c echo …" runs.
+WINDOWS = MODE == "vuln_windows"
 BASE = os.environ.get("STRUTS_BASE", "/struts2-showcase")
 
 FIELDS = [
@@ -64,10 +68,13 @@ def render_integer(value):
         if m:
             return str(int(m.group(1)) * int(m.group(2)))
         m = EXEC_RE.match(value)
-        if m and not NO_EXEC:
+        if m and not NO_EXEC and not WINDOWS:
             # Linux: Runtime.exec("echo NOCTIS<n>") output, trailing newline.
             return "NOCTIS%d\n" % (int(m.group(1)) * int(m.group(2)))
-        # "cmd /c echo" does not exist on this (Linux) host: exec throws,
+        m = EXEC_RE.match(value.replace('"cmd /c echo NOCTIS"', '"echo NOCTIS"'))
+        if m and WINDOWS and '"cmd /c echo NOCTIS"' in value:
+            return "NOCTIS%d\r\n" % (int(m.group(1)) * int(m.group(2)))
+        # "cmd /c echo" does not exist on a Linux host: exec throws,
         # OGNL yields nothing → empty field.
         if "getRuntime" in value:
             return ""
