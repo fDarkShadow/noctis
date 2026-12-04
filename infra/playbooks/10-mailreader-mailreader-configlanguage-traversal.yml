@@ -1,0 +1,10 @@
+---
+- name: "Mailreader.com nph-mr.cgi configLanguage path traversal (CVE-2002-1581, CVE-2002-1582)"
+  hosts: mailreader_configlanguage_traversal
+  gather_facts: false
+  vars:
+    cve_id: "mailreader-configlanguage-traversal"
+    expected_cves: ["CVE-2002-1581", "CVE-2002-1582"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mailreader/mailreader-configlanguage-traversal.yaml"
+  roles:
+    - common_docker

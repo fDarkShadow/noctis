@@ -308,6 +308,7 @@
   "magento/CVE-2019-7139.yaml": "3b0eeb3c8ca99365c2fa8715723eaeb1847cc602ebfe053749ba9b9b5ac60bcc",
   "magento/CVE-2024-34102.yaml": "bd001fedd914c748cb7c8aa5507a628bb32dc63f1d1afed3451ab4beca551f2b",
   "magicinfo/CVE-2024-7399.yaml": "0e7e2619351ac84c3212d667dc5022299b22e8f8f6f96c88ad1d5eca5553e6eb",
+  "mailreader/mailreader-configlanguage-traversal.yaml": "73586d837d6bb58bea5bc2e6ae61fe44b54a8eff94bbf56062b3be0892c0edb3",
   "majordomo2/majordomo2-help-traversal.yaml": "3a8eec609f054b075ddd96d8e833dc444f2e9c4b67a7cb8fc056a37e41555ba5",
   "manageengine/CVE-2015-7765.yaml": "28d1c9eb517b54377aecb142f390aacd88fdd0a1e4e2d033fc9eeced19fb8935",
   "manageengine/CVE-2020-10189.yaml": "4dcfb3b8d6c6c52c978a964f72df98d0cf4a1290f5e67c79bde923940bf731c7",
