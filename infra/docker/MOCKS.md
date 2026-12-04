@@ -1658,6 +1658,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mycloud-17153-mock
 - wd-mycloud/CVE-2018-17153
 
+## wd-mycloud-17560-mock
+- wd-mycloud/CVE-2017-17560
+
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
 
