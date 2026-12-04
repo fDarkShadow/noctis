@@ -1057,6 +1057,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openssl-heartbleed-mock
 - openssl/CVE-2014-0160
 
+## openwebmail-mock
+- openwebmail/CVE-2004-2284
+
 ## opmanager-mock
 - manageengine/CVE-2015-7765
 

@@ -381,6 +381,7 @@
   "opennms/CVE-2015-0975.yaml": "3657cb5c07e5c7d46d1802ea4dcd74a7cdd5e47645a0bbdd643e5fc61c206f08",
   "opensmtpd/CVE-2020-7247.yaml": "ff86915a74c87ba39a05da37a188c8af1d8a75c9496c9d2fde929477fffdeada",
   "openssl/CVE-2014-0160.yaml": "9cc34b5010eebe6d0311ad113c8cb54de8642fd5081ac267751ba6f69f73f503",
+  "openwebmail/CVE-2004-2284.yaml": "acf0cfd11428ba308ec5ad8ef472a7c22440e8d5426dfb47c335c1dc14265145",
   "oracle-ebs/CVE-2017-3549.yaml": "7e143c369be3c80cc7d3a1087a8c2bdb8f75bc8d9519693cdc767520a462b52d",
   "oracle-oam/CVE-2021-35587.yaml": "17b1b6f9e622be777dcbdba2d934732605bcd53c8fac5ef09d4af7b61eb4e973",
   "oracle-reports/CVE-2012-3152.yaml": "f301b89876b079a00112e67351920575d8ad98578acadee1b5284e6fc16c2c51",
