@@ -1,0 +1,10 @@
+---
+- name: "ipmi-cipher-zero-auth-bypass — IPMI cipher suite 0 authentication bypass"
+  hosts: ipmi_cipher_zero
+  gather_facts: false
+  vars:
+    cve_id: "ipmi-cipher-zero-auth-bypass"
+    expected_cves: ["CVE-2013-4782", "CVE-2013-4783", "CVE-2013-4784", "CVE-2014-2955"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ipmi/ipmi-cipher-zero-auth-bypass.yaml"
+  roles:
+    - common_docker
