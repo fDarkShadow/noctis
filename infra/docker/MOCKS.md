@@ -918,6 +918,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mqtt-mock
 - general/mqtt-anonymous
 
+## mssql-mock
+- mssql/mssql-default-credentials
+
 ## mysql-mock
 - mysql/CVE-2012-2122
 
