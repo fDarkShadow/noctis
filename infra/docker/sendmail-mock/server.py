@@ -10,6 +10,9 @@ vuln:    Sendmail 5.x — HELO only (no ESMTP), DEBUG answers "200 Debug set" an
 patched: Sendmail 8.x — DEBUG is "500 5.5.1 Command unrecognized" and a
          program recipient is refused ("550 5.7.1 Cannot mail directly to
          programs"). Nothing is ever executed.
+smtpdebug: Sendmail 8.x built with -DSMTPDEBUG — DEBUG answers
+         "200 2.0.0 Debug set" but program recipients are still refused.
+         Must produce no finding (inventory host *_smtpdebug).
 """
 import os
 import re
@@ -19,7 +22,9 @@ import threading
 import time
 import uuid
 
-VULN = os.environ.get("SENDMAIL_MODE", "patched") == "vuln"
+MODE = os.environ.get("SENDMAIL_MODE", "patched")
+VULN = MODE == "vuln"
+SMTPDEBUG = MODE == "smtpdebug"
 PORT = int(os.environ.get("SMTP_PORT", "25"))
 HOSTNAME = "mail.noctis-mock"
 
@@ -84,7 +89,9 @@ def handle(conn):
                     conn.sendall(f"250-{HOSTNAME} Hello noctis.test [127.0.0.1], pleased to meet you\r\n"
                                  "250-ENHANCEDSTATUSCODES\r\n250-8BITMIME\r\n250 HELP\r\n".encode())
             elif verb == "DEBUG":
-                if VULN:
+                if SMTPDEBUG:
+                    conn.sendall(b"200 2.0.0 Debug set\r\n")
+                elif VULN:
                     debug = True
                     conn.sendall(b"200 Debug set\r\n")
                 else:
@@ -121,9 +128,11 @@ def handle(conn):
                     if dl == ".":
                         break
                     lines.append(dl[1:] if dl.startswith("..") else dl)
-                conn.sendall(f"250 AA{uuid.uuid4().hex[:6].upper()} Message accepted for delivery\r\n".encode())
+                # Sendmail 5.x delivers (runs the program mailer) before it
+                # answers the end of DATA — reproduce that ordering.
                 for p in progs:
-                    threading.Thread(target=deliver, args=(sender, p, lines), daemon=True).start()
+                    deliver(sender, p, lines)
+                conn.sendall(f"250 AA{uuid.uuid4().hex[:6].upper()} Message accepted for delivery\r\n".encode())
                 sender, progs = None, []
             elif verb == "RSET":
                 sender, progs = None, []
