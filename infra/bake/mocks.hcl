@@ -208,6 +208,7 @@ group "default" {
     "home-assistant-mock",
     "homematic-ccu-mock",
     "hp-data-protector-mock",
+    "hp-printer-pjl-mock",
     "hp-sitescope-mock",
     "hpux-ftpd-mock",
     "httpdx-mock",
@@ -2416,6 +2417,15 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+}
+
+target "hp-printer-pjl-mock" {
+  name       = "hp-printer-pjl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-printer-pjl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-printer-pjl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hp-sitescope-mock" {

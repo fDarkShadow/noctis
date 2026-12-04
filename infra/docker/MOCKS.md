@@ -631,6 +631,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
 
+## hp-printer-pjl-mock
+- hp-printers/CVE-2017-2741
+
 ## hp-sitescope-mock
 - hp-sitescope/sitescope-soap-loadfilecontent-file-read
 
