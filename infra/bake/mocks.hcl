@@ -328,6 +328,7 @@ group "default" {
     "netgear-routers-mock",
     "netgear-wnap320-1555-mock",
     "netgear-wnr1000-mock",
+    "netiq-pum-mock",
     "netis-backdoor-mock",
     "netscaler-19781-mock",
     "netscaler-5777-mock",
@@ -3456,6 +3457,15 @@ target "netgear-wnr1000-mock" {
   context    = "../docker/netgear-wnr1000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-wnr1000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netiq-pum-mock" {
+  name       = "netiq-pum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netiq-pum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netiq-pum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
