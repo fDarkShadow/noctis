@@ -340,6 +340,7 @@ group "default" {
     "netatalk-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
+    "netgear-routers-12847-mock",
     "netgear-routers-5649-mock",
     "netgear-routers-mock",
     "netgear-wnap320-1555-mock",
@@ -3592,6 +3593,15 @@ target "netgear-readynas-mock" {
   context    = "../docker/netgear-readynas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-readynas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-routers-12847-mock" {
+  name       = "netgear-routers-12847-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-routers-12847-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-routers-12847-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
