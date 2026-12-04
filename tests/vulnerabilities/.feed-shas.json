@@ -111,6 +111,7 @@
   "dasan-gpon/CVE-2018-10562.yaml": "c57babd17bdb8f6ced8181573ce03e419e27c8c8dd1cfbb8902a72d4307994b5",
   "datum-psm/datum-psm-default-credentials.yaml": "5af4eb498ebb4626f5d03970d78ca1877977eefba749ee4a70fe34e9a2749865",
   "deluxebb/CVE-2009-1033.yaml": "58632a419eb1aa890dfa98c96630b06571a29ec11d3842b0261238df5f3cb267",
+  "directory-php/CVE-2002-0434.yaml": "1c34ef7290e86335a5f278c38db5f585a3aafc7eaf0a9f0c39964841905ea926",
   "distcc/CVE-2004-2687.yaml": "e91f95559f96e0d510c4ff111c0e8c3727c9d3e0ff36276d2f2c1639d22fb0cf",
   "dlink-dcs/CVE-2013-1599.yaml": "ae333ce324dbc9122bdf966c7e46e211890394f927120b19eebc2cac9ce1a669",
   "dlink-dcs/CVE-2020-25078.yaml": "d558133771ed4bd1620904c3afdf1b3e795d08f79d41d3db7226e2f2291e1931",
