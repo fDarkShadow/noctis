@@ -1,0 +1,10 @@
+---
+- name: "CVE-2012-4957 / CVE-2012-4958 — Novell File Reporter NFRAgent arbitrary file read"
+  hosts: nfragent_file_read
+  gather_facts: false
+  vars:
+    cve_id: "nfragent-file-read"
+    expected_cves: ["CVE-2012-4956", "CVE-2012-4957", "CVE-2012-4958", "CVE-2012-4959"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/novell-file-reporter/nfragent-file-read.yaml"
+  roles:
+    - common_docker

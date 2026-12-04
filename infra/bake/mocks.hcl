@@ -334,6 +334,7 @@ group "default" {
     "nextjs-mock",
     "nfs-mock",
     "nostromo-16278-mock",
+    "novell-file-reporter-mock",
     "ntp-mock",
     "nuuo-1338-mock",
     "nuuo-14933-mock",
@@ -3499,6 +3500,15 @@ target "nostromo-16278-mock" {
   context    = "../docker/nostromo-16278-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nostromo-16278-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-file-reporter-mock" {
+  name       = "novell-file-reporter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-file-reporter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-file-reporter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
