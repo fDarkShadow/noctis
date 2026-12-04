@@ -329,6 +329,7 @@
   "laravel/CVE-2017-16894.yaml": "fa267b5bc514aac71dc15f544b4ef23ecdb79c1a499f95c31d67457641bcb0ca",
   "laravel/CVE-2021-3129.yaml": "503009ab371b704452af3d5a1ba60142d2c6d9d36817e3ff0c457db9a09ee637",
   "leaguemanager/CVE-2013-1852.yaml": "7295d1ba2357b21e7f7e2f272e7e623e229b984ed2d66261208e03d5068ce586",
+  "lexmark-mve/CVE-2014-8741.yaml": "9d95ddf9e166aedcfe4f7c8045da2224cb9ec38f6c5f2a6295adaf429f1f48a7",
   "lexmark/CVE-2021-44736.yaml": "d4fbec413c111c02e1832b6e2c342be3191a04864f325820945638c80c8ddd4b",
   "liferay/CVE-2020-7961.yaml": "301811fada5c397d15aebe8f1abf2ef4affc55d4567768c8ebd351a0a37f290c",
   "lighttpd/lighttpd-host-header-docroot-traversal.yaml": "882825a8dc787a190e52f43fecf32056428581a2c59d61457b9889938ab8622f",
