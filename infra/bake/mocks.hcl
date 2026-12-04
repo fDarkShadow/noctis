@@ -477,6 +477,7 @@ group "default" {
     "superset-mock",
     "symantec-epm-mock",
     "symantec-sepm-mock",
+    "symantec-web-gateway-mock",
     "synology-6955-mock",
     "synology-mock",
     "sysaid-mock",
@@ -4754,6 +4755,15 @@ target "symantec-sepm-mock" {
   context    = "../docker/symantec-sepm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-sepm-mock:${variant}"]
+}
+
+target "symantec-web-gateway-mock" {
+  name       = "symantec-web-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-web-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-web-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "synology-6955-mock" {

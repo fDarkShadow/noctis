@@ -1453,6 +1453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-sepm-mock
 - symantec-sepm/CVE-2014-3437
 
+## symantec-web-gateway-mock
+- symantec-web-gateway/CVE-2012-2953
+
 ## synology-6955-mock
 - synology/CVE-2013-6955
 
