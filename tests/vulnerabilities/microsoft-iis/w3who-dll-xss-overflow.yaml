@@ -38,7 +38,7 @@ description: |
   environment, echoes invalid parameters unescaped in its error page
   (CVE-2004-1133) and overflows a stack buffer on a long query string
   (CVE-2004-1134). No fixed version was ever released. The test requests
-  /scripts/w3who.dll and expects an HTTP 200 page listing the access token,
+  /scripts/w3who.dll and expects an HTTP 200 page listing the access token and its security identifiers (SIDs),
   then sends an invalid parameter carrying a random, inert HTML tag and
   reports the cross-site scripting as confirmed when the tag comes back
   unescaped. If the tag is not echoed, the exposed extension is reported at a
@@ -73,12 +73,15 @@ steps:
     timeout_secs: 10
     store_as: page
 
-  # HTTP 200 + the access-token dump. Stored only (no finding here): the
-  # verdict below decides which finding fires.
+  # HTTP 200 + the access-token dump: the "Access Token" heading AND at least
+  # one Windows SID (S-1-<authority>-…), which the page always lists, so a
+  # catch-all 200 page that merely mentions "Access Token" (OAuth/API docs)
+  # does not count. Stored only (no finding here): the verdict below decides
+  # which finding fires.
   - id: page-check
     action: match
     source: page.banner
-    pattern: '\AHTTP/1\.[01] 200[^\r\n]*\r?\n(?s:.*)Access Token'
+    pattern: '\AHTTP/1\.[01] 200[^\r\n]*\r?\n(?s:.*)(?:Access Token(?s:.*)\bS-1-\d+-\d+|\bS-1-\d+-\d+(?s:.*)Access Token)'
     store_as: page_m
 
   # The advisory's PoC shape: an invalid parameter whose value is echoed in
@@ -119,7 +122,7 @@ steps:
         remediation: "Remove w3who.dll from the web server (or at least deny anonymous and remote access to it). Microsoft withdrew the tool and will not release a fixed version; do not run Resource Kit diagnostics on production servers."
         confidence_delta: 0.55
         qod: 75
-        evidence: "GET /scripts/w3who.dll returned HTTP 200 with an access token dump; GET /scripts/w3who.dll?bogus=<{{tag}}> echoed the tag unescaped"
+        evidence: "GET /scripts/w3who.dll returned HTTP 200 with an access token dump (SIDs); GET /scripts/w3who.dll?bogus=<{{tag}}> echoed the tag unescaped"
       stop: true
 
   - id: exposed-only
@@ -133,5 +136,5 @@ steps:
         remediation: "Remove w3who.dll from the web server (or at least deny anonymous and remote access to it). Microsoft withdrew the tool and will not release a fixed version; do not run Resource Kit diagnostics on production servers."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET /scripts/w3who.dll returned HTTP 200 with an access token dump; the tag sent in GET /scripts/w3who.dll?bogus=<{{tag}}> was not echoed unescaped"
+        evidence: "GET /scripts/w3who.dll returned HTTP 200 with an access token dump (SIDs); the tag sent in GET /scripts/w3who.dll?bogus=<{{tag}}> was not echoed unescaped"
       stop: true
