@@ -483,6 +483,7 @@
   "sap-netweaver/CVE-2025-31324.yaml": "3ea8f3da81924b73c1bb5f8d8b5674e2f320c71521ef778de9ae4ed1337bf749",
   "sap-netweaver/webdynpro-unauth-user-disclosure.yaml": "6da6c328f5e98cfab216ffc86941d7ed6e73b6c882788b652e18157a12a41383",
   "sap-solman/CVE-2020-6207.yaml": "30130b51683bc75ad1153ac01a14297c80e2437db44310758cc324230847cf9d",
+  "schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials.yaml": "882f9346843800119b8739e227c21fb3d62c74ed45ffd41858d86e1804db816a",
   "screenconnect/CVE-2024-1709.yaml": "2b3629a0a159442b7615d585dd24c6f46d0ad241756c93026812cdcd5eab0137",
   "seagate-blackarmor/seagate-blackarmor-backupmgt-rce.yaml": "0cd3f0b5f169d361eec5f9c82aad3641ae5bf7bac75b710b120098e032b1a895",
   "sendmail/CVE-1999-0095.yaml": "cb2133a394e02d13b0e5cd3bc8b8a49c1f184b667a3d3beb1ee6903c0b7b644c",

@@ -451,6 +451,7 @@ group "default" {
     "sami-http-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
+    "schneider-quantum-ftp-mock",
     "screenconnect-mock",
     "seagate-blackarmor-mock",
     "sendmail-mock",
@@ -4580,6 +4581,15 @@ target "sap-solman-6207-mock" {
   context    = "../docker/sap-solman-6207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-solman-6207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "schneider-quantum-ftp-mock" {
+  name       = "schneider-quantum-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/schneider-quantum-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/schneider-quantum-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
