@@ -3,8 +3,9 @@
 
 Raw Telnet on TCP/23 (no HTTP). It reproduces how FreeBSD's telnetd opens a
 session: IAC DO AUTHENTICATION first, then (when built with encryption)
-IAC WILL/DO ENCRYPT plus the usual DO TTYPE/TSPEED/XDISPLOC/NEW-ENVIRON/
-OLD-ENVIRON, each round waiting for the client's answer, and only then the
+IAC WILL ENCRYPT plus DO TTYPE/TSPEED/XDISPLOC/NEW-ENVIRON/OLD-ENVIRON, then
+WILL SGA / DO ECHO / DO LINEMODE / DO NAWS / WILL STATUS / DO LFLOW — each
+round waiting for the client's answer — and only then WILL ECHO, the
 "FreeBSD/<arch> (<host>) (pts/N)" banner and "login:". A client that sends
 IAC SB ENCRYPT IS DES_CFB64 FB64_IV <iv> IAC SE gets the server's
 IAC SB ENCRYPT REPLY DES_CFB64 FB64_IV_OK IAC SE, as real telnetd does.
@@ -17,16 +18,20 @@ FREEBSD_MODE
            SB ENCRYPT is ignored (the vulnerable code is not there).
 FREEBSD_BANNER  replaces the banner line (e.g. a Linux telnetd banner).
 FREEBSD_NEGOTIATE  "0" prints the banner at once, without option negotiation.
+FREEBSD_DELAY  seconds to wait before the first byte (reverse DNS lookup of the
+               client, inetd fork), e.g. "1.5".
 """
 import os
 import socket
 import threading
+import time
 
 MODE = os.environ.get("FREEBSD_MODE", "patched")
 ENCRYPTION = MODE == "vuln"
 PORT = int(os.environ.get("TELNET_PORT", "23"))
 BANNER = os.environ.get("FREEBSD_BANNER") or "FreeBSD/amd64 (scanme.example.org) (pts/0)"
 NEGOTIATE = os.environ.get("FREEBSD_NEGOTIATE", "1") != "0"
+DELAY = float(os.environ.get("FREEBSD_DELAY", "0") or 0)
 
 IAC, SB, SE = 0xFF, 0xFA, 0xF0
 ENCRYPT = 0x26
@@ -67,16 +72,22 @@ class Session:
         self.feed(data)
 
     def run(self):
+        if DELAY:
+            time.sleep(DELAY)
         if NEGOTIATE:
             self.conn.sendall(bytes([IAC, 0xFD, 0x25]))  # DO AUTHENTICATION
             self.wait()
             opts = b""
             if ENCRYPTION:
-                opts += bytes([IAC, 0xFB, ENCRYPT, IAC, 0xFD, ENCRYPT])
+                opts += bytes([IAC, 0xFB, ENCRYPT])
             for o in (0x18, 0x20, 0x23, 0x27, 0x24):
                 opts += bytes([IAC, 0xFD, o])
             self.conn.sendall(opts)
             self.wait()
+            # telnet(): WILL SGA, DO ECHO, DO LINEMODE, DO NAWS, WILL STATUS, DO LFLOW
+            self.conn.sendall(bytes.fromhex("fffb03fffd01fffd22fffd1ffffb05fffd21"))
+            self.wait()
+            self.conn.sendall(bytes([IAC, 0xFB, 0x01]))  # WILL ECHO
         self.conn.sendall(f"\r\n\r\n{BANNER}\r\n\r\nlogin: ".encode())
         while True:
             data = self.conn.recv(4096)
