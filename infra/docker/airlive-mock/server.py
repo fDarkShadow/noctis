@@ -12,6 +12,9 @@ vuln:            MD-3025 / BU-3026 / BU-2015 — /cgi_test.cgi?write_tan&<rest> 
                  without authentication; the query is NOT URL-decoded; command
                  output lands in the page after "WRITE_TAN OK, PID=<rest>".
 vuln_noexpr:     same, BusyBox without the expr applet (only $((...)) computes).
+vuln_short:      same as vuln, but the write_tan value is cut to 10 characters before
+                 it is echoed and passed to system() (the advisory's sample echoes a
+                 10-character value); only a short command such as `;id&id` runs.
 vuln_wl:         WL-2000CAM / POE-200CAM v2 — no cgi_test.cgi (404);
                  /cgi-bin/mft/wireless_mft?ap=<v> accepts Basic manufacture:erutcafunam,
                  URL-decodes the query and runs "... <v>" through the shell; no output
@@ -31,9 +34,9 @@ from urllib.parse import unquote
 from mocklib import serve
 
 MODE = os.environ.get("AIRLIVE_MODE", "patched")
-CGI_TEST_EXEC = MODE in ("vuln", "vuln_noexpr")
+CGI_TEST_EXEC = MODE in ("vuln", "vuln_noexpr", "vuln_short")
 WL_EXEC = MODE in ("vuln_wl", "vuln_wl_noexpr")
-HAS_EXPR = MODE in ("vuln", "vuln_wl")
+HAS_EXPR = MODE in ("vuln", "vuln_wl", "vuln_short")
 MFT_AUTH = "Basic " + base64.b64encode(b"manufacture:erutcafunam").decode()
 
 EXPR_RE = re.compile(r"`expr\s+(\d+)\s*-\s*(\d+)`")
@@ -67,6 +70,8 @@ def run_shell(line):
                     if target.startswith("/web/html/"):
                         FILES.pop(target[len("/web/html/"):], None)
             text = ""
+        elif word == "id":
+            text = "uid=0(root) gid=0(root)\n"
         elif word in ("true", "/opt/ipnc/info_writer", "/opt/ipnc/wireless_mft"):
             text = ""
         else:
@@ -105,11 +110,13 @@ class Handler(BaseHTTPRequestHandler):
         # Raw request target: cgi_test.cgi reads QUERY_STRING undecoded.
         path, _, query = self.path.partition("?")
 
-        if path == "/cgi_test.cgi" and MODE in ("vuln", "vuln_noexpr", "patched"):
+        if path == "/cgi_test.cgi" and MODE in ("vuln", "vuln_noexpr", "vuln_short", "patched"):
             if not query.startswith("write_tan&"):
                 self._send(200, "usage: cgi_test.cgi?write_{mac|pid|msn|tan|hdv}&<value>\n")
                 return
             rest = query[len("write_tan&"):]
+            if MODE == "vuln_short":
+                rest = rest[:10]
             body = "WRITE_TAN OK, PID=%s\n" % rest
             if CGI_TEST_EXEC:
                 body += run_shell("/opt/ipnc/info_writer -t " + rest)
