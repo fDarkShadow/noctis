@@ -46,6 +46,7 @@
           --network {{ container_network }}
           -p 127.0.0.1:{{ target_port }}:{{ container_port | default(80) }}/{{ target_protocol | default('tcp') }}
           {% for p in (container_extra_ports | default([])) %}-p 127.0.0.1:{{ p }}:{{ p }}/tcp {% endfor %}
+          {% for p in (container_extra_udp_ports | default([])) %}-p 127.0.0.1:{{ p }}:{{ p }}/udp {% endfor %}
           {% for k, v in (container_env | default({})).items() %}-e {{ (k ~ '=' ~ v) | quote }} {% endfor %}
           {{ docker_image }}
       changed_when: true

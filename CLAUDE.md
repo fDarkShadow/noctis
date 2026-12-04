@@ -417,7 +417,9 @@ dedicated mock directory (`<product>-<cve-number>-mock`) instead.
    - Optional `container_extra_ports: [6200]` — extra container TCP ports published 1:1 on
      `127.0.0.1:<same port>`, for a feed that must reach a hardcoded secondary port (the
      vsftpd backdoor shell on 6200). Fixed host ports collide, so set `serial: 1` in that
-     playbook (see `infra/playbooks/10-vsftpd-CVE-2011-2523.yml`)
+     playbook (see `infra/playbooks/10-vsftpd-CVE-2011-2523.yml`).
+     `container_extra_udp_ports: [32771]` does the same for UDP (an RPC port that rpcbind
+     returns over UDP — `infra/inventories/solaris/CVE-1999-0008/hosts.yml`)
    - Optional `noctis_credentials: {username: …, password: …}` (or `token:`) — for a feed
      with `requires_credentials: true`; the role adds `credentials` to POST /scans and
      `no_log`s the submit tasks

@@ -1062,6 +1062,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nfs-mock
 - general/nfs-world-readable-export
 
+## nisd-mock
+- solaris/CVE-1999-0008
+
 ## nostromo-16278-mock
 - nostromo/CVE-2019-16278
 

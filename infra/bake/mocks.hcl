@@ -349,6 +349,7 @@ group "default" {
     "nette-mock",
     "nextjs-mock",
     "nfs-mock",
+    "nisd-mock",
     "nostromo-16278-mock",
     "novell-file-reporter-mock",
     "ntp-mock",
@@ -3663,6 +3664,15 @@ target "nfs-mock" {
   context    = "../docker/nfs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nfs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nisd-mock" {
+  name       = "nisd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nisd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nisd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
