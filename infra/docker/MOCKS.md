@@ -309,6 +309,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cslu-mock
 - cslu/CVE-2024-20439
 
+## ctek-skyrouter-mock
+- ctek-skyrouter/CVE-2011-5010
+
 ## cucm-3315-mock
 - cucm/CVE-2011-3315
 
