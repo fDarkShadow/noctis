@@ -101,8 +101,10 @@ steps:
         let major = int(m[2]);
         let minor = int(m[3]);
         let build = if m[5] == "" { 0 } else { int(m[5]) };
-        let version = m[2] + "." + m[3] + (if m[5] == "" { "" } else { "." + m[5] });
-        #{ found: true, vulnerable: major == 6 && minor == 2 && build <= 4100, version: version, edition: m[1], path: path }
+        // A fourth part (6.2.4100.x) is a later revision of the last affected build.
+        let version = m[2] + "." + m[3] + (if m[5] == "" { "" } else { "." + m[5] }) + m[6];
+        let in_range = build < 4100 || (build == 4100 && m[6] == "");
+        #{ found: true, vulnerable: major == 6 && minor == 2 && in_range, version: version, edition: m[1], path: path }
       }
     store_as: ver
 
