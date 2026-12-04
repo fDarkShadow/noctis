@@ -33,6 +33,7 @@ state = {"host": None}
 def checksum(data):
     s = sum(struct.unpack(">%dH" % ((len(data) - 4) // 2), data[4:4 + (len(data) - 4) // 2 * 2]))
     s = (s & 0xFFFF) + (s >> 16)
+    s = (s & 0xFFFF) + (s >> 16)
     return ~s & 0xFFFF
 
 
@@ -51,7 +52,7 @@ def reply(xid, accept_stat, wdb_err=0, body=b""):
 
 
 def tgt_info():
-    return (xdr_str("2.0") + struct.pack(">III", 1500, 2, 1) + xdr_str("5.5.1")
+    return (xdr_str("2.0") + struct.pack(">III", 1500, 2, 1) + xdr_str("VxWorks5.5.1")
             + struct.pack(">IIIII", 0x5A, 1, 0, 4096, 4321)
             + xdr_str("Motorola PowerPC 604")
             + xdr_str("fei(0,0)host:/vxWorks h=192.168.1.2 e=192.168.1.10 u=target pw=s3cretFtp")
