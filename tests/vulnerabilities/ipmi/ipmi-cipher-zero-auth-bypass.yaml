@@ -36,7 +36,7 @@
 #   SID | 24 managed SID | 28 auth payload (algo @32) | 36 integrity payload
 #   (algo @40) | 44 confidentiality payload (algo @48)
 # RAKP 2 / RAKP 4: 17 status | 20 console SID
-# IPMI message in session: 16 rsAddr 81 | 17 netFn/LUN | 18 chk | 19 rqAddr |
+# IPMI message in session: 16 rqAddr 81 | 17 netFn/LUN | 18 chk | 19 rqAddr |
 #   20 rqSeq | 21 cmd | 22 completion code | 23 data
 uid: 10093289-4d66-49f5-87e7-9fcaf0eb543f
 name: "IPMI cipher suite 0 (cipher zero) authentication bypass"
@@ -136,21 +136,26 @@ steps:
     var_name: sp
     var_value: {responded: false}
 
+  # The null user (first pass) reuses the session opened in step 1, so the scan
+  # never leaves that session half-open on the BMC.
   - id: user-open-session
     action: udp_probe
-    condition: "acc.ok == true"
+    condition: "acc.ok == true && user != \"\""
     port: "{{port}}"
     timeout_secs: 5
     send_hex: "0600ff0706100000000000000000200000000000711e2473000000080000000001000008000000000200000800000000"
     store_as: uo
 
   # RAKP 1: managed system session ID, random console nonce, role 0x14
-  # (ADMINISTRATOR, name-only lookup), user name.
+  # (ADMINISTRATOR, name-only lookup), user name. The requested role caps the
+  # session's privilege, so asking for USER would hide the admin impact; an
+  # account limited below ADMINISTRATOR is refused and falls to the QoD 75 finding.
   - id: build-rakp1
     action: script
     store_as: s
     code: |
-      let h = if uo.responded == true && type_of(uo.response_hex) == "string" { tolower(uo.response_hex) } else { "" };
+      let src = if user == "" { osr } else { uo };
+      let h = if src.responded == true && type_of(src.response_hex) == "string" { tolower(src.response_hex) } else { "" };
       let ok = strlen(h) >= 104
         && substr(h, 0, 7) == "0600ff07"
         && (u8(substr(h, 10, 11)) & 0x3f) == 0x11
@@ -291,7 +296,7 @@ steps:
     on_match:
       finding:
         title: "IPMI accepts cipher suite 0 (cipher zero) sessions"
-        description: "The BMC accepted an RMCP+ Open Session Request for cipher suite 0 (authentication, integrity and confidentiality all none). With this cipher suite the RAKP login does not check the password, so anyone who knows a valid user name can run IPMI commands. None of the default user names tried by the scan exists on this BMC."
+        description: "The BMC accepted an RMCP+ Open Session Request for cipher suite 0 (authentication, integrity and confidentiality all none). With this cipher suite the RAKP login does not check the password, so anyone who knows a valid user name can run IPMI commands. None of the default user names tried by the scan could complete a login on this BMC."
         remediation: "Disable cipher suite 0 on every LAN channel (for example `ipmitool lan set <channel> cipher_privs` with an X in the first position), apply the vendor firmware update (Dell iDRAC6 1.92 / 3.42, iDRAC7 1.23.23, Raritan PX 1.5.11), and restrict UDP port 623 to a dedicated management network."
         confidence_delta: 0.50
         qod: 75

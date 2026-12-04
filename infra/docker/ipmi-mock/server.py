@@ -14,7 +14,7 @@ IPMI_MODE:
   algo_swap  Open Session Response status 0 but with HMAC-SHA1 / HMAC-SHA1-96 /
              AES-CBC-128 algorithms instead of none (non-compliant reply) — not
              a cipher-zero session
-  patched    cipher suite 0 refused (status 0x11, invalid authentication algorithm)
+  patched    cipher suite 0 refused (status 0x11, no cipher suite match with the proposed algorithms)
 """
 import os
 import socket
