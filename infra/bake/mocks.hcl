@@ -530,6 +530,7 @@ group "default" {
     "vnc-mock",
     "vsftpd-mock",
     "wago-758-mock",
+    "wanem-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-mock",
@@ -5235,6 +5236,15 @@ target "wago-758-mock" {
   context    = "../docker/wago-758-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wago-758-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wanem-mock" {
+  name       = "wanem-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wanem-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wanem-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
