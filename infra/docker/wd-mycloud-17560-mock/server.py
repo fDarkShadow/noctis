@@ -14,7 +14,8 @@
 #   noexec  — same upload, but files in /var/www are served as plain text
 #             (PHP not executed) → the feed's QoD 75 branch.
 #   stub    — the GET signature only; uploads are ignored → QoD 70 fallback.
-#   patched — the script is gone (404), nothing is stored.
+#   patched — fixed build: the script requires a session, answers 302
+#             `Location: ?status=0` and stores nothing.
 #
 # No subprocess / eval / disk I/O: uploads live in an in-memory dict.
 import ipaddress
@@ -85,6 +86,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _script_reply(self):
+        if MODE == "patched":
+            self._send(302, "", headers={"Location": "?status=0"})
+            return
         if host_is_ip(self.headers.get("Host")):
             self._send(302, "", headers={"Location": "?status=1"})
         else:
@@ -92,7 +96,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path
-        if path == SCRIPT and MODE != "patched":
+        if path == SCRIPT:
             self._script_reply()
             return
         key = "/var/www" + path
@@ -114,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         url = urlsplit(self.path)
-        if url.path != SCRIPT or MODE == "patched":
+        if url.path != SCRIPT:
             self._send(404, "Not found", "text/plain")
             return
         length = int(self.headers.get("Content-Length") or 0)
