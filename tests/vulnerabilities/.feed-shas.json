@@ -620,7 +620,7 @@
   "whd/CVE-2025-26399.yaml": "0a9fad46408d2c3b0e6b2efdb82f1a41e6dbfc7a2729f0e218da15ab06afb16b",
   "wificam/CVE-2017-8225.yaml": "cbfcd82129e5a4c99a0a0acd1b1310d6686c98d26e24568bf0d9d71312389d1f",
   "wikiwebhelp/CVE-2010-4970.yaml": "a909c826e020ac32f81339a4ef5df0bd86224926be67899b332a449573bc4de3",
-  "wincc/simatic-hmi-default-admin-password.yaml": "93f9a7f792a33e033791a16bd23fecd45ef2f22c237a78c09c94931ac568b204",
+  "wincc/simatic-hmi-default-admin-password.yaml": "f4b75f2435437af50240b95758f752b817e949f0f3ed6b527c7ef8b0bad9c459",
   "wincc/simatic-wincc-input-validation.yaml": "a4c8178c22a2e95d9e21a66d61bb82e88eea984134fdb0d3ee259d4a73b86ef9",
   "wing-ftp/CVE-2015-4107.yaml": "42608cf2033297f31d7fade780b125692aa380aef59cca3e9de6b4e83dfe2177",
   "wordpress/CVE-2007-6369.yaml": "21dd5096d3568cd681fdc2d144ea5ab0f28fc611062c6c165c32efc78a7f0eeb",
