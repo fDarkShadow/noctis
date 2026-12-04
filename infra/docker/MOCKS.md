@@ -1450,6 +1450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## subversion-mock
 - subversion/CVE-2004-0413
 
+## sunsolve-cd-mock
+- solaris/CVE-2002-0436
+
 ## superset-mock
 - superset/CVE-2023-27524
 
