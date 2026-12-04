@@ -24,6 +24,9 @@ WAGO_FAIL_DELAY    seconds before "Login incorrect" (default 3, like login(1)).
 WAGO_SHELL_DELAY   seconds before the shell prompt after a login (slow login;
                    with acceptall, the control only sees the shell late).
 WAGO_SLOW_GREETING=1  "login: " only ~1.5 s after the connect.
+WAGO_SILENT_REJECT=1  a wrong password prints no "Login incorrect", only a new
+                   "WagoIPC1 login: " prompt — the control must still count
+                   as rejected (QoD 97).
 WAGO_HOSTNAME      greeting host name (default WagoIPC1); "otherbox" gives a
                    plain Linux Telnet that the product gate must skip.
 """
@@ -37,6 +40,7 @@ MODE = os.environ.get("WAGO_MODE", "patched")
 NOEVAL = os.environ.get("WAGO_NOEVAL", "0") == "1"
 SLOW_GREETING = os.environ.get("WAGO_SLOW_GREETING", "0") == "1"
 HOSTNAME = os.environ.get("WAGO_HOSTNAME", "WagoIPC1")
+SILENT_REJECT = os.environ.get("WAGO_SILENT_REJECT", "0") == "1"
 PORT = int(os.environ.get("TELNET_PORT", "23"))
 SU_PASSWORD = os.environ.get("WAGO_SU_PASSWORD", "ko2003wa")
 # login(1) waits ~3 s before "Login incorrect" (LOGIN_FAIL_DELAY).
@@ -115,7 +119,8 @@ def handle(conn):
             if login_ok(user, password.strip()):
                 break
             time.sleep(FAIL_DELAY)
-            conn.sendall(b"Login incorrect\r\n%s login: " % HOSTNAME.encode())
+            msg = b"" if SILENT_REJECT else b"Login incorrect\r\n"
+            conn.sendall(msg + b"%s login: " % HOSTNAME.encode())
         uid = UIDS.get(user, 1002)
         if SHELL_DELAY:
             time.sleep(SHELL_DELAY)
