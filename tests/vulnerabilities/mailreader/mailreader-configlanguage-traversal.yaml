@@ -28,7 +28,7 @@
 #     v2.3.x (date) Copyright (C) Kim Holviala"), so it misses stock installs. This feed
 #     gates on "Mailreader.com", which both the title and the footer carry.
 #   * It probes the Debian/Ubuntu package path /cgi-bin/mailreader/ and the vendor
-#     layouts (/cgi-bin/mail/, /mr2/) besides the web root and /cgi-bin/.
+#     layouts (/cgi-bin/mail/, /mr2/cgi-bin/ of the tarball, /mr2/) besides the web root and /cgi-bin/.
 #   * No version-only finding for <= 2.3.29: Debian shipped the fix as 2.3.29-5woody1,
 #     still printing "v2.3.29", and on a modern Perl the NUL is refused so the file
 #     read is impossible — the real read (step 3) is the proof for CVE-2002-1581.
@@ -39,8 +39,8 @@ description: |
   path of the login help page from the configLanguage parameter without filtering it. A
   "../" sequence followed by a NUL byte (%00) lets an unauthenticated visitor read any
   file the web server user can read. The test finds the Mailreader.com login help page
-  under the common CGI directories, then requests it with
-  configLanguage=../../../etc/passwd%00: the finding is confirmed when /etc/passwd comes
+  under the common CGI directories, then requests it with a configLanguage made of a
+  run of ../ sequences, etc/passwd and %00: the finding is confirmed when /etc/passwd comes
   back inside the Mailreader.com help page. Versions 2.3.30 and 2.3.31, whose
   compose.cgi also passes the user's RealEmail setting to Sendmail through a shell, are
   reported from the version in the page footer. Fixed in 2.3.32 and later.
@@ -68,7 +68,7 @@ steps:
     var_name: home
     var_value: {connected: false, banner: null}
     loop:
-      over: ["/cgi-bin/mail", "/cgi-bin/mailreader", "/cgi-bin", "", "/mr2", "/mail", "/mailreader", "/webmail"]
+      over: ["/cgi-bin/mail", "/cgi-bin/mailreader", "/cgi-bin", "", "/mr2/cgi-bin", "/mr2", "/mail", "/mail/cgi-bin", "/mailreader", "/mailreader/cgi-bin", "/webmail"]
       var: mr_dir
 
   - id: init-trav
@@ -94,7 +94,7 @@ steps:
       finding:
         cves: [CVE-2002-1582]
         cvss: 10.0
-        severity: high
+        severity: critical
         title: "Mailreader.com 2.3.30 / 2.3.31 compose.cgi RealEmail command execution (CVE-2002-1582)"
         confidence_delta: 0.45
         qod: 70

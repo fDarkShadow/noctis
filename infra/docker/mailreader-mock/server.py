@@ -116,7 +116,11 @@ class Handler(BaseHTTPRequestHandler):
                             "<BODY>Login</BODY></HTML>")
             return
         lang = form.get(b"configLanguage", b"english")
-        body = TEMPLATE.replace("{version}", VERSION)
+        # The footer comes from <Language>.cfg (TextCopyright): nph-mr.cgi loads
+        # "$Language.cfg" too, so a traversal value leaves it empty.
+        footer = ("Mailreader.com %s Copyright (C) Kim Holviala 1997-2000." % VERSION
+                  if lang == b"english" else "")
+        body = TEMPLATE.replace("Mailreader.com {version} Copyright (C) Kim Holviala 1997-2000.", footer)
         body = body.replace("<!--begin-->", get_template(lang + b".help"), 1)
         self._send(200, body)
 
