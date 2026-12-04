@@ -230,7 +230,7 @@
   "homematic/homematic-ccu2-rega-script-rce.yaml": "5750a2dc545a9c1c59abaed3d04848fdca0cbb17c996a90f47156a54d2f543be",
   "hp-data-protector/CVE-2016-2004.yaml": "3311c62d8b55a18c8cb304c3e0089c06a4afd220b13e00956f3e741d149fa5d4",
   "hp-data-protector/hp-data-protector-exec-bar-rce.yaml": "d185905289471256125db51f11b8f95d1d43c86bd0b88cbe9da99c409821caf4",
-  "hp-ux/CVE-2001-0248.yaml": "71a2f45307e8349a5348bc3683510d05f1711f954f86361fbf87c3338974d366",
+  "hp-ux/CVE-2001-0248.yaml": "1e7d9348fbe0d24edef440c95c51a29c8812f0fd214f7ca93d7d659486b1191f",
   "httpdx/CVE-2009-3711.yaml": "1e7d42ba943ff63ab91c2af3a0620a70ed5324835088ef72fcff5935a73ad6a2",
   "hugegraph/CVE-2024-27348.yaml": "c45d7553d42004738661b2a6d3b4bcd05b5b7b2aa809644569d45515b9168ab7",
   "ibm-platform-symphony/CVE-2013-5400.yaml": "365f03fa16c4056cacf6e7203503ab6cf90334d3d4986cdfee0152ad1330213a",

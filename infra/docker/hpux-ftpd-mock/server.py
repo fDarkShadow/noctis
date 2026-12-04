@@ -21,8 +21,10 @@ HPFTPD_MODE
   patched_banner  PHNE_29461 banner, login refused (later cumulative patch).
   slow         patched behaviour, unpatched banner, but the STAT reply comes
                $HPFTPD_DELAY s late (default 3): slow must not look crashed.
+  patched_drop PHNE_23950 banner but the session is dropped on `STAT ~/*`
+               (e.g. an inline IPS): a fixed banner skips the active check.
   other        ProFTPD banner; the session is dropped on `STAT ~/*` (an IPS or
-               unrelated behaviour) — excluded by banner.
+               unrelated behaviour) — excluded by banner, nothing written.
 Created / removed directories are logged on stdout (MKD/RMD lines), and kept in
 a process-wide set so a cleanup session can remove them.
 Plaintext FTP on $FTP_PORT (default 21); only the control dialogue is modelled.
@@ -39,10 +41,11 @@ VULN_BANNER = "220 hpux11 FTP server (Version 1.1.214.4 Mon Feb 15 08:48:46 GMT 
 BANNERS = {
     "patched": "220 hpux11 FTP server (Version 1.1.214.4(PHNE_23950) Thu Jun 28 10:12:01 GMT 2001) ready.",
     "patched_banner": "220 hpux11 FTP server (Version 1.1.214.4(PHNE_29461) Mon Oct 13 08:21:55 GMT 2003) ready.",
+    "patched_drop": "220 hpux11 FTP server (Version 1.1.214.4(PHNE_23950) Thu Jun 28 10:12:01 GMT 2001) ready.",
     "other": "220 ProFTPD Server (ProFTPD 1.3.8b) [192.0.2.10]",
 }
 LOGIN_REFUSED = MODE in ("vuln_banner", "patched_banner")
-VULN = MODE in ("vuln", "vuln_short", "other")
+VULN = MODE in ("vuln", "vuln_short", "patched_drop", "other")
 
 DIRS = set()
 LOCK = threading.Lock()
