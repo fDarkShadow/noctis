@@ -297,7 +297,7 @@
   "ivanti-sentry/CVE-2026-10520.yaml": "159761b73d462135ab0e32c7c7a0b15355059d234bf032ad241495d6e42d2174",
   "ivanti-vtm/CVE-2024-7593.yaml": "97d80a71c2f269af88351af94be0490e74ddad76f4e2fe664a1b13377b26314f",
   "izon/CVE-2013-6236.yaml": "8a5c925d4e0f7e5ff84a6c9ca43dcaf9d54154485d149be4eca6dd0f1f20d441",
-  "java-rmi/rmi-registry-commons-collections-deserialization-rce.yaml": "05e51e1b41e77e674f9ec0a4999416747bf8c43f0363aca6a773a915305e9b53",
+  "java-rmi/rmi-registry-commons-collections-deserialization-rce.yaml": "022d5170c870fcca789beb25b8697a71d156be32f623b7a2e673d93fd52cdfa9",
   "jboss/CVE-2015-7501.yaml": "3d041b8534637bef175be502da9b49b9e82d4020484267b8a4bb99554770ebb8",
   "jboss/CVE-2017-12149.yaml": "56f09ae99f0b89670301c241a750454b62dce2760869cd7e6d4051840e59afbe",
   "jboss/jboss-console-auth-bypass.yaml": "ceb0004c50c92ad01d5851feec6eb973a54650c8b7b8687f81a89d3ba2704a20",

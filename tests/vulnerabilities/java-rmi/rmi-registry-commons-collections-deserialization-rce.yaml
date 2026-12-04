@@ -3,9 +3,11 @@ name: "Java RMI registry Commons-Collections deserialization RCE"
 description: |
   A Java RMI registry (JRMP, usually TCP 1099) unmarshals the arguments of every remote
   call with Java deserialization. When Apache Commons Collections <= 3.2.1 is on the
-  registry's classpath and no deserialization filter blocks it (any JDK before 8u121,
-  or a later JDK whose registry filter was relaxed), the InvokerTransformer gadget in
-  those arguments runs attacker-chosen code before any access check. Products shipping
+  registry's classpath and no deserialization filter blocks it (JDK 8 before 8u121, 7
+  before 7u131 or 6 before 6u141, or a later JDK whose registry filter was relaxed), the
+  InvokerTransformer gadget in those arguments runs attacker-chosen code. From JDK 8u141
+  on, the registry only unmarshals bind() arguments sent from its own host, so a
+  relaxed-filter registry on such a JDK is not detectable remotely. Products shipping
   such a registry include SolarWinds Virtualization Manager <= 6.3.1 (CVE-2016-3642) and
   Lexmark Markvision Enterprise < 2.3.0 (CVE-2016-1487).
   This check performs the JRMP handshake, then sends a Registry.bind() call whose second
