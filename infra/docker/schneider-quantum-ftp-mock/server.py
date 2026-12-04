@@ -19,6 +19,9 @@ SCHNEIDER_MODE
 
 SCHNEIDER_ACCOUNTS="user:pass,..."  restrict the vuln accounts (e.g. "USER:USER",
              the pair the old make_array() list never sent).
+SCHNEIDER_HASHED_ONLY=1  only the four loginUserAdd() accounts (stored as
+             VxWorks password hashes) work — the feed must send a password that
+             hashes to them, not the hash string.
 SCHNEIDER_BANNER  greeting text after "220 " (default "FTP server ready.").
 SCHNEIDER_LOCK_AFTER_LOGIN=1  once a login succeeded, every later connection is
              closed at once (single-session module / rate limit) — the feed's
@@ -40,10 +43,40 @@ HARDCODED = [
     ("webserver", "webpages"), ("fdrusers", "sresurdf"),
     ("nic2212", "poiuypoiuy"), ("nimrohs2212", "qwertyqwerty"),
     ("nip2212", "fcsdfcsd"), ("ftpuser", "ftpuser"),
-    ("noe77111_v500", "RcSyyebczS"), ("AUTCSE", "RybQRceeSd"),
-    ("AUT_CSE", "cQdd9debez"), ("target", "RcQbRbzRyc"),
 ]
-if os.environ.get("SCHNEIDER_ACCOUNTS"):
+# Accounts added with loginUserAdd(): the firmware stores the VxWorks
+# loginDefaultEncrypt() hash, and the ftpd hashes the received password before
+# comparing — sending the hash string itself does not log in.
+HASHED = {
+    "noe77111_v500": "RcSyyebczS", "AUTCSE": "RybQRceeSd",
+    "AUT_CSE": "cQdd9debez", "target": "RcQbRbzRyc",
+}
+HASHED_ONLY = os.environ.get("SCHNEIDER_HASHED_ONLY", "") == "1"
+
+
+def vxworks_encrypt(pw):
+    """VxWorks loginDefaultEncrypt() (passwords of 8..40 characters)."""
+    if not 8 <= len(pw) <= 40:
+        return None
+    total = 0
+    for i, c in enumerate(pw.encode("latin-1", "replace")):
+        total = (total + ((c * (i + 1)) ^ (i + 1))) & 0xFFFFFFFF
+    out = ""
+    for ch in str((total * 31695317) & 0xFFFFFFFF):
+        o = ord(ch)
+        if o < ord("3"):
+            o += ord("!")
+        if o < ord("7"):
+            o += ord("/")
+        if o < ord("9"):
+            o += ord("B")
+        out += chr(o)
+    return out
+
+
+if HASHED_ONLY:
+    ACCOUNTS = set()
+elif os.environ.get("SCHNEIDER_ACCOUNTS"):
     ACCOUNTS = {
         tuple(p.split(":", 1))
         for p in os.environ["SCHNEIDER_ACCOUNTS"].split(",")
@@ -59,7 +92,11 @@ def accepts(user, pw):
     if MODE == "acceptall":
         return True
     if MODE == "vuln":
-        return (user, pw) in ACCOUNTS
+        if (user, pw) in ACCOUNTS:
+            return True
+        if user in HASHED and not os.environ.get("SCHNEIDER_ACCOUNTS"):
+            return vxworks_encrypt(pw) == HASHED[user]
+        return False
     if MODE == "generic":
         return (user, pw) == ("pcfactory", "pcfactory")
     return False
