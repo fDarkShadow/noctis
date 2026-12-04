@@ -15,7 +15,8 @@
 #                 anything else is rejected and echoed back literally.
 #
 # The "shell" is a tiny simulator: it resolves `expr a + b` / $(...) in
-# backticks, splits on ; & | and honours only echo, expr, wget <http-url>
+# backticks, $((a+b)) arithmetic and '' quote pairs, splits on ; & | and
+# honours only echo, expr, wget <http-url>
 # (fetches the URL = OOB callback, prints nothing) and ping.
 # No subprocess / os.system / exec / eval / disk I/O.
 import os
@@ -63,6 +64,9 @@ def _run_cmd(cmd):
 
 
 def sh_subst(s):
+    s = s.replace("''", "")
+    s = re.sub(r"\$\(\(\s*(\d+)\s*\+\s*(\d+)\s*\)\)",
+               lambda m: str(int(m.group(1)) + int(m.group(2))), s)
     guard = 0
     while guard < 100:
         m = re.search(r"\$\(([^()]*)\)", s)
