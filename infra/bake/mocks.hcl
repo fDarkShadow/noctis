@@ -17,6 +17,7 @@ group "default" {
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
     "amcrest-mock",
+    "analogx-simpleserver-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
     "apache-mod-proxy-mock",
@@ -702,6 +703,15 @@ target "amcrest-mock" {
   context    = "../docker/amcrest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amcrest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "analogx-simpleserver-mock" {
+  name       = "analogx-simpleserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/analogx-simpleserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/analogx-simpleserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

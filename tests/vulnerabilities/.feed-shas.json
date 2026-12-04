@@ -13,6 +13,7 @@
   "alienvault-ossim/ossim-av-centerd-soap-rce.yaml": "89a4bdbf47511aae489cc53805c9e441166f85425f3ccea8aad177e235e3c3dc",
   "allegro-rompager/CVE-2014-9222.yaml": "eed618c18063d4304568dfa63f4106e4222d5e618f17ab91869cd16633c4ed49",
   "amcrest/amcrest-sha1account1-credential-disclosure.yaml": "f1a65aa55af1854db87ca723ef15ea8a69e362e33e3186636181f5f9d10da0d6",
+  "analogx-simpleserver/CVE-2001-1586.yaml": "84910b75e5dc82cecf87bf948d66ce49eb28ee7b0cabe68e03813ca8b581d063",
   "apache-httpd/CVE-2021-40438.yaml": "25f82ff6218a317f8b0985c129c540c3dd45a4677b0856fa1d272479ce242db6",
   "apache-httpd/CVE-2021-41773.yaml": "3bb9f9df06d986fc9de8e740e53c3cc0e325ba614e39abe82265125c17df7a3b",
   "apache-httpd/CVE-2021-42013.yaml": "0cc9f5cb283d1fcae7ee194fe1681837f5c2a84cabc12695c683a8597eaebdba",
