@@ -1,0 +1,10 @@
+---
+- name: "codesys-runtime-unauthenticated-shell — CODESYS Runtime System unauthenticated PLC shell (CVE-2012-6068)"
+  hosts: codesys_runtime_unauthenticated_shell
+  gather_facts: false
+  vars:
+    cve_id: "codesys-runtime-unauthenticated-shell"
+    expected_cves: ["CVE-2012-6068", "CVE-2012-6069"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/codesys/codesys-runtime-unauthenticated-shell.yaml"
+  roles:
+    - common_docker

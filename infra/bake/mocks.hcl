@@ -74,6 +74,7 @@ group "default" {
     "cleo-55956-mock",
     "cleo-mock",
     "clipbucket-mock",
+    "codesys-mock",
     "cohu-camera-mock",
     "coldfusion-15961-mock",
     "coldfusion-26360-mock",
@@ -1222,6 +1223,15 @@ target "clipbucket-mock" {
   context    = "../docker/clipbucket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codesys-mock" {
+  name       = "codesys-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codesys-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codesys-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
