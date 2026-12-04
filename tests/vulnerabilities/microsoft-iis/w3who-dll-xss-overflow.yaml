@@ -1,0 +1,137 @@
+# Microsoft W3Who ISAPI (w3who.dll) — reflected XSS + buffer overflow
+# (CVE-2004-1133, CVE-2004-1134)
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/w3who_dll.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.15910, GPL-2.0-only).
+#
+# w3who.dll is a Windows 2000/XP Resource Kit ISAPI extension that dumps the
+# caller's access token (user, SIDs, groups, privileges) and the server
+# environment variables. Exaprobe ESA-2004-1206 (6 Dec 2004) reported:
+#   - CVE-2004-1133: reflected XSS — invalid query parameters are echoed
+#     unescaped in the DLL's error page (PoC: /scripts/w3who.dll?bogus=<script>…),
+#     and so are some request headers (Connection);
+#   - CVE-2004-1134: stack buffer overflow on a long query string (519+ chars).
+# Microsoft withdrew the download and never shipped a fixed build, so every
+# reachable w3who.dll carries both flaws.
+#
+# The NASL GETs /scripts/w3who.dll, greps "Access Token", and — with safe
+# checks off — sends a 600-byte query and looks for an HTTP 500 "Error" page,
+# i.e. it fires the overflow itself.
+#
+# Deviations from the NASL (stronger, and never sends the overflow):
+#  - the page must come back HTTP 200 with "Access Token" (the NASL greps the
+#    whole reply, status line included);
+#  - the XSS is proven in-band: a per-run inert tag <noctis<hex>> is sent in an
+#    invalid parameter, exactly like the advisory PoC, and must come back
+#    unescaped from w3who.dll → QoD 75. A static page cannot echo a random tag;
+#  - the long-query overflow probe is dropped: it crashes or hijacks the IIS
+#    worker process. When the tag is not echoed (e.g. a filter in front of
+#    IIS strips "<"), the exposed DLL is still reported at QoD 70, since no
+#    fixed version exists;
+#  - the evidence never copies the page: it lists the caller's SIDs and the
+#    server environment.
+uid: dcb84f52-2946-441c-99b7-fc87753d7de8
+name: "Microsoft W3Who ISAPI (w3who.dll) reflected XSS and buffer overflow (CVE-2004-1133, CVE-2004-1134)"
+description: |
+  Checks for the W3Who ISAPI extension (w3who.dll) from the Windows 2000/XP
+  Resource Kit, which discloses the caller's access token and the server
+  environment, echoes invalid parameters unescaped in its error page
+  (CVE-2004-1133) and overflows a stack buffer on a long query string
+  (CVE-2004-1134). No fixed version was ever released. The test requests
+  /scripts/w3who.dll and expects an HTTP 200 page listing the access token,
+  then sends an invalid parameter carrying a random, inert HTML tag and
+  reports the cross-site scripting as confirmed when the tag comes back
+  unescaped. If the tag is not echoed, the exposed extension is reported at a
+  lower confidence. The long query string that triggers the overflow is never
+  sent, because it crashes the web server worker process.
+cves: [CVE-2004-1133, CVE-2004-1134]
+cvss: 10.0
+severity: critical
+category: xss
+confidence_base: 0.30
+tags: [iis, microsoft, isapi, w3who, resource-kit, xss, buffer-overflow, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2004-1133"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2004-1134"
+  - "https://seclists.org/vulnwatch/2004/q4/26"
+
+steps:
+  # Per-run inert tag, so only a live reflection can echo it back.
+  - id: mint-tag
+    action: script
+    code: '"noctis" + rand_hex(8)'
+    store_as: tag
+
+  # Raw request, same as the NASL's http_get.
+  - id: probe-page
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /scripts/w3who.dll HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: page
+
+  # HTTP 200 + the access-token dump. Stored only (no finding here): the
+  # verdict below decides which finding fires.
+  - id: page-check
+    action: match
+    source: page.banner
+    pattern: '\AHTTP/1\.[01] 200[^\r\n]*\r?\n(?s:.*)Access Token'
+    store_as: page_m
+
+  # The advisory's PoC shape: an invalid parameter whose value is echoed in
+  # the DLL's error page. "<" and ">" are sent raw (tcp_connect, no URL
+  # normalisation), as a browser of the time did.
+  - id: probe-xss
+    action: tcp_connect
+    condition: "page_m.matched == true"
+    port: "{{port}}"
+    send: "GET /scripts/w3who.dll?bogus=<{{tag}}> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: xss
+
+  # Fixed verdict string as the match source: nothing from the target (SIDs,
+  # environment) reaches the finding.
+  - id: verdict
+    action: script
+    code: |
+      let v = "";
+      if page_m.matched == true {
+        v = "W3WHO_EXPOSED";
+        let b = if is_def_var("xss") { xss.banner } else { () };
+        if type_of(b) == "string" && b.contains("<" + tag + ">") {
+          v = "W3WHO_XSS_CONFIRMED";
+        }
+      }
+      v
+    store_as: verdict
+
+  - id: xss-confirmed
+    action: match
+    source: verdict
+    pattern: '^W3WHO_XSS_CONFIRMED$'
+    on_match:
+      finding:
+        title: "Microsoft W3Who ISAPI (w3who.dll) reflected XSS confirmed — CVE-2004-1133, CVE-2004-1134"
+        description: "/scripts/w3who.dll answered with the caller's access token dump and echoed a random HTML tag sent in an invalid parameter back unescaped, confirming the reflected cross-site scripting (CVE-2004-1133). The same extension discloses the caller's SIDs, privileges and the server environment, and overflows a stack buffer on a long query string (CVE-2004-1134, remote code execution); no fixed version exists. The overflow was not sent."
+        remediation: "Remove w3who.dll from the web server (or at least deny anonymous and remote access to it). Microsoft withdrew the tool and will not release a fixed version; do not run Resource Kit diagnostics on production servers."
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "GET /scripts/w3who.dll returned HTTP 200 with an access token dump; GET /scripts/w3who.dll?bogus=<{{tag}}> echoed the tag unescaped"
+      stop: true
+
+  - id: exposed-only
+    action: match
+    source: verdict
+    pattern: '^W3WHO_EXPOSED$'
+    on_match:
+      finding:
+        title: "Microsoft W3Who ISAPI (w3who.dll) exposed — CVE-2004-1133, CVE-2004-1134"
+        description: "/scripts/w3who.dll answered with the caller's access token dump. This Resource Kit extension discloses the caller's SIDs, privileges and the server environment, is affected by a reflected cross-site scripting (CVE-2004-1133) and a stack buffer overflow on a long query string (CVE-2004-1134, remote code execution), and no fixed version exists. The random tag sent in an invalid parameter was not echoed unescaped (a filter may sit in front of IIS); the overflow was not sent."
+        remediation: "Remove w3who.dll from the web server (or at least deny anonymous and remote access to it). Microsoft withdrew the tool and will not release a fixed version; do not run Resource Kit diagnostics on production servers."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /scripts/w3who.dll returned HTTP 200 with an access token dump; the tag sent in GET /scripts/w3who.dll?bogus=<{{tag}}> was not echoed unescaped"
+      stop: true
