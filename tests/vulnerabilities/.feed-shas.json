@@ -186,7 +186,7 @@
   "fritzbox/CVE-2014-9727.yaml": "3be935c05ef75eadfc95e97faa530066d9dc7f07def722100cb9f0dbc2a94ded",
   "fritzbox/CVE-2024-54767.yaml": "4c580c6f4fd50666b0f0dff73825fe0ad70e50f5fa68e922d93a2cfdae6e93f3",
   "fusion-sbx/CVE-2005-1596.yaml": "dcac21e9d6defb239d1b19ff81d2deaac1bdeeb4e07522199ebd0d431cfaa5eb",
-  "general/CVE-1999-0197.yaml": "3277cffc1cfe167ecf3eb4389d2a0cb1a5ef212555bf19f6aaed7e1d9042b215",
+  "general/CVE-1999-0197.yaml": "8b945bc5ef5ff21e9a23cc02cea33e05bb8c1f004137207370d050096f7760f6",
   "general/CVE-1999-0527.yaml": "1375dbb09a9ac67da179975b2bef90249e58e5afa76fd5f7c0260c13fc450f7e",
   "general/CVE-2020-0796.yaml": "f4e99361f2243108571f747867b87ef959b1afc2ecac400cf4b705d91c6008a0",
   "general/cassandra-no-auth.yaml": "ef93169a30c1bdd8fbc3e41013632b4cb1185582ae332a625f2c95ee469c8184",
