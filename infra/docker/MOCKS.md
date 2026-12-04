@@ -50,6 +50,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
+## analogx-simpleserver-mock
+- analogx-simpleserver/CVE-2001-1586
+
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
 
