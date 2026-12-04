@@ -10,8 +10,8 @@ printed.
 Modes (SUNSOLVE_MODE):
   vuln     — runs every `|`-separated segment after the address: `sleep N`
              blocks, a curl/wget/perl callback fetches the OOB URL.
-  patched  — input-validated script: an address with anything but
-             [A-Za-z0-9._+-@] is rejected, nothing runs. (Sun never shipped a
+  patched  — input-validated script: an address that is not
+             <[A-Za-z0-9._+-]+>@<[A-Za-z0-9.-]+> is rejected, nothing runs. (Sun never shipped a
              fix; this models a sanitised CGI, or a site-local fix.)
 
 Only the commands the noctis feed sends are emulated; nothing reaches a shell.
