@@ -23,6 +23,9 @@ PCOWEB_SHELL_DELAY  seconds before the banner/prompt after a login.
 PCOWEB_SLOW_GREETING=1  "login: " only ~1.5 s after the connect.
 PCOWEB_HOSTNAME     greeting host name (default pCOWeb); "otherbox" gives a
                     plain Linux Telnet that the product gate must skip.
+PCOWEB_WAIT_NEGOTIATION=1  asks DO TERMINAL-TYPE and only prints the login
+                    prompt once the client answered an option (netkit-style
+                    telnetd that blocks on negotiation).
 PCOWEB_PROMPT       shell prompt override (e.g. "sh-2.05# " for a renamed
                     prompt with no product marker).
 """
@@ -41,7 +44,8 @@ PORT = int(os.environ.get("TELNET_PORT", "23"))
 FAIL_DELAY = float(os.environ.get("PCOWEB_FAIL_DELAY", "3.0"))
 SHELL_DELAY = float(os.environ.get("PCOWEB_SHELL_DELAY", "0"))
 PROMPT_OVERRIDE = os.environ.get("PCOWEB_PROMPT", "")
-UIDS = {"root": 0, "http": 48, "guest": 99}
+WAIT_NEGOTIATION = os.environ.get("PCOWEB_WAIT_NEGOTIATION", "0") == "1"
+UIDS = {"root": 0}
 
 # IAC WILL ECHO, IAC WILL SGA, IAC DO NAWS — like the device's telnetd.
 IAC_OPTS = bytes([255, 251, 1, 255, 251, 3, 255, 253, 31])
@@ -94,6 +98,17 @@ def run(cmd, uid):
 def handle(conn):
     try:
         conn.sendall(IAC_OPTS)
+        if WAIT_NEGOTIATION:
+            # IAC DO TERMINAL-TYPE, then block until the client sends an
+            # IAC WILL/WONT reply (3 bytes starting with 0xFF).
+            conn.sendall(bytes([255, 253, 24]))
+            while True:
+                b = conn.recv(1)
+                if not b:
+                    return
+                if b[0] == 0xFF:
+                    conn.recv(2)
+                    break
         if SLOW_GREETING:
             time.sleep(1.5)
         conn.sendall(b"\r\n%s login: " % HOSTNAME.encode())
