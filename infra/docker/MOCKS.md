@@ -1904,6 +1904,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zte-zxdsl-mock
 - zte-zxdsl/CVE-2014-9183
 
+## zte-zxhn-mock
+- zte-zxhn/CVE-2015-7250
+
 ## zyxel-30525-mock
 - zyxel/CVE-2022-30525
 
