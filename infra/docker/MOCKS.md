@@ -1023,6 +1023,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nostromo-16278-mock
 - nostromo/CVE-2019-16278
 
+## novell-file-reporter-mock
+- novell-file-reporter/nfragent-file-read
+
 ## ntp-mock
 - general/ntp-monlist
 
