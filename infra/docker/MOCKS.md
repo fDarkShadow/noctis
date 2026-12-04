@@ -414,6 +414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-routers-24579-mock
 - dlink-routers/dlink-dsl-2888a-auth-bypass-rce
 
+## dlxspot-mock
+- dlxspot/dlxspot-verify-sqli-login-bypass
+
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
 
