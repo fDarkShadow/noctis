@@ -73,6 +73,7 @@
   "cleo/CVE-2024-55956.yaml": "b117989d25a7d2e887a99f0b832d787ed1076b65563bc930a68a9e71c7a0763c",
   "clipbucket/CVE-2012-5849.yaml": "0e5db1507a1de8a71ec2fdee31ec1f3d3a35818b78311dd8370f1f04a58b9c3b",
   "clipbucket/clipbucket-multiple-vulns.yaml": "e1259490ba80ff5a07eba2942c8675a1ffcc094d9cab18b971d3b6aeef9096b6",
+  "codesys/codesys-runtime-unauthenticated-shell.yaml": "c3e22a475a22fb174426c0bf3bcb9e50bf9a02b5cac7f035082a2ebb57ce8e3e",
   "cohu/CVE-2017-8860.yaml": "9edab7f8fc6dec2d137d300b473c87965242199211fd14fba8cf17996ef0f320",
   "coldfusion/CVE-2009-3960.yaml": "03715a20319d9a8010f98b147d519f3402dfdd42d2dc379106c9a2b08020cfa3",
   "coldfusion/CVE-2010-2861.yaml": "4492f843a0bcf1f4508a97b30390f8deac7b5f04c977f241fdb26fabf1f56a5e",
