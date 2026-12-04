@@ -115,6 +115,7 @@ group "default" {
     "dasan-gpon-10562-mock",
     "datum-psm-mock",
     "deluxebb-mock",
+    "directory-php-mock",
     "distcc-mock",
     "dlink-dcs-1599-mock",
     "dlink-dcs-mock",
@@ -1572,6 +1573,15 @@ target "deluxebb-mock" {
   context    = "../docker/deluxebb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deluxebb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "directory-php-mock" {
+  name       = "directory-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/directory-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/directory-php-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
