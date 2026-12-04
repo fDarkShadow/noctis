@@ -19,16 +19,24 @@ GLASSFISH_MODE:
   patched — GlassFish 3.1+: every verb gets the login page.
 GLASSFISH_ADMIN_OPEN=1 models a console with an empty admin password: the
 deployment page is returned to every verb (no login asked at all).
+GLASSFISH_LAZY=1 models the 3.0.x lazy console install: the first request
+starts the "install", and for LAZY_SECONDS every request gets the
+"Admin Console is loading" page (meta refresh after 5 s), as the real
+AdminConsoleAdapter does.
 
 Nothing is ever deployed: the pages are constant strings.
 """
 import os
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("GLASSFISH_MODE", "patched") == "vuln"
 MAJOR = os.environ.get("GLASSFISH_VERSION", "3")
 ADMIN_OPEN = os.environ.get("GLASSFISH_ADMIN_OPEN", "0") == "1"
+LAZY = os.environ.get("GLASSFISH_LAZY", "0") == "1"
+LAZY_SECONDS = 5
+_load_started = None
 
 if MAJOR == "2":
     DEPLOY_PATH = "/applications/upload.jsf"
@@ -57,6 +65,15 @@ LOGIN_PAGE = (
     "</form></body></html>\n"
 )
 
+LOADING_PAGE = (
+    "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" "
+    "\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n"
+    "<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\">\n"
+    "<head>\n<title>Admin Console</title>\n"
+    "<meta http-equiv=\"refresh\" content=\"5;url=\" />\n</head>\n"
+    "<body><h1>Admin Console is loading...</h1></body></html>\n"
+)
+
 NOT_FOUND = "<html><body><h1>HTTP Status 404 - Not Found</h1></body></html>"
 
 
@@ -80,6 +97,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def _route(self, constrained):
         """constrained=True when the verb is one the security constraint lists."""
+        global _load_started
+        if LAZY:
+            now = time.monotonic()
+            if _load_started is None:
+                _load_started = now
+            if now - _load_started < LAZY_SECONDS:
+                self._send(200, LOADING_PAGE)
+                return
         raw = self.path.split("?", 1)[0]
         if raw == DEPLOY_PATH:
             if ADMIN_OPEN or (VULN_MODE and not constrained):
