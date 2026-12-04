@@ -475,6 +475,7 @@ group "default" {
     "smartermail-52691-mock",
     "smartermail-mock",
     "smarterstats-2153-mock",
+    "smarterstats-mock",
     "smb-mock",
     "smbghost-mock",
     "smc8024l2-mock",
@@ -568,6 +569,7 @@ group "default" {
     "vivotek-mock",
     "vnc-mock",
     "vsftpd-mock",
+    "vxworks-wdb-mock",
     "wago-758-mock",
     "wago-telnet-mock",
     "wanem-mock",
@@ -4803,6 +4805,15 @@ target "smarterstats-2153-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smarterstats-mock" {
+  name       = "smarterstats-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smarterstats-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smarterstats-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "smb-mock" {
   name       = "smb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5619,6 +5630,14 @@ target "vsftpd-mock" {
   context    = "../docker/vsftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vsftpd-mock:${variant}"]
+}
+
+target "vxworks-wdb-mock" {
+  name       = "vxworks-wdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vxworks-wdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vxworks-wdb-mock:${variant}"]
 }
 
 target "wago-758-mock" {

@@ -1,0 +1,121 @@
+# SmarterTools SmarterStats 6.2.4100 — multiple vulnerabilities
+# CVE-2011-4750 (stored/reflected XSS), CVE-2011-4751 (frmGettingStarted.aspx
+# Referer/access-log leak), CVE-2011-4752 (wrong Content-Type on report pages).
+#
+# Version check (QoD 70). Every flaw sits in the authenticated client area:
+# the XSS proofs store or post report names through ASP.NET postbacks
+# (/Client/frmCustomReport.aspx, frmFavoriteReport.aspx…) after login, the
+# Referer leak and the Content-Type issue only affect a logged-in browser.
+# There is no unauthenticated, read-only request that shows any of them, so
+# the feed reads the version that the login page prints in its footer link
+# ("SmarterStats Enterprise 6.2.4100").
+#
+# Improvements over the source check:
+#   - The version is read only from the product's own footer link text
+#     (">SmarterStats <Enterprise|Professional|Free> <x.y.z><"), not from any
+#     ">SmarterStats" string on the page, and the login page must carry a
+#     SmarterStats marker first.
+#   - The login page is also looked up under /SmarterStats/ (IIS virtual
+#     directory installs), which the source check never requests.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_smartertools_smarterstats_mult_vuln.nasl
+# (GPL-2.0-only): /login.aspx, "Login to SmarterStats" marker and the
+# 6.2 – 6.2.4100 range come from that plugin.
+uid: 6be2249b-3d12-45cf-aa0c-efccfef6def3
+name: "SmarterTools SmarterStats 6.2.4100 Multiple Vulnerabilities (XSS, Referer Leak, Content-Type)"
+description: |
+  Requests the SmarterStats login page (/login.aspx, then
+  /SmarterStats/login.aspx) and reads the edition and version printed in its
+  footer link. Versions 6.2 through 6.2.4100 are reported: they are affected
+  by stored and reflected cross-site scripting in the client report pages,
+  leak data through Referer headers on frmGettingStarted.aspx and send wrong
+  Content-Type headers on report pages. All three flaws need a logged-in
+  session, so the finding rests on the version alone.
+cves: [CVE-2011-4750, CVE-2011-4751, CVE-2011-4752]
+cvss: 10.0
+severity: critical
+category: xss
+confidence_base: 0.30
+tags: [smartertools, smarterstats, xss, information-disclosure, version-check, openvas, web-application-abuses]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4750"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4751"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4752"
+  - "http://xss.cx/examples/exploits/stored-reflected-xss-cwe79-smarterstats624100.html"
+  # OpenVAS/Greenbone NASL 2011/gb_smartertools_smarterstats_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  # Pre-initialise every stored result read in a condition below.
+  - id: init-root
+    action: set_var
+    var_name: root_login
+    var_value: {status: 0, body: ""}
+
+  - id: init-vdir
+    action: set_var
+    var_name: vdir_login
+    var_value: {status: 0, body: ""}
+
+  - id: login-root
+    action: http_request
+    method: GET
+    path: "/login.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: root_login
+
+  - id: root-is-smarterstats
+    action: script
+    code: |
+      root_login.status == 200 && ereg("Login to SmarterStats|<title>Login - SmarterStats</title>|>SmarterStats (Enterprise|Professional|Free) [0-9]", root_login.body)
+    store_as: root_ok
+
+  - id: login-vdir
+    action: http_request
+    method: GET
+    path: "/SmarterStats/login.aspx"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    condition: "root_ok == false"
+    store_as: vdir_login
+
+  # Footer link text: "SmarterStats Enterprise 6.2.4100</a>" (5.x/6.x) —
+  # the version must follow the edition word and end at the closing tag.
+  - id: parse-version
+    action: script
+    code: |
+      let body = if root_ok { root_login.body } else { vdir_login.body };
+      let path = if root_ok { "/login.aspx" } else { "/SmarterStats/login.aspx" };
+      let status = if root_ok { root_login.status } else { vdir_login.status };
+      let m = if status == 200 && type_of(body) == "string" {
+        eregmatch(">SmarterStats (Enterprise|Professional|Free) ([0-9]+)\\.([0-9]+)(\\.([0-9]+))?(\\.[0-9]+)?</a>", body)
+      } else { [] };
+      if m.len() < 6 {
+        #{ found: false, vulnerable: false, version: "", edition: "", path: path }
+      } else {
+        let major = int(m[2]);
+        let minor = int(m[3]);
+        let build = if m[5] == "" { 0 } else { int(m[5]) };
+        // A fourth part (6.2.4100.x) is a later revision of the last affected build.
+        let version = m[2] + "." + m[3] + (if m[5] == "" { "" } else { "." + m[5] }) + m[6];
+        let in_range = build < 4100 || (build == 4100 && m[6] == "");
+        #{ found: true, vulnerable: major == 6 && minor == 2 && in_range, version: version, edition: m[1], path: path }
+      }
+    store_as: ver
+
+  - id: version-match
+    action: match
+    source: ver.version
+    pattern: "^6\\.2"
+    condition: "ver.found == true && ver.vulnerable == true"
+    on_match:
+      finding:
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "SmarterStats {{ver.edition}} {{ver.version}} reported by {{ver.path}} (6.2 through 6.2.4100 are affected: authenticated XSS in client report pages, Referer leak on frmGettingStarted.aspx, wrong Content-Type on report pages)"
+      stop: true

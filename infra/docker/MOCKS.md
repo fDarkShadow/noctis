@@ -542,6 +542,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eyesofnetwork/CVE-2020-8656
 
 ## finger-mock
+- general/CVE-1999-0197
 - general/finger-exposed
 
 ## flexwatch-mock
@@ -1448,6 +1449,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smarterstats-2153-mock
 - smarterstats/CVE-2011-2153
 
+## smarterstats-mock
+- smarterstats/smarterstats-6-2-4100-multiple-vulns
+
 ## smb-mock
 - general/smb-signing-not-required
 - general/smbv1-enabled
@@ -1731,6 +1735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
+
+## vxworks-wdb-mock
+- vxworks/CVE-2010-2965
 
 ## wago-758-mock
 - wago/CVE-2012-3013
