@@ -1810,6 +1810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zabbix-mock
 - zabbix/CVE-2013-5743
 
+## zavio-mock
+- zavio/CVE-2013-2567
+
 ## zerocms-mock
 - zerocms/CVE-2014-4034
 
