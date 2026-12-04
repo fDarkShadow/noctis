@@ -1628,6 +1628,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wago-758-mock
 - wago/CVE-2012-3013
 
+## wago-telnet-mock
+- wago/CVE-2012-4879
+
 ## wanem-mock
 - wanem/CVE-2012-10041
 
