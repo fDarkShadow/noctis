@@ -451,7 +451,7 @@
   "pentaho/CVE-2022-43939.yaml": "98f5b67b70fe181a77a8d57db298bb43d4bcc893eab769d30fdb2081f9483640",
   "peoplesoft/CVE-2026-35273.yaml": "0803b1c7c5da266d5a2ad10ebc1728c5acfbb71a55f8c3251770b366497e51e2",
   "peplink-balance/CVE-2017-8835.yaml": "a3d5626208b1809946c715adf74bc8d65e26a6ebf517504d8b4cc7f379c243fc",
-  "philips-insight/CVE-2015-2882.yaml": "44295ef14c0d8cdee6a1e976bf6029ccaf0e135ea17bc75667d0a2d9013be076",
+  "philips-insight/CVE-2015-2882.yaml": "5fa9177e62ea8e8a20b4cde0040171350db71d8eac2ea977657dc8562fe30676",
   "php-cgi/CVE-2024-4577.yaml": "c0d66f615b4fc1728847c9c3e83c78ba546ca5a2fe3db7f448ac6c95bb4ee012",
   "php-cgi/php-cgi-query-string-arg-injection.yaml": "da4b9beded9f366bd0fde88e37e5922791adb6cb4d0390e6e6e53f33ec18e4e1",
   "php-fpm/CVE-2019-11043.yaml": "0ff0faad456b5ea7d905f4a6374f5f35096beaf919c3c67a8b51e9939f0d45e4",
