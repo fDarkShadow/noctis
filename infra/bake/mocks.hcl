@@ -214,6 +214,7 @@ group "default" {
     "httpdx-mock",
     "hugegraph-mock",
     "humax-hg100r-mock",
+    "iball-baton-mock",
     "ibm-symphony-mock",
     "icingaweb2-mock",
     "imap-mock",
@@ -2472,6 +2473,15 @@ target "humax-hg100r-mock" {
   context    = "../docker/humax-hg100r-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/humax-hg100r-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iball-baton-mock" {
+  name       = "iball-baton-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iball-baton-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iball-baton-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
