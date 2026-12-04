@@ -12,6 +12,7 @@ group "default" {
     "adobe-aem-mock",
     "advantech-mock",
     "airflow-13927-mock",
+    "airlive-mock",
     "ajaxportal-mock",
     "alcatel-omnipcx-3010-mock",
     "alcatel-omniswitch-mock",
@@ -722,6 +723,15 @@ target "airflow-13927-mock" {
   context    = "../docker/airflow-13927-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airflow-13927-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airlive-mock" {
+  name       = "airlive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airlive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airlive-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
