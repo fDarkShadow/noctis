@@ -191,6 +191,7 @@ group "default" {
     "fortimanager-mock",
     "fortios-13379-mock",
     "fortios-40684-mock",
+    "fortios-6909-mock",
     "fortios-ssl-vpn-mock",
     "fortiweb-25257-mock",
     "freebsd-telnetd-mock",
@@ -2318,6 +2319,15 @@ target "fortios-40684-mock" {
   context    = "../docker/fortios-40684-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortios-40684-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fortios-6909-mock" {
+  name       = "fortios-6909-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortios-6909-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortios-6909-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
