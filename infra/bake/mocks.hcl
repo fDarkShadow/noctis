@@ -196,6 +196,7 @@ group "default" {
     "home-assistant-mock",
     "homematic-ccu-mock",
     "hp-data-protector-mock",
+    "hpux-ftpd-mock",
     "httpdx-mock",
     "hugegraph-mock",
     "ibm-symphony-mock",
@@ -2270,6 +2271,15 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+}
+
+target "hpux-ftpd-mock" {
+  name       = "hpux-ftpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hpux-ftpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hpux-ftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "httpdx-mock" {
