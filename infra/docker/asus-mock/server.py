@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Mock for ASUS GT-AC2900 appGet.cgi authentication bypass (CVE-2021-32030).
+# Mock for ASUS routers: GT-AC2900 appGet.cgi authentication bypass
+# (CVE-2021-32030) and AiCloud /smb/ file read (CVE-2013-4937, see below).
 #
 # The privileged admin handler (get_cfg_clientlist) is gated on a valid
 # session. On a VULNERABLE router, the asus_token comparison mishandles a token
@@ -26,6 +27,16 @@ CLIENTLIST = (
 )
 
 LOGIN = '{"error_status":"8","login_page":"Login.asp"}'
+
+# AiCloud (CVE-2013-4937): the /smb/ WebDAV tree served the router's own /tmp
+# without authentication, and /etc is a symlink to /tmp/etc on AsusWRT, so
+# /smb/tmp/etc/passwd returned the passwd file rc/services.c setup_passwd()
+# writes (the admin login name is the uid-0 account; the hash lives in shadow).
+AICLOUD_PASSWD = (
+    "admin:x:0:0:admin:/root:/bin/sh\n"
+    "nas:x:100:100:nas:/dev/null:/dev/null\n"
+    "nobody:x:65534:65534:nobody:/dev/null:/dev/null\n"
+)
 
 
 def _asus_token(cookie):
@@ -59,6 +70,19 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 # No valid session (or patched firmware) -> reject.
                 self._send(401, LOGIN, ct="application/json")
+        elif self.path.startswith("/smb/"):
+            # AiCloud WebDAV tree (CVE-2013-4937).
+            if VULN_MODE and self.path == "/smb/tmp/etc/passwd":
+                self._send(200, AICLOUD_PASSWD, ct="application/octet-stream")
+            else:
+                # Fixed firmware: the tree needs an AiCloud login.
+                body = b"<html><body>401 Unauthorized</body></html>"
+                self.send_response(401)
+                self.send_header("WWW-Authenticate", 'Basic realm="AiCloud"')
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
         else:
             self._send(404, "Not found")
 
