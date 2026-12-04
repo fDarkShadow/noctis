@@ -84,6 +84,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - astium/CVE-2013-10043
 
 ## asus-mock
+- asus/CVE-2013-4937
 - asus/CVE-2021-32030
 
 ## asustor-mock
