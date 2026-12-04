@@ -3,7 +3,8 @@
 no `{{...}}` template in a step field the engine reads literally + `general/`
 feeds use one of the agreed categories, and every feed's category is in the shared
 vocabulary (see CLAUDE.md, "TestDef (YAML)") + every feed sets `category:` and
-`description:` (legacy exception: CATEGORY_EXEMPT) + no `condition:` / `code:` reads a
+`description:` (legacy exception: CATEGORY_EXEMPT) + no NASL / OpenVAS / OID
+provenance in `name`, `description` or finding prose (it is published as-is) + no `condition:` / `code:` reads a
 stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`).
 
 Run via `task feeds-check` (from infra/). Pass --write to regenerate the lockfile
@@ -200,6 +201,68 @@ def check_descriptions(paths: list[str]) -> list[str]:
     return errors
 
 
+# Feed prose is published as-is (catalog page, meta description, API findings): it says
+# what the test does, never where it was ported from. Provenance belongs in the `#`
+# header comment and `references:`, which this check does not read.
+_PROVENANCE_RE = re.compile(
+    r"\bNASL\b|\.nasl\b|\bOpenVAS\b|\bGreenbone\b|1\.3\.6\.1\.4\.1\.25623(?!\d)"
+    r"|\bported\s+from\b|\bport(?:é|e)e?s?\s+depuis\b",
+    re.IGNORECASE,
+)
+# A feed about the OpenVAS / Greenbone product itself may name it.
+_PROVENANCE_PRODUCT_DIRS = ("openvas", "greenbone", "gvm")
+_PRODUCT_NAME_RE = re.compile(r"\b(?:OpenVAS|Greenbone)\b", re.IGNORECASE)
+_FINDING_PROSE_KEYS = ("title", "description", "remediation")
+
+
+def _prose_fields(doc: dict) -> list[tuple[str, str]]:
+    """(label, text) for the feed's `name` / `description` and every finding's prose."""
+    out = [(k, doc[k]) for k in ("name", "description") if isinstance(doc.get(k), str)]
+
+    def visit(node, step_id: str):
+        if isinstance(node, dict):
+            step_id = str(node.get("id") or step_id)
+            finding = node.get("finding")
+            if isinstance(finding, dict):
+                out.extend((f"step {step_id} finding.{k}", finding[k])
+                           for k in _FINDING_PROSE_KEYS if isinstance(finding.get(k), str))
+            for v in node.values():
+                visit(v, step_id)
+        elif isinstance(node, list):
+            for item in node:
+                visit(item, step_id)
+
+    visit(doc.get("steps") or [], "steps")
+    return out
+
+
+def check_provenance(paths: list[str]) -> list[str]:
+    """No NASL / OpenVAS / Greenbone / OID provenance in published feed prose."""
+    errors = []
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                doc = yaml.safe_load(fh) or {}
+        except yaml.YAMLError:
+            continue  # reported by check_flattened_result_refs
+        if not isinstance(doc, dict):
+            continue
+        rel = os.path.relpath(path, FEEDS_DIR)
+        product = rel.split(os.sep)[0].lower()
+        allow_product = any(d in product for d in _PROVENANCE_PRODUCT_DIRS)
+        for label, text in _prose_fields(doc):
+            for m in _PROVENANCE_RE.finditer(text):
+                if allow_product and _PRODUCT_NAME_RE.fullmatch(m.group(0)):
+                    continue
+                errors.append(
+                    f"{rel}: `{label}` mentions {m.group(0)!r} — feed prose is published as-is; "
+                    "describe what the test sends and what confirms it, and keep the provenance "
+                    "in the `#` header comment / `references:`"
+                )
+                break
+    return errors
+
+
 _IDENT_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*\b")
 # Comments and string literals in one left-to-right pass, so a quote inside a
 # comment (`// don't`) can't open a fake string that hides the code after it.
@@ -354,6 +417,7 @@ def main() -> int:
     errors.extend(check_literal_fields(feed_paths() + common_paths()))
     errors.extend(check_categories(feed_paths()))
     errors.extend(check_descriptions(feed_paths()))
+    errors.extend(check_provenance(feed_paths() + common_paths()))
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
 
     if errors:
@@ -362,7 +426,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no flattened stored-result refs.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs.")
     return 0
 
 
