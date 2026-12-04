@@ -1,0 +1,10 @@
+---
+- name: "desktop-central-agentlogupload-file-upload — manageengine"
+  hosts: desktop_central_agentlogupload_file_upload
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2013-7390"
+    expected_cves: ["CVE-2013-7390", "CVE-2014-5007"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine/desktop-central-agentlogupload-file-upload.yaml"
+  roles:
+    - common_docker
