@@ -7,7 +7,8 @@ of ~2500 digits overflows the heap and kills the PHP worker.
 
 GHOST_MODE:
   vuln      — mod_php shape: the worker dies, the connection closes with no reply
-  vuln_fpm  — PHP-FPM / FastCGI shape: the front-end answers 500
+  vuln_fpm  — Apache + FastCGI shape: the front-end answers 500
+  vuln_nginx — nginx + PHP-FPM shape: the front-end answers 502 Bad Gateway
   patched   — fixed glibc: the lookup just fails, WordPress returns a fault
   long_500  — not vulnerable, but a length limit / WAF answers 500 to any
               host name over 255 bytes (must NOT be reported)
@@ -80,9 +81,11 @@ class Handler(BaseHTTPRequestHandler):
             if private:
                 self._send(200, fault(0, "A valid URL was not provided."))
                 return
-        elif MODE in ("vuln", "vuln_fpm") and len(host) > 1000 and DIGITS_DOTS.match(host):
+        elif MODE in ("vuln", "vuln_fpm", "vuln_nginx") and len(host) > 1000 and DIGITS_DOTS.match(host):
             # gethostbyname() overflows the heap: the PHP worker segfaults.
-            if MODE == "vuln_fpm":
+            if MODE == "vuln_nginx":
+                self._send(502, "<html><head><title>502 Bad Gateway</title></head></html>", "text/html")
+            elif MODE == "vuln_fpm":
                 self._send(500, "<html><head><title>500 Internal Server Error</title></head></html>", "text/html")
             else:
                 self.close_connection = True
