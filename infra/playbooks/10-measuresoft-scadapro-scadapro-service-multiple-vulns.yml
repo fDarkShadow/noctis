@@ -1,0 +1,9 @@
+- name: "Measuresoft ScadaPro service.exe — RF directory traversal file read (CVE-2011-3495) and multiple vulnerabilities"
+  hosts: measuresoft_scadapro_service_multiple_vulns
+  gather_facts: false
+  vars:
+    cve_id: "scadapro-service-multiple-vulns"
+    expected_cves: [CVE-2011-3495, CVE-2011-3490, CVE-2011-3496, CVE-2011-3497]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/measuresoft-scadapro/scadapro-service-multiple-vulns.yaml"
+  roles:
+    - common_docker

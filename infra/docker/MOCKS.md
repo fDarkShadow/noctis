@@ -894,6 +894,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
 
+## measuresoft-scadapro-mock
+- measuresoft-scadapro/scadapro-service-multiple-vulns
+
 ## memcached-mock
 - general/memcached-udp-exposed
 
