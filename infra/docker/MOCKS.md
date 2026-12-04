@@ -171,6 +171,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-mf-access-bypass-mock
 - canon/CVE-2018-11711
 
+## carel-pcoweb-telnet-mock
+- carel-pcoweb/CVE-2019-13553
+
 ## cassandra-mock
 - general/cassandra-no-auth
 
