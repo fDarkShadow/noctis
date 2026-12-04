@@ -20,6 +20,9 @@ WAGO_NOEVAL=1      the shell prompt comes back but commands print nothing —
                    the feed must fall back to the prompt evidence (QoD 75).
 WAGO_SU_PASSWORD   super-user password for `su` (default ko2003wa; set it to
                    anything else for a device whose root password was changed).
+WAGO_FAIL_DELAY    seconds before "Login incorrect" (default 3, like login(1)).
+WAGO_SHELL_DELAY   seconds before the shell prompt after a login (slow login;
+                   with acceptall, the control only sees the shell late).
 WAGO_SLOW_GREETING=1  "login: " only ~1.5 s after the connect.
 WAGO_HOSTNAME      greeting host name (default WagoIPC1); "otherbox" gives a
                    plain Linux Telnet that the product gate must skip.
@@ -36,6 +39,10 @@ SLOW_GREETING = os.environ.get("WAGO_SLOW_GREETING", "0") == "1"
 HOSTNAME = os.environ.get("WAGO_HOSTNAME", "WagoIPC1")
 PORT = int(os.environ.get("TELNET_PORT", "23"))
 SU_PASSWORD = os.environ.get("WAGO_SU_PASSWORD", "ko2003wa")
+# login(1) waits ~3 s before "Login incorrect" (LOGIN_FAIL_DELAY).
+FAIL_DELAY = float(os.environ.get("WAGO_FAIL_DELAY", "3.0"))
+# WAGO_SHELL_DELAY: seconds before the shell prompt after a login (slow PAM).
+SHELL_DELAY = float(os.environ.get("WAGO_SHELL_DELAY", "0"))
 UIDS = {"root": 0, "admin": 0, "user": 1000, "guest": 1001}
 
 _acc = os.environ.get("WAGO_ACCOUNTS", "root:wago,admin:wago,user:user,guest:guest")
@@ -79,9 +86,9 @@ def run(cmd, uid):
     """The two read-only commands the feed sends; anything else: not found."""
     if NOEVAL:
         return b""
-    m = re.fullmatch(r"echo NOCTIS\$\(\((\d+)\+(\d+)\)\)", cmd)
+    m = re.fullmatch(r"echo NOCTIS\$\(\((\d+)\+(\d+)\)\)U\$\(id -u\)Z", cmd)
     if m:
-        return ("NOCTIS%d\r\n" % (int(m.group(1)) + int(m.group(2)))).encode()
+        return ("NOCTIS%dU%dZ\r\n" % (int(m.group(1)) + int(m.group(2)), uid)).encode()
     m = re.fullmatch(r"echo NOCTISU\$\(id -u\)Z", cmd)
     if m:
         return ("NOCTISU%dZ\r\n" % uid).encode()
@@ -107,9 +114,11 @@ def handle(conn):
             user = user.strip()
             if login_ok(user, password.strip()):
                 break
-            time.sleep(1.0)
+            time.sleep(FAIL_DELAY)
             conn.sendall(b"Login incorrect\r\n%s login: " % HOSTNAME.encode())
         uid = UIDS.get(user, 1002)
+        if SHELL_DELAY:
+            time.sleep(SHELL_DELAY)
         conn.sendall(prompt(uid))
         while True:
             line = read_line(conn)
