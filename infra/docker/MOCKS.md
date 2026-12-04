@@ -981,6 +981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-7390-mock
 - manageengine/desktop-central-agentlogupload-file-upload
 
+## manageengine-8249-mock
+- manageengine/CVE-2015-8249
+
 ## manageengine-mock
 - manageengine/CVE-2022-47966
 
