@@ -843,6 +843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
+## mailreader-mock
+- mailreader/mailreader-configlanguage-traversal
+
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
 

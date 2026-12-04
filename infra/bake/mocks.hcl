@@ -277,6 +277,7 @@ group "default" {
     "lutron-telnet-mock",
     "magento-mock",
     "magicinfo-mock",
+    "mailreader-mock",
     "majordomo2-mock",
     "manageengine-10189-mock",
     "manageengine-37415-mock",
@@ -2994,6 +2995,15 @@ target "magicinfo-mock" {
   context    = "../docker/magicinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magicinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailreader-mock" {
+  name       = "mailreader-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailreader-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailreader-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
