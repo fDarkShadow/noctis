@@ -540,6 +540,7 @@ group "default" {
     "wanem-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
+    "wd-mycloud-17560-mock",
     "wd-mycloud-mock",
     "webjump-mock",
     "weblogic-14750-mock",
@@ -5333,6 +5334,15 @@ target "wd-mycloud-17153-mock" {
   context    = "../docker/wd-mycloud-17153-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-17153-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mycloud-17560-mock" {
+  name       = "wd-mycloud-17560-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-17560-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-17560-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -567,6 +567,7 @@
   "wago/CVE-2012-4879.yaml": "114e82c6bd17c665615c8a602a9855301b50beb369ca72d1214545e6244bdc00",
   "wanem/CVE-2012-10041.yaml": "d99642dc28207b7366ac46cb791aa67af289d3cd8c6a093a7d6c3a3ccec75607",
   "wd-mybooklive/CVE-2018-18472.yaml": "16c8eb0d0a4a3bc145e6ec0c37c3500304a73cbc910c777b51bcb7b5fda14af7",
+  "wd-mycloud/CVE-2017-17560.yaml": "333b50771efc104b40511b652d1f34ae98668c84af399a22fc4709e1ba8dec39",
   "wd-mycloud/CVE-2018-17153.yaml": "1b252e357bc1e5930587a93dcecf8f805320edd0709edd77cc87710a7671b2dc",
   "wd-mycloud/wd-mycloud-unauth-cmd-injection.yaml": "bec2cc0d4212f7ea8ad1bb6368e131aed938edc4af5e61de050a7b3c9c2298e8",
   "webjump/CVE-2009-4892.yaml": "eb03824f2b027c4fc7c3ff474bb1a892c6c893d5dfbe9d126ef482cb51aa8397",
