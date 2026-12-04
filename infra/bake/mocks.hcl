@@ -175,6 +175,7 @@ group "default" {
     "freeswitch-mock",
     "fritzbox-mock",
     "ftp-mock",
+    "ftpd-glob-mock",
     "generic-http-dir-trav-mock",
     "geoserver-mock",
     "gitlab-4191-mock",
@@ -2089,6 +2090,15 @@ target "ftp-mock" {
   context    = "../docker/ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftp-mock:${variant}"]
+}
+
+target "ftpd-glob-mock" {
+  name       = "ftpd-glob-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftpd-glob-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftpd-glob-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "generic-http-dir-trav-mock" {
