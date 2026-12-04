@@ -8,8 +8,8 @@ POST / with Content-Type application/x-amf:
       vuln (2.3.1): needs the right svc_name; "runs" the Perl content — when it
         is the IO::Socket::INET beacon, performs the GET /<token> to the given
         host:port — and answers onResult/null (vuln_silent: no answer).
-      patched (2.3.2): onResult carrying an Error/code object
-        "You are not authorized to perform this operation".
+      patched (2.3.2): onResult carrying an Error object (generic "Access denied",
+        so the feed must reject any Error key, not only the known refusal texts).
 GET / → the login page title.
 """
 import os
@@ -117,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
             if not VULN_MODE:
                 self._send(200, amf_reply(amf_obj([
                     ("Error", [("code", "403"),
-                               ("message", "You are not authorized to perform this operation")]),
+                               ("message", "Access denied")]),
                 ])))
                 return
             # The service name must be the one the login reply handed out.
