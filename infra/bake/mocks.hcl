@@ -429,6 +429,7 @@ group "default" {
     "primefaces-1000486-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
+    "progea-movicon-mock",
     "projectsend-mock",
     "prometheus-mock",
     "ptzoptics-mock",
@@ -4392,6 +4393,15 @@ target "proftpd-mock" {
   context    = "../docker/proftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/proftpd-mock:${variant}"]
+}
+
+target "progea-movicon-mock" {
+  name       = "progea-movicon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/progea-movicon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/progea-movicon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "projectsend-mock" {
