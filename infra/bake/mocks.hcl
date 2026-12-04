@@ -471,6 +471,7 @@ group "default" {
     "struts-9805-mock",
     "struts-mock",
     "subversion-mock",
+    "sunsolve-cd-mock",
     "superset-mock",
     "symantec-epm-mock",
     "symantec-sepm-mock",
@@ -4698,6 +4699,15 @@ target "subversion-mock" {
   context    = "../docker/subversion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/subversion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sunsolve-cd-mock" {
+  name       = "sunsolve-cd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sunsolve-cd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sunsolve-cd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
