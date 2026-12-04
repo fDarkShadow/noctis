@@ -1265,6 +1265,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagate-blackarmor-mock
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
 
+## sendmail-mock
+- sendmail/CVE-1999-0095
+
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
 

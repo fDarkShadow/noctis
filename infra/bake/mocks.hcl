@@ -415,6 +415,7 @@ group "default" {
     "sap-solman-6207-mock",
     "screenconnect-mock",
     "seagate-blackarmor-mock",
+    "sendmail-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
@@ -4202,6 +4203,15 @@ target "seagate-blackarmor-mock" {
   context    = "../docker/seagate-blackarmor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-blackarmor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sendmail-mock" {
+  name       = "sendmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sendmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sendmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
