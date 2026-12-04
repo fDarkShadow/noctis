@@ -405,6 +405,7 @@ group "default" {
     "rsync-mock",
     "ruckus-unleashed-mock",
     "saltstack-16846-mock",
+    "sami-http-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "screenconnect-mock",
@@ -4106,6 +4107,15 @@ target "saltstack-16846-mock" {
   context    = "../docker/saltstack-16846-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/saltstack-16846-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sami-http-mock" {
+  name       = "sami-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sami-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sami-http-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

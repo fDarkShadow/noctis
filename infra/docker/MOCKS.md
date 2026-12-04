@@ -1233,6 +1233,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 
+## sami-http-mock
+- sami-http/CVE-2004-0292
+
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure
