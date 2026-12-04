@@ -18,7 +18,7 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
-use tokio::net::TcpStream;
+use tokio::net::{TcpSocket, TcpStream};
 use tokio::time::timeout;
 use tokio_rustls::client::TlsStream;
 use tokio_rustls::TlsConnector;
@@ -32,6 +32,11 @@ use crate::error::{NoctisError, Result};
 const READ_IDLE_MS: u64 = 500;
 /// Hard cap on bytes accumulated for a single reply.
 const MAX_REPLY_BYTES: usize = 64 * 1024;
+/// Reserved source ports tried (from the top down) by `reserved_source_port`.
+/// BSD r-services accept 512–1023 (`IPPORT_RESERVED / 2 ..= IPPORT_RESERVED - 1`).
+const RESERVED_PORT_RANGE: std::ops::RangeInclusive<u16> = 512..=1023;
+/// Bound on how many reserved ports are tried when the top ones are busy.
+const RESERVED_PORT_ATTEMPTS: usize = 64;
 
 /// A live connection held in the execution context across steps.
 pub enum Conn {
@@ -47,6 +52,9 @@ pub struct OpenResult {
     pub banner: Option<String>,
     /// Greeting bytes as lowercase hex, when any arrived.
     pub banner_hex: Option<String>,
+    /// Local (source) port of the connection; 0 when it could not be opened.
+    /// Below 1024 when `reserved_source_port` obtained a reserved port.
+    pub local_port: u16,
     pub duration_ms: u64,
 }
 
@@ -95,15 +103,85 @@ async fn read_reply<S: AsyncReadExt + Unpin>(stream: &mut S) -> Vec<u8> {
     acc
 }
 
-impl Conn {
-    /// Open a connection (optionally wrapped in TLS). Does not read anything.
-    pub async fn open(host: &str, port: u16, use_tls: bool, timeout_secs: u64) -> Result<Conn> {
-        let addr = format!("{host}:{port}");
-        let tcp = match timeout(Duration::from_secs(timeout_secs), TcpStream::connect(&addr)).await
-        {
-            Ok(Ok(s)) => s,
+/// Connect to `addr` from a reserved source port, trying ports from 1023 down.
+/// `Ok(None)` means no reserved port could be bound (insufficient privilege or
+/// every tried port busy) and the caller should connect normally; a connect
+/// error other than a busy 4-tuple (refused, unreachable, timeout) is returned.
+async fn connect_from_reserved_port(addr: &str, timeout_secs: u64) -> Result<Option<TcpStream>> {
+    let target = tokio::net::lookup_host(addr)
+        .await
+        .map_err(|e| NoctisError::Tcp(format!("resolve {addr}: {e}")))?
+        .next()
+        .ok_or_else(|| NoctisError::Tcp(format!("resolve {addr}: no address")))?;
+    let local_ip: std::net::IpAddr = if target.is_ipv4() {
+        std::net::Ipv4Addr::UNSPECIFIED.into()
+    } else {
+        std::net::Ipv6Addr::UNSPECIFIED.into()
+    };
+    for src in RESERVED_PORT_RANGE.rev().take(RESERVED_PORT_ATTEMPTS) {
+        let sock = if target.is_ipv4() {
+            TcpSocket::new_v4()
+        } else {
+            TcpSocket::new_v6()
+        }
+        .map_err(|e| NoctisError::Tcp(format!("socket: {e}")))?;
+        let _ = sock.set_reuseaddr(true);
+        match sock.bind((local_ip, src).into()) {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
+                tracing::warn!(%addr, "reserved source port unavailable (needs root or CAP_NET_BIND_SERVICE); using an ephemeral port");
+                return Ok(None);
+            }
+            Err(_) => continue, // busy — try the next one down
+        }
+        match timeout(Duration::from_secs(timeout_secs), sock.connect(target)).await {
+            Ok(Ok(s)) => return Ok(Some(s)),
+            Ok(Err(e))
+                if matches!(
+                    e.kind(),
+                    std::io::ErrorKind::AddrInUse | std::io::ErrorKind::AddrNotAvailable
+                ) =>
+            {
+                continue; // same 4-tuple still in TIME_WAIT
+            }
             Ok(Err(e)) => return Err(NoctisError::Tcp(format!("connect {addr}: {e}"))),
             Err(_) => return Err(NoctisError::Tcp(format!("connect {addr}: timed out"))),
+        }
+    }
+    tracing::warn!(%addr, "no free reserved source port; using an ephemeral port");
+    Ok(None)
+}
+
+impl Conn {
+    /// Open a connection (optionally wrapped in TLS). Does not read anything.
+    ///
+    /// `reserved_source_port` connects from a reserved source port (512–1023),
+    /// which BSD r-services (rshd/rlogind) demand of their clients. When no
+    /// reserved port can be bound (no root / CAP_NET_BIND_SERVICE, or all busy)
+    /// the connection falls back to an ordinary ephemeral source port; callers
+    /// read the port actually used with [`Conn::local_port`].
+    pub async fn open(
+        host: &str,
+        port: u16,
+        use_tls: bool,
+        timeout_secs: u64,
+        reserved_source_port: bool,
+    ) -> Result<Conn> {
+        let addr = format!("{host}:{port}");
+        let reserved = if reserved_source_port {
+            connect_from_reserved_port(&addr, timeout_secs).await?
+        } else {
+            None
+        };
+        let tcp = match reserved {
+            Some(s) => s,
+            None => {
+                match timeout(Duration::from_secs(timeout_secs), TcpStream::connect(&addr)).await {
+                    Ok(Ok(s)) => s,
+                    Ok(Err(e)) => return Err(NoctisError::Tcp(format!("connect {addr}: {e}"))),
+                    Err(_) => return Err(NoctisError::Tcp(format!("connect {addr}: timed out"))),
+                }
+            }
         };
         if use_tls {
             let connector = TlsConnector::from(Arc::new(insecure_client_config()?));
@@ -117,6 +195,15 @@ impl Conn {
         } else {
             Ok(Conn::Plain(tcp))
         }
+    }
+
+    /// Local (source) port of the underlying TCP connection, 0 if unknown.
+    pub fn local_port(&self) -> u16 {
+        let tcp = match self {
+            Conn::Plain(s) => s,
+            Conn::Tls(s) => s.get_ref().0,
+        };
+        tcp.local_addr().map(|a| a.port()).unwrap_or(0)
     }
 
     /// Write a frame verbatim.
@@ -174,7 +261,7 @@ mod tests {
     #[tokio::test]
     async fn multi_round_trip_computed_frame() {
         let addr = challenge_server().await;
-        let mut c = Conn::open(&addr.ip().to_string(), addr.port(), false, 5)
+        let mut c = Conn::open(&addr.ip().to_string(), addr.port(), false, 5, false)
             .await
             .unwrap();
 
@@ -199,7 +286,38 @@ mod tests {
     #[tokio::test]
     async fn open_failure_is_an_error() {
         // Nothing listening on this port → connect error.
-        let err = Conn::open("127.0.0.1", 1, false, 2).await;
+        let err = Conn::open("127.0.0.1", 1, false, 2, false).await;
         assert!(err.is_err());
+    }
+
+    #[tokio::test]
+    async fn reserved_source_port_or_ephemeral_fallback() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let server = tokio::spawn(async move {
+            let (_sock, peer) = listener.accept().await.unwrap();
+            peer.port()
+        });
+        let c = Conn::open("127.0.0.1", addr.port(), false, 5, true)
+            .await
+            .unwrap();
+        let local = c.local_port();
+        assert_eq!(server.await.unwrap(), local);
+        // Root / CAP_NET_BIND_SERVICE gets a reserved port; otherwise the
+        // connection still succeeds from an ephemeral one.
+        assert!(local != 0);
+        if local < 1024 {
+            assert!(RESERVED_PORT_RANGE.contains(&local));
+        }
+    }
+
+    #[tokio::test]
+    async fn plain_open_uses_ephemeral_port() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let c = Conn::open("127.0.0.1", addr.port(), false, 5, false)
+            .await
+            .unwrap();
+        assert!(c.local_port() >= 1024);
     }
 }

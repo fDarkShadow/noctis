@@ -286,7 +286,10 @@ frame depends on a value a previous reply produced.
 - **`tcp_open`** — open a socket, kept under `handle:` (default `"sock"`; several sockets
   may be open at once). TLS: explicit `tls:` wins, else auto from an `https` scheme (same
   as `tcp_connect`). `read_banner:` (default **false**, unlike `tcp_dialogue`) reads a
-  greeting first. Runs `on_failure` if the connect fails.
+  greeting first. Runs `on_failure` if the connect fails. `reserved_source_port: true`
+  binds the local end to a port in 512–1023 first, as BSD r-services (rsh/rlogin) demand
+  (NASL `open_priv_sock_tcp`); it needs root or CAP_NET_BIND_SERVICE in the scanner and
+  otherwise falls back to an ephemeral port — `resp.local_port` says which one was used.
 - **`tcp_send`** — write one frame on `handle:` and read one reply. Payload: `send_hex:`
   (binary, templated then hex-decoded) wins over `send:` (text, templated). Templates
   resolve **at send time**, so `send_hex: "{{digest}}"` can carry a value a prior `script`
@@ -309,6 +312,7 @@ reply with `type_of(resp.response_hex) == "string"` (it is `()` when nothing cam
 resp.connected     bool
 resp.banner        string | null   ← greeting text, when read_banner is true
 resp.banner_hex    string | null   ← greeting bytes as hex
+resp.local_port    int             ← source port used (< 1024 when reserved_source_port got one)
 
 # tcp_send  (store_as)
 resp.sent          bool            ← the handle was open and the frame was written

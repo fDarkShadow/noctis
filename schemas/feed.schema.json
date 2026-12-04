@@ -171,6 +171,11 @@
           "default": "sock",
           "description": "tcp_open / tcp_send / tcp_close — name of the persistent socket opened, written and closed across steps. Defaults to \"sock\". Supports {{var}} templates."
         },
+        "reserved_source_port": {
+          "type": "boolean",
+          "default": false,
+          "description": "tcp_open only — connect from a reserved source port (512-1023), as BSD r-services (rsh/rlogin) require. Needs root or CAP_NET_BIND_SERVICE; otherwise falls back to an ephemeral port (read the result's local_port)."
+        },
         "username": {
           "type": "string",
           "description": "ssh_exec only — single credential username. Supports {{var}} templates."
