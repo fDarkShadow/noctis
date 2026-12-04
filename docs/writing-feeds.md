@@ -59,7 +59,12 @@ cves: [CVE-2023-46805, CVE-2024-21887] # a chain tracked by several CVE IDs
 
 Every feed sets a `category` from this closed list (enforced by `scripts/check_feeds.py`
 and the JSON schema), and a non-empty `description:`, which becomes the text of the
-feed's page in the [feed catalog](feeds/). Scans can skip a whole group with
+feed's page in the [feed catalog](feeds/). The description, the feed `name` and each
+finding's `title` / `description` / `remediation` are published as-is: describe the test
+itself (what it sends, what confirms the finding), never where it was ported from.
+`scripts/check_feeds.py` rejects NASL, OpenVAS, Greenbone, NVT, OID
+`1.3.6.1.4.1.25623…` and "ported from" in them; provenance belongs in the feed's `#`
+header comment and `references:`. Scans can skip a whole group with
 `filters.exclude_categories`.
 
 | category | Use for |
