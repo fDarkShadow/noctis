@@ -505,6 +505,7 @@
   "solaris/CVE-2002-0436.yaml": "744910756af810d90e1b8f5b286be23848f5815f2e29477c7abcc5ddc2cbf4fa",
   "solarwinds-srm/CVE-2016-4350.yaml": "5309135af294f10ceda8a1968b2ec6a5152190ac4a354a9378ce019d8c394176",
   "sollae/CVE-2018-12924.yaml": "b5ddda66d15c13b35e1342025f64030a380e080b6c8b7ca6da87a9a50307822f",
+  "sonicwall-gms/gms-appliance-auth-bypass-upload.yaml": "b73528d16a9c308a78223e45f2e0bca81ea43dde3af38cda8134a9153b91ae45",
   "sonicwall-sma/CVE-2021-20038.yaml": "e35157a7376cbd7cad5925734d3f6bbeaf8567e230594763495b0cbd1815ae24",
   "sonicwall-sma/CVE-2024-38475.yaml": "d0097eea4b675e951a6895bc1bcf89ccb7ec5e64a68c891bd6878e623fc01551",
   "sonicwall-sma1000/CVE-2025-23006.yaml": "ec988fc4ad89cef071f5d0d06291286736caa1c2e791a1906f3b776598d5d012",
