@@ -262,6 +262,7 @@
   "iball/iball-baton-password-cgi-auth-bypass.yaml": "859a17ce4a297dcc94844ba1cb61e2d3831ae77cbace63b089a20d1682480469",
   "ibm-platform-symphony/CVE-2013-5400.yaml": "365f03fa16c4056cacf6e7203503ab6cf90334d3d4986cdfee0152ad1330213a",
   "icingaweb2/CVE-2022-24716.yaml": "fb2ee082543719add61d696c20aa16e6f579ffe15e6f888f0396c192db52d88c",
+  "igss/igss-dataserver-multiple-vulns.yaml": "de05286d427f9f1025def65ff8dbf27761975b3746eaa60783a228da47a731ee",
   "infoblox-netmri/CVE-2014-3418.yaml": "e1b6a51c1b2dcbf1a4ea5762ded0ab50a5aa22129dc75f47b9ee58a8e2318afa",
   "infusionsoft-gravityforms/CVE-2014-6446.yaml": "095f833324343344f8eb182f0d2fa110a33a7b56903ba9e4b09bf51bbd3c3f0a",
   "ingress-nginx/CVE-2025-1974.yaml": "a7095c8247a310b598f44deed95b824957048f2fa91ca11206372ee4a2aae15d",

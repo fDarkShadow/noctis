@@ -228,6 +228,7 @@ group "default" {
     "iball-baton-mock",
     "ibm-symphony-mock",
     "icingaweb2-mock",
+    "igss-dataserver-mock",
     "imap-mock",
     "infoblox-netmri-mock",
     "infusionsoft-gravityforms-mock",
@@ -2623,6 +2624,15 @@ target "icingaweb2-mock" {
   context    = "../docker/icingaweb2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icingaweb2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "igss-dataserver-mock" {
+  name       = "igss-dataserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/igss-dataserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/igss-dataserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
