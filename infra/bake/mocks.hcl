@@ -4,6 +4,7 @@
 group "default" {
   targets = [
     "acti-camera-mock",
+    "activdesk-mock",
     "activemq-3088-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
@@ -633,6 +634,15 @@ target "acti-camera-mock" {
   context    = "../docker/acti-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acti-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activdesk-mock" {
+  name       = "activdesk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activdesk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activdesk-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

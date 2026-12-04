@@ -1,5 +1,6 @@
 {
   "acti/CVE-2017-3184.yaml": "b47f2e90190d28200d043ae102e819fb9f487ef78f13447d80346a8f5516d439",
+  "activdesk/activdesk-search-xss.yaml": "552b9d35554efd458078fee9e48d8e08bfce6f9636465e1f6de5484f0ba5088c",
   "activemq/CVE-2016-3088.yaml": "29ce13a702fa62443a4fe0d0023b6b42b6a4d50b6807fb5b03be47296b4baa6d",
   "activemq/CVE-2023-46604.yaml": "585a359efbed7b03b7b6ceeac230df7fcf5fe2a22d576c7ae0390d1ec9dcd031",
   "activemq/CVE-2026-34197.yaml": "3e7027e3c9312b8b8aa6ab300465ffdbe574aa45f1fa093e77e5413535b9be96",
