@@ -604,6 +604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
 
+## hpux-ftpd-mock
+- hp-ux/CVE-2001-0248
+
 ## httpdx-mock
 - httpdx/CVE-2009-3711
 
