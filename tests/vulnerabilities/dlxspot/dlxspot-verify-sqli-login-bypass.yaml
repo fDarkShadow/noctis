@@ -103,9 +103,10 @@ steps:
       finding:
         cves: [CVE-2017-12930]
         title: "Tecnovision DlxSpot verify.php SQL injection admin login bypass"
+        description: "The DlxSpot admin login in /verify.php concatenates the password into its SQL query, so an unauthenticated attacker obtains an admin session with a crafted password."
         confidence_delta: 0.65
         qod: 97
-        evidence: "POST /verify.php as admin with password x' or 'x'='x returned the Dlxplayer console (playlist.php frame); the same login with the false condition x' or 'x'='{{ctl_tok}} was rejected (HTTP {{ctl.status}})."
+        evidence: "POST /verify.php as admin with password x' or 'x'='x returned the Dlxplayer console (playlist.php frame); the same login with the false condition x' or 'x'='{{ctl_tok}} was rejected (login page served again, HTTP {{ctl.status}})."
         remediation: "No fix was released by the vendor. Do not expose the DlxSpot web interface to untrusted networks, filter access to /verify.php, or replace the device."
       stop: true
 
@@ -118,6 +119,7 @@ steps:
       finding:
         cves: [CVE-2017-12930]
         title: "Tecnovision DlxSpot verify.php SQL injection admin login bypass"
+        description: "The DlxSpot admin login in /verify.php concatenates the password into its SQL query, so an unauthenticated attacker obtains an admin session with a crafted password."
         confidence_delta: 0.50
         qod: 75
         evidence: "POST /verify.php as admin with password x' or 'x'='x returned the Dlxplayer console (playlist.php frame); the false-condition control login got no reply."
