@@ -16,7 +16,8 @@ MOVICON_MODE  vuln    -> Movicon 11.2 < Build 1084: function 7 answered
 MOVICON_CSD   vuln: CSD version string (default "Service Pack 3"; "" = a
               Windows build without a service pack, e.g. Windows 7 RTM)
 MOVICON_ECHO  patched only: echo every request back verbatim (a generic echo
-              service — must not be reported)
+              service — must not be reported); "text" = echo followed by a
+              printable error line (a line console — must not be reported)
 MOVICON_PORT  listening port (default 10651)
 """
 import os
@@ -26,7 +27,8 @@ import threading
 
 MODE = os.environ.get("MOVICON_MODE", "patched")
 CSD = os.environ.get("MOVICON_CSD", "Service Pack 3")
-ECHO = os.environ.get("MOVICON_ECHO", "") not in ("", "0", "false")
+ECHO_MODE = os.environ.get("MOVICON_ECHO", "")
+ECHO = ECHO_MODE not in ("", "0", "false")
 PORT = int(os.environ.get("MOVICON_PORT", "10651"))
 
 
@@ -47,6 +49,8 @@ def handle(conn):
             if data.startswith(b"MovX7"):
                 conn.sendall(os_version_reply())
         elif ECHO:
+            if ECHO_MODE == "text":
+                data += b": unknown command, type HELP for the command list\r\n"
             conn.sendall(data)
         # patched without echo: close without a reply
     except OSError:
