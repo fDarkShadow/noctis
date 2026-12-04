@@ -94,8 +94,8 @@ def login_failed(user: str) -> bytes:
 
 def query_result(text: str) -> bytes:
     raw = text.encode()
-    # COLMETADATA: 1 column, BIGVARCHR(16) with collation, no name
-    colmeta = (b"\x81" + struct.pack("<H", 1) + struct.pack("<I", 0) + struct.pack("<H", 0x21)
+    # COLMETADATA (TDS 7.1): 1 column, UserType u16, BIGVARCHR(16) + collation, no name
+    colmeta = (b"\x81" + struct.pack("<H", 1) + struct.pack("<H", 0) + struct.pack("<H", 0x21)
                + b"\xa7" + struct.pack("<H", 16) + bytes.fromhex("0904d00034") + b"\x00")
     row = b"\xd1" + struct.pack("<H", len(raw)) + raw
     return packet(0x04, colmeta + row + done(0x0010, 1))

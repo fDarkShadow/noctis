@@ -335,7 +335,7 @@
   "mobileiron/CVE-2020-15505.yaml": "eee820f2142c8e6a6512540f7021586062cdc0bc8e4e9752d00d46499f834700",
   "movabletype/CVE-2021-20837.yaml": "9886c4d580b2b3f3f1d9cdd16ebb13f95292ece4c361a2c75f817ac76480e44e",
   "moveit/CVE-2023-34362.yaml": "51359be9118c84a9aa3bf0b5ee9145f54c6a6ae87793d8674a5228cb02f57491",
-  "mssql/mssql-default-credentials.yaml": "fad8d5ece370439457c41ac04322c4d3b82ac7cc30468d045af5f2bcb39a5aa7",
+  "mssql/mssql-default-credentials.yaml": "3b29369e8516fa9715d7b390d9caadff3678a5be96082e3f5f2a734f2199b9d3",
   "mysql/CVE-2012-2122.yaml": "0733722b0eb805ddbf63303859ebfa067d3633a3d8dac4c06b3a380aa3ef6b9b",
   "n8n/CVE-2025-68613.yaml": "939754ed623021a7a74aca5aea00f423deafff6aa3b5b7a47dc329a9f86c610d",
   "nagios-xi/CVE-2018-10735.yaml": "09edc57de4977d5e43a9c1ac8cc898b70d031fee5ee3bce698d0a0244f1f8011",
