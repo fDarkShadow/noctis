@@ -1,0 +1,10 @@
+---
+- name: "humax-hg100r-gatewaysettings-download — humax"
+  hosts: humax_hg100r_gatewaysettings_download
+  gather_facts: false
+  vars:
+    cve_id: "humax-hg100r-gatewaysettings-download"
+    expected_cves: ["CVE-2017-7315", "CVE-2017-7316", "CVE-2017-7317"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/humax/humax-hg100r-gatewaysettings-download.yaml"
+  roles:
+    - common_docker

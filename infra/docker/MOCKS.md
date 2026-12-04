@@ -414,6 +414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-routers-24579-mock
 - dlink-routers/dlink-dsl-2888a-auth-bypass-rce
 
+## dnalims-mock
+- dnalims/dnalims-sysadmin-shell-traversal
+
 ## dns-mock
 - general/dns-open-resolver
 
@@ -500,6 +503,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expedition-sqli-mock
 - expedition/CVE-2024-9465
+
+## eyesofnetwork-1000060-mock
+- eyesofnetwork/CVE-2017-1000060
 
 ## eyesofnetwork-8657-mock
 - eyesofnetwork/CVE-2020-8657
@@ -640,6 +646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
 
+## humax-hg100r-mock
+- humax/humax-hg100r-gatewaysettings-download
+
 ## iball-baton-mock
 - iball/iball-baton-password-cgi-auth-bypass
 
@@ -672,6 +681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## interscan-viruswall-mock
 - interscan-viruswall/CVE-2001-0432
+
+## interspire-iem-mock
+- interspire-iem/CVE-2017-14322
 
 ## invision-power-board-mock
 - invision-power-board/CVE-2012-5692
@@ -1630,6 +1642,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wago-758-mock
 - wago/CVE-2012-3013
+
+## wago-telnet-mock
+- wago/CVE-2012-4879
 
 ## wanem-mock
 - wanem/CVE-2012-10041

@@ -137,6 +137,7 @@ group "default" {
     "dlink-routers-17506-mock",
     "dlink-routers-20017-mock",
     "dlink-routers-24579-mock",
+    "dnalims-mock",
     "dns-mock",
     "docker-api-mock",
     "dokeos-mock",
@@ -166,6 +167,7 @@ group "default" {
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
+    "eyesofnetwork-1000060-mock",
     "eyesofnetwork-8657-mock",
     "eyesofnetwork-mock",
     "finger-mock",
@@ -211,6 +213,7 @@ group "default" {
     "hpux-ftpd-mock",
     "httpdx-mock",
     "hugegraph-mock",
+    "humax-hg100r-mock",
     "iball-baton-mock",
     "ibm-symphony-mock",
     "icingaweb2-mock",
@@ -222,6 +225,7 @@ group "default" {
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
     "interscan-viruswall-mock",
+    "interspire-iem-mock",
     "invision-power-board-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -535,6 +539,7 @@ group "default" {
     "vnc-mock",
     "vsftpd-mock",
     "wago-758-mock",
+    "wago-telnet-mock",
     "wanem-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
@@ -1793,6 +1798,15 @@ target "dlink-routers-24579-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dnalims-mock" {
+  name       = "dnalims-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnalims-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnalims-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dns-mock" {
   name       = "dns-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2045,6 +2059,15 @@ target "expedition-sqli-mock" {
   context    = "../docker/expedition-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expedition-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eyesofnetwork-1000060-mock" {
+  name       = "eyesofnetwork-1000060-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eyesofnetwork-1000060-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eyesofnetwork-1000060-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2444,6 +2467,15 @@ target "hugegraph-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "humax-hg100r-mock" {
+  name       = "humax-hg100r-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/humax-hg100r-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/humax-hg100r-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iball-baton-mock" {
   name       = "iball-baton-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2538,6 +2570,15 @@ target "interscan-viruswall-mock" {
   context    = "../docker/interscan-viruswall-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interscan-viruswall-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interspire-iem-mock" {
+  name       = "interspire-iem-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interspire-iem-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interspire-iem-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5286,6 +5327,15 @@ target "wago-758-mock" {
   context    = "../docker/wago-758-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wago-758-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wago-telnet-mock" {
+  name       = "wago-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wago-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wago-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
