@@ -190,6 +190,7 @@ group "default" {
     "fortios-40684-mock",
     "fortios-ssl-vpn-mock",
     "fortiweb-25257-mock",
+    "freebsd-telnetd-mock",
     "freenas-mock",
     "freepbx-mock",
     "freeswitch-mock",
@@ -2301,6 +2302,15 @@ target "fortiweb-25257-mock" {
   context    = "../docker/fortiweb-25257-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortiweb-25257-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freebsd-telnetd-mock" {
+  name       = "freebsd-telnetd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freebsd-telnetd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freebsd-telnetd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

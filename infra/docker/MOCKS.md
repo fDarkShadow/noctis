@@ -575,6 +575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortiweb-25257-mock
 - fortiweb/CVE-2025-25257
 
+## freebsd-telnetd-mock
+- freebsd/CVE-2011-4862
+
 ## freenas-mock
 - freenas/CVE-2010-20059
 
