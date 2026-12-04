@@ -26,6 +26,9 @@ LMS_MODE
 RSH_OUTPUT_DELAY=<seconds> waits between the NUL status byte and the command
 output (a slow shell start), so the output misses the scanner's first read.
 
+RSH_STATUS_DELAY=<seconds> waits before rshd's NUL status byte (slow reverse
+DNS / PAM on the appliance), so nothing arrives in the scanner's first read.
+
 RSH_STRICT_PORT=1 drops connections whose source port is not 512-1023, like
 a real rshd ("connection from ... on illegal port"). Off by default because
 the e2e role's port forwarding rewrites the client's source port.
@@ -40,6 +43,7 @@ MODE = os.environ.get("LMS_MODE", "patched")
 STRICT_PORT = os.environ.get("RSH_STRICT_PORT", "0") == "1"
 PORT = int(os.environ.get("RSH_PORT", "514"))
 OUTPUT_DELAY = float(os.environ.get("RSH_OUTPUT_DELAY", "0"))
+STATUS_DELAY = float(os.environ.get("RSH_STATUS_DELAY", "0"))
 
 # Illustrative content of the appliance's install record.
 LMS_INFO = (
@@ -102,6 +106,8 @@ def handle(conn, peer):
         command = read_str(conn, limit=65536)
         if None in (stderr_port, locuser, remuser, command):
             return
+        if STATUS_DELAY:
+            time.sleep(STATUS_DELAY)
         if MODE == "static":
             conn.sendall(b"\0" + LMS_INFO)
             return
