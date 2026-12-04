@@ -254,6 +254,7 @@
   "hikvision/CVE-2021-36260.yaml": "6893c167c1e7847a918aceeaa5eed4870413100dc5e7882b95911ac69b21cb7c",
   "home-assistant/CVE-2023-27482.yaml": "06296c3be7a01329915ff11a0d2ba9e83456d88d157cf8af88ece69974a22ecc",
   "homematic/homematic-ccu2-rega-script-rce.yaml": "5750a2dc545a9c1c59abaed3d04848fdca0cbb17c996a90f47156a54d2f543be",
+  "honeywell-xlweb/CVE-2015-0984.yaml": "180b410f6c1e90ead6e0ad91721170ee9ec30c1c89860dfe3a4c64d633aa2a8f",
   "hp-data-protector/CVE-2016-2004.yaml": "3311c62d8b55a18c8cb304c3e0089c06a4afd220b13e00956f3e741d149fa5d4",
   "hp-data-protector/hp-data-protector-exec-bar-rce.yaml": "d185905289471256125db51f11b8f95d1d43c86bd0b88cbe9da99c409821caf4",
   "hp-ovpi/CVE-2011-0276.yaml": "8ff670082957156c2fe0f5e062965c44ed1a7b209a3d7f9a8fad3efaa1e663d2",
