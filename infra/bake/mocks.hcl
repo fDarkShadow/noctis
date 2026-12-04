@@ -444,6 +444,7 @@ group "default" {
     "smartermail-mock",
     "smb-mock",
     "smbghost-mock",
+    "smc8024l2-mock",
     "smtp-mock",
     "snmp-mock",
     "snmpxdmid-mock",
@@ -4476,6 +4477,15 @@ target "smbghost-mock" {
   context    = "../docker/smbghost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smbghost-mock:${variant}"]
+}
+
+target "smc8024l2-mock" {
+  name       = "smc8024l2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smc8024l2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smc8024l2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "smtp-mock" {

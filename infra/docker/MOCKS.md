@@ -1354,6 +1354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smbghost-mock
 - general/CVE-2020-0796
 
+## smc8024l2-mock
+- smc-networks/CVE-2012-2974
+
 ## smtp-mock
 - general/smtp-open-relay
 
