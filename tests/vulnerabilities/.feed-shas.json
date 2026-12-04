@@ -507,6 +507,7 @@
   "superset/CVE-2023-27524.yaml": "2146c366142317ff94dea03aafd64aaac750e2b66214e7432479b1cbab63bc2e",
   "symantec-sepm/CVE-2013-5014.yaml": "2b044eb43bdd5a8618d23814622e8c8ee9fcb245945515e3611370ca81f39b76",
   "symantec-sepm/CVE-2014-3437.yaml": "25be51315b8c0326d65f617ff13c317e3abb028a3c0191f925c2ab1dc17fa164",
+  "symantec-web-gateway/CVE-2012-2953.yaml": "9bca99cb063fab31cd4043f04fe87c51ad7f10e34309667ec99549fa5fbdcc0c",
   "synology/CVE-2013-6955.yaml": "821b8aaf426a1f6276752caa39c63535fde6b0337c505e8c5de2b59061c6b4cb",
   "synology/CVE-2024-50630.yaml": "cc82da09a73c45a5fd438af9c20795a683bb4fedf41229537ff7fe93ea3baf38",
   "synology/beestation-sa-24-23.yaml": "03cc6c7f53c2dd292f8fb22b2667711f971674159e015f855bbd56b037fb18c0",
