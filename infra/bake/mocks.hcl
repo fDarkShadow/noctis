@@ -44,6 +44,7 @@ group "default" {
     "bigip-46747-mock",
     "bigip-5902-mock",
     "bigip-mock",
+    "bizdb-mock",
     "bluekeep-mock",
     "boa-camera-mock",
     "bofra-mock",
@@ -927,6 +928,15 @@ target "bigip-mock" {
   context    = "../docker/bigip-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigip-mock:${variant}"]
+}
+
+target "bizdb-mock" {
+  name       = "bizdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bizdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bizdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "bluekeep-mock" {

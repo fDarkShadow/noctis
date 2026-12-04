@@ -132,6 +132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigip-mock
 - bigip/CVE-2022-1388
 
+## bizdb-mock
+- bizdb/CVE-2000-0287
+
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
