@@ -1,0 +1,9 @@
+- name: "dir300-dir600-command-php-rce — dlink-routers"
+  hosts: dir300_dir600_command_php_rce
+  gather_facts: false
+  vars:
+    cve_id: "dir300-dir600-command-php-rce"
+    expected_cves: ["CVE-2013-10048", "CVE-2013-10069"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-routers/dir300-dir600-command-php-rce.yaml"
+  roles:
+    - common_docker

@@ -136,6 +136,7 @@ group "default" {
     "dlink-exportsettings-mock",
     "dlink-nas-sharing-mock",
     "dlink-routers-100005-mock",
+    "dlink-routers-10048-mock",
     "dlink-routers-10822-mock",
     "dlink-routers-16920-mock",
     "dlink-routers-17506-mock",
@@ -1807,6 +1808,15 @@ target "dlink-routers-100005-mock" {
   context    = "../docker/dlink-routers-100005-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-routers-100005-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-routers-10048-mock" {
+  name       = "dlink-routers-10048-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-routers-10048-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-routers-10048-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
