@@ -348,6 +348,7 @@ group "default" {
     "ofbiz-45195-mock",
     "ofbiz-mock",
     "oim-mock",
+    "op5-monitor-mock",
     "open-web-analytics-mock",
     "openmrs-mock",
     "opennms-mock",
@@ -3629,6 +3630,15 @@ target "oim-mock" {
   context    = "../docker/oim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "op5-monitor-mock" {
+  name       = "op5-monitor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/op5-monitor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/op5-monitor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
