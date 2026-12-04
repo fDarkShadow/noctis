@@ -211,6 +211,7 @@ group "default" {
     "hpux-ftpd-mock",
     "httpdx-mock",
     "hugegraph-mock",
+    "iball-baton-mock",
     "ibm-symphony-mock",
     "icingaweb2-mock",
     "imap-mock",
@@ -2440,6 +2441,15 @@ target "hugegraph-mock" {
   context    = "../docker/hugegraph-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hugegraph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iball-baton-mock" {
+  name       = "iball-baton-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iball-baton-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iball-baton-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
