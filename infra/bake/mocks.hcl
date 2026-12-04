@@ -224,6 +224,7 @@ group "default" {
     "hikvision-7921-mock",
     "home-assistant-mock",
     "homematic-ccu-mock",
+    "honeywell-xlweb-ftp-mock",
     "hp-data-protector-mock",
     "hp-ovpi-mock",
     "hp-printer-pjl-mock",
@@ -2607,6 +2608,15 @@ target "homematic-ccu-mock" {
   context    = "../docker/homematic-ccu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/homematic-ccu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "honeywell-xlweb-ftp-mock" {
+  name       = "honeywell-xlweb-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/honeywell-xlweb-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/honeywell-xlweb-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
