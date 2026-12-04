@@ -146,7 +146,11 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`. E
 sets a `category` — `task feeds-check` fails without one (only `CATEGORY_EXEMPT` in
 `scripts/check_feeds.py`, a DoS check no value fits, is exempt) — and a non-empty
 `description:`, which is the text of the feed's page in the Pages catalog: say what the
-feed sends and what confirms the finding. Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
+feed sends and what confirms the finding. That text (and `name`, and each finding's `title` /
+`description` / `remediation`) is published as-is, so it never mentions where the feed came
+from — no NASL, OpenVAS, Greenbone, OID `1.3.6.1.4.1.25623…` or "ported from"; keep
+that in the `#` header comment and `references:`. `task feeds-check` rejects these terms
+(a feed under an `openvas/` / `greenbone/` / `gvm/` product directory may name the product). Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
 when a scan operator genuinely needs to exclude that group on its own.
 
 ### Service → port matching
@@ -282,7 +286,10 @@ frame depends on a value a previous reply produced.
 - **`tcp_open`** — open a socket, kept under `handle:` (default `"sock"`; several sockets
   may be open at once). TLS: explicit `tls:` wins, else auto from an `https` scheme (same
   as `tcp_connect`). `read_banner:` (default **false**, unlike `tcp_dialogue`) reads a
-  greeting first. Runs `on_failure` if the connect fails.
+  greeting first. Runs `on_failure` if the connect fails. `reserved_source_port: true`
+  binds the local end to a port in 512–1023 first, as BSD r-services (rsh/rlogin) demand
+  (NASL `open_priv_sock_tcp`); it needs root or CAP_NET_BIND_SERVICE in the scanner and
+  otherwise falls back to an ephemeral port — `resp.local_port` says which one was used.
 - **`tcp_send`** — write one frame on `handle:` and read one reply. Payload: `send_hex:`
   (binary, templated then hex-decoded) wins over `send:` (text, templated). Templates
   resolve **at send time**, so `send_hex: "{{digest}}"` can carry a value a prior `script`
@@ -305,6 +312,7 @@ reply with `type_of(resp.response_hex) == "string"` (it is `()` when nothing cam
 resp.connected     bool
 resp.banner        string | null   ← greeting text, when read_banner is true
 resp.banner_hex    string | null   ← greeting bytes as hex
+resp.local_port    int             ← source port used (< 1024 when reserved_source_port got one)
 
 # tcp_send  (store_as)
 resp.sent          bool            ← the handle was open and the frame was written
@@ -413,7 +421,9 @@ dedicated mock directory (`<product>-<cve-number>-mock`) instead.
    - Optional `container_extra_ports: [6200]` — extra container TCP ports published 1:1 on
      `127.0.0.1:<same port>`, for a feed that must reach a hardcoded secondary port (the
      vsftpd backdoor shell on 6200). Fixed host ports collide, so set `serial: 1` in that
-     playbook (see `infra/playbooks/10-vsftpd-CVE-2011-2523.yml`)
+     playbook (see `infra/playbooks/10-vsftpd-CVE-2011-2523.yml`).
+     `container_extra_udp_ports: [32771]` does the same for UDP (an RPC port that rpcbind
+     returns over UDP — `infra/inventories/solaris/CVE-1999-0008/hosts.yml`)
    - Optional `noctis_credentials: {username: …, password: …}` (or `token:`) — for a feed
      with `requires_credentials: true`; the role adds `credentials` to POST /scans and
      `no_log`s the submit tasks
@@ -574,6 +584,7 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
 - **`evidence:` in `on_match.finding`** must be a string template, not a YAML list. The engine field is `Option<String>`. A YAML sequence causes serde deserialization to fail silently, dropping the finding. Use: `evidence: "label: {{resp.body}}"`. The correct QoD field name is `qod:` (not `quality_of_detection:`).
 - **Debian Bullseye EOL** (httpd:2.4.51, python images using bullseye) — `bullseye-security` does not exist at `archive.debian.org`. Drop the security repo entirely: replace `/etc/apt/sources.list` with `echo "deb http://archive.debian.org/debian bullseye main" > /etc/apt/sources.list`.
 - **`action: set_var` uses `var_name:` / `var_value:` fields, NOT a `vars:` map** — using `vars:` silently drops the step (unknown field ignored by serde), `var_name` is None, `run_set_var` returns `MissingField`, the scan runner swallows the error as `vec![]` findings. Always write `var_name: foo` / `var_value: false` on separate lines.
+- **Regex builtins take the pattern first** — `egrep(pattern, string)`, `ereg(pattern, string)`, `eregmatch(pattern, string)`, `ereg_replace(pattern, replace, string)`. A swapped `egrep(out, "login:")` uses the reply as the regex and silently returns `""`, so the branch is dead; `task feeds-check` rejects a call whose subject is a bare string literal while its pattern holds none (#2060).
 - **`&&` in Rhai conditions works and short-circuits** — `cond_a == true && resp.status == 200` is safe even if `resp` is undefined: if `cond_a` is false, `resp.status` is never evaluated.
 - **Authenticated feeds** — set `requires_credentials: true` when the whole feed needs a
   login (it is then skipped, no task, when the request has no `credentials`); for a feed

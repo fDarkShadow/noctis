@@ -172,6 +172,7 @@ mod tests {
             tls: None,
             line_ending: None,
             handle: None,
+            reserved_source_port: None,
             duration_ms: None,
             community: None,
             communities: vec![],

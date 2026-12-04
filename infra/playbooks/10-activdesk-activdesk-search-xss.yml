@@ -1,0 +1,10 @@
+---
+- name: "ActivDesk <= 3.0 search.cgi reflected XSS (no CVE) — active check"
+  hosts: activdesk_search_xss
+  gather_facts: false
+  vars:
+    cve_id: "activdesk-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/activdesk/activdesk-search-xss.yaml"
+  roles:
+    - common_docker

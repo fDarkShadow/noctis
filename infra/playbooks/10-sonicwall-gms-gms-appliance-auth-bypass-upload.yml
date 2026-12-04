@@ -1,0 +1,10 @@
+---
+- name: "gms-appliance-auth-bypass-upload — sonicwall-gms"
+  hosts: gms_appliance_auth_bypass_upload
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2013-1359"
+    expected_cves: ["CVE-2013-1359"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sonicwall-gms/gms-appliance-auth-bypass-upload.yaml"
+  roles:
+    - common_docker

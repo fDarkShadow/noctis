@@ -87,6 +87,12 @@ pub struct Step {
     /// Lets a feed keep several sockets open at once; defaults to `"sock"`.
     #[serde(default)]
     pub handle: Option<String>,
+    /// `tcp_open`: bind the local end to a reserved source port (512–1023)
+    /// before connecting, as BSD r-services (rsh/rlogin/rexec) and some RPC
+    /// daemons require. Needs root or CAP_NET_BIND_SERVICE; without it the
+    /// socket falls back to an ephemeral port (see `local_port` in the result).
+    #[serde(default)]
+    pub reserved_source_port: Option<bool>,
 
     /// `sleep` action: how long to pause, in milliseconds (capped in the runner).
     /// Lets a feed wait between steps (e.g. a write-then-read propagation gap).

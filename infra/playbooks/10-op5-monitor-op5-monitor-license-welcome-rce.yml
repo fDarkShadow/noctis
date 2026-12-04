@@ -1,0 +1,9 @@
+- name: "op5-monitor-license-welcome-rce — op5-monitor"
+  hosts: op5_monitor_license_welcome_rce
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2012-0261, CVE-2012-0262"
+    expected_cves: ["CVE-2012-0261", "CVE-2012-0262"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/op5-monitor/op5-monitor-license-welcome-rce.yaml"
+  roles:
+    - common_docker
