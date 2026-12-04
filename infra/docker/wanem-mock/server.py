@@ -15,6 +15,8 @@ Modes (WANEM_MODE):
   reflect  echoes the raw pc value back in an error, never executes it (FP trap).
   patched  pc that is not an IPv4 address is rejected, nothing runs.
 
+WANEM_DIR sets the install directory (default "/WANem"; "" = web root).
+
 Only the commands the noctis feed sends are emulated (the detached vendor
 script, echo with $((a+b)), wget/curl to the OOB URL); nothing is passed to a
 real shell.
@@ -28,6 +30,8 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("WANEM_MODE", "patched")
+# Install directory: "/WANem" (the live CD layout) or "" (served at the web root).
+BASE = os.environ.get("WANEM_DIR", "/WANem")
 
 TITLE = """<HTML>
 <HEAD>
@@ -136,16 +140,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, params = self._params()
-        if path in ("/", "/WANem", "/WANem/"):
+        if BASE and path in ("/", BASE, BASE + "/"):
             self.send_response(302)
-            self.send_header("Location", "/WANem/index.html")
+            self.send_header("Location", BASE + "/index.html")
             self.send_header("Content-Length", "0")
             self.end_headers()
             return
-        if path == "/WANem/title.html":
+        if path == BASE + "/title.html":
             self._send(200, TITLE)
             return
-        if path != "/WANem/result.php":
+        if path != BASE + "/result.php":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
         pc = params.get("pc", [""])[0]
