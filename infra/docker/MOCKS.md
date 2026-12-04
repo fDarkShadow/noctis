@@ -484,6 +484,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eyesofnetwork/CVE-2020-8656
 
 ## finger-mock
+- general/CVE-1999-0197
 - general/finger-exposed
 
 ## forgerock-openam-mock
