@@ -13,6 +13,8 @@ Feed: tests/vulnerabilities/wago/CVE-2012-3013.yaml (CVE-2012-3013).
              a default credential)
   noauth   — the page is served without any login (feed reports the
              "not protected" finding, not a default credential)
+  nopage   — /security.htm is a plain 404 page (feed must stay silent:
+             a missing page is not an unprotected one)
 """
 import base64
 import os
@@ -77,6 +79,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/cgi-bin/ssi.cgi/title.ssi":
             return self._send(200, TITLE_PAGE)
+        if path == "/security.htm" and MODE == "nopage":
+            return self._send(404, "<html><head><title>404 Not Found</title></head><body>Not Found</body></html>")
         if path == "/security.htm":
             if not self._authorized():
                 return self._send(401, DENIED_PAGE, extra={"WWW-Authenticate": REALM})
