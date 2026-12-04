@@ -342,6 +342,7 @@ group "default" {
     "moveit-mock",
     "mqtt-mock",
     "mssql-mock",
+    "mybb-mock",
     "mysql-mock",
     "n8n-mock",
     "nagios-xi-mock",
@@ -3630,6 +3631,15 @@ target "mssql-mock" {
   context    = "../docker/mssql-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mssql-mock:${variant}"]
+}
+
+target "mybb-mock" {
+  name       = "mybb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mysql-mock" {
