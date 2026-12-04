@@ -1806,6 +1806,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wikiwebhelp/CVE-2010-4970
 
 ## wincc-mock
+- wincc/simatic-hmi-default-admin-password
 - wincc/simatic-wincc-input-validation
 
 ## wing-ftp-mock
