@@ -506,6 +506,7 @@
   "sitecore/CVE-2021-42237.yaml": "4fb7f0ad6c57b59d89002b54d4fe7d2c433d06453df359b6f4b12b0e293b74a1",
   "smartermail/CVE-2025-52691.yaml": "5337098d0fa3a48862c359d2f2afae71dd2d9c89ba956d71d7298adbe858252f",
   "smartermail/CVE-2026-23760.yaml": "e251da15f2afa6e3bad5cca2bbd32cf0c53f738173148745055d38b7f65523ee",
+  "smarterstats/smarterstats-6-2-4100-multiple-vulns.yaml": "35c99c49f4e7aa1847c48ced20cd5208c4c366a2a72d289abbb477eae0f71cb7",
   "smc-networks/CVE-2012-2974.yaml": "463e9cc19ab6fd6c8a95a89dddcdc681bd9ad114f4cc1e3d5c825af848d71f02",
   "snort-report/CVE-2011-10017.yaml": "7b41d9272960d6b4c2169c1e90cad1340694a7d67126a13e55880c20671f8b3f",
   "solaris/CVE-1999-0008.yaml": "2a92af88e0ff6d25e8adcf67494b33b5822901d2a53842696755089c5553d06c",
