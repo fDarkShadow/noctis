@@ -38,6 +38,20 @@
         timeout: 45
       loop: "{{ container_extra_ports | default([]) }}"
 
+    # Same wait for container_extra_udp_ports: wait_for is TCP-only, so try to
+    # bind the UDP port until the previous host's container has released it.
+    - name: "{{ cve_id }} — Wait for fixed extra UDP ports to be free"
+      ansible.builtin.command:
+        cmd: >-
+          python3 -c "import socket; s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM);
+          s.bind(('127.0.0.1', {{ item | int }})); s.close()"
+      register: _udp_free
+      until: _udp_free.rc == 0
+      retries: 45
+      delay: 1
+      changed_when: false
+      loop: "{{ container_extra_udp_ports | default([]) }}"
+
     - name: "{{ cve_id }} — Start container {{ container_name }}"
       ansible.builtin.command:
         cmd: >-
