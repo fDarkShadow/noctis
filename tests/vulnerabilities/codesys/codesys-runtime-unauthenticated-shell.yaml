@@ -30,6 +30,11 @@
 #   file-transfer traversal (CVE-2012-6069) is not exercised (it would need a
 #   file read/write outside the PLC's directory), so it stays on the feed for
 #   tracking/exclusion only.
+#
+# Limits (shared with the NASL): no `bb bb 01 00 00 00 01` connect frame is
+# sent before the command (codesys-shell.py sends one; a runtime that insists
+# on it is missed), and `timeout_secs` only bounds the connect — tcp_dialogue
+# stops reading after 500 ms without data, so a very slow PLC link can be missed.
 uid: b110c79a-7313-45e2-8e31-9c356f39a591
 name: "CODESYS Runtime System unauthenticated PLC shell access"
 description: |
