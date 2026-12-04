@@ -32,7 +32,8 @@
 # A modern rpcbind (SUCCESS for v3) gives no finding: that is a deliberate
 # false negative for the impossible case of a 2000-era statd behind rpcbind.
 # Limitation: systems that kept portmap 4.0 with a fixed statd (e.g. RHEL 5,
-# Debian up to 6) are reported too — hence QoD 70.
+# Debian up to 6, old NAS firmware) and other Unix hosts with a v2-only
+# portmapper and their own statd (e.g. AIX) are reported too — hence QoD 70.
 #
 # Transport: ONC RPC (RFC 5531), AUTH_NULL. Over TCP each message carries a
 # 4-byte record mark (0x80000000 | length); UDP replies have none, so the
@@ -263,7 +264,7 @@ steps:
     condition: "v.hit == true"
     on_match:
       finding:
-        title: "Linux rpc.statd on a legacy portmap host (CVE-2000-0666, CVE-2000-0800)"
+        title: "rpc.statd on a legacy portmap host (CVE-2000-0666, CVE-2000-0800)"
         description: "rpc.statd (RPC program 100024 v1) answered an RPC NULL call, and the portmapper only serves protocol version 2, as the 2000-era Linux releases that shipped the vulnerable statd did. rpc.statd from nfs-utils before 0.1.9.1, and the SuSE kstatd daemon, pass the host name of a status request to syslog as a format string, which lets an unauthenticated remote attacker execute code as root. The statd version cannot be read over RPC."
         remediation: "Upgrade nfs-utils to 0.1.9.1 or later (or the vendor's fixed knfsd/nfs-utils package; SuSE: the fixed knfsd/kstatd), or stop rpc.statd where NFS file locking is not needed, and firewall the portmapper (111) and the RPC port range from untrusted networks."
         confidence_delta: 0.40
