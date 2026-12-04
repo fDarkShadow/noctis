@@ -21,8 +21,10 @@ Replies follow the PJL file-system format:
 PJL_MODE     vuln    -> names escape the volume through "../"
              patched -> 1708D+: a name that leaves the volume gets FILEERROR
 PJL_NAMING   any (default: volume-less names resolve against 0:)
-             volume  (only "0:/..." names are accepted; others get FILEERROR —
-                      a printer the volume-less request alone would miss)
+             volume   (only "0:/..." names are accepted; others get FILEERROR —
+                       a printer the volume-less request alone would miss)
+             relative (only volume-less names are accepted; "0:/..." gets
+                       FILEERROR — exercises the feed's fallback request)
 PJL_ECHO     patched only: echo every received byte back (a generic echo
              service — must not be reported)
 PJL_SILENT   patched only: accept the job and never answer
@@ -64,7 +66,7 @@ def resolve(name):
     """Return (path, escaped) for a PJL name; None when the name is refused."""
     m = re.match(r"^([0-2]):(.*)$", name)
     if m:
-        if m.group(1) != "0":
+        if m.group(1) != "0" or NAMING == "relative":
             return None
         rest = m.group(2)
     elif NAMING == "volume":
