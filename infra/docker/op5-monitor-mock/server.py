@@ -12,6 +12,14 @@
 #   slow          — non-vulnerable but every POST to either endpoint takes 6 s
 #                   regardless of the input (proves the timing branch needs a
 #                   delay that scales with the injected argument).
+#   tarpit        — non-vulnerable host that answers the first POST to each
+#                   endpoint at once and delays every later one by a constant
+#                   6 s (throttle / WAF tarpit): the control is fast but the
+#                   delay does not scale with the injected sleep.
+#   vuln_license_late — only /license.php is vulnerable, and its curl/wget
+#                   callback reaches the OOB server ~22 s late (after the
+#                   feed's 20 s wait): the late hit must not be credited to
+#                   CVE-2012-0262.
 #   reflect       — non-vulnerable host that fetches every http:// URL it sees
 #                   in the parameter verbatim (URL-scanning proxy), without shell
 #                   evaluation: the $() stays in the path, the OOB token is not
@@ -25,6 +33,7 @@
 # No subprocess / os.system / exec / eval / file I/O.
 import os
 import re
+import threading
 import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -32,7 +41,10 @@ from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("OP5_MODE", "patched")
-LICENSE_VULN = MODE in ("vuln", "vuln_license")
+LICENSE_VULN = MODE in ("vuln", "vuln_license", "vuln_license_late")
+LATE = MODE == "vuln_license_late"
+_seen = set()
+_seen_lock = threading.Lock()
 WELCOME_VULN = MODE in ("vuln", "vuln_welcome")
 
 INDEX = ("<html><head><title>op5 Portal</title></head>"
@@ -44,6 +56,14 @@ WELCOME_PAGE = ("<html><head><title>op5 Appliance configuration</title></head>"
 
 
 def _fetch(url):
+    if LATE:
+        threading.Thread(target=_fetch_now, args=(url, 22), daemon=True).start()
+        return
+    _fetch_now(url)
+
+
+def _fetch_now(url, delay=0):
+    time.sleep(delay)
     try:
         urllib.request.urlopen(url, timeout=5).read()
     except Exception:
@@ -129,6 +149,12 @@ class Handler(BaseHTTPRequestHandler):
             sh_subst(value)
         elif MODE == "slow":
             time.sleep(6)
+        elif MODE == "tarpit":
+            with _seen_lock:
+                first = self.path not in _seen
+                _seen.add(self.path)
+            if not first:
+                time.sleep(6)
         elif MODE == "reflect":
             for u in re.findall(r"http://[^\s'`|;]+", value):
                 _fetch(u)

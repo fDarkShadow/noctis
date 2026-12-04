@@ -382,7 +382,7 @@
   "ofbiz/CVE-2024-38856.yaml": "44b47f3a603970fd7d78230e39a46b1aa9af2a6a9ce3a4e25a7b76948ffe7600",
   "ofbiz/CVE-2024-45195.yaml": "8e069e216098cdb79e0d07794945c669f6531de1dfe0f9a7f4189b9d840f3838",
   "oim/CVE-2025-61757.yaml": "20fe6a250586c966efbdf1a5eae4f200ff3c10719718ab6985df1dc0366afcda",
-  "op5-monitor/op5-monitor-license-welcome-rce.yaml": "7f7000fb73733a5924aae7190aeaccb58e9340b841674a88d3c443b0f7e7928d",
+  "op5-monitor/op5-monitor-license-welcome-rce.yaml": "57fcc749425955ae00a750fd55ab6f02171608efa8724b69ca9a210c3fe584e2",
   "open-web-analytics/CVE-2014-1206.yaml": "0c5f53d2421ced0587f10c5639373631f9b621b4ea7821a48ca2b4f5d4f2fc83",
   "openmrs/CVE-2018-19276.yaml": "782eaf7edd97e2b1fe57bb5d237c47f043dbfa43a2b12625af7aa114a4ef3098",
   "opennms/CVE-2015-0975.yaml": "3657cb5c07e5c7d46d1802ea4dcd74a7cdd5e47645a0bbdd643e5fc61c206f08",
