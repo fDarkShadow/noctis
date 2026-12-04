@@ -15,6 +15,9 @@
 #             redirect with no HTTP status line (the raw-socket fallback).
 #   rawloose — non-vulnerable: 401 to browsers, the bare JavaScript reply to
 #             every other User-Agent. The near-miss control keeps it clean.
+#   rawsilent — like vulnraw for the backdoor User-Agent, but any other
+#             non-browser User-Agent gets its connection closed with no reply.
+#             A silent control is not a refusal: must stay clean.
 #   loose   — a non-vulnerable host that lets any non-browser User-Agent in
 #             (200 unless the UA starts with "Mozilla"). Proves the feed's
 #             near-miss User-Agent control keeps such a host clean.
@@ -66,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
         ua = self.headers.get("User-Agent", "")
         if MODE == "open":
             return True
-        if MODE in ("vuln", "vuln401", "vulnraw"):
+        if MODE in ("vuln", "vuln401", "vulnraw", "rawsilent"):
             return ua == BACKDOOR_UA
         if MODE in ("loose", "rawloose"):
             return ua != "" and not ua.startswith("Mozilla")
@@ -74,10 +77,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        ua = self.headers.get("User-Agent", "")
+        if MODE == "rawsilent" and ua != BACKDOOR_UA and not ua.startswith("Mozilla"):
+            self.close_connection = True
+            return
         if path.startswith("/public/"):
             self._send(200, LOGIN)
         elif self._authorised():
-            if MODE in ("vulnraw", "rawloose"):
+            if MODE in ("vulnraw", "rawloose", "rawsilent"):
                 # No status line, no headers: just the body, then close.
                 self.close_connection = True
                 self.wfile.write(JS_BOUNCE.encode())
@@ -85,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, JS_BOUNCE)
             else:
                 self._send(200, HOME)
-        elif MODE in ("vuln401", "vulnraw", "rawloose"):
+        elif MODE in ("vuln401", "vulnraw", "rawloose", "rawsilent"):
             self._send(401, "401 Unauthorized\n", {"WWW-Authenticate": 'Basic realm="DIR-100"'})
         else:
             self._send(302, "", {"Location": "/public/login.htm"})
