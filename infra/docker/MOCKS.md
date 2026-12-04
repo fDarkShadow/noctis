@@ -581,6 +581,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortios-40684-mock
 - fortios/CVE-2022-40684
 
+## fortios-6909-mock
+- fortios/CVE-2016-6909
+
 ## fortios-ssl-vpn-mock
 - fortios/CVE-2024-21762
 
@@ -1248,6 +1251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## panos-15944-mock
 - panos/CVE-2017-15944
+
+## panos-3657-mock
+- panos/CVE-2016-3657
 
 ## panos-gp-mock
 - panos/CVE-2026-0257

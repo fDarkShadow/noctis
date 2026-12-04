@@ -192,6 +192,7 @@ group "default" {
     "fortimanager-mock",
     "fortios-13379-mock",
     "fortios-40684-mock",
+    "fortios-6909-mock",
     "fortios-ssl-vpn-mock",
     "fortiweb-25257-mock",
     "freebsd-telnetd-mock",
@@ -410,6 +411,7 @@ group "default" {
     "pandora-mock",
     "panos-0108-mock",
     "panos-15944-mock",
+    "panos-3657-mock",
     "panos-gp-mock",
     "panos-mock",
     "panos-ztp-mock",
@@ -2326,6 +2328,15 @@ target "fortios-40684-mock" {
   context    = "../docker/fortios-40684-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortios-40684-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fortios-6909-mock" {
+  name       = "fortios-6909-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortios-6909-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortios-6909-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4248,6 +4259,15 @@ target "panos-15944-mock" {
   context    = "../docker/panos-15944-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/panos-15944-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "panos-3657-mock" {
+  name       = "panos-3657-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panos-3657-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panos-3657-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
