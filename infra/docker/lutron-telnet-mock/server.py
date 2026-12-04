@@ -29,8 +29,8 @@ LUTRON_SLOW_DEVICE=1: "password: " comes ~1 s after the user name and the
 `?HELP` answer ~2 s after the query (busy embedded processor), so both miss
 the scanner's first read of that reply.
 
-LUTRON_ONE_CONNECTION=1: only the first Telnet connection is served, every
-later one is closed at once (single-session controller / rate limit) — the
+LUTRON_ONE_CONNECTION=1: only the first Telnet session that sends a user name
+is served, every later one is closed right after its user name (single-session controller / rate limit) — the
 feed's random-password control cannot run, so the finding drops to QoD 75.
 Restart the mock between scans.
 
@@ -105,17 +105,20 @@ def answer(cmd):
 
 def handle(conn):
     prompt = ACCOUNTS[1]
-    if ONE_CONNECTION and not SERVED.acquire(blocking=False):
-        conn.close()
-        return
     try:
         if SLOW_GREETING:
             time.sleep(1.5)
         conn.sendall(b"login: ")
+        first = True
         while True:
             user = read_line(conn)
             if user is None:
                 return
+            # The slot is only taken by a client that sends a user name, so a
+            # bare port probe (the role's wait_for) does not use it up.
+            if first and ONE_CONNECTION and not SERVED.acquire(blocking=False):
+                return
+            first = False
             if SLOW_DEVICE:
                 time.sleep(1.0)
             conn.sendall(b"password: ")

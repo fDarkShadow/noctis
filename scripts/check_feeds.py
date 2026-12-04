@@ -431,6 +431,8 @@ def check_regex_arg_order(paths: list[str]) -> list[str]:
     the literal and stays "" forever, silently killing the branch."""
     errors = []
     call_re = re.compile(r"(?<![A-Za-z0-9_.])(" + "|".join(_REGEX_FNS) + r")\s*\(")
+    # Method-call form: `out.egrep("x")` is `egrep(out, "x")`.
+    method_re = re.compile(r"\.\s*(ereg|egrep|eregmatch)\s*\(")
     for path in paths:
         rel = os.path.relpath(path, REPO_ROOT)
         try:
@@ -458,6 +460,13 @@ def check_regex_arg_order(paths: list[str]) -> list[str]:
                         f"{rel}: `{key}:` calls `{m.group(1)}({pattern}, …{subject})` — the pattern "
                         f"comes first (`{m.group(1)}(pattern, string)`), so the literal {subject} "
                         f"looks like the regex: swap the arguments"
+                    )
+            for m in method_re.finditer(code):
+                args = _call_args(code, m.end() - 1)
+                if args and len(args) == 1 and _STR_LIT_RE.fullmatch(args[0]):
+                    errors.append(
+                        f"{rel}: `{key}:` calls `.{m.group(1)}({args[0]})` on a value — the method "
+                        f"form passes the receiver as the pattern: write `{m.group(1)}({args[0]}, <text>)`"
                     )
     return errors
 
