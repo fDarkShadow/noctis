@@ -29,7 +29,8 @@
 # "200 + X-dc-header: yes" (a header every Desktop Central response carries)
 # and, with customerId=1, writes its file outside the web root, so it never
 # proves the file was written or executable. This feed proves execution and
-# leaves nothing behind (the JSP removes itself when it runs).
+# leaves no file in the web root (the JSP removes itself when it runs; only
+# Tomcat's compiled copy stays in its work directory, as with any JSP).
 #
 # Limitation: builds 80293 – 90054 (CVE-2014-5007 only) need a valid
 # registered agent computerName/domainName/customerId, which an
@@ -45,7 +46,9 @@ description: |
   it: the JSP prints the sum of two random numbers and deletes itself. The
   finding is reported only when that computed sum comes back, which proves the
   file was written and executed; a server that stores or echoes the file
-  without running it is not reported.
+  without running it is not reported. Builds 80293 to 9 build 90054, which only
+  remain exploitable with a valid registered agent's computer, domain and
+  customer identifiers (CVE-2014-5007), are not reported.
 cves: [CVE-2013-7390, CVE-2014-5007]
 cvss: 9.8
 severity: critical
