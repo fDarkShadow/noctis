@@ -180,6 +180,7 @@ group "default" {
     "fritzbox-mock",
     "ftp-mock",
     "ftpd-glob-mock",
+    "fusion-sbx-mock",
     "generic-http-dir-trav-mock",
     "geoserver-mock",
     "gitlab-4191-mock",
@@ -2144,6 +2145,15 @@ target "ftpd-glob-mock" {
   context    = "../docker/ftpd-glob-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftpd-glob-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fusion-sbx-mock" {
+  name       = "fusion-sbx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fusion-sbx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fusion-sbx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
