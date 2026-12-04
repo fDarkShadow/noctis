@@ -7,8 +7,10 @@ vuln:     /setup.cgi?...&todo=syscmd&cmd=<cmd>... answers without credentials as
           output of <cmd> in the page. The shell is emulated (no real command runs):
           `;`-separated `echo` commands whose argument may hold `expr A + B` in
           backticks and/or `$((A+B))`, both evaluated as integer sums.
-vuln_msh: same, but like old BusyBox msh: `$((...))` is not expanded (printed as-is),
-          only the `expr` form yields the sum — exercises the feed's expr fallback.
+vuln_msh: same, but like old BusyBox msh: a line holding `$((...))` is rejected as a
+          syntax error (no output), only the `expr` form yields the sum.
+vuln_noexpr: same as vuln, but minimal BusyBox without the expr applet: only the
+          `$((...))` form yields the sum — exercises the feed's second request.
 patched:  firmware 1.1.00.48 — setup.cgi sits behind HTTP Basic auth whatever the
           query (401 with the DGN1000 realm), so the TN is the same path, no output.
 Every other path answers 401 with the realm, like the real web UI.
@@ -21,8 +23,9 @@ from urllib.parse import parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("NETGEAR_DGN_MODE", "patched")
-VULN_MODE = MODE in ("vuln", "vuln_msh")
-HAS_ARITH = MODE == "vuln"
+VULN_MODE = MODE in ("vuln", "vuln_msh", "vuln_noexpr")
+HAS_ARITH = MODE in ("vuln", "vuln_noexpr")
+HAS_EXPR = MODE in ("vuln", "vuln_msh")
 
 UNAUTHORIZED = "<html><head><title>401 Unauthorized</title></head><body><h1>401 Unauthorized</h1></body></html>\n"
 EXPR_RE = re.compile(r"`expr\s+(\d+)\s*\+\s*(\d+)`")
@@ -31,6 +34,8 @@ ARITH_RE = re.compile(r"\$\(\((\d+)\s*\+\s*(\d+)\)\)")
 
 def fake_shell(cmd):
     """Emulate `echo` only; anything else prints a BusyBox-like 'not found'."""
+    if not HAS_ARITH and "$((" in cmd:
+        return "sh: syntax error: bad substitution\n"
     out = []
     for part in cmd.split(";"):
         part = part.strip()
@@ -38,7 +43,10 @@ def fake_shell(cmd):
             continue
         if part.startswith("echo ") or part == "echo":
             arg = part[5:]
-            arg = EXPR_RE.sub(lambda m: str(int(m.group(1)) + int(m.group(2))), arg)
+            if HAS_EXPR:
+                arg = EXPR_RE.sub(lambda m: str(int(m.group(1)) + int(m.group(2))), arg)
+            else:
+                arg = EXPR_RE.sub("", arg)  # "sh: expr: not found" goes to stderr
             if HAS_ARITH:
                 arg = ARITH_RE.sub(lambda m: str(int(m.group(1)) + int(m.group(2))), arg)
             out.append(arg)
