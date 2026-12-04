@@ -8,6 +8,13 @@
 #             home page (200).
 #   patched — the backdoor string is ignored: every User-Agent is redirected
 #             to the login page.
+#   vuln401 — thttpd-alphanetworks style: a browser gets 401 (Basic realm),
+#             the backdoor User-Agent gets 200 whose body is a JavaScript
+#             bounce to the admin home page.
+#   vulnraw — like vuln401, but the backdoor reply is a bare JavaScript
+#             redirect with no HTTP status line (the raw-socket fallback).
+#   rawloose — non-vulnerable: 401 to browsers, the bare JavaScript reply to
+#             every other User-Agent. The near-miss control keeps it clean.
 #   loose   — a non-vulnerable host that lets any non-browser User-Agent in
 #             (200 unless the UA starts with "Mozilla"). Proves the feed's
 #             near-miss User-Agent control keeps such a host clean.
@@ -35,6 +42,9 @@ LOGIN = (
 )
 
 
+JS_BOUNCE = "<html><script>self.location.href='/Home/bsc_internet.htm';</script></html>\n"
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "thttpd-alphanetworks/2.23"
     sys_version = ""
@@ -56,9 +66,9 @@ class Handler(BaseHTTPRequestHandler):
         ua = self.headers.get("User-Agent", "")
         if MODE == "open":
             return True
-        if MODE == "vuln":
+        if MODE in ("vuln", "vuln401", "vulnraw"):
             return ua == BACKDOOR_UA
-        if MODE == "loose":
+        if MODE in ("loose", "rawloose"):
             return ua != "" and not ua.startswith("Mozilla")
         return False
 
@@ -67,7 +77,16 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/public/"):
             self._send(200, LOGIN)
         elif self._authorised():
-            self._send(200, HOME)
+            if MODE in ("vulnraw", "rawloose"):
+                # No status line, no headers: just the body, then close.
+                self.close_connection = True
+                self.wfile.write(JS_BOUNCE.encode())
+            elif MODE == "vuln401":
+                self._send(200, JS_BOUNCE)
+            else:
+                self._send(200, HOME)
+        elif MODE in ("vuln401", "vulnraw", "rawloose"):
+            self._send(401, "401 Unauthorized\n", {"WWW-Authenticate": 'Basic realm="DIR-100"'})
         else:
             self._send(302, "", {"Location": "/public/login.htm"})
 
