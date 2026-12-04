@@ -492,6 +492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## finger-mock
 - general/finger-exposed
 
+## flexwatch-mock
+- flexwatch/CVE-2003-1160
+
 ## forgerock-openam-mock
 - forgerock-openam/CVE-2021-35464
 
