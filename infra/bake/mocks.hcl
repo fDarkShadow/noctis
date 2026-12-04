@@ -528,6 +528,7 @@ group "default" {
     "struts-9805-mock",
     "struts-mock",
     "subversion-mock",
+    "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "superset-mock",
     "symantec-epm-mock",
@@ -5280,6 +5281,15 @@ target "subversion-mock" {
   context    = "../docker/subversion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/subversion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sunny-webbox-mock" {
+  name       = "sunny-webbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sunny-webbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sunny-webbox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
