@@ -591,6 +591,7 @@ group "default" {
     "yealink-mock",
     "yii2-mock",
     "zabbix-mock",
+    "zavio-mock",
     "zerocms-mock",
     "zeroshell-12725-mock",
     "zeroshell-mock",
@@ -5803,6 +5804,15 @@ target "zabbix-mock" {
   context    = "../docker/zabbix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zavio-mock" {
+  name       = "zavio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zavio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zavio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
