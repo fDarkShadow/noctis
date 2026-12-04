@@ -36,6 +36,39 @@ jobs:
         type=semver,pattern={{major}}.{{minor}}
         type=raw,value=latest
 
+  # Publishes the engine crate (`cargo install noctis`). Auth is crates.io
+  # Trusted Publishing (OIDC, no stored token): crates.io → noctis → Settings →
+  # Trusted Publishing must list fDarkShadow/noctis, workflow release.yml,
+  # environment crates-io. Re-running a release whose version is already on
+  # crates.io is a no-op, not a failure.
+  crates:
+    name: Publish to crates.io
+    needs: [version-check]
+    runs-on: ubuntu-latest
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libssh2-1-dev pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Skip if this version is already published
+        id: exists
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -A 'noctis-release (github.com/fDarkShadow/noctis)' \
+            "https://crates.io/api/v1/crates/noctis/$v")
+          echo "published=$([ "$code" = 200 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: rust-lang/crates-io-auth-action@v1
+        if: steps.exists.outputs.published == 'false'
+        id: auth
+      - name: cargo publish
+        if: steps.exists.outputs.published == 'false'
+        run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
   release:
     name: Publish GitHub Release
     needs: [image]
@@ -54,10 +87,20 @@ jobs:
           config: cliff.toml
           args: --latest --strip header
 
+      # The notes open on what grew (feeds / CVEs / products vs the previous
+      # tag, links to the catalog) rather than on the first changelog group.
+      - name: Assemble release notes
+        env:
+          CHANGELOG: ${{ steps.cliff.outputs.content }}
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 scripts/release_highlights.py --tag "$GITHUB_REF_NAME" > RELEASE_NOTES.md
+          printf '%s\n' "$CHANGELOG" >> RELEASE_NOTES.md
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          body: ${{ steps.cliff.outputs.content }}
+          body_path: RELEASE_NOTES.md
 
   # The docs site (docs/, Jekyll) is published only on release. A GitHub
   # Release created with GITHUB_TOKEN does not trigger other workflows, so the

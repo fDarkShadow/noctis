@@ -35,6 +35,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alcatel-omnipcx-3010-mock
 - alcatel-omnipcx/CVE-2007-3010
 
+## alcatel-omniswitch-mock
+- alcatel-omniswitch/CVE-2002-1272
+
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
 
@@ -134,6 +137,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## boa-camera-mock
 - boa/CVE-2017-9833
+
+## bofra-mock
+- bofra/CVE-2004-1050
 
 ## brother-mock
 - brother/CVE-2017-7588
@@ -309,6 +315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyberpanel-mock
 - cyberpanel/CVE-2024-51567
 
+## cyberstrong-eshop-mock
+- cyberstrong-eshop/CVE-2003-0509
+
 ## dahua-2017-mock
 - dahua/dahua-config-disclosure-pass-the-hash
 
@@ -317,6 +326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dahua-mock
 - dahua/CVE-2021-33044
+
+## dangerous-cgis-mock
+- general/dangerous-cgi-scripts
 
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
@@ -619,6 +631,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intelbras-wrn-mock
 - intelbras/CVE-2017-14942
 
+## interscan-viruswall-mock
+- interscan-viruswall/CVE-2001-0432
+
 ## invision-power-board-mock
 - invision-power-board/CVE-2012-5692
 
@@ -869,6 +884,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-httpsys-1635-mock
 - microsoft-httpsys/CVE-2015-1635
+
+## microsoft-iis-0500-mock
+- microsoft-iis/CVE-2001-0500
 
 ## microsoft-iis-7269-mock
 - microsoft-iis/CVE-2017-7269
@@ -1234,6 +1252,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## servision-mock
 - servision/CVE-2015-0930
 
+## servletexec-mock
+- servletexec/CVE-2000-1024
+
 ## servu-28318-mock
 - servu/CVE-2026-28318
 
@@ -1373,6 +1394,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## struts-mock
 - struts/CVE-2024-53677
+
+## subversion-mock
+- subversion/CVE-2004-0413
 
 ## superset-mock
 - superset/CVE-2023-27524

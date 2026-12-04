@@ -1,5 +1,7 @@
 ---
-title: Writing feeds
+title: "Write YAML vulnerability checks (feeds)"
+nav_title: "Writing feeds"
+description: "How to write a noctis YAML vulnerability feed: steps, HTTP/TCP/TLS/SSH/UDP actions, match conditions, Rhai scripts, OOB callbacks and QoD confidence grading."
 nav_order: 4
 ---
 {% raw %}
@@ -55,10 +57,10 @@ cves: [CVE-2023-46805, CVE-2024-21887] # a chain tracked by several CVE IDs
 
 ### Categories
 
-`category` is optional but, when set, must be one of these values (enforced by
-`scripts/check_feeds.py` and the JSON schema). Scans can skip a whole group with
-`filters.exclude_categories` — but only feeds that carry the category are skipped, and
-many feeds have none yet, so this is not a guarantee that no intrusive probe runs.
+Every feed sets a `category` from this closed list (enforced by `scripts/check_feeds.py`
+and the JSON schema), and a non-empty `description:`, which becomes the text of the
+feed's page in the [feed catalog](feeds/). Scans can skip a whole group with
+`filters.exclude_categories`.
 
 | category | Use for |
 |----------|---------|

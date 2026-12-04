@@ -1,5 +1,7 @@
 ---
-title: Usage & REST API
+title: "REST API for automated vulnerability scans"
+nav_title: "Usage & REST API"
+description: "noctis REST API reference: POST /scans with discovered services, filters, credentials, OOB callbacks and webhooks; read evidence-graded findings."
 nav_order: 3
 ---
 {% raw %}

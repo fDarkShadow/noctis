@@ -5,8 +5,11 @@
 <h1 align="center">noctis</h1>
 
 <p align="center">
-  <strong>A black-box vulnerability scanner driven by YAML feeds.</strong><br>
-  Detects CVEs, misconfigurations and exposed services on live targets — with evidence, not version guesses.
+  <strong>An open-source Rust black-box vulnerability scanner driven by YAML feeds.</strong><br>
+  Detects CVEs, misconfigurations and exposed services on live targets — with evidence, not version guesses.<br>
+  A <a href="https://fdarkshadow.github.io/noctis/comparison.html">Nuclei / OpenVAS alternative</a> ·
+  <a href="https://fdarkshadow.github.io/noctis/">Documentation</a> ·
+  <a href="https://fdarkshadow.github.io/noctis/feeds/">Feed catalog</a>
 </p>
 
 <p align="center">
@@ -156,6 +159,8 @@ cargo build --release
 
 # Start the daemon
 ./target/release/noctis serve --host 0.0.0.0 --port 8080
+# (or: `cargo install noctis --locked`, then run `noctis serve` from the clone — the
+#  crates.io package is the engine only, the feeds are the repository's tests/ tree)
 
 # Submit a scan (REST API)
 curl -s -X POST http://localhost:8080/scans \
@@ -429,8 +434,8 @@ tests/vulnerabilities/<product>/<id>.yaml    # <id> = the CVE, or a kebab-case s
 tests/common/                                # reusable includes
 ```
 
-**Today: <!-- feed-stats:feeds -->318<!-- /feed-stats --> vulnerability tests** in <!-- feed-stats:products -->210<!-- /feed-stats --> product directories — <!-- feed-stats:cve_feeds -->280<!-- /feed-stats --> CVE
-detections covering **<!-- feed-stats:cves -->414<!-- /feed-stats --> distinct CVEs**, plus <!-- feed-stats:nocve_feeds -->38<!-- /feed-stats --> CVE-less misconfiguration / exposure
+**Today: <!-- feed-stats:feeds -->583<!-- /feed-stats --> vulnerability tests** in <!-- feed-stats:products -->346<!-- /feed-stats --> product directories — <!-- feed-stats:cve_feeds -->544<!-- /feed-stats --> CVE
+detections covering **<!-- feed-stats:cves -->917<!-- /feed-stats --> distinct CVEs**, plus <!-- feed-stats:nocve_feeds -->39<!-- /feed-stats --> CVE-less misconfiguration / exposure
 checks.
 
 Coverage spans **CVE detections** across Apache, Atlassian (Confluence/Jira), F5 BIG-IP,

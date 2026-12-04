@@ -33,7 +33,7 @@
 # condition. Detection stops at the log disclosure (QoD 75), a documented
 # simplification of the NASL's follow-on token extraction.
 uid: 198eedb0-67b2-4492-a831-7ea346ea621e
-name: "Synology BeeStation (BSM) Multiple Vulnerabilities (Synology-SA-24:23) — Active Check"
+name: "Synology BeeStation RedirectURI CRLF injection log disclosure (Synology-SA-24:23)"
 description: |
   Synology BeeStation (BSM) is prone to multiple vulnerabilities in the bundled
   Synology Drive Server. The SYNO.API.Auth.RedirectURI handler reflects the

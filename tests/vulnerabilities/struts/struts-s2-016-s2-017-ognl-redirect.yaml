@@ -33,6 +33,7 @@ description: |
 cves: [CVE-2013-2248, CVE-2013-2251]
 cvss: 9.3
 severity: critical
+category: rce
 confidence_base: 0.30
 tags: [struts, apache, ognl, redirect, injection, s2-016, s2-017]
 services: [http, https]

@@ -1,6 +1,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.url == '/' %}
+{%- comment -%} The home title already names the product; jekyll-seo-tag
+would append " | noctis" to it. {%- endcomment %}
+<title>{{ page.title | escape }}</title>
+{% seo title=false %}
+{%- else %}
 {% seo %}
+{%- endif %}
+{%- comment -%} seo-tag emits og:description and twitter:image but no twitter:description. {%- endcomment %}
+{%- assign seo_desc = page.description | default: site.description | strip_html | normalize_whitespace %}
+{%- assign seo_img = page.image.path | default: page.image | default: '/assets/images/noctis-social.png' %}
+<meta name="twitter:description" content="{{ seo_desc | escape }}">
+{%- if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "noctis",
+  "description": {{ seo_desc | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "image": {{ seo_img | absolute_url | jsonify }},
+  "applicationCategory": "SecurityApplication",
+  "applicationSubCategory": "Vulnerability scanner",
+  "operatingSystem": "Linux, macOS, Windows (Docker)",
+  "programmingLanguage": "Rust",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+{%- if site.data.release.version %}
+  "softwareVersion": {{ site.data.release.version | jsonify }},
+{%- endif %}
+  "downloadUrl": "https://github.com/fDarkShadow/noctis/releases",
+  "installUrl": "https://crates.io/crates/noctis",
+  "sameAs": ["https://github.com/fDarkShadow/noctis", "https://crates.io/crates/noctis", "https://github.com/fDarkShadow/noctis/pkgs/container/noctis"],
+  "author": { "@type": "Person", "name": "fDarkShadow", "url": "https://github.com/fDarkShadow" }
+}
+</script>
+{%- endif %}
 <meta name="theme-color" content="#080b12">
 <link rel="icon" type="image/png" href="{{ '/assets/images/noctis-favicon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/images/noctis-favicon.png' | relative_url }}">

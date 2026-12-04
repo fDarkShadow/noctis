@@ -24,6 +24,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # docs/feeds/ (one page per product + the CVE index) is generated from
+      # tests/vulnerabilities/, never committed.
+      - name: Generate the feed catalog
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 scripts/gen_feed_catalog.py
+      # The crate version, for the home page's SoftwareApplication JSON-LD.
+      - name: Write release data
+        run: |
+          v="$(grep -m1 '^version' Cargo.toml | sed -E 's/.*"(.*)".*/\1/')"
+          mkdir -p docs/_data
+          printf 'version: "%s"\n' "$v" > docs/_data/release.yml
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:

@@ -33,13 +33,12 @@
 uid: 5221f902-64f0-4243-8b2d-b6aa6c7a5807
 name: "eQ-3 HomeMatic CCU2 Unauthenticated Script Interpreter RCE (CVE-2018-7297)"
 description: |
-  Detects the eQ-3 HomeMatic CCU2 unauthenticated remote code execution in the
-  ReGaHss script interpreter (CVE-2018-7297): a HomeMatic script POSTed to
-  /Text.exe (or /Test.exe) is executed without a session, and its system.Exec
-  runs OS commands as root. Reported with the other CVEs of the same advisory
-  (CVE-2018-7296, -7298, -7299, -7300, -7301) as in the OpenVAS check.
-  Confirmation runs a benign `/bin/echo` whose argument is computed by the
-  interpreter from two random integers, and matches the sum in the output.
+  Detects the eQ-3 HomeMatic CCU2 unauthenticated remote code execution in the ReGaHss
+  script interpreter (CVE-2018-7297): a HomeMatic script POSTed to /Text.exe (or
+  /Test.exe) is executed without a session, and its system.Exec runs OS commands as
+  root. Reported with the other CVEs of the same advisory (CVE-2018-7296, -7298, -7299,
+  -7300, -7301). Confirmation runs a benign `/bin/echo` whose argument is computed by
+  the interpreter from two random integers, and matches the sum in the output.
 cves:
   - CVE-2018-7296
   - CVE-2018-7297

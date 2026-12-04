@@ -41,13 +41,12 @@
 uid: a6a96785-07e0-42ca-a9d1-7f1900a14a44
 name: "TerraMaster TOS logtable.php Unauthenticated Command Injection (CVE-2018-13354)"
 description: |
-  Detects the TerraMaster TOS (3.1.03 and earlier) unauthenticated OS command
-  injection in /include/ajax/logtable.php via the `Event` parameter
-  (CVE-2018-13354), reported together with the other TOS 3.1.03 advisory CVEs
-  as in the OpenVAS check. Confirmation writes an inert per-run text marker
-  whose content only a real shell can compute (arithmetic expansion), reads it
-  back over HTTP, and removes it. When OOB is configured, a blind curl/wget
-  callback covers devices where the read-back is not possible.
+  Detects the TerraMaster TOS (3.1.03 and earlier) unauthenticated OS command injection
+  in /include/ajax/logtable.php via the `Event` parameter (CVE-2018-13354), reported
+  together with the other TOS 3.1.03 advisory CVEs. Confirmation writes an inert per-run
+  text marker whose content only a real shell can compute (arithmetic expansion), reads
+  it back over HTTP, and removes it. When OOB is configured, a blind curl/wget callback
+  covers devices where the read-back is not possible.
 cves:
   - CVE-2018-13329
   - CVE-2018-13330
