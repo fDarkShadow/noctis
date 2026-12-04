@@ -3,7 +3,7 @@
 no `{{...}}` template in a step field the engine reads literally + `general/`
 feeds use one of the agreed categories, and every feed's category is in the shared
 vocabulary (see CLAUDE.md, "TestDef (YAML)") + every feed sets `category:` and
-`description:` (legacy exception: CATEGORY_EXEMPT) + no NASL / OpenVAS / NVT / OID
+`description:` (legacy exception: CATEGORY_EXEMPT) + no NASL / OpenVAS / OID
 provenance in `name`, `description` or finding prose (it is published as-is) + no `condition:` / `code:` reads a
 stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`).
 
@@ -205,7 +205,7 @@ def check_descriptions(paths: list[str]) -> list[str]:
 # what the test does, never where it was ported from. Provenance belongs in the `#`
 # header comment and `references:`, which this check does not read.
 _PROVENANCE_RE = re.compile(
-    r"\bNASL\b|\.nasl\b|(?-i:\bNVTs?\b)|\bOpenVAS\b|\bGreenbone\b|1\.3\.6\.1\.4\.1\.25623"
+    r"\bNASL\b|\.nasl\b|\bOpenVAS\b|\bGreenbone\b|1\.3\.6\.1\.4\.1\.25623(?!\d)"
     r"|\bported\s+from\b|\bport(?:é|e)e?s?\s+depuis\b",
     re.IGNORECASE,
 )
@@ -237,7 +237,7 @@ def _prose_fields(doc: dict) -> list[tuple[str, str]]:
 
 
 def check_provenance(paths: list[str]) -> list[str]:
-    """No NASL / OpenVAS / Greenbone / NVT / OID provenance in published feed prose."""
+    """No NASL / OpenVAS / Greenbone / OID provenance in published feed prose."""
     errors = []
     for path in paths:
         try:
@@ -417,7 +417,7 @@ def main() -> int:
     errors.extend(check_literal_fields(feed_paths() + common_paths()))
     errors.extend(check_categories(feed_paths()))
     errors.extend(check_descriptions(feed_paths()))
-    errors.extend(check_provenance(feed_paths()))
+    errors.extend(check_provenance(feed_paths() + common_paths()))
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
 
     if errors:

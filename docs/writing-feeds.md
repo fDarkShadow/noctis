@@ -62,7 +62,7 @@ and the JSON schema), and a non-empty `description:`, which becomes the text of 
 feed's page in the [feed catalog](feeds/). The description, the feed `name` and each
 finding's `title` / `description` / `remediation` are published as-is: describe the test
 itself (what it sends, what confirms the finding), never where it was ported from.
-`scripts/check_feeds.py` rejects NASL, OpenVAS, Greenbone, NVT, OID
+`scripts/check_feeds.py` rejects NASL, OpenVAS, Greenbone, OID
 `1.3.6.1.4.1.25623…` and "ported from" in them; provenance belongs in the feed's `#`
 header comment and `references:`. Scans can skip a whole group with
 `filters.exclude_categories`.

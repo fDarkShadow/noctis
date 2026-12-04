@@ -148,7 +148,7 @@ sets a `category` — `task feeds-check` fails without one (only `CATEGORY_EXEMP
 `description:`, which is the text of the feed's page in the Pages catalog: say what the
 feed sends and what confirms the finding. That text (and `name`, and each finding's `title` /
 `description` / `remediation`) is published as-is, so it never mentions where the feed came
-from — no NASL, OpenVAS, Greenbone, NVT, OID `1.3.6.1.4.1.25623…` or "ported from"; keep
+from — no NASL, OpenVAS, Greenbone, OID `1.3.6.1.4.1.25623…` or "ported from"; keep
 that in the `#` header comment and `references:`. `task feeds-check` rejects these terms
 (a feed under an `openvas/` / `greenbone/` / `gvm/` product directory may name the product). Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
 when a scan operator genuinely needs to exclude that group on its own.
