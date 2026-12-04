@@ -21,6 +21,9 @@ from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
 
 VULN_MODE = os.environ.get("IEM_MODE", "patched") == "vuln"
+# IEM_SHOWINFO=off: Settings > showinfo is disabled (403), the admin panel
+# stays reachable — exercises the feed's panel-only branch.
+SHOWINFO_OFF = os.environ.get("IEM_SHOWINFO", "on") == "off"
 BASE = "/iem/admin/index.php"
 LOGIN_CHECK = "3f9a1c7e5b2d48a6"   # user 1's stored random login-check string
 
@@ -110,7 +113,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, LOGIN_PAGE)
             return
         if qs.get("Page") == ["Settings"] and qs.get("Action") == ["showinfo"]:
-            self._send(200, SHOWINFO)
+            if SHOWINFO_OFF:
+                self._send(403, "<html><body>Forbidden</body></html>")
+            else:
+                self._send(200, SHOWINFO)
         else:
             self._send(200, PANEL)
 
