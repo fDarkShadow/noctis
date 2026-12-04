@@ -310,6 +310,7 @@ group "default" {
     "memcached-tcp-mock",
     "merak-webmail-1503-mock",
     "merak-webmail-mock",
+    "mercur-imap-mock",
     "metabase-mock",
     "micollab-mock",
     "microfocus-obr-22502-mock",
@@ -3327,6 +3328,15 @@ target "merak-webmail-mock" {
   context    = "../docker/merak-webmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/merak-webmail-mock:${variant}"]
+}
+
+target "mercur-imap-mock" {
+  name       = "mercur-imap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mercur-imap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mercur-imap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "metabase-mock" {
