@@ -342,7 +342,7 @@
   "measuresoft-scadapro/scadapro-service-multiple-vulns.yaml": "4761fb9cfbe695ff0bbfa48fcaa168176413439c050dc0192ee669f9bc2f488c",
   "merak-webmail/CVE-2004-1719.yaml": "84084944408493d201312fd8e7d461a6994c0a3db17fdadd29262e6debf31a81",
   "merak-webmail/CVE-2015-1503.yaml": "decef4fc853f4ecfd4388a41e2066a2e96d64fd34f050d70837be2061d538838",
-  "mercur/CVE-2006-1255.yaml": "114f77c8832e423ce4f862f697c76ee71fb88b144ec8bf52a7e1295de308d118",
+  "mercur/CVE-2006-1255.yaml": "425ecec4d1ee61a224cbdffd9395ef45d8668ab3b79300acb707898e68d1d6db",
   "metabase/CVE-2021-41277.yaml": "4d176a1bf78bc236f16c196ff980cb3801bf3e7d7ee1b91f056e97e8a5e9c977",
   "micollab/CVE-2024-41713.yaml": "53d5ee9eb6cdd24f48ff2f0f4708135600043f5db5c88be54b5d1511f7af9289",
   "microfocus-obr/CVE-2021-22502.yaml": "9ffd6446e190894b1165a797e7a2f6049eefcf9f0842a9fb702bab87bd315e99",
