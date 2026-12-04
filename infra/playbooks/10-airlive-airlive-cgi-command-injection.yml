@@ -1,0 +1,9 @@
+- name: "airlive-cgi-command-injection — airlive"
+  hosts: airlive_cgi_command_injection
+  gather_facts: false
+  vars:
+    cve_id: "airlive-cgi-command-injection"
+    expected_cves: ["CVE-2015-2279", "CVE-2014-8389"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/airlive/airlive-cgi-command-injection.yaml"
+  roles:
+    - common_docker
