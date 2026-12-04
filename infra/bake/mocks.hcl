@@ -524,6 +524,7 @@ group "default" {
     "vcenter-vsan-mock",
     "veeam-mock",
     "versa-concerto-mock",
+    "vicidial-mock",
     "vicon-mock",
     "vigorconnect-mock",
     "vivotek-mock",
@@ -5185,6 +5186,15 @@ target "versa-concerto-mock" {
   context    = "../docker/versa-concerto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/versa-concerto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vicidial-mock" {
+  name       = "vicidial-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vicidial-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vicidial-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
