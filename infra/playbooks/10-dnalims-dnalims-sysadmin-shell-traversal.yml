@@ -1,0 +1,10 @@
+---
+- name: "dnalims-sysadmin-shell-traversal — dnalims"
+  hosts: dnalims_sysadmin_shell_traversal
+  gather_facts: false
+  vars:
+    cve_id: "dnalims-sysadmin-shell-traversal"
+    expected_cves: ["CVE-2017-6526", "CVE-2017-6527"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dnalims/dnalims-sysadmin-shell-traversal.yaml"
+  roles:
+    - common_docker

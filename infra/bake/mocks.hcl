@@ -137,6 +137,7 @@ group "default" {
     "dlink-routers-17506-mock",
     "dlink-routers-20017-mock",
     "dlink-routers-24579-mock",
+    "dnalims-mock",
     "dns-mock",
     "docker-api-mock",
     "dokeos-mock",
@@ -1790,6 +1791,15 @@ target "dlink-routers-24579-mock" {
   context    = "../docker/dlink-routers-24579-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-routers-24579-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnalims-mock" {
+  name       = "dnalims-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnalims-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnalims-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
