@@ -80,6 +80,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 
+## arkeia-arkeiad-mock
+- arkeia/CVE-2015-7709
+
 ## arris-muhttpd-mock
 - arris/CVE-2022-31793
 
