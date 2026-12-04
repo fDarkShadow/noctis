@@ -854,6 +854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linear-emerge-7256-mock
 - linear-emerge/CVE-2019-7256
 
+## linksys-17411-mock
+- linksys/CVE-2017-17411
+
 ## linksys-mock
 - linksys/CVE-2013-5122
 
