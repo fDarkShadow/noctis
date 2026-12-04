@@ -132,6 +132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigip-mock
 - bigip/CVE-2022-1388
 
+## bizdb-mock
+- bizdb/CVE-2000-0287
+
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
@@ -146,6 +149,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## buffalo-20090-mock
 - buffalo/CVE-2021-20090
+
+## ca-license-mock
+- ca-license/CVE-2005-0581
 
 ## cacti-mock
 - cacti/CVE-2022-46169
@@ -526,6 +532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftp-mock
 - general/CVE-1999-0527
 - general/ftp-anonymous
+
+## ftpd-glob-mock
+- wu-ftpd/ftpd-glob-heap-corruption
 
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
@@ -1231,6 +1240,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 
+## sami-http-mock
+- sami-http/CVE-2004-0292
+
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure
@@ -1696,3 +1708,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-nas-29973-mock
 - zyxel/CVE-2024-29973
+
+## zyxel-zynos-telnet-mock
+- zyxel/CVE-1999-0571

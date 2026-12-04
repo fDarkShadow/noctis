@@ -44,11 +44,13 @@ group "default" {
     "bigip-46747-mock",
     "bigip-5902-mock",
     "bigip-mock",
+    "bizdb-mock",
     "bluekeep-mock",
     "boa-camera-mock",
     "bofra-mock",
     "brother-mock",
     "buffalo-20090-mock",
+    "ca-license-mock",
     "cacti-mock",
     "canon-11692-mock",
     "canon-lbp6030w-mock",
@@ -174,6 +176,7 @@ group "default" {
     "freeswitch-mock",
     "fritzbox-mock",
     "ftp-mock",
+    "ftpd-glob-mock",
     "generic-http-dir-trav-mock",
     "geoserver-mock",
     "gitlab-4191-mock",
@@ -404,6 +407,7 @@ group "default" {
     "rsync-mock",
     "ruckus-unleashed-mock",
     "saltstack-16846-mock",
+    "sami-http-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "screenconnect-mock",
@@ -557,6 +561,7 @@ group "default" {
     "zyxel-4473-mock",
     "zyxel-9054-mock",
     "zyxel-nas-29973-mock",
+    "zyxel-zynos-telnet-mock",
   ]
 }
 
@@ -930,6 +935,15 @@ target "bigip-mock" {
   tags       = ["noctis/bigip-mock:${variant}"]
 }
 
+target "bizdb-mock" {
+  name       = "bizdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bizdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bizdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bluekeep-mock" {
   name       = "bluekeep-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -971,6 +985,15 @@ target "buffalo-20090-mock" {
   context    = "../docker/buffalo-20090-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-20090-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ca-license-mock" {
+  name       = "ca-license-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ca-license-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ca-license-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2080,6 +2103,15 @@ target "ftp-mock" {
   context    = "../docker/ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftp-mock:${variant}"]
+}
+
+target "ftpd-glob-mock" {
+  name       = "ftpd-glob-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftpd-glob-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftpd-glob-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "generic-http-dir-trav-mock" {
@@ -4097,6 +4129,15 @@ target "saltstack-16846-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sami-http-mock" {
+  name       = "sami-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sami-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sami-http-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sap-netweaver-mock" {
   name       = "sap-netweaver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5445,5 +5486,14 @@ target "zyxel-nas-29973-mock" {
   context    = "../docker/zyxel-nas-29973-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-nas-29973-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-zynos-telnet-mock" {
+  name       = "zyxel-zynos-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-zynos-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-zynos-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
