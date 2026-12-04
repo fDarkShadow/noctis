@@ -292,6 +292,7 @@ group "default" {
     "ldap-mock",
     "leaguemanager-mock",
     "lexmark-mock",
+    "lexmark-mve-mock",
     "liferay-mock",
     "lighttpd-mock",
     "linear-emerge-7256-mock",
@@ -3197,6 +3198,15 @@ target "lexmark-mock" {
   context    = "../docker/lexmark-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lexmark-mock:${variant}"]
+}
+
+target "lexmark-mve-mock" {
+  name       = "lexmark-mve-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lexmark-mve-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lexmark-mve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "liferay-mock" {
