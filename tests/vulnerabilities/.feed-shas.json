@@ -233,6 +233,7 @@
   "goanywhere/CVE-2024-0204.yaml": "1c9a71543a438ba4d3157500b79e4fb30a586e5ba7519ed6126b602aef03425d",
   "grafana/CVE-2021-43798.yaml": "fcfb479826249ef3cd56d7effc839c55b2f8cccce82b36b9a7f398dbb556ca62",
   "grafana/CVE-2022-26148.yaml": "45118dbc72182f23e309d4ff78ef2d1175e4cb3f7ced869b67cbf2a7fc08bb1f",
+  "grandstream/CVE-2013-3542.yaml": "077bbf301b35e01b8f9ab8442f78087086401df4f93b9fef470d908092c17ae6",
   "gravityboardx/CVE-2009-1277.yaml": "b9006e8c330a91063e0402f482dd1d414f385ef1b0636027083938728531f9d6",
   "gscripts-dns-tools/gscripts-dns-tools-dig-rce.yaml": "97c59b9746f5be53d9e48d95ba6a7a2803be4cb5874a39e7c5c2f4f28ca2e693",
   "hfs/CVE-2014-6287.yaml": "4ed2c7bf67ae6f95050c58887590ce7eb6ada1fbeeb81f8e816a407fa0b10401",

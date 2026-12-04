@@ -201,6 +201,7 @@ group "default" {
     "goanywhere-mock",
     "grafana-26148-mock",
     "grafana-mock",
+    "grandstream-telnet-mock",
     "gravityboardx-mock",
     "gscripts-dns-tools-mock",
     "hadoop-yarn-mock",
@@ -2365,6 +2366,15 @@ target "grafana-mock" {
   context    = "../docker/grafana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grafana-mock:${variant}"]
+}
+
+target "grandstream-telnet-mock" {
+  name       = "grandstream-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grandstream-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grandstream-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "gravityboardx-mock" {
