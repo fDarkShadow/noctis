@@ -103,6 +103,7 @@ group "default" {
     "crushftp-31161-mock",
     "crushftp-mock",
     "cslu-mock",
+    "ctek-skyrouter-mock",
     "cucm-3315-mock",
     "cucm-mock",
     "cups-mock",
@@ -1481,6 +1482,15 @@ target "cslu-mock" {
   context    = "../docker/cslu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cslu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ctek-skyrouter-mock" {
+  name       = "ctek-skyrouter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ctek-skyrouter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ctek-skyrouter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
