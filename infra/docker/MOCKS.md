@@ -1437,6 +1437,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sollae-mock
 - sollae/CVE-2018-12924
 
+## sonicwall-gms-mock
+- sonicwall-gms/gms-appliance-auth-bypass-upload
+
 ## sonicwall-sma-20038-mock
 - sonicwall-sma/CVE-2021-20038
 
