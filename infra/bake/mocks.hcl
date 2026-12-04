@@ -372,6 +372,7 @@ group "default" {
     "nisd-mock",
     "nostromo-16278-mock",
     "novell-file-reporter-mock",
+    "novell-zenworks-mock",
     "ntp-mock",
     "nuuo-1338-mock",
     "nuuo-14933-mock",
@@ -3902,6 +3903,15 @@ target "novell-file-reporter-mock" {
   context    = "../docker/novell-file-reporter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-file-reporter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-zenworks-mock" {
+  name       = "novell-zenworks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-zenworks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-zenworks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
