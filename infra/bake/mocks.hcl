@@ -406,6 +406,7 @@ group "default" {
     "pandora-mock",
     "panos-0108-mock",
     "panos-15944-mock",
+    "panos-3657-mock",
     "panos-gp-mock",
     "panos-mock",
     "panos-ztp-mock",
@@ -4210,6 +4211,15 @@ target "panos-15944-mock" {
   context    = "../docker/panos-15944-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/panos-15944-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "panos-3657-mock" {
+  name       = "panos-3657-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/panos-3657-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/panos-3657-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
