@@ -11,6 +11,8 @@ SNMPXDMID_MODE:
                    (stale registration / filtered port).
   patched          snmpXdmid disabled: GETPORT(100249) -> 0, and 32780 is another
                    RPC service that answers PROG_UNAVAIL for 100249.
+  mismatch         32780 serves 100249 under another version only (PROG_MISMATCH
+                   for v1); rpcbind has no v1 mapping.
   garbage          32780 / 111 answer with a non-RPC banner (not an RPC server).
 """
 import os
@@ -55,6 +57,8 @@ def dispatch(msg, role):
             return accepted(xid, 0, u32(0))
         return accepted(xid, 1)  # PROG_UNAVAIL
     # snmpXdmid listener
+    if prog == 100249 and MODE == "mismatch":
+        return accepted(xid, 2, u32(2) + u32(2))  # PROG_MISMATCH, only v2
     if prog == 100249 and MODE == "vuln":
         if vers != 1:
             return accepted(xid, 2, u32(1) + u32(1))  # PROG_MISMATCH
