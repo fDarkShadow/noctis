@@ -1,0 +1,9 @@
+- name: "IGSS IGSSdataServer.exe — read-file directory traversal (CVE-2011-1565) and stack overflows (CVE-2011-1567)"
+  hosts: igss_dataserver_multiple_vulns
+  gather_facts: false
+  vars:
+    cve_id: "igss-dataserver-multiple-vulns"
+    expected_cves: [CVE-2011-1565, CVE-2011-1567]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/igss/igss-dataserver-multiple-vulns.yaml"
+  roles:
+    - common_docker
