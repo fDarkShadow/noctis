@@ -34,15 +34,15 @@ description: |
   Electric) Interactive Graphical SCADA System (IGSS), listens on TCP 12401
   and serves file operations to IGSS clients without authentication. Up to
   version 9.00.00.11063 it does not confine the file names of these
-  operations, so a remote attacker can read, create, overwrite or delete any
-  file on the server through `..\` sequences (CVE-2011-1565); the same
-  service also overflows stack buffers on long names (CVE-2011-1567), which
-  allows code execution.
+  operations, so a remote attacker can read, create or overwrite any file on
+  the server through `..\` sequences (CVE-2011-1565); the same service also
+  overflows stack buffers on crafted file-operation and report requests
+  (CVE-2011-1567), which allows code execution.
 
   What the test sends: for each of `windows/win.ini`, `boot.ini` and
   `winnt/win.ini`, a fresh connection carrying one read-file request
   (file-operation opcode, command 3) for that file behind sixteen `..\`
-  sequences. Nothing is written, renamed or deleted.
+  sequences. Nothing is written.
 
   What confirms the finding: the reply carries the content of the requested
   Windows file — `; for 16-bit app support` or the `[fonts]` and
@@ -94,7 +94,8 @@ steps:
   - id: read-file
     action: tcp_dialogue
     port: "{{port}}"
-    read_banner: true
+    # The service sends no greeting: go straight to the request.
+    read_banner: false
     send_hex: "{{frame}}"
     timeout_secs: 10
     store_as: r
@@ -107,7 +108,7 @@ steps:
     on_match:
       finding:
         title: "IGSS IGSSdataServer.exe directory traversal — arbitrary file read"
-        description: "An unauthenticated read-file request sent to the IGSS data server on this port returned the content of the Windows file {{file}} through a ..\\ traversal out of the IGSS directory (CVE-2011-1565). The same flaw lets an attacker create, overwrite and delete arbitrary files, and IGSSdataServer.exe 9.00.00.11063 and earlier also overflows stack buffers on long file names (CVE-2011-1567), all without authentication."
+        description: "An unauthenticated read-file request sent to the IGSS data server on this port returned the content of the Windows file {{file}} through a ..\\ traversal out of the IGSS directory (CVE-2011-1565). The same flaw lets an attacker create or overwrite arbitrary files, and IGSSdataServer.exe 9.00.00.11063 and earlier also overflows stack buffers on crafted file-operation and report requests (CVE-2011-1567), all without authentication."
         remediation: "Install the Schneider Electric (7-Technologies) IGSS update released in March 2011, which replaces IGSSdataServer.exe 9.00.00.11063 and earlier. Until then, block TCP 12401 at the host firewall and allow it only from the IGSS operator stations."
         confidence_delta: 0.55
         qod: 75
