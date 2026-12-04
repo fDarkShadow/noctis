@@ -21,6 +21,7 @@ THINTUNE_MODE
             "+yep" to everything — the gate must stop the test.
 
 THINTUNE_SLOW_GREETING=1: the greeting is sent ~1.5 s after the connection.
+THINTUNE_SLOW_SHELL=1: "+yep here you are" is sent ~1 s after "shell".
 """
 import os
 import re
@@ -30,6 +31,7 @@ import time
 
 MODE = os.environ.get("THINTUNE_MODE", "patched")
 SLOW = os.environ.get("THINTUNE_SLOW_GREETING", "0") == "1"
+SLOW_SHELL = os.environ.get("THINTUNE_SLOW_SHELL", "0") == "1"
 PORT = int(os.environ.get("RADMIN_PORT", "25702"))
 PASSWORD = "jstwo"
 PROMPT = b"# "
@@ -101,6 +103,8 @@ def handle(conn):
             if line is None:
                 return
             if line.strip() == "shell":
+                if SLOW_SHELL:
+                    time.sleep(1.0)
                 conn.sendall(b"+yep here you are\n")
                 shell(conn, f)
                 return
