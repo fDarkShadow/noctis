@@ -66,7 +66,6 @@ references:
   - "https://nvd.nist.gov/vuln/detail/CVE-2001-0550"
   - "https://nvd.nist.gov/vuln/detail/CVE-2001-0249"
   - "https://www.kb.cert.org/vuls/id/886083"
-  - "OpenVAS NVT pre2008/ftpglob.nasl (OID 1.3.6.1.4.1.25623.1.0.10821, GPL-2.0-only)"
 
 steps:
   # ── 1. Which login: scan credentials (user + password) or anonymous ──────
