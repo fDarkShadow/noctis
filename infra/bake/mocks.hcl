@@ -545,6 +545,7 @@ group "default" {
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
     "wso2-29464-mock",
+    "wwwboard-mock",
     "x11-mock",
     "xwiki-mock",
     "yabb-mock",
@@ -5351,6 +5352,15 @@ target "wso2-29464-mock" {
   context    = "../docker/wso2-29464-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-29464-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wwwboard-mock" {
+  name       = "wwwboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wwwboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wwwboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
