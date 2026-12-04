@@ -1390,6 +1390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
 
+## schneider-quantum-ftp-mock
+- schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
+
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
 
