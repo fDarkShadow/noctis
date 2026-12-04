@@ -313,7 +313,8 @@ pub async fn run_tcp_open(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
     let read_banner = step.read_banner.unwrap_or(false);
     let start = std::time::Instant::now();
 
-    match Conn::open(&ctx.target_host, port, use_tls, step.timeout_secs).await {
+    let reserved = step.reserved_source_port.unwrap_or(false);
+    match Conn::open(&ctx.target_host, port, use_tls, step.timeout_secs, reserved).await {
         Ok(mut conn) => {
             let (banner, banner_hex) = if read_banner {
                 let bytes = conn.read_reply().await;
@@ -332,9 +333,10 @@ pub async fn run_tcp_open(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
                 connected: true,
                 banner,
                 banner_hex,
+                local_port: conn.local_port(),
                 duration_ms: start.elapsed().as_millis() as u64,
             };
-            tracing::debug!(step = %step.id, host = %ctx.target_host, port, tls = use_tls, %handle, "tcp_open");
+            tracing::debug!(step = %step.id, host = %ctx.target_host, port, tls = use_tls, %handle, local_port = result.local_port, "tcp_open");
             ctx.connections.insert(handle, conn);
             if let Some(key) = &step.store_as {
                 ctx.set(key.clone(), to_json(&result, step, def)?);
@@ -348,6 +350,7 @@ pub async fn run_tcp_open(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
                     connected: false,
                     banner: None,
                     banner_hex: None,
+                    local_port: 0,
                     duration_ms: start.elapsed().as_millis() as u64,
                 };
                 ctx.set(key.clone(), to_json(&result, step, def)?);

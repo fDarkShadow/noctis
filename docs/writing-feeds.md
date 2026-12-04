@@ -83,7 +83,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `http_request` | HTTP/HTTPS request; result: `resp.status`, `resp.body`, `resp.headers` |
 | `tcp_connect` | Raw TCP connect + banner grab; result: `resp.banner` |
 | `tcp_dialogue` | Multi-line TCP exchange (text) **or** a binary `send_hex` frame; result: `resp.transcript`, `resp.response_hex` |
-| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `tcp_send` result: `resp.responded`, `resp.response_hex` |
+| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_send` result: `resp.responded`, `resp.response_hex` |
 | `tcp_syn` | TCP SYN probe (port state) |
 | `udp_probe` | UDP datagram probe; result: `resp.response`, `resp.response_hex` |
 | `tls_check` | TLS version, cipher, certificate inspection |
