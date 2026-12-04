@@ -12,6 +12,7 @@
   "ajaxportal/CVE-2009-1509.yaml": "9c262f986be5ae6ab35504f04ee633539868b50ddb89b40c3d393706404cda55",
   "alcatel-omnipcx/CVE-2007-3010.yaml": "1522b895e9d1ad9f5748d9676b64bdec2eb512cf885042fc37d3f07c359557b4",
   "alcatel-omniswitch/CVE-2002-1272.yaml": "51c35ff6f5b924db133ad6c7ed7649204a9d4f3a26ce086a089ba9ac123872e8",
+  "alcatel-omnivista/CVE-2016-9796.yaml": "7d0751792c93c96bf71a10449280aa28443aa18967b0d729fd96fc779d37ae84",
   "alienvault-ossim/ossim-av-centerd-soap-rce.yaml": "89a4bdbf47511aae489cc53805c9e441166f85425f3ccea8aad177e235e3c3dc",
   "allegro-rompager/CVE-2014-9222.yaml": "eed618c18063d4304568dfa63f4106e4222d5e618f17ab91869cd16633c4ed49",
   "amcrest/amcrest-sha1account1-credential-disclosure.yaml": "f1a65aa55af1854db87ca723ef15ea8a69e362e33e3186636181f5f9d10da0d6",
