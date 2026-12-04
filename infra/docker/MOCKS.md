@@ -1069,6 +1069,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oim-mock
 - oim/CVE-2025-61757
 
+## op5-monitor-mock
+- op5-monitor/op5-monitor-license-welcome-rce
+
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
 
