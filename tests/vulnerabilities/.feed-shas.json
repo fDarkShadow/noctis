@@ -442,6 +442,7 @@
   "owncloud-graphapi/CVE-2023-49103.yaml": "00ea853dba8529c649843a22468a88759a5fc23c78e7f840bf5c0855431d5726",
   "pandora-fms/CVE-2010-4278.yaml": "5af3a47856e578d5be27dce0e784bfd4e3c0e8bb05d41a9fe3b12c9af871e9d9",
   "pandora-fms/CVE-2014-125115.yaml": "5a5afc72b53d8aa25aec8dea46615c02c41fe89bfe76b96180ef75109bcffd6e",
+  "panos/CVE-2016-3657.yaml": "c5800e40bacead6b8df3823fe521ddf27a6af60dd5c73054295e3584019f0aee",
   "panos/CVE-2017-15944.yaml": "48e6f5fa2e9a557c92d08352f5cff8dad2ec092bf7be75a3e5b22e7b6c90f8f4",
   "panos/CVE-2024-0012.yaml": "1acc514e704106d497a76f3c594ce25a190c7fdda9422c5f4961bebdcc229a1f",
   "panos/CVE-2024-3400.yaml": "fe2c5b4553034aef7fadfaf0c372cb07e58f4b2ce06540a442dcd338ef041ba7",
