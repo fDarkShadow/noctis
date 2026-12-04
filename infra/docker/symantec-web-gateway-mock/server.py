@@ -10,6 +10,8 @@ Modes (SWG_MODE):
   vuln     emulates the injected command and appends its output to the reply.
   blind    emulates the command (sleep, wget/curl callback) but prints nothing.
   reflect  echoes the raw filename back in an error, never executes it (FP trap).
+  tarpit   never executes; delays every request whose filename holds `;` by the
+           same ~8 s, like a WAF/IPS tarpit (timing FP trap).
   patched  filename that is not [A-Za-z0-9._-] is rejected, nothing runs.
 
 Only the commands the noctis feed sends are emulated (echo with $((a+b)),
@@ -106,6 +108,11 @@ class Handler(BaseHTTPRequestHandler):
             if not re.fullmatch(r"[A-Za-z0-9._-]+", filename):
                 self._send(200, "0", "text/plain")
                 return
+            self._send(200, "1", "text/plain")
+            return
+        if MODE == "tarpit":
+            if ";" in filename:
+                time.sleep(8)
             self._send(200, "1", "text/plain")
             return
         if MODE == "reflect":
