@@ -313,7 +313,7 @@
   "lighttpd/lighttpd-host-header-docroot-traversal.yaml": "882825a8dc787a190e52f43fecf32056428581a2c59d61457b9889938ab8622f",
   "linear-emerge/CVE-2019-7256.yaml": "94021a40ddfc1dcb2f6cd299b3fc348b3d46a1df56b13204c29eacb235ed47d7",
   "linksys/CVE-2013-5122.yaml": "4a96c642ed1fb10b062878f662efcbc4a080fed8c772ebccfb964250dd21dcbe",
-  "linksys/CVE-2017-17411.yaml": "ba4c565bf335abc2d1d05eea0332d3be16ad3e8d96f7ed00dcf849e4533edd02",
+  "linksys/CVE-2017-17411.yaml": "03025e288bbdb2d69154b7075293af7babb3cf4ec17f0301c8b433fada1c4887",
   "livelycart/CVE-2015-5148.yaml": "b6ed84c1fa6ba56ad301906b42a80ce756ed30409a11974ec428faca7e7cd9b8",
   "livewire/CVE-2025-54068.yaml": "155d718ed0b5e210a7f4ed00625a711f9337e150a01925efd8129de0bd44539b",
   "loadmaster/CVE-2024-1212.yaml": "ca527f7ff4cb243e2d95091ef6b716d215e31514f9e2fe679c20ee22a7e8f4f9",

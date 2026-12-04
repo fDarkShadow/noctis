@@ -13,6 +13,8 @@
 #                 the wget OOB callback can prove it).
 #   strip_reflect not injectable; the logged command shows the User-Agent with
 #                 every non-alphanumeric character removed.
+#   redirect_root same as vuln, but "/" answers 302 to
+#                 /dispatcher.cgi?template=SysInfo.asp, which serves the page.
 #   patched       (default, firmware 1.0.41) the User-Agent is shell-escaped:
 #                 the command line is logged verbatim, its only output is the
 #                 MD5 of the literal string.
@@ -104,9 +106,15 @@ class Handler(BaseHTTPRequestHandler):
         if urlsplit(self.path).path not in ("/", "/dispatcher.cgi"):
             self._send(404, "<html><body>404 Not Found</body></html>\n")
             return
+        if MODE == "redirect_root" and urlsplit(self.path).path == "/":
+            self.send_response(302)
+            self.send_header("Location", "/dispatcher.cgi?template=SysInfo.asp")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         ip = self.client_address[0]
         ua = self.headers.get("User-Agent", "")
-        if MODE in ("vuln", "blind"):
+        if MODE in ("vuln", "blind", "redirect_root"):
             cmd = 'echo "%s%s" | md5sum' % (ip, ua)
             out = sh_run(cmd)
             fw = "1.0.40"
