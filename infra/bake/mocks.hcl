@@ -522,6 +522,7 @@ group "default" {
     "vivotek-mock",
     "vnc-mock",
     "vsftpd-mock",
+    "wago-758-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-mock",
@@ -5155,6 +5156,15 @@ target "vsftpd-mock" {
   context    = "../docker/vsftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vsftpd-mock:${variant}"]
+}
+
+target "wago-758-mock" {
+  name       = "wago-758-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wago-758-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wago-758-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "wd-mybooklive-mock" {
