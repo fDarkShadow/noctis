@@ -9,6 +9,11 @@ TRIXBOX_MODE:
   vuln_blind      as vuln, but the command output is not printed (only the OOB
                   callback proves the injection)
   vuln_mq         as vuln, PHP magic_quotes_gpc: quotes reach the page as \\"
+  vuln_dquote     as vuln, but lang sits inside a double-quoted shell argument:
+                  only command substitutions run, and their output is not shown
+                  (only the OOB callback proves the injection)
+  squote          trixbox pages, id_nodo reflected raw in a single-quoted
+                  attribute (a double quote cannot break out) — must stay clean
   patched         id_nodo HTML-escaped; lang must be a plain language name
   static          patched behaviour, plus pages that always carry the well-known
                   onmouseover=alert(document.cookie) text and an echo of lang
@@ -93,13 +98,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, USER_HOME)
             if path == prefix + "/user/help/html/index.php":
                 val = qs.get("id_nodo", ["1"])[0]
+                q = "'" if MODE == "squote" else '"'
                 if MODE == "vuln_mq":
                     val = val.replace("\\", "\\\\").replace("\"", "\\\"").replace("'", "\\'")
-                elif not VULN:
+                elif not VULN and MODE != "squote":
                     val = html.escape(val, quote=True)
                 body = (
                     "<html><head><title>trixbox help</title></head><body>"
-                    "<frameset><frame src=\"content.php?id_nodo=%s\"></frameset>" % val
+                    "<frameset><frame src=%scontent.php?id_nodo=%s%s></frameset>" % (q, val, q)
                 )
                 if MODE == "static":
                     body += "<!-- onmouseover=alert(document.cookie) -->"
@@ -114,8 +120,13 @@ class Handler(BaseHTTPRequestHandler):
                 out = ""
                 if VULN:
                     # Real module: shell command built with the raw lang value.
-                    out = fake_shell("cat /var/www/html/maint/modules/home/lang/" + lang + ".txt")
-                    if MODE == "vuln_blind":
+                    if MODE == "vuln_dquote":
+                        # cat "<dir>/<lang>.txt": only `...` substitutions run.
+                        for sub in re.findall(r"`([^`]*)`", lang):
+                            fake_shell(sub)
+                    else:
+                        out = fake_shell("cat /var/www/html/maint/modules/home/lang/" + lang + ".txt")
+                    if MODE in ("vuln_blind", "vuln_dquote"):
                         out = ""
                 elif not re.fullmatch(r"[a-z]+", lang):
                     lang = "english"
