@@ -5,7 +5,7 @@ description: "Contribute to noctis, the open-source Rust vulnerability scanner: 
 nav_order: 6
 ---
 {% raw %}
-# Contributing
+# Contribute to noctis
 
 Contributions are welcome — new detection feeds, engine capabilities, mocks, and docs.
 

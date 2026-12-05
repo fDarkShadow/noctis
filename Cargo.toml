@@ -79,6 +79,10 @@ sha1 = "0.11"
 sha2 = "0.11"
 hmac = "0.13"
 
+# Feed archive download (`noctis feeds update`)
+flate2 = "1.1"
+tar = { version = "0.4.46", default-features = false }
+
 [profile.release]
 opt-level = 3
 lto = true

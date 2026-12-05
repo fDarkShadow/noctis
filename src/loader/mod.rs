@@ -90,31 +90,47 @@ fn load_inner(path: &Path, visited: &mut HashSet<PathBuf>) -> Result<TestDef> {
     Ok(def)
 }
 
-/// Glob-expand a list of patterns (may be file paths or glob patterns)
-/// into resolved PathBufs.
-pub fn resolve_test_paths(patterns: &[String]) -> Result<Vec<PathBuf>> {
+/// Glob-expand a list of patterns (file paths, directories or glob patterns)
+/// into resolved PathBufs. A relative pattern that matches nothing from the
+/// working directory is retried under `feeds_dir` (the directory
+/// `noctis feeds update` installs into), so `"tests": ["vulnerabilities/"]`
+/// works from anywhere.
+pub fn resolve_test_paths(patterns: &[String], feeds_dir: Option<&Path>) -> Result<Vec<PathBuf>> {
     let mut paths = Vec::new();
     for pattern in patterns {
-        let p = Path::new(pattern);
-        if p.is_file() {
-            paths.push(p.to_path_buf());
-        } else if p.is_dir() {
-            collect_yaml(p, &mut paths)?;
-        } else {
-            // Treat as a glob
-            let matches: Vec<_> = glob::glob(pattern)
+        let found = match (resolve_one(pattern)?, feeds_dir) {
+            (None, Some(base)) if Path::new(pattern).is_relative() => {
+                resolve_one(&base.join(pattern).to_string_lossy())?
+            }
+            (found, _) => found,
+        };
+        paths.extend(found.ok_or_else(|| NoctisError::IncludeNotFound(pattern.clone()))?);
+    }
+    Ok(paths)
+}
+
+/// One pattern: a file, a directory (recursive *.yaml / *.yml, possibly none)
+/// or a glob. `None` when the path doesn't exist and the glob matches nothing.
+fn resolve_one(pattern: &str) -> Result<Option<Vec<PathBuf>>> {
+    let p = Path::new(pattern);
+    let mut paths = Vec::new();
+    if p.is_file() {
+        paths.push(p.to_path_buf());
+    } else if p.is_dir() {
+        collect_yaml(p, &mut paths)?;
+    } else {
+        paths.extend(
+            glob::glob(pattern)
                 .map_err(|e| {
                     NoctisError::Io(std::io::Error::new(std::io::ErrorKind::InvalidInput, e))
                 })?
-                .filter_map(|r| r.ok())
-                .collect();
-            if matches.is_empty() {
-                return Err(NoctisError::IncludeNotFound(pattern.clone()));
-            }
-            paths.extend(matches);
+                .filter_map(|r| r.ok()),
+        );
+        if paths.is_empty() {
+            return Ok(None);
         }
     }
-    Ok(paths)
+    Ok(Some(paths))
 }
 
 fn collect_yaml(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
@@ -122,6 +138,10 @@ fn collect_yaml(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
         let entry = entry.map_err(NoctisError::Io)?;
         let p = entry.path();
         if p.is_dir() {
+            // Staging / backup directories of `noctis feeds update`.
+            if entry.file_name().to_string_lossy().starts_with(".noctis-") {
+                continue;
+            }
             collect_yaml(&p, out)?;
         } else if matches!(p.extension().and_then(|e| e.to_str()), Some("yaml" | "yml")) {
             out.push(p);
@@ -255,7 +275,7 @@ mod tests {
         let dir = tmp_dir();
         let uid = Uuid::new_v4();
         let path = write_yaml(&dir, "test.yaml", &minimal_yaml(&uid.to_string()));
-        let paths = resolve_test_paths(&[path.to_str().unwrap().to_string()]).unwrap();
+        let paths = resolve_test_paths(&[path.to_str().unwrap().to_string()], None).unwrap();
         assert_eq!(paths.len(), 1);
         std::fs::remove_dir_all(&dir).unwrap();
     }
@@ -268,15 +288,83 @@ mod tests {
         write_yaml(&dir, "a.yaml", &minimal_yaml(&uid1.to_string()));
         write_yaml(&dir, "b.yml", &minimal_yaml(&uid2.to_string()));
         std::fs::write(dir.join("ignore.txt"), "not yaml").unwrap();
-        let paths = resolve_test_paths(&[dir.to_str().unwrap().to_string()]).unwrap();
+        let paths = resolve_test_paths(&[dir.to_str().unwrap().to_string()], None).unwrap();
         assert_eq!(paths.len(), 2);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]
     fn resolve_nonexistent_pattern_errors() {
-        let result = resolve_test_paths(&["/nonexistent/path/*.yaml".to_string()]);
+        let result = resolve_test_paths(&["/nonexistent/path/*.yaml".to_string()], None);
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn relative_pattern_falls_back_to_feeds_dir() {
+        let base = std::env::temp_dir().join(format!("noctis-fd-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(base.join("vulnerabilities/p")).unwrap();
+        std::fs::write(base.join("vulnerabilities/p/a.yaml"), "x").unwrap();
+        let unique = format!("noctis-only-in-base-{}/", uuid::Uuid::new_v4());
+        std::fs::rename(base.join("vulnerabilities"), base.join(&unique)).unwrap();
+
+        let got = resolve_test_paths(std::slice::from_ref(&unique), Some(&base)).unwrap();
+        assert_eq!(got.len(), 1);
+        assert!(got[0].starts_with(&base));
+        // Globs fall back too.
+        let glob = format!("{unique}*/*.yaml");
+        assert_eq!(resolve_test_paths(&[glob], Some(&base)).unwrap().len(), 1);
+        // Without a feeds dir, or for an absolute pattern, nothing is retried.
+        assert!(resolve_test_paths(std::slice::from_ref(&unique), None).is_err());
+        let abs = "/nonexistent-noctis/x.yaml".to_string();
+        assert!(resolve_test_paths(&[abs], Some(&base)).is_err());
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn existing_empty_directory_resolves_to_nothing() {
+        let base = std::env::temp_dir().join(format!("noctis-fd-{}", uuid::Uuid::new_v4()));
+        let empty = base.join("empty");
+        std::fs::create_dir_all(&empty).unwrap();
+        std::fs::create_dir_all(base.join("feeds/empty")).unwrap();
+        std::fs::write(base.join("feeds/empty/a.yaml"), "x").unwrap();
+        let pat = empty.to_string_lossy().into_owned();
+        assert!(resolve_test_paths(&[pat], Some(&base.join("feeds")))
+            .unwrap()
+            .is_empty());
+
+        // Relative: an empty directory that exists from the working directory
+        // (the crate root under `cargo test`) is not retried under the feeds dir.
+        let rel = format!("target/noctis-empty-{}", uuid::Uuid::new_v4());
+        std::fs::create_dir_all(&rel).unwrap();
+        std::fs::create_dir_all(base.join("feeds").join(&rel)).unwrap();
+        std::fs::write(base.join("feeds").join(&rel).join("a.yaml"), "x").unwrap();
+        let got = resolve_test_paths(std::slice::from_ref(&rel), Some(&base.join("feeds")));
+        std::fs::remove_dir_all(&rel).unwrap();
+        assert!(got.unwrap().is_empty());
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn directory_walk_skips_feeds_update_staging() {
+        let base = std::env::temp_dir().join(format!("noctis-fd-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(base.join("vulnerabilities")).unwrap();
+        std::fs::create_dir_all(base.join(".noctis-old-x/vulnerabilities")).unwrap();
+        std::fs::write(base.join("vulnerabilities/a.yaml"), "x").unwrap();
+        std::fs::write(base.join(".noctis-old-x/vulnerabilities/a.yaml"), "x").unwrap();
+        let pat = base.to_string_lossy().into_owned();
+        assert_eq!(resolve_test_paths(&[pat], None).unwrap().len(), 1);
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn working_directory_wins_over_feeds_dir() {
+        let base = std::env::temp_dir().join(format!("noctis-fd-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(base.join("tests/common")).unwrap();
+        std::fs::write(base.join("tests/common/decoy.yaml"), "x").unwrap();
+        // tests/common exists in the crate root: those files are used, not the decoy.
+        let got = resolve_test_paths(&["tests/common/".to_string()], Some(&base)).unwrap();
+        assert!(got.iter().all(|p| !p.starts_with(&base)));
+        std::fs::remove_dir_all(base).unwrap();
     }
 
     // ── YAML parser contract (serde-saphyr, see parse_feed) ─────────────────

@@ -48,6 +48,10 @@ COPY --from=builder /build/target/release/noctis /usr/local/bin/noctis
 #   docker run -v ./extra:/feeds/custom ...      (add to the bundled set)
 COPY tests /feeds
 WORKDIR /feeds
+# Relative `tests` entries of a scan request resolve here from any working
+# directory. (`noctis feeds update` is for cargo installs: the image is read-only
+# for the noctis user, so update by pulling a newer tag.)
+ENV NOCTIS_FEEDS_DIR=/feeds
 
 USER noctis
 EXPOSE 8080

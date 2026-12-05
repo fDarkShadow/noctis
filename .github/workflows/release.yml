@@ -97,10 +97,23 @@ jobs:
           python3 scripts/release_highlights.py --tag "$GITHUB_REF_NAME" > RELEASE_NOTES.md
           printf '%s\n' "$CHANGELOG" >> RELEASE_NOTES.md
 
+      # The feed set for `noctis feeds update` (the crates.io package is the
+      # engine only): the tests/ tree, same layout as /feeds in the image.
+      # Reproducible: sorted entries, fixed mtime and owner, gzip without a name/time.
+      - name: Package the feed archive
+        run: |
+          tar --sort=name --mtime='2000-01-01 00:00Z' --owner=0 --group=0 --numeric-owner \
+            --format=gnu -C tests -cf - . | gzip -9n > noctis-feeds.tar.gz
+          sha256sum noctis-feeds.tar.gz > noctis-feeds.tar.gz.sha256
+          cat noctis-feeds.tar.gz.sha256
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           body_path: RELEASE_NOTES.md
+          files: |
+            noctis-feeds.tar.gz
+            noctis-feeds.tar.gz.sha256
 
   # The docs site (docs/, Jekyll) is published only on release. A GitHub
   # Release created with GITHUB_TOKEN does not trigger other workflows, so the

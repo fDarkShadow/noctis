@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use std::path::PathBuf;
 use std::sync::Arc;
 
 use crate::time::UtcTime;
@@ -24,14 +25,17 @@ pub struct ScanManager {
     scans: Arc<RwLock<HashMap<Uuid, SharedState>>>,
     daemon_oob: Option<Arc<OobServer>>,
     webhook_client: reqwest::Client,
+    /// Fallback root for relative `tests` entries (`noctis feeds update`).
+    feeds_dir: Option<PathBuf>,
 }
 
 impl ScanManager {
-    pub fn new(daemon_oob: Option<Arc<OobServer>>) -> Arc<Self> {
+    pub fn new(daemon_oob: Option<Arc<OobServer>>, feeds_dir: Option<PathBuf>) -> Arc<Self> {
         Arc::new(Self {
             scans: Arc::new(RwLock::new(HashMap::new())),
             daemon_oob,
             webhook_client: reqwest::Client::new(),
+            feeds_dir,
         })
     }
 
@@ -129,7 +133,7 @@ impl ScanManager {
     // ── Internal execution ────────────────────────────────────────────────
 
     async fn execute(&self, id: Uuid, request: ScanRequest, state: SharedState) -> Result<()> {
-        let paths = loader::resolve_test_paths(&request.tests)?;
+        let paths = loader::resolve_test_paths(&request.tests, self.feeds_dir.as_deref())?;
 
         let filters = request.filters.clone().unwrap_or_default();
         let has_credentials = request.credentials.is_some();
@@ -354,7 +358,7 @@ mod tests {
             filters: None,
             credentials,
         };
-        let mgr = ScanManager::new(None);
+        let mgr = ScanManager::new(None, None);
         let id = mgr.clone().submit(req).await.unwrap();
         for _ in 0..200 {
             let s = mgr.get(id).await.unwrap();

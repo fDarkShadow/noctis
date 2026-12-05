@@ -5,12 +5,12 @@ description: "Run noctis from the GHCR Docker image (static scratch binary, linu
 nav_order: 5
 ---
 {% raw %}
-# Docker
+# Run noctis with Docker
 
 ## Images
 
 Prebuilt images are published to the **GitHub Container Registry (GHCR)** as a minimal `scratch`
-image — a static musl binary, no shell, a few MB — for **`linux/amd64`** and **`linux/arm64`**.
+image — a static musl binary with no OS and no shell — for **`linux/amd64`** and **`linux/arm64`**.
 
 ```sh
 docker pull ghcr.io/fdarkshadow/noctis:latest

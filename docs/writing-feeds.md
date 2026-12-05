@@ -5,7 +5,7 @@ description: "How to write a noctis YAML vulnerability feed: steps, HTTP/TCP/TLS
 nav_order: 4
 ---
 {% raw %}
-# Writing feeds
+# Write YAML vulnerability checks (feeds)
 
 A feed is a YAML file describing a vulnerability or misconfiguration and the sequence of steps
 that prove it. Feeds live under `tests/vulnerabilities/<product>/<id>.yaml`.

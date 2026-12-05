@@ -14,7 +14,35 @@ noctis serve --host 0.0.0.0 --port 8080     # start the REST daemon
 
 noctis -v  serve ...    # INFO logging
 noctis -vv serve ...    # DEBUG logging
+
+noctis feeds update     # install the feed set of this binary's release
+noctis feeds path       # print the feeds directory
 ```
+
+### Feeds directory
+
+The engine and the detection feeds ship separately: `cargo install noctis` installs the engine,
+and `noctis feeds update` downloads the feed set attached to the matching GitHub Release
+(`noctis-feeds.tar.gz`), checks its sha256 and installs it into the feeds directory. It replaces
+`vulnerabilities/` and `common/` and leaves other entries alone, so your own feeds can live next
+to them (e.g. in `custom/`). The directory is, in order: `--feeds-dir`, the `NOCTIS_FEEDS_DIR` environment
+variable, `$XDG_DATA_HOME/noctis/feeds`, then `~/.local/share/noctis/feeds`
+(`%LOCALAPPDATA%\noctis\feeds` on Windows). The Docker image sets it to `/feeds`; there,
+update the feeds by pulling a newer image tag.
+
+```sh
+noctis feeds update --tag latest                  # the newest release instead of this binary's
+noctis feeds update --tag v0.5.0                  # a given release
+noctis feeds update --archive noctis-feeds.tar.gz # offline: an archive already on disk
+```
+
+By default `update` takes the release matching the binary's own version, because a feed can
+rely on engine features added in that release. With `--archive`, the digest is checked against
+`noctis-feeds.tar.gz.sha256` when that file sits next to the archive.
+
+`serve` resolves a relative entry of a scan request's `tests` against the working directory
+first, then against the feeds directory, so `"tests": ["vulnerabilities/"]` runs the installed
+set from anywhere. Absolute paths are used as given.
 
 ### Out-of-band (blind) detections
 
@@ -48,7 +76,7 @@ configured, OOB steps are skipped.
     { "port": 80,  "service": "http",  "protocol": "tcp" },
     { "port": 443, "service": "https", "protocol": "tcp" }
   ],
-  "tests": ["tests/vulnerabilities/"],
+  "tests": ["vulnerabilities/"],
   "concurrency": 10
 }
 ```
@@ -60,7 +88,7 @@ configured, OOB steps are skipped.
 | `tests` | One or more feed files or directories to run |
 | `concurrency` | Parallel tasks, 1–100 (default 5) |
 | `webhook_url` | *(optional)* URL notified when the scan completes |
-| `filters` | *(optional)* exclude by `exclude_uids`, `exclude_cve`, `exclude_categories`, `exclude_tags`. Categories are a closed list — e.g. `hardening` (TLS / headers / legacy protocols), `default-credentials` (login attempts), `exposure`; only feeds that carry a category are skipped (many have none yet); see [categories](writing-feeds.html#categories) |
+| `filters` | *(optional)* exclude by `exclude_uids`, `exclude_cve`, `exclude_categories`, `exclude_tags`. Categories are a closed list — e.g. `hardening` (TLS / headers / legacy protocols), `default-credentials` (login attempts), `exposure`; see [categories](writing-feeds.html#categories) |
 | `oob` | *(optional)* `enabled`, `host`, `port` — per-scan OOB callback server |
 | `credentials` | *(optional)* `username`, `password`, `token` for authenticated feeds — see below |
 
@@ -89,4 +117,19 @@ confidence in `[0,1]`, a [QoD score](writing-feeds.html#confidence--qod), and ev
 {: .note }
 > Confidence is `confidence_base + confidence_delta`, clamped to `[0, 1]`. The QoD reflects *how*
 > the detection was proven — see [Writing feeds](writing-feeds.html).
+
+## Performance
+
+At the default concurrency (`5`) with a 10 s step timeout, a scan of about 50 services against
+the full feed set runs thousands of tasks. Rough wall-clock times:
+
+| Concurrency | Local network | Remote / WAN |
+|-------------|---------------|--------------|
+| 5 (default) | 10–20 min | 20–40 min |
+| 20 | 3–6 min | 8–15 min |
+| 50 | 1–3 min | 3–8 min |
+
+Most of the time goes to step timeouts against services that don't answer the way a feed
+expects. Raise `concurrency` (up to 100) and narrow `tests` to the products you run to speed up
+large scans.
 {% endraw %}
