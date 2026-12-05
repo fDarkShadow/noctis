@@ -14,6 +14,9 @@ DIR825_MODE=useronly only User has an empty password; Admin has one set (the
 DIR825_MODE=ctldrop  Admin has an empty password, and a login with any other
                      password gets no reply (connection closed) — the feed
                      reports at QoD 75 (control unanswered).
+DIR825_MODE=othermodel  like vuln, but the login page names another router
+                     built on the same webproc firmware — reported without
+                     the CVE.
 DIR825_MODE=anypass  every password is accepted (broken auth / honeypot) —
                      the feed's random-password control must drop it.
 DIR825_MODE=patched  both accounts have a password set: the empty password is
@@ -94,7 +97,10 @@ class Handler(BaseHTTPRequestHandler):
         sid = "%08x" % random.getrandbits(32)
         token = str(random.randint(100000000, 999999999))
         SESSIONS[sid] = token
-        self._send(200, LOGIN % (token, error),
+        page = LOGIN % (token, error)
+        if MODE == "othermodel":
+            page = page.replace("D-LINK CORPORATION, INC | WIRELESS ROUTER | DIR-825", "ZXHN H108N")
+        self._send(200, page,
                    cookies=("sessionid=%s; path=/" % sid,
                             "xxid=%d; path=/" % random.randint(1000, 99999)))
 
@@ -114,7 +120,7 @@ class Handler(BaseHTTPRequestHandler):
             return False
         if MODE == "anypass":
             return True
-        if MODE in ("vuln", "ctldrop"):
+        if MODE in ("vuln", "ctldrop", "othermodel"):
             return password == ""
         if MODE == "useronly":
             return password == "" if user == "User" else password == SET_PASSWORD
