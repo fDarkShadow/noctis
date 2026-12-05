@@ -588,6 +588,7 @@ group "default" {
     "simplehelp-mock",
     "simplehrm-mock",
     "sitecore-mock",
+    "skalinks-mock",
     "skybox-view-mock",
     "smartermail-52691-mock",
     "smartermail-mock",
@@ -5974,6 +5975,15 @@ target "sitecore-mock" {
   context    = "../docker/sitecore-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitecore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "skalinks-mock" {
+  name       = "skalinks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/skalinks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/skalinks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
