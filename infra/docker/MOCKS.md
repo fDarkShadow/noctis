@@ -523,6 +523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## espocrm-mock
 - espocrm/espocrm-installer-reinstall-xss
 
+## esva-mock
+- esva/CVE-2012-10046
+
 ## etcd-mock
 - general/etcd-unauth
 
