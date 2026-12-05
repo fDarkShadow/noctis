@@ -154,6 +154,7 @@ group "default" {
     "dns-mock",
     "docker-api-mock",
     "dokeos-mock",
+    "dokuwiki-1960-mock",
     "dolibarr-mock",
     "dotnetnuke-mock",
     "dragonfly-mock",
@@ -1999,6 +2000,15 @@ target "dokeos-mock" {
   context    = "../docker/dokeos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokeos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dokuwiki-1960-mock" {
+  name       = "dokuwiki-1960-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokuwiki-1960-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokuwiki-1960-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
