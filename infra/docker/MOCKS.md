@@ -353,6 +353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cotonti-mock
 - cotonti/CVE-2013-4789
 
+## coturn-mock
+- coturn/CVE-2018-4056
+
 ## couchdb-erlang-mock
 - couchdb/CVE-2022-24706
 

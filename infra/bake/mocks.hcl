@@ -116,6 +116,7 @@ group "default" {
     "confluence-ssti-mock",
     "consul-mock",
     "cotonti-mock",
+    "coturn-mock",
     "couchdb-erlang-mock",
     "couchdb-mock",
     "cpanel-whm-mock",
@@ -1738,6 +1739,15 @@ target "cotonti-mock" {
   context    = "../docker/cotonti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cotonti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coturn-mock" {
+  name       = "coturn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coturn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coturn-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
