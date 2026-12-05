@@ -1633,6 +1633,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-1965-mock
 - struts/CVE-2013-1965
 
+## struts-1966-mock
+- struts/s2-013-s2-014-includeparams-ognl
+
 ## struts-2248-mock
 - struts/struts-s2-016-s2-017-ognl-redirect
 

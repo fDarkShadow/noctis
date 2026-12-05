@@ -576,6 +576,7 @@
   "struts/CVE-2021-31805.yaml": "10a7160a5997bb31d2ef97aa089c866a3f1de95155c458549571cf5ac362d7ec",
   "struts/CVE-2023-50164.yaml": "5237f7493f952a47b352dfe78384a8a75c23d005eb0beede0b74ddff350a13aa",
   "struts/CVE-2024-53677.yaml": "185239ad95d98fb64fdaa5aa981a98193454f35c0558f402ede5120fb3f40043",
+  "struts/s2-013-s2-014-includeparams-ognl.yaml": "caaddd8ab3549637d5fed81077f136f845a1fcbc27c58502007907ac769f2f44",
   "struts/struts-s2-016-s2-017-ognl-redirect.yaml": "5c7ef644175d1b0d0a3ac97ff29f3a8d10e856f09b1ff76f3d5320dcc3e07dd2",
   "subversion/CVE-2004-0413.yaml": "b73bae8f61496f68cc27e10024bf5836affb5b4dbfd515ec551f1176a90839c4",
   "sunny-webbox/CVE-2015-3964.yaml": "4fcb7a03c84583cb1c082c5b11725d8c6724a7f2d1a279820fedcc8aa5556304",
