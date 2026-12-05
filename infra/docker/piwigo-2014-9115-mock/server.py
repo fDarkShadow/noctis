@@ -18,8 +18,12 @@
 #   vuln       : errors printed — EXTRACTVALUE echoes '~<sum>', SLEEP(n) sleeps n s.
 #   vuln_blind : output buffering on — same SQL behaviour, but every rate answers 302.
 #   patched    : 2.6.4+ — non-digit rates are dropped, 302 at once.
-#   tarpit     : not Piwigo's bug — every rate value containing SLEEP is delayed by the
-#                same 8 s (WAF/IPS tarpit); must not be reported.
+#   tarpit     : not Piwigo's bug — every rate value with a non-zero SLEEP is delayed by
+#                the same 8 s (WAF/IPS tarpit; the SLEEP(0) baseline stays fast, so the
+#                per-delay windows have to reject it); must not be reported.
+# The home page only lists albums, as Piwigo's does; picture links (flat form
+# picture.php?/<id>) are on the "all photos" page index.php?/categories/flat. Photo 1 does not
+# exist (a probe of the default /1/category/1 gets the 404).
 # PIWIGO_DIR   : install base ("" = web root, e.g. "/piwigo").
 import os
 import re
@@ -34,14 +38,19 @@ MODE = os.environ.get("PIWIGO_MODE", "patched")
 BASE = os.environ.get("PIWIGO_DIR", "").rstrip("/")
 IMAGE, CAT = "7", "2"
 
-HOME = ("<!DOCTYPE html>\n<html lang=\"en\"><head>\n"
+PAGE = ("<!DOCTYPE html>\n<html lang=\"en\"><head>\n"
         "<meta name=\"generator\" content=\"Piwigo (aka PWG), see piwigo.org\">\n"
-        "<title>Home</title></head><body id=\"theCategoryPage\">\n"
-        "<ul class=\"thumbnails\" id=\"thumbnails\"><li>"
-        f"<a href=\"picture.php?/{IMAGE}/category/{CAT}\">"
-        "<img src=\"i.php?/upload/2014/11/20/x-th.jpg\" alt=\"x\"></a></li></ul>\n"
+        "<title>{title}</title></head><body id=\"theCategoryPage\">\n{content}\n"
         "<div id=\"copyright\">Powered by <a href=\"http://piwigo.org\">Piwigo</a></div>\n"
         "</body></html>\n")
+HOME = PAGE.format(title="Home", content=(
+    "<ul class=\"thumbnailCategories\"><li><div class=\"thumbnailCategory\">"
+    f"<a href=\"index.php?/category/{CAT}\"><img src=\"i.php?/upload/2014/11/20/x-th.jpg\">"
+    "</a></div></li></ul>"))
+FLAT = PAGE.format(title="All photos", content=(
+    "<ul class=\"thumbnails\" id=\"thumbnails\"><li>"
+    f"<a href=\"picture.php?/{IMAGE}\"><img src=\"i.php?/upload/2014/11/20/x-th.jpg\" "
+    "alt=\"x\"></a></li></ul>"))
 
 XPATH = re.compile(r"extractvalue\(1,concat\(0x7e,\(SELECT (\d+)\+(\d+)\)\)\)", re.I)
 SLEEP = re.compile(r"SLEEP\((\d+)\)", re.I)
@@ -67,7 +76,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _redirect(self, error=None):
-        url = f"picture.php?/{IMAGE}/category/{CAT}"
+        url = f"picture.php?/{IMAGE}"
         if error is None or MODE == "vuln_blind":
             self._send(302, "", extra=[("Location", url)])
             return
@@ -78,7 +87,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _rate(self, rate):
         if MODE == "tarpit":
-            if SLEEP.search(rate):
+            m = SLEEP.search(rate)
+            if m and int(m.group(1)) > 0:
                 time.sleep(8)
             self._redirect()
             return
@@ -109,13 +119,13 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         path = parts.path
         if path in ("/", BASE + "/", BASE + "/index.php"):
-            self._send(200, HOME)
+            self._send(200, FLAT if parts.query.startswith("/categories/flat") else HOME)
             return
         if path != BASE + "/picture.php":
             self._send(404, "Not found", "text/plain")
             return
         q = parts.query
-        if not re.match(r"/" + IMAGE + r"/category/" + CAT + r"(&|$)", q):
+        if not re.match(r"/" + IMAGE + r"(/category/" + CAT + r")?(&|$)", q):
             self._send(404, "The requested image does not exist")
             return
         if parse_qs(q).get("action", [""])[0] == "rate" and self.command == "POST":
@@ -125,7 +135,8 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self._rate(rate)
             return
-        self._send(200, HOME.replace("theCategoryPage", "thePicturePage"))
+        self._send(200, PAGE.format(title="x", content="picture").replace(
+            "theCategoryPage", "thePicturePage"))
 
     def do_GET(self):
         self._route()
