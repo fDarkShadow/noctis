@@ -11,7 +11,9 @@ The FTP component (CVE-2009-4769 / CVE-2009-4770) listens on HTTPDX_FTP_PORT (21
 and greets with `220 httpdx/<version> (Win32)`, the banner Metasploit fingerprints.
 Vuln mode keeps the shipped `moderator` / `pass123` account; patched mode has the
 moderator password changed (530). HTTPDX_FTP_MODE=acceptall accepts any password
-(an accept-any server the feed's random-password control must catch).
+(an accept-any server the feed's random-password control must catch);
+HTTPDX_FTP_MODE=lock_after_login closes every connection once a login worked, so
+the control login cannot run (restart the mock between scans).
 The tolog() format string is never reproduced either.
 """
 import os
@@ -25,6 +27,7 @@ VERSION = os.environ.get("HTTPDX_VERSION") or ("1.4" if VULN_MODE else "1.4.4")
 
 FTP_PORT = int(os.environ.get("HTTPDX_FTP_PORT", "21"))
 FTP_MODE = os.environ.get("HTTPDX_FTP_MODE", "")
+FTP_STATE = {"logged_once": False}
 FTP_ACCOUNTS = {"moderator": "pass123"} if VULN_MODE else {"moderator": "S3cure-Changed!"}
 
 
@@ -33,6 +36,8 @@ class FtpHandler(socketserver.StreamRequestHandler):
         self.wfile.write((line + "\r\n").encode())
 
     def handle(self):
+        if FTP_MODE == "lock_after_login" and FTP_STATE["logged_once"]:
+            return
         self._say("220 httpdx/%s (Win32)" % VERSION)
         user, logged = None, False
         for raw in self.rfile:
@@ -47,6 +52,7 @@ class FtpHandler(socketserver.StreamRequestHandler):
                     FTP_MODE == "acceptall" or FTP_ACCOUNTS.get(user) == arg)
                 if ok:
                     logged = True
+                    FTP_STATE["logged_once"] = True
                     self._say("230 User %s logged in." % user)
                 else:
                     self._say("530 Login incorrect.")
