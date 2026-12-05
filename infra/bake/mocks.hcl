@@ -12,6 +12,7 @@ group "default" {
     "adobe-aem-mock",
     "advantech-mock",
     "airflow-13927-mock",
+    "airlink101-skyipcam-mock",
     "airlive-mock",
     "ajaxportal-mock",
     "alcatel-omnipcx-3010-mock",
@@ -767,6 +768,15 @@ target "airflow-13927-mock" {
   context    = "../docker/airflow-13927-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airflow-13927-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "airlink101-skyipcam-mock" {
+  name       = "airlink101-skyipcam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/airlink101-skyipcam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/airlink101-skyipcam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
