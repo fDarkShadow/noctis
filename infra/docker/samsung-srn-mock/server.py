@@ -4,7 +4,7 @@
 
 Web Viewer 1.0.0.193 serves the file named by `path` from the undocumented
 page /cslog_export.php without authentication:
-    GET /cslog_export.php?path=//etc/passwd
+    GET /cslog_export.php?path=/etc/passwd&file=passwd
 The mock serves canned files only — the host's files are never read. An absent
 file answers "File not found" (the error text the Metasploit module checks).
 
