@@ -2044,6 +2044,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - twonky/CVE-2025-13315
 
 ## typo3-mock
+- typo3/CVE-2005-4875
 - typo3/typo3-core-sa-2011-001
 
 ## uaepd-mock

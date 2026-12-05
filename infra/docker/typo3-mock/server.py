@@ -19,15 +19,55 @@ TYPO3_MODE (env):
   tarpit   no TYPO3 delay at all, but every login POST is slowed by the same
            6 s (WAF / reverse-proxy rate limiting): must stay clean
   nodelay  a login page that never delays a failed login: must stay clean
+
+TYPO3_PHPCHECK (env, independent of TYPO3_MODE) — misc/phpcheck/index.php
+debug script (CVE-2005-4875), served under TYPO3_PHPCHECK_DIR (default ""):
+  none     (default) no such script: 404
+  open     TYPO3 <= 3.8.0 incfile.php: on any GET parameter, the getIndpEnv()
+           table (QUERY_STRING echoed) followed by phpinfo()
+  guarded  TYPO3 4.x incfile.php: die() for clients outside 192.168/127.0.0.1
+           (the scanner is treated as such a client)
+  static   a saved copy of an "open" page (the query string is not echoed):
+           must stay clean
 """
+import html
 import os
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from mocklib import serve
 
 MODE = os.environ.get("TYPO3_MODE", "patched")
+PHPCHECK = os.environ.get("TYPO3_PHPCHECK", "none")
+PHPCHECK_PATH = os.environ.get("TYPO3_PHPCHECK_DIR", "") + "/misc/phpcheck/index.php"
+
+PHPCHECK_DIE = ("In the source distribution of TYPO3, this script is disabled by a die() function call."
+                "<br/><b>Fix:</b> Open the file misc/phpcheck/incfile.php and remove/out-comment the line "
+                "that outputs this message!")
+
+PHPINFO = """<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "DTD/xhtml1-transitional.dtd">
+<html><head>
+<style type="text/css">
+body {background-color: #ffffff; color: #000000;}
+</style>
+<title>phpinfo()</title></head>
+<body><div class="center">
+<table border="0" cellpadding="3" width="600">
+<tr class="h"><td>
+<h1 class="p">PHP Version 4.4.0</h1>
+</td></tr>
+</table><br />
+<table border="0" cellpadding="3" width="600">
+<tr><td class="e">System </td><td class="v">Linux web1 2.6.12 #1 SMP i686 </td></tr>
+<tr><td class="e">Server API </td><td class="v">Apache 2.0 Handler </td></tr>
+</table><br />
+<h2>PHP Variables</h2>
+<table border="0" cellpadding="3" width="600">
+<tr><td class="e">_SERVER["SCRIPT_FILENAME"]</td><td class="v">{sfn}</td></tr>
+<tr><td class="e">_SERVER["QUERY_STRING"]</td><td class="v">{qs}</td></tr>
+</table><br />
+</div></body></html>"""
 
 LOGIN_PAGE = """<?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -86,8 +126,40 @@ class Handler(BaseHTTPRequestHandler):
     def _route(self):
         return self.path.split("?", 1)[0]
 
+    def _phpcheck(self):
+        """misc/phpcheck/index.php -> incfile.php (TYPO3_3-8-0 / TYPO3_4-0-0)."""
+        qs = self.path.split("?", 1)[1] if "?" in self.path else ""
+        if PHPCHECK == "guarded":
+            self._send(200, PHPCHECK_DIE)
+            return
+        if PHPCHECK == "static":
+            qs = "arg1,arg2,arg3&p1=parameter1&p2[key]=value"
+        elif not qs and not self.headers.get("Referer"):
+            self._send(200, '<a href="index.php?arg1,arg2,arg3&p1=parameter1&p2[key]=value#link1" '
+                            'name="link1">Click this link to start the test.</a><BR>')
+            return
+        host = self.headers.get("Host") or ""
+        sfn = "/var/www/html" + PHPCHECK_PATH
+        q = html.escape(unquote(qs))
+        env = [("HTTP_HOST", host), ("TYPO3_HOST_ONLY", host.split(":")[0]),
+               ("TYPO3_PORT", host.split(":")[1] if ":" in host else ""),
+               ("QUERY_STRING", q), ("REQUEST_URI", html.escape(PHPCHECK_PATH + "?" + unquote(qs))),
+               ("SCRIPT_NAME", PHPCHECK_PATH), ("TYPO3_DOCUMENT_ROOT", "/var/www/html"),
+               ("SCRIPT_FILENAME", sfn), ("REMOTE_ADDR", self.client_address[0])]
+        rows = "".join('<tr><td><font face="Verdana,Arial" size="1">%s</font></td><td>'
+                       '<font face="Verdana,Arial" size="1" color=red>%s<BR></font></td></tr>' % (k, v)
+                       for k, v in env)
+        body = ("<H3>t3lib_div::getIndpEnv()</H3><p>These are 'system variables' returned from "
+                "t3lib_div::getIndpEnv() and should be universal for any server configuration:</p>"
+                "<table border=1 cellpadding=1 cellspacing=0 bgcolor=white>" + rows + "</table>"
+                "<HR><a name=\"link1\"></a>"
+                + PHPINFO.replace("{sfn}", sfn).replace("{qs}", q))
+        self._send(200, body)
+
     def do_GET(self):
-        if self._route() in ("/typo3/index.php", "/typo3/"):
+        if PHPCHECK != "none" and self._route() == PHPCHECK_PATH:
+            self._phpcheck()
+        elif self._route() in ("/typo3/index.php", "/typo3/"):
             self._send(200, self._page())
         else:
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
