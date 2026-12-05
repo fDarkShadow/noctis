@@ -410,6 +410,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
 
+## dd-wrt-mock
+- dd-wrt/CVE-2009-2765
+
 ## deluxebb-mock
 - deluxebb/CVE-2009-1033
 
