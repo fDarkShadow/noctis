@@ -371,6 +371,7 @@ group "default" {
     "lighttpd-mock",
     "linear-emerge-7256-mock",
     "linknat-vos-mock",
+    "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-mock",
     "livelycart-mock",
@@ -4073,6 +4074,15 @@ target "linknat-vos-mock" {
   context    = "../docker/linknat-vos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linknat-vos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linkspheric-mock" {
+  name       = "linkspheric-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linkspheric-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linkspheric-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

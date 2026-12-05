@@ -1140,6 +1140,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linknat-vos-mock
 - linknat-vos/CVE-2025-34118
 
+## linkspheric-mock
+- linkspheric/CVE-2009-3510
+
 ## linksys-17411-mock
 - linksys/CVE-2017-17411
 
