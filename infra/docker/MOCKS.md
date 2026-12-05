@@ -655,6 +655,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
 
+## fonality-trixbox-mock
+- fonality-trixbox/CVE-2014-5110
+- fonality-trixbox/CVE-2014-5112
+
 ## forgerock-openam-mock
 - forgerock-openam/CVE-2021-35464
 

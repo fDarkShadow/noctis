@@ -216,6 +216,7 @@ group "default" {
     "finger-mock",
     "fitnesse-mock",
     "flexwatch-mock",
+    "fonality-trixbox-mock",
     "forgerock-openam-mock",
     "forticlientems-21643-mock",
     "forticlientems-mock",
@@ -2648,6 +2649,15 @@ target "flexwatch-mock" {
   context    = "../docker/flexwatch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flexwatch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fonality-trixbox-mock" {
+  name       = "fonality-trixbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fonality-trixbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fonality-trixbox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
