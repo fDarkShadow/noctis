@@ -381,6 +381,7 @@ group "default" {
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
     "mikrotik-winbox-mock",
+    "milesight-mock",
     "minio-mock",
     "mirth-connect-mock",
     "mobileiron-mock",
@@ -4077,6 +4078,15 @@ target "mikrotik-winbox-mock" {
   context    = "../docker/mikrotik-winbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mikrotik-winbox-mock:${variant}"]
+}
+
+target "milesight-mock" {
+  name       = "milesight-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/milesight-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/milesight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "minio-mock" {
