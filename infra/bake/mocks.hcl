@@ -755,6 +755,7 @@ group "default" {
     "wikiwebhelp-mock",
     "wincc-mock",
     "wing-ftp-mock",
+    "wordpress-2762-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
     "wordpress-wpss-mock",
@@ -7475,6 +7476,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2762-mock" {
+  name       = "wordpress-2762-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2762-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2762-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
