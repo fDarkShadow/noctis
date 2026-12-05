@@ -568,6 +568,7 @@ group "default" {
     "siemens-scalance-mock",
     "simple-ads-manager-mock",
     "simplehelp-mock",
+    "simplehrm-mock",
     "sitecore-mock",
     "skybox-view-mock",
     "smartermail-52691-mock",
@@ -5759,6 +5760,15 @@ target "simplehelp-mock" {
   context    = "../docker/simplehelp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simplehelp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simplehrm-mock" {
+  name       = "simplehrm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simplehrm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simplehrm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
