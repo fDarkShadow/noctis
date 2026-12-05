@@ -657,6 +657,7 @@ group "default" {
     "terramaster-9328-mock",
     "terramaster-mock",
     "thinkphp-20062-mock",
+    "tiger-dms-mock",
     "tinyweb-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
@@ -6571,6 +6572,15 @@ target "thinkphp-20062-mock" {
   context    = "../docker/thinkphp-20062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thinkphp-20062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tiger-dms-mock" {
+  name       = "tiger-dms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tiger-dms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tiger-dms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
