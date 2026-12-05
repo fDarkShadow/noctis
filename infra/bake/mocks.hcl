@@ -666,6 +666,7 @@ group "default" {
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
+    "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
     "webgrind-mock",
@@ -6598,6 +6599,15 @@ target "wd-mycloud-17560-mock" {
   context    = "../docker/wd-mycloud-17560-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-17560-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mycloud-9951-mock" {
+  name       = "wd-mycloud-9951-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-9951-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-9951-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
