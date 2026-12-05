@@ -3,7 +3,7 @@
 
 AWStats Totals 1.0 - 1.14 sorts its per-site table with
     usort($rows, create_function('$a,$b', '... $a["' . $sort . '"] ...'))
-where $sort = $_GET['sort'], unfiltered: `"].<expr>.exit().$a["` closes the
+where $sort = $_GET['sort'], unfiltered: `"].<expr>.$a["` closes the
 array key and <expr> runs when usort() first calls the comparator (only with
 two or more rows). 1.15+ only accepts a known column name.
 
@@ -11,6 +11,8 @@ Modes (AWSTATS_TOTALS_MODE):
   vuln     evaluates the injected exit("NOCTIS".(a*b)) like PHP would
            (prints the string, ends the script); any other non-column value
            gives a PHP parse error.
+  magicq   vulnerable, but magic_quotes_gpc is on: `"` arrives as `\"`, so
+           only the quote-free `{${exit(strval(a*b))}}` form runs.
   single   vulnerable code but only one site in the table: usort() never calls
            the comparator, so nothing runs (normal page).
   reflect  echoes the raw sort value in the column links, never evaluates it
@@ -38,6 +40,8 @@ ROWS = [
     ("www.example.org", 1204, 811, 5230, 20411, "1.21 GB"),
     ("shop.example.org", 377, 254, 1802, 6013, "402.77 MB"),
 ]
+
+INTERP = re.compile(r'^\{\$\{exit\(strval\((\d+)\*(\d+)\)\)\}\}$')
 
 INJECT = re.compile(
     r'^"\]\.exit\("NOCTIS"\.\((\d+)\*(\d+)\)\)\.\$a\["$')
@@ -78,9 +82,15 @@ class Handler(BaseHTTPRequestHandler):
         qs = parse_qs(url.query, keep_blank_values=True)
         sort = qs.get("sort", ["bandwidth"])[0]
 
-        if MODE == "vuln" and sort not in COLUMNS:
+        if MODE in ("vuln", "magicq") and sort not in COLUMNS:
+            if MODE == "magicq":
+                sort = sort.replace("\\", "\\\\").replace('"', '\\"').replace("'", "\\'")
             m = INJECT.match(sort)
-            if m:
+            mi = INTERP.match(sort)
+            if mi:
+                # "{${exit(strval(a*b))}}" interpolation: exit() prints the product.
+                self._send(200, "%d" % (int(mi.group(1)) * int(mi.group(2))))
+            elif m:
                 # exit(<string>) prints the string and ends the script.
                 self._send(200, "NOCTIS%d" % (int(m.group(1)) * int(m.group(2))))
             else:
