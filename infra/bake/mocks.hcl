@@ -150,6 +150,7 @@ group "default" {
     "dlink-dir3040-mock",
     "dlink-dir823g-mock",
     "dlink-dir850l-telnet-mock",
+    "dlink-dir8xx-16190-mock",
     "dlink-dir8xx-mock",
     "dlink-dns320-16057-mock",
     "dlink-dns320-25506-mock",
@@ -2039,6 +2040,15 @@ target "dlink-dir850l-telnet-mock" {
   context    = "../docker/dlink-dir850l-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir850l-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir8xx-16190-mock" {
+  name       = "dlink-dir8xx-16190-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir8xx-16190-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir8xx-16190-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
