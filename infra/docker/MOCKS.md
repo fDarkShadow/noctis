@@ -1256,6 +1256,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
 
+## novell-zam-mock
+- novell-zenworks-asset-management/CVE-2012-4933
+
 ## novell-zenworks-mock
 - novell-zenworks/CVE-2015-0779
 
