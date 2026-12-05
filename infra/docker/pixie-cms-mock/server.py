@@ -23,13 +23,16 @@ PIXIE_MODE:
   vuln         Pixie 1.01: Referer injectable, x reflected raw.
   magicquotes  Pixie 1.01 under PHP magic_quotes_gpc: x's quote comes back as \\".
   patched      Pixie 1.02+: Referer escaped, x reduced to letters/digits/dashes.
-  static       a Pixie page that always prints the bare NASL-style payload
+  static       a Pixie page that always prints the bare well-known payload
                "><script>alert(document.cookie)</script> and is not injectable.
   tarpit       patched Pixie behind a filter that delays EVERY request carrying
                a quote in its Referer by 5 s (same delay whatever SLEEP asks).
   other        not Pixie (no "Pixie Powered", no bb2_screener_ cookie), same
                raw reflection and injectable Referer — must not be reported.
 PIXIE_DIR: install directory (default /cms; "" = web root).
+PIXIE_STATUS: HTTP status of the Pixie page (default 200). 404 models Pixie's own
+  "not found" page (clean URLs on, blank install, blog page removed): index.php sends
+  it after referral() ran and with the same template and body class.
 """
 import os
 import re
@@ -41,6 +44,7 @@ from mocklib import serve
 
 MODE = os.environ.get("PIXIE_MODE", "patched")
 DIR = os.environ.get("PIXIE_DIR", "/cms").rstrip("/")
+STATUS = int(os.environ.get("PIXIE_STATUS", "200"))
 
 SLEEP_SHAPE = re.compile(
     r"'=CONCAT\(\(SELECT 1 FROM \(SELECT SLEEP\((\d+)\)\)noctis\),"
@@ -130,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
             cls += '"><script>alert(document.cookie)</script><b class="'
         powered = "Pixie Powered (www.getpixie.co.uk)" if MODE != "other" else "Site engine"
         generator = "Pixie 1.01 - Copyright (C) 2006 - 2009." if MODE != "other" else "SiteEngine"
-        self._send(200, PAGE.format(powered=powered, generator=generator, bodyclass=cls))
+        self._send(STATUS, PAGE.format(powered=powered, generator=generator, bodyclass=cls))
 
     def do_HEAD(self):
         self.do_GET()
