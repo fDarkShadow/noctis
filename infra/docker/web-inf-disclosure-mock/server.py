@@ -55,7 +55,7 @@ NOT_FOUND = """<html><head><title>404 Not Found</title></head><body>
 # trailing blanks, compact one-line <servlet> elements.
 WEB_XML_ROOT = (
     '<?xml version="1.0" encoding="UTF-8"?>\r\n'
-    "<web-app \r\n"
+    "<web-app\r\n"
     '    xmlns="http://java.sun.com/xml/ns/javaee"\r\n'
     '    version="2.5">\r\n'
     "  <context-param><param-name>secret</param-name>"
