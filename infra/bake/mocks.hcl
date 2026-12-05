@@ -50,6 +50,7 @@ group "default" {
     "barracuda-esg-mock",
     "barracuda-mock",
     "belkin-mock",
+    "beward-mock",
     "beyondtrust-mock",
     "bigip-22986-mock",
     "bigip-46747-mock",
@@ -1117,6 +1118,15 @@ target "belkin-mock" {
   context    = "../docker/belkin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/belkin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beward-mock" {
+  name       = "beward-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beward-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beward-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
