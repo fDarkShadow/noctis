@@ -194,8 +194,8 @@ steps:
         exposed_urls: exposed.reduce(|s, v| if s == "" { v } else { s + ", " + v }, "")
       }
 
-  # Branch 1 — deserialization sink confirmed (QoD 97: same proof level as the URLDNS
-  # OOB branch of jboss/CVE-2017-12149 — the server provably deserialized our object).
+  # Branch 1 — deserialization sink confirmed (QoD 97: the server provably deserialized our
+  # object — same probe as jboss/CVE-2017-12149 on /invoker/readonly).
   - id: confirm-deserialization
     action: match
     source: verdict.deserializes
