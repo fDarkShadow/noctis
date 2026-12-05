@@ -190,7 +190,11 @@ impl ScanManager {
             }
         }
 
-        let runner = Arc::new(Runner::new(oob).with_credentials(request.credentials.clone()));
+        let runner = Arc::new(
+            Runner::new(oob)
+                .with_credentials(request.credentials.clone())
+                .with_services(request.services.clone()),
+        );
         let semaphore = Arc::new(Semaphore::new(request.concurrency));
         let cancel = CancellationToken::new();
         let host = Arc::new(request.host.clone());

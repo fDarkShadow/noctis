@@ -124,6 +124,7 @@ Expression helpers available in `match`/`script` include string/regex/byte funct
 | `{{oob_enabled}}` | `true` when `--oob` is configured |
 | `{{cred_enabled}}` | `true` when the scan request carries `credentials`, `false` otherwise |
 | `{{cred_username}}` / `{{cred_password}}` / `{{cred_token}}` | The request's `credentials` fields — each set only when supplied |
+| `service_ports` | Map of every service in the scan request to its port, e.g. `#{telnet: 23, snmp: 161}` (first port per name; always set, empty without services). Read it in a `script`: `if "snmp" in service_ports { service_ports["snmp"] } else { 161 }` — for a feed that runs on one service but must reach another one of the same host |
 
 ## Authenticated feeds
 

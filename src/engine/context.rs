@@ -6,7 +6,7 @@ use serde_json::Value;
 use crate::checks::raw_socket::Conn;
 use crate::model::finding::Finding;
 use crate::oob::OobServer;
-use crate::scan::request::Credentials;
+use crate::scan::request::{Credentials, DiscoveredService};
 
 /// Placeholder substituted for a credential secret in findings and logs.
 pub const REDACTED: &str = "<redacted>";
@@ -134,6 +134,22 @@ impl Context {
         };
     }
 
+    /// Inject `service_ports`: a map from each service name of the scan request
+    /// to its port (the first one listed when a name appears twice), e.g.
+    /// `#{telnet: 23, snmp: 161}`. Always set (empty map without services), so a
+    /// feed that runs on one service can reach another discovered one (a Telnet
+    /// feed reading the device's SNMP agent) instead of hardcoding its port.
+    /// Call before `seed_vars()` so a feed's `vars:` cannot shadow it.
+    pub fn inject_service_ports(&mut self, services: &[DiscoveredService]) {
+        let mut map = serde_json::Map::new();
+        for s in services {
+            map.entry(s.service.clone())
+                .or_insert_with(|| Value::Number(s.port.into()));
+        }
+        self.vars
+            .insert("service_ports".to_string(), Value::Object(map));
+    }
+
     /// `true` when credentials with at least one secret value were injected.
     pub fn has_secrets(&self) -> bool {
         !self.secrets.is_empty()
@@ -184,6 +200,37 @@ impl Context {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn svc(port: u16, service: &str, protocol: &str) -> DiscoveredService {
+        DiscoveredService {
+            port,
+            service: service.to_string(),
+            protocol: protocol.to_string(),
+        }
+    }
+
+    #[test]
+    fn service_ports_maps_each_service_to_its_first_port() {
+        let mut ctx = Context::new("127.0.0.1", Some(2323), "telnet", None);
+        ctx.inject_service_ports(&[
+            svc(2323, "telnet", "tcp"),
+            svc(1161, "snmp", "udp"),
+            svc(1162, "snmp", "udp"),
+        ]);
+        let script = r#"if "snmp" in service_ports { service_ports["snmp"] } else { 161 }"#;
+        let v = crate::expr::eval_script(script, &mut ctx.vars, "t").unwrap();
+        assert_eq!(v, serde_json::json!(1161));
+        assert_eq!(ctx.vars["service_ports"]["telnet"], serde_json::json!(2323));
+    }
+
+    #[test]
+    fn service_ports_is_an_empty_map_without_services() {
+        let mut ctx = Context::new("127.0.0.1", Some(23), "telnet", None);
+        ctx.inject_service_ports(&[]);
+        let script = r#"if "snmp" in service_ports { service_ports["snmp"] } else { 161 }"#;
+        let v = crate::expr::eval_script(script, &mut ctx.vars, "t").unwrap();
+        assert_eq!(v, serde_json::json!(161));
+    }
 
     fn creds(user: Option<&str>, pw: Option<&str>, tok: Option<&str>) -> Credentials {
         Credentials {
