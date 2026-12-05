@@ -12,11 +12,16 @@ Modes (TCPDB_MODE):
   vuln          TCPDB 3.8, user/index.php open to anonymous requests.
   vuln_hidden   main.php names TCPDB without a version; user/ open.
   vuln_list     TCPDB 3.8, user/ open; the page has no level field, only the
-                account list (edit/delete links) and the add-user form.
-  vuln_noproof  TCPDB 3.8, user/ blocked (403) -> only the version fallback.
-  patched       hypothetical later TCPDB 4.0: user/ shows a plain login form.
-  redirect      TCPDB 4.0: user/ redirects anonymous requests to the login.
-  catchall      TCPDB 4.0 behind a front controller that answers every page
+                account list (index.php?action=edit&id=N links) and the
+                add-user form.
+  vuln_noproof  TCPDB 3.8, user/index.php missing (404) -> only the version
+                fallback can fire.
+  patched       TCPDB 3.8 with the user/ area locked down: user/index.php shows
+                a plain login form (with a "group" select, which is not an
+                access-level field of an admin page).
+  redirect      TCPDB 3.8, user/ redirects anonymous requests to the login.
+  locked        TCPDB 3.8, user/ refused with 403 (e.g. HTTP auth in front).
+  catchall      TCPDB 3.8 behind a front controller that answers every page
                 under user/ with the admin page (the feed's control must
                 suppress it).
   other         not TCPDB: generic PHP site whose user/ page is an admin page
@@ -31,10 +36,7 @@ from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("TCPDB_MODE", "patched")
 BASE = os.environ.get("TCPDB_DIR", "/tcpdb").rstrip("/")
-VERSION = {
-    "vuln": "3.8", "vuln_list": "3.8", "vuln_noproof": "3.8", "patched": "4.0",
-    "redirect": "4.0", "catchall": "4.0",
-}.get(MODE, "")
+VERSION = "" if MODE in ("vuln_hidden", "other") else "3.8"
 
 ADMIN_PAGE = (
     "<html><head><title>User Manager</title></head><body>\n"
@@ -51,16 +53,20 @@ ADMIN_PAGE = (
     "<input type=\"submit\" value=\"Add\"></form>\n</body></html>"
 )
 
-# Same page without the level field: only the record links mark it as admin.
+# Same page without the level field and with front-controller record links:
+# only the action=edit/delete links mark it as an admin page.
 LIST_PAGE = ADMIN_PAGE.replace(
     "Level: <select name=\"level\"><option value=\"1\">Administrator</option>"
-    "<option value=\"2\">User</option></select><br>\n", "")
+    "<option value=\"2\">User</option></select><br>\n", "").replace(
+    "edit.php?id=1", "index.php?action=edit&amp;id=1").replace(
+    "delete.php?id=1", "index.php?action=delete&amp;id=1")
 
 LOGIN_PAGE = (
     "<html><head><title>Login</title></head><body>\n"
     "<form method=\"post\" action=\"../login.php\">\n"
     "Username: <input type=\"text\" name=\"username\"><br>\n"
     "Password: <input type=\"password\" name=\"password\"><br>\n"
+    "Group: <select name=\"group\"><option>Staff</option></select><br>\n"
     "<input type=\"submit\" value=\"Login\"></form>\n</body></html>"
 )
 
@@ -106,8 +112,10 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, LOGIN_PAGE)
             elif MODE == "redirect":
                 self._send(302, "", extra={"Location": BASE + "/login.php"})
-            else:
+            elif MODE == "locked":
                 self._send(403, "<h1>Forbidden</h1>")
+            else:
+                self._send(404, "<h1>Not Found</h1>")
         elif MODE == "catchall" and path.startswith(BASE + "/user/"):
             self._send(200, ADMIN_PAGE)
         else:
