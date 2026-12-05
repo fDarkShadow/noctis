@@ -607,6 +607,7 @@ group "default" {
     "teamcity-mock",
     "teamcity-token-mock",
     "telerik-report-mock",
+    "telestar-airmusic-mock",
     "telestar-radio-mock",
     "telnet-mock",
     "terramaster-13329-mock",
@@ -6064,6 +6065,15 @@ target "telerik-report-mock" {
   context    = "../docker/telerik-report-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telerik-report-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telestar-airmusic-mock" {
+  name       = "telestar-airmusic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telestar-airmusic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telestar-airmusic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
