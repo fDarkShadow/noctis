@@ -466,6 +466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokeos-mock
 - dokeos/CVE-2013-6341
 
+## dokuwiki-1960-mock
+- dokuwiki/CVE-2009-1960
+
 ## dolibarr-mock
 - dolibarr/dolibarr-404-mult-vuln
 
