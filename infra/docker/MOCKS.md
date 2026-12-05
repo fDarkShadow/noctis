@@ -1495,6 +1495,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quest-kace-11138-mock
 - kace/CVE-2018-11138
 
+## quixplorer-mock
+- quixplorer/CVE-2013-1642
+
 ## rails-mock
 - rails/CVE-2019-5418
 

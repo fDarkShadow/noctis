@@ -490,6 +490,7 @@ group "default" {
     "qnap-qts-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
+    "quixplorer-mock",
     "rails-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
@@ -5012,6 +5013,15 @@ target "quest-kace-11138-mock" {
   context    = "../docker/quest-kace-11138-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quest-kace-11138-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quixplorer-mock" {
+  name       = "quixplorer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quixplorer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quixplorer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
