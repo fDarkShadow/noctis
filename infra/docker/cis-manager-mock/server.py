@@ -14,6 +14,9 @@ CIS_DB=mssql       (default) SQL Server 2005+: an unbalanced quote gives
 CIS_DB=noconv      the page shows the provider/error-code header of a
                    conversion error but not its message → only the
                    quote-error branch applies.
+CIS_DB=always_error  not CIS Manager's bug: a page that answers every value
+                   with the 80040e14 error page echoing the input (canned
+                   error) → must give no finding.
 CIS_PARAM=form     (default) the page reads Request.Form("email") (the
                    advisory's POST parameter).
 CIS_PARAM=query    the page reads Request.QueryString("email") (the GET the
@@ -64,6 +67,8 @@ def ado_error(code, msg):
 
 def run_query(email):
     """Page body for email=<email> as the vuln build renders it."""
+    if DB == "always_error":
+        return 500, ado_error("80040e14", "Invalid input: %s" % email)
     m = CONVERT_RE.match(email)
     if m:
         if DB == "noconv":
