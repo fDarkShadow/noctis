@@ -247,6 +247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 
+## chipmunk-guestbook-mock
+- chipmunk-guestbook/CVE-2008-6368
+
 ## cis-manager-mock
 - cis-manager/CVE-2014-2847
 - cis-manager/CVE-2014-3749
