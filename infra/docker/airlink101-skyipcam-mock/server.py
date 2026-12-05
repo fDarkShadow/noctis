@@ -8,7 +8,7 @@
 # `/etc/init.d/macwrite.sh <mac> 1>/dev/null ` (cut to 127 bytes, like the
 # firmware's snprintf(0x80)) and hands it to a tiny shell simulator:
 #   - unbalanced parentheses (value cut by the buffer) → syntax error, nothing runs
-#   - $() is substituted innermost first; only `sleep N` (capped at 15 s) and
+#   - `${IFS}` expands to a space; $() is substituted innermost first; only `sleep N` (capped at 15 s) and
 #     `wget ... http://<url>` (fetches the URL, body discarded) are honoured
 #   - `${VAR?}` of an unset VAR aborts the shell before macwrite.sh "runs"
 #   - otherwise macwrite.sh would rewrite the MAC: the mock records nothing
@@ -16,6 +16,8 @@
 # Modes (SKYIPCAM_MODE env):
 #   vuln          — maker account accepted, mac reaches the shell simulator,
 #                   the page is sent after system() returns.
+#   rawquery      — like vuln but the CGI does not URL-decode its query: the
+#                   raw text after `mac=` reaches the shell.
 #   headers_first — like vuln but the status line and headers are flushed
 #                   before system() runs (timing on headers sees no delay).
 #   patched       — maker account rejected (401) → nothing reachable.
@@ -59,7 +61,7 @@ def _fetch(url):
 
 
 def _run_cmd(cmd):
-    cmd = cmd.strip()
+    cmd = cmd.replace("${IFS}", " ").strip()
     m = re.fullmatch(r"sleep\s+(\d+)", cmd)
     if m:
         time.sleep(min(int(m.group(1)), 15))
@@ -129,6 +131,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, FORM)
                 return
             mac = params["mac"][0]
+            if MODE == "rawquery":
+                mac = url.query.split("mac=", 1)[1].split("&", 1)[0]
             if MODE == "headers_first":
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html")
@@ -137,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
                 system(mac)
                 self.wfile.write(FORM.encode())
                 return
-            if MODE == "vuln":
+            if MODE in ("vuln", "rawquery"):
                 system(mac)
             elif MODE == "slow":
                 time.sleep(6)
