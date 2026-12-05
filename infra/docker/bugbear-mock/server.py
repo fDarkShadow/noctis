@@ -16,6 +16,11 @@ BUGBEAR_MODE
               input with "ERR unknown command" (no "ID:").
   greeting    another service that greets with "Session ID: 42" and answers
               "ID: 42" to everything — the greeting control must stop the test.
+  reqid       another service that answers any input with
+              "ERROR unknown command. Request ID: <n>" — the non-command control
+              must stop the test.
+  sessid      another service answering "ERR Session-ID:" — not a word of its
+              own, never matched.
 """
 import os
 import random
@@ -46,6 +51,12 @@ def handle(conn):
                 continue
             if MODE == "greeting":
                 conn.sendall(b"ID: 42\r\n")
+                continue
+            if MODE == "reqid":
+                conn.sendall(b"ERROR unknown command. Request ID: %d\r\n" % random.randint(1000, 9999))
+                continue
+            if MODE == "sessid":
+                conn.sendall(b"ERR Session-ID:\r\n")
                 continue
             if data[:1] != b"p":
                 continue  # unknown command: the backdoor stays silent
