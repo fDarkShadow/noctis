@@ -19,6 +19,10 @@ ZTE_W300_MODE
   decoy        not a router: every path answers 200 with an HTML page that
                quotes "dbgarea", "spt.dat" and "pwdppp" (forum / docs page) —
                no finding.
+  root_redirect  vuln, but `/` answers 302 to /main.html (no realm there);
+               other protected paths still answer 401 + realm "ZXV10 W300".
+  textnote     not a router: /rom-0 answers 200 text/plain notes quoting
+               "dbgarea" and "spt.dat", every other path 404 — no finding.
   catchall     answers every *.js path with the tc2wanfun.js script and every
                other path with the rom-0 image (honeypot / broken server) — the
                feed's random-name controls must suppress both findings.
@@ -37,7 +41,7 @@ PPP_PASSWORD = os.environ.get("ZTE_PPP_PASSWORD", "Mock-PPP-Pa55")
 ROM0_ON = os.environ.get("ZTE_ROM0", "on") != "off"
 WANJS_ON = os.environ.get("ZTE_WANJS", "on") != "off"
 REALM = "TD-W8901G" if MODE == "other_realm" else "ZXV10 W300"
-EXPOSED = MODE in ("vuln", "other_realm")
+EXPOSED = MODE in ("vuln", "other_realm", "root_redirect")
 
 
 def build_rom0():
@@ -108,6 +112,13 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if MODE == "decoy":
             self._send(200, DECOY)
+        elif MODE == "textnote":
+            if path == "/rom-0":
+                self._send(200, "rom-0 notes: blocks autoexec.net, dbgarea, spt.dat (config)\n", ct="text/plain")
+            else:
+                self._send(404, "<html><body>Not Found</body></html>")
+        elif MODE == "root_redirect" and path == "/":
+            self._send(302, "", extra={"Location": "/main.html"})
         elif MODE == "catchall":
             if path.endswith(".js"):
                 self._send(200, WANJS, ct="application/x-javascript")
