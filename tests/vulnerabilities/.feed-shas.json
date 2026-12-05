@@ -813,7 +813,7 @@
   "wincc/simatic-wincc-input-validation.yaml": "a4c8178c22a2e95d9e21a66d61bb82e88eea984134fdb0d3ee259d4a73b86ef9",
   "wing-ftp/CVE-2015-4107.yaml": "42608cf2033297f31d7fade780b125692aa380aef59cca3e9de6b4e83dfe2177",
   "wordpress/CVE-2007-6369.yaml": "21dd5096d3568cd681fdc2d144ea5ab0f28fc611062c6c165c32efc78a7f0eeb",
-  "wordpress/CVE-2009-2762.yaml": "cce24a7ca098883c0efe844a8669e141f5c908c558c9be49b3a938fb6ec7831f",
+  "wordpress/CVE-2009-2762.yaml": "f736aa4d1c47a5527e67af7fe3f83e8ded6964c1bfe86966aea5f5bf2a7c994b",
   "wordpress/CVE-2012-3576.yaml": "2f4f45c25e47e9c2987cb0adac6abeae0f01156ce3d74f2c4b64559390bd7da5",
   "wordpress/CVE-2013-0724.yaml": "db0df0198450ffdc623de3c2c306052f7e094287429c85ddefe83518d25bb71f",
   "wordpress/CVE-2014-1854.yaml": "4c94a964f802c8b5487cee68fb16e189a6e545482f4ee42030a2f669a66c195f",
