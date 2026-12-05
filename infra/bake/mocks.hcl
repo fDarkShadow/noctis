@@ -650,6 +650,7 @@ group "default" {
     "symantec-web-gateway-mock",
     "synology-6955-mock",
     "synology-mock",
+    "syntax-desktop-mock",
     "sysaid-mock",
     "taifajobs-mock",
     "tapestry-mock",
@@ -6523,6 +6524,15 @@ target "synology-mock" {
   context    = "../docker/synology-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synology-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "syntax-desktop-mock" {
+  name       = "syntax-desktop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/syntax-desktop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/syntax-desktop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
