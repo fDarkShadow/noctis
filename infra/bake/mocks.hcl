@@ -504,6 +504,7 @@ group "default" {
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "sendmail-mock",
+    "seowonintech-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
@@ -5127,6 +5128,15 @@ target "sendmail-mock" {
   context    = "../docker/sendmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sendmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seowonintech-mock" {
+  name       = "seowonintech-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seowonintech-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seowonintech-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
