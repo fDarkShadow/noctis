@@ -17,6 +17,8 @@
 #             it from being reported.
 # FOSCAM_SPLIT=1 : the HTTP headers and the body are sent 1 s apart, so the
 #             feed's late re-read must pick up the ELF header.
+# FOSCAM_DELAY=1 : nothing is sent for 1 s after the request (slow first
+#             byte), so the feed's late re-read must pick up the whole reply.
 #
 # Routes on the raw request line: http.server collapses a leading "//" in
 # self.path.
@@ -30,6 +32,7 @@ from mocklib import serve
 
 MODE = os.environ.get("FOSCAM_MODE", "patched")
 SPLIT = os.environ.get("FOSCAM_SPLIT", "") == "1"
+DELAY = os.environ.get("FOSCAM_DELAY", "") == "1"
 SERVER = "Netwave IP Camera"
 
 INDEX = (
@@ -83,6 +86,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if DELAY:
+            time.sleep(1.0)
         parts = self.requestline.split(" ")
         raw = parts[1] if len(parts) > 1 else "/"
         raw = raw.split("?", 1)[0]
