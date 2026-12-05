@@ -1496,6 +1496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shellshock-mock
 - shellshock/CVE-2014-6271
 
+## sielco-winlog-mock
+- sielco-winlog/winlog-runtime-multiple-vulns
+
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
 

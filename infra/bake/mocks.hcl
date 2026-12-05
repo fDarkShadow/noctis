@@ -490,6 +490,7 @@ group "default" {
     "servu-mock",
     "shareaza-mock",
     "shellshock-mock",
+    "sielco-winlog-mock",
     "siemens-scalance-mock",
     "simple-ads-manager-mock",
     "simplehelp-mock",
@@ -4967,6 +4968,15 @@ target "shellshock-mock" {
   context    = "../docker/shellshock-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shellshock-mock:${variant}"]
+}
+
+target "sielco-winlog-mock" {
+  name       = "sielco-winlog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sielco-winlog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sielco-winlog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "siemens-scalance-mock" {
