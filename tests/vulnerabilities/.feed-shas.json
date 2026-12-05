@@ -199,6 +199,7 @@
   "esesix-thintune/CVE-2004-2048.yaml": "ad8ad4dbc320fc4db39526a80e5b629fcfbab42be11812ead4302a4b38323418",
   "espocrm/espocrm-installer-reinstall-xss.yaml": "64f61c46318d768473c97217ec990962d6ab0d2adfdecae046fff392803e91c1",
   "esva/CVE-2012-10046.yaml": "9d60e9f54a5d12eb400d13d841690736f5db1bcb40fc9ddbdfc057860c14e47b",
+  "etiko-cms/CVE-2014-8505.yaml": "dc1d25a59d00be3408796103f7c20cd700e8c52b1e0fcc7ba0f5f02b37d6965f",
   "exchange/CVE-2021-26855.yaml": "e986f255c76801a866086b7072772681154619c60f88ddda1199bc17b7bf2619",
   "exchange/CVE-2021-34473.yaml": "d50fdf9e2464a0ba2b6cadd85880a12d55bf21dfe58bdcf26822e49bbd389fc8",
   "expedition/CVE-2024-5910.yaml": "8353cee85789ea6d862b54ab6c90ddcca016926684eaf0ffacbe1b0843e1eac5",

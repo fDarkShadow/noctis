@@ -205,6 +205,7 @@ group "default" {
     "espocrm-mock",
     "esva-mock",
     "etcd-mock",
+    "etiko-cms-mock",
     "exchange-34473-mock",
     "exchange-mock",
     "expedition-5910-mock",
@@ -2556,6 +2557,15 @@ target "etcd-mock" {
   context    = "../docker/etcd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/etcd-mock:${variant}"]
+}
+
+target "etiko-cms-mock" {
+  name       = "etiko-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/etiko-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/etiko-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "exchange-34473-mock" {
