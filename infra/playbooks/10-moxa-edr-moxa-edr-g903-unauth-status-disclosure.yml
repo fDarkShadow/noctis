@@ -1,0 +1,9 @@
+- name: "Moxa EDR-G903 — status XML readable without authentication (CVE-2016-0875..0879)"
+  hosts: moxa_edr_g903_unauth_status
+  gather_facts: false
+  vars:
+    cve_id: "moxa-edr-g903-unauth-status-disclosure"
+    expected_cves: [CVE-2016-0875, CVE-2016-0876, CVE-2016-0877, CVE-2016-0878, CVE-2016-0879]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moxa-edr/moxa-edr-g903-unauth-status-disclosure.yaml"
+  roles:
+    - common_docker

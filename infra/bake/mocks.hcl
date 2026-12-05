@@ -380,6 +380,7 @@ group "default" {
     "mongodb-mock",
     "movabletype-mock",
     "moveit-mock",
+    "moxa-edr-mock",
     "mqtt-mock",
     "ms4w-mock",
     "mssql-mock",
@@ -4058,6 +4059,15 @@ target "moveit-mock" {
   context    = "../docker/moveit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moveit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-edr-mock" {
+  name       = "moxa-edr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-edr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-edr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
