@@ -1806,6 +1806,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## veeam-mock
 - veeam/CVE-2024-40711
 
+## verizon-fios-mock
+- verizon-fios/fios-g1100-password-salt-disclosure
+
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
 

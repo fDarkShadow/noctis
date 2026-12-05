@@ -591,6 +591,7 @@ group "default" {
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
     "veeam-mock",
+    "verizon-fios-mock",
     "versa-concerto-mock",
     "vicidial-mock",
     "vicon-mock",
@@ -5862,6 +5863,15 @@ target "veeam-mock" {
   context    = "../docker/veeam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/veeam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "verizon-fios-mock" {
+  name       = "verizon-fios-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/verizon-fios-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/verizon-fios-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
