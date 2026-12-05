@@ -751,6 +751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
 
+## fuzzylime-cms-mock
+- fuzzylime-cms/CVE-2009-2176
+
 ## ge-cimplicity-mock
 - ge-cimplicity/CVE-2013-0653
 
