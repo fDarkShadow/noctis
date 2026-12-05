@@ -722,6 +722,7 @@ group "default" {
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
     "workspace-one-mock",
+    "wp-adrotate-mock",
     "wp-cm-download-manager-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-duplicator-17207-mock",
@@ -7138,6 +7139,15 @@ target "workspace-one-mock" {
   context    = "../docker/workspace-one-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/workspace-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-adrotate-mock" {
+  name       = "wp-adrotate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-adrotate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-adrotate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
