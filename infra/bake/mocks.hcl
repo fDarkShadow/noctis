@@ -519,6 +519,7 @@ group "default" {
     "phpwiki-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
+    "pixie-cms-mock",
     "planex-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
@@ -5361,6 +5362,15 @@ target "piwigo-mock" {
   context    = "../docker/piwigo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/piwigo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pixie-cms-mock" {
+  name       = "pixie-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pixie-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pixie-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
