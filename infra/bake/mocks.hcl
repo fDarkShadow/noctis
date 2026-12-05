@@ -63,6 +63,7 @@ group "default" {
     "brother-debut-mock",
     "brother-mock",
     "buffalo-20090-mock",
+    "buffalo-linkstation-mock",
     "ca-license-mock",
     "cacti-mock",
     "canon-11692-mock",
@@ -1252,6 +1253,15 @@ target "buffalo-20090-mock" {
   context    = "../docker/buffalo-20090-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-20090-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buffalo-linkstation-mock" {
+  name       = "buffalo-linkstation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffalo-linkstation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffalo-linkstation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
