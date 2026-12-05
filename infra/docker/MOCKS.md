@@ -197,6 +197,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffalo-linkstation-mock
 - buffalo-linkstation/CVE-2025-26167
 
+## bugbear-mock
+- bugbear/CVE-2001-0154
+
 ## ca-license-mock
 - ca-license/CVE-2005-0581
 
