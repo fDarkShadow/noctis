@@ -215,6 +215,7 @@ group "default" {
     "fortios-ssl-vpn-mock",
     "fortios-zebos-mock",
     "fortiweb-25257-mock",
+    "foscam-mock",
     "freebsd-telnetd-mock",
     "freenas-mock",
     "freepbx-mock",
@@ -2600,6 +2601,15 @@ target "fortiweb-25257-mock" {
   context    = "../docker/fortiweb-25257-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortiweb-25257-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "foscam-mock" {
+  name       = "foscam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/foscam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/foscam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
