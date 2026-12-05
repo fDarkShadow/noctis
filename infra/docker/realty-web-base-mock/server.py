@@ -11,8 +11,12 @@ REALTY_MODE:
   vuln         — fields concatenated into the query.
   vuln_dropctl — vuln, but a login whose user name holds a false 'A'='B' condition gets
                  no reply (connection closed), to exercise the control-lost branch.
+  magicquotes  — the vulnerable 1.0 code under magic_quotes_gpc: every quote in the
+                 fields arrives escaped, so the injection cannot break out of the string
+                 (only the version identifies the vulnerable release).
   anylogin     — (control case) any login shows the administration center.
-  patched      — prepared statement: only admin / Adm1nPass logs in.
+  patched      — a hardened install: prepared statement (only admin / Adm1nPass logs in)
+                 and a footer without the version number.
 REALTY_DIR: install directory prefix (default "/cms"; "" = web root).
 """
 import os
@@ -30,6 +34,8 @@ DB.execute("CREATE TABLE admin (id INTEGER, user TEXT, password TEXT)")
 DB.executemany("INSERT INTO admin VALUES (?, ?, ?)",
                [(1, "admin", "Adm1nPass"), (2, "agent", "s3cret")])
 
+VER = "" if MODE == "patched" else " 1.0"
+
 FALSE_COND = re.compile(r"' or '([^']*)'='([^']*)$")
 
 INDEX = """<html><head><title>Realty Web-Base: Administration Login</title></head>
@@ -38,7 +44,7 @@ INDEX = """<html><head><title>Realty Web-Base: Administration Login</title></hea
 <table><tr><td>Username:</td><td><input type="text" name="user"></td></tr>
 <tr><td>Password:</td><td><input type="password" name="password"></td></tr>
 <tr><td colspan="2"><input type="submit" value="Login"></td></tr></table>
-</form><br><small>{msg}Powered by Realty Webware 1.0</small></center></body></html>"""
+</form><br><small>{msg}Powered by Realty Webware{ver}</small></center></body></html>"""
 
 CENTER = """<html><head><title>Realty Web-Base: Administration Center</title></head>
 <body><h1>Realty Web-Base: Administration Center</h1>
@@ -67,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self._path()
         if p in (DIR + "/admin/", DIR + "/admin/index.php", DIR + "/admin/admin.php"):
-            self._send(200, INDEX.format(msg=""))
+            self._send(200, INDEX.format(msg="", ver=VER))
         else:
             self._send(404, "<h1>Not Found</h1>")
 
@@ -75,6 +81,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "anylogin":
             return 1
         try:
+            if MODE == "magicquotes":  # quotes escaped: the value stays one literal
+                user, pw = user.replace("'", "''"), pw.replace("'", "''")
             if MODE == "patched":
                 q = DB.execute("SELECT * FROM admin WHERE user=? AND password=?", (user, pw))
             else:
@@ -100,7 +108,7 @@ class Handler(BaseHTTPRequestHandler):
         if self._rows(user, pw) > 0:
             self._send(200, CENTER)
         else:
-            self._send(200, INDEX.format(msg="Invalid username or password.<br>"))
+            self._send(200, INDEX.format(msg="Invalid username or password.<br>", ver=VER))
 
 
 if __name__ == "__main__":
