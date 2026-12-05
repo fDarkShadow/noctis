@@ -62,6 +62,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
+## anti-web-mock
+- anti-web/antiweb-write-cgi-file-read
+
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
 

@@ -21,6 +21,7 @@ group "default" {
     "allegro-rompager-mock",
     "amcrest-mock",
     "analogx-simpleserver-mock",
+    "anti-web-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
     "apache-mod-proxy-mock",
@@ -837,6 +838,15 @@ target "analogx-simpleserver-mock" {
   context    = "../docker/analogx-simpleserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/analogx-simpleserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anti-web-mock" {
+  name       = "anti-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anti-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anti-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
