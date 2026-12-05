@@ -13,24 +13,25 @@ before index.php sends its 302 to the default page.
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import unquote
+from urllib.parse import unquote_plus
 from mocklib import serve
 
 VULN_MODE = os.environ.get("EONWEB_MODE", "patched") == "vuln"
 
 # ' RLIKE (SELECT (CASE WHEN (<n>[+<n>]=<n>) THEN 1 ELSE 0x28 END))-- <tag>
 INJ = re.compile(
-    r"^[^']*' RLIKE \(SELECT \(CASE WHEN \((\d+)(?:\+(\d+))?=(\d+)\) "
+    r"^[^']*' RLIKE \(SELECT \(CASE WHEN \((\d+)(?:([+-])(\d+))?=(-?\d+)\) "
     r"THEN 1 ELSE 0x28 END\)\)-- .*$"
 )
 
 
 def user_id(header):
-    """Raw user_id value as PHP sees it (no quoting rules, URL-decoded)."""
+    """user_id as $_COOKIE holds it on EON's PHP 5.4 (CentOS 7): URL-decoded
+    with "+" -> space (PHP < 7.4.5 cookie decoding), no quoting rules."""
     for part in (header or "").split(";"):
         k, _, v = part.strip().partition("=")
         if k == "user_id":
-            return unquote(v)
+            return unquote_plus(v)
     return None
 
 
@@ -41,8 +42,9 @@ def query_fails(uid):
     m = INJ.match(uid)
     if not m:
         return True  # unbalanced quote / anything else -> SQL syntax error
-    a, b, c = int(m.group(1)), int(m.group(2) or 0), int(m.group(3))
-    return a + b != c  # false -> RLIKE '(' -> "missing )" regexp error
+    a, op, b, c = int(m.group(1)), m.group(2), int(m.group(3) or 0), int(m.group(4))
+    val = a - b if op == "-" else a + b
+    return val != c  # false -> RLIKE '(' -> "missing )" regexp error
 
 
 class Handler(BaseHTTPRequestHandler):
