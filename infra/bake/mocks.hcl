@@ -478,6 +478,7 @@ group "default" {
     "phpmailer-10033-mock",
     "phprecipebook-mock",
     "phpunit-mock",
+    "piwigo-mock",
     "planex-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
@@ -4929,6 +4930,15 @@ target "phpunit-mock" {
   context    = "../docker/phpunit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpunit-mock:${variant}"]
+}
+
+target "piwigo-mock" {
+  name       = "piwigo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/piwigo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/piwigo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "planex-mock" {
