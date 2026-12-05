@@ -21,6 +21,16 @@ CIS_PARAM=form     (default) the page reads Request.Form("email") (the
                    advisory's POST parameter).
 CIS_PARAM=query    the page reads Request.QueryString("email") (the GET the
                    reference check sends).
+
+CVE-2014-2847 (site front page, default.asp TroncoID SQLi) — the public site
+lives under CIS_SITE_BASE (default /site, the advisory's ./site/ path):
+CIS_MODE=vuln      TroncoID is concatenated into
+                   "SELECT ... FROM troncos WHERE TroncoID=<x>" (numeric).
+CIS_MODE=patched   TroncoID goes through CLng() → a non-numeric value just
+                   shows the front page, no SQL error.
+CIS_TRONCO_CTX=string  the vuln page quotes the value instead:
+                   "... WHERE TroncoID='<x>'".
+CIS_DB modes above apply to this page too.
 """
 import os
 import re
@@ -33,6 +43,8 @@ VULN_MODE = os.environ.get("CIS_MODE", "patched") == "vuln"
 DB = os.environ.get("CIS_DB", "mssql")
 PARAM = os.environ.get("CIS_PARAM", "form")
 BASE = "/autenticar"
+SITE_BASE = os.environ.get("CIS_SITE_BASE", "/site")
+TRONCO_CTX = os.environ.get("CIS_TRONCO_CTX", "numeric")
 
 PROVIDER = "Microsoft OLE DB Provider for SQL Server"
 
@@ -48,6 +60,61 @@ LOGIN_PAGE = (
     "<p class=\"rodape\">CIS Manager &copy; <a href=\"http://www.construtiva.com.br/\">"
     "Construtiva Internet Software</a></p></body></html>"
 )
+
+
+TRONCO_CONVERT_RE = re.compile(
+    r"^1(')? OR 1=CONVERT\(int,'([A-Za-z0-9]+)'\+CAST\((\d+)\*(\d+) AS varchar\(20\)\)\)--$"
+)
+
+SITE_PAGE = (
+    "<html><head><title>CIS Manager</title></head><body>"
+    "<div id=\"menu\"><a href=\"default.asp?TroncoID=1\">In&iacute;cio</a> "
+    "<a href=\"default.asp?TroncoID=2\">Not&iacute;cias</a></div>"
+    "<div id=\"conteudo\">%s</div>"
+    "<p class=\"rodape\">Powered by <b>CIS Manager</b> - "
+    "<a href=\"http://www.construtiva.com.br/\">Construtiva</a></p></body></html>"
+)
+
+
+def site_error(code, msg):
+    body = ("<font face=\"Arial\" size=2>\r\n<p>%s</font> <font face=\"Arial\" size=2>"
+            "error '%s'</font>\r\n" % (PROVIDER, code))
+    if msg:
+        body += "<p>\r\n<font face=\"Arial\" size=2>%s</font>\r\n" % msg
+    body += ("<p>\r\n<font face=\"Arial\" size=2>%s/default.asp</font>"
+             "<font face=\"Arial\" size=2>, line 48</font>" % SITE_BASE)
+    return body
+
+
+def run_tronco(tid):
+    """Page for default.asp?TroncoID=<tid> as the vuln build renders it."""
+    if DB == "always_error":
+        return 500, site_error("80040e14", "Invalid input: %s" % tid)
+    m = TRONCO_CONVERT_RE.match(tid)
+    # The CONVERT payload only parses in the context its quote matches.
+    if m and bool(m.group(1)) == (TRONCO_CTX == "string"):
+        if DB == "noconv":
+            return 500, site_error("80040e07", "")
+        value = m.group(2) + str(int(m.group(3)) * int(m.group(4)))
+        return 500, site_error(
+            "80040e07",
+            "Conversion failed when converting the varchar value '%s' to data type int."
+            % value)
+    if TRONCO_CTX == "string":
+        if "'" in tid:
+            tail = tid[tid.find("'") + 1:].split("'")[0]
+            return 500, site_error("80040e14", "Incorrect syntax near '%s'." % tail)
+        return 200, SITE_PAGE % "<p>P&aacute;gina n&atilde;o encontrada.</p>"
+    if "'" in tid:
+        if tid.count("'") % 2 == 1:
+            tail = tid[tid.rfind("'") + 1:]
+            return 500, site_error(
+                "80040e14",
+                "Unclosed quotation mark after the character string '%s'." % tail)
+        return 500, site_error("80040e14", "Incorrect syntax near '%s'." % tid)
+    if not tid.isdigit():
+        return 500, site_error("80040e14", "Incorrect syntax near '%s'." % tid)
+    return 200, SITE_PAGE % "<p>P&aacute;gina n&atilde;o encontrada.</p>"
 
 
 def page(inner):
@@ -102,6 +169,15 @@ class Handler(BaseHTTPRequestHandler):
     def _handle(self, form):
         url = urlsplit(self.path)
         path = url.path.lower()
+        if path in (SITE_BASE + "/", SITE_BASE + "/default.asp"):
+            tid = parse_qs(url.query, keep_blank_values=True).get("TroncoID", [None])[0]
+            if tid is None or not VULN_MODE:
+                # Patched: CLng(TroncoID) — a non-numeric value never reaches SQL.
+                self._send(200, SITE_PAGE % "<h2>Bem-vindo</h2>")
+                return
+            status, body = run_tronco(tid)
+            self._send(status, body)
+            return
         if path == BASE + "/login.asp":
             self._send(200, LOGIN_PAGE)
             return
