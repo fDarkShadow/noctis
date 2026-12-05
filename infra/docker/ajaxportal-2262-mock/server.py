@@ -104,7 +104,7 @@ def include(dd):
             return run_included(body)
         return (
             "<br />\n<b>Warning</b>:  include() [<a href='function.include'>function.include</a>]: "
-            "URL file-access is disabled in the server configuration in <b>%s</b> on line <b>3</b><br />\n"
+            "http:// wrapper is disabled in the server configuration by allow_url_include=0 in <b>%s</b> on line <b>3</b><br />\n"
             % SCRIPT + warn("include", target, "no suitable wrapper could be found"), False)
     return warn("include", target, "No such file or directory", display, php4), False
 
