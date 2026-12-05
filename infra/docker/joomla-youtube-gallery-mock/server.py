@@ -11,14 +11,14 @@ and prints a failed query. Later releases cast listid to (int).
 
 The SQL engine is emulated for the shapes the feed sends:
   * a plain number                                       → gallery / "No video found"
-  * 1 AND extractvalue(1,concat(0x7e,(SELECT <a>*<b>)))  → "XPATH syntax error: '~<a×b>'"
+  * 1 AND extractvalue(1,concat(0x7e,<a>*<b>))            → "XPATH syntax error: '~<a×b>'"
   * an unbalanced quote                                  → "You have an error in your
       SQL syntax ... near '<rest>  LIMIT 1' at line 1"
   * anything else that is not a number                   → generic syntax error
 
 Modes (YG_MODE):
   vuln      raw listid, MySQL 5.1+, Joomla 2.5 die($db->stderr()) output (raw).
-  j3        raw listid, MySQL 5.1+, Joomla 3 500 error page (message HTML-escaped).
+  j3        raw listid, MySQL 5.1+, Joomla 3 500 error page (message htmlspecialchars'd: ' → &#039;).
   mysql50   raw listid, but the database has no EXTRACTVALUE (MySQL 5.0): only the
             quote syntax error shows.
   patched   listid cast to an integer: never an SQL error.
@@ -41,7 +41,7 @@ QUERY = ("SELECT jos_youtubegallery_videolists.id AS id, jos_youtubegallery_vide
          "AND jos_youtubegallery_videos.isvideo WHERE jos_youtubegallery_videolists.id=%s  LIMIT 1")
 SYNTAX = ("You have an error in your SQL syntax; check the manual that corresponds to your "
           "MySQL server version for the right syntax to use near '%s' at line 1")
-XPATH = re.compile(r"^\d+ AND extractvalue\(1,concat\(0x7e,\(SELECT (\d+)\*(\d+)\)\)\)$", re.I)
+XPATH = re.compile(r"^\d+ AND extractvalue\(1,concat\(0x7e,(\d+)\*(\d+)\)\)$", re.I)
 LISTS = {1: "Demo playlist"}
 
 PAGE = """<!DOCTYPE html>
@@ -109,7 +109,7 @@ class Handler(BaseHTTPRequestHandler):
             name = run_query(listid)
         except SqlError as e:
             if MODE == "j3":
-                return self._send(500, PAGE % ("<h1>500 - %s</h1>" % html.escape("%d %s" % (e.num, e.msg))))
+                return self._send(500, PAGE % ("<h1>500 - %s</h1>" % html.escape("%d %s" % (e.num, e.msg)).replace("&#x27;", "&#039;")))
             # Joomla 2.5: die($db->stderr()) — raw message plus the query.
             return self._send(200, 'DB function failed with error number %d <br /><font color="red">%s SQL=%s</font>'
                               % (e.num, e.msg, QUERY % listid))
