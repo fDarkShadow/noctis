@@ -57,7 +57,7 @@ SNIPPET = re.compile(r"<\?php echo md5\((\d+)\*(\d+)\);exit;\?>")
 # file → (parameter, suffix, function, line)
 SINKS = {
     "/includes/mailaccess/pop3.php": ("pear_dir", "Net/POP3.php", "require_once", 10),
-    "/includes/prepend.php": ("includes", "common.php", "include_once", 30),
+    "/includes/prepend.php": ("includes", "common.php", "include_once", 31),
 }
 
 
@@ -123,7 +123,7 @@ def include(value, suffix, fn, script, line):
         if MODE == "nourl":
             return ("<br />\n<b>Warning</b>:  %s() [<a href='function.%s'>function.%s</a>]: "
                     "data:// wrapper is disabled in the server configuration by allow_url_include=0 in <b>%s</b> on line <b>%d</b><br />\n"
-                    % (fn, fn, fn, script, line)
+                    % (fn, fn.replace("_", "-"), fn.replace("_", "-"), script, line)
                     + errors(fn, target, "no suitable wrapper could be found", script, line)), fatal
     if low.startswith(("http://", "https://", "ftp://")):
         if MODE in ("vuln", "prependonly"):

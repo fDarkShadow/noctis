@@ -17,8 +17,8 @@
 # (read in the 1.6.4 tarball; advisories: exploit-db 1827 for pop3.php,
 # Packet Storm vwebmail-rfi.txt / BID 30162 for the others).
 #
-# Detection, per install folder the product's own layout uses ("", /v-webmail,
-# /webmail, each with htdocs/ and includes/ below it):
+# Detection, per install folder ("", /v-webmail, /webmail — the product
+# detection's list — plus the tarball's /v-webmail-1.6.4 and /vwebmail), each with htdocs/ and includes/ below it):
 #   1. In-band code execution (QoD 97): pop3.php?CONFIG[pear_dir]=<data: URL>,
 #      then prepend.php?CONFIG[includes]=<data: URL>. The data: URL holds
 #      <?php echo md5(A*B);exit;?> with random A and B; md5 of the product in
@@ -126,7 +126,7 @@ steps:
     var_value: {status: 0, body: ""}
     loop:
       var: dir
-      over: ["", "/v-webmail", "/webmail"]
+      over: ["", "/v-webmail", "/webmail", "/v-webmail-1.6.4", "/vwebmail"]
 
   - id: init-prep-r
     action: set_var
@@ -214,8 +214,8 @@ steps:
       stop: true
 
   # ── 3. Random value — include error naming it (fallback) ─────────────────
-  # Also when the code probe got no reply (status 0, e.g. a filter dropping
-  # "<?php"): this plain request may still get through.
+  # Sent whatever the code probe got (no reply, or a 404 from a filter
+  # dropping "<?php"): this plain request may still get through.
   - id: pop-warn-probe
     action: http_request
     method: GET
@@ -224,7 +224,7 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 10
-    condition: 'pop_warn_proof == "" && pop_r.status != 404'
+    condition: 'pop_warn_proof == ""'
     store_as: pop_wr
 
   - id: pop-warn-check
@@ -260,7 +260,7 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 10
-    condition: 'prep_warn_proof == "" && prep_r.status != 404'
+    condition: 'prep_warn_proof == ""'
     store_as: prep_wr
 
   - id: prep-warn-check
@@ -342,7 +342,6 @@ steps:
         confidence_delta: 0.55
         qod: 75
         evidence: "GET {{pop_warn_dir}}/includes/mailaccess/pop3.php?CONFIG[pear_dir]={{probe.marker}} returned a PHP include error for {{pop_warn_proof}}"
-      stop: true
 
   - id: report-prep-warn
     action: match
