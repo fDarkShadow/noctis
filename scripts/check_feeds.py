@@ -532,8 +532,9 @@ def check_negated_match_guard(paths: list[str]) -> list[str]:
     source. When the step that should have stored that source failed (port
     closed, timeout, TLS error), the source resolves to its own literal
     `{{name.field}}` text, which lacks the pattern too: the feed reports a
-    finding against a target that never answered (#1220). Every negated match
-    therefore needs a `condition:` that proves its source was produced."""
+    finding against a target that never answered (#1220). A plain match with a
+    finding under `on_failure:` fails the same way. Both need a `condition:`
+    (on the step or on that outcome) that proves the source was produced."""
     errors = []
     for path in paths:
         rel = os.path.relpath(path, REPO_ROOT)
@@ -545,16 +546,28 @@ def check_negated_match_guard(paths: list[str]) -> list[str]:
             continue
         found: list[str] = []
 
+        def guarded(*conds) -> bool:
+            return any(isinstance(c, str) and c.strip() for c in conds)
+
         def visit(d):
-            if d.get("action") == "match" and d.get("negate") is True:
-                cond = d.get("condition")
-                if not (isinstance(cond, str) and cond.strip()):
+            if d.get("action") != "match":
+                return
+            on_match = d.get("on_match") if isinstance(d.get("on_match"), dict) else {}
+            on_failure = d.get("on_failure") if isinstance(d.get("on_failure"), dict) else {}
+            # negate + on_match finding, or a plain match whose finding sits under
+            # on_failure: both fire when the unresolved source "lacks" the pattern.
+            if d.get("negate") is True:
+                if not guarded(d.get("condition"), on_match.get("condition")):
+                    found.append(str(d.get("id", "?")))
+            elif d.get("negate") is not True and on_failure.get("finding") is not None:
+                if not guarded(d.get("condition"), on_failure.get("condition")):
                     found.append(str(d.get("id", "?")))
 
         _walk(doc, visit)
         for step_id in found:
             errors.append(
-                f"{rel}: step `{step_id}` is a `negate: true` match without a `condition:` — "
+                f"{rel}: step `{step_id}` reports a finding when its pattern is absent "
+                f"(`negate: true`, or a finding under `on_failure:`) but has no `condition:` — "
                 f"if the step that stores its `source:` fails, the unresolved template text "
                 f"\"lacks\" the pattern and the finding fires anyway: guard it, e.g. "
                 f"`condition: \"probe.status >= 200 && probe.status < 400\"`"
