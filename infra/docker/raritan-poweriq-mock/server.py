@@ -12,8 +12,9 @@ POWERIQ_MODE:
               ORDER BY key  id,(SELECT (CASE WHEN (x=y) THEN 1 ELSE 1/(SELECT 0) END))
                 → division by zero (500) when x != y AND the table has rows
                   (an ORDER BY key is never evaluated on an empty table)
-              stacked       id;SELECT (CASE WHEN (x=y) THEN 1 ELSE 1/(SELECT 0) END)--
-                → 500 when x != y, whatever the row count
+              stacked       id;SELECT 1 FROM (SELECT (CASE WHEN (x=y) THEN 1 ELSE
+                            1/(SELECT 0) END) AS c) x WHERE x.c=2--
+                → 500 when x != y, whatever the row count; else no row
             Anything else that is not a plain column / direction is a syntax
             error → 500.
   patched   the fix: sort/dir are checked against a whitelist and fall back to
@@ -38,7 +39,8 @@ COLUMNS = {"id", "license_key", "feature", "created_at", "expiration"}
 DIRS = {"ASC", "DESC"}
 CASE = r"\(\s*(\d+)\s*=\s*(\d+)\s*\)\s+THEN\s+1\s+ELSE\s+1\s*/\s*\(\s*SELECT\s+0\s*\)\s+END"
 ORDER_BOOL = re.compile(r"^id\s*,\s*\(\s*SELECT\s+\(\s*CASE\s+WHEN\s+" + CASE + r"\s*\)\s*\)$", re.I)
-STACKED_BOOL = re.compile(r"^id\s*;\s*SELECT\s+\(\s*CASE\s+WHEN\s+" + CASE + r"\s*\)\s*--", re.I)
+STACKED_BOOL = re.compile(r"^id\s*;\s*SELECT\s+1\s+FROM\s+\(\s*SELECT\s+\(\s*CASE\s+WHEN\s+" + CASE
+                          + r"\s*\)\s+AS\s+c\s*\)\s*x\s+WHERE\s+x\.c\s*=\s*2\s*--", re.I)
 
 
 class SQLError(Exception):
@@ -62,7 +64,7 @@ def query(sort, direction):
     if m:
         if m.group(1) != m.group(2):
             raise SQLError("division by zero")
-        return [{"case": 1}]
+        return []  # the stacked SELECT matches no row (x.c = 1)
     m = ORDER_BOOL.match(sort)
     if m and direction.upper() in DIRS:
         if m.group(1) != m.group(2) and ROWS > 0:
