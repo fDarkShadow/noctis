@@ -1542,6 +1542,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
 
+## php-calendar-mock
+- php-calendar/CVE-2009-3702
+
 ## php-cgi-1823-mock
 - php-cgi/php-cgi-query-string-arg-injection
 
