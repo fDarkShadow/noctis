@@ -731,6 +731,7 @@ group "default" {
     "wp-cp-multiview-calendar-mock",
     "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
+    "wp-gde-mock",
     "wp-google-maps-10692-mock",
     "wp-shop-styling-mock",
     "wp-social-network-tabs-20555-mock",
@@ -7224,6 +7225,15 @@ target "wp-file-manager-25213-mock" {
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-gde-mock" {
+  name       = "wp-gde-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-gde-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-gde-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
