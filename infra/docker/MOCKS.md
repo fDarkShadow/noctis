@@ -1594,6 +1594,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
+## phplive-mock
+- phplive/CVE-2009-3062
+
 ## phpmailer-10033-mock
 - phpmailer/CVE-2016-10033
 

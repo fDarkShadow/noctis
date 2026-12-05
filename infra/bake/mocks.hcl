@@ -520,6 +520,7 @@ group "default" {
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
     "phplinkadmin-mock",
+    "phplive-mock",
     "phpmailer-10033-mock",
     "phpmyrecipes-mock",
     "phprecipebook-mock",
@@ -5384,6 +5385,15 @@ target "phplinkadmin-mock" {
   context    = "../docker/phplinkadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phplinkadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phplive-mock" {
+  name       = "phplive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phplive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phplive-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
