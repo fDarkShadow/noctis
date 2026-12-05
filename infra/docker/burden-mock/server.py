@@ -13,6 +13,8 @@ Reproduces login.php / index.php / logout.php of the upstream releases
 
   BURDEN_USER_IDS      comma-separated ids of the Users table (default "1").
   BURDEN_BASE          install directory ("" = web root, e.g. "/burden").
+  BURDEN_LB_COOKIE     when set, every reply also sets this cookie AFTER the session
+                       cookie, as a load balancer would (e.g. "AWSALB=abc123").
 
 PHP behaviour kept: session_start() sends Set-Cookie: PHPSESSID=... when the request
 carries no (known) session cookie; index.php without a logged-in session redirects to
@@ -27,6 +29,7 @@ from mocklib import serve
 
 MODE = os.environ.get("BURDEN_MODE", "patched")
 BASE = os.environ.get("BURDEN_BASE", "").rstrip("/")
+LB_COOKIE = os.environ.get("BURDEN_LB_COOKIE", "")
 USER_IDS = [i.strip() for i in os.environ.get("BURDEN_USER_IDS", "1").split(",") if i.strip()]
 SESSIONS = {}  # sid -> {"burden_user": id}
 
@@ -92,6 +95,18 @@ INDEX_18 = """<!DOCTYPE html>
 <li><a href="edit.php">Edit</a></li>
 </ul>
 <ul class="nav pull-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown">Filters <b class="caret"></b></a>
+<ul class="dropdown-menu">
+<li><a href="index.php?filter=highpriority">High Priority Tasks</a></li>
+<li><a href="index.php?filter=completed">Completed Tasks</a></li>
+<li class="divider"></li>
+<li class="nav-header">Categories</li>
+<li><a href="index.php?filter=categories&amp;cat=none">None</a></li>
+<li class="divider"></li>
+<li><a href="index.php">Clear Filters</a></li>
+</ul>
+</li>
 <li class="divider-vertical"></li>
 <li class="dropdown">
 <a href="#" class="dropdown-toggle" data-toggle="dropdown">admin <b class="caret"></b></a>
@@ -128,6 +143,15 @@ INDEX_16 = """<!DOCTYPE html>
 <li><a href="edit.php"><i class="icon-edit"></i> Edit</a></li>
 </ul>
 <ul class="nav pull-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="icon-filter"></i> Filters <b class="caret"></b></a>
+<ul class="dropdown-menu">
+<li><a href="index.php?view=highpriority"><i class="icon-exclamation-sign"></i> High Priority Tasks</a></li>
+<li><a href="index.php?view=completed"><i class="icon-ok"></i> Completed Tasks</a></li>
+<li class="divider"></li>
+<li><a href="index.php"><i class="icon-remove"></i> Clear Filters</a></li>
+</ul>
+</li>
 <li class="divider-vertical"></li>
 <li class="dropdown">
 <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="icon-user"></i> admin <b class="caret"></b></a>
@@ -167,13 +191,17 @@ class Handler(BaseHTTPRequestHandler):
         SESSIONS[sid] = {}
         return sid, SESSIONS[sid], "PHPSESSID=%s; path=/" % sid
 
-    def _send(self, code, body=b"", location=None, set_cookie=None):
+    def _send(self, code, body=b"", location=None, set_cookie=None, extra_cookie=None):
         if isinstance(body, str):
             body = body.encode()
         self.send_response(code)
         self.send_header("X-Powered-By", "PHP/5.4.45")
         if set_cookie:
             self.send_header("Set-Cookie", set_cookie)
+        if extra_cookie:
+            self.send_header("Set-Cookie", extra_cookie)
+        if LB_COOKIE:
+            self.send_header("Set-Cookie", LB_COOKIE + "; Path=/")
         if location:
             self.send_header("Location", location)
         self.send_header("Content-Type", "text/html")
@@ -206,7 +234,11 @@ class Handler(BaseHTTPRequestHandler):
             sid, sess, new = self._session(jar)
             if "burden_user" not in sess:
                 return self._send(302, "", "login.php", new)
-            return self._send(200, INDEX_16 if MODE == "vuln16" else INDEX_18, set_cookie=new)
+            if MODE == "vuln16":
+                return self._send(200, INDEX_16, set_cookie=new)
+            # 1.7+ index.php: setcookie("burdenhascheckedforupdates", ...) after session_start().
+            return self._send(200, INDEX_18, set_cookie=new,
+                              extra_cookie="burdenhascheckedforupdates=checkedsuccessfully")
 
         if page == "/logout.php":
             sid, sess, new = self._session(jar)
