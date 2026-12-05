@@ -68,6 +68,8 @@ def fake_sh(cmdline):
         if not seg:
             continue
         m = SUM_RE.match(seg) or EXPR_RE.match(seg)
+        if re.search(r">\s*/dev/null\s+2>&1$", seg):
+            continue  # command fully silenced
         if m:
             err.append("NOCTIS%d" % (int(m.group(1)) + int(m.group(2))))
         elif seg == "id 1>&2":
