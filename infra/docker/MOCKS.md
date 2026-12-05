@@ -1466,6 +1466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpunit-mock
 - phpunit/CVE-2017-9841
 
+## piwigo-mock
+- piwigo/CVE-2013-1469
+
 ## planex-mock
 - planex/CVE-2017-12574
 

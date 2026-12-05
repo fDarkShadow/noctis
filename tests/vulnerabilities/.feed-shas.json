@@ -524,6 +524,7 @@
   "phpmailer/CVE-2016-10033.yaml": "5c452a308e554d2e250c31d8a89116ba6be4bd2a132237525490d3c9c8d71a52",
   "phprecipebook/CVE-2009-4883.yaml": "fcb1ee8fb563acfd7bf2935f5b3d94162a75a537538f19d3554e841a3215401f",
   "phpunit/CVE-2017-9841.yaml": "a4d8b5f8bda28b06b747104b703ac45076f077b1c524b5f4445dea6efbacede7",
+  "piwigo/CVE-2013-1469.yaml": "c46d6d1e36159becc8a15ad4b86bc3860edeee8da651aa99e1da737b885ce33c",
   "planex/CVE-2017-12574.yaml": "3963221b3ad50320a9a0d2be035caf7edfe3f86af8587245c1db2871c7ca40d0",
   "polyfill/malicious-polyfill-cdn.yaml": "10d5f31a54c03889f275e1e522c57f3a3a99f3de843a6c13dc92fc3d8ed28f18",
   "ppim/CVE-2008-4425.yaml": "8b8ce1e5f74bb3b0109d5eba6148d6b52a4364cf51e439642a31f67c7ed7768c",
