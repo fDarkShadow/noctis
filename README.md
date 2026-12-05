@@ -121,10 +121,10 @@ described in the [REST API guide](https://fdarkshadow.github.io/noctis/usage.htm
 
 ## What it detects
 
-**<!-- feed-stats:feeds -->773<!-- /feed-stats --> vulnerability tests** in
-<!-- feed-stats:products -->480<!-- /feed-stats --> product directories:
-<!-- feed-stats:cve_feeds -->733<!-- /feed-stats --> CVE detections covering
-**<!-- feed-stats:cves -->1201<!-- /feed-stats --> distinct CVEs**, plus
+**<!-- feed-stats:feeds -->875<!-- /feed-stats --> vulnerability tests** in
+<!-- feed-stats:products -->545<!-- /feed-stats --> product directories:
+<!-- feed-stats:cve_feeds -->835<!-- /feed-stats --> CVE detections covering
+**<!-- feed-stats:cves -->1314<!-- /feed-stats --> distinct CVEs**, plus
 <!-- feed-stats:nocve_feeds -->40<!-- /feed-stats --> misconfiguration and exposure checks.
 
 They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citrix, VMware,
