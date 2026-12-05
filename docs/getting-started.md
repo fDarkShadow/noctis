@@ -60,7 +60,7 @@ curl -s http://localhost:8080/scans/<id>/findings | jq .
     "confidence": 0.95,
     "qod": 75,
     "evidence": {
-      "response_excerpt": "LFI confirmed — /etc/passwd readable via path traversal"
+      "response_excerpt": "LFI confirmed — /etc/passwd via path traversal"
     }
   }
 ]

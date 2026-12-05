@@ -155,7 +155,9 @@ const BACKUP_PREFIX: &str = ".noctis-old-";
 fn install(archive: &[u8], dir: &Path, tag: &str, sha256: &str) -> Result<Installed, String> {
     let io = |p: &Path, e: std::io::Error| format!("{}: {e}", p.display());
     std::fs::create_dir_all(dir).map_err(|e| io(dir, e))?;
-    remove_leftovers(dir);
+    // Old backups stay until an install succeeds: after a crash between two
+    // renames they may hold the only copy of an entry.
+    remove_leftovers(dir, STAGING_PREFIX);
 
     let suffix = uuid::Uuid::new_v4().simple().to_string();
     let staging = dir.join(format!("{STAGING_PREFIX}{suffix}"));
@@ -185,8 +187,20 @@ fn install(archive: &[u8], dir: &Path, tag: &str, sha256: &str) -> Result<Instal
 
     let swapped = swap_in(&staging, dir, &backup);
     let _ = std::fs::remove_dir_all(&staging);
-    let _ = std::fs::remove_dir_all(&backup);
-    swapped?;
+    if let Err(e) = swapped {
+        // A failed restore leaves an old entry parked in `backup`: keep it.
+        let parked = std::fs::read_dir(&backup).map(|mut r| r.next().is_some());
+        if matches!(parked, Ok(false)) {
+            let _ = std::fs::remove_dir_all(&backup);
+            return Err(e);
+        }
+        return Err(format!(
+            "{e} (the previous feed set is kept in {})",
+            backup.display()
+        ));
+    }
+    // Success: this run's backup and any an interrupted run left behind.
+    remove_leftovers(dir, BACKUP_PREFIX);
 
     Ok(Installed {
         dir: dir.to_path_buf(),
@@ -241,14 +255,15 @@ fn swap_in(staging: &Path, dir: &Path, backup: &Path) -> Result<(), String> {
     result
 }
 
-/// Staging / backup directories left by an interrupted earlier run.
-fn remove_leftovers(dir: &Path) {
+/// Remove the entries of `dir` whose name starts with `prefix` (staging or
+/// backup directories, this run's or an interrupted earlier run's).
+fn remove_leftovers(dir: &Path, prefix: &str) {
     let Ok(rd) = std::fs::read_dir(dir) else {
         return;
     };
     for e in rd.filter_map(|e| e.ok()) {
         let name = e.file_name().to_string_lossy().into_owned();
-        if name.starts_with(STAGING_PREFIX) || name.starts_with(BACKUP_PREFIX) {
+        if name.starts_with(prefix) {
             let _ = std::fs::remove_dir_all(e.path());
         }
     }

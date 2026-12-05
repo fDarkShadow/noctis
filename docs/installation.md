@@ -54,7 +54,7 @@ noctis feeds update             # the feeds of that engine's release
 ## Run with Docker
 
 The image is published on the GitHub Container Registry for `linux/amd64` and `linux/arm64`.
-It is a static binary on `scratch`, a few MB in size, and it bundles the feeds at `/feeds`:
+It is a static binary on `scratch` (no OS, no shell), and it bundles the feeds at `/feeds`:
 
 ```sh
 docker run --rm -p 8080:8080 ghcr.io/fdarkshadow/noctis:latest
@@ -70,12 +70,12 @@ your own feeds, compose and the OOB callback port.
 git clone https://github.com/fDarkShadow/noctis
 cd noctis
 cargo build --release
-./target/release/noctis serve --host 0.0.0.0 --port 8080
+./target/release/noctis serve --host 0.0.0.0 --port 8080 --feeds-dir tests
 ```
 
-The build needs the same toolchain and libssh2 headers as `cargo install`. Run from the
-repository root, `"tests": ["tests/vulnerabilities/"]` points at the feeds of your checkout. If
-you also ran `noctis feeds update`, `"vulnerabilities/"` resolves to that installed set instead.
+The build needs the same toolchain and libssh2 headers as `cargo install`. `--feeds-dir tests`
+makes `"tests": ["vulnerabilities/"]` resolve to the feeds of your checkout, so a pull updates
+them too.
 
 To build the container image yourself: `docker build -t noctis .`
 

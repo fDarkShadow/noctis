@@ -138,6 +138,10 @@ fn collect_yaml(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
         let entry = entry.map_err(NoctisError::Io)?;
         let p = entry.path();
         if p.is_dir() {
+            // Staging / backup directories of `noctis feeds update`.
+            if entry.file_name().to_string_lossy().starts_with(".noctis-") {
+                continue;
+            }
             collect_yaml(&p, out)?;
         } else if matches!(p.extension().and_then(|e| e.to_str()), Some("yaml" | "yml")) {
             out.push(p);
@@ -327,6 +331,28 @@ mod tests {
         assert!(resolve_test_paths(&[pat], Some(&base.join("feeds")))
             .unwrap()
             .is_empty());
+
+        // Relative: an empty directory that exists from the working directory
+        // (the crate root under `cargo test`) is not retried under the feeds dir.
+        let rel = format!("target/noctis-empty-{}", uuid::Uuid::new_v4());
+        std::fs::create_dir_all(&rel).unwrap();
+        std::fs::create_dir_all(base.join("feeds").join(&rel)).unwrap();
+        std::fs::write(base.join("feeds").join(&rel).join("a.yaml"), "x").unwrap();
+        let got = resolve_test_paths(std::slice::from_ref(&rel), Some(&base.join("feeds")));
+        std::fs::remove_dir_all(&rel).unwrap();
+        assert!(got.unwrap().is_empty());
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn directory_walk_skips_feeds_update_staging() {
+        let base = std::env::temp_dir().join(format!("noctis-fd-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(base.join("vulnerabilities")).unwrap();
+        std::fs::create_dir_all(base.join(".noctis-old-x/vulnerabilities")).unwrap();
+        std::fs::write(base.join("vulnerabilities/a.yaml"), "x").unwrap();
+        std::fs::write(base.join(".noctis-old-x/vulnerabilities/a.yaml"), "x").unwrap();
+        let pat = base.to_string_lossy().into_owned();
+        assert_eq!(resolve_test_paths(&[pat], None).unwrap().len(), 1);
         std::fs::remove_dir_all(base).unwrap();
     }
 

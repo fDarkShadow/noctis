@@ -39,7 +39,7 @@
 - **Beyond HTTP.** Raw TCP and UDP with verbatim bytes, TLS, SSH, SNMP, binary protocols,
   multi-step chains and a built-in out-of-band callback server.
 - **One fast binary with a REST API.** Built in Rust, made for automation and CI/CD, and also
-  shipped as a multi-arch container image a few MB in size.
+  shipped as a small multi-arch container image with no OS and no shell.
 
 ---
 
@@ -72,7 +72,7 @@ The static `scratch` image (`linux/amd64`, `linux/arm64`) ships with the feeds a
 ```sh
 git clone https://github.com/fDarkShadow/noctis && cd noctis
 cargo build --release
-./target/release/noctis serve --port 8080   # feeds are the repository's tests/ tree
+./target/release/noctis serve --port 8080 --feeds-dir tests   # the checkout's feeds
 ```
 
 The [installation guide](https://fdarkshadow.github.io/noctis/installation.html) covers
@@ -108,7 +108,7 @@ curl -s http://localhost:8080/scans/<id>/findings
     "severity": "critical",
     "confidence": 0.95,
     "qod": 75,
-    "evidence": { "response_excerpt": "LFI confirmed — /etc/passwd readable via path traversal" }
+    "evidence": { "response_excerpt": "LFI confirmed — /etc/passwd via path traversal" }
   }
 ]
 ```
