@@ -458,6 +458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir850l-telnet-mock
 - dlink-dir8xx/CVE-2017-14421
 
+## dlink-dir8xx-16190-mock
+- dlink-dir8xx/CVE-2019-16190
+
 ## dlink-dir8xx-mock
 - dlink-dir8xx/CVE-2018-6530
 
@@ -1173,6 +1176,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
+## milesight-mock
+- milesight/CVE-2016-2359
+
 ## minio-mock
 - minio/CVE-2023-28432
 
@@ -1865,6 +1871,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telerik-report-mock
 - telerik-report/CVE-2024-4358
+
+## telestar-airmusic-mock
+- telestar/CVE-2019-13474
 
 ## telestar-radio-mock
 - telestar/CVE-2019-13473

@@ -151,6 +151,7 @@ group "default" {
     "dlink-dir823g-mock",
     "dlink-dir825-mock",
     "dlink-dir850l-telnet-mock",
+    "dlink-dir8xx-16190-mock",
     "dlink-dir8xx-mock",
     "dlink-dns320-16057-mock",
     "dlink-dns320-25506-mock",
@@ -384,6 +385,7 @@ group "default" {
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
     "mikrotik-winbox-mock",
+    "milesight-mock",
     "minio-mock",
     "mirth-connect-mock",
     "mobileiron-mock",
@@ -610,6 +612,7 @@ group "default" {
     "teamcity-mock",
     "teamcity-token-mock",
     "telerik-report-mock",
+    "telestar-airmusic-mock",
     "telestar-radio-mock",
     "telnet-mock",
     "terramaster-13329-mock",
@@ -2047,6 +2050,15 @@ target "dlink-dir850l-telnet-mock" {
   context    = "../docker/dlink-dir850l-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir850l-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir8xx-16190-mock" {
+  name       = "dlink-dir8xx-16190-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir8xx-16190-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir8xx-16190-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4109,6 +4121,15 @@ target "mikrotik-winbox-mock" {
   tags       = ["noctis/mikrotik-winbox-mock:${variant}"]
 }
 
+target "milesight-mock" {
+  name       = "milesight-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/milesight-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/milesight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "minio-mock" {
   name       = "minio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6094,6 +6115,15 @@ target "telerik-report-mock" {
   context    = "../docker/telerik-report-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telerik-report-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telestar-airmusic-mock" {
+  name       = "telestar-airmusic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telestar-airmusic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telestar-airmusic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
