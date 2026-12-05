@@ -512,6 +512,7 @@ group "default" {
     "planex-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
+    "posh-mock",
     "postgres-mock",
     "ppim-mock",
     "pragyan-cms-mock",
@@ -5271,6 +5272,15 @@ target "pop3-mock" {
   context    = "../docker/pop3-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pop3-mock:${variant}"]
+}
+
+target "posh-mock" {
+  name       = "posh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/posh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/posh-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "postgres-mock" {
