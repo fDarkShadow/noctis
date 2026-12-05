@@ -499,6 +499,7 @@ group "default" {
     "phpldapadmin-mock",
     "phplinkadmin-mock",
     "phpmailer-10033-mock",
+    "phpmyrecipes-mock",
     "phprecipebook-mock",
     "phpunit-mock",
     "phpwiki-mock",
@@ -5149,6 +5150,15 @@ target "phpmailer-10033-mock" {
   context    = "../docker/phpmailer-10033-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmailer-10033-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyrecipes-mock" {
+  name       = "phpmyrecipes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyrecipes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyrecipes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
