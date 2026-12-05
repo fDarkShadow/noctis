@@ -511,6 +511,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drupal-sqli-mock
 - drupal/CVE-2026-9082
 
+## ds3-authserver-mock
+- ds3-authserver/ds3-authserver-mult-vuln
+
 ## efront-mock
 - efront/CVE-2010-1918
 
