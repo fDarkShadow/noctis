@@ -545,6 +545,7 @@ group "default" {
     "raritan-poweriq-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
+    "realty-web-base-mock",
     "redis-mock",
     "refbase-mock",
     "regresshion-mock",
@@ -5586,6 +5587,15 @@ target "rconfig-sqli-mock" {
   context    = "../docker/rconfig-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rconfig-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "realty-web-base-mock" {
+  name       = "realty-web-base-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/realty-web-base-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/realty-web-base-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
