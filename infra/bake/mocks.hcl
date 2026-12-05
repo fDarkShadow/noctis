@@ -429,6 +429,7 @@ group "default" {
     "nagios-xi-mock",
     "nakivo-mock",
     "narcissus-mock",
+    "natterchat-mock",
     "navis-webaccess-mock",
     "netatalk-mock",
     "netgear-prosafe-mock",
@@ -4576,6 +4577,15 @@ target "narcissus-mock" {
   context    = "../docker/narcissus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/narcissus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "natterchat-mock" {
+  name       = "natterchat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/natterchat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/natterchat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
