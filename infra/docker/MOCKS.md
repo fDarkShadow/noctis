@@ -1533,6 +1533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## otrs-faq-mock
 - otrs/CVE-2016-5843
 
+## outreach-project-tool-mock
+- outreach-project-tool/CVE-2009-4082
+
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
