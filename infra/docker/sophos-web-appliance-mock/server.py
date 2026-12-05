@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Sophos Web Appliance mock — end-user block page sblistpack command injection (CVE-2013-4983).
+"""Sophos Web Appliance mock — sblistpack command injection (CVE-2013-4983) and
+patience.cgi file disclosure (CVE-2013-2641).
 
 On the real appliance, POST /end-user/index.php?c=blocked&action=continue is
 the "Continue" button of the block page. UsrBlocked.php base64-decodes the
@@ -12,18 +13,32 @@ captured by Perl and never reaches the HTTP reply: the injection is blind.
 shell_exec() waits for sblistpack, so an injected sleep delays the redirect.
 Fixed in 3.7.9.1 / 3.8.1.1.
 
+GET /cgi-bin/patience.cgi?id=<id> (CVE-2013-2641, fixed in 3.7.8.2) is the
+"please wait" page shown while a large download is scanned. Before the fix the
+CGI opened <state dir>/<id><suffix> without checking `id`, so
+`../../../../../../../etc/passwd%00` (the NUL cuts the suffix off in Perl's
+open) returned /etc/passwd. The mock resolves the path against a fake state
+directory and serves a canned passwd file — the host's files are never read.
+
 Modes (SWA_MODE):
   vuln     emulates the injected commands (sleep N, wget/curl to the OOB URL)
            before answering the redirect; prints nothing (blind).
+           patience.cgi follows ../ and the NUL cut (file read).
   patched  never runs anything after the domain; answers the redirect at once.
+           patience.cgi only accepts alphanumeric ids (waiting page, no file).
   tarpit   never executes; delays every request whose domain holds `;` by the
-           same ~8 s, like a WAF/IPS tarpit (timing FP trap).
+           same ~8 s, like a WAF/IPS tarpit (timing FP trap). patience.cgi
+           behaves as patched.
+  blanket  honeypot: patience.cgi returns the fake passwd for ANY id that
+           contains "passwd", even an absent file (control FP trap); the
+           block page behaves as patched.
 
 Only the commands the noctis feed sends are emulated; nothing is passed to a
 real shell.
 """
 import base64
 import os
+import posixpath
 import re
 import time
 import urllib.request
@@ -40,6 +55,38 @@ BLOCK_PAGE = """<html><head><title>Sophos Web Appliance - Blocked</title></head>
 <input type="hidden" name="url" value=""><input type="hidden" name="domain" value="">
 <input type="submit" value="Continue"></form></body></html>
 """
+
+PATIENCE_DIR = "/opt/ws/var/patience"
+PATIENCE_SUFFIX = ".status"
+FAKE_FILES = {
+    "/etc/passwd": (
+        "root:x:0:0:root:/root:/bin/bash\n"
+        "bin:x:1:1:bin:/bin:/sbin/nologin\n"
+        "daemon:x:2:2:daemon:/sbin:/sbin/nologin\n"
+        "spiderman:x:500:500::/home/spiderman:/bin/bash\n"
+    ),
+}
+WAIT_PAGE = """<html><head><title>Sophos Web Appliance - Please wait</title>
+<meta http-equiv="refresh" content="5"></head><body>
+<h1>Your download is being scanned</h1><p>Please wait...</p></body></html>
+"""
+
+
+def patience(raw_id):
+    """Return the body patience.cgi sends for this id."""
+    if MODE == "blanket":
+        return FAKE_FILES["/etc/passwd"] if "passwd" in raw_id else WAIT_PAGE
+    if MODE != "vuln":
+        # 3.7.8.2: only a plain download id is accepted.
+        if re.fullmatch(r"[A-Za-z0-9]+", raw_id):
+            return WAIT_PAGE
+        return "<html><body><h1>Invalid request</h1></body></html>\n"
+    path = PATIENCE_DIR + "/" + raw_id + PATIENCE_SUFFIX
+    path = path.split("\0", 1)[0]  # Perl open() stops at the NUL byte
+    path = posixpath.normpath(path)
+    if path in FAKE_FILES:
+        return FAKE_FILES[path]
+    return WAIT_PAGE
 
 
 def run_segment(seg):
@@ -90,6 +137,12 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         if parts.path == "/end-user/index.php":
             self._send(200, BLOCK_PAGE)
+            return
+        if parts.path == "/cgi-bin/patience.cgi":
+            qs = parse_qs(parts.query, keep_blank_values=True)
+            body = patience(qs.get("id", [""])[0])
+            ct = "text/html" if body == WAIT_PAGE else "text/plain"
+            self._send(200, body, ct=ct)
             return
         self._send(404, "<html><body><h1>Not Found</h1></body></html>")
 
