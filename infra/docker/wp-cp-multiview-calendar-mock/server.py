@@ -18,6 +18,8 @@ MVCAL_MODE:
                 syntax-error branch (QoD 75) must carry the detection.
   vuln_blind    database errors hidden (WordPress default); only the derived
                 table SLEEP(n) is observable (sleeps once, even with no rows).
+  vuln_blind_x2 as vuln_blind, but the injected query runs twice (2n seconds),
+                as when a plugin reuses calid in a second query.
   tarpit        not the plugin: a WAF that delays every request carrying SLEEP
                 by the same 8 s and hides everything — must stay clean.
   patched       1.0.2: calid passed through intval().
@@ -57,7 +59,8 @@ def run_query(calid):
         return f"XPATH syntax error: '~{int(m.group(1)) + int(m.group(2))}'"
     s = SLEEP_RE.search(calid)
     if s:
-        time.sleep(min(int(s.group(1)), 15))
+        factor = 2 if MODE == "vuln_blind_x2" else 1
+        time.sleep(min(int(s.group(1)), 15) * factor)
         return None
     n = NUM_RE.match(calid)
     if n and n.group(2).strip() == "":
@@ -102,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
         calid = calid.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')  # magic quotes
         err = run_query(calid)
         out = JSON_OK
-        if err and MODE != "vuln_blind":
+        if err and MODE not in ("vuln_blind", "vuln_blind_x2"):
             out = wpdb_error(err, f"SELECT * FROM wp_dc_mv_events WHERE calid={calid}{TAIL}") + out
         self._send(200, out)
 
