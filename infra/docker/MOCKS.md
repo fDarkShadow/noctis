@@ -201,6 +201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 
+## burden-mock
+- burden/CVE-2013-7137
+
 ## ca-license-mock
 - ca-license/CVE-2005-0581
 
