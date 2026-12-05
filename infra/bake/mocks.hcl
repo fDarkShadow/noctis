@@ -711,6 +711,7 @@ group "default" {
     "webmin-mock",
     "webnms-mock",
     "websphere-mock",
+    "webtitan-mock",
     "whatsupgold-mock",
     "whatsupgold-sqli-mock",
     "whd-26399-mock",
@@ -7042,6 +7043,15 @@ target "websphere-mock" {
   context    = "../docker/websphere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/websphere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webtitan-mock" {
+  name       = "webtitan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webtitan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webtitan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
