@@ -8,9 +8,9 @@ MOXA_EDR_MODE:
                      is redirected to the login page
   patched_catchall — a web server answering 200 with the same HTML help page
                      for every path; the page quotes the tags as escaped text
-  patched_noip     — status XML without login, but no interface has an IPv4
-                     address (all elements empty or a bare digit), as the
-                     loose "[0-9.]+" pattern would accept
+  vuln_ledstate    — firmware 3.4.11 variant whose status XML holds link
+                     states instead of addresses, with attributes on the
+                     <ethN> elements and a self-closing <thermal/>
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -32,10 +32,10 @@ STATUS_XML = (
     "<thermal>41</thermal>\n<vpn>0</vpn>\n</net_led>\n"
 )
 
-NOIP_XML = (
+LEDSTATE_XML = (
     '<?xml version="1.0" encoding="ISO-8859-1"?>\n<net_led>\n'
-    "<eth0>1</eth0>\n<eth1>0</eth1>\n<eth2></eth2>\n"
-    "<thermal>40</thermal>\n</net_led>\n"
+    '<eth1 color="green">1</eth1>\n<eth2 color="off">0</eth2>\n<eth10>1000</eth10>\n'
+    "<thermal/>\n</net_led>\n"
 )
 
 CATCHALL = (
@@ -67,8 +67,8 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/xml/net_led_xml":
             if MODE == "vuln":
                 self._send(200, STATUS_XML, "text/xml")
-            elif MODE == "patched_noip":
-                self._send(200, NOIP_XML, "text/xml")
+            elif MODE == "vuln_ledstate":
+                self._send(200, LEDSTATE_XML, "text/xml")
             else:
                 self._send(302, "", extra={"Location": "/Login.asp"})
         elif path in ("/", "/Login.asp", "/index.asp"):
