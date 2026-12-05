@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Documentation drift guard.
 
-Deterministic check that the human docs (README.md, CLAUDE.md) stay in sync with
+Deterministic check that the human docs (README.md, docs/, CLAUDE.md) stay in sync with
 the engine's real surface. It cannot *write* prose — it fails loudly when the docs
 fall behind the code, so a reviewer (or the pre-push hook / CI) catches the drift
 instead of shipping stale docs. Run from the repo root:
@@ -10,7 +10,7 @@ instead of shipping stale docs. Run from the repo root:
 
 Checks:
   1. Every `action:` value in schemas/feed.schema.json is mentioned in BOTH
-     README.md and CLAUDE.md.
+     docs/writing-feeds.md (the published feed reference) and CLAUDE.md.
   2. No known-removed strings reappear (dead paths / renamed tooling).
 
 Exit code 0 = in sync, 1 = drift (with a report on stderr).
@@ -24,19 +24,21 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = os.path.join(ROOT, "schemas", "feed.schema.json")
-# Docs that must document every engine action (the reference docs).
-DOCS = ["README.md", "CLAUDE.md"]
+# Docs that must document every engine action (the reference docs). README.md is
+# an overview that links to docs/writing-feeds.md instead of repeating it.
+DOCS = ["docs/writing-feeds.md", "CLAUDE.md"]
 
 
 def forbidden_targets() -> list[str]:
     """Every markdown doc the forbidden-string check applies to: the reference
     docs plus the GitHub Pages site under docs/."""
-    targets = list(DOCS)
+    targets = ["README.md"] + list(DOCS)
     docs_dir = os.path.join(ROOT, "docs")
     if os.path.isdir(docs_dir):
         for dirpath, _dirs, files in os.walk(docs_dir):
             for fn in sorted(files):
-                if fn.endswith(".md"):
+                path = os.path.relpath(os.path.join(dirpath, fn), ROOT)
+                if fn.endswith(".md") and path not in targets:
                     targets.append(os.path.relpath(os.path.join(dirpath, fn), ROOT))
     return targets
 
@@ -107,7 +109,7 @@ def main() -> int:
             print(f"  - {p}", file=sys.stderr)
         print(
             f"\nKnown actions ({len(actions)}): {', '.join(actions)}\n"
-            "Update README.md / CLAUDE.md (and FORBIDDEN in this script when you "
+            "Update docs/writing-feeds.md / CLAUDE.md (and FORBIDDEN in this script when you "
             "rename or remove something), then re-run.",
             file=sys.stderr,
         )

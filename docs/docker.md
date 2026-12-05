@@ -5,7 +5,7 @@ description: "Run noctis from the GHCR Docker image (static scratch binary, linu
 nav_order: 5
 ---
 {% raw %}
-# Docker
+# Run noctis with Docker
 
 ## Images
 

@@ -37,6 +37,18 @@ would append " | noctis" to it. {%- endcomment %}
   "author": { "@type": "Person", "name": "fDarkShadow", "url": "https://github.com/fDarkShadow" }
 }
 </script>
+{%- elsif page.nav_order %}
+{%- comment -%} Docs pages: Home › page. Feed catalog pages emit their own (gen_feed_catalog.py). {%- endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "noctis", "item": {{ '/' | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": {{ page.nav_title | default: page.title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+  ]
+}
+</script>
 {%- endif %}
 <meta name="theme-color" content="#080b12">
 <link rel="icon" type="image/png" href="{{ '/assets/images/noctis-favicon.png' | relative_url }}">

@@ -117,4 +117,19 @@ confidence in `[0,1]`, a [QoD score](writing-feeds.html#confidence--qod), and ev
 {: .note }
 > Confidence is `confidence_base + confidence_delta`, clamped to `[0, 1]`. The QoD reflects *how*
 > the detection was proven — see [Writing feeds](writing-feeds.html).
+
+## Performance
+
+At the default concurrency (`5`) with a 10 s step timeout, a scan of about 50 services against
+the full feed set runs thousands of tasks. Rough wall-clock times:
+
+| Concurrency | Local network | Remote / WAN |
+|-------------|---------------|--------------|
+| 5 (default) | 10–20 min | 20–40 min |
+| 20 | 3–6 min | 8–15 min |
+| 50 | 1–3 min | 3–8 min |
+
+Most of the time goes to step timeouts against services that don't answer the way a feed
+expects. Raise `concurrency` (up to 100) and narrow `tests` to the products you run to speed up
+large scans.
 {% endraw %}
