@@ -691,6 +691,7 @@ group "default" {
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
     "webgrind-mock",
+    "webid-mock",
     "webjump-mock",
     "weblogic-14750-mock",
     "weblogic-21371-mock",
@@ -6847,6 +6848,15 @@ target "webgrind-mock" {
   context    = "../docker/webgrind-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webgrind-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webid-mock" {
+  name       = "webid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
