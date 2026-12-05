@@ -1,0 +1,10 @@
+---
+- name: "S2-013 / S2-014 — Apache Struts2 includeParams OGNL Remote Code Execution"
+  hosts: struts_s2_013_s2_014
+  gather_facts: false
+  vars:
+    cve_id: "s2-013-s2-014-includeparams-ognl"
+    expected_cves: ["CVE-2013-1966", "CVE-2013-2115"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/struts/s2-013-s2-014-includeparams-ognl.yaml"
+  roles:
+    - common_docker
