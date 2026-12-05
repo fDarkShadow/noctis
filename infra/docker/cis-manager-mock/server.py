@@ -30,6 +30,8 @@ CIS_MODE=patched   TroncoID goes through CLng() → a non-numeric value just
                    shows the front page, no SQL error.
 CIS_TRONCO_CTX=string  the vuln page quotes the value instead:
                    "... WHERE TroncoID='<x>'".
+CIS_TRONCO_CTX=orderby  the value lands in "... ORDER BY <x>" (only the bare
+                   CONVERT expression parses; a large number is an error).
 CIS_DB modes above apply to this page too.
 """
 import os
@@ -62,8 +64,14 @@ LOGIN_PAGE = (
 )
 
 
-TRONCO_CONVERT_RE = re.compile(
-    r"^1(')? OR 1=CONVERT\(int,'([A-Za-z0-9]+)'\+CAST\((\d+)\*(\d+) AS varchar\(20\)\)\)--$"
+# Numeric context: the bare expression; quoted context: closed quote + string
+# concatenation, balanced so no comment is needed.
+TRONCO_NUM_RE = re.compile(
+    r"^CONVERT\(int,'([A-Za-z0-9]+)'\+CAST\((\d+)\*(\d+) AS varchar\(20\)\)\)$"
+)
+TRONCO_STR_RE = re.compile(
+    r"^1'\+CONVERT\(varchar\(30\),CONVERT\(int,'([A-Za-z0-9]+)'\+CAST\((\d+)\*(\d+)"
+    r" AS varchar\(20\)\)\)\)\+'$"
 )
 
 SITE_PAGE = (
@@ -90,12 +98,12 @@ def run_tronco(tid):
     """Page for default.asp?TroncoID=<tid> as the vuln build renders it."""
     if DB == "always_error":
         return 500, site_error("80040e14", "Invalid input: %s" % tid)
-    m = TRONCO_CONVERT_RE.match(tid)
-    # The CONVERT payload only parses in the context its quote matches.
-    if m and bool(m.group(1)) == (TRONCO_CTX == "string"):
+    # Each CONVERT payload only parses in its own context.
+    m = (TRONCO_STR_RE if TRONCO_CTX == "string" else TRONCO_NUM_RE).match(tid)
+    if m:
         if DB == "noconv":
             return 500, site_error("80040e07", "")
-        value = m.group(2) + str(int(m.group(3)) * int(m.group(4)))
+        value = m.group(1) + str(int(m.group(2)) * int(m.group(3)))
         return 500, site_error(
             "80040e07",
             "Conversion failed when converting the varchar value '%s' to data type int."
@@ -105,6 +113,16 @@ def run_tronco(tid):
             tail = tid[tid.find("'") + 1:].split("'")[0]
             return 500, site_error("80040e14", "Incorrect syntax near '%s'." % tail)
         return 200, SITE_PAGE % "<p>P&aacute;gina n&atilde;o encontrada.</p>"
+    if TRONCO_CTX == "orderby":
+        # "... ORDER BY <x>": a large position number is an error too.
+        if tid.isdigit() and 1 <= int(tid) <= 3:
+            return 200, SITE_PAGE % "<h2>Not&iacute;cias</h2>"
+        if tid.isdigit():
+            return 500, site_error(
+                "80040e14",
+                "The ORDER BY position number %s is out of range of the number of"
+                " items in the select list." % tid)
+        return 500, site_error("80040e14", "Incorrect syntax near '%s'." % tid)
     if "'" in tid:
         if tid.count("'") % 2 == 1:
             tail = tid[tid.rfind("'") + 1:]
