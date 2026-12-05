@@ -20,14 +20,18 @@ file scope (PHP >= 4.4.1 / 5.0.5 drop a GLOBALS[...] parameter; older ones
 accept it), so the mock honours both forms.
 
 CAMPSITE_MODE:
-  vuln     PHP 5.2, register_globals On, allow_url_include On, display_errors
-           On: a data: URL runs its code, http:// is fetched and included, a
-           NUL byte cuts the path (/etc/passwd%00 prints the file), warnings
-           quote the raw value (unescaped).
+  vuln     PHP 5.2, register_globals On, magic_quotes_gpc Off,
+           allow_url_include On, display_errors On: a data: URL runs its code,
+           http:// is fetched and included, a NUL byte cuts the path
+           (/etc/passwd%00 prints the file; with magic_quotes_gpc On, PHP
+           turns the NUL into "\0" and only the warning remains). The
+           list_dir.php opendir() warning is text-format (html_errors Off),
+           so the value appears unescaped.
   nourl    as vuln with allow_url_include Off: URL wrappers refused (warning
            quoting the value); NUL byte and warnings still work.
   php53    PHP 5.3.4+ (register_globals On, allow_url_include Off): NUL bytes
-           rejected, URL wrappers refused, only the include warnings remain.
+           rejected, URL wrappers refused, only the include warnings remain;
+           html_errors On, so the opendir() warning escapes the value.
   silent   vuln with display_errors Off: no warnings; data: still runs, the
            OOB fetch and /etc/passwd%00 still show.
   php51silent  PHP 5.1 (no data: wrapper, allow_url_fopen On) with
@@ -61,17 +65,20 @@ PASSWD = (
 )
 
 SINKS = {
-    "/conf/liveuser_configuration.php": ("/include/campsite_constants.php", 3),
-    "/include/phorum_load.php": ("/classes/SystemPref.php", 6),
-    "/admin-files/ad.php": ("/db_connect.php", 2),
+    # script: (first include suffix, its line, second include suffix)
+    "/conf/liveuser_configuration.php": ("/include/campsite_constants.php", 3, "/conf/configuration.php"),
+    "/include/phorum_load.php": ("/classes/SystemPref.php", 6, "/include/phorum/include/constants.php"),
+    "/admin-files/ad.php": ("/db_connect.php", 2, "/classes/Input.php"),
 }
 
 SNIPPET = re.compile(r"<\?php echo md5\((\d+)\*(\d+)\);exit;\?>")
 
 
 def esc(s):
-    # PHP 5.2 html_errors does not escape the message; the mock keeps it raw
-    # except in php53 mode (escaped), which changes nothing for the includes.
+    # PHP 4.4.9 / 5.1.6+ escape the "func(<arg>)" part of an HTML-format
+    # (html_errors On) warning. The include warnings below quote harmless
+    # values, so only php53 mode escapes them; list_dir.php models both
+    # formats explicitly.
     return html.escape(s, quote=False) if MODE == "php53" else s
 
 
@@ -105,14 +112,14 @@ def run_included(text):
 
 
 def require(script, value):
-    suffix, line = SINKS[script]
+    suffix, line, second = SINKS[script]
     target = value + suffix
     if "\x00" in target:
         if MODE == "php53":
             return warns(script, line, target.split("\x00")[0], "No such file or directory")
         target = target.split("\x00")[0]  # PHP < 5.3.4 stops at the NUL byte
         if target == "/etc/passwd":
-            return PASSWD + warns(script, line, value.split("\x00")[0] + "/conf/configuration.php", "No such file or directory")
+            return PASSWD + warns(script, line, value.split("\x00")[0] + second, "No such file or directory")
         return warns(script, line, target, "No such file or directory")
     low = target.lower()
     if low.startswith("data:"):
@@ -132,8 +139,6 @@ def require(script, value):
         return ("<br />\n<b>Warning</b>:  require_once() [<a href='function.require-once'>function.require-once</a>]: "
                 "URL file-access is disabled in the server configuration in <b>%s</b> on line <b>%d</b><br />\n"
                 % (ROOT + script, line) + warns(script, line, target, "no suitable wrapper could be found"))
-    if target == "/etc/passwd":
-        return PASSWD
     return warns(script, line, target, "No such file or directory")
 
 
@@ -183,9 +188,15 @@ class Handler(BaseHTTPRequestHandler):
                 out += ("<br />\n<b>Notice</b>:  Undefined variable: Campsite in <b>%s</b> on line <b>8</b><br />\n" % f)
                 if rg and "listbasedir" in q:
                     base = urllib.parse.unquote(q["listbasedir"][0])
-                    out += ("<br />\n<b>Warning</b>:  opendir(%s) [<a href='function.opendir'>function.opendir</a>]: "
-                            "failed to open dir: No such file or directory in <b>%s</b> on line <b>9</b><br />\n"
-                            % (esc(base), f))
+                    if MODE == "php53":
+                        # html_errors On: PHP escapes the quoted argument.
+                        out += ("<br />\n<b>Warning</b>:  opendir(%s) [<a href='function.opendir'>function.opendir</a>]: "
+                                "failed to open dir: No such file or directory in <b>%s</b> on line <b>9</b><br />\n"
+                                % (html.escape(base, quote=False), f))
+                    else:
+                        # html_errors Off: text-format warning, never escaped.
+                        out += ("\nWarning: opendir(%s): failed to open dir: No such file or directory in %s on line 9\n"
+                                % (base, f))
                 else:
                     out += ("<br />\n<b>Notice</b>:  Undefined variable: listbasedir in <b>%s</b> on line <b>8</b><br />\n" % f)
                 out += ("<br />\n<b>Warning</b>:  readdir(): supplied argument is not a valid Directory resource in <b>%s</b> on line <b>10</b><br />\n" % f)
