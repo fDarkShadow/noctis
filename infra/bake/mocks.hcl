@@ -38,6 +38,7 @@ group "default" {
     "atomcms-mock",
     "aviatrix-mock",
     "awstats-mock",
+    "awstats-totals-mock",
     "axis-camera-mock",
     "axis2-mock",
     "backupbuddy-mock",
@@ -982,6 +983,15 @@ target "awstats-mock" {
   context    = "../docker/awstats-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/awstats-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awstats-totals-mock" {
+  name       = "awstats-totals-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awstats-totals-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awstats-totals-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
