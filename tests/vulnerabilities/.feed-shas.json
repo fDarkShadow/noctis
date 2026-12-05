@@ -270,6 +270,8 @@
   "hp-sitescope/sitescope-soap-loadfilecontent-file-read.yaml": "a464fd1a37221ebf919ae4ee84fb36527c19697df00d5050ea558d202f29d872",
   "hp-ux/CVE-2001-0248.yaml": "1e7d9348fbe0d24edef440c95c51a29c8812f0fd214f7ca93d7d659486b1191f",
   "httpdx/CVE-2009-3711.yaml": "1e7d42ba943ff63ab91c2af3a0620a70ed5324835088ef72fcff5935a73ad6a2",
+  "httpdx/CVE-2009-4769.yaml": "245a76bf1072ad08979265d3629a54a2c5ba2897409b27d98bd261973dbbf060",
+  "httpdx/CVE-2009-4770.yaml": "4dcd4fb8c8b58acd6d844abe15c338705e855e9aadb5f42f5d1f0588fd4c44d5",
   "hugegraph/CVE-2024-27348.yaml": "c45d7553d42004738661b2a6d3b4bcd05b5b7b2aa809644569d45515b9168ab7",
   "humax/humax-hg100r-gatewaysettings-download.yaml": "fd501f85f1765bdeadb2e1e8c3ca02208807b56e12a69be8765cf17382671989",
   "iball/iball-baton-password-cgi-auth-bypass.yaml": "859a17ce4a297dcc94844ba1cb61e2d3831ae77cbace63b089a20d1682480469",
