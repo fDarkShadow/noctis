@@ -344,6 +344,7 @@
   "lexmark-mve/CVE-2014-8741.yaml": "9d95ddf9e166aedcfe4f7c8045da2224cb9ec38f6c5f2a6295adaf429f1f48a7",
   "lexmark/CVE-2021-44736.yaml": "d4fbec413c111c02e1832b6e2c342be3191a04864f325820945638c80c8ddd4b",
   "liferay/CVE-2020-7961.yaml": "301811fada5c397d15aebe8f1abf2ef4affc55d4567768c8ebd351a0a37f290c",
+  "lightopencms/CVE-2009-2223.yaml": "327572257920f1940920c260113a87163af66726d93f8ad40509712b0d8f8485",
   "lighttpd/lighttpd-host-header-docroot-traversal.yaml": "882825a8dc787a190e52f43fecf32056428581a2c59d61457b9889938ab8622f",
   "linear-emerge/CVE-2019-7256.yaml": "94021a40ddfc1dcb2f6cd299b3fc348b3d46a1df56b13204c29eacb235ed47d7",
   "linksys/CVE-2013-5122.yaml": "4a96c642ed1fb10b062878f662efcbc4a080fed8c772ebccfb964250dd21dcbe",

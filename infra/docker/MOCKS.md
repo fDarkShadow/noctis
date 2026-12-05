@@ -931,6 +931,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-mock
 - liferay/CVE-2020-7961
 
+## lightopencms-mock
+- lightopencms/CVE-2009-2223
+
 ## lighttpd-mock
 - lighttpd/lighttpd-host-header-docroot-traversal
 
