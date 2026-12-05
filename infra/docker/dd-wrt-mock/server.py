@@ -16,7 +16,9 @@ The output is written with os.write() on the raw descriptor, like the router
 does, so on HTTPS it lands inside the TLS stream as plain bytes and never
 reaches the client as text — only the out-of-band path works there.
 
-Patched builds (>= 12533) no longer run /cgi-bin/ URIs through the shell: 404.
+Patched builds (>= 12533) no longer run /cgi-bin/ URIs through the shell: 404,
+with the raw URI echoed in the body so the TN also shows that a reflecting
+server cannot satisfy the arithmetic proof.
 """
 import os
 import re
@@ -87,7 +89,9 @@ class Handler(BaseHTTPRequestHandler):
         if raw.startswith("/cgi-bin/"):
             if VULN_MODE and raw.startswith("/cgi-bin/;"):
                 self._shell(raw[len("/cgi-bin/;"):])
-            self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
+                self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
+            else:
+                self._send(404, "<html><body><h1>404 Not Found</h1><p>%s</p></body></html>" % raw)
         elif raw in ("/", "/Info.htm"):
             self._send(200, INDEX)
         else:
