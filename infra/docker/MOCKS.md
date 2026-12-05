@@ -1519,6 +1519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpwiki-mock
 - phpwiki/CVE-2014-5519
 
+## piwigo-2014-9115-mock
+- piwigo/CVE-2014-9115
+
 ## piwigo-mock
 - piwigo/CVE-2013-1469
 
