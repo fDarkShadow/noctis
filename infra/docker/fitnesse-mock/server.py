@@ -7,10 +7,11 @@ headers and log layouts of the real fitnesse-20140201 / 20161106 jars:
   GET  <root>/                   200, header link <span>FitNesse</span>
   GET  <root>/<Page>?edit        200, edit form with editTime / ticketId
   POST <root>/<Page>             responder=saveData -> 303 Location: <Page>
-  GET  <root>/<Page>?test        200, runs the page's COMMAND_PATTERN
-  GET  <root>/ErrorLogs.<Page>   process log (layout "old", <= 2014)
-  GET  <root>/<Page>?executionLog process log (layout "new", 2016+);
-                                 400 "No responder" on the old layout
+  GET  <root>/<Page>?test[&nohistory=true]  200, runs the page's COMMAND_PATTERN
+  GET  <root>/<Page>?test&format=xml        XML report, <stdOut> on layout "new"
+  GET  <root>/ErrorLogs.<Page>   process log of an HTML run (layout "old", <= 2014)
+  GET  <root>/<Page>?executionLog from the test history (layout "new", 2016+,
+                                 not written with nohistory); 400 on "old"
   POST <root>/<Page>?deletePage  confirmed=Yes -> 303, page removed
 
 Nothing is executed: the command line FitNesse would start is rebuilt and
@@ -48,7 +49,8 @@ ROOT = os.environ.get("FITNESSE_ROOT", "").rstrip("/")
 VERSION = "v20140201" if LAYOUT == "old" else "v20161106"
 
 PAGES = {}  # name -> content
-LOGS = {}   # name -> dict(command, stdout, error)
+LOGS = {}   # name -> dict(command, stdout, error): ErrorLogs pages (<= 2014)
+HISTORY = {}  # name -> same: test history (2016+), skipped with nohistory=true
 
 LIN_RE = re.compile(r'^echo\$IFS"NOCTIS"\$\(\((\d+)\+(\d+)\)\)$')
 WIN_RE = re.compile(r'^set/a (\d+)\+(\d+)&echo\.NOCTIS&rem( |$)')
@@ -173,7 +175,8 @@ class Handler(BaseHTTPRequestHandler):
             )
             self._send(200, page_html("Edit: " + name, form))
             return
-        if query == "test":
+        params = query.split("&") if query else []
+        if params and params[0] == "test":
             if MODE in ("patched", "locked"):
                 self._unauthorized()
                 return
@@ -181,7 +184,24 @@ class Handler(BaseHTTPRequestHandler):
                 self._not_found(name)
                 return
             cmd, out, err = run_command(PAGES[name])
-            LOGS[name] = {"command": cmd, "stdout": out, "error": err}
+            log = {"command": cmd, "stdout": out, "error": err}
+            if "format=xml" in params:
+                # XML report: carries the process output on 2016+ builds only;
+                # 2014 builds write neither stdOut nor an ErrorLogs page here.
+                xml = ('<?xml version="1.0"?>\n<testResults>\n  <FitNesseVersion>%s</FitNesseVersion>\n'
+                       '  <rootPath>%s</rootPath>\n' % (VERSION, name))
+                if LAYOUT == "new":
+                    xml += ('  <executionLog>\n    <testSystem>fit:fit.FitServer</testSystem>\n'
+                            '    <command>%s</command>\n    <exitCode>0</exitCode>\n'
+                            '    <stdOut>%s</stdOut>\n    <stdErr>%s</stdErr>\n  </executionLog>\n'
+                            % (html.escape(cmd), html.escape(out), html.escape(err)))
+                xml += "</testResults>\n"
+                self._send(200, xml, "text/xml")
+                return
+            if LAYOUT == "old":
+                LOGS[name] = log
+            elif "nohistory=true" not in params:
+                HISTORY[name] = log
             body = page_html("Test Results: " + name,
                              '<div id="test-summary">0 right, 0 wrong, 0 ignored, 1 exceptions</div>\n'
                              '<span id="test-action"><a href="ErrorLogs.%s" class="fail">Tests Executed OK</a></span>'
@@ -189,10 +209,11 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, body)
             return
         if query == "executionLog":
+            # 2016+: served from the test history file, absent with nohistory.
             if LAYOUT == "old":
                 self._send(400, page_html("Bad Request", "<p>No responder for executionLog</p>"))
                 return
-            log = LOGS.get(name)
+            log = HISTORY.get(name)
             if not log:
                 self._send(200, page_html("Execution Log", "<p>No execution log available.</p>"))
                 return
