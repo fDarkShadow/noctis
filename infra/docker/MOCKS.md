@@ -1357,6 +1357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## payara-mock
 - payara/CVE-2021-41381
 
+## pelco-videoxpert-mock
+- pelco-videoxpert/CVE-2017-9965
+
 ## pentaho-43939-mock
 - pentaho/CVE-2022-43939
 
