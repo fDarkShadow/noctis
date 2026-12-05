@@ -662,6 +662,7 @@ group "default" {
     "tvt-dvr-mock",
     "twonky-mock",
     "typo3-mock",
+    "uaepd-mock",
     "unifi-mock",
     "unitrends-bpserverd-mock",
     "unraid-mock",
@@ -6593,6 +6594,15 @@ target "typo3-mock" {
   context    = "../docker/typo3-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/typo3-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uaepd-mock" {
+  name       = "uaepd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uaepd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uaepd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
