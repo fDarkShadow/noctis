@@ -16,11 +16,16 @@ ATA_MODE
   noarith  minimal shell without arithmetic expansion: `echo` prints its
            argument as is, `id` works -> QoD 75 (id output only).
   patched  ES build 4+: the port asks for a login and refuses everything.
+  latelogin  like patched, but "login:" only comes once the client has
+           answered the Telnet options (standard telnetd behaviour). The
+           command line must never be sent as a user name: each user name
+           received is logged to stderr.
   echo     not this bug: a reflector that echoes each line back after a "# "
            prompt (must stay clean).
 """
 import os
 import re
+import sys
 import socket
 import threading
 import time
@@ -59,6 +64,20 @@ def read_line(conn, state):
     return buf.decode("latin-1")
 
 
+def wait_answer(conn):
+    """Consume bytes until the client answers a Telnet option (WONT/DONT/...)."""
+    while True:
+        b = conn.recv(1)
+        if not b:
+            return False
+        if b[0] == IAC:
+            rest = conn.recv(2)
+            if len(rest) < 2:
+                return False
+            if rest[0] in (WONT, DONT, WILL, DO):
+                return True
+
+
 def run(line, arith):
     out = b""
     for cmd in line.split(";"):
@@ -87,17 +106,13 @@ def shell(conn):
     conn.sendall(NEGOTIATION)
     if MODE == "wait":
         # Print nothing until the client has answered an option.
-        line = read_line(conn, state)
-        if line is None or not state["answered"]:
+        if not wait_answer(conn):
             return
         conn.sendall(b"\r\n# ")
-        pending = [line]
-    else:
-        if not slow:
-            conn.sendall(b"\r\n# ")
-        pending = []
+    elif not slow:
+        conn.sendall(b"\r\n# ")
     while True:
-        line = pending.pop() if pending else read_line(conn, state)
+        line = read_line(conn, state)
         if line is None:
             return
         if line.strip() in ("exit", "logout"):
@@ -111,10 +126,14 @@ def shell(conn):
 def login(conn):
     state = {"answered": False}
     conn.sendall(NEGOTIATION)
+    if MODE == "latelogin" and not wait_answer(conn):
+        return
     while True:
         conn.sendall(b"\r\nATA187 login: ")
-        if read_line(conn, state) is None:
+        user = read_line(conn, state)
+        if user is None:
             return
+        print("user name received: %r" % user, file=sys.stderr, flush=True)
         conn.sendall(b"Password: ")
         if read_line(conn, state) is None:
             return
