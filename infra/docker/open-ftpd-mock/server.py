@@ -19,6 +19,9 @@ OPENFTPD_MODE
 OPENFTPD_NO_PASV=1     PASV is refused (500): only the plain LIST of the
                        original check answers "150 ... / 226 Transfer
                        Complete" (no data connection: QoD 70 fallback).
+OPENFTPD_PASV_UNREACHABLE=1  the 227 reply announces a port nothing listens
+                       on (firewall forwarding only port 21): the feed
+                       falls back to the bare LIST on a new session.
 OPENFTPD_EMPTY_ROOT=1  the FTP root is empty: the listing has no entry
                        (QoD 70 fallback on the accepted LIST).
 OPENFTPD_GREETING_DELAY  seconds before the greeting.
@@ -35,6 +38,7 @@ MODE = os.environ.get("OPENFTPD_MODE", "patched")
 PORT = int(os.environ.get("FTP_PORT", "21"))
 PASV_PORT = int(os.environ.get("FTP_PASV_PORT", "30220"))
 NO_PASV = os.environ.get("OPENFTPD_NO_PASV", "") == "1"
+PASV_UNREACHABLE = os.environ.get("OPENFTPD_PASV_UNREACHABLE", "") == "1"
 EMPTY_ROOT = os.environ.get("OPENFTPD_EMPTY_ROOT", "") == "1"
 PASV_ADDR = os.environ.get("OPENFTPD_PASV_ADDR", "192.168.1.20")
 GREETING_DELAY = float(os.environ.get("OPENFTPD_GREETING_DELAY", "0"))
@@ -118,7 +122,8 @@ def session(conn):
                     drain_pasv()
                 pasv_ready = True
                 h = PASV_ADDR.replace(".", ",")
-                send(f"227 Entering Passive Mode ({h},{PASV_PORT >> 8},{PASV_PORT & 255}).\r\n")
+                ann = PASV_PORT + 1 if PASV_UNREACHABLE else PASV_PORT
+                send(f"227 Entering Passive Mode ({h},{ann >> 8},{ann & 255}).\r\n")
         elif cmd in ("LIST", "NLST"):
             body = "" if EMPTY_ROOT else LISTING
             if cmd == "NLST":
