@@ -685,6 +685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - flashlight/CVE-2009-4204
 - flashlight/CVE-2009-4205
 
+## flatchat-mock
+- flatchat/CVE-2009-1486
+
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
 
@@ -1886,6 +1889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## smtp-mock
 - general/smtp-open-relay
+
+## snitz-forums-mock
+- snitz-forums/CVE-2003-0286
 
 ## snmp-mock
 - general/snmp-default-community

@@ -527,6 +527,54 @@ def check_regex_arg_order(paths: list[str]) -> list[str]:
     return errors
 
 
+def check_negated_match_guard(paths: list[str]) -> list[str]:
+    """A `match` with `negate: true` fires when its pattern is ABSENT from the
+    source. When the step that should have stored that source failed (port
+    closed, timeout, TLS error), the source resolves to its own literal
+    `{{name.field}}` text, which lacks the pattern too: the feed reports a
+    finding against a target that never answered (#1220). A plain match with a
+    finding under `on_failure:` fails the same way. Both need a `condition:`
+    (on the step or on that outcome) that proves the source was produced."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                doc = yaml.safe_load(f)
+        except yaml.YAMLError as e:
+            errors.append(f"{rel}: YAML parse error: {e}")
+            continue
+        found: list[str] = []
+
+        def guarded(*conds) -> bool:
+            return any(isinstance(c, str) and c.strip() for c in conds)
+
+        def visit(d):
+            if d.get("action") != "match":
+                return
+            on_match = d.get("on_match") if isinstance(d.get("on_match"), dict) else {}
+            on_failure = d.get("on_failure") if isinstance(d.get("on_failure"), dict) else {}
+            # negate + on_match finding, or a plain match whose finding sits under
+            # on_failure: both fire when the unresolved source "lacks" the pattern.
+            if d.get("negate") is True:
+                if not guarded(d.get("condition"), on_match.get("condition")):
+                    found.append(str(d.get("id", "?")))
+            elif d.get("negate") is not True and on_failure.get("finding") is not None:
+                if not guarded(d.get("condition"), on_failure.get("condition")):
+                    found.append(str(d.get("id", "?")))
+
+        _walk(doc, visit)
+        for step_id in found:
+            errors.append(
+                f"{rel}: step `{step_id}` reports a finding when its pattern is absent "
+                f"(`negate: true`, or a finding under `on_failure:`) but has no `condition:` — "
+                f"if the step that stores its `source:` fails, the unresolved template text "
+                f"\"lacks\" the pattern and the finding fires anyway: guard it, e.g. "
+                f"`condition: \"probe.status >= 200 && probe.status < 400\"`"
+            )
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -557,6 +605,7 @@ def main() -> int:
     errors.extend(check_provenance(feed_paths() + common_paths()))
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
+    errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_duplicate_keys(feed_paths() + common_paths() + infra_yaml_paths()))
 
     if errors:
@@ -565,7 +614,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, no duplicate YAML keys in feeds / inventories / playbooks.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, no duplicate YAML keys in feeds / inventories / playbooks.")
     return 0
 
 

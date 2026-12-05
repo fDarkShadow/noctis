@@ -225,6 +225,7 @@ group "default" {
     "finger-mock",
     "fitnesse-mock",
     "flashlight-mock",
+    "flatchat-mock",
     "flexwatch-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
@@ -613,6 +614,7 @@ group "default" {
     "smbghost-mock",
     "smc8024l2-mock",
     "smtp-mock",
+    "snitz-forums-mock",
     "snmp-mock",
     "snmpxdmid-mock",
     "snort-report-mock",
@@ -2789,6 +2791,15 @@ target "flashlight-mock" {
   context    = "../docker/flashlight-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flashlight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flatchat-mock" {
+  name       = "flatchat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flatchat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flatchat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6214,6 +6225,15 @@ target "smtp-mock" {
   context    = "../docker/smtp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smtp-mock:${variant}"]
+}
+
+target "snitz-forums-mock" {
+  name       = "snitz-forums-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snitz-forums-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snitz-forums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "snmp-mock" {
