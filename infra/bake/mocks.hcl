@@ -679,6 +679,7 @@ group "default" {
     "vicon-mock",
     "vigorconnect-mock",
     "vivotek-mock",
+    "vmturbo-mock",
     "vnc-mock",
     "vsftpd-mock",
     "vxworks-wdb-mock",
@@ -6745,6 +6746,15 @@ target "vivotek-mock" {
   context    = "../docker/vivotek-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vivotek-mock:${variant}"]
+}
+
+target "vmturbo-mock" {
+  name       = "vmturbo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmturbo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmturbo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vnc-mock" {
