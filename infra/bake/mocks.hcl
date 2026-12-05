@@ -370,6 +370,7 @@ group "default" {
     "manageengine-40539-mock",
     "manageengine-44077-mock",
     "manageengine-44515-mock",
+    "manageengine-5005-mock",
     "manageengine-5337-mock",
     "manageengine-7390-mock",
     "manageengine-8249-mock",
@@ -4003,6 +4004,15 @@ target "manageengine-44515-mock" {
   context    = "../docker/manageengine-44515-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-44515-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-5005-mock" {
+  name       = "manageengine-5005-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-5005-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-5005-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
