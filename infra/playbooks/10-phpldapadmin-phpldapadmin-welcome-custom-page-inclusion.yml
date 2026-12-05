@@ -1,0 +1,10 @@
+---
+- name: "phpLDAPadmin welcome.php custom_welcome_page file inclusion (CVE-2005-2792, CVE-2005-2793)"
+  hosts: phpldapadmin_welcome_inclusion
+  gather_facts: false
+  vars:
+    cve_id: "phpldapadmin-welcome-custom-page-inclusion"
+    expected_cves: "{{ pla_expected_cves | default(['CVE-2005-2792']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml"
+  roles:
+    - common_docker
