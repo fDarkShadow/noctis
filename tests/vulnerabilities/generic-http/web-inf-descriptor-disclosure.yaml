@@ -1,0 +1,168 @@
+# Plain /WEB-INF/web.xml deployment-descriptor disclosure (HTTP)
+#
+# The servlet specification forbids a container from serving anything under a
+# web application's /WEB-INF/ (and /META-INF/) directory. Some servers and
+# products still return /WEB-INF/web.xml when it is requested directly:
+#   - Novell Web Manager on NetWare 6.5 (CVE-2004-2734): webadmin-apache.conf
+#     protects the lower-case directory while the Alias is upper-case, so
+#     /WebAdmin/WEB-INF/ is served;
+#   - the Grails Resources plugin 1.0.0-1.2.5 (Grails 2.0.0-2.3.6,
+#     CVE-2014-0053 / CVE-2014-2857 / CVE-2014-2858): its ad-hoc resource
+#     handler serves files of the web application root under the `/static`
+#     URI prefix and blocks nothing under WEB-INF / META-INF by default;
+#   - any web application whose exploded archive is published by a plain web
+#     server (document root pointed at the webapp directory).
+#
+# Detection (QoD 75 — read-only proof that the protected file is served):
+#   for each base path ("", /WebAdmin, /static):
+#   1. GET <base>/WEB-INF/web.xml;
+#   2. hit = HTTP 200 AND the body carries an opening descriptor element line
+#      (<web-app ...>, <servlet>, <servlet-mapping>) and, after it, the matching
+#      closing element line (the NASL's base + extra patterns);
+#   3. control (fail-closed): GET <base>/WEB-INF/web.xml.noctis-absent-<token>
+#      — a file that cannot exist. A blanket responder / honeypot that answers
+#      every "WEB-INF/web.xml" URL with a descriptor also answers this one, and
+#      is not reported. A control that gets no reply at all is not counted as
+#      a clean control either: nothing is reported for that base path.
+#
+# Better than the OpenVAS NASL:
+#   - also tries the Grails Resources plugin `/static` prefix (the plugin's
+#     default `grails.resources.uri.prefix`), the very path CVE-2014-0053 is
+#     about — the NASL only tries "/", "/WebAdmin" and its CGI dirs;
+#   - requires HTTP 200 (the NASL ignores the status, so an error page quoting
+#     XML can match) and the absent-file control above (no blanket-responder FP);
+#   - the NASL pastes 1500 bytes of the descriptor into its report; web.xml can
+#     hold secrets in <context-param> / <init-param>, so this feed only captures
+#     the NAME of the opening element — never attributes or contents;
+#   - regex-only matching on the body (no script copy), so a huge reply cannot
+#     hit the 1 MB script string cap and abort the test.
+#
+# Nothing is written, executed or deleted on the target.
+#
+# Ported from OpenVAS/Greenbone NVT `2021/gb_web-inf_plain_info_disclosure.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.117224, GPL-2.0-only).
+uid: 97e0567a-a77d-4fa4-9443-5ea0859dab48
+name: "/WEB-INF/web.xml Deployment Descriptor Disclosure (HTTP)"
+description: |
+  Detects web servers and products that serve the protected /WEB-INF/web.xml
+  deployment descriptor of a Java web application to unauthenticated clients
+  (for example Novell Web Manager on NetWare 6.5 under /WebAdmin, or the Grails
+  Resources plugin before 1.2.6 under /static). The test requests
+  /WEB-INF/web.xml at the web root, under /WebAdmin and under /static, and
+  reports a finding when the reply is HTTP 200 and contains a real deployment
+  descriptor (an opening and a matching closing <web-app>, <servlet> or
+  <servlet-mapping> element). A control request for a file name that cannot
+  exist in the same directory must not return a descriptor, so servers that
+  answer every such URL with the same content are not reported. Only the name
+  of the descriptor's root element is quoted in the evidence, never its content.
+cves: [CVE-2004-2734, CVE-2014-0053, CVE-2014-2857, CVE-2014-2858]
+cvss: 10.0
+severity: high
+category: file-read
+confidence_base: 0.25
+tags: [web-inf, web-xml, servlet, java, grails, novell, netware, information-disclosure, file-read]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2004-2734"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-0053"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-2857"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-2858"
+  - "https://pivotal.io/security/cve-2014-0053"
+
+steps:
+  # ── Per-base-path loop group: every step below runs once per base path.
+  # Pre-initialise every stored result each pass, so a failed request (reset,
+  # timeout) can neither leave a stale value from the previous path nor leave
+  # a variable undefined for the verdict script.
+  - id: init-desc-resp
+    action: set_var
+    var_name: desc_resp
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/WebAdmin", "/static"]
+      var: webinf_base
+
+  - id: init-ctrl-resp
+    action: set_var
+    var_name: ctrl_resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-desc-m
+    action: set_var
+    var_name: desc_m
+    var_value: {matched: false, captures: []}
+
+  - id: init-ctrl-m
+    action: set_var
+    var_name: ctrl_m
+    var_value: {matched: false, captures: []}
+
+  # ── 1. Request the protected descriptor ─────────────────────────────────
+  - id: get-webxml
+    action: http_request
+    method: GET
+    path: "{{webinf_base}}/WEB-INF/web.xml"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: desc_resp
+
+  # ── 2. HTTP 200 + descriptor element lines (open line, then close line).
+  # The only capture is the opening element NAME — nothing from the
+  # descriptor's attributes or contents reaches the finding.
+  - id: descriptor-check
+    action: match
+    source: desc_resp.body
+    pattern: '(?m)^[ \t]*<(web-app|servlet|servlet-mapping)(?: [^\r\n]+|>\r?$)(?s:.*)^[ \t]*</(?:web-app|servlet|servlet-mapping)>\r?$'
+    condition: "desc_resp.status == 200"
+    store_as: desc_m
+
+  # ── 3. Control: a file that cannot exist, named so a responder keyed on
+  # the "WEB-INF/web.xml" substring answers it too.
+  - id: get-absent
+    action: http_request
+    method: GET
+    path: "{{webinf_base}}/WEB-INF/web.xml.noctis-absent-{{oob_token}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "desc_m.matched == true"
+    store_as: ctrl_resp
+
+  - id: control-check
+    action: match
+    source: ctrl_resp.body
+    pattern: '(?m)^[ \t]*<(?:web-app|servlet|servlet-mapping)(?: [^\r\n]+|>\r?$)(?s:.*)^[ \t]*</(?:web-app|servlet|servlet-mapping)>\r?$'
+    condition: "desc_m.matched == true && ctrl_resp.status == 200"
+    store_as: ctrl_m
+
+  # Fail-closed: the control must have been answered (status != 0) and must
+  # not carry a descriptor.
+  - id: verdict
+    action: script
+    code: |
+      let v = "";
+      if desc_m.matched == true && desc_m.captures.len() > 0
+          && ctrl_resp.status != 0 && ctrl_m.matched == false {
+        v = "DESCRIPTOR_DISCLOSED root element <" + desc_m.captures[0] + ">";
+      }
+      v
+    store_as: verdict
+
+  # ── 4. Report ──────────────────────────────────────────────────────────
+  - id: descriptor-disclosed
+    action: match
+    source: verdict
+    pattern: "^DESCRIPTOR_DISCLOSED "
+    on_match:
+      finding:
+        confidence_delta: 0.60
+        qod: 75
+        title: "/WEB-INF/web.xml deployment descriptor disclosed at {{webinf_base}}/WEB-INF/web.xml"
+        evidence: "GET {{webinf_base}}/WEB-INF/web.xml returned HTTP 200 with the web application's deployment descriptor ({{verdict}}); a control request for an absent file in the same directory (HTTP {{ctrl_resp.status}}) did not."
+        remediation: "Never publish the content of /WEB-INF/ or /META-INF/: on Novell NetWare 6.5 apply the Web Manager fix that makes webadmin-apache.conf protect the WEB-INF folder; for Grails, upgrade the Resources plugin to 1.2.6 or later (or set grails.resources.adhoc.excludes = ['**/WEB-INF/**', '**/META-INF/**']); otherwise do not point a plain web server's document root at an exploded web application."
+      stop: true

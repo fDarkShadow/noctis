@@ -1,0 +1,10 @@
+---
+- name: "web-inf-descriptor-disclosure — /WEB-INF/web.xml deployment descriptor disclosure"
+  hosts: web_inf_descriptor_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "web-inf-descriptor-disclosure"
+    expected_cves: ["CVE-2004-2734", "CVE-2014-0053", "CVE-2014-2857", "CVE-2014-2858"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/generic-http/web-inf-descriptor-disclosure.yaml"
+  roles:
+    - common_docker
