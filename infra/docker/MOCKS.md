@@ -2110,6 +2110,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zte-zxhn-mock
 - zte-zxhn/CVE-2015-7250
 
+## zte-zxv10-4019-mock
+- zte-zxv10/w300-rom0-wan-password-disclosure
+
 ## zte-zxv10-mock
 - zte-zxv10/CVE-2014-0329
 
