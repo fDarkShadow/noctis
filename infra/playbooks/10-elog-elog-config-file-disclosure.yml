@@ -1,0 +1,9 @@
+- name: "CVE-2019-3992 — elog (unauthenticated configuration file download, GetConfig)"
+  hosts: elog_config_file_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "elog-config-file-disclosure"
+    expected_cves: ["CVE-2019-3992"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/elog/elog-config-file-disclosure.yaml"
+  roles:
+    - common_docker

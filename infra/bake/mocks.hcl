@@ -191,6 +191,7 @@ group "default" {
     "elasticsearch-mock",
     "elearning-server-mock",
     "elite-bulletin-board-mock",
+    "elog-mock",
     "emc-cta-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
@@ -2406,6 +2407,15 @@ target "elite-bulletin-board-mock" {
   context    = "../docker/elite-bulletin-board-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elite-bulletin-board-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elog-mock" {
+  name       = "elog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
