@@ -484,6 +484,7 @@ group "default" {
     "php-fpm-mock",
     "php-fusion-mock",
     "php-nuke-mock",
+    "phpldapadmin-mock",
     "phplinkadmin-mock",
     "phpmailer-10033-mock",
     "phprecipebook-mock",
@@ -4995,6 +4996,15 @@ target "php-nuke-mock" {
   context    = "../docker/php-nuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-nuke-mock:${variant}"]
+}
+
+target "phpldapadmin-mock" {
+  name       = "phpldapadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpldapadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpldapadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "phplinkadmin-mock" {

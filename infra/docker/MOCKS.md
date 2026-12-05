@@ -1479,6 +1479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
+## phpldapadmin-mock
+- phpldapadmin/phpldapadmin-welcome-custom-page-inclusion
+
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
