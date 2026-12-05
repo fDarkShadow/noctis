@@ -479,6 +479,7 @@ group "default" {
     "openemr-mock",
     "openmrs-mock",
     "opennms-mock",
+    "openpro-mock",
     "opensis-mock",
     "opensmtpd-mock",
     "openssl-heartbleed-mock",
@@ -5026,6 +5027,15 @@ target "opennms-mock" {
   context    = "../docker/opennms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opennms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openpro-mock" {
+  name       = "openpro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openpro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openpro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
