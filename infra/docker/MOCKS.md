@@ -115,6 +115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## awstats-mock
 - awstats/CVE-2017-1000501
 
+## awstats-totals-mock
+- awstats-totals/CVE-2008-3922
+
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
 
