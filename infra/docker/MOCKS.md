@@ -575,6 +575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elite-bulletin-board-mock
 - elite-bulletin-board/CVE-2012-5874
 
+## elog-mock
+- elog/elog-config-file-disclosure
+
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 

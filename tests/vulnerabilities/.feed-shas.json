@@ -185,6 +185,7 @@
   "elasticsearch/CVE-2015-1427.yaml": "153d375d02c329bbb00f1ec2e9cf7eff173f47f9e1a55652c13444aff1dcba79",
   "elearning-server/CVE-2012-2923.yaml": "5fbcc31daff4206013fd476d1046f77cd807de68106a63a5b56da95e28ce5a8a",
   "elite-bulletin-board/CVE-2012-5874.yaml": "5e571fbebb45dfe693866385eb73d304cf7441d92ba59c13df2d8c612d40067e",
+  "elog/elog-config-file-disclosure.yaml": "cd30c62399da14945923a4b3328512b4dbdc270902e351a5cd4b5facc637d401",
   "emc-cta/CVE-2014-0644.yaml": "e359a725c1de69174f8e906475ad581be1ba21b4a76aa941b885675d0c09c860",
   "erlang-otp-ssh/CVE-2025-32433.yaml": "43407ef95734e94ce9e7e268d1730148a537b7459a408be5566a5418415ec2b5",
   "esesix-thintune/CVE-2004-2048.yaml": "ad8ad4dbc320fc4db39526a80e5b629fcfbab42be11812ead4302a4b38323418",
