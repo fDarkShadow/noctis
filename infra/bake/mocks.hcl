@@ -276,6 +276,7 @@ group "default" {
     "jboss-7501-mock",
     "jboss-invoker-mock",
     "jboss-mock",
+    "jenkins-0792-mock",
     "jenkins-1000861-mock",
     "jenkins-cli-mock",
     "jenkins-mock",
@@ -3098,6 +3099,15 @@ target "jboss-mock" {
   context    = "../docker/jboss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jboss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-0792-mock" {
+  name       = "jenkins-0792-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-0792-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-0792-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
