@@ -500,6 +500,7 @@ group "default" {
     "ortro-mock",
     "oscommerce-mock",
     "otrs-faq-mock",
+    "outreach-project-tool-mock",
     "owncloud-graphapi-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -5223,6 +5224,15 @@ target "otrs-faq-mock" {
   context    = "../docker/otrs-faq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/otrs-faq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "outreach-project-tool-mock" {
+  name       = "outreach-project-tool-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/outreach-project-tool-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/outreach-project-tool-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
