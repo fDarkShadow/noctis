@@ -1497,6 +1497,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## payara-mock
 - payara/CVE-2021-41381
 
+## pbboard-mock
+- pbboard/CVE-2014-9215
+
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
 
