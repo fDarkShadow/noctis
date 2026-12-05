@@ -848,6 +848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jboss/CVE-2017-12149
 - jboss/jboss-console-auth-bypass
 
+## jboss-on-3737-mock
+- jboss-operations-network/CVE-2016-3737
+
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
 
