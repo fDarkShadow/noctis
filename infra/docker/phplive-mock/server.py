@@ -4,7 +4,8 @@
 <dir>/index.php carries the "Powered by <a …>PHP Live!</a> v<version>" footer.
 The home page "/" embeds the PHP Live! chat button code
     <script src="/phplive/js/status_image.php?base_url=…&l=demo&x=1&deptid=0&">
-which gives the site login (l) and site id (x).
+which gives the site login (l) and site id (x); an unrelated /news.php?l=en&x=5
+link comes before it.
 message_box.php?theme=&l=<login>&x=<id>&deptid=<id>: an unknown l prints
 "Invalid site." (the per-site config does not exist); otherwise
 Vuln (3.3): runs
@@ -125,7 +126,9 @@ class Handler(BaseHTTPRequestHandler):
                           + '/js/status_image.php?base_url=http://www.example.com' + BASE
                           + '&amp;l=' + SITE_LOGIN + '&amp;x=' + str(SITE_ID)
                           + '&amp;deptid=0&amp;"></script>')
-            return self._send(200, "<html><body><h1>Example Corp</h1>" + button + "</body></html>")
+            # an unrelated link with l= / x= comes first: only the chat URL names the site
+            return self._send(200, '<html><body><h1>Example Corp</h1><a href="/news.php?l=en&amp;x=5">'
+                              'News</a>' + button + "</body></html>")
         if url.path == BASE + "/index.php":
             return self._send(200, self._page(
                 "PHP Live! Support", '<form method="post" action="index.php">Login: '
