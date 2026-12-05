@@ -7,6 +7,7 @@ NETSWEEPER_MODE:
                 EXTRACTVALUE(1, CONCAT(0x7e, (SELECT a+b))) payload yields the
                 "XPATH syntax error: '~<a+b>'" message with the computed sum.
   vuln_mysql50  same injection on MySQL 5.0 (no EXTRACTVALUE): only the syntax error.
+  vuln_escaped  same as vuln, but the page HTML-escapes the error text (quotes → &#x27;).
   patched       the value is escaped / bound: never a SQL error.
 """
 import html
@@ -30,7 +31,7 @@ def query_error(server):
         return None
     m = XPATH.match(server)
     if m:
-        if MODE == "vuln":
+        if MODE in ("vuln", "vuln_escaped"):
             total = int(m.group(1)) + int(m.group(2))
             return "XPATH syntax error: '~%d'" % total
         return "FUNCTION netsweeper.extractvalue does not exist"
@@ -63,6 +64,8 @@ class Handler(BaseHTTPRequestHandler):
             server = qs.get("server", [""])[0]
             err = query_error(server)
             if err:
+                if MODE == "vuln_escaped":
+                    err = html.escape(err, quote=True)
                 self._send(200, "<html><body>Error: %s</body></html>" % err)
             else:
                 self._send(
