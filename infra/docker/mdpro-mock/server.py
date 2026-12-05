@@ -105,7 +105,7 @@ def intval(s):
 def generator():
     if BRAND == "MAXdev":
         return '<meta name="generator" content="MAXdev ' + VERSION + ' - http://www.maxdev.it" />'
-    return '<meta name="generator" content="MDPro ' + VERSION + ' - MD-Pro Content Management System" />'
+    return '<meta name="generator" content="MDPro ' + VERSION + ' - Open Source CMS http://www.maxdev.com. All rights reserved." />'
 
 
 def page(content):
@@ -157,7 +157,8 @@ class Handler(BaseHTTPRequestHandler):
         url = urllib.parse.urlsplit(self.path)
         q = urllib.parse.parse_qs(url.query, keep_blank_values=True)
         if url.path in (BASE + "/", BASE + "/index.php"):
-            return self._send(200, page("<h2>Welcome to My Portal</h2><p>News will appear here.</p>"))
+            return self._send(200, page("<h2>Welcome to My Portal</h2><p>News: MAXdev 1.083 and MDPro 1.083 "
+                                        "release notes are out.</p>"))
         if url.path != BASE + "/modules.php":
             return self._send(404, "<h1>Not Found</h1>")
         for vals in q.values():
@@ -190,6 +191,9 @@ class Handler(BaseHTTPRequestHandler):
             row = run_query(raw)
         except SqlError:
             row = None
+        if row is None and not injected:
+            # unknown numeric id: ADOdb returns an empty recordset — empty title
+            return self._send(200, page(results("", raw, False)))
         if row is None:
             # list($holdtitle, ...) = $result->fields on a false result: fatal, nothing printed
             return self._send(200, ("<br />\n<b>Fatal error</b>:  Call to a member function on a "

@@ -449,7 +449,7 @@
   "manageengine/netflow-analyzer-file-download.yaml": "8cb1bad06b2542cc6938fd2a1e5844a965222c7f7e9d9dec394747e982565819",
   "manageengine/servicedesk-plus-fosagent-file-download.yaml": "60ae1fdabfc32d5bd5a8c09ee6c7e54452bccdd3f7f6b6b4b49e6149d4e8c460",
   "mantisbt/CVE-2017-7615.yaml": "a879f1a53b4ffb5d401474b4505a49cff83ea678ecb1860308b683f3b92580f3",
-  "mdpro/CVE-2009-2618.yaml": "fd3ae8c050ec2937a5bf910c80ab7d0d63e94777b296aca78d5e1bea080382fd",
+  "mdpro/CVE-2009-2618.yaml": "98895d0a49608ec1467a33e770b5375f2ea7e40a44a0a269bfebc18ef85b1887",
   "measuresoft-scadapro/scadapro-service-multiple-vulns.yaml": "4761fb9cfbe695ff0bbfa48fcaa168176413439c050dc0192ee669f9bc2f488c",
   "merak-webmail/CVE-2004-1719.yaml": "84084944408493d201312fd8e7d461a6994c0a3db17fdadd29262e6debf31a81",
   "merak-webmail/CVE-2015-1503.yaml": "decef4fc853f4ecfd4388a41e2066a2e96d64fd34f050d70837be2061d538838",
