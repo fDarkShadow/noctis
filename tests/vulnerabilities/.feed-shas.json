@@ -679,5 +679,6 @@
   "zyxel/CVE-2020-9054.yaml": "5385d0168d7e4eec7bc85b39170f61fca5d518273e53344f112de65c347ce699",
   "zyxel/CVE-2022-30525.yaml": "9fdbcdbba37f471b51493f2f9dd4e66df93d92311aa2c6bae22aac10b53e6277",
   "zyxel/CVE-2024-29973.yaml": "cea642e606beee02e7b6f1c4c9efdf9105b6834a2fba886fe90b03e842e8e16d",
+  "zyxel/zyxel-export-log-file-read.yaml": "4c7d8f649e45fb98117f4e2deb9a2be607c7d40a52bd8934c6f00f60ddefd6bf",
   "zyxel/zyxel-nas-favicon-auth-bypass.yaml": "19181ac9231a0dd94e26bc05e7b8289025926736c3158b4d9c484b0148309ae9"
 }

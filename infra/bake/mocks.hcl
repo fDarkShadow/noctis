@@ -643,6 +643,7 @@ group "default" {
     "zte-f460-f660-mock",
     "zte-zxdsl-mock",
     "zte-zxhn-mock",
+    "zyxel-28770-mock",
     "zyxel-30525-mock",
     "zyxel-4473-mock",
     "zyxel-9054-mock",
@@ -6304,6 +6305,15 @@ target "zte-zxhn-mock" {
   context    = "../docker/zte-zxhn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zte-zxhn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-28770-mock" {
+  name       = "zyxel-28770-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-28770-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-28770-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
