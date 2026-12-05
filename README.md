@@ -434,8 +434,8 @@ tests/vulnerabilities/<product>/<id>.yaml    # <id> = the CVE, or a kebab-case s
 tests/common/                                # reusable includes
 ```
 
-**Today: <!-- feed-stats:feeds -->769<!-- /feed-stats --> vulnerability tests** in <!-- feed-stats:products -->479<!-- /feed-stats --> product directories — <!-- feed-stats:cve_feeds -->729<!-- /feed-stats --> CVE
-detections covering **<!-- feed-stats:cves -->1193<!-- /feed-stats --> distinct CVEs**, plus <!-- feed-stats:nocve_feeds -->40<!-- /feed-stats --> CVE-less misconfiguration / exposure
+**Today: <!-- feed-stats:feeds -->773<!-- /feed-stats --> vulnerability tests** in <!-- feed-stats:products -->480<!-- /feed-stats --> product directories — <!-- feed-stats:cve_feeds -->733<!-- /feed-stats --> CVE
+detections covering **<!-- feed-stats:cves -->1201<!-- /feed-stats --> distinct CVEs**, plus <!-- feed-stats:nocve_feeds -->40<!-- /feed-stats --> CVE-less misconfiguration / exposure
 checks.
 
 Coverage spans **CVE detections** across Apache, Atlassian (Confluence/Jira), F5 BIG-IP,

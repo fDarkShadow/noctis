@@ -31,13 +31,29 @@
 #     remains, exercising the feed's fallback branch.
 #   * Patched mode: the constraint covers every verb — 401 for all methods on the
 #     consoles and on /status.
+#
+# Also mocks jboss/CVE-2007-1036 (consoles deployed without any security-constraint),
+# selected with JBOSS_MODE=vuln plus JBOSS_CONSOLE_MODE=
+#   * open        — JBoss AS 4.x layout: GET /jmx-console/ forwards to the JMX Agent View
+#                   (MBean list with inspectMBean&name= links), HtmlAdaptor?action=
+#                   displayMBeans renders the same view, /web-console/ServerInfo.jsp
+#                   renders the server information page with its Version: field.
+#   * open6       — JBoss AS 6.x layout: /jmx-console/ is a frameset titled
+#                   "JBoss JMX Management Console - <host>", the Agent View writes
+#                   inspectMBean&amp;name= links, no web-console (404).
+#   * index_only  — only the jmx-console landing page answers (Agent View 404, no
+#                   web-console): exercises the feed's QoD 70 fallback.
+#   Real paths and markers follow the JSPs shipped in JBoss AS 4.0.5.GA / 6.1.0.Final.
+#   /jmx-console without a trailing slash answers 302 to /jmx-console/, as Tomcat does.
 import os
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("JBOSS_MODE", "patched") == "vuln"
-HEAD_ONLY = os.environ.get("JBOSS_CONSOLE_MODE", "full") == "head_only"
+CONSOLE_MODE = os.environ.get("JBOSS_CONSOLE_MODE", "full")
+HEAD_ONLY = CONSOLE_MODE == "head_only"
+OPEN_MODES = ("open", "open6", "index_only")
 
 CONSOLE_PREFIXES = ("/jmx-console", "/web-console")
 
@@ -79,6 +95,49 @@ SER_MAGIC = b"\xac\xed\x00\x05"
 # Inert placeholder standing in for the JBoss MarshalledInvocation response on a GET.
 # Plain text, NOT a real serialized object.
 INVOKER_STREAM = "NOCTIS_JBOSS_CONFIRMED jboss-http-invoker MarshalledInvocation (inert placeholder)"
+
+AGENT_VIEW_4 = (
+    "<html>\n<head>\n   <title>JBoss JMX Management Console</title>\n"
+    "   <link rel=\"stylesheet\" href=\"style_master.css\" type=\"text/css\">\n</head>\n"
+    "<body>\n<h1>JMX Agent View <code>jboss-host</code></h1>\n<hr>\n"
+    "<h2 class='DomainName'>jboss.system</h2>\n<ul class='MBeanList'>\n"
+    "   <li><a href=\"HtmlAdaptor?action=inspectMBean&name=jboss.system%3Atype%3DServerInfo\">"
+    "type=ServerInfo</a></li>\n"
+    "   <li><a href=\"HtmlAdaptor?action=inspectMBean&name=jboss.system%3Aservice%3DMainDeployer\">"
+    "service=MainDeployer</a></li>\n</ul>\n</body>\n</html>\n"
+)
+
+INDEX_6 = (
+    "<?xml version=\"1.0\"?>\n<html>\n<head>\n"
+    "<title>JBoss JMX Management Console - jboss-host (0.0.0.0)</title>\n</head>\n"
+    "<frameset  cols=\"255,*\">\n"
+    "    <frame name=\"ObjectFilterView\" src=\"filterView.jsp\">\n"
+    "    <frame name=\"ObjectNodeView\"   src=\"HtmlAdaptor?action=displayMBeans\">\n"
+    "</frameset>\n</html>\n"
+)
+
+AGENT_VIEW_6 = (
+    "<html>\n<head>\n   <title>JBoss JMX Management Console - jboss-host (0.0.0.0)</title>\n"
+    "</head>\n<body>\n<table><tr><td height=\"105\" align=\"center\"><h1>JMX Agent View</h1>"
+    "<h3>jboss-host (0.0.0.0) - default</h3></td></tr></table>\n"
+    "   <h2><a href=\"javascript:document.applyFilter.filter.value='jboss.system:*';"
+    "document.applyFilter.submit()\">jboss.system</a></h2>\n"
+    "     <li><a href=\"HtmlAdaptor?action=inspectMBean&amp;name=jboss.system%3Atype%3DServerInfo\">"
+    "type=ServerInfo</a></li>\n</body>\n</html>\n"
+)
+
+WEB_SERVERINFO_OPEN = (
+    "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?>\n"
+    "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n"
+    "<title>JBoss Management Console - Server Information</title>\n</head>\n<body>\n"
+    "<h3>JBoss&trade; Application Server</h3>\n<h4>Version</h4>\n"
+    "<p align=\"left\"><font size=\"1\"><b>Version: </b>4.0.5.GA (build: CVSTag=Branch_4_0 "
+    "date=200610162339)</font></p>\n"
+    "<p align=\"left\"><font size=\"1\"><b>Version Name: </b>Zion</font></p>\n"
+    "<div id=\"credits\">JBoss&trade; Management Console</div>\n</body>\n</html>\n"
+)
+
+NOT_FOUND = "<html><body>Not Found</body></html>"
 
 HOME_PAGE = (
     "<html><head><title>Welcome to JBoss AS</title></head>"
@@ -139,6 +198,9 @@ class Handler(BaseHTTPRequestHandler):
         if not in_console and path != "/status":
             return False
         body_out = method != "HEAD"
+        if VULN_MODE and CONSOLE_MODE in OPEN_MODES:
+            self._open_console(method, path, body_out)
+            return True
         if not VULN_MODE:
             # Patched: the constraint covers every verb.
             self._reply(401, UNAUTH_PAGE, body_out, auth=True)
@@ -168,6 +230,27 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self._reply(404, "<html><body>Not Found</body></html>", body_out)
         return True
+
+    def _open_console(self, method, path, body_out):
+        """CVE-2007-1036: consoles without any security-constraint."""
+        raw = self.path.split("?", 1)[0]
+        query = self.path.split("?", 1)[1] if "?" in self.path else ""
+        if method not in ("GET", "POST"):
+            self._reply(405, "<html><body>Method Not Allowed</body></html>", body_out)
+        elif raw == "/jmx-console":
+            self.send_response(302)
+            self.send_header("Location", "/jmx-console/")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+        elif raw == "/jmx-console/":
+            self._reply(200, INDEX_6 if CONSOLE_MODE != "open" else AGENT_VIEW_4, body_out)
+        elif path == "/jmx-console/HtmlAdaptor" and query == "action=displayMBeans" \
+                and CONSOLE_MODE != "index_only":
+            self._reply(200, AGENT_VIEW_6 if CONSOLE_MODE == "open6" else AGENT_VIEW_4, body_out)
+        elif path == "/web-console/ServerInfo.jsp" and CONSOLE_MODE == "open":
+            self._reply(200, WEB_SERVERINFO_OPEN, body_out)
+        else:
+            self._reply(404, NOT_FOUND, body_out)
 
     def _reply(self, code, body, body_out, auth=False):
         body = body.encode()

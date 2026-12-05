@@ -452,6 +452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir823g-mock
 - dlink-dir8xx/CVE-2023-26613
 
+## dlink-dir825-mock
+- dlink-dir8xx/CVE-2019-9123
+
 ## dlink-dir850l-telnet-mock
 - dlink-dir8xx/CVE-2017-14421
 
@@ -536,6 +539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
+## drobo-droboaccess-mock
+- drobo/CVE-2018-14699
+
 ## drobo-drobopix-mock
 - drobo/drobopix-demo-rce
 
@@ -580,6 +586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## elite-bulletin-board-mock
 - elite-bulletin-board/CVE-2012-5874
+
+## elog-mock
+- elog/elog-config-file-disclosure
 
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
@@ -913,6 +922,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - jboss/jboss-invoker-servlet-unauth-rce
 
 ## jboss-mock
+- jboss/CVE-2007-1036
 - jboss/CVE-2017-12149
 - jboss/jboss-console-auth-bypass
 

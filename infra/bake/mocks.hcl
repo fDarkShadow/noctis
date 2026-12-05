@@ -149,6 +149,7 @@ group "default" {
     "dlink-dcs-mock",
     "dlink-dir3040-mock",
     "dlink-dir823g-mock",
+    "dlink-dir825-mock",
     "dlink-dir850l-telnet-mock",
     "dlink-dir8xx-16190-mock",
     "dlink-dir8xx-mock",
@@ -177,6 +178,7 @@ group "default" {
     "dotnetnuke-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
+    "drobo-droboaccess-mock",
     "drobo-drobopix-mock",
     "drobo-nasd-mock",
     "drupal-3704-mock",
@@ -192,6 +194,7 @@ group "default" {
     "elasticsearch-mock",
     "elearning-server-mock",
     "elite-bulletin-board-mock",
+    "elog-mock",
     "emc-cta-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
@@ -2035,6 +2038,15 @@ target "dlink-dir823g-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dir825-mock" {
+  name       = "dlink-dir825-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir825-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir825-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dir850l-telnet-mock" {
   name       = "dlink-dir850l-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2285,6 +2297,15 @@ target "draytek-8515-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "drobo-droboaccess-mock" {
+  name       = "drobo-droboaccess-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drobo-droboaccess-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drobo-droboaccess-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "drobo-drobopix-mock" {
   name       = "drobo-drobopix-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2415,6 +2436,15 @@ target "elite-bulletin-board-mock" {
   context    = "../docker/elite-bulletin-board-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elite-bulletin-board-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elog-mock" {
+  name       = "elog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
