@@ -135,6 +135,7 @@ group "default" {
     "dangerous-cgis-mock",
     "dasan-gpon-10562-mock",
     "datum-psm-mock",
+    "dd-wrt-mock",
     "deluxebb-mock",
     "directory-php-mock",
     "distcc-mock",
@@ -1874,6 +1875,15 @@ target "datum-psm-mock" {
   context    = "../docker/datum-psm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datum-psm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dd-wrt-mock" {
+  name       = "dd-wrt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dd-wrt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dd-wrt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
