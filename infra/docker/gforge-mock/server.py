@@ -8,7 +8,11 @@ several statements and returns the result of the LAST one:
   * news/index.php prints each row as
       <a href="/forum/forum.php?forum_id=<forum_id>"><img ...> &nbsp;<summary></a>
     (or "No News Found" + pg error text when the query fails / returns 0 rows);
-  * new/index.php prints each row's group_name as <strong><group_name></strong>.
+  * new/index.php prints each row's group_name as <strong><group_name></strong>;
+  * top/topusers.php prints each row's user_name in its ranking table (or an
+    "Information not available" error page when the query fails / is empty).
+GForge 4.6 b1 .. 4.7 rc2 read offset with getIntFromRequest() in news/ and
+new/, but top/topusers.php still passes the raw string to db_query().
 GForge 4.5.21 forces a non-numeric offset to 0 (is_numeric() in
 news/index.php and db_query()), so a stacked statement never runs.
 
@@ -23,6 +27,8 @@ Modes (GFORGE_MODE):
            (reflection trap: the computed product must not appear).
   nonews   vuln with $sys_use_news off: /news/ answers "disabled", so only the
            new/index.php fallback can prove the flaw.
+  v46      4.6 / 4.7 pre-release: news/ and new/ cast offset to int, only
+           top/topusers.php is injectable.
 GFORGE_DIR (default "") is the install directory, e.g. "/gforge".
 """
 import html
@@ -35,7 +41,7 @@ from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("GFORGE_MODE", "patched")
 BASE = os.environ.get("GFORGE_DIR", "").rstrip("/")
-VULN = MODE in ("vuln", "nonews")
+VULN = MODE in ("vuln", "nonews", "v46")
 
 HEAD = ("<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\">\n"
         "<html><head><title>GForge: {title}</title>\n"
@@ -48,6 +54,9 @@ NEWS = [  # (forum_id, summary) — news_bytes rows, approved, newest first
     (101, "GForge 4.5.19 released"),
     (97, "Site maintenance this weekend"),
     (88, "New project hosting policy"),
+]
+TOPUSERS = [  # user_metric ranking
+    {"ranking": "1", "user_name": "admin", "realname": "Site Admin", "metric": "12.5", "old_ranking": "2"},
 ]
 RELEASES = [  # releases shown by /new/
     {"group_id": 5, "group_name": "Noctis Demo", "unix_group_name": "demo",
@@ -97,6 +106,11 @@ def run_select(stmt):
     return row
 
 
+def int_from_request(v):
+    """4.6 getIntFromRequest(): (int) when is_numeric, else 0."""
+    return v if re.fullmatch(r"\s*\d+\s*", v or "") else "0"
+
+
 def db_query(default_rows, offset):
     """database-pgsql.php db_query(): returns the rows of the LAST statement."""
     if not VULN and not re.fullmatch(r"\d+", offset or ""):
@@ -132,7 +146,8 @@ class Handler(BaseHTTPRequestHandler):
         out = HEAD.format(title="News") + "<p>Choose a News item and you can browse, search, and post messages.</p>\n"
         rows = [{"forum_id": str(f), "summary": s} for f, s in NEWS]
         try:
-            rows = db_query(rows, q.get("offset", ""))
+            off = q.get("offset", "")
+            rows = db_query(rows, int_from_request(off) if MODE == "v46" else off)
             err = ""
         except SqlError as e:
             rows, err = [], str(e)
@@ -152,7 +167,8 @@ class Handler(BaseHTTPRequestHandler):
     def new(self, q, raw_query):
         out = HEAD.format(title="New File Releases")
         try:
-            rows = db_query(RELEASES, q.get("offset", ""))
+            off = q.get("offset", "")
+            rows = db_query(RELEASES, int_from_request(off) if MODE == "v46" else off)
             err = ""
         except SqlError as e:
             rows, err = [], str(e)
@@ -170,6 +186,26 @@ class Handler(BaseHTTPRequestHandler):
             out += "<!-- " + raw_query + " -->"
         return out + FOOT
 
+    def topusers(self, q, raw_query):
+        try:
+            rows = db_query(TOPUSERS, q.get("offset", ""))
+            err = ""
+        except SqlError as e:
+            rows, err = [], str(e)
+        if not rows:
+            return (HEAD.format(title="Exiting with error") + "<h2>Information not available</h2>"
+                    "<p>Information about this top list is not available. " + html.escape(err) + "</p>" + FOOT)
+        out = HEAD.format(title="Top users") + "<h1>Highest Ranked Users</h1>\n<table>"
+        for i, r in enumerate(rows):
+            out += ('<tr class="bgcolor-%s"><td>&nbsp;&nbsp;%s</td><td><a href="/users/%s/">%s</a></td>'
+                    '<td>%s</td></td><td align="right">%s&nbsp;&nbsp;&nbsp;</td></tr>\n'
+                    % ("white" if i % 2 else "grey", r.get("ranking", ""), r.get("user_name", ""),
+                       r.get("user_name", ""), r.get("realname", ""), r.get("metric", "")))
+        out += "</table>"
+        if MODE == "blanket":
+            out += "<!-- " + raw_query + " -->"
+        return out + FOOT
+
     def do_GET(self):
         parts = urlsplit(self.path)
         q = {k: v[0] for k, v in parse_qs(parts.query, keep_blank_values=True).items()}
@@ -182,6 +218,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, self.news(q, parts.query))
         elif rel in ("/new/", "/new/index.php"):
             self._send(200, self.new(q, parts.query))
+        elif rel == "/top/topusers.php":
+            self._send(200, self.topusers(q, parts.query))
         elif rel in ("/", "/index.php"):
             self._send(200, HEAD.format(title="Welcome") + "<p>Welcome to GForge</p>" + FOOT)
         else:
