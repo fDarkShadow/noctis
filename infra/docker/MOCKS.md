@@ -1170,6 +1170,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
+## milesight-mock
+- milesight/CVE-2016-2359
+
 ## minio-mock
 - minio/CVE-2023-28432
 
