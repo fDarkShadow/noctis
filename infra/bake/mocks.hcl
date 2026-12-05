@@ -376,6 +376,7 @@ group "default" {
     "netscaler-5777-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
+    "netsweeper-mock",
     "nette-mock",
     "nextjs-mock",
     "nfs-mock",
@@ -3953,6 +3954,15 @@ target "netscaler-saml-mock" {
   context    = "../docker/netscaler-saml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscaler-saml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netsweeper-mock" {
+  name       = "netsweeper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netsweeper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netsweeper-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1146,6 +1146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscaler-saml-mock
 - netscaler/CVE-2026-3055
 
+## netsweeper-mock
+- netsweeper/CVE-2014-9612
+
 ## nette-mock
 - nette/CVE-2020-15227
 
