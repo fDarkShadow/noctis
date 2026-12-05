@@ -1,0 +1,9 @@
+- name: "Sielco Sistemi Winlog Runtime.exe — directory traversal file read (CVE-2012-4356) and multiple vulnerabilities"
+  hosts: sielco_winlog_runtime_multiple_vulns
+  gather_facts: false
+  vars:
+    cve_id: "winlog-runtime-multiple-vulns"
+    expected_cves: [CVE-2012-4356, CVE-2012-4353, CVE-2012-4354, CVE-2012-4355, CVE-2012-4357, CVE-2012-4358, CVE-2012-4359]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sielco-winlog/winlog-runtime-multiple-vulns.yaml"
+  roles:
+    - common_docker
