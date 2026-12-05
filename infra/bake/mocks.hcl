@@ -615,6 +615,7 @@ group "default" {
     "tp-link-wr841n-mock",
     "trend-micro-officescan-mock",
     "trombinoscope-mock",
+    "tvt-dvr-mock",
     "twonky-mock",
     "unifi-mock",
     "unitrends-bpserverd-mock",
@@ -6123,6 +6124,15 @@ target "trombinoscope-mock" {
   context    = "../docker/trombinoscope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trombinoscope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tvt-dvr-mock" {
+  name       = "tvt-dvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tvt-dvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tvt-dvr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
