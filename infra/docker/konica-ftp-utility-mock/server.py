@@ -28,6 +28,11 @@ KMFTP_USER / KMFTP_PASS  a named account; when set, anonymous is refused.
 KMFTP_PASV_ADDR     address announced in the 227 reply (default 10.0.0.7:
                     a NATed server — the feed ignores it).
 KMFTP_REPLY_DELAY   seconds before every reply (greeting included).
+KMFTP_PRELIM_150=1  a missing file gets "150" then "550" (preliminary reply
+                   before the refusal) instead of a direct 550.
+KMFTP_BASE_EMPTY=1  a RETR of win.ini / boot.ini that the server would refuse
+                   gets "150", an empty data connection and "226" (a file
+                   served that the test cannot read).
 """
 import os
 import re
@@ -44,6 +49,8 @@ ACCOUNT_USER = os.environ.get("KMFTP_USER", "")
 ACCOUNT_PASS = os.environ.get("KMFTP_PASS", "")
 PASV_ADDR = os.environ.get("KMFTP_PASV_ADDR", "10.0.0.7")
 REPLY_DELAY = float(os.environ.get("KMFTP_REPLY_DELAY", "0"))
+PRELIM_150 = os.environ.get("KMFTP_PRELIM_150", "") == "1"
+BASE_EMPTY = os.environ.get("KMFTP_BASE_EMPTY", "") == "1"
 GREETING = os.environ.get(
     "KMFTP_GREETING", "220 FTP Utility FTP server (Version 1.00) ready."
 ) + "\r\n"
@@ -126,6 +133,15 @@ def session(conn):
         time.sleep(REPLY_DELAY)
         conn.sendall(s.encode())
 
+    def serve_empty(name):
+        data = accept_data()
+        if data is None:
+            send("425 Can't open data connection.\r\n")
+            return
+        send(f"150 Opening ASCII mode data connection for {name}.\r\n")
+        data.close()
+        send("226 Transfer complete.\r\n")
+
     send(GREETING)
     user, authed, pasv_ready = None, False, False
     for raw in f:
@@ -156,7 +172,14 @@ def session(conn):
             send(f"227 Entering Passive Mode ({h},{PASV_PORT >> 8},{PASV_PORT & 255}).\r\n")
         elif cmd == "RETR":
             body = WIN_INI if MODE == "blanket" else DRIVE.get(resolve(arg))
+            base = re.split(r"[\\/]", arg)[-1]
+            if body is None and BASE_EMPTY and base.lower() in ("win.ini", "boot.ini"):
+                serve_empty(arg)
+                pasv_ready = False
+                continue
             if body is None:
+                if PRELIM_150:
+                    send(f"150 Opening ASCII mode data connection for {arg}.\r\n")
                 send(f"550 {arg}: The system cannot find the file specified.\r\n")
                 pasv_ready = False
                 continue
