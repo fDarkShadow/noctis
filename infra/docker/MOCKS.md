@@ -1840,6 +1840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spark-mock
 - general/spark-master-exposed
 
+## sphider-mock
+- sphider/CVE-2014-5082
+
 ## splunk-mock
 - splunk/splunk-multiple-vuln
 
