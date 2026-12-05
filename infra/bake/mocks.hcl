@@ -70,6 +70,7 @@ group "default" {
     "cisco-asa-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
+    "cisco-ios-ftp-mock",
     "cisco-ise-mock",
     "cisco-prime-infrastructure-mock",
     "cisco-prime-lms-mock",
@@ -1263,6 +1264,15 @@ target "cisco-hyperflex-1498-mock" {
   context    = "../docker/cisco-hyperflex-1498-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-hyperflex-1498-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ios-ftp-mock" {
+  name       = "cisco-ios-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ios-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ios-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
