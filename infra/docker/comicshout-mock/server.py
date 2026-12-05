@@ -107,7 +107,10 @@ def page(news):
 def news_list(rows):
     out = "<ul>"
     for r in rows:
-        out += ('<li><h5>' + r[1] + '</h5><h3><a href="news.php?news_id=' + r[0] + '">'
+        # convertTS(news_date): substr() pieces into mktime(); non-date values give
+        # a PHP 5 warning and an odd date — the column is never echoed raw
+        date = r[1] if r in NEWS.values() else "November 30, 1999"
+        out += ('<li><h5>' + date + '</h5><h3><a href="news.php?news_id=' + r[0] + '">'
                 + r[2] + '</a></h3><p>' + r[3] + '</p>')
     return out + "</ul>"
 
