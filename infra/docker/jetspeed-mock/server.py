@@ -11,6 +11,9 @@ JETSPEED_MODE:
   patched  Jetspeed 2.3.1: AbstractPortalURL.setPath() strips ' and " from
            the path (path.replaceAll("['\"]", "")), and the REST services
            answer 401 "Insufficient privilege" without an admin session.
+  reflector  not Jetspeed: any path answers 200 and is echoed unescaped into
+           a link (generic URL reflection) — must not be reported as
+           CVE-2016-0712.
 """
 import json
 import os
@@ -72,11 +75,15 @@ class Handler(BaseHTTPRequestHandler):
         raw_path = urlsplit(self.path).path
         path = unquote(raw_path)  # the servlet container decodes PATH_INFO
 
+        if MODE == "reflector":
+            self._send(200, '<html><body><a href="%s">reload</a></body></html>' % path)
+            return
+
         if path.startswith(CTX + "/services/usermanager/users"):
             if MODE == "vuln":
                 self._send(200, json.dumps(USERS), "application/json")
             elif MODE == "patched":
-                self._send(401, json.dumps({"code": 401, "message": "Insufficient privilege to access this REST service"}),
+                self._send(401, json.dumps({"status": 401, "message": "Insufficient privilege to access this REST service"}),
                            "application/json")
             else:
                 self._send(404, "Not Found", "text/plain")
