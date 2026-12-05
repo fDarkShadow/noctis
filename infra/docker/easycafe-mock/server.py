@@ -52,6 +52,8 @@ FILES = {
 
 
 def header(req, size):
+    # Assumed layout: only the 261-byte length and the u32le size at byte 256
+    # are known (Metasploit reads nothing else); the first 256 bytes echo the request.
     return req[:256] + struct.pack("<I", size) + b"\x01"
 
 
@@ -64,8 +66,8 @@ def handle(conn):
                 return
             req += chunk
         req = req[:REQ_LEN]
-        if req[0] != 0x43:
-            return  # unknown opcode: drop the client
+        if req[0] != 0x43 or req[256:REQ_LEN] != b"\x01\x00\x00\x00\x01":
+            return  # unknown opcode or malformed request: drop the client
         if MODE != "vuln":
             if ECHO:
                 conn.sendall(req)
