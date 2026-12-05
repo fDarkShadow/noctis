@@ -340,6 +340,7 @@
   "izon/CVE-2013-6236.yaml": "8a5c925d4e0f7e5ff84a6c9ca43dcaf9d54154485d149be4eca6dd0f1f20d441",
   "java-rmi/rmi-registry-commons-collections-deserialization-rce.yaml": "022d5170c870fcca789beb25b8697a71d156be32f623b7a2e673d93fd52cdfa9",
   "jboss-operations-network/CVE-2016-3737.yaml": "52cbc41fb63343434c7e25c77b1ff1f76ef772a703f6fecab22d7236fecc2dfd",
+  "jboss/CVE-2007-1036.yaml": "7c7a808cbbfe0b5e17b34013bd5623cb0a3d8a9532b37b6603513361a9c3dc64",
   "jboss/CVE-2015-7501.yaml": "3d041b8534637bef175be502da9b49b9e82d4020484267b8a4bb99554770ebb8",
   "jboss/CVE-2017-12149.yaml": "56f09ae99f0b89670301c241a750454b62dce2760869cd7e6d4051840e59afbe",
   "jboss/jboss-console-auth-bypass.yaml": "ceb0004c50c92ad01d5851feec6eb973a54650c8b7b8687f81a89d3ba2704a20",
