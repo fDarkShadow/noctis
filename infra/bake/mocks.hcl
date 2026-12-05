@@ -71,6 +71,7 @@ group "default" {
     "chamilo-mock",
     "checkpoint-mock",
     "cisco-asa-mock",
+    "cisco-ata-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
     "cisco-ios-ftp-mock",
@@ -1288,6 +1289,15 @@ target "cisco-asa-mock" {
   context    = "../docker/cisco-asa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-asa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-ata-mock" {
+  name       = "cisco-ata-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ata-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ata-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -215,6 +215,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-asa/CVE-2014-2120
 - cisco-asa/CVE-2018-0296
 
+## cisco-ata-mock
+- cisco-ata/CVE-2013-1111
+
 ## cisco-hyperflex-1497-mock
 - cisco-hyperflex/CVE-2021-1497
 
