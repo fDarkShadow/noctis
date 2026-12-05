@@ -2097,6 +2097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
 
+## vtiger-crm-mock
+- vtiger-crm/CVE-2013-3215
+
 ## vxworks-wdb-mock
 - vxworks/CVE-2010-2965
 

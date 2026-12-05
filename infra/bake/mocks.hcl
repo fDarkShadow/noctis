@@ -684,6 +684,7 @@ group "default" {
     "vmturbo-mock",
     "vnc-mock",
     "vsftpd-mock",
+    "vtiger-crm-mock",
     "vxworks-wdb-mock",
     "wago-758-mock",
     "wago-telnet-mock",
@@ -6792,6 +6793,15 @@ target "vsftpd-mock" {
   context    = "../docker/vsftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vsftpd-mock:${variant}"]
+}
+
+target "vtiger-crm-mock" {
+  name       = "vtiger-crm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-crm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-crm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vxworks-wdb-mock" {
