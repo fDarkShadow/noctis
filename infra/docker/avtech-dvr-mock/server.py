@@ -18,6 +18,13 @@ AVTECH_MODE:
                wrong and login=quick is ignored
   nocaptcha  — a login CGI with no CAPTCHA at all: every request reaches the
                credential check (the feed must stay silent: no CAPTCHA to bypass)
+  othererror — the CAPTCHA is enforced, and the replayed pair / login=quick get
+               another error (session expired) instead of the credential check
+               (the feed must stay silent)
+
+Only "0\nOK" and "-35" (bad credentials) are on record (exploit-db 40500) and
+the "Verify Code is incorrect" text (CAPTCHA rejected); the -36 / -37 codes and
+the exact message wording below are invented — do not match on them.
 """
 import base64
 import os
@@ -39,6 +46,7 @@ LOGIN_PAGE = (
 OK = "0\nOK\n"
 BAD_CREDS = "-35\nERROR: Username or Password is incorrect\n"
 BAD_CAPTCHA = "-36\nERROR: Verify Code is incorrect\n"
+SESSION_EXPIRED = "-37\nERROR: Session expired\n"
 
 
 def _creds(account):
@@ -77,6 +85,8 @@ class Handler(BaseHTTPRequestHandler):
         pair = (q.get("captcha_code", [""])[0], q.get("verify_code", [""])[0])
         if MODE == "nocaptcha":
             return self._login(q)
+        if MODE == "othererror" and (quick or pair == HARDCODED):
+            return self._send(200, SESSION_EXPIRED)
         if quick and MODE in ("vuln", "quick"):
             return self._login(q)
         if pair == HARDCODED and MODE in ("vuln", "replay"):

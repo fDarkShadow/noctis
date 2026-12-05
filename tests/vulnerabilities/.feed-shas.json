@@ -36,7 +36,7 @@
   "atlassian-crowd/CVE-2019-11580.yaml": "81f7f401f5320d239b5d2dba5c7ce28f408840518945fd90881dbb9c8fc54325",
   "atomcms/CVE-2014-4852.yaml": "de75f776f9880aa1d0f8a3b4486f7c0ab386528d0c87613629e07eaf8d92e460",
   "aviatrix/CVE-2024-50603.yaml": "71db8ad8b6f0d7f240b43fb00b52300db277e5dc77aaa5b8d81d78cc20c66065",
-  "avtech/avtech-dvr-captcha-bypass.yaml": "cdc396aefdb153d587700fa77f7ca40c4040ab1fe6b7a5468787b17592bd00e2",
+  "avtech/avtech-dvr-captcha-bypass.yaml": "c4238ddf6338827ac549879062f30effbf2e88d9bea334407df32ea7cbcdc0b0",
   "awstats-totals/CVE-2008-3922.yaml": "9ecac7fc33a058d55e7a2eca57f7e45459adc71fd54a4203f80039ec204c0b0d",
   "awstats/CVE-2017-1000501.yaml": "4db6b65bbed75530030f1d44ef47b84e296e434b2b789b88a786f523ffa4b409",
   "axis-camera/axis-camera-srv-auth-bypass.yaml": "2f54310801df1227f4385703b97ad9e457acf285d18c63178282425a3e745be9",

@@ -6,7 +6,8 @@
 # "login=quick" parameter skips the CAPTCHA altogether (SEARCH-LAB 2016).
 # The same advisory covers two pre-auth buffer overflows, CVE-2013-4980 (RTSP
 # SETUP URI) and CVE-2013-4981 (Config.cgi Network.SMTP.Receivers), that are
-# not probed here: their only trigger crashes the device. Vendor never
+# not probed here (their only trigger crashes the device), so they are not
+# listed in cves: either. Vendor never
 # answered: no fixed firmware exists.
 #
 # Ported from OpenVAS/Greenbone NVT 2013/gb_avtech_dvr_multiple_vuln.nasl
@@ -20,8 +21,9 @@
 #     password is still admin, so it misses every device with a changed
 #     password, and it logs in for real. The feed sends a random, non-existent
 #     account instead: the bypass is proven when the replayed CAPTCHA pair gets
-#     past the CAPTCHA check to the credential check (a numeric status line
-#     without the "Verify Code" error), after the wrong answer FMUA was
+#     past the CAPTCHA check to the credential check (status line -35 = bad
+#     credentials, or 0 = OK, the only reply codes on record, exploit-db 40500;
+#     any other error such as an expired session is not counted), after the wrong answer FMUA was
 #     rejected on the same token. No account is logged in to or locked out.
 #   * Second bypass: login=quick (CAPTCHA skipped), same control.
 #   * No Server-header gate: the wrong-answer control's exact CAPTCHA error is
@@ -44,12 +46,12 @@ description: |
   The check sends /cgi-bin/nobody/VerifyCode.cgi a random, non-existent
   account with the wrong answer FMUA (the device must reject the CAPTCHA),
   then the same account with the replayed answer FMUF, and with login=quick.
-  A reply that reaches the credential check (a numeric status line without
-  the CAPTCHA error) proves the bypass. No real account is logged in to.
+  A reply from the credential check (status -35, wrong user name or password)
+  instead of the CAPTCHA error proves the bypass. No real account is logged in to.
   The same firmware has two buffer overflows (CVE-2013-4980 in the RTSP
   server, CVE-2013-4981 in Config.cgi) that are not tested because they crash
   the device.
-cves: [CVE-2013-4980, CVE-2013-4981, CVE-2013-4982]
+cves: [CVE-2013-4982]
 cvss: 9.8
 severity: critical
 category: auth-bypass
@@ -136,7 +138,7 @@ steps:
     code: |
       let b = replay.body;
       if type_of(b) == "string" && replay.status == 200
-         && ereg("^-?[0-9]+\r?\n", b) && stridx(b, "Verify Code") < 0 {
+         && ereg("^(-35|0)\r?\n", b) && stridx(b, "Verify Code") < 0 {
         "status " + chomp(substr(ereg_replace("[\r\n]+", " ", b), 0, 79))
       } else { "none" }
     store_as: replay_verdict
@@ -169,7 +171,7 @@ steps:
     code: |
       let b = quick.body;
       if type_of(b) == "string" && quick.status == 200
-         && ereg("^-?[0-9]+\r?\n", b) && stridx(b, "Verify Code") < 0 {
+         && ereg("^(-35|0)\r?\n", b) && stridx(b, "Verify Code") < 0 {
         "status " + chomp(substr(ereg_replace("[\r\n]+", " ", b), 0, 79))
       } else { "none" }
     store_as: quick_verdict
@@ -182,7 +184,7 @@ steps:
     on_match:
       finding:
         cves: [CVE-2013-4982]
-        title: "AVTECH DVR Login CAPTCHA Bypass — login=quick (CVE-2013-4982)"
+        title: "AVTECH DVR Login CAPTCHA Bypass — login=quick"
         confidence_delta: 0.50
         qod: 75
         evidence: "GET /cgi-bin/nobody/VerifyCode.cgi with a random account: a wrong CAPTCHA answer was rejected (\"Verify Code is incorrect\"), the same account with login=quick and no CAPTCHA reached the credential check ({{quick_verdict}})"
