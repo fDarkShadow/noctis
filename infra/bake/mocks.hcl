@@ -323,6 +323,7 @@ group "default" {
     "manageengine-44515-mock",
     "manageengine-5337-mock",
     "manageengine-7390-mock",
+    "manageengine-8249-mock",
     "manageengine-mock",
     "manageengine-netflow-mock",
     "manageengine-sdp-fosagent-mock",
@@ -3485,6 +3486,15 @@ target "manageengine-7390-mock" {
   context    = "../docker/manageengine-7390-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-7390-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-8249-mock" {
+  name       = "manageengine-8249-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-8249-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-8249-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
