@@ -2041,5 +2041,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zyxel-nas-29973-mock
 - zyxel/CVE-2024-29973
 
+## zyxel-pk5001z-telnet-mock
+- zyxel/CVE-2016-10401
+
 ## zyxel-zynos-telnet-mock
 - zyxel/CVE-1999-0571
