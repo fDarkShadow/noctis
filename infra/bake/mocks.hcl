@@ -240,6 +240,7 @@ group "default" {
     "hfs-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
+    "hisilicon-encoder-mock",
     "home-assistant-mock",
     "homematic-ccu-mock",
     "honeywell-xlweb-ftp-mock",
@@ -2804,6 +2805,15 @@ target "hikvision-7921-mock" {
   context    = "../docker/hikvision-7921-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hikvision-7921-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hisilicon-encoder-mock" {
+  name       = "hisilicon-encoder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hisilicon-encoder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hisilicon-encoder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
