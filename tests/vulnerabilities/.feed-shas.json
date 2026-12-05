@@ -778,6 +778,7 @@
   "xceedium-xsuite/CVE-2015-4666.yaml": "d79057c45ab7ef6ff0d68c21a40c33aa85e8042e8e8ec8fdcdc43079fe386cd9",
   "xhp-cms/CVE-2006-1371.yaml": "4b547c26d8c2e45aac9e18ed98c4446d98a718c64249c29cdfc2036462a71385",
   "xoda/CVE-2012-10045.yaml": "cf2a2ee8c90a4d4336b7608fca5163d4e484420912c383a5a962e0982a04ad25",
+  "xoops/CVE-2014-3935.yaml": "68d89da0cb71a1d868c2e5fd3f9c0e5a8354fbe5e515d2abf8bc0b3679d17bb3",
   "xwiki/CVE-2025-24893.yaml": "adee9a671cd79e7485da5b30f244b14bb2ea2f0ffc6ae6206a8095b2d34760bf",
   "yabb/yabb-1-gold-imsend-xss.yaml": "63829d60ca58d57abee6b19fef2a8901490fe29bf7df3c51a4e1f8ad0571a5d8",
   "yealink/yealink-sip-t38g-default-credentials.yaml": "d025cc5c299e1dba39bf8487f85ebc606b28875dfeee572cef27159a82d151a2",
