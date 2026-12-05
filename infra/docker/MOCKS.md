@@ -2185,6 +2185,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## websphere-mock
 - websphere/CVE-2015-7450
 
+## webtitan-mock
+- webtitan/CVE-2014-4306
+- webtitan/CVE-2014-4307
+
 ## whatsupgold-mock
 - whatsupgold/CVE-2024-4885
 
