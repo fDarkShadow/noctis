@@ -10,6 +10,8 @@ A tiny expression evaluator emulates MySQL/MariaDB for UNION SELECT rows
 the query; a column-count mismatch gives the MySQL error text.
 Patched: bookid is cast to int — the UNION is cut off and -1 matches no row.
 Reflect (TN): the raw bookid is echoed back unevaluated.
+All modes: PHP-Fusion 6.x maincore.php GET filter — a value with "(...)" or a
+double quote ends the request with an empty page (die()).
 BOOK_PATH (default /infusions/book_panel/books.php) is where books.php is served.
 """
 import os
@@ -76,6 +78,7 @@ def run_query(raw_id):
                      raw_id, re.I | re.S)
     if not m:
         raise SqlError(raw_id)
+    # a real first row comes first (the page shows one row)
     first = BOOKS.get(int(m.group(1)))
     if first:
         return first
@@ -114,6 +117,11 @@ class Handler(BaseHTTPRequestHandler):
         if url.path != BOOK_PATH:
             return self._send(404, self._page("<p>Page not found.</p>"))
         q = urllib.parse.parse_qs(url.query, keep_blank_values=True)
+        # maincore.php (6.x): eregi("\([^>]*\"?[^)]*\)") or eregi("\"") -> die()
+        for vals in q.values():
+            for v in vals:
+                if re.search(r'\([^>]*"?[^)]*\)', v) or '"' in v:
+                    return self._send(200, "")
         raw_id = q.get("bookid", ["0"])[0]
         if MODE == "reflect":
             return self._send(200, self._page("<p>No book with id " + raw_id + ".</p>"))
