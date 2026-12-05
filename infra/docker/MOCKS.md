@@ -1056,6 +1056,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
 
+## otrs-faq-mock
+- otrs/CVE-2016-5843
+
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
