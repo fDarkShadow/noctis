@@ -337,6 +337,7 @@ group "default" {
     "kibana-mock",
     "kloxo-mock",
     "kodi-mock",
+    "koha-mock",
     "konica-ftp-utility-mock",
     "kubernetes-mock",
     "langflow-mock",
@@ -3711,6 +3712,15 @@ target "kodi-mock" {
   context    = "../docker/kodi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kodi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "koha-mock" {
+  name       = "koha-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koha-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koha-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
