@@ -24,7 +24,9 @@
 #   - the read reply must start with the 0x98 opcode and carry the file content
 #     after the 9-byte header, and a control request for an absent file named
 #     after the probed files must not return file content (blanket responders);
-#   - a read reply that comes late (> 500 ms) is read again instead of lost.
+#   - an open or read reply that comes late (> 500 ms) is read again instead of lost.
+# No close command (0x7B) is sent: its layout targets stream 0, which may be one
+# of the runtime's own files; the connection is dropped instead, as the NVT does.
 # 2.07.17 fixed the traversal together with CVE-2012-4353/4354/4357/4358, and
 # 2.07.18 fixed CVE-2012-4355/4359, so a successful read places the runtime in
 # the range hit by all seven CVEs.
@@ -96,6 +98,10 @@ steps:
     action: set_var
     var_name: op
     var_value: {responded: false, response_hex: ""}
+  - id: init-op-late
+    action: set_var
+    var_name: op_late
+    var_value: {responded: false, response_hex: ""}
   - id: init-rd
     action: set_var
     var_name: rd
@@ -144,13 +150,27 @@ steps:
     send_hex: "{{fr.open}}"
     store_as: op
 
+  # A reply slower than the engine's read window arrives on the next read.
+  - id: open-wait
+    action: sleep
+    condition: "wo.connected == true && op.responded != true"
+    duration_ms: 3000
+
+  - id: open-late
+    action: tcp_send
+    condition: "wo.connected == true && op.responded != true"
+    handle: wl
+    send: ""
+    store_as: op_late
+
   # Open reply: 0x78 followed by the 4-byte stream index of the opened file.
   - id: stream
     action: script
     store_as: stream
     code: |
       let h = "";
-      if type_of(op.response_hex) == "string" { h = op.response_hex; }
+      if type_of(op.response_hex) == "string" { h += op.response_hex; }
+      if type_of(op_late.response_hex) == "string" { h += op_late.response_hex; }
       if strlen(h) >= 10 && substr(h, 0, 1) == "78" { substr(h, 2, 9) } else { "" }
 
   - id: read-file

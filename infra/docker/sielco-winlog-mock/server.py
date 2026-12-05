@@ -27,7 +27,7 @@ WINLOG_OS       win7 (default: C:\\windows\\win.ini only) | xp (also C:\\boot.in
 WINLOG_BUSY     vuln: the runtime already holds 3 files open, so the next
                 stream index is 3 (a reader that always asks for stream 0
                 gets the wrong file)
-WINLOG_LATE     vuln: the read reply comes 1.5 s after the request
+WINLOG_LATE     vuln: the open and read replies come 1.5 s after the request
 WINLOG_BLANKET  patched: answer every open with stream 0 and every read with
                 win.ini content, whatever the path (must not be reported)
 WINLOG_PORT     listening port (default 46824)
@@ -136,6 +136,8 @@ def handle(conn):
                 continue
             op, args = pkt[20], pkt[21:]
             if op == 0x78:
+                if LATE and MODE == "vuln":
+                    time.sleep(1.5)
                 conn.sendall(sess.open(args.split(b"\x00", 1)[0].decode("latin-1")))
             elif op == 0x79:
                 conn.sendall(sess.size(struct.unpack("<i", args[:4].ljust(4, b"\x00"))[0]))
