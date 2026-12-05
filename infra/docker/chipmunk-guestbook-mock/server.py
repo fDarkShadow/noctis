@@ -3,8 +3,8 @@
 
 index.php (under CHIPMUNK_DIR, default /guestbook) builds
     Select * FROM gb_entries order by ID DESC LIMIT <start>, 20
-with start unquoted and runs it with `or die(mysql_error())`, so a failing
-query prints the raw MySQL error instead of the page. A normal page ends with
+with start unquoted; as in the 1.4 advisory, a failing query prints the raw
+MySQL error instead of the rest of the page. A normal page ends with
 the "Powered by (c) Chipmunk Guestbook" footer.
 
 Modes (CHIPMUNK_MODE):
