@@ -550,6 +550,8 @@
   "phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml": "52ac9a4689ecbb86a9c7fe82c330bdacc37893ec8bdf654d7a79c8c9a6942336",
   "phplinkadmin/CVE-2009-1024.yaml": "add15852ac48b81970e91e1418dcc40cc79d2441eb1592478ff910d7ca55befa",
   "phpmailer/CVE-2016-10033.yaml": "5c452a308e554d2e250c31d8a89116ba6be4bd2a132237525490d3c9c8d71a52",
+  "phpmyrecipes/CVE-2014-9347.yaml": "6c5eb2d1e1e6e28f01494142bcd661c0dc65ce506b6380cb20203111bede0525",
+  "phpmyrecipes/CVE-2014-9440.yaml": "d3ccbf3fb0f5c62251ef8772a2a422c02721101514874d25155da65e8ee19209",
   "phprecipebook/CVE-2009-4883.yaml": "fcb1ee8fb563acfd7bf2935f5b3d94162a75a537538f19d3554e841a3215401f",
   "phpunit/CVE-2017-9841.yaml": "a4d8b5f8bda28b06b747104b703ac45076f077b1c524b5f4445dea6efbacede7",
   "phpwiki/CVE-2014-5519.yaml": "3ae5fcef300ae516c1d4ec172db6f7866b3546296b3b2fe175997442b77f5c0b",
