@@ -411,6 +411,7 @@ group "default" {
     "nostromo-16278-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-mock",
+    "novell-zam-mock",
     "novell-zenworks-mock",
     "ntp-mock",
     "nuuo-1338-mock",
@@ -4316,6 +4317,15 @@ target "novell-groupwise-mock" {
   context    = "../docker/novell-groupwise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-groupwise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-zam-mock" {
+  name       = "novell-zam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-zam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-zam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
