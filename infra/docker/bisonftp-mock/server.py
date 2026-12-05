@@ -33,6 +33,9 @@ BISON_PASV_ADDR    address announced in the 227 reply (default 10.0.0.5:
 BISON_REPLY_DELAY  seconds before every reply (greeting included).
 BISON_PRELIM_150=1  a missing file gets "150" then "550" (preliminary reply
                    before the refusal) instead of a direct 550.
+BISON_BASE_EMPTY=1  a RETR of win.ini / boot.ini that the server would refuse
+                   gets "150", an empty data connection and "226" (a file
+                   served that the test cannot read).
 BISON_GREETING_PAUSE  seconds between the first greeting line and the rest
                    (a greeting read before its final "220 " line).
 """
@@ -54,6 +57,7 @@ ACCOUNT_PASS = os.environ.get("BISON_PASS", "")
 PASV_ADDR = os.environ.get("BISON_PASV_ADDR", "10.0.0.5")
 REPLY_DELAY = float(os.environ.get("BISON_REPLY_DELAY", "0"))
 PRELIM_150 = os.environ.get("BISON_PRELIM_150", "") == "1"
+BASE_EMPTY = os.environ.get("BISON_BASE_EMPTY", "") == "1"
 GREETING_PAUSE = float(os.environ.get("BISON_GREETING_PAUSE", "0"))
 
 if GREETING_KIND == "other":
@@ -155,6 +159,15 @@ def session(conn):
         time.sleep(REPLY_DELAY)
         conn.sendall(s.encode())
 
+    def serve_empty(name):
+        data = accept_data()
+        if data is None:
+            send("425 Can't open data connection.\r\n")
+            return
+        send(f"150 Opening ASCII mode data connection for {name}.\r\n")
+        data.close()
+        send("226 Transfer complete. 0 bytes transferred. 0.00 KB/sec.\r\n")
+
     first, _, more = GREETING.partition("\r\n")
     if GREETING_PAUSE and more:
         send(first + "\r\n")
@@ -198,6 +211,10 @@ def session(conn):
             else:
                 body = DRIVE.get(resolve(arg))
             base = re.split(r"[\\/]", arg)[-1]
+            if body is None and BASE_EMPTY and base.lower() in ("win.ini", "boot.ini"):
+                serve_empty(base)
+                pasv_ready = False
+                continue
             if body is None:
                 if PRELIM_150:
                     send(f"150 Opening ASCII mode data connection for {base}.\r\n")

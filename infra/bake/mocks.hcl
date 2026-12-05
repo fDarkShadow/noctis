@@ -64,6 +64,7 @@ group "default" {
     "brother-debut-mock",
     "brother-mock",
     "buffalo-20090-mock",
+    "buffalo-linkstation-mock",
     "ca-license-mock",
     "cacti-mock",
     "canon-11692-mock",
@@ -220,6 +221,7 @@ group "default" {
     "freebsd-telnetd-mock",
     "freenas-mock",
     "freepbx-mock",
+    "freeswitch-19911-mock",
     "freeswitch-mock",
     "fritzbox-mock",
     "ftp-mock",
@@ -255,6 +257,7 @@ group "default" {
     "hp-laserjet-pro-mock",
     "hp-ovpi-mock",
     "hp-printer-pjl-mock",
+    "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
     "hp-sitescope-mock",
     "hpux-ftpd-mock",
@@ -1265,6 +1268,15 @@ target "buffalo-20090-mock" {
   context    = "../docker/buffalo-20090-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-20090-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "buffalo-linkstation-mock" {
+  name       = "buffalo-linkstation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffalo-linkstation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffalo-linkstation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2656,6 +2668,15 @@ target "freepbx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freeswitch-19911-mock" {
+  name       = "freeswitch-19911-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freeswitch-19911-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freeswitch-19911-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freeswitch-mock" {
   name       = "freeswitch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2962,6 +2983,14 @@ target "hp-printer-pjl-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-printer-pjl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-saniq-4361-mock" {
+  name       = "hp-saniq-4361-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-saniq-4361-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-saniq-4361-mock:${variant}"]
 }
 
 target "hp-saniq-hydra-mock" {

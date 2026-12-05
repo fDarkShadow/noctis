@@ -194,6 +194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffalo-20090-mock
 - buffalo/CVE-2021-20090
 
+## buffalo-linkstation-mock
+- buffalo-linkstation/CVE-2025-26167
+
 ## ca-license-mock
 - ca-license/CVE-2005-0581
 
@@ -666,6 +669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freepbx-mock
 - freepbx/CVE-2014-7235
 
+## freeswitch-19911-mock
+- freeswitch/CVE-2018-19911
+
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492
 
@@ -775,8 +781,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-printer-pjl-mock
 - hp-printers/CVE-2017-2741
 
-## hp-saniq-hydra-mock
+## hp-saniq-4361-mock
 - hp-saniq/CVE-2012-4361
+
+## hp-saniq-hydra-mock
+- hp-saniq/CVE-2012-2986
 
 ## hp-sitescope-mock
 - hp-sitescope/sitescope-soap-loadfilecontent-file-read
