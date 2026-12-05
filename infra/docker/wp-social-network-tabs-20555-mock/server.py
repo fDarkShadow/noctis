@@ -10,6 +10,8 @@ SNT_MODE:
   patched     widget config without any credential (tweets fetched server-side)
   empty_keys  vulnerable layout, but the credential fields are empty strings
               (nothing is configured, so nothing leaks)
+  other_token patched widget, plus another plugin's script in <head> that
+              prints its own access_token (must not be reported)
 SNT_DIR: install dir of the WordPress site ("" = web root, e.g. "/blog").
 """
 import os
@@ -29,7 +31,7 @@ FAKE = {
 
 def widget_config():
     plugin = WP_DIR + "/wp-content/plugins/social-network-tabs"
-    if MODE == "patched":
+    if MODE in ("patched", "other_token"):
         twitter = (
             '\t\t\turl: "' + plugin + '/inc/dcwp_twitter.php",\n'
             '\t\t\ttitle: "Latest Tweets",\n'
@@ -66,7 +68,13 @@ def home_page():
         "<!DOCTYPE html>\n<html lang=\"en-US\"><head>\n"
         "<meta name=\"generator\" content=\"WordPress 5.0.3\" />\n"
         "<title>Noctis Mock Blog</title>\n"
-        "<link rel='stylesheet' href='" + plugin + "/css/dcsnt.css?ver=5.0.3' type='text/css' />\n"
+        + (
+            "<script type='text/javascript'>\n"
+            "var sbi_feed = {feed_id: \"noctismock\", access_token: \"IGQVJXb2tRdUZAnoctisMockInstagramToken\", limit: 8};\n"
+            "</script>\n"
+            if MODE == "other_token" else ""
+        )
+        + "<link rel='stylesheet' href='" + plugin + "/css/dcsnt.css?ver=5.0.3' type='text/css' />\n"
         "<script type='text/javascript' src='" + plugin + "/js/jquery.social.media.tabs.1.7.1.min.js?ver=5.0.3'></script>\n"
         "</head><body class=\"home blog\">\n"
         "<h1>Noctis Mock Blog</h1>\n<p>Just another WordPress site</p>\n"
