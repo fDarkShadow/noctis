@@ -1,0 +1,10 @@
+---
+- name: "zyxel-export-log-file-read — Zyxel zhttpd Export_Log unauthenticated file read"
+  hosts: zyxel_export_log_file_read
+  gather_facts: false
+  vars:
+    cve_id: "zyxel-export-log-file-read"
+    expected_cves: ["CVE-2023-28770"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zyxel/zyxel-export-log-file-read.yaml"
+  roles:
+    - common_docker
