@@ -250,6 +250,7 @@ group "default" {
     "homematic-ccu-mock",
     "honeywell-xlweb-ftp-mock",
     "hp-data-protector-mock",
+    "hp-laserjet-pro-mock",
     "hp-ovpi-mock",
     "hp-printer-pjl-mock",
     "hp-sitescope-mock",
@@ -507,6 +508,7 @@ group "default" {
     "safenet-sas-owa-mock",
     "saltstack-16846-mock",
     "sami-http-mock",
+    "samsung-srn-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "schneider-quantum-ftp-mock",
@@ -615,6 +617,7 @@ group "default" {
     "tp-link-wr841n-mock",
     "trend-micro-officescan-mock",
     "trombinoscope-mock",
+    "trustport-webfilter-mock",
     "tvt-dvr-mock",
     "twonky-mock",
     "unifi-mock",
@@ -2910,6 +2913,15 @@ target "hp-data-protector-mock" {
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
 }
 
+target "hp-laserjet-pro-mock" {
+  name       = "hp-laserjet-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-laserjet-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-laserjet-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-ovpi-mock" {
   name       = "hp-ovpi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5172,6 +5184,15 @@ target "sami-http-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "samsung-srn-mock" {
+  name       = "samsung-srn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samsung-srn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samsung-srn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sap-netweaver-mock" {
   name       = "sap-netweaver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6124,6 +6145,15 @@ target "trombinoscope-mock" {
   context    = "../docker/trombinoscope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trombinoscope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trustport-webfilter-mock" {
+  name       = "trustport-webfilter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trustport-webfilter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trustport-webfilter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

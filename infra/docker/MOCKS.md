@@ -760,6 +760,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
 
+## hp-laserjet-pro-mock
+- hp-printers/CVE-2013-4807
+
 ## hp-ovpi-mock
 - hp-ovpi/CVE-2011-0276
 
@@ -1172,6 +1175,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mysql-mock
 - mysql/CVE-2012-2122
+- mysql/CVE-2017-3599
 
 ## n8n-mock
 - n8n/CVE-2025-68613
@@ -1549,6 +1553,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sami-http-mock
 - sami-http/CVE-2004-0292
 
+## samsung-srn-mock
+- samsung-srn/CVE-2015-8279
+
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure
@@ -1878,6 +1885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trombinoscope-mock
 - trombinoscope/CVE-2012-4282
+
+## trustport-webfilter-mock
+- trustport/CVE-2013-5301
 
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
