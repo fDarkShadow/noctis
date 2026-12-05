@@ -7,9 +7,15 @@ PBBOARD_MODE:
   vuln_error  same, but the member table is empty: the true/false differential
               cannot show, only the MySQL syntax error does (QoD 75 branch)
   patched     3.0.2 CheckEmail: quotes and SQL characters refused
+
+All modes model common.php: every GET opens a PHP session (PHPSESSID, then a
+PowerBB_style cookie, so PHPSESSID is not the last Set-Cookie); a POST without a
+known session gets an empty reply, and a POST whose Referer host differs from
+the Host header gets "No direct script access allowed".
 """
 import os
 import re
+import secrets
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -24,6 +30,7 @@ OLD_RE = re.compile(
     re.I | re.S,
 )
 BAD = set("\"'><*%$#+^&,~!{}()/")
+SESSIONS = set()
 BOOL_RE = re.compile(r"^'or/\*@\*/(\d+)=(\d+)#")
 
 PAGE = ('<html><head><title>PBBoard</title></head><body>forum'
@@ -73,9 +80,11 @@ def member_lookup(email):
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
-    def _send(self, code, body, ct="text/html; charset=utf-8"):
+    def _send(self, code, body, ct="text/html; charset=utf-8", cookies=()):
         if isinstance(body, str): body = body.encode()
         self.send_response(code)
+        for c in cookies:
+            self.send_header("Set-Cookie", c)
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -96,12 +105,23 @@ class Handler(BaseHTTPRequestHandler):
             if found:
                 return self._send(200, red("E-mail is registered, please type another"))
             return self._send(200, green("You can register this email"))
-        return self._send(200, PAGE)
+        return self._send(200, PAGE, cookies=getattr(self, "_cookies", ()))
 
     def do_GET(self):
+        sid = secrets.token_hex(13)
+        SESSIONS.add(sid)
+        self._cookies = ("PHPSESSID=%s; path=/" % sid,
+                         "PowerBB_style=1; expires=Thu, 01-Jan-2037 00:00:00 GMT")
         self._route({})
 
     def do_POST(self):
+        jar = dict(p.strip().split("=", 1) for p in (self.headers.get("Cookie") or "").split(";")
+                   if "=" in p)
+        if jar.get("PHPSESSID") not in SESSIONS:
+            return self._send(200, "")
+        ref = (self.headers.get("Referer") or "").split("/")
+        if len(ref) < 3 or ref[2] != (self.headers.get("Host") or ""):
+            return self._send(200, "No direct script access allowed")
         n = int(self.headers.get("Content-Length") or 0)
         raw = self.rfile.read(n).decode("latin-1") if n else ""
         self._route(parse_qs(raw, keep_blank_values=True))
