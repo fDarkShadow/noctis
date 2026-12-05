@@ -616,6 +616,7 @@ group "default" {
     "tp-link-wr841n-mock",
     "trend-micro-officescan-mock",
     "trombinoscope-mock",
+    "trustport-webfilter-mock",
     "twonky-mock",
     "unifi-mock",
     "unitrends-bpserverd-mock",
@@ -6133,6 +6134,15 @@ target "trombinoscope-mock" {
   context    = "../docker/trombinoscope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trombinoscope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trustport-webfilter-mock" {
+  name       = "trustport-webfilter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trustport-webfilter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trustport-webfilter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
