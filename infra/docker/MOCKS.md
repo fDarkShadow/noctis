@@ -666,6 +666,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freepbx-mock
 - freepbx/CVE-2014-7235
 
+## freeswitch-19911-mock
+- freeswitch/CVE-2018-19911
+
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492
 

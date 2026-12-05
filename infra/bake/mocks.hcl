@@ -220,6 +220,7 @@ group "default" {
     "freebsd-telnetd-mock",
     "freenas-mock",
     "freepbx-mock",
+    "freeswitch-19911-mock",
     "freeswitch-mock",
     "fritzbox-mock",
     "ftp-mock",
@@ -2652,6 +2653,15 @@ target "freepbx-mock" {
   context    = "../docker/freepbx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freepbx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freeswitch-19911-mock" {
+  name       = "freeswitch-19911-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freeswitch-19911-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freeswitch-19911-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
