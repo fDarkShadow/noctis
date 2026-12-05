@@ -174,6 +174,7 @@ when a scan operator genuinely needs to exclude that group on its own.
 | `{{cred_username}}` | `credentials.username` — only set when supplied |
 | `{{cred_password}}` | `credentials.password` — only set when supplied |
 | `{{cred_token}}` | `credentials.token` — only set when supplied |
+| `service_ports` | Map service name → port of every service in the request (first port per name, always set). Use from a `script`: `if "snmp" in service_ports { service_ports["snmp"] } else { 161 }` — a feed on one service reaching another (see `tests/vulnerabilities/zte-zxv10/CVE-2014-0329.yaml`) |
 
 `{{port}}` and `{{scheme}}` are injected **from the matched service**, before `seed_vars()`
 (so are the `cred_*` vars — a feed's `vars:` can't shadow them).
@@ -424,6 +425,10 @@ dedicated mock directory (`<product>-<cve-number>-mock`) instead.
      playbook (see `infra/playbooks/10-vsftpd-CVE-2011-2523.yml`).
      `container_extra_udp_ports: [32771]` does the same for UDP (an RPC port that rpcbind
      returns over UDP — `infra/inventories/solaris/CVE-1999-0008/hosts.yml`)
+   - Optional `extra_services: [{service: snmp, protocol: udp, container_port: 161}]` — extra
+     container ports, each published on its own free host port and added to the scan
+     request's `services`, for a feed that reaches a second service through `service_ports`
+     (`infra/inventories/zte-zxv10/CVE-2014-0329/hosts.yml`)
    - Optional `noctis_credentials: {username: …, password: …}` (or `token:`) — for a feed
      with `requires_credentials: true`; the role adds `credentials` to POST /scans and
      `no_log`s the submit tasks

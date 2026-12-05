@@ -8,7 +8,7 @@ use crate::model::finding::Finding;
 use crate::model::step::{LoopConfig, Step};
 use crate::model::test_def::TestDef;
 use crate::oob::OobServer;
-use crate::scan::request::Credentials;
+use crate::scan::request::{Credentials, DiscoveredService};
 
 use super::context::Context;
 use super::step::execute_step;
@@ -17,6 +17,8 @@ pub struct Runner {
     pub oob_server: Option<Arc<OobServer>>,
     /// Scan-level credentials, injected into every test context as `cred_*` vars.
     credentials: Option<Arc<Credentials>>,
+    /// Every service of the scan request, exposed to each test as `service_ports`.
+    services: Arc<Vec<DiscoveredService>>,
 }
 
 impl Runner {
@@ -24,12 +26,19 @@ impl Runner {
         Self {
             oob_server,
             credentials: None,
+            services: Arc::new(Vec::new()),
         }
     }
 
     /// Attach scan credentials (see [`Context::inject_credentials`]).
     pub fn with_credentials(mut self, credentials: Option<Credentials>) -> Self {
         self.credentials = credentials.map(Arc::new);
+        self
+    }
+
+    /// Attach the scan's discovered services (see [`Context::inject_service_ports`]).
+    pub fn with_services(mut self, services: Vec<DiscoveredService>) -> Self {
+        self.services = Arc::new(services);
         self
     }
 
@@ -51,6 +60,7 @@ impl Runner {
             self.oob_server.clone(),
         );
         ctx.inject_credentials(self.credentials.as_deref());
+        ctx.inject_service_ports(&self.services);
         ctx.seed_vars(&def.vars);
 
         info!(test = %def.uid, name = %def.name, target = %ctx.target_label(), "starting test");
