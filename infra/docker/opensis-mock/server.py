@@ -5,9 +5,12 @@ OPENSIS_MODE:
   vuln        openSIS 4.5 behaviour: the user name goes into
               UPPER(USERNAME)=UPPER('<user name>') unescaped and db_show_error()
               prints the SQL and the MySQL error ("DB Execute Failed.").
-  vuln_noerr  openSIS 5.x error page: "<li>Database SQL error</li>", the SQL only in an
-              HTML comment, no MySQL error text (EXTRACTVALUE proof impossible).
-  patched     user name escaped (mysql_real_escape_string): never a SQL error.
+  vuln_noerr  openSIS 5.x flow: the login queries escape the user name, but the
+              failed-login path pastes the raw value into
+              SELECT MAX(SYEAR) AS SYEAR FROM staff ... UPPER('<user name>'); its error
+              page shows "<li>Database SQL error</li>" and the SQL only in an HTML
+              comment, no MySQL error text (EXTRACTVALUE proof impossible).
+  patched     user name escaped in every query: never a SQL error.
 OPENSIS_DIR: install directory ("" = web root, e.g. "/openSIS").
 """
 import hashlib
@@ -118,24 +121,26 @@ class Handler(BaseHTTPRequestHandler):
         if not (user and pw):
             self._send(200, LOGIN_PAGE.format(msg=""))
             return
-        if MODE == "patched":
-            # mysql_real_escape_string(): the value always stays one string literal
-            # (emulated here by doubling the quotes).
-            user = user.replace("'", "''")
-        else:
-            user = user.replace("\\", "")
         md5 = hashlib.md5(pw.encode()).hexdigest()
-        sql = ("SELECT USERNAME,PROFILE,STAFF_ID,LAST_LOGIN,FAILED_LOGIN FROM STAFF WHERE "
-               "SYEAR='2013' AND UPPER(USERNAME)=UPPER('%s') AND UPPER(PASSWORD)=UPPER('%s')"
-               % (user, md5))
-        err = sql_error(sql)
-        if err and MODE == "vuln":
-            self._send(200, error_page_45(sql, err))
-        elif err and MODE == "vuln_noerr":
-            self._send(200, error_page_5x(sql))
-        else:
-            self._send(200, LOGIN_PAGE.format(
-                msg="<font color=red><b>Incorrect username or password. Please try again.</b></font>"))
+        if MODE == "vuln":
+            # openSIS 4.5: str_replace("\\","",USERNAME) then the STAFF login query.
+            sql = ("SELECT USERNAME,PROFILE,STAFF_ID,LAST_LOGIN,FAILED_LOGIN FROM STAFF WHERE "
+                   "SYEAR='2013' AND UPPER(USERNAME)=UPPER('%s') AND UPPER(PASSWORD)=UPPER('%s')"
+                   % (user.replace("\\", ""), md5))
+            err = sql_error(sql)
+            if err:
+                self._send(200, error_page_45(sql, err))
+                return
+        elif MODE == "vuln_noerr":
+            # openSIS 5.x: escaped login queries never fail (no account matches), then
+            # the failed-login path runs the raw MAX(SYEAR) query.
+            sql = ("SELECT MAX(SYEAR) AS SYEAR FROM staff INNER JOIN staff_school_relationship "
+                   "ssr USING(staff_id) WHERE UPPER(USERNAME)=UPPER('%s')" % user)
+            if sql_error(sql):
+                self._send(200, error_page_5x(sql))
+                return
+        self._send(200, LOGIN_PAGE.format(
+            msg="<font color=red><b>Incorrect username or password. Please try again.</b></font>"))
 
 
 if __name__ == "__main__":
