@@ -1393,6 +1393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openwebmail-mock
 - openwebmail/CVE-2004-2284
 
+## opmanager-7868-mock
+- manageengine/CVE-2014-7868
+
 ## opmanager-mock
 - manageengine/CVE-2015-7765
 

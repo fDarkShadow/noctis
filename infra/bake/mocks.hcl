@@ -455,6 +455,7 @@ group "default" {
     "opensmtpd-mock",
     "openssl-heartbleed-mock",
     "openwebmail-mock",
+    "opmanager-7868-mock",
     "opmanager-mock",
     "oracle-ebs-mock",
     "oracle-oam-mock",
@@ -4746,6 +4747,15 @@ target "openwebmail-mock" {
   context    = "../docker/openwebmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openwebmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opmanager-7868-mock" {
+  name       = "opmanager-7868-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opmanager-7868-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opmanager-7868-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
