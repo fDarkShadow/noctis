@@ -26,6 +26,9 @@ ZYXEL_SU_PASSWORD    root password for `su` (default zyad5001; anything else
                      for a device whose root password was changed).
 ZYXEL_ADMIN_UID      uid of the logged-in account (default 1000; 0 for a
                      firmware where admin is already root -> no `su`).
+ZYXEL_NO_ID=1        BusyBox build without the `id` applet: the feed's
+                     `$(id -u 2>/dev/null || whoami)` falls back to the user
+                     name ("admin", "root" after su).
 ZYXEL_FAIL_DELAY     seconds before "Login incorrect" (default 3, like login).
 ZYXEL_SHELL_DELAY    seconds before the shell prompt after a login.
 ZYXEL_SLOW_GREETING=1  the login prompt only ~1.5 s after the connect.
@@ -49,6 +52,8 @@ SU_PASSWORD = os.environ.get("ZYXEL_SU_PASSWORD", "zyad5001")
 FAIL_DELAY = float(os.environ.get("ZYXEL_FAIL_DELAY", "3.0"))
 SHELL_DELAY = float(os.environ.get("ZYXEL_SHELL_DELAY", "0"))
 ADMIN_UID = int(os.environ.get("ZYXEL_ADMIN_UID", "1000"))
+NO_ID = os.environ.get("ZYXEL_NO_ID", "0") == "1"
+ID_CMD = r"\$\(id -u 2>/dev/null \|\| whoami\)"
 
 _acc = os.environ.get("ZYXEL_ACCOUNTS", "admin:CenturyL1nk")
 ACCOUNTS = dict(p.split(":", 1) for p in _acc.split(",") if ":" in p)
@@ -103,11 +108,12 @@ def run(cmd, uid):
     """The two read-only commands the feed sends; anything else: not found."""
     if NOEVAL:
         return b""
-    m = re.fullmatch(r"echo NOCTIS\$\(\((\d+)\+(\d+)\)\)U\$\(id -u\)Z", cmd)
+    who = ("root" if uid == 0 else "admin") if NO_ID else str(uid)
+    m = re.fullmatch(r"echo NOCTIS\$\(\((\d+)\+(\d+)\)\)U" + ID_CMD + "Z", cmd)
     if m:
-        return ("NOCTIS%dU%dZ\r\n" % (int(m.group(1)) + int(m.group(2)), uid)).encode()
-    if cmd == "echo NOCTISU$(id -u)Z":
-        return ("NOCTISU%dZ\r\n" % uid).encode()
+        return ("NOCTIS%dU%sZ\r\n" % (int(m.group(1)) + int(m.group(2)), who)).encode()
+    if re.fullmatch(r"echo NOCTISU" + ID_CMD + "Z", cmd):
+        return ("NOCTISU%sZ\r\n" % who).encode()
     name = cmd.split()[0] if cmd.split() else ""
     return ("-sh: %s: not found\r\n" % name).encode() if name else b""
 
@@ -153,7 +159,7 @@ def handle(conn):
                 if (MODE == "vuln" and pw.strip() == SU_PASSWORD) or MODE == "acceptall":
                     uid = 0
                 else:
-                    time.sleep(2.0)
+                    time.sleep(3.0)  # BusyBox su failure delay
                     conn.sendall(b"su: incorrect password\r\n")
             elif cmd:
                 conn.sendall(run(cmd, uid))
