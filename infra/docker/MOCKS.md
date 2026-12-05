@@ -1531,6 +1531,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ruckus-unleashed-mock
 - ruckus-unleashed/CVE-2019-19843
 
+## safenet-sas-owa-mock
+- safenet-sas/CVE-2014-5359
+
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 

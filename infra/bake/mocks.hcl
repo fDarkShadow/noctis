@@ -501,6 +501,7 @@ group "default" {
     "roundcube-mock",
     "rsync-mock",
     "ruckus-unleashed-mock",
+    "safenet-sas-owa-mock",
     "saltstack-16846-mock",
     "sami-http-mock",
     "sap-netweaver-mock",
@@ -5107,6 +5108,15 @@ target "ruckus-unleashed-mock" {
   context    = "../docker/ruckus-unleashed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruckus-unleashed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "safenet-sas-owa-mock" {
+  name       = "safenet-sas-owa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/safenet-sas-owa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/safenet-sas-owa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
