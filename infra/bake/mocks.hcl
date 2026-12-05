@@ -527,6 +527,7 @@ group "default" {
     "wordpress-dirtrav-mock",
     "workspace-one-mock",
     "wp-cm-download-manager-mock",
+    "wp-cp-multiview-calendar-mock",
     "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
     "wp-google-maps-10692-mock",
@@ -5179,6 +5180,15 @@ target "wp-cm-download-manager-mock" {
   context    = "../docker/wp-cm-download-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cm-download-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-cp-multiview-calendar-mock" {
+  name       = "wp-cp-multiview-calendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cp-multiview-calendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cp-multiview-calendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
