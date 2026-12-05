@@ -174,6 +174,7 @@ group "default" {
     "drupal-7600-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
+    "easycafe-mock",
     "efront-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
@@ -2215,6 +2216,15 @@ target "ds3-authserver-mock" {
   context    = "../docker/ds3-authserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ds3-authserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easycafe-mock" {
+  name       = "easycafe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easycafe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easycafe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
