@@ -18,6 +18,10 @@ QUIXPLORER_MODE:
   nologin    QuiXplorer 2.5.x with require_login = false: the directory
              listing is shown, its toolbar links built by make_link() carry
              `srt` raw.
+  flat       QuiXplorer 2.5.x installed by copying src/ to /quixplorer/:
+             same vulnerable login page at /quixplorer/index.php only.
+  magicquotes  QuiXplorer 2.5.8 (no stripslashes) under PHP magic_quotes_gpc:
+             the reflected quote comes back as \" — still a breakout.
   patched    a QuiXplorer whose make_link() HTML-escapes the query values
              (htmlspecialchars): the payload comes back as &quot;&gt;&lt;...
   static     a QuiXplorer page that always prints the fixed string
@@ -35,6 +39,7 @@ from mocklib import serve
 
 MODE = os.environ.get("QUIXPLORER_MODE", "patched")
 PATHS = ("/src/index.php", "/quixplorer/src/index.php")
+FLAT_PATHS = ("/quixplorer/index.php",)
 
 HEAD = """<HTML lang="en" dir="ltr">
 <HEAD>
@@ -90,6 +95,8 @@ class Handler(BaseHTTPRequestHandler):
         srt = q.get("srt", ["yes"])[0] or "yes"
         if MODE == "patched":
             order, srt = html.escape(order), html.escape(srt)
+        elif MODE == "magicquotes":
+            order, srt = (v.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"') for v in (order, srt))
         host = self.headers.get("Host", "localhost")
         return "http://%s%s?action=%s&order=%s&srt=%s" % (host, script, action, order, srt)
 
@@ -101,7 +108,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, '<html><body><form action="%s" method="post"></form></body></html>' % self.path)
             return
 
-        if parts.path not in PATHS:
+        if parts.path not in (FLAT_PATHS if MODE == "flat" else PATHS):
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
         script = parts.path
