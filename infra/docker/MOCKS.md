@@ -1585,6 +1585,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-fpm-mock
 - php-fpm/CVE-2019-11043
 
+## php-fusion-4889-mock
+- php-fusion/CVE-2009-4889
+
 ## php-fusion-mock
 - php-fusion/CVE-2020-24949
 

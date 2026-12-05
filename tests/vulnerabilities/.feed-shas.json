@@ -569,6 +569,7 @@
   "php-cgi/CVE-2024-4577.yaml": "c0d66f615b4fc1728847c9c3e83c78ba546ca5a2fe3db7f448ac6c95bb4ee012",
   "php-cgi/php-cgi-query-string-arg-injection.yaml": "da4b9beded9f366bd0fde88e37e5922791adb6cb4d0390e6e6e53f33ec18e4e1",
   "php-fpm/CVE-2019-11043.yaml": "0ff0faad456b5ea7d905f4a6374f5f35096beaf919c3c67a8b51e9939f0d45e4",
+  "php-fusion/CVE-2009-4889.yaml": "b4c4696b58e12337a3cb8a32036a71d65b1732351ea9e1d6a1264665a017d6b9",
   "php-fusion/CVE-2020-24949.yaml": "9983fb8d10e79caa2130a7d1700be8bf8aac8d4c753e2ac1154ccedccac778c5",
   "php-nuke/CVE-2001-0320.yaml": "4409074ee3ec57359aa7bd6fa70038c2685a293434e48c3e57b4464613b5dde0",
   "phpgenealogie/CVE-2009-3541.yaml": "69a152f514693c36bf6bd92c385e563f3759f472be2ebd8a0dea7fefbadfd3f2",
