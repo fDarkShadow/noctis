@@ -170,6 +170,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigip-mock
 - bigip/CVE-2022-1388
 
+## bisonftp-mock
+- bisonftp/CVE-2015-7602
+
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 
