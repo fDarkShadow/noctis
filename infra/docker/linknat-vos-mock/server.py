@@ -17,8 +17,15 @@
 #   vos2009 : home page carries the VOS2009 meta keywords
 #   langjs  : home page has no marker; /eng/js/lang_en_us.js is the VOS
 #             English language table
+#   langcht : home page has no marker; only the traditional Chinese table
+#             /cht/js/lang_zh_tw.js exists (no /eng/ UI)
 #   none    : not a VOS web manager (generic page, no language table) — the
 #             feed must not test it even though the traversal works.
+# VOS_CONTEXT
+#   root    : the manager answers on every path (default)
+#   lang    : only the language subpaths (/eng/, /chs/, /cht/) are served;
+#             any other path but the home page is a 404, so the traversal must
+#             start under one of them.
 import os
 import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -28,6 +35,7 @@ from mocklib import serve
 
 MODE = os.environ.get("VOS_MODE", "patched")
 FP = os.environ.get("VOS_FP", "vos3000")
+CONTEXT = os.environ.get("VOS_CONTEXT", "root")
 WEBROOT = "/home/kunshi/vos3000/webapps/ROOT"
 
 PASSWD = (
@@ -41,6 +49,7 @@ HEAD = {
     "vos3000": '<link rel="shortcut icon" href="images/vos3000.ico" />\r\n<title>VOS3000</title>',
     "vos2009": '<meta name="keywords" content="vos2009, voip, voip运营支撑系统, 软交换" />\r\n<title>VOS2009</title>',
     "langjs": "<title>Web Manager</title>",
+    "langcht": "<title>Web Manager</title>",
     "none": "<title>Welcome</title>",
 }.get(FP, "<title>Welcome</title>")
 INDEX = (
@@ -59,8 +68,11 @@ FILES = {
     "/etc/passwd": PASSWD,
     WEBROOT + "/index.jsp": INDEX,
 }
-if FP != "none":
-    FILES[WEBROOT + "/eng/js/lang_en_us.js"] = LANG_JS
+if FP == "langcht":
+    FILES[WEBROOT + "/cht/js/lang_zh_tw.js"] = LANG_JS
+elif FP != "none":
+    for lang, name in (("eng", "lang_en_us"), ("chs", "lang_zh_cn"), ("cht", "lang_zh_tw")):
+        FILES[WEBROOT + "/" + lang + "/js/" + name + ".js"] = LANG_JS
 NOT_FOUND = "<html><body><h1>404 Not Found</h1></body></html>"
 
 
@@ -90,8 +102,11 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "blanket":
             self._send(200, PASSWD, "text/plain")
             return
-        # A plain "../" (or its %2e%2e form) is refused by every build.
-        if ".." in unquote(raw):
+        if CONTEXT == "lang" and not raw.startswith(("/eng/", "/chs/", "/cht/")):
+            self._send(404, NOT_FOUND)
+            return
+        # Every build refuses a plain "../" that leaves the web root.
+        if not posixpath.normpath(WEBROOT + "/" + unquote(raw)).startswith(WEBROOT + "/"):
             self._send(400, "<html><body><h1>400 Bad Request</h1></body></html>")
             return
         if MODE == "vuln":

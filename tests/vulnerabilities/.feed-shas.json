@@ -375,7 +375,7 @@
   "lightopencms/CVE-2009-2223.yaml": "b07f44485cd8cd3a16a7df1ce403c31a67a3cb976bc4c130f830e5c71243eb90",
   "lighttpd/lighttpd-host-header-docroot-traversal.yaml": "882825a8dc787a190e52f43fecf32056428581a2c59d61457b9889938ab8622f",
   "linear-emerge/CVE-2019-7256.yaml": "94021a40ddfc1dcb2f6cd299b3fc348b3d46a1df56b13204c29eacb235ed47d7",
-  "linknat-vos/CVE-2025-34118.yaml": "86c466897955e064b143dc38b843681c134b8da731d2265c5374cdd0d06a0256",
+  "linknat-vos/CVE-2025-34118.yaml": "3ec46485d0b56859da9bb513b7e656d06e5ddaac47d1b22491dfa7f5f9b21082",
   "linksys/CVE-2013-5122.yaml": "4a96c642ed1fb10b062878f662efcbc4a080fed8c772ebccfb964250dd21dcbe",
   "linksys/CVE-2017-17411.yaml": "03025e288bbdb2d69154b7075293af7babb3cf4ec17f0301c8b433fada1c4887",
   "livelycart/CVE-2015-5148.yaml": "b6ed84c1fa6ba56ad301906b42a80ce756ed30409a11974ec428faca7e7cd9b8",
