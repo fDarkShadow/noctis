@@ -384,6 +384,7 @@ group "default" {
     "manageengine-5337-mock",
     "manageengine-7390-mock",
     "manageengine-8249-mock",
+    "manageengine-eventlog-6037-mock",
     "manageengine-mock",
     "manageengine-netflow-mock",
     "manageengine-sdp-fosagent-mock",
@@ -4160,6 +4161,15 @@ target "manageengine-8249-mock" {
   context    = "../docker/manageengine-8249-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-8249-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-eventlog-6037-mock" {
+  name       = "manageengine-eventlog-6037-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-eventlog-6037-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-eventlog-6037-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
