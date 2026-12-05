@@ -601,6 +601,7 @@ group "default" {
     "wd-mycloud-17560-mock",
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
+    "webgrind-mock",
     "webjump-mock",
     "weblogic-14750-mock",
     "weblogic-21371-mock",
@@ -5941,6 +5942,15 @@ target "web-inf-disclosure-mock" {
   context    = "../docker/web-inf-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webgrind-mock" {
+  name       = "webgrind-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webgrind-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webgrind-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

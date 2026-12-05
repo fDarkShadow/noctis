@@ -1835,6 +1835,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-inf-disclosure-mock
 - generic-http/web-inf-descriptor-disclosure
 
+## webgrind-mock
+- webgrind/CVE-2018-12909
+
 ## webjump-mock
 - webjump/CVE-2009-4892
 

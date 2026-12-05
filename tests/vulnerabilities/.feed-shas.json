@@ -635,6 +635,7 @@
   "wd-mycloud/CVE-2017-17560.yaml": "8dda9186b5f1222f271262583b091fc862cdebe71489bc875224e9844ed0d4d7",
   "wd-mycloud/CVE-2018-17153.yaml": "1b252e357bc1e5930587a93dcecf8f805320edd0709edd77cc87710a7671b2dc",
   "wd-mycloud/wd-mycloud-unauth-cmd-injection.yaml": "bec2cc0d4212f7ea8ad1bb6368e131aed938edc4af5e61de050a7b3c9c2298e8",
+  "webgrind/CVE-2018-12909.yaml": "96d93f0362282fac1317e323a7d5bdaeeb775969d695f9e33b52772dc6e40be9",
   "webjump/CVE-2009-4892.yaml": "eb03824f2b027c4fc7c3ff474bb1a892c6c893d5dfbe9d126ef482cb51aa8397",
   "weblogic/CVE-2015-4852.yaml": "05f0798483285ccd5204b85f9c3e67ef3f4ab6c039dc4cef18b06f758658a89f",
   "weblogic/CVE-2019-2725.yaml": "13e6555ab1c64933ee20c68d4d7c91d339eb308bd14c20ce2b19d9b0250bfa8a",
