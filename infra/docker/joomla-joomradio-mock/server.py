@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, _, qs = self.path.partition("?")
-        if path not in (BASE + "/index.php", BASE + "/"):
+        if path not in (BASE + "/index.php", BASE + "/index2.php", BASE + "/"):
             return self._send(404, "<html><body>404 Not Found</body></html>")
         q = urllib.parse.parse_qs(qs, keep_blank_values=True)
         option = q.get("option", [""])[0]
