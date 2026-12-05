@@ -21,6 +21,8 @@ CISCOFTP_GREETING=nmap  greet with the other Cisco IOS ftpd form listed in
 CISCOFTP_NO_PASV=1      PASV is refused (502): login accepted, no listing
                         (QoD 70 fallback).
 CISCOFTP_EMPTY_ROOT=1   the FTP root is empty (QoD 70 fallback).
+CISCOFTP_DEFERRED_AUTH=1  PASS always answers 230 but every later command
+                        gets 530 (no access granted): must stay clean.
 CISCOFTP_GREETING_DELAY seconds before the greeting.
 CISCOFTP_REPLY_DELAY    seconds before every command reply.
 CISCOFTP_PASV_ADDR      address announced in the 227 reply (default
@@ -36,6 +38,7 @@ PORT = int(os.environ.get("FTP_PORT", "21"))
 PASV_PORT = int(os.environ.get("FTP_PASV_PORT", "30586"))
 NO_PASV = os.environ.get("CISCOFTP_NO_PASV", "") == "1"
 EMPTY_ROOT = os.environ.get("CISCOFTP_EMPTY_ROOT", "") == "1"
+DEFERRED_AUTH = os.environ.get("CISCOFTP_DEFERRED_AUTH", "") == "1"
 PASV_ADDR = os.environ.get("CISCOFTP_PASV_ADDR", "10.0.0.1")
 GREETING_DELAY = float(os.environ.get("CISCOFTP_GREETING_DELAY", "0"))
 REPLY_DELAY = float(os.environ.get("CISCOFTP_REPLY_DELAY", "0"))
@@ -101,6 +104,8 @@ def session(conn):
         elif cmd == "PASS":
             if user is None:
                 send("503 Login with USER first.\r\n")
+            elif DEFERRED_AUTH:
+                send("230 Logged in.\r\n")
             elif MODE == "patched":
                 send("530 Login incorrect.\r\n")
             else:
@@ -109,8 +114,8 @@ def session(conn):
         elif cmd == "QUIT":
             send("221 Goodbye.\r\n")
             break
-        elif not authed:
-            send("530 Please login with USER and PASS.\r\n")
+        elif not authed or DEFERRED_AUTH:
+            send("530 Not logged in.\r\n")
         elif cmd == "PASV":
             if NO_PASV:
                 send("502 PASV command not implemented.\r\n")
@@ -135,7 +140,7 @@ def session(conn):
                 send("226 Transfer complete.\r\n")
             pasv_ready = False
         elif cmd == "SYST":
-            send("215 UNIX Type: L8 Internet Component Suite\r\n")
+            send("215 UNIX Type: L8\r\n")
         elif cmd in ("TYPE", "MODE", "STRU", "NOOP"):
             send(f"200 {cmd} command okay.\r\n")
         elif cmd == "PWD":
