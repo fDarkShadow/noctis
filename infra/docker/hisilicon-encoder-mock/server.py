@@ -40,6 +40,36 @@ FILES = {
 DIRS = {"/sys/devices/media/13070000.jpgd"}
 
 
+def _ancestors(path):
+    out = set()
+    while path not in ("", "/"):
+        path = posixpath.dirname(path)
+        out.add(path or "/")
+    return out
+
+
+EXISTING_DIRS = set(DIRS) | {"/"}
+for _p in list(FILES) + list(DIRS):
+    EXISTING_DIRS |= _ancestors(_p)
+
+
+def walk(name):
+    """Resolve name under the web root like a kernel path walk: "../" is
+    honoured, but only through directories that exist (so the traversal has
+    to go through /sys/devices/media/13070000.jpgd, as on the real boards)."""
+    cur = WEBROOT
+    for comp in name.split("/"):
+        if comp in ("", "."):
+            continue
+        if comp == "..":
+            if cur not in EXISTING_DIRS:
+                return None
+            cur = posixpath.dirname(cur) or "/"
+        else:
+            cur = posixpath.join(cur, comp)
+    return cur
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -75,15 +105,15 @@ class Handler(BaseHTTPRequestHandler):
                 self._auth()
             return
         if MODE == "vuln":
-            static = any(s in name for s in STATIC)          # find() anywhere
-            target = posixpath.normpath(WEBROOT + "/" + name)  # "../" kept
+            static = any(s in name for s in STATIC)  # find() anywhere
+            target = walk(name)                      # "../" not removed
         else:
             static = name.lower().endswith(STATIC) and ".." not in name
             target = posixpath.normpath(WEBROOT + "/" + name)
         if not static:
             self._auth()
             return
-        content = FILES.get(target)
+        content = FILES.get(target) if target else None
         if content is None:
             self._send(404, "<html><body>404 Not Found</body></html>\n")
         else:
