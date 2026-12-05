@@ -396,6 +396,7 @@ group "default" {
     "manageengine-netflow-mock",
     "manageengine-sdp-fosagent-mock",
     "mantisbt-mock",
+    "mdpro-mock",
     "measuresoft-scadapro-mock",
     "memcached-mock",
     "memcached-tcp-mock",
@@ -4290,6 +4291,15 @@ target "mantisbt-mock" {
   context    = "../docker/mantisbt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mantisbt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mdpro-mock" {
+  name       = "mdpro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mdpro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mdpro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
