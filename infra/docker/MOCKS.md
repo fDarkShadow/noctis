@@ -1900,6 +1900,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## x11-mock
 - general/x11-open
 
+## xoda-mock
+- xoda/CVE-2012-10045
+
 ## xwiki-mock
 - xwiki/CVE-2025-24893
 

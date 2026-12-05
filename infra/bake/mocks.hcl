@@ -623,6 +623,7 @@ group "default" {
     "wso2-29464-mock",
     "wwwboard-mock",
     "x11-mock",
+    "xoda-mock",
     "xwiki-mock",
     "yabb-mock",
     "yealink-mock",
@@ -6128,6 +6129,15 @@ target "x11-mock" {
   context    = "../docker/x11-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/x11-mock:${variant}"]
+}
+
+target "xoda-mock" {
+  name       = "xoda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "xwiki-mock" {
