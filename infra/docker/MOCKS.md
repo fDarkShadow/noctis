@@ -8,6 +8,9 @@ each `infra/docker/<mock>/` image. A mock listed with more than one consumer is
 a **shared mock** — before changing its `server.py`, read every consumer's feed
 and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
+## a4desk-event-calendar-mock
+- a4desk-event-calendar/CVE-2008-6104
+
 ## acti-camera-mock
 - acti/CVE-2017-3184
 

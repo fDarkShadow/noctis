@@ -3,6 +3,7 @@
 
 group "default" {
   targets = [
+    "a4desk-event-calendar-mock",
     "acti-camera-mock",
     "activdesk-mock",
     "activemq-3088-mock",
@@ -795,6 +796,15 @@ target "py-mock-base" {
   context    = "../docker/_base/python-mock"
   dockerfile = "Dockerfile"
   tags       = ["noctis/py-mock-base:latest"]
+}
+
+target "a4desk-event-calendar-mock" {
+  name       = "a4desk-event-calendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/a4desk-event-calendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/a4desk-event-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "acti-camera-mock" {

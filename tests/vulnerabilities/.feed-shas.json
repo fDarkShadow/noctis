@@ -1,4 +1,5 @@
 {
+  "a4desk-event-calendar/CVE-2008-6104.yaml": "a428fe2366048874f4dc1ecb43d3e87717a8db77521ffedc0c5830449ff1469c",
   "acti/CVE-2017-3184.yaml": "b47f2e90190d28200d043ae102e819fb9f487ef78f13447d80346a8f5516d439",
   "activdesk/activdesk-search-xss.yaml": "645b94c8ac591215d3b0441d86f6475cabeb82f8ef64e82209444ad224853ad4",
   "activemq/CVE-2016-3088.yaml": "29ce13a702fa62443a4fe0d0023b6b42b6a4d50b6807fb5b03be47296b4baa6d",
