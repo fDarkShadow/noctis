@@ -748,6 +748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
+## gforge-mock
+- gforge/CVE-2008-6189
+
 ## gitlab-4191-mock
 - gitlab/CVE-2021-4191
 

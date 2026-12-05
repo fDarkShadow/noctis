@@ -245,6 +245,7 @@ group "default" {
     "ge-cimplicity-mock",
     "generic-http-dir-trav-mock",
     "geoserver-mock",
+    "gforge-mock",
     "gitlab-4191-mock",
     "gitlab-ci-mock",
     "gitlab-mock",
@@ -2943,6 +2944,15 @@ target "geoserver-mock" {
   context    = "../docker/geoserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geoserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gforge-mock" {
+  name       = "gforge-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gforge-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gforge-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
