@@ -16,6 +16,8 @@ Modes (DESKTOPCENTRAL_MODE):
              on GET: the mock evaluates the `out.print("NOCTIS" + (A + B) +
              "END")` line the way Tomcat would and honours the self-delete
              (`.delete()`).
+  vuln_mdm — only the mdmLogUploader servlet is exploitable (statusUpdate
+             refuses ".."): exercises the CVE-2014-5006 branch on its own.
   static   — writes the file but serves it as plain text (no JSP engine): the
              GET returns the uploaded source, never the computed sum.
   patched  — build 90055+: the requests still answer 200 but a fileName /
@@ -61,9 +63,10 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length") or 0)
         return self.rfile.read(n) if n else b""
 
-    def _store(self, base, name, data):
+    def _store(self, base, name, data, servlet):
         name = name.replace("\\", "/")          # Windows separator
-        if MODE not in ("vuln", "static") or not name:
+        writable = MODE in ("vuln", "static") or (MODE == "vuln_mdm" and servlet == "mdm")
+        if not writable or not name:
             return
         dest = posixpath.normpath(posixpath.join(base, name))
         FILES[dest] = data
@@ -76,11 +79,11 @@ class Handler(BaseHTTPRequestHandler):
             if q.get("actionToCall") == "LFU":
                 cid = q.get("customerId", "")
                 base = LFU_BASE.format(cid=cid or "0", cfg=q.get("configDataID", "0") or "0")
-                self._store(base, q.get("fileName", ""), data)
+                self._store(base, q.get("fileName", ""), data, "lfu")
             self._send(200, "success" if MODE != "patched" else "")
             return
         if u.path == "/mdm/mdmLogUploader":
-            self._store(MDM_BASE, q.get("filename", ""), data)
+            self._store(MDM_BASE, q.get("filename", ""), data, "mdm")
             self._send(200, "")
             return
         self._send(404, "Not found")
@@ -97,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "<html><body>404 Not Found</body></html>")
             return
         src = FILES[dest].decode("utf-8", "replace")
-        if MODE == "vuln" and dest.endswith(".jsp"):
+        if MODE in ("vuln", "vuln_mdm") and dest.endswith(".jsp"):
             out = ""
             m = JSP_PRINT_RE.search(src)
             if m:

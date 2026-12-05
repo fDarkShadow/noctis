@@ -421,7 +421,7 @@
   "manageengine/CVE-2021-44515.yaml": "ef90234b8e8aec948fd93a65808c54529a05546ab996814aa356232e9a99df10",
   "manageengine/CVE-2022-47966.yaml": "68db3d80e76b78d8ff867bf0985c24c92c1824dd4cbec3a97f2f3bfe9617faed",
   "manageengine/desktop-central-agentlogupload-file-upload.yaml": "0f26e9b2231a09d126a8d45931a63e7466c19ae681d808728cd6ac63132b2f3e",
-  "manageengine/desktop-central-statusupdate-mdmlogupload-file-upload.yaml": "0a1fe8c21aabc4a0811dea8461627e2269262fb702290a6f44f6a461f089e619",
+  "manageengine/desktop-central-statusupdate-mdmlogupload-file-upload.yaml": "a86c5672c491c63d4af4665b1f3023999ff830d858e79d3967ddc0c7bf3c700b",
   "manageengine/manageengine-desktop-central-dbqueryexecutor.yaml": "09138d242972b4ebbe4054d97b97a228119ec65a731aeaac2e81359c26c7f688",
   "manageengine/netflow-analyzer-file-download.yaml": "8cb1bad06b2542cc6938fd2a1e5844a965222c7f7e9d9dec394747e982565819",
   "manageengine/servicedesk-plus-fosagent-file-download.yaml": "60ae1fdabfc32d5bd5a8c09ee6c7e54452bccdd3f7f6b6b4b49e6149d4e8c460",

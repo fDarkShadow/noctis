@@ -4,7 +4,8 @@
   gather_facts: false
   vars:
     cve_id: "CVE-2014-5005"
-    expected_cves: ["CVE-2014-5005", "CVE-2014-5006"]
+    # Per-host override (dc_expected_cves) for the host where only one servlet is exploitable.
+    expected_cves: "{{ dc_expected_cves | default(['CVE-2014-5005', 'CVE-2014-5006']) }}"
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine/desktop-central-statusupdate-mdmlogupload-file-upload.yaml"
   roles:
     - common_docker

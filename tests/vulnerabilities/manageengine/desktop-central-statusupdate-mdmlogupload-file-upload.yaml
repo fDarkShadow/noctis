@@ -34,9 +34,9 @@
 uid: 64ea251b-c944-4f16-ae7f-d28cb93eb61e
 name: "ManageEngine Desktop Central statusUpdate / mdmLogUploader Unauthenticated JSP Upload (CVE-2014-5005, CVE-2014-5006)"
 description: |
-  Detects ManageEngine Desktop Central and Desktop Central MSP builds from v7
-  up to 9 build 90054 whose statusUpdate (LFU action) and mdm/mdmLogUploader
-  servlets write an uploaded file to a path built from an unchecked file name,
+  Detects ManageEngine Desktop Central and Desktop Central MSP builds up to
+  9 build 90054 whose statusUpdate (LFU action, from v7) and mdm/mdmLogUploader
+  (from v8) servlets write an uploaded file to a path built from an unchecked file name,
   without authentication, allowing a JSP to be placed in the web application
   root and executed as SYSTEM. For each servlet, the test uploads a per-run JSP
   whose file name climbs back to the web root with "../" (statusUpdate) or
