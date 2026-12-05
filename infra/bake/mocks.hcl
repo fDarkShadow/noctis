@@ -613,6 +613,7 @@ group "default" {
     "smbghost-mock",
     "smc8024l2-mock",
     "smtp-mock",
+    "snitz-forums-mock",
     "snmp-mock",
     "snmpxdmid-mock",
     "snort-report-mock",
@@ -6214,6 +6215,15 @@ target "smtp-mock" {
   context    = "../docker/smtp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smtp-mock:${variant}"]
+}
+
+target "snitz-forums-mock" {
+  name       = "snitz-forums-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snitz-forums-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snitz-forums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "snmp-mock" {
