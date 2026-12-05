@@ -18,6 +18,8 @@ GLOSSAIRE_MODE:
   vuln_norlike  errors displayed, but a filter rejects any request containing
                 RLIKE with the same error page — the boolean proof cannot run,
                 the quote + control branch (QoD 75) must carry the detection.
+  vuln_logger   XOOPS database class silences the PHP warning (@), but the
+                XOOPS debug logger prints each failed query's MySQL error.
   vuln_blind    errors hidden (display_errors=0); only SLEEP is observable.
   tarpit        not the module: a WAF delaying every SLEEP request by the same
                 8 s, errors hidden — must stay clean.
@@ -47,6 +49,19 @@ FATAL = ("<br />\n<b>Fatal error</b>:  Uncaught TypeError: mysqli_fetch_row(): A
          "must be of type mysqli_result, false given in /var/www/html/modules/glossaire/"
          "glossaire-aff.php:19\nStack trace:\n#0 {main}\n  thrown in <b>/var/www/html/modules/"
          "glossaire/glossaire-aff.php</b> on line <b>19</b><br />\n")
+
+
+LOGGER = ("<div class='xo-logger-error'>Error number: {num}<br />Error message: {msg}</div>\n")
+
+
+def sql_error(lettre):
+    """MySQL 5.x error text for a failed query (XOOPS debug logger)."""
+    if RLIKE_RE.match(lettre):
+        return LOGGER.format(num=1139, msg="Got error 'parentheses not balanced' from regexp")
+    near = lettre[lettre.index("'"):] if "'" in lettre else lettre
+    return LOGGER.format(num=1064, msg="You have an error in your SQL syntax; check the manual "
+                         "that corresponds to your MySQL server version for the right syntax "
+                         f"to use near '{near}' ORDER BY nom' at line 1")
 
 
 def run_query(lettre):
@@ -91,6 +106,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "patched":
             lettre = re.sub(r"[^A-Za-z0-9]", "", lettre[:1])
         show = MODE in ("vuln", "vuln_php8", "vuln_norlike")
+        logger = MODE == "vuln_logger"
         out = HEAD
         if MODE == "vuln_norlike" and "RLIKE" in lettre.upper():
             self._send(200, out + WARN.format(fn="row", line=19) + "</body></html>")
@@ -102,10 +118,14 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(500, out + FATAL)
                 return
             out += WARN.format(fn="row", line=19)
+        if not ok and logger:
+            out += sql_error(lettre)
         out += "<b>Glossaire</b><br />\n"
         ok, rows = run_query(lettre)                    # SELECT * ... LIMIT query
         if not ok and show:
             out += WARN.format(fn="array", line=27)
+        if not ok and logger:
+            out += sql_error(lettre)
         for r in rows:
             out += f"{r}<br />\n"
         out += f"<a href='glossaire-aff.php?rechercher&lettre={lettre}'>suivant</a> ({nbe})</body></html>"
