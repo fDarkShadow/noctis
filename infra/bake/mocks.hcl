@@ -417,6 +417,7 @@ group "default" {
     "op5-monitor-mock",
     "open-ftpd-mock",
     "open-web-analytics-mock",
+    "openemr-0991-mock",
     "openemr-mock",
     "openmrs-mock",
     "opennms-mock",
@@ -4356,6 +4357,15 @@ target "open-web-analytics-mock" {
   context    = "../docker/open-web-analytics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-web-analytics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openemr-0991-mock" {
+  name       = "openemr-0991-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openemr-0991-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openemr-0991-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
