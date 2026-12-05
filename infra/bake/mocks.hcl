@@ -512,6 +512,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "sitecore-mock",
+    "skybox-view-mock",
     "smartermail-52691-mock",
     "smartermail-mock",
     "smarterstats-2153-mock",
@@ -5188,6 +5189,15 @@ target "sitecore-mock" {
   context    = "../docker/sitecore-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitecore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "skybox-view-mock" {
+  name       = "skybox-view-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/skybox-view-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/skybox-view-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
