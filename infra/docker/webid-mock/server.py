@@ -8,7 +8,8 @@ failed login back into the login form unescaped:
     <input type="text" name="username" size="20" maxlength="20" value="{USER}">
 
 The fix (WeBid master, 2018) passes it through $system->cleanvars(), which
-runs htmLawed with no element allowed: the tags are removed.
+runs htmLawed with no element allowed: the tags of this probe are removed
+(quotes are not escaped, so that fix is incomplete).
 
 WEBID_MODE:
   vuln         WeBid in the web root, username reflected raw.
