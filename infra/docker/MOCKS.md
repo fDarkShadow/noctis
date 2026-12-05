@@ -1337,6 +1337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netis-backdoor-mock
 - netis/CVE-2025-34117
 
+## netrisk-mock
+- netrisk/CVE-2008-7155
+
 ## netscaler-19781-mock
 - netscaler/CVE-2019-19781
 
