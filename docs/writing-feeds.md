@@ -95,7 +95,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `ssh_check` | SSH banner + auth methods |
 | `ssh_exec` | Authenticated SSH command |
 | `snmp_get` | SNMP v2c GET |
-| `match` | Regex match on a stored value (supports `negate`, `case_insensitive`, `condition`) |
+| `match` | Regex match on a stored value (supports `negate`, `case_insensitive`, `condition`; a `negate: true` match must carry a `condition:` proving its source was stored, else a failed request reads as "pattern absent") |
 | `script` | Arbitrary [Rhai](https://rhai.rs) expression |
 | `wait_oob` | Wait for an out-of-band callback |
 | `set_var` | Assign a context variable |
