@@ -174,6 +174,7 @@ group "default" {
     "erlang-otp-ssh-mock",
     "esesix-thintune-mock",
     "espocrm-mock",
+    "esva-mock",
     "etcd-mock",
     "exchange-34473-mock",
     "exchange-mock",
@@ -2176,6 +2177,15 @@ target "espocrm-mock" {
   context    = "../docker/espocrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/espocrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "esva-mock" {
+  name       = "esva-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/esva-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/esva-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
