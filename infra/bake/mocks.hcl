@@ -177,6 +177,7 @@ group "default" {
     "dotnetnuke-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
+    "drobo-droboaccess-mock",
     "drobo-drobopix-mock",
     "drupal-3704-mock",
     "drupal-6340-mock",
@@ -2282,6 +2283,15 @@ target "draytek-8515-mock" {
   context    = "../docker/draytek-8515-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/draytek-8515-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "drobo-droboaccess-mock" {
+  name       = "drobo-droboaccess-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drobo-droboaccess-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drobo-droboaccess-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
