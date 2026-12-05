@@ -1975,6 +1975,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721
 
+## tcpdb-mock
+- tcpdb/CVE-2009-1670
+
 ## teamcity-27199-mock
 - teamcity/CVE-2024-27199
 

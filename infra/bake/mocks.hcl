@@ -643,6 +643,7 @@ group "default" {
     "sysaid-mock",
     "tapestry-mock",
     "tbk-dvr-mock",
+    "tcpdb-mock",
     "teamcity-27199-mock",
     "teamcity-mock",
     "teamcity-token-mock",
@@ -6447,6 +6448,15 @@ target "tbk-dvr-mock" {
   context    = "../docker/tbk-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tbk-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcpdb-mock" {
+  name       = "tcpdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcpdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcpdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
