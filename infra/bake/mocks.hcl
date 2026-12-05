@@ -197,6 +197,7 @@ group "default" {
     "fortios-40684-mock",
     "fortios-6909-mock",
     "fortios-ssl-vpn-mock",
+    "fortios-zebos-mock",
     "fortiweb-25257-mock",
     "freebsd-telnetd-mock",
     "freenas-mock",
@@ -2388,6 +2389,15 @@ target "fortios-ssl-vpn-mock" {
   context    = "../docker/fortios-ssl-vpn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortios-ssl-vpn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fortios-zebos-mock" {
+  name       = "fortios-zebos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortios-zebos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortios-zebos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
