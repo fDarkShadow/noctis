@@ -128,6 +128,7 @@ group "default" {
     "crushftp-31161-mock",
     "crushftp-mock",
     "cslu-mock",
+    "csp-mysql-user-manager-mock",
     "ctek-skyrouter-mock",
     "cucm-3315-mock",
     "cucm-mock",
@@ -1864,6 +1865,15 @@ target "cslu-mock" {
   context    = "../docker/cslu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cslu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "csp-mysql-user-manager-mock" {
+  name       = "csp-mysql-user-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/csp-mysql-user-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/csp-mysql-user-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
