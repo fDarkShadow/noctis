@@ -80,6 +80,7 @@
   "cisco-smart-install/CVE-2018-0171.yaml": "99e41a6c783010377454053e82c496506391422b80cd8cc92c9be921fdc34013",
   "cisco-smart-install/smart-install-protocol-misuse.yaml": "19a03c0091c6b9803ca91d054940df2751ac18830e02e8e676ffc16b3f267eaa",
   "cisco-ucs/cisco-ucs-manager-shellshock.yaml": "0fb6e4e77b732570e3205f75e50961744725c85147071f2cd50b81058592f48b",
+  "cisco-vsm/CVE-2013-3429.yaml": "79a9774104b953ed227b3c5bbbae535eab40ae49ddb61e640ff2126328112500",
   "cisco-wsma/CVE-2023-20198.yaml": "2bdd810f759aa642ad3fd8a4e4ea06928be38dfb4b57979630a78b87fa2ad8b9",
   "civicrm/CVE-2013-5957.yaml": "c142bb0a4555acf9f62790ff1cb07cde0d438e12c57b1acedd0b8a725577f717",
   "cleo/CVE-2024-50623.yaml": "7e1ecada859f6498d5b2bb4681a404c5b2d1a01096e42fdaab5c952c6dcfb8ad",

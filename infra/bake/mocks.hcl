@@ -81,6 +81,7 @@ group "default" {
     "cisco-rv-mock",
     "cisco-smart-install-mock",
     "cisco-ucs-mock",
+    "cisco-vsm-mock",
     "cisco-wsma-mock",
     "civicrm-mock",
     "cleo-55956-mock",
@@ -1375,6 +1376,15 @@ target "cisco-ucs-mock" {
   context    = "../docker/cisco-ucs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ucs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-vsm-mock" {
+  name       = "cisco-vsm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-vsm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-vsm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
