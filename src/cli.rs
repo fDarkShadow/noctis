@@ -27,9 +27,9 @@ pub enum Command {
 
 #[derive(Parser, Debug)]
 pub struct FeedsArgs {
-    /// Feeds directory [default: $XDG_DATA_HOME/noctis/feeds, ~/.local/share/noctis/feeds,
-    /// %LOCALAPPDATA%\noctis\feeds on Windows]
-    #[arg(long, env = "NOCTIS_FEEDS_DIR", global = true)]
+    /// Feeds directory [default: $NOCTIS_FEEDS_DIR, $XDG_DATA_HOME/noctis/feeds,
+    /// ~/.local/share/noctis/feeds, %LOCALAPPDATA%\noctis\feeds on Windows]
+    #[arg(long, global = true)]
     pub feeds_dir: Option<PathBuf>,
 
     #[command(subcommand)]
@@ -76,6 +76,7 @@ pub struct ServeArgs {
 
     /// Feeds directory: relative `tests` entries of a scan request that match nothing
     /// from the working directory are looked up here (see `noctis feeds update`)
-    #[arg(long, env = "NOCTIS_FEEDS_DIR")]
+    /// [default: $NOCTIS_FEEDS_DIR, then the `noctis feeds path` default]
+    #[arg(long)]
     pub feeds_dir: Option<PathBuf>,
 }

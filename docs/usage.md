@@ -23,10 +23,12 @@ noctis feeds path       # print the feeds directory
 
 The engine and the detection feeds ship separately: `cargo install noctis` installs the engine,
 and `noctis feeds update` downloads the feed set attached to the matching GitHub Release
-(`noctis-feeds.tar.gz`), checks its sha256 and installs it into the feeds directory, replacing
-the previous set. The directory is, in order: `--feeds-dir`, the `NOCTIS_FEEDS_DIR` environment
+(`noctis-feeds.tar.gz`), checks its sha256 and installs it into the feeds directory. It replaces
+`vulnerabilities/` and `common/` and leaves other entries alone, so your own feeds can live next
+to them (e.g. in `custom/`). The directory is, in order: `--feeds-dir`, the `NOCTIS_FEEDS_DIR` environment
 variable, `$XDG_DATA_HOME/noctis/feeds`, then `~/.local/share/noctis/feeds`
-(`%LOCALAPPDATA%\noctis\feeds` on Windows). The Docker image sets it to `/feeds`.
+(`%LOCALAPPDATA%\noctis\feeds` on Windows). The Docker image sets it to `/feeds`; there,
+update the feeds by pulling a newer image tag.
 
 ```sh
 noctis feeds update --tag latest                  # the newest release instead of this binary's

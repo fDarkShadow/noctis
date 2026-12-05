@@ -98,24 +98,20 @@ fn load_inner(path: &Path, visited: &mut HashSet<PathBuf>) -> Result<TestDef> {
 pub fn resolve_test_paths(patterns: &[String], feeds_dir: Option<&Path>) -> Result<Vec<PathBuf>> {
     let mut paths = Vec::new();
     for pattern in patterns {
-        let found = resolve_one(pattern)?;
-        let found = match (found.is_empty(), feeds_dir) {
-            (true, Some(base)) if Path::new(pattern).is_relative() => {
+        let found = match (resolve_one(pattern)?, feeds_dir) {
+            (None, Some(base)) if Path::new(pattern).is_relative() => {
                 resolve_one(&base.join(pattern).to_string_lossy())?
             }
-            _ => found,
+            (found, _) => found,
         };
-        if found.is_empty() {
-            return Err(NoctisError::IncludeNotFound(pattern.clone()));
-        }
-        paths.extend(found);
+        paths.extend(found.ok_or_else(|| NoctisError::IncludeNotFound(pattern.clone()))?);
     }
     Ok(paths)
 }
 
-/// One pattern: a file, a directory (recursive *.yaml / *.yml) or a glob.
-/// Empty when nothing matches.
-fn resolve_one(pattern: &str) -> Result<Vec<PathBuf>> {
+/// One pattern: a file, a directory (recursive *.yaml / *.yml, possibly none)
+/// or a glob. `None` when the path doesn't exist and the glob matches nothing.
+fn resolve_one(pattern: &str) -> Result<Option<Vec<PathBuf>>> {
     let p = Path::new(pattern);
     let mut paths = Vec::new();
     if p.is_file() {
@@ -130,8 +126,11 @@ fn resolve_one(pattern: &str) -> Result<Vec<PathBuf>> {
                 })?
                 .filter_map(|r| r.ok()),
         );
+        if paths.is_empty() {
+            return Ok(None);
+        }
     }
-    Ok(paths)
+    Ok(Some(paths))
 }
 
 fn collect_yaml(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
@@ -314,6 +313,20 @@ mod tests {
         assert!(resolve_test_paths(std::slice::from_ref(&unique), None).is_err());
         let abs = "/nonexistent-noctis/x.yaml".to_string();
         assert!(resolve_test_paths(&[abs], Some(&base)).is_err());
+        std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn existing_empty_directory_resolves_to_nothing() {
+        let base = std::env::temp_dir().join(format!("noctis-fd-{}", uuid::Uuid::new_v4()));
+        let empty = base.join("empty");
+        std::fs::create_dir_all(&empty).unwrap();
+        std::fs::create_dir_all(base.join("feeds/empty")).unwrap();
+        std::fs::write(base.join("feeds/empty/a.yaml"), "x").unwrap();
+        let pat = empty.to_string_lossy().into_owned();
+        assert!(resolve_test_paths(&[pat], Some(&base.join("feeds")))
+            .unwrap()
+            .is_empty());
         std::fs::remove_dir_all(base).unwrap();
     }
 

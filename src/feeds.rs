@@ -24,15 +24,20 @@ pub fn own_tag() -> String {
     format!("v{}", env!("CARGO_PKG_VERSION"))
 }
 
-/// Feeds directory: the explicit `--feeds-dir` / `NOCTIS_FEEDS_DIR` value, else
+/// Feeds directory: `--feeds-dir`, else a non-empty `NOCTIS_FEEDS_DIR`, else
 /// `$XDG_DATA_HOME/noctis/feeds`, `~/.local/share/noctis/feeds`, or
 /// `%LOCALAPPDATA%\noctis\feeds` on Windows.
 pub fn resolve_dir(explicit: Option<PathBuf>) -> Option<PathBuf> {
-    explicit.or_else(|| default_dir(|k| std::env::var_os(k)))
+    explicit
+        .filter(|p| !p.as_os_str().is_empty())
+        .or_else(|| default_dir(|k| std::env::var_os(k)))
 }
 
 fn default_dir(env: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<PathBuf> {
     let non_empty = |k: &str| env(k).filter(|v| !v.is_empty()).map(PathBuf::from);
+    if let Some(dir) = non_empty("NOCTIS_FEEDS_DIR") {
+        return Some(dir);
+    }
     let base = if cfg!(windows) {
         non_empty("LOCALAPPDATA")?
     } else if let Some(xdg) = non_empty("XDG_DATA_HOME") {
@@ -116,7 +121,12 @@ pub fn update_from_file(dir: &Path, archive_path: &Path) -> Result<Installed, St
     let actual = hex_sha256(&archive);
     let mut digest_path = archive_path.as_os_str().to_owned();
     digest_path.push(".sha256");
-    if let Ok(text) = std::fs::read_to_string(&digest_path) {
+    let digest = match std::fs::read(&digest_path) {
+        Ok(bytes) => Some(String::from_utf8_lossy(&bytes).into_owned()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+        Err(e) => return Err(format!("{}: {e}", Path::new(&digest_path).display())),
+    };
+    if let Some(text) = digest {
         let expected = parse_sha256_file(&text)
             .ok_or_else(|| format!("{}: no sha256 digest", Path::new(&digest_path).display()))?;
         if actual != expected {
@@ -133,21 +143,23 @@ pub fn update_from_file(dir: &Path, archive_path: &Path) -> Result<Installed, St
     install(&archive, dir, &label, &actual)
 }
 
-/// Unpack a verified archive next to `dir`, then swap it in.
+const STAGING_PREFIX: &str = ".noctis-new-";
+const BACKUP_PREFIX: &str = ".noctis-old-";
+
+/// Unpack a verified archive into a staging directory inside `dir`, then swap
+/// each of its top-level entries (`vulnerabilities/`, `common/`, …) into place.
+///
+/// Working inside `dir` rather than renaming `dir` itself keeps a mount point,
+/// a symlinked directory and any other top-level entry the archive doesn't
+/// carry (e.g. `custom/`) intact.
 fn install(archive: &[u8], dir: &Path, tag: &str, sha256: &str) -> Result<Installed, String> {
-    let parent = dir
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .unwrap_or(Path::new("."));
-    std::fs::create_dir_all(parent).map_err(|e| format!("{}: {e}", parent.display()))?;
-    let name = dir
-        .file_name()
-        .ok_or_else(|| format!("{}: not a directory name", dir.display()))?
-        .to_string_lossy()
-        .into_owned();
+    let io = |p: &Path, e: std::io::Error| format!("{}: {e}", p.display());
+    std::fs::create_dir_all(dir).map_err(|e| io(dir, e))?;
+    remove_leftovers(dir);
+
     let suffix = uuid::Uuid::new_v4().simple().to_string();
-    let staging = parent.join(format!(".{name}.new-{suffix}"));
-    let previous = parent.join(format!(".{name}.old-{suffix}"));
+    let staging = dir.join(format!("{STAGING_PREFIX}{suffix}"));
+    let backup = dir.join(format!("{BACKUP_PREFIX}{suffix}"));
 
     let unpacked = unpack(archive, &staging).and_then(|()| {
         let feeds = count_feeds(&staging.join("vulnerabilities"));
@@ -171,23 +183,10 @@ fn install(archive: &[u8], dir: &Path, tag: &str, sha256: &str) -> Result<Instal
         }
     };
 
-    let had_previous = dir.exists();
-    if had_previous {
-        std::fs::rename(dir, &previous).map_err(|e| {
-            let _ = std::fs::remove_dir_all(&staging);
-            format!("{}: {e}", dir.display())
-        })?;
-    }
-    if let Err(e) = std::fs::rename(&staging, dir) {
-        if had_previous {
-            let _ = std::fs::rename(&previous, dir);
-        }
-        let _ = std::fs::remove_dir_all(&staging);
-        return Err(format!("{}: {e}", dir.display()));
-    }
-    if had_previous {
-        let _ = std::fs::remove_dir_all(&previous);
-    }
+    let swapped = swap_in(&staging, dir, &backup);
+    let _ = std::fs::remove_dir_all(&staging);
+    let _ = std::fs::remove_dir_all(&backup);
+    swapped?;
 
     Ok(Installed {
         dir: dir.to_path_buf(),
@@ -195,6 +194,64 @@ fn install(archive: &[u8], dir: &Path, tag: &str, sha256: &str) -> Result<Instal
         sha256: sha256.to_string(),
         feeds,
     })
+}
+
+/// Move every top-level entry of `staging` into `dir`, parking the entry it
+/// replaces under `backup`. On failure, entries already swapped are put back.
+fn swap_in(staging: &Path, dir: &Path, backup: &Path) -> Result<(), String> {
+    let io = |p: &Path, e: std::io::Error| format!("{}: {e}", p.display());
+    std::fs::create_dir_all(backup).map_err(|e| io(backup, e))?;
+    let mut names: Vec<_> = std::fs::read_dir(staging)
+        .map_err(|e| io(staging, e))?
+        .filter_map(|e| e.ok().map(|e| e.file_name()))
+        .collect();
+    names.sort();
+
+    // (name, whether an old entry was parked under `backup`)
+    let mut done: Vec<(std::ffi::OsString, bool)> = Vec::new();
+    let mut result = Ok(());
+    for name in names {
+        let live = dir.join(&name);
+        let parked = backup.join(&name);
+        let had_old = live.symlink_metadata().is_ok();
+        if had_old {
+            if let Err(e) = std::fs::rename(&live, &parked) {
+                result = Err(io(&live, e));
+                break;
+            }
+        }
+        if let Err(e) = std::fs::rename(staging.join(&name), &live) {
+            if had_old {
+                let _ = std::fs::rename(&parked, &live);
+            }
+            result = Err(io(&live, e));
+            break;
+        }
+        done.push((name, had_old));
+    }
+    if result.is_err() {
+        for (name, had_old) in done.into_iter().rev() {
+            let live = dir.join(&name);
+            let _ = std::fs::rename(&live, staging.join(&name));
+            if had_old {
+                let _ = std::fs::rename(backup.join(&name), &live);
+            }
+        }
+    }
+    result
+}
+
+/// Staging / backup directories left by an interrupted earlier run.
+fn remove_leftovers(dir: &Path) {
+    let Ok(rd) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for e in rd.filter_map(|e| e.ok()) {
+        let name = e.file_name().to_string_lossy().into_owned();
+        if name.starts_with(STAGING_PREFIX) || name.starts_with(BACKUP_PREFIX) {
+            let _ = std::fs::remove_dir_all(e.path());
+        }
+    }
 }
 
 /// Extract a gzipped tarball into `dest`, accepting only plain files and
@@ -358,6 +415,20 @@ mod tests {
     }
 
     #[test]
+    fn noctis_feeds_dir_env_unless_empty() {
+        let env = |v: &'static str| {
+            move |k: &str| match k {
+                "NOCTIS_FEEDS_DIR" => Some(OsString::from(v)),
+                "HOME" => Some(OsString::from("/h")),
+                "LOCALAPPDATA" => Some(OsString::from("/h")),
+                _ => None,
+            }
+        };
+        assert_eq!(default_dir(env("/f")), Some(PathBuf::from("/f")));
+        assert_ne!(default_dir(env("")), Some(PathBuf::from("")));
+    }
+
+    #[test]
     fn explicit_dir_wins() {
         assert_eq!(
             resolve_dir(Some(PathBuf::from("/opt/feeds"))),
@@ -421,7 +492,7 @@ mod tests {
         let stamp = std::fs::read_to_string(dir.join(STAMP_FILE)).unwrap();
         assert!(stamp.starts_with("v9.9.9\n"));
         // No staging / backup directory left behind.
-        assert_eq!(std::fs::read_dir(&root).unwrap().count(), 1);
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 3);
         std::fs::remove_dir_all(root).unwrap();
     }
 
@@ -439,8 +510,46 @@ mod tests {
         let err = install(&archive, &dir, "v9.9.9", "abc").unwrap_err();
         assert!(err.contains("refusing entry"), "{err}");
         assert!(!root.join("escape.yaml").exists());
+        assert!(!dir.join("escape.yaml").exists());
         assert!(dir.join("vulnerabilities/keep.yaml").is_file());
-        assert_eq!(std::fs::read_dir(&root).unwrap().count(), 1);
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn install_keeps_foreign_entries_and_clears_leftovers() {
+        let root = tmp();
+        let dir = root.join("feeds");
+        std::fs::create_dir_all(dir.join("custom")).unwrap();
+        std::fs::write(dir.join("custom/mine.yaml"), "uid: mine").unwrap();
+        std::fs::create_dir_all(dir.join(".noctis-new-deadbeef/x")).unwrap();
+        std::fs::create_dir_all(dir.join(".noctis-old-deadbeef")).unwrap();
+
+        let archive = targz(&[("vulnerabilities/p/a.yaml", Some("uid: a"))]);
+        install(&archive, &dir, "v1", "abc").unwrap();
+        assert!(dir.join("custom/mine.yaml").is_file());
+        assert!(dir.join("vulnerabilities/p/a.yaml").is_file());
+        let mut names: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+            .collect();
+        names.sort();
+        assert_eq!(names, [STAMP_FILE, "custom", "vulnerabilities"]);
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn install_through_a_symlinked_dir_writes_into_its_target() {
+        let root = tmp();
+        let target = root.join("data");
+        std::fs::create_dir_all(&target).unwrap();
+        let link = root.join("feeds");
+        std::os::unix::fs::symlink(&target, &link).unwrap();
+        let archive = targz(&[("vulnerabilities/p/a.yaml", Some("uid: a"))]);
+        install(&archive, &link, "v1", "abc").unwrap();
+        assert!(link.symlink_metadata().unwrap().file_type().is_symlink());
+        assert!(target.join("vulnerabilities/p/a.yaml").is_file());
         std::fs::remove_dir_all(root).unwrap();
     }
 
@@ -466,7 +575,7 @@ mod tests {
         let archive = targz(&[("README.md", Some("hi"))]);
         let err = install(&archive, &root.join("feeds"), "v1", "abc").unwrap_err();
         assert!(err.contains("no vulnerabilities"), "{err}");
-        assert_eq!(std::fs::read_dir(&root).unwrap().count(), 0);
+        assert_eq!(std::fs::read_dir(root.join("feeds")).unwrap().count(), 0);
         std::fs::remove_dir_all(root).unwrap();
     }
 }
