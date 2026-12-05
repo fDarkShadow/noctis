@@ -1,0 +1,13 @@
+---
+- name: "drobo-nasd-unauthenticated-command — Drobo NAS NASd unauthenticated cleartext Dashboard API"
+  hosts: drobo_nasd_unauthenticated_command
+  gather_facts: false
+  # The command port 5001 is published on the same fixed host port for every
+  # host (container_extra_ports): run hosts one at a time so they never collide.
+  serial: 1
+  vars:
+    cve_id: "CVE-2018-14708, CVE-2018-14709"
+    expected_cves: ["CVE-2018-14708", "CVE-2018-14709"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drobo/drobo-nasd-unauthenticated-command.yaml"
+  roles:
+    - common_docker
