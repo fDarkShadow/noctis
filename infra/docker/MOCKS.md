@@ -596,6 +596,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortios-ssl-vpn-mock
 - fortios/CVE-2024-21762
 
+## fortios-zebos-mock
+- fortios/CVE-2015-7361
+
 ## fortiweb-25257-mock
 - fortiweb/CVE-2025-25257
 
