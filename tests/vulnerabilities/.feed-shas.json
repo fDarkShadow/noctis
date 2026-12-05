@@ -150,6 +150,7 @@
   "dnalims/dnalims-sysadmin-shell-traversal.yaml": "3e3f65dc033e63272e2eba547df34972bff85086bdd276fbf24d9a20c6e17c0e",
   "dokeos/CVE-2013-6341.yaml": "90af0909f730a9fdf90369475f78f604f497583ffc26dec2901f2e3765b6f9f7",
   "dokuwiki/CVE-2009-1960.yaml": "15b5e84ea834bbd38176d80e5fefc16cfb018163966d5461d5d86834f5c0525d",
+  "dokuwiki/CVE-2017-18123.yaml": "aa966cedaf9768cd26ada02c28e36e6450a61155a222b97e33ee219669793dcf",
   "dolibarr/dolibarr-404-mult-vuln.yaml": "a2a5a0c816d58845a635239cb19d3f853eb8fdc3fd40ffaccdf9e0ee875f0d52",
   "dotnetnuke/CVE-2017-9822.yaml": "528897492a7a0c062267da8007b2e7a4f36f3e1d03f535d499bfed17106b745c",
   "dragonfly/CVE-2021-33564.yaml": "898090f3ad7cee0ceee6bb58a90682b75327b75b937a4e2def3911d466abda0a",
