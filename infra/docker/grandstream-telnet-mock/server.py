@@ -30,7 +30,7 @@ GRANDSTREAM_SLOW_DEVICE=1: "Password:" comes ~1 s after the user name and the
 GRANDSTREAM_ONE_CONNECTION=1: only the first Telnet session is served, every
 later one is closed as soon as it sends its user name (rate limit / connection
 lockout) — the feed's control login cannot run → QoD 75. A session counts once
-the client sends its first byte, so a bare connect/close probe (the test role's
+the client sends its user-name line, so a bare connect/close probe (the test role's
 `wait_for`) does not use up the slot. Restart the mock between scans.
 
 GRANDSTREAM_SLOW_SHELL=<seconds>: the shell prompt only comes that long after
