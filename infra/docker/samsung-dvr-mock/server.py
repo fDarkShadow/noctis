@@ -7,6 +7,8 @@ SAMSUNG_DVR_MODE:
              with a cookie returns the user list, without one it redirects.
   patched  — /cgi-bin/setup_user always answers the login redirect.
   open     — /cgi-bin/setup_user is served even without any cookie.
+  vuln302  — like vuln, but the no-cookie login redirect is a 302 to "/"
+             carrying the JavaScript redirect body.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -72,8 +74,16 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, INDEX)
         elif path == "/cgi-bin/setup_user":
             has_cookie = bool(self.headers.get("Cookie"))
-            if MODE == "open" or (MODE == "vuln" and has_cookie):
+            if MODE == "open" or (MODE in ("vuln", "vuln302") and has_cookie):
                 self._send(200, USER_PAGE)
+            elif MODE == "vuln302":
+                body = REDIRECT.encode()
+                self.send_response(302)
+                self.send_header("Location", "/")
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
             else:
                 self._send(200, REDIRECT)
         else:

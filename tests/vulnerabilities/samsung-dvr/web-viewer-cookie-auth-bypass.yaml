@@ -27,8 +27,9 @@
 #   - The leaked user names and passwords never reach the finding: the match
 #     runs on a fixed placeholder and the evidence only gives the number of
 #     accounts listed.
-#   - Both setup_user replies must answer 200, and the bypass reply must not
-#     be the login redirect itself.
+#   - The bypass reply must answer 200 and must not be the login redirect
+#     itself. Redirects are not followed, so a login redirect sent as a 3xx
+#     with the JavaScript body still counts as the control.
 #   - When the user page is served even WITHOUT a cookie, the NASL stays
 #     silent (its control exits). This feed reports it as its own finding
 #     (QoD 70, CVE-2013-3585 only): the cleartext passwords are exposed to
@@ -97,6 +98,7 @@ steps:
     action: http_request
     method: GET
     path: "/cgi-bin/setup_user"
+    follow_redirects: false
     tls_insecure: true
     port: "{{port}}"
     timeout_secs: 10
@@ -110,10 +112,11 @@ steps:
     path: "/cgi-bin/setup_user"
     headers:
       Cookie: "DATA1=YWFhYWFhYWFhYQ=="
+    follow_redirects: false
     tls_insecure: true
     port: "{{port}}"
     timeout_secs: 10
-    condition: "stridx(index.body, \"<title>Web Viewer for Samsung DVR</title>\") >= 0 && control.status == 200"
+    condition: "stridx(index.body, \"<title>Web Viewer for Samsung DVR</title>\") >= 0 && control.status > 0"
     store_as: bypass
 
   # Verdict only — the replies hold cleartext credentials, so later match
@@ -127,7 +130,9 @@ steps:
         && stridx(control.body, "<title>User</title>") >= 0
         && stridx(control.body, "nameUser_Name_") >= 0
         && stridx(control.body, "nameUser_Pw_") >= 0;
-      let ctl_redirect = control.status == 200
+      // The login redirect may come as a 200 page or a 3xx: only its
+      // JavaScript marker counts, as in the advisory.
+      let ctl_redirect = control.status > 0
         && stridx(control.body, "top.document.location.href") >= 0
         && stridx(control.body, "nameUser_Pw_") < 0;
       let byp_user_page = bypass.status == 200
