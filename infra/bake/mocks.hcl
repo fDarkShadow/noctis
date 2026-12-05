@@ -462,6 +462,7 @@ group "default" {
     "novell-zam-mock",
     "novell-zenworks-mock",
     "ntp-mock",
+    "nullam-blog-mock",
     "nuuo-1338-mock",
     "nuuo-14933-mock",
     "nuuo-mock",
@@ -4875,6 +4876,15 @@ target "ntp-mock" {
   context    = "../docker/ntp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ntp-mock:${variant}"]
+}
+
+target "nullam-blog-mock" {
+  name       = "nullam-blog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nullam-blog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nullam-blog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "nuuo-1338-mock" {
