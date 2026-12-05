@@ -47,6 +47,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alcatel-omniswitch-mock
 - alcatel-omniswitch/CVE-2002-1272
 
+## alcatel-omnivista-mock
+- alcatel-omnivista/CVE-2016-9796
+
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
 
