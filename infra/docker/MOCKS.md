@@ -1926,6 +1926,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teamcity-token-mock
 - teamcity/CVE-2023-42793
 
+## teampass-mock
+- teampass/CVE-2014-3772
+
 ## telerik-report-mock
 - telerik-report/CVE-2024-4358
 
