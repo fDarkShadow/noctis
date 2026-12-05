@@ -35,6 +35,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airflow-13927-mock
 - airflow/CVE-2020-13927
 
+## airlink101-skyipcam-mock
+- airlink101-skyipcam/CVE-2015-2280
+
 ## airlive-mock
 - airlive/airlive-cgi-command-injection
 
