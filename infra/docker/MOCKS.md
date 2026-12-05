@@ -1556,6 +1556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-web-appliance-mock
 - sophos-web-appliance/CVE-2013-4983
 
+## spamass-milter-mock
+- spamass-milter/CVE-2010-1132
+
 ## spark-mock
 - general/spark-master-exposed
 

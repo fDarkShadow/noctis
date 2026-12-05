@@ -510,6 +510,7 @@ group "default" {
     "sonicwall-sslvpn-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
+    "spamass-milter-mock",
     "spark-mock",
     "splunk-mock",
     "splunk-pg-mock",
@@ -5132,6 +5133,15 @@ target "sophos-web-appliance-mock" {
   context    = "../docker/sophos-web-appliance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-web-appliance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spamass-milter-mock" {
+  name       = "spamass-milter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spamass-milter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spamass-milter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
