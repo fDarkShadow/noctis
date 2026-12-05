@@ -514,6 +514,7 @@ group "default" {
     "php-fpm-mock",
     "php-fusion-mock",
     "php-nuke-mock",
+    "phpgenealogie-mock",
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
     "phplinkadmin-mock",
@@ -5327,6 +5328,15 @@ target "php-nuke-mock" {
   context    = "../docker/php-nuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-nuke-mock:${variant}"]
+}
+
+target "phpgenealogie-mock" {
+  name       = "phpgenealogie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgenealogie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgenealogie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "phpldapadmin-4427-mock" {
