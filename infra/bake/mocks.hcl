@@ -643,6 +643,7 @@ group "default" {
     "trustport-webfilter-mock",
     "tvt-dvr-mock",
     "twonky-mock",
+    "typo3-mock",
     "unifi-mock",
     "unitrends-bpserverd-mock",
     "unraid-mock",
@@ -6401,6 +6402,15 @@ target "twonky-mock" {
   context    = "../docker/twonky-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twonky-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "typo3-mock" {
+  name       = "typo3-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
