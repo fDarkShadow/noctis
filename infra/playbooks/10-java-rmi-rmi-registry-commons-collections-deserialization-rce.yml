@@ -1,0 +1,10 @@
+---
+- name: "CVE-2016-3642 / CVE-2016-1487 — Java RMI registry Commons-Collections deserialization RCE"
+  hosts: java_rmi_registry_cc_deser
+  gather_facts: false
+  vars:
+    cve_id: "rmi-registry-commons-collections-deserialization-rce"
+    expected_cves: ["CVE-2016-3642", "CVE-2016-1487"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/java-rmi/rmi-registry-commons-collections-deserialization-rce.yaml"
+  roles:
+    - common_docker
