@@ -2005,6 +2005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
 
+## zpanel-mock
+- zpanel/CVE-2013-2097
+
 ## zte-f460-f660-mock
 - zte-f460-f660/CVE-2014-2321
 
