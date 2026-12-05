@@ -115,6 +115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
 
+## avtech-dvr-mock
+- avtech/avtech-dvr-captcha-bypass
+
 ## awstats-mock
 - awstats/CVE-2017-1000501
 

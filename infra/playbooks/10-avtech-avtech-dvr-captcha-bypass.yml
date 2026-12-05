@@ -1,0 +1,9 @@
+- name: "avtech-dvr-captcha-bypass — AVTECH DVR Login CAPTCHA Bypass"
+  hosts: avtech_dvr_captcha_bypass
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2013-4982"
+    expected_cves: ["CVE-2013-4982"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/avtech/avtech-dvr-captcha-bypass.yaml"
+  roles:
+    - common_docker
