@@ -97,8 +97,15 @@ def handle(conn):
                 rcpt = parse_addr(cmd[8:])
                 if MODE == "tarpit":
                     time.sleep(9)
+                # Sendmail calls the milter (mlfi_envrcpt) before it checks the
+                # local user, so the expansion runs even for a recipient it then
+                # refuses: canonify strips the "root+:" group prefix and the
+                # quoted rest is no local user -> 550 User unknown.
                 expand(rcpt)
-                conn.sendall(f"250 2.1.5 {rcpt}... Recipient ok\r\n".encode())
+                if '"' in rcpt:
+                    conn.sendall(f"550 5.1.1 {rcpt}... User unknown\r\n".encode())
+                else:
+                    conn.sendall(f"250 2.1.5 {rcpt}... Recipient ok\r\n".encode())
             elif verb == "RSET":
                 sender = None
                 conn.sendall(b"250 2.0.0 Reset state\r\n")

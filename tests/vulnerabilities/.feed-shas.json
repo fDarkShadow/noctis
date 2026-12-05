@@ -545,7 +545,7 @@
   "sonicwall-sslvpn/CVE-2024-53704.yaml": "8101b749ff35a8b83fcc287116311fcd0799acfc8f3d686acbf2d4e83dfb395c",
   "sophos-utm/CVE-2020-25223.yaml": "0a8ed7147b7d125ac276eaa47804d26cd89c0723d183845e81aed85a8a062e74",
   "sophos-web-appliance/CVE-2013-4983.yaml": "aac756bbb8535a220b098ee90e890a974dfbee69dcb7a29621a2714def23c576",
-  "spamass-milter/CVE-2010-1132.yaml": "238d5de7d40e5b3c9e4dcc42d35529680cb74997ced0d1d5e4719c40c80e5846",
+  "spamass-milter/CVE-2010-1132.yaml": "ba6385e9d9e2fff071fbf05c9f219a9c083024af836d096bfefcda817ebd662d",
   "splunk/CVE-2026-20253.yaml": "5a7a060c580ad5970c98d45420fa3997244f287ad5134aa3dd8def8205a43e32",
   "splunk/splunk-multiple-vuln.yaml": "6fcea025dc3ea32a43615409832a56690d1d68c5a0b0d63eff4732c20a775687",
   "spring-cloud-function/CVE-2022-22963.yaml": "ddeb53626910f70ef97798cfc6cd9186e20f3cdf8520b8651960235281253903",
