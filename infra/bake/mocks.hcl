@@ -331,6 +331,7 @@ group "default" {
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-jimtawl-mock",
+    "joomla-joomradio-mock",
     "joomla-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
@@ -3701,6 +3702,15 @@ target "joomla-jimtawl-mock" {
   context    = "../docker/joomla-jimtawl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jimtawl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-joomradio-mock" {
+  name       = "joomla-joomradio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-joomradio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-joomradio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
