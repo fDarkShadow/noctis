@@ -13,14 +13,16 @@ must balance; only these injected forms are evaluated, the rest gives a MySQL
 syntax error quoting the input:
   <n> AND extractvalue(1,concat(0x7e,(SELECT <a>*<b>)))
       -> XPATH syntax error: '~<a*b>'           (MySQL 5.1+ / MariaDB)
-  <n> AND (SELECT 1 FROM (SELECT COUNT(*),CONCAT((SELECT <a>*<b>),0x3a,
+  <n> AND|OR (SELECT 1 FROM (SELECT COUNT(*),CONCAT((SELECT <a>*<b>),0x3a,
       FLOOR(RAND(0)*2))x FROM information_schema.tables GROUP BY x)a)
       -> Duplicate entry '<a*b>:1' for key 'group_key'   (MySQL 5.0: for key 1)
+      (on the p_id primary-key lookup only the OR form errors, like MySQL)
 
 Modes (UAEPD_MODE):
   vuln      cat_id and p_id injectable, MySQL 5.1+ (EXTRACTVALUE available).
   mysql50   both injectable, MySQL 5.0: no EXTRACTVALUE, old "for key 1".
   pid       only p_id injectable (cat_id cast to int), MySQL 5.1+.
+  pid50     only p_id injectable, MySQL 5.0 (no EXTRACTVALUE).
   patched   both cast to integers (no SQL error ever).
   reflect   honeypot: store pages that print a fake XPath / duplicate-key
             error quoting the raw parameter, without evaluating anything.
@@ -54,7 +56,7 @@ XPATH = re.compile(
     r"^\d+\s+and\s+extractvalue\(\s*1\s*,\s*concat\(\s*0x7e\s*,\s*\(\s*select\s+(\d+)\s*\*\s*(\d+)\s*\)\s*\)\s*\)$",
     re.I)
 DUPKEY = re.compile(
-    r"^\d+\s+and\s+\(\s*select\s+1\s+from\s+\(\s*select\s+count\(\*\)\s*,\s*concat\(\s*\(\s*select\s+(\d+)\s*\*\s*(\d+)\s*\)\s*,\s*0x3a\s*,\s*floor\(\s*rand\(\s*0\s*\)\s*\*\s*2\s*\)\s*\)\s*x\s+from\s+information_schema\.tables\s+group\s+by\s+x\s*\)\s*a\s*\)$",
+    r"^\d+\s+(and|or)\s+\(\s*select\s+1\s+from\s+\(\s*select\s+count\(\*\)\s*,\s*concat\(\s*\(\s*select\s+(\d+)\s*\*\s*(\d+)\s*\)\s*,\s*0x3a\s*,\s*floor\(\s*rand\(\s*0\s*\)\s*\*\s*2\s*\)\s*\)\s*x\s+from\s+information_schema\.tables\s+group\s+by\s+x\s*\)\s*a\s*\)$",
     re.I)
 
 
@@ -77,9 +79,11 @@ def run_query(col, raw, mysql50):
             raise SqlError("FUNCTION uaepd.extractvalue does not exist")
         raise SqlError("XPATH syntax error: '~%d'" % (int(m.group(1)) * int(m.group(2))))
     m = DUPKEY.match(v)
-    if m:
+    if m and not (col == "id" and m.group(1).lower() == "and"):
+        # id is the primary key: "id=<missing> AND (...)" never runs the
+        # derived table (no row), so only the OR form raises the error.
         key = "1" if mysql50 else "'group_key'"
-        raise SqlError("Duplicate entry '%d:1' for key %s" % (int(m.group(1)) * int(m.group(2)), key))
+        raise SqlError("Duplicate entry '%d:1' for key %s" % (int(m.group(2)) * int(m.group(3)), key))
     raise SqlError("You have an error in your SQL syntax; check the manual that "
                    "corresponds to your MySQL server version for the right syntax "
                    "to use near '%s' at line 1" % raw[:40])
@@ -110,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
             if param not in params:
                 continue
             raw = params[param]
-            injectable = MODE in ("vuln", "mysql50") or (MODE == "pid" and param == "p_id")
+            injectable = MODE in ("vuln", "mysql50") or (MODE in ("pid", "pid50") and param == "p_id")
             if MODE == "reflect":
                 # Fake errors quoting the raw value; nothing is evaluated.
                 out.append("XPATH syntax error: '~%s'<br>Duplicate entry '%s:1' for key 'group_key'"
@@ -119,7 +123,7 @@ class Handler(BaseHTTPRequestHandler):
             if not injectable:
                 raw = to_int(raw)
             try:
-                rows = run_query(col, raw, MODE == "mysql50")
+                rows = run_query(col, raw, MODE in ("mysql50", "pid50"))
                 out.extend('<div class="product">%s</div>' % html.escape(r[2]) for r in rows)
             except SqlError as e:
                 out.append(str(e))
