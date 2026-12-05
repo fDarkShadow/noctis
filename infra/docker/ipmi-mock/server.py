@@ -15,7 +15,18 @@ IPMI_MODE:
              AES-CBC-128 algorithms instead of none (non-compliant reply) — not
              a cipher-zero session
   patched    cipher suite 0 refused (status 0x11, no cipher suite match with the proposed algorithms)
+
+Password modes (RAKP-HMAC-SHA1 per IPMI v2.0 section 13.31/13.32: RAKP 2 carries the
+real key-exchange auth code keyed with the password, RAKP 3 is verified, RAKP 4
+carries the integrity check value keyed with the session integrity key):
+  default_creds  user "ADMIN" with the default password "ADMIN"
+  openbmc        user "root" with the OpenBMC default password "0penBmc"
+  login_refused  user "ADMIN" / "ADMIN", but the account may not open LAN
+                 sessions: RAKP 2 answers (with the hash) and RAKP 3 is refused
+  changed_creds  user "ADMIN" with a non-default password
 """
+import hashlib
+import hmac
 import os
 import socket
 import struct
@@ -24,6 +35,17 @@ MODE = os.environ.get("IPMI_MODE", "patched")
 PORT = int(os.environ.get("IPMI_PORT", "623"))
 USERS = {"vuln": {b"ADMIN"}}.get(MODE, set())
 RMCP = bytes.fromhex("0600ff07")
+CREDS = {
+    "default_creds": {b"ADMIN": b"ADMIN"},
+    "openbmc": {b"root": b"0penBmc"},
+    "login_refused": {b"ADMIN": b"ADMIN"},
+    "changed_creds": {b"ADMIN": b"N0t-A-Default!pw"},
+}.get(MODE)
+GUID = b"NOCTISMOCKGUID01"
+
+
+def mac(key, data):
+    return hmac.new(key, data, hashlib.sha1).digest()
 
 sessions = {}  # managed SID -> {"console": int, "active": bool, "priv": int}
 next_sid = [0x0A0B0C01]
@@ -37,7 +59,7 @@ def osr(data):
     tag, priv = data[0], data[1]
     console = struct.unpack("<I", data[4:8])[0]
     algos = (data[12], data[20], data[28]) if len(data) >= 32 else (1, 1, 1)
-    if MODE == "patched" and algos == (0, 0, 0):
+    if (MODE == "patched" or CREDS is not None) and algos == (0, 0, 0):
         return frame(0x11, 0, 0, bytes([tag, 0x11, 0, 0]) + struct.pack("<I", console))
     sid = next_sid[0]
     next_sid[0] += 1
@@ -57,6 +79,14 @@ def rakp1(data):
     ulen = data[27]
     user = data[28:28 + ulen]
     console = struct.pack("<I", s["console"])
+    if CREDS is not None:
+        if user not in CREDS:
+            sessions.pop(sid, None)
+            return frame(0x13, 0, 0, bytes([tag, 0x0D, 0, 0]) + console)
+        rm, rc, role = data[8:24], os.urandom(16), data[24]
+        s.update(user=True, name=user, pw=CREDS[user], rm=rm, rc=rc, role=role)
+        salt = console + struct.pack("<I", sid) + rm + rc + GUID + bytes([role, ulen]) + user
+        return frame(0x13, 0, 0, bytes([tag, 0, 0, 0]) + console + rc + GUID + mac(CREDS[user], salt))
     if user not in USERS:
         sessions.pop(sid, None)
         return frame(0x13, 0, 0, bytes([tag, 0x0D, 0, 0]) + console)
@@ -70,6 +100,17 @@ def rakp3(data):
     s = sessions.get(sid)
     if s is None or not s["user"]:
         return frame(0x15, 0, 0, bytes([tag, 0x02, 0, 0]) + b"\0" * 4)
+    if CREDS is not None:
+        console = struct.pack("<I", s["console"])
+        tail = bytes([s["role"], len(s["name"])]) + s["name"]
+        want = mac(s["pw"], s["rc"] + console + tail)
+        if MODE == "login_refused" or not hmac.compare_digest(data[8:28], want):
+            sessions.pop(sid, None)
+            return frame(0x15, 0, 0, bytes([tag, 0x0D if MODE == "login_refused" else 0x0F, 0, 0]) + console)
+        s["active"] = True
+        sik = mac(s["pw"], s["rm"] + s["rc"] + tail)
+        icv = mac(sik, s["rm"] + struct.pack("<I", sid) + GUID)[:12]
+        return frame(0x15, 0, 0, bytes([tag, 0, 0, 0]) + console + icv)
     s["active"] = True
     return frame(0x15, 0, 0, bytes([tag, 0, 0, 0]) + struct.pack("<I", s["console"]))
 

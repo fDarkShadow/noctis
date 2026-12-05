@@ -33,6 +33,23 @@ fn hmac_sha256_hex(key: &str, msg: &str) -> String {
     }
 }
 
+/// HMAC-SHA1 over RAW bytes: key and message are hex strings (whitespace and
+/// `:` ignored), the MAC is returned as lowercase hex. Binary protocols (IPMI
+/// RAKP, SNMPv3 …) key and sign byte strings that are not valid UTF-8, which the
+/// text-in `hmac_sha256` cannot carry. Malformed hex yields "".
+fn hmac_sha1_hex(key_hex: &str, msg_hex: &str) -> String {
+    let (Some(key), Some(msg)) = (decode_hex_strict(key_hex), decode_hex_strict(msg_hex)) else {
+        return String::new();
+    };
+    match Hmac::<sha1::Sha1>::new_from_slice(&key) {
+        Ok(mut mac) => {
+            mac.update(&msg);
+            to_hex(&mac.finalize().into_bytes())
+        }
+        Err(_) => String::new(),
+    }
+}
+
 /// Register the crypto/encoding builtins onto `engine`.
 pub fn register(engine: &mut Engine) {
     engine.register_fn("md5", |s: &str| digest_hex::<md5::Md5>(s));
@@ -40,6 +57,7 @@ pub fn register(engine: &mut Engine) {
     engine.register_fn("sha256", |s: &str| digest_hex::<Sha256>(s));
     engine.register_fn("sha512", |s: &str| digest_hex::<sha2::Sha512>(s));
     engine.register_fn("hmac_sha256", hmac_sha256_hex);
+    engine.register_fn("hmac_sha1_hex", hmac_sha1_hex);
 
     engine.register_fn("base64_encode", |s: &str| STANDARD.encode(s.as_bytes()));
     // Lossy: invalid base64 or non-UTF8 output yields "" (feeds test the result).
@@ -66,7 +84,8 @@ fn decode_hex_strict(s: &str) -> Option<Vec<u8>> {
         .chars()
         .filter(|c| !c.is_whitespace() && *c != ':')
         .collect();
-    if !cleaned.len().is_multiple_of(2) {
+    // Non-ASCII input would split a char in the byte slicing below (panic).
+    if !cleaned.len().is_multiple_of(2) || !cleaned.bytes().all(|b| b.is_ascii_hexdigit()) {
         return None;
     }
     let mut out = Vec::with_capacity(cleaned.len() / 2);
@@ -122,6 +141,39 @@ mod tests {
             eval_str(r#"hmac_sha256("key", "The quick brown fox jumps over the lazy dog")"#),
             "f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8"
         );
+    }
+
+    #[test]
+    fn hmac_sha1_hex_known_vectors() {
+        // RFC 2202 test case 1: key = 0x0b * 20, data = "Hi There".
+        assert_eq!(
+            eval_str(
+                r#"hmac_sha1_hex("0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b", "4869205468657265")"#
+            ),
+            "b617318655057264e28bc0b6fb378c8ef146be00"
+        );
+        // RFC 2202 test case 2: key "Jefe", data "what do ya want for nothing?".
+        assert_eq!(
+            eval_str(
+                r#"hmac_sha1_hex("4a656665", "7768617420646f2079612077616e7420666f72206e6f7468696e673f")"#
+            ),
+            "effcdf6ae5eb2fa2d27416d5f184df9c259a7c79"
+        );
+        // Empty key (blank password) is valid HMAC input.
+        assert_eq!(
+            eval_str(r#"hmac_sha1_hex("", "")"#),
+            "fbdb1d1b18aa6c08324b7d64b71fb76370690e1d"
+        );
+        // Non-UTF-8 bytes are fine; malformed hex yields "".
+        assert_eq!(strlen_of(r#"hmac_sha1_hex("ff00", "80ff")"#), 40);
+        assert_eq!(eval_str(r#"hmac_sha1_hex("zz", "00")"#), "");
+        assert_eq!(eval_str(r#"hmac_sha1_hex("00", "0")"#), "");
+        // Non-ASCII input is malformed, not a panic.
+        assert_eq!(eval_str(r#"hmac_sha1_hex("a\u00e90", "00")"#), "");
+    }
+
+    fn strlen_of(code: &str) -> usize {
+        eval_str(code).len()
     }
 
     #[test]
