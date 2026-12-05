@@ -184,6 +184,7 @@ group "default" {
     "elasticsearch-mock",
     "elearning-server-mock",
     "elite-bulletin-board-mock",
+    "emc-cta-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
     "esesix-thintune-mock",
@@ -2312,6 +2313,15 @@ target "elite-bulletin-board-mock" {
   context    = "../docker/elite-bulletin-board-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elite-bulletin-board-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emc-cta-mock" {
+  name       = "emc-cta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emc-cta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emc-cta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
