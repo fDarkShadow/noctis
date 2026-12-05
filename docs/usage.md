@@ -14,7 +14,33 @@ noctis serve --host 0.0.0.0 --port 8080     # start the REST daemon
 
 noctis -v  serve ...    # INFO logging
 noctis -vv serve ...    # DEBUG logging
+
+noctis feeds update     # install the feed set of this binary's release
+noctis feeds path       # print the feeds directory
 ```
+
+### Feeds directory
+
+The engine and the detection feeds ship separately: `cargo install noctis` installs the engine,
+and `noctis feeds update` downloads the feed set attached to the matching GitHub Release
+(`noctis-feeds.tar.gz`), checks its sha256 and installs it into the feeds directory, replacing
+the previous set. The directory is, in order: `--feeds-dir`, the `NOCTIS_FEEDS_DIR` environment
+variable, `$XDG_DATA_HOME/noctis/feeds`, then `~/.local/share/noctis/feeds`
+(`%LOCALAPPDATA%\noctis\feeds` on Windows). The Docker image sets it to `/feeds`.
+
+```sh
+noctis feeds update --tag latest                  # the newest release instead of this binary's
+noctis feeds update --tag v0.5.0                  # a given release
+noctis feeds update --archive noctis-feeds.tar.gz # offline: an archive already on disk
+```
+
+By default `update` takes the release matching the binary's own version, because a feed can
+rely on engine features added in that release. With `--archive`, the digest is checked against
+`noctis-feeds.tar.gz.sha256` when that file sits next to the archive.
+
+`serve` resolves a relative entry of a scan request's `tests` against the working directory
+first, then against the feeds directory, so `"tests": ["vulnerabilities/"]` runs the installed
+set from anywhere. Absolute paths are used as given.
 
 ### Out-of-band (blind) detections
 

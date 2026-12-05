@@ -23,7 +23,7 @@ path = "src/main.rs"
 tokio = { version = "1.54.1", features = ["full"] }
 
 # CLI
-clap = { version = "4.6.10", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive", "env"] }
 
 # Serialization
 serde = { version = "1.0.229", features = ["derive"] }
@@ -78,6 +78,10 @@ md-5 = "0.11"
 sha1 = "0.11"
 sha2 = "0.11"
 hmac = "0.13"
+
+# Feed archive download (`noctis feeds update`)
+flate2 = "1.1"
+tar = { version = "0.4.46", default-features = false }
 
 [profile.release]
 opt-level = 3

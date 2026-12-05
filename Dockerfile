@@ -48,6 +48,8 @@ COPY --from=builder /build/target/release/noctis /usr/local/bin/noctis
 #   docker run -v ./extra:/feeds/custom ...      (add to the bundled set)
 COPY tests /feeds
 WORKDIR /feeds
+# Same directory for `noctis feeds update` and for relative `tests` entries.
+ENV NOCTIS_FEEDS_DIR=/feeds
 
 USER noctis
 EXPOSE 8080
