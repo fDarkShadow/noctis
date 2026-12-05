@@ -1828,6 +1828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
+## tinyweb-mock
+- tinyweb/CVE-2003-1510
+
 ## tomcat-12615-mock
 - tomcat/CVE-2017-12615
 
