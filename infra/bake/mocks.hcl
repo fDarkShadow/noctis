@@ -77,6 +77,7 @@ group "default" {
     "centrestack-mock",
     "chamilo-mock",
     "checkpoint-mock",
+    "cis-manager-mock",
     "cisco-asa-mock",
     "cisco-ata-mock",
     "cisco-hyperflex-1497-mock",
@@ -1404,6 +1405,15 @@ target "checkpoint-mock" {
   context    = "../docker/checkpoint-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cis-manager-mock" {
+  name       = "cis-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cis-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cis-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
