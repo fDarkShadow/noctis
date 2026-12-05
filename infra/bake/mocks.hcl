@@ -785,6 +785,7 @@ group "default" {
     "xclassified-mock",
     "xhp-cms-mock",
     "xoda-mock",
+    "xoops-content-mock",
     "xoops-glossaire-mock",
     "xwiki-mock",
     "yabb-mock",
@@ -7748,6 +7749,15 @@ target "xoda-mock" {
   context    = "../docker/xoda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoops-content-mock" {
+  name       = "xoops-content-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoops-content-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoops-content-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
