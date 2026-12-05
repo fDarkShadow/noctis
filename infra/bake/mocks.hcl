@@ -66,6 +66,7 @@ group "default" {
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "bugbear-mock",
+    "burden-mock",
     "ca-license-mock",
     "cacti-mock",
     "canon-11692-mock",
@@ -1330,6 +1331,15 @@ target "bugbear-mock" {
   context    = "../docker/bugbear-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bugbear-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "burden-mock" {
+  name       = "burden-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/burden-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/burden-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
