@@ -19,9 +19,9 @@
 # fatal_error() answers 500 "[Hacking attempt] the input parameter "dl" is not valid".
 #
 # PIWIGO_MODE
-#   vuln       : no dl filter; "_data/pwg_/../../x" is resolved lexically, as Windows and
-#                PHP's virtual-cwd builds do, so the traversal reaches local/config/.
-#   vuln-linux : no dl filter, but file_exists() asks the OS, which needs a real
+#   vuln       : no dl filter; "_data/pwg_/../../x" is resolved lexically, as Windows
+#                does, so the traversal reaches local/config/.
+#   vuln-linux : no dl filter, but on Linux/Unix file_exists(), which needs a real
 #                "_data/pwg_" directory: the traversal never resolves (only the missing
 #                input filter is visible).
 #   patched    : 2.4.7+ — the dl filter rejects anything but 32 hex digits (500).
@@ -75,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
         self.close_connection = True
 
     def _download(self, rel):
-        # Directory: filesize() = 4096, file_get_contents() fails, unlink() fails.
+        # Directory: filesize() = 4096 (ext4), file_get_contents() fails, unlink() fails.
         if rel in FILES:
             body, length = FILES[rel], None
         else:
