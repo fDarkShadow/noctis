@@ -3,11 +3,14 @@
 
 Installed under /teampass/ (the feed's loop must find it there).
 
-  index.php                      sets PHPSESSID + KEY_PHPSESSID (URL-encoded "key:auth",
-                                 like sources/sessions.php) and stores CPM=1 in the
-                                 anonymous session, as every TeamPass index.php does.
+  index.php                      starts an anonymous session (PHPSESSID) and stores CPM=1
+                                 in it, as every TeamPass index.php does.
+  Sessions: 2.1.19 (vuln) uses plain PHP sessions; 2.1.20 (patched) uses the encrypted
+  handler of sources/sessions.php, which also sets KEY_PHPSESSID (URL-encoded
+  "key:auth") and cannot read the session back without it. TEAMPASS_SESSIONS=encrypted
+  forces the encrypted handler in vuln mode too (the 2.1.20 betas had it before the fix).
   sources/upload/upload.files.php
-    vuln (2.1.19):    session must carry CPM=1 (both cookies needed to read it back),
+    vuln (2.1.19):    session must carry CPM=1,
                       else "Hacking attempt..."; ?PHPSESSID absent -> "No Session was
                       found."; a file name over 255 bytes -> JSON-RPC error 102 (fopen
                       fails); otherwise {"jsonrpc" : "2.0", "result" : null, "id" : "id"}.
@@ -24,6 +27,7 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 from mocklib import serve
 
 VULN_MODE = os.environ.get("TEAMPASS_MODE", "patched") == "vuln"
+ENCRYPTED = not VULN_MODE or os.environ.get("TEAMPASS_SESSIONS") == "encrypted"
 BASE = "/teampass"
 SESSIONS = {}  # sid -> {"key": "<key:auth>", "data": {...}}
 
@@ -63,8 +67,8 @@ class Handler(BaseHTTPRequestHandler):
     def _session(self, jar, create):
         """PHP session_start() through TeamPass's encrypted handler."""
         out = []
-        key = jar.get("KEY_PHPSESSID", "")
-        if ":" not in key:
+        key = jar.get("KEY_PHPSESSID", "") if ENCRYPTED else "-"
+        if ENCRYPTED and ":" not in key:
             k = base64.b64encode(secrets.token_bytes(32)).decode()
             a = base64.b64encode(secrets.token_bytes(32)).decode()
             key = k + ":" + a
