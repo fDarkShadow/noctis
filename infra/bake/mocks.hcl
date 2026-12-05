@@ -266,6 +266,7 @@ group "default" {
     "homematic-ccu-mock",
     "honeywell-xlweb-ftp-mock",
     "horde-mock",
+    "horizon-qcms-mock",
     "hp-data-protector-mock",
     "hp-laserjet-pro-mock",
     "hp-ovpi-mock",
@@ -3092,6 +3093,15 @@ target "horde-mock" {
   context    = "../docker/horde-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horde-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horizon-qcms-mock" {
+  name       = "horizon-qcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horizon-qcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horizon-qcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
