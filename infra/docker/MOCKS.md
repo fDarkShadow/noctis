@@ -802,6 +802,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-mock
 - horde/CVE-2014-1691
 
+## horizon-qcms-mock
+- horizon-qcms/CVE-2013-7138
+- horizon-qcms/CVE-2013-7139
+
 ## hp-data-protector-mock
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
