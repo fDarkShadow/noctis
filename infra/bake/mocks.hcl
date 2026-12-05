@@ -648,6 +648,7 @@ group "default" {
     "synology-6955-mock",
     "synology-mock",
     "sysaid-mock",
+    "taifajobs-mock",
     "tapestry-mock",
     "tbk-dvr-mock",
     "tcpdb-mock",
@@ -6501,6 +6502,15 @@ target "sysaid-mock" {
   context    = "../docker/sysaid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sysaid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "taifajobs-mock" {
+  name       = "taifajobs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/taifajobs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/taifajobs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
