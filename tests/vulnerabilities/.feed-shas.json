@@ -632,7 +632,7 @@
   "synology/beestation-sa-24-23.yaml": "03cc6c7f53c2dd292f8fb22b2667711f971674159e015f855bbd56b037fb18c0",
   "sysaid/CVE-2015-2996.yaml": "03603010d9828c7488501cd0b8ae58e3cebbac1e0e810fd63becb149e3116868",
   "tapestry/CVE-2021-27850.yaml": "73b099f4272976e03fd7c422ae2dc9959c41549251f7fbb7ae23f57d777c5592",
-  "tautulli/tautulli-image-path-traversal.yaml": "d1637b51a5eece87209467bdde3e620009586fe37c854f8ff8879b28db081365",
+  "tautulli/tautulli-image-path-traversal.yaml": "45da9ad923c11df09e1a697db742e5bf382f5cc68a396f5752de446889f2a51a",
   "tbk-dvr/CVE-2018-9995.yaml": "60ccb66c3a1bfd7820db1c1633ce7b9bc17f53d3d4d2ae99d2788e1bdbef5990",
   "tbk-dvr/CVE-2024-3721.yaml": "193f689c2b2a3a140c1659580e1ded89110cc2676f742e193c7c0af822dcb2d0",
   "teamcity/CVE-2023-42793.yaml": "e5db0a5a9a45481611b3e4d9e192858afaac71eeb07870522d32eb5daf93110f",

@@ -21,6 +21,15 @@
 #   2. control: the same request for an absent random file whose name contains
 #      both probed names must answer and carry neither signature (fail-closed);
 #   3. one finding per endpoint, carrying that endpoint's CVE.
+# The /image/images/ path is generic, so its finding also needs the
+# "Server: CherryPy" header Tautulli sends on every reply (a traversable
+# non-Tautulli server is not attributed CVE-2025-58760); the pms_image_proxy
+# path with its interfaces/default/images prefix is Tautulli-specific.
+#
+# Limits: probes run at the web root only (a Tautulli under HTTP_ROOT, e.g.
+# /tautulli/ behind a reverse proxy, is not probed, and such proxies usually
+# resolve "../" in the path anyway); on Windows the climb ends at the drive
+# Tautulli is installed on, so win.ini is only found when it is the system drive.
 # The passwd line is rebuilt with its password field (and, for a renamed uid-0
 # account, the name, gecos and home) redacted before it reaches the evidence.
 # Verified against the official tautulli/tautulli:v2.15.3 (both endpoints
@@ -50,7 +59,9 @@ description: |
   outside the application directory can be read. For each endpoint, a control
   request for an absent random file must answer without either signature, so a
   server that returns the same content on every request is not reported. Each
-  vulnerable endpoint gives its own finding with its own CVE. Only
+  vulnerable endpoint gives its own finding with its own CVE; the /image
+  finding also requires the CherryPy Server header that Tautulli sends, since
+  that path alone is not specific to Tautulli. Only
   world-readable system files are read, and the passwd password field is
   redacted from the evidence. On a vulnerable server the same flaw exposes the
   Tautulli database and its configuration file, which holds the Plex token and
@@ -138,6 +149,8 @@ steps:
     action: script
     code: |
       let b = if type_of(img_r.banner) == "string" { img_r.banner } else { "" };
+      // The /image path is generic: only a CherryPy reply (Tautulli's server) counts.
+      if egrep(`(?i)^Server:[ \t]*CherryPy`, b) == "" { b = ""; }
       let m = eregmatch(`(?m)(?:^|>)([A-Za-z0-9_.-]+):[^:\r\n]*:0:([01]):[^:\r\n]*:([^:\r\n]*):([^:\r\n<]*)`, b);
       if m.len() > 4 {
         if m[1] == "root" {
@@ -161,6 +174,8 @@ steps:
     condition: 'img_proof == ""'
     code: |
       let b = if type_of(img_win_r.banner) == "string" { img_win_r.banner } else { "" };
+      // The /image path is generic: only a CherryPy reply (Tautulli's server) counts.
+      if egrep(`(?i)^Server:[ \t]*CherryPy`, b) == "" { b = ""; }
       let m = eregmatch(`(?mi)^\[(fonts|extensions|mci extensions|files)\]\r?$`, b);
       if m.len() > 1 { "windows/win.ini section [" + m[1] + "]" } else { "" }
     store_as: img_proof

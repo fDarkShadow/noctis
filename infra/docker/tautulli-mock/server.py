@@ -21,6 +21,9 @@
 #   finding's CVE attribution can be checked on its own.
 # TAUTULLI_OS
 #   linux (default) | windows — which system files exist.
+# TAUTULLI_SERVER
+#   Server header value, default "CherryPy/18.10.0". Any other value models a
+#   traversable server that is not Tautulli (no /image finding expected).
 import ntpath
 import os
 import posixpath
@@ -32,6 +35,7 @@ from mocklib import serve
 MODE = os.environ.get("TAUTULLI_MODE", "patched")
 VULN_EPS = os.environ.get("TAUTULLI_VULN_ENDPOINTS", "both")
 OS_KIND = os.environ.get("TAUTULLI_OS", "linux")
+SERVER = os.environ.get("TAUTULLI_SERVER", "CherryPy/18.10.0")
 
 PASSWD = (
     "root:x:0:0:root:/root:/bin/bash\n"
@@ -63,8 +67,10 @@ def is_subdir(child, parent):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "CherryPy/18.10.0"
     sys_version = ""
+
+    def version_string(self):
+        return SERVER
 
     def log_message(self, *args):
         pass
