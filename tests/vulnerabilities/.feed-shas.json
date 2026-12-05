@@ -10,6 +10,8 @@
   "airflow/CVE-2020-13927.yaml": "3b4250d1ac0ccfe66a5c2fff5d12e7055338191a09c9993cf891ab700d047436",
   "airlink101-skyipcam/CVE-2015-2280.yaml": "538d05109d2ea1203317db0873bdc9b3e50bdd3d18eb5351917b711a6c502da1",
   "airlive/airlive-cgi-command-injection.yaml": "74e38fbdba79ff30a248702c54fb790a3d29b96520fb2ac519aa8c8f4b9c1426",
+  "ajaxplorer/CVE-2013-6226.yaml": "cf9241f2fcee72ee6a93b75ab0f0893ddbb8daa37c08b294c91cbbeb31b40153",
+  "ajaxplorer/CVE-2013-6227.yaml": "91e56c90d5468dc0724868fe383ef0d46eacc1f5e7771413189b02b382af40a2",
   "ajaxportal/CVE-2009-1509.yaml": "9c262f986be5ae6ab35504f04ee633539868b50ddb89b40c3d393706404cda55",
   "alcatel-omnipcx/CVE-2007-3010.yaml": "1522b895e9d1ad9f5748d9676b64bdec2eb512cf885042fc37d3f07c359557b4",
   "alcatel-omniswitch/CVE-2002-1272.yaml": "51c35ff6f5b924db133ad6c7ed7649204a9d4f3a26ce086a089ba9ac123872e8",
