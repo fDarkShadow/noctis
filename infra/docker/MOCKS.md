@@ -738,6 +738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hikvision-7921-mock
 - hikvision/CVE-2017-7921
 
+## hisilicon-encoder-mock
+- hisilicon-encoder/CVE-2020-24219
+
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
 
