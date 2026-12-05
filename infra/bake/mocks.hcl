@@ -461,6 +461,7 @@ group "default" {
     "polyfill-cdn-mock",
     "pop3-mock",
     "postgres-mock",
+    "ppim-mock",
     "pragyan-cms-mock",
     "prestashop-bamegamenu-mock",
     "primefaces-1000486-mock",
@@ -4741,6 +4742,15 @@ target "postgres-mock" {
   context    = "../docker/postgres-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgres-mock:${variant}"]
+}
+
+target "ppim-mock" {
+  name       = "ppim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ppim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ppim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pragyan-cms-mock" {
