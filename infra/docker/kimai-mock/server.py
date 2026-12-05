@@ -15,18 +15,21 @@ language file.
 
 Modes (KIMAI_MODE):
   vuln      before the fix: backup list + buttons served to anyone.
+  vuln_nocomments  as vuln, behind a front end that strips HTML comments.
   patched   0.9.3 and later: salt login form.
 KIMAI_DIR (default "") is the install directory, e.g. "/kimai".
 KIMAI_BACKUPS (default 1) is how many snapshots the list shows.
 """
 import os
+import re
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit
 
 from mocklib import serve  # provided by noctis/py-mock-base
 
-VULN = os.environ.get("KIMAI_MODE", "patched") == "vuln"
+MODE = os.environ.get("KIMAI_MODE", "patched")
+VULN = MODE in ("vuln", "vuln_nocomments")
 BASE = os.environ.get("KIMAI_DIR", "").rstrip("/")
 BACKUPS = int(os.environ.get("KIMAI_BACKUPS", "1"))
 
@@ -46,6 +49,7 @@ HEAD = """<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
 	</style>
 </head>
 <body>
+<div class="warn">This backup restore utility is not yet tested! Use at your own risk!</div>
 <div class="main">
 """
 
@@ -135,7 +139,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, LOGIN)
         elif path == BASE + "/db_restore.php":
             # A POST runs nothing here: the feed only ever reads the page.
-            self._send(200, vuln_page() if VULN else patched_page())
+            page = vuln_page() if VULN else patched_page()
+            if MODE == "vuln_nocomments":
+                page = re.sub(r"\s*<!--.*?-->", "", page)
+            self._send(200, page)
         else:
             self._send(404, "<h1>Not Found</h1>")
 
