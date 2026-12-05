@@ -387,6 +387,7 @@ group "default" {
     "netgear-routers-5649-mock",
     "netgear-routers-mock",
     "netgear-wnap320-1555-mock",
+    "netgear-wndap350-mock",
     "netgear-wnr1000-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
@@ -4089,6 +4090,15 @@ target "netgear-wnap320-1555-mock" {
   context    = "../docker/netgear-wnap320-1555-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-wnap320-1555-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-wndap350-mock" {
+  name       = "netgear-wndap350-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-wndap350-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-wndap350-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

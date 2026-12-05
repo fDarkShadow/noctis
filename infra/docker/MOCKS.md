@@ -1182,6 +1182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-wnap320-1555-mock
 - netgear-wnap320/CVE-2016-1555
 
+## netgear-wndap350-mock
+- netgear-wndap350/CVE-2024-6646
+
 ## netgear-wnr1000-mock
 - netgear-wnr1000/CVE-2013-3316
 
