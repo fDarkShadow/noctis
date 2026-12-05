@@ -1,0 +1,84 @@
+# Konica Minolta FTP Utility 1.0 — pre-auth USER overflow (CVE-2015-7767) and
+# CWD overflow (CVE-2015-7768), both stack/SEH overflows turned into code
+# execution by public exploits (EDB-38254 USER, Metasploit
+# exploit/windows/ftp/kmftp_utility_cwd). The product is discontinued: no
+# fixed release exists.
+#
+# Covers the two overflow CVEs of backlog issue #1254, whose source NVT
+# (OpenVAS/Greenbone 2015/gb_konica_minolta_ftp_utility_mult_vuln.nasl, OID
+# 1.3.6.1.4.1.25623.1.0.805750, GPL-2.0-only) lists them but only proves the
+# directory traversal (CVE-2015-7603.yaml next to this file).
+#
+# Version check on purpose: the only trigger is an oversized USER / CWD
+# argument that overwrites the stack and crashes or hijacks the server, so
+# there is no benign proof. The fingerprint is the one Metasploit's check()
+# and the nmap service probe use: "220 FTP Utility FTP server (Version 1.00)
+# ready.". Nothing is sent but QUIT after the greeting.
+uid: d6eb01ab-361c-4228-98b8-a8092c8d1c90
+name: "Konica Minolta FTP Utility USER / CWD Buffer Overflows (CVE-2015-7767, CVE-2015-7768)"
+description: |
+  Konica Minolta FTP Utility 1.0 copies the argument of the FTP USER command
+  (before any login) and of the CWD command (after a login, anonymous by
+  default) into fixed-size stack buffers without a length check: an overlong
+  argument overwrites the structured exception handler and lets a remote
+  attacker run code on the Windows host or crash the server. The check reads
+  the FTP greeting and flags "220 FTP Utility FTP server (Version 1.00)"
+  (version 1.0 and earlier). The product is no longer maintained, so every
+  install is affected. It is a version check: the flaws are only triggered by
+  overwriting server memory, so no exploit is sent.
+cves: [CVE-2015-7767, CVE-2015-7768]
+cvss: 9.8
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [konica-minolta, ftp-utility, ftp, buffer-overflow, windows, version-check, unauthenticated]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2015-7767"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2015-7768"
+  - "https://www.exploit-db.com/exploits/38254"
+  - "https://www.rapid7.com/db/modules/exploit/windows/ftp/kmftp_utility_cwd/"
+
+steps:
+  - id: init-greet
+    action: set_var
+    var_name: greet
+    var_value: {banner: "", transcript: ""}
+
+  # The greeting, then QUIT (its read also catches a late greeting).
+  - id: greeting
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    commands:
+      - "QUIT"
+    store_as: greet
+
+  - id: version
+    action: script
+    code: |
+      let t = "";
+      if type_of(greet.banner) == "string" { t += greet.banner; }
+      if type_of(greet.transcript) == "string" { t += "\n" + greet.transcript; }
+      let m = eregmatch("(?im)^220[ -]FTP Utility FTP server \\(Version ([0-9]+(?:\\.[0-9]+)*)\\)", t);
+      if m.len() < 2 { "" } else {
+        let p = split(m[1], ".");
+        let major = int(p[0]);
+        let minor = if p.len() > 1 { int(p[1]) } else { 0 };
+        if major < 1 || (major == 1 && minor == 0) { m[1] } else { "" }
+      }
+    store_as: kmver
+
+  - id: vulnerable-version
+    action: match
+    source: kmver
+    pattern: "^[0-9]"
+    on_match:
+      stop: true
+      finding:
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "FTP greeting: FTP Utility FTP server (Version {{kmver}}) — Konica Minolta FTP Utility 1.0 and earlier, no fixed release (USER / CWD overflows not triggered, they would overwrite server memory)."
