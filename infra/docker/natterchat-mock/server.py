@@ -9,17 +9,21 @@ Product facts (source not public, vendor gone; EDB-7172/7175/7179, NVD):
   - login.asp concatenates txtUsername and txtPassword into its SQL query
     (CVE-2008-7049); ' or '1'='1 as password logs in.
 The login query really runs, on an in-memory SQLite table (a broken query = no row).
-A good login answers 302 -> rooms.asp with a session cookie; a bad one 302 -> home.asp?err=1.
+A good login answers 302 -> rooms.asp with a session cookie; a bad one 302 -> home.asp?err=1
+(an assumption: the real reply pages are not public).
 
 NATTER_MODE:
   vuln          — both bugs.
   version_only  — NatterChat 1.1 shown, but admin/home.asp asks for a login and the
                   login query is parameterised (only the version identifies the release).
+  waf           — vulnerable code behind a WAF that answers 403 to an always-true
+                  ' or 'x'='x condition (and no version shown): must give no finding.
   patched       — a hardened install: admin check, parameterised login, no version shown.
 NATTER_DIR: install directory prefix (default "/natterchat"; "" = web root).
 """
 import os
 import random
+import re
 import sqlite3
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -33,7 +37,9 @@ DB.execute("CREATE TABLE tblUsers (UserID INTEGER, Username TEXT, Password TEXT,
 DB.executemany("INSERT INTO tblUsers VALUES (?, ?, ?, ?)",
                [(1, "admin", "N4tterAdm", 1), (2, "bob", "b0bpass", 0)])
 
-VER = "" if MODE == "patched" else "<br>NatterChat Version 1.1"
+VER = "" if MODE in ("patched", "waf") else "<br>NatterChat Version 1.1"
+
+TAUTO = re.compile(r"'\s*or\s*'([^']*)'\s*=\s*'([^']*)", re.I)
 
 HOME = """<html><head><title>NatterChat</title></head>
 <body><h2>Welcome to NatterChat</h2>{err}
@@ -83,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "<h1>404 - File or directory not found.</h1>")
 
     def _rows(self, user, pw):
-        if MODE == "vuln":
+        if MODE in ("vuln", "waf"):
             q = ("SELECT UserID FROM tblUsers WHERE Username='%s' AND Password='%s'"
                  % (user, pw))
             try:
@@ -101,6 +107,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "<h1>404 - File or directory not found.</h1>")
         user = form.get("txtUsername", [""])[0]
         pw = form.get("txtPassword", [""])[0]
+        if MODE == "waf":
+            for f in (user, pw):
+                m = TAUTO.search(f)
+                if m and m.group(1) == m.group(2):
+                    return self._send(403, "<h1>403 Forbidden</h1>")
         if self._rows(user, pw):
             sid = "%032x" % random.getrandbits(128)
             self._send(302, "", headers=[("Location", DIR + "/rooms.asp"),
