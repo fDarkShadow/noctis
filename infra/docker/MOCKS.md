@@ -1549,6 +1549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sami-http-mock
 - sami-http/CVE-2004-0292
 
+## samsung-srn-mock
+- samsung-srn/CVE-2015-8279
+
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure

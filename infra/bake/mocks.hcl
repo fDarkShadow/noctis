@@ -507,6 +507,7 @@ group "default" {
     "safenet-sas-owa-mock",
     "saltstack-16846-mock",
     "sami-http-mock",
+    "samsung-srn-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "schneider-quantum-ftp-mock",
@@ -5168,6 +5169,15 @@ target "sami-http-mock" {
   context    = "../docker/sami-http-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sami-http-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "samsung-srn-mock" {
+  name       = "samsung-srn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samsung-srn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samsung-srn-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
