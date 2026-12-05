@@ -224,6 +224,7 @@ group "default" {
     "eyesofnetwork-mock",
     "finger-mock",
     "fitnesse-mock",
+    "flatchat-mock",
     "flexwatch-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
@@ -2777,6 +2778,15 @@ target "fitnesse-mock" {
   context    = "../docker/fitnesse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fitnesse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flatchat-mock" {
+  name       = "flatchat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flatchat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flatchat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
