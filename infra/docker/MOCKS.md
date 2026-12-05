@@ -2115,6 +2115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
 
+## tinx-cms-mock
+- tinx-cms/CVE-2009-0825
+
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
