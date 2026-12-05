@@ -38,6 +38,7 @@ group "default" {
     "atlassian-crowd-11580-mock",
     "atomcms-mock",
     "aviatrix-mock",
+    "avtech-dvr-mock",
     "awstats-mock",
     "awstats-totals-mock",
     "axis-camera-mock",
@@ -990,6 +991,15 @@ target "aviatrix-mock" {
   context    = "../docker/aviatrix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aviatrix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avtech-dvr-mock" {
+  name       = "avtech-dvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-dvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-dvr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
