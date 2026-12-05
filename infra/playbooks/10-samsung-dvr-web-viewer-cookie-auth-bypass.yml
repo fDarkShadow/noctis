@@ -1,0 +1,11 @@
+---
+- name: "samsung-dvr-web-viewer-cookie-auth-bypass — samsung-dvr"
+  hosts: samsung_dvr_cookie_auth_bypass
+  gather_facts: false
+  vars:
+    cve_id: "samsung-dvr-web-viewer-cookie-auth-bypass"
+    # The "open" host (user page served without any cookie) only proves CVE-2013-3585.
+    expected_cves: "{{ samsung_dvr_expected_cves | default(['CVE-2013-3586', 'CVE-2013-3585']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/samsung-dvr/web-viewer-cookie-auth-bypass.yaml"
+  roles:
+    - common_docker

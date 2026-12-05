@@ -1584,6 +1584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sami-http-mock
 - sami-http/CVE-2004-0292
 
+## samsung-dvr-mock
+- samsung-dvr/web-viewer-cookie-auth-bypass
+
 ## samsung-srn-mock
 - samsung-srn/CVE-2015-8279
 
