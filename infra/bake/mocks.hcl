@@ -460,6 +460,7 @@ group "default" {
     "opmanager-7868-mock",
     "opmanager-mock",
     "oracle-ebs-mock",
+    "oracle-forms-mock",
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
@@ -4796,6 +4797,15 @@ target "oracle-ebs-mock" {
   context    = "../docker/oracle-ebs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-ebs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-forms-mock" {
+  name       = "oracle-forms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-forms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-forms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
