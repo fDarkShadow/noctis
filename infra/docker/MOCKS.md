@@ -1477,6 +1477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opennms-mock
 - opennms/CVE-2015-0975
 
+## openpro-mock
+- openpro/CVE-2008-7087
+
 ## opensis-mock
 - opensis/CVE-2014-8366
 
