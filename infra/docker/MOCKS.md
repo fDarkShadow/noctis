@@ -47,6 +47,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alcatel-omniswitch-mock
 - alcatel-omniswitch/CVE-2002-1272
 
+## alcatel-omnivista-mock
+- alcatel-omnivista/CVE-2016-9796
+
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
 
@@ -58,6 +61,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
+
+## anti-web-mock
+- anti-web/antiweb-write-cgi-file-read
 
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
@@ -111,6 +117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## awstats-mock
 - awstats/CVE-2017-1000501
+
+## awstats-totals-mock
+- awstats-totals/CVE-2008-3922
 
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
@@ -209,8 +218,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-hyperflex-1498-mock
 - cisco-hyperflex/CVE-2021-1498
 
+## cisco-ios-ftp-mock
+- cisco-ios/CVE-2007-2586
+
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
+
+## cisco-prime-1291-mock
+- cisco-prime-infrastructure/CVE-2016-1291
 
 ## cisco-prime-infrastructure-mock
 - cisco-prime-infrastructure/CVE-2016-1289
@@ -463,6 +478,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokeos-mock
 - dokeos/CVE-2013-6341
 
+## dokuwiki-18123-mock
+- dokuwiki/CVE-2017-18123
+
+## dokuwiki-1960-mock
+- dokuwiki/CVE-2009-1960
+
 ## dolibarr-mock
 - dolibarr/dolibarr-404-mult-vuln
 
@@ -522,6 +543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## espocrm-mock
 - espocrm/espocrm-installer-reinstall-xss
+
+## esva-mock
+- esva/CVE-2012-10046
 
 ## etcd-mock
 - general/etcd-unauth
@@ -584,6 +608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortios-ssl-vpn-mock
 - fortios/CVE-2024-21762
 
+## fortios-zebos-mock
+- fortios/CVE-2015-7361
+
 ## fortiweb-25257-mock
 - fortiweb/CVE-2025-25257
 
@@ -612,6 +639,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
+
+## ge-cimplicity-mock
+- ge-cimplicity/CVE-2013-0653
 
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
@@ -704,6 +734,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## httpdx-mock
 - httpdx/CVE-2009-3711
+- httpdx/CVE-2009-4769
+- httpdx/CVE-2009-4770
 
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
@@ -796,6 +828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## izon-telnet-mock
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
+
+## java-rmi-mock
+- java-rmi/rmi-registry-commons-collections-deserialization-rce
 
 ## jboss-7501-mock
 - jboss/CVE-2015-7501
@@ -916,6 +951,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## liferay-mock
 - liferay/CVE-2020-7961
+
+## lightopencms-mock
+- lightopencms/CVE-2009-2223
 
 ## lighttpd-mock
 - lighttpd/lighttpd-host-header-docroot-traversal
@@ -1068,6 +1106,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mqtt-mock
 - general/mqtt-anonymous
 
+## ms4w-mock
+- ms4w/CVE-2012-2950
+
 ## mssql-mock
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials
@@ -1137,6 +1178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscaler-saml-mock
 - netscaler/CVE-2026-3055
 
+## netsweeper-mock
+- netsweeper/CVE-2014-9612
+
 ## nette-mock
 - nette/CVE-2020-15227
 
@@ -1195,8 +1239,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
+## open-ftpd-mock
+- open-ftpd/CVE-2010-2620
+
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
+
+## openemr-mock
+- openemr/CVE-2018-1000020
 
 ## openmrs-mock
 - openmrs/CVE-2018-19276
@@ -1431,6 +1481,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
 
+## scrutinizer-mock
+- scrutinizer/scrutinizer-uploader-file-upload
+
 ## seagate-blackarmor-mock
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
 
@@ -1460,6 +1513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shellshock-mock
 - shellshock/CVE-2014-6271
+
+## sielco-winlog-mock
+- sielco-winlog/winlog-runtime-multiple-vulns
 
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
@@ -1539,7 +1595,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sophos-utm/CVE-2020-25223
 
 ## sophos-web-appliance-mock
+- sophos-web-appliance/CVE-2013-2641
 - sophos-web-appliance/CVE-2013-4983
+
+## spamass-milter-mock
+- spamass-milter/CVE-2010-1132
 
 ## spark-mock
 - general/spark-master-exposed
@@ -1591,6 +1651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## struts-1965-mock
 - struts/CVE-2013-1965
+
+## struts-1966-mock
+- struts/s2-013-s2-014-includeparams-ognl
 
 ## struts-2248-mock
 - struts/struts-s2-016-s2-017-ognl-redirect
@@ -1755,6 +1818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## veeam-mock
 - veeam/CVE-2024-40711
 
+## verizon-fios-mock
+- verizon-fios/fios-g1100-password-salt-disclosure
+
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
 
@@ -1799,6 +1865,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
+
+## web-inf-disclosure-mock
+- generic-http/web-inf-descriptor-disclosure
+
+## webgrind-mock
+- webgrind/CVE-2018-12909
 
 ## webjump-mock
 - webjump/CVE-2009-4892
@@ -1900,6 +1972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## x11-mock
 - general/x11-open
 
+## xhp-cms-mock
+- xhp-cms/CVE-2006-1371
+
 ## xoda-mock
 - xoda/CVE-2012-10045
 
@@ -1948,6 +2023,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
 
+## zpanel-mock
+- zpanel/CVE-2013-2097
+
 ## zte-f460-f660-mock
 - zte-f460-f660/CVE-2014-2321
 
@@ -1956,6 +2034,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zte-zxhn-mock
 - zte-zxhn/CVE-2015-7250
+
+## zte-zxv10-mock
+- zte-zxv10/CVE-2014-0329
+
+## zyxel-28770-mock
+- zyxel/zyxel-export-log-file-read
 
 ## zyxel-30525-mock
 - zyxel/CVE-2022-30525

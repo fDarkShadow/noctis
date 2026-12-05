@@ -5,7 +5,9 @@ feeds use one of the agreed categories, and every feed's category is in the shar
 vocabulary (see CLAUDE.md, "TestDef (YAML)") + every feed sets `category:` and
 `description:` (legacy exception: CATEGORY_EXEMPT) + no NASL / OpenVAS / OID
 provenance in `name`, `description` or finding prose (it is published as-is) + no `condition:` / `code:` reads a
-stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`).
+stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`) +
+no duplicate mapping key in a feed, an inventory or a playbook (YAML keeps the last
+one silently — a missing host-name line once merged two inventory hosts into one).
 
 Run via `task feeds-check` (from infra/). Pass --write to regenerate the lockfile
 after an intentional feed edit — do that as part of the same commit, never separately.
@@ -45,6 +47,60 @@ def load_lockfile() -> dict[str, str]:
         return {}
     with open(LOCKFILE_PATH) as f:
         return json.load(f)
+
+
+class _DupKeyLoader(yaml.SafeLoader):
+    """SafeLoader that records duplicate mapping keys instead of keeping the last."""
+
+
+def _construct_mapping_no_dups(loader, node, deep=False):
+    seen = {}
+    for key_node, _ in node.value:
+        try:
+            key = loader.construct_object(key_node, deep=True)
+            hash(key)
+        except Exception:
+            continue
+        if key in seen:
+            loader.dup_keys.append((key, seen[key], key_node.start_mark.line + 1))
+        else:
+            seen[key] = key_node.start_mark.line + 1
+    return yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
+
+
+_DupKeyLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_mapping_no_dups
+)
+
+
+def infra_yaml_paths() -> list[str]:
+    infra = os.path.join(REPO_ROOT, "infra")
+    return sorted(
+        glob.glob(os.path.join(infra, "inventories", "**", "*.yml"), recursive=True)
+        + glob.glob(os.path.join(infra, "playbooks", "*.yml"))
+    )
+
+
+def check_duplicate_keys(paths: list[str]) -> list[str]:
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        with open(path) as f:
+            loader = _DupKeyLoader(f)
+            loader.dup_keys = []
+            try:
+                loader.get_single_data()
+            except yaml.YAMLError as e:
+                errors.append(f"{rel}: YAML parse error: {e}")
+                continue
+            finally:
+                loader.dispose()
+        for key, first, again in loader.dup_keys:
+            errors.append(
+                f"{rel}:{again}: duplicate key `{key}` (first at line {first}) — "
+                "YAML keeps only the last one; a missing host-name line?"
+            )
+    return errors
 
 
 def check_uid_uniqueness(paths: list[str]) -> list[str]:
@@ -501,6 +557,7 @@ def main() -> int:
     errors.extend(check_provenance(feed_paths() + common_paths()))
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
+    errors.extend(check_duplicate_keys(feed_paths() + common_paths() + infra_yaml_paths()))
 
     if errors:
         print(f"feeds-check: {len(errors)} problem(s):", file=sys.stderr)
@@ -508,7 +565,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, no duplicate YAML keys in feeds / inventories / playbooks.")
     return 0
 
 

@@ -1,0 +1,10 @@
+---
+- name: "scrutinizer-uploader-file-upload — Plixer Scrutinizer unauthenticated /d4d/uploader.php file upload"
+  hosts: scrutinizer_uploader_file_upload
+  gather_facts: false
+  vars:
+    cve_id: "scrutinizer-uploader-file-upload"
+    expected_cves: ["CVE-2012-2627", "CVE-2012-2626", "CVE-2012-3848"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/scrutinizer/scrutinizer-uploader-file-upload.yaml"
+  roles:
+    - common_docker
