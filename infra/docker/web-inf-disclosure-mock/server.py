@@ -2,10 +2,15 @@
 """/WEB-INF/web.xml deployment-descriptor disclosure mock.
 
 WEBINF_MODE:
-  vuln           GET /WEB-INF/web.xml serves the descriptor (plain web server
-                 publishing an exploded webapp)
-  vuln_webadmin  only /WebAdmin/WEB-INF/web.xml is served (NetWare Web Manager)
-  vuln_static    only /static/WEB-INF/web.xml is served (Grails Resources plugin)
+  vuln           only /static/WEB-INF/web.xml is served (Grails Resources
+                 plugin, CVE-2014-0053 / -2857 / -2858)
+  vuln_webadmin  only /WebAdmin/WEB-INF/web.xml is served (NetWare Web Manager,
+                 CVE-2004-2734)
+  vuln_root      GET /WEB-INF/web.xml serves the descriptor (plain web server
+                 publishing an exploded webapp — no CVE); the descriptor uses a
+                 multi-line opening tag, CRLF line ends and trailing blanks
+  ctrl_reset     like vuln_root, but the absent-file control request gets its
+                 connection closed without a reply: fail-closed → no finding
   blanket        any URL containing "WEB-INF/web.xml" gets the descriptor
                  (honeypot-style responder: the absent-file control must
                  suppress the finding)
@@ -46,10 +51,24 @@ NOT_FOUND = """<html><head><title>404 Not Found</title></head><body>
 </body></html>
 """
 
+# Real-world layout variant: attributes on the lines after "<web-app", CRLF,
+# trailing blanks, compact one-line <servlet> elements.
+WEB_XML_ROOT = (
+    '<?xml version="1.0" encoding="UTF-8"?>\r\n'
+    "<web-app \r\n"
+    '    xmlns="http://java.sun.com/xml/ns/javaee"\r\n'
+    '    version="2.5">\r\n'
+    "  <context-param><param-name>secret</param-name>"
+    "<param-value>NOCTIS_SECRET_MUST_NOT_LEAK</param-value></context-param>\r\n"
+    "  <servlet><servlet-name>a</servlet-name><servlet-class>A</servlet-class></servlet>\r\n"
+    "</web-app>  \r\n"
+)
+
 SERVED = {
-    "vuln": "/WEB-INF/web.xml",
-    "vuln_webadmin": "/WebAdmin/WEB-INF/web.xml",
-    "vuln_static": "/static/WEB-INF/web.xml",
+    "vuln": ("/static/WEB-INF/web.xml", WEB_XML),
+    "vuln_webadmin": ("/WebAdmin/WEB-INF/web.xml", WEB_XML),
+    "vuln_root": ("/WEB-INF/web.xml", WEB_XML_ROOT),
+    "ctrl_reset": ("/WEB-INF/web.xml", WEB_XML_ROOT),
 }
 
 
@@ -68,8 +87,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
-        if MODE in SERVED and path == SERVED[MODE]:
-            self._send(200, WEB_XML, "application/xml")
+        if MODE == "ctrl_reset" and "noctis-absent" in path:
+            self.close_connection = True
+            return
+        if MODE in SERVED and path == SERVED[MODE][0]:
+            self._send(200, SERVED[MODE][1], "application/xml")
         elif MODE == "blanket" and "WEB-INF/web.xml" in path:
             self._send(200, WEB_XML, "application/xml")
         elif path == "/":

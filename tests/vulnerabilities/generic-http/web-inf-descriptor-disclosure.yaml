@@ -16,19 +16,27 @@
 # Detection (QoD 75 — read-only proof that the protected file is served):
 #   for each base path ("", /WebAdmin, /static):
 #   1. GET <base>/WEB-INF/web.xml;
-#   2. hit = HTTP 200 AND the body carries an opening descriptor element line
-#      (<web-app ...>, <servlet>, <servlet-mapping>) and, after it, the matching
-#      closing element line (the NASL's base + extra patterns);
+#   2. hit = HTTP 200 AND the body carries an opening descriptor element at the
+#      start of a line (<web-app ...>, <servlet>, <servlet-mapping>, optionally
+#      namespace-prefixed, attributes on the next line allowed) and, after it,
+#      a closing one at the end of a line (the NASL's base + extra patterns,
+#      widened to multi-line opening tags, trailing blanks, tabs, prefixes and
+#      one-line descriptors, XML declaration included);
 #   3. control (fail-closed): GET <base>/WEB-INF/web.xml.noctis-absent-<token>
 #      — a file that cannot exist. A blanket responder / honeypot that answers
 #      every "WEB-INF/web.xml" URL with a descriptor also answers this one, and
 #      is not reported. A control that gets no reply at all is not counted as
 #      a clean control either: nothing is reported for that base path.
+#   4. the finding carries the CVE of the product behind the path that leaked:
+#      /WebAdmin → CVE-2004-2734, /static → the three Grails CVEs, web root →
+#      no CVE (a misconfigured plain web server proves neither product).
 #
 # Better than the OpenVAS NASL:
 #   - also tries the Grails Resources plugin `/static` prefix (the plugin's
 #     default `grails.resources.uri.prefix`), the very path CVE-2014-0053 is
 #     about — the NASL only tries "/", "/WebAdmin" and its CGI dirs;
+#   - per-path CVE attribution (the NASL reports all four CVEs for any hit);
+#   - wider element patterns (see 2.) — fewer misses on real descriptors;
 #   - requires HTTP 200 (the NASL ignores the status, so an error page quoting
 #     XML can match) and the absent-file control above (no blanket-responder FP);
 #   - the NASL pastes 1500 bytes of the descriptor into its report; web.xml can
@@ -50,8 +58,11 @@ description: |
   Resources plugin before 1.2.6 under /static). The test requests
   /WEB-INF/web.xml at the web root, under /WebAdmin and under /static, and
   reports a finding when the reply is HTTP 200 and contains a real deployment
-  descriptor (an opening and a matching closing <web-app>, <servlet> or
-  <servlet-mapping> element). A control request for a file name that cannot
+  descriptor (an opening and a closing <web-app>, <servlet> or
+  <servlet-mapping> element). A hit under /WebAdmin is reported as
+  CVE-2004-2734, a hit under /static as the Grails Resources plugin CVEs, and a
+  hit at the web root (a web server publishing the application directory
+  as-is) without a CVE. A control request for a file name that cannot
   exist in the same directory must not return a descriptor, so servers that
   answer every such URL with the same content are not reported. Only the name
   of the descriptor's root element is quoted in the evidence, never its content.
@@ -116,7 +127,7 @@ steps:
   - id: descriptor-check
     action: match
     source: desc_resp.body
-    pattern: '(?m)^[ \t]*<(web-app|servlet|servlet-mapping)(?: [^\r\n]+|>\r?$)(?s:.*)^[ \t]*</(?:web-app|servlet|servlet-mapping)>\r?$'
+    pattern: '(?m)^[ \t]*(?:<\?xml[^\r\n>]*\?>[ \t]*)?<(?:[A-Za-z][A-Za-z0-9_.-]*:)?(web-app|servlet|servlet-mapping)(?:[ \t>]|\r?$)(?s:.*)</(?:[A-Za-z][A-Za-z0-9_.-]*:)?(?:web-app|servlet|servlet-mapping)>[ \t]*\r?$'
     condition: "desc_resp.status == 200"
     store_as: desc_m
 
@@ -136,7 +147,7 @@ steps:
   - id: control-check
     action: match
     source: ctrl_resp.body
-    pattern: '(?m)^[ \t]*<(?:web-app|servlet|servlet-mapping)(?: [^\r\n]+|>\r?$)(?s:.*)^[ \t]*</(?:web-app|servlet|servlet-mapping)>\r?$'
+    pattern: '(?m)^[ \t]*(?:<\?xml[^\r\n>]*\?>[ \t]*)?<(?:[A-Za-z][A-Za-z0-9_.-]*:)?(?:web-app|servlet|servlet-mapping)(?:[ \t>]|\r?$)(?s:.*)</(?:[A-Za-z][A-Za-z0-9_.-]*:)?(?:web-app|servlet|servlet-mapping)>[ \t]*\r?$'
     condition: "desc_m.matched == true && ctrl_resp.status == 200"
     store_as: ctrl_m
 
@@ -153,16 +164,55 @@ steps:
       v
     store_as: verdict
 
-  # ── 4. Report ──────────────────────────────────────────────────────────
-  - id: descriptor-disclosed
+  # ── 4. Report — one finding step per base path, so each hit carries the
+  # CVE(s) of the product that exposes that path. A root hit proves neither
+  # product (plain web server publishing an exploded webapp): no CVE.
+  - id: disclosed-webadmin
     action: match
     source: verdict
     pattern: "^DESCRIPTOR_DISCLOSED "
+    condition: "webinf_base == \"/WebAdmin\""
     on_match:
       finding:
+        cves: [CVE-2004-2734]
+        severity: high
         confidence_delta: 0.60
         qod: 75
-        title: "/WEB-INF/web.xml deployment descriptor disclosed at {{webinf_base}}/WEB-INF/web.xml"
+        title: "Novell Web Manager /WebAdmin/WEB-INF/web.xml Deployment Descriptor Disclosure"
         evidence: "GET {{webinf_base}}/WEB-INF/web.xml returned HTTP 200 with the web application's deployment descriptor ({{verdict}}); a control request for an absent file in the same directory (HTTP {{ctrl_resp.status}}) did not."
-        remediation: "Never publish the content of /WEB-INF/ or /META-INF/: on Novell NetWare 6.5 apply the Web Manager fix that makes webadmin-apache.conf protect the WEB-INF folder; for Grails, upgrade the Resources plugin to 1.2.6 or later (or set grails.resources.adhoc.excludes = ['**/WEB-INF/**', '**/META-INF/**']); otherwise do not point a plain web server's document root at an exploded web application."
+        remediation: "Apply the Novell Web Manager fix so that webadmin-apache.conf protects the WEB-INF folder of /WebAdmin (the Alias and the access-control block must name the same path), or block /WebAdmin/WEB-INF/ in the web server configuration."
+      stop: true
+
+  - id: disclosed-grails-static
+    action: match
+    source: verdict
+    pattern: "^DESCRIPTOR_DISCLOSED "
+    condition: "webinf_base == \"/static\""
+    on_match:
+      finding:
+        cves: [CVE-2014-0053, CVE-2014-2857, CVE-2014-2858]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.60
+        qod: 75
+        title: "Grails Resources Plugin /static/WEB-INF/web.xml Deployment Descriptor Disclosure"
+        evidence: "GET {{webinf_base}}/WEB-INF/web.xml returned HTTP 200 with the web application's deployment descriptor ({{verdict}}); a control request for an absent file in the same directory (HTTP {{ctrl_resp.status}}) did not."
+        remediation: "Upgrade the Grails Resources plugin to 1.2.6 or later, or set grails.resources.adhoc.excludes = ['**/WEB-INF/**', '**/META-INF/**'], and redeploy the application."
+      stop: true
+
+  - id: disclosed-root
+    action: match
+    source: verdict
+    pattern: "^DESCRIPTOR_DISCLOSED "
+    condition: "webinf_base == \"\""
+    on_match:
+      finding:
+        cves: []
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.60
+        qod: 75
+        title: "/WEB-INF/web.xml Deployment Descriptor Served at the Web Root"
+        evidence: "GET {{webinf_base}}/WEB-INF/web.xml returned HTTP 200 with the web application's deployment descriptor ({{verdict}}); a control request for an absent file in the same directory (HTTP {{ctrl_resp.status}}) did not."
+        remediation: "Do not publish an exploded web application with a plain web server (document root pointed at the webapp directory), or deny every request under /WEB-INF/ and /META-INF/ in its configuration; serve the application from a servlet container."
       stop: true
