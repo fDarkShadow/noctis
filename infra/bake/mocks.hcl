@@ -207,6 +207,7 @@ group "default" {
     "ftp-mock",
     "ftpd-glob-mock",
     "fusion-sbx-mock",
+    "ge-cimplicity-mock",
     "generic-http-dir-trav-mock",
     "geoserver-mock",
     "gitlab-4191-mock",
@@ -2478,6 +2479,15 @@ target "fusion-sbx-mock" {
   context    = "../docker/fusion-sbx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fusion-sbx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ge-cimplicity-mock" {
+  name       = "ge-cimplicity-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ge-cimplicity-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ge-cimplicity-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
