@@ -398,6 +398,7 @@ group "default" {
     "ofbiz-mock",
     "oim-mock",
     "op5-monitor-mock",
+    "open-ftpd-mock",
     "open-web-analytics-mock",
     "openmrs-mock",
     "opennms-mock",
@@ -4154,6 +4155,15 @@ target "op5-monitor-mock" {
   context    = "../docker/op5-monitor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/op5-monitor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-ftpd-mock" {
+  name       = "open-ftpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-ftpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-ftpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
