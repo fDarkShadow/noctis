@@ -364,6 +364,7 @@ group "default" {
     "linksys-mock",
     "livelycart-mock",
     "livewire-mock",
+    "livezilla-mock",
     "loadmaster-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
@@ -3975,6 +3976,15 @@ target "livewire-mock" {
   context    = "../docker/livewire-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/livewire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "livezilla-mock" {
+  name       = "livezilla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/livezilla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/livezilla-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
