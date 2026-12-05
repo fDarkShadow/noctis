@@ -5,8 +5,9 @@
 # DOKUWIKI_MODE
 #   vuln    : <DOKUWIKI_DIR>/doku.php include()s every config_cascade[main]
 #             [default][] path that exists (like inc/init.php does when the
-#             request pre-fills the global): the file content is printed
-#             before the wiki page. A path that does not exist is skipped
+#             request pre-fills the global): the file content is printed,
+#             then the "DokuWiki Setup Error" page (the real config is no
+#             longer loaded). A path that does not exist is skipped
 #             (file_exists() check) and only the page is returned.
 #   patched : 2009-02-14b — $config_cascade is reset before use, so the
 #             parameter is ignored and only the page is returned.
@@ -70,6 +71,16 @@ PAGE = (
     "<h1>Welcome to your new DokuWiki</h1>\n"
     "</div>\n</body>\n</html>\n"
 )
+# Real 2009-02-14: the injected array replaces the whole cascade, so
+# conf/dokuwiki.php is never loaded, $conf['savedir'] is empty and
+# init_paths() calls nice_die() after the included file was printed.
+SETUP_ERROR = (
+    "<html>\n<head><title>DokuWiki Setup Error</title></head>\n<body style=\"font-family: Arial, sans-serif\">\n"
+    "<div style=\"width:60%; margin: auto; background-color: #fcc; border: 1px solid #faa; padding: 0.5em 1em;\">\n"
+    "<h1 style=\"font-size: 120%\">DokuWiki Setup Error</h1>\n"
+    "<p>The datadir ('pages') does not exist, isn't accessible or writable. You should check your config and permission settings. Or maybe you want to <a href=\"install.php\">run the installer</a>?</p>\n"
+    "</div>\n</body>\n</html>\n"
+)
 
 
 def lookup(path):
@@ -103,13 +114,15 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, PASSWD + PAGE)
             return
         out = ""
+        injected = False
         if MODE == "vuln":
             for k, v in parse_qsl(parts.query, keep_blank_values=True):
                 if k == PARAM:
+                    injected = True
                     content = lookup(v)
                     if content is not None:
                         out += content
-        self._send(200, out + PAGE)
+        self._send(200, out + (SETUP_ERROR if injected else PAGE))
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
