@@ -289,6 +289,7 @@
   "httpdx/CVE-2009-4769.yaml": "245a76bf1072ad08979265d3629a54a2c5ba2897409b27d98bd261973dbbf060",
   "httpdx/CVE-2009-4770.yaml": "867732a901d3b921ad50fc024fa11c3c31c967c370d7dda2145953d15646b6f4",
   "hugegraph/CVE-2024-27348.yaml": "c45d7553d42004738661b2a6d3b4bcd05b5b7b2aa809644569d45515b9168ab7",
+  "hughes-satellite-modem/CVE-2016-9497.yaml": "cdd65999262e4a7722a34db5d2315391e957df1c014d043a463302bc22728e08",
   "humax/humax-hg100r-gatewaysettings-download.yaml": "fd501f85f1765bdeadb2e1e8c3ca02208807b56e12a69be8765cf17382671989",
   "iball/iball-baton-password-cgi-auth-bypass.yaml": "859a17ce4a297dcc94844ba1cb61e2d3831ae77cbace63b089a20d1682480469",
   "ibm-platform-symphony/CVE-2013-5400.yaml": "365f03fa16c4056cacf6e7203503ab6cf90334d3d4986cdfee0152ad1330213a",

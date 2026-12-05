@@ -762,6 +762,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
 
+## hughes-modem-mock
+- hughes-satellite-modem/CVE-2016-9497
+
 ## humax-hg100r-mock
 - humax/humax-hg100r-gatewaysettings-download
 

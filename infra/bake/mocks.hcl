@@ -250,6 +250,7 @@ group "default" {
     "hpux-ftpd-mock",
     "httpdx-mock",
     "hugegraph-mock",
+    "hughes-modem-mock",
     "humax-hg100r-mock",
     "iball-baton-mock",
     "ibm-symphony-mock",
@@ -2891,6 +2892,15 @@ target "hugegraph-mock" {
   context    = "../docker/hugegraph-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hugegraph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hughes-modem-mock" {
+  name       = "hughes-modem-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hughes-modem-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hughes-modem-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
