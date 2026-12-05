@@ -15,6 +15,9 @@ vuln:    pre-fix fileRequestHandler(): function_exists($_REQUEST['function']) �
          echo json_encode($function($_REQUEST['args'])) — any PHP function, no auth.
 patched: fixed handler: only whitelisted functions for an authenticated user,
          otherwise die_freepbx("../view/not allowed").
+FREEPBX_AUTHTYPE=database (default none): like FreePBX's default GUI auth, the
+         handler only runs when the same request carries valid username/password
+         ($_REQUEST, query or form body); otherwise the login page is shown.
 """
 import base64
 import hashlib
@@ -155,13 +158,27 @@ PHP_FUNCS = {
     "strlen": lambda a: len(a.encode()),
 }
 
+AUTHTYPE = os.environ.get("FREEPBX_AUTHTYPE", "none")
+GUI_ADMIN_USERNAME = "admin"
+GUI_ADMIN_PASSWORD = "Pbx&Adm1n 2014"
+
 NOT_ALLOWED = "<h1>FATAL ERROR</h1>\n<h3>../view/not allowed</h3>\n"
 
 
-def api_handler(query):
+GUI_LOGIN = "<form id='loginform' method='post'><input type='text' name='username'><input type='password' name='password'></form>"
+
+
+def api_handler(query, body=""):
     q = parse_qs(query, keep_blank_values=True)
+    for k, v in parse_qs(body, keep_blank_values=True).items():
+        q[k] = v   # $_REQUEST: POST overrides GET (request_order "GP")
     if q.get("handler", [""])[0] != "api":
         return None
+    if AUTHTYPE == "database":
+        if (q.get("username", [""])[0] != GUI_ADMIN_USERNAME
+                or q.get("password", [""])[0] != GUI_ADMIN_PASSWORD):
+            # gui_auth.php sets $no_auth → handler skipped, login page shown.
+            return 200, PAGE.format(nav="", content=GUI_LOGIN), "text/html; charset=utf-8"
     fn = q.get("function", [""])[0]
     args = q.get("args", [""])[0]
     if not VULN_MODE:
@@ -189,7 +206,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path, _, query = self.path.partition("?")
         if path == "/admin/config.php":
-            res = api_handler(query)
+            body = ""
+            if self.command == "POST":
+                n = int(self.headers.get("Content-Length") or 0)
+                body = self.rfile.read(n).decode("latin-1") if n else ""
+            res = api_handler(query, body)
             if res is None:
                 self._send(200, PAGE.format(nav="", content="<h2>FreePBX Administration</h2>"))
             else:
