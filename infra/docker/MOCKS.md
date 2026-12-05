@@ -1876,6 +1876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trombinoscope-mock
 - trombinoscope/CVE-2012-4282
 
+## trustport-webfilter-mock
+- trustport/CVE-2013-5301
+
 ## twonky-mock
 - twonky/CVE-2025-13315
 
