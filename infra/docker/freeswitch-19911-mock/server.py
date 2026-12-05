@@ -15,8 +15,9 @@ real install) as checked against a real FreeSWITCH 1.11.3 with the module loaded
 - When auth-realm/auth-user/auth-pass are set (the shipped xml_rpc.conf.xml
   sets freeswitch / works), a request without matching Basic credentials gets
   the Abyss 401 page with `WWW-Authenticate: Basic realm="freeswitch"`.
-- Since 1.10.x, vars.xml ships `disable_system_api_commands=true`: `system`
-  is then not registered and the module answers "INVALID COMMAND!".
+- With `disable_system_api_commands=true` in vars.xml (hardened installs; not
+  the upstream vanilla default) `system` is not registered and the module
+  answers "INVALID COMMAND!".
 
 The mock only "executes" the benign proof the feed sends, `echo NOCTIS$((a+b))`,
 by computing the sum; any other command prints nothing.
@@ -25,7 +26,7 @@ FREESWITCH_MODE:
   vuln            no auth configured, system API enabled        -> QoD 97
   vuln_defaultpw  auth enabled with the shipped freeswitch/works -> QoD 97
   patched         auth enabled with a changed password           -> clean
-  patched_nosys   no auth, but system API disabled (modern default) -> clean
+  patched_nosys   no auth, but system API disabled (hardened)       -> clean
 """
 import base64
 import os
