@@ -60,6 +60,7 @@ group "default" {
     "bluekeep-mock",
     "boa-camera-mock",
     "bofra-mock",
+    "brother-debut-mock",
     "brother-mock",
     "buffalo-20090-mock",
     "ca-license-mock",
@@ -1217,6 +1218,15 @@ target "bofra-mock" {
   context    = "../docker/bofra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bofra-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brother-debut-mock" {
+  name       = "brother-debut-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brother-debut-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brother-debut-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

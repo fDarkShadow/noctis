@@ -1,0 +1,104 @@
+# Debut embedded httpd <= 1.20 (Brother printers) — denial of service,
+# CVE-2017-12568 (request flood hangs the printer) and CVE-2017-16249 (one
+# malformed POST hangs the web server until it answers 500).
+#
+# Ported from OpenVAS/Greenbone NASL 2017/gb_debut_dos_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.140295, GPL-2.0-only), which reports
+# `debut/([0-9.]+)` <= 1.20 found anywhere in the response headers.
+#
+# Same version scope as the NASL (1.20 and older; 1.30 and later are not
+# reported). Better than the NASL: only Server: lines of the header block are
+# searched, case-insensitively (a "debut/" string in a cookie, a Location or the
+# body is ignored), the version is compared numerically (1.20.0 counts as 1.20,
+# 1.20.1 does not), raw tcp_connect so a non-conformant embedded reply is not
+# dropped by an HTTP client, and HTTPS services are covered too.
+#
+# No benign proof exists: both bugs are denials of service, so confirming them
+# would hang the printer and block print jobs. This feed never sends the
+# malformed POST nor a request flood: one plain GET / only.
+uid: 23b1130f-d5e1-4c39-9d6c-bfb2d90d0260
+name: "Debut embedded httpd <= 1.20 (Brother printers) Denial of Service"
+description: |
+  The Debut embedded web server shipped in Brother printers and multifunction
+  devices, up to version 1.20, can be made to hang by a remote unauthenticated
+  attacker: a single malformed HTTP POST request blocks the web server until it
+  eventually answers with an HTTP 500 error (CVE-2017-16249), and a large amount
+  of HTTP traffic hangs the printer (CVE-2017-12568). While the server is hung,
+  the web interface is unreachable and network print jobs are blocked.
+
+  The test sends one plain `GET / HTTP/1.0` request (over TLS on HTTPS services),
+  reads the `Server:` response header and reports the host when it advertises
+  `debut/1.20` or an older Debut version. Later releases (such as `debut/1.30`)
+  and other servers are not reported.
+
+  This is a version check, on purpose: the only way to confirm the flaw is to send
+  the denial-of-service request itself, which would hang the device, so it is
+  never sent. The test only reads the response headers of the home page.
+cves: [CVE-2017-12568, CVE-2017-16249]
+cvss: 7.5
+severity: high
+confidence_base: 0.30
+category: exposure
+tags: [brother, debut, printer, iot, dos, version-check, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2017-12568"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2017-16249"
+  - "https://gist.github.com/zaee-k/de42a5d40661f9b6123a65c13e82aac8"
+  - "https://www.exploit-db.com/exploits/43119"
+  - "OpenVAS/Greenbone NASL 2017/gb_debut_dos_vuln.nasl (GPL-2.0-only)"
+
+steps:
+  # 1 — one plain request; only its response headers are used.
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: resp
+
+  # 2 — look for debut/<version> in every Server: header of the header block,
+  #     and compare it with 1.20 numerically.
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      let out = #{ vulnerable: false, version: "", server: "" };
+      if type_of(resp.banner) == "string" {
+        let head = resp.banner;
+        let cut = stridx(head, "\r\n\r\n");
+        if cut < 0 { cut = stridx(head, "\n\n"); }
+        if cut >= 0 { head = substr(head, 0, cut); }
+        for raw in split(head, "\n") {
+          let line = eregmatch("^server:[ \\t]*([^\\r]*)", raw, true);
+          if line.len() < 2 { continue; }
+          let m = eregmatch("(^|[^a-z])debut/([0-9]+)\\.([0-9]+)((\\.[0-9]+)*)", line[1], true);
+          if m.len() < 5 { continue; }
+          let major = int(m[2]);
+          let minor = int(m[3]);
+          let rest = m[4];
+          let extra_zero = rest == "" || ereg("^(\\.0+)+$", rest);
+          let vuln = major < 1 || (major == 1 && minor < 20) || (major == 1 && minor == 20 && extra_zero);
+          if !vuln { continue; }
+          out.vulnerable = true;
+          out.version = m[2] + "." + m[3] + rest;
+          out.server = line[1];
+          break;
+        }
+      }
+      out
+
+  - id: vulnerable_version
+    action: match
+    condition: "ver.vulnerable == true"
+    source: ver.version
+    pattern: "^[0-9]"
+    on_match:
+      stop: true
+      finding:
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "Server header '{{ver.server}}': Debut embedded httpd {{ver.version}} is 1.20 or older (hang via a malformed POST or a request flood; not sent, it would hang the device)."
+        remediation: "Update the printer firmware to a release whose web server reports Debut 1.30 or later, and restrict access to the printer's web interface to trusted management hosts."
