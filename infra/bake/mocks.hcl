@@ -471,6 +471,7 @@ group "default" {
     "sap-solman-6207-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
+    "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "sendmail-mock",
     "servicenow-fileread-mock",
@@ -4785,6 +4786,15 @@ target "screenconnect-mock" {
   context    = "../docker/screenconnect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/screenconnect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "scrutinizer-mock" {
+  name       = "scrutinizer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scrutinizer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scrutinizer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

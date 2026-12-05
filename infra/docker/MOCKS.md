@@ -1437,6 +1437,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
 
+## scrutinizer-mock
+- scrutinizer/scrutinizer-uploader-file-upload
+
 ## seagate-blackarmor-mock
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
 
