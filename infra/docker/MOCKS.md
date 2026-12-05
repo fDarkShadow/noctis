@@ -1999,6 +1999,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - synology/CVE-2024-50630
 - synology/beestation-sa-24-23
 
+## syntax-desktop-mock
+- syntax-desktop/CVE-2009-0448
+
 ## sysaid-mock
 - sysaid/CVE-2015-2996
 
