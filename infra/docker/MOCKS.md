@@ -1172,6 +1172,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mysql-mock
 - mysql/CVE-2012-2122
+- mysql/CVE-2017-3599
 
 ## n8n-mock
 - n8n/CVE-2025-68613
