@@ -488,6 +488,7 @@ group "default" {
     "papercut-mock",
     "password-protect-mock",
     "payara-mock",
+    "pbboard-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-mock",
@@ -5055,6 +5056,15 @@ target "payara-mock" {
   context    = "../docker/payara-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/payara-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pbboard-mock" {
+  name       = "pbboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pbboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pbboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
