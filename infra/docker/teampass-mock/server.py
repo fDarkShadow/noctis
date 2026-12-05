@@ -65,7 +65,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _session(self, jar, create):
-        """PHP session_start() through TeamPass's encrypted handler."""
+        """PHP session_start(): plain (2.1.19) or TeamPass's encrypted handler (2.1.20)."""
         out = []
         key = jar.get("KEY_PHPSESSID", "") if ENCRYPTED else "-"
         if ENCRYPTED and ":" not in key:
