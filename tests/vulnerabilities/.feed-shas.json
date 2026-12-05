@@ -552,6 +552,7 @@
   "sonicwall-sra/CVE-2019-7481.yaml": "1e64ed6191a8701538c18c9f9864c0957256cdcad1a61e585d8f978cc6dfbc3a",
   "sonicwall-sslvpn/CVE-2024-53704.yaml": "8101b749ff35a8b83fcc287116311fcd0799acfc8f3d686acbf2d4e83dfb395c",
   "sophos-utm/CVE-2020-25223.yaml": "0a8ed7147b7d125ac276eaa47804d26cd89c0723d183845e81aed85a8a062e74",
+  "sophos-web-appliance/CVE-2013-2641.yaml": "b728205d63f7d025a8d62d7c7877fd66e78946a168b992f43cd7dec0a7756ae7",
   "sophos-web-appliance/CVE-2013-4983.yaml": "aac756bbb8535a220b098ee90e890a974dfbee69dcb7a29621a2714def23c576",
   "spamass-milter/CVE-2010-1132.yaml": "ba6385e9d9e2fff071fbf05c9f219a9c083024af836d096bfefcda817ebd662d",
   "splunk/CVE-2026-20253.yaml": "5a7a060c580ad5970c98d45420fa3997244f287ad5134aa3dd8def8205a43e32",
