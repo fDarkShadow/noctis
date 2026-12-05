@@ -301,7 +301,7 @@
   "interspire-iem/CVE-2017-14322.yaml": "2ca8c8c8e5f1138d0954d09b8824e398e0b4e338c55d29ec0e6eaaca797986f6",
   "invision-power-board/CVE-2012-5692.yaml": "eb77b68ac26510aabc17004ac13308b3edf60df9597222c234922a3fbde1a96e",
   "ipmi/ipmi-cipher-zero-auth-bypass.yaml": "31a2de732f5be1ee8e39f49448183a969f56f0586590ac505e5186f85010bee1",
-  "ipmi/ipmi-default-credentials.yaml": "97201467946af837d27ad1f1902dad27a7353ddf1fe637d671751eddc799e149",
+  "ipmi/ipmi-default-credentials.yaml": "073098f9254e4e0edae05d77d43e02c52dc6951a47e5a20c28fd3f050c4fcbce",
   "ivanti-csa/CVE-2021-44529.yaml": "623ab0fb05895f9690622c7d86733710cd94c0345baecc80719933c533b0696c",
   "ivanti-csa/CVE-2024-8963.yaml": "f07c03d98ad3cc92f90419de0ee95dc73b5a0940a714bf16e343888583fabd17",
   "ivanti-epm/CVE-2024-29824.yaml": "4f70bfa450935935b82c71ca86aad71ef24c7eb4298f26ebac900e987074a7d5",

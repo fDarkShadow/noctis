@@ -84,7 +84,8 @@ fn decode_hex_strict(s: &str) -> Option<Vec<u8>> {
         .chars()
         .filter(|c| !c.is_whitespace() && *c != ':')
         .collect();
-    if !cleaned.len().is_multiple_of(2) {
+    // Non-ASCII input would split a char in the byte slicing below (panic).
+    if !cleaned.len().is_multiple_of(2) || !cleaned.bytes().all(|b| b.is_ascii_hexdigit()) {
         return None;
     }
     let mut out = Vec::with_capacity(cleaned.len() / 2);
@@ -167,6 +168,8 @@ mod tests {
         assert_eq!(strlen_of(r#"hmac_sha1_hex("ff00", "80ff")"#), 40);
         assert_eq!(eval_str(r#"hmac_sha1_hex("zz", "00")"#), "");
         assert_eq!(eval_str(r#"hmac_sha1_hex("00", "0")"#), "");
+        // Non-ASCII input is malformed, not a panic.
+        assert_eq!(eval_str(r#"hmac_sha1_hex("a\u00e90", "00")"#), "");
     }
 
     fn strlen_of(code: &str) -> usize {
