@@ -20,6 +20,9 @@ SERVU_MODE
 SERVU_DISK         "xp" (default: C:\\windows\\win.ini), "nt" (only
                    C:\\winnt\\win.ini) or "boot" (only C:\\boot.ini) — which
                    system file exists, to exercise every probed path.
+SERVU_HOME_ROOT=1  the account's home directory is the drive root C:\\ (an
+                   admin account): even a fixed server serves
+                   windows/win.ini, through "..:" and plain "../" alike.
 SERVU_SLASH_ONLY=1 only "/" separates segments (backslashes are kept in
                    the name): the "\\" payloads miss, the "/" one hits.
 SERVU_USER / SERVU_PASS  a named account; when set, anonymous is refused.
@@ -68,7 +71,7 @@ elif DISK == "boot":
     DRIVE["boot.ini"] = BOOT_INI
 else:
     DRIVE["windows/win.ini"] = WIN_INI
-HOME = ["ftproot", "public"]
+HOME = [] if os.environ.get("SERVU_HOME_ROOT", "") == "1" else ["ftproot", "public"]
 
 # One shared passive listener; a session drains stale connections on PASV.
 _pasv_lock = threading.Lock()
