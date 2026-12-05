@@ -1813,6 +1813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tapestry-mock
 - tapestry/CVE-2021-27850
 
+## tautulli-mock
+- tautulli/tautulli-image-path-traversal
+
 ## tbk-dvr-mock
 - tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721

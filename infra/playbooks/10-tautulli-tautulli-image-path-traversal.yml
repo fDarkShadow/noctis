@@ -1,0 +1,11 @@
+---
+- name: "CVE-2025-58760 / CVE-2025-58761 — Tautulli unauthenticated path traversal in image endpoints"
+  hosts: tautulli_image_path_traversal
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2025-58760 / CVE-2025-58761"
+    # Per-host override: the single-endpoint hosts assert the one CVE they prove.
+    expected_cves: "{{ tautulli_expected_cves | default(['CVE-2025-58760', 'CVE-2025-58761']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tautulli/tautulli-image-path-traversal.yaml"
+  roles:
+    - common_docker
