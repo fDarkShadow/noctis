@@ -31,6 +31,8 @@ BISON_USER / BISON_PASS  a named account; when set, anonymous is refused.
 BISON_PASV_ADDR    address announced in the 227 reply (default 10.0.0.5:
                    a NATed server — the feed ignores it).
 BISON_REPLY_DELAY  seconds before every reply (greeting included).
+BISON_PRELIM_150=1  a missing file gets "150" then "550" (preliminary reply
+                   before the refusal) instead of a direct 550.
 BISON_GREETING_PAUSE  seconds between the first greeting line and the rest
                    (a greeting read before its final "220 " line).
 """
@@ -51,6 +53,7 @@ ACCOUNT_USER = os.environ.get("BISON_USER", "")
 ACCOUNT_PASS = os.environ.get("BISON_PASS", "")
 PASV_ADDR = os.environ.get("BISON_PASV_ADDR", "10.0.0.5")
 REPLY_DELAY = float(os.environ.get("BISON_REPLY_DELAY", "0"))
+PRELIM_150 = os.environ.get("BISON_PRELIM_150", "") == "1"
 GREETING_PAUSE = float(os.environ.get("BISON_GREETING_PAUSE", "0"))
 
 if GREETING_KIND == "other":
@@ -196,6 +199,8 @@ def session(conn):
                 body = DRIVE.get(resolve(arg))
             base = re.split(r"[\\/]", arg)[-1]
             if body is None:
+                if PRELIM_150:
+                    send(f"150 Opening ASCII mode data connection for {base}.\r\n")
                 send(f"550 {base}: No such file or directory.\r\n")
                 pasv_ready = False
                 continue
