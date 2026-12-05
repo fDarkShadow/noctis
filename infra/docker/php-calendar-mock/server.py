@@ -18,15 +18,23 @@
 # PHPCAL_MODE
 #   vuln       : 1.1 before configuration (no config.php) — configfile included.
 #   patched    : 2.0 — the update scripts were removed (404).
-#   configured : 1.1 with a config.php — the scripts would run the upgrade; the
-#                mock prints "Database updated" and logs UPGRADE-RAN to stderr,
-#                so a run shows whether the feed touched them.
+#   configured : 1.1 with a config.php — the scripts would run the upgrade. As a
+#                test signal the mock logs UPGRADE-RAN to stderr and answers
+#                with the requested file's content too, so a feed that skipped
+#                its config.php gate would report a finding (expected: clean).
+#   configured-inc : only a config.inc.php — update08.php runs the upgrade
+#                (same test signal), update10.php ignores config.inc.php and is
+#                still vulnerable (expected: vulnerable through update10.php).
+#   hidden-config : like configured, but the web server hides config.php behind
+#                a custom 404 page; an absent .php gets the default 404 page.
 #   blanket    : a tarpit printing /etc/passwd on every update script request —
 #                the feed's absent-file control must keep it from being reported.
 # PHPCAL_OS
 #   linux (default) : /etc/passwd exists.
 #   windows         : only c:/windows/win.ini exists.
 #   windows-bootini : only c:/boot.ini exists.
+#   basedir         : open_basedir confines PHP to the install dir — only the
+#                     COPYING file shipped with PHP-Calendar is readable.
 # PHPCAL_DIR
 #   install path, default "/php-calendar" (so the feed's dir loop is exercised).
 import os
@@ -64,10 +72,17 @@ BOOT_INI = (
     "[operating systems]\r\n"
     "multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS=\"Windows Server 2003\" /fastdetect\r\n"
 )
+COPYING = (
+    "\t\t    GNU GENERAL PUBLIC LICENSE\n"
+    "\t\t       Version 2, June 1991\n\n"
+    " Copyright (C) 1989, 1991 Free Software Foundation, Inc.\n"
+)
 if OS == "windows":
     FILES = {"c:/windows/win.ini": WIN_INI}
 elif OS == "windows-bootini":
     FILES = {"c:/boot.ini": BOOT_INI}
+elif OS == "basedir":
+    FILES = {DOCROOT + "/COPYING": COPYING}
 else:
     FILES = {"/etc/passwd": PASSWD}
 
@@ -129,25 +144,33 @@ class Handler(BaseHTTPRequestHandler):
         if path == DIR + "/config.php":
             if MODE == "configured":
                 self._send(200, "")  # executed config.php prints nothing
+            elif MODE == "hidden-config":
+                self._send(404, "<html><body>Access denied</body></html>")
             else:
                 self._not_found()
+            return
+        if path == DIR + "/config.inc.php" and MODE == "configured-inc":
+            self._send(200, "")
             return
         script = path[len(DIR):] if path.startswith(DIR + "/") else ""
         if script not in SCRIPTS or MODE == "patched":
             self._not_found()
             return
-        if MODE == "configured":
-            sys.stderr.write("UPGRADE-RAN %s\n" % self.path)
-            sys.stderr.flush()
-            self._send(200, "<p>Your host is: localhost</p>\n<p>Database updated</p>")
-            return
-        if MODE == "blanket":
-            self._send(200, PASSWD + soft_error(script, "No hostname found in your config file"))
-            return
         configfile = ""
         for k, v in parse_qsl(parts.query, keep_blank_values=True):
             if k == "configfile":
                 configfile = v
+        if MODE in ("configured", "hidden-config") or (
+                MODE == "configured-inc" and script == "/update08.php"):
+            sys.stderr.write("UPGRADE-RAN %s\n" % self.path)
+            sys.stderr.flush()
+            # Test signal only: leak the requested file so a gate-less feed fails.
+            leak = (lookup(configfile) or "") if configfile else ""
+            self._send(200, leak + "<p>Your host is: localhost</p>\n<p>Database updated</p>")
+            return
+        if MODE == "blanket":
+            self._send(200, PASSWD + soft_error(script, "No hostname found in your config file"))
+            return
         if not configfile:
             self._send(200, "<p>No config file found.</p>\n" + FORM)
             return
