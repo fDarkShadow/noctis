@@ -45,6 +45,7 @@ group "default" {
     "awstats-totals-mock",
     "axis-camera-mock",
     "axis2-mock",
+    "babygekko-mock",
     "backupbuddy-mock",
     "bacula-web-mock",
     "barracuda-esg-mock",
@@ -1144,6 +1145,15 @@ target "axis2-mock" {
   context    = "../docker/axis2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "babygekko-mock" {
+  name       = "babygekko-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/babygekko-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/babygekko-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

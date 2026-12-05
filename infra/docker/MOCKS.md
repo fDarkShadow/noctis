@@ -138,6 +138,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## babygekko-mock
+- babygekko/CVE-2012-5699
+- babygekko/CVE-2012-5700
+
 ## backupbuddy-mock
 - backupbuddy/CVE-2013-2741
 
