@@ -626,6 +626,7 @@ group "default" {
     "teamcity-27199-mock",
     "teamcity-mock",
     "teamcity-token-mock",
+    "teampass-mock",
     "telerik-report-mock",
     "telestar-airmusic-mock",
     "telestar-radio-mock",
@@ -6260,6 +6261,15 @@ target "teamcity-token-mock" {
   context    = "../docker/teamcity-token-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teamcity-token-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "teampass-mock" {
+  name       = "teampass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teampass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teampass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
