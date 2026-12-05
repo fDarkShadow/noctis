@@ -213,6 +213,7 @@ group "default" {
     "eyesofnetwork-9465-mock",
     "eyesofnetwork-mock",
     "finger-mock",
+    "fitnesse-mock",
     "flexwatch-mock",
     "forgerock-openam-mock",
     "forticlientems-21643-mock",
@@ -2615,6 +2616,15 @@ target "finger-mock" {
   context    = "../docker/finger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finger-mock:${variant}"]
+}
+
+target "fitnesse-mock" {
+  name       = "fitnesse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fitnesse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fitnesse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "flexwatch-mock" {

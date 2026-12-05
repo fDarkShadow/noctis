@@ -646,6 +646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0197
 - general/finger-exposed
 
+## fitnesse-mock
+- fitnesse/CVE-2014-1216
+
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
 
