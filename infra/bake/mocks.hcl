@@ -72,6 +72,7 @@ group "default" {
     "burden-mock",
     "ca-license-mock",
     "cacti-mock",
+    "campsite-mock",
     "canon-11692-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
@@ -1433,6 +1434,15 @@ target "cacti-mock" {
   context    = "../docker/cacti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cacti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "campsite-mock" {
+  name       = "campsite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/campsite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/campsite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
