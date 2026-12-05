@@ -58,7 +58,7 @@ ERROR_PAGE = (
 )
 
 SLEEP_RE = re.compile(
-    r"^\s*(\d+)\s+AND\s+\(\s*SELECT\s+\*\s+FROM\s+\(\s*SELECT\s*\(\s*SLEEP\((\d+)\)\s*\)\s*\)\s*\w+\s*\)\s*$",
+    r"^\s*(\d+)\s+(?:AND|OR)\s+\(\s*SELECT\s+\*\s+FROM\s+\(\s*SELECT\s*\(\s*SLEEP\((\d+)\)\s*\)\s*\)\s*\w+\s*\)\s*$",
     re.I,
 )
 UNION_RE = re.compile(r"^\s*(-?\d+)\s+UNION\s+(?:ALL\s+)?SELECT\s+(.+?)\s*$", re.I | re.S)
