@@ -14,6 +14,9 @@
 #             the upload directory (empty), so traversal gets "Fichier introuvable".
 #   blanket : a tarpit that prints /etc/passwd on every download.php request —
 #             the feed's absent-file control must keep it from being reported.
+#   honeypot: serves a fake /etc/passwd for any fichier ENDING in etc/passwd
+#             (whatever the directories before it) — the control path, which
+#             ends with the same file, must keep it from being reported.
 # ANT_OS
 #   linux (default) : /etc/passwd exists.
 #   windows         : only c:/windows/win.ini exists.
@@ -120,6 +123,12 @@ class Handler(BaseHTTPRequestHandler):
         name = posixpath.basename(fichier.replace("\\", "/"))
         if MODE == "blanket":
             self._send(200, PASSWD)
+            return
+        if MODE == "honeypot":
+            if fichier.replace("\\", "/").endswith("etc/passwd"):
+                self._send(200, PASSWD)
+            else:
+                self._send(200, "")
             return
         if MODE != "vuln":
             # Hardened: basename only, looked up in the (empty) upload dir.
