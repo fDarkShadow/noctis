@@ -1809,6 +1809,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
 
+## web-inf-disclosure-mock
+- generic-http/web-inf-descriptor-disclosure
+
 ## webjump-mock
 - webjump/CVE-2009-4892
 
