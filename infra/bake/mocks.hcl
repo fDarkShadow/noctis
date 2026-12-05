@@ -649,6 +649,7 @@ group "default" {
     "wwwboard-mock",
     "x11-mock",
     "xhp-cms-mock",
+    "xoda-mock",
     "xwiki-mock",
     "yabb-mock",
     "yealink-mock",
@@ -6389,6 +6390,15 @@ target "xhp-cms-mock" {
   context    = "../docker/xhp-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xhp-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoda-mock" {
+  name       = "xoda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoda-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
