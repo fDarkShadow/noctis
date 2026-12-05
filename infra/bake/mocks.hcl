@@ -597,6 +597,7 @@ group "default" {
     "sophos-web-appliance-mock",
     "spamass-milter-mock",
     "spark-mock",
+    "sphider-mock",
     "splunk-mock",
     "splunk-pg-mock",
     "spring-cloud-function-mock",
@@ -6023,6 +6024,15 @@ target "spark-mock" {
   context    = "../docker/spark-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spark-mock:${variant}"]
+}
+
+target "sphider-mock" {
+  name       = "sphider-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sphider-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sphider-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "splunk-mock" {
