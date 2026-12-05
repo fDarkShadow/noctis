@@ -247,6 +247,7 @@ group "default" {
     "ftp-mock",
     "ftpd-glob-mock",
     "fusion-sbx-mock",
+    "fuzzylime-cms-mock",
     "ge-cimplicity-mock",
     "generic-http-dir-trav-mock",
     "geoserver-mock",
@@ -2979,6 +2980,15 @@ target "fusion-sbx-mock" {
   context    = "../docker/fusion-sbx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fusion-sbx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fuzzylime-cms-mock" {
+  name       = "fuzzylime-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fuzzylime-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fuzzylime-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
