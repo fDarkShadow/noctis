@@ -698,6 +698,7 @@ group "default" {
     "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
     "wp-google-maps-10692-mock",
+    "wp-shop-styling-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
     "wp-symposium-mock",
@@ -6890,6 +6891,15 @@ target "wp-google-maps-10692-mock" {
   context    = "../docker/wp-google-maps-10692-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-google-maps-10692-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-shop-styling-mock" {
+  name       = "wp-shop-styling-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-shop-styling-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-shop-styling-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
