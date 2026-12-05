@@ -1054,6 +1054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kibana-mock
 - kibana/CVE-2019-7609
 
+## kimai-mock
+- kimai/CVE-2013-10033
+
 ## kloxo-mock
 - kloxo/CVE-2014-125124
 
