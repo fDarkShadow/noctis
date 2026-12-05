@@ -1,0 +1,162 @@
+# TYPO3 backend login — failed-login delay bypass (TYPO3-CORE-SA-2011-001,
+# CVE-2011-4628) and the other flaws fixed in the same releases
+# (CVE-2011-4626/4627/4629/4630/4631/4632/4901/4902/4903).
+#
+# Ported from OpenVAS/Greenbone NVT `2014/gb_typo3_mult_vuln_typo3-core-sa-2011-001.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.804210, GPL-2.0-only). The NASL posts a login with
+# a random password to /typo3/index.php and reports any `HTTP 200` reply that
+# carries `Expires: 0` — a header every TYPO3 backend page sends, fixed or not.
+#
+# What the advisory fixed ("Authentication Delay Bypass", NVD: "bypass
+# authentication mechanisms in the backend through a crafted request"), from
+# the TYPO3_4-5-3 → TYPO3_4-5-4 diff of typo3/index.php, SC_index::checkRedirect():
+#   before:  } elseif (!$BE_USER->user['uid'] && $this->commandLI) {
+#                sleep(5);   // Wrong password, wait for 5 seconds
+#   after:   } elseif (!$BE_USER->user['uid'] && $this->isLoginInProgress()) {
+#            isLoginInProgress() = !(empty(username) && empty(commandLI))
+# The login itself is triggered by `login_status=login` (t3lib_userauth), not by
+# commandLI (the value of the form's submit button). Before the fix, a failed
+# login that simply omits commandLI is answered at once, so the 5 s brute-force
+# delay is bypassed; after it, any failed login carrying a username waits 5 s.
+#
+# Detection (benign behavioural proof, QoD 75): on a page that renders the
+# TYPO3 backend login form, post a login for a random user and password
+#   1. without commandLI  -> must answer in < 3 s with the login form again;
+#   2. with commandLI     -> must answer in [4.5 s, 12 s) with the login form,
+#                            at least 3 s slower than 1.
+# Fixed releases delay 1 too (it carries a username), so 2 is not even sent.
+# A server that delays every login POST (proxy rate limiting, tarpit) is slow
+# on 1, and one that never delays is fast on 2: neither is reported. Every
+# release with the commandLI-only condition (4.0 … 4.5.3) shows the bypass;
+# the other nine CVEs are fixed in the same 4.3.12 / 4.4.9 / 4.5.4 releases,
+# so they are reported with it. Only a failed login with a random account is
+# sent: no account is guessed or locked.
+# Limit: `duration_ms` stops at the response headers; TYPO3 builds the whole
+# page before printing it, so the delay precedes the headers.
+uid: 9846d286-ad42-471a-9bcf-a9b2c6b4794a
+name: "TYPO3 Backend Login Delay Bypass and Multiple Vulnerabilities (TYPO3-CORE-SA-2011-001)"
+description: |
+  Tests the TYPO3 backend login (/typo3/index.php, also under /cms) for the
+  authentication delay bypass fixed in TYPO3 4.3.12, 4.4.9 and 4.5.4
+  (CVE-2011-4628). TYPO3 waits 5 seconds before answering a failed backend
+  login to slow down password guessing, but affected versions only apply this
+  delay when the request carries the login button field. On a page that shows
+  the TYPO3 backend login form, the feed sends two failed logins for a random
+  account: one without the login button field, one with it. The host is
+  reported when the first is answered immediately and the second only after
+  the 5 second delay, which shows that the brute-force protection can be
+  skipped. Fixed versions delay both attempts and are not reported. The
+  versions affected by this flaw are also affected by the other issues fixed
+  in the same releases (cross-site scripting, information disclosure,
+  database information extraction and file deletion), which are listed with
+  the finding.
+cves: [CVE-2011-4626, CVE-2011-4627, CVE-2011-4628, CVE-2011-4629, CVE-2011-4630, CVE-2011-4631, CVE-2011-4632, CVE-2011-4901, CVE-2011-4902, CVE-2011-4903]
+cvss: 9.8
+severity: critical
+category: auth-bypass
+confidence_base: 0.30
+tags: [typo3, cms, php, backend, brute-force, login-delay, auth-bypass]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://typo3.org/security/advisory/typo3-core-sa-2011-001"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4628"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4626"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4902"
+  - "https://github.com/TYPO3/typo3/blob/TYPO3_4-5-3/typo3/index.php"
+  - "https://github.com/TYPO3/typo3/blob/TYPO3_4-5-4/typo3/index.php"
+  # OpenVAS/Greenbone NASL 2014/gb_typo3_mult_vuln_typo3-core-sa-2011-001.nasl (GPL-2.0-only)
+
+steps:
+  # Random account shared by both logins: it never exists, so both fail.
+  - id: gen-account
+    action: script
+    code: |
+      #{ user: "noctis" + rand_hex(6), ident: rand_hex(16), challenge: rand_hex(16) }
+    store_as: acct
+
+  # ── Loop group: every following step runs once per install dir; each pass
+  # resets what it reads, so nothing is left over from the previous dir.
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cms"]
+
+  - id: init-fast
+    action: set_var
+    var_name: fast
+    var_value: {status: 0, body: "", duration_ms: 0}
+
+  - id: init-slow
+    action: set_var
+    var_name: slow
+    var_value: {status: 0, body: "", duration_ms: 0}
+
+  - id: login-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/typo3/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: page
+
+  # Product gate: the TYPO3 backend login form (hidden login_status field).
+  - id: typo3-gate
+    action: script
+    code: |
+      page.status == 200 && type_of(page.body) == "string"
+        && page.body.contains("name=\"login_status\"")
+        && page.body.contains("TYPO3")
+    store_as: is_t3
+
+  # 1. Failed login without the commandLI submit field.
+  - id: login-no-button
+    action: http_request
+    method: POST
+    path: "{{dir}}/typo3/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "login_status=login&username={{acct.user}}&p_field=&userident={{acct.ident}}&challenge={{acct.challenge}}&redirect_url=alt_main.php&loginRefresh=&interface=backend"
+    condition: "is_t3"
+    store_as: fast
+
+  # 2. Same failed login with commandLI: affected versions apply the delay here.
+  - id: login-with-button
+    action: http_request
+    method: POST
+    path: "{{dir}}/typo3/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "login_status=login&username={{acct.user}}&p_field=&commandLI=Log+In&userident={{acct.ident}}&challenge={{acct.challenge}}&redirect_url=alt_main.php&loginRefresh=&interface=backend"
+    condition: "is_t3 && fast.status == 200 && fast.duration_ms < 3000"
+    store_as: slow
+
+  - id: confirm-delay-bypass
+    action: match
+    source: slow.body
+    pattern: "name=\"login_status\""
+    condition: >-
+      is_t3 && fast.status == 200 && fast.duration_ms < 3000
+      && fast.body.contains("name=\"login_status\"")
+      && slow.status == 200 && slow.duration_ms >= 4500 && slow.duration_ms < 12000
+      && slow.duration_ms - fast.duration_ms >= 3000
+    on_match:
+      finding:
+        title: "TYPO3 backend login delay bypass (TYPO3-CORE-SA-2011-001)"
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "TYPO3 backend login at {{dir}}/typo3/index.php: a failed login without the commandLI field was answered in {{fast.duration_ms}} ms, the same failed login with commandLI in {{slow.duration_ms}} ms (5 s failed-login delay skipped; fixed in 4.3.12 / 4.4.9 / 4.5.4)"
+      stop: true
