@@ -250,6 +250,7 @@ group "default" {
     "homematic-ccu-mock",
     "honeywell-xlweb-ftp-mock",
     "hp-data-protector-mock",
+    "hp-laserjet-pro-mock",
     "hp-ovpi-mock",
     "hp-printer-pjl-mock",
     "hp-sitescope-mock",
@@ -2906,6 +2907,15 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+}
+
+target "hp-laserjet-pro-mock" {
+  name       = "hp-laserjet-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-laserjet-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-laserjet-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hp-ovpi-mock" {
