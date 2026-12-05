@@ -27,9 +27,11 @@ the connect, so it misses the scanner's first read.
 GRANDSTREAM_SLOW_DEVICE=1: "Password:" comes ~1 s after the user name and the
 `help` answer ~2 s after the command (busy embedded CPU).
 
-GRANDSTREAM_ONE_CONNECTION=1: only the first Telnet connection is served,
-every later one is closed at once (rate limit / connection lockout) — the
-feed's control login cannot run → QoD 75. Restart the mock between scans.
+GRANDSTREAM_ONE_CONNECTION=1: only the first Telnet session is served, every
+later one is closed as soon as it sends its user name (rate limit / connection
+lockout) — the feed's control login cannot run → QoD 75. A session counts once
+the client sends its user-name line, so a bare connect/close probe (the test role's
+`wait_for`) does not use up the slot. Restart the mock between scans.
 
 GRANDSTREAM_SLOW_SHELL=<seconds>: the shell prompt only comes that long after
 the password (slow accept-any login — the control must wait as long as the
@@ -111,9 +113,7 @@ def answer(cmd):
 
 
 def handle(conn):
-    if ONE_CONNECTION and not SERVED.acquire(blocking=False):
-        conn.close()
-        return
+    claimed = False
     try:
         if SLOW_GREETING:
             time.sleep(1.5)
@@ -122,6 +122,12 @@ def handle(conn):
             user = read_line(conn)
             if user is None:
                 return
+            # Single-session mode: the slot is taken by the first client that
+            # actually logs in, not by a connect/close readiness probe.
+            if ONE_CONNECTION and not claimed:
+                if not SERVED.acquire(blocking=False):
+                    return
+                claimed = True
             if SLOW_DEVICE:
                 time.sleep(1.0)
             conn.sendall(PW_PROMPT)
