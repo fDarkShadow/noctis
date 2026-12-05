@@ -1317,6 +1317,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## narcissus-mock
 - narcissus/CVE-2012-10033
 
+## natterchat-mock
+- natterchat/CVE-2008-7047
+- natterchat/CVE-2008-7049
+
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
 
