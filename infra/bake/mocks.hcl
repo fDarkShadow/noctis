@@ -735,6 +735,7 @@ group "default" {
     "wwwboard-mock",
     "x11-mock",
     "xceedium-xsuite-mock",
+    "xclassified-mock",
     "xhp-cms-mock",
     "xoda-mock",
     "xoops-glossaire-mock",
@@ -7250,6 +7251,15 @@ target "xceedium-xsuite-mock" {
   context    = "../docker/xceedium-xsuite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xceedium-xsuite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xclassified-mock" {
+  name       = "xclassified-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xclassified-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xclassified-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

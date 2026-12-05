@@ -2251,6 +2251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xceedium-xsuite-mock
 - xceedium-xsuite/CVE-2015-4666
 
+## xclassified-mock
+- xclassified/CVE-2014-4741
+
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
 
