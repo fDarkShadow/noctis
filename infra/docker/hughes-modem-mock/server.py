@@ -12,6 +12,8 @@ HUGHES_MODE
   vuln     open console, header + prompt at once -> finding.
   wait     same console behind a telnetd: proposes options (WILL ECHO,
            WILL SGA, DO TTYPE) and prints nothing until the client answers.
+  wait_late  like wait, but the options are sent only ~1.5 s after connect
+           (after the scanner's first 500 ms read).
   slow     header ~2.5 s after connect and the menu ~2 s after the CR
            (missed by the first reads, caught by the late reads).
   patched  fixed firmware: the console header is followed by a "Password:"
@@ -92,7 +94,9 @@ def wait_answer(conn):
 
 def console(conn):
     state = {"answered": False}
-    if MODE == "wait":
+    if MODE in ("wait", "wait_late"):
+        if MODE == "wait_late":
+            time.sleep(1.5)
         conn.sendall(NEGOTIATION)
         if not wait_answer(conn):
             return
@@ -125,7 +129,7 @@ def patched(conn):
 
 def handle(conn):
     try:
-        if MODE in ("vuln", "wait", "slow", "nomenu"):
+        if MODE in ("vuln", "wait", "wait_late", "slow", "nomenu"):
             console(conn)
         else:
             patched(conn)
