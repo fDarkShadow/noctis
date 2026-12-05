@@ -2327,6 +2327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
 
+## wordpress-2762-mock
+- wordpress/CVE-2009-2762
+
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
 
