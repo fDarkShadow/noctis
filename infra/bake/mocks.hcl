@@ -611,6 +611,7 @@ group "default" {
     "totaljs-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
+    "trend-micro-officescan-mock",
     "trombinoscope-mock",
     "twonky-mock",
     "unifi-mock",
@@ -6083,6 +6084,15 @@ target "tp-link-wr841n-mock" {
   context    = "../docker/tp-link-wr841n-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-wr841n-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-micro-officescan-mock" {
+  name       = "trend-micro-officescan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-micro-officescan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
