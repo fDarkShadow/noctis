@@ -49,8 +49,8 @@ description: |
   request for an absent random file through the same field must not return
   any passwd line, so a server that serves the same content on every request
   is not reported. Only the world-readable /etc/passwd is read and no value is
-  posted for the server to store. The account name, password field and gecos
-  of the uid-0 line are redacted from the evidence: on these devices
+  posted for the server to store. The account name (unless root), password
+  field and gecos of the uid-0 line are redacted from the evidence: on these devices
   /etc/passwd holds the administrator's password hash.
 cves: [CVE-2017-9097, CVE-2017-9664]
 cvss: 9.8
@@ -106,11 +106,11 @@ steps:
     store_as: passwd_r
 
   # No on_match: the raw body (password hash) must not become evidence.
-  # name:pw:0:gid:gecos:home:shell — only the name, gid and home:shell are captured.
+  # Any gid (not sensitive). name:pw:0:gid:gecos:home:shell — only the name, gid and home:shell are captured.
   - id: passwd-content
     action: match
     source: passwd_r.body
-    pattern: "(?m)(?:^|>)([^:\\r\\n<>]+):[^:\\r\\n]*:0:([01]):[^:\\r\\n]*:([^:\\r\\n]*:[^:\\r\\n<]*)"
+    pattern: "(?m)(?:^|>)([^:\\r\\n<>]+):[^:\\r\\n]*:0:([0-9]+):[^:\\r\\n]*:([^:\\r\\n]*:[^:\\r\\n<]*)"
     store_as: passwd_m
 
   - id: passwd-redact
@@ -142,7 +142,7 @@ steps:
   - id: control-content
     action: match
     source: ctrl_r.body
-    pattern: "(?m)(?:^|>)[^:\\r\\n<>]+:[^:\\r\\n]*:0:[01]:"
+    pattern: "(?m)(?:^|>)[^:\\r\\n<>]+:[^:\\r\\n]*:0:[0-9]+:"
     condition: 'proof != ""'
     on_match:
       set_vars:
@@ -152,7 +152,7 @@ steps:
   - id: report-passwd
     action: match
     source: proof
-    pattern: "^(?:root|<redacted>):<redacted>:0:[01]:"
+    pattern: "^(?:root|<redacted>):<redacted>:0:[0-9]+:"
     condition: "ctrl_r.status != 0 && ctrl_hit == false"
     on_match:
       finding:
