@@ -408,7 +408,7 @@
   "magicinfo/CVE-2024-7399.yaml": "0e7e2619351ac84c3212d667dc5022299b22e8f8f6f96c88ad1d5eca5553e6eb",
   "mailreader/mailreader-configlanguage-traversal.yaml": "bd8e8a00c50410352acd0eb00ecd2bfc89ca871acf0845e4dd01c6ef1656ce36",
   "majordomo2/majordomo2-help-traversal.yaml": "3a8eec609f054b075ddd96d8e833dc444f2e9c4b67a7cb8fc056a37e41555ba5",
-  "manageengine/CVE-2014-7868.yaml": "ab34a842fd21d89dd834a2a1fa2de7ddb2b63850896b8512de9e250c4fec4c60",
+  "manageengine/CVE-2014-7868.yaml": "c782a48a69479cccce418724eeae7301319aa2a02c2643a0e282210a9e199c4b",
   "manageengine/CVE-2015-7765.yaml": "28d1c9eb517b54377aecb142f390aacd88fdd0a1e4e2d033fc9eeced19fb8935",
   "manageengine/CVE-2015-8249.yaml": "78fd0220d453000f8cc957d5f3ecf4a531a86057a10a56da92a2ead45620a5d1",
   "manageengine/CVE-2020-10189.yaml": "4dcfb3b8d6c6c52c978a964f72df98d0cf4a1290f5e67c79bde923940bf731c7",
