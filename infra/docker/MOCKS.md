@@ -1511,6 +1511,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## servu-28318-mock
 - servu/CVE-2026-28318
 
+## servu-4800-mock
+- servu/CVE-2011-4800
+
 ## servu-mock
 - servu/CVE-2024-28995
 

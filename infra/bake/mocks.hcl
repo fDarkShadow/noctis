@@ -495,6 +495,7 @@ group "default" {
     "servision-mock",
     "servletexec-mock",
     "servu-28318-mock",
+    "servu-4800-mock",
     "servu-mock",
     "shareaza-mock",
     "shellshock-mock",
@@ -5026,6 +5027,15 @@ target "servu-28318-mock" {
   context    = "../docker/servu-28318-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servu-28318-mock:${variant}"]
+}
+
+target "servu-4800-mock" {
+  name       = "servu-4800-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/servu-4800-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/servu-4800-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "servu-mock" {
