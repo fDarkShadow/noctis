@@ -224,6 +224,7 @@ group "default" {
     "eyesofnetwork-mock",
     "finger-mock",
     "fitnesse-mock",
+    "flashlight-mock",
     "flatchat-mock",
     "flexwatch-mock",
     "fonality-trixbox-mock",
@@ -2781,6 +2782,15 @@ target "fitnesse-mock" {
   context    = "../docker/fitnesse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fitnesse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flashlight-mock" {
+  name       = "flashlight-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flashlight-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flashlight-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -681,6 +681,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fitnesse-mock
 - fitnesse/CVE-2014-1216
 
+## flashlight-mock
+- flashlight/CVE-2009-4204
+- flashlight/CVE-2009-4205
+
 ## flatchat-mock
 - flatchat/CVE-2009-1486
 
