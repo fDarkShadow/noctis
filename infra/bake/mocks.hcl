@@ -138,6 +138,7 @@ group "default" {
     "deluxebb-mock",
     "directory-php-mock",
     "distcc-mock",
+    "dlink-dap2020-mock",
     "dlink-dcs-1599-mock",
     "dlink-dcs-mock",
     "dlink-dir3040-mock",
@@ -1900,6 +1901,15 @@ target "distcc-mock" {
   context    = "../docker/distcc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/distcc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dap2020-mock" {
+  name       = "dlink-dap2020-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dap2020-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dap2020-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
