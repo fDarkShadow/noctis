@@ -31,6 +31,9 @@
 # the other nine CVEs are fixed in the same 4.3.12 / 4.4.9 / 4.5.4 releases,
 # so they are reported with it. Only a failed login with a random account is
 # sent: no account is guessed or locked.
+# Both logins carry a same-host Referer: t3lib_userauth::checkAuthentication()
+# aborts a login whose Referer host differs from the request host (default
+# doNotCheckReferer = 0) before index.php ever reaches the delay.
 # Limit: `duration_ms` stops at the response headers; TYPO3 builds the whole
 # page before printing it, so the delay precedes the headers.
 uid: 9846d286-ad42-471a-9bcf-a9b2c6b4794a
@@ -125,6 +128,7 @@ steps:
     timeout_secs: 15
     headers:
       Content-Type: "application/x-www-form-urlencoded"
+      Referer: "{{scheme}}://{{target_host}}:{{port}}{{dir}}/typo3/index.php"
     body: "login_status=login&username={{acct.user}}&p_field=&userident={{acct.ident}}&challenge={{acct.challenge}}&redirect_url=alt_main.php&loginRefresh=&interface=backend"
     condition: "is_t3"
     store_as: fast
@@ -140,6 +144,7 @@ steps:
     timeout_secs: 15
     headers:
       Content-Type: "application/x-www-form-urlencoded"
+      Referer: "{{scheme}}://{{target_host}}:{{port}}{{dir}}/typo3/index.php"
     body: "login_status=login&username={{acct.user}}&p_field=&commandLI=Log+In&userident={{acct.ident}}&challenge={{acct.challenge}}&redirect_url=alt_main.php&loginRefresh=&interface=backend"
     condition: "is_t3 && fast.status == 200 && fast.duration_ms < 3000"
     store_as: slow

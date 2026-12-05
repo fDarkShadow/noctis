@@ -23,7 +23,7 @@ TYPO3_MODE (env):
 import os
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlparse
 
 from mocklib import serve
 
@@ -102,6 +102,14 @@ class Handler(BaseHTTPRequestHandler):
         get = lambda k: (form.get(k) or [""])[0]
         login = get("login_status") == "login"
         username, command_li = get("username"), get("commandLI")
+        # t3lib_userauth::checkAuthentication(): a login with uname + uident is
+        # aborted when the Referer host differs from the request host
+        # (TYPO3_CONF_VARS[SYS][doNotCheckReferer] = 0 by default).
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+        ref_host = urlparse(self.headers.get("Referer") or "").hostname or ""
+        if login and username and get("userident") and ref_host != host:
+            self._send(500, 'TYPO3 Fatal Error: Error: This host address ("%s") and the referer host ("%s") mismatches!' % (host, ref_host))
+            return
         # No account ever authenticates here: every login attempt fails.
         if login:
             if MODE == "vuln" and command_li:
