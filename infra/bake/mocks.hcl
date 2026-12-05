@@ -147,6 +147,7 @@ group "default" {
     "datum-psm-mock",
     "dd-wrt-mock",
     "deluxebb-mock",
+    "deonix-web-templates-mock",
     "directory-php-mock",
     "distcc-mock",
     "dlink-dap2020-mock",
@@ -2075,6 +2076,15 @@ target "deluxebb-mock" {
   context    = "../docker/deluxebb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deluxebb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "deonix-web-templates-mock" {
+  name       = "deonix-web-templates-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deonix-web-templates-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deonix-web-templates-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
