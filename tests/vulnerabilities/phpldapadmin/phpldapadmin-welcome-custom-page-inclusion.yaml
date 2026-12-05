@@ -94,6 +94,11 @@ steps:
     var_name: lfi_proof
     var_value: ""
 
+  - id: init-rfi-sent
+    action: set_var
+    var_name: rfi_sent
+    var_value: false
+
   # ── Loop group: every following step up to the OOB wait runs once per
   # install dir, until the first dir that answers with the phpLDAPadmin page.
   # Each pass resets the values it reads, so nothing is left over from the
@@ -205,7 +210,8 @@ steps:
     condition: "pla_page"
 
   # ── Remote file inclusion: OOB callback (CVE-2005-2793) ──────────────────
-  # Sent once, to the dir that answered with the phpLDAPadmin page.
+  # Still inside the loop group (it ends at wait_oob): rfi_sent makes it go
+  # out once, to the dir that answered with the phpLDAPadmin page.
   - id: rfi-oob
     action: http_request
     method: GET
@@ -214,8 +220,14 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 15
-    condition: "oob_enabled && pla_found"
+    condition: "oob_enabled && pla_found && rfi_sent == false"
     store_as: rfi_r
+
+  - id: rfi-sent
+    action: set_var
+    var_name: rfi_sent
+    var_value: true
+    condition: "oob_enabled && pla_found"
 
   - id: rfi-oob-wait
     action: wait_oob
@@ -230,9 +242,9 @@ steps:
         confidence_delta: 0.65
         qod: 97
         evidence: "OOB HTTP callback received after GET {{pla_dir}}/welcome.php?custom_welcome_page=<OOB URL> (remote file inclusion)"
-      stop: true
 
   # ── Finding: local file read (control answered and stayed clean) ─────────
+  # Reported on OOB scans too, next to the remote-inclusion finding.
   - id: report-passwd
     action: match
     source: lfi_proof

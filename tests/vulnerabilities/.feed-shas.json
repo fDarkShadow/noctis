@@ -529,7 +529,7 @@
   "php-fpm/CVE-2019-11043.yaml": "0ff0faad456b5ea7d905f4a6374f5f35096beaf919c3c67a8b51e9939f0d45e4",
   "php-fusion/CVE-2020-24949.yaml": "9983fb8d10e79caa2130a7d1700be8bf8aac8d4c753e2ac1154ccedccac778c5",
   "php-nuke/CVE-2001-0320.yaml": "4409074ee3ec57359aa7bd6fa70038c2685a293434e48c3e57b4464613b5dde0",
-  "phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml": "fc1d1ca586250b1e3338d63acb9bd122c33d562836890ebca402b05f3089dda8",
+  "phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml": "52ac9a4689ecbb86a9c7fe82c330bdacc37893ec8bdf654d7a79c8c9a6942336",
   "phplinkadmin/CVE-2009-1024.yaml": "add15852ac48b81970e91e1418dcc40cc79d2441eb1592478ff910d7ca55befa",
   "phpmailer/CVE-2016-10033.yaml": "5c452a308e554d2e250c31d8a89116ba6be4bd2a132237525490d3c9c8d71a52",
   "phprecipebook/CVE-2009-4883.yaml": "fcb1ee8fb563acfd7bf2935f5b3d94162a75a537538f19d3554e841a3215401f",
