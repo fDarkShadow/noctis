@@ -2,9 +2,13 @@
 #
 # Each missing header is reported as a separate finding with its own
 # confidence so downstream correlation can group them.
+#
+# Every negated match is guarded by the probe status: when the probe fails,
+# `probe` is never stored and the unresolved `{{probe.headers}}` text would
+# "lack" every header — a false positive on a target that never answered (#1220).
 uid: 1c22561e-0d2a-4f7d-be74-096137de4982
 name: "Missing HTTP security headers"
-description: "Checks for absence of security-relevant response headers"
+description: "Sends a GET / request and, when the server answers with a 2xx or 3xx status, reports each missing security response header (Strict-Transport-Security, X-Frame-Options, Content-Security-Policy, X-Content-Type-Options) as its own finding. No finding is reported when the request fails or returns an error status."
 category: hardening
 severity: medium
 confidence_base: 0.90
@@ -44,6 +48,7 @@ steps:
     pattern: "x-frame-options"
     case_insensitive: true
     negate: true
+    condition: "probe.status >= 200 && probe.status < 400"
     on_match:
       finding:
         title: "Missing X-Frame-Options"
@@ -58,6 +63,7 @@ steps:
     pattern: "content-security-policy"
     case_insensitive: true
     negate: true
+    condition: "probe.status >= 200 && probe.status < 400"
     on_match:
       finding:
         title: "Missing Content-Security-Policy"
@@ -72,6 +78,7 @@ steps:
     pattern: "x-content-type-options"
     case_insensitive: true
     negate: true
+    condition: "probe.status >= 200 && probe.status < 400"
     on_match:
       finding:
         title: "Missing X-Content-Type-Options"

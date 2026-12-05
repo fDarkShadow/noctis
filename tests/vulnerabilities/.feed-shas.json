@@ -261,7 +261,7 @@
   "general/finger-exposed.yaml": "9b920ba8a36081ca8c954971c489b97b04cca4a1acc0a5a0e146d9e761b5a604",
   "general/ftp-anonymous.yaml": "5b6a668d52b2656d96d8f2cf6c68bccc37ccce842d20ffb118aea8467999e074",
   "general/hadoop-yarn-exposed.yaml": "f5d3943d5fbde8d525e63135b3239d3efee813e42385092b64893b0d5675214c",
-  "general/http-security-headers.yaml": "69a367f70022d78ec479bd61199d77be80b9a39eeba56200473f1a4d3d30b5b6",
+  "general/http-security-headers.yaml": "2565bbdbc23e27c0544b77c92910594a0898cb29b35477dbd6318b0137f9fbd4",
   "general/imap-cleartext-auth.yaml": "9dc37490e82a6a2e8104e1d0304cf8ef95da4ed9a05a009649a27c7a364386f0",
   "general/jenkins-anonymous.yaml": "618a040c2be541020f71a30b9e75506580b9cb7f424b85fef6a466d37644e3b9",
   "general/jupyter-no-auth.yaml": "8a3d3e0d54ee3e854abeb4c03810127797e3516fc4117896366e142b54ba259a",
