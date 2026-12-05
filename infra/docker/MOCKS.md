@@ -621,6 +621,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## etcd-mock
 - general/etcd-unauth
 
+## etiko-cms-mock
+- etiko-cms/CVE-2014-8505
+
 ## exchange-34473-mock
 - exchange/CVE-2021-34473
 
