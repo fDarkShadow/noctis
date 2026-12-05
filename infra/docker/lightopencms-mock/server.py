@@ -11,7 +11,7 @@
 # Smarty class.
 #
 # LOCMS_MODE
-#   vuln    : register_globals on, PHP < 5.3.4 — cwd is used, truncated at the
+#   vuln    : register_globals on, magic_quotes_gpc off, PHP < 5.3.4 — cwd is used, truncated at the
 #             first NUL; an existing file is printed, then the fatal error.
 #   patched : register_globals off — cwd is ignored, require_once() of
 #             "/smarty//Smarty.class.php" fails and only the fatal error comes back.
