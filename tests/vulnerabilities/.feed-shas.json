@@ -646,7 +646,7 @@
   "sophos-web-appliance/CVE-2013-2641.yaml": "d9f516d41fa15f92f0aa9822b2922f83299a8231bd38026d0a6198dbdfc5f7bd",
   "sophos-web-appliance/CVE-2013-4983.yaml": "aac756bbb8535a220b098ee90e890a974dfbee69dcb7a29621a2714def23c576",
   "spamass-milter/CVE-2010-1132.yaml": "ba6385e9d9e2fff071fbf05c9f219a9c083024af836d096bfefcda817ebd662d",
-  "sphider/CVE-2014-5082.yaml": "3a1e2281072ba1f103989a434eeb50692f5f02931c465ecca38bfb9f693591f9",
+  "sphider/CVE-2014-5082.yaml": "0f00a0c595abcfaa5c61703033a653b1e65d02bed769055bd0d6915a3134e279",
   "splunk/CVE-2026-20253.yaml": "5a7a060c580ad5970c98d45420fa3997244f287ad5134aa3dd8def8205a43e32",
   "splunk/splunk-multiple-vuln.yaml": "6fcea025dc3ea32a43615409832a56690d1d68c5a0b0d63eff4732c20a775687",
   "spring-cloud-function/CVE-2022-22963.yaml": "ddeb53626910f70ef97798cfc6cd9186e20f3cdf8520b8651960235281253903",

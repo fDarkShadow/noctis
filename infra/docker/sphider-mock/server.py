@@ -25,13 +25,17 @@ Modes (SPHIDER_MODE):
   vuln136   Sphider 1.3.6: exit after the login redirect; injection reachable
             only with an administrator session (default admin/admin works).
   mysql50   as vuln136, on a database without EXTRACTVALUE (MySQL 5.0).
-  patched   1.3.6 hardened: site_id cast to an integer (default admin/admin
-            still accepted, so the authenticated path is exercised).
+  patched   no fixed Sphider release exists: this is a hypothetical local fix
+            (site_id cast to an integer with intval()); default admin/admin is
+            still accepted, so the authenticated path is exercised.
   locked    1.3.6 with the administrator password changed (SPHIDER_PASSWORD,
             default "Ch4nged-Pw"): injection reachable only with that password.
   reflect   honeypot: Sphider-looking pages that accept any login and print
             the raw site_id and a fake XPath error quoting it, evaluating nothing.
 SPHIDER_DIR (default "") is the install directory, e.g. "/sphider".
+SPHIDER_EXTRA_COOKIE (e.g. "SERVERID=web1") adds a front-end cookie after the
+session cookie. Like PHP without session.use_strict_mode, an unknown session
+id sent by the client is adopted rather than replaced.
 """
 import os
 import re
@@ -43,6 +47,7 @@ from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("SPHIDER_MODE", "patched")
 BASE = os.environ.get("SPHIDER_DIR", "").rstrip("/")
+EXTRA_COOKIE = os.environ.get("SPHIDER_EXTRA_COOKIE", "")
 PASSWORD = os.environ.get("SPHIDER_PASSWORD", "Ch4nged-Pw") if MODE == "locked" else "admin"
 
 SESSIONS = {}  # sid -> logged in
@@ -187,15 +192,18 @@ class Handler(BaseHTTPRequestHandler):
         # session_start()
         hdrs = []
         sid = None
-        m = re.search(r"PHPSESSID=([A-Za-z0-9]+)", self.headers.get("Cookie") or "")
-        if m and m.group(1) in SESSIONS:
+        m = re.search(r"PHPSESSID=([A-Za-z0-9,-]+)", self.headers.get("Cookie") or "")
+        if m:
             sid = m.group(1)
+            SESSIONS.setdefault(sid, False)
         else:
             sid = secrets.token_hex(13)
             SESSIONS[sid] = False
             hdrs.append(("Set-Cookie", "PHPSESSID=%s; path=/" % sid))
             hdrs += [("Expires", "Thu, 19 Nov 1981 08:52:00 GMT"),
                      ("Cache-Control", "no-store, no-cache, must-revalidate, post-check=0, pre-check=0")]
+        if EXTRA_COOKIE:
+            hdrs.append(("Set-Cookie", EXTRA_COOKIE + "; path=/"))
 
         status = 200
         if "user" in post and "pass" in post:
