@@ -722,6 +722,7 @@ group "default" {
     "wing-ftp-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
+    "wordpress-wpss-mock",
     "workspace-one-mock",
     "wp-adrotate-mock",
     "wp-cm-download-manager-mock",
@@ -7140,6 +7141,15 @@ target "wordpress-ghost-mock" {
   context    = "../docker/wordpress-ghost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ghost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wpss-mock" {
+  name       = "wordpress-wpss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wpss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wpss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
