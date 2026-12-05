@@ -646,6 +646,7 @@ group "default" {
     "wso2-29464-mock",
     "wwwboard-mock",
     "x11-mock",
+    "xhp-cms-mock",
     "xwiki-mock",
     "yabb-mock",
     "yealink-mock",
@@ -6359,6 +6360,15 @@ target "x11-mock" {
   context    = "../docker/x11-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/x11-mock:${variant}"]
+}
+
+target "xhp-cms-mock" {
+  name       = "xhp-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xhp-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xhp-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "xwiki-mock" {
