@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""FreePBX ARI (Asterisk Recording Interface) mock — /recordings/index.php.
+"""FreePBX mock — ARI /recordings/index.php (CVE-2014-7235) and the admin
+API handler /admin/config.php?handler=api (CVE-2014-1903).
 
 vuln:    Login::Auth() of the pre-fix ARI (FreePBX < 2.9.0.9 / 2.11.1.5) —
          unserialize(ari_auth cookie) -> array(blob, md5), md5(blob) == chksum,
@@ -8,13 +9,20 @@ vuln:    Login::Auth() of the pre-fix ARI (FreePBX < 2.9.0.9 / 2.11.1.5) —
          non-empty string). A match renders the logged-in admin menu.
 patched: the fixed ARI json_decode()s the cookie, so a PHP-serialized cookie is
          ignored and the login form is shown.
+
+/admin/config.php?handler=api (CVE-2014-1903):
+vuln:    pre-fix fileRequestHandler(): function_exists($_REQUEST['function']) →
+         echo json_encode($function($_REQUEST['args'])) — any PHP function, no auth.
+patched: fixed handler: only whitelisted functions for an authenticated user,
+         otherwise die_freepbx("../view/not allowed").
 """
 import base64
 import hashlib
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import unquote_plus
+import json
+from urllib.parse import parse_qs, unquote_plus
 
 from mocklib import serve
 
@@ -137,6 +145,33 @@ NAV = (
 ADMIN_CONTENT = "<h2>Call Monitor</h2><hr><p>Administrator (admin)</p><table class='callmonitor'><tr><th>Date</th><th>Time</th><th>Caller ID</th></tr></table>"
 
 
+# A few PHP functions the mock can "call" for the pre-fix API handler. Any other
+# name is treated as not existing (function_exists() false → json null).
+PHP_FUNCS = {
+    "md5": lambda a: hashlib.md5(a.encode()).hexdigest(),
+    "sha1": lambda a: hashlib.sha1(a.encode()).hexdigest(),
+    "strrev": lambda a: a[::-1],
+    "strtoupper": lambda a: a.upper(),
+    "strlen": lambda a: len(a.encode()),
+}
+
+NOT_ALLOWED = "<h1>FATAL ERROR</h1>\n<h3>../view/not allowed</h3>\n"
+
+
+def api_handler(query):
+    q = parse_qs(query, keep_blank_values=True)
+    if q.get("handler", [""])[0] != "api":
+        return None
+    fn = q.get("function", [""])[0]
+    args = q.get("args", [""])[0]
+    if not VULN_MODE:
+        # Fixed: whitelist (framework_get_conflict_url_helper) + FREEPBX_IS_AUTH.
+        return 200, NOT_ALLOWED, "text/html; charset=utf-8"
+    if fn in PHP_FUNCS:
+        return 200, json.dumps(PHP_FUNCS[fn](args)), "application/json"
+    return 200, "null", "application/json"
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -152,7 +187,14 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        path = self.path.split("?", 1)[0]
+        path, _, query = self.path.partition("?")
+        if path == "/admin/config.php":
+            res = api_handler(query)
+            if res is None:
+                self._send(200, PAGE.format(nav="", content="<h2>FreePBX Administration</h2>"))
+            else:
+                self._send(*res)
+            return
         if path in ("/recordings/", ROOT):
             cookie = get_cookie(self.headers.get("Cookie"), "ari_auth")
             auth = False
