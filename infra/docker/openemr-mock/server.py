@@ -5,12 +5,14 @@
 # _posteddata.php (CKEditor 3.x sample), which prints each POST field as
 #   <th style="vertical-align: top"><?php echo $sForm?></th>
 #   <td><pre class="samples"><?php echo htmlspecialchars($value)?></pre></td>
-# so the field NAME is echoed raw. OpenEMR 5.0.0 patch 2 / 5.0.1 removed the
-# sample directory (404).
+# so the field NAME is echoed raw. The 5.0.0 patch releases (rel-500) keep the
+# file but call exit() right after the DOCTYPE line; 5.0.1 removed the sample
+# directory (404).
 #
 # OPENEMR_MODE
 #   vuln    : 5.0.0 behaviour (field name echoed raw).
-#   patched : sample page removed — 404.
+#   patched : sample page removed — 404 (5.0.1 and later).
+#   exit    : 5.0.0 patch 2 behaviour — 200 with only the DOCTYPE line.
 #   escaped : the page exists but escapes the field name too (htmlspecialchars)
 #             — the feed must not report it.
 # OPENEMR_DIR
@@ -89,10 +91,16 @@ class Handler(BaseHTTPRequestHandler):
             )
         self._send(200, HEAD + rows + FOOT)
 
+    def _exit_page(self):
+        self._send(200, HEAD.split("\n", 1)[0] + "\n")
+
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if MODE == "patched" or path != SAMPLE:
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
+            return
+        if MODE == "exit":
+            self._exit_page()
             return
         self._page([])
 
@@ -102,6 +110,9 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length).decode("latin-1") if length else ""
         if MODE == "patched" or path != SAMPLE:
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
+            return
+        if MODE == "exit":
+            self._exit_page()
             return
         fields = [(php_key(k), v) for k, v in parse_qsl(raw, keep_blank_values=True)]
         self._page(fields)
