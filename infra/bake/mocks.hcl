@@ -210,6 +210,7 @@ group "default" {
     "expedition-sqli-mock",
     "eyesofnetwork-1000060-mock",
     "eyesofnetwork-8657-mock",
+    "eyesofnetwork-9465-mock",
     "eyesofnetwork-mock",
     "finger-mock",
     "flexwatch-mock",
@@ -2580,6 +2581,15 @@ target "eyesofnetwork-8657-mock" {
   context    = "../docker/eyesofnetwork-8657-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eyesofnetwork-8657-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eyesofnetwork-9465-mock" {
+  name       = "eyesofnetwork-9465-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eyesofnetwork-9465-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eyesofnetwork-9465-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

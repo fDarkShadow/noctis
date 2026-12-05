@@ -204,6 +204,7 @@
   "eyesofnetwork/CVE-2017-1000060.yaml": "5ecc2122b30a55017be0965ebfa66fb0306c8c4afdd9fae57ce74500c2c5ad62",
   "eyesofnetwork/CVE-2020-8656.yaml": "d3b7cd5264539b8bd8e58965774c916c2714d0c1d761712f61676ca743c79e6c",
   "eyesofnetwork/CVE-2020-8657.yaml": "3f628e62cbc5cbfc4a32f991a6c08ae75ee8bd02a3fcfd061f5bd28513757c75",
+  "eyesofnetwork/CVE-2020-9465.yaml": "33df6f01246d3bff8046d585eb4e8269d96b96d38eec8c547c0c4c794b7279b4",
   "flexwatch/CVE-2003-1160.yaml": "17dc31a2c3a119883fc5a3e71fa90db22cf3c8e8ab39b1ded8b02b48b332bc21",
   "forgerock-openam/CVE-2021-35464.yaml": "2ea8157c8af4d6c66d46a53a6c0e9783a2a16f5779b4cc33752af7257e415bf2",
   "forticlientems/CVE-2023-48788.yaml": "8f5d830c9b8654ab5f5580c0f996bef353c91ad0cceb3290cdfddc136b2af26f",
