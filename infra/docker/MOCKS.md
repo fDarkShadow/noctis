@@ -2213,6 +2213,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
 
+## wordpress-wpss-mock
+- wordpress/CVE-2014-8363
+- wordpress/CVE-2014-8364
+
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954
 
