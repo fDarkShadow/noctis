@@ -1,0 +1,10 @@
+---
+- name: "CVE-2015-7767 / CVE-2015-7768 — Konica Minolta FTP Utility USER / CWD buffer overflows"
+  hosts: konica_ftp_utility_buffer_overflows
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2015-7767, CVE-2015-7768"
+    expected_cves: ["CVE-2015-7767", "CVE-2015-7768"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows.yaml"
+  roles:
+    - common_docker
