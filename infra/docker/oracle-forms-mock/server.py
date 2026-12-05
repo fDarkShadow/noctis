@@ -9,9 +9,8 @@ its own file name ("Server Log Filename: ..."), so a name that holds a JSP
 scriptlet turns the log into a running JSP.
 
 Modes (ORACLE_FORMS_MODE):
-  vuln    — writes the log and "runs" /forms/java/*.jsp: each NOCTIS sum
-            print is evaluated, and the self-delete (rm of the JSP's real
-            path) removes the stored file.
+  vuln    — writes the log and "runs" /forms/java/*.jsp: each
+            <%="NOCTIS"+(a+b)+"END"%> expression is evaluated.
   static  — writes the log but serves /forms/java/ files as plain text (no JSP
             engine), so the scriptlet source comes back unevaluated.
   patched — getinfo answers but ifip is validated: no log file is written.
@@ -21,7 +20,7 @@ import re
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import unquote
+from urllib.parse import unquote, unquote_plus
 from mocklib import serve
 
 MODE = os.environ.get("ORACLE_FORMS_MODE", "patched")
@@ -33,12 +32,7 @@ LSERVLET_UP = (
     "<H2>Forms Services</H2><P>Listener servlet is up</P></BODY></HTML>"
 )
 
-PRINT_RE = re.compile(r'out\.print\("NOCTIS"\+\((\d+)\+(\d+)\)\+"END"\);')
-RM_RE = re.compile(
-    r'if\(application\.getRealPath\(request\.getServletPath\(\)\)!=null\)'
-    r'Runtime\.getRuntime\(\)\.exec\("rm"\+\(char\)32\+'
-    r'application\.getRealPath\(request\.getServletPath\(\)\)\);'
-)
+EXPR_RE = re.compile(r'^="NOCTIS"\+\((\d+)\+(\d+)\)\+"END"$')
 
 
 def log_content(logfile):
@@ -55,24 +49,17 @@ def log_content(logfile):
     )
 
 
-def run_jsp(name, content):
-    """Emulate the JSP engine for the scriptlets this mock understands."""
+def run_jsp(content):
+    """Emulate the JSP engine for the expression this mock understands."""
     out = []
     pos = 0
-    delete = False
     for m in re.finditer(r"<%(.*?)%>", content, re.S):
         out.append(content[pos:m.start()])
-        code = m.group(1)
-        p = PRINT_RE.search(code)
-        if p:
-            out.append("NOCTIS%dEND" % (int(p.group(1)) + int(p.group(2))))
-        if RM_RE.search(code):
-            delete = True
+        e = EXPR_RE.match(m.group(1))
+        if e:
+            out.append("NOCTIS%dEND" % (int(e.group(1)) + int(e.group(2))))
         pos = m.end()
     out.append(content[pos:])
-    if delete:
-        with LOCK:
-            FILES.pop(name, None)
     return "".join(out)
 
 
@@ -95,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
         for part in q.split("&"):
             if "=" in part:
                 k, v = part.split("=", 1)
-                params[k] = unquote(v)
+                params[k] = unquote_plus(v)
         return params
 
     def do_GET(self):
@@ -130,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
             elif MODE == "static":
                 self._send(200, content, "text/plain")
             else:
-                self._send(200, run_jsp(name, content))
+                self._send(200, run_jsp(content))
             return
         self._send(404, "<HTML><BODY>404 Not Found</BODY></HTML>")
 
