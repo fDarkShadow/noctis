@@ -74,6 +74,7 @@ def run_username(value):
     tail = tail.replace("''", "")         # empty quote pairs vanish
     if "'" in tail:                        # unbalanced quoting: shell syntax error
         return
+    tail = re.sub(r"(^|\s)#.*$", "", tail)  # shell comment ends the line
     tail = re.sub(r"\$\(\(\s*(\d+)\s*\+\s*(\d+)\s*\)\)",
                   lambda m: str(int(m.group(1)) + int(m.group(2))), tail)
     for stmt in tail.split(";"):
