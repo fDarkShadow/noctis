@@ -430,6 +430,7 @@ group "default" {
     "orange-livebox-mock",
     "ortro-mock",
     "oscommerce-mock",
+    "otrs-faq-mock",
     "owncloud-graphapi-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -4469,6 +4470,15 @@ target "oscommerce-mock" {
   context    = "../docker/oscommerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "otrs-faq-mock" {
+  name       = "otrs-faq-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/otrs-faq-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/otrs-faq-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
