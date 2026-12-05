@@ -1644,6 +1644,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rails-mock
 - rails/CVE-2019-5418
 
+## raritan-poweriq-mock
+- raritan-poweriq/CVE-2014-9095
+
 ## rconfig-mock
 - rconfig/CVE-2019-16662
 - rconfig/CVE-2020-10220

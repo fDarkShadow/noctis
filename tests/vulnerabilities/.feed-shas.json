@@ -586,6 +586,7 @@
   "quantum/quantum-scalar-lfi.yaml": "66281baf26254ec5ba95d7a4aeeb5d945a38ea999b55e04eeffd7d8288cc7744",
   "quixplorer/CVE-2013-1642.yaml": "919ad8056b2d23ec18498de92e809ef2a5b3664a8246eb737a6bc9ab055eed22",
   "rails/CVE-2019-5418.yaml": "53689c5789a7f50830cc203ea7864f6a1e4fd4320e949cbcedf09930325907b8",
+  "raritan-poweriq/CVE-2014-9095.yaml": "d48214f151a46e4cf32451ca67c035c2cf28e09ee7ec94c0056d025b641eb0fe",
   "rconfig/CVE-2019-16662.yaml": "a71d523271ffbf9e48a249f028d6b99693da8b92d179d60a6ca93e08fd65ef35",
   "rconfig/CVE-2020-10220.yaml": "c589bc6d5230351cff2d2a08cb82de1066b7fde83f28a6b1037c8b08045d165a",
   "rconfig/rconfig-search-sqli.yaml": "629c84c6a5ea565887e79c7a5aaccd7cdee5253620eca64069d8dc6e3f83855b",

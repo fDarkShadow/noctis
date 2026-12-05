@@ -536,6 +536,7 @@ group "default" {
     "quest-kace-11138-mock",
     "quixplorer-mock",
     "rails-mock",
+    "raritan-poweriq-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
     "redis-mock",
@@ -5490,6 +5491,15 @@ target "rails-mock" {
   context    = "../docker/rails-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rails-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raritan-poweriq-mock" {
+  name       = "raritan-poweriq-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raritan-poweriq-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raritan-poweriq-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
