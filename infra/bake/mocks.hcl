@@ -10,6 +10,7 @@ group "default" {
     "activemq-jolokia-mock",
     "activemq-mock",
     "admentor-mock",
+    "admin-news-tools-mock",
     "adobe-aem-mock",
     "advantech-mock",
     "airflow-13927-mock",
@@ -861,6 +862,15 @@ target "admentor-mock" {
   context    = "../docker/admentor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/admentor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "admin-news-tools-mock" {
+  name       = "admin-news-tools-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/admin-news-tools-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/admin-news-tools-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
