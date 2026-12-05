@@ -2126,6 +2126,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-google-maps-10692-mock
 - wordpress/CVE-2019-10692
 
+## wp-shop-styling-mock
+- wordpress/CVE-2013-0724
+
 ## wp-social-network-tabs-20555-mock
 - wordpress/CVE-2018-20555
 

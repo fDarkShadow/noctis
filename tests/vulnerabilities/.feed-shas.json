@@ -733,6 +733,7 @@
   "wing-ftp/CVE-2015-4107.yaml": "42608cf2033297f31d7fade780b125692aa380aef59cca3e9de6b4e83dfe2177",
   "wordpress/CVE-2007-6369.yaml": "21dd5096d3568cd681fdc2d144ea5ab0f28fc611062c6c165c32efc78a7f0eeb",
   "wordpress/CVE-2012-3576.yaml": "2f4f45c25e47e9c2987cb0adac6abeae0f01156ce3d74f2c4b64559390bd7da5",
+  "wordpress/CVE-2013-0724.yaml": "a3ae23c9b4e4688933d8062aca9255b030e2c178de6d3e3fbb0dcc1e253fe903",
   "wordpress/CVE-2014-1905.yaml": "7bfbb63ebec25a74a1c1abc3930712bebb80bede92d17a41b31e936cf52f66d9",
   "wordpress/CVE-2014-8877.yaml": "c1b2e051cc86e94e8a61439507b94ca90c956b129d551d9d3d9fdeaaebe6b57e",
   "wordpress/CVE-2015-0235.yaml": "21bd74b134e26fa76c81613849ed68868abe264b7237a2e73bdb1a67eff7ac3d",
