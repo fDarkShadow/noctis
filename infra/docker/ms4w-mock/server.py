@@ -11,6 +11,7 @@ vuln    : /cgi-bin/php.exe parses the query as php.exe argv. Requested directly
           body is "executed". Only the inert expression
           `<?php echo "<marker>".(A*B);?>` is understood (evaluated with a regex,
           never with eval); any other body yields nothing.
+          MS4W_PHP_BUILD=cli switches to the CLI php.exe behaviour (see below).
 patched : (3.0.6 layout) /cgi-bin/php.exe is no longer reachable: 403.
 
 /index.phtml is the MS4W home page in both modes.
@@ -30,7 +31,24 @@ HOME = (
     b"<body><h1>MS4W - MapServer 4 Windows</h1>"
     b"<p>Version " + (b"3.0.4" if VULN_MODE else b"3.0.6") + b"</p></body></html>\n"
 )
-ARITH = re.compile(rb'<\?php echo "([A-Za-z0-9]{1,32})"\.\((\d{1,9})\*(\d{1,9})\);\?>')
+# Inert probe body, optionally led by a CGI header line written as PHP escapes.
+ARITH = re.compile(
+    rb'<\?php echo "((?:Content-Type: text/plain\\r\\n\\r\\n)?)([A-Za-z0-9]{1,32})"\.\((\d{1,9})\*(\d{1,9})\);\?>'
+)
+# MS4W_PHP_BUILD=cli: /cgi-bin/php.exe is the CLI build. It takes the switches
+# from the query too, but with no script argument it runs stdin (the request
+# body) and prints no CGI headers: Apache relays the output only when it starts
+# with a header line, else answers 500.
+CLI_BUILD = os.environ.get("MS4W_PHP_BUILD", "cgi") == "cli"
+
+
+def evaluate(body):
+    """Output of the inert probe body, or None for anything else."""
+    m = ARITH.search(body)
+    if not m:
+        return None
+    head = b"Content-Type: text/plain\r\n\r\n" if m.group(1) else b""
+    return head + m.group(2) + str(int(m.group(3)) * int(m.group(4))).encode()
 
 
 def cgi_argv(query):
@@ -79,15 +97,21 @@ class Handler(BaseHTTPRequestHandler):
         if not VULN_MODE:
             self._send(403, b"<h1>Forbidden</h1>\n")
             return
-        ini = ini_overrides(cgi_argv(query))
+        argv = cgi_argv(query)
+        if CLI_BUILD:
+            out = evaluate(body) if argv else None
+            if out is None or not out.startswith(b"Content-Type:"):
+                self._send(500, b"<h1>Internal Server Error</h1>malformed header from script\n")
+                return
+            self._send(200, out.split(b"\r\n\r\n", 1)[1], "text/plain")
+            return
+        ini = ini_overrides(argv)
         if ini.get("cgi.force_redirect") != "0":
             self._send(200, b"<b>Security Alert!</b> The PHP CGI cannot be accessed directly.\n")
             return
         out = b""
         if ini.get("allow_url_include") in ("on", "1") and ini.get("auto_prepend_file") == "php://input":
-            m = ARITH.search(body)
-            if m:
-                out = m.group(1) + str(int(m.group(2)) * int(m.group(3))).encode()
+            out = evaluate(body) or b""
         # php.exe then tries to run itself as the primary script.
         self._send(200, out + b"MZ\x90\x00 (php.exe parsed as script)\n")
 
