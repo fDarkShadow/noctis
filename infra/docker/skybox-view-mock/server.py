@@ -8,6 +8,8 @@ Modes (SKYBOX_MODE):
                 getNetworkConfigurationInfo leaks — exercises the second URL.
   vuln_nocookie the landing page sets no cookie and the commands answer a request
                 without any Cookie header.
+  vuln_redircookie  / answers 302 to /login.html and sets the session cookie on
+                that redirect; /login.html carries the title but no cookie.
   patched       fixed ISO: every command script redirects to the login page
                 unless the session is logged in (never, here).
 
@@ -68,14 +70,21 @@ class Handler(BaseHTTPRequestHandler):
         self._send(302, LOGIN_PAGE, extra=[("Location", "/")])
 
     def _command(self, body):
-        if MODE == "vuln_nocookie" or (MODE in ("vuln", "vuln_netinfo") and self._has_session()):
+        if MODE == "vuln_nocookie" or (MODE in ("vuln", "vuln_netinfo", "vuln_redircookie") and self._has_session()):
             self._send(200, body, "application/json")
         else:
             self._to_login()
 
     def do_GET(self):
         path, _, _query = self.path.partition("?")
-        if path in ("/", "/index.html"):
+        if MODE == "vuln_redircookie" and path == "/":
+            sid = uuid.uuid4().hex.upper()
+            ISSUED.add(sid)
+            self._send(302, "", extra=[("Location", "/login.html"),
+                                       ("Set-Cookie", "JSESSIONID=%s; Path=/; Secure; HttpOnly" % sid)])
+        elif MODE == "vuln_redircookie" and path == "/login.html":
+            self._send(200, LOGIN_PAGE)
+        elif path in ("/", "/index.html"):
             extra = []
             if MODE != "vuln_nocookie":
                 sid = uuid.uuid4().hex.upper()
