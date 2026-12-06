@@ -300,6 +300,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emc-cta-mock",
+    "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
     "episodex-guestbook-mock",
@@ -3831,6 +3832,15 @@ target "emc-cta-mock" {
   context    = "../docker/emc-cta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-cta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emo-realty-manager-mock" {
+  name       = "emo-realty-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emo-realty-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emo-realty-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
