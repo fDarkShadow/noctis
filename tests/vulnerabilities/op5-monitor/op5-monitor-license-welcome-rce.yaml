@@ -25,9 +25,9 @@
 #      (not 404) in under 3 s, `sleep 6` must take >= control + 5 s and
 #      `sleep 3` must take >= control + 2.5 s, under control + 5.5 s and at least 2 s
 #      less than the 6 s probe —
-#      a uniformly slow or tarpitting host cannot satisfy all of them. Limit: `duration_ms`
-#      stops at the response headers, so a server that flushed its headers
-#      before running the command would be missed (no false positive).
+#      a uniformly slow or tarpitting host cannot satisfy all of them. `duration_ms`
+#      covers the full response (#1924), so a server that flushes its headers
+#      before running the command is caught too.
 #
 # Deviations from the NASL (intentional, stronger detection): the NASL sends
 # sleep 3/5/10 to license.php with no baseline and accepts each delay inside a
