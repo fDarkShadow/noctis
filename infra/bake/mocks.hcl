@@ -147,6 +147,7 @@ group "default" {
     "coldfusion-48282-mock",
     "coldfusion-authbypass-mock",
     "coldfusion-mock",
+    "comersus-0681-mock",
     "comicshout-mock",
     "community-cms-mock",
     "commvault-mock",
@@ -2295,6 +2296,15 @@ target "coldfusion-mock" {
   context    = "../docker/coldfusion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldfusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "comersus-0681-mock" {
+  name       = "comersus-0681-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comersus-0681-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comersus-0681-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
