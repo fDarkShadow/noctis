@@ -223,6 +223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## burden-mock
 - burden/CVE-2013-7137
 
+## butterfly-organizer-mock
+- butterfly-organizer/CVE-2008-6328
+
 ## ca-license-mock
 - ca-license/CVE-2005-0581
 
