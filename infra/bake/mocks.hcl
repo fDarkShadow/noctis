@@ -177,6 +177,7 @@ group "default" {
     "directory-php-mock",
     "discloser-mock",
     "distcc-mock",
+    "diy-cms-mock",
     "dlink-dap2020-mock",
     "dlink-dcs-1599-mock",
     "dlink-dcs-mock",
@@ -2463,6 +2464,15 @@ target "distcc-mock" {
   context    = "../docker/distcc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/distcc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "diy-cms-mock" {
+  name       = "diy-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/diy-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/diy-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
