@@ -32,6 +32,9 @@ TELNET_PORT = int(os.environ.get("TELNET_PORT", "23"))
 SSH_PORT = int(os.environ.get("SSH_PORT", "22"))
 BACKDOOR = "<<< %s(un='%s') = %u"
 SSH_EXEC = os.environ.get("JUNIPER_SSH_EXEC", "1") != "0"
+# Legacy SSH like real ScreenOS 6.x: only diffie-hellman-group14-sha1 key
+# exchange and an ssh-dss host key (needs paramiko < 4, pinned in the Dockerfiles).
+SSH_LEGACY = os.environ.get("JUNIPER_SSH_LEGACY", "0") == "1"
 HOSTNAME = "ssg5-serial"
 HOST_KEY = None  # generated in main(), after the ports are bound
 
@@ -147,6 +150,8 @@ def ssh_handle(conn):
     transport = paramiko.Transport(conn)
     transport.local_version = "SSH-2.0-NetScreen"
     transport.add_server_key(HOST_KEY)
+    if SSH_LEGACY:
+        transport.get_security_options().kex = ("diffie-hellman-group14-sha1",)
     try:
         transport.start_server(server=SshServer())
         chan = transport.accept(20)
@@ -179,6 +184,6 @@ if __name__ == "__main__":
     # Bind both ports first; the slow RSA key generation happens before any
     # connection is accepted, so early connections just wait in the backlog.
     ssh_srv, telnet_srv = bind(SSH_PORT), bind(TELNET_PORT)
-    HOST_KEY = paramiko.RSAKey.generate(2048)
+    HOST_KEY = paramiko.DSSKey.generate(1024) if SSH_LEGACY else paramiko.RSAKey.generate(2048)
     threading.Thread(target=serve_forever, args=(ssh_srv, ssh_handle), daemon=True).start()
     serve_forever(telnet_srv, telnet_handle)

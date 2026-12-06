@@ -38,6 +38,17 @@ sudo dnf install -y pkgconf-pkg-config libssh2-devel   # Fedora / RHEL
 brew install libssh2 pkg-config                       # macOS
 ```
 
+Pass the three `CFLAGS` below to `cargo install`. They build the SSH checks with the legacy
+algorithms (SHA-1 key exchange, `ssh-dss` host keys) that end-of-life appliances often still
+require. A source build and the container image set them already through
+`.cargo/config.toml`, which `cargo install` does not read. Without them, an SSH step against such
+a device fails its handshake and reports nothing; the engine log says so.
+
+```sh
+CFLAGS="-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE" \
+  cargo install noctis --locked
+```
+
 `noctis feeds update` downloads the feed set attached to the GitHub Release that matches the
 binary's version (`noctis-feeds.tar.gz`). It checks the archive's sha256 and installs it into
 `~/.local/share/noctis/feeds`. `noctis feeds path` prints that directory. See

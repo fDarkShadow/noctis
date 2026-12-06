@@ -23,6 +23,8 @@ FROM base AS builder
 # changes in Cargo.toml / Cargo.lock, so a source-only change never recompiles
 # them.
 COPY --from=manifests /build/Cargo.toml /build/Cargo.lock ./
+# Build env for the vendored libssh2 (legacy SSH algorithms, #1455).
+COPY .cargo/config.toml ./.cargo/config.toml
 RUN mkdir src && echo 'fn main() {}' > src/main.rs \
     && cargo build --release --locked \
     && rm -rf src
@@ -32,7 +34,10 @@ RUN mkdir src && echo 'fn main() {}' > src/main.rs \
 # the stub build above — cargo would otherwise keep the stub binary.
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
-RUN touch src/main.rs && cargo build --release --locked
+# The grep fails the build if libssh2 was compiled without the legacy SSH
+# algorithms (CFLAGS from .cargo/config.toml lost, #1455).
+RUN touch src/main.rs && cargo build --release --locked \
+    && grep -q diffie-hellman-group-exchange-sha1 target/release/noctis
 
 # ── Stage 4: runtime — scratch, zero runtime deps, no shell ──────────────────
 FROM scratch

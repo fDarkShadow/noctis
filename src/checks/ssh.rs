@@ -28,6 +28,26 @@ pub struct SshResult {
     pub duration_ms: u64,
 }
 
+/// Kex methods a legacy-capable build must offer (see `.cargo/config.toml`).
+const LEGACY_KEX: &str = "diffie-hellman-group14-sha1";
+
+/// Appended to a handshake error when this binary was built without the legacy
+/// SSH algorithms (SHA-1 key exchange, ssh-dss): an EOL appliance offering only
+/// those cannot be reached, and the operator should know why (#1455).
+fn legacy_hint(sess: &ssh2::Session) -> &'static str {
+    let has_legacy = sess
+        .supported_algs(ssh2::MethodType::Kex)
+        .map(|algs| algs.contains(&LEGACY_KEX))
+        .unwrap_or(true);
+    if has_legacy {
+        ""
+    } else {
+        " (this noctis build lacks the legacy SSH algorithms SHA-1 key exchange / \
+         ssh-dss; rebuild with CFLAGS=\"-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE \
+         -DLIBSSH2_RSA_SHA1_ENABLE\")"
+    }
+}
+
 pub async fn inspect(
     host: &str,
     port: u16,
@@ -58,7 +78,7 @@ pub async fn inspect(
 
         sess.set_tcp_stream(tcp);
         sess.handshake()
-            .map_err(|e| NoctisError::Ssh(format!("handshake: {e}")))?;
+            .map_err(|e| NoctisError::Ssh(format!("handshake: {e}{}", legacy_hint(&sess))))?;
 
         let banner = sess.banner().map(|b| b.trim().to_string());
 
@@ -116,7 +136,7 @@ pub async fn exec(
             ssh2::Session::new().map_err(|e| NoctisError::Ssh(format!("session: {e}")))?;
         sess.set_tcp_stream(tcp);
         sess.handshake()
-            .map_err(|e| NoctisError::Ssh(format!("handshake: {e}")))?;
+            .map_err(|e| NoctisError::Ssh(format!("handshake: {e}{}", legacy_hint(&sess))))?;
 
         let banner = sess.banner().map(|b| b.trim().to_string());
         let host_key_algo = sess.host_key().map(|(_, kt)| format!("{kt:?}"));
@@ -211,6 +231,33 @@ mod tests {
             serde_json::json!("uid=0(root) gid=0(root)")
         );
         assert_eq!(v["exit_status"], serde_json::json!(0));
+    }
+
+    /// The legacy algorithms are compiled into the vendored libssh2 only when
+    /// `.cargo/config.toml` passes its `-D` flags through CFLAGS (#1455). Without
+    /// them the handshake with EOL appliances fails and SSH steps report nothing.
+    #[test]
+    fn legacy_algorithms_compiled_in() {
+        let sess = ssh2::Session::new().unwrap();
+        let kex = sess.supported_algs(ssh2::MethodType::Kex).unwrap();
+        for m in [
+            "diffie-hellman-group1-sha1",
+            LEGACY_KEX,
+            "diffie-hellman-group-exchange-sha1",
+            // modern methods stay available
+            "curve25519-sha256",
+            "diffie-hellman-group14-sha256",
+        ] {
+            assert!(kex.contains(&m), "kex {m} missing from {kex:?}");
+        }
+        let hostkey = sess.supported_algs(ssh2::MethodType::HostKey).unwrap();
+        for m in ["ssh-dss", "ssh-rsa", "rsa-sha2-256", "ssh-ed25519"] {
+            assert!(
+                hostkey.contains(&m),
+                "host key {m} missing from {hostkey:?}"
+            );
+        }
+        assert_eq!(legacy_hint(&sess), "");
     }
 
     #[test]
