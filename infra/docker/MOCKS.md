@@ -2315,6 +2315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicon-mock
 - vicon/CVE-2018-14019
 
+## viewvc-mock
+- viewvc/viewvc-per-root-authz-bypass
+
 ## vigorconnect-mock
 - vigorconnect/CVE-2021-20123
 
