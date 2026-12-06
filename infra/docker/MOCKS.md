@@ -993,6 +993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## etiko-cms-mock
 - etiko-cms/CVE-2014-8505
 
+## etouch-samepage-mock
+- etouch-samepage/CVE-2015-2070
+
 ## exchange-34473-mock
 - exchange/CVE-2021-34473
 
