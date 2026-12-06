@@ -1728,6 +1728,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
 
+## mozilla-nss-sslv2-mock
+- mozilla-nss/CVE-2004-0826
+
 ## mqtt-mock
 - general/mqtt-anonymous
 
