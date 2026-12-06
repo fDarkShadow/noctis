@@ -874,6 +874,7 @@ group "default" {
     "servu-28318-mock",
     "servu-4800-mock",
     "servu-mock",
+    "setseed-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
     "shareaza-mock",
@@ -8928,6 +8929,15 @@ target "servu-mock" {
   context    = "../docker/servu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "setseed-mock" {
+  name       = "setseed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/setseed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/setseed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
