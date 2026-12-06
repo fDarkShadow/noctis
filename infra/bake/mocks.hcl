@@ -991,6 +991,7 @@ group "default" {
     "yapig-mock",
     "yealink-mock",
     "yii2-mock",
+    "yusasp-asset-manager-mock",
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
@@ -9813,6 +9814,15 @@ target "yii2-mock" {
   context    = "../docker/yii2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yii2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yusasp-asset-manager-mock" {
+  name       = "yusasp-asset-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yusasp-asset-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yusasp-asset-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

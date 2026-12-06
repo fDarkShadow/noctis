@@ -3096,6 +3096,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yii2-mock
 - yii2/CVE-2024-58136
 
+## yusasp-asset-manager-mock
+- yusasp-asset-manager/CVE-2005-1668
+
 ## zabbix-mock
 - zabbix/CVE-2013-5743
 
