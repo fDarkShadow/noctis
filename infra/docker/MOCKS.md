@@ -2734,6 +2734,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## servu-mock
 - servu/CVE-2024-28995
 
+## setseed-mock
+- setseed/CVE-2011-5116
+
 ## sfs-ez-hotscripts-mock
 - sfs-ez-hotscripts/CVE-2008-6237
 
