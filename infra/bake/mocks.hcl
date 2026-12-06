@@ -474,6 +474,7 @@ group "default" {
     "manageengine-netflow-mock",
     "manageengine-sdp-fosagent-mock",
     "mantisbt-mock",
+    "matt-wright-guestbook-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
     "memcached-mock",
@@ -5174,6 +5175,15 @@ target "mantisbt-mock" {
   context    = "../docker/mantisbt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mantisbt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "matt-wright-guestbook-mock" {
+  name       = "matt-wright-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/matt-wright-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/matt-wright-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
