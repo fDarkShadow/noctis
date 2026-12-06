@@ -1043,6 +1043,7 @@
   "yabb/yabb-1-gold-imsend-xss.yaml": "63829d60ca58d57abee6b19fef2a8901490fe29bf7df3c51a4e1f8ad0571a5d8",
   "yabsoft-aihs/CVE-2009-1032.yaml": "3e506baff5bf6ac0166ac10aefe473af91f1dc63d8d98bd6cebb574142240558",
   "yabsoft-aihs/CVE-2009-4266.yaml": "8da6964222487e06f58e8079d9235ea10ce1677ff1e62b9ec8e37569230a4980",
+  "yapig/yapig-multiple-flaws.yaml": "2d3eaafd0cc74bc1444a3dcac84242d23619b5139c347d3a5a723b7c6e02d090",
   "yealink/yealink-sip-t38g-default-credentials.yaml": "d025cc5c299e1dba39bf8487f85ebc606b28875dfeee572cef27159a82d151a2",
   "yii2/CVE-2024-58136.yaml": "cd89c436153efe82fadc69649dd47f2d459020b848b445ad1d7f6cdbea5a1327",
   "zabbix/CVE-2013-5743.yaml": "8e4506e30c243200f8a7756396229a748edbd3a5e386ca8f7d407fa94b759696",
