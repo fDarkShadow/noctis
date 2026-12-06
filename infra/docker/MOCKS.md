@@ -1737,6 +1737,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
 
+## novell-groupwise-1195-mock
+- novell-groupwise/CVE-2001-1195
+
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
 
