@@ -1760,6 +1760,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## progea-movicon-mock
 - progea-movicon/CVE-2011-2963
 
+## projectbutler-mock
+- projectbutler/CVE-2009-2791
+
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 
