@@ -131,6 +131,7 @@ group "default" {
     "calendarix-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
+    "candid-mock",
     "canon-11692-mock",
     "canon-4613-mock",
     "canon-lbp6030w-mock",
@@ -301,6 +302,7 @@ group "default" {
     "e107-mock",
     "easycafe-mock",
     "eclime-mock",
+    "edimax-router-mock",
     "efront-mock",
     "eftp-mock",
     "egroupware-mock",
@@ -506,6 +508,7 @@ group "default" {
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
     "joomla-googlemaps-mock",
+    "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
     "joomla-jevents-mock",
@@ -525,6 +528,7 @@ group "default" {
     "jupyter-mock",
     "jv2-folder-gallery-mock",
     "kace-mock",
+    "kaltura-mock",
     "kentico-10068-mock",
     "kentico-mock",
     "kibana-mock",
@@ -659,6 +663,7 @@ group "default" {
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
     "netdynamics-mock",
+    "netgear-dgn2200-17373-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
@@ -695,6 +700,7 @@ group "default" {
     "novell-zenworks-mock",
     "nph-publish-mock",
     "ntp-mock",
+    "ntpsec-mock",
     "nullam-blog-mock",
     "nuuo-1338-mock",
     "nuuo-14933-mock",
@@ -2384,6 +2390,15 @@ target "campsite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "candid-mock" {
+  name       = "candid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/candid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/candid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "canon-11692-mock" {
   name       = "canon-11692-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3901,6 +3916,15 @@ target "eclime-mock" {
   context    = "../docker/eclime-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eclime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edimax-router-mock" {
+  name       = "edimax-router-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edimax-router-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edimax-router-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5726,6 +5750,15 @@ target "joomla-googlemaps-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-j2store-mock" {
+  name       = "joomla-j2store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-j2store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-j2store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-jclassifieds-1477-mock" {
   name       = "joomla-jclassifieds-1477-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5892,6 +5925,15 @@ target "kace-mock" {
   context    = "../docker/kace-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kaltura-mock" {
+  name       = "kaltura-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kaltura-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kaltura-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7085,6 +7127,15 @@ target "netdynamics-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netgear-dgn2200-17373-mock" {
+  name       = "netgear-dgn2200-17373-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-dgn2200-17373-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-dgn2200-17373-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netgear-prosafe-mock" {
   name       = "netgear-prosafe-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7402,6 +7453,14 @@ target "ntp-mock" {
   context    = "../docker/ntp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ntp-mock:${variant}"]
+}
+
+target "ntpsec-mock" {
+  name       = "ntpsec-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ntpsec-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ntpsec-mock:${variant}"]
 }
 
 target "nullam-blog-mock" {

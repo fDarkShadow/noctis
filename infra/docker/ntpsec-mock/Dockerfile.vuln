@@ -1,0 +1,5 @@
+FROM python:3.11-slim
+COPY server.py /app/server.py
+ENV NTPSEC_VERSION=ntpsec-0.9.6
+EXPOSE 123/udp
+CMD ["python3", "/app/server.py"]
