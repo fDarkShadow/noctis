@@ -2,8 +2,9 @@
 """Lotus / HCL Domino HTTP mock — default databases readable anonymously.
 
 DOMINO_MODE:
-  vuln      names.nsf and catalog.nsf render as Domino views for anonymous users;
-            homepage.nsf is the "Domino Administrator ... Help" landing page (excluded);
+  vuln      names.nsf, catalog.nsf and help/help6_admin.nsf render as Domino views for
+            anonymous users; homepage.nsf is the "Domino Administrator ... Help" landing
+            page (Domino markup, but excluded);
             other default databases answer 401; unknown paths the Domino 404 page.
   zmerge    only the ZMerge zmevladm.nsf renders anonymously (CVE-2002-0664).
   nohdr     like vuln, but no Server header: Domino is recognised from its 404 page.
@@ -63,8 +64,9 @@ function _doClick(v, o, t, h) {{
 <td><a href="{db}/85255e01001356a8852554c200753106/3b1c0a2f5e6d7c8b85257a070074d731?OpenDocument">Administrator</a></td></tr>
 <tr valign="top"><td><img src="/icons/ecblank.gif" border="0" height="1" width="16" alt=""></td>
 <td><a href="{db}/85255e01001356a8852554c200753106/9f00aa11bb22cc33852566ac0037f284?OpenDocument">LocalDomainServers</a></td></tr>
+<tr valign="top"><td></td><td><a href="{db}/85255e01001356a8852554c200753106/77aa11bb22cc33dd852566ac0037f284?OpenDocument">Domino Administrators</a></td></tr>
 </table>
-<a href="{db}/People?OpenView&amp;Start=30&amp;Count=30">Next</a>
+<a href="{db}/People?OpenView&amp;Start=30&amp;Count=30">Next</a> | <a href="/help/help9_client.nsf?OpenDatabase">Help</a>
 </form>
 </body>
 </html>
@@ -73,6 +75,7 @@ function _doClick(v, o, t, h) {{
 
 LANDING = """<html><head><title>Domino Administrator</title></head>
 <body><h1>Welcome to the Domino server</h1>
+<p><a href="/homepage.nsf/Welcome?OpenPage"><img src="/icons/ecblank.gif" alt=""></a></p>
 <p><a href="/help/help9_admin.nsf">Domino Administrator 9 Help</a></p></body></html>
 """
 
@@ -154,9 +157,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(401, UNAUTH, extra={"WWW-Authenticate": 'Basic realm="/"'})
             return self._send(404, NOT_FOUND)
 
-        readable = {"/zmevladm.nsf"} if MODE == "zmerge" else {"/names.nsf", "/catalog.nsf"}
+        readable = ({"/zmevladm.nsf"} if MODE == "zmerge"
+                    else {"/names.nsf", "/catalog.nsf", "/help/help6_admin.nsf"})
         if low in readable:
             title = {"/names.nsf": "Directory", "/catalog.nsf": "Catalog",
+                     "/help/help6_admin.nsf": "Domino 6 Administration Help",
                      "/zmevladm.nsf": "ZMerge Administration"}[low]
             return self._send(200, view_page(path, title))
         if low == "/homepage.nsf":

@@ -22,8 +22,8 @@
 #     anonymous users Manager access — proven by the /zmevladm.nsf finding (NVD v2 7.5,
 #     no v3 score).
 #   * CVE-2000-0021 = real-path disclosure through a non-existent /cgi-bin script. Nothing in
-#     the NVT (nor here) probes it; it stays in the feed-level `cves:` for tracking only, and
-#     no finding names it.
+#     the NVT (nor here) probes it, so it is left out of `cves:` (an exclude_cve filter on it
+#     must not drop this feed); kept in references for tracking.
 #   * The other databases are default ACL misconfigurations with no CVE of their own:
 #     findings carry `cves: []`.
 uid: fe0f692c-564a-401f-b0e8-3981a728f705
@@ -38,9 +38,10 @@ description: >-
   (Domino URL commands such as ?OpenView or ?OpenDocument, its icon and form helpers) and no
   login form. A random absent database is requested first, and nothing is reported when it
   answers with the same markup, so catch-all servers report nothing. An anonymously
-  readable ZMerge administration database is reported as CVE-2002-0664.
+  readable ZMerge administration database is reported as CVE-2002-0664; documentation,
+  sample and landing databases, often public on purpose, are reported at low severity.
 category: exposure
-cves: [CVE-2000-0021, CVE-2002-0664]
+cves: [CVE-2002-0664]
 cvss: 7.5  # NVD v2 score of CVE-2002-0664 (no v3.x score exists for either CVE)
 severity: high
 confidence_base: 0.40
@@ -79,7 +80,7 @@ steps:
     port: "{{port}}"
     tls_insecure: true
     follow_redirects: false
-    timeout_secs: 8
+    timeout_secs: 5
     store_as: root
 
   # Followed like the database probes, so a server that redirects every database
@@ -91,7 +92,7 @@ steps:
     port: "{{port}}"
     tls_insecure: true
     follow_redirects: true
-    timeout_secs: 8
+    timeout_secs: 5
     store_as: control
 
   # domino: the Server header (root page or control) names Domino, or the control is the
@@ -115,7 +116,7 @@ steps:
     code: |
       #{
         domino_page: "(?i)(\\?(OpenView|OpenDocument|OpenNavigator|OpenFrameset|OpenForm|OpenAbout|OpenPage|OpenOutline|OpenImageResource|OpenElement|OpenDatabase|ReadForm|SearchView|Navigate)\\b|/icons/ecblank\\.gif|_DominoForm|function\\s+_doClick)",
-        login: "(?is)(Please identify yourself|type\\s*=\\s*[\"']?password|<title>\\s*Server Login\\s*</title>|>Domino Administrator.*Help</)"
+        login: "(?is)(Please identify yourself|type\\s*=\\s*[\"']?password|<title>\\s*Server Login\\s*</title>|>Domino Administrator[^<]{0,40}Help<)"
       }
 
   - id: catch-all-check
@@ -130,7 +131,6 @@ steps:
     action: set_var
     var_name: db
     var_value: {status: 0, body: "", headers: {}}
-    condition: "domino == true && catch_all == false"
     loop:
       var: item
       over:
@@ -298,25 +298,25 @@ steps:
           sev: medium
         - path: "/doc/dspug.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/doc/helpadmn.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/doc/javapg.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/doc/readmec.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/doc/readmes.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/doc/svrinst.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/doc/wksinst.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/doladmin.nsf"
           what: "this database can be read anonymously"
           sev: medium
@@ -328,13 +328,13 @@ steps:
           sev: medium
         - path: "/domguide.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/domino.nsf"
           what: "this database can be read anonymously"
           sev: medium
         - path: "/dspug.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/event.nsf"
           what: "this database can be read anonymously"
           sev: medium
@@ -352,43 +352,43 @@ steps:
           sev: medium
         - path: "/help4.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/decsdoc.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/dols_help.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/help5_admin.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/help5_client.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/help5_designer.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/help6_admin.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/help6_client.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/help6_designer.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/lccon.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/lsxlc.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/helplt4.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/help/readme.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/hidden.nsf"
           what: "this database can be read anonymously"
           sev: medium
@@ -397,7 +397,7 @@ steps:
           sev: medium
         - path: "/homepage.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/iNotes/Forms5.nsf"
           what: "this database can be read anonymously"
           sev: medium
@@ -409,7 +409,7 @@ steps:
           sev: medium
         - path: "/lccon.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/ldap.nsf"
           what: "this database can be read anonymously"
           sev: medium
@@ -517,7 +517,7 @@ steps:
           sev: medium
         - path: "/proghelp/KBCCV11.NSF"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/public.nsf"
           what: "this database can be read anonymously"
           sev: medium
@@ -532,22 +532,22 @@ steps:
           sev: medium
         - path: "/quickstart/qstart50.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/quickstart/wwsample.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/reports.nsf"
           what: "this database can be read anonymously"
           sev: medium
         - path: "/sample/faqw46.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/sample/framew46.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/sample/siregw46.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
         - path: "/schema50.nsf"
           what: "this database can be read anonymously"
           sev: medium
@@ -658,7 +658,7 @@ steps:
           sev: medium
         - path: "/welcome.nsf"
           what: "this database can be read anonymously"
-          sev: medium
+          sev: low
 
   - id: probe-db
     action: http_request
@@ -669,7 +669,7 @@ steps:
     # Same redirect handling as the control: a redirect to the login form ends on the
     # login markers; a server sending every database to one public page trips catch_all.
     follow_redirects: true
-    timeout_secs: 8
+    timeout_secs: 5
     condition: "domino == true && catch_all == false"
     store_as: db
 
@@ -689,7 +689,7 @@ steps:
     on_match:
       finding:
         title: "Domino ZMerge administration database readable anonymously: {{item.path}}"
-        description: "The ZMerge administration database {{item.path}} is served without authentication; its default ACL gives anonymous users Manager access, so they can read or modify the import/export scripts."
+        description: "The ZMerge administration database {{item.path}} is readable without authentication. On ZMerge 4.x and 5.x its default ACL grants anonymous users Manager access, which lets them read or modify the import/export scripts."
         remediation: "Set the Anonymous and -Default- entries of the zmevladm.nsf ACL to No Access, or remove the database if ZMerge is not used."
         severity: high
         cves: [CVE-2002-0664]
@@ -728,6 +728,23 @@ steps:
         severity: medium
         cves: []
         cvss: 5.3
+        confidence_delta: 0.40
+        qod: 75
+        evidence: "GET {{item.path}} without credentials → 200, rendered Domino database (Domino URL commands, no login form); random control /{{ctl}} → {{control.status}}"
+
+  - id: report-low
+    action: match
+    source: item.what
+    pattern: ".+"
+    condition: "hit == true && item.sev == \"low\""
+    on_match:
+      finding:
+        title: "Domino database readable anonymously: {{item.path}}"
+        description: "The Domino database {{item.path}} is served without authentication: {{item.what}}."
+        remediation: "Documentation, sample and landing databases are often public on purpose; if this one is not meant to be, review the ACL of every default Domino database: set Anonymous (and -Default- if the server allows anonymous web access) to No Access, require authentication for the HTTP task, and remove databases that are not needed."
+        severity: low
+        cves: []
+        cvss: 3.7
         confidence_delta: 0.40
         qod: 75
         evidence: "GET {{item.path}} without credentials → 200, rendered Domino database (Domino URL commands, no login form); random control /{{ctl}} → {{control.status}}"
