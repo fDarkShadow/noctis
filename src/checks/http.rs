@@ -70,7 +70,6 @@ impl HttpCheck {
 
         let start = std::time::Instant::now();
         let resp = req.send().await.map_err(NoctisError::Http)?;
-        let duration_ms = start.elapsed().as_millis() as u64;
 
         let status = resp.status().as_u16();
         let url_final = resp.url().to_string();
@@ -81,6 +80,10 @@ impl HttpCheck {
         }
 
         let body = resp.text().await.map_err(NoctisError::Http)?;
+        // Timed after the body read, not when the headers arrive: a target that
+        // streams its reply (unbuffered PHP/CGI, chunked) flushes headers before
+        // the slow work runs, so time-based proofs need the full response (#1924).
+        let duration_ms = start.elapsed().as_millis() as u64;
 
         Ok(HttpResult {
             status,
@@ -89,5 +92,47 @@ impl HttpCheck {
             duration_ms,
             url: url_final,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+
+    /// A reply whose headers and first chunk go out at once and whose last
+    /// chunk follows a delay must be timed as a whole (#1924).
+    #[tokio::test]
+    async fn duration_covers_streamed_body() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let (mut sock, _) = listener.accept().await.unwrap();
+            let mut buf = [0u8; 1024];
+            let _ = sock.read(&mut buf).await;
+            sock.write_all(
+                b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n5\r\nhello\r\n",
+            )
+            .await
+            .unwrap();
+            sock.flush().await.unwrap();
+            tokio::time::sleep(Duration::from_millis(800)).await;
+            sock.write_all(b"6\r\n world\r\n0\r\n\r\n").await.unwrap();
+            sock.flush().await.unwrap();
+        });
+
+        let check = HttpCheck::new(false, true, 10).unwrap();
+        let res = check
+            .run("GET", &format!("http://{addr}/"), &IndexMap::new(), None)
+            .await
+            .unwrap();
+        assert_eq!(res.status, 200);
+        assert_eq!(res.body, "hello world");
+        assert!(
+            res.duration_ms >= 700,
+            "duration_ms {} stops before the delayed body chunk",
+            res.duration_ms
+        );
     }
 }

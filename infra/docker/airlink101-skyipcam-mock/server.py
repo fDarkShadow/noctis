@@ -19,7 +19,8 @@
 #   rawquery      — like vuln but the CGI does not URL-decode its query: the
 #                   raw text after `mac=` reaches the shell.
 #   headers_first — like vuln but the status line and headers are flushed
-#                   before system() runs (timing on headers sees no delay).
+#                   before system() runs: the delay is only in the body, so
+#                   the timing branch must time the full response (#1924).
 #   patched       — maker account rejected (401) → nothing reachable.
 #   slow          — maker account accepted, nothing executed, but every
 #                   snwrite.cgi request carrying `mac` takes 6 s (tarpit).

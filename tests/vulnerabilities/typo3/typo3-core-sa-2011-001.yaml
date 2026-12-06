@@ -34,8 +34,7 @@
 # Both logins carry a same-host Referer: t3lib_userauth::checkAuthentication()
 # aborts a login whose Referer host differs from the request host (default
 # doNotCheckReferer = 0) before index.php ever reaches the delay.
-# Limit: `duration_ms` stops at the response headers; TYPO3 builds the whole
-# page before printing it, so the delay precedes the headers.
+# `duration_ms` covers the full response (#1924), headers and body.
 uid: 9846d286-ad42-471a-9bcf-a9b2c6b4794a
 name: "TYPO3 Backend Login Delay Bypass and Multiple Vulnerabilities (TYPO3-CORE-SA-2011-001)"
 description: |
