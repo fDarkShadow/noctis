@@ -177,6 +177,7 @@ group "default" {
     "coldfusion-48282-mock",
     "coldfusion-authbypass-mock",
     "coldfusion-mock",
+    "coldusergroup-mock",
     "comersus-0301-mock",
     "comersus-0681-mock",
     "comicshout-mock",
@@ -399,6 +400,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "home-assistant-mock",
     "homematic-ccu-mock",
+    "homeseer-hs2-mock",
     "honeywell-xlweb-ftp-mock",
     "horde-backdoor-0209-mock",
     "horde-imp-mock",
@@ -489,6 +491,7 @@ group "default" {
     "joomla-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
+    "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
     "joomla-zimbcomment-mock",
     "jquery-file-upload-mock",
@@ -772,6 +775,7 @@ group "default" {
     "phplistpro-mock",
     "phplive-mock",
     "phpmailer-10033-mock",
+    "phpmyadmin-2505-mock",
     "phpmyadmin-5159-mock",
     "phpmyadmin-mock",
     "phpmyagenda-mock",
@@ -1032,6 +1036,7 @@ group "default" {
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
+    "vcms-mock",
     "veeam-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
@@ -2732,6 +2737,15 @@ target "coldfusion-mock" {
   context    = "../docker/coldfusion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldfusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldusergroup-mock" {
+  name       = "coldusergroup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldusergroup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldusergroup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4717,6 +4731,15 @@ target "homematic-ccu-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "homeseer-hs2-mock" {
+  name       = "homeseer-hs2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/homeseer-hs2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/homeseer-hs2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "honeywell-xlweb-ftp-mock" {
   name       = "honeywell-xlweb-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5510,6 +5533,15 @@ target "joomla-sqli-may17-mock" {
   context    = "../docker/joomla-sqli-may17-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-sqli-may17-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-xobbix-mock" {
+  name       = "joomla-xobbix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-xobbix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-xobbix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8032,6 +8064,15 @@ target "phpmailer-10033-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyadmin-2505-mock" {
+  name       = "phpmyadmin-2505-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-2505-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-2505-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyadmin-5159-mock" {
   name       = "phpmyadmin-5159-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10337,6 +10378,15 @@ target "vcenter-vsan-mock" {
   context    = "../docker/vcenter-vsan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vcenter-vsan-mock:${variant}"]
+}
+
+target "vcms-mock" {
+  name       = "vcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "veeam-mock" {
