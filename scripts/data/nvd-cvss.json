@@ -1725,5 +1725,6 @@
   "CVE-2001-1130": {"primary":[],"secondary":[]},
   "CVE-2013-7433": {"primary":[6.1],"secondary":[]},
   "CVE-2013-7429": {"primary":[9.8],"secondary":[]},
-  "CVE-2013-3082": {"primary":[],"secondary":[]}
+  "CVE-2013-3082": {"primary":[],"secondary":[]},
+  "CVE-2013-6875": {"primary":[],"secondary":[]}
 }

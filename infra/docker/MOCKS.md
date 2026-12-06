@@ -1890,6 +1890,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - n8n/CVE-2025-68613
 
 ## nagios-xi-mock
+- nagios-xi/CVE-2013-6875
 - nagios-xi/CVE-2018-10735
 
 ## nakivo-mock
