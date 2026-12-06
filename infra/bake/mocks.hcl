@@ -723,6 +723,7 @@ group "default" {
     "orange-livebox-mock",
     "ortro-mock",
     "osclass-mock",
+    "oscommerce-4543-mock",
     "oscommerce-mock",
     "osticket-14396-mock",
     "osticket-mock",
@@ -7613,6 +7614,15 @@ target "osclass-mock" {
   context    = "../docker/osclass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/osclass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-4543-mock" {
+  name       = "oscommerce-4543-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-4543-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-4543-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
