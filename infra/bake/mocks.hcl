@@ -1131,6 +1131,7 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-mailpoet-4725-mock",
     "wp-nmedia-conversation-3577-mock",
+    "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-shop-styling-mock",
     "wp-social-network-tabs-20555-mock",
@@ -11246,6 +11247,15 @@ target "wp-nmedia-conversation-3577-mock" {
   context    = "../docker/wp-nmedia-conversation-3577-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-nmedia-conversation-3577-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-photo-gallery-mock" {
+  name       = "wp-photo-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-photo-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-photo-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
