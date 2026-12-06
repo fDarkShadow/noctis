@@ -54,6 +54,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-mock
 - advantech/CVE-2013-1627
 
+## agora-mock
+- agora/CVE-2001-1199
+
 ## aihs-mock
 - yabsoft-aihs/CVE-2009-1032
 - yabsoft-aihs/CVE-2009-4266
@@ -473,6 +476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
 
+## comersus-0301-mock
+- comersus/CVE-2005-0301
+
 ## comersus-0681-mock
 - comersus/CVE-2004-0681
 
@@ -770,6 +776,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ds3-authserver/ds3-authserver-mult-vuln
 
 ## e107-mock
+- e107/CVE-2005-3521
 - e107/CVE-2010-2099
 
 ## easycafe-mock
@@ -868,6 +875,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## eyesofnetwork-mock
 - eyesofnetwork/CVE-2020-8656
+
+## ezcontents-mock
+- ezcontents/CVE-2004-0070
 
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
@@ -1001,6 +1011,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ge-cimplicity-mock
 - ge-cimplicity/CVE-2013-0653
+
+## gemitel-mock
+- gemitel/CVE-2004-1934
 
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal

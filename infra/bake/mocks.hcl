@@ -18,6 +18,7 @@ group "default" {
     "adobe-aem-mock",
     "adpeeps-mock",
     "advantech-mock",
+    "agora-mock",
     "aihs-mock",
     "aiocp-mock",
     "airflow-13927-mock",
@@ -152,6 +153,7 @@ group "default" {
     "coldfusion-48282-mock",
     "coldfusion-authbypass-mock",
     "coldfusion-mock",
+    "comersus-0301-mock",
     "comersus-0681-mock",
     "comicshout-mock",
     "community-cms-mock",
@@ -283,6 +285,7 @@ group "default" {
     "eyesofnetwork-8657-mock",
     "eyesofnetwork-9465-mock",
     "eyesofnetwork-mock",
+    "ezcontents-mock",
     "file-read-honeypot-mock",
     "finger-mock",
     "fishcart-mock",
@@ -316,6 +319,7 @@ group "default" {
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "ge-cimplicity-mock",
+    "gemitel-mock",
     "generic-http-dir-trav-mock",
     "geoserver-mock",
     "gforge-mock",
@@ -1173,6 +1177,15 @@ target "advantech-mock" {
   context    = "../docker/advantech-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agora-mock" {
+  name       = "agora-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agora-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agora-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2373,6 +2386,15 @@ target "coldfusion-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "comersus-0301-mock" {
+  name       = "comersus-0301-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comersus-0301-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comersus-0301-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "comersus-0681-mock" {
   name       = "comersus-0681-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3542,6 +3564,15 @@ target "eyesofnetwork-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ezcontents-mock" {
+  name       = "ezcontents-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ezcontents-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ezcontents-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "file-read-honeypot-mock" {
   name       = "file-read-honeypot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3833,6 +3864,15 @@ target "ge-cimplicity-mock" {
   context    = "../docker/ge-cimplicity-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ge-cimplicity-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gemitel-mock" {
+  name       = "gemitel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gemitel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gemitel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

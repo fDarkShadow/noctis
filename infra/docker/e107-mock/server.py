@@ -20,7 +20,18 @@ Follows the real source (github.com/e107inc/e107, tags v0.7.20 / v0.7.21):
 PHP is emulated, never run: only exit(md5(A*B)); / echo md5(A*B); with integer A, B
 and phpinfo(); are understood; anything else is a parse error.
 
-Modes (E107_MODE): vuln (0.7.20), patched (0.7.21).
+Modes (E107_MODE): vuln (0.7.20), patched (0.7.21), resetcore_vuln (0.6173),
+resetcore_patched (0.6174+ resetcore with the user name escaped).
+
+e107_files/resetcore.php (CVE-2005-3521), from the real source (tags v0.6.17 / v0.7.0):
+- 0.617x: the "usubmit" login runs
+    SELECT * FROM <prefix>user WHERE user_name='$a_name' AND user_password='<md5>' AND user_perms=0
+  with $_POST['a_name'] concatenated as is; a row prints the method selection form
+  ("Reset core to default values"), no row or a failed query prints "Administrator not
+  found in database ...". The query runs for real on an in-memory SQLite table.
+- resetcore_patched: same page, a_name escaped (addslashes, "/*" removed) before the query.
+- 0.7.x (vuln / patched modes): resetcore.php redirects to resetcore/resetcore.php, which
+  is disabled until the admin edits it ("Currently disabled").
 E107_DIR (e.g. /e107) serves the install under a sub-directory.
 E107_MAGIC_QUOTES=1 adds PHP magic_quotes_gpc backslashes to POST values.
 """
@@ -28,6 +39,7 @@ import hashlib
 import html
 import os
 import re
+import sqlite3
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
@@ -101,6 +113,78 @@ def to_email(text):
     return text, out, False
 
 
+RC_HEAD = (
+    "<?xml version='1.0' encoding='iso-8859-1' ?>\n"
+    "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">\n"
+    "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<title><e107 resetcore></title>\n"
+    "<link rel=\"stylesheet\" href=\"../e107_docs/style.css\" />\n"
+    "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=iso-8859-1\" />\n"
+    "</head>\n<body>\n\n<div class='mainbox'>\n\n"
+    "<a href=\"http://e107.org\"><img src=\"../e107_images/logo.png\" alt=\"Logo\" style=\"border:0\" /></a>\n"
+    "<br /><br />\n<span class=\"smalltext\">Steve Dunstan 2002-2004. See gpl.txt for license details.</span><br /><br /><br />\n\n\n"
+)
+RC_LOGIN = (
+    "<span class='headertext2'>\nThis is the e107 resetcore utility. It allows you to completely rebuild your core if it "
+    "becomes corrupt, or to restore a backup, or to change core settings manually.</span><br /><br /><br /><br />\n\n"
+    "<span class='headertext'>Please enter your main administrator username and password to continue ...</span><br /><br />\n"
+    "<form method='post' action='" + BASE + "/e107_files/resetcore.php'>\n<table style='width:95%'>\n"
+    "<tr>\n<td style='width:50%; text-align:right;' class='mediumtext'>Main administrator name:</td>\n<td style='width:50%'>\n"
+    "<input class='tbox' type='text' name='a_name' size='30' value='' maxlength='100' />\n</td>\n</tr>\n"
+    "<tr>\n<td style='width:50%; text-align:right;' class='mediumtext'>Main administrator Password:</td>\n<td style='width:50%'>\n"
+    "<input class='tbox' type='password' name='a_password' size='30' value='' maxlength='100' />\n</td>\n</tr>\n"
+    "<tr>\n<td colspan='2' style='text-align:center'>\n<br />\n"
+    "<input class='button' type='submit' name='usubmit' value='Continue' />\n</td>\n</tr>\n</table>\n<br />\n</div>\n</body>\n</html>"
+)
+RC_END = "<br /></div></body></html>"
+
+
+def resetcore_login(a_name, a_password):
+    """0.617x usubmit query, run on a real (SQLite) table. Returns the matched row or None."""
+    if MODE == "resetcore_patched":
+        # addslashes() for MySQL; SQLite has no backslash escape, so double the quote instead
+        a_name = a_name.replace("/*", "").replace("'", "''")
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE e107_user (user_id INTEGER, user_name TEXT, user_password TEXT, user_perms TEXT)")
+    db.execute("INSERT INTO e107_user VALUES (1, 'admin', ?, '0')", (hashlib.md5(b"s3cr3t-admin-pw").hexdigest(),))
+    db.execute("INSERT INTO e107_user VALUES (2, 'jdoe', ?, '')", (hashlib.md5(b"jdoe-pw").hexdigest(),))
+    sql = ("SELECT * FROM e107_user WHERE user_name='" + a_name + "' AND user_password='"
+           + hashlib.md5(a_password.encode("latin-1")).hexdigest() + "' AND user_perms=0")
+    try:
+        return db.execute(sql).fetchone()
+    except sqlite3.Error:
+        return None  # mysql_query() returned FALSE
+    finally:
+        db.close()
+
+
+def resetcore_page(form):
+    if "usubmit" not in form:
+        return RC_HEAD + RC_LOGIN
+    a_name = form.get("a_name", [""])[0]
+    a_password = form.get("a_password", [""])[0]
+    if resetcore_login(a_name, a_password):
+        return (RC_HEAD + "<span class='headertext2'><b>Please select which method you want to use, then click the "
+                "button to proceed ...</b></span><br /><br /><br /><br />\n<div style='text-align:center'>\n"
+                "<form method='post' action='" + BASE + "/e107_files/resetcore.php'>\n"
+                "<input type='radio' name='mode' value='1'> <span class='headertext'>Manually edit core values</span><br />\n"
+                "<input type='radio' name='mode' value='2'> <span class='headertext'>Reset core to default values</span><br /> "
+                "<span class='headertext'>[ No core backup found - unable to restore core ]</span><br /><br />"
+                "<input class='button' type='submit' name='reset_core_sub' value='Select method then click here to continue' />\n\n"
+                "<input type='hidden' name='a_name' value='" + a_name + "' />\n"
+                "<input type='hidden' name='a_password' value='" + hashlib.md5(a_password.encode("latin-1")).hexdigest() + "' />\n\n"
+                "</form>\n</div>" + RC_END)
+    return (RC_HEAD + "<br /><br /><div style='text-align:center'><span class='headertext'><b>Administrator not found in "
+            "database / incorrect password / insufficient permissions - aborting.</b><br /></span></div><br />" + RC_END)
+
+
+RC_DISABLED = (
+    "<?xml version='1.0' encoding='iso-8859-1' ?>\n<html><head><title><e107 resetcore></title></head><body>\n"
+    "<div class='mainbox'>\n<span class='headertext'>e107 Reset Core Utility</span>\n<br />\n"
+    "<span class='headertext2'>Currently disabled. To enable please open this file in a text editor and follow "
+    "the instructions to activate.</span>"
+)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -117,8 +201,26 @@ class Handler(BaseHTTPRequestHandler):
     def _route(self):
         return urllib.parse.urlsplit(self.path).path
 
+    def _resetcore(self, path, form):
+        """True when the request was for a resetcore page (answered here)."""
+        if path == BASE + "/e107_files/resetcore.php":
+            if MODE.startswith("resetcore_"):
+                self._send(200, resetcore_page(form), "text/html")
+            else:  # 0.7.x
+                self.send_response(302)
+                self.send_header("Location", BASE + "/e107_files/resetcore/resetcore.php")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+            return True
+        if path == BASE + "/e107_files/resetcore/resetcore.php" and not MODE.startswith("resetcore_"):
+            self._send(200, RC_DISABLED, "text/html")
+            return True
+        return False
+
     def do_GET(self):
         path = self._route()
+        if self._resetcore(path, {}):
+            return
         if path in (BASE + "/contact.php",):
             self._send(200, HEADER + contact_form() + FOOTER)
         elif path in (BASE + "/", BASE + "/index.php", BASE + "/news.php"):
@@ -130,6 +232,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self._route()
         length = int(self.headers.get("Content-Length") or 0)
         raw = self.rfile.read(length).decode("latin-1") if length else ""
+        if self._resetcore(path, urllib.parse.parse_qs(raw, keep_blank_values=True, encoding="latin-1")):
+            return
         if path != BASE + "/contact.php":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
