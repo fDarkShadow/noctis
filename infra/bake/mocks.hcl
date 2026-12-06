@@ -254,6 +254,7 @@ group "default" {
     "freeswitch-19911-mock",
     "freeswitch-mock",
     "fritzbox-mock",
+    "frontaccounting-mock",
     "ftp-mock",
     "ftpd-glob-mock",
     "fusion-sbx-mock",
@@ -3079,6 +3080,15 @@ target "fritzbox-mock" {
   context    = "../docker/fritzbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fritzbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "frontaccounting-mock" {
+  name       = "frontaccounting-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/frontaccounting-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/frontaccounting-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
