@@ -633,6 +633,7 @@
   "openurgence-vaccin/CVE-2010-1467.yaml": "cfb45a069f20f15c6b4510d475242faa4c3572f822d9dd57f25a91f2295eac18",
   "openwebmail/CVE-2004-2284.yaml": "e923a548da7813294440ed41af84835fcd00f476831f3a2ef23e22649b435a92",
   "oracle-9ias/CVE-2002-1631.yaml": "2a8624037662f2583cb05478f0250346ebb398076dcc00b3cde29a9e6ad38193",
+  "oracle-9ias/mod-plsql-no-dad-xss.yaml": "7407ba55e134b39bbe52f33350a06d8847ca0519dcfa5dc2e3d432dfb9d6a32c",
   "oracle-ebs/CVE-2017-3549.yaml": "027d34e4a7064785abce29ee947193c37520517e08c95bc6d46c4603dd97c29f",
   "oracle-forms/CVE-2014-4278.yaml": "fb1f231bd91d422062c2835a53cf395f972ca838ceb5ed2bb1a71f6d30ad1cb9",
   "oracle-jsp/oracle-jsp-jserv-path-translation.yaml": "8675098a640c35a46f193c7cbcb1d31af4e953d5d242168f464cc718dcf2e5e6",
