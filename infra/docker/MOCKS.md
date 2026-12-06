@@ -1027,6 +1027,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exponent-cms-5879-mock
 - exponent-cms/CVE-2017-5879
 
+## exponent-cms-9284-mock
+- exponent-cms/CVE-2016-9284
+
 ## exposed-paths-mock
 - general/exposed-paths
 
@@ -1950,6 +1953,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## milw0rm-clone-mock
 - milw0rm-clone/CVE-2015-4137
 
+## minibb-mock
+- minibb/CVE-2014-9254
+
 ## minio-mock
 - minio/CVE-2023-28432
 
@@ -2229,6 +2235,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openemr-0991-mock
 - openemr/CVE-2012-0991
+
+## openemr-2115-mock
+- openemr/CVE-2012-2115
 
 ## openemr-mock
 - openemr/CVE-2018-1000020
@@ -3237,6 +3246,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
 
+## tikiwiki-34111-mock
+- tikiwiki/CVE-2025-34111
+
 ## tikiwiki-4602-mock
 - tikiwiki/CVE-2006-4602
 
@@ -3622,6 +3634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
+
+## wp-simple-ads-manager-mock
+- wordpress/CVE-2015-2824
 
 ## wp-social-network-tabs-20555-mock
 - wordpress/CVE-2018-20555

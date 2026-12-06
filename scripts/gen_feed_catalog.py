@@ -24,13 +24,14 @@ import json
 import os
 import re
 import shutil
+import subprocess
 
 import yaml
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 FEEDS_DIR = os.path.join(ROOT, "tests", "vulnerabilities")
 REPO = "https://github.com/fDarkShadow/noctis"
-SITE = "https://fdarkshadow.github.io/noctis"
+SITE = "https://noctis-scanner.dev"
 SEVERITIES = ["critical", "high", "medium", "low", "info"]
 
 # Display names the feed names can't give (see product_label): the directory
@@ -215,6 +216,27 @@ def front_matter(**kv) -> str:
     return "\n".join(lines + ["---", "{% raw %}"]) + "\n"
 
 
+def last_modified() -> dict:
+    """Product slug -> ISO date of the last commit that touched one of its feeds, for
+    the sitemap's <lastmod>. Empty without git or in a shallow clone, where every
+    file would carry the date of the one commit fetched."""
+    def git(*args):
+        return subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True, check=True).stdout
+    try:
+        if git("rev-parse", "--is-shallow-repository").strip() != "false":
+            return {}
+        log = git("log", "--format=@%cI", "--name-only", "--", "tests/vulnerabilities")
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    dates, when = {}, None
+    for line in log.splitlines():
+        if line.startswith("@"):
+            when = line[1:]
+        elif line.startswith("tests/vulnerabilities/") and line.count("/") >= 3:
+            dates.setdefault(line.split("/")[2], when)   # log is newest first
+    return dates
+
+
 def clip(text: str, n: int = 158) -> str:
     """Meta-description text: plain, at most n chars, cut at a sentence end when one
     lands late enough, else at a word."""
@@ -362,7 +384,7 @@ def breadcrumb(slug: str, label: str) -> str:
 
 
 
-def product_page(slug: str, label: str, feeds) -> str:
+def product_page(slug: str, label: str, feeds, modified=None) -> str:
     cves = sorted({c for f in feeds for c in f["cves"]}, key=cve_key, reverse=True)
     n = len(feeds)
     checks = f"{n} vulnerability check{'s' if n > 1 else ''}"
@@ -374,11 +396,11 @@ def product_page(slug: str, label: str, feeds) -> str:
         # Headline CVE: the first one of the highest-CVSS feed (file order breaks ties).
         lead = next((f["cves"][0] for f in sorted(feeds, key=lambda f: -(f["cvss"] or 0)) if f["cves"]), None)
         more = f" and {len(cves) - 1} more" if len(cves) > 1 else ""
-        # Longest first; keep under ~60 chars with the " | noctis" suffix.
+        # Longest first; at most 65 chars with the " | noctis" suffix.
         options = [f"{label} vulnerability scanner — {lead}{more}",
                    f"{label} vulnerability scanner — {lead}"] if lead else []
         options += [f"{label} vulnerability scanner", f"{label} vulnerability checks", label]
-        seo_title = next((o for o in options if len(o) <= 58), label)
+        seo_title = next((o for o in options if len(o) <= 56), label)
         only = feeds[0]["description"] if n == 1 else ""
         # The lead CVE prefixes the description unless the description names it already.
         cve_tag = f" {lead}" if lead and lead not in only else ""
@@ -392,6 +414,7 @@ def product_page(slug: str, label: str, feeds) -> str:
         description=clip(desc),
         permalink=f"/feeds/{slug}.html",
         source_path=f"tests/vulnerabilities/{slug}",
+        last_modified_at=modified,
     )]
     out.append(breadcrumb(slug, label))
     out.append(f"<h1>{esc(label)} — {checks}</h1>\n")
@@ -447,7 +470,7 @@ def product_page(slug: str, label: str, feeds) -> str:
     return "".join(out)
 
 
-def index_page(rows, n_feeds, n_cves, cat_counts, sev_counts) -> str:
+def index_page(rows, n_feeds, n_cves, cat_counts, sev_counts, modified=None) -> str:
     """The catalog: one row per product, filterable by text (product, check name,
     CVE ID), category and severity. Works without JavaScript as a plain table."""
     out = [front_matter(
@@ -459,6 +482,7 @@ def index_page(rows, n_feeds, n_cves, cat_counts, sev_counts) -> str:
         nav_order=4.5,
         permalink="/feeds/",
         source_path="tests/vulnerabilities",
+        last_modified_at=modified,
         wide=True,
     )]
     out.append("<h1>Feed catalog</h1>\n")
@@ -532,13 +556,15 @@ def main() -> None:
     products = load()
     labels = {s: product_label(s, [f["name"] for f in fs]) for s, fs in products.items()}
 
+    modified = last_modified()
+
     shutil.rmtree(args.out, ignore_errors=True)
     os.makedirs(args.out)
 
     rows, cves_all, cats, sevs = [], set(), collections.Counter(), collections.Counter()
     for slug, feeds in products.items():
         with open(os.path.join(args.out, f"{slug}.html"), "w", encoding="utf-8") as fh:
-            fh.write(product_page(slug, labels[slug], feeds))
+            fh.write(product_page(slug, labels[slug], feeds, modified.get(slug)))
         cves = sorted({c for f in feeds for c in f["cves"]}, key=cve_key, reverse=True)
         rows.append({"slug": slug, "label": labels[slug], "feeds": feeds, "cves": cves,
                      "sev": top_severity(feeds)})
@@ -561,7 +587,8 @@ def main() -> None:
     with open(os.path.join(args.out, "products.json"), "w", encoding="utf-8") as fh:
         json.dump(products_json, fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(args.out, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(index_page(rows, n_feeds, len(cves_all), cat_counts, sev_counts))
+        fh.write(index_page(rows, n_feeds, len(cves_all), cat_counts, sev_counts,
+                            max(modified.values(), default=None)))
     print(f"feed catalog: {len(rows)} product pages, {n_feeds} feeds, {len(cves_all)} CVEs → "
           f"{os.path.relpath(args.out, ROOT)}/")
 

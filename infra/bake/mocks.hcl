@@ -332,6 +332,7 @@ group "default" {
     "expedition-sqli-mock",
     "exponent-cms-3295-mock",
     "exponent-cms-5879-mock",
+    "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "eyeos-mock",
     "eyesofnetwork-1000060-mock",
@@ -620,6 +621,7 @@ group "default" {
     "mikrotik-winbox-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
+    "minibb-mock",
     "minio-mock",
     "minishare-mock",
     "mirth-connect-mock",
@@ -709,6 +711,7 @@ group "default" {
     "opencart-mock",
     "opendocman-mock",
     "openemr-0991-mock",
+    "openemr-2115-mock",
     "openemr-mock",
     "openforum-mock",
     "openmrs-mock",
@@ -1033,6 +1036,7 @@ group "default" {
     "thinkphp-20062-mock",
     "thttpd-mock",
     "tiger-dms-mock",
+    "tikiwiki-34111-mock",
     "tikiwiki-4602-mock",
     "tinx-cms-mock",
     "tinyweb-mock",
@@ -1158,6 +1162,7 @@ group "default" {
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-shop-styling-mock",
+    "wp-simple-ads-manager-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
     "wp-symposium-mock",
@@ -4168,6 +4173,15 @@ target "exponent-cms-5879-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "exponent-cms-9284-mock" {
+  name       = "exponent-cms-9284-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exponent-cms-9284-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exponent-cms-9284-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exposed-paths-mock" {
   name       = "exposed-paths-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6729,6 +6743,15 @@ target "milw0rm-clone-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "minibb-mock" {
+  name       = "minibb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minibb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minibb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "minio-mock" {
   name       = "minio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7515,6 +7538,15 @@ target "openemr-0991-mock" {
   context    = "../docker/openemr-0991-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-0991-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openemr-2115-mock" {
+  name       = "openemr-2115-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openemr-2115-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openemr-2115-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10399,6 +10431,15 @@ target "tiger-dms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tikiwiki-34111-mock" {
+  name       = "tikiwiki-34111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-34111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-34111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tikiwiki-4602-mock" {
   name       = "tikiwiki-4602-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11514,6 +11555,15 @@ target "wp-shop-styling-mock" {
   context    = "../docker/wp-shop-styling-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-shop-styling-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-simple-ads-manager-mock" {
+  name       = "wp-simple-ads-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-simple-ads-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-simple-ads-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
