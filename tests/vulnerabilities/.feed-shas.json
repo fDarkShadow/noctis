@@ -236,7 +236,7 @@
   "drobo/drobo-nasd-unauthenticated-command.yaml": "36288ebba90b8f5027e70a45c0b958fce6edd304064e6e77a9f115b9a731ede2",
   "drobo/drobopix-demo-rce.yaml": "cc68c7d4df617da48f0da922eb68819fc6b2c1fdea3438c5be396666b21d1680",
   "drupal/CVE-2014-3704.yaml": "6dcd53b4348d2071f1b8890252b07783a81456f15952432cf397b2d922063cb6",
-  "drupal/CVE-2018-7600.yaml": "d37b76703b6cf2c768a1ea681f52ecb837c7e8ce33804bf398b41d3ba385578d",
+  "drupal/CVE-2018-7600.yaml": "14236ba66ee08a60a7b9d6aa693d7c6358472c61bdc2ec06c9e774753ac61d20",
   "drupal/CVE-2019-6340.yaml": "6ebfe3ff79b9b74fce31f9c9cd756cd68e4140e87969915859a0ab969ebfe575",
   "drupal/CVE-2026-9082.yaml": "d0273b4f20b7da46058f0619563e5da559a595652cc98961bec87a7afa10454a",
   "ds3-authserver/ds3-authserver-mult-vuln.yaml": "157e2d21eab4dd57afe0693e316a73d5c3583007e12423a6a5bd5d07a2cb7863",
