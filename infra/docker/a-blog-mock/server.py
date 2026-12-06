@@ -88,11 +88,12 @@ def run_query(search):
     # the first quote closes title LIKE '%<head>
     head, tail = search.split("'", 1)
     rows = [r for r in NEWS if like("%" + head + "%", r[1])]
-    tail = tail.replace("/**/", " ")
-    tail = re.sub(r"(?:#|--\s).*$", "", tail, flags=re.S)
-    if re.search(r"(?:#|--\s)", search.split("'", 1)[1].replace("/**/", " ")) is None:
+    # "#" or "-- " (real whitespace after the dashes: "--/**/" is no comment) ends it
+    m = re.search(r"#|--\s", tail)
+    if m is None:
         # nothing comments out the rest of the query: the trailing %' ... breaks it
         raise SqlError("syntax")
+    tail = tail[:m.start()].replace("/**/", " ")
     m = re.fullmatch(r"\s*union\s+(?:all\s+)?select\s+(.*?)\s*", tail, re.I | re.S)
     if not m:
         raise SqlError("syntax")
@@ -145,8 +146,8 @@ class Handler(BaseHTTPRequestHandler):
             row = ["1", search] + [""] * (NCOLS - 2)
             return self._send(200, page(search, [row]))
         if MODE == "patched":
-            search_sql = search.replace("\\", "\\\\").replace("'", "\\'")
-            pat = "%" + search_sql.replace("\\'", "'").replace("\\\\", "\\") + "%"
+            # escaped: the whole value stays one literal LIKE pattern
+            pat = "%" + search + "%"
             rows = [r for r in NEWS if like(pat, r[1]) or like(pat, r[2]) or like(pat, r[3])]
             return self._send(200, page(search, rows))
         try:
