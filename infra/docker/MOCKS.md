@@ -107,6 +107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alefmentor-mock
 - alefmentor/CVE-2009-4256
 
+## alienvault-ossim-7955-mock
+- alienvault-ossim/CVE-2016-7955
+
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
 
