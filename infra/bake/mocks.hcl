@@ -527,6 +527,7 @@ group "default" {
     "jupyter-mock",
     "jv2-folder-gallery-mock",
     "kace-mock",
+    "kaltura-mock",
     "kentico-10068-mock",
     "kentico-mock",
     "kibana-mock",
@@ -5911,6 +5912,15 @@ target "kace-mock" {
   context    = "../docker/kace-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kaltura-mock" {
+  name       = "kaltura-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kaltura-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kaltura-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
