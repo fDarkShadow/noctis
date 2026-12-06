@@ -303,7 +303,8 @@ impl ScanManager {
 /// Rules:
 /// - `def.services` empty: run on every discovered (port, service).
 /// - `def.services` non-empty: only entries whose service name matches, or
-///   whose port is listed in `def.ports` (whatever its service name). Each
+///   whose TCP port is listed in `def.ports` (whatever its service name; a
+///   UDP entry never matches by port, the feed's steps would speak TCP). Each
 ///   discovered entry yields at most one pair, so a port matching both rules
 ///   still runs the test once.
 fn matched_services(def: &TestDef, request: &ScanRequest) -> Vec<(u16, String)> {
@@ -317,7 +318,10 @@ fn matched_services(def: &TestDef, request: &ScanRequest) -> Vec<(u16, String)> 
     request
         .services
         .iter()
-        .filter(|s| def.services.contains(&s.service) || def.ports.contains(&s.port))
+        .filter(|s| {
+            def.services.contains(&s.service)
+                || (s.protocol.eq_ignore_ascii_case("tcp") && def.ports.contains(&s.port))
+        })
         .map(|s| (s.port, s.service.clone()))
         .collect()
 }
@@ -408,6 +412,14 @@ mod tests {
             vec![svc(8291, "unknown"), svc(80, "http"), svc(9000, "winbox")],
         );
         assert_eq!(got, vec![(8291, "unknown".into()), (9000, "winbox".into())]);
+    }
+
+    #[test]
+    fn ports_match_tcp_entries_only() {
+        let mut udp = svc(8291, "unknown");
+        udp.protocol = "udp".into();
+        let got = match_def("services: [winbox]\nports: [8291]", vec![udp]);
+        assert!(got.is_empty());
     }
 
     #[test]

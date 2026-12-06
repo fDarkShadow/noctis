@@ -37,7 +37,7 @@ pub struct TestDef {
     #[serde(default)]
     pub services: Vec<String>,
 
-    /// Well-known ports this test also applies to, whatever service name the
+    /// Well-known TCP ports this test also applies to, whatever service name the
     /// scanner gave them (nmap often reports TCP/8291 Winbox as `unknown`).
     /// A discovered port runs the test when its service is in `services`
     /// **or** its port is in `ports`. Ignored when `services` is empty (the
