@@ -10,7 +10,7 @@ revision text) is printed with column 3 (the page title) as heading —
     echo "<h1>" . $row[2] . "</h1><div class=\"content\">" . $row[5] . "</div>";
 A tiny evaluator emulates MySQL/MariaDB for a UNION [ALL] SELECT row (0x hex literals,
 integers, a*b, CONCAT()); "/**/", "-- " and "#" comments are honoured, an unclosed "/*"
-is a syntax error (the query continues after the parameter, as on MariaDB/MySQL >= 5.7).
+is a syntax error (the query continues after the parameter, as on current MariaDB/MySQL).
 
 PWIKI_MODE:
   vuln     — the query above.
