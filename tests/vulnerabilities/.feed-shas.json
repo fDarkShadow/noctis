@@ -111,6 +111,8 @@
   "butterfly-organizer/CVE-2008-6328.yaml": "d7c710ff5de27adf6d67392203af44e18fc6cee1e3c590997f41070660ed4752",
   "ca-license/CVE-2005-0581.yaml": "3df8fc00cbdb778d83c3455acc0693cf02f6f4ec241b96ee2e0f27d1829e9a02",
   "cacti/CVE-2022-46169.yaml": "0c031e1c4da05f8bbaab4a2e1b11ac2904a5c38443253ba4cbd4ac5b4a6315c1",
+  "cactushop/CVE-2004-1881.yaml": "65e5a3a17398abe31d346f2f6fb504630b8cc6bacd8f2f7f172307bcc0c5cabc",
+  "cactushop/CVE-2004-1882.yaml": "b056eefd6f923038262f3abd1feb93c3b8adaababddaa2964b727cc053f835fe",
   "calendarix/CVE-2005-1865.yaml": "9d6a911e4facffc9f9e1c063989a3c3d18b79e78332afefe11e00574e42bf116",
   "campsite/CVE-2009-2181.yaml": "756e0a398ce2513d2977270dc18db4580cec681def3969d1a522398f6a32552f",
   "campsite/CVE-2009-2182.yaml": "fd0d4390cdb9680ed0b852688b10a91fbfdd566ff4d983db842808334bbea246",

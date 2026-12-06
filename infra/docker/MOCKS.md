@@ -331,6 +331,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cacti-mock
 - cacti/CVE-2022-46169
 
+## cactushop-mock
+- cactushop/CVE-2004-1881
+- cactushop/CVE-2004-1882
+
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 

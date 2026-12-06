@@ -107,6 +107,7 @@ group "default" {
     "butterfly-organizer-mock",
     "ca-license-mock",
     "cacti-mock",
+    "cactushop-mock",
     "calendarix-mock",
     "campsite-mock",
     "canon-11692-mock",
@@ -1980,6 +1981,15 @@ target "cacti-mock" {
   context    = "../docker/cacti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cacti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cactushop-mock" {
+  name       = "cactushop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cactushop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cactushop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
