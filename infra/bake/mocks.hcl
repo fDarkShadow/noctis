@@ -1161,6 +1161,7 @@ group "default" {
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-shop-styling-mock",
+    "wp-simple-ads-manager-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
     "wp-symposium-mock",
@@ -11544,6 +11545,15 @@ target "wp-shop-styling-mock" {
   context    = "../docker/wp-shop-styling-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-shop-styling-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-simple-ads-manager-mock" {
+  name       = "wp-simple-ads-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-simple-ads-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-simple-ads-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
