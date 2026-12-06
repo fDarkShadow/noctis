@@ -6,11 +6,11 @@ Two behaviours the feed keys on, by mode:
   * OOB real-exploit path (vuln): on a POST carrying the benign JNDI/LDAP
     deserialization gadget to the unauthenticated OpenSSO session service, the
     vulnerable mock parses the ldap://host:port/token coordinates from the
-    payload and performs a single outbound HTTP GET to http://host:port/token —
-    simulating the JNDI lookup a vulnerable OAM would perform when it
-    deserializes the gadget. This is the ONLY effect; it never execs a command,
+    payload and performs the JNDI LDAP lookup a vulnerable OAM would perform
+    when it deserializes the gadget: an anonymous bind, then a search whose
+    base DN is the token. This is the ONLY effect; it never execs a command,
     never writes/reads/deletes a file, never exfiltrates anything. Models the
-    Log4Shell mock's `_jndi_callback`.
+    Log4Shell mock's `_ldap_lookup`.
 
   * Inert exposure path (vuln / reflect_all / constant_marker / endpoint_404):
     the unauthenticated OpenSSO GET endpoint fails open and REFLECTS the per-run
@@ -21,7 +21,7 @@ A patched target rejects the OpenSSO endpoint (403) and never beacons.
 """
 import os
 import re
-import urllib.request
+import socket
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -46,16 +46,45 @@ _OAM_HEADERS = {
 _LDAP_RE = re.compile(r'ldap://([^/\s"<>]+)/([^\s"<>}]+)', re.IGNORECASE)
 
 
+def _ber(tag, content):
+    """One BER TLV (short or long definite length)."""
+    n = len(content)
+    if n < 0x80:
+        return bytes([tag, n]) + content
+    ln = n.to_bytes((n.bit_length() + 7) // 8, "big")
+    return bytes([tag, 0x80 | len(ln)]) + ln + content
+
+
+def _ldap_lookup(host_port, dn):
+    """Do what a JVM's JNDI LDAP lookup does: anonymous bind, then a search
+    whose base DN is the URL path. Nothing is fetched over HTTP."""
+    host, _, port = host_port.rpartition(":")
+    if not host:
+        host, port = host_port, "389"
+    with socket.create_connection((host, int(port)), timeout=5) as s:
+        s.settimeout(5)
+        # BindRequest v3, empty name, simple auth "" (bytes a real JVM sends)
+        s.sendall(bytes.fromhex("300c020101600702010304008000"))
+        if not s.recv(4096).startswith(b"\x30"):
+            return
+        search = (_ber(0x04, dn.encode()) + _ber(0x0a, b"\x00") + _ber(0x0a, b"\x03")
+                  + _ber(0x02, b"\x00") + _ber(0x02, b"\x00") + _ber(0x01, b"\x00")
+                  + _ber(0x87, b"objectClass") + _ber(0x30, b""))
+        s.sendall(_ber(0x30, _ber(0x02, b"\x02") + _ber(0x63, search)))
+        s.recv(4096)
+        s.sendall(bytes.fromhex("30050201034200"))  # UnbindRequest
+
+
 def _jndi_lookup(payload):
     """Simulate the JNDI lookup a vulnerable OAM performs on the gadget: fire a
-    single outbound GET to the LDAP coordinates' host:port/token. Benign — the
+    LDAP bind + search on the token DN at the gadget's host:port. Benign — the
     only effect is the beacon."""
     m = _LDAP_RE.search(payload or "")
     if not m:
         return
     host_port, token = m.group(1), m.group(2)
     try:
-        urllib.request.urlopen(f"http://{host_port}/{token}", timeout=5)
+        _ldap_lookup(host_port, token)
     except Exception:
         pass
 
