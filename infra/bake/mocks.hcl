@@ -332,6 +332,7 @@ group "default" {
     "expedition-sqli-mock",
     "exponent-cms-3295-mock",
     "exponent-cms-5879-mock",
+    "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "eyeos-mock",
     "eyesofnetwork-1000060-mock",
@@ -4169,6 +4170,15 @@ target "exponent-cms-5879-mock" {
   context    = "../docker/exponent-cms-5879-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exponent-cms-5879-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exponent-cms-9284-mock" {
+  name       = "exponent-cms-9284-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exponent-cms-9284-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exponent-cms-9284-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
