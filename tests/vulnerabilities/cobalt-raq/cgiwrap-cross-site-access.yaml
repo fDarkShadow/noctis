@@ -41,8 +41,9 @@ description: |
   /scripts/cgiwrap and /cgiwrapDir/cgiwrap (the RaQ layout) without a
   user or script name and reports the first one that answers HTTP 200
   with cgiwrap's own "CGIWrap Error" page, while a random file name in
-  the same directory answers without that page (so servers returning the same page everywhere are not reported). Only
-  read-only GET requests are sent. Standard cgiwrap builds are not affected
+  the same directory answers without that page (so servers returning the
+  same page everywhere are not reported). Only read-only GET requests are
+  sent. Standard cgiwrap builds are not affected
   by these flaws, so a finding on a non-Cobalt server should be confirmed.
 cves: [CVE-1999-1530, CVE-2000-0431]
 cvss: 7.5
