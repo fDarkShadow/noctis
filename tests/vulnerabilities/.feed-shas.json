@@ -448,6 +448,7 @@
   "jetty/CVE-2021-28169.yaml": "3bbb1a74c497df08f603f38a6edfaa4f1e043fe698f7028669b7cecd5c7cc626",
   "jetty/jetty-test-webapp-xss.yaml": "7f10037dde8d8d5173b910a9e198474abf25158fb68c20fea0ec2c3334dabf4d",
   "jetty/web-inf-dot-encoding-disclosure.yaml": "b1683c00df17ecc16932b9fca68ff8c97b5923bca14bfbf17a9e0c1f7c93343f",
+  "jgs-portal/CVE-2005-1633.yaml": "7571b2eccf5bb5a5ae511a98ec934eb954b26abf91f45aa738880ca145482e91",
   "jira/CVE-2019-8442.yaml": "a9d627f2731152b8dab0409cc7dc4d72a437dea5b98754f1da2f7bb343d93c11",
   "jira/CVE-2021-26086.yaml": "a4f5c3c04bd5394d16fb81ed3270e3c4167a2b6fe1ce696c1bf2040f951f5fd0",
   "jobhut/CVE-2009-4797.yaml": "297587e8d30f977273403ca7bc6ecd29cde49abbe2d5fd8021af011620df9509",
