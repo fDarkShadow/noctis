@@ -248,6 +248,7 @@ group "default" {
     "eyesofnetwork-8657-mock",
     "eyesofnetwork-9465-mock",
     "eyesofnetwork-mock",
+    "file-read-honeypot-mock",
     "finger-mock",
     "fitnesse-mock",
     "flashlight-mock",
@@ -3082,6 +3083,15 @@ target "eyesofnetwork-mock" {
   context    = "../docker/eyesofnetwork-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eyesofnetwork-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "file-read-honeypot-mock" {
+  name       = "file-read-honeypot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/file-read-honeypot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/file-read-honeypot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

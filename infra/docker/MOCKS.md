@@ -759,6 +759,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eyesofnetwork-mock
 - eyesofnetwork/CVE-2020-8656
 
+## file-read-honeypot-mock
+- apache-httpd/CVE-2021-41773
+- apache-httpd/CVE-2021-42013
+- argus-surveillance-dvr/CVE-2018-15745
+- arris/CVE-2022-31793
+- asus/CVE-2013-4937
+- belkin/CVE-2014-2962
+- checkpoint/CVE-2024-24919
+- coldfusion/CVE-2009-3960
+
 ## finger-mock
 - general/CVE-1999-0197
 - general/finger-exposed
