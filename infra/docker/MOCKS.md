@@ -1152,6 +1152,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gnat-tgp-mock
 - gnat-tgp/CVE-2010-1272
 
+## gnew-mock
+- gnew/gnew-2013-1-traversal-xss
+
 ## goahead-mock
 - goahead/CVE-2017-17562
 
