@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-import os, re, ssl, threading, urllib.request
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import unquote, unquote_plus
 from mocklib import serve
 
-VULN_MODE = os.environ.get("SAP_NW_MODE", "patched") == "vuln"
+# SAP_NW_MODE: vuln | patched | echo
+#   echo: generic honeypot — answers 200 on every path and echoes the raw
+#         request (line, headers, body), raw and URL-decoded. A sound feed
+#         reports nothing here.
+MODE = os.environ.get("SAP_NW_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+ECHO_MODE = MODE == "echo"
 # CVE-2016-3973 / CVE-2016-2388: "0" simulates a system where the RTC chat
 # component is not deployed (only the Universal Worklist app).
 CHAT_DEPLOYED = os.environ.get("SAP_NW_CHAT", "1") != "0"
@@ -61,7 +68,16 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0))
         return self.rfile.read(length).decode("latin-1") if length else ""
 
+    def _echo(self, body=""):
+        head = self.requestline + "\r\n" + str(self.headers)
+        txt = head + "\r\n" + body
+        out = "<html><body><pre>" + txt + "</pre>\n" + unquote_plus(unquote(txt)) + "</body></html>"
+        self._send(200, out.encode("latin-1", "replace"), "text/html")
+
     def do_GET(self):
+        if ECHO_MODE:
+            self._echo()
+            return
         path = self.path.split("?", 1)[0]
         if path == WD_CHAT or path in WD_JWF:
             if path == WD_CHAT:
@@ -87,25 +103,22 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "Not found")
 
     def do_POST(self):
+        body = self._read_body()
+        if ECHO_MODE:
+            self._echo(body)
+            return
         if self.path.startswith("/developmentserver/metadatauploader"):
+            # CVE-2025-31324: the vulnerable uploader unpacks an anonymous
+            # upload and answers its own processing status; the fix (note
+            # 3594142) refuses the anonymous request before processing it.
             if not VULN_MODE:
-                self._read_body()
-                self._send(403, "Forbidden")
-                return
-            body = self._read_body()
-            m = re.search(r'https?://[^\s\r\n"\'\\]+', body)
-            if m:
-                url = m.group(0)
-                threading.Thread(target=_fetch_url, args=(url,), daemon=True).start()
-            self._send(200, "FAILED\nCause: com.sap.cts.metadata.validation.MetadataValidationException")
+                self._send(401, "Unauthorized", "text/html")
+            elif body.startswith("PK\x03\x04"):
+                self._send(200, "FAILED\nCause: com.sap.cts.metadata.validation.MetadataValidationException")
+            else:
+                self._send(500, "Internal Server Error")
         else:
             self._send(404, "Not found")
-
-def _fetch_url(url):
-    try:
-        urllib.request.urlopen(url, timeout=10)
-    except Exception:
-        pass
 
 
 if __name__ == "__main__":

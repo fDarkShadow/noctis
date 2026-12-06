@@ -496,6 +496,7 @@ group "default" {
     "mirth-connect-mock",
     "mobileiron-mock",
     "mongodb-mock",
+    "monkey-httpd-mock",
     "movabletype-mock",
     "moveit-mock",
     "moxa-edr-mock",
@@ -5359,6 +5360,15 @@ target "mongodb-mock" {
   context    = "../docker/mongodb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-mock:${variant}"]
+}
+
+target "monkey-httpd-mock" {
+  name       = "monkey-httpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monkey-httpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monkey-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "movabletype-mock" {

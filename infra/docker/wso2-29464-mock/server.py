@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 # Mock for WSO2 Carbon unauthenticated arbitrary file upload (CVE-2022-29464).
 #
-# Pure string-simulation of the unauth upload+retrieve primitive — NO
-# subprocess / os.system / exec, NO real file written to a webroot, NO
-# webshell. The "uploaded" bytes are kept in an in-memory dict and served
-# back verbatim, which is all the inert noctis detection probe needs.
+# Pure string-simulation — NO subprocess / os.system / exec, NO real file
+# written to a webroot. Uploaded parts are kept in an in-memory dict.
 #
 #   vuln     : /fileupload/toolsAny stores the uploaded part (keyed by the
-#              basename taken from the traversal `name` field); the file is
-#              then readable at /authenticationendpoint/<basename>.
+#              basename taken from the traversal `name` field); requesting
+#              /authenticationendpoint/<basename>.jsp "runs" it like Jasper:
+#              the only scriptlet understood is the noctis probe
+#              out.print("NOCTIS" + (A + B) + "END"), whose sum is computed,
+#              and the file then deletes itself (as the probe's File.delete).
+#              Like Commons FileUpload, only CRLF multipart is parsed.
+#   static   : stores the upload like vuln but serves it back verbatim as
+#              text (no JSP execution) — must stay clean.
+#   echo     : every request answers 200 with the raw request echoed in the
+#              body (honeypot / debug page, issue #2372) — must stay clean.
 #   patched  : /fileupload/toolsAny requires authentication (403) and stores
 #              nothing, so the retrieval path always 404s.
 import os
@@ -16,7 +22,10 @@ import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("WSO2_MODE", "patched") == "vuln"
+MODE = os.environ.get("WSO2_MODE", "patched")
+VULN_MODE = MODE in ("vuln", "static")
+
+JSP_PROBE = re.compile(r'out\.print\("NOCTIS" \+ \((\d+) \+ (\d+)\) \+ "END"\)')
 
 # Web-reachable directory the traversal is expected to drop files into, and
 # the prefix it is served back under.
@@ -40,12 +49,27 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _echo(self, body=b""):
+        raw = self.requestline + "\r\n" + str(self.headers) + "\r\n"
+        raw = raw.encode("latin-1", "replace") + body
+        self._send(200, b"<html><body><pre>" + raw + b"</pre></body></html>", "text/html")
+
     def do_GET(self):
+        if MODE == "echo":
+            self._echo()
+            return
         if self.path.startswith(SERVE_PREFIX):
             base = self.path[len(SERVE_PREFIX):].split("?", 1)[0]
             if base in STORE:
-                # Serve the inert text that was "uploaded" earlier.
-                self._send(200, STORE[base])
+                content = STORE[base]
+                if MODE == "vuln" and base.endswith(".jsp"):
+                    # "Execute" the probe JSP, then it deletes itself.
+                    del STORE[base]
+                    m = JSP_PROBE.search(content)
+                    out = "NOCTIS%dEND" % (int(m.group(1)) + int(m.group(2))) if m else ""
+                    self._send(200, out, "text/html")
+                    return
+                self._send(200, content)
                 return
             self._send(404, "Not found")
             return
@@ -57,7 +81,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path.startswith("/fileupload"):
             length = int(self.headers.get("Content-Length", 0))
-            raw = self.rfile.read(length).decode("utf-8", errors="replace")
+            body = self.rfile.read(length)
+            raw = body.decode("utf-8", errors="replace")
+
+            if MODE == "echo":
+                self._echo(body)
+                return
 
             if not VULN_MODE:
                 # Patched: the fileupload endpoint requires authentication and
@@ -74,10 +103,12 @@ class Handler(BaseHTTPRequestHandler):
             base = m_name.group(1).rsplit("/", 1)[-1]
 
             # Content = bytes between the part header block and the closing
-            # boundary. Tolerant of LF or CRLF line endings.
-            split = re.split(r"\r?\n\r?\n", raw, maxsplit=1)
-            content = split[1] if len(split) > 1 else ""
-            content = re.sub(r"\r?\n--[^\r\n]*--\s*$", "", content)
+            # boundary. CRLF only, as Commons FileUpload requires.
+            split = raw.split("\r\n\r\n", 1)
+            if len(split) < 2 or "\r\n--" not in split[1]:
+                self._send(500, "Processing of multipart/form-data request failed")
+                return
+            content = split[1].rsplit("\r\n--", 1)[0]
 
             STORE[base] = content
             self._send(200, "NOCTIS_WSO2_CONFIRMED upload stored")
