@@ -55,6 +55,7 @@ group "default" {
     "atomcms-mock",
     "audistat-mock",
     "av-arcade-mock",
+    "avenger-news-system-mock",
     "aviatrix-mock",
     "avtech-dvr-mock",
     "awcm-mock",
@@ -1423,6 +1424,15 @@ target "av-arcade-mock" {
   context    = "../docker/av-arcade-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/av-arcade-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avenger-news-system-mock" {
+  name       = "avenger-news-system-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avenger-news-system-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avenger-news-system-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
