@@ -115,6 +115,7 @@ group "default" {
     "cleo-55956-mock",
     "cleo-mock",
     "clipbucket-mock",
+    "cms-made-simple-mock",
     "cmsqlite-mock",
     "cobalt-raq-mock",
     "codesys-mock",
@@ -555,6 +556,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "php-bible-search-mock",
     "php-calendar-mock",
     "php-cgi-1823-mock",
     "php-cgi-mock",
@@ -576,6 +578,7 @@ group "default" {
     "phpmyfaq-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
+    "phpnagios-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
     "phptroubleticket-mock",
@@ -1890,6 +1893,15 @@ target "clipbucket-mock" {
   context    = "../docker/clipbucket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cms-made-simple-mock" {
+  name       = "cms-made-simple-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cms-made-simple-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cms-made-simple-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5793,6 +5805,15 @@ target "peplink-balance-mock" {
   tags       = ["noctis/peplink-balance-mock:${variant}"]
 }
 
+target "php-bible-search-mock" {
+  name       = "php-bible-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-bible-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-bible-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-calendar-mock" {
   name       = "php-calendar-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5977,6 +5998,15 @@ target "phpmyrecipes-mock" {
   context    = "../docker/phpmyrecipes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyrecipes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpnagios-mock" {
+  name       = "phpnagios-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpnagios-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpnagios-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

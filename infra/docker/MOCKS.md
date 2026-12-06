@@ -357,6 +357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## cms-made-simple-mock
+- cms-made-simple/CVE-2010-2797
+
 ## cmsqlite-mock
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
@@ -1713,6 +1716,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
 
+## php-bible-search-mock
+- php-bible-search/CVE-2010-2616
+- php-bible-search/CVE-2010-2617
+
 ## php-calendar-mock
 - php-calendar/CVE-2009-3702
 
@@ -1777,6 +1784,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyrecipes-mock
 - phpmyrecipes/CVE-2014-9347
 - phpmyrecipes/CVE-2014-9440
+
+## phpnagios-mock
+- phpnagios/CVE-2009-4626
 
 ## phpraincheck-mock
 - phpraincheck/CVE-2010-1538
