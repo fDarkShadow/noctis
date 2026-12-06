@@ -1,0 +1,11 @@
+- name: "frontaccounting-login-sqli — FrontAccounting multiple SQL injection vulnerabilities (CVE-2009-4037, CVE-2009-4046)"
+  hosts: frontaccounting_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "frontaccounting-login-sqli"
+    # The login proofs carry CVE-2009-4037 only; the 2.2 Beta version fallback
+    # also carries CVE-2009-4046 — that host overrides with fa_expected_cves.
+    expected_cves: "{{ fa_expected_cves | default(['CVE-2009-4037']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/frontaccounting/frontaccounting-login-sqli.yaml"
+  roles:
+    - common_docker
