@@ -10,8 +10,9 @@ Tomcat 8.5's error report page around sendError() messages:
   POST, multipart, no file_* part      -> 400 "Missing plugin file"
   POST, multipart, file_* part         -> 400 "Unable to install plugin:" (text/plain;
                                           the mock never installs anything)
-  POST, not multipart                  -> 400 "Missing plugin file" (the real filter
-                                          builds a jar from fileName_* params; none sent)
+  POST, not multipart                  -> 400 "Unable to install plugin:" (the real filter
+                                          builds a temp jar from fileName_* params and
+                                          hands it to the plugin installer)
 
 Pure string handling only: nothing is written, executed or installed.
 
@@ -80,10 +81,11 @@ class Handler(BaseHTTPRequestHandler):
                 self._tomcat_error(400, "Requires post")
                 return
             ctype = self.headers.get("Content-Type", "")
-            if ctype.lower().startswith("multipart/") and re.search(
+            if not ctype.lower().startswith("multipart/") or re.search(
                 r'Content-Disposition:[^\r\n]*name="file_[^"]*"[^\r\n]*filename=', body, re.I
             ):
-                # A file part would reach the plugin installer; an inert one fails.
+                # A file part (or a non-multipart POST) reaches the plugin installer;
+                # an inert jar fails to load.
                 self._send(400, "Unable to install plugin:\n\t - No plugin loader could load the artifact\n",
                            ct="text/plain;charset=ISO-8859-1")
                 return
