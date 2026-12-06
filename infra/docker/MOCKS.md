@@ -1053,6 +1053,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iball-baton-mock
 - iball/iball-baton-password-cgi-auth-bypass
 
+## ibill-pm-mock
+- ibill/CVE-2001-0839
+
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
 
