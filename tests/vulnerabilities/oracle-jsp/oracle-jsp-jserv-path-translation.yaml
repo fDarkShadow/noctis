@@ -20,7 +20,10 @@
 #
 # No benign proof: the bug executes a JSP file that already sits outside the
 # document root (`/a.jsp//..//..//b.jsp`), and no such file is known on a
-# target; planting one is not an option. Version check at QoD 70.
+# target; planting one is not an option. Guninski #36 also reads files with the
+# same `//..` path (`/a.jsp//..//../winnt/win.ini`), but the server answers with
+# an error and the content only lands in a translated .java under /_pages
+# (written on the target), so it gives no in-band proof. Version check at QoD 70.
 uid: 5aa5287b-dbeb-4061-9215-65897281316d
 name: "Oracle JSP on Apache JServ path translation — JSP execution outside doc_root"
 description: |
@@ -30,14 +33,12 @@ description: |
   `/a.jsp//..//..//..//..//..//../b.jsp` makes the server compile and run
   `b.jsp` from outside the web document root instead of `a.jsp`. An
   unauthenticated attacker can thus execute JSP pages that were never meant to
-  be published. With Apache JServ 1.0.x up to 1.0.2, a URL such as
-  `/servlets/a.jsp` can also run a JSP from a matching directory on disk
-  (`d:\servlets\a.jsp`). The fix is Oracle JSP 1.1.2.0.0.
+  be published. The fix is Oracle JSP 1.1.2.0.0.
 
   The test sends one plain `GET / HTTP/1.0` request (over TLS on HTTPS
   services), reads the `Server:` response header and reports the host when it
   advertises Apache JServ 1.0.x, 1.1, 1.1.0 or 1.1.1 (the JServ releases the
-  affected Oracle JSP versions ship with). Apache JServ 1.1.2 is not reported,
+  affected Oracle JSP versions were commonly shipped with). Apache JServ 1.1.2 is not reported,
   nor is a server whose Apache OS token names a system other than Windows (for
   example `(Unix)`), since the flaw was only reported on Windows NT.
 
@@ -56,7 +57,10 @@ services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
+  - "https://diswww.mit.edu/menelaus/bt/19162"
   - "https://seclists.org/bugtraq/2001/Feb/251"
+  - "https://kb.cert.org/vuls/id/278971"
+  - "https://www.guninski.com/orajsp.html"
   - "https://www.tenable.com/plugins/nessus/10925"
 
 steps:
