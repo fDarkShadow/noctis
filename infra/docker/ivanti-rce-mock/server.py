@@ -7,6 +7,8 @@ echoes output in the response.
 IVANTI_MODE:
   vuln     auth bypass + command injection (output in the JSON message).
   patched  traversal refused with 401.
+  blind    like vuln, but the command output is not returned (empty message),
+           so only the out-of-band callback can prove execution.
   echo     true-negative honeypot: every request gets 200 + a JSON body that
            echoes the raw request line and headers (also URL-decoded), like a
            debug page or WAF block page quoting the request. Nothing runs.
@@ -17,7 +19,8 @@ import subprocess
 from urllib.parse import unquote
 
 MODE = os.environ.get("IVANTI_MODE", "patched")
-VULN_MODE = MODE == "vuln"
+BLIND_MODE = MODE == "blind"
+VULN_MODE = MODE in ("vuln", "blind")
 ECHO_MODE = MODE == "echo"
 
 SYSTEM_INFO = json.dumps({
@@ -87,6 +90,8 @@ def _handler_class():
                     cmd = _extract_injected_cmd(raw)
                     if cmd:
                         output = _run_cmd(cmd)
+                        if BLIND_MODE:
+                            output = ""
                     else:
                         output = ""
                     body = json.dumps({
