@@ -19,6 +19,9 @@ IIS_MODE:
            (must not be reported: the missing-program control catches it)
   reflect  404 page echoing the requested URL (must not be reported)
 
+IIS_LANG=fr: French Windows — "dir" prints "Répertoire de c:\\" instead of
+"Directory of c:\\" (only the "<DIR>" entries are language-independent).
+
 IIS_VULN_DIR (default "/scripts/"): the virtual directory with execute
 permission. IIS_UNI (default "%c0%af"): the encoded slash this language
 version of IIS mis-decodes. Other directories / encodings get a 404.
@@ -33,6 +36,7 @@ from mocklib import serve  # provided by noctis/py-mock-base
 MODE = os.environ.get("IIS_MODE", "patched")
 VULN_DIR = os.environ.get("IIS_VULN_DIR", "/scripts/")
 UNI = os.environ.get("IIS_UNI", "%c0%af")
+LANG = os.environ.get("IIS_LANG", "en")
 
 TRAVERSAL = re.compile(
     r"^(?P<dir>/(?:[A-Za-z0-9_-]+/)?)(?:\.\.(?P<uni>(?:%[0-9A-Za-z]{2}){1,3}))+"
@@ -69,6 +73,10 @@ def run_cmd(args):
     if len(args) < 2 or args[0].lower() != "/c":
         return ""
     if args[1].lower() == "dir":
+        if LANG == "fr":
+            return (DIR_LISTING.replace("Volume in drive C has no label.", "Le volume dans le lecteur C n'a pas de nom.")
+                    .replace("Volume Serial Number is", "Le num\u00e9ro de s\u00e9rie du volume est")
+                    .replace("Directory of", "R\u00e9pertoire de"))
         return DIR_LISTING
     if len(args) >= 4 and args[1].lower() == "set" and args[2].lower() == "/a":
         if MODE == "dironly":
