@@ -771,7 +771,7 @@
   "sysaid/CVE-2015-2996.yaml": "03603010d9828c7488501cd0b8ae58e3cebbac1e0e810fd63becb149e3116868",
   "taifajobs/CVE-2009-0727.yaml": "d7ac0bb964620f3419ad22b4c9c73bf2f7f29b1b523fe461d4f6158932dd04d1",
   "tapestry/CVE-2021-27850.yaml": "5fed233b1744a60439748ff5f1b4fe9e1d6a541e91b734d5f55ee76b25abfac3",
-  "taskfreak/CVE-2010-1583.yaml": "9e6ef5e5176844f233c4b42e0e08b8641bc373c364dee5f30f9104c68979b74e",
+  "taskfreak/CVE-2010-1583.yaml": "c322a2859e40093643a40d7384d3749087cfcc56c2dfcdb63fb87e09e180da00",
   "tautulli/tautulli-image-path-traversal.yaml": "45da9ad923c11df09e1a697db742e5bf382f5cc68a396f5752de446889f2a51a",
   "tbk-dvr/CVE-2018-9995.yaml": "60ccb66c3a1bfd7820db1c1633ce7b9bc17f53d3d4d2ae99d2788e1bdbef5990",
   "tbk-dvr/CVE-2024-3721.yaml": "74a83e302f2424b30aa2efd330bfafb1628e5a4e0dccc784e805cc2d396f218c",

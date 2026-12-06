@@ -32,6 +32,7 @@ from mocklib import serve
 MODE = os.environ.get("TASKFREAK_MODE", "patched")
 DIR = os.environ.get("TASKFREAK_DIR", "/taskfreak")
 VER = "0.6.3" if MODE == "patched" else "0.6.2"
+REL = "2010-05-05" if MODE == "patched" else "2010-02-15"
 
 DB = sqlite3.connect(":memory:", check_same_thread=False)
 DB.execute("CREATE TABLE frk_member (memberId INTEGER, username TEXT, password TEXT, enabled INTEGER)")
@@ -66,7 +67,7 @@ PAGE = """<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http:/
 </div>
 </div>
 <div id="footer" class="butt">
-    <a href="http://www.taskfreak.com">TaskFreak! multi user</a> v{ver} - Released on 2010-04-30 under GNU General Public License
+    <a href="http://www.taskfreak.com">TaskFreak! multi user</a> v{ver} - Released on {rel} under GNU General Public License
 </div>
 </body>
 </html>"""
@@ -93,7 +94,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _page(self, err="", user=""):
         box = f'<p class="box error" style="text-align:center">Login Failed: {err}</p>' if err else ""
-        self._send(200, PAGE.format(err=box, user=html.escape(user, quote=True), ver=VER))
+        self._send(200, PAGE.format(err=box, user=html.escape(user, quote=True), ver=VER, rel=REL))
 
     def do_GET(self):
         if self._path() == DIR + "/login.php":
