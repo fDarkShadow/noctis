@@ -896,6 +896,7 @@ group "default" {
     "wpstorecart-3576-mock",
     "wso2-29464-mock",
     "wwwboard-mock",
+    "wwwcount-mock",
     "x11-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
@@ -8870,6 +8871,15 @@ target "wwwboard-mock" {
   context    = "../docker/wwwboard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wwwboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wwwcount-mock" {
+  name       = "wwwcount-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wwwcount-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wwwcount-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
