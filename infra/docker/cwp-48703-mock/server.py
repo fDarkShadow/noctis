@@ -10,6 +10,9 @@ uses, without running a shell: `sleep N` sleeps, and a curl/wget URL — rebuilt
 the way sh would, i.e. with empty `$()` removed — is fetched. A bare command
 outside a substitution (`curl http://...`) is NOT executed.
 
+Like the real panel (Fenrisk), the shell is only reached when fileName exists
+in currentPath = /home/<user>/; otherwise the request errors out first.
+
 Patched mode (0.9.8.1205+) only accepts a numeric mode, so nothing executes.
 """
 import os
@@ -22,6 +25,9 @@ from mocklib import serve
 
 VULN_MODE = os.environ.get("CWP_MODE", "patched") == "vuln"
 USERS = {"noctisuser"}
+# Files every account has (from /etc/skel); the panel only calls the shell
+# when fileName exists in currentPath.
+HOME_FILES = {".bashrc", ".bash_profile", ".bash_logout"}
 
 LOGIN_PAGE = (
     "<!DOCTYPE html><html><head><title>CWP | User</title></head><body>"
@@ -125,15 +131,22 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", "0")
             self.end_headers()
             return
-        mode = _form(body, self.headers.get("Content-Type")).get("t_total", "")
+        form = _form(body, self.headers.get("Content-Type"))
+        mode = form.get("t_total", "")
+        if form.get("currentPath", "").rstrip("/") != "/home/" + user or form.get("fileName") not in HOME_FILES:
+            self._send(200, '{"result":"error","msg":"File not found"}', "application/json")
+            return
         if VULN_MODE:
             for cmd in _substitutions(mode):
                 _emulate(cmd)
         elif not re.fullmatch(r"[0-7]{3,4}", mode):
             self._send(200, '{"result":"error","msg":"Invalid permissions"}', "application/json")
             return
-        # chmod on the feed's random, absent file fails either way.
-        self._send(200, '{"result":"error","msg":"chmod failed"}', "application/json")
+        if re.fullmatch(r"[0-7]{3,4}", mode):
+            self._send(200, '{"result":"success"}', "application/json")
+        else:
+            # sh: chmod: invalid mode — the file keeps its permissions.
+            self._send(200, '{"result":"error","msg":"chmod failed"}', "application/json")
 
 
 if __name__ == "__main__":
