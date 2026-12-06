@@ -571,6 +571,7 @@ group "default" {
     "phpmyfaq-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
+    "phpraincheck-mock",
     "phprecipebook-mock",
     "phpunit-mock",
     "phpwiki-mock",
@@ -5923,6 +5924,15 @@ target "phpmyrecipes-mock" {
   context    = "../docker/phpmyrecipes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyrecipes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpraincheck-mock" {
+  name       = "phpraincheck-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpraincheck-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpraincheck-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
