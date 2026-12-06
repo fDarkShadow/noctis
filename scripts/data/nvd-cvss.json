@@ -66,6 +66,7 @@
   "CVE-2001-0248": {"primary":[9.8],"secondary":[]},
   "CVE-2001-0249": {"primary":[9.8],"secondary":[]},
   "CVE-2001-0320": {"primary":[],"secondary":[]},
+  "CVE-2001-0333": {"primary":[],"secondary":[]},
   "CVE-2001-0420": {"primary":[],"secondary":[]},
   "CVE-2001-0432": {"primary":[],"secondary":[]},
   "CVE-2001-0500": {"primary":[],"secondary":[]},
