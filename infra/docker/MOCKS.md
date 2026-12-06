@@ -1655,6 +1655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kace-mock
 - kace/CVE-2025-32975
 
+## kaltura-mock
+- kaltura/CVE-2016-15044
+
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
 
