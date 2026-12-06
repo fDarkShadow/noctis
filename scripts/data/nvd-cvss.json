@@ -1133,6 +1133,7 @@
   "CVE-2016-2388": {"primary":[5.3],"secondary":[5.3]},
   "CVE-2016-3081": {"primary":[8.1],"secondary":[8.1]},
   "CVE-2016-3088": {"primary":[9.8],"secondary":[9.8]},
+  "CVE-2016-3089": {"primary":[6.1],"secondary":[]},
   "CVE-2016-3642": {"primary":[9.8],"secondary":[]},
   "CVE-2016-3657": {"primary":[9.8],"secondary":[]},
   "CVE-2016-3737": {"primary":[9.8],"secondary":[]},
