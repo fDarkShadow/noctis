@@ -70,15 +70,24 @@ pub struct TcpResult {
     pub duration_ms: u64,
 }
 
-/// A rustls client config that accepts any certificate — shared by the raw-TLS
-/// paths (`tcp_connect`, `tcp_dialogue`) that probe self-signed test targets.
-pub(crate) fn insecure_client_config() -> Result<ClientConfig> {
+/// The rustls crypto provider for every client config noctis builds.
+///
+/// Always pass it explicitly (`ClientConfig::builder_with_provider`): rustls is
+/// built with both `ring` and `aws_lc_rs`, so `ClientConfig::builder()` cannot
+/// pick a process default and panics.
+pub(crate) fn crypto_provider() -> Arc<rustls::crypto::CryptoProvider> {
     // rustls 0.23.48 deprecates the ring provider for lacking post-quantum key
     // exchange. Probing targets needs no PQ, and a classic ClientHello is the
     // conservative choice for old services, so stay on ring for now.
     #[allow(deprecated)]
     let provider = rustls::crypto::ring::default_provider();
-    ClientConfig::builder_with_provider(Arc::new(provider))
+    Arc::new(provider)
+}
+
+/// A rustls client config that accepts any certificate — shared by the raw-TLS
+/// paths (`tcp_connect`, `tcp_dialogue`) that probe self-signed test targets.
+pub(crate) fn insecure_client_config() -> Result<ClientConfig> {
+    ClientConfig::builder_with_provider(crypto_provider())
         .with_safe_default_protocol_versions()
         .map_err(|e| NoctisError::Tcp(format!("TLS config: {e}")))
         .map(|c| {

@@ -36,7 +36,9 @@ pub async fn inspect(host: &str, port: u16, timeout_secs: u64) -> Result<TlsResu
     let mut root_store = rustls::RootCertStore::empty();
     root_store.extend(TLS_SERVER_ROOTS.iter().cloned());
 
-    let config = ClientConfig::builder()
+    let config = ClientConfig::builder_with_provider(crate::checks::tcp::crypto_provider())
+        .with_safe_default_protocol_versions()
+        .map_err(|e| NoctisError::Tls(format!("TLS config: {e}")))?
         .with_root_certificates(root_store)
         .with_no_client_auth();
 
@@ -107,4 +109,27 @@ pub async fn inspect(host: &str, port: u16, timeout_secs: u64) -> Result<TlsResu
         cert_sans,
         duration_ms,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `ClientConfig::builder()` panics here (rustls has both ring and aws-lc-rs,
+    /// so there is no process default provider): a TLS handshake attempt must
+    /// return a result, not panic.
+    #[tokio::test]
+    async fn inspect_reaches_the_handshake_without_panicking() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        // Accept then drop: the handshake fails cleanly.
+        tokio::spawn(async move {
+            let _ = listener.accept().await;
+        });
+        let res = inspect("127.0.0.1", port, 2).await;
+        assert!(
+            matches!(res, Err(NoctisError::Tls(ref m)) if m.starts_with("TLS handshake")),
+            "{res:?}"
+        );
+    }
 }
