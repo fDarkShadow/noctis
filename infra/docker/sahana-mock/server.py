@@ -33,6 +33,10 @@
 #   HTTP status of a stream=text reply (default 200). 500 models PHP with
 #   output_buffering on, where the fatal error still turns the status to 500
 #   but the buffered included file is sent.
+# SAHANA_INSTALLED
+#   "0": no conf/sysconf.inc — index.php runs shn_main_web_installer(): with
+#   act=help it includes mod/<mod>/main.inc WITHOUT a file_exists() check,
+#   otherwise it shows the setup wizard (same xhtml head as the home page).
 # SAHANA_GENERIC
 #   "1": the HTML pages carry no Sahana marker (another product with the same
 #   index.php?mod= flaw) — the feed's product gate must keep it unreported.
@@ -48,6 +52,7 @@ OS = os.environ.get("SAHANA_OS", "linux")
 DIR = os.environ.get("SAHANA_DIR", "/sahana")
 FATAL_STATUS = int(os.environ.get("SAHANA_FATAL_STATUS", "200"))
 GENERIC = os.environ.get("SAHANA_GENERIC", "") == "1"
+INSTALLED = os.environ.get("SAHANA_INSTALLED", "1") != "0"
 SCRIPTS = {DIR + "/", DIR + "/index.php"} if DIR else {"/", "/index.php"}
 if OS.startswith("windows"):
     APPROOT = "c:/inetpub/wwwroot/sahana/www/../"
@@ -150,6 +155,7 @@ class Handler(BaseHTTPRequestHandler):
         params = dict(parse_qsl(parts.query, keep_blank_values=True))
         mod = params.get("mod") or "home"
         stream = params.get("stream")
+        act = params.get("act") or "default"
         if MODE == "blanket":
             self._send(200, PASSWD + HOME)
             return
@@ -165,6 +171,15 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 # PHP >= 5.3.4: a path with a NUL byte never exists.
                 module_file = None
+        if not INSTALLED:
+            if act != "help":
+                self._send(200, HOME.replace("Welcome to Sahana", "Sahana Web Setup - Step 1"))
+                return
+            # Installer help branch: include() with no file_exists(); a
+            # missing file only raises a silent warning.
+            printed = (lookup(module_file) if module_file else None) or ""
+            self._send(FATAL_STATUS, printed, "text/html")
+            return
         printed = lookup(module_file) if module_file else None
         if printed is None:
             printed = ""  # mod/home/main.inc is included instead

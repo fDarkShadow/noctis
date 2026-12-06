@@ -655,7 +655,7 @@
   "rtwebalbum/CVE-2009-1910.yaml": "c25a3e56e56dee43a208d63e14d439025a9795e007b47d468e194522d097547a",
   "ruckus-unleashed/CVE-2019-19843.yaml": "42627abcbc51c4f17ced4724358f0f4aa2c4c75acee1da802cc9d3773ceebcb1",
   "safenet-sas/CVE-2014-5359.yaml": "795852125b2889e71301c6375297288cd8cc1f661e7712cd6db3c16ccfba6b8a",
-  "sahana/CVE-2009-3625.yaml": "f51df8106690ccc6e28b09a7eeca5d0642d0466d2ca8ab42105286464e0accc2",
+  "sahana/CVE-2009-3625.yaml": "c442771152e87e4f9730fdd9d8f2dba8c862cca1b03ac2ef915e2d474e3c5d38",
   "saltstack/CVE-2020-16846.yaml": "9012b8aa9091578953ef840a01e302d8b53b5f56f86fe68be566b35fbefc618d",
   "sami-http/CVE-2004-0292.yaml": "4e0100f483b6894ed6e2be793b726e938c51732e5c72e9505723b3a8f1f4548c",
   "samsung-dvr/web-viewer-cookie-auth-bypass.yaml": "9baba2ddde42c04d7b7c17060a3b483296bc7e051ca9382b85409661eb0f02ac",
