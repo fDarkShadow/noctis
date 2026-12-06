@@ -1126,6 +1126,7 @@ group "default" {
     "wowbb-mock",
     "wp-adrotate-mock",
     "wp-cm-download-manager-mock",
+    "wp-contus-video-gallery-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
@@ -11204,6 +11205,15 @@ target "wp-cm-download-manager-mock" {
   context    = "../docker/wp-cm-download-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cm-download-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-contus-video-gallery-mock" {
+  name       = "wp-contus-video-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-contus-video-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-contus-video-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
