@@ -1,0 +1,9 @@
+- name: "Joomla filter_order SQLi (CVE-2010-4166 / CVE-2010-4696) — joomla"
+  hosts: joomla_filter_order_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-filter-order-sqli"
+    expected_cves: ["CVE-2010-4166", "CVE-2010-4696"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-filter-order-sqli.yaml"
+  roles:
+    - common_docker
