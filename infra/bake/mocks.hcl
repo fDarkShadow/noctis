@@ -526,6 +526,7 @@ group "default" {
     "macosx-finder-mock",
     "magento-mock",
     "magicinfo-mock",
+    "magnolia-4621-mock",
     "mailgust-mock",
     "mailreader-mock",
     "majordomo2-mock",
@@ -5803,6 +5804,15 @@ target "magicinfo-mock" {
   context    = "../docker/magicinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magicinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magnolia-4621-mock" {
+  name       = "magnolia-4621-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magnolia-4621-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magnolia-4621-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

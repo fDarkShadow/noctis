@@ -1663,6 +1663,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
+## magnolia-4621-mock
+- magnolia/CVE-2013-4621
+
 ## mailgust-mock
 - mailgust/CVE-2005-3063
 

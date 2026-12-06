@@ -769,6 +769,7 @@
   "CVE-2013-4098": {"primary":[],"secondary":[]},
 "CVE-2013-4613": {"primary":[],"secondary":[]},
   "CVE-2013-4614": {"primary":[],"secondary":[]},
+  "CVE-2013-4621": {"primary":[9.8],"secondary":[]},
   "CVE-2013-4775": {"primary":[],"secondary":[]},
   "CVE-2013-4776": {"primary":[],"secondary":[]},
   "CVE-2013-4782": {"primary":[],"secondary":[]},
