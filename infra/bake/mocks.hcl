@@ -769,6 +769,7 @@ group "default" {
     "php-fusion-4889-mock",
     "php-fusion-mock",
     "php-inventory-mock",
+    "php-nuke-1481-mock",
     "php-nuke-2001-1032-mock",
     "php-nuke-mock",
     "php-quick-arcade-mock",
@@ -8026,6 +8027,15 @@ target "php-inventory-mock" {
   context    = "../docker/php-inventory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-nuke-1481-mock" {
+  name       = "php-nuke-1481-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-nuke-1481-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-nuke-1481-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
