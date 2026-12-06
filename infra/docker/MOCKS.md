@@ -1189,6 +1189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greenbone-gsad-mock
 - greenbone/CVE-2018-25016
 
+## greenbone-omp-mock
+- greenbone/CVE-2013-6765
+
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 

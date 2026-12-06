@@ -804,6 +804,7 @@
   "CVE-2013-6227": {"primary":[],"secondary":[]},
   "CVE-2013-6236": {"primary":[9.8],"secondary":[]},
   "CVE-2013-6341": {"primary":[],"secondary":[]},
+  "CVE-2013-6765": {"primary":[],"secondary":[]},
   "CVE-2013-6922": {"primary":[],"secondary":[]},
   "CVE-2013-6923": {"primary":[],"secondary":[]},
   "CVE-2013-6924": {"primary":[9.8],"secondary":[]},
