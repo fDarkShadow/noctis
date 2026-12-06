@@ -273,6 +273,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - campsite/CVE-2009-2181
 - campsite/CVE-2009-2182
 - campsite/CVE-2009-2183
+- campsite/CVE-2010-1867
 
 ## canon-11692-mock
 - canon/CVE-2018-11692
