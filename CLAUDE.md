@@ -247,7 +247,7 @@ resp.status      integer         ← HTTP status code (200, 404, …)
 resp.body        string          ← response body as UTF-8
 resp.headers     map             ← response headers, keys lowercased
                                    e.g. resp.headers["x-powered-by"]
-resp.duration_ms u64
+resp.duration_ms u64             ← request sent → full body read (not just headers)
 ```
 
 In `condition:` and `script` code, read a stored result with **dot notation**:
