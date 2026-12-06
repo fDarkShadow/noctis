@@ -270,7 +270,7 @@
   "fonality-trixbox/CVE-2014-5110.yaml": "84d7364688a4607effe71ce50e2e1cdb4f6be756e31136fd7eac548fc6eedcec",
   "fonality-trixbox/CVE-2014-5112.yaml": "3bc2512ab797b85cd2be9d4de6343e4c7d5455f7be4e5afa55f26735133e1e4a",
   "forgerock-openam/CVE-2021-35464.yaml": "2ea8157c8af4d6c66d46a53a6c0e9783a2a16f5779b4cc33752af7257e415bf2",
-  "forticlientems/CVE-2023-48788.yaml": "8f5d830c9b8654ab5f5580c0f996bef353c91ad0cceb3290cdfddc136b2af26f",
+  "forticlientems/CVE-2023-48788.yaml": "2dc72a1ed07c42133d0520ce56a92e54f8ecf0c32154fe33ffed58887765f4fe",
   "forticlientems/CVE-2026-21643.yaml": "c6320567f292f5d3c59643c2baa1e692848ecbd53077262de8a7bde986324eae",
   "fortimanager/CVE-2024-47575.yaml": "c317e75e24a8f5a3c69afeeb182f6dd8d1987771ca8bbd8b27fbc43b24c0fae7",
   "fortios/CVE-2015-7361.yaml": "24d16e148a3be1c53d16fdd6354c16b005cc09d610293c3981c6459314584fce",
