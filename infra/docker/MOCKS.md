@@ -1056,6 +1056,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## invision-power-board-mock
 - invision-power-board/CVE-2012-5692
 
+## invohost-mock
+- invohost/CVE-2010-1336
+
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
