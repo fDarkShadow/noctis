@@ -497,6 +497,7 @@ group "default" {
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
     "microsoft-iis-0500-mock",
+    "microsoft-iis-0884-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-7269-mock",
     "microsoft-iis-htr-mock",
@@ -5396,6 +5397,15 @@ target "microsoft-iis-0500-mock" {
   context    = "../docker/microsoft-iis-0500-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-0500-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-iis-0884-mock" {
+  name       = "microsoft-iis-0884-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0884-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0884-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
