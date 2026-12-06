@@ -1,0 +1,12 @@
+---
+- name: "V-webmail CONFIG[pear_dir] / CONFIG[includes] remote file inclusion (CVE-2006-2666, CVE-2008-6840)"
+  hosts: v_webmail_config_rfi
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2006-2666, CVE-2008-6840"
+    # pop3.php findings name CVE-2006-2666, prepend.php ones CVE-2008-6840;
+    # hosts that exercise one sink only set vw_expected_cves.
+    expected_cves: "{{ vw_expected_cves | default(['CVE-2006-2666', 'CVE-2008-6840']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/v-webmail/v-webmail-config-rfi.yaml"
+  roles:
+    - common_docker
