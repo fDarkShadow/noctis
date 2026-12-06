@@ -16,8 +16,9 @@
 # examples webapp's jsp/snp/snoop.jsp and jsp/num/numguess.jsp in 4.0.x and 4.1.x), both
 # invoker URLs are requested in that JSP's context. A URL is a proof when it answers 200
 # with JSP source syntax (<%@ / <%= / <% … %> or a <jsp:…> action). A control request
-# then fetches the same JSP normally: a server that sends JSP source there too (a server
-# that does not run JSPs, a honeypot, a catch-all) is not reported. Each finding names
+# then fetches the same JSP normally: it must answer 200 (or 500) without any JSP tag, so
+# a server that sends JSP source there too (no JSP engine, honeypot) or does not have the
+# page at all (catch-all /servlet/* reply) is not reported. Each finding names
 # the CVE of the URL that disclosed the source; read-only, the file is only downloaded.
 #
 # Ported from OpenVAS/Greenbone NVT pre2008/tomcat_source_exposure.nasl
@@ -42,8 +43,8 @@ description: >-
   Tomcat 4 ships, the feed requests /servlet/org.apache.catalina.servlets.DefaultServlet/
   and /servlet/default/ followed by the page path, and reports the URL when the reply
   contains JSP source code (<%@, <%=, <% … %> or <jsp:…> tags). The same page fetched
-  normally must not show JSP source, so a server that never runs JSPs or answers every
-  request with the same content is not reported. Nothing is written on the target.
+  normally must exist and must not show JSP source, so a server that never runs JSPs or
+  answers every request with the same content is not reported. Nothing is written on the target.
 category: file-read
 cves: [CVE-2002-1148, CVE-2002-1394]
 cvss: 7.5
@@ -159,15 +160,17 @@ steps:
     timeout_secs: 15
     store_as: direct
 
-  # Keep the first proof per CVE. A pass counts only when the control reply holds no
-  # JSP tag at all: the page is executed when fetched normally, and its source comes
-  # back only through the invoker URL.
+  # Keep the first proof per CVE. A pass counts only when the control reply is the page
+  # itself (200 / 500) and holds no JSP tag at all: the page is executed when fetched
+  # normally, and its source comes back only through the invoker URL.
   - id: verdict
     action: script
     code: |
       let re = "<%[@=!]?[ \\t\\r\\n]*[A-Za-z_][^%<>]{0,120}%>|<jsp:[a-zA-Z]+[^<>]{0,120}>";
       let db = if type_of(direct.body) == "string" { direct.body } else { "" };
-      let control_ok = direct.status > 0 && eregmatch(re, db).len() == 0;
+      // The page must exist and run when fetched normally (200, or 500 for a JSP that
+      // fails to compile): a 404/30x there means the invoker reply came from a catch-all.
+      let control_ok = (direct.status == 200 || direct.status == 500) && eregmatch(re, db).len() == 0;
       let hc = hit_classname;
       let hn = hit_named;
       if control_ok && cand.classname != "" && hc.url == "" {
@@ -227,7 +230,7 @@ steps:
         severity: high
         title: "Apache Tomcat JSP source disclosure via the invoker and the default servlet name (CVE-2002-1394)"
         description: "Tomcat's invoker servlet started the default file servlet by its registered name (/servlet/default/) and that servlet returned the raw source of a JSP page, while the same page fetched normally is executed. This by-name URL bypasses the class-name fix of CVE-2002-1148. Anyone can read the source of every JSP and file of the web application this way, and reach static resources protected by a security constraint."
-        remediation: "Upgrade Apache Tomcat to a supported release (4.0.6 fixed this URL; Tomcat 4 is end of life). Until then disable the invoker servlet: comment out its /servlet/* servlet-mapping in conf/web.xml and in each web application's WEB-INF/web.xml (the examples webapp declares its own)."
+        remediation: "Upgrade Apache Tomcat to a supported release (later than 4.0.5 / 4.1.12; Tomcat 4 is end of life). Until then disable the invoker servlet: comment out its /servlet/* servlet-mapping in conf/web.xml and in each web application's WEB-INF/web.xml (the examples webapp declares its own)."
         confidence_delta: 0.55
         qod: 75
         evidence: "GET {{hit_named.url}} returned HTTP 200 with JSP source code ({{hit_named.excerpt}}); the page fetched directly contains no JSP tag"

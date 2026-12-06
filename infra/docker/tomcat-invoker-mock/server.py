@@ -11,6 +11,8 @@ TOMCAT_INVOKER_MODE:
              still returns the source (CVE-2002-1394 only); no ROOT index.jsp (4.0.x)
   patched    Tomcat 4.0.6 / 4.1.12+ with the invoker disabled: /servlet/* is 404
   reflector  honeypot / server that does not run JSPs: every request returns JSP source
+  catchall   /servlet/* answers JSP source for any path, every other path is 404
+             (the JSP does not exist: the direct-fetch control must reject it)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -142,6 +144,12 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if MODE == "reflector":
             self._send(200, NUMGUESS_SRC)
+            return
+        if MODE == "catchall":
+            if path.startswith("/servlet/") or path.startswith("/examples/servlet/"):
+                self._send(200, SNOOP_SRC, ct="text/plain")
+            else:
+                self._not_found(path)
             return
         inv = self._invoker(path)
         if inv is not None:
