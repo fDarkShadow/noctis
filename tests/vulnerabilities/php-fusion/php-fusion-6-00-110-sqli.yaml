@@ -37,8 +37,9 @@
 # injection with a computed value on two read-only pages, one of them
 # (photogallery.php, CVE-2005-3160) not covered by the NASL. It also tries the
 # usual install directories (the NASL relies on a separate product detection).
-# CVE-2005-3157 / CVE-2005-3158 (messages.php, members only) are listed for
-# tracking: no unauthenticated probe reaches them, and no finding names them.
+# CVE-2005-3157 / CVE-2005-3158 (messages.php, members only), also named by the
+# source issue, are not covered: no unauthenticated probe reaches them. They stay
+# out of cves: (exclude_cve matches on overlap) and are kept in references only.
 #
 # Source: OpenVAS/Greenbone NVT pre2008/php_fusion_6_00_110.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.20009, GPL-2.0-only).
@@ -58,7 +59,8 @@ description: |
   in the request. When faq.php gives no proof, it also posts to register.php an
   activation code containing a quote and checks for the database syntax error
   quoting the text that follows it. No table data is read and nothing is written.
-cves: [CVE-2005-3161, CVE-2005-3160, CVE-2005-3157, CVE-2005-3158]
+cves: [CVE-2005-3161, CVE-2005-3160]
+# NVD publishes only a CVSS v2 base score (7.5) for both CVEs.
 cvss: 7.5
 severity: high
 category: sqli
