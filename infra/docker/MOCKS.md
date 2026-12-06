@@ -669,6 +669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
+## energine-mock
+- energine/CVE-2010-4185
+
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
 
@@ -1691,6 +1694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpgenealogie-mock
 - phpgenealogie/CVE-2009-3541
 
+## phpkick-mock
+- phpkick/CVE-2010-3029
+
 ## phpldapadmin-4427-mock
 - phpldapadmin/CVE-2009-4427
 
@@ -2327,6 +2333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vicon-mock
 - vicon/CVE-2018-14019
+
+## viewvc-mock
+- viewvc/viewvc-per-root-authz-bypass
 
 ## vigorconnect-mock
 - vigorconnect/CVE-2021-20123

@@ -219,6 +219,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emc-cta-mock",
+    "energine-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
     "esesix-thintune-mock",
@@ -549,6 +550,7 @@ group "default" {
     "php-nuke-mock",
     "phpdatingclub-mock",
     "phpgenealogie-mock",
+    "phpkick-mock",
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
     "phplinkadmin-mock",
@@ -755,6 +757,7 @@ group "default" {
     "versa-concerto-mock",
     "vicidial-mock",
     "vicon-mock",
+    "viewvc-mock",
     "vigorconnect-mock",
     "vivotek-mock",
     "vmturbo-mock",
@@ -2783,6 +2786,15 @@ target "emc-cta-mock" {
   context    = "../docker/emc-cta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-cta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "energine-mock" {
+  name       = "energine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/energine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/energine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5703,6 +5715,15 @@ target "phpgenealogie-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpkick-mock" {
+  name       = "phpkick-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpkick-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpkick-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpldapadmin-4427-mock" {
   name       = "phpldapadmin-4427-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7522,6 +7543,15 @@ target "vicon-mock" {
   context    = "../docker/vicon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vicon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viewvc-mock" {
+  name       = "viewvc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viewvc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viewvc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

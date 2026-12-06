@@ -300,6 +300,15 @@ frame depends on a value a previous reply produced.
   `on_failure` (also when the handle is unknown or the write failed).
 - **`tcp_close`** — drop the socket. Idempotent; closing an unknown handle is not an error.
 
+Reply reads (`tcp_dialogue`, `tcp_send`, `tcp_open` + `read_banner`) wait up to the step's
+`timeout_secs` for the **first** reply byte, then end on a 500 ms idle gap / EOF / 64 KiB
+(a peer that closes ends the read at once). A read that gets no reply therefore costs the
+full `timeout_secs` (default 10), and `tcp_open` spends it twice at most (connect, then
+greeting). Keep it short on drain reads and on greeting reads of feeds that run on
+`unknown` ports, where most services never greet. A timing
+proof that must see a read come back *before* a delayed reply sets a short `timeout_secs`
+on that read (`tests/vulnerabilities/spamass-milter/CVE-2010-1132.yaml`).
+
 Between `tcp_send` steps, compute the next frame in a `script` step with the existing
 builtins: `u32be(substr(resp.response_hex, <hexoff>, <hexoff+7>))` parses a big-endian
 u32 at a byte offset (hex offset = byte × 2), and `md5(...)` / `pack` build the reply.
