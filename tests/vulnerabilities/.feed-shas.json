@@ -769,7 +769,7 @@
   "smartermail/CVE-2026-23760.yaml": "9a16ba4c6f4c59bf7c4dcdc7030d737adce6a5d7b488a2372ac62081c49cd966",
   "smarterstats/CVE-2011-2153.yaml": "0ca4cca4afe0f406e62d1142897761b9287290fbb27e6a2de238e5dfd7296b56",
   "smarterstats/smarterstats-6-2-4100-multiple-vulns.yaml": "a616e6b37c7209ffc3a97f3dab92517ba7034b22a583e799d1b38c6088ea8b25",
-  "smbind/CVE-2010-3076.yaml": "613d0174ebdb6d98282e40eb36f2b233ec8fb9643d52a5d82a44a44e162ffe43",
+  "smbind/CVE-2010-3076.yaml": "64d8981cce945627c290665a4f0f90f2dd406775ebc51fb5bb8aa272decfe7f3",
   "smc-networks/CVE-2012-2974.yaml": "463e9cc19ab6fd6c8a95a89dddcdc681bd9ad114f4cc1e3d5c825af848d71f02",
   "snipe-gallery/CVE-2010-2126.yaml": "3c84cc2bf1ab55c3a1a2b373e9bd78e62542a74072c97070122d44f6ae76c2c3",
   "snitz-forums/CVE-2003-0286.yaml": "0278f2e4bf7b4efd8613891d8cf0939475cb627b2b9cb10f19e49dac808fc1bd",

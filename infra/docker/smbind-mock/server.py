@@ -21,6 +21,8 @@ SMBIND_MODE:
   magicquotes  — 0.4.7 under magic_quotes_gpc: quotes arrive escaped, the injection
                  cannot leave the string literal; only the version shows the release.
   patched      — 0.4.8 behaviour.
+  backport     — (clean case) 0.4.8's anchored filter backported onto 0.4.7: the footer
+                 still says v0.4.7.
 SMBIND_DIR: install directory prefix (default "/smbind"; "" = web root).
 """
 import hashlib
@@ -133,7 +135,7 @@ class Handler(BaseHTTPRequestHandler):
             self._login_page()
             return
         user, pw = form["username"][0], form["password"][0]
-        if MODE == "patched":
+        if MODE in ("patched", "backport"):
             ok = all(re.fullmatch(r"[A-Za-z0-9._-]*", v) for v in (user, pw))
         else:
             ok = all(re.search(r"[A-Za-z0-9]", v) or v == "" for v in (user, pw))
