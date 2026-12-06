@@ -18,10 +18,17 @@ No real file is read: the passwd content is a constant string.
 """
 import os
 import posixpath
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("RAILS_MODE", "patched") == "vuln"
+MODE = os.environ.get("RAILS_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+# CVE-2013-0156 (XML param parser YAML deserialization), POST only:
+#   yaml_vuln        Rails < 3.2.11, production error pages (500 without text)
+#   yaml_vuln_debug  same, development mode (exception text in the reply)
+#   yaml_patched     Rails >= 3.2.11 (type="yaml"/"symbol" rejected, 400)
+YAML_MODE = MODE if MODE.startswith("yaml_") else ""
 
 VIEWS_DIR = "/app/app/views/pages"
 ROUTES = {"/", "/robots", "/opensearch"}
@@ -79,6 +86,32 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(500, "<html><body><h1>ActionView::MissingTemplate</h1></body></html>")
                 return
         self._send(200, PAGE)
+
+    def do_POST(self):
+        """CVE-2013-0156: the XML params middleware runs before routing, so every
+        path parses the body; the route itself has no POST action (404)."""
+        n = int(self.headers.get("Content-Length", "0") or 0)
+        body = self.rfile.read(n).decode("utf-8", "replace")
+        ctype = self.headers.get("Content-Type", "")
+        miss = "<html><body><h1>Routing Error</h1></body></html>"
+        if not YAML_MODE or "xml" not in ctype:
+            self._send(404, miss)
+            return
+        m = re.search(r'<\w+ type="(yaml|symbol)"', body)
+        if not m:
+            self._send(404, miss)
+            return
+        if YAML_MODE == "yaml_patched":
+            self._send(400, "<html><body><h1>Bad Request</h1>Disallowed type attribute</body></html>")
+            return
+        cls = re.search(r"!ruby/object:(\w+)", body)
+        if cls and cls.group(1) not in ("Time", "Object", "Hash"):
+            if YAML_MODE == "yaml_vuln_debug":
+                self._send(500, "<html><body><h1>ArgumentError</h1><pre>undefined class/module %s</pre></body></html>" % cls.group(1))
+            else:
+                self._send(500, "<html><body><h1>We're sorry, but something went wrong.</h1></body></html>")
+            return
+        self._send(404, miss)
 
     def do_HEAD(self):
         self.do_GET()

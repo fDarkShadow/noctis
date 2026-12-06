@@ -218,6 +218,7 @@ group "default" {
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
+    "datalife-1412-mock",
     "datum-psm-mock",
     "dd-wrt-mock",
     "delegate-mock",
@@ -309,6 +310,7 @@ group "default" {
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
+    "exponent-cms-3295-mock",
     "exponent-cms-5879-mock",
     "exposed-paths-mock",
     "eyeos-mock",
@@ -469,6 +471,7 @@ group "default" {
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
     "joomla-googlemaps-mock",
+    "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-joomradio-mock",
     "joomla-mock",
@@ -673,6 +676,7 @@ group "default" {
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openwebmail-mock",
+    "openx-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
     "oracle-9ias-plsql-mock",
@@ -1118,6 +1122,7 @@ group "default" {
     "zavio-mock",
     "zen-cart-mock",
     "zenphoto-mock",
+    "zenworks-mobile-1081-mock",
     "zeroboard-mock",
     "zerocms-mock",
     "zeroshell-12725-mock",
@@ -3075,6 +3080,15 @@ target "dasan-gpon-10562-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "datalife-1412-mock" {
+  name       = "datalife-1412-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datalife-1412-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datalife-1412-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "datum-psm-mock" {
   name       = "datum-psm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3884,6 +3898,15 @@ target "expedition-sqli-mock" {
   context    = "../docker/expedition-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expedition-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exponent-cms-3295-mock" {
+  name       = "exponent-cms-3295-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exponent-cms-3295-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exponent-cms-3295-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5304,6 +5327,15 @@ target "joomla-googlemaps-mock" {
   context    = "../docker/joomla-googlemaps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-googlemaps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jevents-mock" {
+  name       = "joomla-jevents-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jevents-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jevents-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7117,6 +7149,15 @@ target "openwebmail-mock" {
   context    = "../docker/openwebmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openwebmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openx-mock" {
+  name       = "openx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11079,6 +11120,15 @@ target "zenphoto-mock" {
   context    = "../docker/zenphoto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenphoto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenworks-mobile-1081-mock" {
+  name       = "zenworks-mobile-1081-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenworks-mobile-1081-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenworks-mobile-1081-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

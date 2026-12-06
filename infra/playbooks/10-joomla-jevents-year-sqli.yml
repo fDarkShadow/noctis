@@ -1,0 +1,10 @@
+---
+- name: "jevents-year-sqli — Joomla! JEvents com_events year SQL injection"
+  hosts: jevents_year_sqli
+  gather_facts: false
+  vars:
+    cve_id: "jevents-year-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/jevents-year-sqli.yaml"
+  roles:
+    - common_docker
