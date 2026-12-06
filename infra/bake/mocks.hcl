@@ -894,6 +894,7 @@ group "default" {
     "spamass-milter-mock",
     "spark-mock",
     "sphider-mock",
+    "spip-4557-mock",
     "spip-mock",
     "splunk-mock",
     "splunk-pg-mock",
@@ -9070,6 +9071,15 @@ target "sphider-mock" {
   context    = "../docker/sphider-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sphider-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spip-4557-mock" {
+  name       = "spip-4557-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spip-4557-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spip-4557-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

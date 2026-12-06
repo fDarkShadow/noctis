@@ -2799,6 +2799,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sphider-mock
 - sphider/CVE-2014-5082
 
+## spip-4557-mock
+- spip/CVE-2013-4557
+
 ## spip-mock
 - spip/CVE-2006-0517
 
