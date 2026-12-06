@@ -113,6 +113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 
+## alt-n-webadmin-mock
+- alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
+
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
@@ -180,6 +183,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asustor-mock
 - asustor/CVE-2018-11509
 - asustor/asustor-adm-snmp-password-disclosure
+
+## athena-web-registration-mock
+- athena-web-registration/CVE-2004-1782
 
 ## atlassian-crowd-11580-mock
 - atlassian-crowd/CVE-2019-11580
@@ -458,6 +464,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codesys-mock
 - codesys/codesys-runtime-unauthenticated-shell
+
+## codethat-shoppingcart-mock
+- codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
 
 ## cohu-camera-mock
 - cohu/CVE-2017-8860

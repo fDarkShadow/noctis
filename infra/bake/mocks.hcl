@@ -37,6 +37,7 @@ group "default" {
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
     "alstrasoft-askme-mock",
+    "alt-n-webadmin-mock",
     "amcrest-mock",
     "analogx-simpleserver-mock",
     "answerbook2-mock",
@@ -59,6 +60,7 @@ group "default" {
     "astium-mock",
     "asus-mock",
     "asustor-mock",
+    "athena-web-registration-mock",
     "atlassian-crowd-11580-mock",
     "atomcms-mock",
     "atutor-mock",
@@ -147,6 +149,7 @@ group "default" {
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
     "codesys-mock",
+    "codethat-shoppingcart-mock",
     "cohu-camera-mock",
     "coldfusion-15961-mock",
     "coldfusion-26360-mock",
@@ -1355,6 +1358,15 @@ target "alstrasoft-askme-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "alt-n-webadmin-mock" {
+  name       = "alt-n-webadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alt-n-webadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alt-n-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "amcrest-mock" {
   name       = "amcrest-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -1547,6 +1559,15 @@ target "asustor-mock" {
   context    = "../docker/asustor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asustor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "athena-web-registration-mock" {
+  name       = "athena-web-registration-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/athena-web-registration-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/athena-web-registration-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2334,6 +2355,15 @@ target "codesys-mock" {
   context    = "../docker/codesys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codesys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codethat-shoppingcart-mock" {
+  name       = "codethat-shoppingcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codethat-shoppingcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codethat-shoppingcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
