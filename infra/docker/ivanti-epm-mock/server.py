@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, os, re, ssl, threading, urllib.request
+import json, os, re, threading, time, urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -58,13 +58,17 @@ class Handler(BaseHTTPRequestHandler):
             except (json.JSONDecodeError, AttributeError):
                 self._send(400, json.dumps({"error": "Invalid request"}))
         elif self.path.startswith("/WSStatusEvents/EventHandler.asmx"):
+            # Every EPM core answers UpdateStatusEvents, fixed or not.
             if VULN_MODE:
-                m = re.search(r"curl\s+(https?://[^\s'\"]+)", body)
+                # The md5 value lands in the SQL query unescaped: a stacked
+                # WAITFOR holds the reply, xp_cmdshell curl calls back.
+                m = re.search(r"md5=[^<]*'\s*;\s*WAITFOR DELAY '0:0:(\d+)'", body)
+                if m:
+                    time.sleep(min(int(m.group(1)), 10))
+                m = re.search(r"xp_cmdshell\s+'curl\s+(https?://[^\s'\"]+)", body)
                 if m:
                     threading.Thread(target=_fetch_url, args=(m.group(1),), daemon=True).start()
-                self._send(200, SOAP_RESPONSE, "text/xml; charset=utf-8")
-            else:
-                self._send(404, json.dumps({"error": "Not found"}))
+            self._send(200, SOAP_RESPONSE, "application/soap+xml; charset=utf-8")
         else:
             self._send(404, json.dumps({"error": "Not found"}))
 

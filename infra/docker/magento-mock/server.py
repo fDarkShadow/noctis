@@ -13,8 +13,9 @@ SQLI_ERRORS = os.environ.get("MAGENTO_SQLI_ERRORS", "shown")
 SYNC_PATH = "/catalog/product_frontend_action/synchronize"
 SQL_ERROR = json.dumps({"message": "An error occurred while processing your request."})
 
-NOROUTE = json.dumps({"message": "no Route found with matching parameters"})
 SSRF_OK = json.dumps({"message": "Error processing request"})
+NO_ENTITY = json.dumps({"message": "No such entity with %fieldName = %fieldValue",
+                        "parameters": {"fieldName": "cartId", "fieldValue": None}})
 INVALID = json.dumps({"message": "Invalid request parameters"})
 
 
@@ -38,16 +39,16 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/rest/V1/guest-carts/1/estimate-shipping-methods":
             self._send(404, '{"message": "Resource not found."}')
             return
-        if not VULN_MODE:
-            self._send(400, INVALID)
-            return
         raw = self._read_body()
         try:
             body = json.loads(raw)
         except Exception:
             body = {}
         address = body.get("address", {})
-        if "totalsCollector" in address:
+        if "totalsCollector" in address and not VULN_MODE:
+            # Fixed: nested non-scalar constructor data is rejected.
+            self._send(400, INVALID)
+        elif "totalsCollector" in address:
             try:
                 source = (
                     address["totalsCollector"]
@@ -60,7 +61,9 @@ class Handler(BaseHTTPRequestHandler):
                 pass
             self._send(200, SSRF_OK)
         else:
-            self._send(200, NOROUTE)
+            # A guest cart id that does not exist, on fixed and vulnerable
+            # stores alike.
+            self._send(404, NO_ENTITY)
 
     def _synchronize(self, query):
         """CVE-2019-7139 — simulates the vulnerable range-filter SQL builder.

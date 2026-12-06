@@ -29,10 +29,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/PSIGW/HttpListeningConnector":
-            if VULN_MODE:
-                self._send(200, FP_BODY)
-            else:
-                self._send(403, b"Access denied")
+            # The listener is public by design on fixed releases too.
+            self._send(200, FP_BODY)
         else:
             self._send(404, b"Not found")
 
@@ -42,13 +40,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, b"Not found")
             return
 
-        if not VULN_MODE:
-            self._send(403, b"Access denied")
-            return
-
         raw = self._read_body()
         m = SOURCE_URL_RE.search(raw)
-        if m:
+        if m and VULN_MODE:
             oob_url = m.group(1)
             try:
                 urlopen(oob_url, timeout=5)
