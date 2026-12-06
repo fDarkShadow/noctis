@@ -74,8 +74,8 @@ pub struct TcpResult {
 /// paths (`tcp_connect`, `tcp_dialogue`) that probe self-signed test targets.
 pub(crate) fn insecure_client_config() -> Result<ClientConfig> {
     // rustls 0.23.48 deprecates the ring provider for lacking post-quantum key
-    // exchange. A scanner probing targets doesn't need PQ, and ring keeps the
-    // static musl build free of the aws-lc C toolchain, so stay on it for now.
+    // exchange. Probing targets needs no PQ, and a classic ClientHello is the
+    // conservative choice for old services, so stay on ring for now.
     #[allow(deprecated)]
     let provider = rustls::crypto::ring::default_provider();
     ClientConfig::builder_with_provider(Arc::new(provider))
