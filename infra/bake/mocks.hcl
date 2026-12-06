@@ -399,6 +399,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "home-assistant-mock",
     "homematic-ccu-mock",
+    "homeseer-hs2-mock",
     "honeywell-xlweb-ftp-mock",
     "horde-backdoor-0209-mock",
     "horde-imp-mock",
@@ -4716,6 +4717,15 @@ target "homematic-ccu-mock" {
   context    = "../docker/homematic-ccu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/homematic-ccu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "homeseer-hs2-mock" {
+  name       = "homeseer-hs2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/homeseer-hs2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/homeseer-hs2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
