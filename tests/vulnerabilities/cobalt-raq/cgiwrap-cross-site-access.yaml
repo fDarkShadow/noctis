@@ -15,7 +15,9 @@
 # account (1530 needs a site administrator, 0431 a FrontPage upload), and the
 # NASL itself only asks http_is_cgi_installed_ka() whether "<dir>/cgiwrap"
 # exists in "/", /cgi-bin and /scripts. The feed therefore stays a component
-# presence check at QoD 70.
+# presence check at QoD 70. It also probes /cgiwrapDir/, the ScriptAlias the
+# RaQ uses for cgiwrap (cgiwrap doc/faq, "cgiwrapd on a Cobalt RaQ"), which
+# the NASL misses.
 #
 # Better than the NASL (fewer false positives): instead of "the URL exists",
 # the reply must be cgiwrap's own error page. Called with no user/script,
@@ -35,11 +37,11 @@ description: |
   identify the user a script runs as, so the administrator of one hosted
   site can read or modify another site's files (CVE-1999-1530), and files
   uploaded through FrontPage let users bypass cgiwrap and modify files
-  (CVE-2000-0431). The test requests /cgiwrap, /cgi-bin/cgiwrap and
-  /scripts/cgiwrap without a user or script name and reports the first one
-  that answers HTTP 200 with cgiwrap's own "CGIWrap Error" page, while a
-  random file name in the same directory answers without that page (so
-  servers returning the same page everywhere are not reported). Only
+  (CVE-2000-0431). The test requests /cgiwrap, /cgi-bin/cgiwrap,
+  /scripts/cgiwrap and /cgiwrapDir/cgiwrap (the RaQ layout) without a
+  user or script name and reports the first one that answers HTTP 200
+  with cgiwrap's own "CGIWrap Error" page, while a random file name in
+  the same directory answers without that page (so servers returning the same page everywhere are not reported). Only
   read-only GET requests are sent. Standard cgiwrap builds are not affected
   by these flaws, so a finding on a non-Cobalt server should be confirmed.
 cves: [CVE-1999-1530, CVE-2000-0431]
@@ -70,7 +72,7 @@ steps:
     code: '#{ status: 0, body: () }'
     store_as: page
     loop:
-      over: ["/", "/cgi-bin/", "/scripts/"]
+      over: ["/", "/cgi-bin/", "/scripts/", "/cgiwrapDir/"]
       var: dir
 
   - id: reset-control

@@ -10,6 +10,7 @@ CGIWRAP_MODE:
             name is an Apache 404.
   quiet     cgiwrap built with CONF_QUIET_ERRORS and mapped at /cgiwrap
             (web root): the short "Error executing script" page.
+  raq       RaQ layout: cgiwrap reached through the /cgiwrapDir/ ScriptAlias.
   honeypot  every path answers HTTP 200 with the same "CGIWrap Error" page
             (proves the random sibling control suppresses the finding).
   patched   cgiwrap removed: plain Apache 404 everywhere.
@@ -80,6 +81,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, cgiwrap_page(host, port))
         elif MODE == "quiet" and path == "/cgiwrap":
             self._send(200, cgiwrap_page(host, port, quiet=True))
+        elif MODE == "raq" and path == "/cgiwrapDir/cgiwrap":
+            self._send(200, cgiwrap_page(host, port))
         elif MODE == "honeypot":
             self._send(200, cgiwrap_page(host, port))
         else:
