@@ -933,6 +933,7 @@ group "default" {
     "trustport-webfilter-mock",
     "turnkeyforms-classifieds-mock",
     "tvt-dvr-mock",
+    "twiki-mock",
     "twonky-mock",
     "typo3-mock",
     "uaepd-mock",
@@ -9355,6 +9356,15 @@ target "tvt-dvr-mock" {
   context    = "../docker/tvt-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tvt-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twiki-mock" {
+  name       = "twiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
