@@ -1,0 +1,10 @@
+---
+- name: "oracle-jsp-jserv-path-translation — Oracle JSP on Apache JServ JSP execution outside doc_root"
+  hosts: oracle_jsp_jserv_path_translation
+  gather_facts: false
+  vars:
+    cve_id: "oracle-jsp-jserv-path-translation"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-jsp/oracle-jsp-jserv-path-translation.yaml"
+  roles:
+    - common_docker

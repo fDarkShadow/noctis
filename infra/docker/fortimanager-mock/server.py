@@ -4,7 +4,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("FORTIMANAGER_MODE", "patched") == "vuln"
-VERSION = "7.4.3" if VULN_MODE else "7.4.5"
+# FORTIMANAGER_VERSION overrides the login-page version (range boundary hosts).
+VERSION = os.environ.get("FORTIMANAGER_VERSION") or ("7.4.3" if VULN_MODE else "7.4.5")
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass

@@ -1,0 +1,9 @@
+- name: "CVE-2010-1661 / CVE-2010-1662 — PHP-Quick-Arcade <= 3.0.21 cookie SQL injection and serv XSS"
+  hosts: php_quick_arcade_sqli_xss
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2010-1661"
+    expected_cves: ["CVE-2010-1661", "CVE-2010-1662"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-quick-arcade/php-quick-arcade-sqli-xss.yaml"
+  roles:
+    - common_docker

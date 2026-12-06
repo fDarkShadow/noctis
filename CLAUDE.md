@@ -24,7 +24,7 @@ noctis/
 │   │   ├── context.rs      # Context — vars, findings, target_host/port
 │   │   ├── step.rs         # Dispatch by action
 │   │   ├── finding.rs      # handle_outcome(), build_finding()
-│   │   └── actions/        # http, connect (tcp/tls/ssh/ssh_exec/snmp/dialogue/syn), udp, logic (match/script/set_var/sleep), oob
+│   │   └── actions/        # http, connect (tcp/tls/starttls/ssh/ssh_exec/snmp/dialogue/syn), udp, logic (match/script/set_var/sleep), oob
 │   ├── model/              # Structs deserialized from YAML
 │   │   ├── test_def.rs     # TestDef — metadata + steps + services
 │   │   ├── step.rs         # Step — all fields of a step
@@ -46,6 +46,7 @@ noctis/
 │   ├── gen_mocks_manifest.py # generates infra/docker/MOCKS.md (mock → consumer feeds)
 │   ├── gen_bake.py           # generates infra/bake/mocks.hcl — task bake-gen
 │   ├── check_feeds.py        # sha lockfile + uid-uniqueness + feed lint — task feeds-check
+│   ├── check_cvss.py         # feed cvss vs cached NVD v3.x scores (data/nvd-cvss.json) — task feeds-cvss
 │   ├── feed_stats.py         # feed / CVE counters for README + Pages — task feeds-stats
 │   ├── gen_feed_catalog.py   # Pages feed catalog docs/feeds/ (git-ignored, built by pages.yml) — task docs-catalog
 │   └── release_highlights.py # counts block at the top of the GitHub Release notes (release.yml)
@@ -77,6 +78,7 @@ task mocks-manifest                    # regenerate infra/docker/MOCKS.md
 task bake-gen                          # regenerate infra/bake/mocks.hcl (-- --check to verify)
 task feeds-check                       # sha lockfile, uid uniqueness, feed lint (includes, categories, refs)
 task feeds-check -- --write            # regenerate the lockfile after an intentional feed edit
+task feeds-cvss                        # feed cvss vs NVD v3.x (cached); -- --refresh fetches new CVEs
 task feeds-stats                       # count feeds / CVEs / products
 task feeds-stats -- --write            # refresh the <!-- feed-stats:* --> counters in README.md + docs/
 task docs-catalog                      # generate the Pages feed catalog (docs/feeds/, git-ignored) for a local preview
@@ -146,12 +148,19 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`. E
 sets a `category` — `task feeds-check` fails without one (only `CATEGORY_EXEMPT` in
 `scripts/check_feeds.py`, a DoS check no value fits, is exempt) — and a non-empty
 `description:`, which is the text of the feed's page in the Pages catalog: say what the
-feed sends and what confirms the finding. Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
+feed sends and what confirms the finding. That text (and `name`, and each finding's `title` /
+`description` / `remediation`) is published as-is, so it never mentions where the feed came
+from — no NASL, OpenVAS, Greenbone, OID `1.3.6.1.4.1.25623…` or "ported from"; keep
+that in the `#` header comment and `references:`. `task feeds-check` rejects these terms
+(a feed under an `openvas/` / `greenbone/` / `gvm/` product directory may name the product). Add a value (to the `category.enum` in `schemas/feed.schema.json` — `check_feeds.py` reads it from there — and to the tables here and in `docs/writing-feeds.md`) only
 when a scan operator genuinely needs to exclude that group on its own.
 
 ### Service → port matching
 - Feed `services: []` → runs on **all** discovered ports
 - Feed `services: [http]` → only ports whose `service == "http"`
+- Feed `services: [winbox]` + `ports: [8291]` → ports whose service is `winbox` **or** whose
+  TCP port is 8291, whatever its service name (nmap reports many well-known non-IANA ports as
+  `unknown`). One task per port even when both match; `ports:` has no effect with `services: []`
 - No match → feed does not run (no task created)
 
 ### Context variables (injected automatically)
@@ -170,6 +179,7 @@ when a scan operator genuinely needs to exclude that group on its own.
 | `{{cred_username}}` | `credentials.username` — only set when supplied |
 | `{{cred_password}}` | `credentials.password` — only set when supplied |
 | `{{cred_token}}` | `credentials.token` — only set when supplied |
+| `service_ports` | Map service name → port of every service in the request (first port per name, always set). Use from a `script`: `if "snmp" in service_ports { service_ports["snmp"] } else { 161 }` — a feed on one service reaching another (see `tests/vulnerabilities/zte-zxv10/CVE-2014-0329.yaml`) |
 
 `{{port}}` and `{{scheme}}` are injected **from the matched service**, before `seed_vars()`
 (so are the `cred_*` vars — a feed's `vars:` can't shadow them).
@@ -177,6 +187,21 @@ YAML feeds must not redefine `port:` or `scheme:` in their `vars:` section — t
 
 ### `tcp_connect` and HTTPS
 `tcp_connect` auto-detects TLS from `{{scheme}}`: when the matched service is `https`, the raw TCP connection is wrapped in TLS (self-signed certs are accepted via `NoCertVerifier`). No change needed in the YAML — the same step works for both HTTP and HTTPS targets.
+
+### Legacy TLS servers (TLS 1.0/1.1, static-RSA key exchange)
+rustls (the default stack) has no RSA key exchange and no TLS 1.0/1.1. When its handshake
+fails, the engine reconnects and retries with OpenSSL at security level 0 (`src/checks/legacy_tls.rs`,
+#2446): `tcp_connect`, `tcp_dialogue`, `tcp_open` with TLS, `tls_check`, and `http_request`
+steps with `tls_insecure: true` (the legacy path never checks certificates). `tcp_starttls`
+has no retry (the cleartext prelude cannot be replayed). Both stacks report
+`protocol_version` as `TLSv1_0`…`TLSv1_3`; `cipher_suite` is the IANA name for TLS ≤ 1.2 on
+both (`TLS_RSA_WITH_AES_128_GCM_SHA256`), but TLS 1.3 suites differ (rustls
+`TLS13_AES_128_GCM_SHA256`, OpenSSL `TLS_AES_128_GCM_SHA256`): don't match on that prefix.
+`tls_check` now also reports a server whose certificate fails verification
+(`cert_valid: false`) instead of erroring; a scan by IP address skips the name check. The
+static Alpine OpenSSL of the Docker image may lack 3DES/RC4, so servers offering only those
+can still be out of reach. CI mocks speak modern TLS, so this path is covered by unit tests
+(`legacy_tls::test_server`).
 
 ## YAML feed conventions
 
@@ -187,11 +212,12 @@ name: "..."              # what is detected — e.g. "NUUO NVR users_xml.php bac
 description: "..."       # required: what the feed detects and how (shown on its catalog page)
 category: rce            # required — closed vocabulary, see above
 cves: [CVE-XXXX-XXXXX]  # [] if no CVE applies, or several for a chain
-cvss: 9.8               # omit if cves is empty
+cvss: 9.8               # NVD v3.x base score of the proven CVE; omit if cves is empty
 severity: critical
 confidence_base: 0.30   # low — steps raise it
 tags: [...]
 services: [http, https] # always set
+# ports: [8291]         # optional — also run on these TCP ports whatever their service name
 author: noctis
 version: "1.0.0"
 
@@ -242,7 +268,7 @@ resp.status      integer         ← HTTP status code (200, 404, …)
 resp.body        string          ← response body as UTF-8
 resp.headers     map             ← response headers, keys lowercased
                                    e.g. resp.headers["x-powered-by"]
-resp.duration_ms u64
+resp.duration_ms u64             ← request sent → full body read (not just headers)
 ```
 
 In `condition:` and `script` code, read a stored result with **dot notation**:
@@ -252,6 +278,15 @@ undefined. In a `condition:` the error reads as false and the step or finding si
 never fires; in `code:` the test aborts with an error; as a `source:` the literal
 `{{resp_body}}` text is matched (#1103). `task feeds-check` rejects a `<store_as>_<field>`
 reference in `condition:`, `code:` and `source:`.
+
+### Legacy SSH algorithms
+`.cargo/config.toml` passes `-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE`
+through `CFLAGS` to the vendored libssh2, so `ssh_check` / `ssh_exec` can handshake with EOL
+appliances offering only SHA-1 key exchange / `ssh-dss` (modern servers still get modern
+algorithms). An explicit `CFLAGS` (or `CFLAGS_<target>` / `TARGET_CFLAGS`) in the build environment replaces it — keep the three flags;
+`checks::ssh::tests::legacy_algorithms_compiled_in` and the Dockerfile's grep fail without them.
+A legacy-only SSH mock: `infra/docker/juniper-screenos-mock` with `JUNIPER_SSH_LEGACY=1`
+(paramiko pinned < 4, which still serves group14-sha1 + ssh-dss).
 
 ### `ssh_check` — result fields
 ```
@@ -282,13 +317,31 @@ frame depends on a value a previous reply produced.
 - **`tcp_open`** — open a socket, kept under `handle:` (default `"sock"`; several sockets
   may be open at once). TLS: explicit `tls:` wins, else auto from an `https` scheme (same
   as `tcp_connect`). `read_banner:` (default **false**, unlike `tcp_dialogue`) reads a
-  greeting first. Runs `on_failure` if the connect fails.
+  greeting first. Runs `on_failure` if the connect fails. `reserved_source_port: true`
+  binds the local end to a port in 512–1023 first, as BSD r-services (rsh/rlogin) demand
+  (NASL `open_priv_sock_tcp`); it needs root or CAP_NET_BIND_SERVICE in the scanner and
+  otherwise falls back to an ephemeral port — `resp.local_port` says which one was used.
 - **`tcp_send`** — write one frame on `handle:` and read one reply. Payload: `send_hex:`
   (binary, templated then hex-decoded) wins over `send:` (text, templated). Templates
   resolve **at send time**, so `send_hex: "{{digest}}"` can carry a value a prior `script`
   step computed. Runs `on_success` when a reply arrived (`responded == true`), else
   `on_failure` (also when the handle is unknown or the write failed).
+- **`tcp_starttls`** — upgrade the cleartext socket `handle:` to TLS in place (STARTTLS,
+  `AUTH TLS`, LDAP StartTLS, a vendor init frame before TLS…): a TLS client handshake on the
+  same connection, any certificate accepted, bounded by `timeout_secs`. Later `tcp_send`
+  steps on the handle go over TLS. `on_success` when the handshake completed, else
+  `on_failure` with `resp.error` set (unknown handle; already TLS — the socket is kept as
+  it was; handshake failure — the handle is dropped). Gate later steps on `tls.upgraded`.
 - **`tcp_close`** — drop the socket. Idempotent; closing an unknown handle is not an error.
+
+Reply reads (`tcp_dialogue`, `tcp_send`, `tcp_open` + `read_banner`) wait up to the step's
+`timeout_secs` for the **first** reply byte, then end on a 500 ms idle gap / EOF / 64 KiB
+(a peer that closes ends the read at once). A read that gets no reply therefore costs the
+full `timeout_secs` (default 10), and `tcp_open` spends it twice at most (connect, then
+greeting). Keep it short on drain reads and on greeting reads of feeds that run on
+`unknown` ports, where most services never greet. A timing
+proof that must see a read come back *before* a delayed reply sets a short `timeout_secs`
+on that read (`tests/vulnerabilities/spamass-milter/CVE-2010-1132.yaml`).
 
 Between `tcp_send` steps, compute the next frame in a `script` step with the existing
 builtins: `u32be(substr(resp.response_hex, <hexoff>, <hexoff+7>))` parses a big-endian
@@ -305,6 +358,15 @@ reply with `type_of(resp.response_hex) == "string"` (it is `()` when nothing cam
 resp.connected     bool
 resp.banner        string | null   ← greeting text, when read_banner is true
 resp.banner_hex    string | null   ← greeting bytes as hex
+resp.local_port    int             ← source port used (< 1024 when reserved_source_port got one)
+
+# tcp_starttls  (store_as)
+resp.upgraded         bool            ← the handshake completed on the handle
+resp.protocol_version string | null   ← e.g. "TLSv1_3"
+resp.cipher_suite     string | null
+resp.cert_subject     string | null   (also cert_issuer, cert_expiry — never verified)
+resp.cert_sans        [string]
+resp.error            string | null   ← why it was not upgraded
 
 # tcp_send  (store_as)
 resp.sent          bool            ← the handle was open and the frame was written
@@ -344,7 +406,7 @@ resp.auth_methods  [string]
 ### `tls_check` — result fields
 ```
 resp.connected         bool
-resp.protocol_version  string | null  ← e.g. "TLSv1.2"
+resp.protocol_version  string | null  ← e.g. "TLSv1_2" (rustls Debug form)
 resp.cipher_suite      string | null
 resp.cert_valid        bool
 resp.cert_subject      string | null  (also cert_issuer, cert_expiry)
@@ -368,7 +430,13 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   `chomp`, `crap`, `int`
 - **crypto / encoding**: `md5`, `sha1`, `sha256`, `sha512`, `hmac_sha256`, `base64_encode`,
   `base64_decode`, `base64_encode_hex` (base64 of the raw bytes a hex string decodes to — for
-  binary payloads such as serialized Java objects, built with `hexstr`/`p16be`)
+  binary payloads such as serialized Java objects, built with `hexstr`/`p16be`),
+  `hmac_sha1_hex(key_hex, msg_hex)` (HMAC-SHA1 over raw bytes given as hex, MAC as hex — for
+  binary key exchanges such as IPMI RAKP, see `tests/vulnerabilities/ipmi/ipmi-default-credentials.yaml`),
+  `md5_hex` / `sha1_hex` (digest of the raw bytes a hex string decodes to), `rc4_hex(key_hex, data_hex, skip)`
+  (RC4 with the first `skip` keystream bytes discarded — one stream over several packets) and
+  `rsa_public_le_hex(msg_hex, exp_hex, mod_hex)` (raw RSA m^e mod n, little-endian operands/result padded to
+  the modulus) — RDP Standard Security, see `tests/vulnerabilities/bluekeep/CVE-2019-0708.yaml`
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`
 
@@ -413,7 +481,13 @@ dedicated mock directory (`<product>-<cve-number>-mock`) instead.
    - Optional `container_extra_ports: [6200]` — extra container TCP ports published 1:1 on
      `127.0.0.1:<same port>`, for a feed that must reach a hardcoded secondary port (the
      vsftpd backdoor shell on 6200). Fixed host ports collide, so set `serial: 1` in that
-     playbook (see `infra/playbooks/10-vsftpd-CVE-2011-2523.yml`)
+     playbook (see `infra/playbooks/10-vsftpd-CVE-2011-2523.yml`).
+     `container_extra_udp_ports: [32771]` does the same for UDP (an RPC port that rpcbind
+     returns over UDP — `infra/inventories/solaris/CVE-1999-0008/hosts.yml`)
+   - Optional `extra_services: [{service: snmp, protocol: udp, container_port: 161}]` — extra
+     container ports, each published on its own free host port and added to the scan
+     request's `services`, for a feed that reaches a second service through `service_ports`
+     (`infra/inventories/zte-zxv10/CVE-2014-0329/hosts.yml`)
    - Optional `noctis_credentials: {username: …, password: …}` (or `token:`) — for a feed
      with `requires_credentials: true`; the role adds `credentials` to POST /scans and
      `no_log`s the submit tasks
@@ -567,13 +641,15 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
 - **Local Podman image** — prefix `noctis/` in `docker_image` so the pull is skipped (condition `not docker_image.startswith('noctis/')`)
 - **`SSLSessionCache shmcb`** — crashes in rootless Podman (`Invalid argument: Couldn't set permissions on ssl-cache mutex`). Use `SSLSessionCache none` + `Mutex file:/path ssl-cache` instead
 - **Debian Buster EOL** (httpd:2.4.49) — `apt-get update` fails. Prefix with: `sed -i 's|deb.debian.org|archive.debian.org|g; s|security.debian.org|archive.debian.org|g; /buster-updates/d' /etc/apt/sources.list`
-- **`rustls` CryptoProvider** — `ClientConfig::builder().dangerous()` panics unless the provider is set. Always use `ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))`
+- **`rustls` CryptoProvider** — `ClientConfig::builder().dangerous()` panics unless the provider is set. `ClientConfig::builder()` panics too (rustls has both ring and aws-lc-rs, no process default). Always use `ClientConfig::builder_with_provider(crate::checks::tcp::crypto_provider())`
 - **Condition on undefined Rhai var** — accessing an undefined variable in a condition throws, `unwrap_or(false)` silently skips the step. Initialise with `action: set_var` before use
 - **`maven_resp_status`** does not exist — use `maven_resp.status` (dot notation into the stored result). A stored result is in scope under its `store_as` name only; `task feeds-check` fails on any `<store_as>_<field>` in a `condition:` / `code:` / `source:`
-- **`http_request` without `port:`** — if `port:` is omitted the engine defaults to 80/443, ignoring the dynamically allocated test port. Always set `port: "{{port}}"` on every `http_request` step. Without it the request hits port 80/443 (which isn't listening in tests), the HTTP call silently fails, `store_as` is never set, and downstream match steps see the raw `{{resp.body}}` template string — producing 0 findings with no error.
+- **`http_request` without `port:`** — if `port:` is omitted the engine defaults to 80/443, ignoring the dynamically allocated test port. Always set `port: "{{port}}"` on every `http_request` step. Without it the request hits port 80/443 (which isn't listening in tests), the HTTP call silently fails, `store_as` is never set, and downstream match steps see the raw `{{resp.body}}` template string — producing 0 findings with no error (or, for a `negate: true` match, a false positive — see below).
 - **`evidence:` in `on_match.finding`** must be a string template, not a YAML list. The engine field is `Option<String>`. A YAML sequence causes serde deserialization to fail silently, dropping the finding. Use: `evidence: "label: {{resp.body}}"`. The correct QoD field name is `qod:` (not `quality_of_detection:`).
 - **Debian Bullseye EOL** (httpd:2.4.51, python images using bullseye) — `bullseye-security` does not exist at `archive.debian.org`. Drop the security repo entirely: replace `/etc/apt/sources.list` with `echo "deb http://archive.debian.org/debian bullseye main" > /etc/apt/sources.list`.
 - **`action: set_var` uses `var_name:` / `var_value:` fields, NOT a `vars:` map** — using `vars:` silently drops the step (unknown field ignored by serde), `var_name` is None, `run_set_var` returns `MissingField`, the scan runner swallows the error as `vec![]` findings. Always write `var_name: foo` / `var_value: false` on separate lines.
+- **Regex builtins take the pattern first** — `egrep(pattern, string)`, `ereg(pattern, string)`, `eregmatch(pattern, string)`, `ereg_replace(pattern, replace, string)`. A swapped `egrep(out, "login:")` uses the reply as the regex and silently returns `""`, so the branch is dead; `task feeds-check` rejects a call whose subject is a bare string literal while its pattern holds none (#2060).
+- **`negate: true` match (or a finding under `on_failure:`) needs a `condition:`** — when the step that stores its `source:` failed (port closed, timeout, TLS error), the source resolves to its literal `{{probe.headers}}` text, which "lacks" the pattern too, so the finding fires against a target that never answered (#1220). Guard every negated match with a condition proving the source exists, e.g. `condition: "probe.status >= 200 && probe.status < 400"`; `task feeds-check` rejects an unguarded one.
 - **`&&` in Rhai conditions works and short-circuits** — `cond_a == true && resp.status == 200` is safe even if `resp` is undefined: if `cond_a` is false, `resp.status` is never evaluated.
 - **Authenticated feeds** — set `requires_credentials: true` when the whole feed needs a
   login (it is then skipped, no task, when the request has no `credentials`); for a feed
@@ -582,7 +658,8 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
   (path/body/send…) errors when the request had no password. Password/token values (literal, lowercase hex,
   percent-encoded, and the Basic-auth base64 of `user:pass`) are replaced by `<redacted>` in every finding
   field, engine log line and step error; other encodings are not recognised, so never put credentials or
-  derived values in `evidence:`. Very short passwords also mask unrelated matching text. In an inventory, pass them with `noctis_credentials: {username: …,
+  derived values in `evidence:`. Only the values a template substitutes are redacted, never the feed's own
+  words, and a secret under 8 bytes (`admin`) is masked only as a whole token (`administrator` stays). In an inventory, pass them with `noctis_credentials: {username: …,
   password: …}` on the host — the `common_docker` role adds `credentials` to POST /scans and
   `no_log`s those tasks.
 - **`cves: []` empty is valid and normal** — don't invent a placeholder CVE ID for a misconfiguration/heuristic check. `category:` is the classifier for 0-CVE feeds, not `cves`.
@@ -595,7 +672,9 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
 - **`task feeds-check` fails on a feed you edited** — that's by design: any content change to a file already in `tests/vulnerabilities/.feed-shas.json` must be accompanied by `task feeds-check -- --write` in the same commit, so an unreviewed/accidental edit to an existing feed shows up in the diff instead of silently merging.
 - **Templates only work in templated fields** — `{{var}}` is resolved in `path`, `method`,
   `headers`, `body`, `send`, `send_hex`, `port`, `evidence`… but `id`, `action`, `store_as`,
-  `source`, `pattern`, `var_name`, `handle` and `line_ending` are read literally. `task feeds-check`
+  `source`, `pattern`, `var_name`, `handle`, `line_ending` and `condition` are read literally. `task feeds-check`
   rejects a template in those fields (`method:` used to be literal too, so
   `tests/common/http_base.yaml`'s `method: "{{http_method}}"` went out verbatim and every feed
-  including it silently lost its `probe` step).
+  including it silently lost its `probe` step). A `condition:` is Rhai with every variable
+  already in scope: write `stridx(resp.banner, expected) >= 0`, never `"{{expected}}"` —
+  splicing a value into the source would let a target-controlled one rewrite the expression (#2409).

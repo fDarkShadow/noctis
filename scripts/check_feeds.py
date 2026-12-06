@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Feed tree integrity: sha256 lockfile + uid uniqueness + resolvable includes +
-no `{{...}}` template in a step field the engine reads literally + `general/`
+no `{{...}}` template in a step field the engine reads literally or in a
+`condition:` (Rhai, never interpolated — #2409) + `general/`
 feeds use one of the agreed categories, and every feed's category is in the shared
 vocabulary (see CLAUDE.md, "TestDef (YAML)") + every feed sets `category:` and
-`description:` (legacy exception: CATEGORY_EXEMPT) + no `condition:` / `code:` reads a
-stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`).
+`description:` (legacy exception: CATEGORY_EXEMPT) + no NASL / OpenVAS / OID
+provenance in `name`, `description` or finding prose (it is published as-is) + no `condition:` / `code:` reads a
+stored result through a flattened `<store_as>_<field>` name (use `<store_as>.<field>`) +
+no duplicate mapping key in a feed, an inventory or a playbook (YAML keeps the last
+one silently — a missing host-name line once merged two inventory hosts into one).
 
 Run via `task feeds-check` (from infra/). Pass --write to regenerate the lockfile
 after an intentional feed edit — do that as part of the same commit, never separately.
@@ -44,6 +48,60 @@ def load_lockfile() -> dict[str, str]:
         return {}
     with open(LOCKFILE_PATH) as f:
         return json.load(f)
+
+
+class _DupKeyLoader(yaml.SafeLoader):
+    """SafeLoader that records duplicate mapping keys instead of keeping the last."""
+
+
+def _construct_mapping_no_dups(loader, node, deep=False):
+    seen = {}
+    for key_node, _ in node.value:
+        try:
+            key = loader.construct_object(key_node, deep=True)
+            hash(key)
+        except Exception:
+            continue
+        if key in seen:
+            loader.dup_keys.append((key, seen[key], key_node.start_mark.line + 1))
+        else:
+            seen[key] = key_node.start_mark.line + 1
+    return yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
+
+
+_DupKeyLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_mapping_no_dups
+)
+
+
+def infra_yaml_paths() -> list[str]:
+    infra = os.path.join(REPO_ROOT, "infra")
+    return sorted(
+        glob.glob(os.path.join(infra, "inventories", "**", "*.yml"), recursive=True)
+        + glob.glob(os.path.join(infra, "playbooks", "*.yml"))
+    )
+
+
+def check_duplicate_keys(paths: list[str]) -> list[str]:
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        with open(path) as f:
+            loader = _DupKeyLoader(f)
+            loader.dup_keys = []
+            try:
+                loader.get_single_data()
+            except yaml.YAMLError as e:
+                errors.append(f"{rel}: YAML parse error: {e}")
+                continue
+            finally:
+                loader.dispose()
+        for key, first, again in loader.dup_keys:
+            errors.append(
+                f"{rel}:{again}: duplicate key `{key}` (first at line {first}) — "
+                "YAML keeps only the last one; a missing host-name line?"
+            )
+    return errors
 
 
 def check_uid_uniqueness(paths: list[str]) -> list[str]:
@@ -128,6 +186,46 @@ def check_literal_fields(paths: list[str]) -> list[str]:
     return errors
 
 
+def _condition_template_nodes(node):
+    """Yield every `condition:` scalar node holding a `{{` template, at any depth."""
+    if isinstance(node, yaml.MappingNode):
+        for key, value in node.value:
+            if (
+                isinstance(key, yaml.ScalarNode)
+                and key.value == "condition"
+                and isinstance(value, yaml.ScalarNode)
+                and "{{" in value.value
+            ):
+                yield value
+            yield from _condition_template_nodes(value)
+    elif isinstance(node, yaml.SequenceNode):
+        for item in node.value:
+            yield from _condition_template_nodes(item)
+
+
+def check_condition_templates(paths: list[str]) -> list[str]:
+    """`condition:` (step or `on_match` / `on_failure`) is Rhai evaluated as written —
+    never template-interpolated, so that a target-controlled value can't be spliced
+    into the expression (#2409). Every variable is already in Rhai scope: write
+    `body.contains(token)`, not `body.contains("{{token}}")`. Walks the YAML so a
+    block-scalar condition is caught too."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                root = yaml.compose(f, Loader=yaml.SafeLoader)
+        except yaml.YAMLError:
+            continue  # reported by the other checks
+        for node in _condition_template_nodes(root):
+            errors.append(
+                f"{rel}:{node.start_mark.line + 1}: `condition:` is evaluated as Rhai, never "
+                f"template-interpolated — reference the variable directly instead of "
+                f"`{node.value.strip()}` (#2409)"
+            )
+    return errors
+
+
 def common_paths() -> list[str]:
     return sorted(glob.glob(os.path.join(REPO_ROOT, "tests", "common", "*.yaml")))
 
@@ -197,6 +295,68 @@ def check_descriptions(paths: list[str]) -> list[str]:
             continue  # reported by check_flattened_result_refs
         if not str(doc.get("description") or "").strip():
             errors.append(f"{os.path.relpath(path, FEEDS_DIR)}: no description — say what the feed detects and how")
+    return errors
+
+
+# Feed prose is published as-is (catalog page, meta description, API findings): it says
+# what the test does, never where it was ported from. Provenance belongs in the `#`
+# header comment and `references:`, which this check does not read.
+_PROVENANCE_RE = re.compile(
+    r"\bNASL\b|\.nasl\b|\bOpenVAS\b|\bGreenbone\b|1\.3\.6\.1\.4\.1\.25623(?!\d)"
+    r"|\bported\s+from\b|\bport(?:é|e)e?s?\s+depuis\b",
+    re.IGNORECASE,
+)
+# A feed about the OpenVAS / Greenbone product itself may name it.
+_PROVENANCE_PRODUCT_DIRS = ("openvas", "greenbone", "gvm")
+_PRODUCT_NAME_RE = re.compile(r"\b(?:OpenVAS|Greenbone)\b", re.IGNORECASE)
+_FINDING_PROSE_KEYS = ("title", "description", "remediation")
+
+
+def _prose_fields(doc: dict) -> list[tuple[str, str]]:
+    """(label, text) for the feed's `name` / `description` and every finding's prose."""
+    out = [(k, doc[k]) for k in ("name", "description") if isinstance(doc.get(k), str)]
+
+    def visit(node, step_id: str):
+        if isinstance(node, dict):
+            step_id = str(node.get("id") or step_id)
+            finding = node.get("finding")
+            if isinstance(finding, dict):
+                out.extend((f"step {step_id} finding.{k}", finding[k])
+                           for k in _FINDING_PROSE_KEYS if isinstance(finding.get(k), str))
+            for v in node.values():
+                visit(v, step_id)
+        elif isinstance(node, list):
+            for item in node:
+                visit(item, step_id)
+
+    visit(doc.get("steps") or [], "steps")
+    return out
+
+
+def check_provenance(paths: list[str]) -> list[str]:
+    """No NASL / OpenVAS / Greenbone / OID provenance in published feed prose."""
+    errors = []
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                doc = yaml.safe_load(fh) or {}
+        except yaml.YAMLError:
+            continue  # reported by check_flattened_result_refs
+        if not isinstance(doc, dict):
+            continue
+        rel = os.path.relpath(path, FEEDS_DIR)
+        product = rel.split(os.sep)[0].lower()
+        allow_product = any(d in product for d in _PROVENANCE_PRODUCT_DIRS)
+        for label, text in _prose_fields(doc):
+            for m in _PROVENANCE_RE.finditer(text):
+                if allow_product and _PRODUCT_NAME_RE.fullmatch(m.group(0)):
+                    continue
+                errors.append(
+                    f"{rel}: `{label}` mentions {m.group(0)!r} — feed prose is published as-is; "
+                    "describe what the test sends and what confirms it, and keep the provenance "
+                    "in the `#` header comment / `references:`"
+                )
+                break
     return errors
 
 
@@ -327,6 +487,135 @@ def check_flattened_result_refs(paths: list[str]) -> list[str]:
     return errors
 
 
+_REGEX_FNS = {"ereg": 2, "egrep": 2, "eregmatch": 2, "ereg_replace": 3}
+_STR_LIT_RE = re.compile(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|`[^`]*`", re.DOTALL)
+
+
+def _call_args(code: str, start: int) -> list[str] | None:
+    """Top-level arguments of the call whose `(` is at `start`, or None when
+    the parenthesis never closes. String literals and nested brackets are
+    skipped, so a `,` inside them does not split."""
+    args, depth, cur, i = [], 0, start + 1, start + 1
+    while i < len(code):
+        c = code[i]
+        if c in "\"'`":
+            m = _STR_LIT_RE.match(code, i)
+            i = m.end() if m else i + 1
+            continue
+        if code.startswith("//", i):
+            nl = code.find("\n", i)
+            i = len(code) if nl < 0 else nl
+            continue
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            if depth == 0:
+                args.append(code[cur:i].strip())
+                return args
+            depth -= 1
+        elif c == "," and depth == 0:
+            args.append(code[cur:i].strip())
+            cur = i + 1
+        i += 1
+    return None
+
+
+def check_regex_arg_order(paths: list[str]) -> list[str]:
+    """`ereg` / `egrep` / `eregmatch` take `(pattern, string)` and
+    `ereg_replace` `(pattern, replace, string)` (src/expr/builtins.rs). A call
+    whose subject is a bare string literal while its pattern holds none is
+    almost certainly swapped — `egrep(out, "login:")` matches the text against
+    the literal and stays "" forever, silently killing the branch."""
+    errors = []
+    call_re = re.compile(r"(?<![A-Za-z0-9_.])(" + "|".join(_REGEX_FNS) + r")\s*\(")
+    # Method-call form: `out.egrep("x")` is `egrep(out, "x")`.
+    method_re = re.compile(r"\.\s*(ereg|egrep|eregmatch)\s*\(")
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                doc = yaml.safe_load(f)
+        except yaml.YAMLError as e:
+            errors.append(f"{rel}: YAML parse error: {e}")
+            continue
+        found: list[tuple[str, str]] = []
+
+        def visit(d):
+            for k in ("condition", "code"):
+                if isinstance(d.get(k), str):
+                    found.append((k, d[k]))
+
+        _walk(doc, visit)
+        for key, code in found:
+            for m in call_re.finditer(code):
+                args = _call_args(code, m.end() - 1)
+                if not args or len(args) < _REGEX_FNS[m.group(1)]:
+                    continue
+                pattern, subject = args[0], args[_REGEX_FNS[m.group(1)] - 1]
+                if _STR_LIT_RE.fullmatch(subject) and not _STR_LIT_RE.search(pattern):
+                    errors.append(
+                        f"{rel}: `{key}:` calls `{m.group(1)}({pattern}, …{subject})` — the pattern "
+                        f"comes first (`{m.group(1)}(pattern, string)`), so the literal {subject} "
+                        f"looks like the regex: swap the arguments"
+                    )
+            for m in method_re.finditer(code):
+                args = _call_args(code, m.end() - 1)
+                if args and len(args) == 1 and _STR_LIT_RE.fullmatch(args[0]):
+                    errors.append(
+                        f"{rel}: `{key}:` calls `.{m.group(1)}({args[0]})` on a value — the method "
+                        f"form passes the receiver as the pattern: write `{m.group(1)}({args[0]}, <text>)`"
+                    )
+    return errors
+
+
+def check_negated_match_guard(paths: list[str]) -> list[str]:
+    """A `match` with `negate: true` fires when its pattern is ABSENT from the
+    source. When the step that should have stored that source failed (port
+    closed, timeout, TLS error), the source resolves to its own literal
+    `{{name.field}}` text, which lacks the pattern too: the feed reports a
+    finding against a target that never answered (#1220). A plain match with a
+    finding under `on_failure:` fails the same way. Both need a `condition:`
+    (on the step or on that outcome) that proves the source was produced."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                doc = yaml.safe_load(f)
+        except yaml.YAMLError as e:
+            errors.append(f"{rel}: YAML parse error: {e}")
+            continue
+        found: list[str] = []
+
+        def guarded(*conds) -> bool:
+            return any(isinstance(c, str) and c.strip() for c in conds)
+
+        def visit(d):
+            if d.get("action") != "match":
+                return
+            on_match = d.get("on_match") if isinstance(d.get("on_match"), dict) else {}
+            on_failure = d.get("on_failure") if isinstance(d.get("on_failure"), dict) else {}
+            # negate + on_match finding, or a plain match whose finding sits under
+            # on_failure: both fire when the unresolved source "lacks" the pattern.
+            if d.get("negate") is True:
+                if not guarded(d.get("condition"), on_match.get("condition")):
+                    found.append(str(d.get("id", "?")))
+            elif d.get("negate") is not True and on_failure.get("finding") is not None:
+                if not guarded(d.get("condition"), on_failure.get("condition")):
+                    found.append(str(d.get("id", "?")))
+
+        _walk(doc, visit)
+        for step_id in found:
+            errors.append(
+                f"{rel}: step `{step_id}` reports a finding when its pattern is absent "
+                f"(`negate: true`, or a finding under `on_failure:`) but has no `condition:` — "
+                f"if the step that stores its `source:` fails, the unresolved template text "
+                f"\"lacks\" the pattern and the finding fires anyway: guard it, e.g. "
+                f"`condition: \"probe.status >= 200 && probe.status < 400\"`"
+            )
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -352,9 +641,14 @@ def main() -> int:
     errors.extend(check_uid_uniqueness(feed_paths()))
     errors.extend(check_includes(feed_paths()))
     errors.extend(check_literal_fields(feed_paths() + common_paths()))
+    errors.extend(check_condition_templates(feed_paths() + common_paths()))
     errors.extend(check_categories(feed_paths()))
     errors.extend(check_descriptions(feed_paths()))
+    errors.extend(check_provenance(feed_paths() + common_paths()))
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
+    errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
+    errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
+    errors.extend(check_duplicate_keys(feed_paths() + common_paths() + infra_yaml_paths()))
 
     if errors:
         print(f"feeds-check: {len(errors)} problem(s):", file=sys.stderr)
@@ -362,7 +656,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no flattened stored-result refs.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, no duplicate YAML keys in feeds / inventories / playbooks.")
     return 0
 
 

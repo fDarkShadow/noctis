@@ -43,8 +43,8 @@ description: |
   (cloud-workerd.log) — whose embedded source-file names (.cpp.o) confirm the
   file disclosure on an exposed, unpatched instance.
 cves: [CVE-2024-10441, CVE-2024-10445, CVE-2024-50629]
-cvss: 10.0
-severity: critical
+cvss: 5.3
+severity: medium
 confidence_base: 0.30
 category: file-read
 tags: [synology, beestation, bsm, drive-server, info-disclosure, webapi]

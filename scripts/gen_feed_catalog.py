@@ -181,6 +181,7 @@ def load():
             "severity": str(doc.get("severity") or "").lower(),
             "category": doc.get("category"),
             "services": doc.get("services") or [],
+            "ports": [int(p) for p in doc.get("ports") or []],
             "references": [str(r) for r in doc.get("references") or []],
             "qod": max_qod(doc.get("steps")),
             "actions": actions(doc.get("steps")),
@@ -296,6 +297,8 @@ def step_line(st: dict) -> str | None:
     elif a == "tcp_send":
         line = "Sends a binary frame on the open socket" if st.get("send_hex") else \
             f"Sends {code(str(st.get('send', '')).splitlines()[0] if st.get('send') else '…')} on the open socket"
+    elif a == "tcp_starttls":
+        line = "Upgrades the open socket to TLS (STARTTLS)"
     elif a == "udp_probe":
         line = "UDP datagram probe"
     elif a == "tls_check":
@@ -419,6 +422,8 @@ def product_page(slug: str, label: str, feeds) -> str:
                        f'{esc(CATEGORY_LABELS.get(f["category"], f["category"]))}</td></tr>\n')
         if f["services"]:
             out.append(f'<tr><th>Services</th><td>{", ".join("<code>" + esc(s) + "</code>" for s in f["services"])}</td></tr>\n')
+        if f["ports"] and f["services"]:
+            out.append(f'<tr><th>Ports</th><td>{", ".join("<code>" + str(p) + "</code>" for p in f["ports"])}</td></tr>\n')
         how = ", ".join("<code>" + esc(a) + "</code>" for a in f["actions"])
         if f["qod"]:
             how += f" · highest QoD {f['qod']}"

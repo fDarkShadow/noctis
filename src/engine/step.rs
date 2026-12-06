@@ -20,8 +20,10 @@ pub async fn execute_step(
     }
 
     if let Some(cond) = &step.condition {
-        let interp = expr::interpolate_lenient(cond, &ctx.vars);
-        if !expr::eval_condition(&interp, &ctx.vars).unwrap_or(false) {
+        // Never template-interpolated: every variable is already in Rhai scope, and
+        // splicing a target-controlled value into the source would let the target
+        // rewrite the expression (#2409).
+        if !expr::eval_condition(cond, &ctx.vars).unwrap_or(false) {
             tracing::debug!(step = %step.id, "condition false — skipping");
             return Ok(false);
         }
@@ -37,6 +39,7 @@ pub async fn execute_step(
         "tcp_dialogue" => connect::run_tcp_dialogue(step, def, ctx).await,
         "tcp_open" => connect::run_tcp_open(step, def, ctx).await,
         "tcp_send" => connect::run_tcp_send(step, def, ctx).await,
+        "tcp_starttls" => connect::run_tcp_starttls(step, def, ctx).await,
         "tcp_close" => connect::run_tcp_close(step, def, ctx).await,
         "tcp_syn" => connect::run_tcp_syn(step, def, ctx).await,
         "udp_probe" => connect::run_udp_probe(step, def, ctx).await,

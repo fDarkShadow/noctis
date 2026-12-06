@@ -1,0 +1,13 @@
+---
+- name: "CVE-2000-0666 / CVE-2000-0800 — Linux rpc.statd syslog format string (legacy portmap host)"
+  hosts: nfs_utils_rpc_statd_format_string
+  gather_facts: false
+  # the portmapper returns the fixed statd port 32765, published on the same host
+  # port for several hosts (container_extra_ports / container_extra_udp_ports): run hosts one at a time.
+  serial: 1
+  vars:
+    cve_id: "CVE-2000-0666"
+    expected_cves: ["CVE-2000-0666", "CVE-2000-0800"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nfs-utils/rpc-statd-format-string.yaml"
+  roles:
+    - common_docker

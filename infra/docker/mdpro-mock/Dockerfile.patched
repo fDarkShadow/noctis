@@ -1,0 +1,7 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV MDPRO_MODE=patched
+# no fixed MDPro release exists: the TN image is a site that casts pollID with
+# intval() and does not run 1.083 (the version fallback must stay silent)
+ENV MDPRO_VERSION=1.0821
+ENV MDPRO_BRAND=MDPro

@@ -1,66 +1,27 @@
 ---
-title: "Install noctis and run a first vulnerability scan"
+title: "Run your first vulnerability scan with noctis"
 nav_title: "Getting started"
-description: "Install noctis (Docker image or cargo build), start the REST daemon and run your first black-box vulnerability scan against a live host in a few minutes."
+description: "Start the noctis daemon, submit a black-box vulnerability scan for a live host over the REST API, and read evidence-graded findings, in a few minutes."
 nav_order: 2
 ---
 {% raw %}
-# Getting started
+# Run your first scan
 
-## Install
+This guide takes you from an installed noctis to findings on a live host in a few minutes.
 
-### Docker (recommended)
+## 1. Start the daemon
 
-Prebuilt images are published to the GitHub Container Registry for `linux/amd64` and
-`linux/arm64`. See [Docker](docker.html) for the full tag scheme.
-
-```sh
-docker pull ghcr.io/fdarkshadow/noctis:latest
-```
-
-### With cargo
-
-The engine is published on [crates.io](https://crates.io/crates/noctis). It doesn't contain the
-detection feeds: clone the repository for those (they are the `tests/` tree), or use the Docker
-image, which bundles them.
+Install noctis first (see [Installation](installation.html)), then start the REST daemon:
 
 ```sh
-sudo apt-get install -y pkg-config libssh2-1-dev   # Debian/Ubuntu build dependencies
-cargo install noctis --locked
-git clone --depth 1 https://github.com/fDarkShadow/noctis   # the feeds
-cd noctis && noctis serve --host 0.0.0.0 --port 8080
-```
+# cargo install
+noctis feeds update && noctis serve --host 0.0.0.0 --port 8080
 
-### From source
-
-You need a recent stable Rust toolchain.
-
-```sh
-git clone https://github.com/fDarkShadow/noctis
-cd noctis
-cargo build --release
-# binary at ./target/release/noctis
-```
-
-On Debian/Ubuntu, the build needs `pkg-config` and the libssh2 headers:
-
-```sh
-sudo apt-get install -y pkg-config libssh2-1-dev
-```
-
-## Run the daemon
-
-noctis runs as a REST service. Feeds live in `tests/` and are read at scan time.
-
-```sh
-# From source
-./target/release/noctis serve --host 0.0.0.0 --port 8080
-
-# Docker — the detection feeds are bundled in the image at /feeds
+# Docker (feeds bundled at /feeds)
 docker run --rm -p 8080:8080 ghcr.io/fdarkshadow/noctis:latest
 ```
 
-## Submit your first scan
+## 2. Submit a scan
 
 Describe the target host and its discovered services, then point at one or more feed paths:
 
@@ -73,12 +34,17 @@ curl -s -X POST http://localhost:8080/scans \
       {"port": 80,  "service": "http",  "protocol": "tcp"},
       {"port": 443, "service": "https", "protocol": "tcp"}
     ],
-    "tests": ["tests/vulnerabilities/"],
+    "tests": ["vulnerabilities/"],
     "concurrency": 10
   }' | jq .
 ```
 
-With the Docker image, use the bundled feeds instead: `"tests": ["/feeds/vulnerabilities/"]`.
+`"vulnerabilities/"` is the whole feed set. A relative path that doesn't exist from the daemon's
+working directory is looked up in the [feeds directory](usage.html#feeds-directory), so this
+works with both cargo and Docker. Narrow it to a product (`"vulnerabilities/confluence/"`) or a
+single feed file.
+
+## 3. Read the findings
 
 The response contains a scan `id`. Poll it for findings:
 
@@ -94,7 +60,7 @@ curl -s http://localhost:8080/scans/<id>/findings | jq .
     "confidence": 0.95,
     "qod": 75,
     "evidence": {
-      "response_excerpt": "LFI confirmed — /etc/passwd readable via path traversal"
+      "response_excerpt": "LFI confirmed — /etc/passwd via path traversal"
     }
   }
 ]
@@ -102,7 +68,9 @@ curl -s http://localhost:8080/scans/<id>/findings | jq .
 
 {: .note }
 > Services are matched against each feed's `services:` field, so only the relevant feeds run on
-> each port. A feed with `services: []` runs on every discovered service.
+> each port. A feed with `services: []` runs on every discovered service. A feed may also list
+> well-known TCP `ports:` (e.g. `[8291]` for Winbox) to run there whatever service name the
+> scanner reported (`unknown`, typically).
 > Feeds that need to log in run only when the request carries `credentials`
 > (see [Usage](usage.html#authenticated-scans)).
 

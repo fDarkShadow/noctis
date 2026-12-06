@@ -1,20 +1,60 @@
 #!/usr/bin/env python3
-"""Minimal finger mock. vuln: returns user listing; patched: no service (close)."""
+"""Minimal finger mock.
+
+FINGER_MODE:
+  vuln     - returns a user listing for any query (general/finger-exposed)
+  patched  - finger disabled: reads the query, sends nothing
+  unused0  - SunOS/Solaris in.fingerd behaviour (CVE-1999-0197): the query "0"
+             lists every never-logged-in account; other names are looked up
+  fixed    - a finger daemon without the bug: "0" is an unknown login
+  dumpall  - answers every query with the same account list (no CVE-1999-0197:
+             the random-login control must rule it out)
+"""
 import os, socket, threading
-VULN = os.environ.get("FINGER_MODE", "patched") == "vuln"
+MODE = os.environ.get("FINGER_MODE", "patched")
+VULN = MODE == "vuln"
 PORT = int(os.environ.get("FINGER_PORT", "79"))
 INFO = (b"Login: root       Name: root\r\n"
         b"Directory: /root    Shell: /bin/bash\r\n"
         b"Last login Tue Nov 18 09:12 on tty1\r\n"
         b"Login: admin      Name: admin\r\n"
         b"Directory: /home/admin   Shell: /bin/bash\r\n")
+# Short-format listing as printed by SunOS/Solaris in.fingerd for "finger 0@host":
+# "< .  .  .  . >" in the When column means "never logged in".
+UNUSED = (b"Login       Name               TTY         Idle    When    Where\r\n"
+          b"daemon          ???                         < .  .  .  . >\r\n"
+          b"bin             ???                         < .  .  .  . >\r\n"
+          b"sys             ???                         < .  .  .  . >\r\n"
+          b"adm      Admin                              < .  .  .  . >\r\n"
+          b"lp       Line Printer Admin                 < .  .  .  . >\r\n"
+          b"uucp     uucp Admin                         < .  .  .  . >\r\n"
+          b"nuucp    uucp Admin                         < .  .  .  . >\r\n"
+          b"listen   Network Admin                      < .  .  .  . >\r\n"
+          b"nobody   Nobody                             < .  .  .  . >\r\n"
+          b"noaccess No Access User                     < .  .  .  . >\r\n"
+          b"guest    Guest account                      < .  .  .  . >\r\n")
+
+def reply_for(q):
+    """Reply of the CVE-1999-0197 modes to query line q (bytes, CRLF stripped)."""
+    if MODE == "dumpall":
+        return UNUSED
+    if q == b"":
+        return b"No one logged on\r\n"
+    if MODE == "unused0" and q == b"0":
+        return UNUSED
+    if MODE == "unused0":  # SunOS prints a stub entry for unknown logins
+        return (b"Login name: " + q + b"\t\t\tIn real life: ???\r\n")
+    return b"finger: " + q + b": no such user.\r\n"  # fixed
+
 def handle(c):
     f = c.makefile("rb")
     try:
         c.settimeout(5)
-        f.readline()  # query line
+        q = f.readline().strip()  # query line
         if VULN:
             c.sendall(INFO)
+        elif MODE in ("unused0", "fixed", "dumpall"):
+            c.sendall(reply_for(q))
         # patched: finger disabled -> send nothing
     except OSError:
         pass

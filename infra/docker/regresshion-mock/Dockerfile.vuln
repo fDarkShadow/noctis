@@ -1,13 +1,7 @@
-FROM docker.io/library/alpine:3.19
-
-# OpenSSH 9.5p1 — vulnerable to CVE-2024-6387 (regreSSHion)
-# Alpine 3.19 ships OpenSSH 9.5p1, which is in the affected range 8.5p1–9.7p1
-
-RUN apk add --no-cache openssh && \
-    ssh-keygen -A && \
-    mkdir -p /run/sshd
-
-COPY sshd_config /etc/ssh/sshd_config
-
+FROM docker.io/library/python:3.11-slim
+RUN pip install --no-cache-dir "paramiko==3.5.1" "cryptography<52"
+COPY server.py /app/server.py
+# Ubuntu 24.04 release package, before the USN-6859-1 fix (vulnerable)
+ENV REGRESSHION_BANNER="SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13"
 EXPOSE 22
-CMD ["/usr/sbin/sshd", "-D", "-e"]
+CMD ["python3", "/app/server.py"]

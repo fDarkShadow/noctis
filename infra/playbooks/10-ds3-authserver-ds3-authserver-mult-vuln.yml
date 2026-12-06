@@ -1,0 +1,10 @@
+---
+- name: "ds3-authserver-mult-vuln — DS3 Authentication Server ServerAdmin multiple vulnerabilities"
+  hosts: ds3_authserver_mult_vuln
+  gather_facts: false
+  vars:
+    cve_id: "ds3-authserver-mult-vuln"
+    expected_cves: ["CVE-2013-4096", "CVE-2013-4097", "CVE-2013-4098"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ds3-authserver/ds3-authserver-mult-vuln.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "w3who-dll-xss-overflow — Microsoft W3Who ISAPI reflected XSS + buffer overflow (CVE-2004-1133, CVE-2004-1134)"
+  hosts: w3who_dll_xss_overflow
+  gather_facts: false
+  vars:
+    cve_id: "w3who-dll-xss-overflow"
+    expected_cves: ["CVE-2004-1133", "CVE-2004-1134"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/w3who-dll-xss-overflow.yaml"
+  roles:
+    - common_docker

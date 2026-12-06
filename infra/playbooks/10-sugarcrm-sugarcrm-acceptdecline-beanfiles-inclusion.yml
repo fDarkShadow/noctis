@@ -1,0 +1,11 @@
+---
+- name: "SugarCRM acceptDecline.php beanFiles[] file inclusion (CVE-2005-4086, CVE-2005-4087)"
+  hosts: sugarcrm_acceptdecline_beanfiles
+  gather_facts: false
+  vars:
+    cve_id: "sugarcrm-acceptdecline-beanfiles-inclusion"
+    # Per host: the remote-inclusion proofs report CVE-2005-4086, the ../ read CVE-2005-4087.
+    expected_cves: "{{ sugar_expected_cves | default(['CVE-2005-4086']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion.yaml"
+  roles:
+    - common_docker

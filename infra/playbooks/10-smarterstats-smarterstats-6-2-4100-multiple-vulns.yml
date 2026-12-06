@@ -1,0 +1,10 @@
+---
+- name: "SmarterStats 6.2.4100 — multiple vulnerabilities (CVE-2011-4750, CVE-2011-4751, CVE-2011-4752)"
+  hosts: smarterstats_6_2_4100_multiple_vulns
+  gather_facts: false
+  vars:
+    cve_id: "smarterstats-6-2-4100-multiple-vulns"
+    expected_cves: ["CVE-2011-4750", "CVE-2011-4751", "CVE-2011-4752"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/smarterstats/smarterstats-6-2-4100-multiple-vulns.yaml"
+  roles:
+    - common_docker

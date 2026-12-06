@@ -4,6 +4,7 @@ mod cli;
 mod engine;
 mod error;
 mod expr;
+mod feeds;
 mod loader;
 mod model;
 mod oob;
@@ -28,6 +29,40 @@ async fn main() {
 
     match cli.command {
         Command::Serve(args) => serve(args).await,
+        Command::Feeds(args) => feeds_cmd(args).await,
+    }
+}
+
+async fn feeds_cmd(args: cli::FeedsArgs) {
+    let Some(dir) = feeds::resolve_dir(args.feeds_dir) else {
+        eprintln!("no feeds directory: set --feeds-dir or NOCTIS_FEEDS_DIR (HOME is not set)");
+        std::process::exit(2);
+    };
+    match args.command {
+        cli::FeedsCommand::Path => println!("{}", dir.display()),
+        cli::FeedsCommand::Update { tag, archive } => {
+            let result = match archive {
+                Some(path) => feeds::update_from_file(&dir, &path),
+                None => {
+                    let tag = tag.unwrap_or_else(feeds::own_tag);
+                    eprintln!("downloading {} from release {tag}…", feeds::ARCHIVE_NAME);
+                    feeds::update(&dir, &tag).await
+                }
+            };
+            match result {
+                Ok(i) => println!(
+                    "installed {} feed files from {} into {} (sha256 {})",
+                    i.feeds,
+                    i.tag,
+                    i.dir.display(),
+                    i.sha256
+                ),
+                Err(e) => {
+                    eprintln!("feeds update failed: {e}");
+                    std::process::exit(1);
+                }
+            }
+        }
     }
 }
 
@@ -43,7 +78,16 @@ async fn serve(args: cli::ServeArgs) {
         None
     };
 
-    let manager = ScanManager::new(oob_server);
+    let feeds_dir = feeds::resolve_dir(args.feeds_dir);
+    match &feeds_dir {
+        Some(d) if d.is_dir() => tracing::info!(dir = %d.display(), "feeds directory"),
+        Some(d) => tracing::warn!(
+            dir = %d.display(),
+            "feeds directory missing: run `noctis feeds update`, or give scan requests paths to feeds"
+        ),
+        None => {}
+    }
+    let manager = ScanManager::new(oob_server, feeds_dir);
     let app = api::router(manager);
 
     let addr: SocketAddr = format!("{}:{}", args.host, args.port)

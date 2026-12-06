@@ -1,0 +1,9 @@
+- name: "dlxspot-verify-sqli-login-bypass — dlxspot"
+  hosts: dlxspot_verify_sqli_login_bypass
+  gather_facts: false
+  vars:
+    cve_id: "dlxspot-verify-sqli-login-bypass"
+    expected_cves: ["CVE-2017-12930"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlxspot/dlxspot-verify-sqli-login-bypass.yaml"
+  roles:
+    - common_docker

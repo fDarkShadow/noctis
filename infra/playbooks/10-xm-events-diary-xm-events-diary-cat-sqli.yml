@@ -1,0 +1,9 @@
+- name: "ASP-DEv XM Events Diary — default.asp / diary_viewC.asp cat SQL Injection"
+  hosts: xm_events_diary_cat_sqli
+  gather_facts: false
+  vars:
+    cve_id: "xm-events-diary-cat-sqli"
+    expected_cves: ["CVE-2008-5923", "CVE-2008-5924"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xm-events-diary/xm-events-diary-cat-sqli.yaml"
+  roles:
+    - common_docker

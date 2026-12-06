@@ -8,7 +8,7 @@ use crate::model::finding::Finding;
 use crate::model::step::{LoopConfig, Step};
 use crate::model::test_def::TestDef;
 use crate::oob::OobServer;
-use crate::scan::request::Credentials;
+use crate::scan::request::{Credentials, DiscoveredService};
 
 use super::context::Context;
 use super::step::execute_step;
@@ -17,6 +17,8 @@ pub struct Runner {
     pub oob_server: Option<Arc<OobServer>>,
     /// Scan-level credentials, injected into every test context as `cred_*` vars.
     credentials: Option<Arc<Credentials>>,
+    /// Every service of the scan request, exposed to each test as `service_ports`.
+    services: Arc<Vec<DiscoveredService>>,
 }
 
 impl Runner {
@@ -24,12 +26,19 @@ impl Runner {
         Self {
             oob_server,
             credentials: None,
+            services: Arc::new(Vec::new()),
         }
     }
 
     /// Attach scan credentials (see [`Context::inject_credentials`]).
     pub fn with_credentials(mut self, credentials: Option<Credentials>) -> Self {
         self.credentials = credentials.map(Arc::new);
+        self
+    }
+
+    /// Attach the scan's discovered services (see [`Context::inject_service_ports`]).
+    pub fn with_services(mut self, services: Vec<DiscoveredService>) -> Self {
+        self.services = Arc::new(services);
         self
     }
 
@@ -51,6 +60,7 @@ impl Runner {
             self.oob_server.clone(),
         );
         ctx.inject_credentials(self.credentials.as_deref());
+        ctx.inject_service_ports(&self.services);
         ctx.seed_vars(&def.vars);
 
         info!(test = %def.uid, name = %def.name, target = %ctx.target_label(), "starting test");
@@ -203,6 +213,7 @@ mod tests {
             cvss: None,
             category: None,
             services: vec![],
+            ports: vec![],
             requires_credentials: requires,
             includes: vec![],
             vars: IndexMap::new(),
@@ -288,5 +299,86 @@ steps:
             "token leaked into step error"
         );
         assert!(text.contains("<redacted>"), "expected redaction marker");
+    }
+
+    /// End-to-end STARTTLS feed: cleartext greeting + `STARTTLS`, then
+    /// `tcp_starttls` on the same handle, then a frame over TLS (#1837).
+    fn starttls_feed() -> TestDef {
+        let yaml = r#"
+uid: 0d6d2f0e-6a8b-4f53-9d55-6f2b2c1e7a10
+name: starttls
+severity: info
+confidence_base: 0.5
+steps:
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 3
+  - id: ask
+    action: tcp_send
+    send: "STARTTLS\r\n"
+    timeout_secs: 3
+    store_as: ask
+  - id: upgrade
+    action: tcp_starttls
+    condition: "ask.responded && ask.response.starts_with(\"220\")"
+    store_as: tls
+    timeout_secs: 3
+  - id: ping
+    action: tcp_send
+    send: "PING"
+    timeout_secs: 3
+    store_as: pong
+  - id: proof
+    action: match
+    condition: "tls.upgraded && pong.responded"
+    source: pong.response
+    pattern: "^PONG-TLS$"
+    on_match:
+      finding:
+        title: "TLS via STARTTLS ({{tls.protocol_version}}, {{tls.cert_subject}})"
+        qod: 97
+"#;
+        serde_saphyr::from_str(yaml).expect("feed parses")
+    }
+
+    #[tokio::test]
+    async fn tcp_starttls_upgrades_a_tcp_open_handle() {
+        let addr = crate::checks::raw_socket::starttls_test_server::spawn().await;
+        let f = Runner::new(None)
+            .run(&starttls_feed(), "127.0.0.1", Some(addr.port()), "smtp")
+            .await
+            .unwrap();
+        assert_eq!(f.len(), 1, "finding expected over the upgraded socket");
+        let title = &f[0].title;
+        assert!(title.contains("TLSv1_"), "{title}");
+        assert!(title.contains("noctis-starttls-test"), "{title}");
+    }
+
+    #[tokio::test]
+    async fn tcp_starttls_failure_runs_on_failure_and_stores_error() {
+        // No `tcp_open` before it: unknown handle → upgraded false.
+        let yaml = r#"
+uid: 1e7e3f1f-7b9c-4a64-8e66-7a3c3d2f8b21
+name: starttls-nohandle
+severity: info
+steps:
+  - id: upgrade
+    action: tcp_starttls
+    handle: nope
+    store_as: tls
+    on_failure:
+      finding:
+        title: "not upgraded: {{tls.error}}"
+        qod: 50
+"#;
+        let def: TestDef = serde_saphyr::from_str(yaml).expect("feed parses");
+        let f = Runner::new(None)
+            .run(&def, "127.0.0.1", Some(1), "smtp")
+            .await
+            .unwrap();
+        assert_eq!(f.len(), 1);
+        assert!(f[0].title.contains("no such open handle"));
     }
 }

@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use std::path::PathBuf;
 use std::sync::Arc;
 
 use crate::time::UtcTime;
@@ -24,14 +25,17 @@ pub struct ScanManager {
     scans: Arc<RwLock<HashMap<Uuid, SharedState>>>,
     daemon_oob: Option<Arc<OobServer>>,
     webhook_client: reqwest::Client,
+    /// Fallback root for relative `tests` entries (`noctis feeds update`).
+    feeds_dir: Option<PathBuf>,
 }
 
 impl ScanManager {
-    pub fn new(daemon_oob: Option<Arc<OobServer>>) -> Arc<Self> {
+    pub fn new(daemon_oob: Option<Arc<OobServer>>, feeds_dir: Option<PathBuf>) -> Arc<Self> {
         Arc::new(Self {
             scans: Arc::new(RwLock::new(HashMap::new())),
             daemon_oob,
             webhook_client: reqwest::Client::new(),
+            feeds_dir,
         })
     }
 
@@ -129,7 +133,7 @@ impl ScanManager {
     // ── Internal execution ────────────────────────────────────────────────
 
     async fn execute(&self, id: Uuid, request: ScanRequest, state: SharedState) -> Result<()> {
-        let paths = loader::resolve_test_paths(&request.tests)?;
+        let paths = loader::resolve_test_paths(&request.tests, self.feeds_dir.as_deref())?;
 
         let filters = request.filters.clone().unwrap_or_default();
         let has_credentials = request.credentials.is_some();
@@ -190,7 +194,11 @@ impl ScanManager {
             }
         }
 
-        let runner = Arc::new(Runner::new(oob).with_credentials(request.credentials.clone()));
+        let runner = Arc::new(
+            Runner::new(oob)
+                .with_credentials(request.credentials.clone())
+                .with_services(request.services.clone()),
+        );
         let semaphore = Arc::new(Semaphore::new(request.concurrency));
         let cancel = CancellationToken::new();
         let host = Arc::new(request.host.clone());
@@ -294,7 +302,11 @@ impl ScanManager {
 ///
 /// Rules:
 /// - `def.services` empty: run on every discovered (port, service).
-/// - `def.services` non-empty: only entries whose service name matches.
+/// - `def.services` non-empty: only entries whose service name matches, or
+///   whose TCP port is listed in `def.ports` (whatever its service name; a
+///   UDP entry never matches by port, the feed's steps would speak TCP). Each
+///   discovered entry yields at most one pair, so a port matching both rules
+///   still runs the test once.
 fn matched_services(def: &TestDef, request: &ScanRequest) -> Vec<(u16, String)> {
     if def.services.is_empty() {
         return request
@@ -306,7 +318,10 @@ fn matched_services(def: &TestDef, request: &ScanRequest) -> Vec<(u16, String)> 
     request
         .services
         .iter()
-        .filter(|s| def.services.contains(&s.service))
+        .filter(|s| {
+            def.services.contains(&s.service)
+                || (s.protocol.eq_ignore_ascii_case("tcp") && def.ports.contains(&s.port))
+        })
         .map(|s| (s.port, s.service.clone()))
         .collect()
 }
@@ -350,7 +365,7 @@ mod tests {
             filters: None,
             credentials,
         };
-        let mgr = ScanManager::new(None);
+        let mgr = ScanManager::new(None, None);
         let id = mgr.clone().submit(req).await.unwrap();
         for _ in 0..200 {
             let s = mgr.get(id).await.unwrap();
@@ -361,6 +376,77 @@ mod tests {
             tokio::time::sleep(std::time::Duration::from_millis(10)).await;
         }
         panic!("scan did not finish");
+    }
+
+    fn svc(port: u16, service: &str) -> DiscoveredService {
+        DiscoveredService {
+            port,
+            service: service.into(),
+            protocol: "tcp".into(),
+        }
+    }
+
+    fn match_def(yaml_extra: &str, services: Vec<DiscoveredService>) -> Vec<(u16, String)> {
+        let def: TestDef = serde_saphyr::from_str(&format!(
+            "uid: {}\nname: M\nseverity: info\n{yaml_extra}\nsteps: []\n",
+            Uuid::new_v4()
+        ))
+        .unwrap();
+        let req = ScanRequest {
+            host: "127.0.0.1".into(),
+            services,
+            tests: vec![],
+            concurrency: 1,
+            webhook_url: None,
+            oob: None,
+            filters: None,
+            credentials: None,
+        };
+        matched_services(&def, &req)
+    }
+
+    #[test]
+    fn ports_match_whatever_the_service_name() {
+        let got = match_def(
+            "services: [winbox]\nports: [8291]",
+            vec![svc(8291, "unknown"), svc(80, "http"), svc(9000, "winbox")],
+        );
+        assert_eq!(got, vec![(8291, "unknown".into()), (9000, "winbox".into())]);
+    }
+
+    #[test]
+    fn ports_match_tcp_entries_only() {
+        let mut udp = svc(8291, "unknown");
+        udp.protocol = "udp".into();
+        let got = match_def("services: [winbox]\nports: [8291]", vec![udp]);
+        assert!(got.is_empty());
+    }
+
+    #[test]
+    fn port_matching_both_rules_yields_one_task() {
+        let got = match_def(
+            "services: [winbox]\nports: [8291]",
+            vec![svc(8291, "winbox")],
+        );
+        assert_eq!(got, vec![(8291, "winbox".into())]);
+    }
+
+    #[test]
+    fn no_ports_keeps_service_name_matching() {
+        let got = match_def(
+            "services: [http]",
+            vec![svc(8291, "unknown"), svc(8080, "http")],
+        );
+        assert_eq!(got, vec![(8080, "http".into())]);
+    }
+
+    #[test]
+    fn empty_services_still_runs_everywhere() {
+        let got = match_def(
+            "services: []\nports: [8291]",
+            vec![svc(1, "a"), svc(2, "b")],
+        );
+        assert_eq!(got, vec![(1, "a".into()), (2, "b".into())]);
     }
 
     #[tokio::test]

@@ -1,0 +1,10 @@
+---
+- name: "CVE-2002-1148 / CVE-2002-1394 — Apache Tomcat 4.x JSP source disclosure via the invoker servlet"
+  hosts: tomcat_invoker_jsp_source
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2002-1148, CVE-2002-1394"
+    expected_cves: "{{ tomcat_invoker_expected_cves | default(['CVE-2002-1148', 'CVE-2002-1394']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tomcat/tomcat-invoker-jsp-source-disclosure.yaml"
+  roles:
+    - common_docker

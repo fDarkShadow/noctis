@@ -2,11 +2,24 @@
 import os
 import re
 import ssl
-import subprocess
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-VULN_MODE = os.environ.get("CHAMILO_MODE", "patched") == "vuln"
+MODE = os.environ.get("CHAMILO_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+HONEYPOT_MODE = MODE == "passwd"
+
+# Honeypot / tarpit mode (TN): every request gets 200 with /etc/passwd + win.ini
+# content, so a feed that takes passwd content as its proof would fire here.
+HONEYPOT_BODY = (
+    "root:x:0:0:root:/root:/bin/bash\n"
+    "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+    "; for 16-bit app support\n[fonts]\n[extensions]\n"
+)
+
+# The feed injects `echo NOCTIS$((A+B))`; the vuln mock computes the sum the
+# way the shell would (no other command is run).
+ARITH_RE = re.compile(r"echo NOCTIS\$\(\((\d+)\+(\d+)\)\)")
 ENDPOINT = "/main/webservices/additional_webservices.php"
 SHELL_CHARS = ('`', '|', ';')
 
@@ -57,6 +70,9 @@ class Handler(BaseHTTPRequestHandler):
         return body
 
     def do_POST(self):
+        if HONEYPOT_MODE:
+            self._send(200, HONEYPOT_BODY, "text/plain")
+            return
         if self.path != ENDPOINT:
             self._send(404, "Not found", "text/plain")
             return
@@ -72,10 +88,11 @@ class Handler(BaseHTTPRequestHandler):
         has_metachar = any(c in file_name for c in SHELL_CHARS)
 
         if VULN_MODE and has_metachar:
-            result = subprocess.run(
-                "cat /etc/passwd", shell=True, capture_output=True, text=True
-            )
-            self._send(200, self._soap_response(result.stdout))
+            m = ARITH_RE.search(file_name)
+            out = f"NOCTIS{int(m.group(1)) + int(m.group(2))}" if m else ""
+            # Real Chamilo returns serialize(['files' => <output lines>, ...]).
+            files = f'a:1:{{i:0;s:{len(out)}:"{out}";}}' if out else "a:0:{}"
+            self._send(200, self._soap_response(f'a:2:{{s:5:"files";{files}s:6:"images";a:0:{{}}}}'))
         elif VULN_MODE:
             self._send(200, self._soap_response(""))
         else:
@@ -85,6 +102,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, self._soap_response(""))
 
     def do_GET(self):
+        if HONEYPOT_MODE:
+            self._send(200, HONEYPOT_BODY, "text/plain")
+            return
         self._send(404, "Not found", "text/plain")
 
 

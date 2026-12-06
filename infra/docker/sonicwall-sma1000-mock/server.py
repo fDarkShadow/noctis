@@ -17,6 +17,16 @@ PATCHED_BODY = (
 )
 
 
+# SMA_VERSION overrides the version line (range boundary hosts, dashed form).
+SMA_VERSION = os.environ.get("SMA_VERSION")
+if SMA_VERSION:
+    VULN_BODY = PATCHED_BODY = (
+        "<html><head><title>Appliance Management Console</title></head>"
+        "<body><h1>SMA 1000 - Appliance Management Console</h1>"
+        f"<p>Version {SMA_VERSION}</p></body></html>"
+    ).encode()
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 

@@ -8,19 +8,19 @@ description: "Open-source Rust black-box vulnerability scanner. Readable YAML ch
 ---
 {%- assign p_start = site.pages | where: "path", "getting-started.md" | first -%}
 {%- assign p_feeds = site.pages | where: "path", "writing-feeds.md" | first -%}
-{%- assign p_docker = site.pages | where: "path", "docker.md" | first -%}
+{%- assign p_install = site.pages | where: "path", "installation.md" | first -%}
 
 <!-- ── hero ─────────────────────────────────────────────── -->
 <section class="hero">
   <div class="wrap">
     <div>
-      <a class="badge-new" href="https://github.com/fDarkShadow/noctis/releases"><b>v0.4</b> 265 new vulnerability tests →</a>
+      <a class="badge-new" href="https://github.com/fDarkShadow/noctis/releases"><b>v0.5</b> cargo install + noctis feeds update →</a>
       <h1><span class="kicker">Open-source vulnerability scanner</span>Find vulnerabilities by <span class="grad">proof</span>, not by guessing.</h1>
       <p class="sub">noctis is an open-source black-box scanner written in Rust. Every check is a readable
         YAML feed that has to <em>observe</em> the vulnerable behaviour before it reports — and every
         finding is graded by how strong the evidence is.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="{{ p_start.url | relative_url }}">Get started →</a>
+        <a class="btn btn-primary" href="{{ p_install.url | relative_url }}">Get started →</a>
         <a class="btn" href="https://github.com/fDarkShadow/noctis">★ Star on GitHub</a>
       </div>
       <div class="copy">
@@ -52,8 +52,8 @@ description: "Open-source Rust black-box vulnerability scanner. Readable YAML ch
 <!-- ── stats ────────────────────────────────────────────── -->
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b class="grad"><!-- feed-stats:feeds -->583<!-- /feed-stats --></b><span>vulnerability tests</span></div>
-    <div class="stat"><b class="grad"><!-- feed-stats:cves -->917<!-- /feed-stats --></b><span>CVEs covered</span></div>
+    <div class="stat"><b class="grad"><!-- feed-stats:feeds -->875<!-- /feed-stats --></b><span>vulnerability tests</span></div>
+    <div class="stat"><b class="grad"><!-- feed-stats:cves -->1314<!-- /feed-stats --></b><span>CVEs covered</span></div>
     <div class="stat"><b class="grad"><!-- feed-stats:actions -->17<!-- /feed-stats --></b><span>probe &amp; logic actions</span></div>
     <div class="stat"><b class="grad">6</b><span>protocols — HTTP to SNMP</span></div>
   </div>
@@ -127,7 +127,7 @@ description: "Open-source Rust black-box vulnerability scanner. Readable YAML ch
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
         <h3>Built for pipelines</h3>
-        <p>A REST API with webhooks, a multi-arch static image a few MB in size, and findings you can
+        <p>A REST API with webhooks, a small multi-arch static image, and findings you can
           fail a build on.</p>
       </div>
     </div>
@@ -199,7 +199,7 @@ description: "Open-source Rust black-box vulnerability scanner. Readable YAML ch
           <tr><td>Protocols</td><td>broad</td><td>HTTP + TCP / DNS / SSL</td><td class="us">HTTP, TCP, UDP, TLS, SSH, SNMP</td></tr>
           <tr><td>Shared state between checks</td><td class="meh">knowledge base</td><td>none</td><td class="us">none — each feed standalone</td></tr>
           <tr><td>Runtime</td><td>appliance / agent</td><td>Go binary</td><td class="us">Rust static binary + REST API</td></tr>
-          <tr><td>Catalogue size today</td><td>tens of thousands</td><td>thousands</td><td class="us"><!-- feed-stats:feeds -->583<!-- /feed-stats --> tests, <!-- feed-stats:cves -->917<!-- /feed-stats --> CVEs — growing</td></tr>
+          <tr><td>Catalogue size today</td><td>tens of thousands</td><td>thousands</td><td class="us"><!-- feed-stats:feeds -->875<!-- /feed-stats --> tests, <!-- feed-stats:cves -->1314<!-- /feed-stats --> CVEs — growing</td></tr>
         </tbody>
       </table>
     </div>
@@ -230,7 +230,7 @@ description: "Open-source Rust black-box vulnerability scanner. Readable YAML ch
       <span class="chip hl">LDAP</span><span class="chip hl">SMBv1</span><span class="chip hl">SMB signing</span><span class="chip hl">weak TLS</span>
       <span class="chip hl">…</span>
     </div>
-    <p style="margin-top:26px"><a class="btn" href="{{ '/feeds/' | relative_url }}">Browse all <!-- feed-stats:feeds -->583<!-- /feed-stats --> checks — search by CVE</a></p>
+    <p style="margin-top:26px"><a class="btn" href="{{ '/feeds/' | relative_url }}">Browse all <!-- feed-stats:feeds -->875<!-- /feed-stats --> checks — search by CVE</a></p>
   </div>
 </section>
 
@@ -239,24 +239,23 @@ description: "Open-source Rust black-box vulnerability scanner. Readable YAML ch
   <div class="wrap">
     <span class="eyebrow">Quick start</span>
     <h2>Running in under a minute.</h2>
-    <p class="lead">Pull the image or build from source, then submit your first scan over the REST API.</p>
+    <p class="lead">Install with cargo or run the Docker image, then submit your first scan over the REST API.</p>
     <div class="qs">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>cargo</span></div>
+<pre><span class="c-p">$</span> <span class="c-cmd">cargo install noctis --locked</span>
+<span class="c-p">$</span> <span class="c-cmd">noctis feeds update</span>
+<span class="c-p">$</span> <span class="c-cmd">noctis serve --port 8080</span></pre>
+      </div>
       <div class="term">
         <div class="term-bar"><i></i><i></i><i></i><span>docker</span></div>
 <pre><span class="c-p">$</span> <span class="c-cmd">docker run --rm -p 8080:8080 \</span>
 <span class="c-cmd">    ghcr.io/fdarkshadow/noctis:latest</span>
-<span class="c-cm"># <!-- feed-stats:feeds -->583<!-- /feed-stats --> feeds bundled at /feeds —</span>
-<span class="c-cm"># mount -v ./my-feeds:/feeds to use your own</span></pre>
-      </div>
-      <div class="term">
-        <div class="term-bar"><i></i><i></i><i></i><span>from source</span></div>
-<pre><span class="c-p">$</span> <span class="c-cmd">git clone https://github.com/fDarkShadow/noctis</span>
-<span class="c-p">$</span> <span class="c-cmd">cd noctis &amp;&amp; cargo build --release</span>
-<span class="c-p">$</span> <span class="c-cmd">./target/release/noctis serve --port 8080</span></pre>
+<span class="c-cm"># <!-- feed-stats:feeds -->875<!-- /feed-stats --> feeds bundled at /feeds</span></pre>
       </div>
     </div>
-    <p style="margin-top:28px"><a class="btn" href="{{ p_start.url | relative_url }}">Read the getting-started guide →</a>
-      &nbsp; <a class="btn" href="{{ p_docker.url | relative_url }}">Docker details</a></p>
+    <p style="margin-top:28px"><a class="btn" href="{{ p_install.url | relative_url }}">All install options, including a source build →</a>
+      &nbsp; <a class="btn" href="{{ p_start.url | relative_url }}">Run your first scan</a></p>
   </div>
 </section>
 
@@ -267,7 +266,7 @@ description: "Open-source Rust black-box vulnerability scanner. Readable YAML ch
     <p class="lead">noctis is free and open source. Star it, try it on your own services, or write the feed
       for the CVE you care about.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="{{ p_start.url | relative_url }}">Get started →</a>
+      <a class="btn btn-primary" href="{{ p_install.url | relative_url }}">Get started →</a>
       <a class="btn" href="https://github.com/fDarkShadow/noctis">★ Star on GitHub</a>
       <a class="btn" href="https://buymeacoffee.com/fdarkshadow" rel="sponsored noopener">☕ Buy me a coffee</a>
     </div>

@@ -1,0 +1,9 @@
+- name: "proquiz-admin-login-sqli — ProQuiz admin/index.php SQL injection authentication bypass"
+  hosts: proquiz_admin_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "proquiz-admin-login-sqli"
+    expected_cves: ["CVE-2008-6312", "CVE-2008-6327"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/proquiz/proquiz-admin-login-sqli.yaml"
+  roles:
+    - common_docker

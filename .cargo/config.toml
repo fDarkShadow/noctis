@@ -1,0 +1,17 @@
+# Build-time settings for the vendored C code that noctis links.
+#
+# libssh2 (vendored by libssh2-sys) compiles SHA-1 key exchange
+# (diffie-hellman-group1/group14/group-exchange-sha1), ssh-dss host keys and
+# ssh-rsa SHA-1 signatures only when these macros are defined. A scanner
+# connects *to* old devices (EOL appliances, BMCs, ScreenOS, old IOS) that
+# often offer nothing newer, so without them the SSH handshake fails and every
+# ssh_check / ssh_exec step silently reports nothing (#1455). Modern servers
+# are unaffected: libssh2 still prefers the newer algorithms they offer.
+#
+# cc-rs (libssh2-sys's build script) appends CFLAGS to its own flags. An
+# explicit CFLAGS (or CFLAGS_<target> / TARGET_CFLAGS, which cc-rs prefers) in
+# the build environment takes precedence over this value — keep the three -D
+# flags in it. `cargo test` fails
+# (checks::ssh::tests::legacy_algorithms_compiled_in) when they are missing.
+[env]
+CFLAGS = "-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE"

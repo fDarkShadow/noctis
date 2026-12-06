@@ -2,7 +2,7 @@ uid: 6d3645a4-7151-4b55-b195-1781f77d1e3f
 name: "JBoss / Tomcat unauthenticated EJBInvokerServlet / JMXInvokerServlet deserialization RCE (CVE-2012-0874, CVE-2013-4810)"
 description: "Reports when the EJBInvokerServlet / JMXInvokerServlet answer unauthenticated with a serialized object, and confirms the deserialization by POSTing a stream that names a non-existent class and observing the ClassNotFoundException reply."
 cves: [CVE-2012-0874, CVE-2013-4810]
-cvss: 10.0
+cvss: 9.8
 severity: critical
 confidence_base: 0.30
 category: rce
@@ -194,8 +194,8 @@ steps:
         exposed_urls: exposed.reduce(|s, v| if s == "" { v } else { s + ", " + v }, "")
       }
 
-  # Branch 1 — deserialization sink confirmed (QoD 97: same proof level as the URLDNS
-  # OOB branch of jboss/CVE-2017-12149 — the server provably deserialized our object).
+  # Branch 1 — deserialization sink confirmed (QoD 97: the server provably deserialized our
+  # object — same probe as jboss/CVE-2017-12149 on /invoker/readonly).
   - id: confirm-deserialization
     action: match
     source: verdict.deserializes

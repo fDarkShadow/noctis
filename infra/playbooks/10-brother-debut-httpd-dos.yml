@@ -1,0 +1,10 @@
+---
+- name: "debut-httpd-dos — Debut embedded httpd <= 1.20 (Brother printers) DoS"
+  hosts: debut_httpd_dos
+  gather_facts: false
+  vars:
+    cve_id: "debut-httpd-dos"
+    expected_cves: ["CVE-2017-12568", "CVE-2017-16249"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/brother/debut-httpd-dos.yaml"
+  roles:
+    - common_docker

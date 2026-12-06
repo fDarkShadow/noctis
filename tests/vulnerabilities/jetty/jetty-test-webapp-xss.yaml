@@ -1,0 +1,180 @@
+# Mort Bay Jetty demo webapp reflected XSS — CVE-2009-4610, CVE-2009-4612
+#
+# The demo ("test") webapp shipped with Jetty 6.0.0-6.1.21 and 7.0.0 prints request
+# input without HTML-escaping on several pages:
+#   - jsp/dump.jsp ("JSP Dump"): every parameter name and value, as
+#       <th>getParameter("NAME")</th> <td>VALUE</td>              — CVE-2009-4610 (1)
+#     (the page is still the same in the Jetty 7.6 test webapp — jsp/dump.jsp at
+#     jetty-7.6.0.v20120127)
+#   - jspsnoop/… ("WebApp JSP Snoop page"): the PATH_INFO, also under jspsnoop/ERROR/
+#                                                                    — CVE-2009-4612
+#   - jsp/expr.jsp ("JSP2.0 Expressions"): ${param["A"]} printed raw (no CVE names the
+#     XSS on this page; CVE-2009-4611 covers its unsanitised A parameter in logs).
+#
+# Detection: with a random marker M, each page is requested with the element
+# <script>alert(/M/)</script> percent-encoded in the vulnerable input. A page is
+# reported (QoD 75) when its reply (any status) holds the element unescaped in a text node (only
+# text between the previous ">" and the element) next to the page's own heading
+# ("JSP Dump", "JSP2.0 Expressions", "Snoop"). A control request first sends the same
+# element to a random page that cannot exist: a server reflecting it there echoes any
+# URL (honeypot / catch-all), so nothing is reported for it. Read-only, no state change.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_mort_bay_jetty_mult_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.800286, GPL-2.0-only), XSS branches: same four URLs
+# (/jspsnoop/ERROR/, /jsp/dump.jsp?, /test/jsp/dump.jsp?, /jsp/expr.jsp?A=) and the same
+# script element. Differences (detection improvements): random marker instead of a
+# fixed string, a page heading and text-node context are required, the catch-all control
+# rejects URL reflectors, every vulnerable page is reported (not only the first), and
+# each finding names the CVE of its own page. The /dump/ branch of that NVT is
+# CVE-2009-4609.yaml. Not covered: the Session Dump Servlet Name/Value XSS of
+# CVE-2009-4610 (it needs a session attribute to be stored first).
+uid: b29086e1-3aa2-4d4f-9d23-7d127f5236ab
+name: "Jetty demo webapp reflected cross-site scripting (JSP Dump, JSP Snoop, JSP expressions)"
+description: >-
+  The demo webapp bundled with Mort Bay Jetty 6.0.0 to 6.1.21 and 7.0.0 echoes request
+  input without HTML-escaping on its JSP Dump page (parameter names and values), its
+  JSP Snoop page (the path after /jspsnoop/) and its JSP 2.0 expressions page (the A
+  parameter). The feed sends a script element carrying a random marker to each page
+  and reports every page whose reply contains the element unescaped next to that
+  page's heading. A control request to a page that cannot exist must not echo the
+  element, so a server that reflects any URL is not reported.
+category: xss
+cves: [CVE-2009-4610, CVE-2009-4612]
+cvss: 4.3
+severity: medium
+confidence_base: 0.30
+tags: [jetty, mortbay, xss, demo-webapp]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-4610"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-4612"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-4611"
+  - "https://www.securityfocus.com/archive/1/508830"
+  - "https://github.com/jetty/jetty.project/blob/jetty-7.6.0.v20120127/test-jetty-webapp/src/main/webapp/jsp/dump.jsp"
+
+steps:
+  - id: marker
+    action: script
+    code: |
+      "noctis" + oob_token.sub_string(0, 8) + oob_token.sub_string(9, 4)
+    store_as: tok
+
+  - id: init
+    action: script
+    code: |
+      #{ status: 0, body: "" }
+    store_as: control
+
+  # Control: the same element, in the path and the query, on a page that cannot exist.
+  - id: probe-control
+    action: http_request
+    method: GET
+    path: "/{{tok}}/%3Cscript%3Ealert(/{{tok}}/)%3C/script%3E.jsp?%3Cscript%3Ealert(/{{tok}}/)%3C/script%3E=1"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: control
+
+  - id: reflects-anything
+    action: script
+    code: |
+      let b = if type_of(control.body) == "string" { control.body } else { "" };
+      b.contains("<script>alert(/" + tok + "/)</script>")
+    store_as: reflector
+
+  # ── Loop group: one iteration per page; the following steps run for each.
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: page
+      over: ["/jspsnoop/ERROR/", "/jsp/dump.jsp?", "/test/jsp/dump.jsp?", "/jsp/expr.jsp?A="]
+
+  # URL, expected page heading and CVE of this page.
+  - id: page-info
+    action: script
+    code: |
+      let url = page + "%3Cscript%3Ealert(/" + tok + "/)%3C/script%3E";
+      if page.contains("jspsnoop") {
+        #{ url: url, heading: "Snoop", cve: "CVE-2009-4612" }
+      } else if page.contains("dump.jsp") {
+        #{ url: url, heading: "JSP Dump", cve: "CVE-2009-4610" }
+      } else {
+        #{ url: url, heading: "JSP2.0 Expressions", cve: "" }
+      }
+    store_as: cur
+
+  - id: probe-page
+    action: http_request
+    method: GET
+    path: "{{cur.url}}"
+    port: "{{port}}"
+    condition: "reflector == false"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  # The element, only when this page (its own heading present) printed it unescaped
+  # in a text node, and the catch-all control did not echo it.
+  - id: reflection
+    action: script
+    code: |
+      let out = "";
+      // Any status: the snoop page under jspsnoop/ERROR/ may answer with an error code.
+      let b = if probe.status >= 200 && type_of(probe.body) == "string" { probe.body } else { "" };
+      if reflector == false && b.contains(cur.heading)
+         && ereg(">[^<>]*<script>alert\\(/" + tok + "/\\)</script>", b) {
+        out = "<script>alert(/" + tok + "/)</script>";
+      }
+      out
+    store_as: xss_proof
+
+  - id: report-snoop
+    action: match
+    source: xss_proof
+    condition: "cur.cve == \"CVE-2009-4612\""
+    pattern: '^<script>alert\(/noctis[0-9a-f]{12}/\)</script>$'
+    on_match:
+      finding:
+        title: "Jetty demo webapp JSP Snoop page reflected XSS (CVE-2009-4612)"
+        description: "A request to the Jetty demo webapp's /jspsnoop/ERROR/ page with a script element in the path was answered with the JSP Snoop page holding the element unescaped in the page text, so the script runs in the browser of anyone who follows such a link. An attacker can use it to run script in the context of the Jetty site, for example to steal session cookies of applications on the same host."
+        remediation: "Remove the demo (test) webapp and its contexts from production Jetty servers (webapps/test, contexts/test.xml). Jetty 6.1.22 escapes this page, but the demo webapp must never be exposed."
+        cves: [CVE-2009-4612]
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "GET /jspsnoop/ERROR/<element> returned HTTP 200 with the JSP Snoop page containing the injected element unescaped: {{xss_proof}}"
+
+  - id: report-dump
+    action: match
+    source: xss_proof
+    condition: "cur.cve == \"CVE-2009-4610\""
+    pattern: '^<script>alert\(/noctis[0-9a-f]{12}/\)</script>$'
+    on_match:
+      finding:
+        title: "Jetty demo webapp JSP Dump page reflected XSS (CVE-2009-4610)"
+        description: "A request to the Jetty demo webapp's jsp/dump.jsp page ({{page}}) with a script element as a parameter name was answered with the JSP Dump page holding the element unescaped in the page text, so the script runs in the browser of anyone who follows such a link. An attacker can use it to run script in the context of the Jetty site, for example to steal session cookies of applications on the same host."
+        remediation: "Remove the demo (test) webapp and its contexts from production Jetty servers (webapps/test, contexts/test.xml). The JSP Dump page prints request parameters unescaped in every release that ships it, so the demo webapp must never be exposed."
+        cves: [CVE-2009-4610]
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "GET {{page}}<element> returned HTTP 200 with the JSP Dump page containing the injected element unescaped: {{xss_proof}}"
+
+  - id: report-expr
+    action: match
+    source: xss_proof
+    condition: "cur.cve == \"\""
+    pattern: '^<script>alert\(/noctis[0-9a-f]{12}/\)</script>$'
+    on_match:
+      finding:
+        title: "Jetty demo webapp JSP2.0 Expressions page reflected XSS"
+        description: "A request to the Jetty demo webapp's jsp/expr.jsp page with a script element in the A parameter was answered with the JSP2.0 Expressions page holding the element unescaped, so the script runs in the browser of anyone who follows such a link. No CVE names this page's XSS; it is the same unescaped demo-page flaw as CVE-2009-4610 and CVE-2009-4612."
+        remediation: "Remove the demo (test) webapp and its contexts from production Jetty servers (webapps/test, contexts/test.xml) and upgrade to a supported Jetty release."
+        cves: []
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "GET /jsp/expr.jsp?A=<element> returned HTTP 200 with the JSP2.0 Expressions page containing the injected element unescaped: {{xss_proof}}"

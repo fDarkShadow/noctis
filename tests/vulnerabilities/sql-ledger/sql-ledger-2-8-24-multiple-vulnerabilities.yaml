@@ -1,0 +1,112 @@
+# SQL-Ledger <= 2.8.24 multiple vulnerabilities — CVE-2009-3580, CVE-2009-3581,
+# CVE-2009-3582, CVE-2009-3583, CVE-2009-3584
+#
+#   CVE-2009-3580  CSRF in am.pl (password change via a preferences action)
+#   CVE-2009-3581  stored XSS (AR/AP descriptions, customer/vendor names)
+#   CVE-2009-3582  SQL injection in the vendor delete subroutine (id, db)
+#   CVE-2009-3583  local file inclusion through the Preferences countrycode
+#   CVE-2009-3584  session cookie without the secure flag over https
+#
+# Every one of these needs a logged-in SQL-Ledger user and a write (a
+# preference save, a DELETE, a stored record) or a victim's browser: there is
+# no unauthenticated, non-intrusive way to trigger them. The feed therefore
+# reports the vulnerable version (QoD 70, version check only), read from the
+# login screen every SQL-Ledger release shows:
+#   <title>SQL-Ledger Version</title> ... <h1 class=login ...>Version 2.8.24
+# (bin/mozilla/login.pl, login_screen), in /sql-ledger, /SQL-Ledger, /ledger
+# and the web root, with a browser User-Agent (without one, login.pl answers
+# "Unknown terminal" and prints no page head). The admin interface left without a password
+# (CVE-2009-4402, same NVT) is proven by CVE-2009-4402.yaml.
+#
+# Fixed version: NVD lists 2.8.24 as the vulnerable release; 2.8.25
+# (Oct 2009) is the next one. Versions are compared numerically.
+#
+# CVSS: NVD v2, highest of the five (CVE-2009-3580, 6.8); no v3 scores published.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/gb_sql_ledger_mult_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.902010, GPL-2.0-only).
+uid: d3a57528-aa84-482f-8982-b980bc021f47
+name: "SQL-Ledger <= 2.8.24 Multiple Vulnerabilities (Version Check)"
+description: |
+  Reports SQL-Ledger installations at version 2.8.24 or earlier, which are
+  affected by cross-site request forgery on the password change, stored
+  cross-site scripting, SQL injection in the vendor delete action, local file
+  inclusion through the countrycode preference and a session cookie sent
+  without the secure flag. In the /sql-ledger, /SQL-Ledger and /ledger
+  directories and in the web root, the feed requests login.pl and reads the
+  version from the SQL-Ledger login screen (page title "SQL-Ledger" and the
+  "Version X.Y.Z" heading). The finding is reported when that version is
+  2.8.24 or lower. These flaws can only be triggered by a logged-in user, so
+  the result rests on the version shown and is not confirmed by an exploit.
+  The probe only reads the login page.
+cves: [CVE-2009-3580, CVE-2009-3581, CVE-2009-3582, CVE-2009-3583, CVE-2009-3584]
+cvss: 6.8
+severity: medium
+category: sqli
+confidence_base: 0.30
+tags: [sql-ledger, perl, erp, version-check, sqli, xss, csrf, lfi]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-3580"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-3581"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-3582"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-3583"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-3584"
+  - "https://github.com/Tekki/sql-ledger/blob/v2.8.24/bin/mozilla/login.pl"
+  # OpenVAS/Greenbone NASL 2009/gb_sql_ledger_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  # ── Loop group: every step below runs once per candidate install dir ─────
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/sql-ledger", "/SQL-Ledger", "/ledger", ""]
+      var: dir
+
+  - id: fetch-login
+    action: http_request
+    method: GET
+    path: "{{dir}}/login.pl"
+    port: "{{port}}"
+    headers:
+      User-Agent: "Mozilla/5.0 (compatible; noctis)"
+    tls_insecure: true
+    timeout_secs: 15
+    store_as: page
+
+  - id: version
+    action: script
+    store_as: proof
+    code: |
+      let out = "";
+      if page.status == 200 && type_of(page.body) == "string"
+          && egrep("(?i)<title>[^<]*SQL-Ledger", page.body) != "" {
+        let m = eregmatch("(?i)<h1 class=login[^>]*>\\s*[^<0-9]{0,40}?(\\d+)\\.(\\d+)\\.(\\d+)", page.body);
+        if type_of(m) == "array" && m.len() == 4 {
+          let a = parse_int(m[1]);
+          let b = parse_int(m[2]);
+          let c = parse_int(m[3]);
+          if a < 2 || (a == 2 && b < 8) || (a == 2 && b == 8 && c <= 24) {
+            out = "SQL-Ledger version " + m[1] + "." + m[2] + "." + m[3];
+          }
+        }
+      }
+      out
+
+  - id: report
+    action: match
+    source: proof
+    pattern: "^SQL-Ledger version \\d+\\.\\d+\\.\\d+$"
+    on_match:
+      finding:
+        title: "SQL-Ledger <= 2.8.24 Multiple Vulnerabilities (Version Check)"
+        description: "The SQL-Ledger login screen reports version 2.8.24 or earlier. These releases are affected by cross-site request forgery on the password change (CVE-2009-3580), stored cross-site scripting (CVE-2009-3581), SQL injection in the vendor delete action (CVE-2009-3582), local file inclusion through the countrycode preference (CVE-2009-3583) and a session cookie without the secure flag (CVE-2009-3584). The result is based on the reported version only."
+        remediation: "Upgrade SQL-Ledger to a release later than 2.8.24, serve it over HTTPS only and limit access to trusted users."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "GET {{dir}}/login.pl returned the SQL-Ledger login screen showing {{proof}}"
+      stop: true

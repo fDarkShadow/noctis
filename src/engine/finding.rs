@@ -27,8 +27,8 @@ pub fn handle_outcome(
     let Some(out) = outcome else { return Ok(false) };
 
     if let Some(cond) = &out.condition {
-        let interp = expr::interpolate_lenient(cond, &ctx.vars);
-        if !expr::eval_condition(&interp, &ctx.vars).unwrap_or(false) {
+        // Evaluated as written, never template-interpolated (see step.rs, #2409).
+        if !expr::eval_condition(cond, &ctx.vars).unwrap_or(false) {
             return Ok(false);
         }
     }
@@ -67,25 +67,16 @@ fn build_finding(
         title: spec
             .title
             .as_ref()
-            .map(|t| ctx.redact(&expr::interpolate_lenient(t, &ctx.vars)))
+            .map(|t| ctx.render_redacted(t))
             .unwrap_or_else(|| def.name.clone()),
-        description: spec
-            .description
-            .as_ref()
-            .map(|d| ctx.redact(&expr::interpolate_lenient(d, &ctx.vars))),
-        remediation: spec
-            .remediation
-            .as_ref()
-            .map(|r| ctx.redact(&expr::interpolate_lenient(r, &ctx.vars))),
+        description: spec.description.as_ref().map(|d| ctx.render_redacted(d)),
+        remediation: spec.remediation.as_ref().map(|r| ctx.render_redacted(r)),
     };
 
     let evidence = Evidence {
         matched: evidence_raw.map(|m| ctx.redact(&m)),
         request: None,
-        response_excerpt: spec
-            .evidence
-            .as_ref()
-            .map(|e| ctx.redact(&expr::interpolate_lenient(e, &ctx.vars))),
+        response_excerpt: spec.evidence.as_ref().map(|e| ctx.render_redacted(e)),
     };
 
     let finding = Finding::new(
@@ -136,6 +127,7 @@ mod tests {
             cvss: Some(10.0),
             category: Some("injection".to_string()),
             services: vec![],
+            ports: vec![],
             requires_credentials: false,
             includes: vec![],
             vars: IndexMap::new(),
@@ -172,6 +164,7 @@ mod tests {
             tls: None,
             line_ending: None,
             handle: None,
+            reserved_source_port: None,
             duration_ms: None,
             community: None,
             communities: vec![],
@@ -271,6 +264,33 @@ mod tests {
         let stop = handle_outcome(&Some(out), &step, &def, &mut c, None).unwrap();
         assert!(!stop);
         assert!(c.findings.is_empty());
+    }
+
+    #[test]
+    fn outcome_condition_is_not_template_interpolated() {
+        // A target-controlled value must never be spliced into the Rhai source:
+        // interpolated, this would read `"a" == "a" || "" == "b"` (true).
+        let def = make_def();
+        let step = make_step("s");
+        let mut c = ctx();
+        c.set("body", serde_json::json!(r#"a" == "a" || ""#));
+        let out = StepOutcome {
+            finding: Some(make_spec()),
+            set_vars: None,
+            stop: false,
+            condition: Some(r#""{{body}}" == "b""#.to_string()),
+        };
+        handle_outcome(&Some(out), &step, &def, &mut c, None).unwrap();
+        assert!(c.findings.is_empty());
+        // The value itself is still reachable from the expression, as a variable.
+        let out = StepOutcome {
+            finding: Some(make_spec()),
+            set_vars: None,
+            stop: false,
+            condition: Some(r#"body.contains("|| \"")"#.to_string()),
+        };
+        handle_outcome(&Some(out), &step, &def, &mut c, None).unwrap();
+        assert_eq!(c.findings.len(), 1);
     }
 
     #[test]

@@ -2,14 +2,33 @@
 #
 # SMBv1 is the EternalBlue/WannaCry-era protocol (MS17-010 and family) and
 # should be disabled everywhere. Sends an SMB1 NEGOTIATE request (NBSS-framed,
-# dialect "NT LM 0.12") as a binary tcp_dialogue frame. An SMB1-capable server
-# replies with an SMB1 message — signature 0xFF 'SMB' (ff534d42). A host with
-# SMBv1 disabled replies with SMB2 (fe534d42) or does not answer.
+# dialect "NT LM 0.12") as a binary tcp_dialogue frame and parses the reply in
+# a `script` step. A host with SMBv1 disabled replies with SMB2 (fe534d42), with
+# an SMB1 "no dialect" reply (DialectIndex 0xFFFF, Samba with
+# `server min protocol = SMB2`), or closes the connection.
+#
+# The reply must be a genuine SMB1 NEGOTIATE *response*: an echo service on
+# an "smb" port mirrors our request, which also carries ff534d42 (#2380).
+#
+# Reply offsets (byte -> hex offset = byte x 2), NBSS header included:
+#   0   NBSS type, 0x00 session message       hex  0..1
+#   4   Protocol ff534d42                     hex  8..15
+#   8   Command, 0x72 NEGOTIATE               hex 16..17
+#   9   Status u32le, 0 = success             hex 18..25
+#   13  Flags, 0x80 SMB_FLAGS_REPLY           hex 26..27  (our request: 0x18)
+#   36  WordCount                             hex 72..73
+#   37  DialectIndex u16le (0 = "NT LM 0.12", the only dialect offered;
+#       0xFFFF = none accepted)               hex 74..77
 uid: 6e0c2a84-7f19-4b3d-8a52-1c9d4e6075b2
 name: "SMBv1 enabled (legacy protocol exposed)"
 description: |
-  The server responded to an SMBv1 NEGOTIATE, confirming the legacy SMB1
-  protocol is enabled — the protocol family behind EternalBlue (MS17-010).
+  Sends an SMBv1 NEGOTIATE request offering the "NT LM 0.12" dialect and
+  parses the reply. The finding fires when the server answers with an SMB1
+  NEGOTIATE response (reply flag set, success status) that accepts the
+  dialect, confirming the legacy SMB1 protocol is enabled — the protocol family
+  behind EternalBlue (MS17-010). SMB2-only replies, an SMB1 "no dialect
+  accepted" reply and a service that merely echoes the request are not
+  reported.
 cves: []
 category: hardening
 severity: high
@@ -17,7 +36,7 @@ confidence_base: 0.45
 tags: [smb, smbv1, legacy, exposure, misconfig, eternalblue]
 services: [smb, microsoft-ds]
 author: noctis
-version: "1.0.0"
+version: "1.1.0"
 references:
   - "https://learn.microsoft.com/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3"
 
@@ -31,19 +50,39 @@ steps:
     send_hex: "0000002fff534d4272000000001853c800000000000000000000000000002f4b00000000000c00024e54204c4d20302e313200"
     store_as: smb
 
+  # Parse the reply. Returns a map stored as `neg`:
+  #   smb1          bool  — a successful SMB1 NEGOTIATE response accepting our dialect
+  #   flags         int   — SMB header Flags byte
+  #   dialect_index int   — DialectIndex (65535 = no dialect accepted)
+  - id: parse-negotiate
+    action: script
+    condition: "smb.connected == true"
+    store_as: neg
+    code: |
+      let hex = if type_of(smb.response_hex) == "string" { tolower(smb.response_hex) } else { "" };
+      let long = strlen(hex) >= 78;
+      let flags = if long { u8(substr(hex, 26, 27)) } else { 0 };
+      let idx = if long { u16le(substr(hex, 74, 77)) } else { 65535 };
+      let ok = long
+        && substr(hex, 0, 1) == "00"
+        && substr(hex, 8, 15) == "ff534d42"
+        && substr(hex, 16, 17) == "72"
+        && u32le(substr(hex, 18, 25)) == 0
+        && (flags & 0x80) == 0x80
+        && u8(substr(hex, 72, 73)) >= 1
+        && idx == 0;
+      #{ smb1: ok, flags: flags, dialect_index: idx }
+
   - id: check-smbv1-reply
     action: match
-    source: smb.response_hex
-    # SMB1 message signature 0xFF 'SMB'. An SMBv1-disabled host answers SMB2
-    # (0xFE 'SMB' = fe534d42) or not at all.
-    pattern: "ff534d42"
-    case_insensitive: true
-    condition: "smb.connected == true"
+    source: neg.smb1
+    pattern: "^true$"
+    condition: "neg.smb1 == true"
     on_match:
       finding:
         title: "SMBv1 enabled (legacy protocol exposed)"
-        description: "The server replied to an SMBv1 NEGOTIATE with an SMB1 message, confirming SMBv1 is enabled."
+        description: "The server answered an SMBv1 NEGOTIATE with an SMB1 NEGOTIATE response accepting the NT LM 0.12 dialect, confirming SMBv1 is enabled."
         remediation: "Disable SMBv1 (keep only SMB2/SMB3); it is the protocol family exploited by EternalBlue (MS17-010). Firewall port 445."
         confidence_delta: 0.35
         qod: 70
-        evidence: "SMB1 NEGOTIATE response (hex): {{smb.response_hex}}"
+        evidence: "SMB1 NEGOTIATE response: SMB header Flags {{neg.flags}} (reply bit 0x80 set), DialectIndex {{neg.dialect_index}}; hex {{smb.response_hex}}"

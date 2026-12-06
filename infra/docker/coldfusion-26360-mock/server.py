@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+import os, posixpath, re, ssl, threading
+from urllib.parse import unquote_plus
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -35,7 +36,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def _consume_body(self):
         length = int(self.headers.get("Content-Length", 0))
-        self.rfile.read(length)
+        return self.rfile.read(length).decode("utf-8", errors="replace")
+
+    @staticmethod
+    def _classname_file(body):
+        """The file the classname resolves to, relative to the CFC directory.
+        Only /etc/passwd exists in this mock (absent-file control → no file)."""
+        m = re.search(r'"classname"\s*:\s*"([^"]*)"', unquote_plus(body))
+        if not m:
+            return None
+        return posixpath.normpath(posixpath.join(
+            "/opt/coldfusion/cfusion/wwwroot/cf_scripts/scripts/ajax/ckeditor/plugins/filemanager",
+            m.group(1)))
 
     def do_GET(self):
         self._send(
@@ -45,10 +57,13 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def do_POST(self):
-        self._consume_body()
+        body = self._consume_body()
         if self._is_cfc_endpoint():
-            if VULN_MODE:
+            if VULN_MODE and self._classname_file(body) == "/etc/passwd":
                 self._send(200, PASSWD_WDDX, ct="text/xml")
+            elif VULN_MODE:
+                # Class file not found: ColdFusion error page, no file content.
+                self._send(500, "<html><body>coldfusion.runtime.TemplateNotFoundException</body></html>")
             else:
                 self._send(403, b"Access Denied")
         else:

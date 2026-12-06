@@ -1,0 +1,9 @@
+- name: "antiweb-write-cgi-file-read — anti-web"
+  hosts: antiweb_write_cgi_file_read
+  gather_facts: false
+  vars:
+    cve_id: "antiweb-write-cgi-file-read"
+    expected_cves: ["CVE-2017-9097", "CVE-2017-9664"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/anti-web/antiweb-write-cgi-file-read.yaml"
+  roles:
+    - common_docker

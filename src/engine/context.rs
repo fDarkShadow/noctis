@@ -6,10 +6,33 @@ use serde_json::Value;
 use crate::checks::raw_socket::Conn;
 use crate::model::finding::Finding;
 use crate::oob::OobServer;
-use crate::scan::request::Credentials;
+use crate::scan::request::{Credentials, DiscoveredService};
 
 /// Placeholder substituted for a credential secret in findings and logs.
 pub const REDACTED: &str = "<redacted>";
+
+/// Secrets shorter than this (in bytes) are redacted only as whole tokens.
+/// See [`Context::redact`].
+pub const SHORT_SECRET_LEN: usize = 8;
+
+fn is_word_char(c: char) -> bool {
+    c.is_alphanumeric() || c == '_'
+}
+
+/// For a short raw secret matched at `start`, no word character may touch an edge
+/// of the match that is itself a word character (the `\b` rule). Long secrets
+/// always pass.
+fn boundary_ok(s: &str, start: usize, secret: &str) -> bool {
+    if secret.len() >= SHORT_SECRET_LEN {
+        return true;
+    }
+    let end = start + secret.len();
+    let head_ok = !secret.chars().next().is_some_and(is_word_char)
+        || !s[..start].chars().next_back().is_some_and(is_word_char);
+    let tail_ok = !secret.chars().next_back().is_some_and(is_word_char)
+        || !s[end..].chars().next().is_some_and(is_word_char);
+    head_ok && tail_ok
+}
 
 /// Execution context for a single test run.
 ///
@@ -35,7 +58,8 @@ pub struct Context {
     pub oob_server: Option<Arc<OobServer>>,
 
     /// Live TCP/TLS connections kept open across steps, keyed by handle name.
-    /// Populated by `tcp_open`, written/read by `tcp_send`, dropped by
+    /// Populated by `tcp_open`, written/read by `tcp_send`, replaced by its TLS
+    /// form by `tcp_starttls` (dropped when that handshake fails), dropped by
     /// `tcp_close`. Not serialized and never exposed to the Rhai/template layer.
     pub connections: HashMap<String, Conn>,
 
@@ -45,6 +69,10 @@ pub struct Context {
     /// One alternation over `secrets` (longest first), so redaction is a single
     /// pass and a short secret can never match inside an inserted `<redacted>`.
     secret_re: Option<regex::Regex>,
+    /// The raw password / token values as supplied. Only these follow the
+    /// whole-token rule when short; their encodings (hex, percent, Basic
+    /// base64) are always masked anywhere.
+    raw_secrets: Vec<String>,
 }
 
 impl Context {
@@ -94,6 +122,7 @@ impl Context {
             connections: HashMap::new(),
             secrets: Vec::new(),
             secret_re: None,
+            raw_secrets: Vec::new(),
         }
     }
 
@@ -119,6 +148,12 @@ impl Context {
             }
         }
         self.secrets = c.secrets();
+        self.raw_secrets = [&c.password, &c.token]
+            .into_iter()
+            .flatten()
+            .filter(|v| !v.is_empty())
+            .cloned()
+            .collect();
         // Longest first so a secret that contains another is masked whole.
         self.secrets.sort_by_key(|s| std::cmp::Reverse(s.len()));
         self.secret_re = if self.secrets.is_empty() {
@@ -134,27 +169,91 @@ impl Context {
         };
     }
 
+    /// Inject `service_ports`: a map from each service name of the scan request
+    /// to its port (the first one listed when a name appears twice), e.g.
+    /// `#{telnet: 23, snmp: 161}`. Always set (empty map without services), so a
+    /// feed that runs on one service can reach another discovered one (a Telnet
+    /// feed reading the device's SNMP agent) instead of hardcoding its port.
+    /// Call before `seed_vars()` so a feed's `vars:` cannot shadow it.
+    pub fn inject_service_ports(&mut self, services: &[DiscoveredService]) {
+        let mut map = serde_json::Map::new();
+        for s in services {
+            map.entry(s.service.clone())
+                .or_insert_with(|| Value::Number(s.port.into()));
+        }
+        self.vars
+            .insert("service_ports".to_string(), Value::Object(map));
+    }
+
     /// `true` when credentials with at least one secret value were injected.
     pub fn has_secrets(&self) -> bool {
         !self.secrets.is_empty()
     }
 
-    /// Replace every credential secret (password, token) in `s` with `<redacted>`.
-    /// Applied to all finding text and to logged URLs so a feed that echoes a
-    /// response (or templates a secret into a URL) never leaks it.
+    /// Replace every credential secret (password, token and their encodings)
+    /// in `s` with `<redacted>`. Applied to finding text, step errors and logged
+    /// URLs so a feed that echoes a response (or templates a secret into a URL)
+    /// never leaks it.
+    ///
+    /// A raw password / token shorter than [`SHORT_SECRET_LEN`] (a default
+    /// password such as `admin`) is only masked as a whole token: not where a word character
+    /// (alphanumeric or `_`) directly precedes or follows it, so `administrator`
+    /// and `sysadmin` stay readable. Longer secrets, and every encoded form
+    /// (hex, percent, Basic base64), are masked anywhere.
     pub fn redact(&self, s: &str) -> String {
-        match &self.secret_re {
-            Some(re) => re.replace_all(s, REDACTED).into_owned(),
-            // Regex construction cannot realistically fail on escaped literals;
-            // fall back to sequential replacement rather than leaking.
-            None => {
-                let mut out = s.to_string();
-                for secret in &self.secrets {
-                    out = out.replace(secret.as_str(), REDACTED);
+        if self.secrets.is_empty() {
+            return s.to_string();
+        }
+        let mut out = String::with_capacity(s.len());
+        let mut last = 0;
+        let mut pos = 0;
+        while pos <= s.len() {
+            // Next position where some secret starts (any length, unbounded).
+            let start = match &self.secret_re {
+                Some(re) => match re.find_at(s, pos) {
+                    Some(m) => m.start(),
+                    None => break,
+                },
+                // Regex construction cannot realistically fail on escaped
+                // literals; fall back to a plain scan rather than leaking.
+                None => match self
+                    .secrets
+                    .iter()
+                    .filter_map(|sec| s[pos..].find(sec.as_str()))
+                    .min()
+                {
+                    Some(off) => pos + off,
+                    None => break,
+                },
+            };
+            // Longest secret at `start` that passes the token-boundary rule.
+            let hit = self.secrets.iter().find(|sec| {
+                s[start..].starts_with(sec.as_str())
+                    && (!self.raw_secrets.contains(sec) || boundary_ok(s, start, sec))
+            });
+            match hit {
+                Some(sec) => {
+                    out.push_str(&s[last..start]);
+                    out.push_str(REDACTED);
+                    last = start + sec.len();
+                    pos = last;
                 }
-                out
+                None => {
+                    // Skip one char (stay on a UTF-8 boundary) and search again.
+                    pos = start + s[start..].chars().next().map_or(1, char::len_utf8);
+                }
             }
         }
+        out.push_str(&s[last..]);
+        out
+    }
+
+    /// Interpolate a feed-authored template (finding title, description,
+    /// remediation, evidence) and redact only the substituted values, so the
+    /// feed's own words are never masked by a short password that happens to
+    /// spell one of them.
+    pub fn render_redacted(&self, template: &str) -> String {
+        crate::expr::interpolate_lenient_mapped(template, &self.vars, |v| self.redact(v))
     }
 
     /// Merge YAML static vars into the context (already-set keys are kept).
@@ -184,6 +283,37 @@ impl Context {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn svc(port: u16, service: &str, protocol: &str) -> DiscoveredService {
+        DiscoveredService {
+            port,
+            service: service.to_string(),
+            protocol: protocol.to_string(),
+        }
+    }
+
+    #[test]
+    fn service_ports_maps_each_service_to_its_first_port() {
+        let mut ctx = Context::new("127.0.0.1", Some(2323), "telnet", None);
+        ctx.inject_service_ports(&[
+            svc(2323, "telnet", "tcp"),
+            svc(1161, "snmp", "udp"),
+            svc(1162, "snmp", "udp"),
+        ]);
+        let script = r#"if "snmp" in service_ports { service_ports["snmp"] } else { 161 }"#;
+        let v = crate::expr::eval_script(script, &mut ctx.vars, "t").unwrap();
+        assert_eq!(v, serde_json::json!(1161));
+        assert_eq!(ctx.vars["service_ports"]["telnet"], serde_json::json!(2323));
+    }
+
+    #[test]
+    fn service_ports_is_an_empty_map_without_services() {
+        let mut ctx = Context::new("127.0.0.1", Some(23), "telnet", None);
+        ctx.inject_service_ports(&[]);
+        let script = r#"if "snmp" in service_ports { service_ports["snmp"] } else { 161 }"#;
+        let v = crate::expr::eval_script(script, &mut ctx.vars, "t").unwrap();
+        assert_eq!(v, serde_json::json!(161));
+    }
 
     fn creds(user: Option<&str>, pw: Option<&str>, tok: Option<&str>) -> Credentials {
         Credentials {
@@ -258,5 +388,88 @@ mod tests {
         ctx.inject_credentials(Some(&creds(Some("u"), Some("d"), Some("dd"))));
         assert_eq!(ctx.redact("x dd y"), "x <redacted> y");
         assert!(ctx.has_secrets());
+    }
+
+    #[test]
+    fn short_secret_is_masked_only_as_a_whole_token() {
+        // #2240: a default password such as `admin` must not eat other words.
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(Some("admin"), Some("admin"), None)));
+        assert_eq!(
+            ctx.redact("administrator sysadmin admin_panel ADMIN /admin/x.php pw=admin;admin"),
+            "administrator sysadmin admin_panel ADMIN /<redacted>/x.php pw=<redacted>;<redacted>"
+        );
+        // Start and end of the string count as boundaries.
+        assert_eq!(ctx.redact("admin"), "<redacted>");
+        // Its Basic-auth base64 is long, so it is still masked inside a header.
+        assert_eq!(
+            ctx.redact("Authorization: Basic YWRtaW46YWRtaW4="),
+            "Authorization: Basic <redacted>"
+        );
+    }
+
+    #[test]
+    fn short_secret_hex_form_is_masked_inside_hex() {
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(None, Some("pw1"), None)));
+        assert_eq!(
+            ctx.redact("0000000a707731000000"),
+            "0000000a<redacted>000000"
+        );
+    }
+
+    #[test]
+    fn render_redacted_masks_strings_inside_objects_before_escaping() {
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(Some("admin"), Some("admin"), None)));
+        ctx.set(
+            "r",
+            serde_json::json!({"responses": ["+OK\r\nadmin\r\n"], "admin": 1}),
+        );
+        let out = ctx.render_redacted("{{r.responses}} {{r}}");
+        assert!(!out.contains("admin"), "leaked: {out}");
+        assert!(out.contains("<redacted>"));
+    }
+
+    #[test]
+    fn render_redacted_masks_a_numeric_password_in_a_json_number() {
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(Some("u"), Some("1234"), None)));
+        ctx.set("r", serde_json::json!({"pin": 1234, "n": 5}));
+        assert_eq!(
+            ctx.render_redacted("{{r}}"),
+            r#"{"n":5,"pin":"<redacted>"}"#
+        );
+    }
+
+    #[test]
+    fn long_secret_is_masked_anywhere() {
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(None, Some("s3cretPassw0rd"), None)));
+        assert_eq!(ctx.redact("xxs3cretPassw0rdyy"), "xx<redacted>yy");
+    }
+
+    #[test]
+    fn rejected_short_match_does_not_hide_a_later_one() {
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(None, Some("ab"), Some("b c"))));
+        // `ab` at 1 is glued to `x`, so the scan moves on and tries `b c` at
+        // 2, which is glued to `a`: nothing is masked.
+        assert_eq!(ctx.redact("xab c"), "xab c");
+        assert_eq!(ctx.redact("x ab c"), "x <redacted> c");
+        assert_eq!(ctx.redact("é-ab-é"), "é-<redacted>-é");
+    }
+
+    #[test]
+    fn render_redacted_keeps_template_words_and_masks_values() {
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(Some("admin"), Some("admin"), None)));
+        ctx.set("body", Value::String("logged in as admin".into()));
+        assert_eq!(
+            ctx.render_redacted("Sphider /admin/admin.php: {{body}} pw={{cred_password}}"),
+            "Sphider /admin/admin.php: logged in as <redacted> pw=<redacted>"
+        );
+        // Undefined variable: lenient, the template comes back unchanged.
+        assert_eq!(ctx.render_redacted("x {{nope}}"), "x {{nope}}");
     }
 }

@@ -39,6 +39,9 @@ PASSWD = (
     "mysql:x:104:107:MySQL Server,,,:/var/lib/mysql:/bin/false\n"
 )
 FILES = {"/etc/passwd": PASSWD}
+if os.environ.get("ZIMBCOMMENT_OS") == "windows":
+    # Windows host: no /etc/passwd, windows/win.ini at the drive root.
+    FILES = {"/windows/win.ini": "; for 16-bit app support\n[fonts]\n[extensions]\n[mci extensions]\n[files]\n"}
 CONTROLLERS = {COMPONENT + "/controllers/comment.php"}
 
 HEAD = (

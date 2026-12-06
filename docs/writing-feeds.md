@@ -5,7 +5,7 @@ description: "How to write a noctis YAML vulnerability feed: steps, HTTP/TCP/TLS
 nav_order: 4
 ---
 {% raw %}
-# Writing feeds
+# Write YAML vulnerability checks (feeds)
 
 A feed is a YAML file describing a vulnerability or misconfiguration and the sequence of steps
 that prove it. Feeds live under `tests/vulnerabilities/<product>/<id>.yaml`.
@@ -23,6 +23,8 @@ severity: critical          # info | low | medium | high | critical
 confidence_base: 0.50       # raised by confidence_delta on match
 tags: [elasticsearch, unauthenticated, exposure]
 services: [http, https]     # nmap service names — [] = run on all ports
+# ports: [8291]             # optional: also run on these TCP ports, whatever service name
+#                           # the scanner gave them (e.g. Winbox, reported as `unknown`)
 author: noctis
 version: "1.0.0"
 
@@ -59,7 +61,12 @@ cves: [CVE-2023-46805, CVE-2024-21887] # a chain tracked by several CVE IDs
 
 Every feed sets a `category` from this closed list (enforced by `scripts/check_feeds.py`
 and the JSON schema), and a non-empty `description:`, which becomes the text of the
-feed's page in the [feed catalog](feeds/). Scans can skip a whole group with
+feed's page in the [feed catalog](feeds/). The description, the feed `name` and each
+finding's `title` / `description` / `remediation` are published as-is: describe the test
+itself (what it sends, what confirms the finding), never where it was ported from.
+`scripts/check_feeds.py` rejects NASL, OpenVAS, Greenbone, OID
+`1.3.6.1.4.1.25623…` and "ported from" in them; provenance belongs in the feed's `#`
+header comment and `references:`. Scans can skip a whole group with
 `filters.exclude_categories`.
 
 | category | Use for |
@@ -83,21 +90,22 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `http_request` | HTTP/HTTPS request; result: `resp.status`, `resp.body`, `resp.headers` |
 | `tcp_connect` | Raw TCP connect + banner grab; result: `resp.banner` |
 | `tcp_dialogue` | Multi-line TCP exchange (text) **or** a binary `send_hex` frame; result: `resp.transcript`, `resp.response_hex` |
-| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `tcp_send` result: `resp.responded`, `resp.response_hex` |
+| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_send` result: `resp.responded`, `resp.response_hex` |
+| `tcp_starttls` | Upgrades an open `tcp_open` cleartext socket to TLS in place (STARTTLS / mid-stream TLS); later `tcp_send` steps on the handle go over TLS; result: `resp.upgraded`, `resp.protocol_version`, `resp.cipher_suite`, `resp.cert_subject`, `resp.error` |
 | `tcp_syn` | TCP SYN probe (port state) |
 | `udp_probe` | UDP datagram probe; result: `resp.response`, `resp.response_hex` |
 | `tls_check` | TLS version, cipher, certificate inspection |
 | `ssh_check` | SSH banner + auth methods |
 | `ssh_exec` | Authenticated SSH command |
 | `snmp_get` | SNMP v2c GET |
-| `match` | Regex match on a stored value (supports `negate`, `case_insensitive`, `condition`) |
+| `match` | Regex match on a stored value (supports `negate`, `case_insensitive`, `condition`; a `negate: true` match must carry a `condition:` proving its source was stored, else a failed request reads as "pattern absent") |
 | `script` | Arbitrary [Rhai](https://rhai.rs) expression |
 | `wait_oob` | Wait for an out-of-band callback |
 | `set_var` | Assign a context variable |
 | `sleep` | Pause between steps (`duration_ms`) |
 
 Expression helpers available in `match`/`script` include string/regex/byte functions, crypto
-(`md5`, `sha256`, `hmac_sha256`, `base64_*`), binary `pack`/`unpack`, and `rand_*`.
+(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex` over hex-encoded raw bytes, `base64_*`), binary `pack`/`unpack`, and `rand_*`.
 
 {: .note }
 > In `condition:` and `script` code, read a stored result with dot notation —
@@ -105,6 +113,10 @@ Expression helpers available in `match`/`script` include string/regex/byte funct
 > `resp_status` / `resp_body`: such a name is undefined — a `condition:` evaluates to
 > false and the step silently never runs, a `script` aborts the test. `scripts/check_feeds.py`
 > rejects it in `condition:`, `code:` and `source:`.
+>
+> A `condition:` is never `{{…}}`-interpolated: every variable is already in scope, so write
+> `body.contains(token)`, not `body.contains("{{token}}")` (a spliced-in value could rewrite the
+> expression). `scripts/check_feeds.py` rejects a template in a `condition:`.
 
 ## Automatic variables
 
@@ -119,6 +131,7 @@ Expression helpers available in `match`/`script` include string/regex/byte funct
 | `{{oob_enabled}}` | `true` when `--oob` is configured |
 | `{{cred_enabled}}` | `true` when the scan request carries `credentials`, `false` otherwise |
 | `{{cred_username}}` / `{{cred_password}}` / `{{cred_token}}` | The request's `credentials` fields — each set only when supplied |
+| `service_ports` | Map of every service in the scan request to its port, e.g. `#{telnet: 23, snmp: 161}` (first port per name; always set, empty without services). Read it in a `script`: `if "snmp" in service_ports { service_ports["snmp"] } else { 161 }` — for a feed that runs on one service but must reach another one of the same host |
 
 ## Authenticated feeds
 
@@ -148,7 +161,10 @@ replaced by `<redacted>` in every finding field and log line — as given, lower
 percent-encoded, and as the
 Basic-auth base64 of `username:password`. Any other encoding (hashes, JSON escaping, a
 custom `base64_encode` of something else) is not recognised, so never put credentials or
-values derived from them in evidence.
+values derived from them in evidence. Only the values a `{{…}}` template substitutes
+are redacted, never the words the feed itself wrote (a password `admin` leaves
+`/admin/admin.php` in a title alone), and a password or token shorter than 8 bytes is masked only
+as a whole token — not inside a longer word such as `administrator`.
 
 ## Confidence / QoD
 
@@ -224,6 +240,53 @@ shipped feed also names the dialect and flags legacy-only 2.x servers):
 
 When a later frame depends on a value from an earlier reply (challenge–response), use
 `tcp_open` / `tcp_send` / `tcp_close` instead and build the next `send_hex` in the `script`.
+
+**STARTTLS** — when a protocol switches to TLS mid-stream (SMTP/IMAP/POP3/FTP `STARTTLS`
+/ `AUTH TLS`, LDAP StartTLS, PostgreSQL `SSLRequest`, a vendor init frame…), do the
+cleartext part on a `tcp_open` socket, then `tcp_starttls` on the same `handle:`, then keep
+using `tcp_send` — it now writes and reads TLS records:
+
+```yaml
+- id: open
+  action: tcp_open
+  port: "{{port}}"
+  read_banner: true          # 220 greeting
+  timeout_secs: 5
+- id: ehlo
+  action: tcp_send
+  send: "EHLO noctis\r\n"
+  store_as: ehlo
+- id: ask
+  action: tcp_send
+  condition: "ehlo.responded && ehlo.response.contains(\"STARTTLS\")"
+  send: "STARTTLS\r\n"
+  store_as: ask
+- id: upgrade
+  action: tcp_starttls
+  condition: "ask.responded && ask.response.starts_with(\"220\")"
+  store_as: tls              # tls.upgraded, tls.protocol_version, tls.cert_subject…
+- id: over_tls
+  action: tcp_send
+  condition: "tls.upgraded"
+  send: "EHLO noctis\r\n"
+  store_as: secure
+```
+
+The handshake accepts any certificate (as `tls: true` does) and is bounded by the step's
+`timeout_secs`. It runs `on_failure` (with `resp.error` set) when the handle is unknown,
+already TLS (the socket is then kept as it was) or the handshake fails — a failed handshake
+drops the handle. Gate later steps on `tls.upgraded`.
+
+**Reply timing** (`tcp_dialogue`, `tcp_send`, `tcp_open` with `read_banner: true`): each
+read waits up to the step's `timeout_secs` (default 10) for the **first** reply byte, then
+stops after a 500 ms idle gap, EOF or 64 KiB. A slow server is therefore read without a
+"wait then re-read" step, but a read that gets no reply costs the full `timeout_secs` (a
+peer that closes ends it at once; `tcp_open` uses `timeout_secs` for the connect and again
+for the greeting). Keep it short on drain reads and on greeting reads of feeds that run on
+`unknown` ports. A
+timing proof that needs a read to come back *before* a delayed reply (sleep injection) sets
+a short `timeout_secs` (e.g. `1`) on that read — see
+`tests/vulnerabilities/spamass-milter/CVE-2010-1132.yaml`.
 
 ## Validate a feed
 

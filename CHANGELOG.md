@@ -1,6 +1,72 @@
 # Changelog
 
 All notable changes to noctis are documented here.
+## [0.5.0] — 2026-12-05
+
+### Bug fixes
+
+- **feeds:** Guard http-security-headers negated matches on probe status (#2285)
+- **CVE-2017-12149:** JBoss ReadOnlyAccessFilter — in-band deserialization proof (#2289)
+
+### Features
+
+- **CVE-2013-3215:** VTiger CRM — SOAP validateSession() empty-session authentication bypass (#2234)
+- **CVE-2013-7137:** Burden — burden_user_rememberme cookie authentication bypass (#2235)
+- **CVE-2014-1903:** FreePBX — admin/config.php API handler arbitrary PHP function call (#2236)
+- **babygekko:** BabyGekko login-form XSS (CVE-2012-5700) + index.php app LFI (CVE-2012-5699) (#2237)
+- **CVE-2014-5082:** Sphider — admin.php site_id SQL injection (#2238)
+- **CVE-2014-4741:** Artifectx xClassified — ads.php 'catid' SQL injection (#2239)
+- **CVE-2005-4875:** TYPO3 — misc/phpcheck debug script information disclosure (#2241)
+- **CVE-2014-9095:** Raritan Power IQ — /license/records sort SQL injection (#2243)
+- **CVE-2014-2847:** Construtiva CIS Manager — default.asp 'TroncoID' SQL injection (#2244)
+- **CVE-2014-1854:** WordPress AdRotate — clicktracker.php track SQL injection (#2245)
+- **CVE-2013-7034:** LiveZilla — livezilla cookie PHP object injection (#2246)
+- **CVE-2014-8363, CVE-2014-8364:** WordPress Spreadsheet (wpSS) — ss_handler.php ss_id SQL injection + XSS (#2247)
+- **CVE-2014-4960:** Joomla YouTube Gallery — listid SQL injection (#2248)
+- **CVE-2014-4307, CVE-2014-4306:** WebTitan — categories-x.php sortkey SQLi + logs-x.php path traversal (#2249)
+- **CVE-2014-9173:** WordPress Google Doc Embedder — view.php gpid SQL injection (#2250)
+- **CVE-2013-10033:** Kimai — db_restore.php unauthenticated backup utility (#2251)
+- **CVE-2014-6037:** ManageEngine EventLog Analyzer — agentUpload zip traversal JSP upload (#2253)
+- **CVE-2014-4725:** WordPress MailPoet Newsletters — unauthenticated theme upload RCE (#2252)
+- **CVE-2014-2081:** VTLS Virtua — InfoStation.cgi login SQL injection (#2254)
+- **CVE-2008-7155:** NetRisk — change_submit.php unauthenticated password change (#2255)
+- **CVE-2009-1503:** Tiger DMS — login.php SQL injection authentication bypass (#2257)
+- **CVE-2009-4427:** PhpLDAPadmin — cmd.php cmd local file inclusion (#2256)
+- **CVE-2009-1670:** TCPDB — user/index.php administration page without authentication (#2258)
+- **CVE-2009-3702:** PHP-Calendar — update08.php / update10.php configfile file inclusion (#2259)
+- **CVE-2008-6189:** GForge — 'offset' parameter stacked-query SQL injection (#2260)
+- **CVE-2009-1658:** Realty Web-Base — admin/admin.php SQL injection authentication bypass (#2261)
+- **pixie-cms:** Referer SQL injection (CVE-2009-1066) + x reflected XSS (CVE-2009-1067) (#2262)
+- **CVE-2008-2633:** Joomla! JoomRadio — id UNION SQL injection (#2263)
+- **CVE-2007-5233:** Deonix Web Template Management — readmore id UNION SQL injection (#2264)
+- **CVE-2008-6104:** A4Desk Event Calendar — admin/index.php eventid UNION SQL injection (#2265)
+- **CVE-2009-0727:** Taifajobs — jobdetails.php jobid UNION SQL injection (#2266)
+- **CVE-2009-0451:** SkaLinks — admin login / adminname cookie SQL injection auth bypass (#2267)
+- **CVE-2009-2557:** Admin News Tools — system/download.php fichier directory traversal (#2268)
+- **CVE-2008-6425:** ComicShout — news.php news_id UNION SQL injection (#2269)
+- **CVE-2009-0448:** Syntax Desktop — preview.php synTarget directory traversal (#2270)
+- **CVE-2008-7047, CVE-2008-7049:** NatterChat — admin/home.asp access + login.asp SQLi (#2271)
+- **CVE-2009-3541:** PHPGenealogie — CoupleDB.php DataDirectory remote file inclusion (#2272)
+- **CVE-2009-2618:** MDPro — Surveys (polls) module pollID UNION SQL injection (#2273)
+- **CVE-2009-1510:** KoschtIT Image Gallery — ki_base file directory traversal (#2274)
+- **CVE-2009-3062:** PHP Live! — message_box.php deptid SQL injection (#2275)
+- **CVE-2008-6368:** Chipmunk Guestbook — index.php start SQL injection (#2277)
+- **CVE-2009-4889:** PHP-Fusion Book Panel — books.php bookid SQL injection (#2276)
+- **CVE-2009-2176:** Fuzzylime (cms) — confirm.php / display.php local file inclusion (#2278)
+- **CVE-2009-3510:** LinkSpheric — viewListing.php listID SQL injection (#2279)
+- **CVE-2008-7087:** OpenPro — LIBPATH remote file inclusion (#2280)
+- **nullam-blog:** Nullam Blog 0.1.2 — p/s file read, register SQLi, error-page XSS (CVE-2009-3664/3665/3666) (#2281)
+- **CVE-2008-3861:** PhpMyRealty — pages.php / search.php UNION SQL injection (#2284)
+- **CVE-2009-1486:** Flatchat — pmscript.php local file inclusion (#2282)
+- **CVE-2003-0286:** Snitz Forums 2000 — register.asp SQL injection (#2283)
+- **CVE-2009-4204, CVE-2009-4205:** Flashlight Free Edition — read.php SQLi + admin.php LFI (#2286)
+- **CVE-2009-4082:** Outreach Project Tool — Forum_Include CRM_path remote file inclusion (#2288)
+- **CVE-2009-2762:** WordPress wp-login.php key[] password reset bypass (#2287)
+- **CVE-2009-0825:** TinX/cms — system/rss.php id SQL injection (#2291)
+- **CVE-2009-2262:** MyioSoft AjaxPortal — install/di.php pathtoserverdata remote file inclusion (#2293)
+- **CVE-2009-4360:** XOOPS Content module — index.php id SQL injection (#2295)
+- `noctis feeds update` + cargo-first README/site and SEO (#2292)
+
 ## [0.4.0] — 2026-12-03
 
 ### Bug fixes

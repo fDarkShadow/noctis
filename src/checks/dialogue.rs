@@ -16,14 +16,12 @@ use serde::{Deserialize, Serialize};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tokio::time::timeout;
-use tokio_rustls::TlsConnector;
-
-use rustls::pki_types::ServerName;
 
 use super::tcp::insecure_client_config;
 use crate::error::{NoctisError, Result};
 
 /// Idle gap that marks the end of one reply (line protocols keep the socket open).
+/// The first byte of a reply may take up to the step's `timeout_secs`.
 const READ_IDLE_MS: u64 = 500;
 /// Hard cap on bytes accumulated for a single reply.
 const MAX_REPLY_BYTES: usize = 64 * 1024;
@@ -45,12 +43,21 @@ fn to_text(bytes: &[u8]) -> String {
     String::from_utf8_lossy(bytes).trim_end().to_string()
 }
 
-/// Read until no more bytes arrive for `READ_IDLE_MS`, EOF, or the byte cap.
-async fn read_reply<S: AsyncReadExt + Unpin>(stream: &mut S) -> Option<Vec<u8>> {
+/// Read one reply: wait up to `first_wait` for the first byte, then read until
+/// no more bytes arrive for `READ_IDLE_MS`, EOF, or the byte cap.
+async fn read_reply<S: AsyncReadExt + Unpin>(
+    stream: &mut S,
+    first_wait: Duration,
+) -> Option<Vec<u8>> {
     let mut acc = Vec::new();
     let mut chunk = [0u8; 4096];
     loop {
-        match timeout(Duration::from_millis(READ_IDLE_MS), stream.read(&mut chunk)).await {
+        let wait = if acc.is_empty() {
+            first_wait
+        } else {
+            Duration::from_millis(READ_IDLE_MS)
+        };
+        match timeout(wait, stream.read(&mut chunk)).await {
             Ok(Ok(0)) => break, // EOF
             Ok(Ok(n)) => {
                 acc.extend_from_slice(&chunk[..n]);
@@ -59,7 +66,7 @@ async fn read_reply<S: AsyncReadExt + Unpin>(stream: &mut S) -> Option<Vec<u8>> 
                 }
             }
             Ok(Err(_)) => break, // read error
-            Err(_) => break,     // idle timeout → reply complete
+            Err(_) => break,     // no first byte in time, or idle gap → reply complete
         }
     }
     if acc.is_empty() {
@@ -81,9 +88,10 @@ async fn converse<S: AsyncReadExt + AsyncWriteExt + Unpin>(
     commands: &[String],
     line_ending: &str,
     send_hex: Option<&[u8]>,
+    first_wait: Duration,
 ) -> Exchange {
     let banner = if read_banner {
-        read_reply(stream).await
+        read_reply(stream, first_wait).await
     } else {
         None
     };
@@ -91,7 +99,7 @@ async fn converse<S: AsyncReadExt + AsyncWriteExt + Unpin>(
     if let Some(frame) = send_hex {
         // Binary mode: one raw frame, one reply.
         if stream.write_all(frame).await.is_ok() {
-            replies.push(read_reply(stream).await.unwrap_or_default());
+            replies.push(read_reply(stream, first_wait).await.unwrap_or_default());
         }
     } else {
         for cmd in commands {
@@ -99,7 +107,7 @@ async fn converse<S: AsyncReadExt + AsyncWriteExt + Unpin>(
             if stream.write_all(line.as_bytes()).await.is_err() {
                 break;
             }
-            replies.push(read_reply(stream).await.unwrap_or_default());
+            replies.push(read_reply(stream, first_wait).await.unwrap_or_default());
         }
     }
     Exchange { banner, replies }
@@ -135,18 +143,40 @@ pub async fn run(
     };
 
     let send_hex = send_hex.as_deref();
+    let first_wait = super::raw_socket::first_byte_wait(timeout_secs);
     let ex = if use_tls {
-        let connector = TlsConnector::from(Arc::new(insecure_client_config()?));
-        let server_name = ServerName::try_from(host.to_string())
-            .map_err(|e| NoctisError::Tcp(format!("invalid host for TLS SNI: {e}")))?;
-        let mut stream = connector
-            .connect(server_name, tcp)
+        // rustls first, then the legacy OpenSSL stack on a new connection (#2446).
+        let limit = Duration::from_secs(timeout_secs);
+        let reconnect = || async {
+            timeout(limit, TcpStream::connect(&addr))
+                .await
+                .map_err(|_| NoctisError::Tcp(format!("connect timeout: {addr}")))?
+                .map_err(|e| NoctisError::Tcp(format!("connect {addr}: {e}")))
+        };
+        let config = Arc::new(insecure_client_config()?);
+        let mut stream = super::legacy_tls::connect(tcp, host, config, Some(limit), reconnect)
             .await
             .map_err(|e| NoctisError::Tcp(format!("TLS handshake {addr}: {e}")))?;
-        converse(&mut stream, read_banner, &commands, &line_ending, send_hex).await
+        converse(
+            &mut stream,
+            read_banner,
+            &commands,
+            &line_ending,
+            send_hex,
+            first_wait,
+        )
+        .await
     } else {
         let mut stream = tcp;
-        converse(&mut stream, read_banner, &commands, &line_ending, send_hex).await
+        converse(
+            &mut stream,
+            read_banner,
+            &commands,
+            &line_ending,
+            send_hex,
+            first_wait,
+        )
+        .await
     };
 
     // Text views (lossy) for line protocols and ASCII markers inside binary replies.
@@ -187,6 +217,27 @@ pub async fn run(
 
 #[cfg(test)]
 mod tests {
+    /// `tcp_dialogue` over TLS reaches a TLS 1.0-only server (#2446).
+    #[tokio::test]
+    async fn tls_dialogue_falls_back_to_legacy_stack() {
+        use crate::checks::legacy_tls::test_server::{spawn, Mode};
+        let port = spawn(Mode::Tls10).await;
+        let r = run(
+            "127.0.0.1",
+            port,
+            true,
+            false,
+            vec!["PING".to_string()],
+            "\n".to_string(),
+            None,
+            5,
+        )
+        .await
+        .unwrap();
+        assert!(r.connected);
+        assert_eq!(r.responses, vec!["PONG-LEGACY".to_string()]);
+    }
+
     use super::*;
     use tokio::io::AsyncWriteExt;
     use tokio::net::TcpListener;
@@ -307,5 +358,47 @@ mod tests {
         assert!(hex.contains("646174616261736573"));
         // ASCII marker survives in the lossy transcript too
         assert!(r.transcript.contains("databases"));
+    }
+
+    /// Greets at once, then answers each line only after `delay_ms` (#1417).
+    async fn slow_reply_server(delay_ms: u64) -> std::net::SocketAddr {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            while let Ok((mut sock, _)) = listener.accept().await {
+                let _ = sock.write_all(b"220 ready\r\n").await;
+                let mut buf = [0u8; 1024];
+                while let Ok(n) = sock.read(&mut buf).await {
+                    if n == 0 {
+                        break;
+                    }
+                    tokio::time::sleep(Duration::from_millis(delay_ms)).await;
+                    if sock.write_all(b"250 slow ok\r\n").await.is_err() {
+                        break;
+                    }
+                }
+            }
+        });
+        addr
+    }
+
+    #[tokio::test]
+    async fn slow_first_reply_byte_is_awaited() {
+        let addr = slow_reply_server(1200).await;
+        for send_hex in [None, Some(vec![0x01, 0x02])] {
+            let r = run(
+                &addr.ip().to_string(),
+                addr.port(),
+                false,
+                true,
+                vec!["NOOP".into()],
+                "\r\n".into(),
+                send_hex,
+                3,
+            )
+            .await
+            .unwrap();
+            assert!(r.transcript.contains("250 slow ok"), "{r:?}");
+        }
     }
 }

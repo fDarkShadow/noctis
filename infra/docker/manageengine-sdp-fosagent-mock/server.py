@@ -13,6 +13,7 @@ Run-time knobs for the vuln mode (inventory container_env):
                                strict Tomcat connector — only %5c-encoded payloads pass
 """
 import os
+import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -22,6 +23,9 @@ VULN_MODE = os.environ.get("SDP_MODE", "patched") == "vuln"
 TARGET_OS = os.environ.get("SDP_OS", "windows").lower()
 VULN_ENDPOINTS = os.environ.get("SDP_VULN_ENDPOINTS", "both").lower()
 REJECT_RAW_BACKSLASH = os.environ.get("SDP_REJECT_RAW_BACKSLASH", "0") == "1"
+
+# Base directory of the replication servlets (drive root = "/" on Windows).
+BASE_DIR = "/opt/manageengine/servicedesk/fosagent/repl"
 
 WIN_INI = (
     "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n"
@@ -47,9 +51,12 @@ def _resolve(raw):
         return ""  # no real traversal component on Linux → file not found
     if ".." not in norm:
         return None  # in-base file: not relevant to the probe
-    if TARGET_OS == "windows" and norm.endswith("windows/win.ini"):
+    # Resolve against the servlet's base directory: only the real OS file
+    # exists, so a traversal into a missing directory finds nothing.
+    resolved = posixpath.normpath(posixpath.join(BASE_DIR, norm))
+    if TARGET_OS == "windows" and resolved == "/windows/win.ini":
         return WIN_INI
-    if TARGET_OS == "linux" and norm.endswith("etc/passwd"):
+    if TARGET_OS == "linux" and resolved == "/etc/passwd":
         return PASSWD
     return ""  # traversal to a file that does not exist on this OS
 

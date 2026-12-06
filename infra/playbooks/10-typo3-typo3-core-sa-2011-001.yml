@@ -1,0 +1,9 @@
+- name: "TYPO3-CORE-SA-2011-001 — typo3"
+  hosts: typo3_core_sa_2011_001
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2011-4628"
+    expected_cves: ["CVE-2011-4626", "CVE-2011-4627", "CVE-2011-4628", "CVE-2011-4629", "CVE-2011-4630", "CVE-2011-4631", "CVE-2011-4632", "CVE-2011-4901", "CVE-2011-4902", "CVE-2011-4903"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/typo3/typo3-core-sa-2011-001.yaml"
+  roles:
+    - common_docker

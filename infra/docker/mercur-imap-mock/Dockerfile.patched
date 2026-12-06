@@ -1,0 +1,4 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV MERCUR_MODE=patched
+EXPOSE 143

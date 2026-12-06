@@ -23,6 +23,35 @@
       ansible.builtin.set_fact:
         target_port: "{{ free_port_reg.stdout | int }}"
 
+    # extra_services (optional, per inventory host): a list of
+    # {service, protocol, container_port}. Each gets its own free host port, is
+    # published like target_port and added to the request's "services", so a feed
+    # running on target_service can reach it through the `service_ports` context
+    # var (e.g. a Telnet feed that reads the device's SNMP agent on 161/udp).
+    - name: "{{ cve_id }} — Find free host ports for extra services"
+      ansible.builtin.command:
+        cmd: >-
+          python3 -c
+          "import socket; s=socket.socket(socket.AF_INET,
+          socket.SOCK_DGRAM if '{{ item.protocol | default('tcp') }}' == 'udp' else socket.SOCK_STREAM);
+          s.bind(('',0)); print(s.getsockname()[1]); s.close()"
+      register: _extra_free_ports
+      changed_when: false
+      throttle: 1
+      loop: "{{ extra_services | default([]) }}"
+
+    - name: "{{ cve_id }} — Set extra service ports"
+      ansible.builtin.set_fact:
+        _extra_services: >-
+          {{ _extra_services | default([]) + [item.item | combine({'host_port': item.stdout | int})] }}
+        _extra_service_req: >-
+          {{ _extra_service_req | default([]) + [{
+               'port': item.stdout | int,
+               'service': item.item.service,
+               'protocol': item.item.protocol | default('tcp')
+             }] }}
+      loop: "{{ _extra_free_ports.results | default([]) }}"
+
     # container_extra_ports (optional, per inventory host): extra container TCP
     # ports published on the SAME fixed host port, for feeds that must reach a
     # hardcoded secondary port (e.g. the vsftpd 2.3.4 backdoor shell on 6200).
@@ -38,6 +67,20 @@
         timeout: 45
       loop: "{{ container_extra_ports | default([]) }}"
 
+    # Same wait for container_extra_udp_ports: wait_for is TCP-only, so try to
+    # bind the UDP port until the previous host's container has released it.
+    - name: "{{ cve_id }} — Wait for fixed extra UDP ports to be free"
+      ansible.builtin.command:
+        cmd: >-
+          python3 -c "import socket; s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM);
+          s.bind(('127.0.0.1', {{ item | int }})); s.close()"
+      register: _udp_free
+      until: _udp_free.rc == 0
+      retries: 45
+      delay: 1
+      changed_when: false
+      loop: "{{ container_extra_udp_ports | default([]) }}"
+
     - name: "{{ cve_id }} — Start container {{ container_name }}"
       ansible.builtin.command:
         cmd: >-
@@ -46,6 +89,8 @@
           --network {{ container_network }}
           -p 127.0.0.1:{{ target_port }}:{{ container_port | default(80) }}/{{ target_protocol | default('tcp') }}
           {% for p in (container_extra_ports | default([])) %}-p 127.0.0.1:{{ p }}:{{ p }}/tcp {% endfor %}
+          {% for p in (container_extra_udp_ports | default([])) %}-p 127.0.0.1:{{ p }}:{{ p }}/udp {% endfor %}
+          {% for e in (_extra_services | default([])) %}-p 127.0.0.1:{{ e.host_port }}:{{ e.container_port }}/{{ e.protocol | default('tcp') }} {% endfor %}
           {% for k, v in (container_env | default({})).items() %}-e {{ (k ~ '=' ~ v) | quote }} {% endfor %}
           {{ docker_image }}
       changed_when: true
@@ -101,7 +146,7 @@
                   "service": target_service,
                   "protocol": target_protocol | default('tcp')
                 }
-              ],
+              ] + (_extra_service_req | default([])),
               "tests": [feed_path],
               "concurrency": 5
             }
