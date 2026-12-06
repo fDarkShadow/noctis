@@ -561,6 +561,7 @@
   "micollab/CVE-2024-41713.yaml": "1e4a47f1a6e4687f483091f1e4cddcdad6c2cec6cf45a2ab1827da814669a510",
   "microfocus-obr/CVE-2021-22502.yaml": "9ffd6446e190894b1165a797e7a2f6049eefcf9f0842a9fb702bab87bd315e99",
   "microsoft-httpsys/CVE-2015-1635.yaml": "2f5c24144fa16de328ddc4d71a6c6cfa51cf1d07045254939490d7a0a40516f0",
+  "microsoft-iis/CVE-2000-0884.yaml": "7fdc3480425e02d4cc92b061ef8ce772b3300a75866831b587bbfefeb1835bd1",
   "microsoft-iis/CVE-2001-0500.yaml": "73b2533d77785730893c2baa6135a4df0fec959b0113f9e51d8fbc8de1189348",
   "microsoft-iis/CVE-2002-0148.yaml": "7dc1691714a5e893d05d6945b78b3edfc7a1b18635b36c3a177019ca4ff707ed",
   "microsoft-iis/CVE-2009-1535.yaml": "d0e35b8b4316b21684e569fd9f71daae7fac50cba6dae22dab46c8f9afae8f61",
