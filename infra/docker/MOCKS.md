@@ -14,6 +14,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## a4desk-event-calendar-mock
 - a4desk-event-calendar/CVE-2008-6104
 
+## acc-tigris-telnet-mock
+- acc-tigris/CVE-1999-0383
+
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
