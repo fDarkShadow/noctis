@@ -1,0 +1,10 @@
+---
+- name: "cgiwrap-cross-site-access — Cobalt RaQ cgiwrap cross-site script execution"
+  hosts: cgiwrap_cross_site_access
+  gather_facts: false
+  vars:
+    cve_id: "CVE-1999-1530, CVE-2000-0431"
+    expected_cves: ["CVE-1999-1530", "CVE-2000-0431"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cobalt-raq/cgiwrap-cross-site-access.yaml"
+  roles:
+    - common_docker

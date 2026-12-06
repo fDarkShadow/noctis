@@ -1,0 +1,132 @@
+# Cobalt RaQ 2/3 cgiwrap — cross-site script execution (CVE-1999-1530, CVE-2000-0431)
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/cgiwrap.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.10041, GPL-2.0-only).
+#
+# The Cobalt RaQ 2/3 shipped a modified cgiwrap (/cgi-bin/cgiwrap) that does
+# not properly identify the user a script runs as (CVE-1999-1530: an
+# administrator of one virtual site can read or modify another site's data),
+# and files uploaded through FrontPage get ownership/permissions that let a
+# user bypass cgiwrap and modify files (CVE-2000-0431). Standard cgiwrap
+# builds are not affected. NVD only scores both in CVSS v2 (3.6 and 7.5);
+# the feed takes the higher one.
+#
+# CVE mapping: neither flaw can be proven remotely without a valid site
+# account (1530 needs a site administrator, 0431 a FrontPage upload), and the
+# NASL itself only asks http_is_cgi_installed_ka() whether "<dir>/cgiwrap"
+# exists in "/", /cgi-bin and /scripts. The feed therefore stays a component
+# presence check at QoD 70. It also probes /cgiwrapDir/, the ScriptAlias the
+# RaQ uses for cgiwrap (cgiwrap doc/faq, "cgiwrapd on a Cobalt RaQ"), which
+# the NASL misses.
+#
+# Better than the NASL (fewer false positives): instead of "the URL exists",
+# the reply must be cgiwrap's own error page. Called with no user/script,
+# every cgiwrap build answers through MSG_Error_General() (fetch.c,
+# "Couldn't find user and script name, check your URL.", or "Error executing
+# script" with CONF_QUIET_ERRORS) under the title "CGIWrap Error: ..."
+# (msgs.c, MSG_HTML_Header / MSG_Plain_Header). A random sibling name in the
+# same directory is requested as a control: it must answer and must NOT
+# carry that title, so a honeypot or catch-all host that returns the same
+# page everywhere is not reported (fail-closed when the control gets no
+# reply).
+uid: 7e6ea03b-8809-4834-b918-ab5a382cd1e2
+name: "Cobalt RaQ cgiwrap cross-site script execution (CVE-1999-1530, CVE-2000-0431)"
+description: |
+  Checks for cgiwrap, the CGI wrapper that the Cobalt RaQ 2 and RaQ 3 server
+  appliances shipped in a modified build. That build does not properly
+  identify the user a script runs as, so the administrator of one hosted
+  site can read or modify another site's files (CVE-1999-1530), and files
+  uploaded through FrontPage let users bypass cgiwrap and modify files
+  (CVE-2000-0431). The test requests /cgiwrap, /cgi-bin/cgiwrap,
+  /scripts/cgiwrap and /cgiwrapDir/cgiwrap (the RaQ layout) without a
+  user or script name and reports the first one that answers HTTP 200
+  with cgiwrap's own "CGIWrap Error" page, while a random file name in
+  the same directory answers without that page (so servers returning the
+  same page everywhere are not reported). Only read-only GET requests are
+  sent. Standard cgiwrap builds are not affected
+  by these flaws, so a finding on a non-Cobalt server should be confirmed.
+cves: [CVE-1999-1530, CVE-2000-0431]
+cvss: 7.5
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [cobalt, sun, raq, cgiwrap, cgi]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-1999-1530"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2000-0431"
+  - "https://github.com/cgiwrap/cgiwrap"
+
+steps:
+  # Random sibling name for the honeypot / catch-all control.
+  - id: mint-control
+    action: script
+    code: '"noctis" + rand_hex(8)'
+    store_as: ctl
+
+  # One loop group per CGI directory: reset the stored results first, so a
+  # request that fails leaves no value from the previous directory behind.
+  - id: reset-page
+    action: script
+    code: '#{ status: 0, body: () }'
+    store_as: page
+    loop:
+      over: ["/", "/cgi-bin/", "/scripts/", "/cgiwrapDir/"]
+      var: dir
+
+  - id: reset-control
+    action: script
+    code: '#{ status: 0, body: () }'
+    store_as: control
+
+  - id: probe-cgiwrap
+    action: http_request
+    method: GET
+    path: "{{dir}}cgiwrap"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: probe-control
+    action: http_request
+    method: GET
+    path: "{{dir}}{{ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "page.status == 200"
+    store_as: control
+
+  # Fixed verdict string as the match source, so no page content reaches the
+  # finding.
+  - id: verdict
+    action: script
+    code: |
+      let v = "";
+      if page.status == 200 && type_of(page.body) == "string"
+         && page.body.contains("CGIWrap Error") {
+        let ctl_ok = control.status > 0
+          && !(type_of(control.body) == "string" && control.body.contains("CGIWrap Error"));
+        if ctl_ok { v = "CGIWRAP_PRESENT"; }
+      }
+      v
+    store_as: verdict
+
+  - id: cgiwrap-present
+    action: match
+    source: verdict
+    pattern: '^CGIWRAP_PRESENT$'
+    on_match:
+      finding:
+        title: "cgiwrap installed ({{dir}}cgiwrap) — Cobalt RaQ CVE-1999-1530 / CVE-2000-0431"
+        description: "{{dir}}cgiwrap answered HTTP 200 with cgiwrap's own \"CGIWrap Error\" page, while a random file name in the same directory did not. The cgiwrap build shipped with the Cobalt RaQ 2 and RaQ 3 does not properly identify the user a script runs as, letting one hosted site's administrator read or modify another site's data (CVE-1999-1530), and lets FrontPage uploads bypass cgiwrap (CVE-2000-0431). Standard cgiwrap builds are not affected: confirm that the server is a Cobalt RaQ."
+        remediation: "Apply Cobalt's cgiwrap security update for the RaQ 2/RaQ 3, or remove /cgi-bin/cgiwrap if virtual sites do not need it. The RaQ appliances are end-of-life: replace them."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}cgiwrap returned HTTP 200 with the \"CGIWrap Error\" page; control GET {{dir}}{{ctl}} answered without it"
+      stop: true

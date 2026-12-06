@@ -132,6 +132,7 @@ group "default" {
     "clipbucket-mock",
     "cms-made-simple-mock",
     "cmsqlite-mock",
+    "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
     "codesys-mock",
     "cohu-camera-mock",
@@ -2129,6 +2130,15 @@ target "cmsqlite-mock" {
   context    = "../docker/cmsqlite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cmsqlite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cobalt-raq-cgiwrap-mock" {
+  name       = "cobalt-raq-cgiwrap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cobalt-raq-cgiwrap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cobalt-raq-cgiwrap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
