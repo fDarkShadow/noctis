@@ -414,6 +414,7 @@ group "default" {
     "livelycart-mock",
     "livewire-mock",
     "livezilla-mock",
+    "lm-starmail-mock",
     "loadmaster-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
@@ -4556,6 +4557,15 @@ target "livezilla-mock" {
   context    = "../docker/livezilla-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/livezilla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lm-starmail-mock" {
+  name       = "lm-starmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lm-starmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lm-starmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
