@@ -15,6 +15,8 @@ WOWBB_MODE:
   vuln         WowBB 1.62 on MySQL 4.1+ — boolean branch (QoD 97).
   vuln_mysql40 WowBB 1.62 on MySQL 4.0 (no subqueries: any SELECT inside
                sort_by is a syntax error) — quote branch (QoD 75).
+  anyerror     not vulnerable: errors on every sort_by value (sort_by=1 too)
+               but not on the default list — must stay clean.
   alwayserror  not vulnerable: a broken install whose member list always
                prints the SQL error, control included — must stay clean.
   patched      sort_by restricted to known columns (anything else falls back
@@ -45,7 +47,9 @@ ROWS = ("<TABLE><TR><TD>admin</TD><TD>12</TD></TR>"
 
 def query_error(sort_by):
     """MySQL error text for `... ORDER BY <sort_by> ASC`, or None when valid."""
-    if sort_by in COLUMNS:
+    if MODE == "anyerror":
+        return "Unknown column '%s' in 'order clause'" % sort_by[:40]
+    if sort_by in COLUMNS or re.fullmatch(r"[1-4]", sort_by):
         return None
     m = BOOL_RE.match(sort_by)
     if m and MODE != "vuln_mysql40":
@@ -78,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
         qs = parse_qs(url.query, keep_blank_values=True)
         letter = qs.get("letter", [""])[0]
         sort_by = qs.get("sort_by", ["user_name"])[0]
-        if MODE == "patched" and sort_by not in COLUMNS:
+        if MODE == "patched" and sort_by not in COLUMNS and not re.fullmatch(r"[1-4]", sort_by):
             sort_by = "user_name"
         query = ("SELECT user_id, user_name, user_joined, user_posts FROM wowbb_users "
                  "WHERE user_name LIKE '%s%%' ORDER BY %s ASC" % (letter, sort_by))
