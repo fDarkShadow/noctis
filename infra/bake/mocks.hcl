@@ -3,6 +3,7 @@
 
 group "default" {
   targets = [
+    "4images-mock",
     "a-blog-mock",
     "a4desk-event-calendar-mock",
     "acc-tigris-telnet-mock",
@@ -1038,6 +1039,15 @@ target "py-mock-base" {
   context    = "../docker/_base/python-mock"
   dockerfile = "Dockerfile"
   tags       = ["noctis/py-mock-base:latest"]
+}
+
+target "4images-mock" {
+  name       = "4images-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/4images-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/4images-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "a-blog-mock" {

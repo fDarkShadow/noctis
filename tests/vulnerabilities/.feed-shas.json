@@ -1,4 +1,5 @@
 {
+  "4images/CVE-2006-0899.yaml": "8bc32858681bfc2e7ab4e43bdbcf930ec968a03c5fce7afbaf16331a15296110",
   "a-blog/CVE-2010-4917.yaml": "5745b6ac52ff2c1d30c7374afe715f9bf7a91d4089ab29da52ddbcdfd08f77fd",
   "a4desk-event-calendar/CVE-2008-6104.yaml": "a428fe2366048874f4dc1ecb43d3e87717a8db77521ffedc0c5830449ff1469c",
   "acc-tigris/CVE-1999-0383.yaml": "49524113e9d8b819a539dd142395a0e7fd34439cc5546b7f20e0cf5c03f4a9ce",
