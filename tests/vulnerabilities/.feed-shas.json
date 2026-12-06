@@ -809,6 +809,7 @@
   "phpunit/CVE-2017-9841.yaml": "a4d8b5f8bda28b06b747104b703ac45076f077b1c524b5f4445dea6efbacede7",
   "phpwebthings/forum-sqli.yaml": "69e00387a63c53e2990af04a548a2f0b7761c6cb2c0ff6776641fce720b3e7b1",
   "phpwiki/CVE-2014-5519.yaml": "3ae5fcef300ae516c1d4ec172db6f7866b3546296b3b2fe175997442b77f5c0b",
+  "phux-download-manager/CVE-2012-0980.yaml": "1a00e1bd0444c0ec3442608f1d1c9aa49768e131a4b8f87e866281b335ec5df0",
   "pirelli/pirelli-age-mb-default-credentials.yaml": "bf764ef9442bd0841904662f46c0368d90df9536b1021a0c15ee8c9d16dbb403",
   "piwigo/CVE-2013-1469.yaml": "c46d6d1e36159becc8a15ad4b86bc3860edeee8da651aa99e1da737b885ce33c",
   "piwigo/CVE-2014-9115.yaml": "317a8492a392a26336b6d9ec95e8065e1eb456831dc36371fb07d4b03cbfef62",
