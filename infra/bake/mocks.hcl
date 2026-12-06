@@ -797,6 +797,7 @@ group "default" {
     "tomcat-12617-mock",
     "tomcat-admin-mock",
     "tomcat-ajp-mock",
+    "tomcat-invoker-mock",
     "tomcat-jk-mock",
     "tomcat-put-mock",
     "torrenttrader-mock",
@@ -7984,6 +7985,15 @@ target "tomcat-ajp-mock" {
   context    = "../docker/tomcat-ajp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-ajp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-invoker-mock" {
+  name       = "tomcat-invoker-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-invoker-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-invoker-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

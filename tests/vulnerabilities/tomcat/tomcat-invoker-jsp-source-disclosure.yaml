@@ -1,0 +1,233 @@
+# Apache Tomcat 4.x JSP source disclosure through the invoker servlet —
+# CVE-2002-1148, CVE-2002-1394
+#
+# Tomcat 4.0.x / 4.1.x map the invoker servlet on /servlet/* (globally in conf/web.xml
+# up to 4.1.10, and in the examples webapp's own web.xml). The invoker loads a servlet
+# by class name or by registered name and hands it the rest of the path:
+#   - /servlet/org.apache.catalina.servlets.DefaultServlet/<file>  — the default
+#     (static file) servlet loaded by class name serves the raw source of <file>,
+#     JSPs included. Tomcat 4.0.4, 4.1.10 and earlier — CVE-2002-1148.
+#   - /servlet/default/<file> — the same servlet invoked by its registered name
+#     "default" bypasses the 4.0.5 / 4.1.12 class-name check (Tomcat bug 13365,
+#     example URL /examples/servlet/default/jsp/snp/snoop.jsp). Tomcat 4.0.5 and
+#     earlier, and 4.1.12 with the invoker enabled — CVE-2002-1394.
+#
+# Detection: for each JSP that a stock Tomcat 4 ships (ROOT /index.jsp in 4.1.x, the
+# examples webapp's jsp/snp/snoop.jsp and jsp/num/numguess.jsp in 4.0.x and 4.1.x), both
+# invoker URLs are requested in that JSP's context. A URL is a proof when it answers 200
+# with JSP source syntax (<%@ / <%= / <% … %> or a <jsp:…> action). A control request
+# then fetches the same JSP normally: a server that sends JSP source there too (a server
+# that does not run JSPs, a honeypot, a catch-all) is not reported. Each finding names
+# the CVE of the URL that disclosed the source; read-only, the file is only downloaded.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/tomcat_source_exposure.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.11176, GPL-2.0-only): same class-name URL and the same
+# "<%@" source marker. Differences (detection improvements):
+#   - the NVT tries only /index.jsp and only "<%@": Tomcat 4.0.x ships no ROOT index.jsp
+#     and the 4.1.x ROOT index.jsp holds no "<%@" (only <%= … %>), so a stock install
+#     was missed; the examples JSPs and every JSP tag form are checked here;
+#   - the CVE-2002-1394 by-name URL /servlet/default/ is probed too (4.0.5, which the
+#     class-name URL no longer reaches);
+#   - the NVT's fallback ("200 + Server: Apache Tomcat/4.") reported any Tomcat 4.0.x that
+#     answered 200 without showing any source (and, written as a literal "4\." string,
+#     never matched); it is dropped — a finding always holds disclosed source;
+#   - a direct-fetch control rejects servers that show JSP source for any request.
+uid: c66e7800-5f9b-4c45-81e8-d3c9fab04375
+name: "Apache Tomcat 4.x JSP source disclosure via the invoker and default servlets"
+description: >-
+  Apache Tomcat 4.0.x and 4.1.x up to 4.1.12 let the invoker servlet (/servlet/*) start
+  the default file servlet by its class name (CVE-2002-1148) or by its registered name
+  "default" (CVE-2002-1394); that servlet then returns the raw source of any file of the
+  web application, JSP pages included. For the ROOT index.jsp and the example JSPs that
+  Tomcat 4 ships, the feed requests /servlet/org.apache.catalina.servlets.DefaultServlet/
+  and /servlet/default/ followed by the page path, and reports the URL when the reply
+  contains JSP source code (<%@, <%=, <% … %> or <jsp:…> tags). The same page fetched
+  normally must not show JSP source, so a server that never runs JSPs or answers every
+  request with the same content is not reported. Nothing is written on the target.
+category: file-read
+cves: [CVE-2002-1148, CVE-2002-1394]
+cvss: 7.5
+severity: high
+confidence_base: 0.30
+tags: [apache, tomcat, invoker, source-disclosure, file-read]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2002-1148"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2002-1394"
+  - "https://bz.apache.org/bugzilla/show_bug.cgi?id=13365"
+  - "https://www.securityfocus.com/bid/5786"
+  - "https://www.securityfocus.com/bid/6562"
+  - "https://www.debian.org/security/2002/dsa-170"
+  - "OpenVAS/Greenbone NASL pre2008/tomcat_source_exposure.nasl (GPL-2.0-only)"
+
+steps:
+  # First proof per CVE (URL + source excerpt), filled by the loop below.
+  - id: init-hit-classname
+    action: script
+    code: |
+      #{ url: "", excerpt: "" }
+    store_as: hit_classname
+
+  - id: init-hit-named
+    action: script
+    code: |
+      #{ url: "", excerpt: "" }
+    store_as: hit_named
+
+  # ── Loop group: one pass per stock Tomcat 4 JSP; the following steps run each pass.
+  - id: init-pass
+    action: set_var
+    var_name: probe_cls
+    var_value: {status: 0, body: ""}
+    loop:
+      var: page
+      over: ["|/index.jsp", "/examples|/jsp/snp/snoop.jsp", "/examples|/jsp/num/numguess.jsp"]
+
+  - id: init-pass-named
+    action: set_var
+    var_name: probe_named
+    var_value: {status: 0, body: ""}
+
+  - id: init-pass-direct
+    action: set_var
+    var_name: direct
+    var_value: {status: 0, body: ""}
+
+  # Context path and file of this pass, and the two invoker URLs.
+  - id: page-info
+    action: script
+    code: |
+      let parts = split(page, "|");
+      let ctx = parts[0];
+      let file = parts[1];
+      #{
+        direct: ctx + file,
+        classname: ctx + "/servlet/org.apache.catalina.servlets.DefaultServlet" + file,
+        named: ctx + "/servlet/default" + file
+      }
+    store_as: cur
+
+  - id: probe-classname
+    action: http_request
+    method: GET
+    path: "{{cur.classname}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe_cls
+
+  - id: probe-named
+    action: http_request
+    method: GET
+    path: "{{cur.named}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe_named
+
+  # JSP source excerpt of each reply ("" when the reply is not a 200 holding JSP tags).
+  - id: source-candidates
+    action: script
+    code: |
+      let re = "<%[@=!]?[ \\t\\r\\n]*[A-Za-z_][^%<>]{0,120}%>|<jsp:[a-zA-Z]+[^<>]{0,120}>";
+      let a = "";
+      let b = "";
+      if probe_cls.status == 200 && type_of(probe_cls.body) == "string" {
+        let m = eregmatch(re, probe_cls.body);
+        if m.len() > 0 { a = m[0]; }
+      }
+      if probe_named.status == 200 && type_of(probe_named.body) == "string" {
+        let m = eregmatch(re, probe_named.body);
+        if m.len() > 0 { b = m[0]; }
+      }
+      #{ classname: a, named: b }
+    store_as: cand
+
+  # Control: the same JSP fetched normally (rendered by Tomcat's JSP servlet).
+  - id: probe-direct
+    action: http_request
+    method: GET
+    path: "{{cur.direct}}"
+    port: "{{port}}"
+    condition: 'cand.classname != "" || cand.named != ""'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: direct
+
+  # Keep the first proof per CVE. A pass counts only when the control reply holds no
+  # JSP tag at all: the page is executed when fetched normally, and its source comes
+  # back only through the invoker URL.
+  - id: verdict
+    action: script
+    code: |
+      let re = "<%[@=!]?[ \\t\\r\\n]*[A-Za-z_][^%<>]{0,120}%>|<jsp:[a-zA-Z]+[^<>]{0,120}>";
+      let db = if type_of(direct.body) == "string" { direct.body } else { "" };
+      let control_ok = direct.status > 0 && eregmatch(re, db).len() == 0;
+      let hc = hit_classname;
+      let hn = hit_named;
+      if control_ok && cand.classname != "" && hc.url == "" {
+        hc = #{ url: cur.classname, excerpt: cand.classname };
+      }
+      if control_ok && cand.named != "" && hn.url == "" {
+        hn = #{ url: cur.named, excerpt: cand.named };
+      }
+      #{ classname: hc, named: hn }
+    store_as: pass_result
+
+  - id: keep-classname
+    action: script
+    code: |
+      pass_result.classname
+    store_as: hit_classname
+
+  - id: keep-named
+    action: script
+    code: |
+      pass_result.named
+    store_as: hit_named
+
+  # Second loop group: the reports run once, after the page loop.
+  - id: after-loop
+    action: set_var
+    var_name: loop_done
+    var_value: true
+    loop:
+      var: pass
+      over: ["once"]
+
+  - id: report-classname
+    action: match
+    source: hit_classname.url
+    pattern: "^/.*/servlet/org\\.apache\\.catalina\\.servlets\\.DefaultServlet/|^/servlet/org\\.apache\\.catalina\\.servlets\\.DefaultServlet/"
+    on_match:
+      finding:
+        cves: [CVE-2002-1148]
+        cvss: 5.0
+        severity: medium
+        title: "Apache Tomcat JSP source disclosure via the DefaultServlet class name (CVE-2002-1148)"
+        description: "Tomcat's invoker servlet started org.apache.catalina.servlets.DefaultServlet by its class name and that servlet returned the raw source of a JSP page, while the same page fetched normally is executed. Anyone can read the source of every JSP and file of the web application this way, including credentials, SQL queries and business logic embedded in the pages."
+        remediation: "Upgrade Apache Tomcat to a supported release (4.0.5 / 4.1.12 fixed this URL; Tomcat 4 is end of life). Until then disable the invoker servlet: comment out its /servlet/* servlet-mapping in conf/web.xml and in each web application's WEB-INF/web.xml."
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "GET {{hit_classname.url}} returned HTTP 200 with JSP source code ({{hit_classname.excerpt}}); the page fetched directly contains no JSP tag"
+
+  - id: report-named
+    action: match
+    source: hit_named.url
+    pattern: "^/.*/servlet/default/|^/servlet/default/"
+    on_match:
+      finding:
+        cves: [CVE-2002-1394]
+        cvss: 7.5
+        severity: high
+        title: "Apache Tomcat JSP source disclosure via the invoker and the default servlet name (CVE-2002-1394)"
+        description: "Tomcat's invoker servlet started the default file servlet by its registered name (/servlet/default/) and that servlet returned the raw source of a JSP page, while the same page fetched normally is executed. This by-name URL bypasses the class-name fix of CVE-2002-1148. Anyone can read the source of every JSP and file of the web application this way, and reach static resources protected by a security constraint."
+        remediation: "Upgrade Apache Tomcat to a supported release (4.0.6 fixed this URL; Tomcat 4 is end of life). Until then disable the invoker servlet: comment out its /servlet/* servlet-mapping in conf/web.xml and in each web application's WEB-INF/web.xml (the examples webapp declares its own)."
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "GET {{hit_named.url}} returned HTTP 200 with JSP source code ({{hit_named.excerpt}}); the page fetched directly contains no JSP tag"
