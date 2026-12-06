@@ -3,13 +3,22 @@
 Extends CVE-2023-46805 auth bypass: when vuln and URL traverses to
 /license/keys-status/ with a semicolon-injected command, executes it and
 echoes output in the response.
+
+IVANTI_MODE:
+  vuln     auth bypass + command injection (output in the JSON message).
+  patched  traversal refused with 401.
+  echo     true-negative honeypot: every request gets 200 + a JSON body that
+           echoes the raw request line and headers (also URL-decoded), like a
+           debug page or WAF block page quoting the request. Nothing runs.
 """
 import json
 import os
 import subprocess
 from urllib.parse import unquote
 
-VULN_MODE = os.environ.get("IVANTI_MODE", "patched") == "vuln"
+MODE = os.environ.get("IVANTI_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+ECHO_MODE = MODE == "echo"
 
 SYSTEM_INFO = json.dumps({
     "build": "22.5.0.0",
@@ -55,6 +64,15 @@ def _handler_class():
 
         def do_GET(self):
             raw = self.path
+
+            if ECHO_MODE:
+                req = self.requestline + "\r\n" + str(self.headers)
+                body = json.dumps({
+                    "result": "success",
+                    "message": req + "\n" + unquote(req),
+                }).encode()
+                self._send(200, body)
+                return
 
             if ".." in raw:
                 if not VULN_MODE:
@@ -108,7 +126,7 @@ if __name__ == "__main__":
     import threading
     from http.server import HTTPServer
     handler = _handler_class()
-    mode = "vuln" if VULN_MODE else "patched"
+    mode = MODE
     http_srv = HTTPServer(("0.0.0.0", 80), handler)
     https_srv = _make_https_server(handler, 443)
     print(f"Ivanti RCE mock on :80/:443 (mode={mode})", flush=True)
