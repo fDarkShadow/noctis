@@ -281,7 +281,8 @@ steps:
       set_vars:
         ctrl_hit: true
 
-  # ── Findings (control answered and stayed clean), one CVE per page ────────
+  # ── Findings (control answered and stayed clean), one CVE per page. No
+  # stop: a host serving both pages gets both CVEs.
   - id: report-mylog
     action: match
     source: hit_file
@@ -297,8 +298,7 @@ steps:
         remediation: "Delete the mylog.html and mlog.html example pages from the web space, and replace PHP/FI 2.0 (unsupported since 1998) with a maintained PHP release."
         confidence_delta: 0.55
         qod: 75
-        evidence: "{{page}}?screen=/{{hit_file}} returned the content of /{{hit_file}}; control for an absent file returned no file content {{lin_proof}}"
-      stop: true
+        evidence: "{{page}}?screen=/{{hit_file}} returned the content of /{{hit_file}}; control for an absent file returned no file content; read: {{lin_proof}}{{win_file}}"
 
   - id: report-mlog
     action: match
@@ -315,5 +315,4 @@ steps:
         remediation: "Delete the mlog.html and mylog.html example pages from the web space, and replace PHP/FI 2.0 (unsupported since 1998) with a maintained PHP release."
         confidence_delta: 0.55
         qod: 75
-        evidence: "{{page}}?screen=/{{hit_file}} returned the content of /{{hit_file}}; control for an absent file returned no file content {{lin_proof}}"
-      stop: true
+        evidence: "{{page}}?screen=/{{hit_file}} returned the content of /{{hit_file}}; control for an absent file returned no file content; read: {{lin_proof}}{{win_file}}"
