@@ -26,6 +26,7 @@
 # FL_SINK
 #   both (default) : confirm.php and display.php are vulnerable.
 #   display        : confirm.php is absent (404) — the display.php branch must fire.
+#   track          : only code/track.php (CVE-2008-5291) answers; confirm/display are 404.
 # FL_DIR
 #   install folder, default "" (web root); every other path answers 404.
 import os
@@ -42,6 +43,7 @@ SINK = os.environ.get("FL_SINK", "both")
 DIR = os.environ.get("FL_DIR", "")
 CONFIRM = DIR + "/code/confirm.php"
 DISPLAY = DIR + "/code/display.php"
+TRACK = DIR + "/code/track.php"
 if OS == "windows":
     CODE_DIR = "c:/inetpub/wwwroot" + DIR + "/code"
 else:
@@ -126,7 +128,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parts = urlsplit(self.path)
         path = parts.path
-        if path not in (CONFIRM, DISPLAY) or (path == CONFIRM and SINK == "display"):
+        if SINK == "track":
+            allowed = ()
+        else:
+            allowed = (CONFIRM, DISPLAY)
+        if path not in allowed or (path == CONFIRM and SINK == "display"):
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
             return
         q = {}
@@ -170,8 +176,34 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
-        self.rfile.read(length)
+        body = self.rfile.read(length).decode("latin-1")
+        parts = urlsplit(self.path)
+        if parts.path == TRACK and SINK != "display":
+            self._track(parts, dict(parse_qsl(body, keep_blank_values=True)))
+            return
         self.do_GET()
+
+    # CVE-2008-5291 — code/track.php (3.03):
+    #   $p = $_GET[p];
+    #   if(!isset($_POST[url]) || !isset($_POST[title]) || !isset($_POST[excerpt])) { redirect }
+    #   if(file_exists("../blogs/$p.inc.php")) { include "../blogs/$p.inc.php"; }
+    def _track(self, parts, post):
+        q = dict(parse_qsl(parts.query, keep_blank_values=True))
+        p = q.get("p")
+        if MODE == "blanket":
+            self._send(200, page(VERSION + PASSWD))
+            return
+        if MODE == "honeypot":
+            self._send(200, page(VERSION if p and p.split("\0", 1)[0].endswith("proc/version") else ""))
+            return
+        if p is None or not all(k in post for k in ("url", "title", "excerpt")):
+            self._send(302, "")
+            return
+        if MODE != "vuln":
+            p = re.sub(r"[^A-Za-z0-9_-]", "", p)
+        # The ".inc.php" suffix is cut by %00 (PHP < 5.3.4); a missing file prints nothing.
+        content = lookup("../blogs/%s.inc.php" % p)
+        self._send(200, page("<p>Trackback received.</p>\n" + (content or "")))
 
 
 if __name__ == "__main__":
