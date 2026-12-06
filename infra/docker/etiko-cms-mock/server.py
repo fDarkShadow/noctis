@@ -19,6 +19,15 @@ ETIKO_MODE:
              "><script>alert(/noctis000000000000/)</script> and never reflect
              the parameters (page_id / article_id printed as 19).
   reflector  not Etiko CMS: any URL echoed raw into a link (generic site).
+
+CVE-2014-8506 (SQL injection) modes — page_id / article_id are put in a numeric
+WHERE id = <value> [AND a=b] condition (pages 1-4 exist), the raw value is also
+printed back in the "Voltar" link:
+  sqli       index.php (page_id, article_id) and loja/index.php (page_id) inject.
+  sqli_loja  only loja/index.php?page_id= injects (index.php casts to int).
+  sqli_cast  the id is cast to an integer everywhere (patched): AND is ignored.
+  sqli_flaky injectable, but every reply carries a changing counter.
+  sqli_subdir  as sqli, installed under /etiko/.
 """
 import html
 import os
@@ -28,7 +37,10 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("ETIKO_MODE", "patched")
-PREFIX = "/etiko" if MODE == "subdir" else ""
+PREFIX = "/etiko" if MODE in ("subdir", "sqli_subdir") else ""
+SQLI = MODE.startswith("sqli")
+PAGES = {1: "Sobre nos", 2: "Contactos", 3: "Produtos", 4: "Noticias"}
+_hits = [0]
 
 PAGE = """<!DOCTYPE html>
 <html lang="pt">
@@ -66,6 +78,33 @@ class Handler(BaseHTTPRequestHandler):
             return value.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
         return value
 
+    def _sqli_page(self, path, q):
+        """CVE-2014-8506 simulation: WHERE id = <value> evaluated like SQL."""
+        import re
+        loja = path.startswith("/loja")
+        name = "article_id" if (not loja and "article_id" in q) else "page_id"
+        raw = q.get(name, [None])[0]
+        content = '<p>Bem-vindo.</p><a href="index.php?page_id=2">Contactos</a> <a href="index.php?article_id=3">Produtos</a>'
+        if raw is not None:
+            injectable = MODE != "sqli_cast" and (MODE != "sqli_loja" or loja)
+            m = re.match(r"^(\d+)(?:\s+AND\s+(\d+)=(\d+))?$", raw) if injectable else None
+            if not injectable:
+                m = re.match(r"^(\d+)", raw)
+            row = None
+            if m:
+                pid = int(m.group(1))
+                cond = (not injectable) or m.lastindex is None or m.group(2) == m.group(3)
+                if cond and pid in PAGES:
+                    row = PAGES[pid]
+            body = "<h2>%s</h2>" % row if row else "<p>Pagina nao encontrada.</p>"
+            content = '<div class="pagina">%s<a class="voltar" href="%s?%s=%s">Voltar</a></div>' % (
+                body, "index.php", name, raw)
+        if MODE == "sqli_flaky":
+            _hits[0] += 1
+            content += "<!-- %d -->" % _hits[0]
+        title = "Loja" if loja else "Inicio"
+        self._send(200, PAGE.format(title=title, content=content))
+
     def do_GET(self):
         parts = urlsplit(self.path)
         q = parse_qs(parts.query, keep_blank_values=True)
@@ -79,6 +118,13 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
         path = path[len(PREFIX):]
+
+        if SQLI:
+            if path in ("/", "/index.php", "/loja/", "/loja/index.php"):
+                self._sqli_page(path, q)
+            else:
+                self._send(404, "<html><body><h1>Not Found</h1></body></html>")
+            return
 
         extra = ""
         if MODE == "static":
