@@ -2698,6 +2698,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## redaxscript-mock
 - redaxscript/CVE-2011-5313
 - redaxscript/CVE-2011-5314
+- redaxscript/CVE-2015-1518
 
 ## redis-mock
 - general/redis-unauthenticated
