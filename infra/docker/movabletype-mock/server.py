@@ -1,11 +1,25 @@
 #!/usr/bin/env python3
 """Mock for CVE-2021-20837 — Movable Type (CVSS 9.8)
 Ported from OpenVAS NASL 2021/sixapart/gb_movable_type_rce_vuln_oct21_active.nasl (GPL-2.0-only, Greenbone Community Feed)."""
-import os, ssl, threading
+import base64, os, re, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("MOVABLETYPE_MODE", "patched") == "vuln"
+MODE = os.environ.get("MOVABLETYPE_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+
+# Honeypot / tarpit mode (TN): every request gets 200 with /etc/passwd + win.ini
+# content, so a feed that takes passwd content as its proof would fire here.
+HONEYPOT_BODY = (
+    "root:x:0:0:root:/root:/bin/bash\n"
+    "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+    "; for 16-bit app support\n[fonts]\n[extensions]\n"
+)
+
+# The feed's handler name is `echo NOCTIS$((A+B))`; the vuln mock computes the
+# sum the way the shell would (nothing runs) and puts it in the Perl error.
+B64_RE = re.compile(r"<base64>([A-Za-z0-9+/=]+)</base64>")
+ARITH_RE = re.compile(r"^`echo NOCTIS\$\(\((\d+)\+(\d+)\)\)`$")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -26,14 +40,28 @@ class Handler(BaseHTTPRequestHandler):
         return self.rfile.read(n).decode("utf-8", "replace") if n else ""
 
     def do_GET(self):
-        self._send(404, "Not found")
+        if MODE == "passwd":
+            self._send(200, HONEYPOT_BODY)
+        else:
+            self._send(404, "Not found")
 
     def do_POST(self):
-        if self.path == "/mt/mt-xmlrpc.cgi":
+        if MODE == "passwd":
+            self._send(200, HONEYPOT_BODY)
+        elif self.path == "/mt/mt-xmlrpc.cgi":
             data = self._body()
-            if VULN_MODE and "mt.handler_to_coderef" in data:
-                self._send(200, "<?xml version=\"1.0\"?><methodResponse><params><param><value><string>"
-                                "root:x:0:0:root:/root:/bin/bash\n</string></value></param></params></methodResponse>", ct="text/xml")
+            b = B64_RE.search(data)
+            try:
+                handler = base64.b64decode(b.group(1)).decode() if b else ""
+            except ValueError:
+                handler = ""
+            m = ARITH_RE.match(handler)
+            if VULN_MODE and "mt.handler_to_coderef" in data and m:
+                out = f"NOCTIS{int(m.group(1)) + int(m.group(2))}"
+                self._send(200, "<?xml version=\"1.0\"?><methodResponse><fault><value><struct>"
+                                "<member><name>faultString</name><value><string>Can't locate "
+                                f"{out}\n in @INC</string></value></member>"
+                                "</struct></value></fault></methodResponse>", ct="text/xml")
             else:
                 self._send(200, "<?xml version=\"1.0\"?><methodResponse><fault><value><struct>"
                                 "<member><name>faultString</name><value><string>Not allowed</string></value></member>"

@@ -1,25 +1,35 @@
 #!/usr/bin/env python3
-import os, ssl, threading, urllib.parse
+import html, os, re, ssl, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("XWIKI_MODE", "patched") == "vuln"
+MODE = os.environ.get("XWIKI_MODE", "patched")
+VULN_MODE = MODE == "vuln"
 
-RSS_VULN = b"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>XWiki wiki</title>
-<item><description>root:x:0:0:root:/root:/bin/bash
-daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
-bin:x:2:2:bin:/bin:/usr/sbin/nologin</description></item>
-</channel></rss>"""
+# Honeypot / tarpit mode (TN): every request gets 200 with /etc/passwd + win.ini
+# content, so a feed that takes passwd content as its proof would fire here.
+HONEYPOT_BODY = (
+    "root:x:0:0:root:/root:/bin/bash\n"
+    "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+    "; for 16-bit app support\n[fonts]\n[extensions]\n"
+)
 
-RSS_PATCHED = b"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel><title>XWiki wiki</title></channel></rss>"""
+# The feed's Groovy prints "NOCTIS"+(A+B); the vuln mock computes the sum the
+# way Groovy would (no code is run).
+ARITH_RE = re.compile(r'println\("NOCTIS"\+\((\d+)\+(\d+)\)\)')
+
+# Real XWiki renders the search text in the feed title: evaluated by the
+# vulnerable macro, escaped (operands only, never their sum) once patched.
+RSS = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>RSS feed for search on [{}]</title></channel></rss>"""
 
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
     def _send(self, code, body, ct="application/rss+xml"):
+        if isinstance(body, str):
+            body = body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
@@ -27,21 +37,25 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "passwd":
+            self._send(200, HONEYPOT_BODY, "text/plain")
+            return
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         params = urllib.parse.parse_qs(parsed.query)
 
         solr_paths = ["/bin/get/Main/SolrSearch", "/xwiki/bin/get/Main/SolrSearch"]
         if path not in solr_paths:
-            self._send(404, b"Not found", "text/plain")
+            self._send(404, "Not found", "text/plain")
             return
 
         text_param = params.get("text", [""])[0]
-
-        if VULN_MODE and ("groovy" in text_param or "async" in text_param):
-            self._send(200, RSS_VULN)
+        m = ARITH_RE.search(text_param)
+        if VULN_MODE and "{{groovy}}" in text_param and m:
+            title = "}}}" + f"NOCTIS{int(m.group(1)) + int(m.group(2))}"
         else:
-            self._send(200, RSS_PATCHED)
+            title = html.escape(text_param)
+        self._send(200, RSS.format(title))
 
     def do_POST(self): self.do_GET()
 
