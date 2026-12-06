@@ -923,6 +923,7 @@
   "terramaster/terramaster-tos-logtable-rce.yaml": "e97e38fb756ef8389e52deba4b17575803b32a688dbcfc222385db8ee5c5ce44",
   "terramaster/terramaster-tos-makecvs-rce.yaml": "0163115dd1e4ef03c848e5bdc77b0ab2313762761166a86275886978b0ac8aa9",
   "terramaster/terramaster-tos-nasips-info-disclosure.yaml": "05dbffdc9ab4a59392856dae8f49cc5e25e3ff5a8271227e8f43e980dc345560",
+  "textor-listrec/CVE-2001-0997.yaml": "9fc941149afb984482e27332ee50d1ec9f409d9c9322c8f292a8f295902c249c",
   "thinkphp/CVE-2018-20062.yaml": "523648449a0761f54e46157cb5f26a60eb4e695cf550caa9974c44cd98284789",
   "tiger-dms/CVE-2009-1503.yaml": "055b2d174c293d6864859eefdfb58851d36433c31b39a53e52f40a0e7167fbab",
   "tinx-cms/CVE-2009-0825.yaml": "f24ffa6b9ca153502a4ff8e3b21be651c5c3d13e57b661b71662eb88a7adaa39",

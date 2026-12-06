@@ -2633,6 +2633,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## terramaster-mock
 - terramaster/terramaster-tos-nasips-info-disclosure
 
+## textor-listrec-mock
+- textor-listrec/CVE-2001-0997
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
