@@ -5,24 +5,29 @@ use crate::error::{NoctisError, Result};
 static TEMPLATE_RE: std::sync::LazyLock<regex::Regex> =
     std::sync::LazyLock::new(|| regex::Regex::new(r"\{\{([^}]+)\}\}").expect("static regex"));
 
+/// Substitutes every `{{key}}` placeholder in a single left-to-right pass over
+/// `template`. Inserted values are copied literally and never re-scanned, so a
+/// value that itself contains `{{...}}` text (e.g. target-controlled response
+/// data) cannot capture a later placeholder (#1970).
 pub fn interpolate(template: &str, vars: &HashMap<String, serde_json::Value>) -> Result<String> {
-    let re = &*TEMPLATE_RE;
-    let mut result = template.to_string();
+    let mut result = String::with_capacity(template.len());
+    let mut last = 0;
 
-    for cap in re.captures_iter(template) {
-        let placeholder = &cap[0];
+    for cap in TEMPLATE_RE.captures_iter(template) {
+        let whole = cap.get(0).expect("group 0 always matches");
         let key = cap[1].trim();
 
         let value = resolve_path(key, vars)
             .ok_or_else(|| NoctisError::Template(format!("undefined variable: {key}")))?;
 
-        let replacement = match &value {
-            serde_json::Value::String(s) => s.clone(),
-            other => other.to_string(),
-        };
-
-        result = result.replacen(placeholder, &replacement, 1);
+        result.push_str(&template[last..whole.start()]);
+        match &value {
+            serde_json::Value::String(s) => result.push_str(s),
+            other => result.push_str(&other.to_string()),
+        }
+        last = whole.end();
     }
+    result.push_str(&template[last..]);
 
     Ok(result)
 }
@@ -161,6 +166,40 @@ mod tests {
     fn dot_path_missing_child_is_error() {
         let vars = v(&[("resp", json!({"status": 200}))]);
         assert!(interpolate("{{resp.missing}}", &vars).is_err());
+    }
+
+    #[test]
+    fn substituted_value_is_not_rescanned() {
+        // #1970: a target-controlled value holding a later placeholder's text
+        // must be inserted literally, and the later placeholder must still be
+        // resolved at its own position.
+        let vars = v(&[("verdict", json!({"user": "{{verdict.plen}}", "plen": 9}))]);
+        assert_eq!(
+            interpolate(
+                "Login='{{verdict.user}}', Password=<{{verdict.plen}} characters>",
+                &vars
+            )
+            .unwrap(),
+            "Login='{{verdict.plen}}', Password=<9 characters>"
+        );
+    }
+
+    #[test]
+    fn value_containing_own_placeholder_is_literal() {
+        let vars = v(&[("a", json!("{{a}}{{b}}")), ("b", json!("B"))]);
+        assert_eq!(interpolate("{{a}}|{{b}}", &vars).unwrap(), "{{a}}{{b}}|B");
+    }
+
+    #[test]
+    fn repeated_placeholder_each_position() {
+        let vars = v(&[("x", json!("1"))]);
+        assert_eq!(interpolate("{{x}}-{{x}}-{{ x }}", &vars).unwrap(), "1-1-1");
+    }
+
+    #[test]
+    fn multibyte_text_around_placeholders() {
+        let vars = v(&[("x", json!("é"))]);
+        assert_eq!(interpolate("à{{x}}ü", &vars).unwrap(), "àéü");
     }
 
     #[test]
