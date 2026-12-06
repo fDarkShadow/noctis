@@ -12,7 +12,20 @@ would append " | noctis" to it. {%- endcomment %}
 {%- assign seo_desc = page.description | default: site.description | strip_html | normalize_whitespace %}
 {%- assign seo_img = page.image.path | default: page.image | default: '/assets/images/noctis-social.png' %}
 <meta name="twitter:description" content="{{ seo_desc | escape }}">
+{%- if page.noindex %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
 {%- if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "noctis",
+  "url": {{ '/' | absolute_url | jsonify }},
+  "description": {{ seo_desc | jsonify }},
+  "inLanguage": "en"
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
