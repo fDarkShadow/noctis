@@ -6,7 +6,6 @@ from mocklib import serve
 VULN_MODE = os.environ.get("SERVU_MODE", "patched") == "vuln"
 # SERVU_OS=linux (default) serves /etc/passwd, windows serves C:/Windows/win.ini.
 TARGET_OS = os.environ.get("SERVU_OS", "linux").lower()
-BASE_DIR = "/usr/local/serv-u/client/web"
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -27,9 +26,9 @@ class Handler(BaseHTTPRequestHandler):
         internal_file = params.get("InternalFile", [""])[0]
 
         if VULN_MODE and ".." in internal_dir:
-            # The directory is resolved from the Serv-U install directory: only
-            # the OS's own /etc/passwd or C:/Windows/win.ini exists.
-            resolved = posixpath.normpath(posixpath.join(BASE_DIR, internal_dir.replace("\\", "/"))).lower()
+            # The directory (always rooted: "\\..\\etc", "/../windows") is
+            # normalised: only the OS's own /etc/passwd or C:/Windows/win.ini exists.
+            resolved = posixpath.normpath("/" + internal_dir.replace("\\", "/").lstrip("/")).lower()
             if internal_file.lower() == "passwd" and TARGET_OS == "linux" and resolved == "/etc":
                 self._send(200, "root:x:0:0:root:/root:/bin/bash\nnoctis:x:1000:1000::/home/noctis:/bin/sh\n")
             elif internal_file.lower() == "win.ini" and TARGET_OS == "windows" and resolved == "/windows":
