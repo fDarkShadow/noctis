@@ -41,6 +41,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-mock
 - advantech/CVE-2013-1627
 
+## aihs-mock
+- yabsoft-aihs/CVE-2009-1032
+- yabsoft-aihs/CVE-2009-4266
+
 ## airflow-13927-mock
 - airflow/CVE-2020-13927
 
