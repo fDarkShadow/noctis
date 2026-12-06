@@ -635,6 +635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dangerous-cgis-mock
 - general/dangerous-cgi-scripts
 
+## darwin-streaming-server-mock
+- darwin-streaming-server/darwin-parse-xml-cgi
+
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
 
