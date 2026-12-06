@@ -1,48 +1,69 @@
 #!/usr/bin/env python3
 # Mock for Juniper Junos OS J-Web — CVE-2023-36845 (PHP external variable
-# modification via PHPRC). Models the SAFE detection differential only.
+# modification via PHPRC / LD_PRELOAD request parameters).
 #
-# The feed sends an unauthenticated request with `?PHPRC=/dev/fd/0` and a benign
-# php.ini body that toggles diagnostic directives (display_errors / error_reporting).
-# The ONLY distinguishing effect is whether PHP's own diagnostics leak into the
-# response:
-#   - vuln    : J-Web honours the injected php.ini → diagnostics leak (200 + notice)
-#   - patched : J-Web ignores PHPRC → normal J-Web login page (200, no diagnostics)
-#   - benign request (no PHPRC injection) on the vuln mock → normal page, no leak
+# JUNOS_MODE:
+#   vuln           J-Web landing page; POST /?PHPRC=/dev/fd/0 with a php.ini body
+#                  (allow_url_include=1 + auto_prepend_file="data://…;base64,…")
+#                  evaluates the prepended `<?php echo '<m>'.(A*B); ?>` snippet;
+#                  ?LD_PRELOAD=/tmp/<x> → FreeBSD runtime linker error
+#   vuln_ldpreload J-Web whose php.ini injection gives nothing back, only the
+#                  LD_PRELOAD linker error (exercises the QoD 75 fallback)
+#   patched        J-Web that ignores PHPRC / LD_PRELOAD (plain login page)
+#   echo           J-Web landing page that echoes the request line and body
+#                  back in every reply (reflector — must stay clean)
+#   generic_php    non-J-Web PHP site that prints PHP notices on every page and
+#                  echoes the request (the old feed's FP — must stay clean)
 #
-# No code execution, no file read/write is modelled — the mock never honours
-# auto_prepend_file or reads /etc/passwd; it only mirrors the inert config toggle.
+# Only the inert arithmetic snippet the feed sends is "evaluated"; nothing else
+# from the body is interpreted.
+import base64
 import os
+import re
+from urllib.parse import unquote
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("JUNOS_MODE", "patched") == "vuln"
+MODE = os.environ.get("JUNOS_MODE", "patched")
 
-# A normal, unmodified J-Web login page (no PHP diagnostics).
+# Real J-Web landing page title (VulnCheck scanner fingerprint).
 LOGIN_PAGE = (
-    "<html><head><title>Juniper Web Device Manager</title></head>"
+    "<!DOCTYPE html><html><head><meta charset=\"utf-8\">"
+    "<title>Log In - Juniper Web Device Manager</title>"
+    "<link rel=\"shortcut icon\" href=\"/images/favicon.ico\"></head>"
     "<body><div id=\"jweb-login\">Juniper Networks J-Web</div>"
-    "<form action=\"/?PHPSESSID=\" method=\"post\"></form></body></html>"
+    "<form action=\"/\" method=\"post\" name=\"login\">"
+    "<input type=\"text\" name=\"username\"><input type=\"password\" name=\"password\">"
+    "</form></body></html>"
 )
 
-# What a vulnerable J-Web emits once the injected php.ini forces display_errors on:
-# PHP's own startup/runtime diagnostics surface in the response body. This is the
-# genuine behavioural differential — not a planted token.
-PHP_DIAGNOSTIC = (
-    "<br />\n<b>Notice</b>:  Undefined variable: user in "
-    "<b>/usr/jail/html/webauth_operation.php</b> on line 24<br />\n"
-    "<br />\n<b>Warning</b>:  session_start(): Cannot start session in "
-    "<b>/usr/jail/html/index.php</b> on line 3<br />\n"
+GENERIC_PHP_PAGE = (
+    "<html><head><title>Welcome</title></head><body>"
+    "<br />\n<b>Notice</b>:  Undefined variable: user in <b>/var/www/html/index.php</b> on line 4<br />\n"
+    "<br />\n<b>Warning</b>:  session_start(): Cannot send session cookie in <b>/var/www/html/index.php</b> on line 2<br />\n"
+    "<p>It works</p></body></html>"
 )
 
+PREPEND_RE = re.compile(r'auto_prepend_file\s*=\s*"?data://text/plain;base64,([A-Za-z0-9+/=]+)"?')
+SNIPPET_RE = re.compile(r"^<\?php echo '([A-Za-z0-9]+)'\.\((\d+)\*(\d+)\); \?>$")
+LD_RE = re.compile(r"LD_PRELOAD=([^&\s]+)")
 
-def _wants_injection(path, body):
-    """True when the request carries the PHPRC env-var injection and an inert
-    php.ini body that enables diagnostic output."""
-    if "PHPRC=" not in path:
-        return False
-    low = body.lower()
-    return "display_errors" in low or "error_reporting" in low
+
+def _prepend_output(body):
+    """Evaluate the feed's inert snippet when the php.ini enables it."""
+    if "allow_url_include=1" not in body:
+        return ""
+    m = PREPEND_RE.search(body)
+    if not m:
+        return ""
+    try:
+        code = base64.b64decode(m.group(1)).decode()
+    except Exception:
+        return ""
+    s = SNIPPET_RE.match(code.strip())
+    if not s:
+        return ""
+    return s.group(1) + str(int(s.group(2)) * int(s.group(3)))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -54,7 +75,6 @@ class Handler(BaseHTTPRequestHandler):
             body = body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ct)
-        self.send_header("Server", "Juniper J-Web")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -65,19 +85,40 @@ class Handler(BaseHTTPRequestHandler):
             return ""
         return self.rfile.read(length).decode("utf-8", errors="replace")
 
+    def _handle(self, body):
+        query = self.path.split("?", 1)[1] if "?" in self.path else ""
+        query = unquote(query)
+
+        if MODE == "generic_php":
+            self._send(200, GENERIC_PHP_PAGE + "<pre>" + self.requestline + "\n" + body + "</pre>")
+            return
+        if MODE == "echo":
+            self._send(200, LOGIN_PAGE + "<!-- " + self.requestline + "\n" + body + " -->")
+            return
+
+        page = LOGIN_PAGE
+        if MODE in ("vuln", "vuln_ldpreload"):
+            ld = LD_RE.search(query)
+            if ld:
+                # appweb hands the parameter to php-cgi's environment; the
+                # FreeBSD runtime linker refuses the missing library.
+                self._send(200, 'ld-elf.so.1: Cannot open "%s"\n' % ld.group(1))
+                return
+            if MODE == "vuln" and "PHPRC=/dev/fd/0" in query:
+                page = _prepend_output(body) + page
+        self._send(200, page)
+
     def do_GET(self):
-        self._send(200, LOGIN_PAGE)
+        if self.path.split("?", 1)[0] == "/images/favicon.ico":
+            if MODE == "generic_php":
+                self._send(404, "Not found")
+            else:
+                self._send(200, b"\x00\x00\x01\x00", "image/x-icon")
+            return
+        self._handle("")
 
     def do_POST(self):
-        body = self._read_body()
-        if VULN_MODE and _wants_injection(self.path, body):
-            # Vulnerable J-Web honours the attacker-controlled php.ini: PHP's own
-            # diagnostics now leak into the page. Benign, inert, no code executed.
-            self._send(200, LOGIN_PAGE + PHP_DIAGNOSTIC)
-        else:
-            # Patched J-Web ignores PHPRC; a benign (non-injection) request on the
-            # vuln mock lands here too — either way, no diagnostics leak.
-            self._send(200, LOGIN_PAGE)
+        self._handle(self._read_body())
 
 
 if __name__ == "__main__":
