@@ -28,7 +28,7 @@ from mocklib import serve
 MODE = os.environ.get("GITLAB_MODE", "vuln")
 VULN_MODE = MODE == "vuln"
 
-# A known-vulnerable CSS hash (GitLab 13.10.1, from the Nuclei template hash list)
+# A CSS hash from the feed's vulnerable list (real 13.10.1 and 13.10.3 both serve 02aa95…)
 VULN_HASH = "015d088713b23c749d8be0118caeb21039491d9812c75c913f48d53559ab09df"
 # A hash that is NOT in the vulnerable list (patched release)
 PATCHED_HASH = "00000000000000000000000000000000000000000000000000000000deadbeef"
