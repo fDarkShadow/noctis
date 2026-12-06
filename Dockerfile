@@ -73,7 +73,7 @@ LABEL org.opencontainers.image.title="noctis" \
       org.opencontainers.image.description="Black-box vulnerability scanner with a REST API, driven by YAML feeds (bundled at /feeds)." \
       org.opencontainers.image.source="https://github.com/fDarkShadow/noctis" \
       org.opencontainers.image.url="https://github.com/fDarkShadow/noctis" \
-      org.opencontainers.image.documentation="https://fdarkshadow.github.io/noctis/" \
+      org.opencontainers.image.documentation="https://noctis-scanner.dev/" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.vendor="fDarkShadow"
 

@@ -22,7 +22,11 @@ jobs:
     name: Build docs site
     runs-on: ubuntu-latest
     steps:
+      # Full history: gen_feed_catalog.py dates each catalog page (sitemap <lastmod>)
+      # from the last commit that touched its feeds.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/configure-pages@v6
       # docs/feeds/ (one page per product + the CVE index) is generated from
       # tests/vulnerabilities/, never committed.

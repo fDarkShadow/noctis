@@ -20,7 +20,7 @@ import tarfile
 import yaml
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SITE = "https://fdarkshadow.github.io/noctis"
+SITE = "https://noctis-scanner.dev"
 
 
 def count(docs: dict[str, str]) -> tuple[int, int, int]:

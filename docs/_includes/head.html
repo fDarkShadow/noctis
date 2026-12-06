@@ -12,6 +12,9 @@ would append " | noctis" to it. {%- endcomment %}
 {%- assign seo_desc = page.description | default: site.description | strip_html | normalize_whitespace %}
 {%- assign seo_img = page.image.path | default: page.image | default: '/assets/images/noctis-social.png' %}
 <meta name="twitter:description" content="{{ seo_desc | escape }}">
+{%- if page.noindex %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
 {%- if page.url == '/' %}
 <script type="application/ld+json">
 {
@@ -37,7 +40,7 @@ would append " | noctis" to it. {%- endcomment %}
   "author": { "@type": "Person", "name": "fDarkShadow", "url": "https://github.com/fDarkShadow" }
 }
 </script>
-{%- elsif page.nav_order %}
+{%- elsif page.nav_order or page.breadcrumb %}
 {%- comment -%} Docs pages: Home › page. Feed catalog pages emit their own (gen_feed_catalog.py). {%- endcomment %}
 <script type="application/ld+json">
 {
