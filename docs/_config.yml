@@ -4,9 +4,9 @@ description: >-
   A Rust black-box vulnerability scanner driven by self-contained YAML feeds —
   evidence-graded CVE and misconfiguration detection for live services.
 
-# Project Pages are served from a subpath.
-url: https://fdarkshadow.github.io
-baseurl: /noctis
+# Served from the custom domain (docs/CNAME), at the root.
+url: https://noctis-scanner.dev
+baseurl: ""
 
 # No external theme: the site ships its own layouts (_layouts/landing.html for the
 # home page, _layouts/doc.html for every docs page) and one stylesheet.

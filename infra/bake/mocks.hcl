@@ -167,6 +167,7 @@ group "default" {
     "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
+    "clipbucket-2102-mock",
     "clipbucket-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
@@ -322,6 +323,7 @@ group "default" {
     "etcd-mock",
     "eticket-mock",
     "etiko-cms-mock",
+    "etouch-samepage-mock",
     "exchange-34473-mock",
     "exchange-mock",
     "exchange-xexch50-mock",
@@ -330,6 +332,7 @@ group "default" {
     "expedition-sqli-mock",
     "exponent-cms-3295-mock",
     "exponent-cms-5879-mock",
+    "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "eyeos-mock",
     "eyesofnetwork-1000060-mock",
@@ -376,6 +379,7 @@ group "default" {
     "ge-cimplicity-mock",
     "gemitel-mock",
     "generic-http-dir-trav-mock",
+    "genixcms-mock",
     "geoserver-mock",
     "gestioip-mock",
     "gforge-mock",
@@ -617,6 +621,7 @@ group "default" {
     "mikrotik-winbox-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
+    "minibb-mock",
     "minio-mock",
     "minishare-mock",
     "mirth-connect-mock",
@@ -706,6 +711,7 @@ group "default" {
     "opencart-mock",
     "opendocman-mock",
     "openemr-0991-mock",
+    "openemr-2115-mock",
     "openemr-mock",
     "openforum-mock",
     "openmrs-mock",
@@ -802,6 +808,7 @@ group "default" {
     "phplistpro-mock",
     "phplive-mock",
     "phpmailer-10033-mock",
+    "phpmoadmin-mock",
     "phpmyadmin-2505-mock",
     "phpmyadmin-5159-mock",
     "phpmyadmin-mock",
@@ -1029,6 +1036,7 @@ group "default" {
     "thinkphp-20062-mock",
     "thttpd-mock",
     "tiger-dms-mock",
+    "tikiwiki-34111-mock",
     "tikiwiki-4602-mock",
     "tinx-cms-mock",
     "tinyweb-mock",
@@ -1115,6 +1123,7 @@ group "default" {
     "webmaid-mock",
     "webmin-mock",
     "webnms-mock",
+    "webshop-hun-mock",
     "websphere-mock",
     "webtitan-mock",
     "whatsupgold-2531-mock",
@@ -1153,6 +1162,7 @@ group "default" {
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-shop-styling-mock",
+    "wp-simple-ads-manager-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
     "wp-symposium-mock",
@@ -2689,6 +2699,15 @@ target "cleo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "clipbucket-2102-mock" {
+  name       = "clipbucket-2102-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipbucket-2102-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipbucket-2102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "clipbucket-mock" {
   name       = "clipbucket-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4075,6 +4094,15 @@ target "etiko-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "etouch-samepage-mock" {
+  name       = "etouch-samepage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/etouch-samepage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/etouch-samepage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exchange-34473-mock" {
   name       = "exchange-34473-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4143,6 +4171,15 @@ target "exponent-cms-5879-mock" {
   context    = "../docker/exponent-cms-5879-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exponent-cms-5879-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exponent-cms-9284-mock" {
+  name       = "exponent-cms-9284-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exponent-cms-9284-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exponent-cms-9284-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4554,6 +4591,15 @@ target "generic-http-dir-trav-mock" {
   context    = "../docker/generic-http-dir-trav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/generic-http-dir-trav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "genixcms-mock" {
+  name       = "genixcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/genixcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/genixcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6698,6 +6744,15 @@ target "milw0rm-clone-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "minibb-mock" {
+  name       = "minibb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minibb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minibb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "minio-mock" {
   name       = "minio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7484,6 +7539,15 @@ target "openemr-0991-mock" {
   context    = "../docker/openemr-0991-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-0991-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openemr-2115-mock" {
+  name       = "openemr-2115-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openemr-2115-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openemr-2115-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8343,6 +8407,15 @@ target "phpmailer-10033-mock" {
   context    = "../docker/phpmailer-10033-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmailer-10033-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmoadmin-mock" {
+  name       = "phpmoadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmoadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmoadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10359,6 +10432,15 @@ target "tiger-dms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tikiwiki-34111-mock" {
+  name       = "tikiwiki-34111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-34111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-34111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tikiwiki-4602-mock" {
   name       = "tikiwiki-4602-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11126,6 +11208,15 @@ target "webnms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webshop-hun-mock" {
+  name       = "webshop-hun-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webshop-hun-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webshop-hun-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "websphere-mock" {
   name       = "websphere-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11465,6 +11556,15 @@ target "wp-shop-styling-mock" {
   context    = "../docker/wp-shop-styling-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-shop-styling-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-simple-ads-manager-mock" {
+  name       = "wp-simple-ads-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-simple-ads-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-simple-ads-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -32,7 +32,7 @@ pub const COMMUNITY_LINKS: [(&str, &str); 4] = [
         "Ask a question / share feedback",
         "https://github.com/fDarkShadow/noctis/discussions",
     ),
-    ("Documentation", "https://fdarkshadow.github.io/noctis/"),
+    ("Documentation", "https://noctis-scanner.dev/"),
 ];
 
 /// "Get involved" block shown below the top-level help. The heading uses clap's own

@@ -290,6 +290,8 @@ footer a { color: var(--muted); }
 .prose h2, .prose h3 { scroll-margin-top: 130px; position: relative; }
 .prose .anchor { position: absolute; margin-left: 10px; color: var(--dim); opacity: 0; font-weight: 400; }
 .prose h2:hover .anchor, .prose h3:hover .anchor, .prose .anchor:focus { opacity: 1; text-decoration: none; }
+/* Hover-only link: on a narrow screen it would overflow a heading that fills its line. */
+@media (max-width: 700px) { .prose .anchor { display: none; } }
 .prose p, .prose ul, .prose ol, .prose table, .prose blockquote, .prose div.highlighter-rouge { margin: 0 0 18px; }
 .prose ul, .prose ol { padding-left: 22px; }
 .prose li { margin: 4px 0; }
@@ -442,3 +444,6 @@ body > footer { margin-top: auto; }
 /* ── comparison: label column stays visible while the table scrolls ── */
 .cmp-table table th:first-child, .cmp-table table td:first-child { position: sticky; left: 0; z-index: 1; background: var(--bg); }
 .cmp-table table thead th:first-child { background: var(--panel); }
+/* Long URLs, paths and patterns wrap instead of widening the page on a phone. */
+.prose { overflow-wrap: break-word; }
+.prose a, .prose :not(pre) > code { overflow-wrap: anywhere; }

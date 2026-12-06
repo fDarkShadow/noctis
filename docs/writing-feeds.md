@@ -10,6 +10,8 @@ nav_order: 4
 A feed is a YAML file describing a vulnerability or misconfiguration and the sequence of steps
 that prove it. Feeds live under `tests/vulnerabilities/<product>/<id>.yaml`.
 
+New to feeds? [YAML vulnerability scanning](yaml-vulnerability-scanning/) is a shorter overview.
+
 ## Structure
 
 ```yaml
