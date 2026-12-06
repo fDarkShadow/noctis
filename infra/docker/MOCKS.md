@@ -2206,6 +2206,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vacron-mock
 - vacron/CVE-2025-34043
 
+## valarsoft-webmatic-mock
+- valarsoft-webmatic/CVE-2009-4379
+- valarsoft-webmatic/CVE-2009-4380
+
 ## vbulletin-16759-mock
 - vbulletin/CVE-2019-16759
 
