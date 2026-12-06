@@ -2927,6 +2927,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snort-report-mock
 - snort-report/CVE-2011-10017
 
+## softbb-mock
+- softbb/CVE-2014-9560
+- softbb/CVE-2014-9561
+
 ## solarwinds-fsm-mock
 - solarwinds-fsm/CVE-2015-2284
 

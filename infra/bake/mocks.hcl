@@ -934,6 +934,7 @@ group "default" {
     "snmp-mock",
     "snmpxdmid-mock",
     "snort-report-mock",
+    "softbb-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
     "sollae-mock",
@@ -9493,6 +9494,15 @@ target "snort-report-mock" {
   context    = "../docker/snort-report-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snort-report-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "softbb-mock" {
+  name       = "softbb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softbb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softbb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
