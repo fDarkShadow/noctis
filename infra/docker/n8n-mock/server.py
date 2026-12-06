@@ -19,6 +19,14 @@ if os.environ.get("N8N_VERSION"):
     VULN_B64 = PATCHED_B64 = base64.b64encode(
         ('{"n8n@version":"%s"}' % VULN_VERSION).encode()).decode()
 
+# N8N_NO_HEADER=1: no X-n8n-Version header, and the sentry meta in the form
+# real n8n serves ({"dsn":"","environment":"production","release":"n8n@X.Y.Z"}).
+NO_HEADER = os.environ.get("N8N_NO_HEADER") == "1"
+if NO_HEADER:
+    VULN_B64 = PATCHED_B64 = base64.b64encode(
+        ('{"dsn":"","environment":"production","release":"n8n@%s"}'
+         % (VULN_VERSION if VULN_MODE else PATCHED_VERSION)).encode()).decode()
+
 def make_page(b64):
     return (
         "<html><head>"
@@ -35,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
-        if version:
+        if version and not NO_HEADER:
             self.send_header("X-n8n-Version", version)
         self.end_headers()
         self.wfile.write(body)
