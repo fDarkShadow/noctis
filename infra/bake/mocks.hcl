@@ -3742,6 +3742,7 @@ target "gitlab-mock" {
   context    = "../docker/gitlab-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gitlab-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "gitlab-password-reset-mock" {
