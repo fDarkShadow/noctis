@@ -85,6 +85,7 @@ group "default" {
     "canon-mf-access-bypass-mock",
     "carel-pcoweb-telnet-mock",
     "cassandra-mock",
+    "cctiddly-mock",
     "centreon-mock",
     "centrestack-mock",
     "chamilo-mock",
@@ -1590,6 +1591,15 @@ target "cassandra-mock" {
   context    = "../docker/cassandra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cassandra-mock:${variant}"]
+}
+
+target "cctiddly-mock" {
+  name       = "cctiddly-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cctiddly-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cctiddly-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "centreon-mock" {
