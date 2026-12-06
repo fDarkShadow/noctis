@@ -18,6 +18,7 @@ group "default" {
     "admin-news-tools-mock",
     "adobe-aem-mock",
     "adpeeps-mock",
+    "advanced-guestbook-mock",
     "advantech-mock",
     "agora-mock",
     "aihs-mock",
@@ -1189,6 +1190,15 @@ target "adpeeps-mock" {
   context    = "../docker/adpeeps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adpeeps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advanced-guestbook-mock" {
+  name       = "advanced-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advanced-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advanced-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
