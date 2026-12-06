@@ -11,7 +11,10 @@ WEBRICK_MODE:
   vuln      Ruby 1.8.7 2009-12-24 (p248) — raw control characters in the message
   patched   Ruby 1.8.7 2010-01-10 (p249) — escaped message
   backport  Ruby 1.8.7 2008-08-11 banner (distro build with the fix backported) — escaped
-  modern    WEBrick 1.8.1 on Ruby 3.3.6 — escaped
+  modern    WEBrick 1.8.1 on Ruby 3.3.6 — raw page again: since Ruby 2.4.2 (CVE-2017-10784)
+            the escaping moved into the logger (BasicLog#format), so the 400 page shows
+            the raw byte while the log line is escaped — not vulnerable
+  ruby26    WEBrick 1.4.2 on Ruby 2.6.10 — same as modern
   proxied   old vulnerable banner on normal requests, but a front proxy rejects the
             malformed line with its own 400 page (no WEBrick page to inspect)
   other     non-WEBrick server that echoes the raw line — product gate check
@@ -29,11 +32,14 @@ SOFTWARE = {
     "patched": "WEBrick/1.3.1 (Ruby/1.8.7/2010-01-10)",
     "backport": "WEBrick/1.3.1 (Ruby/1.8.7/2008-08-11)",
     "modern": "WEBrick/1.8.1 (Ruby/3.3.6/2024-11-05)",
+    "ruby26": "WEBrick/1.4.2 (Ruby/2.6.10/2022-04-12)",
     "proxied": "WEBrick/1.3.1 (Ruby/1.8.7/2009-06-12)",
     "other": "Apache/2.2.14 (Unix)",
 }.get(MODE, "WEBrick/1.3.1 (Ruby/1.8.7/2010-01-10)")
 
-RAW_MESSAGE = MODE in ("vuln", "other")
+RAW_MESSAGE = MODE in ("vuln", "other", "modern", "ruby26")
+# Ruby 1.x status_line had no rstrip: "HTTP/1.1 400 Bad Request \r\n".
+OLD_STATUS = MODE in ("vuln", "patched", "backport")
 
 # WEBrick::HTTPRequest#read_request_line
 REQUEST_LINE = re.compile(rb"^(\S+)\s+(\S+?)(?:\s+HTTP/(\d+\.\d+))?\r?\n", re.M | re.S)
@@ -108,9 +114,10 @@ class Handler(BaseHTTPRequestHandler):
                 b"    <H1>Bad Request</H1>\n    " + html_escape(message) + b"\n    <HR>\n"
                 b"    <ADDRESS>\n     " + html_escape(server) + b" at\n     "
                 + b"localhost:" + str(port).encode() + b"\n    </ADDRESS>\n  </BODY>\n</HTML>\n")
-        self._write(b"400 Bad Request", [(b"Server", server), (b"Date", self._date()),
-                                         (b"Content-Type", b"text/html"),
-                                         (b"Connection", b"close")], body)
+        status = b"400 Bad Request " if OLD_STATUS else b"400 Bad Request"
+        self._write(status, [(b"Server", server), (b"Date", self._date()),
+                             (b"Content-Type", b"text/html"),
+                             (b"Connection", b"close")], body)
 
 
 if __name__ == "__main__":
