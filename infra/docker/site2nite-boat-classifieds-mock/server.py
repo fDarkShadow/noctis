@@ -17,7 +17,8 @@ BOAT_MODE:
              "Type mismatch" error, a numeric one the normal lookup
   always   — TN: every request renders the first boat, whatever the id
              (the page ignores the id / falls back to a default listing)
-  waf      — TN: like vuln, but a WAF answers 403 to any id containing "or"
+  waf      — TN: like vuln, but a WAF answers 403 to an "or a=b" id whose two
+             numbers differ, so only the always-false control is blocked
 BOAT_DIR   — install directory (default /boat-webdesign; "" = web root)
 """
 import os
@@ -99,7 +100,8 @@ class Handler(BaseHTTPRequestHandler):
             row = DB.execute("SELECT * FROM tblboats ORDER BY ID LIMIT 1").fetchone()
             self._send(200, boat_page(row, printable))
             return
-        if MODE == "waf" and re.search(r"(?i)\bor\b", raw):
+        m = re.search(r"(?i)\bor\s+(\d+)\s*=\s*(\d+)", raw)
+        if MODE == "waf" and m and m.group(1) != m.group(2):
             self._send(403, "<html><body><h1>403 Forbidden</h1>Request blocked.</body></html>")
             return
         if MODE == "patched":
