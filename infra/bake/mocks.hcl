@@ -492,6 +492,7 @@ group "default" {
     "lucent-vitalsuite-mock",
     "lutron-telnet-mock",
     "machform-mock",
+    "macosx-finder-mock",
     "magento-mock",
     "magicinfo-mock",
     "mailgust-mock",
@@ -5419,6 +5420,15 @@ target "machform-mock" {
   context    = "../docker/machform-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/machform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "macosx-finder-mock" {
+  name       = "macosx-finder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/macosx-finder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/macosx-finder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
