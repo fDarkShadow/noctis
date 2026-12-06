@@ -167,6 +167,7 @@ group "default" {
     "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
+    "clipbucket-2102-mock",
     "clipbucket-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
@@ -2686,6 +2687,15 @@ target "cleo-mock" {
   context    = "../docker/cleo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cleo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clipbucket-2102-mock" {
+  name       = "clipbucket-2102-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipbucket-2102-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipbucket-2102-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
