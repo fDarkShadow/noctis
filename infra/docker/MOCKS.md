@@ -1568,6 +1568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## localweb2000-mock
 - localweb2000/localweb2000-multiple-vulns
 
+## log1-cms-mock
+- log1-cms/CVE-2011-4825
+
 ## log4shell-45046-mock
 - log4shell/CVE-2021-45046
 

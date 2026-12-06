@@ -496,6 +496,7 @@ group "default" {
     "lm-starmail-mock",
     "loadmaster-mock",
     "localweb2000-mock",
+    "log1-cms-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
     "logrover-mock",
@@ -5493,6 +5494,15 @@ target "localweb2000-mock" {
   context    = "../docker/localweb2000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/localweb2000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "log1-cms-mock" {
+  name       = "log1-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/log1-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/log1-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
