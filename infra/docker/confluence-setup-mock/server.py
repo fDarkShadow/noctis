@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Confluence login-page mock for the CVE-2023-22515 version check.
 
-CONFLUENCE_MODE     vuln (default version 8.5.1) | patched (default version 8.5.2)
+CONFLUENCE_MODE     vuln → version 8.5.1 | patched (or unset) → version 8.5.2
 CONFLUENCE_VERSION  overrides the version the page reports
 CONFLUENCE_PAGE     meta   — 8.x login page: ajs-version-number meta + footer span (default)
                     footer — older footer form only ("Atlassian Confluence</a> X.Y.Z")
                     jira   — a Jira login page (ajs-version-number, no Confluence marker)
+CONFLUENCE_SSO      1 — /login.action redirects to an external identity provider unless
+                    the query carries "nosso" (Data Center SSO 2.0)
 
 Requests to /server-info.action or /setup/* (the exploit path) are answered 404, so a
 feed that still relies on them can never pass on this mock.
@@ -18,6 +20,7 @@ from mocklib import serve
 VULN_MODE = os.environ.get("CONFLUENCE_MODE", "patched") == "vuln"
 VERSION = os.environ.get("CONFLUENCE_VERSION") or ("8.5.1" if VULN_MODE else "8.5.2")
 PAGE = os.environ.get("CONFLUENCE_PAGE", "meta")
+SSO = os.environ.get("CONFLUENCE_SSO", "") == "1"
 
 
 def confluence_login_meta(v):
@@ -76,10 +79,16 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        path = urlparse(self.path).path
+        parsed = urlparse(self.path)
+        path = parsed.path
         if path == "/":
             self.send_response(302)
             self.send_header("Location", "/login.action")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+        elif path == "/login.action" and SSO and "nosso" not in parsed.query.split("&"):
+            self.send_response(302)
+            self.send_header("Location", "https://idp.example/saml/sso?SAMLRequest=x")
             self.send_header("Content-Length", "0")
             self.end_headers()
         elif path == "/login.action":
