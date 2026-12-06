@@ -348,6 +348,7 @@ group "default" {
     "ivanti-vtm-mock",
     "izon-telnet-mock",
     "java-rmi-mock",
+    "jaxcms-mock",
     "jboss-7501-mock",
     "jboss-invoker-mock",
     "jboss-mock",
@@ -3961,6 +3962,15 @@ target "java-rmi-mock" {
   context    = "../docker/java-rmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/java-rmi-mock:${variant}"]
+}
+
+target "jaxcms-mock" {
+  name       = "jaxcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaxcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaxcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jboss-7501-mock" {

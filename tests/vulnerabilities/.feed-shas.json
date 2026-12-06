@@ -401,6 +401,7 @@
   "ivanti-vtm/CVE-2024-7593.yaml": "01488a708c87e0c8419cb633b1f499d830c99a0b70915a7a4e62a674b01e2c1e",
   "izon/CVE-2013-6236.yaml": "ab3852cfe768b398c628292657727d5eab737e62734c0d12c29e9f57038d7ffa",
   "java-rmi/rmi-registry-commons-collections-deserialization-rce.yaml": "022d5170c870fcca789beb25b8697a71d156be32f623b7a2e673d93fd52cdfa9",
+  "jaxcms/CVE-2010-1043.yaml": "eb59a03cd53e3bc841e79865d48c10df5a817ab63a3ee775dc747d5efc21d36c",
   "jboss-operations-network/CVE-2016-3737.yaml": "52cbc41fb63343434c7e25c77b1ff1f76ef772a703f6fecab22d7236fecc2dfd",
   "jboss/CVE-2007-1036.yaml": "7c7a808cbbfe0b5e17b34013bd5623cb0a3d8a9532b37b6603513361a9c3dc64",
   "jboss/CVE-2015-7501.yaml": "3d041b8534637bef175be502da9b49b9e82d4020484267b8a4bb99554770ebb8",
