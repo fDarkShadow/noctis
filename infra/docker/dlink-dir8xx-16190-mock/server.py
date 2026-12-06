@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""D-Link DIR-868L/885L/895L SharePort Web Access mock (CVE-2019-16190).
+"""D-Link DIR-850L/868L/885L/895L SharePort Web Access mock
+(CVE-2018-9032, CVE-2019-16190 — the same flaw on two firmware lines).
 
 SharePort's folder_view.php / category_view.php are static HTML + JavaScript;
 the login is decided by the reply of logininfo.xml?request=get_login_info
@@ -26,6 +27,7 @@ FOLDER_VIEW = """<html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>SharePort Web Access</title>
+<link rel="stylesheet" type="text/css" href="webfile_css/layout.css">
 <script type="text/javascript" src="js/public.js"></script>
 <script type="text/javascript">
 function check_user_info(redirect_page)
