@@ -192,6 +192,7 @@ group "default" {
     "dnalims-mock",
     "dns-mock",
     "docker-api-mock",
+    "dokeos-3363-mock",
     "dokeos-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
@@ -218,6 +219,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emc-cta-mock",
+    "energine-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
     "esesix-thintune-mock",
@@ -453,6 +455,7 @@ group "default" {
     "narcissus-mock",
     "natterchat-mock",
     "navis-webaccess-mock",
+    "netartmedia-websiteadmin-mock",
     "netatalk-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
@@ -547,6 +550,7 @@ group "default" {
     "php-nuke-mock",
     "phpdatingclub-mock",
     "phpgenealogie-mock",
+    "phpkick-mock",
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
     "phplinkadmin-mock",
@@ -754,6 +758,7 @@ group "default" {
     "versa-concerto-mock",
     "vicidial-mock",
     "vicon-mock",
+    "viewvc-mock",
     "vigorconnect-mock",
     "vivotek-mock",
     "vmturbo-mock",
@@ -2544,6 +2549,15 @@ target "docker-api-mock" {
   tags       = ["noctis/docker-api-mock:${variant}"]
 }
 
+target "dokeos-3363-mock" {
+  name       = "dokeos-3363-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokeos-3363-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokeos-3363-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dokeos-mock" {
   name       = "dokeos-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2773,6 +2787,15 @@ target "emc-cta-mock" {
   context    = "../docker/emc-cta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-cta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "energine-mock" {
+  name       = "energine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/energine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/energine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4851,6 +4874,15 @@ target "navis-webaccess-mock" {
   tags       = ["noctis/navis-webaccess-mock:${variant}"]
 }
 
+target "netartmedia-websiteadmin-mock" {
+  name       = "netartmedia-websiteadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netartmedia-websiteadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netartmedia-websiteadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netatalk-mock" {
   name       = "netatalk-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5681,6 +5713,15 @@ target "phpgenealogie-mock" {
   context    = "../docker/phpgenealogie-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpgenealogie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpkick-mock" {
+  name       = "phpkick-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpkick-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpkick-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7512,6 +7553,15 @@ target "vicon-mock" {
   context    = "../docker/vicon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vicon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viewvc-mock" {
+  name       = "viewvc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viewvc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viewvc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

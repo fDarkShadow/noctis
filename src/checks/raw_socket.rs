@@ -28,7 +28,8 @@ use rustls::pki_types::ServerName;
 use super::tcp::insecure_client_config;
 use crate::error::{NoctisError, Result};
 
-/// Idle gap that marks the end of one reply (the socket stays open).
+/// Idle gap that marks the end of one reply (the socket stays open). The first
+/// byte of a reply may take up to the step's `timeout_secs` (#1336).
 const READ_IDLE_MS: u64 = 500;
 /// Hard cap on bytes accumulated for a single reply.
 const MAX_REPLY_BYTES: usize = 64 * 1024;
@@ -83,12 +84,24 @@ fn to_hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
-/// Read until no bytes arrive for `READ_IDLE_MS`, EOF, or the byte cap.
-async fn read_reply<S: AsyncReadExt + Unpin>(stream: &mut S) -> Vec<u8> {
+/// How long to wait for the first reply byte: the step's `timeout_secs`, never
+/// less than the idle gap (so `timeout_secs: 0` keeps the old 500 ms poll).
+pub fn first_byte_wait(timeout_secs: u64) -> Duration {
+    Duration::from_millis(timeout_secs.saturating_mul(1000).max(READ_IDLE_MS))
+}
+
+/// Read one reply: wait up to `first_wait` for the first byte, then read until
+/// no bytes arrive for `READ_IDLE_MS`, EOF, or the byte cap.
+async fn read_reply<S: AsyncReadExt + Unpin>(stream: &mut S, first_wait: Duration) -> Vec<u8> {
     let mut acc = Vec::new();
     let mut chunk = [0u8; 4096];
     loop {
-        match timeout(Duration::from_millis(READ_IDLE_MS), stream.read(&mut chunk)).await {
+        let wait = if acc.is_empty() {
+            first_wait
+        } else {
+            Duration::from_millis(READ_IDLE_MS)
+        };
+        match timeout(wait, stream.read(&mut chunk)).await {
             Ok(Ok(0)) => break, // EOF
             Ok(Ok(n)) => {
                 acc.extend_from_slice(&chunk[..n]);
@@ -97,7 +110,7 @@ async fn read_reply<S: AsyncReadExt + Unpin>(stream: &mut S) -> Vec<u8> {
                 }
             }
             Ok(Err(_)) => break, // read error
-            Err(_) => break,     // idle timeout → reply complete
+            Err(_) => break,     // no first byte in time, or idle gap → reply complete
         }
     }
     acc
@@ -215,11 +228,12 @@ impl Conn {
         r.map_err(|e| NoctisError::Tcp(format!("send: {e}")))
     }
 
-    /// Read one reply (bounded by the idle gap / byte cap).
-    pub async fn read_reply(&mut self) -> Vec<u8> {
+    /// Read one reply: up to `first_wait` for the first byte (see
+    /// [`first_byte_wait`]), then until the idle gap / EOF / byte cap.
+    pub async fn read_reply(&mut self, first_wait: Duration) -> Vec<u8> {
         match self {
-            Conn::Plain(s) => read_reply(s).await,
-            Conn::Tls(s) => read_reply(s).await,
+            Conn::Plain(s) => read_reply(s, first_wait).await,
+            Conn::Tls(s) => read_reply(s, first_wait).await,
         }
     }
 }
@@ -266,12 +280,12 @@ mod tests {
             .unwrap();
 
         // banner
-        let banner = c.read_reply().await;
+        let banner = c.read_reply(first_byte_wait(5)).await;
         assert_eq!(to_text(&banner), "HELLO");
 
         // frame 1 → challenge
         c.send(&[0xaa]).await.unwrap();
-        let reply = c.read_reply().await;
+        let reply = c.read_reply(first_byte_wait(5)).await;
         let hex = to_hex(&reply);
         assert_eq!(hex, "0001020304");
         // parse the big-endian u32 challenge at byte offset 1 (hex offset 2)
@@ -279,8 +293,63 @@ mod tests {
 
         // frame 2 → built from the "computed" digest bytes
         c.send(&[0xde, 0xad, 0xbe, 0xef]).await.unwrap();
-        let result = c.read_reply().await;
+        let result = c.read_reply(first_byte_wait(5)).await;
         assert_eq!(to_text(&result), "accepted");
+    }
+
+    /// Replies to the first frame only after `delay_ms` (#1336 / #1417).
+    async fn slow_server(delay_ms: u64) -> std::net::SocketAddr {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            if let Ok((mut sock, _)) = listener.accept().await {
+                let mut buf = [0u8; 64];
+                if let Ok(n) = sock.read(&mut buf).await {
+                    if n > 0 {
+                        tokio::time::sleep(Duration::from_millis(delay_ms)).await;
+                        let _ = sock.write_all(b"late").await;
+                        // a pause shorter than the idle gap keeps the reply in one piece
+                        tokio::time::sleep(Duration::from_millis(100)).await;
+                        let _ = sock.write_all(b" reply").await;
+                    }
+                }
+                // keep the socket open past the reads
+                tokio::time::sleep(Duration::from_secs(5)).await;
+            }
+        });
+        addr
+    }
+
+    #[tokio::test]
+    async fn first_byte_waits_up_to_timeout_secs() {
+        let addr = slow_server(1200).await;
+        let mut c = Conn::open("127.0.0.1", addr.port(), false, 5, false)
+            .await
+            .unwrap();
+        c.send(b"go").await.unwrap();
+        let reply = c.read_reply(first_byte_wait(3)).await;
+        assert_eq!(to_text(&reply), "late reply");
+    }
+
+    #[tokio::test]
+    async fn first_byte_wait_is_bounded() {
+        let addr = slow_server(3000).await;
+        let mut c = Conn::open("127.0.0.1", addr.port(), false, 5, false)
+            .await
+            .unwrap();
+        c.send(b"go").await.unwrap();
+        let start = std::time::Instant::now();
+        let reply = c.read_reply(first_byte_wait(1)).await;
+        assert!(reply.is_empty());
+        let took = start.elapsed();
+        assert!(took >= Duration::from_millis(950) && took < Duration::from_millis(2500));
+    }
+
+    #[test]
+    fn first_byte_wait_never_below_idle_gap() {
+        assert_eq!(first_byte_wait(0), Duration::from_millis(READ_IDLE_MS));
+        assert_eq!(first_byte_wait(10), Duration::from_secs(10));
+        assert_eq!(first_byte_wait(u64::MAX), Duration::from_millis(u64::MAX));
     }
 
     #[tokio::test]
