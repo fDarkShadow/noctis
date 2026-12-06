@@ -192,6 +192,7 @@ group "default" {
     "dnalims-mock",
     "dns-mock",
     "docker-api-mock",
+    "dokeos-3363-mock",
     "dokeos-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
@@ -2541,6 +2542,15 @@ target "docker-api-mock" {
   context    = "../docker/docker-api-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docker-api-mock:${variant}"]
+}
+
+target "dokeos-3363-mock" {
+  name       = "dokeos-3363-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokeos-3363-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokeos-3363-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "dokeos-mock" {
