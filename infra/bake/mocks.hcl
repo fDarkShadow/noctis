@@ -331,6 +331,7 @@ group "default" {
     "hughes-modem-mock",
     "humax-hg100r-mock",
     "iball-baton-mock",
+    "ibill-pm-mock",
     "ibm-symphony-mock",
     "icingaweb2-mock",
     "igss-dataserver-mock",
@@ -3847,6 +3848,15 @@ target "iball-baton-mock" {
   context    = "../docker/iball-baton-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iball-baton-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibill-pm-mock" {
+  name       = "ibill-pm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibill-pm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibill-pm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
