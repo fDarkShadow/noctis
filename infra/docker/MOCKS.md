@@ -2164,6 +2164,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smtp-mock
 - general/smtp-open-relay
 
+## snipegallery-mock
+- snipe-gallery/CVE-2010-2126
+
 ## snitz-forums-mock
 - snitz-forums/CVE-2003-0286
 
