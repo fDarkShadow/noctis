@@ -2009,6 +2009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
 
+## poll-it-mock
+- poll-it/CVE-2000-0590
+
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 
