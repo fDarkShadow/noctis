@@ -37,6 +37,7 @@ pub async fn execute_step(
         "tcp_dialogue" => connect::run_tcp_dialogue(step, def, ctx).await,
         "tcp_open" => connect::run_tcp_open(step, def, ctx).await,
         "tcp_send" => connect::run_tcp_send(step, def, ctx).await,
+        "tcp_starttls" => connect::run_tcp_starttls(step, def, ctx).await,
         "tcp_close" => connect::run_tcp_close(step, def, ctx).await,
         "tcp_syn" => connect::run_tcp_syn(step, def, ctx).await,
         "udp_probe" => connect::run_udp_probe(step, def, ctx).await,

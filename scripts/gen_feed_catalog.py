@@ -296,6 +296,8 @@ def step_line(st: dict) -> str | None:
     elif a == "tcp_send":
         line = "Sends a binary frame on the open socket" if st.get("send_hex") else \
             f"Sends {code(str(st.get('send', '')).splitlines()[0] if st.get('send') else '…')} on the open socket"
+    elif a == "tcp_starttls":
+        line = "Upgrades the open socket to TLS (STARTTLS)"
     elif a == "udp_probe":
         line = "UDP datagram probe"
     elif a == "tls_check":

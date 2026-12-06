@@ -8,8 +8,9 @@
 //! (`send NAME_MSG → read challenge → send MD5(cookie+challenge) → read result`)
 //! — and mirrors NASL's `open_sock_tcp` / `send` / `recv` / `close`.
 //!
-//! The engine drives the exchange through three actions (`tcp_open`,
-//! `tcp_send`, `tcp_close`); between `tcp_send` steps an ordinary `script`
+//! The engine drives the exchange through `tcp_open`, `tcp_send`,
+//! `tcp_starttls` (upgrade the open cleartext socket to TLS in place) and
+//! `tcp_close`; between `tcp_send` steps an ordinary `script`
 //! step computes the next frame with the existing `unpack` / `md5` / `pack`
 //! builtins. No protocol specifics live here — the feed drives every byte.
 
@@ -71,6 +72,24 @@ pub struct SendResult {
     /// Reply as lowercase hex — use for binary offset parsing (`u32be`, …).
     pub response_hex: Option<String>,
     pub length: usize,
+    pub duration_ms: u64,
+}
+
+/// Result of `tcp_starttls` — stored via `store_as`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct StartTlsResult {
+    /// The handle was a cleartext socket and the TLS handshake completed on it.
+    pub upgraded: bool,
+    /// Negotiated protocol, e.g. `"TLSv1_3"` (same form as `tls_check`).
+    pub protocol_version: Option<String>,
+    pub cipher_suite: Option<String>,
+    /// Leaf certificate fields (the certificate itself is never verified).
+    pub cert_subject: Option<String>,
+    pub cert_issuer: Option<String>,
+    pub cert_expiry: Option<String>,
+    pub cert_sans: Vec<String>,
+    /// Why the upgrade failed (no such handle, already TLS, handshake error).
+    pub error: Option<String>,
     pub duration_ms: u64,
 }
 
@@ -165,6 +184,30 @@ async fn connect_from_reserved_port(addr: &str, timeout_secs: u64) -> Result<Opt
     Ok(None)
 }
 
+/// TLS client handshake over `tcp` (any certificate accepted). `timeout_secs`
+/// bounds the handshake when given.
+async fn tls_handshake(
+    tcp: TcpStream,
+    host: &str,
+    timeout_secs: Option<u64>,
+) -> Result<TlsStream<TcpStream>> {
+    let peer = match tcp.peer_addr() {
+        Ok(a) => format!("{host}:{}", a.port()),
+        Err(_) => host.to_string(),
+    };
+    let connector = TlsConnector::from(Arc::new(insecure_client_config()?));
+    let server_name = ServerName::try_from(host.to_string())
+        .map_err(|e| NoctisError::Tcp(format!("invalid host for TLS SNI: {e}")))?;
+    let handshake = connector.connect(server_name, tcp);
+    let res = match timeout_secs {
+        Some(secs) => timeout(Duration::from_secs(secs.max(1)), handshake)
+            .await
+            .map_err(|_| NoctisError::Tcp(format!("TLS handshake {peer}: timed out")))?,
+        None => handshake.await,
+    };
+    res.map_err(|e| NoctisError::Tcp(format!("TLS handshake {peer}: {e}")))
+}
+
 impl Conn {
     /// Open a connection (optionally wrapped in TLS). Does not read anything.
     ///
@@ -197,17 +240,53 @@ impl Conn {
             }
         };
         if use_tls {
-            let connector = TlsConnector::from(Arc::new(insecure_client_config()?));
-            let server_name = ServerName::try_from(host.to_string())
-                .map_err(|e| NoctisError::Tcp(format!("invalid host for TLS SNI: {e}")))?;
-            let stream = connector
-                .connect(server_name, tcp)
-                .await
-                .map_err(|e| NoctisError::Tcp(format!("TLS handshake {addr}: {e}")))?;
-            Ok(Conn::Tls(Box::new(stream)))
+            Ok(Conn::Tls(Box::new(tls_handshake(tcp, host, None).await?)))
         } else {
             Ok(Conn::Plain(tcp))
         }
+    }
+
+    /// STARTTLS: run a TLS client handshake on an open cleartext connection
+    /// and return the TLS-wrapped connection, with the negotiated session
+    /// details. Same insecure config as `tls: true` (any certificate is
+    /// accepted). The handshake is bounded by `timeout_secs`.
+    ///
+    /// An already-TLS connection is handed back unchanged in `Err`, so the
+    /// caller keeps it; a failed handshake consumes the socket (its state is
+    /// undefined mid-handshake) and returns `Err((None, …))`.
+    pub async fn starttls(
+        self,
+        host: &str,
+        timeout_secs: u64,
+    ) -> std::result::Result<(Conn, StartTlsResult), (Option<Conn>, NoctisError)> {
+        let tcp = match self {
+            Conn::Plain(tcp) => tcp,
+            tls @ Conn::Tls(_) => {
+                return Err((
+                    Some(tls),
+                    NoctisError::Tcp("socket is already TLS".to_string()),
+                ))
+            }
+        };
+        let stream = tls_handshake(tcp, host, Some(timeout_secs))
+            .await
+            .map_err(|e| (None, e))?;
+        let session = stream.get_ref().1;
+        let cert = super::tls::peer_cert_info(session);
+        let result = StartTlsResult {
+            upgraded: true,
+            protocol_version: session.protocol_version().map(|v| format!("{v:?}")),
+            cipher_suite: session
+                .negotiated_cipher_suite()
+                .map(|cs| format!("{cs:?}")),
+            cert_subject: cert.subject,
+            cert_issuer: cert.issuer,
+            cert_expiry: cert.expiry,
+            cert_sans: cert.sans,
+            error: None,
+            duration_ms: 0,
+        };
+        Ok((Conn::Tls(Box::new(stream)), result))
     }
 
     /// Local (source) port of the underlying TCP connection, 0 if unknown.
@@ -238,8 +317,91 @@ impl Conn {
     }
 }
 
+/// Test-only STARTTLS server (SMTP-shaped): cleartext `220 ready` greeting,
+/// `STARTTLS` → `220 go ahead`, then a TLS handshake on the same socket with a
+/// self-signed certificate (CN `noctis-starttls-test`, SAN `starttls.test`);
+/// over TLS it answers `PING` with `PONG-TLS`. Any other cleartext command is
+/// answered `502 no` and the session ends. Shared with the runner tests.
+#[cfg(test)]
+pub(crate) mod starttls_test_server {
+    use std::sync::Arc;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    use tokio::net::TcpListener;
+    use tokio_rustls::TlsAcceptor;
+
+    use rustls::pki_types::pem::PemObject;
+    use rustls::pki_types::{CertificateDer, PrivateKeyDer};
+
+    // Throwaway test-only key pair (self-signed, never used outside tests).
+    const CERT_PEM: &str = concat!(
+        "-----BEGIN CERTIFICATE-----\n",
+        "MIIBrzCCAVWgAwIBAgIUKg76qQzhtbXlhzEbsNXErDF4wB4wCgYIKoZIzj0EAwIw\n",
+        "HzEdMBsGA1UEAwwUbm9jdGlzLXN0YXJ0dGxzLXRlc3QwIBcNMjYxMjA2MDI1NzEz\n",
+        "WhgPMjEyNjExMTIwMjU3MTNaMB8xHTAbBgNVBAMMFG5vY3Rpcy1zdGFydHRscy10\n",
+        "ZXN0MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbWAea7QK96/TWtffI20VYenj\n",
+        "gVPHjGj41W1J+LUe0mIC7PYB6DT2irMaDN4lUwoTJdN754YpBYgqlxG5+Me35qNt\n",
+        "MGswHQYDVR0OBBYEFC8KECW5aKeTwoSDXyTzhLNTLnfnMB8GA1UdIwQYMBaAFC8K\n",
+        "ECW5aKeTwoSDXyTzhLNTLnfnMA8GA1UdEwEB/wQFMAMBAf8wGAYDVR0RBBEwD4IN\n",
+        "c3RhcnR0bHMudGVzdDAKBggqhkjOPQQDAgNIADBFAiA/H9S0zglvwI/tksax09e/\n",
+        "GdB6CCJZbk7hrm3GX4lvRwIhAMKdXEk9fSCoY/YmYHCTkIPmVEakyvlEVUlV+M+R\n",
+        "lHz3\n",
+        "-----END CERTIFICATE-----\n",
+    );
+    const KEY_PEM: &str = concat!(
+        "-----BEGIN PRIVATE KEY-----\n",
+        "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgPIRVbPqQqeP172rz\n",
+        "eA5Kp63Sie7kpx0dDA9893Mbbg+hRANCAARtYB5rtAr3r9Na198jbRVh6eOBU8eM\n",
+        "aPjVbUn4tR7SYgLs9gHoNPaKsxoM3iVTChMl03vnhikFiCqXEbn4x7fm\n",
+        "-----END PRIVATE KEY-----\n",
+    );
+
+    fn acceptor() -> TlsAcceptor {
+        let cert = CertificateDer::from_pem_slice(CERT_PEM.as_bytes()).unwrap();
+        let key = PrivateKeyDer::from_pem_slice(KEY_PEM.as_bytes()).unwrap();
+        let config =
+            rustls::ServerConfig::builder_with_provider(crate::checks::tcp::crypto_provider())
+                .with_safe_default_protocol_versions()
+                .unwrap()
+                .with_no_client_auth()
+                .with_single_cert(vec![cert], key)
+                .unwrap();
+        TlsAcceptor::from(Arc::new(config))
+    }
+
+    /// Serve one connection; returns the listening address.
+    pub async fn spawn() -> std::net::SocketAddr {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let Ok((mut sock, _)) = listener.accept().await else {
+                return;
+            };
+            let _ = sock.write_all(b"220 ready\r\n").await;
+            let mut buf = [0u8; 256];
+            let n = sock.read(&mut buf).await.unwrap_or(0);
+            if &buf[..n] != b"STARTTLS\r\n" {
+                let _ = sock.write_all(b"502 no\r\n").await;
+                return;
+            }
+            let _ = sock.write_all(b"220 go ahead\r\n").await;
+            let Ok(mut tls) = acceptor().accept(sock).await else {
+                return;
+            };
+            let n = tls.read(&mut buf).await.unwrap_or(0);
+            if &buf[..n] == b"PING" {
+                let _ = tls.write_all(b"PONG-TLS").await;
+                let _ = tls.flush().await;
+            }
+            // keep the session up past the client's read
+            tokio::time::sleep(std::time::Duration::from_secs(3)).await;
+        });
+        addr
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    use super::starttls_test_server;
     use super::*;
     use tokio::net::TcpListener;
 
@@ -388,5 +550,90 @@ mod tests {
             .await
             .unwrap();
         assert!(c.local_port() >= 1024);
+    }
+
+    #[tokio::test]
+    async fn starttls_upgrades_the_open_socket() {
+        let addr = starttls_test_server::spawn().await;
+        let mut c = Conn::open("127.0.0.1", addr.port(), false, 5, false)
+            .await
+            .unwrap();
+        assert_eq!(
+            to_text(&c.read_reply(first_byte_wait(5)).await),
+            "220 ready"
+        );
+        c.send(b"STARTTLS\r\n").await.unwrap();
+        assert_eq!(
+            to_text(&c.read_reply(first_byte_wait(5)).await),
+            "220 go ahead"
+        );
+
+        let Ok((mut c, info)) = c.starttls("127.0.0.1", 5).await else {
+            panic!("STARTTLS handshake failed");
+        };
+        assert!(info.upgraded);
+        assert!(matches!(c, Conn::Tls(_)));
+        assert!(info
+            .protocol_version
+            .as_deref()
+            .unwrap()
+            .starts_with("TLSv1_"));
+        assert!(info.cipher_suite.is_some());
+        assert!(info
+            .cert_subject
+            .as_deref()
+            .unwrap()
+            .contains("noctis-starttls-test"));
+        assert_eq!(info.cert_sans, vec!["starttls.test".to_string()]);
+
+        // the same connection now carries TLS records
+        c.send(b"PING").await.unwrap();
+        assert_eq!(to_text(&c.read_reply(first_byte_wait(5)).await), "PONG-TLS");
+
+        // a second upgrade is refused and the TLS socket is handed back intact
+        match c.starttls("127.0.0.1", 5).await {
+            Err((Some(Conn::Tls(_)), _)) => {}
+            _ => panic!("already-TLS socket must be returned unchanged"),
+        }
+    }
+
+    #[tokio::test]
+    async fn starttls_on_a_non_tls_peer_fails() {
+        // The peer answers the ClientHello with cleartext and closes.
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            if let Ok((mut sock, _)) = listener.accept().await {
+                let mut buf = [0u8; 1024];
+                let _ = sock.read(&mut buf).await;
+                let _ = sock.write_all(b"500 what?\r\n").await;
+            }
+        });
+        let c = Conn::open("127.0.0.1", addr.port(), false, 5, false)
+            .await
+            .unwrap();
+        match c.starttls("127.0.0.1", 5).await {
+            Err((None, e)) => assert!(e.to_string().contains("TLS handshake")),
+            _ => panic!("handshake against a cleartext peer must fail"),
+        }
+    }
+
+    #[tokio::test]
+    async fn starttls_handshake_is_bounded_by_timeout() {
+        // The peer accepts and never answers the ClientHello.
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            if let Ok((_sock, _)) = listener.accept().await {
+                tokio::time::sleep(Duration::from_secs(10)).await;
+            }
+        });
+        let c = Conn::open("127.0.0.1", addr.port(), false, 5, false)
+            .await
+            .unwrap();
+        let start = std::time::Instant::now();
+        let res = c.starttls("127.0.0.1", 1).await;
+        assert!(matches!(res, Err((None, _))));
+        assert!(start.elapsed() < Duration::from_secs(3));
     }
 }

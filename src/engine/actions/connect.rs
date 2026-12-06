@@ -1,4 +1,4 @@
-use crate::checks::raw_socket::{Conn, OpenResult, SendResult};
+use crate::checks::raw_socket::{Conn, OpenResult, SendResult, StartTlsResult};
 use crate::checks::{dialogue, snmp, ssh, synscan, tcp, tls, udp};
 use crate::engine::context::Context;
 use crate::engine::finding::{handle_outcome, to_json};
@@ -447,6 +447,58 @@ pub async fn run_tcp_send(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
     store_result(ctx, result)?;
 
     if responded {
+        handle_outcome(&step.on_success, step, def, ctx, None)
+    } else {
+        handle_outcome(&step.on_failure, step, def, ctx, None)
+    }
+}
+
+/// `tcp_starttls` — upgrade the cleartext socket `handle` to TLS in place
+/// (STARTTLS / mid-stream TLS): after a cleartext exchange on a `tcp_open`
+/// socket, run a TLS client handshake on the same connection. Later
+/// `tcp_send` steps on the handle then go over TLS. Runs `on_success` when the
+/// handshake completed, else `on_failure` (unknown handle, socket already TLS,
+/// handshake error / timeout). A failed handshake drops the handle; an
+/// already-TLS socket is kept as it was.
+pub async fn run_tcp_starttls(step: &Step, def: &TestDef, ctx: &mut Context) -> Result<bool> {
+    let handle = socket_handle(step, ctx)?;
+    let start = std::time::Instant::now();
+
+    let outcome = match ctx.connections.remove(&handle) {
+        None => Err("no such open handle".to_string()),
+        Some(conn) => match conn.starttls(&ctx.target_host, step.timeout_secs).await {
+            Ok((tls, result)) => {
+                ctx.connections.insert(handle.clone(), tls);
+                Ok(result)
+            }
+            Err((kept, e)) => {
+                if let Some(conn) = kept {
+                    ctx.connections.insert(handle.clone(), conn);
+                }
+                Err(e.to_string())
+            }
+        },
+    };
+
+    let (upgraded, mut result) = match outcome {
+        Ok(r) => (true, r),
+        Err(error) => {
+            tracing::warn!(step = %step.id, %handle, "tcp_starttls: {error}");
+            (
+                false,
+                StartTlsResult {
+                    error: Some(error),
+                    ..Default::default()
+                },
+            )
+        }
+    };
+    result.duration_ms = start.elapsed().as_millis() as u64;
+    tracing::debug!(step = %step.id, %handle, upgraded, protocol = ?result.protocol_version, "tcp_starttls");
+    if let Some(key) = &step.store_as {
+        ctx.set(key.clone(), to_json(&result, step, def)?);
+    }
+    if upgraded {
         handle_outcome(&step.on_success, step, def, ctx, None)
     } else {
         handle_outcome(&step.on_failure, step, def, ctx, None)

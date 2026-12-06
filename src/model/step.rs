@@ -82,7 +82,7 @@ pub struct Step {
     #[serde(default)]
     pub line_ending: Option<String>,
 
-    // ── tcp_open / tcp_send / tcp_close (persistent socket) ───────────────
+    // ── tcp_open / tcp_send / tcp_starttls / tcp_close (persistent socket) ───────────────
     /// Name of the persistent connection this step opens / uses / closes.
     /// Lets a feed keep several sockets open at once; defaults to `"sock"`.
     #[serde(default)]

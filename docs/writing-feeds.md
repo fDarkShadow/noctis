@@ -89,6 +89,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `tcp_connect` | Raw TCP connect + banner grab; result: `resp.banner` |
 | `tcp_dialogue` | Multi-line TCP exchange (text) **or** a binary `send_hex` frame; result: `resp.transcript`, `resp.response_hex` |
 | `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_send` result: `resp.responded`, `resp.response_hex` |
+| `tcp_starttls` | Upgrades an open `tcp_open` cleartext socket to TLS in place (STARTTLS / mid-stream TLS); later `tcp_send` steps on the handle go over TLS; result: `resp.upgraded`, `resp.protocol_version`, `resp.cipher_suite`, `resp.cert_subject`, `resp.error` |
 | `tcp_syn` | TCP SYN probe (port state) |
 | `udp_probe` | UDP datagram probe; result: `resp.response`, `resp.response_hex` |
 | `tls_check` | TLS version, cipher, certificate inspection |
@@ -233,6 +234,42 @@ shipped feed also names the dialect and flags legacy-only 2.x servers):
 
 When a later frame depends on a value from an earlier reply (challenge–response), use
 `tcp_open` / `tcp_send` / `tcp_close` instead and build the next `send_hex` in the `script`.
+
+**STARTTLS** — when a protocol switches to TLS mid-stream (SMTP/IMAP/POP3/FTP `STARTTLS`
+/ `AUTH TLS`, LDAP StartTLS, PostgreSQL `SSLRequest`, a vendor init frame…), do the
+cleartext part on a `tcp_open` socket, then `tcp_starttls` on the same `handle:`, then keep
+using `tcp_send` — it now writes and reads TLS records:
+
+```yaml
+- id: open
+  action: tcp_open
+  port: "{{port}}"
+  read_banner: true          # 220 greeting
+  timeout_secs: 5
+- id: ehlo
+  action: tcp_send
+  send: "EHLO noctis\r\n"
+  store_as: ehlo
+- id: ask
+  action: tcp_send
+  condition: "ehlo.responded && ehlo.response.contains(\"STARTTLS\")"
+  send: "STARTTLS\r\n"
+  store_as: ask
+- id: upgrade
+  action: tcp_starttls
+  condition: "ask.responded && ask.response.starts_with(\"220\")"
+  store_as: tls              # tls.upgraded, tls.protocol_version, tls.cert_subject…
+- id: over_tls
+  action: tcp_send
+  condition: "tls.upgraded"
+  send: "EHLO noctis\r\n"
+  store_as: secure
+```
+
+The handshake accepts any certificate (as `tls: true` does) and is bounded by the step's
+`timeout_secs`. It runs `on_failure` (with `resp.error` set) when the handle is unknown,
+already TLS (the socket is then kept as it was) or the handshake fails — a failed handshake
+drops the handle. Gate later steps on `tls.upgraded`.
 
 **Reply timing** (`tcp_dialogue`, `tcp_send`, `tcp_open` with `read_banner: true`): each
 read waits up to the step's `timeout_secs` (default 10) for the **first** reply byte, then
