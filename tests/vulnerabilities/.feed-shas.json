@@ -35,6 +35,7 @@
   "amcrest/amcrest-sha1account1-credential-disclosure.yaml": "f1a65aa55af1854db87ca723ef15ea8a69e362e33e3186636181f5f9d10da0d6",
   "analogx-simpleserver/CVE-2001-1586.yaml": "e4a9717eb3c12cf9d2dde186d95f52c59f87bdb1cb048044d5395e51d5f1f640",
   "anti-web/antiweb-write-cgi-file-read.yaml": "f9c20a9b615af5988c7c2653bf725a824ed37f1179fb7b7655fed98886ba74c7",
+  "apache-httpd/CVE-2002-0661.yaml": "c6946839f433b9ebdfbbeb6fbe98ef301c86c8fb15c548c4e0c454cc0e507688",
   "apache-httpd/CVE-2004-0700.yaml": "42aafbd4302281edd3e3980a5cf1c1860d8789f4b6a17ff94a68df2a34a62ae8",
   "apache-httpd/CVE-2021-40438.yaml": "329e2455f58c34493fdfa054e11c553b69db03d1f53a22e095cde152de3f8c44",
   "apache-httpd/CVE-2021-41773.yaml": "e25c63541193397f10c7dcee4f10d7b21122915411a4d9d70d4a70dc9a93c856",
