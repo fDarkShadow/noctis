@@ -2649,6 +2649,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
+## redaxscript-mock
+- redaxscript/CVE-2011-5313
+- redaxscript/CVE-2011-5314
+
 ## redis-mock
 - general/redis-unauthenticated
 - redis/CVE-2022-0543
