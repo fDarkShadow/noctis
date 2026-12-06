@@ -41,7 +41,7 @@ BOOL_RE = re.compile(
 )
 UNION_SLEEP_RE = re.compile(r"^.*' UNION SELECT SLEEP\((\d+)\)-- -$")
 WHERE_SLEEP_RE = re.compile(
-    r"^.*' WHERE 0 OR \(SELECT \* FROM \(SELECT\(SLEEP\((\d+)\)\)\)\w+\)-- -$"
+    r"^.*' WHERE 0 OR \(SELECT \* FROM \(SELECT\(SLEEP\((\d+)\)\)\)\w+\)=-1-- -$"
 )
 
 RSS = (
