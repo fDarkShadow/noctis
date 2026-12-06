@@ -93,6 +93,7 @@ group "default" {
     "backwpup-mock",
     "baconmap-mock",
     "bacula-web-mock",
+    "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
     "bblog-mock",
@@ -2028,6 +2029,15 @@ target "bacula-web-mock" {
   context    = "../docker/bacula-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bacula-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bamboo-5229-mock" {
+  name       = "bamboo-5229-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bamboo-5229-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bamboo-5229-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -291,6 +291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bacula-web/CVE-2014-8295
 - bacula-web/CVE-2017-15367
 
+## bamboo-5229-mock
+- atlassian-bamboo/CVE-2016-5229
+
 ## barracuda-esg-mock
 - barracuda-esg/CVE-2023-2868
 

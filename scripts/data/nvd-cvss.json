@@ -1110,6 +1110,7 @@
   "CVE-2016-0878": {"primary":[7.5],"secondary":[]},
   "CVE-2016-0879": {"primary":[7.5],"secondary":[]},
   "CVE-2016-0956": {"primary":[7.5],"secondary":[]},
+  "CVE-2016-5229": {"primary":[9.8],"secondary":[]},
   "CVE-2016-10033": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2016-10107": {"primary":[9.8],"secondary":[]},
   "CVE-2016-10108": {"primary":[9.8],"secondary":[]},
