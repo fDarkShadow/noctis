@@ -14,6 +14,7 @@
   "adpeeps/CVE-2009-4939.yaml": "bc75f0dab43fcd0a4b29e47dde1b969c30c0f51b5878e32c333dcf2181c9576c",
   "adpeeps/CVE-2009-4943.yaml": "8528b9e062ecc4d004fd65b64a83f5f9e2d4442f42918b8bffc347bb51ee4cfe",
   "advantech/CVE-2013-1627.yaml": "6d416901771311ec7ef3ed0f2f676cf90d1be7739c24f7a2471e4a27c2de569a",
+  "aiocp/CVE-2009-4747.yaml": "aabf4b8c7bd500709df8f79b8e3172615a1c9b3af42e2a438e84fd676dc8682d",
   "airflow/CVE-2020-13927.yaml": "3b4250d1ac0ccfe66a5c2fff5d12e7055338191a09c9993cf891ab700d047436",
   "airlink101-skyipcam/CVE-2015-2280.yaml": "475e93605a6811e176a6cefa0aff5fcf5148fdf64ea5fad6e72d546bdd40744b",
   "airlive/airlive-cgi-command-injection.yaml": "74e38fbdba79ff30a248702c54fb790a3d29b96520fb2ac519aa8c8f4b9c1426",
