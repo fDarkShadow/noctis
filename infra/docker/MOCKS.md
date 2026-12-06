@@ -2251,6 +2251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitecore-mock
 - sitecore/CVE-2021-42237
 
+## siteengine-mock
+- siteengine/CVE-2010-4357
+
 ## sitex-mock
 - sitex/CVE-2009-1846
 
