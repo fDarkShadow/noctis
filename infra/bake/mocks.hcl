@@ -89,6 +89,7 @@ group "default" {
     "butterfly-organizer-mock",
     "ca-license-mock",
     "cacti-mock",
+    "calendarix-mock",
     "campsite-mock",
     "canon-11692-mock",
     "canon-lbp6030w-mock",
@@ -1698,6 +1699,15 @@ target "cacti-mock" {
   context    = "../docker/cacti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cacti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "calendarix-mock" {
+  name       = "calendarix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calendarix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calendarix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
