@@ -12,7 +12,7 @@ Speaks the real two-request CLI transport (FullDuplexHttpService):
 vuln (2.441): an "@/etc/passwd" argument is expanded (args4j @file) before the
 permission check, so `who-am-i @/etc/passwd` answers
 `ERROR: No argument is allowed: root:x:0:0:root:/root:/bin/bash`.
-patched (2.442): no expansion; anonymous CLI access is refused.
+patched (2.442): no expansion — `ERROR: No argument is allowed: @/etc/passwd`.
 """
 import os
 import struct
@@ -65,13 +65,11 @@ def _run(args):
     """
     if not args:
         return "ERROR: You must specify the command to run\n", 2
-    if not VULN_MODE:
-        # 2.442+: no @file expansion; anonymous CLI access is refused.
-        return "ERROR: You must authenticate to access this Jenkins.\n", 6
     cmd, rest = args[0], args[1:]
     expanded = []
     for a in rest:
-        if a.startswith("@") and a[1:] in _FILES:
+        # 2.442+: no @file expansion, the literal argument is kept.
+        if VULN_MODE and a.startswith("@") and a[1:] in _FILES:
             expanded.extend(_FILES[a[1:]])
         else:
             expanded.append(a)
