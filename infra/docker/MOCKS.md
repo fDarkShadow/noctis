@@ -8,6 +8,9 @@ each `infra/docker/<mock>/` image. A mock listed with more than one consumer is
 a **shared mock** — before changing its `server.py`, read every consumer's feed
 and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
+## 4images-mock
+- 4images/CVE-2006-0899
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
@@ -53,6 +56,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## advantech-mock
 - advantech/CVE-2013-1627
+
+## agora-mock
+- agora/CVE-2001-1199
 
 ## aihs-mock
 - yabsoft-aihs/CVE-2009-1032
@@ -273,6 +279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 
+## blackboard-newsboard-mock
+- blackboard-newsboard/CVE-2004-1582
+
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
@@ -354,6 +363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## centrestack-mock
 - centrestack/CVE-2025-30406
+
+## cgiemail-mock
+- cgiemail/CVE-2002-1652
 
 ## chamilo-mock
 - chamilo/CVE-2023-34960
@@ -473,6 +485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
+
+## comersus-0301-mock
+- comersus/CVE-2005-0301
 
 ## comersus-0681-mock
 - comersus/CVE-2004-0681
@@ -771,6 +786,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ds3-authserver/ds3-authserver-mult-vuln
 
 ## e107-mock
+- e107/CVE-2005-3521
 - e107/CVE-2010-2099
 
 ## easycafe-mock
@@ -869,6 +885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## eyesofnetwork-mock
 - eyesofnetwork/CVE-2020-8656
+
+## ezcontents-mock
+- ezcontents/CVE-2004-0070
 
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
@@ -1002,6 +1021,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ge-cimplicity-mock
 - ge-cimplicity/CVE-2013-0653
+
+## gemitel-mock
+- gemitel/CVE-2004-1934
 
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
@@ -1498,6 +1520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lucee-mock
 - lucee/CVE-2021-21307
 
+## lucent-vitalsuite-mock
+- lucent-vitalsuite/CVE-2002-0236
+
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
 
@@ -1921,6 +1946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-portal-mock
 - oracle-9ias/CVE-2003-1193
 
+## oracle-9ias-soap-mock
+- oracle-9ias/CVE-2001-1371
+
 ## oracle-9ias-xsql-0126-mock
 - oracle-9ias/CVE-2001-0126
 
@@ -2010,6 +2038,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pbboard-mock
 - pbboard/CVE-2014-9215
+
+## pccs-mysqladm-mock
+- pccs-mysqladm/CVE-2000-0707
 
 ## pdg-shopping-cart-mock
 - pdg-shopping-cart/CVE-2000-0401
