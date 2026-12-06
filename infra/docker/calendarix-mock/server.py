@@ -8,15 +8,16 @@ and hands each result to mysql_num_rows() / mysql_fetch_object(): a failed
 query prints the PHP 5 warning "mysql_num_rows(): supplied argument is not a
 valid MySQL result resource". Behaviour reproduced from a reconstructed PHP
 sink on MariaDB 10.11 (empty events table):
-  - `999 and 1 RLIKE IF(a+b=s,1,0x28)` fails ("(" regex) whenever a+b != s;
+  - `999 and 1=IF(a+b=s,1,(SELECT 1 UNION SELECT 2))` fails ("Subquery returns
+    more than 1 row") whenever a+b != s;
   - a stray quote is a syntax error; a plain number is valid.
 
 CALENDARIX_MODE:
   vuln       Calendarix Advanced 1.5 / 0.6 before 20050830, errors displayed.
   vuln_php8  same code on PHP 8 with a mysql_* -> mysqli shim: the first failed
              fetch is a fatal TypeError naming mysqli_num_rows().
-  vuln_norlike  errors displayed, but a filter answers any request containing
-             RLIKE with a blank page — the boolean proof cannot run, the
+  vuln_nounion  errors displayed, but a filter answers any request containing
+             UNION with a blank page — the boolean proof cannot run, the
              quote + control branch (QoD 75) carries the detection.
   alwayswarn not vulnerable: a broken install that prints the warning on every
              request, the control included — must stay clean.
@@ -33,7 +34,7 @@ from mocklib import serve
 MODE = os.environ.get("CALENDARIX_MODE", "patched")
 PAGES = {"/cal_week.php", "/calendarix/cal_week.php"}
 
-RLIKE_RE = re.compile(r"^(\d+) and 1 RLIKE IF\((\d+)\+(\d+)=(\d+),1,0x28\)$", re.I)
+BOOL_RE = re.compile(r"^(\d+) and 1=IF\((\d+)\+(\d+)=(\d+),1,\(SELECT 1 UNION SELECT 2\)\)$", re.I)
 
 HEAD = ("<html><head><title>Calendarix</title>"
         "<link rel=stylesheet href='cal.css' type='text/css'></head><body>\n"
@@ -53,7 +54,7 @@ def query_fails(catview):
     """True when `... cat=<catview> order by ...` is broken SQL on MariaDB."""
     if re.fullmatch(r"\d+", catview):
         return False
-    m = RLIKE_RE.match(catview)
+    m = BOOL_RE.match(catview)
     if m:
         return int(m.group(2)) + int(m.group(3)) != int(m.group(4))
     return True  # quote, stray text: syntax error
@@ -88,7 +89,7 @@ class Handler(BaseHTTPRequestHandler):
         catview = qs.get("catview", ["0"])[0]
         if MODE == "patched":
             catview = filtered(catview)
-        if MODE == "vuln_norlike" and "rlike" in catview.lower():
+        if MODE == "vuln_nounion" and "union" in catview.lower():
             self._send(200, HEAD + FOOT)
             return
         fails = MODE == "alwayswarn" or (catview not in ("", "0") and query_fails(catview))
