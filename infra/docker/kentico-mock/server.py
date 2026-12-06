@@ -19,6 +19,8 @@ KENTICO_MODE:
                 authentication fault
   echo          not Kentico: answers 200 to everything and echoes the raw request
                 (line, headers, body), raw + URL-decoded + HTML-unescaped
+  echo_soap     not Kentico: a WS-Addressing SOAP stack whose fault quotes the request
+                body HTML-escaped (the probe's "<tag>" comes back as "&lt;tag&gt;")
 """
 import html
 import os
@@ -129,6 +131,12 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "echo":
             return self._echo()
         path = self.path.split("?")[0]
+        if MODE == "echo_soap":
+            raw = self._read_body().decode("utf-8", "replace")
+            body = ("<soap:Fault><faultcode>soap:Client</faultcode><faultstring>Unable to "
+                    "process request: %s</faultstring></soap:Fault>" % html.escape(raw))
+            return self._send(500, envelope(
+                "http://schemas.xmlsoap.org/ws/2004/08/addressing/fault", body))
         if path != SYNC_PATH:
             return self._send(404, "Not found", "text/plain")
         raw = self._read_body().decode("utf-8", "replace")
