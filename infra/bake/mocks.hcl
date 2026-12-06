@@ -389,6 +389,7 @@ group "default" {
     "loadmaster-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
+    "logrover-mock",
     "lucee-mock",
     "lutron-telnet-mock",
     "magento-mock",
@@ -4260,6 +4261,15 @@ target "log4shell-mock" {
   context    = "../docker/log4shell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/log4shell-mock:${variant}"]
+}
+
+target "logrover-mock" {
+  name       = "logrover-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logrover-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logrover-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "lucee-mock" {
