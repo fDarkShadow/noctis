@@ -817,6 +817,7 @@ group "default" {
     "playsms-mock",
     "plesk-4878-mock",
     "pligg-mock",
+    "pmwiki-mock",
     "poll-it-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
@@ -8454,6 +8455,15 @@ target "pligg-mock" {
   context    = "../docker/pligg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pligg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pmwiki-mock" {
+  name       = "pmwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pmwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pmwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
