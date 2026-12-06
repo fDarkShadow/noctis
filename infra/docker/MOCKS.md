@@ -786,6 +786,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - grafana/CVE-2021-43798
 - icingaweb2/CVE-2022-24716
 - joomla/CVE-2010-1602
+- kodi/CVE-2017-5982
+- manageengine/netflow-analyzer-file-download
+- manageengine/servicedesk-plus-fosagent-file-download
+- merak-webmail/CVE-2015-1503
+- metabase/CVE-2021-41277
+- novell-file-reporter/nfragent-file-read
+- php-nuke/CVE-2001-0320
+- servu/CVE-2024-28995
 
 ## finger-mock
 - general/CVE-1999-0197

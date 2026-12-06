@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-import os, ssl, threading, urllib.parse
+import os, posixpath, ssl, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("SERVU_MODE", "patched") == "vuln"
+# SERVU_OS=linux (default) serves /etc/passwd, windows serves C:/Windows/win.ini.
+TARGET_OS = os.environ.get("SERVU_OS", "linux").lower()
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -24,12 +26,15 @@ class Handler(BaseHTTPRequestHandler):
         internal_file = params.get("InternalFile", [""])[0]
 
         if VULN_MODE and ".." in internal_dir:
-            if internal_file.lower() == "passwd":
+            # The directory (always rooted: "\\..\\etc", "/../windows") is
+            # normalised: only the OS's own /etc/passwd or C:/Windows/win.ini exists.
+            resolved = posixpath.normpath("/" + internal_dir.replace("\\", "/").lstrip("/")).lower()
+            if internal_file.lower() == "passwd" and TARGET_OS == "linux" and resolved == "/etc":
                 self._send(200, "root:x:0:0:root:/root:/bin/bash\nnoctis:x:1000:1000::/home/noctis:/bin/sh\n")
-            elif internal_file.lower() == "win.ini":
+            elif internal_file.lower() == "win.ini" and TARGET_OS == "windows" and resolved == "/windows":
                 self._send(200, "[fonts]\r\n[extensions]\r\n[mci extensions]\r\n")
             else:
-                self._send(200, "noctis_servu_file_content")
+                self._send(404, "Not Found")
         else:
             self._send(400, "Bad Request")
 

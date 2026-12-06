@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mock for CVE-2001-0320 (php-nuke) — OpenVAS NASL pre2008/php_nuke_bb_smilies_passwd.nasl (GPL-2.0-only)."""
-import os, ssl, threading, urllib.parse, base64, html
+import os, ssl, threading, urllib.parse, base64, html, posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
 CFG = {'kind': 'lfi_b64', 'gate': None, 'url_path': '/bb_smilies.php', 'witness': 'root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin', 'param': 'user'}
 VULN = os.environ.get('PHP_NUKE_MODE', "patched") == "vuln"
@@ -63,7 +63,11 @@ class H(BaseHTTPRequestHandler):
             v=urllib.parse.parse_qs(q).get(CFG["param"],[""])[0]
             try: dec=base64.b64decode(v+"==").decode("latin1")
             except Exception: dec=""
-            return "../" in dec and "etc/passwd" in dec
+            # bb_smilies.php opens the last ":"-field of the decoded value
+            # (NUL-terminated) relative to the theme directory; only
+            # /etc/passwd exists outside it.
+            path=dec.split(":")[-1].split("\0")[0]
+            return "../" in path and posixpath.normpath(posixpath.join("/var/www/html/nuke", path))=="/etc/passwd"
         if g is None: return True
         return g in raw
 def _https(port):
