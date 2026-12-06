@@ -128,6 +128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
 
+## allwebmenus-mock
+- wordpress/CVE-2011-3981
+
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 
@@ -165,6 +168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2001-1379
 - apache-httpd/CVE-2004-0700
 
+## aphpkb-mock
+- aphpkb/CVE-2011-1546
+
 ## apisix-24112-mock
 - apisix/CVE-2022-24112
 
@@ -185,6 +191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## arris-muhttpd-mock
 - arris/CVE-2022-31793
+
+## arsc-mock
+- arsc/CVE-2011-2181
 
 ## articlefr-mock
 - articlefr/CVE-2014-5097
@@ -1245,6 +1254,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hassan-shopping-cart-mock
 - hassan-shopping-cart/CVE-2001-0985
 
+## hastymail-4542-mock
+- hastymail/CVE-2011-4542
+
 ## helpcenterlive-mock
 - helpcenterlive/CVE-2005-3639
 
@@ -1562,6 +1574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-sqli-may17-mock
 - joomla/CVE-2017-8917
+
+## joomla-teams-mock
+- joomla/CVE-2010-4941
 
 ## joomla-xobbix-mock
 - joomla/CVE-2010-5053
@@ -2881,6 +2896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sollae-mock
 - sollae/CVE-2018-12924
 
+## sonicwall-aventail-mock
+- sonicwall-aventail/CVE-2011-5262
+
 ## sonicwall-gms-mock
 - sonicwall-gms/gms-appliance-auth-bypass-upload
 
@@ -3492,6 +3510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
+
+## wp-photoracer-mock
+- wordpress/CVE-2009-2122
 
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
