@@ -14,7 +14,7 @@ The list query only runs when the listing is not empty (getTotalProductSpecials(
 getTotalProductsByKeyword()), so product/special needs at least one special offer and
 product/search a keyword matching a product name.
 
-Fixed (commit 39f621750, 2009-11-10, shipped in 1.4.0): `if ($start < 0) { $start = 0; }`
+Fixed (commit 8f19ea75e, 2009-11-05, shipped in 1.4.0): `if ($start < 0) { $start = 0; }`
 before every LIMIT of the product model.
 
 OC_MODE:
@@ -24,6 +24,7 @@ OC_MODE:
              "You have an error in your SQL syntax" (no arithmetic done on it).
 OC_SPECIALS=0 — store without any special offer (product/special lists nothing and
              never runs the LIMIT query; only product/search can show the flaw).
+OC_NAMES=ru — Cyrillic product names (no Latin letter: only a "%" keyword finds them).
 OC_DIR (e.g. /shop) serves the store under a sub-directory.
 """
 import os
@@ -38,6 +39,8 @@ SPECIALS = os.environ.get("OC_SPECIALS", "1") != "0"
 
 PRODUCTS = ["Apple Cinema 30\"", "Canon EOS 5D", "HP LP3065", "iPod Classic",
             "MacBook Pro", "Samsung SyncMaster 941BW", "Sony VAIO"]
+if os.environ.get("OC_NAMES") == "ru":
+    PRODUCTS = ["Монитор 30\"", "Фотоаппарат", "Плеер", "Ноутбук", "Телевизор", "Клавиатура"]
 SPECIAL_IDS = [1, 4] if SPECIALS else []
 
 SQL_HEAD = ("SELECT *, pd.name AS name, p.price, (SELECT ps2.price FROM product_special ps2 "
@@ -122,7 +125,9 @@ class Handler(BaseHTTPRequestHandler):
                                  " AND ps.customer_group_id = '8' GROUP BY p.product_id")
         if route == "product/search":
             kw = qs.get("keyword", [""])[0]
-            rows = [i for i, n in enumerate(PRODUCTS) if kw and kw.lower() in n.lower()]
+            # MySQL LIKE '%<kw>%': "%" in the keyword is a wildcard (matches everything)
+            rx = ".*".join(re.escape(x) for x in kw.lower().split("%"))
+            rows = [i for i, n in enumerate(PRODUCTS) if kw and re.search(rx, n.lower())]
             if not rows:
                 return self._page("Search", "<div id=\"content\"><h1>Search</h1><div class="
                                   "\"content\">There is no product that matches the search "
