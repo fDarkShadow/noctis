@@ -669,6 +669,7 @@ group "default" {
     "php-bible-search-mock",
     "php-calendar-mock",
     "php-cgi-1823-mock",
+    "php-cgi-2029-mock",
     "php-cgi-mock",
     "php-fi-mock",
     "php-fpm-mock",
@@ -6989,6 +6990,15 @@ target "php-cgi-1823-mock" {
   context    = "../docker/php-cgi-1823-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-cgi-1823-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-cgi-2029-mock" {
+  name       = "php-cgi-2029-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-cgi-2029-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-cgi-2029-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
