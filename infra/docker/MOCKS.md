@@ -1166,6 +1166,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jetty-28169-mock
 - jetty/CVE-2021-28169
 
+## jetty-test-webapp-mock
+- jetty/CVE-2009-4609
+- jetty/jetty-test-webapp-xss
+
 ## jetty-webinf-mock
 - jetty/web-inf-dot-encoding-disclosure
 

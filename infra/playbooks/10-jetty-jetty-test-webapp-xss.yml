@@ -1,0 +1,10 @@
+---
+- name: "jetty-test-webapp-xss — Jetty demo webapp reflected XSS (JSP Dump, JSP Snoop, JSP expressions)"
+  hosts: jetty_test_webapp_xss
+  gather_facts: false
+  vars:
+    cve_id: "jetty-test-webapp-xss"
+    expected_cves: ["CVE-2009-4610", "CVE-2009-4612"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jetty/jetty-test-webapp-xss.yaml"
+  roles:
+    - common_docker
