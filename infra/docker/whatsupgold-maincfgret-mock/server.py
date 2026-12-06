@@ -4,7 +4,10 @@
 Only the banner matters. The real built-in web server answers every URL with
 `401 Unauthorized`, `WWW-Authenticate: Basic realm="WhatsUp Gold"` and
 `Server: WhatsUp_Gold/<major.minor>` (8.0 for every 8.0x build, Metasploit
-fingerprint). Vuln mode advertises 8.0, patched mode 8.04.
+fingerprint). Vuln mode advertises 8.0; patched mode advertises 8.04 (a
+banner for a release past the fix; real 8.x builds may send only 8.0).
+WUG_CGI=0 is synthetic (the real server answers 401 on every URL): it
+covers the feed's 404 guard.
 
 WUG_VERSION overrides the advertised version (7.04, 8.03, 11.0...).
 WUG_CGI=0 makes /_maincfgret.cgi answer 404 (script removed).
