@@ -516,7 +516,7 @@
   "machform/CVE-2018-6410.yaml": "d61ba3eaa252b15fdade667d83fb0f1378d207c9168060d275b43135bb05bb1f",
   "magento/CVE-2019-7139.yaml": "3b0eeb3c8ca99365c2fa8715723eaeb1847cc602ebfe053749ba9b9b5ac60bcc",
   "magento/CVE-2024-34102.yaml": "bd001fedd914c748cb7c8aa5507a628bb32dc63f1d1afed3451ab4beca551f2b",
-  "magicinfo/CVE-2024-7399.yaml": "0e7e2619351ac84c3212d667dc5022299b22e8f8f6f96c88ad1d5eca5553e6eb",
+  "magicinfo/CVE-2024-7399.yaml": "4cffc625157ea0ea3bfca147c0ade4205549bde4a0f0524567d8d8c3245c990d",
   "mailgust/CVE-2005-3063.yaml": "ba2630ec3da8f1d3fc841f776cba54f257300c0c159afc16ce1dd2db5a21aa7a",
   "mailreader/mailreader-configlanguage-traversal.yaml": "bd8e8a00c50410352acd0eb00ecd2bfc89ca871acf0845e4dd01c6ef1656ce36",
   "majordomo2/majordomo2-help-traversal.yaml": "3a8eec609f054b075ddd96d8e833dc444f2e9c4b67a7cb8fc056a37e41555ba5",
