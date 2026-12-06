@@ -775,6 +775,7 @@ group "default" {
     "spring-data-1273-mock",
     "spring4shell-mock",
     "sql-ledger-mock",
+    "squid-cachemgr-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
     "statd-mock",
@@ -7844,6 +7845,15 @@ target "sql-ledger-mock" {
   context    = "../docker/sql-ledger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sql-ledger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "squid-cachemgr-mock" {
+  name       = "squid-cachemgr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/squid-cachemgr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/squid-cachemgr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

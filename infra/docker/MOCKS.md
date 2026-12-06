@@ -2429,6 +2429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
 
+## squid-cachemgr-mock
+- squid/CVE-1999-0710
+
 ## ssh-mock
 - general/ssh-default-credentials
 
