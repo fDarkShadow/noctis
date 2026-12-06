@@ -506,6 +506,7 @@ group "default" {
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
     "joomla-googlemaps-mock",
+    "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
     "joomla-jevents-mock",
@@ -683,6 +684,7 @@ group "default" {
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
+    "nostromo-0751-mock",
     "nostromo-16278-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-1195-mock",
@@ -5725,6 +5727,15 @@ target "joomla-googlemaps-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-j2store-mock" {
+  name       = "joomla-j2store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-j2store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-j2store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-jclassifieds-1477-mock" {
   name       = "joomla-jclassifieds-1477-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7293,6 +7304,15 @@ target "nisd-mock" {
   context    = "../docker/nisd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nisd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nostromo-0751-mock" {
+  name       = "nostromo-0751-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nostromo-0751-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nostromo-0751-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
