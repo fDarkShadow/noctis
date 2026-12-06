@@ -1771,5 +1771,13 @@
   "CVE-2013-7429": {"primary":[9.8],"secondary":[]},
   "CVE-2013-3082": {"primary":[],"secondary":[]},
   "CVE-2013-6875": {"primary":[],"secondary":[]},
-  "CVE-2009-5094": {"primary":[],"secondary":[]}
+  "CVE-2009-5094": {"primary":[],"secondary":[]},
+  "CVE-2010-4865": {"primary":[],"secondary":[]},
+  "CVE-2010-4902": {"primary":[],"secondary":[]},
+  "CVE-2010-4904": {"primary":[],"secondary":[]},
+  "CVE-2010-4927": {"primary":[],"secondary":[]},
+  "CVE-2010-4928": {"primary":[],"secondary":[]},
+  "CVE-2010-4929": {"primary":[],"secondary":[]},
+  "CVE-2010-4937": {"primary":[],"secondary":[]},
+  "CVE-2010-4945": {"primary":[],"secondary":[]}
 }
