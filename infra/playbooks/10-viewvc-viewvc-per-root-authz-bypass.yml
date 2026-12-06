@@ -1,0 +1,10 @@
+---
+- name: "viewvc-per-root-authz-bypass — viewvc"
+  hosts: viewvc_per_root_authz_bypass
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2010-0004, CVE-2010-0005"
+    expected_cves: ["CVE-2010-0004", "CVE-2010-0005"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/viewvc/viewvc-per-root-authz-bypass.yaml"
+  roles:
+    - common_docker
