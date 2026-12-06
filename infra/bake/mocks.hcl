@@ -374,6 +374,7 @@ group "default" {
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "jupyter-mock",
+    "jv2-folder-gallery-mock",
     "kace-mock",
     "kentico-10068-mock",
     "kentico-mock",
@@ -4183,6 +4184,15 @@ target "jupyter-mock" {
   context    = "../docker/jupyter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jupyter-mock:${variant}"]
+}
+
+target "jv2-folder-gallery-mock" {
+  name       = "jv2-folder-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jv2-folder-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jv2-folder-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "kace-mock" {
