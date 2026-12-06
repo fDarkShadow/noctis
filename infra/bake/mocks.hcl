@@ -582,6 +582,7 @@ group "default" {
     "phpbazar-mock",
     "phpcdb-mock",
     "phpdatingclub-mock",
+    "phpdirectorysource-mock",
     "phpgenealogie-mock",
     "phpkick-mock",
     "phpldapadmin-4427-mock",
@@ -6053,6 +6054,15 @@ target "phpdatingclub-mock" {
   context    = "../docker/phpdatingclub-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpdatingclub-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpdirectorysource-mock" {
+  name       = "phpdirectorysource-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpdirectorysource-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpdirectorysource-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
