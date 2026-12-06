@@ -409,6 +409,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - campsite/CVE-2009-2183
 - campsite/CVE-2010-1867
 
+## candid-mock
+- candid/CVE-2010-4978
+- candid/CVE-2010-4979
+
 ## canon-11692-mock
 - canon/CVE-2018-11692
 
@@ -879,6 +883,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolibarr-mock
 - dolibarr/dolibarr-404-mult-vuln
 
+## dotcms-mock
+- dotcms/CVE-2016-8902
+
 ## dotnetnuke-5117-mock
 - dotnetnuke/CVE-2013-5117
 
@@ -927,6 +934,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eclime-mock
 - eclime/CVE-2010-4851
 - eclime/CVE-2010-4852
+
+## edimax-router-mock
+- edimax/CVE-2004-1791
 
 ## efront-mock
 - efront/CVE-2010-1918
@@ -1002,6 +1012,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## etiko-cms-mock
 - etiko-cms/CVE-2014-8505
+- etiko-cms/CVE-2014-8506
 
 ## etouch-samepage-mock
 - etouch-samepage/CVE-2015-2070
@@ -1390,6 +1401,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibill-pm-mock
 - ibill/CVE-2001-0839
 
+## ibm-gcm-mock
+- ibm-gcm/CVE-2014-3080
+
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
 
@@ -1605,6 +1619,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
 
+## joomla-j2store-mock
+- joomla/CVE-2015-6513
+
 ## joomla-jclassifieds-1477-mock
 - joomla/CVE-2015-1477
 
@@ -1661,6 +1678,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kace-mock
 - kace/CVE-2025-32975
+
+## kaltura-mock
+- kaltura/CVE-2016-15044
 
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
@@ -1912,6 +1932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metabase-mock
 - metabase/CVE-2021-41277
 
+## meteocontrol-weblog-mock
+- meteocontrol-weblog/CVE-2016-2296
+
 ## micollab-mock
 - micollab/CVE-2024-41713
 
@@ -2071,6 +2094,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netdynamics-mock
 - netdynamics/CVE-2001-0922
 
+## netgear-dgn2200-17373-mock
+- netgear-routers/CVE-2019-17373
+
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
 
@@ -2148,6 +2174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nisd-mock
 - solaris/CVE-1999-0008
 
+## nostromo-0751-mock
+- nostromo/CVE-2011-0751
+
 ## nostromo-16278-mock
 - nostromo/CVE-2019-16278
 
@@ -2177,6 +2206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ntp-mock
 - general/ntp-monlist
+
+## ntpsec-mock
+- ntpsec/CVE-2014-9295
 
 ## nullam-blog-mock
 - nullam-blog/CVE-2009-3664
@@ -2733,6 +2765,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quixplorer-mock
 - quixplorer/CVE-2011-5005
+- quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
 
 ## rails-mock
@@ -2759,6 +2792,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## redis-mock
 - general/redis-unauthenticated
+- redis/CVE-2016-8339
 - redis/CVE-2022-0543
 
 ## refbase-mock
@@ -2855,6 +2889,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sendmail-mock
 - sendmail/CVE-1999-0095
+- sendmail/CVE-1999-0145
 
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
@@ -3162,6 +3197,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## symantec-web-gateway-mock
 - symantec-web-gateway/CVE-2012-2953
+- symantec-web-gateway/CVE-2012-2957
 
 ## synology-6955-mock
 - synology/CVE-2013-6955
@@ -3781,6 +3817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zeuscms-mock
 - zeuscms/CVE-2010-0680
 - zeuscms/CVE-2010-0681
+
+## zikula-mock
+- zikula/CVE-2016-9835
 
 ## zimbra-7091-mock
 - zimbra/CVE-2013-7091
