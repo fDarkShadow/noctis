@@ -338,6 +338,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## cmsqlite-mock
+- cmsqlite/CVE-2010-2095
+- cmsqlite/CVE-2010-2096
+
 ## cobalt-raq-mock
 - cobalt-raq/CVE-2002-1361
 
@@ -403,6 +407,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## consul-mock
 - general/consul-no-acl
+
+## corehttp-mock
+- corehttp/CVE-2009-3586
 
 ## cotonti-mock
 - cotonti/CVE-2013-4789
@@ -580,6 +587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## docker-api-mock
 - general/docker-api-exposed
+
+## dokeos-3363-mock
+- dokeos/CVE-2008-3363
 
 ## dokeos-mock
 - dokeos/CVE-2013-6341
@@ -1388,6 +1398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
 
+## netartmedia-websiteadmin-mock
+- netartmedia-websiteadmin/CVE-2010-3688
+
 ## netatalk-mock
 - netatalk/CVE-2018-1160
 
@@ -1671,6 +1684,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
+## phpdatingclub-mock
+- phpdatingclub/CVE-2009-2178
+- phpdatingclub/CVE-2009-2179
+
 ## phpgenealogie-mock
 - phpgenealogie/CVE-2009-3541
 
@@ -1752,6 +1769,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## progea-movicon-mock
 - progea-movicon/CVE-2011-2963
+
+## projectbutler-mock
+- projectbutler/CVE-2009-2791
 
 ## projectsend-mock
 - projectsend/CVE-2024-11680
@@ -1838,6 +1858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## safenet-sas-owa-mock
 - safenet-sas/CVE-2014-5359
 
+## sahana-mock
+- sahana/CVE-2009-3625
+
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 
@@ -1862,6 +1885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
+
+## scripteen-image-hosting-mock
+- scripteen-image-hosting/CVE-2009-4987
 
 ## scrutinizer-mock
 - scrutinizer/scrutinizer-uploader-file-upload
@@ -2211,6 +2237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
 
+## torrenttrader-mock
+- torrenttrader/CVE-2009-2157
+
 ## totaljs-mock
 - totaljs/CVE-2019-8903
 
@@ -2254,6 +2283,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## unraid-mock
 - unraid/CVE-2020-5847
 - unraid/CVE-2020-5849
+
+## unrealircd-mock
+- unrealircd/CVE-2010-2075
 
 ## v-webmail-mock
 - v-webmail/v-webmail-config-rfi
