@@ -37,6 +37,7 @@ group "default" {
     "alcatel-speedtouch-mock",
     "alchemy-eye-mock",
     "alefmentor-mock",
+    "alienvault-ossim-7955-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
     "alstrasoft-askme-mock",
@@ -328,6 +329,7 @@ group "default" {
     "fortiweb-25257-mock",
     "foscam-mock",
     "foxweb-mock",
+    "free-articles-directory-mock",
     "freebsd-telnetd-mock",
     "freenas-mock",
     "freepbx-mock",
@@ -339,6 +341,7 @@ group "default" {
     "ftpd-glob-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
+    "ganglia-3448-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
     "gemitel-mock",
@@ -401,6 +404,7 @@ group "default" {
     "idealbb-mock",
     "igss-dataserver-mock",
     "imap-mock",
+    "impresspages-mock",
     "includer-mock",
     "infoblox-netmri-mock",
     "infusionsoft-gravityforms-mock",
@@ -500,6 +504,7 @@ group "default" {
     "lm-starmail-mock",
     "loadmaster-mock",
     "localweb2000-mock",
+    "log1-cms-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
     "logrover-mock",
@@ -1059,6 +1064,7 @@ group "default" {
     "wwwcount-mock",
     "x-news-mock",
     "x11-mock",
+    "xampp-webdav-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
     "xhp-cms-mock",
@@ -1413,6 +1419,15 @@ target "alefmentor-mock" {
   context    = "../docker/alefmentor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alefmentor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alienvault-ossim-7955-mock" {
+  name       = "alienvault-ossim-7955-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienvault-ossim-7955-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienvault-ossim-7955-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4015,6 +4030,15 @@ target "foxweb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "free-articles-directory-mock" {
+  name       = "free-articles-directory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/free-articles-directory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/free-articles-directory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freebsd-telnetd-mock" {
   name       = "freebsd-telnetd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4110,6 +4134,15 @@ target "fuzzylime-cms-mock" {
   context    = "../docker/fuzzylime-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fuzzylime-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ganglia-3448-mock" {
+  name       = "ganglia-3448-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ganglia-3448-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ganglia-3448-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4661,6 +4694,15 @@ target "imap-mock" {
   context    = "../docker/imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/imap-mock:${variant}"]
+}
+
+target "impresspages-mock" {
+  name       = "impresspages-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/impresspages-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/impresspages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "includer-mock" {
@@ -5536,6 +5578,15 @@ target "localweb2000-mock" {
   context    = "../docker/localweb2000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/localweb2000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "log1-cms-mock" {
+  name       = "log1-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/log1-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/log1-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10508,6 +10559,15 @@ target "x11-mock" {
   context    = "../docker/x11-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/x11-mock:${variant}"]
+}
+
+target "xampp-webdav-mock" {
+  name       = "xampp-webdav-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xampp-webdav-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xampp-webdav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "xceedium-xsuite-mock" {

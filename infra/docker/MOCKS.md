@@ -113,6 +113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alefmentor-mock
 - alefmentor/CVE-2009-4256
 
+## alienvault-ossim-7955-mock
+- alienvault-ossim/CVE-2016-7955
+
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
 
@@ -1041,6 +1044,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## foxweb-mock
 - foxweb/CVE-2003-0762
 
+## free-articles-directory-mock
+- free-articles-directory/CVE-2006-1350
+
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
@@ -1048,6 +1054,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freenas/CVE-2010-20059
 
 ## freepbx-mock
+- freepbx/CVE-2012-4870
 - freepbx/CVE-2014-1903
 - freepbx/CVE-2014-7235
 
@@ -1076,6 +1083,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fuzzylime-cms-mock
 - fuzzylime-cms/CVE-2009-2176
+
+## ganglia-3448-mock
+- ganglia/CVE-2012-3448
 
 ## gcards-mock
 - gcards/CVE-2006-1346
@@ -1270,6 +1280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## imap-mock
 - general/imap-cleartext-auth
+
+## impresspages-mock
+- impresspages/CVE-2011-4932
 
 ## includer-mock
 - includer/CVE-2005-0689
@@ -1580,6 +1593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## localweb2000-mock
 - localweb2000/localweb2000-multiple-vulns
+
+## log1-cms-mock
+- log1-cms/CVE-2011-4825
 
 ## log4shell-45046-mock
 - log4shell/CVE-2021-45046
@@ -3305,6 +3321,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## x11-mock
 - general/x11-open
+
+## xampp-webdav-mock
+- xampp/CVE-2012-10062
 
 ## xceedium-xsuite-mock
 - xceedium-xsuite/CVE-2015-4666
