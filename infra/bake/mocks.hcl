@@ -653,6 +653,7 @@ group "default" {
     "phptraverse-mock",
     "phptroubleticket-mock",
     "phpunit-mock",
+    "phpwebthings-mock",
     "phpwiki-mock",
     "pirelli-age-mb-telnet-mock",
     "piwigo-2014-9115-mock",
@@ -6773,6 +6774,15 @@ target "phpunit-mock" {
   context    = "../docker/phpunit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpunit-mock:${variant}"]
+}
+
+target "phpwebthings-mock" {
+  name       = "phpwebthings-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebthings-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebthings-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "phpwiki-mock" {

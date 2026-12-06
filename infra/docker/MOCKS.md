@@ -2050,6 +2050,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpunit-mock
 - phpunit/CVE-2017-9841
 
+## phpwebthings-mock
+- phpwebthings/forum-sqli
+
 ## phpwiki-mock
 - phpwiki/CVE-2014-5519
 
