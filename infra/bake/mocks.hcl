@@ -28,6 +28,7 @@ group "default" {
     "alcatel-omnipcx-3010-mock",
     "alcatel-omniswitch-mock",
     "alcatel-omnivista-mock",
+    "alcatel-speedtouch-mock",
     "alefmentor-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
@@ -1183,6 +1184,15 @@ target "alcatel-omnivista-mock" {
   context    = "../docker/alcatel-omnivista-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alcatel-omnivista-mock:${variant}"]
+}
+
+target "alcatel-speedtouch-mock" {
+  name       = "alcatel-speedtouch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alcatel-speedtouch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alcatel-speedtouch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "alefmentor-mock" {
