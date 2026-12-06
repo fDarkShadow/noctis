@@ -18,14 +18,17 @@
 #        Cookie: phpqa_user_c=noctis<r>'-EXTRACTVALUE(1,LPAD(<a>*<b>,20,0x7e))-'
 #      (quotes percent-encoded; PHP decodes cookie values). The cookie lands as
 #      name='noctis<r>'-EXTRACTVALUE(…)-'' : an arithmetic operand, so MySQL always
-#      evaluates it — no AND/OR short-circuit — in the SELECT and in every later
-#      INSERT/UPDATE the page builds from the cookie, which therefore all fail: nothing
-#      is written. The page then carries "XPATH syntax error: '~~~~~~~~<a*b>'" (quotes
-#      HTML-escaped). The product never appears in the request. The payload avoids the
-#      words run_query() strips (no CONCAT, no comment).
-#   2. QoD 70 — no proof, but the page footer names PHP-Quick-Arcade <= 3.0.21 (a site
-#      running with magic_quotes_gpc on escapes the cookie quote, yet still ships the
-#      unfixed acpmoderate.php serv XSS, CVE-2010-1662).
+#      evaluates it (no AND/OR short-circuit, constant-folded even on an empty table)
+#      and the accounts SELECT fails; the page then dies on "username/password
+#      mismatch" before any INSERT/UPDATE built from the cookie — and those would fail
+#      the same way. Nothing is written. The page carries "XPATH syntax error:
+#      '~~~~~~~~<a*b>'" (quotes HTML-escaped). The product never appears in the request.
+#      The payload avoids the words run_query() strips (no CONCAT, no comment).
+#   2. QoD 70 — no proof, but index.php fetched WITHOUT the cookie (any cookie that
+#      matches no account makes the page die before the footer) names
+#      PHP-Quick-Arcade <= 3.0.21 in its footer (a site running with magic_quotes_gpc
+#      on escapes the cookie quote, yet still ships the unfixed acpmoderate.php serv
+#      XSS, CVE-2010-1662).
 # The serv XSS needs register_globals and a moderator panel reached through the arcade;
 # reaching acpmoderate.php directly dies before the IP scanner in the known code, so no
 # unauthenticated proof is attempted for it — it is reported by the version branch.
@@ -51,8 +54,9 @@ description: |
   injection is confirmed when the page shows the database error carrying that product,
   which never appears in the request. The failing expression makes every query built
   from the cookie fail, so nothing is read from the tables and nothing is written.
-  When no proof comes back, a page footer naming PHP-Quick-Arcade 3.0.21 or earlier is
-  reported as a version-based finding.
+  When no proof comes back, an index.php page (requested without the cookie) whose
+  footer names PHP-Quick-Arcade 3.0.21 or earlier is reported as a version-based
+  finding.
 cves: [CVE-2010-1661, CVE-2010-1662]
 cvss: 7.5
 severity: high
@@ -109,6 +113,11 @@ steps:
   - id: init-arc
     action: set_var
     var_name: arc
+    var_value: {status: 0, body: ""}
+
+  - id: init-land
+    action: set_var
+    var_name: land
     var_value: {status: 0, body: ""}
 
   - id: probe-index
@@ -168,12 +177,23 @@ steps:
     var_value: "Arcade.php"
 
   # Footer version (first install found wins): "<a …>PHP-Quick-Arcade</a> 3.0.21".
+  # Fetched without the cookie: with one that matches no account the page dies early.
+  - id: fetch-landing
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit_dir == "" && ver.dir == "" && (idx.status == 200 || arc.status == 200)'
+    store_as: land
+
   - id: version
     action: script
     condition: 'hit_dir == "" && ver.dir == ""'
     code: |
       let found = #{dir: "", version: ""};
-      for r in [idx, arc] {
+      for r in [land] {
         if r.status < 200 || r.status >= 500 || type_of(r.body) != "string" { continue; }
         let m = eregmatch("(?i)>\\s*PHP-Quick-Arcade\\s*</a>\\s*v?([0-9]+(?:\\.[0-9]+)+)", r.body);
         if type_of(m) != "array" || m.len() < 2 { continue; }

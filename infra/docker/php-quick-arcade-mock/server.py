@@ -11,7 +11,9 @@ PHPQA_MODE:
   vuln        3.0.21: cookie used as-is; footer "PHP-Quick-Arcade</a> 3.0.21"
   patched     3.0.23: cookie through htmlspecialchars(ENT_QUOTES) — no error
   magicquotes 3.0.21 under magic_quotes_gpc: quote backslash-escaped — no error,
-              only the version footer is left (QoD 70 branch)
+              only the version footer of a cookie-less page is left (QoD 70 branch)
+A cookie that names no account ends the page with the logged-out line, before the
+footer, as Preliminary.php does.
   reflect     3.0.23, but the page also echoes the raw cookie and a canned
               "XPATH syntax error" line — must stay clean (no computed value)
 PHPQA_DIR: install dir ("" = web root, e.g. "/phpqa").
@@ -26,6 +28,7 @@ from mocklib import serve
 
 MODE = os.environ.get("PHPQA_MODE", "patched")
 BASE = os.environ.get("PHPQA_DIR", "").rstrip("/")
+ACCOUNT = "admin"  # the one account in the mock database
 VERSION = "3.0.21" if MODE in ("vuln", "magicquotes") else "3.0.23"
 
 EXTRACT = re.compile(
@@ -92,8 +95,13 @@ def page(cookie):
         if MODE == "reflect":
             out.append("<!-- debug: cookie %s ; last error: XPATH syntax error: '~123' -->"
                        % cookie)
-        out.append("<div class='navigation'>Logged in: %s</div>"
-                   % html.escape(user))
+        if user != ACCOUNT:
+            # Preliminary.php: no account row for the cookie -> die() before the
+            # page body and the footer (the real arcade's username/password mismatch).
+            out.append("You are now logged out. This has occurred due to a username/password "
+                       "mismatch. Please login again.")
+            return "\n".join(out) + "\n"
+        out.append("<div class='navigation'>Logged in: %s</div>" % html.escape(user))
     body = (
         "<html><head><title>Arcade</title></head><body>\n"
         "<div class='tableborder'><table width='100%'><tr><td class='headertableblock'>"
