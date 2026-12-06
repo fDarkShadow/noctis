@@ -584,6 +584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## docker-api-mock
 - general/docker-api-exposed
 
+## dokeos-3363-mock
+- dokeos/CVE-2008-3363
+
 ## dokeos-mock
 - dokeos/CVE-2013-6341
 
