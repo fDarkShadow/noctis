@@ -9,6 +9,7 @@ group "default" {
     "activemq-3088-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
+    "acute-control-panel-mock",
     "admentor-mock",
     "admin-news-tools-mock",
     "adobe-aem-mock",
@@ -889,6 +890,15 @@ target "activemq-mock" {
   context    = "../docker/activemq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-mock:${variant}"]
+}
+
+target "acute-control-panel-mock" {
+  name       = "acute-control-panel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acute-control-panel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acute-control-panel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "admentor-mock" {
