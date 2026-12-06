@@ -768,6 +768,7 @@
   "nextjs/CVE-2025-29927.yaml": "a2c2aadefb56db5b89d39943f5006c3ba011148ac833910d4a6e27ffd085c641",
   "nforum/CVE-2009-0882.yaml": "9500b925cb1db0b3f7796725d847a47e06286b68e201f1fd1af4e1832075bef7",
   "nfs-utils/rpc-statd-format-string.yaml": "50a775ae2622d89609046e548095da7f223e7fe00d7659d1c5b8e7faa72e35f8",
+  "nostromo/CVE-2011-0751.yaml": "0a5182f6ee9c82f7d7c362f1df867e1b0b66dc805d15b02dcc552482293c2a7f",
   "nostromo/CVE-2019-16278.yaml": "7c2b2f0c6b22a36cb5a89dae8f7ceba9b0f410f1017bdc55e52f884abd632bc9",
   "novell-file-reporter/nfragent-file-read.yaml": "a846bdad7cc426fba2d55fadd0dcfe385cf9d9adf40b6017181f68bfe30cbd8d",
   "novell-groupwise/CVE-2001-1195.yaml": "d9605d3d50a7238fb7810bd3997dc70049d4afead67a74483b2817ad6fcc3783",
