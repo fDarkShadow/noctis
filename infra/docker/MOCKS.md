@@ -643,6 +643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elite-bulletin-board-mock
 - elite-bulletin-board/CVE-2012-5874
 
+## elitecms-mock
+- elitecms/CVE-2008-4046
+
 ## elog-mock
 - elog/elog-config-file-disclosure
 
