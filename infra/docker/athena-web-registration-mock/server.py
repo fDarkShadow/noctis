@@ -71,8 +71,10 @@ def shell(line):
     parts = re.findall(r"(?:'(?:[^']|'\\'')*'|[^;'])+", line)
     out = []
     for p in parts:
-        if not p.startswith("'") and re.search(r"(^|\s)#", p):
-            out.append(run_one(re.split(r"(?:^|\s)#", p, 1)[0]))
+        bare = re.sub(r"'(?:[^']|'\\'')*'", lambda q: "x" * len(q.group(0)), p)
+        c = re.search(r"(?:^|\s)#", bare)
+        if c:
+            out.append(run_one(p[:c.start()]))
             break
         out.append(run_one(p))
     return "".join(out)

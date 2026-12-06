@@ -56,7 +56,7 @@
   "asus/CVE-2021-32030.yaml": "920a9f646e1299725996d626b75598a96de201712a3ef83f72e2403bf05580d1",
   "asustor/CVE-2018-11509.yaml": "4d2fbfd17b62416826d09cb5fbdef462b47e8209dbe043e7ae5253b72bba765e",
   "asustor/asustor-adm-snmp-password-disclosure.yaml": "dd2772d793f062de53032347f89d2206742e55813bb66bf0f3e98ddc03b0cde1",
-  "athena-web-registration/CVE-2004-1782.yaml": "77cb8db9ea55f647ba3fe8b70b69ed435cc2bad98e26b1f7348f9c7f0992c775",
+  "athena-web-registration/CVE-2004-1782.yaml": "953e544348e2883d5721b7d89797a9267493ac32461e7149307a46446e33c324",
   "atlassian-crowd/CVE-2019-11580.yaml": "acf90ec8eb1270c57afa7f8f645db781bec15667e411ce11063b385d9b4a6722",
   "atomcms/CVE-2014-4852.yaml": "de75f776f9880aa1d0f8a3b4486f7c0ab386528d0c87613629e07eaf8d92e460",
   "atutor/atutor-multiple-flaws.yaml": "7867a3beabe26886965de0b372879371a35411efc8ba1727c67f57ca7b5a5212",
