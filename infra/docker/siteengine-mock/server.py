@@ -109,7 +109,13 @@ def run_query(module, aid):
     # m.* + c.classname: the column count is fixed by the edition's table
     if m.group(1) != "boka_" + LAYOUT_TABLE or len(cols) != LAYOUT_COLS:
         raise SqlError("The used SELECT statements have a different number of columns")
-    return ev(cols[2])
+    vals = [ev(c) for c in cols]
+    # the page reuses the row in later queries (comment list by id, class by classid):
+    # a non-numeric value there breaks them, as on the real site
+    for i, v in enumerate(vals):
+        if i != 2 and not re.fullmatch(r"-?\d+", v):
+            raise SqlError("Unknown column '" + v[:40] + "' in 'where clause'")
+    return vals[2]
 
 
 class Handler(BaseHTTPRequestHandler):
