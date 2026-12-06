@@ -9,6 +9,8 @@ NFUSE_MODE:
   patched  the same pages HTML-encode it
   echo     not NFuse: a catch-all 200 page echoing the decoded URL raw
            (generic reflector) — the feed must stay clean
+  echo_drop  echo on launch* paths, connection dropped on any other path
+           (reflector whose control request fails) — must stay clean
 NFUSE_DIR: install dir (default "" = web root, e.g. /Citrix/NFuse)
 NFUSE_FIXED: comma list of pages (asp, jsp) that behave as patched in vuln
   mode — one vector at a time.
@@ -56,7 +58,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlsplit(self.path)
-        if MODE == "echo":
+        if MODE == "echo_drop" and not u.path.lower().rsplit("/", 1)[-1].startswith("launch"):
+            self.close_connection = True
+            self.connection.close()
+            return
+        if MODE in ("echo", "echo_drop"):
             self._send(200, "<html><body><p>Page not found: " + unquote(self.path) + "</p></body></html>")
             return
 
