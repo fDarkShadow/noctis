@@ -1830,6 +1830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyrecipes/CVE-2014-9347
 - phpmyrecipes/CVE-2014-9440
 
+## phpmyspace-mock
+- phpmyspace/CVE-2010-0377
+
 ## phpnagios-mock
 - phpnagios/CVE-2009-4626
 
