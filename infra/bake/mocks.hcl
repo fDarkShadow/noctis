@@ -708,6 +708,7 @@ group "default" {
     "phplive-mock",
     "phpmailer-10033-mock",
     "phpmyadmin-mock",
+    "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
@@ -933,6 +934,7 @@ group "default" {
     "trustport-webfilter-mock",
     "turnkeyforms-classifieds-mock",
     "tvt-dvr-mock",
+    "twiki-mock",
     "twonky-mock",
     "typo3-mock",
     "uaepd-mock",
@@ -1006,6 +1008,7 @@ group "default" {
     "wordpress-2762-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
+    "wordpress-setup-config-mock",
     "wordpress-wpss-mock",
     "workspace-one-mock",
     "wowbb-mock",
@@ -7362,6 +7365,15 @@ target "phpmyadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmydirectory-mock" {
+  name       = "phpmydirectory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmydirectory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmydirectory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyfaq-mock" {
   name       = "phpmyfaq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9358,6 +9370,15 @@ target "tvt-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "twiki-mock" {
+  name       = "twiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "twonky-mock" {
   name       = "twonky-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10005,6 +10026,15 @@ target "wordpress-ghost-mock" {
   context    = "../docker/wordpress-ghost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ghost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-setup-config-mock" {
+  name       = "wordpress-setup-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-setup-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-setup-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
