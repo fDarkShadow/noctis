@@ -2423,6 +2423,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
 
+## xm-events-diary-mock
+- xm-events-diary/xm-events-diary-sqli-mdb-disclosure
+
 ## xoda-mock
 - xoda/CVE-2012-10045
 
