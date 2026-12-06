@@ -2066,6 +2066,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
 
+## photopost-mock
+- photopost/CVE-2005-0273
+- photopost/CVE-2005-0274
+
 ## php-bible-search-mock
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617

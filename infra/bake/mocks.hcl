@@ -659,6 +659,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "photopost-mock",
     "php-bible-search-mock",
     "php-calendar-mock",
     "php-cgi-1823-mock",
@@ -6890,6 +6891,15 @@ target "peplink-balance-mock" {
   context    = "../docker/peplink-balance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/peplink-balance-mock:${variant}"]
+}
+
+target "photopost-mock" {
+  name       = "photopost-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/photopost-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/photopost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "php-bible-search-mock" {

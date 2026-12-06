@@ -733,6 +733,8 @@
   "peoplesoft/CVE-2026-35273.yaml": "5055ed256a0f8c22eb5bed25c1a4d9eaec103932a29fae49a0bc9129052f5718",
   "peplink-balance/CVE-2017-8835.yaml": "9ee5eee108699ba7571a23bd6ba4f3400280182b807913caa82e50ab76a6de6c",
   "philips-insight/CVE-2015-2882.yaml": "995dbee1711ac0d608f4d5ed47b3859c1d45f9710d5366d48413d6afe6b77fa3",
+  "photopost/CVE-2005-0273.yaml": "65db67350f17e4f90f6842e079ea85b777b8fa9cdbee71b185293f54e265fbb1",
+  "photopost/CVE-2005-0274.yaml": "e1deaa0dd32274f7f463c2278492aba8cfa43611f76a57168eb77e1c10d827dc",
   "php-bible-search/CVE-2010-2616.yaml": "7180eea1bb2c919c1269933979d13618dd708cb79cd71d2377cc9a502bc4bd93",
   "php-bible-search/CVE-2010-2617.yaml": "fea110ff972f1224c25215c154e6a00f4b70a8279481229a6e4dc2f75e60738e",
   "php-calendar/CVE-2009-3702.yaml": "e6efc6a65babc4eaa7571a830646b8073fb6aad80a5ffb15921eba3b366fc672",
