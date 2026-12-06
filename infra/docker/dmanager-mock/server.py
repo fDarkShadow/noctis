@@ -39,7 +39,8 @@ def login_page():
     if PAGE == "noversion":
         return ("<html><head><title>Document Manager</title></head><body>"
                 "<h1>Document Manager</h1>%s</body></html>" % FORM)
-    return ("<html><head><title>Document Manager</title></head><body>"
+    return ("<html><head><title>Document Manager</title>"
+            "<!-- jquery version 1.3.2 --></head><body>"
             "<h1>Document Manager</h1>%s<div class=\"foot\">Document Manager "
             "version %s - GNU GPL</div></body></html>" % (FORM, VERSION))
 
