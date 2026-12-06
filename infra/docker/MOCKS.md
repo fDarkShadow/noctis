@@ -549,6 +549,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dd-wrt/CVE-2009-2765
 
 ## deluxebb-mock
+- deluxebb/CVE-2005-2989
 - deluxebb/CVE-2009-1033
 
 ## deonix-web-templates-mock
