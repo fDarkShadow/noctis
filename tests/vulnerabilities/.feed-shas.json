@@ -232,6 +232,7 @@
   "devana/CVE-2010-2673.yaml": "37c8b13be122602624f6c7a7015ff1bd4070c86c9e51e4b0579de999111b69ce",
   "devoybb/devoybb-multiple-flaws.yaml": "5d673d0fbbe133397662304ef21a6f1450e6ea0e139cf40a4465d5cbb533f7ab",
   "digital-scribe/CVE-2005-2987.yaml": "e2be5683a5eb60ae9b2ec3cc0f53dc6a3d50458b15fff690ed32dbbac8358c2b",
+  "directory-manager/CVE-2001-1020.yaml": "3e3e14ed2f448d4ddc611fca7bdd3545c6348ed3ad1b25282ae757382cc0291f",
   "directory-php/CVE-2002-0434.yaml": "1c34ef7290e86335a5f278c38db5f585a3aafc7eaf0a9f0c39964841905ea926",
   "discloser/CVE-2009-4719.yaml": "b908ae33fd1637656051bb676c9b9a82b5a7d30b942b1bdeb2d8c570083b8376",
   "discuz/CVE-2005-2614.yaml": "651f52fd56db90652feea9d400b4760a8f5f84315614f8797f83a79649709faf",
