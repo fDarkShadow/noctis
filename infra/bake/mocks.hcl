@@ -583,6 +583,7 @@ group "default" {
     "phpcdb-mock",
     "phpdatingclub-mock",
     "phpgenealogie-mock",
+    "phpgroupware-mock",
     "phpkick-mock",
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
@@ -6061,6 +6062,15 @@ target "phpgenealogie-mock" {
   context    = "../docker/phpgenealogie-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpgenealogie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpgroupware-mock" {
+  name       = "phpgroupware-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgroupware-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgroupware-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

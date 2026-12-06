@@ -1,0 +1,11 @@
+- name: "phpgroupware-sqli-lfi — phpGroupWare before 0.9.16.016 SQL injection and local file inclusion (CVE-2010-0404, CVE-2010-0403)"
+  hosts: phpgroupware_sqli_lfi
+  gather_facts: false
+  vars:
+    cve_id: "phpgroupware-sqli-lfi"
+    # Proven injections carry CVE-2010-0404 only; the version fallback (the
+    # magic_quotes_gpc host) carries both CVEs — that host overrides with pgw_expected_cves.
+    expected_cves: "{{ pgw_expected_cves | default(['CVE-2010-0404']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpgroupware/phpgroupware-sqli-lfi.yaml"
+  roles:
+    - common_docker
