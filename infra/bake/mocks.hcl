@@ -992,6 +992,7 @@ group "default" {
     "vicon-mock",
     "viewvc-mock",
     "vigorconnect-mock",
+    "viralator-mock",
     "vivotek-mock",
     "vmturbo-mock",
     "vnc-mock",
@@ -9923,6 +9924,15 @@ target "vigorconnect-mock" {
   context    = "../docker/vigorconnect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vigorconnect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viralator-mock" {
+  name       = "viralator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viralator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viralator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
