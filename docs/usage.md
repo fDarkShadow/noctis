@@ -28,6 +28,12 @@ noctis serve --oob --oob-host <public-ip> --oob-port 9090
 Feeds then use `wait_oob` and the `{{oob_url}}` / `{{oob_token}}` variables. When OOB is not
 configured, OOB steps are skipped.
 
+The OOB port answers both HTTP and LDAP: a connection whose first byte is a BER `SEQUENCE`
+(`0x30`) is served as LDAP, so a JNDI lookup such as `${jndi:ldap://<oob-host>:<oob-port>/<token>}`
+(Log4Shell) is recorded when the target sends its search on the token DN. The bind is accepted
+and every search gets an empty result, so the target never loads anything. Open the OOB port to
+the targets over TCP; LDAPS (`ldaps://`) is not supported.
+
 ## REST API
 
 | Method | Route | Description |

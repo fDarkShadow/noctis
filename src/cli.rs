@@ -31,7 +31,7 @@ pub struct ServeArgs {
     #[arg(long, default_value_t = 8080)]
     pub port: u16,
 
-    /// Enable the integrated OOB HTTP callback server
+    /// Enable the integrated OOB callback server (HTTP and LDAP/JNDI on the same port)
     #[arg(long)]
     pub oob: bool,
 

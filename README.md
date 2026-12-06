@@ -378,7 +378,7 @@ fields below (e.g. `resp.status`, `resp.banner`).
 | `script` | [Rhai](https://rhai.rs) script (string/regex, crypto, pack/unpack builtins) | — |
 | `set_var` | Assign a context variable (`var_name` / `var_value`) | — |
 | `sleep` | Pause between steps (`duration_ms`, capped) | — |
-| `wait_oob` | Wait for an out-of-band HTTP callback | — |
+| `wait_oob` | Wait for an out-of-band callback (HTTP request, or LDAP search from a `${jndi:ldap://…}` lookup) | — |
 
 Scripting builtins available in `script` / `condition:` include string & regex helpers
 (`ereg`, `eregmatch`, `egrep`, `ereg_replace`, `substr`, `strlen`, `hexstr`, `ord`, `split`, …),

@@ -37,7 +37,7 @@ noctis/
 │   │   └── ssh.rs          # libssh2 — banner + auth methods
 │   ├── loader/             # YAML loading + resolution (includes, glob)
 │   ├── expr/               # {{var}} templates and Rhai scripts
-│   └── oob/                # OOB HTTP server for blind callbacks
+│   └── oob/                # OOB callback server — HTTP + LDAP (JNDI) on one port
 ├── tests/                  # YAML feeds
 │   ├── vulnerabilities/    # <product>/<id>.yaml — one file per vulnerability, 0..N CVEs each
 │   │   └── .feed-shas.json # sha256 lockfile — see scripts/check_feeds.py
