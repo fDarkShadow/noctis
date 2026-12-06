@@ -1712,5 +1712,7 @@
   "CVE-2017-11587": {"primary":[7.5],"secondary":[]},
   "CVE-2017-11588": {"primary":[9.8],"secondary":[]},
   "CVE-2017-11589": {"primary":[9.8],"secondary":[]},
-  "CVE-2001-1130": {"primary":[],"secondary":[]}
+  "CVE-2001-1130": {"primary":[],"secondary":[]},
+  "CVE-2013-7433": {"primary":[6.1],"secondary":[]},
+  "CVE-2013-7429": {"primary":[9.8],"secondary":[]}
 }
