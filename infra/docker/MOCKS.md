@@ -524,6 +524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cohu-camera-mock
 - cohu/CVE-2017-8860
 
+## coldcalendar-mock
+- coldcalendar/CVE-2010-4910
+
 ## coldfusion-15961-mock
 - coldfusion/CVE-2018-15961
 

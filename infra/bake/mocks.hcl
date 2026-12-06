@@ -168,6 +168,7 @@ group "default" {
     "codesys-mock",
     "codethat-shoppingcart-mock",
     "cohu-camera-mock",
+    "coldcalendar-mock",
     "coldfusion-15961-mock",
     "coldfusion-26360-mock",
     "coldfusion-2861-mock",
@@ -2647,6 +2648,15 @@ target "cohu-camera-mock" {
   context    = "../docker/cohu-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cohu-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldcalendar-mock" {
+  name       = "coldcalendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldcalendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldcalendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
