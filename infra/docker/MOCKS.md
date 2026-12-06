@@ -1363,6 +1363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - konica-minolta-ftp-utility/CVE-2015-7603
 - konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows
 
+## koobi-cms-mock
+- koobi-cms/CVE-2005-1373
+
 ## koschtit-mock
 - koschtit/CVE-2009-1510
 
@@ -1455,6 +1458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logrover-mock
 - logrover/CVE-2009-3532
 
+## lotus-domino-mock
+- lotus-domino/domino-default-databases
+
 ## lucee-mock
 - lucee/CVE-2021-21307
 
@@ -1533,6 +1539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## measuresoft-scadapro-mock
 - measuresoft-scadapro/scadapro-service-multiple-vulns
+
+## mediahouse-statistics-server-mock
+- mediahouse-statistics-server/CVE-2000-0776
 
 ## memcached-mock
 - general/memcached-udp-exposed
@@ -2031,6 +2040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpdirectorysource-mock
 - phpdirectorysource/CVE-2009-4680
 - phpdirectorysource/CVE-2009-4681
+
+## phpdocumentor-mock
+- phpdocumentor/CVE-2005-4593
 
 ## phpgenealogie-mock
 - phpgenealogie/CVE-2009-3541
@@ -2933,6 +2945,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - workspace-one/CVE-2022-22954
 
 ## wowbb-mock
+- wowbb/CVE-2004-2180
+- wowbb/CVE-2004-2181
 - wowbb/CVE-2005-1554
 
 ## wp-adrotate-mock

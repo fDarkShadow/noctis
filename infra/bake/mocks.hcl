@@ -430,6 +430,7 @@ group "default" {
     "kodi-mock",
     "koha-mock",
     "konica-ftp-utility-mock",
+    "koobi-cms-mock",
     "koschtit-mock",
     "kubernetes-mock",
     "land-down-under-mock",
@@ -460,6 +461,7 @@ group "default" {
     "log4shell-45046-mock",
     "log4shell-mock",
     "logrover-mock",
+    "lotus-domino-mock",
     "lucee-mock",
     "lutron-telnet-mock",
     "machform-mock",
@@ -486,6 +488,7 @@ group "default" {
     "matt-wright-guestbook-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
+    "mediahouse-statistics-server-mock",
     "memcached-mock",
     "memcached-tcp-mock",
     "merak-webmail-1503-mock",
@@ -647,6 +650,7 @@ group "default" {
     "phpcdb-mock",
     "phpdatingclub-mock",
     "phpdirectorysource-mock",
+    "phpdocumentor-mock",
     "phpgenealogie-mock",
     "phpgroupware-mock",
     "phpkick-mock",
@@ -4810,6 +4814,15 @@ target "konica-ftp-utility-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "koobi-cms-mock" {
+  name       = "koobi-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koobi-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koobi-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "koschtit-mock" {
   name       = "koschtit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5075,6 +5088,15 @@ target "logrover-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lotus-domino-mock" {
+  name       = "lotus-domino-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotus-domino-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotus-domino-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lucee-mock" {
   name       = "lucee-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5306,6 +5328,15 @@ target "measuresoft-scadapro-mock" {
   context    = "../docker/measuresoft-scadapro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/measuresoft-scadapro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mediahouse-statistics-server-mock" {
+  name       = "mediahouse-statistics-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediahouse-statistics-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediahouse-statistics-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6735,6 +6766,15 @@ target "phpdirectorysource-mock" {
   context    = "../docker/phpdirectorysource-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpdirectorysource-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpdocumentor-mock" {
+  name       = "phpdocumentor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpdocumentor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpdocumentor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
