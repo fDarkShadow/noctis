@@ -716,6 +716,7 @@
   "CVE-2013-0724": {"primary":[],"secondary":[]},
   "CVE-2013-1412": {"primary":[],"secondary":[]},
   "CVE-2013-6936": {"primary":[],"secondary":[]},
+  "CVE-2011-4569": {"primary":[],"secondary":[]},
   "CVE-2013-10033": {"primary":[],"secondary":[]},
   "CVE-2013-10043": {"primary":[],"secondary":[]},
   "CVE-2013-10048": {"primary":[9.8],"secondary":[]},
