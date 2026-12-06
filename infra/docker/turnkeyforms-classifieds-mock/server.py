@@ -3,6 +3,7 @@
 
 CLASSIFIEDS_MODE:
   vuln      Site_Admin/admin.php serves the administration panel without a session.
+  vuln_pwform  same, the panel page also carries a change-password form.
   patched   Site_Admin/admin.php asks for the administrator password (login form,
             same page title).
   redirect  Site_Admin/admin.php redirects to a login page (302).
@@ -30,8 +31,13 @@ PANEL = """<html>
 <tr><td><a href="admin.php?action=settings">Site Settings</a></td></tr>
 <tr><td><a href="admin.php?action=logout">Logout</a></td></tr>
 </table>
-</body>
+%PWFORM%</body>
 </html>
+"""
+
+PWFORM = """<form method="post" action="admin.php?action=password">
+Change admin password: <input type="password" name="newpass"> <input type="submit" value="Save">
+</form>
 """
 
 LOGIN = """<html>
@@ -49,6 +55,10 @@ LOGIN = """<html>
 </body>
 </html>
 """
+
+
+PANEL_PLAIN = PANEL.replace("%PWFORM%", "")
+PANEL_PW = PANEL.replace("%PWFORM%", PWFORM)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -70,9 +80,11 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         admin = DIR + "/Site_Admin/admin.php"
         if MODE == "catchall":
-            self._send(200, PANEL)
+            self._send(200, PANEL_PLAIN)
         elif path == admin and MODE == "vuln":
-            self._send(200, PANEL)
+            self._send(200, PANEL_PLAIN)
+        elif path == admin and MODE == "vuln_pwform":
+            self._send(200, PANEL_PW)
         elif path == admin and MODE == "redirect":
             self._send(302, "", extra={"Location": DIR + "/Site_Admin/login.php"})
         elif path == admin or path == DIR + "/Site_Admin/login.php":
