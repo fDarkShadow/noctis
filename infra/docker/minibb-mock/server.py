@@ -32,10 +32,9 @@ SLEEP_RE = re.compile(
 ADMIN_PAGE = (
     "<html><head><title>miniBB Admin</title></head><body>"
     "<form method=post><table><tr><td>Username</td></tr>"
-    "<tr><td>&nbsp;>Username<</td><td><input name=user_usr></td></tr></table></form>"
+    "<tr><td>>Username<</td><td><input name=user_usr></td></tr></table></form>"
     "<p>Powered by miniBB</p></body></html>"
 )
-ADMIN_PAGE = ADMIN_PAGE.replace("&nbsp;>Username<", ">Username<")
 UNSUB_PAGE = "<html><body><p>You have been unsubscribed from this topic.</p></body></html>"
 BASES = ("", "/minibb", "/forum")
 
@@ -57,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         base = next((b for b in BASES if b and url.path.startswith(b + "/")), "")
         path = url.path[len(base):]
-        if path == "/bb_admin.php" and base in ("/minibb", ""):
+        if path == "/bb_admin.php" and True:
             return self._send(200, ADMIN_PAGE)
         if path == "/index.php":
             qs = parse_qs(url.query, keep_blank_values=True)
