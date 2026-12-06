@@ -23,9 +23,10 @@ import threading
 VULN = os.environ.get("REDIS_MODE", "patched") == "vuln"
 PORT = int(os.environ.get("REDIS_PORT", "6379"))
 
+# REDIS_VERSION overrides the version INFO reports (CVE-2016-8339 version check).
 INFO_BODY = (
     "# Server\r\n"
-    "redis_version:7.0.12\r\n"
+    "redis_version:" + os.environ.get("REDIS_VERSION", "7.0.12") + "\r\n"
     "redis_mode:standalone\r\n"
     "os:Linux\r\n"
     "tcp_port:6379\r\n"
