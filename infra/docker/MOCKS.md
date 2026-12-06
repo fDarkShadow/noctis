@@ -409,6 +409,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - campsite/CVE-2009-2183
 - campsite/CVE-2010-1867
 
+## candid-mock
+- candid/CVE-2010-4978
+- candid/CVE-2010-4979
+
 ## canon-11692-mock
 - canon/CVE-2018-11692
 
@@ -930,6 +934,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eclime-mock
 - eclime/CVE-2010-4851
 - eclime/CVE-2010-4852
+
+## edimax-router-mock
+- edimax/CVE-2004-1791
 
 ## efront-mock
 - efront/CVE-2010-1918
@@ -1665,6 +1672,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kace-mock
 - kace/CVE-2025-32975
 
+## kaltura-mock
+- kaltura/CVE-2016-15044
+
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
 
@@ -2074,6 +2084,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netdynamics-mock
 - netdynamics/CVE-2001-0922
 
+## netgear-dgn2200-17373-mock
+- netgear-routers/CVE-2019-17373
+
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
 
@@ -2183,6 +2196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ntp-mock
 - general/ntp-monlist
+
+## ntpsec-mock
+- ntpsec/CVE-2014-9295
 
 ## nullam-blog-mock
 - nullam-blog/CVE-2009-3664
