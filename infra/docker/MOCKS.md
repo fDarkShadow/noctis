@@ -611,6 +611,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## craftcms-mock
 - craftcms/CVE-2025-32432
 
+## cre-loaded-mock
+- cre-loaded/cre-loaded-admin-auth-bypass
+
 ## crestron-airmedia-3929-mock
 - crestron-airmedia/CVE-2019-3929
 
