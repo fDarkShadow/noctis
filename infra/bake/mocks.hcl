@@ -656,6 +656,7 @@ group "default" {
     "spring-cloud-gateway-mock",
     "spring-data-1273-mock",
     "spring4shell-mock",
+    "sql-ledger-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
     "statd-mock",
@@ -6629,6 +6630,15 @@ target "spring4shell-mock" {
   context    = "../docker/spring4shell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spring4shell-mock:${variant}"]
+}
+
+target "sql-ledger-mock" {
+  name       = "sql-ledger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sql-ledger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sql-ledger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ssh-mock" {

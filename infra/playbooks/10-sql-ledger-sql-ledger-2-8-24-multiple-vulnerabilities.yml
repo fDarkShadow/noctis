@@ -1,0 +1,10 @@
+---
+- name: "SQL-Ledger <= 2.8.24 multiple vulnerabilities — version check"
+  hosts: sql_ledger_2_8_24_multiple_vulnerabilities
+  gather_facts: false
+  vars:
+    cve_id: "sql-ledger-2-8-24-multiple-vulnerabilities"
+    expected_cves: ["CVE-2009-3580", "CVE-2009-3581", "CVE-2009-3582", "CVE-2009-3583", "CVE-2009-3584"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities.yaml"
+  roles:
+    - common_docker
