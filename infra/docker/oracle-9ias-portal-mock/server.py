@@ -19,6 +19,10 @@ PORTAL_MODE:
             answers 404 for the procedure.
   reflector honeypot: every path answers 200 with an "Organization Chart"
             title and echoes the decoded query string.
+
+PORTAL_LAYOUT:
+  90        (default) Portal 9.0.x: /pls/portal/PORTAL_DEMO.ORG_CHART.SHOW
+  30        Portal 3.0.x: /pls/portal30/PORTAL30_DEMO.ORG_CHART.SHOW
 """
 import html
 import os
@@ -29,7 +33,9 @@ from urllib.parse import parse_qsl, unquote
 from mocklib import serve
 
 MODE = os.environ.get("PORTAL_MODE", "patched")
-DEMO = "/pls/portal/portal_demo.org_chart.show"
+LAYOUT = os.environ.get("PORTAL_LAYOUT", "90")
+DEMO = "/pls/portal30/portal30_demo.org_chart.show" if LAYOUT == "30" else "/pls/portal/portal_demo.org_chart.show"
+OWNER = "PORTAL30" if LAYOUT == "30" else "PORTAL"
 
 EMPLOYEES = [("KING", "PRESIDENT"), ("JONES", "MANAGER"), ("BLAKE", "MANAGER"),
              ("CLARK", "MANAGER"), ("SCOTT", "ANALYST"), ("FORD", "ANALYST")]
@@ -51,8 +57,8 @@ def chart(rows):
 
 def ora_error(code, msg):
     return ("<HTML><HEAD><TITLE>Error</TITLE></HEAD><BODY><H2>Error</H2>\n"
-            "<PRE>ORA-%05d: %s\nORA-06512: at \"PORTAL30.WWV_HIERARCHY\", line 1021</PRE>\n"
-            "</BODY></HTML>\n" % (code, msg))
+            "<PRE>ORA-%05d: %s\nORA-06512: at \"%s.WWV_HIERARCHY\", line 1021</PRE>\n"
+            "</BODY></HTML>\n" % (code, msg, OWNER))
 
 
 class Handler(BaseHTTPRequestHandler):
