@@ -53,7 +53,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ct)
         self.send_header("Server", "Microsoft-IIS/5.0")
-        self.send_header("X-Powered-By", "ASP.NET")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
