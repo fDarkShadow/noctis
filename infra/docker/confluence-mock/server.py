@@ -5,7 +5,9 @@ A vulnerable Confluence (WebWork/XWork 1.x) evaluates an OGNL expression
 written as `${...}` in the namespace part of the request path:
   GET /${<expr>}/   → 302 to the login page, after evaluating <expr>
 This mock evaluates the two benign shapes the feed sends, nothing else:
-  @com.opensymphony.webwork.ServletActionContext@getResponse()
+  @com.opensymphony.webwork.ServletActionContext@getResponse()   (or, as the
+  Class.forName("com.opensymphony.webwork.ServletActionContext")  feed sends
+      .getMethod("getResponse",null).invoke(null,null)           it, reflectively)
       .setHeader("<name>",""+(<a>*<b>))         → response header <name>: a*b
                                                   (Java int arithmetic, wraps)
   (new java.net.URL("http","<host>",<port>,"/<path>")).openStream().close()
@@ -33,7 +35,9 @@ BLIND = os.environ.get("CONFLUENCE_BLIND", "") == "1"
 CONTEXT = os.environ.get("CONFLUENCE_CONTEXT", "")
 
 SET_HEADER = re.compile(
-    r'@com\.opensymphony\.webwork\.ServletActionContext@getResponse\(\)'
+    r'(?:@com\.opensymphony\.webwork\.ServletActionContext@getResponse\(\)'
+    r'|Class\.forName\("com\.opensymphony\.webwork\.ServletActionContext"\)'
+    r'\.getMethod\("getResponse",null\)\.invoke\(null,null\))'
     r'\.setHeader\("([A-Za-z0-9_-]+)",""\+\((\d+)\*(\d+)\)\)'
 )
 OPEN_URL = re.compile(
