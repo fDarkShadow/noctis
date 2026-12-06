@@ -1,0 +1,9 @@
+- name: "Site2Nite Boat Classifieds — detail.asp / printdetail.asp ID SQL Injection"
+  hosts: site2nite_boat_classifieds_id_sqli
+  gather_facts: false
+  vars:
+    cve_id: "site2nite-boat-classifieds-id-sqli"
+    expected_cves: ["CVE-2010-2687", "CVE-2010-2688"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli.yaml"
+  roles:
+    - common_docker
