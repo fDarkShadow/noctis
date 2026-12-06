@@ -27,6 +27,8 @@ import time
 
 MODE = os.environ.get("AVIRT_MODE", "patched")
 PORT = int(os.environ.get("TELNET_PORT", "23"))
+# Longer than the feed's 5 s first-byte wait: only its late re-reads see it.
+SLOW_DELAY = 6
 
 IAC, DO, WILL = 0xFF, 0xFD, 0xFB
 # WILL ECHO, WILL SGA, DO NAWS — the client is expected to answer.
@@ -88,7 +90,7 @@ def cmd_exe(line):
 
 def dos_shell(conn, slow, silent):
     if slow:
-        time.sleep(2)
+        time.sleep(SLOW_DELAY)
     conn.sendall(CMD_BANNER + PROMPT)
     while True:
         line = read_line(conn)
@@ -99,7 +101,7 @@ def dos_shell(conn, slow, silent):
             return
         out = b"" if silent else cmd_exe(line)
         if slow:
-            time.sleep(2)
+            time.sleep(SLOW_DELAY)
         # cmd.exe with redirected input echoes the command after the prompt.
         conn.sendall(line.encode("latin-1") + b"\r\n" + out + b"\r\n" + PROMPT)
 
