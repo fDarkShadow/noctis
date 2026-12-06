@@ -1,0 +1,11 @@
+---
+- name: "PHP-Fusion < 6.00.110 faq.php, photogallery.php and register.php SQL Injection"
+  hosts: php_fusion_6_00_110_sqli
+  gather_facts: false
+  vars:
+    cve_id: "php-fusion-6-00-110-sqli"
+    # faq.php / register.php report CVE-2005-3161, photogallery.php CVE-2005-3160.
+    expected_cves: "{{ pf6_expected_cves | default(['CVE-2005-3161']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-fusion/php-fusion-6-00-110-sqli.yaml"
+  roles:
+    - common_docker
