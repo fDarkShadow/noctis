@@ -261,6 +261,7 @@ group "default" {
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
+    "exposed-paths-mock",
     "eyesofnetwork-1000060-mock",
     "eyesofnetwork-8657-mock",
     "eyesofnetwork-9465-mock",
@@ -3273,6 +3274,15 @@ target "expedition-sqli-mock" {
   context    = "../docker/expedition-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expedition-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exposed-paths-mock" {
+  name       = "exposed-paths-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exposed-paths-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exposed-paths-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
