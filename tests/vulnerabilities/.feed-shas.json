@@ -314,7 +314,7 @@
   "general/docker-api-exposed.yaml": "1af53bb1d041e0fb14e478b729903b298c4189a71c91c1b8058d128a8aab4553",
   "general/elasticsearch-unauth.yaml": "fb26dc55e1d3807ca126a1d1204f7502fe19a9d5401bd32ef3e1635770689e64",
   "general/etcd-unauth.yaml": "123610c13ea58d980ecf5c840fd46d8ef5234b3bc5a22649b684b3faa60e0c16",
-  "general/exposed-paths.yaml": "9f94369ea8e90f7d9405ddb97989b3a7e412fd5547dc3d9d64def0fb517dd470",
+  "general/exposed-paths.yaml": "0f174e64569838f37c4969eb74bdec0e0e2f97a48d438e14b49211f1d358d6ba",
   "general/finger-exposed.yaml": "9b920ba8a36081ca8c954971c489b97b04cca4a1acc0a5a0e146d9e761b5a604",
   "general/ftp-anonymous.yaml": "5b6a668d52b2656d96d8f2cf6c68bccc37ccce842d20ffb118aea8467999e074",
   "general/hadoop-yarn-exposed.yaml": "f5d3943d5fbde8d525e63135b3239d3efee813e42385092b64893b0d5675214c",

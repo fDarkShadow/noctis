@@ -806,6 +806,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expedition-sqli-mock
 - expedition/CVE-2024-9465
 
+## exposed-paths-mock
+- general/exposed-paths
+
 ## eyesofnetwork-1000060-mock
 - eyesofnetwork/CVE-2017-1000060
 

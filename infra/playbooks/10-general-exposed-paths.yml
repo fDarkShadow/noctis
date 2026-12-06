@@ -1,0 +1,10 @@
+---
+- name: "exposed-paths — sensitive files and debug endpoints served without authentication"
+  hosts: exposed_paths
+  gather_facts: false
+  vars:
+    cve_id: "exposed-paths"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/exposed-paths.yaml"
+  roles:
+    - common_docker
