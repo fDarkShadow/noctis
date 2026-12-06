@@ -482,6 +482,7 @@ group "default" {
     "joomla-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
+    "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
     "joomla-zimbcomment-mock",
     "jquery-file-upload-mock",
@@ -5437,6 +5438,15 @@ target "joomla-sqli-may17-mock" {
   context    = "../docker/joomla-sqli-may17-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-sqli-may17-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-xobbix-mock" {
+  name       = "joomla-xobbix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-xobbix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-xobbix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
