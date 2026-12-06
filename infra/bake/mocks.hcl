@@ -633,6 +633,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
+    "site2nite-boat-classifieds-mock",
     "sitecore-mock",
     "skalinks-mock",
     "skybox-view-mock",
@@ -6443,6 +6444,15 @@ target "simplehrm-mock" {
   context    = "../docker/simplehrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simplehrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "site2nite-boat-classifieds-mock" {
+  name       = "site2nite-boat-classifieds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/site2nite-boat-classifieds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/site2nite-boat-classifieds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
