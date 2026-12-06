@@ -1,0 +1,10 @@
+---
+- name: "YaPiG < 0.95 multiple flaws (last_gallery.php RFI, CVE-2005-1881..1886)"
+  hosts: yapig_multiple_flaws
+  gather_facts: false
+  vars:
+    cve_id: "yapig-multiple-flaws"
+    expected_cves: [CVE-2005-1882]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/yapig/yapig-multiple-flaws.yaml"
+  roles:
+    - common_docker

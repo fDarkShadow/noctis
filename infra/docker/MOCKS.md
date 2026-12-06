@@ -2955,6 +2955,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yabb-mock
 - yabb/yabb-1-gold-imsend-xss
 
+## yapig-mock
+- yapig/yapig-multiple-flaws
+
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
 
