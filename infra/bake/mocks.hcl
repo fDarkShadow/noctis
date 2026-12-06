@@ -661,6 +661,7 @@ group "default" {
     "sami-http-mock",
     "samsung-dvr-mock",
     "samsung-srn-mock",
+    "sangoma-nsc-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "schneider-quantum-ftp-mock",
@@ -6766,6 +6767,15 @@ target "samsung-srn-mock" {
   context    = "../docker/samsung-srn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/samsung-srn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sangoma-nsc-mock" {
+  name       = "sangoma-nsc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sangoma-nsc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sangoma-nsc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

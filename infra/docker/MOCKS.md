@@ -2077,6 +2077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## samsung-srn-mock
 - samsung-srn/CVE-2015-8279
 
+## sangoma-nsc-mock
+- sangoma-nsc/CVE-2017-17430
+
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure

@@ -882,6 +882,7 @@
   "CVE-2017-16562": {"primary":[9.8],"secondary":[]},
   "CVE-2017-16894": {"primary":[7.5],"secondary":[]},
   "CVE-2017-17411": {"primary":[9.8],"secondary":[]},
+  "CVE-2017-17430": {"primary":[9.8],"secondary":[]},
   "CVE-2017-17560": {"primary":[9.8],"secondary":[]},
   "CVE-2017-17562": {"primary":[8.1],"secondary":[8.1]},
   "CVE-2017-18123": {"primary":[8.6],"secondary":[]},
