@@ -712,6 +712,7 @@ group "default" {
     "openvas-administrator-mock",
     "openwebmail-mock",
     "openx-mock",
+    "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
     "oracle-9ias-plsql-mock",
@@ -7525,6 +7526,15 @@ target "openx-mock" {
   context    = "../docker/openx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opmanager-7864-mock" {
+  name       = "opmanager-7864-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opmanager-7864-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opmanager-7864-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

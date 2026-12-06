@@ -971,6 +971,7 @@
   "CVE-2014-6287": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2014-6446": {"primary":[],"secondary":[]},
   "CVE-2014-7235": {"primary":[],"secondary":[]},
+  "CVE-2014-7864": {"primary":[],"secondary":[]},
   "CVE-2014-7868": {"primary":[],"secondary":[]},
   "CVE-2014-7985": {"primary":[],"secondary":[]},
   "CVE-2014-7986": {"primary":[],"secondary":[]},
