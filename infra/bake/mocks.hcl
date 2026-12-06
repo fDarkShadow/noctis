@@ -603,6 +603,7 @@ group "default" {
     "sap-solman-6207-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
+    "scripteen-image-hosting-mock",
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "sendmail-mock",
@@ -6163,6 +6164,15 @@ target "screenconnect-mock" {
   context    = "../docker/screenconnect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/screenconnect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "scripteen-image-hosting-mock" {
+  name       = "scripteen-image-hosting-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scripteen-image-hosting-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scripteen-image-hosting-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

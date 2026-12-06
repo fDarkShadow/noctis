@@ -1860,6 +1860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
 
+## scripteen-image-hosting-mock
+- scripteen-image-hosting/CVE-2009-4987
+
 ## scrutinizer-mock
 - scrutinizer/scrutinizer-uploader-file-upload
 
