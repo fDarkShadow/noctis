@@ -267,6 +267,7 @@ group "default" {
     "etiko-cms-mock",
     "exchange-34473-mock",
     "exchange-mock",
+    "exchange-xexch50-mock",
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
@@ -3373,6 +3374,15 @@ target "exchange-mock" {
   context    = "../docker/exchange-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exchange-mock:${variant}"]
+}
+
+target "exchange-xexch50-mock" {
+  name       = "exchange-xexch50-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exchange-xexch50-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exchange-xexch50-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "expedition-5910-mock" {
