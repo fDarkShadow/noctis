@@ -63,6 +63,7 @@ group "default" {
     "artmedic-links-mock",
     "asp-inline-calendar-mock",
     "astium-mock",
+    "astrospaces-mock",
     "asus-mock",
     "asustor-mock",
     "athena-web-registration-mock",
@@ -1654,6 +1655,15 @@ target "astium-mock" {
   context    = "../docker/astium-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/astium-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "astrospaces-mock" {
+  name       = "astrospaces-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/astrospaces-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/astrospaces-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
