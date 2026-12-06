@@ -1416,6 +1416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nextjs-mock
 - nextjs/CVE-2025-29927
 
+## nforum-mock
+- nforum/CVE-2009-0882
+
 ## nfs-mock
 - general/nfs-world-readable-export
 
