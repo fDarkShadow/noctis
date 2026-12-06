@@ -41,6 +41,22 @@
 #             the NUL-byte include does not.
 # ATUTOR_DISPLAY_ERRORS=off  errors hidden: warnings are not printed and a failed
 #             require() answers 500 with an empty body (PHP >= 5.2.4).
+#
+# password_reminder.php (CVE-2005-2954, ATutor 1.5.1, fixed in 1.5.2):
+#       $sql = "SELECT login, password, email FROM ".TABLE_PREFIX."members
+#               WHERE email='$_POST[form_email]'";
+#       $result = mysql_query($sql,$db);
+#       if ($row = mysql_fetch_assoc($result)) { ...mail the password... }
+#   A quote in form_email breaks the SQL: mysql_query() returns false and
+#   mysql_fetch_assoc() warns. 1.5.2 runs $addslashes() on the field first.
+#   The mock parses the email literal the way MySQL does ('' and \' stay
+#   inside it); no account exists, so a well-formed query finds nothing.
+#   Served in vuln mode when "sqli" is in ATUTOR_FLAWS (default list).
+#   ATUTOR_MAGIC_QUOTES=1 escapes the POST field too (not exploitable).
+#   ATUTOR_PHP53=1  PHP >= 5.3 wording of the warning ("expects parameter 1 to
+#             be resource, boolean given").
+#   blanket mode: the page prints the warning on every POST — the feed's
+#             doubled-quote control must keep it from being reported.
 import os
 import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -49,11 +65,12 @@ from urllib.parse import parse_qsl, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("ATUTOR_MODE", "patched")
-FLAWS = set(os.environ.get("ATUTOR_FLAWS", "rce,lfi,xss").split(","))
+FLAWS = set(os.environ.get("ATUTOR_FLAWS", "rce,lfi,xss,sqli").split(","))
 OS = os.environ.get("ATUTOR_OS", "linux")
 DIR = os.environ.get("ATUTOR_DIR", "/ATutor")
 MAGIC_QUOTES = os.environ.get("ATUTOR_MAGIC_QUOTES", "0") == "1"
 DISPLAY_ERRORS = os.environ.get("ATUTOR_DISPLAY_ERRORS", "on") != "off"
+PHP53 = os.environ.get("ATUTOR_PHP53", "0") == "1"
 if OS == "windows":
     ROOT = "c:/inetpub/wwwroot" + DIR
 else:
@@ -107,6 +124,23 @@ def include(rel, cwd):
     return FILES.get(key)
 
 
+def sql_literal_ok(v):
+    """True when '<v>' is one complete MySQL string literal."""
+    i, n = 0, len(v)
+    while i < n:
+        c = v[i]
+        if c == "\\":
+            i += 2
+            continue
+        if c == "'":
+            if i + 1 < n and v[i + 1] == "'":
+                i += 2
+                continue
+            return False          # literal closed early: the rest is SQL
+        i += 1
+    return i == n                 # a trailing lone backslash escapes the closing quote
+
+
 def esc(s):
     return (s.replace("&", "&amp;").replace('"', "&quot;")
             .replace("<", "&lt;").replace(">", "&gt;"))
@@ -149,6 +183,8 @@ class Handler(BaseHTTPRequestHandler):
             self.print_php(q)
         elif page == "/documentation/add_note.php":
             self.add_note(q)
+        elif page == "/password_reminder.php":
+            self.password_reminder({})
         else:
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
 
@@ -241,8 +277,42 @@ class Handler(BaseHTTPRequestHandler):
                 '</div>\n</form>\n</body>\n</html>' % (DIR, key, p))
         self._send(200, body)
 
+    # CVE-2005-2954
+    def password_reminder(self, form):
+        head = ('<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" '
+                '"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n<html lang="en">\n<head>\n'
+                '\t<title>ATutor - Password Reminder</title>\n</head>\n<body>\n')
+        form_html = ('<form action="%s/password_reminder.php" method="post" name="form">\n'
+                     '\t<input type="hidden" name="form_password_reminder" value="true" />\n'
+                     '\t<input type="text" name="form_email" id="email"size="50" />\n'
+                     '\t<input type="submit" name="submit" value="Submit" />\n</form>\n'
+                     '</body>\n</html>' % DIR)
+        f = ROOT + "/password_reminder.php"
+        out = ""
+        if "form_password_reminder" in form:
+            email = form.get("form_email", "")
+            if MAGIC_QUOTES or MODE != "vuln" or "sqli" not in FLAWS:
+                # magic_quotes_gpc, or 1.5.2's $addslashes()
+                email = email.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
+            if MODE == "blanket" or not sql_literal_ok(email):
+                if PHP53:
+                    # PHP 5.3+ parameter warnings have no ":" after "()".
+                    if DISPLAY_ERRORS:
+                        out += ("<br />\n<b>Warning</b>:  mysql_fetch_assoc() expects parameter 1 to be "
+                                "resource, boolean given in <b>%s</b> on line <b>%d</b><br />\n" % (f, 25))
+                else:
+                    out += warn("mysql_fetch_assoc", "supplied argument is not a valid MySQL result resource", f, 25)
+            out += ('<div class="error">\n<h3>Error</h3>\n<ul>\n'
+                    '\t<li>No account found with that email address.</li>\n</ul>\n</div>\n')
+        self._send(200, head + out + form_html)
+
     def do_POST(self):
-        self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        raw = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        page = urlsplit(self.path).path
+        if page == DIR + "/password_reminder.php" and MODE != "reflector":
+            form = dict(parse_qsl(raw.decode("latin-1"), keep_blank_values=True))
+            self.password_reminder(form)
+            return
         self.do_GET()
 
 
