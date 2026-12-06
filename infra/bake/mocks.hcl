@@ -200,6 +200,7 @@ group "default" {
     "dahua-33045-mock",
     "dahua-mock",
     "dangerous-cgis-mock",
+    "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
     "datum-psm-mock",
     "dd-wrt-mock",
@@ -2818,6 +2819,15 @@ target "dangerous-cgis-mock" {
   context    = "../docker/dangerous-cgis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dangerous-cgis-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "darwin-streaming-server-mock" {
+  name       = "darwin-streaming-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/darwin-streaming-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/darwin-streaming-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
