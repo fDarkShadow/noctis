@@ -16,7 +16,7 @@ ANS_MODE
               name is reflected (a reflector, to prove the feed needs real
               arithmetic, not an echo).
 
-The shell simulator expands ${IFS}, single quotes and $((<a>-<b>)) and only
+The shell simulator expands ${IFS}, single quotes, $((<a>-<b>)) and `expr <a> - <b>` and only
 knows /bin/echo; the Perl simulator only knows
   print(q(<WORD>).(<a>-<b>).q(<WORD>));…
 No subprocess / os.system / eval / file I/O.
@@ -31,7 +31,7 @@ from mocklib import serve  # provided by noctis/py-mock-base
 MODE = os.environ.get("ANS_MODE", "patched")
 FILE_LOCATION = "/home/httpd/cgi-bin/ans/plugins"
 SCRIPT = re.compile(r"^(?:/ans|/cgi-bin|/cgi-bin/ans)?/ans\.pl$")
-ARITH = re.compile(r"\$\(\((\d+)-(\d+)\)\)")
+ARITH = re.compile(r"\$\(\((\d+)-(\d+)\)\)|`expr (\d+) - (\d+)`")
 PERL = re.compile(r"^print\(q\(([A-Za-z]+)\)\.\((\d+)-(\d+)\)\.q\(([A-Za-z]+)\)\);")
 
 PAGE = ("<html><head><title>Avenger's News System</title></head><body>"
@@ -59,7 +59,8 @@ def sh_words(cmd):
         else:
             m = ARITH.match(cmd, i)
             if m:
-                cur += str(int(m.group(1)) - int(m.group(2)))
+                x, y = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+                cur += str(int(x) - int(y))
                 i = m.end()
             else:
                 cur += ch
