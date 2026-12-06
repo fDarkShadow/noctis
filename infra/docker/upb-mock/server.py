@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Mock for Ultimate PHP Board (UPB) 1.8 - 1.9.6 viewforum.php flaws
+(CVE-2005-1614 / CVE-2005-1615 / CVE-2005-1616).
+
+UPB stores its data in flat files (textdb.inc.php). viewforum.php builds the
+file name of the forum's sorted topic list from the id parameter without any
+check, so an unknown id makes textdb.inc.php print
+    Warning: fopen(./db/<id>_sorted.dat): failed to open stream: No such file
+    or directory in /var/www/html/upb/textdb.inc.php on line 246
+(full path disclosure), and the postorder parameter is written back into the
+page's sort links without escaping (cross-site scripting). magic_quotes_gpc
+adds a backslash before quotes first. Every page ends with
+"Powered by UPB Version : <version>".
+
+Modes (UPB_MODE):
+  vuln         1.9.6, display_errors on: warnings with the path + raw postorder.
+  vuln_quiet   1.9.6, display_errors off: postorder still raw, no warning.
+  vuln_blocked 1.9.6 behind a filter that answers 403 on viewforum.php
+               (only the version footer is left to go on).
+  patched      1.9.7: id must name an existing forum, postorder is a
+               whitelist (DESC/ASC), no warning.
+UPB_DIR (default /upb): install directory ("" = web root).
+"""
+import os
+import re
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from mocklib import serve
+
+MODE = os.environ.get("UPB_MODE", "patched")
+BASE = os.environ.get("UPB_DIR", "/upb").rstrip("/")
+VERSION = "1.9.6" if MODE.startswith("vuln") else "1.9.7"
+FORUMS = {"1": "General Discussion", "2": "Support"}
+DOCROOT = "/var/www/html" + BASE
+
+HEAD = ("<html><head><title>UPB Forums</title></head><body>"
+        "<table width=\"90%\" align=\"center\" class=\"main\">")
+FOOTER = ("</table><br><center><font size=\"1\" face=\"Verdana\">"
+          f"Powered by UPB Version : {VERSION} - <a href=\"http://www.myupb.com\">myupb.com</a>"
+          "</font></center></body></html>\n")
+
+
+def warn(fn, msg, line):
+    return (f"<br />\n<b>Warning</b>:  {fn}{msg} in <b>{DOCROOT}/textdb.inc.php</b>"
+            f" on line <b>{line}</b><br />\n")
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ct="text/html"):
+        if isinstance(body, str):
+            body = body.encode("latin1", "replace")
+        self.send_response(code)
+        self.send_header("Content-Type", ct)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        url = urllib.parse.urlsplit(self.path)
+        qs = urllib.parse.parse_qs(url.query, keep_blank_values=True)
+        if url.path in (BASE + "/", BASE + "/index.php"):
+            rows = "".join(f"<tr><td><a href=\"viewforum.php?id={k}\">{v}</a></td></tr>"
+                           for k, v in FORUMS.items())
+            self._send(200, HEAD + rows + FOOTER)
+            return
+        if url.path != BASE + "/viewforum.php":
+            self._send(404, "<html><body><h1>Not Found</h1></body></html>")
+            return
+        fid = qs.get("id", ["1"])[0]
+        order = qs.get("postorder", ["DESC"])[0]
+        if MODE == "vuln_blocked":
+            self._send(403, "<html><body><h1>Forbidden</h1></body></html>")
+            return
+        if MODE == "patched":
+            if fid not in FORUMS:
+                self._send(200, HEAD + "<tr><td>Forum does not exist.</td></tr>" + FOOTER)
+                return
+            if order not in ("ASC", "DESC"):
+                order = "DESC"
+        else:
+            order = re.sub(r"(['\"\\])", r"\\\1", order)  # magic_quotes_gpc
+        body = HEAD
+        if MODE == "vuln" and fid not in FORUMS:
+            body += warn(f"fopen(./db/{fid}_sorted.dat)",
+                         ": failed to open stream: No such file or directory", 246)
+            body += warn("fclose()", ": supplied argument is not a valid stream resource", 248)
+        name = FORUMS.get(fid, "")
+        body += (f"<tr><td><b>{name}</b> - sort: "
+                 f"<a href=\"viewforum.php?id={fid}&postorder={order}\">Topics</a></td></tr>"
+                 "<tr><td>No topics in this forum.</td></tr>")
+        self._send(200, body + FOOTER)
+
+    def do_POST(self):
+        self.do_GET()
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)

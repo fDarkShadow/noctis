@@ -925,6 +925,7 @@ group "default" {
     "unitrends-bpserverd-mock",
     "unraid-mock",
     "unrealircd-mock",
+    "upb-mock",
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
@@ -9262,6 +9263,15 @@ target "unrealircd-mock" {
   context    = "../docker/unrealircd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unrealircd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "upb-mock" {
+  name       = "upb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/upb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/upb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
