@@ -871,6 +871,7 @@
   "saltstack/CVE-2020-16846.yaml": "9012b8aa9091578953ef840a01e302d8b53b5f56f86fe68be566b35fbefc618d",
   "sami-http/CVE-2004-0292.yaml": "4e0100f483b6894ed6e2be793b726e938c51732e5c72e9505723b3a8f1f4548c",
   "samsung-dvr/web-viewer-cookie-auth-bypass.yaml": "9baba2ddde42c04d7b7c17060a3b483296bc7e051ca9382b85409661eb0f02ac",
+  "samsung-printer/CVE-2012-4964.yaml": "201b8e319f3b7ea81f041208d6206a1058fefe74aea144e62220ab19df2036fd",
   "samsung-srn/CVE-2015-8279.yaml": "d7d1627113da1c15794654fbcc7f1152d7ee6781bd02ec4eee748b62a5bc886e",
   "sangoma-nsc/CVE-2017-17430.yaml": "fd903518c9a90a57fa157ccdc33e38b4e314d6cb5d5b0a6f0136506aa1e96dbb",
   "sap-netweaver/CVE-2025-31324.yaml": "b7419f08de11de0330a4d5fc6e47fdd6113a8795b964f2226513ead5d7b2fa62",

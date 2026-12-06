@@ -1673,5 +1673,6 @@
   "CVE-2026-9082": {"primary":[],"secondary":[9.8]},
   "CVE-2012-3820": {"primary":[],"secondary":[]},
   "CVE-2012-3822": {"primary":[7.5],"secondary":[]},
-  "CVE-2012-3824": {"primary":[7.5],"secondary":[]}
+  "CVE-2012-3824": {"primary":[7.5],"secondary":[]},
+  "CVE-2012-4964": {"primary":[],"secondary":[]}
 }
