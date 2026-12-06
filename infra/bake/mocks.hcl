@@ -107,6 +107,7 @@ group "default" {
     "butterfly-organizer-mock",
     "ca-license-mock",
     "cacti-mock",
+    "cactushop-mock",
     "calendarix-mock",
     "campsite-mock",
     "canon-11692-mock",
@@ -260,6 +261,7 @@ group "default" {
     "e107-mock",
     "easycafe-mock",
     "efront-mock",
+    "eftp-mock",
     "egroupware-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
@@ -659,6 +661,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "pgpmail-mock",
     "photopost-mock",
     "php-bible-search-mock",
     "php-calendar-mock",
@@ -953,6 +956,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "webalizer-mock",
     "webapp-mock",
+    "webcalendar-viewentry-mock",
     "webdiscount-eshop-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
@@ -968,6 +972,7 @@ group "default" {
     "webnms-mock",
     "websphere-mock",
     "webtitan-mock",
+    "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
     "whatsupgold-sqli-mock",
     "whd-26399-mock",
@@ -1981,6 +1986,15 @@ target "cacti-mock" {
   context    = "../docker/cacti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cacti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cactushop-mock" {
+  name       = "cactushop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cactushop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cactushop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3348,6 +3362,15 @@ target "efront-mock" {
   context    = "../docker/efront-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/efront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eftp-mock" {
+  name       = "eftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6893,6 +6916,15 @@ target "peplink-balance-mock" {
   tags       = ["noctis/peplink-balance-mock:${variant}"]
 }
 
+target "pgpmail-mock" {
+  name       = "pgpmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pgpmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pgpmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "photopost-mock" {
   name       = "photopost-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9502,6 +9534,15 @@ target "webapp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webcalendar-viewentry-mock" {
+  name       = "webcalendar-viewentry-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webcalendar-viewentry-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webcalendar-viewentry-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webdiscount-eshop-mock" {
   name       = "webdiscount-eshop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9634,6 +9675,15 @@ target "webtitan-mock" {
   context    = "../docker/webtitan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtitan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whatsupgold-maincfgret-mock" {
+  name       = "whatsupgold-maincfgret-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whatsupgold-maincfgret-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whatsupgold-maincfgret-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

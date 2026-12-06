@@ -331,6 +331,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cacti-mock
 - cacti/CVE-2022-46169
 
+## cactushop-mock
+- cactushop/CVE-2004-1881
+- cactushop/CVE-2004-1882
+
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 
@@ -800,6 +804,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## efront-mock
 - efront/CVE-2010-1918
+
+## eftp-mock
+- eftp/CVE-2001-1109
 
 ## egroupware-mock
 - egroupware/CVE-2010-3313
@@ -2066,6 +2073,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
 
+## pgpmail-mock
+- pgpmail/CVE-2001-0937
+
 ## photopost-mock
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
@@ -2977,6 +2987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webapp-mock
 - webapp/CVE-2005-1628
 
+## webcalendar-viewentry-mock
+- webcalendar/view-entry-id-sqli
+
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 
@@ -3022,6 +3035,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webtitan-mock
 - webtitan/CVE-2014-4306
 - webtitan/CVE-2014-4307
+
+## whatsupgold-maincfgret-mock
+- whatsupgold/CVE-2004-0798
 
 ## whatsupgold-mock
 - whatsupgold/CVE-2024-4885
