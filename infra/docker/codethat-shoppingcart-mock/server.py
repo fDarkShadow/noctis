@@ -17,6 +17,9 @@ SHOPPINGCART_MODE:
   vuln_mysql40  same code on MySQL 4.0 (no subqueries): every IF/UNION request
                 fails too, so the boolean proof cannot conclude — the quote +
                 control branch (QoD 75) carries the SQLi detection.
+  vuln_magicquotes  same code with magic_quotes_gpc on (PHP 4 default): ' " \
+                are backslash-escaped before the query, so `id=N'` echoes
+                `category_id=N\\'`; the quote-free boolean proof still works.
   vuln_escaped  the injection is there but the error page HTML-escapes the
                 query — SQLi findings only, no XSS finding.
   alwaysquery   not vulnerable: a debug build that prints the query text
@@ -84,6 +87,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         qs = parse_qs(url.query, keep_blank_values=True)
         id_ = qs.get("id", ["0"])[0]
+        if MODE == "vuln_magicquotes":
+            id_ = re.sub(r"([\\'\"])", r"\\\1", id_)
         out = [HEAD]
         if MODE in ("patched", "alwaysquery"):
             id_ = str(intval(id_))

@@ -20,9 +20,9 @@
 #      the right sum is valid SQL. Quote-free and constant-folded, so it works
 #      on an empty catalogue.
 #   2. QoD 75 — the NASL's quote check, made specific: `id=N'` (random N) must
-#      echo the query text with `category_id=N'`, while the control `id=N`
-#      (valid SQL) answers 200 without it — a page that always prints the
-#      query stays clean.
+#      echo the query text with `category_id=N'` (N\' under magic_quotes_gpc),
+#      while the control `id=N` (valid SQL) answers 200 without it — a page
+#      that always prints the query stays clean.
 #   3. QoD 75, CVE-2005-1593 — once the query echo is seen, `id=N"><xR>` (random
 #      tag name) must come back unescaped in the page.
 # Beyond the NASL's CGI dirs, the probe walks the advisory's install dirs.
@@ -137,7 +137,9 @@ steps:
     store_as: qm_resp
 
   # The failing query is echoed verbatim: the category query text followed by
-  # our random number and the quote proves our input reached the SQL.
+  # our random number and the quote proves our input reached the SQL. With
+  # magic_quotes_gpc on (PHP 4 default) the quote is echoed as \' — the
+  # boolean proof below is quote-free and still works there.
   - id: check-qm
     action: script
     code: |
@@ -145,7 +147,7 @@ steps:
       let body = if type_of(qm_resp.body) == "string" { qm_resp.body } else { "" };
       let cbody = if type_of(ctl_resp.body) == "string" { ctl_resp.body } else { "" };
       let hit = ctl_resp.status == 200 && !ereg(q, cbody, true)
-        && ereg(q + "\\s*" + sc.n + "'", body, true);
+        && ereg(q + "\\s*" + sc.n + "\\\\?'", body, true);
       #{ hit: hit, found: if hit { "QUOTE" } else { "" } }
     store_as: qm
 
@@ -238,6 +240,7 @@ steps:
     on_match:
       finding:
         cves: [CVE-2005-1594]
+        title: "CodeThat ShoppingCart catalog.php id SQL Injection (CVE-2005-1594)"
         confidence_delta: 0.65
         qod: 97
         evidence: "Boolean SQLi confirmed on {{cdir}}/catalog.php: id={{sc.n}} and 1=IF({{sc.a}}+{{sc.b}}=S,1,(SELECT 1 UNION SELECT 2)) made the category query fail for S={{sc.bad1}} and S={{sc.bad2}} but not for the correct sum S={{sc.sum}} (HTTP {{f1_resp.status}} / {{t_resp.status}} / {{f2_resp.status}})"
@@ -251,6 +254,7 @@ steps:
     on_match:
       finding:
         cves: [CVE-2005-1594]
+        title: "CodeThat ShoppingCart catalog.php id SQL Injection (CVE-2005-1594)"
         confidence_delta: 0.50
         qod: 75
         evidence: "SQL injection: id={{sc.n}}' on {{cdir}}/catalog.php made the page print the failing category query ending in category_id={{sc.n}}', while the control id={{sc.n}} (valid SQL) did not (HTTP {{qm_resp.status}} / {{ctl_resp.status}})"

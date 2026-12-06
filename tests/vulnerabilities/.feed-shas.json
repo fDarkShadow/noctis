@@ -153,7 +153,7 @@
   "cobalt-raq/CVE-2002-1361.yaml": "c6b9d195808827f293eb0ca905a6e8fad3a3d80bae4592be2fe124c59c26100c",
   "cobalt-raq/cgiwrap-cross-site-access.yaml": "edb3158a79ee584a3607fe68db46b2dc0dcc34ba4911b1f13aa962edfc33de13",
   "codesys/codesys-runtime-unauthenticated-shell.yaml": "156372537859dc3ea403fb95ebcfacc810fea740a6bb6e8c03feb53f7768f49b",
-  "codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss.yaml": "85b876799d2dc9e28e67464220ff722e76ed30b662f69474515053024341dbd5",
+  "codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss.yaml": "1e3272d76cd55b8072f19bd14f90bf453a8e444d9cb3e4c1bc69aac3a98c2485",
   "cohu/CVE-2017-8860.yaml": "ce6963d04c7643d08122a99e9e2556914e1f29809530e865b1923f3ba0781ca6",
   "coldfusion/CVE-2009-3960.yaml": "e1d1fc7cd76cdf84fb3cf29ab9e31200023d5a60514266b5caf57542acbf633c",
   "coldfusion/CVE-2010-2861.yaml": "4492f843a0bcf1f4508a97b30390f8deac7b5f04c977f241fdb26fabf1f56a5e",
