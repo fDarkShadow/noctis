@@ -276,6 +276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cacti-mock
 - cacti/CVE-2022-46169
 
+## calendarix-mock
+- calendarix/CVE-2005-1865
+
 ## campsite-mock
 - campsite/CVE-2009-2181
 - campsite/CVE-2009-2182
