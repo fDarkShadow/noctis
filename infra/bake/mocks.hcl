@@ -496,6 +496,7 @@ group "default" {
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
     "joomla-googlemaps-mock",
+    "joomla-jclassifieds-mock",
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-joomradio-mock",
@@ -728,6 +729,7 @@ group "default" {
     "orange-livebox-mock",
     "ortro-mock",
     "osclass-mock",
+    "oscommerce-4543-mock",
     "oscommerce-mock",
     "osticket-14396-mock",
     "osticket-mock",
@@ -815,6 +817,7 @@ group "default" {
     "phpwiki-mock",
     "phux-download-manager-mock",
     "pirelli-age-mb-telnet-mock",
+    "pivotx-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
     "pixie-cms-mock",
@@ -822,6 +825,7 @@ group "default" {
     "playsms-mock",
     "plesk-4878-mock",
     "pligg-mock",
+    "pmwiki-mock",
     "poll-it-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
@@ -1135,6 +1139,7 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-mailpoet-4725-mock",
     "wp-nmedia-conversation-3577-mock",
+    "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-shop-styling-mock",
     "wp-social-network-tabs-20555-mock",
@@ -5603,6 +5608,15 @@ target "joomla-googlemaps-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-jclassifieds-mock" {
+  name       = "joomla-jclassifieds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jclassifieds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jclassifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-jevents-mock" {
   name       = "joomla-jevents-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7668,6 +7682,15 @@ target "osclass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oscommerce-4543-mock" {
+  name       = "oscommerce-4543-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-4543-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-4543-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oscommerce-mock" {
   name       = "oscommerce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8445,6 +8468,15 @@ target "pirelli-age-mb-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pivotx-mock" {
+  name       = "pivotx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pivotx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pivotx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "piwigo-2014-9115-mock" {
   name       = "piwigo-2014-9115-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8505,6 +8537,15 @@ target "pligg-mock" {
   context    = "../docker/pligg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pligg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pmwiki-mock" {
+  name       = "pmwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pmwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pmwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11286,6 +11327,15 @@ target "wp-nmedia-conversation-3577-mock" {
   context    = "../docker/wp-nmedia-conversation-3577-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-nmedia-conversation-3577-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-photo-gallery-mock" {
+  name       = "wp-photo-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-photo-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-photo-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
