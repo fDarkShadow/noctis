@@ -651,6 +651,7 @@ group "default" {
     "oracle-web-listener-mock",
     "orange-livebox-mock",
     "ortro-mock",
+    "osclass-mock",
     "oscommerce-mock",
     "osticket-mock",
     "otrs-faq-mock",
@@ -6854,6 +6855,15 @@ target "ortro-mock" {
   context    = "../docker/ortro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ortro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "osclass-mock" {
+  name       = "osclass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osclass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osclass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
