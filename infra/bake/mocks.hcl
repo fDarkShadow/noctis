@@ -367,6 +367,7 @@ group "default" {
     "home-assistant-mock",
     "homematic-ccu-mock",
     "honeywell-xlweb-ftp-mock",
+    "horde-backdoor-0209-mock",
     "horde-imp-mock",
     "horde-mock",
     "horizon-qcms-mock",
@@ -707,6 +708,7 @@ group "default" {
     "phplive-mock",
     "phpmailer-10033-mock",
     "phpmyadmin-mock",
+    "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
@@ -932,6 +934,7 @@ group "default" {
     "trustport-webfilter-mock",
     "turnkeyforms-classifieds-mock",
     "tvt-dvr-mock",
+    "twiki-mock",
     "twonky-mock",
     "typo3-mock",
     "uaepd-mock",
@@ -975,6 +978,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "webalizer-mock",
     "webapp-mock",
+    "webcalendar-1495-mock",
     "webcalendar-viewentry-mock",
     "webdiscount-eshop-mock",
     "webfileexplorer-mock",
@@ -1005,6 +1009,7 @@ group "default" {
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
     "wordpress-pma-mod-mock",
+    "wordpress-setup-config-mock",
     "wordpress-wpss-mock",
     "workspace-one-mock",
     "wowbb-mock",
@@ -4332,6 +4337,15 @@ target "honeywell-xlweb-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "horde-backdoor-0209-mock" {
+  name       = "horde-backdoor-0209-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-backdoor-0209-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-backdoor-0209-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "horde-imp-mock" {
   name       = "horde-imp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7351,6 +7365,15 @@ target "phpmyadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmydirectory-mock" {
+  name       = "phpmydirectory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmydirectory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmydirectory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyfaq-mock" {
   name       = "phpmyfaq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9347,6 +9370,15 @@ target "tvt-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "twiki-mock" {
+  name       = "twiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "twonky-mock" {
   name       = "twonky-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9727,6 +9759,15 @@ target "webapp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webcalendar-1495-mock" {
+  name       = "webcalendar-1495-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webcalendar-1495-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webcalendar-1495-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webcalendar-viewentry-mock" {
   name       = "webcalendar-viewentry-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9994,6 +10035,15 @@ target "wordpress-pma-mod-mock" {
   context    = "../docker/wordpress-pma-mod-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pma-mod-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-setup-config-mock" {
+  name       = "wordpress-setup-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-setup-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-setup-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

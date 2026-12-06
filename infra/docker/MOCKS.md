@@ -1162,6 +1162,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
 
+## horde-backdoor-0209-mock
+- horde/horde-source-package-backdoor
+
 ## horde-imp-mock
 - horde/CVE-2002-0181
 
@@ -2218,6 +2221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
 
+## phpmydirectory-mock
+- phpmydirectory/CVE-2012-5288
+
 ## phpmyfaq-mock
 - phpmyfaq/CVE-2010-4558
 
@@ -2913,6 +2919,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
+## twiki-mock
+- twiki/CVE-2012-6329
+
 ## twonky-mock
 - twonky/CVE-2025-13315
 
@@ -3046,6 +3055,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webapp-mock
 - webapp/CVE-2005-1628
 
+## webcalendar-1495-mock
+- webcalendar/CVE-2012-1495
+
 ## webcalendar-viewentry-mock
 - webcalendar/view-entry-id-sqli
 
@@ -3137,6 +3149,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
+
+## wordpress-setup-config-mock
+- wordpress/wordpress-setup-config-xss
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
