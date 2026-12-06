@@ -23,6 +23,10 @@
 #   windows-bootini : only c:/boot.ini exists.
 # RISEARCH_DIR
 #   folder holding search/show.pl, default "/cgi-bin"; every other path answers 404.
+# RISEARCH_DIE
+#   "1": a failed fetch (absent file) makes the script die — Apache answers
+#   500 — instead of printing the page without content. On Windows the feed's
+#   /etc/passwd request then gets a 500, and the control too.
 import html
 import os
 import posixpath
@@ -34,6 +38,7 @@ from mocklib import serve
 MODE = os.environ.get("RISEARCH_MODE", "patched")
 OS = os.environ.get("RISEARCH_OS", "linux")
 DIR = os.environ.get("RISEARCH_DIR", "/cgi-bin")
+DIE = os.environ.get("RISEARCH_DIE", "") == "1"
 SCRIPT = DIR + "/search/show.pl"
 
 # Benign canned system files (no real secret; root's field is the shadow "x").
@@ -129,6 +134,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, PAGE_HEAD + PAGE_TAIL)
             return
         content = file_url(url) if url.lower().startswith("file:") else None
+        if content is None and DIE:
+            self._send(500, "<html><head><title>500 Internal Server Error</title></head>"
+                       "<body><h1>Internal Server Error</h1></body></html>\n")
+            return
         self._send(200, PAGE_HEAD + (content or "") + PAGE_TAIL)
 
     def do_POST(self):
