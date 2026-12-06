@@ -14,6 +14,7 @@ group "default" {
     "admin-news-tools-mock",
     "adobe-aem-mock",
     "advantech-mock",
+    "aihs-mock",
     "airflow-13927-mock",
     "airlink101-skyipcam-mock",
     "airlive-mock",
@@ -939,6 +940,15 @@ target "advantech-mock" {
   context    = "../docker/advantech-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aihs-mock" {
+  name       = "aihs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aihs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aihs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
