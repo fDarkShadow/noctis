@@ -373,6 +373,7 @@ group "default" {
     "horizon-qcms-mock",
     "hp-data-protector-mock",
     "hp-jetdirect-snmp-mock",
+    "hp-jetdirect-telnet-mock",
     "hp-laserjet-pro-mock",
     "hp-ovpi-mock",
     "hp-printer-pjl-mock",
@@ -4388,6 +4389,15 @@ target "hp-jetdirect-snmp-mock" {
   context    = "../docker/hp-jetdirect-snmp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-jetdirect-snmp-mock:${variant}"]
+}
+
+target "hp-jetdirect-telnet-mock" {
+  name       = "hp-jetdirect-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-jetdirect-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-jetdirect-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hp-laserjet-pro-mock" {
