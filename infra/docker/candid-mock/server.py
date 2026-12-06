@@ -6,7 +6,7 @@ CANDID_MODE:
   sqli     only the SQL injection is present.
   xss      only the XSS is present.
   patched  image_id cast to int, output HTML-encoded.
-  other    no CANDID: image/view.php is absent, every other path echoes image_id raw (must stay clean).
+  other    generic reflector: every .php path echoes image_id raw and never errors (must stay clean).
 """
 import html
 import os
@@ -38,9 +38,9 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         q = parse_qs(u.query, keep_blank_values=True)
         is_view = u.path in [d + "/image/view.php" for d in DIRS]
-        if MODE == "other" and not is_view:
+        if MODE == "other" and u.path.endswith(".php"):
             return self._send(200, "<html><body>%s</body></html>" % q.get("image_id", [""])[0])
-        if is_view and MODE != "other":
+        if is_view:
             val = q.get("image_id", [""])[0]
             if SQLI and "'" in val:
                 err = ("You have an error in your SQL syntax; check the manual that corresponds "
