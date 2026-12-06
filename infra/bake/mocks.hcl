@@ -321,6 +321,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
     "grandstream-telnet-mock",
@@ -3833,6 +3834,15 @@ target "goanywhere-mock" {
   context    = "../docker/goanywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goanywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gosmart-mock" {
+  name       = "gosmart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gosmart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gosmart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

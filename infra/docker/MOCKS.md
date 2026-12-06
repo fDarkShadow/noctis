@@ -1017,6 +1017,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
 
+## gosmart-mock
+- gosmart/CVE-2004-1588
+- gosmart/CVE-2004-1589
+
 ## grafana-26148-mock
 - grafana/CVE-2022-26148
 
