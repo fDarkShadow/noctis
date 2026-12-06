@@ -218,6 +218,7 @@ group "default" {
     "ds3-authserver-mock",
     "easycafe-mock",
     "efront-mock",
+    "egroupware-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
@@ -2801,6 +2802,15 @@ target "efront-mock" {
   context    = "../docker/efront-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/efront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "egroupware-mock" {
+  name       = "egroupware-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/egroupware-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/egroupware-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
