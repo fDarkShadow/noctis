@@ -46,6 +46,7 @@
   "asustor/asustor-adm-snmp-password-disclosure.yaml": "dd2772d793f062de53032347f89d2206742e55813bb66bf0f3e98ddc03b0cde1",
   "atlassian-crowd/CVE-2019-11580.yaml": "81f7f401f5320d239b5d2dba5c7ce28f408840518945fd90881dbb9c8fc54325",
   "atomcms/CVE-2014-4852.yaml": "de75f776f9880aa1d0f8a3b4486f7c0ab386528d0c87613629e07eaf8d92e460",
+  "av-arcade/CVE-2010-2933.yaml": "dc1b68ef858c50ae1ab7d3067526457aea2e7730a742aac455cde5876107673a",
   "aviatrix/CVE-2024-50603.yaml": "71db8ad8b6f0d7f240b43fb00b52300db277e5dc77aaa5b8d81d78cc20c66065",
   "avtech/avtech-dvr-captcha-bypass.yaml": "c4238ddf6338827ac549879062f30effbf2e88d9bea334407df32ea7cbcdc0b0",
   "awstats-totals/CVE-2008-3922.yaml": "9ecac7fc33a058d55e7a2eca57f7e45459adc71fd54a4203f80039ec204c0b0d",
