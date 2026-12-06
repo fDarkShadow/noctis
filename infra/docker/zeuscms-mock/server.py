@@ -24,6 +24,9 @@
 #   blanket : a tarpit that prints /etc/passwd and a ZeusCMS-like SQL dump on
 #             every request — the feeds' absent-file controls must keep it
 #             from being reported.
+#   generic : another PHP app with an index.php?page= LFI and none of the
+#             ZeusCMS page layout (behaves as vuln, bare body) — the LFI
+#             feed's ZeusCMS gate must keep it from being reported.
 #   honeypot: answers a fake /etc/passwd for any page ENDING in etc/passwd
 #             (whatever the directories before it) — the LFI control path,
 #             which ends with the same file, must keep it from being reported.
@@ -251,7 +254,11 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, page_html(""))
                 return
             target = target.split("\0")[0]
-        self._send(200, page_html(include(target)))
+        out = include(target)
+        if MODE == "generic":
+            self._send(200, "<html><body>" + out + "</body></html>")
+            return
+        self._send(200, page_html(out))
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
