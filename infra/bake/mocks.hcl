@@ -680,6 +680,7 @@ group "default" {
     "sysaid-mock",
     "taifajobs-mock",
     "tapestry-mock",
+    "tautulli-mock",
     "tbk-dvr-mock",
     "tcpdb-mock",
     "teamcity-27199-mock",
@@ -6826,6 +6827,15 @@ target "tapestry-mock" {
   context    = "../docker/tapestry-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tapestry-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tautulli-mock" {
+  name       = "tautulli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tautulli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tautulli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
