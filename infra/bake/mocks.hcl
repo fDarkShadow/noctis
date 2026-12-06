@@ -571,6 +571,7 @@ group "default" {
     "mobileiron-mock",
     "mongodb-mock",
     "monkey-httpd-mock",
+    "monster-top-list-mock",
     "moodle-mock",
     "movabletype-mock",
     "moveit-mock",
@@ -6188,6 +6189,15 @@ target "monkey-httpd-mock" {
   context    = "../docker/monkey-httpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/monkey-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "monster-top-list-mock" {
+  name       = "monster-top-list-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monster-top-list-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monster-top-list-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
