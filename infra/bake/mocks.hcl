@@ -22,6 +22,7 @@ group "default" {
     "alcatel-omnipcx-3010-mock",
     "alcatel-omniswitch-mock",
     "alcatel-omnivista-mock",
+    "alefmentor-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
     "amcrest-mock",
@@ -992,6 +993,15 @@ target "alcatel-omnivista-mock" {
   context    = "../docker/alcatel-omnivista-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alcatel-omnivista-mock:${variant}"]
+}
+
+target "alefmentor-mock" {
+  name       = "alefmentor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alefmentor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alefmentor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "alienvault-ossim-mock" {
