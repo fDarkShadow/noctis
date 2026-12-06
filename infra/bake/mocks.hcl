@@ -30,6 +30,7 @@ group "default" {
     "alcatel-omniswitch-mock",
     "alcatel-omnivista-mock",
     "alcatel-speedtouch-mock",
+    "alchemy-eye-mock",
     "alefmentor-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
@@ -1209,6 +1210,15 @@ target "alcatel-speedtouch-mock" {
   context    = "../docker/alcatel-speedtouch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alcatel-speedtouch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alchemy-eye-mock" {
+  name       = "alchemy-eye-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alchemy-eye-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alchemy-eye-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
