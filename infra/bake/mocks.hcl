@@ -5,6 +5,7 @@ group "default" {
   targets = [
     "a-blog-mock",
     "a4desk-event-calendar-mock",
+    "acidcat-cms-mock",
     "acti-camera-mock",
     "activdesk-mock",
     "activemq-3088-mock",
@@ -927,6 +928,15 @@ target "a4desk-event-calendar-mock" {
   context    = "../docker/a4desk-event-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/a4desk-event-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acidcat-cms-mock" {
+  name       = "acidcat-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acidcat-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acidcat-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
