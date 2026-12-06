@@ -37,6 +37,7 @@ group "default" {
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
     "alstrasoft-askme-mock",
+    "alt-n-webadmin-mock",
     "amcrest-mock",
     "analogx-simpleserver-mock",
     "answerbook2-mock",
@@ -1352,6 +1353,15 @@ target "alstrasoft-askme-mock" {
   context    = "../docker/alstrasoft-askme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alstrasoft-askme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alt-n-webadmin-mock" {
+  name       = "alt-n-webadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alt-n-webadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alt-n-webadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

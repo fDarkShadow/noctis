@@ -113,6 +113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 
+## alt-n-webadmin-mock
+- alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
+
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
