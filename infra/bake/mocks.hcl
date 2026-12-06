@@ -709,6 +709,7 @@ group "default" {
     "opencart-mock",
     "opendocman-mock",
     "openemr-0991-mock",
+    "openemr-2115-mock",
     "openemr-mock",
     "openforum-mock",
     "openmrs-mock",
@@ -7515,6 +7516,15 @@ target "openemr-0991-mock" {
   context    = "../docker/openemr-0991-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-0991-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openemr-2115-mock" {
+  name       = "openemr-2115-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openemr-2115-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openemr-2115-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

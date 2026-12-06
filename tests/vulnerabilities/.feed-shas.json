@@ -799,6 +799,7 @@
   "opendocman/CVE-2014-1945.yaml": "bd80850d51b2ff0bd367040952dce6062970ad86e8c1e0c4ad72d5d750b903b1",
   "opendocman/opendocman-login-sqli.yaml": "76632798bcad0139b6f11de88a2552c05661d87f1c0915bf0854e977d29dbca6",
   "openemr/CVE-2012-0991.yaml": "0524ccdf62c970467284381fcc1a647f871745313c04d1ee26de46b2ce5e775b",
+  "openemr/CVE-2012-2115.yaml": "9bb93d9a412a77c02b1ffb69c97d91f4b8047f3a744f6e9f9985f7834cc9a0d1",
   "openemr/CVE-2018-1000020.yaml": "00adfacfc22b4a820a22e3b8650ecbb95e930789edc0d78c23c7077df32e7f79",
   "openforum/CVE-2008-7066.yaml": "d83a317929e1ee3bb3f0c091051c20b0dbd34ce1a7f4dfb62772d2fedc861e9e",
   "openmrs/CVE-2018-19276.yaml": "782eaf7edd97e2b1fe57bb5d237c47f043dbfa43a2b12625af7aa114a4ef3098",
