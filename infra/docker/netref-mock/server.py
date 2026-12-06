@@ -29,8 +29,9 @@ VULN_MODE = MODE in ("vuln", "vuln_include")
 # result) while cache/ itself is not web-readable (403).
 INCLUDE = MODE == "vuln_include"
 
-DEFAULT_CACHE = "<SELECT NAME='categorie'><OPTION VALUE='0'>Toutes</OPTION></SELECT>\n"
 CATEGORIES = "<OPTION VALUE='1'>Informatique</OPTION><OPTION VALUE='2'>Loisirs</OPTION></SELECT>\n"
+# ISO-8859-1 root label, as a French Netref install writes it.
+DEFAULT_CACHE = "<SELECT NAME='categorie'><OPTION VALUE='0'>Toutes les cat\xe9gories</OPTION>" + CATEGORIES
 
 # Written files, keyed by their path under the Netref root.
 FILES = {"cache/cat_for.php": DEFAULT_CACHE}
@@ -48,9 +49,9 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def _send(self, code, body, ct="text/html"):
+    def _send(self, code, body, ct="text/html; charset=iso-8859-1"):
         if isinstance(body, str):
-            body = body.encode()
+            body = body.encode("latin-1", "replace")
         self.send_response(code)
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
@@ -60,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         path = url.path
-        qs = parse_qs(url.query, keep_blank_values=True)
+        qs = parse_qs(url.query, keep_blank_values=True, encoding="latin-1")
 
         if path == "/script/cat_for_gen.php":
             if qs.get("ad", [""])[0] == "1":
