@@ -845,6 +845,7 @@ group "default" {
     "sonicwall-sma1000-mock",
     "sonicwall-sra-mock",
     "sonicwall-sslvpn-mock",
+    "sonicwall-viewpoint-5169-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
     "spamass-milter-mock",
@@ -8579,6 +8580,15 @@ target "sonicwall-sslvpn-mock" {
   context    = "../docker/sonicwall-sslvpn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonicwall-sslvpn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonicwall-viewpoint-5169-mock" {
+  name       = "sonicwall-viewpoint-5169-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-viewpoint-5169-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-viewpoint-5169-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
