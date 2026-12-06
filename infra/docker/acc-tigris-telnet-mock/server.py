@@ -17,6 +17,9 @@ TIGRIS_MODE
   slow     same, but the configuration comes ~1.5 s after Enter.
   patched  fixed release: ^U only clears what the user typed, so the line is
            still "login SHOW" -> "Password:" then "Login incorrect".
+  motd     not this bug: patched login whose banner holds upper-case "SET …" /
+           "ADD …" lines, printed again before Password: and after each failed
+           login (must stay clean — banner lines are not configuration).
   echo     not this bug: a reflector with a "Login:" prompt that sends each
            line back (must stay clean).
 """
@@ -31,6 +34,11 @@ PORT = int(os.environ.get("TELNET_PORT", "23"))
 IAC, WILL, DO = 0xFF, 0xFB, 0xFD
 NEGOTIATION = bytes([IAC, WILL, 1, IAC, WILL, 3, IAC, DO, 24])  # WILL ECHO, WILL SGA, DO TTYPE
 PREFIX = "login "
+
+MOTD = (
+    "\r\nSET UP BY NETOPS - CALL X1234\r\n"
+    "ADD NEW USERS VIA THE HELPDESK\r\n"
+)
 
 PAGE1 = (
     "SET SYSTEM NAME tigris-pop1\r\n"
@@ -87,18 +95,19 @@ def read_line(conn, echo, buf_init=""):
 
 
 def tigris(conn):
-    conn.sendall(NEGOTIATION + b"\r\nACC Tigris\r\n\r\nLogin: ")
+    motd = MOTD.encode() if MODE == "motd" else b""
+    conn.sendall(NEGOTIATION + b"\r\nACC Tigris\r\n" + motd + b"\r\nLogin: ")
     while True:
         line = read_line(conn, echo=True, buf_init=PREFIX)
         if line is None:
             return
         cmd = line.strip().upper()
         if cmd.startswith("LOGIN"):
-            conn.sendall(b"Password: ")
+            conn.sendall(motd + b"Password: ")
             if read_line(conn, echo=False) is None:
                 return
             time.sleep(0.3)
-            conn.sendall(b"\r\nLogin incorrect\r\n\r\nLogin: ")
+            conn.sendall(b"\r\nLogin incorrect\r\n" + motd + b"\r\nLogin: ")
             continue
         if cmd == "SHOW":
             if MODE == "slow":
