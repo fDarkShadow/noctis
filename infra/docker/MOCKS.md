@@ -8,6 +8,9 @@ each `infra/docker/<mock>/` image. A mock listed with more than one consumer is
 a **shared mock** — before changing its `server.py`, read every consumer's feed
 and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
+## 4images-mock
+- 4images/CVE-2006-0899
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
@@ -110,6 +113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 
+## alt-n-webadmin-mock
+- alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
+
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
@@ -177,6 +183,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asustor-mock
 - asustor/CVE-2018-11509
 - asustor/asustor-adm-snmp-password-disclosure
+
+## athena-web-registration-mock
+- athena-web-registration/CVE-2004-1782
 
 ## atlassian-crowd-11580-mock
 - atlassian-crowd/CVE-2019-11580
@@ -276,6 +285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 
+## blackboard-newsboard-mock
+- blackboard-newsboard/CVE-2004-1582
+
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
@@ -353,6 +365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## centrestack-mock
 - centrestack/CVE-2025-30406
+
+## cgiemail-mock
+- cgiemail/CVE-2002-1652
 
 ## chamilo-mock
 - chamilo/CVE-2023-34960
@@ -445,6 +460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codesys-mock
 - codesys/codesys-runtime-unauthenticated-shell
+
+## codethat-shoppingcart-mock
+- codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
 
 ## cohu-camera-mock
 - cohu/CVE-2017-8860
@@ -875,6 +893,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## eyesofnetwork-mock
 - eyesofnetwork/CVE-2020-8656
+
+## ezcontents-mock
+- ezcontents/CVE-2004-0070
 
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
@@ -1933,6 +1954,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-portal-mock
 - oracle-9ias/CVE-2003-1193
 
+## oracle-9ias-soap-mock
+- oracle-9ias/CVE-2001-1371
+
 ## oracle-9ias-xsql-0126-mock
 - oracle-9ias/CVE-2001-0126
 
@@ -2022,6 +2046,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pbboard-mock
 - pbboard/CVE-2014-9215
+
+## pccs-mysqladm-mock
+- pccs-mysqladm/CVE-2000-0707
 
 ## pdg-shopping-cart-mock
 - pdg-shopping-cart/CVE-2000-0401
