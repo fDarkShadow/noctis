@@ -2566,6 +2566,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vxworks-wdb-mock
 - vxworks/CVE-2010-2965
 
+## w-agora-mock
+- w-agora/CVE-2010-4868
+
 ## wago-758-mock
 - wago/CVE-2012-3013
 
