@@ -2194,6 +2194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ntp-mock
 - general/ntp-monlist
 
+## ntpsec-mock
+- ntpsec/CVE-2014-9295
+
 ## nullam-blog-mock
 - nullam-blog/CVE-2009-3664
 - nullam-blog/CVE-2009-3665

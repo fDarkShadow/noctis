@@ -1818,5 +1818,10 @@
   "CVE-2010-4937": {"primary":[],"secondary":[]},
   "CVE-2010-4945": {"primary":[],"secondary":[]},
   "CVE-2011-4342": {"primary":[],"secondary":[]},
-  "CVE-2015-1478": {"primary":[],"secondary":[]}
+  "CVE-2015-1478": {"primary":[],"secondary":[]},
+  "CVE-2014-9295": {"primary":[],"secondary":[]},
+  "CVE-2017-6451": {"primary":[7.8],"secondary":[]},
+  "CVE-2017-6458": {"primary":[8.8],"secondary":[]},
+  "CVE-2017-6463": {"primary":[6.5],"secondary":[]},
+  "CVE-2017-6464": {"primary":[6.5],"secondary":[]}
 }
