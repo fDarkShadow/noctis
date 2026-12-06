@@ -2,7 +2,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for asking! Please check the [documentation](https://fdarkshadow.github.io/noctis/) and search existing discussions first.
+        Thanks for asking! Please check the [documentation](https://noctis-scanner.dev/) and search existing discussions first.
 
         - **Something is broken?** Open a [bug report](https://github.com/fDarkShadow/noctis/issues/new?template=bug.yml) instead.
         - **A feed fired when it shouldn't (or missed a vulnerable target)?** Use the [detection quality](https://github.com/fDarkShadow/noctis/issues/new?template=detection_quality.yml) template.

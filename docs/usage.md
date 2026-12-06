@@ -64,6 +64,8 @@ the targets over TCP; LDAPS (`ldaps://`) is not supported.
 
 ## REST API
 
+To drive the API from a pipeline, see [vulnerability scanning in CI/CD](vulnerability-scanning-ci-cd/).
+
 | Method | Route | Description |
 |--------|-------|-------------|
 | `GET` | `/health` | Health check |
