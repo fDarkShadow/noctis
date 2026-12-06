@@ -567,6 +567,7 @@ group "default" {
     "progea-movicon-mock",
     "projectsend-mock",
     "prometheus-mock",
+    "proquiz-mock",
     "ptzoptics-mock",
     "pulse-secure-mock",
     "qlik-sense-mock",
@@ -5838,6 +5839,15 @@ target "prometheus-mock" {
   context    = "../docker/prometheus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prometheus-mock:${variant}"]
+}
+
+target "proquiz-mock" {
+  name       = "proquiz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/proquiz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/proquiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ptzoptics-mock" {
