@@ -2430,6 +2430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weblogic-mock
 - weblogic/CVE-2024-21182
 
+## webmaid-mock
+- webmaid/CVE-2010-1266
+
 ## webmin-mock
 - webmin/CVE-2019-15107
 

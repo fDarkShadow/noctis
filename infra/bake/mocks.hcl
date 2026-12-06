@@ -789,6 +789,7 @@ group "default" {
     "weblogic-2725-mock",
     "weblogic-4852-mock",
     "weblogic-mock",
+    "webmaid-mock",
     "webmin-mock",
     "webnms-mock",
     "websphere-mock",
@@ -7832,6 +7833,15 @@ target "weblogic-mock" {
   context    = "../docker/weblogic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weblogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webmaid-mock" {
+  name       = "webmaid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webmaid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webmaid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -248,6 +248,7 @@
   "CVE-2010-0759": {"primary":[],"secondary":[]},
   "CVE-2010-0760": {"primary":[],"secondary":[]},
   "CVE-2010-1132": {"primary":[],"secondary":[]},
+  "CVE-2010-1266": {"primary":[],"secondary":[]},
   "CVE-2010-1428": {"primary":[7.5],"secondary":[5.9]},
   "CVE-2010-1429": {"primary":[],"secondary":[]},
   "CVE-2010-1602": {"primary":[],"secondary":[]},
