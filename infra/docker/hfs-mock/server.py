@@ -9,6 +9,10 @@ VULN_MODE = MODE == "vuln"
 # HFS_MODE=echo: a non-HFS server that answers 200 and quotes the raw request
 # in the body (debug page / WAF block page / honeypot) — a true negative.
 ECHO_MODE = MODE == "echo"
+# HFS_MODE=macro: template injection works but exec yields no output (e.g. a
+# hardened host where cmd.exe cannot be spawned) — exercises the add-macro
+# fallback of CVE-2024-23692.
+MACRO_ONLY_MODE = MODE == "macro"
 
 
 def expand_math(s):
@@ -19,6 +23,30 @@ def expand_math(s):
         v = a + b if m.group(1) == "add" else a * b
         return str(int(v)) if v == int(v) else str(v)
     return re.sub(r"\{\.(add|mul)\|\s*(-?[0-9.]+)\s*\|\s*(-?[0-9.]+)\s*\.\}", calc, s)
+
+def run_macros(tail, params, exec_ok):
+    """Evaluate the few HFS macros the CVE-2024-23692 feed injects:
+    {.?NAME.} (URL parameter), {.add|A|B.}, {.exec|CMD|...|out=VAR.} (only
+    "cmd /c set /a A*B" is emulated) and {.^VAR.} (variable)."""
+    def q(m):
+        return params.get(m.group(1), [""])[0]
+    variables = {}
+    def ex(m):
+        parts = m.group(1).split("|")
+        cmd, out = parts[0], None
+        for p in parts[1:]:
+            if p.startswith("out="):
+                out = p[4:]
+        r = re.fullmatch(r"cmd /c set /a (\d+)\*(\d+)", cmd.strip())
+        if exec_ok and r and out:
+            variables[out] = str(int(r.group(1)) * int(r.group(2)))
+        return ""
+    s = re.sub(r"\{\.\?([A-Za-z0-9_]+)\.\}", q, tail)
+    s = expand_math(s)
+    s = re.sub(r"\{\.exec\|([^{}]*?)\.\}", ex, s)
+    s = re.sub(r"\{\.\^([A-Za-z0-9_]+)\.\}", lambda m: variables.get(m.group(1), ""), s)
+    return s
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -61,16 +89,18 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(body)
             return
 
-        is_injection = "cmd=" in decoded_path and (
-            "exec" in decoded_path or "{." in decoded_path
-        )
-
-        if VULN_MODE and is_injection:
-            parsed = urlparse(decoded_path)
-            params = parse_qs(parsed.query)
-            cmd = params.get("cmd", [""])[0]
-            body = f"<html><body>RESULT:\n{cmd}\n====</body></html>"
-            self._send(200, body)
+        # CVE-2024-23692 (HFS 2.x template injection): %xxx% breaks the
+        # escaping of the search value, %url% re-inserts the rest of the raw
+        # URL and ":%password%}" becomes ":}", so what follows runs as macros.
+        # %password% must arrive raw — percent-encoded, %url% inserts it as
+        # text and nothing runs.
+        marker = "%25url%25:%password%}"
+        if (VULN_MODE or MACRO_ONLY_MODE) and marker in raw_path:
+            params = parse_qs(urlparse(raw_path).query)
+            tail = unquote(raw_path.split(marker, 1)[1])
+            self._send(200, "<html><title>HFS /</title><body>"
+                       + run_macros(tail, params, exec_ok=VULN_MODE)
+                       + "</body></html>")
         else:
             self._send(200, "<html><title>HFS - HTTP File Server</title></html>")
 
