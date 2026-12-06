@@ -341,6 +341,7 @@ group "default" {
     "idealbb-mock",
     "igss-dataserver-mock",
     "imap-mock",
+    "includer-mock",
     "infoblox-netmri-mock",
     "infusionsoft-gravityforms-mock",
     "ingress-nginx-mock",
@@ -3954,6 +3955,15 @@ target "imap-mock" {
   context    = "../docker/imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/imap-mock:${variant}"]
+}
+
+target "includer-mock" {
+  name       = "includer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/includer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/includer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "infoblox-netmri-mock" {
