@@ -2,8 +2,8 @@ FROM docker.io/library/python:3.11-slim
 RUN apt-get update -qq && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 
 # Shellshock-vulnerable CGI mock — CVE-2014-6271
-# In vuln mode: echoes NOCTIS_SHELLSHOCK_9841_CONFIRMED when () { :; }; appears
-# in User-Agent, Referer, or Cookie header on CGI paths.
+# In vuln mode: runs the trailing echo of a () { :; }; payload (expanding $((a+b)))
+# found in the User-Agent, Referer or Cookie header on CGI paths.
 
 COPY server.py /app/server.py
 WORKDIR /app
