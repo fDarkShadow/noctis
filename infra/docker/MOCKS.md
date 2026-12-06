@@ -89,6 +89,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alcatel-omnivista-mock
 - alcatel-omnivista/CVE-2016-9796
 
+## alcatel-speedtouch-mock
+- alcatel-speedtouch/CVE-2001-1424
+
 ## alefmentor-mock
 - alefmentor/CVE-2009-4256
 
