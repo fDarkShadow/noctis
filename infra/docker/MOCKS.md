@@ -2403,6 +2403,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## selena-sol-guestbook-mock
 - selena-sol-guestbook/CVE-1999-0237
 
+## sendcard-mock
+- sendcard/CVE-2005-2404
+
 ## sendmail-mock
 - sendmail/CVE-1999-0095
 
