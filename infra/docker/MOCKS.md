@@ -664,6 +664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ds3-authserver-mock
 - ds3-authserver/ds3-authserver-mult-vuln
 
+## e107-mock
+- e107/CVE-2010-2099
+
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
