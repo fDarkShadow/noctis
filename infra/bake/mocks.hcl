@@ -811,6 +811,7 @@ group "default" {
     "totaljs-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
+    "trac-mock",
     "trend-micro-officescan-mock",
     "trombinoscope-mock",
     "trustport-webfilter-mock",
@@ -7505,6 +7506,7 @@ target "spring4shell-mock" {
   context    = "../docker/spring4shell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spring4shell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sql-ledger-mock" {
@@ -8118,6 +8120,15 @@ target "tp-link-wr841n-mock" {
   context    = "../docker/tp-link-wr841n-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-wr841n-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trac-mock" {
+  name       = "trac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trac-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
