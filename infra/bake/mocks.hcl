@@ -254,6 +254,7 @@ group "default" {
     "e107-mock",
     "easycafe-mock",
     "efront-mock",
+    "eftp-mock",
     "egroupware-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
@@ -3283,6 +3284,15 @@ target "efront-mock" {
   context    = "../docker/efront-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/efront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eftp-mock" {
+  name       = "eftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
