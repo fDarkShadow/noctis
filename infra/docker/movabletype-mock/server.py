@@ -16,10 +16,12 @@ HONEYPOT_BODY = (
     "; for 16-bit app support\n[fonts]\n[extensions]\n"
 )
 
-# The feed's handler name is `echo NOCTIS$((A+B))`; the vuln mock computes the
-# sum the way the shell would (nothing runs) and puts it in the Perl error.
+# The feed's handler name is `printf NOCTIS;expr A + B`; the vuln mock computes
+# the sum the way the shell would (nothing runs) and puts it in the Perl error.
+# Real Perl backticks interpolate "$" (`$((` would break), so only the
+# $-free form is accepted.
 B64_RE = re.compile(r"<base64>([A-Za-z0-9+/=]+)</base64>")
-ARITH_RE = re.compile(r"^`echo NOCTIS\$\(\((\d+)\+(\d+)\)\)`$")
+ARITH_RE = re.compile(r"^`printf NOCTIS;expr (\d+) \+ (\d+)`$")
 
 
 class Handler(BaseHTTPRequestHandler):

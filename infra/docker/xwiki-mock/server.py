@@ -4,7 +4,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("XWIKI_MODE", "patched")
-VULN_MODE = MODE == "vuln"
+# vuln / vuln_ctx (served under /xwiki only) / patched / passwd (honeypot)
+VULN_MODE = MODE in ("vuln", "vuln_ctx")
+CTX_ONLY = MODE == "vuln_ctx"
 
 # Honeypot / tarpit mode (TN): every request gets 200 with /etc/passwd + win.ini
 # content, so a feed that takes passwd content as its proof would fire here.
@@ -45,6 +47,9 @@ class Handler(BaseHTTPRequestHandler):
         params = urllib.parse.parse_qs(parsed.query)
 
         solr_paths = ["/bin/get/Main/SolrSearch", "/xwiki/bin/get/Main/SolrSearch"]
+        if CTX_ONLY:
+            # Standard install: XWiki deployed under the /xwiki context only.
+            solr_paths = ["/xwiki/bin/get/Main/SolrSearch"]
         if path not in solr_paths:
             self._send(404, "Not found", "text/plain")
             return
