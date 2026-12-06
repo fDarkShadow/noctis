@@ -62,6 +62,7 @@ group "default" {
     "bigip-5902-mock",
     "bigip-mock",
     "bisonftp-mock",
+    "bitweaver-mock",
     "bizdb-mock",
     "bluekeep-mock",
     "boa-camera-mock",
@@ -1351,6 +1352,15 @@ target "bisonftp-mock" {
   context    = "../docker/bisonftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bisonftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bitweaver-mock" {
+  name       = "bitweaver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitweaver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitweaver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
