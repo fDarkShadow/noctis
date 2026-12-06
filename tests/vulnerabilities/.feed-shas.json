@@ -853,6 +853,7 @@
   "spring4shell/CVE-2022-22965.yaml": "ba713a510f45e68a799032b036ab2d950a4b0341aa345d062f2317ba57d580a3",
   "sql-ledger/CVE-2009-4402.yaml": "95d9d40d49c022b0e3c45ed21e5b39934ec7df20c1e20a95969903fac9b4ce37",
   "sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities.yaml": "14d61cc917db53efde303064684227cb156c9ada70d308070ac290559b5f659a",
+  "squid/CVE-1999-0710.yaml": "69f33b7597da1b8ba8b05c7dd66e0237d33b2d487b271a48b8c4b5c744bb7b05",
   "ssh-terrapin/CVE-2023-48795.yaml": "faa31224942e8ef2530ef928bb230f8393a3fd2ca4a69d0ca0c5ee9568a7d3b0",
   "status2k/status2k-multiple-vulnerabilities.yaml": "982964abe1f51629980bebfe878d07b50385ea2d97fe60b78961122760690a56",
   "struts/CVE-2010-1870.yaml": "9475cd7c704b284ec956466b9d38860e5c9f800ca3ef9cbb2dba6e88888daf38",
