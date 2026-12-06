@@ -57,6 +57,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advanced-guestbook-mock
 - advanced-guestbook/CVE-2005-1548
 
+## advantech-5152-mock
+- advantech/CVE-2017-5152
+
 ## advantech-mock
 - advantech/CVE-2013-1627
 
@@ -916,6 +919,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expedition-sqli-mock
 - expedition/CVE-2024-9465
 
+## exponent-cms-5879-mock
+- exponent-cms/CVE-2017-5879
+
 ## exposed-paths-mock
 - general/exposed-paths
 
@@ -1412,6 +1418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-eq-calendar-mock
 - joomla/CVE-2015-4654
 
+## joomla-estateagent-mock
+- joomla/CVE-2011-4571
+
 ## joomla-jimtawl-mock
 - joomla/CVE-2010-4769
 
@@ -1757,6 +1766,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
+
+## moxa-nport-mock
+- moxa-nport/CVE-2016-9361
 
 ## mozilla-nss-sslv2-mock
 - mozilla-nss/CVE-2004-0826
@@ -2138,6 +2150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
+
+## pfile-mock
+- pfile/CVE-2012-1211
 
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
@@ -2665,6 +2680,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-sslvpn-mock
 - sonicwall-sslvpn/CVE-2024-53704
+
+## sonicwall-viewpoint-5169-mock
+- sonicwall-gms/CVE-2011-5169
 
 ## sophos-utm-25223-mock
 - sophos-utm/CVE-2020-25223
