@@ -988,6 +988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hassan-shopping-cart-mock
 - hassan-shopping-cart/CVE-2001-0985
 
+## helpcenterlive-mock
+- helpcenterlive/CVE-2005-3639
+
 ## hfs-mock
 - hfs/CVE-2014-6287
 - hfs/CVE-2024-23692

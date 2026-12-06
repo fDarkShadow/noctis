@@ -312,6 +312,7 @@ group "default" {
     "gscripts-dns-tools-mock",
     "hadoop-yarn-mock",
     "hassan-shopping-cart-mock",
+    "helpcenterlive-mock",
     "hfs-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
@@ -3692,6 +3693,15 @@ target "hassan-shopping-cart-mock" {
   context    = "../docker/hassan-shopping-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hassan-shopping-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "helpcenterlive-mock" {
+  name       = "helpcenterlive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/helpcenterlive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/helpcenterlive-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
