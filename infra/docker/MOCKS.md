@@ -2509,6 +2509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zavio-mock
 - zavio/CVE-2013-2567
 
+## zen-cart-mock
+- zen-cart/CVE-2009-2254
+
 ## zerocms-mock
 - zerocms/CVE-2014-4034
 
