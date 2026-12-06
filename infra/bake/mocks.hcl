@@ -46,6 +46,7 @@ group "default" {
     "arkeia-ava-mock",
     "arris-muhttpd-mock",
     "articlefr-mock",
+    "artmedic-links-mock",
     "astium-mock",
     "asus-mock",
     "asustor-mock",
@@ -1317,6 +1318,15 @@ target "articlefr-mock" {
   context    = "../docker/articlefr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/articlefr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "artmedic-links-mock" {
+  name       = "artmedic-links-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/artmedic-links-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/artmedic-links-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

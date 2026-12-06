@@ -1,0 +1,10 @@
+---
+- name: "artmedic links 5 index.php id file read / remote URL fetch (CVE-2004-0624, CVE-2006-4905)"
+  hosts: artmedic_links_index_file_read
+  gather_facts: false
+  vars:
+    cve_id: "artmedic-links-index-file-read"
+    expected_cves: ["CVE-2004-0624", "CVE-2006-4905"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/artmedic-links/artmedic-links-index-file-read.yaml"
+  roles:
+    - common_docker
