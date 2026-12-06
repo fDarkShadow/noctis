@@ -612,6 +612,7 @@ group "default" {
     "phptroubleticket-mock",
     "phpunit-mock",
     "phpwiki-mock",
+    "pirelli-age-mb-telnet-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
     "pixie-cms-mock",
@@ -6339,6 +6340,15 @@ target "phpwiki-mock" {
   context    = "../docker/phpwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pirelli-age-mb-telnet-mock" {
+  name       = "pirelli-age-mb-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pirelli-age-mb-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pirelli-age-mb-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
