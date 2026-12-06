@@ -48,7 +48,7 @@
   "atomcms/CVE-2014-4852.yaml": "de75f776f9880aa1d0f8a3b4486f7c0ab386528d0c87613629e07eaf8d92e460",
   "audistat/CVE-2010-1050.yaml": "e8b1cc20e4f54f1b112c7f73ab3ed32a6e253990b8b729a712299091839b3a5c",
   "audistat/CVE-2010-1052.yaml": "ce9b213589b433bb75c2148f7ca46a8b1c5d2bd58f1eb188e9f798e31012146e",
-  "av-arcade/CVE-2010-2933.yaml": "b1390d4528f27881918199cc539821dbc4856fdb643ce1990cc67e9afdf606ae",
+  "av-arcade/CVE-2010-2933.yaml": "6e16b27c66fc8390d0937a82b64415a5f569eb4d50f03ed6e1e2af735bca9a85",
   "aviatrix/CVE-2024-50603.yaml": "71db8ad8b6f0d7f240b43fb00b52300db277e5dc77aaa5b8d81d78cc20c66065",
   "avtech/avtech-dvr-captcha-bypass.yaml": "c4238ddf6338827ac549879062f30effbf2e88d9bea334407df32ea7cbcdc0b0",
   "awstats-totals/CVE-2008-3922.yaml": "9ecac7fc33a058d55e7a2eca57f7e45459adc71fd54a4203f80039ec204c0b0d",
