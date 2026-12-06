@@ -336,6 +336,7 @@ group "default" {
     "foxweb-mock",
     "free-articles-directory-mock",
     "freebsd-telnetd-mock",
+    "freenac-mock",
     "freenas-mock",
     "freepbx-mock",
     "freeswitch-19911-mock",
@@ -4106,6 +4107,15 @@ target "freebsd-telnetd-mock" {
   context    = "../docker/freebsd-telnetd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freebsd-telnetd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freenac-mock" {
+  name       = "freenac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freenac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freenac-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

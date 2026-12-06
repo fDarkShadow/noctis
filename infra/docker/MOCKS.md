@@ -1066,6 +1066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
+## freenac-mock
+- freenac/CVE-2012-6559
+
 ## freenas-mock
 - freenas/CVE-2010-20059
 
