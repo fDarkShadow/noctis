@@ -561,6 +561,7 @@
   "minishare/CVE-2004-2271.yaml": "9c197902a79b490d11b9e9d978b76839fc8dfcaef3a80f3d4c72ee16f4f552e5",
   "mirth-connect/CVE-2023-43208.yaml": "66c177a0ca9de3470f4195410bd7b306c7870c3c9f80932e2dc21e44ab925ceb",
   "mobileiron/CVE-2020-15505.yaml": "eee820f2142c8e6a6512540f7021586062cdc0bc8e4e9752d00d46499f834700",
+  "monkey-httpd/CVE-2003-0218.yaml": "f5be7241b4dabc7ffb4f161703c421bc2f6f12b0275eabcf06876bc82b1fc063",
   "movabletype/CVE-2021-20837.yaml": "9886c4d580b2b3f3f1d9cdd16ebb13f95292ece4c361a2c75f817ac76480e44e",
   "moveit/CVE-2023-34362.yaml": "6b21211beb7e11fa5b673dbc2c83a913ae1484d1a95f8c5f3ca05e8ca98ff3f0",
   "moxa-edr/moxa-edr-g903-unauth-status-disclosure.yaml": "b7a01883d23c34bfb9db521e75036b82bd8cc477b88eefec32d9df35701a0438",
