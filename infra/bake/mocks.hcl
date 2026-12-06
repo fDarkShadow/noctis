@@ -663,6 +663,7 @@ group "default" {
     "ortro-mock",
     "osclass-mock",
     "oscommerce-mock",
+    "osticket-14396-mock",
     "osticket-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
@@ -6982,6 +6983,15 @@ target "oscommerce-mock" {
   context    = "../docker/oscommerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "osticket-14396-mock" {
+  name       = "osticket-14396-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osticket-14396-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osticket-14396-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
