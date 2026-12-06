@@ -121,6 +121,7 @@ group "default" {
     "coldfusion-authbypass-mock",
     "coldfusion-mock",
     "comicshout-mock",
+    "community-cms-mock",
     "commvault-mock",
     "confluence-26084-mock",
     "confluence-3396-mock",
@@ -1899,6 +1900,15 @@ target "comicshout-mock" {
   context    = "../docker/comicshout-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comicshout-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "community-cms-mock" {
+  name       = "community-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/community-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/community-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
