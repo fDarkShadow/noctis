@@ -413,6 +413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
 
+## cobalt-raq-cgiwrap-mock
+- cobalt-raq/cgiwrap-cross-site-access
+
 ## cobalt-raq-mock
 - cobalt-raq/CVE-2002-1361
 
@@ -805,6 +808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## expedition-sqli-mock
 - expedition/CVE-2024-9465
+
+## exposed-paths-mock
+- general/exposed-paths
 
 ## eyesofnetwork-1000060-mock
 - eyesofnetwork/CVE-2017-1000060
@@ -1563,6 +1569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongodb-mock
 - general/mongodb-unauth
 
+## monkey-httpd-mock
+- monkey-httpd/CVE-2003-0218
+
 ## movabletype-mock
 - movabletype/CVE-2021-20837
 
@@ -1822,6 +1831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-reports-3153-mock
 - oracle-reports/CVE-2012-3153
+
+## oracle-web-listener-mock
+- oracle-web-listener/CVE-2000-0169
 
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377

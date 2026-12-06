@@ -1,48 +1,178 @@
-# Probe for commonly exposed sensitive paths via HTTP.
-# Uses a loop over a list of paths — each 200 response is a finding.
+# Probe well-known sensitive files and debug endpoints over HTTP(S).
+#
+# Each path is reported only when its body carries content that the exposed
+# file or endpoint itself produces (a `[core]` section with
+# repositoryformatversion for .git/config, KEY=value secret lines for .env, the
+# phpinfo() table, the Apache status page, Spring Boot's propertySources JSON…)
+# — never on a bare 200, and never on text that appears in the request.
+# A random absent path is fetched first: when it answers 200 with a body that
+# matches the same content pattern (catch-all / soft-404 / tarpit servers), that
+# path is not reported. Bug #2373: the previous version reported every path on
+# any 200, so echo servers, SPAs and soft-404 sites got 15 findings.
+#
+# /admin, /admin/, /wp-admin/, /console, /debug and /actuator/health were
+# dropped: a login page or a {"status":"UP"} health reply is not an exposure,
+# and no content proves those paths are open to anyone.
 uid: b7d6f17f-e102-491a-acae-1f107201b038
-name: "Exposed sensitive paths"
-description: "Checks for publicly accessible admin/debug/backup paths"
+name: "Exposed sensitive files and debug endpoints"
+description: >-
+  Requests well-known sensitive files and debug endpoints without authentication:
+  /.git/config, /.env, /.htaccess, /phpinfo.php, /server-status, /manager/html,
+  /actuator/env, /debug/pprof/, /api/swagger.json and /api/openapi.json. A path is
+  reported only when the reply is a 200 whose body holds what that file or endpoint
+  produces: a Git [core] section with repositoryformatversion, KEY=value secret
+  settings, Apache directives, the PHP configuration table with its Zend Engine
+  credits, the Apache server-status page, the Tomcat manager's application list,
+  Spring Boot's activeProfiles and propertySources JSON, the Go pprof index with its profile links, or an
+  OpenAPI/Swagger document. A random absent path is requested first, and a path is
+  skipped when that control also answers 200 with matching content, so catch-all
+  and soft-404 servers, echo pages and error pages that quote the request report
+  nothing.
 category: exposure
 severity: high
-confidence_base: 0.80
+confidence_base: 0.50
 tags: [http, exposure, recon]
 services: [http, https]
 author: florian
-version: "1.0.0"
+version: "2.0.0"
 
 steps:
-  - id: probe-paths
+  # ── Control: a random path that exists on no server ──────────────────────
+  - id: control-name
+    action: script
+    store_as: ctl
+    code: |
+      "noctis-" + rand_hex(8) + ".txt"
+
+  - id: init-control
+    action: set_var
+    var_name: control
+    var_value: {status: 0, body: ""}
+
+  - id: control-probe
     action: http_request
     method: GET
-    path: "{{current_path}}"
+    path: "/{{ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: control
+
+  # ── Per path: fetch, check the content, compare with the control ─────────
+  # `want` is a regex on the body that only the real file / endpoint produces;
+  # `sev` picks the finding step below.
+  - id: init-probe
+    action: set_var
+    var_name: path_response
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /.git/config
+          want: '(?s)\[core\].*repositoryformatversion\s*='
+          what: "Git repository configuration ([core] section)"
+          sev: high
+        - path: /.env
+          want: '(?m)^\s*(export\s+)?(APP_KEY|APP_ENV|APP_SECRET|DB_PASSWORD|DB_USERNAME|DB_HOST|DB_DATABASE|DATABASE_URL|SECRET_KEY|AWS_ACCESS_KEY_ID|AWS_SECRET_ACCESS_KEY|MAIL_PASSWORD|REDIS_PASSWORD|JWT_SECRET)\s*='
+          what: "environment file with secret settings"
+          sev: high
+        - path: /actuator/env
+          want: '(?s)"activeProfiles"\s*:\s*\[.*"propertySources"\s*:\s*\['
+          what: "Spring Boot actuator environment (propertySources)"
+          sev: high
+        - path: /manager/html
+          want: '(?s)Tomcat Web Application Manager.*/manager/html/(undeploy|stop|reload)'
+          what: "Tomcat manager application list without authentication"
+          sev: high
+        - path: /phpinfo.php
+          want: '(?s)PHP Version [0-9]+\.[0-9]+.*Zend Scripting Language Engine'
+          what: "phpinfo() output"
+          sev: medium
+        - path: /server-status
+          want: '(?s)Apache Server Status for .*Server (Version|uptime)'
+          what: "Apache server-status page"
+          sev: medium
+        - path: /.htaccess
+          want: '(?mi)^\s*(RewriteEngine\s+(on|off)|RewriteRule\s+\S|RewriteCond\s+\S|AuthUserFile\s+\S|AuthType\s+\S|Deny\s+from\s+\S|Allow\s+from\s+\S|Require\s+(all|ip|valid-user)|Options\s+[-+]?(Indexes|FollowSymLinks|ExecCGI|All|None|Includes|MultiViews))'
+          what: "Apache .htaccess directives"
+          sev: medium
+        - path: /debug/pprof/
+          want: '(?s)Types of profiles available:.*goroutine\?debug=1'
+          what: "Go pprof profiling index"
+          sev: medium
+        - path: /api/swagger.json
+          want: '"swagger"\s*:\s*"[0-9]'
+          what: "Swagger API description"
+          sev: low
+        - path: /api/openapi.json
+          want: '"openapi"\s*:\s*"[0-9]'
+          what: "OpenAPI description"
+          sev: low
+
+  - id: probe-path
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
     port: "{{port}}"
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 8
     store_as: path_response
-    loop:
-      over:
-        - /.git/config
-        - /.env
-        - /admin
-        - /admin/
-        - /manager/html
-        - /phpinfo.php
-        - /.htaccess
-        - /wp-admin/
-        - /actuator/env
-        - /actuator/health
-        - /console
-        - /api/swagger.json
-        - /api/openapi.json
-        - /debug
-        - /server-status
-      var: current_path
-    on_success:
-      condition: "path_response.status == 200"
+
+  # hit: this path's body holds the file's content AND the random control
+  # does not (a catch-all server answering every path with it).
+  - id: check-path
+    action: script
+    store_as: hit
+    code: |
+      let body = if type_of(path_response.body) == "string" { path_response.body } else { "" };
+      let cbody = if type_of(control.body) == "string" { control.body } else { "" };
+      let seen = path_response.status == 200 && ereg(item.want, body);
+      let catch_all = control.status == 200 && ereg(item.want, cbody);
+      seen && !catch_all
+
+  - id: report-high
+    action: match
+    source: item.what
+    pattern: ".+"
+    condition: "hit == true && item.sev == \"high\""
+    on_match:
       finding:
-        title: "Exposed sensitive path: {{current_path}}"
-        description: "Path returned HTTP 200 — may expose sensitive information."
-        confidence_delta: 0.10
-        evidence: "{{path_response.url}} → {{path_response.status}}"
+        title: "Exposed sensitive path: {{item.path}}"
+        description: "{{item.path}} is served without authentication; its reply holds the {{item.what}}."
+        remediation: "Block access to this path in the web server or remove the file / disable the endpoint."
+        severity: high
+        confidence_delta: 0.40
+        qod: 75
+        evidence: "GET {{item.path}} → 200 with {{item.what}}; random control /{{ctl}} → {{control.status}} without it"
+
+  - id: report-medium
+    action: match
+    source: item.what
+    pattern: ".+"
+    condition: "hit == true && item.sev == \"medium\""
+    on_match:
+      finding:
+        title: "Exposed sensitive path: {{item.path}}"
+        description: "{{item.path}} is served without authentication; its reply holds the {{item.what}}."
+        remediation: "Block access to this path in the web server or remove the file / disable the endpoint."
+        severity: medium
+        confidence_delta: 0.40
+        qod: 75
+        evidence: "GET {{item.path}} → 200 with {{item.what}}; random control /{{ctl}} → {{control.status}} without it"
+
+  - id: report-low
+    action: match
+    source: item.what
+    pattern: ".+"
+    condition: "hit == true && item.sev == \"low\""
+    on_match:
+      finding:
+        title: "Exposed sensitive path: {{item.path}}"
+        description: "{{item.path}} is served without authentication; its reply holds the {{item.what}}."
+        remediation: "Restrict the API description to authenticated users if it documents internal endpoints."
+        severity: low
+        confidence_delta: 0.40
+        qod: 75
+        evidence: "GET {{item.path}} → 200 with {{item.what}}; random control /{{ctl}} → {{control.status}} without it"

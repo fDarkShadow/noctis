@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+import os, re, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-VULN_MODE = os.environ.get("STRUTS_MODE", "patched") == "vuln"
+MODE = os.environ.get("STRUTS_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+
+# Honeypot / tarpit mode (TN): every request gets 200 with /etc/passwd + win.ini
+# content, so a feed that takes passwd content as its proof would fire here.
+HONEYPOT_BODY = (
+    "root:x:0:0:root:/root:/bin/bash\n"
+    "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+    "; for 16-bit app support\n[fonts]\n[extensions]\n"
+)
 
 # Signature of the S2-045 OGNL payload carried in the Content-Type header.
 OGNL_MARKERS = ("%{", "com.opensymphony.xwork2.ActionContext.container")
 
-# Emulated /etc/passwd leaked by the injected `cat /etc/passwd` command,
-# plus a noctis marker proving this mock produced the output.
-PASSWD = (
-    "NOCTIS_STRUTS_RCE_CONFIRMED\n"
-    "root:x:0:0:root:/root:/bin/bash\n"
-    "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
-    "nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\n"
-)
+# The feed's OGNL writes 'NOCTIS'+(A+B) to the response; the vuln mock
+# computes the sum the way the OGNL evaluator would.
+ARITH_RE = re.compile(r"println\('NOCTIS'\+\((\d+)\+(\d+)\)\)")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -35,10 +39,14 @@ class Handler(BaseHTTPRequestHandler):
         return all(m in ct for m in OGNL_MARKERS)
 
     def do_GET(self):
-        if VULN_MODE and self._ognl_in_content_type():
-            # Jakarta Multipart parser evaluates the Content-Type OGNL and
-            # returns the command output.
-            self._send(200, PASSWD)
+        if MODE == "passwd":
+            self._send(200, HONEYPOT_BODY)
+        elif VULN_MODE and self._ognl_in_content_type():
+            # Jakarta Multipart parser evaluates the Content-Type OGNL; the
+            # expression's println output is the response body.
+            m = ARITH_RE.search(self.headers.get("Content-Type", ""))
+            out = f"NOCTIS{int(m.group(1)) + int(m.group(2))}\n" if m else ""
+            self._send(200, out)
         else:
             # Patched Struts (or a benign request) ignores the Content-Type
             # OGNL and serves a normal page.

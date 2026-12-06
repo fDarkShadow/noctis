@@ -132,6 +132,7 @@ group "default" {
     "clipbucket-mock",
     "cms-made-simple-mock",
     "cmsqlite-mock",
+    "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
     "codesys-mock",
     "cohu-camera-mock",
@@ -262,6 +263,7 @@ group "default" {
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
+    "exposed-paths-mock",
     "eyesofnetwork-1000060-mock",
     "eyesofnetwork-8657-mock",
     "eyesofnetwork-9465-mock",
@@ -496,6 +498,7 @@ group "default" {
     "mirth-connect-mock",
     "mobileiron-mock",
     "mongodb-mock",
+    "monkey-httpd-mock",
     "movabletype-mock",
     "moveit-mock",
     "moxa-edr-mock",
@@ -579,6 +582,7 @@ group "default" {
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
+    "oracle-web-listener-mock",
     "orange-livebox-mock",
     "ortro-mock",
     "oscommerce-mock",
@@ -2129,6 +2133,15 @@ target "cmsqlite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cobalt-raq-cgiwrap-mock" {
+  name       = "cobalt-raq-cgiwrap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cobalt-raq-cgiwrap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cobalt-raq-cgiwrap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cobalt-raq-mock" {
   name       = "cobalt-raq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3285,6 +3298,15 @@ target "expedition-sqli-mock" {
   context    = "../docker/expedition-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expedition-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exposed-paths-mock" {
+  name       = "exposed-paths-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exposed-paths-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exposed-paths-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5361,6 +5383,15 @@ target "mongodb-mock" {
   tags       = ["noctis/mongodb-mock:${variant}"]
 }
 
+target "monkey-httpd-mock" {
+  name       = "monkey-httpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monkey-httpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monkey-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "movabletype-mock" {
   name       = "movabletype-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6094,6 +6125,15 @@ target "oracle-reports-3153-mock" {
   context    = "../docker/oracle-reports-3153-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-reports-3153-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-web-listener-mock" {
+  name       = "oracle-web-listener-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-web-listener-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-web-listener-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

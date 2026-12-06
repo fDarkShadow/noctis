@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+import json, os, re, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("LANGFLOW_MODE", "patched") == "vuln"
+MODE = os.environ.get("LANGFLOW_MODE", "patched")
+VULN_MODE = MODE == "vuln"
 
-PASSWD_DETAIL = (
-    '{"detail": "b\'root:x:0:0:root:/root:/bin/bash\\n'
-    'nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\\n\'"}'
+# Honeypot / tarpit mode (TN): every request gets 200 with /etc/passwd + win.ini
+# content, so a feed that takes passwd content as its proof would fire here.
+HONEYPOT_BODY = (
+    "root:x:0:0:root:/root:/bin/bash\n"
+    "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+    "; for 16-bit app support\n[fonts]\n[extensions]\n"
 )
+
+# The feed's decorator raises Exception('NOCTIS'+str(A+B)); the vuln mock
+# computes the sum as Langflow's exec() would (no code is run).
+ARITH_RE = re.compile(r"raise Exception\('NOCTIS'\+str\((\d+)\+(\d+)\)\)")
+
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -29,16 +38,29 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = self._read_body()
-        if self.path == "/api/v1/validate/code":
-            if VULN_MODE and b"subprocess" in body:
-                self._send(200, PASSWD_DETAIL)
+        if MODE == "passwd":
+            self._send(200, HONEYPOT_BODY, "text/plain")
+        elif self.path == "/api/v1/validate/code":
+            if VULN_MODE:
+                try:
+                    code = json.loads(body).get("code", "")
+                except (ValueError, AttributeError):
+                    code = ""
+                m = ARITH_RE.search(code)
+                errors = [f"NOCTIS{int(m.group(1)) + int(m.group(2))}"] if m else []
+                # Langflow < 1.3.0 validate_code() reply shape.
+                self._send(200, json.dumps({"imports": {"errors": []},
+                                            "function": {"errors": errors}}))
             else:
                 self._send(401, '{"detail": "Unauthorized"}')
         else:
             self._send(404, '{"detail": "Not Found"}')
 
     def do_GET(self):
-        self._send(404, '{"detail": "Not Found"}')
+        if MODE == "passwd":
+            self._send(200, HONEYPOT_BODY, "text/plain")
+        else:
+            self._send(404, '{"detail": "Not Found"}')
 
 
 if __name__ == "__main__":
