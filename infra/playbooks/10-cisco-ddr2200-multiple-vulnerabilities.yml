@@ -1,0 +1,9 @@
+- name: "Cisco DDR2200 multiple vulnerabilities"
+  hosts: cisco_ddr2200_multi
+  gather_facts: false
+  vars:
+    cve_id: "cisco-ddr2200-multiple-vulnerabilities"
+    expected_cves: ["CVE-2017-11587", "CVE-2017-11588", "CVE-2017-11589"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-ddr2200/cisco-ddr2200-multiple-vulnerabilities.yaml"
+  roles:
+    - common_docker
