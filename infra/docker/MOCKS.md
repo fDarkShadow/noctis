@@ -2218,6 +2218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmailer-10033-mock
 - phpmailer/CVE-2016-10033
 
+## phpmyadmin-5159-mock
+- phpmyadmin/CVE-2012-5159
+
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
 
