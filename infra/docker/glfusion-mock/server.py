@@ -19,6 +19,8 @@ Modes (GLFUSION_MODE):
   vuln_noproof  glFusion 1.1.2 with no published story (the sorted query never
                 runs), index.php shows "glFusion v1.1.2" -> only the version
                 fallback can fire.
+  noproof_fixed glFusion 1.1.3 with no published story, index.php shows
+                "glFusion v1.1.3" -> the version fallback must stay silent.
   patched       glFusion 1.1.3: an unknown 'order' value sorts by date DESC.
   always_error  search.php always answers the SQL error page (broken site):
                 the FALSE control fails too -> no proof.
@@ -36,16 +38,16 @@ from mocklib import serve  # provided by noctis/py-mock-base
 MODE = os.environ.get("GLFUSION_MODE", "patched")
 BASE = os.environ.get("GLFUSION_DIR", "/glfusion").rstrip("/")
 VULN = MODE in ("vuln", "vuln_verbose", "vuln_noproof")
-SHOW_VERSION = MODE == "vuln_noproof"
-STORIES = [] if MODE == "vuln_noproof" else ["Welcome to glFusion"]
+SHOW_VERSION = {"vuln_noproof": "1.1.2", "noproof_fixed": "1.1.3"}.get(MODE, "")
+STORIES = [] if MODE in ("vuln_noproof", "noproof_fixed") else ["Welcome to glFusion"]
 COLUMNS = ("title", "date", "uid", "hits", "description")
 SUBQ = re.compile(r"^\(SELECT 1 UNION SELECT 2 FROM DUAL WHERE (\d+)=(\d+)\)$", re.I)
 
 # The 1.1.x default theme footer reads "Powered by glFusion" (no version);
-# SHOW_VERSION adds the "glFusion v1.1.2" form a custom footer may print.
+# SHOW_VERSION adds the "glFusion vX.Y.Z" form a custom footer may print.
 FOOTER = ('<div id="footer">Copyright &copy; 2009 Example Site &bull; '
           'Powered by <a href="http://www.glfusion.org">glFusion</a>'
-          + (' (glFusion v1.1.2)' if SHOW_VERSION else '') + '</div>')
+          + (f' (glFusion v{SHOW_VERSION})' if SHOW_VERSION else '') + '</div>')
 
 
 def apply_filter(p):
