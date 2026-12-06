@@ -691,6 +691,7 @@ group "default" {
     "poptop-pptpd-mock",
     "posh-mock",
     "postgres-mock",
+    "powerup-html-mock",
     "ppim-mock",
     "pragyan-cms-mock",
     "prestashop-bamegamenu-mock",
@@ -7143,6 +7144,15 @@ target "postgres-mock" {
   context    = "../docker/postgres-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgres-mock:${variant}"]
+}
+
+target "powerup-html-mock" {
+  name       = "powerup-html-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/powerup-html-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/powerup-html-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ppim-mock" {

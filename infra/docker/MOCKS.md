@@ -2169,6 +2169,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## postgres-mock
 - general/postgres-trust-auth
 
+## powerup-html-mock
+- powerup-html/CVE-2001-1138
+
 ## ppim-mock
 - ppim/CVE-2008-4425
 
