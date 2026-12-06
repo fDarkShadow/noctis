@@ -74,6 +74,9 @@ class Handler(BaseHTTPRequestHandler):
             # AiCloud WebDAV tree (CVE-2013-4937).
             if VULN_MODE and self.path == "/smb/tmp/etc/passwd":
                 self._send(200, AICLOUD_PASSWD, ct="application/octet-stream")
+            elif VULN_MODE and self.path.startswith("/smb/tmp/"):
+                # Unauthenticated /smb/tmp/ tree, file absent (absent-file control)
+                self._send(404, "<html><body>404 Not Found</body></html>", ct="text/html")
             else:
                 # Fixed firmware: the tree needs an AiCloud login.
                 body = b"<html><body>401 Unauthorized</body></html>"
