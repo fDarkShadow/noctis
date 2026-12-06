@@ -432,6 +432,7 @@ group "default" {
     "lightneasy-mock",
     "lightopencms-mock",
     "lighttpd-mock",
+    "limbo-cms-mock",
     "linear-emerge-7256-mock",
     "linknat-vos-mock",
     "linkspheric-mock",
@@ -4784,6 +4785,15 @@ target "lighttpd-mock" {
   context    = "../docker/lighttpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lighttpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "limbo-cms-mock" {
+  name       = "limbo-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/limbo-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/limbo-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
