@@ -3289,6 +3289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
 
+## wordpress-nospampti-mock
+- wordpress/CVE-2013-5917
+
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 
