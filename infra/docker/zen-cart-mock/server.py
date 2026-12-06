@@ -8,7 +8,8 @@ $PHP_SELF includes PATH_INFO, so /admin/sqlpatch.php/password_forgotten.php
 runs sqlpatch.php without a session. 1.3.9 (and the 2009 security patch)
 redirects any password_forgotten.php URL with more than one ".php" to login.
 
-sqlpatch.php?action=execute (POST query_string) splits the text on "\\n",
+sqlpatch.php?action=execute (POST query_string) splits the text on "\\r\\n"
+(the released file's own line ending, used as a literal $linebreak),
 runs every ";"-terminated statement (empty ones are counted, not executed),
 then shows "<N> statements processed." in the admin message stack. A failed
 query dies in queryFactory::show_error() with
@@ -69,7 +70,9 @@ def message(cls, icon, text):
 def execute_sql(text):
     """sqlpatch.php executeSql(): returns (statements, sql_echo, fatal_error)."""
     count, newline, echo = 0, "", ""
-    for line in text.split("\n"):
+    # The released sqlpatch.php has CRLF line endings, so its literal
+    # $linebreak is "\r\n": LF-only input stays one line.
+    for line in text.split("\r\n"):
         line = line.strip().replace("`", "")
         if line == "" or line[0] in "#-":
             continue
