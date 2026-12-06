@@ -1502,6 +1502,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - philips-insight/CVE-2015-2882
 
 ## java-rmi-mock
+- java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
 ## jaxcms-mock
