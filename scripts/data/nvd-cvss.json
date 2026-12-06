@@ -292,6 +292,7 @@
   "CVE-2006-2861": {"primary":[],"secondary":[]},
   "CVE-2006-4602": {"primary":[],"secondary":[]},
   "CVE-2006-4905": {"primary":[],"secondary":[]},
+  "CVE-2006-5497": {"primary":[],"secondary":[]},
   "CVE-2007-1036": {"primary":[],"secondary":[]},
   "CVE-2007-2586": {"primary":[],"secondary":[]},
   "CVE-2007-3010": {"primary":[9.8],"secondary":[9.8]},

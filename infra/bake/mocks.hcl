@@ -813,6 +813,7 @@ group "default" {
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "seagull-mock",
+    "segue-cms-mock",
     "selena-sol-guestbook-mock",
     "sendcard-mock",
     "sendmail-mock",
@@ -8325,6 +8326,15 @@ target "seagull-mock" {
   context    = "../docker/seagull-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagull-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "segue-cms-mock" {
+  name       = "segue-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/segue-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/segue-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
