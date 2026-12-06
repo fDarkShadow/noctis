@@ -260,6 +260,15 @@ never fires; in `code:` the test aborts with an error; as a `source:` the litera
 `{{resp_body}}` text is matched (#1103). `task feeds-check` rejects a `<store_as>_<field>`
 reference in `condition:`, `code:` and `source:`.
 
+### Legacy SSH algorithms
+`.cargo/config.toml` passes `-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE`
+through `CFLAGS` to the vendored libssh2, so `ssh_check` / `ssh_exec` can handshake with EOL
+appliances offering only SHA-1 key exchange / `ssh-dss` (modern servers still get modern
+algorithms). An explicit `CFLAGS` (or `CFLAGS_<target>` / `TARGET_CFLAGS`) in the build environment replaces it — keep the three flags;
+`checks::ssh::tests::legacy_algorithms_compiled_in` and the Dockerfile's grep fail without them.
+A legacy-only SSH mock: `infra/docker/juniper-screenos-mock` with `JUNIPER_SSH_LEGACY=1`
+(paramiko pinned < 4, which still serves group14-sha1 + ssh-dss).
+
 ### `ssh_check` — result fields
 ```
 resp.banner          string | null   ← SSH version string (e.g. "SSH-2.0-OpenSSH_9.5")
