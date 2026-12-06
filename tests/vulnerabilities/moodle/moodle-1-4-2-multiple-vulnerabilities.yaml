@@ -208,9 +208,12 @@ steps:
   - id: release-case
     action: script
     code: |
-      let rel = if ver != "" { split(ver, " (")[0] } else { "" };
+      // Spaces dropped ("1.4.2 +" = weekly build 1.4.2+). Weekly builds after
+      // 1.4 / 1.4.1 ("1.4+", "1.4.1+") predate 1.4.2: XSS + traversal only.
+      let rel = if ver != "" { str_replace(split(ver, " (")[0], " ", "") } else { "" };
       let base = if rel == "" { "" }
         else if ereg("^(0\\.|1\\.[0-3]([^0-9]|$)|1\\.4(\\.[01])?([^0-9.+]|$))", rel) { "le141" }
+        else if ereg("^1\\.4(\\.[01])?\\+", rel) { "le142" }
         else if ereg("^1\\.4\\.2([^0-9.+]|$)", rel) { "le142" }
         else { "" };
       if base == "" { "" } else if hit != "" { base + "-xss" } else { base + "-noxss" }
@@ -253,8 +256,8 @@ steps:
     condition: 'rcase == "le142-noxss"'
     on_match:
       finding:
-        title: "Moodle 1.4.2 forum search XSS and file.php traversal (version)"
-        description: "The Moodle front page reports release 1.4.2: the forum page reflects its search parameter unescaped (CVE-2004-1424) and file.php accepts a \"..\" that reaches session files (CVE-2004-1425)."
+        title: "Moodle 1.4.x before 1.4.3 forum search XSS and file.php traversal (version)"
+        description: "The Moodle front page reports release 1.4.2 or a 1.4 / 1.4.1 weekly build (\"+\"): the forum page reflects its search parameter unescaped (CVE-2004-1424) and file.php accepts a \"..\" that reaches session files (CVE-2004-1425)."
         remediation: "Upgrade Moodle to 1.4.3 or later; Moodle 1.4 is long out of support, so move to a maintained release."
         cves: [CVE-2004-1424, CVE-2004-1425]
         cvss: 5.0
@@ -270,8 +273,8 @@ steps:
     condition: 'rcase == "le142-xss"'
     on_match:
       finding:
-        title: "Moodle 1.4.2 file.php traversal (version)"
-        description: "The Moodle front page reports release 1.4.2: besides the forum XSS proven by this check, file.php accepts a \"..\" that reaches session files (CVE-2004-1425)."
+        title: "Moodle 1.4.x before 1.4.3 file.php traversal (version)"
+        description: "The Moodle front page reports release 1.4.2 or a 1.4 / 1.4.1 weekly build (\"+\"): besides the forum XSS proven by this check, file.php accepts a \"..\" that reaches session files (CVE-2004-1425)."
         remediation: "Upgrade Moodle to 1.4.3 or later; Moodle 1.4 is long out of support, so move to a maintained release."
         cves: [CVE-2004-1425]
         cvss: 5.0

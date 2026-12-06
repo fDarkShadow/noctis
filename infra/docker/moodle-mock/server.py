@@ -30,8 +30,8 @@ FORUM = os.environ.get("MOODLE_FORUM", "1")
 
 RELEASES = {
     "vuln": ("1.4.2", "2004083125"),
-    "vuln141": ("1.4.1", "2004083121"),
-    "version_only": ("1.4.1", "2004083121"),
+    "vuln141": ("1.4.1", "2004083101"),
+    "version_only": ("1.4.1", "2004083101"),
     "patched": ("1.4.3", "2004083130"),
 }
 RELEASE, VERSION = RELEASES.get(MODE, ("1.4.3", "2004083130"))
