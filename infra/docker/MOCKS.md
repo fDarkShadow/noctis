@@ -1359,6 +1359,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
 
+## machform-mock
+- machform/CVE-2018-6410
+
 ## magento-mock
 - magento/CVE-2019-7139
 - magento/CVE-2024-34102

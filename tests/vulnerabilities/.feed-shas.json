@@ -492,6 +492,7 @@
   "logrover/CVE-2009-3532.yaml": "2a70903b5b7cc5061318a0f88cdf9939315899595ceec20a6bd157fe0aebb084",
   "lucee/CVE-2021-21307.yaml": "7f424376557bf08195aff0c9980afe3fed5d39c74fecdb6f384ba0fd93d6a1c8",
   "lutron/lutron-telnet-default-credentials.yaml": "26c80299d21b2e8cfac44a220987928a2c9cba0834d20b206eb23637783a6216",
+  "machform/CVE-2018-6410.yaml": "d61ba3eaa252b15fdade667d83fb0f1378d207c9168060d275b43135bb05bb1f",
   "magento/CVE-2019-7139.yaml": "3b0eeb3c8ca99365c2fa8715723eaeb1847cc602ebfe053749ba9b9b5ac60bcc",
   "magento/CVE-2024-34102.yaml": "bd001fedd914c748cb7c8aa5507a628bb32dc63f1d1afed3451ab4beca551f2b",
   "magicinfo/CVE-2024-7399.yaml": "0e7e2619351ac84c3212d667dc5022299b22e8f8f6f96c88ad1d5eca5553e6eb",
