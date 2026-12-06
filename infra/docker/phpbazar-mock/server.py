@@ -11,15 +11,21 @@ Both tables have 7 columns here (the 7-column UNION of the public exploit), and 
 failed query dies with "Record NOT Found".
 
 PHPBAZAR_MODE:
-  vuln      catid reaches both queries raw: a "<n> and 1=0 union all select c1..c7"
-            payload (ended by a "-- " comment) returns one row built from the selected
-            values, products "a*b" evaluated like MySQL; wrong column count → died.
+  vuln      catid reaches both queries raw, evaluated like MySQL: integers, "a-(b-c)"
+            arithmetic, and the "<n> and 1=0 union all select c1..c7" payload (ended by a
+            "-- " comment, products "a*b" evaluated). adcat has the real ~50 columns, so a
+            7-column UNION fails the first query → died() (pop-up script, no footer);
+            anything else unparsable → died().
+  vuln_union7  as vuln, but adcat has 7 columns too: the 7-column UNION returns one
+            sub-category row built from the selected values (the public exploit's case).
             admin/admin.php serves the panel overview without any login.
   patched   catid is cast to an integer (the UNION part is dropped), admin/ asks for
             HTTP Basic authentication (the .htaccess protection the install guide asks for).
   reflect   catid is echoed raw into the sub-category links of the real rows but never
             evaluated (a page that only reflects the parameter) — TN for CVE-2009-4221.
             admin/ protected as in patched.
+  static    classified.php shows the Vehicles page for any catid (a site that ignores the
+            parameter) — TN for the arithmetic check; admin/ protected as in patched.
   catchall  classified.php as patched; every path under admin/ answers 200 with the
             panel title (front end serving one page for any path) — TN for CVE-2009-4222.
   login     classified.php as patched; admin/admin.php answers 200 with a password
@@ -35,8 +41,17 @@ from mocklib import serve
 MODE = os.environ.get("PHPBAZAR_MODE", "patched")
 DIR = os.environ.get("PHPBAZAR_DIR", "/").rstrip("/")
 
-SUBCATS = {2: [(1, 2, "Cars", "Used cars", 4, "", 0), (5, 2, "Bikes", "Motorbikes", 1, "", 0)]}
-CATS = {2: "Vehicles"}
+SUBCATS = {2: [(1, 2, "Cars", "Used cars", 4, "", 0), (5, 2, "Bikes", "Motorbikes", 1, "", 0)],
+           7: [(8, 7, "Flats", "Flats to rent", 2, "", 0)]}
+CATS = {2: "Vehicles", 7: "Real Estate"}
+
+DIED = """<script language="JavaScript">
+    history.back(1);
+    var winl = (screen.width - 300) / 2;
+    var wint = (screen.height - 150) / 2;
+    window.open("message.php?msg=Record%20NOT%20Found&msgheader=Error","Error","width=300,height=150,top="+wint+",left="+winl+",resizeable=no");
+    </script>
+"""
 
 HEAD = """<html>
 <head>
@@ -96,17 +111,32 @@ def evaluate(col):
     return None
 
 
-def sql_rows(catid):
-    """Rows of 'SELECT * FROM adsubcat where catid=<catid>' (None = query error)."""
+ARITH = re.compile(r"\s*(\d+)\s*-\s*\(\s*(\d+)\s*-\s*(\d+)\s*\)\s*")
+
+
+def sql_value(catid):
+    """MySQL value of a plain catid expression (None = not one)."""
     if re.fullmatch(r"\s*\d+\s*", catid):
-        return SUBCATS.get(int(catid), [])
+        return int(catid)
+    m = ARITH.fullmatch(catid)
+    if m:
+        return int(m.group(1)) - (int(m.group(2)) - int(m.group(3)))
+    return None
+
+
+def sql_rows(catid, union7):
+    """(category name, rows of 'SELECT * FROM adsubcat where catid=<catid>');
+    None = query error (died)."""
+    v = sql_value(catid)
+    if v is not None:
+        return CATS.get(v, ""), SUBCATS.get(v, [])
     m = UNION.match(catid)
-    if not m:
+    if not m or not union7:
         return None
     cols = [evaluate(c) for c in m.group(2).split(",")]
     if len(cols) != 7 or any(c is None for c in cols):
         return None
-    return [tuple(cols)]
+    return cols[2], [tuple(cols)]
 
 
 def int_prefix(s):
@@ -114,9 +144,10 @@ def int_prefix(s):
     return int(m.group(1)) if m else 0
 
 
-def cat_page(catid_raw, rows):
-    out = [HEAD, '<div class="maincatnav"><a href="classified.php">Home</a> / %s</div>\n'
-           % CATS.get(int_prefix(catid_raw), "")]
+def cat_page(catid_raw, name, rows):
+    out = [HEAD, '<table><tr><td><div class="maincatnav"><a href="classified.php" '
+           'onmouseover="window.status=\'Home\'; return true;"\n'
+           '        onmouseout="window.status=\'\'; return true;">Home</a> / %s\n</td></tr></table>\n' % name]
     out.append('<table align="center" cellspacing="1" cellpadding="3" width="100%" border="0">\n')
     for r in rows:
         out.append('   <a href="classified.php?catid=%s&subcatid=%s" onmouseover="window.status=\'%s\';\n'
@@ -160,25 +191,30 @@ class Handler(BaseHTTPRequestHandler):
             catid = self._query("catid")
             if not catid:
                 return self._send(200, HEAD + '<div class="maincatnav">Home</div>\n'
-                                  '<a href="classified.php?catid=2">Vehicles</a> (5)<br>\n' + FOOT)
-            if MODE == "vuln":
-                rows = sql_rows(catid)
-                if rows is None:
-                    return self._send(200, HEAD + "Record NOT Found")
-                return self._send(200, cat_page(catid, rows))
-            if MODE == "reflect":
-                return self._send(200, cat_page(catid, SUBCATS.get(int_prefix(catid), [])))
+                                  '<a href="classified.php?choice=add&catid=&subcatid=">Add</a>\n'
+                                  '<a href="classified.php?catid=2" onmouseover="window.status=\'Cars\';">Vehicles</a> (5)<br>\n'
+                                  '<a href="classified.php?catid=7" onmouseover="window.status=\'Homes\';">Real Estate</a> (2)<br>\n'
+                                  + FOOT)
+            if MODE in ("vuln", "vuln_union7"):
+                res = sql_rows(catid, MODE == "vuln_union7")
+                if res is None:
+                    return self._send(200, HEAD + DIED)
+                return self._send(200, cat_page(catid, res[0], res[1]))
             n = int_prefix(catid)
-            return self._send(200, cat_page(str(n), SUBCATS.get(n, [])))
+            if MODE == "static":
+                return self._send(200, cat_page("2", CATS[2], SUBCATS[2]))
+            if MODE == "reflect":
+                return self._send(200, cat_page(catid, CATS.get(n, ""), SUBCATS.get(n, [])))
+            return self._send(200, cat_page(str(n), CATS.get(n, ""), SUBCATS.get(n, [])))
 
         if rel.startswith("/admin/"):
-            if MODE == "vuln" and rel == "/admin/admin.php":
+            if MODE in ("vuln", "vuln_union7") and rel == "/admin/admin.php":
                 return self._send(200, PANEL, extra={"Cache-Control": "no-cache, must-revalidate"})
             if MODE == "catchall":
                 return self._send(200, PANEL)
             if MODE == "login" and rel == "/admin/admin.php":
                 return self._send(200, LOGIN)
-            if MODE in ("patched", "reflect"):
+            if MODE in ("patched", "reflect", "static"):
                 return self._send(401, "<html><body><h1>401 Authorization Required</h1></body></html>",
                                   extra={"WWW-Authenticate": 'Basic realm="phpBazar Admin"'})
         return self._send(404, "<html><body><h1>Not Found</h1></body></html>")
