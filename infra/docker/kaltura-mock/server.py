@@ -20,7 +20,7 @@ VERSION = os.environ.get("KALTURA_VERSION") or ("11.1.0-2" if VULN_MODE else "11
 EDITION = os.environ.get("KALTURA_EDITION", "community")
 PREFIX = os.environ.get("KALTURA_PREFIX", "")
 
-# Decoy: an unrelated version-looking string on every page.
+# The page also prints bundled-component versions (PHP/Apache) that must not be read as Kaltura's.
 if EDITION == "onprem":
     LINE = f"<h1>Kaltura OnPrem {VERSION}</h1>"
 else:
