@@ -477,6 +477,7 @@ group "default" {
     "jojo-cms-mock",
     "joomla-1453-mock",
     "joomla-artforms-mock",
+    "joomla-bfquiz-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
@@ -5402,6 +5403,15 @@ target "joomla-artforms-mock" {
   context    = "../docker/joomla-artforms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-artforms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-bfquiz-mock" {
+  name       = "joomla-bfquiz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-bfquiz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-bfquiz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
