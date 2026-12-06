@@ -711,6 +711,7 @@ group "default" {
     "trend-micro-officescan-mock",
     "trombinoscope-mock",
     "trustport-webfilter-mock",
+    "turnkeyforms-classifieds-mock",
     "tvt-dvr-mock",
     "twonky-mock",
     "typo3-mock",
@@ -7103,6 +7104,15 @@ target "trustport-webfilter-mock" {
   context    = "../docker/trustport-webfilter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trustport-webfilter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "turnkeyforms-classifieds-mock" {
+  name       = "turnkeyforms-classifieds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/turnkeyforms-classifieds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/turnkeyforms-classifieds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
