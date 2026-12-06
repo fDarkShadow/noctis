@@ -23,6 +23,7 @@
   "alefmentor/CVE-2009-4256.yaml": "837aa74f01f5b5114d90fe6a310ed91de74d23aabc599aabb4f14699cc4605b5",
   "alienvault-ossim/ossim-av-centerd-soap-rce.yaml": "89a4bdbf47511aae489cc53805c9e441166f85425f3ccea8aad177e235e3c3dc",
   "allegro-rompager/CVE-2014-9222.yaml": "eed618c18063d4304568dfa63f4106e4222d5e618f17ab91869cd16633c4ed49",
+  "alstrasoft-askme/CVE-2008-2902.yaml": "8cd70cf4a9444bebc6b912aaafda1837643698a9ec204ac03f1ed20bb3eca7c2",
   "amcrest/amcrest-sha1account1-credential-disclosure.yaml": "f1a65aa55af1854db87ca723ef15ea8a69e362e33e3186636181f5f9d10da0d6",
   "analogx-simpleserver/CVE-2001-1586.yaml": "e4a9717eb3c12cf9d2dde186d95f52c59f87bdb1cb048044d5395e51d5f1f640",
   "anti-web/antiweb-write-cgi-file-read.yaml": "f9c20a9b615af5988c7c2653bf725a824ed37f1179fb7b7655fed98886ba74c7",

@@ -27,6 +27,7 @@ group "default" {
     "alefmentor-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
+    "alstrasoft-askme-mock",
     "amcrest-mock",
     "analogx-simpleserver-mock",
     "anti-web-mock",
@@ -1079,6 +1080,15 @@ target "allegro-rompager-mock" {
   context    = "../docker/allegro-rompager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/allegro-rompager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alstrasoft-askme-mock" {
+  name       = "alstrasoft-askme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alstrasoft-askme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alstrasoft-askme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
