@@ -12,6 +12,7 @@
 # client_id and renders the client details like the 7.x template; the other
 # form gets the PDO error the real database gives. Patched mode: the 8.0
 # integer check ("Critical: provided parameter (client_id) is not valid").
+# BACULA_TPL=td renders the 5.x-7.0.1 table template instead of the <dl> one.
 import os, re, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qsl
@@ -22,6 +23,8 @@ PORT_HTTP = int(os.environ.get("PORT_HTTP", "80"))
 PORT_HTTPS = int(os.environ.get("PORT_HTTPS", "443"))
 DB = os.environ.get("BACULA_DB", "mysql")
 PREFIX = os.environ.get("BACULA_PREFIX", "")
+# "td": the 5.x-7.0.1 template (table cells) instead of the 7.0.2+ <dl> list.
+TPL = os.environ.get("BACULA_TPL", "dl")
 
 UNION_NUM = re.compile(r"^-?\d+ UNION ALL SELECT (\d+)\*(\d+),(\d+)\*(\d+)$")
 UNION_TXT = re.compile(
@@ -51,16 +54,26 @@ def client_report_page(client_id):
         err_html = ("<table><tr> <th colspan='2'>Database error</th> \n </tr> \n"
                     "<tr> <td><b>Exception message</b> </td> <td>" + error +
                     "</td> \n </tr> \n</table>")
+    if TPL == "td":
+        details = (
+            "<table><tr>\n\t\t<td>Client name:</td> <td class=\"strong\">" + name + "</td>\n"
+            "\t</tr><tr>\n\t\t<td>Client version:</td> <td class=\"strong\">" + version +
+            "</td>\n\t</tr></table>"
+        )
+    else:
+        details = (
+            "<dl class=\"dl-horizontal\">"
+            "<dt>Client name</dt> <dd>" + name + "</dd>"
+            "<dt>Client version</dt> <dd>" + version + "</dd>"
+            "<dt>Client os</dt> <dd></dd>"
+            "<dt>Client arch<dt> <dd></dd>"
+            "</dl>"
+        )
     return (
         "<!DOCTYPE html><html><head><title>Bacula-Web - Client report</title></head>"
         "<body>" + err_html +
         "<div class=\"container-fluid\"><h3>Client report</h3>"
-        "<dl class=\"dl-horizontal\">"
-        "<dt>Client name</dt> <dd>" + name + "</dd>"
-        "<dt>Client version</dt> <dd>" + version + "</dd>"
-        "<dt>Client os</dt> <dd></dd>"
-        "<dt>Client arch<dt> <dd></dd>"
-        "</dl></div></body></html>"
+        + details + "</div></body></html>"
     )
 
 
