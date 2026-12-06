@@ -707,6 +707,7 @@
   "CVE-2012-6642": {"primary":[],"secondary":[]},
   "CVE-2012-6643": {"primary":[],"secondary":[]},
   "CVE-2012-6644": {"primary":[],"secondary":[]},
+  "CVE-2013-0156": {"primary":[],"secondary":[]},
   "CVE-2013-0632": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2013-0653": {"primary":[],"secondary":[]},
   "CVE-2013-0654": {"primary":[],"secondary":[]},
