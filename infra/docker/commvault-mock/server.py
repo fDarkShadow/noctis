@@ -4,11 +4,14 @@ path traversal in servicePack (CVE-2025-34028).
 
 The real handler (watchTowr write-up and PoC) is reachable without
 authentication. It takes a multipart request (servicePack, version, and a zip
-"file" part), stores the zip in the Command Center package directory joined
-with servicePack and unzips it into "<package dir>/<servicePack>.tmp/dist-cc".
-servicePack is not checked for "../", so
-"/../../../Reports/MetricsUpload/<dir>/" lands the files in the Reports web
-application, served at /reports/, where the web server compiles and runs JSPs.
+"file" part), prefixes servicePack with "SP", stores the zip as
+ContentStore/Apache/conf/ccPackages/SP<servicePack>/dist-cc.zip and unzips it
+into ContentStore/AdminConsole/dist-cc-sps/SP<servicePack>.tmp/dist-cc (paths
+joined lexically, as Windows does). servicePack is not checked for "../", so
+"/../../../Reports/MetricsUpload/<dir>/" lands the extracted files in
+ContentStore/Reports, the Reports web application served at /reports/, where
+the web server compiles and runs JSPs (and the zip copy in
+ContentStore/Apache/Reports/MetricsUpload/<dir>/).
 A GET of the handler answers with a <cv:cvMessages> document (the check the
 watchTowr PoC uses to recognise Commvault).
 
@@ -20,12 +23,13 @@ Modes (COMMVAULT_MODE):
              evaluates the out.print("NOCTIS" + (parseLong(a) + parseLong(b)) +
              "END") line with the request's a/b query values, as the JSP
              engine would, and honours the JSP's clean-up of the directory
-             named by the t query value (only when its parent is MetricsUpload).
+             named by the t query value (only when its parent is MetricsUpload)
+             and of the matching package copy under Apache/Reports.
   static   — same unsafe extraction, but serves the file as plain text (no JSP
              engine): the GET returns the uploaded source, never the sum.
-  patched  — fixed build (11.38.20+): servicePack is reduced to its last path
-             element, so the package stays in the package directory and the
-             GET answers 404.
+  patched  — fixed build (11.38.20+). The fix itself is not documented; the
+             mock reduces servicePack to its last path element, so the package
+             stays in the package directories and the GET answers 404.
 """
 import io
 import os
@@ -38,9 +42,10 @@ from mocklib import serve
 MODE = os.environ.get("COMMVAULT_MODE", "patched")
 
 CS = "/contentstore"
-# Three "../" from here reach the directory holding the Reports web app.
-PKG_DIR = CS + "/apache/adminconsole/sps/dist-cc-sps"
-REPORTS = CS + "/apache/reports"
+ZIP_DIR = CS + "/apache/conf/ccpackages"
+PKG_DIR = CS + "/adminconsole/dist-cc-sps"
+REPORTS = CS + "/reports"
+ZIP_COPY = CS + "/apache/reports"
 
 # lowercased path -> bytes; a tiny in-memory, case-insensitive file system
 FILES = {}
@@ -105,7 +110,10 @@ class Handler(BaseHTTPRequestHandler):
         sp = parts.get("servicePack", b"").decode("utf-8", "replace")
         if MODE == "patched":
             sp = posixpath.basename(sp.replace("\\", "/").rstrip("/"))
+        sp = "SP" + sp
         dest = posixpath.normpath(PKG_DIR + "/" + sp + ".tmp/dist-cc").lower()
+        zcopy = posixpath.normpath(ZIP_DIR + "/" + sp + "/dist-cc.zip").lower()
+        FILES[zcopy] = parts.get("file", b"")
         try:
             # testzip() checks every entry's CRC, as java.util.zip does.
             zf = zipfile.ZipFile(io.BytesIO(parts.get("file", b"")))
@@ -147,7 +155,8 @@ class Handler(BaseHTTPRequestHandler):
             t = q.get("t", [""])[0].lower()
             top = REPORTS + "/metricsupload/" + t + "/"
             if len(t) >= 12 and key.startswith(top):
-                for k in [k for k in FILES if k.startswith(top)]:
+                copy = ZIP_COPY + "/metricsupload/" + t + "/"
+                for k in [k for k in FILES if k.startswith((top, copy))]:
                     FILES.pop(k, None)
             else:
                 FILES.pop(key, None)
