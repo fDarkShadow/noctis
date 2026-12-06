@@ -24,7 +24,7 @@ noctis/
 │   │   ├── context.rs      # Context — vars, findings, target_host/port
 │   │   ├── step.rs         # Dispatch by action
 │   │   ├── finding.rs      # handle_outcome(), build_finding()
-│   │   └── actions/        # http, connect (tcp/tls/ssh/ssh_exec/snmp/dialogue/syn), udp, logic (match/script/set_var/sleep), oob
+│   │   └── actions/        # http, connect (tcp/tls/starttls/ssh/ssh_exec/snmp/dialogue/syn), udp, logic (match/script/set_var/sleep), oob
 │   ├── model/              # Structs deserialized from YAML
 │   │   ├── test_def.rs     # TestDef — metadata + steps + services
 │   │   ├── step.rs         # Step — all fields of a step
@@ -307,6 +307,12 @@ frame depends on a value a previous reply produced.
   resolve **at send time**, so `send_hex: "{{digest}}"` can carry a value a prior `script`
   step computed. Runs `on_success` when a reply arrived (`responded == true`), else
   `on_failure` (also when the handle is unknown or the write failed).
+- **`tcp_starttls`** — upgrade the cleartext socket `handle:` to TLS in place (STARTTLS,
+  `AUTH TLS`, LDAP StartTLS, a vendor init frame before TLS…): a TLS client handshake on the
+  same connection, any certificate accepted, bounded by `timeout_secs`. Later `tcp_send`
+  steps on the handle go over TLS. `on_success` when the handshake completed, else
+  `on_failure` with `resp.error` set (unknown handle; already TLS — the socket is kept as
+  it was; handshake failure — the handle is dropped). Gate later steps on `tls.upgraded`.
 - **`tcp_close`** — drop the socket. Idempotent; closing an unknown handle is not an error.
 
 Reply reads (`tcp_dialogue`, `tcp_send`, `tcp_open` + `read_banner`) wait up to the step's
@@ -334,6 +340,14 @@ resp.connected     bool
 resp.banner        string | null   ← greeting text, when read_banner is true
 resp.banner_hex    string | null   ← greeting bytes as hex
 resp.local_port    int             ← source port used (< 1024 when reserved_source_port got one)
+
+# tcp_starttls  (store_as)
+resp.upgraded         bool            ← the handshake completed on the handle
+resp.protocol_version string | null   ← e.g. "TLSv1_3"
+resp.cipher_suite     string | null
+resp.cert_subject     string | null   (also cert_issuer, cert_expiry — never verified)
+resp.cert_sans        [string]
+resp.error            string | null   ← why it was not upgraded
 
 # tcp_send  (store_as)
 resp.sent          bool            ← the handle was open and the frame was written

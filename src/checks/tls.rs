@@ -59,56 +59,68 @@ pub async fn inspect(host: &str, port: u16, timeout_secs: u64) -> Result<TlsResu
 
     let cipher_suite = conn.negotiated_cipher_suite().map(|cs| format!("{cs:?}"));
 
-    // Extract certificate info from the peer cert chain
-    let mut cert_subject = None;
-    let mut cert_issuer = None;
-    let mut cert_expiry = None;
-    let mut cert_sans = Vec::new();
-    let mut cert_valid = false;
-
-    if let Some(certs) = conn.peer_certificates() {
-        if let Some(leaf) = certs.first() {
-            if let Ok((_, cert)) = X509Certificate::from_der(leaf.as_ref()) {
-                cert_valid = true;
-                cert_subject = Some(cert.subject().to_string());
-                cert_issuer = Some(cert.issuer().to_string());
-                cert_expiry = Some(
-                    cert.validity()
-                        .not_after
-                        .to_rfc2822()
-                        .unwrap_or_else(|_| "unknown".to_string()),
-                );
-                if let Ok(Some(san_ext)) = cert.subject_alternative_name() {
-                    for san in &san_ext.value.general_names {
-                        let s = match san {
-                            GeneralName::DNSName(n) => n.to_string(),
-                            GeneralName::IPAddress(b) => {
-                                if b.len() == 4 {
-                                    format!("{}.{}.{}.{}", b[0], b[1], b[2], b[3])
-                                } else {
-                                    format!("{b:?}")
-                                }
-                            }
-                            other => format!("{other:?}"),
-                        };
-                        cert_sans.push(s);
-                    }
-                }
-            }
-        }
-    }
+    let cert = peer_cert_info(conn);
 
     Ok(TlsResult {
         connected: true,
         protocol_version,
         cipher_suite,
-        cert_valid,
-        cert_subject,
-        cert_issuer,
-        cert_expiry,
-        cert_sans,
+        cert_valid: cert.parsed,
+        cert_subject: cert.subject,
+        cert_issuer: cert.issuer,
+        cert_expiry: cert.expiry,
+        cert_sans: cert.sans,
         duration_ms,
     })
+}
+
+/// Leaf certificate fields of an established TLS session.
+#[derive(Debug, Default)]
+pub(crate) struct CertInfo {
+    /// The leaf certificate was present and parsed as X.509.
+    pub parsed: bool,
+    pub subject: Option<String>,
+    pub issuer: Option<String>,
+    pub expiry: Option<String>,
+    pub sans: Vec<String>,
+}
+
+/// Read the peer's leaf certificate (subject, issuer, expiry, SANs) from a
+/// completed handshake. Shared by `tls_check` and `tcp_starttls`.
+pub(crate) fn peer_cert_info(conn: &rustls::CommonState) -> CertInfo {
+    let mut info = CertInfo::default();
+    let Some(leaf) = conn.peer_certificates().and_then(|c| c.first()) else {
+        return info;
+    };
+    let Ok((_, cert)) = X509Certificate::from_der(leaf.as_ref()) else {
+        return info;
+    };
+    info.parsed = true;
+    info.subject = Some(cert.subject().to_string());
+    info.issuer = Some(cert.issuer().to_string());
+    info.expiry = Some(
+        cert.validity()
+            .not_after
+            .to_rfc2822()
+            .unwrap_or_else(|_| "unknown".to_string()),
+    );
+    if let Ok(Some(san_ext)) = cert.subject_alternative_name() {
+        for san in &san_ext.value.general_names {
+            let s = match san {
+                GeneralName::DNSName(n) => n.to_string(),
+                GeneralName::IPAddress(b) => {
+                    if b.len() == 4 {
+                        format!("{}.{}.{}.{}", b[0], b[1], b[2], b[3])
+                    } else {
+                        format!("{b:?}")
+                    }
+                }
+                other => format!("{other:?}"),
+            };
+            info.sans.push(s);
+        }
+    }
+    info
 }
 
 #[cfg(test)]
