@@ -180,6 +180,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## backupbuddy-mock
 - backupbuddy/CVE-2013-2741
 
+## baconmap-mock
+- baconmap/CVE-2010-4800
+- baconmap/CVE-2010-4801
+
 ## bacula-web-mock
 - bacula-web/CVE-2014-8295
 
