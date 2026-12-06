@@ -768,6 +768,13 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - belkin/CVE-2014-2962
 - checkpoint/CVE-2024-24919
 - coldfusion/CVE-2009-3960
+- coldfusion/CVE-2023-26360
+- confluence/CVE-2019-3396
+- dnalims/dnalims-sysadmin-shell-traversal
+- dragonfly/CVE-2021-33564
+- grafana/CVE-2021-43798
+- icingaweb2/CVE-2022-24716
+- joomla/CVE-2010-1602
 
 ## finger-mock
 - general/CVE-1999-0197
