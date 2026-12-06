@@ -20,7 +20,8 @@ AVA_MODE:
   frontonly    — vuln, but admin/ is not deployed (404): front-end login branch.
   magicquotes  — the vulnerable 3.0 code under magic_quotes_gpc: quotes in the cookies
                  arrive escaped, the injection cannot leave the string (version only).
-  anyadmin     — (control case) the admin panel opens for any cookie.
+  anyadmin     — (control case) the admin panel opens for any cookie (the front end
+                 stays vulnerable, so the front-page branch reports it).
   patched      — AV Arcade 5.7.2: ava_code reduced to [a-zA-Z0-9,] before the query.
 AVA_DIR: install directory prefix (default "/avarcade"; "" = web root).
 """
