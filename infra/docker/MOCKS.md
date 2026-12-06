@@ -1573,7 +1573,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2013-7433
 
 ## joomla-jclassifieds-mock
-- joomla/CVE-2015-1477
 - joomla/CVE-2015-1478
 
 ## joomla-jevents-mock
@@ -2290,6 +2289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## osclass-mock
 - osclass/CVE-2012-0973
 
+## oscommerce-4543-mock
+- oscommerce/CVE-2011-4543
+
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
 
@@ -2580,6 +2582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pligg-mock
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
+
+## pmwiki-mock
+- pmwiki/CVE-2011-4453
 
 ## poll-it-mock
 - poll-it/CVE-2000-0590
@@ -3548,6 +3553,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
+
+## wp-photo-gallery-mock
+- wordpress/CVE-2015-1055
 
 ## wp-photoracer-mock
 - wordpress/CVE-2009-2122

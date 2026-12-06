@@ -729,6 +729,7 @@ group "default" {
     "orange-livebox-mock",
     "ortro-mock",
     "osclass-mock",
+    "oscommerce-4543-mock",
     "oscommerce-mock",
     "osticket-14396-mock",
     "osticket-mock",
@@ -823,6 +824,7 @@ group "default" {
     "playsms-mock",
     "plesk-4878-mock",
     "pligg-mock",
+    "pmwiki-mock",
     "poll-it-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
@@ -1135,6 +1137,7 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-mailpoet-4725-mock",
     "wp-nmedia-conversation-3577-mock",
+    "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-shop-styling-mock",
     "wp-social-network-tabs-20555-mock",
@@ -7677,6 +7680,15 @@ target "osclass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oscommerce-4543-mock" {
+  name       = "oscommerce-4543-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-4543-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-4543-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oscommerce-mock" {
   name       = "oscommerce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8514,6 +8526,15 @@ target "pligg-mock" {
   context    = "../docker/pligg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pligg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pmwiki-mock" {
+  name       = "pmwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pmwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pmwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11286,6 +11307,15 @@ target "wp-nmedia-conversation-3577-mock" {
   context    = "../docker/wp-nmedia-conversation-3577-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-nmedia-conversation-3577-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-photo-gallery-mock" {
+  name       = "wp-photo-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-photo-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-photo-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
