@@ -2286,6 +2286,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## osclass-mock
 - osclass/CVE-2012-0973
 
+## oscmax-mock
+- oscmax/CVE-2012-1664
+
 ## oscommerce-4543-mock
 - oscommerce/CVE-2011-4543
 
