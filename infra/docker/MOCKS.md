@@ -929,6 +929,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
+## emo-realty-manager-mock
+- emo-realty-manager/CVE-2010-5006
+
 ## emule-mock
 - emule/CVE-2004-1892
 
@@ -1335,6 +1338,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-platform-symphony/CVE-2013-5400
 
 ## iboutique-mock
+- iboutique/CVE-2010-5020
 - iboutique/CVE-2012-4039
 
 ## ibproarcade-mock
@@ -1516,6 +1520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2010-2846
 - joomla/CVE-2010-2847
 - joomla/CVE-2010-2848
+
+## joomla-barter-sites-mock
+- joomla/CVE-2011-4829
 
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
@@ -2744,6 +2751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## servu-mock
 - servu/CVE-2024-28995
 
+## setseed-mock
+- setseed/CVE-2011-5116
+
 ## sfs-ez-hotscripts-mock
 - sfs-ez-hotscripts/CVE-2008-6237
 
@@ -2832,6 +2842,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snitz-forums-mock
 - snitz-forums/CVE-2003-0286
+- snitz-forums/CVE-2010-4826
+- snitz-forums/CVE-2010-4827
 
 ## snmp-mock
 - general/snmp-default-community

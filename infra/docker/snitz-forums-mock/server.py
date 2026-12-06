@@ -15,6 +15,12 @@ empty error list the account is "inserted" (kept in memory).
 Modes (SNITZ_MODE):
   vuln     3.3.03 — Name and Email concatenated raw into the queries.
   patched  3.4.03+ — both passed through chkString(..., "SQLString"): quotes doubled.
+
+members.asp (CVE-2010-4826 / CVE-2010-4827, 3.4.07): GET members.asp?mode=search&M_NAME=<prefix>
+runs  SELECT M_NAME FROM FORUM_MEMBERS WHERE (M_NAME LIKE '<M_NAME>%')  for real and lists the
+matches as pop_profile.asp links; the value is also printed into a hidden input. In patched
+mode quotes are doubled and the value is HTML-encoded. SNITZ_FIX=sqli|xss patches only that
+half in vuln mode; SNITZ_LIST=0 hides the matching members (error text only); SNITZ_PAREN=0 drops the parenthesis around the LIKE clause.
 Options: SNITZ_DIR (default /forum) install dir; SNITZ_LANG=de translates the
 messages (only the database-error path stays recognisable); SNITZ_UNIQUE_EMAIL=0
 skips the e-mail lookup.
@@ -29,6 +35,9 @@ MODE = os.environ.get("SNITZ_MODE", "patched")
 VULN = MODE == "vuln"
 BASE = os.environ.get("SNITZ_DIR", "/forum").rstrip("/")
 LANG = os.environ.get("SNITZ_LANG", "en")
+FIX = os.environ.get("SNITZ_FIX", "")
+LIST = os.environ.get("SNITZ_LIST", "1") == "1"
+PAREN = os.environ.get("SNITZ_PAREN", "1") == "1"
 UNIQUE_EMAIL = os.environ.get("SNITZ_UNIQUE_EMAIL", "1") == "1"
 
 MSG = {
@@ -88,6 +97,17 @@ def lookup(column, value):
         raise AspDbError(f"Syntax error in string in query expression '{column} = '{value}''.")
 
 
+def members_search(prefix):
+    if not VULN or FIX == "sqli":
+        prefix = chk_sql(prefix)
+    cond = f"M_NAME LIKE '{prefix}%'"
+    sql = f"SELECT M_NAME FROM FORUM_MEMBERS WHERE {'(' + cond + ')' if PAREN else cond}"
+    try:
+        return [r[0] for r in DB.execute(sql).fetchall()]
+    except sqlite3.Error:
+        raise AspDbError(f"Syntax error in string in query expression '{cond}'.")
+
+
 def email_field(s):
     at = s.find("@", 1)
     if at < 0:
@@ -119,7 +139,35 @@ class Handler(BaseHTTPRequestHandler):
             return None, None
         return path, urllib.parse.parse_qs(path.query)
 
+    def _members(self):
+        path = urllib.parse.urlsplit(self.path)
+        if path.path != BASE + "/members.asp":
+            return False
+        qs = urllib.parse.parse_qs(path.query, keep_blank_values=True)
+        name = qs.get("M_NAME", [""])[0]
+        try:
+            rows = members_search(name) if qs.get("mode", [""])[0] == "search" else []
+        except AspDbError as e:
+            self._send(500, HEAD + '<font face="Arial" size=2>\n<p>Microsoft JET Database '
+                       "Engine</font> <font face=\"Arial\" size=2>error '80040e14'</font>\n<p>\n"
+                       f'<font face="Arial" size=2>{e}</font>\n<p>\n'
+                       f'<font face="Arial" size=2>{BASE}/members.asp</font>'
+                       '<font face="Arial" size=2>, line 291</font>\n')
+            return True
+        shown = name
+        if not VULN or FIX == "xss":
+            shown = (name.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                     .replace('"', "&quot;"))
+        links = "".join(f'<tr><td><a href="pop_profile.asp?mode=display&id={i + 1}">{r}</a></td></tr>'
+                        for i, r in enumerate(rows) if LIST) or "<tr><td>No Members Found</td></tr>"
+        self._send(200, HEAD + f'<form action="members.asp" method="get">'
+                   f'<input type="hidden" name="M_NAME" value="{shown}"></form>\n'
+                   f"<table>{links}</table>\n" + FOOTER)
+        return True
+
     def do_GET(self):
+        if self._members():
+            return
         path, qs = self._route()
         if path is None:
             self._send(404, "<html><body><h1>The page cannot be found</h1></body></html>")

@@ -300,6 +300,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emc-cta-mock",
+    "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
     "episodex-guestbook-mock",
@@ -478,6 +479,7 @@ group "default" {
     "jojo-cms-mock",
     "joomla-1453-mock",
     "joomla-artforms-mock",
+    "joomla-barter-sites-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
@@ -875,6 +877,7 @@ group "default" {
     "servu-28318-mock",
     "servu-4800-mock",
     "servu-mock",
+    "setseed-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
     "shareaza-mock",
@@ -3833,6 +3836,15 @@ target "emc-cta-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "emo-realty-manager-mock" {
+  name       = "emo-realty-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emo-realty-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emo-realty-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "emule-mock" {
   name       = "emule-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5411,6 +5423,15 @@ target "joomla-artforms-mock" {
   context    = "../docker/joomla-artforms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-artforms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-barter-sites-mock" {
+  name       = "joomla-barter-sites-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-barter-sites-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-barter-sites-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8938,6 +8959,15 @@ target "servu-mock" {
   context    = "../docker/servu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/servu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "setseed-mock" {
+  name       = "setseed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/setseed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/setseed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
