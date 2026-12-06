@@ -839,6 +839,7 @@ group "default" {
     "zeroshell-12725-mock",
     "zeroshell-mock",
     "zeus-mock",
+    "zeuscms-mock",
     "zimbra-7091-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
@@ -8277,6 +8278,15 @@ target "zeus-mock" {
   context    = "../docker/zeus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeuscms-mock" {
+  name       = "zeuscms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeuscms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeuscms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
