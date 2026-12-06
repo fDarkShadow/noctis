@@ -12,6 +12,10 @@ query) ends it. Any other SQL makes the query fail and the block stays empty.
 Patched: maincatid cast with (int) (no fixed release exists; this is what a hardened
 install looks like). The UNION never runs.
 Reflect (TN): the raw maincatid value is printed in the page, unevaluated.
+CVE-2015-2184 (additive): the admin front controller (/admin/?do=getphpinfo) runs
+phpinfo() without a login in vuln mode; patched redirects every /admin/ request to the
+login form; honeypot mode answers phpinfo() for any /admin/ query (a control request
+must expose it).
 ZEUSCART_DIR (e.g. /zeuscart) serves the application under a sub-directory.
 """
 import os
@@ -29,6 +33,15 @@ TOP = ("<html><head><title>ZeusCart</title>"
        "<img src=\"" + BASE + "/images/logo/logo.jpg\" alt=\"ZeusCart\" /></a></div>\n")
 BOTTOM = ("<div id=\"footer\">Powered by <a href=\"http://www.zeuscart.com\">ZeusCart</a>"
           "</div></body></html>\n")
+
+
+PHPINFO = ("<!DOCTYPE html><html><head><title>phpinfo()</title></head><body>"
+           "<div class=\"center\"><table><tr class=\"h\"><td><h1 class=\"p\">PHP Version "
+           "5.3.29</h1></td></tr></table><h2>Configuration</h2>"
+           "<table><tr><td class=\"e\">Loaded Configuration File </td>"
+           "<td class=\"v\">/etc/php5/apache2/php.ini </td></tr>"
+           "<tr><td class=\"e\">System </td><td class=\"v\">Linux zeus 3.2.0 </td></tr>"
+           "</table></div></body></html>\n")
 
 
 class SqlError(Exception):
@@ -116,6 +129,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urllib.parse.urlsplit(self.path)
+        if url.path in (BASE + "/admin/", BASE + "/admin"):
+            return self._admin(urllib.parse.parse_qs(url.query, keep_blank_values=True))
         if url.path not in (BASE + "/", BASE + "/index.php"):
             return self._send(404, "<h1>Not Found</h1>")
         q = urllib.parse.parse_qs(url.query, keep_blank_values=True)
@@ -132,6 +147,13 @@ class Handler(BaseHTTPRequestHandler):
         except SqlError:
             rows = []
         return self._send(200, landing(rows[0] if rows else ""))
+
+    def _admin(self, q):
+        do = q.get("do", [""])[0]
+        if MODE == "honeypot" or (MODE == "vuln" and do == "getphpinfo"):
+            return self._send(200, PHPINFO)
+        return self._send(200, TOP + "<form action=\"?do=adminlogin\">"
+                          "<h2>Admin Login</h2><input name=\"username\"></form>" + BOTTOM)
 
     def do_POST(self):
         self.do_GET()
