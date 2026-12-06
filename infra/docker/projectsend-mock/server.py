@@ -15,7 +15,11 @@ github.com/ignacionelson/ProjectSend:
 PROJECTSEND_FLAVOR selects the vulnerable variant:
   php7 (default) — r1584+ on PHP 7: flash + 303 options.php?section=
   php8           — r1584+ on PHP 8: flash set, then the action-log call fatals → empty 500
-  old            — r1295..r1415: no flash, 302 options.php?section=&status=3
+  old            — r1295..r1415 on PHP 7 + non-strict sql_mode: no flash, 302
+                   options.php?section=&status=3
+  old_strict     — r1295..r1415 on PHP 8 or a strict MySQL/MariaDB: no flash, the
+                   action-log insert fails → empty 500
+(php7 also assumes a non-strict sql_mode; on a strict one it behaves like php8.)
 PROJECTSEND_LB_COOKIE=1 adds a load-balancer cookie after PHPSESSID.
 """
 import html, os, secrets, urllib.parse
@@ -131,11 +135,11 @@ class Handler(BaseHTTPRequestHandler):
         post.pop("csrf_token", None)
         missing = any(v == "" for v in post.values())
         if missing:
-            if FLAVOR != "old":
+            if FLAVOR not in ("old", "old_strict"):
                 sess["flash"].append(MISSING)
         else:
             OPTIONS.update(post)  # a probe that writes changes the site
-        if FLAVOR == "php8":
+        if FLAVOR in ("php8", "old_strict"):
             self._reply(500)  # undefined CURRENT_USER_ID in the action log call
             return
         loc = "http://localhost/options.php?section=" + html.escape(post.get("section", ""))
