@@ -1748,6 +1748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## papercut-mock
 - papercut/CVE-2023-27351
 
+## particle-wiki-mock
+- particle-wiki/CVE-2006-2861
+
 ## password-protect-mock
 - password-protect/CVE-2004-1647
 

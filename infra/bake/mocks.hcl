@@ -558,6 +558,7 @@ group "default" {
     "panos-ztp-mock",
     "papercut-27350-mock",
     "papercut-mock",
+    "particle-wiki-mock",
     "password-protect-mock",
     "payara-mock",
     "pbboard-mock",
@@ -5837,6 +5838,15 @@ target "papercut-mock" {
   context    = "../docker/papercut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/papercut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "particle-wiki-mock" {
+  name       = "particle-wiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/particle-wiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/particle-wiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
