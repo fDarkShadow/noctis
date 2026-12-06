@@ -191,7 +191,7 @@
   "dlink-routers/dlink-dsl-2888a-auth-bypass-rce.yaml": "d4504835ebe07125d9c48970fc0c415f5ebc0eefe6bee35a9033c95948923fcf",
   "dlxspot/dlxspot-verify-sqli-login-bypass.yaml": "a5275d0b3a9561539ed0b0e276a6b9244e0e35599c0ad06047dad46f16edce6f",
   "dnalims/dnalims-sysadmin-shell-traversal.yaml": "3e3f65dc033e63272e2eba547df34972bff85086bdd276fbf24d9a20c6e17c0e",
-  "dokeos/CVE-2008-3363.yaml": "d8a15a3ea0f9b9f52bb4fe777513e822f4d80365078f1036cdb1ae9a7b16ad5f",
+  "dokeos/CVE-2008-3363.yaml": "12753dc453368071f1ffc722bd233c0e94e76434e00d69395207eb35d612f223",
   "dokeos/CVE-2013-6341.yaml": "90af0909f730a9fdf90369475f78f604f497583ffc26dec2901f2e3765b6f9f7",
   "dokuwiki/CVE-2009-1960.yaml": "15b5e84ea834bbd38176d80e5fefc16cfb018163966d5461d5d86834f5c0525d",
   "dokuwiki/CVE-2017-18123.yaml": "aa966cedaf9768cd26ada02c28e36e6450a61155a222b97e33ee219669793dcf",

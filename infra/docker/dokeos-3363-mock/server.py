@@ -29,8 +29,13 @@ DOKEOS_DIR    install folder (default /dokeos)
 DOKEOS_VERSION footer version (default 1.8.5, 1.8.6 when patched)
 DOKEOS_SERVER  Server header (default Apache/2.2.8 (Win32) PHP/5.2.6)
 DOKEOS_USER / DOKEOS_PASS  the one valid account
+DOKEOS_PAGE_AFTER_LOGIN    Location after a good login (default user_portal.php)
+A login name that does not exist gets no Location from local.inc.php; the page
+then stops in api_not_allowed() with "Location: user_portal.php" and an empty
+body (output buffering on), like an anonymous request.
 """
 import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
@@ -43,6 +48,7 @@ VERSION = os.environ.get("DOKEOS_VERSION", "1.8.6" if MODE == "patched" else "1.
 SERVER = os.environ.get("DOKEOS_SERVER", "Apache/2.2.8 (Win32) PHP/5.2.6")
 USER = os.environ.get("DOKEOS_USER", "student")
 PASS = os.environ.get("DOKEOS_PASS", "noctis-dokeos-pw")
+AFTER_LOGIN = os.environ.get("DOKEOS_PAGE_AFTER_LOGIN", "user_portal.php")
 
 WIN_INI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n[files]\r\n[Mail]\r\nMAPI=1\r\n"
 BOOT_INI = ("[boot loader]\r\ntimeout=30\r\ndefault=multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS\r\n"
@@ -80,7 +86,6 @@ def include(inc):
     if MODE == "blanket":
         return WIN_INI + BOOT_INI
     if MODE == "patched":
-        import re
         if not re.fullmatch(r"[a-zA-Z0-9_-]*\.html", inc):
             return None
     else:
@@ -92,12 +97,17 @@ def include(inc):
     return {k.lower(): v for k, v in DISK.items()}.get(resolve(inc))
 
 
-def page(title, content):
+def page(title, content, logged=False):
+    banner = ""
+    if logged:
+        banner = ("<form method=\"get\" action=\"http://localhost%s/index.php\" class=\"banner_links\" target=\"_top\">"
+                  "<input type=\"hidden\" name=\"logout\" value=\"true\"/>"
+                  "<input type=\"hidden\" name=\"uid\" value=\"2\"/></form>" % DIR)
     return ("<html><head><title>%s</title>"
             "<link href=\"http://www.dokeos.com\" rel=\"Copyright\" /></head><body>"
-            "<div id=\"header\">Dokeos campus</div><div class=\"maincontent\">%s</div>"
+            "<div id=\"header\">Dokeos campus</div>%s<div class=\"maincontent\">%s</div>"
             "<div id=\"footer\">Platform <a href=\"http://www.dokeos.com\">Dokeos %s</a> &copy; 2008</div>"
-            "</body></html>" % (title, content, VERSION))
+            "</body></html>" % (title, banner, content, VERSION))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -132,11 +142,13 @@ class Handler(BaseHTTPRequestHandler):
         if "login" in form and "password" in form:
             if form["login"][0] == USER and form["password"][0] == PASS:
                 logged = True
-                extra.append(("Location", "http://localhost%s/user_portal.php" % DIR))
+                extra.append(("Location", "http://localhost%s/%s" % (DIR, AFTER_LOGIN)))
+            elif form["login"][0] != USER:
+                return self._send(302, "", extra=[("Location", "http://localhost%s/user_portal.php" % DIR)])
             else:
                 return self._send(302, "", extra=[("Location", "http://localhost%s/index.php?loginFailed=1&error=user_password_incorrect" % DIR)])
         if not logged:
-            return self._send(200, page("Dokeos", "<div class=\"error-message\">Not allowed</div>"))
+            return self._send(302, "", extra=[("Location", "http://localhost%s/user_portal.php" % DIR)])
         inc = q.get("include", [""])[0]
         body = None
         if inc:
@@ -145,7 +157,7 @@ class Handler(BaseHTTPRequestHandler):
             body = "<div id=\"courses\">My courses</div>"
             if inc:
                 body = "<b>Warning</b>: include(./home/...) failed to open stream" + body
-        return self._send(302 if extra else 200, page("My courses", body), extra=extra)
+        return self._send(302 if extra else 200, page("My courses", body, True), extra=extra)
 
     def do_GET(self):
         self._handle({})
