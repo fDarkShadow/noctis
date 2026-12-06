@@ -363,6 +363,7 @@ group "default" {
     "iball-baton-mock",
     "ibill-pm-mock",
     "ibm-symphony-mock",
+    "ibproarcade-mock",
     "icingaweb2-mock",
     "idealbb-mock",
     "igss-dataserver-mock",
@@ -4240,6 +4241,15 @@ target "ibm-symphony-mock" {
   context    = "../docker/ibm-symphony-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-symphony-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibproarcade-mock" {
+  name       = "ibproarcade-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibproarcade-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibproarcade-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
