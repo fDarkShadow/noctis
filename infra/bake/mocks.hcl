@@ -1059,6 +1059,7 @@ group "default" {
     "valarsoft-webmatic-mock",
     "vbulletin-16759-mock",
     "vbulletin-6129-mock",
+    "vbulletin-7808-mock",
     "vbulletin-forumrunner-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
@@ -10617,6 +10618,15 @@ target "vbulletin-6129-mock" {
   context    = "../docker/vbulletin-6129-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-6129-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbulletin-7808-mock" {
+  name       = "vbulletin-7808-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-7808-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-7808-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
