@@ -978,6 +978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
 
+## hassan-shopping-cart-mock
+- hassan-shopping-cart/CVE-2001-0985
+
 ## hfs-mock
 - hfs/CVE-2014-6287
 - hfs/CVE-2024-23692
