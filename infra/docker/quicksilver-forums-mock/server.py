@@ -29,6 +29,9 @@
 # QSF_PHP         52 (default, NUL cuts paths) | 53 (>= 5.3.4, NUL refused).
 # QSF_DISPLAY_ERRORS  on (default) | off (fatal error leaves an empty 500 reply).
 # QSF_DIR         forum folder, default "/quicksilver"; other paths answer 404.
+# QSF_REQUIRE_A   1 = later-release routing: a query string without "a" is a
+#                 bogus request and answers 404 (default 0, 1.4.2 behaviour).
+# QSF_PAGE_EXTRA  text added to the board page (e.g. a topic titled "[fonts]").
 import ntpath
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -41,6 +44,8 @@ OS = os.environ.get("QSF_OS", "windows")
 PHP = os.environ.get("QSF_PHP", "52")
 DISPLAY_ERRORS = os.environ.get("QSF_DISPLAY_ERRORS", "on") == "on"
 DIR = os.environ.get("QSF_DIR", "/quicksilver")
+REQUIRE_A = os.environ.get("QSF_REQUIRE_A", "0") == "1"
+PAGE_EXTRA = os.environ.get("QSF_PAGE_EXTRA", "")
 
 APP_DIR = "c:\\inetpub\\wwwroot" + DIR.replace("/", "\\")
 WIN_INI = (
@@ -64,9 +69,10 @@ def page(lang):
         "<html><head><title>Quicksilver Forums</title></head><body>\n"
         "<div class='header'>Board index</div>\n"
         "<div class='lang'>language: %s</div>\n"
+        "<div class='topics'>%s</div>\n"
         "<div class='copyright'>Powered by <a href=\"http://www.quicksilverforums.com/\">"
         "Quicksilver Forums</a> 1.4.2 &copy; 2005-2008 The Quicksilver Forums Development Team"
-        " -- Based on MercuryBoard</div>\n</body></html>\n" % lang
+        " -- Based on MercuryBoard</div>\n</body></html>\n" % (lang, PAGE_EXTRA)
     )
 
 
@@ -104,6 +110,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         params = dict(parse_qsl(url.query, keep_blank_values=True, encoding="latin-1"))
         lang = params.get("lang", "en")
+        status = 404 if REQUIRE_A and url.query and "a" not in params else 200
         if MODE == "blanket":
             self._send(200, WIN_INI + page("en"))
             return
@@ -125,14 +132,14 @@ class Handler(BaseHTTPRequestHandler):
         if not content.startswith("<?php"):
             out += content  # a file without PHP tags is printed as-is
         if lang in LANG_PACKS:
-            self._send(200, out + page(lang))
+            self._send(status, out + page(lang))
             return
         # new $lang() — the traversal string is no class name: fatal error.
         if DISPLAY_ERRORS:
             shown = lang.split("\x00", 1)[0] if PHP == "52" else lang
             out += ("<br />\n<b>Fatal error</b>:  Class '%s' not found in %s\\global.php"
                     " on line 330<br />\n" % (shown, APP_DIR))
-            self._send(200 if PHP == "52" else 500, out)
+            self._send(200, out)  # output was sent: PHP keeps the 200
         else:
             # display_errors off: PHP answers a fatal error with an empty 500
             # (no output was sent yet) or with what was printed before it.
