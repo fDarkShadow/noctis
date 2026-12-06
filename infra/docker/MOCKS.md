@@ -3397,6 +3397,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - valarsoft-webmatic/CVE-2009-4379
 - valarsoft-webmatic/CVE-2009-4380
 
+## vbseo-mock
+- vbseo/CVE-2012-5223
+
 ## vbulletin-16759-mock
 - vbulletin/CVE-2019-16759
 
