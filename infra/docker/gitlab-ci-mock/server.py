@@ -6,9 +6,11 @@ from mocklib import serve
 
 VULN_MODE = os.environ.get("GITLAB_MODE", "patched") == "vuln"
 # GITLAB_SIGNUP=open models an instance with self sign-up enabled: the sign-in
-# page shows the Register tab and a fixed release still lints anonymously
-# (lib/api/lint.rb only refuses anonymous callers when sign-up is off/limited).
+# page shows the Register tab and a fixed release from 13.9.1 on still lints
+# anonymously (lib/api/lint.rb refuses them when sign-up is off/limited).
+# GITLAB_SSO_ONLY=1 drops the password form (password sign-in disabled).
 SIGNUP_OPEN = os.environ.get("GITLAB_SIGNUP", "closed") == "open"
+SSO_ONLY = os.environ.get("GITLAB_SSO_ONLY", "") == "1"
 
 REGISTER_TAB = (
     '<li class="nav-item"><a class="nav-link" href="#register-pane" '
@@ -21,7 +23,11 @@ SIGNIN_PAGE = (
     '<ul class="nav-links new-session-tabs nav-tabs nav">'
     '<li class="nav-item"><a class="nav-link active" href="#login-pane" role="tab">Sign in</a></li>'
     + REGISTER_TAB +
-    '</ul><form class="new_user" action="/users/sign_in" method="post"></form>'
+    '</ul>'
+    + ('<a class="oauth-login" href="/users/auth/saml">SAML</a>' if SSO_ONLY else
+       '<form class="new_user gl-show-field-errors" id="new_user" action="/users/sign_in" method="post">'
+       '<input type="text" name="user[login]" id="user_login">'
+       '<input type="password" name="user[password]" id="user_password"></form>') +
     '</body></html>'
 ).encode()
 LINT_OK = b'{"status":"valid","errors":[],"warnings":[]}'
@@ -63,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         raw = self._read_body()
-        if not VULN_MODE and not SIGNUP_OPEN:
+        if not VULN_MODE and not SIGNUP_OPEN and not SSO_ONLY:
             self._send(401, LINT_401, "application/json")
             return
 
