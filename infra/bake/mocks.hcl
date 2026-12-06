@@ -555,6 +555,7 @@ group "default" {
     "php-fusion-4889-mock",
     "php-fusion-mock",
     "php-nuke-mock",
+    "php-quick-arcade-mock",
     "phpcdb-mock",
     "phpdatingclub-mock",
     "phpgenealogie-mock",
@@ -5774,6 +5775,15 @@ target "php-nuke-mock" {
   context    = "../docker/php-nuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-nuke-mock:${variant}"]
+}
+
+target "php-quick-arcade-mock" {
+  name       = "php-quick-arcade-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-quick-arcade-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-quick-arcade-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "phpcdb-mock" {
