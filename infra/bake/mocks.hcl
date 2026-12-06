@@ -2314,6 +2314,7 @@ target "confluence-mock" {
   context    = "../docker/confluence-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/confluence-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "confluence-restore-mock" {
