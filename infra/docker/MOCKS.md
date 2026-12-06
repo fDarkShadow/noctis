@@ -942,6 +942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exposed-paths-mock
 - general/exposed-paths
 
+## eyeos-mock
+- eyeos/CVE-2006-0636
+
 ## eyesofnetwork-1000060-mock
 - eyesofnetwork/CVE-2017-1000060
 
