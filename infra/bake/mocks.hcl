@@ -702,6 +702,7 @@ group "default" {
     "phplive-mock",
     "phpmailer-10033-mock",
     "phpmyadmin-mock",
+    "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
@@ -7294,6 +7295,15 @@ target "phpmyadmin-mock" {
   context    = "../docker/phpmyadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmydirectory-mock" {
+  name       = "phpmydirectory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmydirectory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmydirectory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
