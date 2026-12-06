@@ -86,6 +86,17 @@ steps:
       #{ marker: "NOCTIS" + rand_hex(5), n: rand_int(100, 999), a: a, b: b, prod: a * b }
     store_as: sc
 
+  # One finding per flaw: later install dirs are skipped once a flaw is proven.
+  - id: init-sqli-done
+    action: set_var
+    var_name: sqli_done
+    var_value: false
+
+  - id: init-xss-done
+    action: set_var
+    var_name: xss_done
+    var_value: false
+
   # ── Per candidate install dir (loop group) ────────────────────────────────
   # Pre-initialise every stored result a script reads: a failed request leaves
   # store_as unset and an undefined var would abort the whole test.
@@ -125,6 +136,7 @@ steps:
     port: "{{port}}"
     tls_insecure: true
     timeout_secs: 15
+    condition: "!sqli_done"
     store_as: ctl
 
   - id: qm-probe
@@ -134,11 +146,12 @@ steps:
     port: "{{port}}"
     tls_insecure: true
     timeout_secs: 15
-    condition: "ctl.status >= 200 && ctl.status < 500"
+    condition: "!sqli_done && ctl.status >= 200 && ctl.status < 500"
     store_as: qm
 
   # The syntax error must quote our marker right after "near" (raw or
-  # HTML-escaped quote); the control must answer without any SQL error.
+  # HTML-escaped quote, or \' under magic_quotes_gpc) on OpenBB's own
+  # "OpenBB SQL" error page; the control must answer without any SQL error.
   - id: check-qm
     action: script
     code: |
@@ -146,7 +159,7 @@ steps:
       let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let qb = if type_of(qm.body) == "string" { qm.body } else { "" };
       let near = "syntax to use near (?:'|&#0?39;|&#x27;|&apos;)[^\\r\\n<]{0,40}" + sc.marker;
-      let hit = ctl.status >= 200 && ctl.status < 500 && !ereg(sqlerr, cb) && ereg(near, qb);
+      let hit = ctl.status >= 200 && ctl.status < 500 && !ereg(sqlerr, cb) && ereg(near, qb) && qb.contains("OpenBB SQL");
       #{ hit: hit, found: if hit { "QUOTE" } else { "" } }
     store_as: q
 
@@ -226,9 +239,15 @@ steps:
         qod: 75
         evidence: "SQL injection on {{dir}}/read.php: TID={{sc.n}}'{{sc.marker}} made the page print a MySQL syntax error quoting {{sc.marker}}, while the control TID={{sc.n}} showed no SQL error"
 
+  - id: mark-sqli
+    action: script
+    code: "sqli_done || x.ok || q.hit"
+    store_as: sqli_done
+
   # ── XSS: reverse comes back raw inside OpenBB's own paging link ───────────
   # Parameters are sent in reverse order; the product re-emits them in its
-  # fixed action/page/sortorder/perpage/reverse order.
+  # fixed action/page/sortorder/perpage/reverse order. Under magic_quotes_gpc
+  # (the PHP 4 default) the quote comes back as \" — still exploitable in HTML.
   - id: xss-probe
     action: http_request
     method: GET
@@ -236,14 +255,15 @@ steps:
     port: "{{port}}"
     tls_insecure: true
     timeout_secs: 15
+    condition: "!xss_done"
     store_as: xs
 
   - id: check-xss
     action: script
     code: |
       let xb = if type_of(xs.body) == "string" { xs.body } else { "" };
-      let link = "member\\.php\\?action=list&(?:amp;)?page=[0-9]+&(?:amp;)?sortorder=[^&\"<>]*&(?:amp;)?perpage=[^&\"<>]*&(?:amp;)?reverse=\"><b id=" + sc.marker + ">";
-      if xs.status == 200 && ereg(link, xb) { "REFLECTED" } else { "" }
+      let link = "member\\.php\\?action=list&(?:amp;)?page=[0-9]+&(?:amp;)?sortorder=[^&\"<>]*&(?:amp;)?perpage=[^&\"<>]*&(?:amp;)?reverse=\\\\?\"><b id=" + sc.marker + ">";
+      if !xss_done && xs.status == 200 && ereg(link, xb) { "REFLECTED" } else { "" }
     store_as: xss_found
 
   - id: report-xss
@@ -261,3 +281,8 @@ steps:
         confidence_delta: 0.50
         qod: 75
         evidence: "reflected XSS on {{dir}}/member.php: reverse=\"><b id={{sc.marker}}> came back unescaped inside the paging link member.php?action=list&page=…&reverse=\"><b id={{sc.marker}}>"
+
+  - id: mark-xss
+    action: script
+    code: 'xss_done || xss_found == "REFLECTED"'
+    store_as: xss_done

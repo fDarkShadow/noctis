@@ -13,6 +13,8 @@ OPENBB_MODE:
   vuln         1.0.8 on MySQL >= 5.1: syntax error quoting the text from the
                quote; TID=N AND extractvalue(1,concat(0x7e,A*B)) -> XPATH error '~<A*B>'
   mysql50      1.0.8 on MySQL 5.0 (no EXTRACTVALUE): syntax error only
+  magicquotes  1.0.8 on MySQL >= 5.1 with magic_quotes_gpc=On: request values are
+               addslashes()-ed (\' and \" come back), still injectable / reflected
   xssonly      read.php fixed (TID floored), member.php still vulnerable
   patched      TID floored, reverse cast to int: clean pages, same 1.0.8 footer
   alwayserror  every read.php page (the control too) prints an OpenBB SQL syntax
@@ -69,13 +71,16 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, page("Topic not found."))
             return
         ev = EV_RE.match(tid)
-        if ev and MODE == "vuln":
+        if ev and MODE in ("vuln", "magicquotes"):
             prod = int(ev.group(1)) * int(ev.group(2))
             self._send(200, sql_error("XPATH syntax error: '~%d'" % prod, tid))
         elif ev:
             self._send(200, sql_error("FUNCTION obb.extractvalue does not exist", tid))
         elif "'" in tid:
-            self._send(200, sql_error(SYNTAX % tid[tid.index("'"):][:80], tid))
+            start = tid.index("'")
+            if start and tid[start - 1] == "\\":
+                start -= 1  # MariaDB quotes from the backslash: near '\'NOCTIS...'
+            self._send(200, sql_error(SYNTAX % tid[start:][:80], tid))
         else:
             self._send(200, sql_error("Unknown column '%s' in 'where clause'" % tid, tid))
 
@@ -101,6 +106,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<pre>%s\n%s</pre>" % (line, unquote(line)))
             return
         qs = parse_qs(parts.query, keep_blank_values=True)
+        if MODE == "magicquotes":
+            def addslashes(v):
+                return v.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
+            qs = {k: [addslashes(v) for v in vs] for k, vs in qs.items()}
         if parts.path == "/read.php":
             self._read(qs)
         elif parts.path == "/member.php" and qs.get("action", [""])[0] == "list":
