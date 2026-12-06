@@ -3630,6 +3630,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - yusasp-asset-manager/CVE-2005-1668
 
 ## zabbix-mock
+- zabbix/CVE-2011-4674
 - zabbix/CVE-2013-5743
 
 ## zavio-mock
