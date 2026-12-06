@@ -647,6 +647,7 @@
   "CVE-2011-5169": {"primary":[],"secondary":[]},
   "CVE-2011-5228": {"primary":[],"secondary":[]},
   "CVE-2011-5229": {"primary":[],"secondary":[]},
+  "CVE-2011-5262": {"primary":[],"secondary":[]},
   "CVE-2011-5325": {"primary":[7.5],"secondary":[]},
   "CVE-2012-0209": {"primary":[],"secondary":[]},
   "CVE-2012-0261": {"primary":[],"secondary":[]},

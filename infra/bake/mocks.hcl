@@ -922,6 +922,7 @@ group "default" {
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
     "sollae-mock",
+    "sonicwall-aventail-mock",
     "sonicwall-gms-mock",
     "sonicwall-sma-20038-mock",
     "sonicwall-sma-mock",
@@ -9369,6 +9370,15 @@ target "sollae-mock" {
   context    = "../docker/sollae-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sollae-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonicwall-aventail-mock" {
+  name       = "sonicwall-aventail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-aventail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-aventail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
