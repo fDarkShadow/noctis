@@ -71,7 +71,7 @@ def _ldap_lookup(host_port, dn):
 
 
 def _jndi_lookup(body):
-    """Model the deserialization -> JNDI lookup: beacon the attacker host/token."""
+    """Model the deserialization -> JNDI lookup: LDAP bind + search on the token DN."""
     m = _JNDI_RE.search(body or b"")
     if not m:
         return
