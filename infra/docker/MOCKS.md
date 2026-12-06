@@ -3091,6 +3091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-16759-mock
 - vbulletin/CVE-2019-16759
 
+## vbulletin-6129-mock
+- vbulletin/CVE-2013-6129
+
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
 
