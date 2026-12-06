@@ -719,6 +719,7 @@ group "default" {
     "phpunit-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
+    "phux-download-manager-mock",
     "pirelli-age-mb-telnet-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
@@ -7450,6 +7451,15 @@ target "phpwiki-mock" {
   context    = "../docker/phpwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phux-download-manager-mock" {
+  name       = "phux-download-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phux-download-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phux-download-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
