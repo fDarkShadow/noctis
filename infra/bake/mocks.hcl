@@ -642,6 +642,7 @@ group "default" {
     "php-nuke-2001-1032-mock",
     "php-nuke-mock",
     "php-quick-arcade-mock",
+    "php-version-mock",
     "phpaacms-mock",
     "phpbazar-mock",
     "phpcdb-mock",
@@ -6690,6 +6691,15 @@ target "php-quick-arcade-mock" {
   context    = "../docker/php-quick-arcade-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-quick-arcade-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-version-mock" {
+  name       = "php-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
