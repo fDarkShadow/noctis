@@ -1,0 +1,9 @@
+- name: "opendocman-login-sqli — OpenDocMan index.php login SQL injection"
+  hosts: opendocman_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "opendocman-login-sqli"
+    expected_cves: ["CVE-2009-3788", "CVE-2009-3801"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opendocman/opendocman-login-sqli.yaml"
+  roles:
+    - common_docker
