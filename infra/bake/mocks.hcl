@@ -499,6 +499,7 @@ group "default" {
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-joomradio-mock",
+    "joomla-maianmedia-mock",
     "joomla-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
@@ -5625,6 +5626,15 @@ target "joomla-joomradio-mock" {
   context    = "../docker/joomla-joomradio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-joomradio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-maianmedia-mock" {
+  name       = "joomla-maianmedia-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-maianmedia-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-maianmedia-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
