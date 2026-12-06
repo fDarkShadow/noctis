@@ -2209,6 +2209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phprecipebook-mock
 - phprecipebook/CVE-2009-4883
 
+## phpsurveyor-2398-mock
+- phpsurveyor/CVE-2005-2398
+
 ## phpsurveyor-mock
 - phpsurveyor/CVE-2005-4586
 

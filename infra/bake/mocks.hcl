@@ -704,6 +704,7 @@ group "default" {
     "phpnagios-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
+    "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
     "phptraverse-mock",
     "phptroubleticket-mock",
@@ -7306,6 +7307,15 @@ target "phprecipebook-mock" {
   context    = "../docker/phprecipebook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phprecipebook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpsurveyor-2398-mock" {
+  name       = "phpsurveyor-2398-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpsurveyor-2398-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpsurveyor-2398-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
