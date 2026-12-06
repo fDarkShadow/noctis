@@ -2070,6 +2070,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rips-scanner-mock
 - rips/CVE-2025-34126
 
+## risearch-mock
+- risearch/CVE-2004-2061
+
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
 
