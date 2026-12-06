@@ -35,6 +35,7 @@
   "alcatel-speedtouch/CVE-2001-1424.yaml": "ecb6925dc43376679a62cee72fc136679acd68ae8eae896784ae67d5349d568e",
   "alchemy-eye/CVE-2001-0871.yaml": "b5257dc74532c60a4eee9fba0e71c1b55a074a53aba25f2b4ca36fedd738695b",
   "alefmentor/CVE-2009-4256.yaml": "837aa74f01f5b5114d90fe6a310ed91de74d23aabc599aabb4f14699cc4605b5",
+  "alienvault-ossim/CVE-2013-5967.yaml": "46b7d2d7eb33d63e58071190363a79e76f2d4763a3fa916f4617437486acd3eb",
   "alienvault-ossim/CVE-2016-7955.yaml": "9373ebed3e78bc5dbfaa16e60d715d246a00abdc92da7d6949bd1dc24e58e391",
   "alienvault-ossim/ossim-av-centerd-soap-rce.yaml": "89a4bdbf47511aae489cc53805c9e441166f85425f3ccea8aad177e235e3c3dc",
   "allegro-rompager/CVE-2014-9222.yaml": "eed618c18063d4304568dfa63f4106e4222d5e618f17ab91869cd16633c4ed49",
