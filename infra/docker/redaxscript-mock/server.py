@@ -8,8 +8,19 @@ REDAXSCRIPT_MODE:
   other    not Redaxscript: any quote prints a bare MySQL error on every parameter and
            the template path prints an unrelated PHP notice (must stay clean for 5314).
   any      prints the SQL error for ANY quote, even a balanced pair (must stay clean).
+
+CVE-2015-1518 (search_terms SQL injection, 2.2.0) shares these modes through the search
+form POSTed to the install root / /redaxscript (session cookie + token required):
+  vuln     search_terms is concatenated into a LIKE clause: "%')and(A=B)#" lists the
+           results when A=B and prints "Something went wrong" when it does not.
+  patched  the term is escaped and searched literally: no results, always the error.
+  other    every search lists results (no differential, must stay clean).
+  any      every search prints the error (no differential, must stay clean).
 """
+import hashlib
 import os
+import re
+import secrets
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
 
@@ -22,6 +33,16 @@ ERR = ("You have an error in your SQL syntax; check the manual that corresponds 
 FATAL = ("<br />\n<b>Fatal error</b>:  Call to undefined function  "
          "redaxscript_init() in <b>/var/www/html%s/templates/default/index.php</b> "
          "on line <b>3</b><br />\n")
+
+
+def _token(sid):
+    return hashlib.sha1(("tok" + sid).encode()).hexdigest()[:16]
+
+
+HOME = ('<html><body><h1>Redaxscript</h1><form method="post" action="">'
+        '<input type="text" name="search_terms"><input type="hidden" name="token" value="%s">'
+        '<input type="submit" name="search_post" value="Search"></form></body></html>')
+INJ = re.compile(r"^%'\)\s*and\s*\((\d+)=(\d+)\)#?$", re.I)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -37,8 +58,38 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _home(self):
+        sid = secrets.token_hex(8)
+        body = (HOME % _token(sid)).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Set-Cookie", "PHPSESSID=" + secrets.token_hex(8) + "; path=/")
+        self.send_header("Set-Cookie", "PHPSESSID=" + sid + "; path=/")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _search(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        form = parse_qs(self.rfile.read(n).decode("latin-1"), keep_blank_values=True)
+        ck = re.search(r"PHPSESSID=([0-9a-f]+)", self.headers.get("Cookie", ""))
+        if not ck or form.get("token", [""])[0] != _token(ck.group(1)) or "search_post" not in form:
+            return self._send(200, HOME % "")
+        term = form.get("search_terms", [""])[0]
+        ok = False
+        if MODE == "other":
+            ok = True
+        elif MODE == "vuln":
+            m = INJ.match(term)
+            ok = bool(m) and m.group(1) == m.group(2)
+        if ok:
+            return self._send(200, "<html><body><h2>Search</h2><ul><li>Welcome</li></ul></body></html>")
+        return self._send(200, "<html><body><div class=\"rs-box-error\">Something went wrong</div></body></html>")
+
     def do_GET(self):
         u = urlsplit(self.path)
+        if u.path in ("/", "/redaxscript", "/redaxscript/") and not u.query:
+            return self._home()
         for d in DIRS:
             if u.path == d + "/templates/default/index.php":
                 if MODE == "vuln":
@@ -59,6 +110,9 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(404, "Not found")
 
     def do_POST(self):
+        u = urlsplit(self.path)
+        if u.path in ("/", "/redaxscript", "/redaxscript/"):
+            return self._search()
         self.do_GET()
 
 
