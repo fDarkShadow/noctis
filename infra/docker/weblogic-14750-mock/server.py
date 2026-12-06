@@ -10,7 +10,8 @@
 #   GET /console/css/%252e%252e%252fconsole.portal?...HomePage1 + that cookie
 #       → 200 console home ("WLS Console" title, Domain Structure, Log Out)
 #   GET /console/console.portal (no traversal) → 302 /console/login/LoginForm.jsp
-# Patched: every console.portal request redirects to the login form.
+# Patched: every console.portal request redirects to the login form (the
+# traversal entry also sets an unauthenticated session cookie, like a real one).
 # Query parameters are never reflected (the real console drops them).
 #
 # WEBLOGIC_LB_COOKIE=1 adds a load-balancer cookie AFTER the console session on
@@ -75,6 +76,9 @@ class Handler(BaseHTTPRequestHandler):
     def _login_redirect(self):
         self._send(302, "", location="/console/login/LoginForm.jsp")
 
+    def _has_cookie(self):
+        return bool(_SESSION_RE.search(self.headers.get("Cookie", "") or ""))
+
     def _valid_session(self):
         m = _SESSION_RE.search(self.headers.get("Cookie", "") or "")
         if not m:
@@ -91,6 +95,18 @@ class Handler(BaseHTTPRequestHandler):
 
         if "console.portal" not in raw_path:
             self._send(404, "<html><body>Error 404--Not Found</body></html>")
+            return
+
+        if not VULN_MODE and _TRAVERSAL.search(raw_path) and not self._has_cookie():
+            # Patched console: the traversal is caught by the auth filter; the
+            # console still hands out an (unauthenticated) session cookie with
+            # its login redirect, so a feed's negative path runs end to end.
+            self._send(
+                302,
+                "",
+                cookies=[f"ADMINCONSOLESESSION={secrets.token_urlsafe(24)}; path=/console/; HttpOnly"],
+                location="/console/login/LoginForm.jsp",
+            )
             return
 
         if not (VULN_MODE and _TRAVERSAL.search(raw_path)):
