@@ -2079,6 +2079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nisd-mock
 - solaris/CVE-1999-0008
 
+## nostromo-0751-mock
+- nostromo/CVE-2011-0751
+
 ## nostromo-16278-mock
 - nostromo/CVE-2019-16278
 
