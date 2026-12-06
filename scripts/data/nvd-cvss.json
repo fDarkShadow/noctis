@@ -1781,5 +1781,6 @@
   "CVE-2010-4928": {"primary":[],"secondary":[]},
   "CVE-2010-4929": {"primary":[],"secondary":[]},
   "CVE-2010-4937": {"primary":[],"secondary":[]},
-  "CVE-2010-4945": {"primary":[],"secondary":[]}
+  "CVE-2010-4945": {"primary":[],"secondary":[]},
+  "CVE-2011-4342": {"primary":[],"secondary":[]}
 }

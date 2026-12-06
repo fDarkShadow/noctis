@@ -276,6 +276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## backupbuddy-mock
 - backupbuddy/CVE-2013-2741
 
+## backwpup-mock
+- wordpress/CVE-2011-4342
+
 ## baconmap-mock
 - baconmap/CVE-2010-4800
 - baconmap/CVE-2010-4801
