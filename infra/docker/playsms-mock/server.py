@@ -3,7 +3,7 @@
 
 Reproduces web/fr_left.php, web/index.php and valid() of web/lib/function.php from the
 upstream release tarballs (sourceforge.net/projects/playsms, "playsms-old-unsafe-archive-
-files", versions 0.6, 0.7 and 0.7.1):
+files", versions 0.4 to 0.7.1 share the same valid() and fr_left.php):
 
     $ticket   = $_COOKIE[vc1];
     $username = $_COOKIE[vc2];
@@ -23,6 +23,10 @@ PHP concatenates it (PHP url-decodes cookie values, "+" included).
                         (pl_addslashes; its MSSQL form '' is used here, the SQLite
                         equivalent of MySQL's \\'): the injection stays a string literal.
   PLAYSMS_BASE          install directory ("" = web root, e.g. "/playsms").
+  PLAYSMS_DROP_REFUSED  when set, a refused session gets no reply at all (the socket is
+                        closed): exercises the feed's "control got no reply" branch.
+
+The menus below are shortened: the feed only matches the "Hello" line and the logout link.
 """
 import os
 import sqlite3
@@ -146,6 +150,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, INDEX)
         if page == "/fr_left.php":
             ok, username = valid(php_cookies(self.headers.get("Cookie")))
+            if not ok and os.environ.get("PLAYSMS_DROP_REFUSED"):
+                self.close_connection = True
+                return
             if not ok:
                 return self._send(302, "", extra=(
                     ("Set-Cookie", "vc1=deleted; expires=Thu, 01-Jan-1970 00:00:01 GMT"),
