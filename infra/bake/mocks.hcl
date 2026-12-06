@@ -343,6 +343,7 @@ group "default" {
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "ganglia-3448-mock",
+    "gcards-mock",
     "ge-cimplicity-mock",
     "gemitel-mock",
     "generic-http-dir-trav-mock",
@@ -4154,6 +4155,15 @@ target "ganglia-3448-mock" {
   context    = "../docker/ganglia-3448-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ganglia-3448-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gcards-mock" {
+  name       = "gcards-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gcards-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gcards-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
