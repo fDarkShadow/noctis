@@ -137,6 +137,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-cve-2021-42013
 - apache-httpd/CVE-2021-42013
 
+## apache-httpd-0061-mock
+- apache-httpd/CVE-2002-0061
+
 ## apache-httpd-0661-mock
 - apache-httpd/CVE-2002-0661
 
@@ -631,6 +634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dangerous-cgis-mock
 - general/dangerous-cgi-scripts
+
+## darwin-streaming-server-mock
+- darwin-streaming-server/darwin-parse-xml-cgi
 
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
@@ -1155,6 +1161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
+
+## horde-backdoor-0209-mock
+- horde/horde-source-package-backdoor
 
 ## horde-imp-mock
 - horde/CVE-2002-0181
@@ -2212,6 +2221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
 
+## phpmydirectory-mock
+- phpmydirectory/CVE-2012-5288
+
 ## phpmyfaq-mock
 - phpmyfaq/CVE-2010-4558
 
@@ -2479,6 +2491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
+
+## serendipity-2762-mock
+- serendipity/CVE-2012-2762
 
 ## serendipity-mock
 - serendipity/CVE-2010-1916
@@ -2846,6 +2861,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
 
+## tikiwiki-4602-mock
+- tikiwiki/CVE-2006-4602
+
 ## tinx-cms-mock
 - tinx-cms/CVE-2009-0825
 
@@ -2910,6 +2928,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
+## twiki-mock
+- twiki/CVE-2012-6329
+
 ## twonky-mock
 - twonky/CVE-2025-13315
 
@@ -2932,6 +2953,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unrealircd-mock
 - unrealircd/CVE-2010-2075
+
+## upb-mock
+- upb/upb-viewforum-xss-path-disclosure
 
 ## v-webmail-mock
 - v-webmail/v-webmail-config-rfi
@@ -3040,6 +3064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webapp-mock
 - webapp/CVE-2005-1628
 
+## webcalendar-1495-mock
+- webcalendar/CVE-2012-1495
+
 ## webcalendar-viewentry-mock
 - webcalendar/view-entry-id-sqli
 
@@ -3129,6 +3156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
 
+## wordpress-setup-config-mock
+- wordpress/wordpress-setup-config-xss
+
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
 - wordpress/CVE-2014-8364
@@ -3176,6 +3206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
+
+## wp-theme-tuner-mock
+- wordpress/CVE-2012-0934
 
 ## wp-userpro-16562-mock
 - wordpress/CVE-2017-16562
@@ -3257,6 +3290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
+
+## zenphoto-mock
+- zenphoto/CVE-2012-0993
 
 ## zeroboard-mock
 - zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities

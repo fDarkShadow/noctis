@@ -1,0 +1,110 @@
+# WordPress <= 3.3.1 — wp-admin/setup-config.php installer: reflected XSS through
+# dbhost (CVE-2012-0782), installer talking to an attacker-chosen database host
+# (CVE-2011-4899) and the credential-validity oracle of its error messages
+# (CVE-2011-4898).
+#
+# On a WordPress that has no wp-config.php yet, setup-config.php?step=2 takes
+# dbname / uname / pwd / dbhost from the POST body and tries to connect. When the
+# connection fails, wp-db.php's bail() prints "Error establishing a database
+# connection" and, up to 3.3.1, pastes the submitted dbhost raw into a <code>
+# element (3.4 escapes it).
+#
+# Detection (QoD 75 — response analysis, benign proof): per candidate install
+# directory, POST step=2 with a throw-away user name and
+#   dbhost=<noctis<tok>>:1
+# (an inert per-run tag as host name, port 1 — it cannot resolve, so no database
+# connection ever succeeds and wp-config.php is never written). The host is
+# vulnerable when the WordPress error page ("WordPress › Error" title +
+# "Error establishing a database connection") echoes the raw tag.
+# Only installs that are not configured yet answer this way; a configured site
+# stops at "wp-config.php already exists" and is not reported.
+#
+# Better than the NASL (2012/gb_wordpress_setup_config_mult_vuln.nasl):
+#   - the NASL posts uname=root, an empty password and dbhost=localhost, which on
+#     a fresh box with a passwordless local root account would really connect and
+#     write wp-config.php; this feed uses an unresolvable dbhost, so nothing can
+#     connect or be written;
+#   - per-run random tag instead of the static alert(document.cookie) string, and
+#     the tag must sit in WordPress's own database error page, not any 200 page
+#     that echoes the form (the NASL accepts any such page);
+#   - the NASL needs a prior WordPress detection; this one walks the usual
+#     install directories itself.
+# CVE-2011-4898 / CVE-2011-4899 live in the same unfixed script and are listed for
+# tracking; only the XSS is exploited.
+#
+# Source: OpenVAS/Greenbone NASL 2012/gb_wordpress_setup_config_mult_vuln.nasl
+#   (OID 1.3.6.1.4.1.25623.1.0.802298, GPL-2.0-only)
+uid: 9dbf605e-d9f7-493e-aedd-2aeb3659b959
+name: "WordPress setup-config.php dbhost Reflected XSS (CVE-2012-0782, CVE-2011-4899, CVE-2011-4898)"
+description: |
+  Tests WordPress 3.3.1 and earlier that has not been configured yet for the
+  installer script wp-admin/setup-config.php. Submits step 2 with an inert
+  per-run HTML tag as database host (it cannot resolve, so nothing connects or
+  is written) and confirms the "Error establishing a database connection" page
+  echoes the tag unescaped.
+cves: [CVE-2011-4898, CVE-2011-4899, CVE-2012-0782]
+severity: medium
+confidence_base: 0.30
+category: xss
+tags: [wordpress, php, installer, xss, reflected-xss, web-abuse]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2012-0782"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4899"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4898"
+  - "OpenVAS/Greenbone NASL 2012/gb_wordpress_setup_config_mult_vuln.nasl (GPL-2.0-only)"
+
+steps:
+  - id: mint-token
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  # Loop group: every following step runs once per candidate install directory.
+  # Pre-initialise the stored result so a refused connection never leaves `resp`
+  # undefined for the verify script.
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/blog", "/wp"]
+      var: ctx
+
+  - id: xss-probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{ctx}}/wp-admin/setup-config.php?step=2"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "dbname=noctis&uname=noctis{{tok}}&pwd=noctis&dbhost=%3Cnoctis{{tok}}%3E%3A1&prefix=wp_&submit=Submit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: resp
+
+  - id: verify
+    action: script
+    code: |
+      let b = resp.body;
+      type_of(b) == "string"
+        && stridx(b, "Error establishing a database connection") >= 0
+        && stridx(b, "WordPress &rsaquo; Error") >= 0
+        && stridx(b, "<noctis" + tok + ">") >= 0
+    store_as: xss_hit
+
+  - id: xss-match
+    action: match
+    source: resp.body
+    pattern: "Error establishing a database connection"
+    condition: "xss_hit == true"
+    on_match:
+      finding:
+        cves: [CVE-2012-0782]
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "WordPress installer reflected the inert tag <noctis{{tok}}> unescaped in its database error page — POST {{ctx}}/wp-admin/setup-config.php?step=2 (dbhost)"
+      stop: true
