@@ -850,6 +850,7 @@ group "default" {
     "terramaster-mock",
     "textor-listrec-mock",
     "thinkphp-20062-mock",
+    "thttpd-mock",
     "tiger-dms-mock",
     "tinx-cms-mock",
     "tinyweb-mock",
@@ -8535,6 +8536,15 @@ target "thinkphp-20062-mock" {
   context    = "../docker/thinkphp-20062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thinkphp-20062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thttpd-mock" {
+  name       = "thttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thttpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -2660,6 +2660,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
+## thttpd-mock
+- thttpd/CVE-2000-0900
+
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
 
