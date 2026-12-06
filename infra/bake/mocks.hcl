@@ -61,6 +61,7 @@ group "default" {
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
     "arris-muhttpd-mock",
+    "arsc-mock",
     "articlefr-mock",
     "artmedic-links-mock",
     "asp-inline-calendar-mock",
@@ -1700,6 +1701,15 @@ target "arris-muhttpd-mock" {
   context    = "../docker/arris-muhttpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arris-muhttpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arsc-mock" {
+  name       = "arsc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arsc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arsc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

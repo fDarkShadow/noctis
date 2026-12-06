@@ -186,6 +186,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arris-muhttpd-mock
 - arris/CVE-2022-31793
 
+## arsc-mock
+- arsc/CVE-2011-2181
+
 ## articlefr-mock
 - articlefr/CVE-2014-5097
 
