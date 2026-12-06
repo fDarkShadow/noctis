@@ -30,6 +30,11 @@ InvokerTransformer("forName", [String], ["NoctisXXXXXXXXXXXX"])]:
                    "Serialization support for ...InvokerTransformer is disabled"
                    (RMI_PATCHED=cc322).
 
+RMI_DGC=codebase (with RMI_MODE=vuln) simulates a pre-7u21 endpoint whose DGC honours the
+codebase annotation of an unknown argument class (CVE-2011-3556): the mock fetches the
+annotation URL, as the RMI class loader would, then answers with the unmarshal error.
+Consumer: java-rmi/CVE-2011-3556. Every other endpoint, or a patched mock, never fetches.
+
 RMI_DELAY_MS delays the call reply (exercises the feed's late re-read).
 """
 import base64
@@ -38,12 +43,19 @@ import socket
 import struct
 import threading
 import time
+import urllib.request
 import zlib
 
 VULN = os.environ.get("RMI_MODE", "patched") == "vuln"
 PATCHED_KIND = os.environ.get("RMI_PATCHED", "filter")
 DELAY = int(os.environ.get("RMI_DELAY_MS", "0")) / 1000.0
 PORT = int(os.environ.get("RMI_PORT", "1099"))
+DGC_CODEBASE = VULN and os.environ.get("RMI_DGC", "") == "codebase"
+
+# Call header: DGC ObjID (objNum 2, zero UID), op 0, interface hash of java.rmi.dgc.DGC.
+DGC_HEADER = bytes.fromhex("77220000000000000002" + "00" * 18 + "f6b6898d8bf28643")
+# SC_SERIALIZABLE, no fields, then the codebase annotation as a TC_STRING.
+ANNOTATION_TAIL = b"\x02\x00\x00\x74"
 
 PLACEHOLDER = b"\x74\x00\x12NoctisXXXXXXXXXXXX"
 INVOKER = b"org.apache.commons.collections.functors.InvokerTransformer"
@@ -172,6 +184,18 @@ def forname_arg(stream):
     return None
 
 
+def dgc_codebase(stream):
+    """Codebase URL annotating the unknown VMID class of a DGC.clean() call, else None."""
+    if DGC_HEADER not in stream[:64] or b"[Ljava.rmi.server.ObjID;" not in stream:
+        return None
+    i = stream.rfind(ANNOTATION_TAIL)
+    if i < 0:
+        return None
+    (n,) = struct.unpack(">H", stream[i + 4:i + 6])
+    url = stream[i + 6:i + 6 + n]
+    return url.decode("latin-1") if url.startswith(b"http") and len(url) == n else None
+
+
 def handle(conn, peer):
     try:
         if recv_exact(conn, 7) != b"JRMI\x00\x02\x4b":
@@ -187,6 +211,16 @@ def handle(conn, peer):
             return
         if DELAY:
             time.sleep(DELAY)
+        if DGC_CODEBASE:
+            url = dgc_codebase(stream)
+            if url:
+                try:
+                    urllib.request.urlopen(url, timeout=5).read()
+                except Exception:
+                    pass                        # not a real JAR: the load fails, like the server's
+            conn.sendall(FILTER_REPLY)
+            time.sleep(1.0)
+            return
         if VULN:
             arg = forname_arg(stream)
             if arg is None:
