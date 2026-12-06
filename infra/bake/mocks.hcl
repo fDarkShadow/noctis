@@ -161,6 +161,7 @@ group "default" {
     "crushftp-31161-mock",
     "crushftp-mock",
     "cslu-mock",
+    "csnews-mock",
     "csp-mysql-user-manager-mock",
     "ctek-skyrouter-mock",
     "cucm-3315-mock",
@@ -2355,6 +2356,15 @@ target "cslu-mock" {
   context    = "../docker/cslu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cslu-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "csnews-mock" {
+  name       = "csnews-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/csnews-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/csnews-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
