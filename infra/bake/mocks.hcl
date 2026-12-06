@@ -5025,6 +5025,7 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hp-jetdirect-snmp-mock" {

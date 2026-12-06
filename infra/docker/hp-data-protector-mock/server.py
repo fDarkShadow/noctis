@@ -32,6 +32,7 @@ patched: refused; the error frame echoes the arguments back.
 import os
 import re
 import socket
+import ssl
 import struct
 import threading
 import time
@@ -39,6 +40,16 @@ import time
 VULN = os.environ.get("DP_MODE", "patched") == "vuln"
 PORT = int(os.environ.get("DP_PORT", "5555"))
 DELAY = int(os.environ.get("DP_DELAY_MS", "0")) / 1000.0
+# Encrypted Control Communications: the agent expects a cleartext init frame,
+# answers it, upgrades the same socket to TLS and only then reads requests.
+ENCRYPTED = os.environ.get("DP_ENCRYPTED", "0") == "1"
+CERT_FILE = "/certs/server.crt"
+KEY_FILE = "/certs/server.key"
+INIT_FRAME = bytes.fromhex(
+    "fffe3200360037000000200031003000000020003100300030000000"
+    "2000390030003000000020003800380000002000"
+    "6f006d006e00690064006c006300000020003400" "00000000"
+)
 
 EXEC_HEADER = bytes.fromhex("32000101010101010001000100010001010020323800")
 PERL = b"\\perl.exe\x00 "
@@ -64,6 +75,11 @@ def recv_exact(conn, n):
 def handle(conn):
     try:
         conn.settimeout(10)
+        if ENCRYPTED:
+            tls = upgrade_encrypted(conn)
+            if tls is None:
+                return
+            conn = tls
         head = recv_exact(conn, 4)
         if len(head) < 4:
             return
@@ -91,6 +107,20 @@ def handle(conn):
         pass
     finally:
         conn.close()
+
+
+def upgrade_encrypted(conn):
+    """Init frame -> reply -> TLS handshake on the same socket (None = refuse)."""
+    head = recv_exact(conn, 4)
+    if len(head) < 4:
+        return None
+    (n,) = struct.unpack(">I", head)
+    if n != len(INIT_FRAME) or recv_exact(conn, n) != INIT_FRAME:
+        return None  # a cleartext request is not served in this mode
+    conn.sendall(frame("HP Data Protector A.09.00: INET, internal build 105", "0"))
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.load_cert_chain(CERT_FILE, KEY_FILE)
+    return ctx.wrap_socket(conn, server_side=True)
 
 
 def handle_exec_bar(conn, payload):
