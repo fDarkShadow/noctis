@@ -60,6 +60,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-5152-mock
 - advantech/CVE-2017-5152
 
+## advantech-mesr901-mock
+- advantech/CVE-2017-7909
+
 ## advantech-mock
 - advantech/CVE-2013-1627
 

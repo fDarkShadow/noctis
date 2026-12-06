@@ -20,6 +20,7 @@ group "default" {
     "adpeeps-mock",
     "advanced-guestbook-mock",
     "advantech-5152-mock",
+    "advantech-mesr901-mock",
     "advantech-mock",
     "agora-mock",
     "aihs-mock",
@@ -1258,6 +1259,15 @@ target "advantech-5152-mock" {
   context    = "../docker/advantech-5152-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-5152-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advantech-mesr901-mock" {
+  name       = "advantech-mesr901-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advantech-mesr901-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advantech-mesr901-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
