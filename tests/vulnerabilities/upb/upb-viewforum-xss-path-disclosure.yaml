@@ -8,9 +8,9 @@
 #     file or directory in /home/.../forum/textdb.inc.php on line 246
 # (CVE-2005-1616, full path disclosure), and the postorder parameter is
 # written back into the page without escaping (CVE-2005-1614, XSS). The
-# advisory's "SQL injection" in textdb.inc.php through postorder
-# (CVE-2005-1615) has no published reproducer; it is only reported by the
-# version fallback. Every page ends with "Powered by UPB Version : <x.y.z>";
+# exposure of board data through postorder in textdb.inc.php (CVE-2005-1615,
+# "possibly SQL injection" per its record) has no published reproducer; it
+# is only reported by the version fallback. Every page ends with "Powered by UPB Version : <x.y.z>";
 # 1.9.7 fixed the three.
 #
 # Detection, per install dir whose index.php carries the UPB footer, with one
@@ -19,7 +19,10 @@
 #          (not HTML-encoded), i.e. postorder reaches the HTML unescaped.
 #   QoD 75 (CVE-2005-1616) — the page carries the fopen() warning naming
 #          ./db/<random id>_sorted.dat and a server path to textdb.inc.php.
-#   Both can be reported for the same target (independent sinks).
+#   Both can be reported for the same target (independent sinks). When the
+#   unknown id gives no reflection (a board that stops before rendering the
+#   sort links), the XSS probe is repeated once with the first real forum id
+#   linked from index.php.
 #   QoD 70 (all three CVEs) — neither proof fired anywhere, but a footer
 #          reads UPB version < 1.9.7 (display_errors off and a filter on
 #          viewforum.php, for instance).
@@ -118,6 +121,16 @@ steps:
     var_name: probe
     var_value: {status: 0, body: ""}
 
+  - id: init-probe2
+    action: set_var
+    var_name: probe2
+    var_value: {status: 0, body: ""}
+
+  - id: init-real-id
+    action: set_var
+    var_name: real_id
+    var_value: ""
+
   - id: fetch-landing
     action: http_request
     method: GET
@@ -167,6 +180,35 @@ steps:
       } else { "" }
     store_as: hit_xss
 
+  - id: find-real-id
+    action: script
+    condition: 'is_upb == true && hit_xss == ""'
+    code: |
+      let body = if type_of(landing.body) == "string" { landing.body } else { "" };
+      let m = eregmatch("viewforum\\.php\\?id=([0-9]{1,9})", body);
+      if m.len() > 1 && m[1] != sc.fid { m[1] } else { "" }
+    store_as: real_id
+
+  - id: probe-viewforum-real-id
+    action: http_request
+    method: GET
+    path: "{{dir}}/viewforum.php?id={{real_id}}&postorder=%22%3E%3C{{sc.tag}}%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'is_upb == true && hit_xss == "" && real_id != ""'
+    store_as: probe2
+
+  - id: check-xss-real-id
+    action: script
+    condition: 'is_upb == true && hit_xss == "" && real_id != ""'
+    code: |
+      let body = if type_of(probe2.body) == "string" { probe2.body } else { "" };
+      if probe2.status == 200 && stridx(body, sc.raw_tag) >= 0 {
+        (if dir == "" { "/" } else { dir }) + " (forum id " + real_id + ")"
+      } else { "" }
+    store_as: hit_xss
+
   - id: check-pd
     action: script
     condition: 'is_upb == true && hit_pd == ""'
@@ -179,6 +221,8 @@ steps:
     store_as: hit_pd
 
   # ── Findings (run once, after every dir was tried) ────────────────────────
+  # A step carrying its own loop: closes the per-dir loop group above, so the
+  # report steps below run once with the verdicts of all dirs.
   - id: report-once
     action: set_var
     var_name: reported
@@ -201,7 +245,7 @@ steps:
         severity: medium
         confidence_delta: 0.50
         qod: 75
-        evidence: "install dir {{hit_xss}}: viewforum.php?id={{sc.fid}}&postorder=\"><{{sc.tag}}> returned the tag <{{sc.tag}}> unencoded"
+        evidence: "install dir {{hit_xss}}: viewforum.php?postorder=\"><{{sc.tag}}> returned the tag <{{sc.tag}}> unencoded"
 
   - id: report-pd
     action: match
@@ -213,6 +257,8 @@ steps:
         description: "A request to viewforum.php with a random unknown forum id returned a PHP fopen() warning naming the data file built from that id and the server path of textdb.inc.php: the id parameter is used to build a file name without validation and PHP errors are shown to visitors, which discloses the installation path."
         remediation: "Upgrade Ultimate PHP Board to 1.9.7 or later, or replace it: the 1.x branch is no longer maintained. Set display_errors to Off in php.ini."
         cves: [CVE-2005-1616]
+        cvss: 7.5
+        severity: high
         confidence_delta: 0.50
         qod: 75
         evidence: "install dir {{hit_pd}}: viewforum.php?id={{sc.fid}} returned a fopen(./db/{{sc.fid}}_sorted.dat) warning disclosing the server path"

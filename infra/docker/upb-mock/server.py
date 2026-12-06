@@ -17,10 +17,15 @@ Modes (UPB_MODE):
   vuln_quiet   1.9.6, display_errors off: postorder still raw, no warning.
   vuln_blocked 1.9.6 behind a filter that answers 403 on viewforum.php
                (only the version footer is left to go on).
+  vuln_strict  1.9.6 whose viewforum.php stops after the warnings on an
+               unknown id (sort links only rendered for an existing forum).
+  patched_echo 1.9.7 that echoes postorder HTML-encoded (TN: an encoded
+               echo is not XSS).
   patched      1.9.7: id must name an existing forum, postorder is a
                whitelist (DESC/ASC), no warning.
 UPB_DIR (default /upb): install directory ("" = web root).
 """
+import html
 import os
 import re
 import urllib.parse
@@ -30,6 +35,7 @@ from mocklib import serve
 MODE = os.environ.get("UPB_MODE", "patched")
 BASE = os.environ.get("UPB_DIR", "/upb").rstrip("/")
 VERSION = "1.9.6" if MODE.startswith("vuln") else "1.9.7"
+VULN_ERRORS = MODE in ("vuln", "vuln_strict")
 FORUMS = {"1": "General Discussion", "2": "Support"}
 DOCROOT = "/var/www/html" + BASE
 
@@ -74,6 +80,14 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "vuln_blocked":
             self._send(403, "<html><body><h1>Forbidden</h1></body></html>")
             return
+        if MODE == "patched_echo":
+            esc = html.escape(order, quote=True)
+            if fid not in FORUMS:
+                self._send(200, HEAD + f"<tr><td>Forum does not exist (order {esc}).</td></tr>" + FOOTER)
+                return
+            self._send(200, HEAD + f"<tr><td><a href=\"viewforum.php?id={fid}&postorder={esc}\">Topics</a>"
+                       "</td></tr>" + FOOTER)
+            return
         if MODE == "patched":
             if fid not in FORUMS:
                 self._send(200, HEAD + "<tr><td>Forum does not exist.</td></tr>" + FOOTER)
@@ -83,10 +97,13 @@ class Handler(BaseHTTPRequestHandler):
         else:
             order = re.sub(r"(['\"\\])", r"\\\1", order)  # magic_quotes_gpc
         body = HEAD
-        if MODE == "vuln" and fid not in FORUMS:
+        if VULN_ERRORS and fid not in FORUMS:
             body += warn(f"fopen(./db/{fid}_sorted.dat)",
                          ": failed to open stream: No such file or directory", 246)
             body += warn("fclose()", ": supplied argument is not a valid stream resource", 248)
+            if MODE == "vuln_strict":
+                self._send(200, body + "<tr><td>No topics.</td></tr>" + FOOTER)
+                return
         name = FORUMS.get(fid, "")
         body += (f"<tr><td><b>{name}</b> - sort: "
                  f"<a href=\"viewforum.php?id={fid}&postorder={order}\">Topics</a></td></tr>"
