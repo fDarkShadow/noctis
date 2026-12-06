@@ -722,6 +722,7 @@
   "seagull/CVE-2010-3212.yaml": "2ccd8ae2479cecdd0854d0d8365dc37c6fdb3dca6d5821260c4a44dd1e522bcb",
   "sendmail/CVE-1999-0095.yaml": "956731d9f8656ff4fd1163457b91eb21798a2fe8ee88915d189967c6099a709a",
   "seowonintech/CVE-2013-7179.yaml": "a68fec0e7c6edac9e3588960c78682bd4e5bdab2fa3e45486f24aaac162b4b38",
+  "serendipity/CVE-2010-1916.yaml": "e8fae81eccdc21bc06b8264956e5b10b72da1c5ff020b093b58008c7c2addcb4",
   "servicenow/CVE-2024-4879.yaml": "562835f9f4ec18f7e256480a79c4fd0d8e3fcfbb5ffd817f753e83de20b5cbad",
   "servicenow/CVE-2024-5217.yaml": "c16c69f9bb9fab4f830a1feb1a9eb18318f27fceb046f12fe674808d4c6ab5b2",
   "servision/CVE-2015-0930.yaml": "e1e0c45a89893e14ff5bcfaef5b7189ba1565dea9d88d2655a49886e623fc419",

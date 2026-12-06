@@ -2022,6 +2022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
 
+## serendipity-mock
+- serendipity/CVE-2010-1916
+
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
 
