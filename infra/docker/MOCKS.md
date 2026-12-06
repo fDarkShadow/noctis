@@ -147,6 +147,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atomcms-mock
 - atomcms/CVE-2014-4852
 
+## audistat-mock
+- audistat/CVE-2010-1050
+- audistat/CVE-2010-1052
+
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
 
