@@ -980,6 +980,7 @@ group "default" {
     "wso2-29464-mock",
     "wwwboard-mock",
     "wwwcount-mock",
+    "x-news-mock",
     "x11-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
@@ -9719,6 +9720,15 @@ target "wwwcount-mock" {
   context    = "../docker/wwwcount-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wwwcount-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "x-news-mock" {
+  name       = "x-news-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/x-news-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/x-news-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
