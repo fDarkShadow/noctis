@@ -843,6 +843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0197
 - general/finger-exposed
 
+## fishcart-mock
+- fishcart/CVE-2005-1487
+
 ## fitnesse-mock
 - fitnesse/CVE-2014-1216
 

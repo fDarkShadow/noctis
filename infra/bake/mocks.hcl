@@ -265,6 +265,7 @@ group "default" {
     "eyesofnetwork-mock",
     "file-read-honeypot-mock",
     "finger-mock",
+    "fishcart-mock",
     "fitnesse-mock",
     "flashlight-mock",
     "flatchat-mock",
@@ -3300,6 +3301,15 @@ target "finger-mock" {
   context    = "../docker/finger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finger-mock:${variant}"]
+}
+
+target "fishcart-mock" {
+  name       = "fishcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fishcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fishcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "fitnesse-mock" {
