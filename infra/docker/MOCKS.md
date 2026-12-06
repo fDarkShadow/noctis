@@ -3288,6 +3288,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
 
+## zenphoto-mock
+- zenphoto/CVE-2012-0993
+
 ## zeroboard-mock
 - zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities
 
