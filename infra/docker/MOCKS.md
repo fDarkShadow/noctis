@@ -357,6 +357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## centrestack-mock
 - centrestack/CVE-2025-30406
 
+## cgiemail-mock
+- cgiemail/CVE-2002-1652
+
 ## chamilo-mock
 - chamilo/CVE-2023-34960
 

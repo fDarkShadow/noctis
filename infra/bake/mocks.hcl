@@ -115,6 +115,7 @@ group "default" {
     "cctiddly-mock",
     "centreon-mock",
     "centrestack-mock",
+    "cgiemail-mock",
     "chamilo-mock",
     "checkpoint-mock",
     "chipmunk-guestbook-mock",
@@ -2043,6 +2044,15 @@ target "centrestack-mock" {
   context    = "../docker/centrestack-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/centrestack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgiemail-mock" {
+  name       = "cgiemail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgiemail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgiemail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
