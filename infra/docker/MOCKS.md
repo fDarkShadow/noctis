@@ -2127,6 +2127,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
 
+## pfile-mock
+- pfile/CVE-2012-1211
+
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
