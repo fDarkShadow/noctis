@@ -1091,6 +1091,7 @@
   "CVE-2017-3186": {"primary":[9.8],"secondary":[]},
   "CVE-2017-3549": {"primary":[9.1],"secondary":[]},
   "CVE-2017-3599": {"primary":[7.5],"secondary":[]},
+  "CVE-2017-5152": {"primary":[9.1],"secondary":[9.1]},
   "CVE-2017-5521": {"primary":[8.1],"secondary":[8.1]},
   "CVE-2017-5638": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2017-5689": {"primary":[9.8],"secondary":[9.8]},
