@@ -2190,6 +2190,7 @@ target "confluence-ssti-mock" {
   context    = "../docker/confluence-ssti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/confluence-ssti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "consul-mock" {
