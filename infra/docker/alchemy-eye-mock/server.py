@@ -10,6 +10,9 @@ ALCHEMY_MODE:
   vuln      Alchemy Eye 3.0.10 on Windows 2000: "/cgi-bin/../" and
             "/cgi-bin/NUL/../" are refused (403), "/cgi-bin/PRN/../" walks
             out of the CGI directory; system directory \\WINNT.
+  nul       Alchemy Eye 2.6.19 on Windows XP: only "/cgi-bin/NUL/../" walks
+            out (the plain walk and PRN are refused); system directory
+            \\WINDOWS. ("vuln" uses PRN, which 2.7 to 3.0.10 still accept.)
   old       Alchemy Eye 2.0.20 on Windows XP: the plain "/cgi-bin/../" walk
             works; system directory \\WINDOWS.
   decoy     not Alchemy Eye: every path answers HTTP 200 with the net.exe
@@ -45,6 +48,7 @@ PROGRAMS = {"net.exe": NET_USAGE, "ipconfig.exe": IPCONFIG}
 # (version, system directory, CGI prefixes that walk out of /cgi-bin)
 PROFILES = {
     "vuln": ("3.0.10", "WINNT", ("/cgi-bin/PRN/",)),
+    "nul": ("2.6.19", "WINDOWS", ("/cgi-bin/NUL/",)),
     "old": ("2.0.20", "WINDOWS", ("/cgi-bin/",)),
     "patched": ("3.0.10", "WINNT", ()),
     "decoy": ("3.0.10", "WINNT", ()),
