@@ -580,6 +580,7 @@ group "default" {
     "orange-livebox-mock",
     "ortro-mock",
     "oscommerce-mock",
+    "osticket-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
     "owncloud-graphapi-mock",
@@ -6097,6 +6098,15 @@ target "oscommerce-mock" {
   context    = "../docker/oscommerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "osticket-mock" {
+  name       = "osticket-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osticket-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osticket-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
