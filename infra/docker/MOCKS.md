@@ -41,6 +41,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## adobe-aem-mock
 - adobe-aem/CVE-2016-0956
 
+## adpeeps-mock
+- adpeeps/CVE-2009-4939
+- adpeeps/CVE-2009-4943
+
 ## advantech-mock
 - advantech/CVE-2013-1627
 
