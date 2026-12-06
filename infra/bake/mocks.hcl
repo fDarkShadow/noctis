@@ -856,6 +856,7 @@ group "default" {
     "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
+    "webalizer-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
     "webid-mock",
@@ -8518,6 +8519,15 @@ target "web-inf-disclosure-mock" {
   context    = "../docker/web-inf-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webalizer-mock" {
+  name       = "webalizer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webalizer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webalizer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

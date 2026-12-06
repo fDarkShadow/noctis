@@ -2681,6 +2681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-inf-disclosure-mock
 - generic-http/web-inf-descriptor-disclosure
 
+## webalizer-mock
+- webalizer/CVE-2001-0835
+
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
 
