@@ -675,7 +675,7 @@
   "scripteen-image-hosting/CVE-2009-4987.yaml": "0b19981bb7a2cbf84417284e0daef5b3f61ea82716d5c48de4c0829d05e89494",
   "scrutinizer/scrutinizer-uploader-file-upload.yaml": "5323b0b01af14859b63abf6e20eacc3819d5f5f135ff1a486437d719fe74aeee",
   "seagate-blackarmor/seagate-blackarmor-backupmgt-rce.yaml": "0cd3f0b5f169d361eec5f9c82aad3641ae5bf7bac75b710b120098e032b1a895",
-  "seagull/CVE-2010-3212.yaml": "7cd8099850f876d61d0ed3aea1da343815de270bf6c89388624949265906c3a8",
+  "seagull/CVE-2010-3212.yaml": "2ccd8ae2479cecdd0854d0d8365dc37c6fdb3dca6d5821260c4a44dd1e522bcb",
   "sendmail/CVE-1999-0095.yaml": "cb2133a394e02d13b0e5cd3bc8b8a49c1f184b667a3d3beb1ee6903c0b7b644c",
   "seowonintech/CVE-2013-7179.yaml": "a68fec0e7c6edac9e3588960c78682bd4e5bdab2fa3e45486f24aaac162b4b38",
   "servicenow/CVE-2024-4879.yaml": "562835f9f4ec18f7e256480a79c4fd0d8e3fcfbb5ffd817f753e83de20b5cbad",

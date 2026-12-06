@@ -25,8 +25,8 @@ SEAGULL_MODE:
   vuln     the injection above.
   pgsql    vulnerable code on PostgreSQL: /*! … */ is a plain comment there,
            so the timed payload sleeps nowhere — must stay clean.
-  tarpit   not vulnerable: a WAF delaying every request carrying SLEEP by the
-           same 8 s — must stay clean.
+  tarpit   not vulnerable: a WAF delaying every request carrying a non-zero
+           SLEEP by the same 8 s (SLEEP(0) answers at once) — must stay clean.
   patched  frmQuestion cast to an integer before the query.
 """
 import os
@@ -39,7 +39,7 @@ from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("SEAGULL_MODE", "patched")
-DIRS = ("", "/seagull/www", "/Seagull")
+DIRS = ("", "/seagull/www", "/Seagull", "/seagull")
 RESETS = 0
 
 EMAIL_RE = re.compile(r"^[-\w.+]+@(?:[a-z0-9](?:[-a-z0-9]*[a-z0-9])?\.)+[a-z]{2,}$", re.I)
@@ -139,7 +139,7 @@ class Handler(BaseHTTPRequestHandler):
         if rest.rstrip("/") != "/user/password":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
-        if MODE == "tarpit" and "SLEEP" in url.query.upper():
+        if MODE == "tarpit" and re.search(r"SLEEP\(\s*[1-9]", qs.get("frmQuestion", ""), re.I):
             time.sleep(8)
         if qs.get("action") == "retrieve" and qs.get("submitted"):
             email, question, answer = qs.get("frmEmail", ""), qs.get("frmQuestion", ""), qs.get("frmAnswer", "")
