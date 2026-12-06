@@ -93,6 +93,7 @@ group "default" {
     "backwpup-mock",
     "baconmap-mock",
     "bacula-web-mock",
+    "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
     "bblog-mock",
@@ -284,6 +285,7 @@ group "default" {
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
     "dolibarr-mock",
+    "dotcms-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-mock",
     "dragonfly-mock",
@@ -715,6 +717,7 @@ group "default" {
     "openemr-2115-mock",
     "openemr-mock",
     "openforum-mock",
+    "openmeetings-mock",
     "openmrs-mock",
     "opennms-mock",
     "openpro-mock",
@@ -1171,6 +1174,7 @@ group "default" {
     "wp-theme-tuner-mock",
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
+    "wp-wpml-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
     "wso2-29464-mock",
@@ -2035,6 +2039,15 @@ target "bacula-web-mock" {
   context    = "../docker/bacula-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bacula-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bamboo-5229-mock" {
+  name       = "bamboo-5229-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bamboo-5229-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bamboo-5229-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3745,6 +3758,15 @@ target "dolibarr-mock" {
   context    = "../docker/dolibarr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dotcms-mock" {
+  name       = "dotcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7576,6 +7598,15 @@ target "openforum-mock" {
   context    = "../docker/openforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmeetings-mock" {
+  name       = "openmeetings-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmeetings-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmeetings-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11638,6 +11669,15 @@ target "wp-videowhisper-1905-mock" {
   context    = "../docker/wp-videowhisper-1905-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-videowhisper-1905-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-wpml-mock" {
+  name       = "wp-wpml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-wpml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-wpml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

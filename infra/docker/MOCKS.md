@@ -291,6 +291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bacula-web/CVE-2014-8295
 - bacula-web/CVE-2017-15367
 
+## bamboo-5229-mock
+- atlassian-bamboo/CVE-2016-5229
+
 ## barracuda-esg-mock
 - barracuda-esg/CVE-2023-2868
 
@@ -875,6 +878,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dolibarr-mock
 - dolibarr/dolibarr-404-mult-vuln
+
+## dotcms-mock
+- dotcms/CVE-2016-8902
 
 ## dotnetnuke-5117-mock
 - dotnetnuke/CVE-2013-5117
@@ -1502,6 +1508,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - philips-insight/CVE-2015-2882
 
 ## java-rmi-mock
+- java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
 ## jaxcms-mock
@@ -2248,6 +2255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openforum-mock
 - openforum/CVE-2008-7066
 
+## openmeetings-mock
+- openmeetings/CVE-2016-3089
+
 ## openmrs-mock
 - openmrs/CVE-2018-19276
 
@@ -2752,6 +2762,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## redis-mock
 - general/redis-unauthenticated
+- redis/CVE-2016-8339
 - redis/CVE-2022-0543
 
 ## refbase-mock
@@ -3660,6 +3671,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-videowhisper-1905-mock
 - wordpress/CVE-2014-1905
+
+## wp-wpml-mock
+- wordpress/CVE-2015-2315
 
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608
