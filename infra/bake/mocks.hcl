@@ -555,6 +555,7 @@ group "default" {
     "novell-groupwise-1195-mock",
     "novell-groupwise-mock",
     "novell-netware-perl-mock",
+    "novell-web-server-nds-mock",
     "novell-zam-mock",
     "novell-zenworks-mock",
     "nph-publish-mock",
@@ -5909,6 +5910,15 @@ target "novell-netware-perl-mock" {
   context    = "../docker/novell-netware-perl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-netware-perl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-web-server-nds-mock" {
+  name       = "novell-web-server-nds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-web-server-nds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-web-server-nds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
