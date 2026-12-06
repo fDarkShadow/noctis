@@ -6,6 +6,8 @@ NDS_MODE:
   patched   browser unloaded: its URLs answer 404 (default)
   auth      browser still mapped but [Public] has no rights: 401 login challenge
   catchall  every URL answers 200 with the tree-list page (honeypot / catch-all)
+  redirect  every URL except /home answers 302 to /home, which carries the tree list
+  error     the browser URLs answer 500 with an error page quoting "Available NDS Trees"
 NDS_PATH: the one URL the vuln browser is mapped on (default /lcgi).
 """
 import os
@@ -48,6 +50,13 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if MODE == "catchall":
             self._send(200, TREE_PAGE)
+        elif MODE == "redirect" and path != "/home":
+            self._send(302, "", extra={"Location": "/home"})
+        elif MODE == "redirect":
+            self._send(200, TREE_PAGE)
+        elif MODE == "error" and path in BROWSER_PATHS:
+            self._send(500, "<HTML><BODY><H1>500 Server Error</H1>NDSOBJ: could not build "
+                       "Available NDS Trees: no tree found.</BODY></HTML>")
         elif MODE == "vuln" and path == NDS_PATH:
             self._send(200, TREE_PAGE)
         elif MODE == "auth" and path in BROWSER_PATHS:
