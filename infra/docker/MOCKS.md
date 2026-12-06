@@ -3309,6 +3309,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmaid/CVE-2010-1266
 
 ## webmin-mock
+- webmin/CVE-2002-0756
 - webmin/CVE-2019-15107
 
 ## webnms-mock

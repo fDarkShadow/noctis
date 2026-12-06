@@ -9,11 +9,15 @@ Serves HTTP:80 and HTTPS:443 (self-signed), per the noctis mock convention.
 import os
 import re
 import ssl
+from urllib.parse import unquote_plus
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("WEBMIN_MODE", "patched") == "vuln"
+# CVE-2002-0756 login XSS: WEBMIN_XSS=encoded mimics newer builds that HTML-encode the user
+# value (the quote becomes &#39;) while still being a Webmin login page.
+XSS_ENCODED = os.environ.get("WEBMIN_XSS", "") == "encoded"
 
 # `old=test|id` / `expired=2|id` — a pipe inside either password field is the injection.
 _INJECT_RE = re.compile(r"(?:old|expired)=[^&]*\|([^&]+)")
@@ -34,7 +38,26 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _login_xss(self, data):
+        """CVE-2002-0756: failed login page echoes `user` inside value='...'."""
+        m = re.search(r"(?:^|&)user=([^&]*)", data)
+        user = unquote_plus(m.group(1)) if m else ""
+        if VULN_MODE and not XSS_ENCODED:
+            shown = user
+        else:
+            shown = user.replace("&", "&amp;").replace("'", "&#39;").replace("<", "&lt;").replace(">", "&gt;")
+        self._send(
+            200,
+            "<html><head><title>Login to Webmin</title></head><body>Login failed. "
+            "<form action='session_login.cgi' method=post><input name=user value='" + shown + "'>"
+            "<input type=password name=pass></form></body></html>",
+        )
+
     def do_POST(self):
+        if self.path.split("?")[0] == "/session_login.cgi":
+            length = int(self.headers.get("Content-Length", 0) or 0)
+            self._login_xss(self.rfile.read(length).decode("utf-8", "replace") if length else "")
+            return
         if self.path.split("?")[0] != "/password_change.cgi":
             self._send(404, "Not found")
             return
