@@ -618,6 +618,8 @@
   "peoplesoft/CVE-2026-35273.yaml": "0803b1c7c5da266d5a2ad10ebc1728c5acfbb71a55f8c3251770b366497e51e2",
   "peplink-balance/CVE-2017-8835.yaml": "9ee5eee108699ba7571a23bd6ba4f3400280182b807913caa82e50ab76a6de6c",
   "philips-insight/CVE-2015-2882.yaml": "995dbee1711ac0d608f4d5ed47b3859c1d45f9710d5366d48413d6afe6b77fa3",
+  "php-bible-search/CVE-2010-2616.yaml": "6587b8c4ae4f50b3ebdc39551828e16b483b6f92c6872ea2f3eac8c5f95d6762",
+  "php-bible-search/CVE-2010-2617.yaml": "60f3806e98e9ae742a04329e11c0dcde3655534c505d93acfaaa021fd775f180",
   "php-calendar/CVE-2009-3702.yaml": "e6efc6a65babc4eaa7571a830646b8073fb6aad80a5ffb15921eba3b366fc672",
   "php-cgi/CVE-2024-4577.yaml": "c0d66f615b4fc1728847c9c3e83c78ba546ca5a2fe3db7f448ac6c95bb4ee012",
   "php-cgi/php-cgi-query-string-arg-injection.yaml": "da4b9beded9f366bd0fde88e37e5922791adb6cb4d0390e6e6e53f33ec18e4e1",
