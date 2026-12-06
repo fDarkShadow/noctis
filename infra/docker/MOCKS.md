@@ -3150,6 +3150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wificam-mock
 - wificam/CVE-2017-8225
 
+## wikidforum-mock
+- wikidforum/CVE-2012-2099
+
 ## wikiwebhelp-mock
 - wikiwebhelp/CVE-2010-4970
 

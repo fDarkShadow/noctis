@@ -1009,6 +1009,7 @@ group "default" {
     "whd-28987-mock",
     "whd-mock",
     "wificam-mock",
+    "wikidforum-mock",
     "wikiwebhelp-mock",
     "wincc-mock",
     "wing-ftp-mock",
@@ -10043,6 +10044,15 @@ target "wificam-mock" {
   context    = "../docker/wificam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wificam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikidforum-mock" {
+  name       = "wikidforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikidforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikidforum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
