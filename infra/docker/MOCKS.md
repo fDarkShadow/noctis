@@ -1365,6 +1365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loadmaster-mock
 - loadmaster/CVE-2024-1212
 
+## localweb2000-mock
+- localweb2000/localweb2000-multiple-vulns
+
 ## log4shell-45046-mock
 - log4shell/CVE-2021-45046
 

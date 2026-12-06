@@ -1,0 +1,6 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+# No fixed LocalWEB2000 release exists: the clean target is another web
+# server (same file layout, traversal confined, Server header not LocalWEB2000).
+ENV LOCALWEB_MODE=patched
+ENV LOCALWEB_SERVER=Apache/2.4.62

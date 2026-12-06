@@ -1,0 +1,10 @@
+---
+- name: "LocalWEB2000 — directory traversal (CVE-2001-0189) and protected-file bypass (CVE-2002-0897)"
+  hosts: localweb2000_multiple_vulns
+  gather_facts: false
+  vars:
+    cve_id: "localweb2000-multiple-vulns"
+    expected_cves: ["CVE-2001-0189", "CVE-2002-0897"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/localweb2000/localweb2000-multiple-vulns.yaml"
+  roles:
+    - common_docker
