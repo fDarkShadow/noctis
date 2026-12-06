@@ -207,6 +207,7 @@ group "default" {
     "csnews-mock",
     "csp-mysql-user-manager-mock",
     "ctek-skyrouter-mock",
+    "cubecart-mock",
     "cucm-3315-mock",
     "cucm-mock",
     "cups-mock",
@@ -2991,6 +2992,15 @@ target "ctek-skyrouter-mock" {
   context    = "../docker/ctek-skyrouter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ctek-skyrouter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cubecart-mock" {
+  name       = "cubecart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubecart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubecart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
