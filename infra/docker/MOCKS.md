@@ -151,6 +151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
 
+## av-arcade-mock
+- av-arcade/CVE-2010-2933
+
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
 
