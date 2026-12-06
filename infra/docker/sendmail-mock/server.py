@@ -10,6 +10,9 @@ vuln:    Sendmail 5.x — HELO only (no ESMTP), DEBUG answers "200 Debug set" an
 patched: Sendmail 8.x — DEBUG is "500 5.5.1 Command unrecognized" and a
          program recipient is refused ("550 5.7.1 Cannot mail directly to
          programs"). Nothing is ever executed.
+wiz:     Sendmail 5.x with WIZ enabled: WIZ answers
+         "250 Please pass, oh mighty wizard" (CVE-1999-0145).
+wizall:  relay that answers 250 to every command — must produce no finding.
 smtpdebug: Sendmail 8.x built with -DSMTPDEBUG — DEBUG answers
          "200 2.0.0 Debug set" but program recipients are still refused.
          Must produce no finding (inventory host *_smtpdebug).
@@ -25,6 +28,8 @@ import uuid
 MODE = os.environ.get("SENDMAIL_MODE", "patched")
 VULN = MODE == "vuln"
 SMTPDEBUG = MODE == "smtpdebug"
+WIZ = MODE == "wiz"          # CVE-1999-0145: WIZ answers 250, no ESMTP
+WIZALL = MODE == "wizall"    # relay answering 250 to every line (control must reject it)
 PORT = int(os.environ.get("SMTP_PORT", "25"))
 HOSTNAME = "mail.noctis-mock"
 
@@ -63,7 +68,7 @@ def deliver(sender, prog, body_lines):
 
 
 def handle(conn):
-    if VULN:
+    if VULN or WIZ or WIZALL:
         greeting = f"220 {HOSTNAME} Sendmail 5.61/1.2 ready at Sat, 3 Dec 88 00:00:00 GMT\r\n"
     else:
         greeting = f"220 {HOSTNAME} ESMTP Sendmail 8.18.1/8.18.1; Fri, 4 Dec 2026 00:00:00 GMT\r\n"
@@ -80,7 +85,11 @@ def handle(conn):
             cmd = line.decode("utf-8", "replace").rstrip("\r\n")
             upper = cmd.upper()
             verb = upper.split(" ", 1)[0]
-            if verb == "HELO":
+            if WIZALL and verb != "QUIT":
+                conn.sendall(b"250 OK\r\n")
+            elif WIZ and verb == "WIZ":
+                conn.sendall(b"250 Please pass, oh mighty wizard\r\n")
+            elif verb == "HELO":
                 conn.sendall(f"250 {HOSTNAME} Hello noctis.test, pleased to meet you\r\n".encode())
             elif verb == "EHLO":
                 if VULN:
