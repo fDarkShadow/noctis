@@ -7,7 +7,9 @@
 #                        include ("./com/$com/$cid/$id.txt");
 #                        include ("$template/footer.php");
 #   template/wm025/footer.php   ... include ("$modules"); ... include ("$copyright"); ...
-#     ($copyright only comes from the request with register_globals on.)
+#     ($copyright / $modules only come from the request when footer.php is
+#     requested directly with register_globals on: through cArticle.php,
+#     config/variables.php sets them to ./include/copyright.php / modules.php.)
 # include() prints a file with no PHP tags as-is; a failed include only warns
 # (display_errors off here), so the page around it is still sent with 200.
 #
@@ -118,7 +120,7 @@ def nul(path, old_php):
 
 def footer(params, regglobals):
     copyright_ = params.get("copyright", "") if regglobals else ""
-    modules = params.get("modules", "") if regglobals else ""
+    modules = params.get("modules", "") if regglobals else ""  # direct request only
     old = MODE in ("vuln", "noarticle")
     return (FOOT_HEAD + (include(nul(modules, old)) or "") + FOOT_MID
             + (include(nul(copyright_, old)) or "") + FOOT_TAIL)
@@ -166,7 +168,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "patched":
             com, cid, id_ = (re.sub(r"[^A-Za-z0-9_]", "", v) for v in (com, cid, id_))
         path = nul("./com/%s/%s/%s.txt" % (com, cid, id_), MODE == "vuln")
-        self._send(200, TOP + (include(path) or "") + footer(params, regglobals))
+        # config/variables.php fixes $copyright / $modules for cArticle.php.
+        self._send(200, TOP + (include(path) or "") + footer({}, False))
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
