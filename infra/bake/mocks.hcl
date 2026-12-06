@@ -282,6 +282,7 @@ group "default" {
     "ds3-authserver-mock",
     "e107-mock",
     "easycafe-mock",
+    "eclime-mock",
     "efront-mock",
     "eftp-mock",
     "egroupware-mock",
@@ -3657,6 +3658,15 @@ target "easycafe-mock" {
   context    = "../docker/easycafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easycafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eclime-mock" {
+  name       = "eclime-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eclime-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eclime-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

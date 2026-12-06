@@ -871,6 +871,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
+## eclime-mock
+- eclime/CVE-2010-4851
+- eclime/CVE-2010-4852
+
 ## efront-mock
 - efront/CVE-2010-1918
 
