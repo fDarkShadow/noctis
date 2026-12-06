@@ -6,6 +6,7 @@ CONTEC_MODE:
   vuln_form    same, the user page also carries an add-user form (password field).
   patched      /content/user.php answers a login page with the same layout
                (class="list home" header, password field).
+  patched_split  same login page, its password <input> tag split over two lines.
   redirect     /content/user.php redirects to the login page (302).
   catchall     every path answers 200 with the controller layout — TN.
 """
@@ -63,6 +64,9 @@ Password: <input type="password" name="password">
 </html>
 """
 
+LOGIN_SPLIT = LOGIN.replace('<input type="password" name="password">',
+                            '<input name="password"\n       type="password">')
+
 SMARTHOME = HEAD + """<div class="content"><h2>Rooms</h2></div>
 </body>
 </html>
@@ -92,6 +96,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, USERS.replace("%FORM%", ""))
         elif path == "/content/user.php" and MODE == "vuln_form":
             self._send(200, USERS.replace("%FORM%", ADD_FORM))
+        elif path == "/content/user.php" and MODE == "patched_split":
+            self._send(200, LOGIN_SPLIT)
         elif path == "/content/user.php" and MODE == "redirect":
             self._send(302, "", extra={"Location": "/content/login.php"})
         elif path in ("/content/user.php", "/content/login.php"):
