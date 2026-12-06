@@ -127,6 +127,7 @@ mod tests {
             cvss: Some(10.0),
             category: Some("injection".to_string()),
             services: vec![],
+            ports: vec![],
             requires_credentials: false,
             includes: vec![],
             vars: IndexMap::new(),

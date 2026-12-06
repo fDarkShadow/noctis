@@ -495,7 +495,7 @@
   "microsoft-iis/w3who-dll-xss-overflow.yaml": "c0c4620480214e3fe621637b0fda5bb81901a389722183ac53bab4bae79b5939",
   "microsoft-omi/CVE-2021-38647.yaml": "5cbf9902d2edff38381d11a87ed8fef1c38cf09ff4e59f4df8b131bb327e8a5b",
   "microsoft-ssrs/CVE-2020-0618.yaml": "188e2d74c3ca7df6f7eab030784569d0fee58065955b71b7d2ea73c84186aad5",
-  "mikrotik/CVE-2018-14847.yaml": "45b97ba6f9c8d12e1b7053a74606898b1fe835cd9c481f2d9dcd8436c671454f",
+  "mikrotik/CVE-2018-14847.yaml": "e8541b7c08f3a13f260d590b38d44d8b6e54b06092ec855721ccc4e4c4eb6f2d",
   "milesight/CVE-2016-2359.yaml": "5764b6d206b0928065ecaa2cd6d875fcd4b5645c00e7411edcba895b44c7544a",
   "minio/CVE-2023-28432.yaml": "e50b110cd9e983cdfbdf0d4f2d8c1958220fce6de6daabb8dd3ae325621acff1",
   "mirth-connect/CVE-2023-43208.yaml": "66c177a0ca9de3470f4195410bd7b306c7870c3c9f80932e2dc21e44ab925ceb",

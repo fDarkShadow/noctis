@@ -249,6 +249,7 @@ mod tests {
             cvss: None,
             category: None,
             services: vec![],
+            ports: vec![],
             requires_credentials: false,
             includes: vec![],
             vars: IndexMap::new(),

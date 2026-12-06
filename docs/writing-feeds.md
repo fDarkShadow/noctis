@@ -23,6 +23,8 @@ severity: critical          # info | low | medium | high | critical
 confidence_base: 0.50       # raised by confidence_delta on match
 tags: [elasticsearch, unauthenticated, exposure]
 services: [http, https]     # nmap service names — [] = run on all ports
+# ports: [8291]             # optional: also run on these TCP ports, whatever service name
+#                           # the scanner gave them (e.g. Winbox, reported as `unknown`)
 author: noctis
 version: "1.0.0"
 
