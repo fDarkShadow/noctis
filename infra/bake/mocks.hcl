@@ -18,6 +18,7 @@ group "default" {
     "adobe-aem-mock",
     "adpeeps-mock",
     "advantech-mock",
+    "agora-mock",
     "aihs-mock",
     "aiocp-mock",
     "airflow-13927-mock",
@@ -1168,6 +1169,15 @@ target "advantech-mock" {
   context    = "../docker/advantech-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "agora-mock" {
+  name       = "agora-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/agora-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/agora-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
