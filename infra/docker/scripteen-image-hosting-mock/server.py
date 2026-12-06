@@ -8,6 +8,7 @@ SCRIPTEEN_MODE:
   open      admin/ serves the dashboard to everyone (no cookie check at all) — TN:
             the cookie is not what grants access, the control sees the page too.
   catchall  every path answers the dashboard page — TN.
+  vuln_nofooter  vuln, "Powered by" footer removed from every page.
 SCRIPTEEN_DIR: install prefix (default "" = web root).
 """
 import os
@@ -16,11 +17,14 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("SCRIPTEEN_MODE", "patched")
+NOFOOTER = MODE == "vuln_nofooter"
+if NOFOOTER:
+    MODE = "vuln"
 DIR = os.environ.get("SCRIPTEEN_DIR", "").rstrip("/")
 VERSION = "2.4" if MODE == "patched" else "2.3"
 
 FOOTER = ('<div id="footer">Powered by <a href="http://www.scripteen.com/">'
-          'Scripteen Free Image Hosting Script</a> V %s</div>' % VERSION)
+          'Scripteen Free Image Hosting Script</a> V %s</div>' % VERSION) if not NOFOOTER else ""
 
 LOGIN = """<html>
 <head><title>Free Image Hosting - Login</title></head>
