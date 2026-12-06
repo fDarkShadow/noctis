@@ -192,6 +192,7 @@ group "default" {
     "dasan-gpon-10562-mock",
     "datum-psm-mock",
     "dd-wrt-mock",
+    "delegate-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
     "desknow-mock",
@@ -2716,6 +2717,15 @@ target "dd-wrt-mock" {
   context    = "../docker/dd-wrt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dd-wrt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "delegate-mock" {
+  name       = "delegate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/delegate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/delegate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
