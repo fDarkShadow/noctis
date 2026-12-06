@@ -1013,6 +1013,7 @@
   "CVE-2015-1000012": {"primary":[7.5],"secondary":[]},
   "CVE-2015-1158": {"primary":[],"secondary":[]},
   "CVE-2015-1159": {"primary":[],"secondary":[]},
+  "CVE-2015-1363": {"primary":[],"secondary":[]},
   "CVE-2015-1427": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2015-1471": {"primary":[],"secondary":[]},
   "CVE-2015-1503": {"primary":[7.5],"secondary":[]},
