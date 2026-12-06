@@ -775,6 +775,7 @@ group "default" {
     "phplistpro-mock",
     "phplive-mock",
     "phpmailer-10033-mock",
+    "phpmyadmin-2505-mock",
     "phpmyadmin-5159-mock",
     "phpmyadmin-mock",
     "phpmyagenda-mock",
@@ -8060,6 +8061,15 @@ target "phpmailer-10033-mock" {
   context    = "../docker/phpmailer-10033-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmailer-10033-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyadmin-2505-mock" {
+  name       = "phpmyadmin-2505-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-2505-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-2505-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
