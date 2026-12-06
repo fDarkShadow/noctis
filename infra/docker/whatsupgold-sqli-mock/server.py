@@ -6,15 +6,15 @@ WHATSUPGOLD_SQLI_MODE:
            "';WAITFOR DELAY '0:0:N'" holds the reply N seconds.
   patched  classId is a bound parameter: no delay, same reply.
   tarpit   patched, behind a WAF that holds every request carrying a quote
-           in classId by the same 8 s (constant delay, must stay clean).
+           in classId by the same 3 s (constant delay under the feed's 5 s
+           baseline cap, so the delay differential is what must keep it clean).
 
 A write in the injected SQL (UPDATE/INSERT/DELETE…) or any POST to the
 JMXSecurity settings page marks the mock "written": from then on vuln mode
 stops delaying, so a feed that writes to the target fails its TP host.
 """
 import json, os, re, threading, time
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from socketserver import ThreadingMixIn
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("WHATSUPGOLD_SQLI_MODE", "patched")
@@ -24,10 +24,6 @@ _written = False
 
 WAIT_RE = re.compile(r"^[0-9A-Fa-f-]*';\s*WAITFOR\s+DELAY\s+'0:0:(\d{1,2})'\s*;?\s*--", re.I)
 WRITE_RE = re.compile(r"\b(UPDATE|INSERT|DELETE|DROP|ALTER|EXEC|TRUNCATE|MERGE|CREATE)\b", re.I)
-
-
-class ThreadingHTTPServer(ThreadingMixIn, HTTPServer):
-    daemon_threads = True
 
 
 def _read_body(handler):
@@ -81,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
             if m and not written:
                 time.sleep(int(m.group(1)))
         elif MODE == "tarpit" and "'" in class_id:
-            time.sleep(8)
+            time.sleep(3)
 
         self._send(200, "false")
 
