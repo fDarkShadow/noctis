@@ -52,6 +52,7 @@ group "default" {
     "av-arcade-mock",
     "aviatrix-mock",
     "avtech-dvr-mock",
+    "awcm-mock",
     "awstats-mock",
     "awstats-totals-mock",
     "axis-camera-mock",
@@ -1333,6 +1334,15 @@ target "avtech-dvr-mock" {
   context    = "../docker/avtech-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avtech-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awcm-mock" {
+  name       = "awcm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awcm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awcm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
