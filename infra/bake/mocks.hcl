@@ -558,6 +558,7 @@ group "default" {
     "php-fusion-mock",
     "php-nuke-mock",
     "php-quick-arcade-mock",
+    "phpaacms-mock",
     "phpcdb-mock",
     "phpdatingclub-mock",
     "phpgenealogie-mock",
@@ -5805,6 +5806,15 @@ target "php-quick-arcade-mock" {
   context    = "../docker/php-quick-arcade-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-quick-arcade-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpaacms-mock" {
+  name       = "phpaacms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpaacms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpaacms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
