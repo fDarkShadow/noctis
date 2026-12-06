@@ -1111,6 +1111,7 @@ group "default" {
     "webmaid-mock",
     "webmin-mock",
     "webnms-mock",
+    "webshop-hun-mock",
     "websphere-mock",
     "webtitan-mock",
     "whatsupgold-2531-mock",
@@ -11082,6 +11083,15 @@ target "webnms-mock" {
   context    = "../docker/webnms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webnms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webshop-hun-mock" {
+  name       = "webshop-hun-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webshop-hun-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webshop-hun-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
