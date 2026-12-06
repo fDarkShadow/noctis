@@ -592,6 +592,7 @@
   "CVE-2011-4902": {"primary":[6.5],"secondary":[]},
   "CVE-2011-4903": {"primary":[6.1],"secondary":[]},
   "CVE-2011-5010": {"primary":[],"secondary":[]},
+  "CVE-2011-5073": {"primary":[],"secondary":[]},
   "CVE-2011-5228": {"primary":[],"secondary":[]},
   "CVE-2011-5229": {"primary":[],"secondary":[]},
   "CVE-2011-5325": {"primary":[7.5],"secondary":[]},

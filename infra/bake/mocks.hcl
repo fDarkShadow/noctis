@@ -813,6 +813,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
+    "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
     "siteengine-mock",
@@ -8293,6 +8294,15 @@ target "simplehrm-mock" {
   context    = "../docker/simplehrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simplehrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sit-mock" {
+  name       = "sit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

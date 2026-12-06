@@ -2547,6 +2547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simplehrm-mock
 - simplehrm/CVE-2013-2498
 
+## sit-mock
+- support-incident-tracker/CVE-2011-5073
+
 ## site2nite-boat-classifieds-mock
 - site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli
 
