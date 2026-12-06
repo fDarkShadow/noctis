@@ -2201,6 +2201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trustport-webfilter-mock
 - trustport/CVE-2013-5301
 
+## turnkeyforms-classifieds-mock
+- turnkeyforms-classifieds/CVE-2008-6302
+
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
