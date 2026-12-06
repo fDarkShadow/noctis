@@ -21,6 +21,7 @@ FREEPBX_AUTHTYPE=database (default none): like FreePBX's default GUI auth, the
 """
 import base64
 import hashlib
+import html
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -215,6 +216,14 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, PAGE.format(nav="", content="<h2>FreePBX Administration</h2>"))
             else:
                 self._send(*res)
+            return
+        if (path == ROOT and "login=" in query) or path == "/panel/index_amp.php":
+            q = parse_qs(query, keep_blank_values=True)
+            val = q.get("login" if path == ROOT else "context", [""])[0]
+            # CVE-2012-4870: vulnerable releases echo the parameter raw; fixed ones escape it.
+            shown = val if VULN_MODE else html.escape(val)
+            attr = "'" if path == ROOT else '"'
+            self._send(200, PAGE.format(nav="", content=f"<form action={attr}x{attr} value={attr}{shown}{attr}>{shown}</form>"))
             return
         if path in ("/recordings/", ROOT):
             cookie = get_cookie(self.headers.get("Cookie"), "ari_auth")
