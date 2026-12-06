@@ -1980,6 +1980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitecore-mock
 - sitecore/CVE-2021-42237
 
+## sitex-mock
+- sitex/CVE-2009-1846
+
 ## skalinks-mock
 - skalinks/CVE-2009-0451
 

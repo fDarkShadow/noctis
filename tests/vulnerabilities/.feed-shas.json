@@ -706,6 +706,7 @@
   "simplehrm/CVE-2013-2498.yaml": "58b77bd471b441936ecab19d5c90d4d50518031edcb1e1f54047ef687eac42f0",
   "site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli.yaml": "b2449a83469ece7a6a3f044af6604b717714b4d424a210a716b9e528107595b1",
   "sitecore/CVE-2021-42237.yaml": "4fb7f0ad6c57b59d89002b54d4fe7d2c433d06453df359b6f4b12b0e293b74a1",
+  "sitex/CVE-2009-1846.yaml": "c1eea2ec1e6b82eae9ac08a2f9edccadb87917e3c7f6a82096b9a0536aa06859",
   "skalinks/CVE-2009-0451.yaml": "d541851bc4ec5282a248265a86d9a3a34e028371954612916df2c6e7740377b2",
   "skybox-view/CVE-2014-2084.yaml": "ca2ddb9ec0592e52745f7a43b3697b2b09e4b77305ae8e4fedf6cd109a0f1308",
   "smartermail/CVE-2025-52691.yaml": "118a944c01ba94cfda676a518c78e2ef8316667a534a05f3598d5850707894bd",

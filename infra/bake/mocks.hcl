@@ -642,6 +642,7 @@ group "default" {
     "simplehrm-mock",
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
+    "sitex-mock",
     "skalinks-mock",
     "skybox-view-mock",
     "smartermail-52691-mock",
@@ -6533,6 +6534,15 @@ target "sitecore-mock" {
   context    = "../docker/sitecore-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitecore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitex-mock" {
+  name       = "sitex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitex-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
