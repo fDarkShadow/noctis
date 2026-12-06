@@ -694,6 +694,7 @@
   "merak-webmail/CVE-2015-1503.yaml": "d0c2deffe70b0aded845592d6f30eea3c7e0cd1f7562ec1bb5b68559e7ebb6a8",
   "mercur/CVE-2006-1255.yaml": "425ecec4d1ee61a224cbdffd9395ef45d8668ab3b79300acb707898e68d1d6db",
   "metabase/CVE-2021-41277.yaml": "e55ee8aa7e3edde1ffa56f7546230cc2f0eee20bc4ce07199edeb5174a51a453",
+  "meteocontrol-weblog/CVE-2016-2296.yaml": "a3248ef5f6dbd01d4561383664e7e85db36da7471913b37f7c61cb63343b5aaa",
   "micollab/CVE-2024-41713.yaml": "1e4a47f1a6e4687f483091f1e4cddcdad6c2cec6cf45a2ab1827da814669a510",
   "microfocus-obr/CVE-2021-22502.yaml": "9ffd6446e190894b1165a797e7a2f6049eefcf9f0842a9fb702bab87bd315e99",
   "microsoft-httpsys/CVE-2015-1635.yaml": "2f5c24144fa16de328ddc4d71a6c6cfa51cf1d07045254939490d7a0a40516f0",

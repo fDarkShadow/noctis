@@ -612,6 +612,7 @@ group "default" {
     "merak-webmail-mock",
     "mercur-imap-mock",
     "metabase-mock",
+    "meteocontrol-weblog-mock",
     "micollab-mock",
     "microfocus-obr-22502-mock",
     "microsoft-httpsys-1635-mock",
@@ -6674,6 +6675,15 @@ target "metabase-mock" {
   context    = "../docker/metabase-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metabase-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "meteocontrol-weblog-mock" {
+  name       = "meteocontrol-weblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/meteocontrol-weblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/meteocontrol-weblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
