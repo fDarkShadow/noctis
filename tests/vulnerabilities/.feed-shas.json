@@ -734,7 +734,7 @@
   "sami-http/CVE-2004-0292.yaml": "4e0100f483b6894ed6e2be793b726e938c51732e5c72e9505723b3a8f1f4548c",
   "samsung-dvr/web-viewer-cookie-auth-bypass.yaml": "9baba2ddde42c04d7b7c17060a3b483296bc7e051ca9382b85409661eb0f02ac",
   "samsung-srn/CVE-2015-8279.yaml": "d7d1627113da1c15794654fbcc7f1152d7ee6781bd02ec4eee748b62a5bc886e",
-  "sangoma-nsc/CVE-2017-17430.yaml": "92233e660212341c30a02869cdb76cc2495f2f05ea757ba6a49f7df4491f1680",
+  "sangoma-nsc/CVE-2017-17430.yaml": "fd903518c9a90a57fa157ccdc33e38b4e314d6cb5d5b0a6f0136506aa1e96dbb",
   "sap-netweaver/CVE-2025-31324.yaml": "3ea8f3da81924b73c1bb5f8d8b5674e2f320c71521ef778de9ae4ed1337bf749",
   "sap-netweaver/webdynpro-unauth-user-disclosure.yaml": "2eeb5c30af475deed7a9546e1e64701feef44895ad2b9e439875d4864d9d148f",
   "sap-solman/CVE-2020-6207.yaml": "30130b51683bc75ad1153ac01a14297c80e2437db44310758cc324230847cf9d",
