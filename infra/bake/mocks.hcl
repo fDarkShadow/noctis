@@ -198,6 +198,7 @@ group "default" {
     "cpanel-whm-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
+    "cre-loaded-mock",
     "crestron-airmedia-3929-mock",
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
@@ -2908,6 +2909,15 @@ target "craftcms-mock" {
   context    = "../docker/craftcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/craftcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cre-loaded-mock" {
+  name       = "cre-loaded-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cre-loaded-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cre-loaded-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
