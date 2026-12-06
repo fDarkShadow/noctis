@@ -1,9 +1,0 @@
-- name: "ASP-DEv XM Events Diary — cat SQL Injection and diary.mdb Disclosure"
-  hosts: xm_events_diary
-  gather_facts: false
-  vars:
-    cve_id: "xm-events-diary-sqli-mdb-disclosure"
-    expected_cves: ["CVE-2008-5923", "CVE-2008-5924", "CVE-2008-5925"]
-    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xm-events-diary/xm-events-diary-sqli-mdb-disclosure.yaml"
-  roles:
-    - common_docker

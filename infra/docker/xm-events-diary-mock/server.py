@@ -17,6 +17,10 @@ DIARY_MODE:
   patched  — quotes doubled before splicing, diary.mdb answers 404
   noisy    — TN: every listing page shows the JET error, whatever the input
              (broken install); diary.mdb answers 404
+  numeric  — cat spliced UNQUOTED (WHERE id=<cat>): a lone quote gives the
+             unterminated-string error, a doubled one "missing operator"
+  waf      — TN: like vuln, but a WAF answers 403 to any doubled quote, so the
+             control never reaches the application
 DIARY_DIR  — install directory (default /diary; "" = web root)
 """
 import os
@@ -41,10 +45,14 @@ MDB = b"\x00\x01\x00\x00Standard Jet DB\x00\x01\x00\x00\x00" + bytes(range(256))
 
 
 def jet_error(where, page):
+    # JET: an odd number of quotes leaves a string open; anything else that
+    # fails to parse is reported as a missing operator.
+    kind = "Syntax error in string in query expression" if where.count("'") % 2 else \
+        "Syntax error (missing operator) in query expression"
     return (
         '<font face="Arial" size=2>\n<p>Microsoft JET Database Engine</font> '
         "<font face=\"Arial\" size=2>error '80040e14'</font>\n<p>\n"
-        '<font face="Arial" size=2>Syntax error in string in query expression '
+        '<font face="Arial" size=2>' + kind + ' '
         "'" + where + "'.</font>\n<p>\n"
         '<font face="Arial" size=2>' + page + "</font><font face=\"Arial\" size=2>, line 42</font>\n"
     )
@@ -70,13 +78,16 @@ class Handler(BaseHTTPRequestHandler):
         head = "<html><head><title>XM Events Diary</title></head><body><h1>Events Diary</h1>\n"
         foot = "<hr><small>" + FOOTER + "</small></body></html>\n"
         if MODE == "noisy":
-            return 500, head + jet_error("category='work'", page)
+            return 500, head + jet_error("category='o'brien'", page)
         if cat is None:
             rows = DB.execute("SELECT title, edate FROM events ORDER BY edate").fetchall()
         else:
-            if MODE != "vuln":
-                cat = cat.replace("'", "''")
-            where = "category='" + cat + "'"
+            if MODE == "numeric":
+                where = "id=" + cat
+            else:
+                if MODE not in ("vuln", "waf"):
+                    cat = cat.replace("'", "''")
+                where = "category='" + cat + "'"
             try:
                 rows = DB.execute("SELECT title, edate FROM events WHERE " + where + " ORDER BY edate").fetchall()
             except sqlite3.Error:
@@ -90,6 +101,8 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path
         qs = urllib.parse.parse_qs(url.query, keep_blank_values=True)
         cat = qs["cat"][0] if "cat" in qs else None
+        if MODE == "waf" and cat is not None and "''" in cat:
+            return self._send(403, "<html><body><h1>403 Forbidden</h1>Request blocked.</body></html>")
         pages = {BASE + "/default.asp", BASE + "/diary_viewC.asp"}
         if BASE == "":
             pages.add("/")
@@ -97,7 +110,7 @@ class Handler(BaseHTTPRequestHandler):
             page = path if path != "/" else "/default.asp"
             code, body = self._listing(page, cat)
             return self._send(code, body)
-        if path.lower() == (BASE + "/diary.mdb").lower() and MODE == "vuln":
+        if path.lower() == (BASE + "/diary.mdb").lower() and MODE in ("vuln", "numeric", "waf"):
             rng = self.headers.get("Range", "")
             if rng.startswith("bytes="):
                 a, _, b = rng[6:].partition("-")
