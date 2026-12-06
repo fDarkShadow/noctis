@@ -9,6 +9,8 @@ Patched: the traversal is rejected and a benign Velocity/400 error is returned
 with no file contents.
 """
 import os
+import posixpath
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -46,9 +48,21 @@ class Handler(BaseHTTPRequestHandler):
             # The Widget Connector traversal keys off a `_template` value that
             # walks out of the Velocity templates directory to a target file.
             is_traversal = '"_template"' in body and "../" in body
-            if VULN_MODE and is_traversal:
+            m = re.search(r'"_template"\s*:\s*"([^"]*)"', body)
+            target = posixpath.normpath(posixpath.join(
+                "/opt/atlassian/confluence/confluence/WEB-INF/classes/templates",
+                m.group(1))) if m else ""
+            if VULN_MODE and is_traversal and target == "/etc/passwd":
                 # Vulnerable: the requested file is resolved and reflected.
                 self._send(200, ETC_PASSWD)
+            elif VULN_MODE and is_traversal:
+                # Vulnerable, file absent (absent-file control): Velocity
+                # cannot load the template, no file content.
+                err = (
+                    '{"errorMessages":["Unable to render the macro: '
+                    'template could not be found"],"successfulMacros":[]}'
+                )
+                self._send(400, err, ct="application/json")
             else:
                 # Patched: traversal blocked, generic Velocity render error.
                 err = (
