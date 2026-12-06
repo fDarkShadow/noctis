@@ -74,6 +74,17 @@ fn map_strings(v: &serde_json::Value, map: &impl Fn(&str) -> String) -> serde_js
                 .map(|(k, x)| (map(k), map_strings(x, map)))
                 .collect(),
         ),
+        // A number leaf can spell a numeric password (`1234`): keep it as a
+        // number unless redaction changed its text.
+        Value::Number(n) => {
+            let text = n.to_string();
+            let mapped = map(&text);
+            if mapped == text {
+                v.clone()
+            } else {
+                Value::String(mapped)
+            }
+        }
         other => other.clone(),
     }
 }

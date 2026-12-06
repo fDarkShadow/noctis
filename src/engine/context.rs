@@ -431,6 +431,17 @@ mod tests {
     }
 
     #[test]
+    fn render_redacted_masks_a_numeric_password_in_a_json_number() {
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(Some("u"), Some("1234"), None)));
+        ctx.set("r", serde_json::json!({"pin": 1234, "n": 5}));
+        assert_eq!(
+            ctx.render_redacted("{{r}}"),
+            r#"{"n":5,"pin":"<redacted>"}"#
+        );
+    }
+
+    #[test]
     fn long_secret_is_masked_anywhere() {
         let mut ctx = Context::new("h", Some(80), "http", None);
         ctx.inject_credentials(Some(&creds(None, Some("s3cretPassw0rd"), None)));
