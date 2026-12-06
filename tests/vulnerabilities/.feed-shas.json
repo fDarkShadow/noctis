@@ -448,6 +448,7 @@
   "iball/iball-baton-password-cgi-auth-bypass.yaml": "859a17ce4a297dcc94844ba1cb61e2d3831ae77cbace63b089a20d1682480469",
   "ibill/CVE-2001-0839.yaml": "ffd2b2190fb97dba5b72fd4b4ad751831956c73be51333a86a98f083a12e94ea",
   "ibm-platform-symphony/CVE-2013-5400.yaml": "365f03fa16c4056cacf6e7203503ab6cf90334d3d4986cdfee0152ad1330213a",
+  "iboutique/CVE-2012-4039.yaml": "e9a5919b8e5123c6d21a5bdec49bd34824a6bd4fa3f9187213f73898e86c0347",
   "ibproarcade/CVE-2004-1430.yaml": "feebfc6d9d1138e50450409889ba3b88bef331eb2801bf24dfeb4081a4333f31",
   "icingaweb2/CVE-2022-24716.yaml": "42c1c3cfaa60e154ad7a2b8e7d8f2b4f3dff6b04743c7b98114fa066f92e3ea2",
   "idealbb/CVE-2004-2207.yaml": "10d882ee849d15eed1cf93d86cb1abb8ec9887c1f14fda5fb17fc4ca0c852013",
