@@ -821,6 +821,7 @@
   "php-fusion/CVE-2009-4889.yaml": "b4c4696b58e12337a3cb8a32036a71d65b1732351ea9e1d6a1264665a017d6b9",
   "php-fusion/CVE-2020-24949.yaml": "9983fb8d10e79caa2130a7d1700be8bf8aac8d4c753e2ac1154ccedccac778c5",
   "php-fusion/php-fusion-6-00-110-sqli.yaml": "226d05a22c1986bdbb3857f47b2a143fb03c3006fe2810cdcfafec9381c81735",
+  "php-inventory/CVE-2009-4597.yaml": "d1ac03642e4e3aea280729270869521eda2b39fda8291b8c92ffabe3fd9f42b5",
   "php-nuke/CVE-2001-0320.yaml": "b92fe7eb0731d7b738d3f6982453e811668b1981ec33418c0d4979b3ec59c562",
   "php-nuke/CVE-2001-1032.yaml": "e2f86e9adcd69a7b98695cce52fb00991e70160612c0b6c1cd9d1a9634a622cb",
   "php-quick-arcade/php-quick-arcade-sqli-xss.yaml": "95df8698481fbb336867ac0586f916bf7096d2d8656a456bf83bccda875beae6",
