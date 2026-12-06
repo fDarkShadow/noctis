@@ -14,8 +14,9 @@ an entry.
 SELENA_MODE
   vuln     guestbook.cgi 3.0 defaults: no filter, so a complete
            <!--#echo … --> SSI directive comes back intact.
-  patched  the CERT VB-97.02 fix: complete <!-- … --> comments removed
-           from every field, plus $allow_html = no (tags stripped).
+  patched  a fixed copy: complete <!-- … --> comments removed from every
+           field (the CERT VB-97.02 fix) and HTML tags stripped (3.0's
+           $allow_html check as it was meant to work).
   echo     a plain script that echoes the raw field (no "forgot to fill
            out" error page) — the feed must not report it.
 
