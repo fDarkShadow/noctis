@@ -1176,6 +1176,7 @@
   "vcenter-vsan/CVE-2021-21985.yaml": "b0cbb85acdca49ec0889c242f10c0827661d0b60610c4ce1bd9d65cccbd8fac6",
   "vcenter-vsan/CVE-2021-22005.yaml": "1db62874b029a08efd1054e6ff5ad355278e7240b427255db29912f676feb759",
   "vcms/CVE-2011-4827.yaml": "efe76e90f63ad3f0aa6fbb4ead580c5fb9e001b0748274909b384b3784a4954e",
+  "vdg-security-sense/CVE-2014-9452.yaml": "b2f3dc29cd674cad37859fbedb75f1ab2be41539cee2c47b26181f6220dda0ad",
   "veeam/CVE-2024-40711.yaml": "9610799569f18270039e84944cb9a40e8d7a9e0348ae81409df7a92703195364",
   "verizon-fios/fios-g1100-password-salt-disclosure.yaml": "c44af9df14558a4828ff5d8a94d3bdb155d8c19eb10b5aa559e2490e71894da6",
   "versa-concerto/CVE-2025-34026.yaml": "a1025a7b7517062f0628fbdabe69324334f2708abe2f2293f628e460a1af20ac",

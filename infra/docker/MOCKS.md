@@ -3332,6 +3332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vcms-mock
 - vcms/CVE-2011-4827
 
+## vdg-security-sense-mock
+- vdg-security-sense/CVE-2014-9452
+
 ## veeam-mock
 - veeam/CVE-2024-40711
 
