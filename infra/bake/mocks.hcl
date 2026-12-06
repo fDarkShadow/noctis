@@ -558,6 +558,7 @@ group "default" {
     "openwebmail-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "oracle-9ias-xsql-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
     "oracle-oam-mock",
@@ -5879,6 +5880,15 @@ target "opmanager-mock" {
   context    = "../docker/opmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-xsql-mock" {
+  name       = "oracle-9ias-xsql-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-xsql-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-xsql-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
