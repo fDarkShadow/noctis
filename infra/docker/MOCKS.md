@@ -1406,6 +1406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
+## mailgust-mock
+- mailgust/CVE-2005-3063
+
 ## mailreader-mock
 - mailreader/mailreader-configlanguage-traversal
 
