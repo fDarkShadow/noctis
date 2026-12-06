@@ -27,7 +27,10 @@ steps:
     port: "{{port}}"
     read_banner: true
     line_ending: "\n"
-    timeout_secs: 10
+    # The daemon answers the version line with nothing until the module request
+    # (the empty line) arrives, and each read waits up to timeout_secs for a first
+    # byte: keep it short so the module request goes out before the daemon gives up.
+    timeout_secs: 2
     commands:
       - "@RSYNCD: 31.0"
       - ""

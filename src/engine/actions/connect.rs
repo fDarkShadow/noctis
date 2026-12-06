@@ -317,7 +317,11 @@ pub async fn run_tcp_open(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
     match Conn::open(&ctx.target_host, port, use_tls, step.timeout_secs, reserved).await {
         Ok(mut conn) => {
             let (banner, banner_hex) = if read_banner {
-                let bytes = conn.read_reply().await;
+                let bytes = conn
+                    .read_reply(crate::checks::raw_socket::first_byte_wait(
+                        step.timeout_secs,
+                    ))
+                    .await;
                 if bytes.is_empty() {
                     (None, None)
                 } else {
@@ -417,7 +421,11 @@ pub async fn run_tcp_send(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
         return handle_outcome(&step.on_failure, step, def, ctx, None);
     }
 
-    let reply = conn.read_reply().await;
+    let reply = conn
+        .read_reply(crate::checks::raw_socket::first_byte_wait(
+            step.timeout_secs,
+        ))
+        .await;
     let responded = !reply.is_empty();
     let result = SendResult {
         sent: true,
