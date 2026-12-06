@@ -2,7 +2,8 @@
 """cPanel & WHM (cpsrvd) mock for CVE-2026-41940.
 
 Session flow modelled on the published research (watchTowr, Assetnote/SL Cyber):
-  GET /openid_connect/cpanelid  -> 307 to https://<canonical host>:2087/...
+  GET /openid_connect/cpanelid  -> 307 to https://<canonical host>:2087/... (or, when the
+                                   Host is already canonical, to the cPanelID provider)
   GET /login                    -> login page + Set-Cookie
                                    whostmgrsession=%3a<random name>%2c<32 hex ob>
   GET /  (Basic auth + cookie)  -> 307 Location /cpsess<10 digits>/ (random per login);
@@ -16,7 +17,9 @@ Session flow modelled on the published research (watchTowr, Assetnote/SL Cyber):
                                    session has expired=1, else msg_code:[invalid_session].
 Only sessions this mock issued are recognised (random names, unknown -> no session).
 
-CPANEL_MODE=vuln|patched. CPANEL_PROXY_ONLY=1 serves WHM only under
+CPANEL_MODE=vuln|patched. CPANEL_CANONICAL=<name> sets the canonical host (default
+whm.noctis.test; 127.0.0.1 = a scan that already uses it, where cpanelid redirects to the
+external identity provider instead). CPANEL_PROXY_ONLY=1 serves WHM only under
 /___proxy_subdomain_whm (cPanel's Apache vhost ProxyPass) and 404s the direct paths.
 """
 import base64
@@ -32,7 +35,7 @@ from mocklib import serve
 VULN_MODE = os.environ.get("CPANEL_MODE", "patched") == "vuln"
 PROXY_ONLY = os.environ.get("CPANEL_PROXY_ONLY", "0") == "1"
 PROXY_PREFIX = "/___proxy_subdomain_whm"
-CANONICAL = "whm.noctis.test"
+CANONICAL = os.environ.get("CPANEL_CANONICAL", "whm.noctis.test")
 
 SESSIONS = {}  # name (":xxxx") -> {"ob": hex, "token": str|None, keys...}
 LOCK = threading.Lock()
@@ -104,7 +107,11 @@ class Handler(BaseHTTPRequestHandler):
         prefix = PROXY_PREFIX if PROXY_ONLY else ""
 
         if path == "/openid_connect/cpanelid":
-            self._redirect("https://%s:2087/openid_connect/cpanelid" % CANONICAL)
+            if self._host_ok():
+                # Right host already: the real cPanelID flow goes to the identity provider.
+                self._redirect("https://auth.cpanel.net/openid/authorize?client_id=noctis")
+            else:
+                self._redirect("https://%s:2087/openid_connect/cpanelid" % CANONICAL)
             return
 
         if path in ("/login", "/login/"):
