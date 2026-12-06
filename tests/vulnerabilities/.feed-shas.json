@@ -764,6 +764,7 @@
   "smarterstats/CVE-2011-2153.yaml": "0ca4cca4afe0f406e62d1142897761b9287290fbb27e6a2de238e5dfd7296b56",
   "smarterstats/smarterstats-6-2-4100-multiple-vulns.yaml": "a616e6b37c7209ffc3a97f3dab92517ba7034b22a583e799d1b38c6088ea8b25",
   "smc-networks/CVE-2012-2974.yaml": "463e9cc19ab6fd6c8a95a89dddcdc681bd9ad114f4cc1e3d5c825af848d71f02",
+  "snipe-gallery/CVE-2010-2126.yaml": "3c84cc2bf1ab55c3a1a2b373e9bd78e62542a74072c97070122d44f6ae76c2c3",
   "snitz-forums/CVE-2003-0286.yaml": "0278f2e4bf7b4efd8613891d8cf0939475cb627b2b9cb10f19e49dac808fc1bd",
   "snort-report/CVE-2011-10017.yaml": "7b41d9272960d6b4c2169c1e90cad1340694a7d67126a13e55880c20671f8b3f",
   "solaris/CVE-1999-0008.yaml": "2a92af88e0ff6d25e8adcf67494b33b5822901d2a53842696755089c5553d06c",
