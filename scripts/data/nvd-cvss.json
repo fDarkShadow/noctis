@@ -1030,6 +1030,7 @@
   "CVE-2015-2279": {"primary":[9.8],"secondary":[]},
   "CVE-2015-2280": {"primary":[8.8],"secondary":[]},
   "CVE-2015-2284": {"primary":[],"secondary":[]},
+  "CVE-2015-2315": {"primary":[],"secondary":[]},
   "CVE-2015-2780": {"primary":[9.8],"secondary":[]},
   "CVE-2015-2825": {"primary":[],"secondary":[]},
   "CVE-2015-2857": {"primary":[9.8],"secondary":[]},

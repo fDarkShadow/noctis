@@ -1159,6 +1159,7 @@ group "default" {
     "wp-theme-tuner-mock",
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
+    "wp-wpml-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
     "wso2-29464-mock",
@@ -11518,6 +11519,15 @@ target "wp-videowhisper-1905-mock" {
   context    = "../docker/wp-videowhisper-1905-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-videowhisper-1905-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-wpml-mock" {
+  name       = "wp-wpml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-wpml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-wpml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
