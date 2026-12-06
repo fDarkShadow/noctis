@@ -109,6 +109,7 @@ group "default" {
     "cleo-55956-mock",
     "cleo-mock",
     "clipbucket-mock",
+    "cmsqlite-mock",
     "cobalt-raq-mock",
     "codesys-mock",
     "cohu-camera-mock",
@@ -1798,6 +1799,15 @@ target "clipbucket-mock" {
   context    = "../docker/clipbucket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cmsqlite-mock" {
+  name       = "cmsqlite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmsqlite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmsqlite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
