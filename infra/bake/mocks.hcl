@@ -131,6 +131,7 @@ group "default" {
     "cisco-ucs-mock",
     "cisco-vsm-mock",
     "cisco-wsma-mock",
+    "citrix-nfuse-mock",
     "civicrm-mock",
     "clearsite-mock",
     "cleo-55956-mock",
@@ -2175,6 +2176,15 @@ target "cisco-wsma-mock" {
   context    = "../docker/cisco-wsma-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-wsma-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "citrix-nfuse-mock" {
+  name       = "citrix-nfuse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-nfuse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-nfuse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
