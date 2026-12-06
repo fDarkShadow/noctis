@@ -733,6 +733,7 @@
   "phptraverse/CVE-2009-4085.yaml": "3ca5167bc76025d0f591e7eafc4c52a22a23e0bf6093d228ac633820e8aed65e",
   "phptroubleticket/CVE-2010-1089.yaml": "cb99be2254b9cd469ae10574a383684f52bff7076e90971a275dc41a1e0914bc",
   "phpunit/CVE-2017-9841.yaml": "a4d8b5f8bda28b06b747104b703ac45076f077b1c524b5f4445dea6efbacede7",
+  "phpwebthings/forum-sqli.yaml": "69e00387a63c53e2990af04a548a2f0b7761c6cb2c0ff6776641fce720b3e7b1",
   "phpwiki/CVE-2014-5519.yaml": "3ae5fcef300ae516c1d4ec172db6f7866b3546296b3b2fe175997442b77f5c0b",
   "pirelli/pirelli-age-mb-default-credentials.yaml": "bf764ef9442bd0841904662f46c0368d90df9536b1021a0c15ee8c9d16dbb403",
   "piwigo/CVE-2013-1469.yaml": "c46d6d1e36159becc8a15ad4b86bc3860edeee8da651aa99e1da737b885ce33c",

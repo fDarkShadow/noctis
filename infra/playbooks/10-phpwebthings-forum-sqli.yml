@@ -1,0 +1,9 @@
+- name: "phpwebthings-forum-sqli — phpWebThings forum.php forum / msg SQL Injection"
+  hosts: phpwebthings_forum_sqli
+  gather_facts: false
+  vars:
+    cve_id: "phpwebthings-forum-sqli"
+    expected_cves: ["CVE-2005-3585", "CVE-2005-4218"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpwebthings/forum-sqli.yaml"
+  roles:
+    - common_docker
