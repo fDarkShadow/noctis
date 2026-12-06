@@ -2272,6 +2272,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sfs-ez-hotscripts-mock
 - sfs-ez-hotscripts/CVE-2008-6237
 
+## sgallery-mock
+- sgallery/CVE-2005-0377
+
 ## shareaza-mock
 - shareaza/CVE-2008-7164
 
