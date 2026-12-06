@@ -432,7 +432,11 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   `base64_decode`, `base64_encode_hex` (base64 of the raw bytes a hex string decodes to — for
   binary payloads such as serialized Java objects, built with `hexstr`/`p16be`),
   `hmac_sha1_hex(key_hex, msg_hex)` (HMAC-SHA1 over raw bytes given as hex, MAC as hex — for
-  binary key exchanges such as IPMI RAKP, see `tests/vulnerabilities/ipmi/ipmi-default-credentials.yaml`)
+  binary key exchanges such as IPMI RAKP, see `tests/vulnerabilities/ipmi/ipmi-default-credentials.yaml`),
+  `md5_hex` / `sha1_hex` (digest of the raw bytes a hex string decodes to), `rc4_hex(key_hex, data_hex, skip)`
+  (RC4 with the first `skip` keystream bytes discarded — one stream over several packets) and
+  `rsa_public_le_hex(msg_hex, exp_hex, mod_hex)` (raw RSA m^e mod n, little-endian operands/result padded to
+  the modulus) — RDP Standard Security, see `tests/vulnerabilities/bluekeep/CVE-2019-0708.yaml`
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`
 

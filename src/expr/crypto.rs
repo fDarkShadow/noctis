@@ -50,6 +50,102 @@ fn hmac_sha1_hex(key_hex: &str, msg_hex: &str) -> String {
     }
 }
 
+/// MD5 / SHA-1 over RAW bytes given as hex; digest as lowercase hex. The text-in
+/// `md5` / `sha1` hash the UTF-8 of their argument, which cannot carry binary
+/// key material (RDP Standard Security key derivation hashes random bytes).
+/// Malformed hex yields "".
+fn raw_digest_hex<D: Digest>(data_hex: &str) -> String {
+    match decode_hex_strict(data_hex) {
+        Some(bytes) => {
+            let mut h = D::new();
+            h.update(&bytes);
+            to_hex(&h.finalize())
+        }
+        None => String::new(),
+    }
+}
+
+/// `rc4_hex(key_hex, data_hex, skip)` — RC4 over raw bytes: the keystream of
+/// `key` with its first `skip` bytes discarded, XORed with `data`, as hex. RC4
+/// is a stream cipher whose state runs across packets, so a feed that encrypts
+/// several packets with one key passes the number of bytes it already
+/// encrypted as `skip` (RDP Standard Security, MS-RDPBCGR 5.3.6). Malformed
+/// hex, an empty key or a key over 256 bytes yields "".
+fn rc4_hex(key_hex: &str, data_hex: &str, skip: i64) -> String {
+    let (Some(key), Some(data)) = (decode_hex_strict(key_hex), decode_hex_strict(data_hex)) else {
+        return String::new();
+    };
+    if key.is_empty() || key.len() > 256 {
+        return String::new();
+    }
+    let mut s: [u8; 256] = std::array::from_fn(|i| i as u8);
+    let mut j: u8 = 0;
+    for i in 0..256 {
+        j = j.wrapping_add(s[i]).wrapping_add(key[i % key.len()]);
+        s.swap(i, j as usize);
+    }
+    let (mut i, mut j) = (0u8, 0u8);
+    let mut next = || {
+        i = i.wrapping_add(1);
+        j = j.wrapping_add(s[i as usize]);
+        s.swap(i as usize, j as usize);
+        s[s[i as usize].wrapping_add(s[j as usize]) as usize]
+    };
+    for _ in 0..skip.max(0) {
+        next();
+    }
+    let out: Vec<u8> = data.iter().map(|b| b ^ next()).collect();
+    to_hex(&out)
+}
+
+/// `rsa_public_le_hex(msg_hex, exp_hex, mod_hex)` — raw (unpadded) RSA public
+/// operation msg^exp mod n, every operand and the result as LITTLE-endian hex,
+/// the result zero-padded to the modulus length. That is the byte order and
+/// padding of the RDP Standard Security client random (MS-RDPBCGR 5.3.4.1):
+/// the server's proprietary certificate carries a little-endian modulus and
+/// exponent. A zero or malformed modulus, or one over 8192 bits (exponent over
+/// 64 bytes), yields "".
+fn rsa_public_le_hex(msg_hex: &str, exp_hex: &str, mod_hex: &str) -> String {
+    use openssl::bn::{BigNum, BigNumContext};
+    let (Some(mut m), Some(mut e), Some(mut n)) = (
+        decode_hex_strict(msg_hex),
+        decode_hex_strict(exp_hex),
+        decode_hex_strict(mod_hex),
+    ) else {
+        return String::new();
+    };
+    // Bounded so a hostile server's certificate cannot stall the scan in modexp.
+    if n.len() > 1024 || e.len() > 64 || m.len() > 1024 {
+        return String::new();
+    }
+    let width = n.len();
+    m.reverse();
+    e.reverse();
+    n.reverse();
+    let run = || -> Result<Vec<u8>, openssl::error::ErrorStack> {
+        let (m, e, n) = (
+            BigNum::from_slice(&m)?,
+            BigNum::from_slice(&e)?,
+            BigNum::from_slice(&n)?,
+        );
+        let mut r = BigNum::new()?;
+        let mut ctx = BigNumContext::new()?;
+        r.mod_exp(&m, &e, &n, &mut ctx)?;
+        Ok(r.to_vec())
+    };
+    if n.iter().all(|b| *b == 0) {
+        return String::new();
+    }
+    match run() {
+        Ok(mut be) => {
+            be.reverse();
+            be.resize(width, 0);
+            to_hex(&be)
+        }
+        Err(_) => String::new(),
+    }
+}
+
 /// Register the crypto/encoding builtins onto `engine`.
 pub fn register(engine: &mut Engine) {
     engine.register_fn("md5", |s: &str| digest_hex::<md5::Md5>(s));
@@ -58,6 +154,10 @@ pub fn register(engine: &mut Engine) {
     engine.register_fn("sha512", |s: &str| digest_hex::<sha2::Sha512>(s));
     engine.register_fn("hmac_sha256", hmac_sha256_hex);
     engine.register_fn("hmac_sha1_hex", hmac_sha1_hex);
+    engine.register_fn("md5_hex", raw_digest_hex::<md5::Md5>);
+    engine.register_fn("sha1_hex", raw_digest_hex::<sha1::Sha1>);
+    engine.register_fn("rc4_hex", rc4_hex);
+    engine.register_fn("rsa_public_le_hex", rsa_public_le_hex);
 
     engine.register_fn("base64_encode", |s: &str| STANDARD.encode(s.as_bytes()));
     // Lossy: invalid base64 or non-UTF8 output yields "" (feeds test the result).
@@ -170,6 +270,71 @@ mod tests {
         assert_eq!(eval_str(r#"hmac_sha1_hex("00", "0")"#), "");
         // Non-ASCII input is malformed, not a panic.
         assert_eq!(eval_str(r#"hmac_sha1_hex("a\u00e90", "00")"#), "");
+    }
+
+    #[test]
+    fn raw_digests_hash_bytes_not_text() {
+        // "abc" as hex → the usual vectors.
+        assert_eq!(
+            eval_str(r#"md5_hex("616263")"#),
+            "900150983cd24fb0d6963f7d28e17f72"
+        );
+        assert_eq!(
+            eval_str(r#"sha1_hex("616263")"#),
+            "a9993e364706816aba3e25717850c26c9cd0d89d"
+        );
+        // Non-UTF-8 bytes hash as bytes.
+        assert_eq!(
+            eval_str(r#"md5_hex("ff")"#),
+            "00594fd4f42ba43fc1ca0427a0576295"
+        );
+        assert_eq!(
+            eval_str(r#"md5_hex("")"#),
+            "d41d8cd98f00b204e9800998ecf8427e"
+        );
+        assert_eq!(eval_str(r#"sha1_hex("0")"#), "");
+    }
+
+    #[test]
+    fn rc4_known_vectors_and_skip() {
+        // Wikipedia vectors: Key/"Plaintext", Wiki/"pedia", Secret/"Attack at dawn".
+        assert_eq!(
+            eval_str(r#"rc4_hex("4b6579", "506c61696e74657874", 0)"#),
+            "bbf316e8d940af0ad3"
+        );
+        assert_eq!(
+            eval_str(r#"rc4_hex("57696b69", "7065646961", 0)"#),
+            "1021bf0420"
+        );
+        assert_eq!(
+            eval_str(r#"rc4_hex("536563726574", "41747461636b206174206461776e", 0)"#),
+            "45a01f645fc35b383552544b9bf5"
+        );
+        // Encrypting in two parts with skip == one pass.
+        assert_eq!(eval_str(r#"rc4_hex("4b6579", "506c61", 0)"#), "bbf316");
+        assert_eq!(
+            eval_str(r#"rc4_hex("4b6579", "696e74657874", 3)"#),
+            "e8d940af0ad3"
+        );
+        assert_eq!(eval_str(r#"rc4_hex("", "00", 0)"#), "");
+        assert_eq!(eval_str(r#"rc4_hex("4b", "zz", 0)"#), "");
+    }
+
+    #[test]
+    fn rsa_public_le_known_vector() {
+        // n = 3233 (61*53), e = 17, m = 65 → 2790 (textbook RSA). LE hex: n = a10c,
+        // e = 11, m = 41, c = 0x0ae6 → e60a.
+        assert_eq!(eval_str(r#"rsa_public_le_hex("41", "11", "a10c")"#), "e60a");
+        // Result padded to the modulus width: 2^17 mod 3233 = 1752 = 0x06d8.
+        assert_eq!(
+            eval_str(r#"rsa_public_le_hex("02", "11", "a10c0000")"#),
+            "d8060000"
+        );
+        assert_eq!(eval_str(r#"rsa_public_le_hex("02", "11", "0000")"#), "");
+        assert_eq!(eval_str(r#"rsa_public_le_hex("02", "1", "a10c")"#), "");
+        // Oversized modulus is refused (8193 bits).
+        let big = format!(r#"rsa_public_le_hex("02", "11", "{}")"#, "f".repeat(2050));
+        assert_eq!(eval_str(&big), "");
     }
 
     fn strlen_of(code: &str) -> usize {

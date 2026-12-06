@@ -105,7 +105,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `sleep` | Pause between steps (`duration_ms`) |
 
 Expression helpers available in `match`/`script` include string/regex/byte functions, crypto
-(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex` over hex-encoded raw bytes, `base64_*`), binary `pack`/`unpack`, and `rand_*`.
+(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex` over hex-encoded raw bytes, `base64_*`), binary `pack`/`unpack`, and `rand_*`.
 
 {: .note }
 > In `condition:` and `script` code, read a stored result with dot notation —
