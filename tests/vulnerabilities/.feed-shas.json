@@ -352,7 +352,7 @@
   "generic-http/web-inf-descriptor-disclosure.yaml": "11fd30d53b415115477c089dcb59f56d42e52f564ea554abf9d5031b476c73fa",
   "geoserver/CVE-2024-36401.yaml": "421e30ccfb9523d4919b7c1c3ea9665cad6fca8e3fb06f37363e2fe49e37dcee",
   "gforge/CVE-2008-6189.yaml": "ea7a5edf095e4dfea0b5c4623ddf859c9777180734abe7905f93ba164cf2138b",
-  "gitlab/CVE-2021-22175.yaml": "fd561cdc357144c2a02168c4d3eadca38d4338312eea1fddb2fdd5b4b1695fbf",
+  "gitlab/CVE-2021-22175.yaml": "4ff0aa323cc20027f7c109eb5bab77e828772b1f4cc42f3d3c5b77a61c01e72f",
   "gitlab/CVE-2021-22205.yaml": "cc7373a35594123027843879328e25478895954b3ecba86a2d72ae466f28af0c",
   "gitlab/CVE-2021-4191.yaml": "f47e60aa1b74b64b6d821f33ae29e113f1fabbf7f6737a470f47ea57a8119b64",
   "gitlab/CVE-2023-7028.yaml": "72787f053006a8e92c23ffa521874f741c31602cf3cfed19f00f28af101a6efc",
