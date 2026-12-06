@@ -7,6 +7,11 @@ vuln    rss_inc.php 1.13: an unknown "version" value is kept as the feed
         itself, the feed is "written" there and Content-Disposition names
         basename(<path>).
 patched rss_inc.php 1.14: unknown values fall back to "RSS0.91".
+
+temp/rss/ always exists (rss_inc.php creates it); temp/rss/boards/ only
+after a normal (non-traversal) boards feed request, since mkdir_p() refuses
+paths holding "..". Writing into a folder that does not exist fails with
+the feed creator's error, without the Content-Disposition header.
 """
 import os
 import posixpath
@@ -19,6 +24,7 @@ from mocklib import serve
 VULN_MODE = os.environ.get("BITWEAVER_MODE", "patched") == "vuln"
 
 TEMP = "/var/www/bitweaver/temp/"
+DIRS = {TEMP.rstrip("/"), TEMP + "rss"}
 KNOWN = {
     "0": "RSS0.91", "rss091": "RSS0.91", "1": "RSS1.0", "rss10": "RSS1.0",
     "2": "RSS2.0", "rss20": "RSS2.0", "3": "PIE0.1", "pie01": "PIE0.1",
@@ -79,7 +85,9 @@ class Handler(BaseHTTPRequestHandler):
         name = KNOWN.get(version, version if VULN_MODE else "RSS0.91")
         cache = TEMP + "rss/boards/" + host + "_p-1_" + name + ".xml"
         path = posixpath.normpath(cache)
-        if "\x00" in path or not path.startswith("/"):
+        if ".." not in cache:
+            DIRS.add(posixpath.dirname(path))  # mkdir_p(dirname) succeeds
+        if "\x00" in path or posixpath.dirname(path) not in DIRS:
             self._send(200, "<br /><b>Error creating feed file, please check write permissions.</b><br />")
             return
         self._send(

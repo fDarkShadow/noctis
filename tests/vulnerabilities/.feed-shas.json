@@ -63,7 +63,7 @@
   "bigip/CVE-2022-1388.yaml": "decfa597fd504efa85c6c91c471e3777b1143b49ebae4d4e60b50fc0d5a0e6f4",
   "bigip/CVE-2023-46747.yaml": "dc467c60a7bff1a14e06dbd6fc08f1e1e73c6dd55299706877442269128a4666",
   "bisonftp/CVE-2015-7602.yaml": "2d11c489d090a533cdc2240db66319fa187b701a827188010b099f31e912d7fc",
-  "bitweaver/bitweaver-boards-rss-traversal-write.yaml": "c22e48ba4382d798be386de534cb2141af9b41c1a7db87d3bb04d53eb12c8a6c",
+  "bitweaver/bitweaver-boards-rss-traversal-write.yaml": "4824b8b32ed647314794a6461adc04644d24558fef248ed4f6db9c858fee9eca",
   "bizdb/CVE-2000-0287.yaml": "3ac5554d3b676fad8516192ff40c341c339fa003d3b9a476ff9bc4f9662f58cc",
   "bluekeep/CVE-2019-0708.yaml": "8105b968774e5b8d4f2af05f78fbba0ba41e5ee3d5fc513b3ea8f42486596685",
   "boa/CVE-2017-9833.yaml": "31613b8d7b3c2706c0afab678a513eb07f8c78a028ebf2021515bcd1adb1c0b8",
