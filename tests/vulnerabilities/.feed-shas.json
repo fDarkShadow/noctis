@@ -90,6 +90,7 @@
   "bisonftp/CVE-2015-7602.yaml": "2d11c489d090a533cdc2240db66319fa187b701a827188010b099f31e912d7fc",
   "bitweaver/bitweaver-boards-rss-traversal-write.yaml": "4824b8b32ed647314794a6461adc04644d24558fef248ed4f6db9c858fee9eca",
   "bizdb/CVE-2000-0287.yaml": "e993407865b771fd99e502560b55b5c0cdc5ef5f95afd0da91dbe0886cefebaa",
+  "blackboard-newsboard/CVE-2004-1582.yaml": "ab7fc1f6b98410c17e2afb58d7ea1c7df1182d50f2bf7377b93d019331337f56",
   "blackjumbodog/CVE-2004-1439.yaml": "986bdf0c431234bfa4985c9da598affe00c4dd14d1f63c0bc2cc77a2324cd420",
   "bluekeep/CVE-2019-0708.yaml": "a190e91f6c1bfd73c9083fb518315c2b77048890d7cd6fe8a2ac94fc64894291",
   "boa/CVE-2017-9833.yaml": "31613b8d7b3c2706c0afab678a513eb07f8c78a028ebf2021515bcd1adb1c0b8",
