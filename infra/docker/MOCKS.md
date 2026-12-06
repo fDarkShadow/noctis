@@ -1698,6 +1698,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
 
+## netref-mock
+- netref/CVE-2005-1222
+
 ## netrisk-mock
 - netrisk/CVE-2008-7155
 
