@@ -15,7 +15,8 @@
 #   vuln     : 0.19.2 on PHP 4/5.0 with register_globals on (display_errors on,
 #              allow_url_fopen on): a NUL byte cuts the path, a file with no
 #              PHP tags is printed as-is, an http:// prefix is fetched (RFI).
-#   vuln_nonul: same file on PHP >= 5.3.4 (register_globals still on,
+#   vuln_nonul: same file where the NUL cut fails (magic_quotes_gpc on, or PHP
+#              5.3.4–5.3.x; register_globals still on,
 #              allow_url_include off): NUL paths and URLs fail, the include
 #              warning quotes the injected path.
 #   noglobals: 0.19.2 with register_globals off — t_core_path is ignored, the
@@ -117,13 +118,13 @@ class Handler(BaseHTTPRequestHandler):
             if k == "t_core_path":
                 prefix = v
         if MODE == "blanket":
-            self._send(200, "\n" + PASSWD + WIN_INI + "<p>" + parts.query + "</p>")
+            self._send(200, PASSWD + WIN_INI + "<p>" + parts.query + "</p>")
             return
         if MODE == "patched":
-            self._send(200, "\n" + UNDEF % (SCRIPT_FILE, 15))
+            self._send(200, UNDEF % (SCRIPT_FILE, 15))
             return
         if MODE == "noglobals" or prefix is None:
-            self._send(200, "\n" + failed("sponsorship_api.php"))
+            self._send(200, failed("sponsorship_api.php"))
             return
         target = prefix + "sponsorship_api.php"
         if target.lower().startswith(("http://", "https://")):
@@ -132,7 +133,7 @@ class Handler(BaseHTTPRequestHandler):
                     urllib.request.urlopen(target.split("\0")[0], timeout=5).read()
                 except Exception:
                     pass
-                self._send(200, "\n" + UNDEF % (SCRIPT_FILE, 23))
+                self._send(200, UNDEF % (SCRIPT_FILE, 23))
             else:
                 self._send(200, "\n<br />\n<b>Warning</b>:  require_once(): http:// wrapper is"
                            " disabled in the server configuration by allow_url_include=0 in <b>%s</b>"
@@ -143,21 +144,21 @@ class Handler(BaseHTTPRequestHandler):
                 path = target.split("\0")[0]
                 content = resolve(path)
                 if content is not None:
-                    self._send(200, "\n" + content + UNDEF % (SCRIPT_FILE, 23))
+                    self._send(200, content + UNDEF % (SCRIPT_FILE, 23))
                 else:
-                    self._send(200, "\n" + failed(path))
+                    self._send(200, failed(path))
             else:
                 # PHP >= 5.3.4: the path with a NUL byte is refused.
-                self._send(200, "\n" + failed_new(target.split("\0")[0], "No such file or directory"))
+                self._send(200, failed_new(target.split("\0")[0], "No such file or directory"))
             return
         content = resolve(target)
         if content is not None:
-            self._send(200, "\n" + content + UNDEF % (SCRIPT_FILE, 23))
+            self._send(200, content + UNDEF % (SCRIPT_FILE, 23))
             return
         if MODE == "vuln":
-            self._send(200, "\n" + failed(target))
+            self._send(200, failed(target))
         else:
-            self._send(200, "\n" + failed_new(target, "No such file or directory"))
+            self._send(200, failed_new(target, "No such file or directory"))
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
