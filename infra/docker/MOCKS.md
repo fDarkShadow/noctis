@@ -57,6 +57,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advanced-guestbook-mock
 - advanced-guestbook/CVE-2005-1548
 
+## advantech-5152-mock
+- advantech/CVE-2017-5152
+
 ## advantech-mock
 - advantech/CVE-2013-1627
 
@@ -916,6 +919,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expedition-sqli-mock
 - expedition/CVE-2024-9465
 
+## exponent-cms-5879-mock
+- exponent-cms/CVE-2017-5879
+
 ## exposed-paths-mock
 - general/exposed-paths
 
@@ -1188,6 +1194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-jetdirect-snmp-mock
 - hp-printers/CVE-2002-1048
 
+## hp-jetdirect-telnet-mock
+- hp-printers/CVE-1999-1061
+
 ## hp-laserjet-pro-mock
 - hp-printers/CVE-2013-4807
 
@@ -1231,6 +1240,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
+
+## iboutique-mock
+- iboutique/CVE-2012-4039
 
 ## ibproarcade-mock
 - ibproarcade/CVE-2004-1430
@@ -1405,6 +1417,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-eq-calendar-mock
 - joomla/CVE-2015-4654
+
+## joomla-estateagent-mock
+- joomla/CVE-2011-4571
 
 ## joomla-jimtawl-mock
 - joomla/CVE-2010-4769
@@ -2133,6 +2148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
 
+## pfile-mock
+- pfile/CVE-2012-1211
+
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
@@ -2461,6 +2479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## samsung-dvr-mock
 - samsung-dvr/web-viewer-cookie-auth-bypass
+
+## samsung-printer-snmp-mock
+- samsung-printer/CVE-2012-4964
 
 ## samsung-srn-mock
 - samsung-srn/CVE-2015-8279
