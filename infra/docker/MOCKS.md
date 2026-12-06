@@ -3610,6 +3610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-spider-calendar-mock
 - wordpress/CVE-2015-2196
 
+## wp-survey-poll-mock
+- wordpress/CVE-2015-2090
+
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
 
