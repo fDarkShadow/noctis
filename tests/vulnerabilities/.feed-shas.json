@@ -851,7 +851,7 @@
   "splunk/splunk-multiple-vuln.yaml": "6fcea025dc3ea32a43615409832a56690d1d68c5a0b0d63eff4732c20a775687",
   "spring-cloud-function/CVE-2022-22963.yaml": "9c8dc3d87c73f403c2c063010751704d11fa2b86e3ad4c88628a38b25502695c",
   "spring-cloud-gateway/CVE-2022-22947.yaml": "61efb9613b4b42bd8e6c553f1126440a14272d1c78627f163ff4f15a4acbc946",
-  "spring-data/CVE-2018-1273.yaml": "9c30672cf5996dc50d88f0aab75a30f06400dd52c1b89b81a0065750361beb8a",
+  "spring-data/CVE-2018-1273.yaml": "85bb7b68216c418946ed32fd7f025b81d4b4241278fef5219b3bd7f4bc96e24b",
   "spring4shell/CVE-2022-22965.yaml": "ba713a510f45e68a799032b036ab2d950a4b0341aa345d062f2317ba57d580a3",
   "sql-ledger/CVE-2009-4402.yaml": "95d9d40d49c022b0e3c45ed21e5b39934ec7df20c1e20a95969903fac9b4ce37",
   "sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities.yaml": "14d61cc917db53efde303064684227cb156c9ada70d308070ac290559b5f659a",
