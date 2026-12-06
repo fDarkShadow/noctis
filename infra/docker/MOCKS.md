@@ -226,6 +226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
 
+## authenex-asas-mock
+- authenex-asas/CVE-2011-4801
+
 ## av-arcade-mock
 - av-arcade/CVE-2010-2933
 
@@ -611,6 +614,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## craftcms-mock
 - craftcms/CVE-2025-32432
 
+## cre-loaded-mock
+- cre-loaded/cre-loaded-admin-auth-bypass
+
 ## crestron-airmedia-3929-mock
 - crestron-airmedia/CVE-2019-3929
 
@@ -634,6 +640,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ctek-skyrouter-mock
 - ctek-skyrouter/CVE-2011-5010
+
+## cubecart-mock
+- cubecart/CVE-2010-4903
 
 ## cucm-3315-mock
 - cucm/CVE-2011-3315
@@ -870,6 +879,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easycafe-mock
 - easycafe/CVE-2025-34119
+
+## eclime-mock
+- eclime/CVE-2010-4851
+- eclime/CVE-2010-4852
 
 ## efront-mock
 - efront/CVE-2010-1918
@@ -1486,6 +1499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
 
+## joomla-1453-mock
+- joomla/CVE-2013-1453
+
 ## joomla-artforms-mock
 - joomla/CVE-2010-2846
 - joomla/CVE-2010-2847
@@ -1566,6 +1582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koha-mock
 - koha/CVE-2014-1922
 
+## kolibri-mock
+- kolibri/CVE-2010-5301
+
 ## konica-ftp-utility-mock
 - konica-minolta-ftp-utility/CVE-2015-7603
 - konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows
@@ -1618,6 +1637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lighttpd-mock
 - lighttpd/lighttpd-host-header-docroot-traversal
+
+## lil-http-server-mock
+- lil-http-server/CVE-2002-1009
 
 ## limbo-cms-mock
 - limbo-cms/CVE-2005-4317
@@ -1886,6 +1908,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mssql-mock
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials
+
+## mybb-4569-mock
+- mybb/CVE-2011-4569
 
 ## mybb-6936-mock
 - mybb/CVE-2013-6936
@@ -2306,6 +2331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-fpm-mock
 - php-fpm/CVE-2019-11043
 
+## php-fusion-1803-mock
+- php-fusion/CVE-2013-1803
+
 ## php-fusion-3161-mock
 - php-fusion/php-fusion-6-00-110-sqli
 
@@ -2314,6 +2342,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-fusion-mock
 - php-fusion/CVE-2020-24949
+
+## php-inventory-mock
+- php-inventory/CVE-2009-4597
 
 ## php-nuke-2001-1032-mock
 - php-nuke/CVE-2001-1032
@@ -2356,6 +2387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpkick-mock
 - phpkick/CVE-2010-3029
+
+## phpldapadmin-4075-mock
+- phpldapadmin/CVE-2011-4075
 
 ## phpldapadmin-4427-mock
 - phpldapadmin/CVE-2009-4427
@@ -3518,6 +3552,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zenworks-mobile-1081-mock
 - novell-zenworks-mobile/CVE-2013-1081
+
+## zenworks-mobile-1082-mock
+- novell-zenworks-mobile/CVE-2013-1082
 
 ## zeroboard-mock
 - zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities
