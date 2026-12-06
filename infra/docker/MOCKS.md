@@ -3026,6 +3026,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webtitan/CVE-2014-4306
 - webtitan/CVE-2014-4307
 
+## whatsupgold-maincfgret-mock
+- whatsupgold/CVE-2004-0798
+
 ## whatsupgold-mock
 - whatsupgold/CVE-2024-4885
 
