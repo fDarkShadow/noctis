@@ -325,6 +325,71 @@ mod tests {
         }
     }
 
+    /// Run the shipped `general/smbv1-enabled` feed's parse script against a
+    /// canned SMB1 NEGOTIATE reply (hex) — the feed's own code.
+    fn smb1_parse(reply_hex: serde_json::Value) -> serde_json::Value {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("tests/vulnerabilities/general/smbv1-enabled.yaml");
+        let def = crate::loader::load(&path).unwrap();
+        let step = def
+            .steps
+            .iter()
+            .find(|s| s.id == "parse-negotiate")
+            .expect("parse-negotiate step");
+        let mut vars = v(&[("smb", json!({"connected": true, "response_hex": reply_hex}))]);
+        eval_script(step.code.as_deref().unwrap(), &mut vars, "s").unwrap()
+    }
+
+    // SMB1 NEGOTIATE response from infra/docker/smb-mock (vuln): NBSS + 32-byte
+    // SMB1 header (command 0x72, status 0, Flags 0x98) + WordCount 1 + DialectIndex 0.
+    const SMB1_ACCEPT: &str =
+        "00000023ff534d4272000000009853c800000000000000000000000000002f4b00000000010000";
+
+    #[test]
+    fn script_smb1_negotiate_accepted() {
+        let out = smb1_parse(json!(SMB1_ACCEPT));
+        assert_eq!(out["smb1"], json!(true));
+        assert_eq!(out["flags"], json!(0x98));
+        assert_eq!(out["dialect_index"], json!(0));
+        // A Windows-style reply (WordCount 17, more words after DialectIndex).
+        let nt = format!("{}1100000300", &SMB1_ACCEPT[..72]);
+        assert_eq!(smb1_parse(json!(nt))["smb1"], json!(true));
+        // Real Samba 4.19 (`server min protocol = NT1`), reply cut after the words.
+        let samba = "0000009fff534d4272000000008853c800000000000000000000000000002f4b\
+                     00000000110000033200010004410000000001004b1e0000fdf38080846613ba";
+        assert_eq!(smb1_parse(json!(samba))["smb1"], json!(true));
+    }
+
+    #[test]
+    fn script_smb1_negotiate_rejects_non_accepting_replies() {
+        // Our own SMB1 NEGOTIATE request echoed back (#2380): Flags 0x18, no reply bit.
+        let echo = "0000002fff534d4272000000001853c800000000000000000000000000002f4b\
+                    00000000000c00024e54204c4d20302e313200";
+        // SMB1 reply, no dialect accepted (DialectIndex 0xFFFF): SMBv1 refused.
+        let no_dialect = format!("{}01ffff", &SMB1_ACCEPT[..72]);
+        // Real Samba 4.19 with `server min protocol = SMB2_02`: the same refusal.
+        let samba_smb2_only =
+            "00000025ff534d4272000000008813c000000000000000000000000000002f4b0000000001ffff0000";
+        // SMB1 reply with an error status.
+        let err_status = SMB1_ACCEPT.replacen("ff534d427200000000", "ff534d4272220000c0", 1);
+        // Another command than NEGOTIATE.
+        let other_cmd = SMB1_ACCEPT.replacen("ff534d4272", "ff534d4273", 1);
+        // SMB2 reply (SMBv1 disabled, server answered SMB2).
+        let smb2 = SMB1_ACCEPT.replacen("ff534d42", "fe534d42", 1);
+        for reply in [
+            json!(echo),
+            json!(no_dialect),
+            json!(samba_smb2_only),
+            json!(err_status),
+            json!(other_cmd),
+            json!(smb2),
+            json!("0000"),
+            json!(null),
+        ] {
+            assert_eq!(smb1_parse(reply.clone())["smb1"], json!(false), "{reply}");
+        }
+    }
+
     /// Run the shipped `cisco-smart-install/CVE-2018-0171` feed's parse script
     /// against a canned SMI identify reply (hex) — the feed's own code.
     fn smi_parse(reply_hex: serde_json::Value) -> serde_json::Value {
