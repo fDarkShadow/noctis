@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+import os, posixpath, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 from mocklib import serve
@@ -7,6 +7,9 @@ from mocklib import serve
 VULN_MODE = os.environ.get("VIGORCONNECT_MODE", "patched") == "vuln"
 
 FP_BODY = b"<html><title>DrayTek VigorConnect</title><body>VigorConnect</body></html>"
+
+# Directory the servlet joins show_file_name onto (6 levels deep).
+UPLOAD_DIR = "/opt/VigorConnect/tomcat/webapps/ACSServer/upload"
 
 PASSWD_BODY = (
     "root:x:0:0:root:/root:/bin/bash\n"
@@ -47,7 +50,10 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(403, b"Access denied")
                 return
 
-            if "passwd" in show_file or "etc" in show_file:
+            # Resolve the path as the servlet does: only a climb that really
+            # lands on /etc/passwd returns it (an absent file comes back empty).
+            resolved = posixpath.normpath(posixpath.join(UPLOAD_DIR, show_file.replace("\\", "/")))
+            if resolved == "/etc/passwd":
                 self._send(200, PASSWD_BODY, "application/octet-stream",
                            {"Content-Disposition": "attachment; filename=passwd"})
             else:
