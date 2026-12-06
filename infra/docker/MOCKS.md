@@ -687,6 +687,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
 
+## directory-manager-mock
+- directory-manager/CVE-2001-1020
+
 ## directory-php-mock
 - directory-php/CVE-2002-0434
 
