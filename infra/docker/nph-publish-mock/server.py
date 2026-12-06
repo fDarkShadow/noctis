@@ -2,11 +2,17 @@
 """nph-publish mock — HTTP PUT publishing CGI (CVE-1999-1177).
 
 NPH_PUBLISH_MODE:
-  vuln      /cgi-bin/nph-publish.cgi runs and answers a GET with HTTP 200 and
-            the script's short notice page; any other name is a 404.
+  vuln      /cgi-bin/nph-publish.cgi runs behind a server that parses its
+            output (non-NPH install) and answers a GET with HTTP 200 and the
+            script's short notice page; any other name is a 404.
   bare      /scripts/nph-publish (original name, no extension) runs and, as
             a non-parsed-header script that only handles PUT, refuses GET
             with HTTP 405; any other name is a 404.
+  badreq    /cgi-bin/nph-publish (no extension) runs and writes its own
+            "400 Bad Request" status line for a GET; any other name is a 404.
+  waf       the script is not installed; every *.cgi request matching an old
+            CGI signature gets a 200 "Request Rejected" firewall page, other
+            names a 404 — the feed must not report it.
   source    /cgi-bin/nph-publish.cgi is served as a plain file (no CGI
             execution): HTTP 200, text/plain, the Perl source — the feed must
             not report it.
@@ -69,6 +75,12 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, NOTICE)
         elif MODE == "bare" and path == "/scripts/nph-publish":
             self._send(405, NOTICE)
+        elif MODE == "badreq" and path == "/cgi-bin/nph-publish":
+            self._send(400, NOTICE)
+        elif MODE == "waf" and "nph-publish" in path:
+            self._send(200, "<html><head><title>Request Rejected</title></head><body>"
+                            "The requested URL was rejected. Please consult with your "
+                            "administrator.<br><br>Your support ID is: 1234567890</body></html>\n")
         elif MODE == "source" and path == "/cgi-bin/nph-publish.cgi":
             self._send(200, SOURCE, ct="text/plain")
         elif MODE == "catchall":
