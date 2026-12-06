@@ -485,6 +485,7 @@ group "default" {
     "matt-wright-guestbook-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
+    "mediahouse-statistics-server-mock",
     "memcached-mock",
     "memcached-tcp-mock",
     "merak-webmail-1503-mock",
@@ -5291,6 +5292,15 @@ target "measuresoft-scadapro-mock" {
   context    = "../docker/measuresoft-scadapro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/measuresoft-scadapro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mediahouse-statistics-server-mock" {
+  name       = "mediahouse-statistics-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediahouse-statistics-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediahouse-statistics-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
