@@ -14,6 +14,9 @@ EXPOSED_MODE:
   catchall  every path answers 200 with the SAME body holding all the
             sensitive contents (tarpit / soft-404) — the random-path control
             must suppress every finding.
+  title     soft-404: every path answers 200 with the request path in the
+            <title> ("<title>/debug/pprof/</title>") — a pattern built from
+            the path itself would match.
 """
 import os
 import urllib.parse
@@ -124,6 +127,8 @@ class Handler(BaseHTTPRequestHandler):
             raw = (self.requestline + "\r\n" + str(self.headers) + "\r\n").encode("latin-1", "replace") + req_body
             txt = raw.decode("latin-1")
             self._send(200, "<html><body><pre>" + txt + "</pre>\n" + urllib.parse.unquote_plus(txt) + "</body></html>", "text/html")
+        elif MODE == "title":
+            self._send(200, "<html><head><title>" + path + "</title></head><body>Page not found</body></html>", "text/html")
         elif MODE == "catchall":
             self._send(200, CATCHALL_BODY, "text/html")
         elif MODE == "vuln" and path in FILES:

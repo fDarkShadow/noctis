@@ -23,7 +23,7 @@ description: >-
   produces: a Git [core] section with repositoryformatversion, KEY=value secret
   settings, Apache directives, the PHP configuration table with its Zend Engine
   credits, the Apache server-status page, the Tomcat manager's application list,
-  Spring Boot's activeProfiles and propertySources JSON, the Go pprof index, or an
+  Spring Boot's activeProfiles and propertySources JSON, the Go pprof index with its profile links, or an
   OpenAPI/Swagger document. A random absent path is requested first, and a path is
   skipped when that control also answers 200 with matching content, so catch-all
   and soft-404 servers, echo pages and error pages that quote the request report
@@ -98,7 +98,7 @@ steps:
           what: "Apache .htaccess directives"
           sev: medium
         - path: /debug/pprof/
-          want: '<title>/debug/pprof/</title>'
+          want: '(?s)Types of profiles available:.*goroutine\?debug=1'
           what: "Go pprof profiling index"
           sev: medium
         - path: /api/swagger.json
