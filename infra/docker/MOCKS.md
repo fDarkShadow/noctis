@@ -3763,6 +3763,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zeuscms/CVE-2010-0680
 - zeuscms/CVE-2010-0681
 
+## zikula-mock
+- zikula/CVE-2016-9835
+
 ## zimbra-7091-mock
 - zimbra/CVE-2013-7091
 
