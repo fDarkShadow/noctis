@@ -191,10 +191,10 @@ async fn tls_handshake(
     host: &str,
     timeout_secs: Option<u64>,
 ) -> Result<TlsStream<TcpStream>> {
-    let peer = tcp
-        .peer_addr()
-        .map(|a| a.to_string())
-        .unwrap_or_else(|_| host.to_string());
+    let peer = match tcp.peer_addr() {
+        Ok(a) => format!("{host}:{}", a.port()),
+        Err(_) => host.to_string(),
+    };
     let connector = TlsConnector::from(Arc::new(insecure_client_config()?));
     let server_name = ServerName::try_from(host.to_string())
         .map_err(|e| NoctisError::Tcp(format!("invalid host for TLS SNI: {e}")))?;

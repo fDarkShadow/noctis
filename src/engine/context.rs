@@ -58,7 +58,8 @@ pub struct Context {
     pub oob_server: Option<Arc<OobServer>>,
 
     /// Live TCP/TLS connections kept open across steps, keyed by handle name.
-    /// Populated by `tcp_open`, written/read by `tcp_send`, dropped by
+    /// Populated by `tcp_open`, written/read by `tcp_send`, replaced by its TLS
+    /// form by `tcp_starttls` (dropped when that handshake fails), dropped by
     /// `tcp_close`. Not serialized and never exposed to the Rhai/template layer.
     pub connections: HashMap<String, Conn>,
 

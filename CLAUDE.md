@@ -387,7 +387,7 @@ resp.auth_methods  [string]
 ### `tls_check` — result fields
 ```
 resp.connected         bool
-resp.protocol_version  string | null  ← e.g. "TLSv1.2"
+resp.protocol_version  string | null  ← e.g. "TLSv1_2" (rustls Debug form)
 resp.cipher_suite      string | null
 resp.cert_valid        bool
 resp.cert_subject      string | null  (also cert_issuer, cert_expiry)
