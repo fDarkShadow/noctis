@@ -685,6 +685,7 @@
   "op5-monitor/op5-monitor-license-welcome-rce.yaml": "6acc378def4ce21353f9f0889e9e34c669de9d4f4b1a39fa8606e48a9094b4a3",
   "open-ftpd/CVE-2010-2620.yaml": "c7fe83fa9a81c2a76162e0afe9153717ff8db3fa3f9c5d9ea3c17a65233375c9",
   "open-web-analytics/CVE-2014-1206.yaml": "0c5f53d2421ced0587f10c5639373631f9b621b4ea7821a48ca2b4f5d4f2fc83",
+  "openbb/openbb-read-sqli-member-xss.yaml": "67772a7da880e47633c05f9c21c07adfb828671932636a576c0fc07bb51dfefc",
   "opencart/CVE-2010-0956.yaml": "07949bb374120b3cdc38aa4d3c693a7466abcac04ff3f3debee7b34846616502",
   "opendocman/CVE-2009-3789.yaml": "9cbe050a9f970942ab335828d0d50fc73e6f3b42cd069ddc60aa9659fd6d6330",
   "opendocman/CVE-2014-1945.yaml": "bd80850d51b2ff0bd367040952dce6062970ad86e8c1e0c4ad72d5d750b903b1",
