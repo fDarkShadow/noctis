@@ -1,0 +1,10 @@
+---
+- name: "Bitweaver boards_rss.php version directory traversal file write (CVE-2009-1678, CVE-2009-1677)"
+  hosts: bitweaver_boards_rss_traversal_write
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2009-1678, CVE-2009-1677"
+    expected_cves: ["CVE-2009-1678", "CVE-2009-1677"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bitweaver/bitweaver-boards-rss-traversal-write.yaml"
+  roles:
+    - common_docker

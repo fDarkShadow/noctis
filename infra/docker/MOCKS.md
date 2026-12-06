@@ -190,6 +190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bisonftp-mock
 - bisonftp/CVE-2015-7602
 
+## bitweaver-mock
+- bitweaver/bitweaver-boards-rss-traversal-write
+
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 
