@@ -794,6 +794,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - novell-file-reporter/nfragent-file-read
 - php-nuke/CVE-2001-0320
 - servu/CVE-2024-28995
+- sysaid/CVE-2015-2996
+- vigorconnect/CVE-2021-20123
+- webnms/CVE-2016-6601
+- wordpress/CVE-2007-6369
+- zimbra/CVE-2019-9621
 
 ## finger-mock
 - general/CVE-1999-0197
