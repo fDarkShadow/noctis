@@ -2222,6 +2222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smtp-mock
 - general/smtp-open-relay
 
+## snapstream-pvs-mock
+- snapstream-pvs/CVE-2001-1108
+
 ## snipegallery-mock
 - snipe-gallery/CVE-2010-2126
 
