@@ -13,7 +13,7 @@
 #
 # Detection: with a random marker M, each page is requested with the element
 # <script>alert(/M/)</script> percent-encoded in the vulnerable input. A page is
-# reported (QoD 75) when its reply holds the element unescaped in a text node (only
+# reported (QoD 75) when its reply (any status) holds the element unescaped in a text node (only
 # text between the previous ">" and the element) next to the page's own heading
 # ("JSP Dump", "JSP2.0 Expressions", "Snoop"). A control request first sends the same
 # element to a random page that cannot exist: a server reflecting it there echoes any
@@ -67,11 +67,11 @@ steps:
       #{ status: 0, body: "" }
     store_as: control
 
-  # Control: the same element on a page that cannot exist.
+  # Control: the same element, in the path and the query, on a page that cannot exist.
   - id: probe-control
     action: http_request
     method: GET
-    path: "/{{tok}}/{{tok}}.jsp?%3Cscript%3Ealert(/{{tok}}/)%3C/script%3E=1"
+    path: "/{{tok}}/%3Cscript%3Ealert(/{{tok}}/)%3C/script%3E.jsp?%3Cscript%3Ealert(/{{tok}}/)%3C/script%3E=1"
     port: "{{port}}"
     tls_insecure: true
     follow_redirects: false
@@ -125,7 +125,8 @@ steps:
     action: script
     code: |
       let out = "";
-      let b = if probe.status == 200 && type_of(probe.body) == "string" { probe.body } else { "" };
+      // Any status: the snoop page under jspsnoop/ERROR/ may answer with an error code.
+      let b = if probe.status >= 200 && type_of(probe.body) == "string" { probe.body } else { "" };
       if reflector == false && b.contains(cur.heading)
          && ereg(">[^<>]*<script>alert\\(/" + tok + "/\\)</script>", b) {
         out = "<script>alert(/" + tok + "/)</script>";
