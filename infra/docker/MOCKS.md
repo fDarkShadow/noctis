@@ -2020,6 +2020,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-quick-arcade-mock
 - php-quick-arcade/php-quick-arcade-sqli-xss
 
+## php-version-mock
+- php/php-mail-function-injection
+
 ## phpaacms-mock
 - phpaacms/phpaacms-id-sqli
 
