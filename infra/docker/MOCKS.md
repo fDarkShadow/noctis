@@ -199,6 +199,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bacula-web-mock
 - bacula-web/CVE-2014-8295
+- bacula-web/CVE-2017-15367
 
 ## barracuda-esg-mock
 - barracuda-esg/CVE-2023-2868
@@ -1051,6 +1052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iball-baton-mock
 - iball/iball-baton-password-cgi-auth-bypass
+
+## ibill-pm-mock
+- ibill/CVE-2001-0839
 
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
