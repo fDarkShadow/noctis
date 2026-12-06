@@ -3,7 +3,7 @@
 
 /_async/AsyncResponseService (bea_wls9_async_response.war) hands the SOAP
 <work:WorkContext> header to java.beans.XMLDecoder. A real server answers the
-POST at once (202, empty body) and processes the WorkContext on another thread,
+POST at once (200 on vulhub 10.3.6, 202 in some writeups; empty body) and processes the WorkContext on another thread,
 so nothing about the deserialization ever shows up in the HTTP reply: no
 reflected class name, no timing difference (Thread.sleep(3000) returns in 4 ms
 on vulhub/weblogic:10.3.6.0-2017). The only external effect a benign probe can
@@ -76,7 +76,8 @@ def passes_filter(java):
             return False
         if name == "void" and any(a.lower() != "index" for a in el.attrib):
             return False
-        if name == "array" and el.attrib.get("class") != "byte":
+        cls = el.attrib.get("class")
+        if name == "array" and cls is not None and cls.lower() != "byte":
             return False
         if name == "class" and MODE != "vuln_10271":
             return False  # the CVE-2019-2725 fix
