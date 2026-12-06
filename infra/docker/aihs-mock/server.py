@@ -20,10 +20,15 @@ AIHS_MODE:
   vuln_blind     database errors hidden; only the derived-table SLEEP(n)
                  is observable (sleeps once, even with no rows).
   vuln_blind_x2  as vuln_blind, gal reused in a second query (2n seconds).
+  vuln_blind_redirect  as vuln_blind, but an unknown gallery (no row) is
+                 answered with a 302 to index.php — only gal=3 gives a 200.
   quote_escaped  SQL patched; search escapes only the double quote (&quot;),
                  leaving < > raw — still XSS in the results text.
   attr_only      SQL patched; search term printed only inside the input's
                  value attribute, &quot;-escaped — not executable, must stay clean.
+  attr_single    SQL patched; term printed only inside a single-quoted value
+                 attribute, single quote escaped (&#039;), " < > raw — not
+                 executable, must stay clean.
   static         SQL patched; search escapes the term, but the page always
                  carries a fixed "><script>alert(123456)</script> — clean.
   tarpit         not AIHS-vulnerable: a WAF delaying every request carrying
@@ -41,7 +46,7 @@ from mocklib import serve
 
 MODE = os.environ.get("AIHS_MODE", "patched")
 DIRS = ("", "/aihs")
-SQL_VULN = MODE in ("vuln", "vuln_noxpath", "vuln_blind", "vuln_blind_x2")
+SQL_VULN = MODE in ("vuln", "vuln_noxpath", "vuln_blind", "vuln_blind_x2", "vuln_blind_redirect")
 SHOW_ERRORS = MODE in ("vuln", "vuln_noxpath")
 
 FOOTER = ('<br><center>Powered by: <B><a href="http://yabsoft.com">AIH v2.3</a></B>'
@@ -81,6 +86,11 @@ def search_page(text):
         attr = body = text.replace('"', "&quot;")
     elif MODE == "attr_only":
         attr, body = text.replace('"', "&quot;"), "your search"
+    elif MODE == "attr_single":
+        out = HEAD.format("Search images")
+        out += f"<form action='search.php'><input type='text' name='text' value='{text.replace(chr(39), '&#039;')}'>"
+        out += "<input type='submit' name='dosearch' value='Search'></form><p>No images found.</p>"
+        return out + FOOTER
     else:
         attr = body = escape(text, quote=True)
     out = HEAD.format("Search images")
@@ -135,6 +145,12 @@ class Handler(BaseHTTPRequestHandler):
             if SHOW_ERRORS:
                 out += "Invalid query: " + err
             self._send(200, out + FOOTER)
+            return
+        if not rows and MODE == "vuln_blind_redirect":
+            self.send_response(302)
+            self.send_header("Location", "index.php")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
             return
         for name in rows:
             out += f"<h2>{escape(name)}</h2>"
