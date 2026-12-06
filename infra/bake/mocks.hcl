@@ -312,6 +312,7 @@ group "default" {
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "ge-cimplicity-mock",
+    "gemitel-mock",
     "generic-http-dir-trav-mock",
     "geoserver-mock",
     "gforge-mock",
@@ -3789,6 +3790,15 @@ target "ge-cimplicity-mock" {
   context    = "../docker/ge-cimplicity-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ge-cimplicity-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gemitel-mock" {
+  name       = "gemitel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gemitel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gemitel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
