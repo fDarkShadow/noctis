@@ -216,6 +216,7 @@ group "default" {
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
+    "datalife-1412-mock",
     "datum-psm-mock",
     "dd-wrt-mock",
     "delegate-mock",
@@ -3040,6 +3041,15 @@ target "dasan-gpon-10562-mock" {
   context    = "../docker/dasan-gpon-10562-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dasan-gpon-10562-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datalife-1412-mock" {
+  name       = "datalife-1412-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datalife-1412-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datalife-1412-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

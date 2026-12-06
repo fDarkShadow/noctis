@@ -668,6 +668,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
 
+## datalife-1412-mock
+- datalife-engine/CVE-2013-1412
+
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
 
