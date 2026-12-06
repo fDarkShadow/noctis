@@ -19,6 +19,9 @@ WEBLOGIC_2725_MODE:
                Same version string as vuln, so only the OOB proof tells them apart.
   patched      12.2.1.3.0 (unaffected release), same filter as patched_cpu.
 
+WEBLOGIC_2725_COLD=N: the first N console requests get the "Deploying
+Application" placeholder (cold console).
+
 Every mode serves the async service page on GET and the console login page.
 """
 import os
@@ -28,6 +31,17 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
+
+# Cold console: the first N requests to the console login page get the
+# "Deploying Application" placeholder a freshly started WebLogic serves.
+COLD_LEFT = int(os.environ.get("WEBLOGIC_2725_COLD", "0"))
+
+DEPLOYING_PAGE = (
+    "<HTML><HEAD><TITLE>Deploying Application</TITLE>"
+    '<META http-equiv="Refresh" content="2" /></HEAD><BODY>'
+    "<H2> Deploying application for /console/login/LoginForm.jsp... </H2>"
+    "This application is deployed on the first access.</BODY></HTML>"
+)
 
 MODE = os.environ.get("WEBLOGIC_2725_MODE", "patched")
 if MODE not in ("vuln", "vuln_10271", "patched_cpu", "patched"):
@@ -159,7 +173,12 @@ class Handler(BaseHTTPRequestHandler):
         if path == ASYNC_PATH:
             self._send(200, ASYNC_PAGE, "text/html")
         elif path == "/console/login/LoginForm.jsp":
-            self._send(200, LOGIN_PAGE, "text/html")
+            global COLD_LEFT
+            if COLD_LEFT > 0:
+                COLD_LEFT -= 1
+                self._send(200, DEPLOYING_PAGE, "text/html")
+            else:
+                self._send(200, LOGIN_PAGE, "text/html")
         else:
             self._send(404, NOT_FOUND, "text/html")
 
