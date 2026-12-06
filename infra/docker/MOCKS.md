@@ -2074,6 +2074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openurgence-vaccin/CVE-2010-1466
 - openurgence-vaccin/CVE-2010-1467
 
+## openvas-administrator-mock
+- greenbone/CVE-2013-6766
+
 ## openwebmail-mock
 - openwebmail/CVE-2004-2284
 
