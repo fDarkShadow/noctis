@@ -4,8 +4,8 @@
 # refuses plaintext logins until STARTTLS. If the CAPABILITY reply comes back
 # WITHOUT LOGINDISABLED, plaintext authentication is accepted over the clear
 # channel, exposing credentials. We read the banner, ask for CAPABILITY, and
-# report when a well-formed IMAP exchange (greeting, untagged CAPABILITY line,
-# tagged OK) came back without LOGINDISABLED on the capability line.
+# report when a well-formed IMAP exchange (greeting, untagged CAPABILITY line)
+# came back without LOGINDISABLED on the capability line.
 uid: 2b98bf08-ac86-41bb-b1f2-ec8bbb159b11
 name: "IMAP cleartext authentication allowed"
 description: |
@@ -13,8 +13,8 @@ description: |
   so it accepts plaintext LOGIN before STARTTLS — credentials can be sent in
   the clear and intercepted. The test reads the greeting, sends one
   `CAPABILITY` command and reports only when the server answers like IMAP
-  (an `* OK` / `* PREAUTH` greeting, an untagged `* CAPABILITY ... IMAP4` line
-  and the tagged `OK`) and that capability line lacks LOGINDISABLED.
+  (an `* OK` / `* PREAUTH` greeting and an untagged `* CAPABILITY ... IMAP4`
+  line) and its CAPABILITY lines lack LOGINDISABLED.
 cves: []
 category: hardening
 severity: medium
@@ -38,10 +38,11 @@ steps:
     store_as: imap
 
   # Parse the exchange: only a real IMAP server counts — an untagged greeting
-  # (`* OK` / `* PREAUTH`), an untagged `* CAPABILITY ... IMAP4...` line and the
-  # tagged `a1 OK` completion. An echo service mirrors `a1 CAPABILITY` and sends
-  # no greeting, so it never passes. LOGINDISABLED is then looked up on the
-  # capability line itself, not anywhere in the transcript.
+  # (`* OK` / `* PREAUTH`) and an untagged `* CAPABILITY ... IMAP4...` line (the
+  # tagged `a1 OK` is not required: a server may send it after the read window).
+  # An echo service mirrors `a1 CAPABILITY` and sends no greeting, so it never
+  # passes. LOGINDISABLED is then looked up on the untagged CAPABILITY lines,
+  # not anywhere in the transcript.
   - id: parse-capability
     action: script
     condition: "imap.connected == true"
@@ -51,12 +52,12 @@ steps:
       let reply = if imap.responses.len() > 0 { imap.responses[0] } else { "" };
       let greeting = ereg("^\\* (OK|PREAUTH)\\b", banner, true);
       let line = egrep("^\\* CAPABILITY .*\\bIMAP4", reply, true);
-      let tagged = egrep("^a1 OK\\b", reply, true) != "";
-      let imap_ok = greeting && line != "" && tagged;
+      let all_caps = egrep("^\\* CAPABILITY ", reply, true);
+      let imap_ok = greeting && line != "";
       #{
         imap: imap_ok,
         line: line,
-        cleartext: imap_ok && !ereg("\\bLOGINDISABLED\\b", line, true)
+        cleartext: imap_ok && !ereg("\\bLOGINDISABLED\\b", all_caps, true)
       }
 
   - id: check-logindisabled-absent
