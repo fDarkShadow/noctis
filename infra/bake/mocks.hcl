@@ -468,6 +468,7 @@ group "default" {
     "logrover-mock",
     "lotus-domino-mock",
     "lucee-mock",
+    "lucent-vitalsuite-mock",
     "lutron-telnet-mock",
     "machform-mock",
     "magento-mock",
@@ -5167,6 +5168,15 @@ target "lucee-mock" {
   context    = "../docker/lucee-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lucee-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lucent-vitalsuite-mock" {
+  name       = "lucent-vitalsuite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lucent-vitalsuite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lucent-vitalsuite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -533,6 +533,7 @@
   "logrover/CVE-2009-3532.yaml": "2a70903b5b7cc5061318a0f88cdf9939315899595ceec20a6bd157fe0aebb084",
   "lotus-domino/domino-default-databases.yaml": "3cecf98fe3012c6a81248d43f90cc1da5d1f8b5573034c709fa3598a59bb9354",
   "lucee/CVE-2021-21307.yaml": "7f424376557bf08195aff0c9980afe3fed5d39c74fecdb6f384ba0fd93d6a1c8",
+  "lucent-vitalsuite/CVE-2002-0236.yaml": "108c5672e62f15d0b2ecc9c7c8d5ecdd1f916754f1ef4c9c5f5c920392c4f8b6",
   "lutron/lutron-telnet-default-credentials.yaml": "26c80299d21b2e8cfac44a220987928a2c9cba0834d20b206eb23637783a6216",
   "machform/CVE-2018-6410.yaml": "d61ba3eaa252b15fdade667d83fb0f1378d207c9168060d275b43135bb05bb1f",
   "magento/CVE-2019-7139.yaml": "3b0eeb3c8ca99365c2fa8715723eaeb1847cc602ebfe053749ba9b9b5ac60bcc",
