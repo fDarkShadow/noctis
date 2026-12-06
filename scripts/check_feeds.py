@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Feed tree integrity: sha256 lockfile + uid uniqueness + resolvable includes +
-no `{{...}}` template in a step field the engine reads literally + `general/`
+no `{{...}}` template in a step field the engine reads literally or in a
+`condition:` (Rhai, never interpolated — #2409) + `general/`
 feeds use one of the agreed categories, and every feed's category is in the shared
 vocabulary (see CLAUDE.md, "TestDef (YAML)") + every feed sets `category:` and
 `description:` (legacy exception: CATEGORY_EXEMPT) + no NASL / OpenVAS / OID
@@ -182,6 +183,46 @@ def check_literal_fields(paths: list[str]) -> list[str]:
                         f"{rel}:{n}: `{m.group(1)}:` is not templated by the engine, "
                         f"so `{m.group(2).strip()}` would be used verbatim"
                     )
+    return errors
+
+
+def _condition_template_nodes(node):
+    """Yield every `condition:` scalar node holding a `{{` template, at any depth."""
+    if isinstance(node, yaml.MappingNode):
+        for key, value in node.value:
+            if (
+                isinstance(key, yaml.ScalarNode)
+                and key.value == "condition"
+                and isinstance(value, yaml.ScalarNode)
+                and "{{" in value.value
+            ):
+                yield value
+            yield from _condition_template_nodes(value)
+    elif isinstance(node, yaml.SequenceNode):
+        for item in node.value:
+            yield from _condition_template_nodes(item)
+
+
+def check_condition_templates(paths: list[str]) -> list[str]:
+    """`condition:` (step or `on_match` / `on_failure`) is Rhai evaluated as written —
+    never template-interpolated, so that a target-controlled value can't be spliced
+    into the expression (#2409). Every variable is already in Rhai scope: write
+    `body.contains(token)`, not `body.contains("{{token}}")`. Walks the YAML so a
+    block-scalar condition is caught too."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                root = yaml.compose(f, Loader=yaml.SafeLoader)
+        except yaml.YAMLError:
+            continue  # reported by the other checks
+        for node in _condition_template_nodes(root):
+            errors.append(
+                f"{rel}:{node.start_mark.line + 1}: `condition:` is evaluated as Rhai, never "
+                f"template-interpolated — reference the variable directly instead of "
+                f"`{node.value.strip()}` (#2409)"
+            )
     return errors
 
 
@@ -600,6 +641,7 @@ def main() -> int:
     errors.extend(check_uid_uniqueness(feed_paths()))
     errors.extend(check_includes(feed_paths()))
     errors.extend(check_literal_fields(feed_paths() + common_paths()))
+    errors.extend(check_condition_templates(feed_paths() + common_paths()))
     errors.extend(check_categories(feed_paths()))
     errors.extend(check_descriptions(feed_paths()))
     errors.extend(check_provenance(feed_paths() + common_paths()))
@@ -614,7 +656,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, no duplicate YAML keys in feeds / inventories / playbooks.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, no duplicate YAML keys in feeds / inventories / playbooks.")
     return 0
 
 
