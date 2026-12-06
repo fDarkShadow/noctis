@@ -110,6 +110,7 @@ group "default" {
     "ca-license-mock",
     "cacti-mock",
     "cactushop-mock",
+    "calendar-express-mock",
     "calendarix-mock",
     "campsite-mock",
     "canon-11692-mock",
@@ -215,6 +216,7 @@ group "default" {
     "digital-scribe-mock",
     "directory-php-mock",
     "discloser-mock",
+    "discuz-mock",
     "distcc-mock",
     "diy-cms-mock",
     "dlink-dap2020-mock",
@@ -493,6 +495,7 @@ group "default" {
     "lucent-vitalsuite-mock",
     "lutron-telnet-mock",
     "machform-mock",
+    "macosx-finder-mock",
     "magento-mock",
     "magicinfo-mock",
     "mailgust-mock",
@@ -549,10 +552,12 @@ group "default" {
     "movabletype-mock",
     "moveit-mock",
     "moxa-edr-mock",
+    "mozilla-nss-sslv2-mock",
     "mqtt-mock",
     "ms4w-mock",
     "mssql-mock",
     "mybb-mock",
+    "mybloggie-mock",
     "mysql-mock",
     "n8n-mock",
     "nagios-xi-mock",
@@ -706,6 +711,7 @@ group "default" {
     "phpnagios-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
+    "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
     "phptraverse-mock",
     "phptroubleticket-mock",
@@ -2025,6 +2031,15 @@ target "cactushop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "calendar-express-mock" {
+  name       = "calendar-express-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calendar-express-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calendar-express-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "calendarix-mock" {
   name       = "calendarix-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2961,6 +2976,15 @@ target "discloser-mock" {
   context    = "../docker/discloser-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/discloser-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "discuz-mock" {
+  name       = "discuz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/discuz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/discuz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5432,6 +5456,15 @@ target "machform-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "macosx-finder-mock" {
+  name       = "macosx-finder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/macosx-finder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/macosx-finder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "magento-mock" {
   name       = "magento-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5931,6 +5964,15 @@ target "moxa-edr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mozilla-nss-sslv2-mock" {
+  name       = "mozilla-nss-sslv2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mozilla-nss-sslv2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mozilla-nss-sslv2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mqtt-mock" {
   name       = "mqtt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5962,6 +6004,15 @@ target "mybb-mock" {
   context    = "../docker/mybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybloggie-mock" {
+  name       = "mybloggie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybloggie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybloggie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7326,6 +7377,15 @@ target "phprecipebook-mock" {
   context    = "../docker/phprecipebook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phprecipebook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpsurveyor-2398-mock" {
+  name       = "phpsurveyor-2398-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpsurveyor-2398-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpsurveyor-2398-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
