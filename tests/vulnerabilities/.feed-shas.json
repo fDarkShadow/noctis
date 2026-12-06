@@ -718,6 +718,7 @@
   "novell-netware/CVE-1999-1020.yaml": "1e4fd98f811d9a1c3fc2d01aaf31b6608fc3977c9f37772a4d5070a9f401096d",
   "novell-netware/CVE-2002-1436.yaml": "3e8635fe56d016beabdb3d7cf7c623705fb658b6010fdfbc89578e8d5c8df272",
   "novell-zenworks-asset-management/CVE-2012-4933.yaml": "0925b23153a6433d97681540a16c73370b3838eb1a66bbf1b1868eb4576ea1be",
+  "novell-zenworks-mobile/CVE-2013-1081.yaml": "b7c5b57f5bbfc25a32f164566dd25707ee237712be2a6ac9d2eb0719df970831",
   "novell-zenworks/CVE-2015-0779.yaml": "1985c7c80805585b28dd136dccee8a4cb322e2230d89c14e2d943117d1b129de",
   "nph-publish/CVE-1999-1177.yaml": "716e7c3e3638260f694e8eceaca2c0e279c99088d6507bbb90c977d7425bcb66",
   "nullam-blog/CVE-2009-3664.yaml": "dcba012ae4e4d7361be43b40cb90abc6df87bd29baeaf080e4670c2112a1c8eb",
