@@ -843,6 +843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glassfish-mock
 - glassfish/CVE-2017-1000028
 
+## glfusion-mock
+- glfusion/CVE-2009-4796
+
 ## goahead-mock
 - goahead/CVE-2017-17562
 
