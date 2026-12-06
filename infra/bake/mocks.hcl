@@ -594,6 +594,7 @@ group "default" {
     "rtwebalbum-mock",
     "ruckus-unleashed-mock",
     "safenet-sas-owa-mock",
+    "sahana-mock",
     "saltstack-16846-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
@@ -6080,6 +6081,15 @@ target "safenet-sas-owa-mock" {
   context    = "../docker/safenet-sas-owa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/safenet-sas-owa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sahana-mock" {
+  name       = "sahana-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sahana-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sahana-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
