@@ -80,6 +80,7 @@ else:
 
 TITLES = {"osTicket": "osTicket", "HelpCenter": "Help Center"}
 PRODUCT = "Help Center Live" if MODE != "other" else "Acme Desk"
+VERSION = "2.0.3" if MODE == "patched" else "2.0.2"
 
 
 def page(module, content):
@@ -94,10 +95,10 @@ def page(module, content):
         '<h2 align="center">%s</h2>\n<br /><br />\n'
         "%s"
         "</div>\n</div>\n<div id=\"footer\">\n"
-        '  Powered By <a href="http://www.helpcenterlive.com" target="_blank">%s</a> 2.0.2'
+        '  Powered By <a href="http://www.helpcenterlive.com" target="_blank">%s</a> %s'
         "&nbsp;&nbsp;Copyright &copy; UberTec Ltd. All Rights Reserved.</a>\n"
         "</div>\n</body>\n</html>"
-    ) % (PRODUCT, PRODUCT, TITLES.get(module, module), content, PRODUCT)
+    ) % (PRODUCT, PRODUCT, TITLES.get(module, module), content, PRODUCT, VERSION)
 
 
 def include(file_):
