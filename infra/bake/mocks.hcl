@@ -691,6 +691,7 @@ group "default" {
     "novell-zenworks-mock",
     "nph-publish-mock",
     "ntp-mock",
+    "ntpsec-mock",
     "nullam-blog-mock",
     "nuuo-1338-mock",
     "nuuo-14933-mock",
@@ -7361,6 +7362,14 @@ target "ntp-mock" {
   context    = "../docker/ntp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ntp-mock:${variant}"]
+}
+
+target "ntpsec-mock" {
+  name       = "ntpsec-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ntpsec-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ntpsec-mock:${variant}"]
 }
 
 target "nullam-blog-mock" {

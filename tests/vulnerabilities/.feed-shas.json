@@ -776,6 +776,7 @@
   "novell-zenworks-mobile/CVE-2013-1082.yaml": "42713692da7acb0bdd6b765739ed90a023c75a64b0fca01a70017d5c79c5cb12",
   "novell-zenworks/CVE-2015-0779.yaml": "1985c7c80805585b28dd136dccee8a4cb322e2230d89c14e2d943117d1b129de",
   "nph-publish/CVE-1999-1177.yaml": "716e7c3e3638260f694e8eceaca2c0e279c99088d6507bbb90c977d7425bcb66",
+  "ntpsec/CVE-2014-9295.yaml": "a9d0138620e7846fe06d177b16d119cd043071bc5e1abbbdf55d69f90b8cbc10",
   "nullam-blog/CVE-2009-3664.yaml": "dcba012ae4e4d7361be43b40cb90abc6df87bd29baeaf080e4670c2112a1c8eb",
   "nullam-blog/CVE-2009-3665.yaml": "341c66adb1da7951fb7fa1aa01b8c13d4747426e8a491b19195f493cbb9f6587",
   "nullam-blog/CVE-2009-3666.yaml": "be411a1a43a4f89e895450bfa7d1478ac7feeab000935bd4c02f2d22bc3d6c40",
