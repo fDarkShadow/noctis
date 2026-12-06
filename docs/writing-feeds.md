@@ -113,6 +113,10 @@ Expression helpers available in `match`/`script` include string/regex/byte funct
 > `resp_status` / `resp_body`: such a name is undefined — a `condition:` evaluates to
 > false and the step silently never runs, a `script` aborts the test. `scripts/check_feeds.py`
 > rejects it in `condition:`, `code:` and `source:`.
+>
+> A `condition:` is never `{{…}}`-interpolated: every variable is already in scope, so write
+> `body.contains(token)`, not `body.contains("{{token}}")` (a spliced-in value could rewrite the
+> expression). `scripts/check_feeds.py` rejects a template in a `condition:`.
 
 ## Automatic variables
 
