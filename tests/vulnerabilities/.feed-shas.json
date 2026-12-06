@@ -1029,6 +1029,7 @@
   "unraid/CVE-2020-5847.yaml": "66e029548caf137059bf9614e35435263ef9b0f67797bc1384c84d2bd4d326b7",
   "unraid/CVE-2020-5849.yaml": "a16e60fd9b1e1d4c227da2e4d177367b32d0cd6e99a214a78f5386e0c57b9c10",
   "unrealircd/CVE-2010-2075.yaml": "8a103920c21260bb14714b488ad3cefcf71f66bc709f0e39b58f29b47decae82",
+  "upb/upb-viewforum-xss-path-disclosure.yaml": "3abf91c7b1a532b659503da7e4906e2355b0346f855bc5be93b051d3b98f05d3",
   "v-webmail/v-webmail-config-rfi.yaml": "311536b3541af6e914670a99c3417a3c1cb4bdb944b7e9584c55797fef00316d",
   "vacron/CVE-2025-34043.yaml": "0e5177fe3963b0971cf3ddd1546a32050674e1c13a0ba7a9968e0fc1450f3760",
   "valarsoft-webmatic/CVE-2009-4379.yaml": "004cbeb9ff7c71324e14ee8b565db5adbdcd4e40685db8fa0c2b2edf853bc17f",
