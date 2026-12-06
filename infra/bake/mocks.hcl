@@ -730,6 +730,7 @@ group "default" {
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "seagull-mock",
+    "selena-sol-guestbook-mock",
     "sendmail-mock",
     "seowonintech-mock",
     "serendipity-mock",
@@ -7467,6 +7468,15 @@ target "seagull-mock" {
   context    = "../docker/seagull-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagull-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "selena-sol-guestbook-mock" {
+  name       = "selena-sol-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/selena-sol-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/selena-sol-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
