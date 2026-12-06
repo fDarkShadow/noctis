@@ -55,7 +55,10 @@ SQL errors are never shown (ADOdb, debug off): a failed query lists no
 attachment. Each listed row prints its file_name (3rd column) as link text.
 In every mode but patched the page is served without login; a UNION SELECT
 of 12 columns ending in "-- " lists a row whose file_name is the evaluated
-3rd column (CONCAT of hex strings and a*b products).
+3rd column (CONCAT of hex strings and a*b products). Listing a row hits the
+real page's fatal error (auto-select block calls getDescription() on an
+undefined $file): with display_errors Off and output_buffering 4096 (the
+production php.ini) the reply is HTTP 500 with the listing in the body.
   patched      Campsite 3.3.6: not logged in -> 302 to the admin login page.
   attach_nobase  FILE_DIRECTORY missing: "Invalid base directory", no query.
   attach_cols  Attachments table with another column count: the 12-column
@@ -218,12 +221,12 @@ def attachments_page(article_id):
             '  <script type="text/javascript" src="js/campsiteattachment.js"></script>\n</head>\n<body>\n')
     if MODE == "attach_nobase":
         return head + ('<table width="100%">\n  <tr>\n    <td class="error">Invalid base directory: '
-                       '/var/www/campsite/html/files</td>\n  </tr>\n</table>\n</body>\n</html>\n')
+                       '/var/www/campsite/html/files</td>\n  </tr>\n</table>\n</body>\n</html>\n'), False
     rows = attachment_rows(article_id)
     if not rows:
         return head + ('<table width="100%">\n  <tr>\n    <td class="noResult"><script>'
                        'document.write(i18n("No Attachments Found"));</script></td>\n  </tr>\n'
-                       '</table>\n</body>\n</html>\n')
+                       '</table>\n</body>\n</html>\n'), False
     out = head + "  <table>\n  <tr>\n"
     for n, (aid, name) in enumerate(rows, 1):
         url = "/attachment/%09d?g_download=1" % int(aid)
@@ -231,7 +234,8 @@ def attachments_page(article_id):
                 '        <td class="block" id="block_%d" onclick="CampsiteAttachmentDialog.select(%s, \'%s\', \'\', \'%d\');">\n'
                 '          <a href="javascript:;" onclick="CampsiteAttachmentDialog.select(%s, \'%s\', \'\');" title="">%s</a><br />\n'
                 '        </td>\n      </tr>\n      </table>\n    </td>\n' % (n, aid, url, n, aid, url, name))
-    return out + "  </tr>\n  </table>\n</body>\n</html>\n"
+    # The fatal error stops the page right after the table.
+    return out + "  </tr>\n  </table>\n\n", True
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -273,7 +277,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Content-Length", "0")
                 self.end_headers()
                 return
-            self._send(200, attachments_page(q.get("article_id", [""])[0]))
+            page, listed = attachments_page(q.get("article_id", [""])[0])
+            self._send(500 if listed else 200, page)
             return
 
         if script in SINKS:
