@@ -161,6 +161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## artmedic-links-mock
 - artmedic-links/artmedic-links-index-file-read
 
+## asp-inline-calendar-mock
+- asp-inline-calendar/CVE-2005-1481
+
 ## astium-mock
 - astium/CVE-2013-10043
 
@@ -461,6 +464,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
 
+## comersus-0681-mock
+- comersus/CVE-2004-0681
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
@@ -586,6 +592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
+
+## delegate-mock
+- delegate/CVE-2005-0861
 
 ## deluxebb-mock
 - deluxebb/CVE-2005-2989
@@ -820,6 +829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exchange-mock
 - exchange/CVE-2021-26855
+
+## exchange-xexch50-mock
+- exchange/CVE-2003-0714
 
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
@@ -1884,6 +1896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-plsql-mock
 - oracle-9ias/mod-plsql-no-dad-xss
 
+## oracle-9ias-portal-mock
+- oracle-9ias/CVE-2003-1193
+
 ## oracle-9ias-xsql-0126-mock
 - oracle-9ias/CVE-2001-0126
 
@@ -2133,6 +2148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## planex-mock
 - planex/CVE-2017-12574
 
+## playsms-mock
+- playsms/CVE-2004-2263
+
 ## pligg-mock
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
@@ -2156,6 +2174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## postgres-mock
 - general/postgres-trust-auth
+
+## powerup-html-mock
+- powerup-html/CVE-2001-1138
 
 ## ppim-mock
 - ppim/CVE-2008-4425
@@ -2247,6 +2268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## regresshion-mock
 - regresshion/CVE-2024-6387
 
+## reviewpost-mock
+- reviewpost/CVE-2004-2175
+
 ## rips-scanner-mock
 - rips/CVE-2025-34126
 
@@ -2317,6 +2341,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagull-mock
 - seagull/CVE-2010-3212
+
+## selena-sol-guestbook-mock
+- selena-sol-guestbook/CVE-1999-0237
 
 ## sendmail-mock
 - sendmail/CVE-1999-0095
@@ -2485,6 +2512,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sphider-mock
 - sphider/CVE-2014-5082
+
+## spip-mock
+- spip/CVE-2006-0517
 
 ## splunk-mock
 - splunk/splunk-multiple-vuln
@@ -2681,6 +2711,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
+## thttpd-mock
+- thttpd/CVE-2000-0900
+
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
 
@@ -2689,6 +2722,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
+
+## tomcat-0682-mock
+- tomcat/CVE-2002-0682
 
 ## tomcat-12615-mock
 - tomcat/CVE-2017-12615
@@ -2874,6 +2910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webapp-mock
 - webapp/CVE-2005-1628
+
+## webdiscount-eshop-mock
+- webdiscount-eshop/CVE-2001-1014
 
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
@@ -3068,6 +3107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yii2-mock
 - yii2/CVE-2024-58136
+
+## yusasp-asset-manager-mock
+- yusasp-asset-manager/CVE-2005-1668
 
 ## zabbix-mock
 - zabbix/CVE-2013-5743
