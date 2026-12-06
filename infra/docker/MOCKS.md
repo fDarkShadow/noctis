@@ -2543,6 +2543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
 
+## seportal-mock
+- seportal/CVE-2008-5191
+
 ## serendipity-2762-mock
 - serendipity/CVE-2012-2762
 
