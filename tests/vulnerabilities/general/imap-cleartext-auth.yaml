@@ -4,13 +4,17 @@
 # refuses plaintext logins until STARTTLS. If the CAPABILITY reply comes back
 # WITHOUT LOGINDISABLED, plaintext authentication is accepted over the clear
 # channel, exposing credentials. We read the banner, ask for CAPABILITY, and
-# report when the reply arrived but LOGINDISABLED is absent.
+# report when a well-formed IMAP exchange (greeting, untagged CAPABILITY line,
+# tagged OK) came back without LOGINDISABLED on the capability line.
 uid: 2b98bf08-ac86-41bb-b1f2-ec8bbb159b11
 name: "IMAP cleartext authentication allowed"
 description: |
   The IMAP server's pre-TLS CAPABILITY list does not advertise LOGINDISABLED,
   so it accepts plaintext LOGIN before STARTTLS — credentials can be sent in
-  the clear and intercepted.
+  the clear and intercepted. The test reads the greeting, sends one
+  `CAPABILITY` command and reports only when the server answers like IMAP
+  (an `* OK` / `* PREAUTH` greeting, an untagged `* CAPABILITY ... IMAP4` line
+  and the tagged `OK`) and that capability line lacks LOGINDISABLED.
 cves: []
 category: hardening
 severity: medium
@@ -18,16 +22,11 @@ confidence_base: 0.40
 tags: [imap, cleartext, starttls, exposure, misconfig]
 services: [imap]
 author: noctis
-version: "1.0.0"
+version: "1.1.0"
 references:
   - "https://www.rfc-editor.org/rfc/rfc3501#section-6.2.3"
 
 steps:
-  - id: init
-    action: set_var
-    var_name: got_caps
-    var_value: false
-
   - id: imap-capability
     action: tcp_dialogue
     port: "{{port}}"
@@ -38,25 +37,33 @@ steps:
       - "a1 CAPABILITY"
     store_as: imap
 
-  # Confirm we actually received a CAPABILITY reply (guards the negated match
-  # below against a server that never answered → empty transcript).
-  - id: got-capability
-    action: match
-    source: imap.transcript
-    pattern: "CAPABILITY"
-    case_insensitive: true
+  # Parse the exchange: only a real IMAP server counts — an untagged greeting
+  # (`* OK` / `* PREAUTH`), an untagged `* CAPABILITY ... IMAP4...` line and the
+  # tagged `a1 OK` completion. An echo service mirrors `a1 CAPABILITY` and sends
+  # no greeting, so it never passes. LOGINDISABLED is then looked up on the
+  # capability line itself, not anywhere in the transcript.
+  - id: parse-capability
+    action: script
     condition: "imap.connected == true"
-    on_match:
-      set_vars:
-        got_caps: true
+    store_as: caps
+    code: |
+      let banner = if type_of(imap.banner) == "string" { imap.banner } else { "" };
+      let reply = if imap.responses.len() > 0 { imap.responses[0] } else { "" };
+      let greeting = ereg("^\\* (OK|PREAUTH)\\b", banner, true);
+      let line = egrep("^\\* CAPABILITY .*\\bIMAP4", reply, true);
+      let tagged = egrep("^a1 OK\\b", reply, true) != "";
+      let imap_ok = greeting && line != "" && tagged;
+      #{
+        imap: imap_ok,
+        line: line,
+        cleartext: imap_ok && !ereg("\\bLOGINDISABLED\\b", line, true)
+      }
 
   - id: check-logindisabled-absent
     action: match
-    source: imap.transcript
-    pattern: "LOGINDISABLED"
-    case_insensitive: true
-    negate: true
-    condition: "got_caps == true"
+    source: caps.cleartext
+    pattern: "^true$"
+    condition: "caps.imap == true"
     on_match:
       finding:
         title: "IMAP cleartext authentication allowed"
@@ -64,4 +71,4 @@ steps:
         remediation: "Advertise LOGINDISABLED until STARTTLS succeeds (and require TLS), or disable plaintext IMAP on port 143."
         confidence_delta: 0.35
         qod: 70
-        evidence: "CAPABILITY reply (no LOGINDISABLED): {{imap.transcript}}"
+        evidence: "CAPABILITY reply (no LOGINDISABLED): {{caps.line}}"
