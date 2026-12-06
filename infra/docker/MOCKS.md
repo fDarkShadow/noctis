@@ -1705,6 +1705,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## matt-wright-guestbook-mock
 - matt-wright-guestbook/CVE-1999-1053
 
+## maygion-mock
+- maygion/CVE-2013-1604
+
 ## mdpro-mock
 - mdpro/CVE-2009-2618
 
