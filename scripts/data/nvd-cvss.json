@@ -260,6 +260,7 @@
   "CVE-2010-1428": {"primary":[7.5],"secondary":[5.9]},
   "CVE-2010-1429": {"primary":[],"secondary":[]},
   "CVE-2010-1537": {"primary":[],"secondary":[]},
+  "CVE-2010-1583": {"primary":[],"secondary":[]},
   "CVE-2010-1602": {"primary":[],"secondary":[]},
   "CVE-2010-1870": {"primary":[],"secondary":[]},
   "CVE-2010-1918": {"primary":[],"secondary":[]},
