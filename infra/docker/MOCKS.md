@@ -1566,6 +1566,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koha-mock
 - koha/CVE-2014-1922
 
+## kolibri-mock
+- kolibri/CVE-2010-5301
+
 ## konica-ftp-utility-mock
 - konica-minolta-ftp-utility/CVE-2015-7603
 - konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows
