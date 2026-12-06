@@ -36,6 +36,7 @@ group "default" {
     "apprain-mock",
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
+    "arkeia-ava-mock",
     "arris-muhttpd-mock",
     "articlefr-mock",
     "astium-mock",
@@ -1127,6 +1128,15 @@ target "arkeia-arkeiad-mock" {
   context    = "../docker/arkeia-arkeiad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arkeia-arkeiad-mock:${variant}"]
+}
+
+target "arkeia-ava-mock" {
+  name       = "arkeia-ava-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arkeia-ava-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arkeia-ava-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "arris-muhttpd-mock" {
