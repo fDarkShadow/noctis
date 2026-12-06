@@ -750,6 +750,7 @@ group "default" {
     "phptraverse-mock",
     "phptroubleticket-mock",
     "phpunit-mock",
+    "phpwebgallery-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
     "phux-download-manager-mock",
@@ -7784,6 +7785,15 @@ target "phpunit-mock" {
   context    = "../docker/phpunit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpunit-mock:${variant}"]
+}
+
+target "phpwebgallery-mock" {
+  name       = "phpwebgallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebgallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "phpwebthings-mock" {

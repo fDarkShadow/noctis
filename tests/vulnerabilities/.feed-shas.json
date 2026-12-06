@@ -837,6 +837,8 @@
   "phptraverse/CVE-2009-4085.yaml": "3ca5167bc76025d0f591e7eafc4c52a22a23e0bf6093d228ac633820e8aed65e",
   "phptroubleticket/CVE-2010-1089.yaml": "cb99be2254b9cd469ae10574a383684f52bff7076e90971a275dc41a1e0914bc",
   "phpunit/CVE-2017-9841.yaml": "a4d8b5f8bda28b06b747104b703ac45076f077b1c524b5f4445dea6efbacede7",
+  "phpwebgallery/CVE-2008-4591.yaml": "c2ac137b7189bd3b0b5695c83a2d997107efd1ddad8817fa6b807379439b74e3",
+  "phpwebgallery/CVE-2008-4702.yaml": "716146a35b9e683289fb1a72551d006fe8f24c5ef100700ba491bef1657cc6ef",
   "phpwebthings/forum-sqli.yaml": "69e00387a63c53e2990af04a548a2f0b7761c6cb2c0ff6776641fce720b3e7b1",
   "phpwiki/CVE-2014-5519.yaml": "3ae5fcef300ae516c1d4ec172db6f7866b3546296b3b2fe175997442b77f5c0b",
   "phux-download-manager/CVE-2012-0980.yaml": "1a00e1bd0444c0ec3442608f1d1c9aa49768e131a4b8f87e866281b335ec5df0",
