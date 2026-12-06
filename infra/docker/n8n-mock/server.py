@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+import base64, os, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -12,6 +12,12 @@ VULN_B64 = "eyJuOG5AdmVyc2lvbiI6IjEuMTE4LjAifQ=="
 # base64 of {"n8n@version":"1.122.0"} — patched (>= 1.122.0)
 PATCHED_VERSION = "1.122.0"
 PATCHED_B64 = "eyJuOG5AdmVyc2lvbiI6IjEuMTIyLjAifQ=="
+
+# N8N_VERSION overrides the served version (range boundary hosts).
+if os.environ.get("N8N_VERSION"):
+    VULN_VERSION = PATCHED_VERSION = os.environ["N8N_VERSION"]
+    VULN_B64 = PATCHED_B64 = base64.b64encode(
+        ('{"n8n@version":"%s"}' % VULN_VERSION).encode()).decode()
 
 def make_page(b64):
     return (

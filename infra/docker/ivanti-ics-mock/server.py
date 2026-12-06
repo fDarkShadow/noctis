@@ -4,7 +4,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("IVANTI_ICS_MODE", "patched") == "vuln"
-VERSION = "22.7R2.3" if VULN_MODE else "22.7R2.5"
+# IVANTI_ICS_VERSION overrides productVersion (range boundary hosts).
+VERSION = os.environ.get("IVANTI_ICS_VERSION") or ("22.7R2.3" if VULN_MODE else "22.7R2.6")
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
