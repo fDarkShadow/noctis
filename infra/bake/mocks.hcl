@@ -338,6 +338,7 @@ group "default" {
     "interscan-viruswall-mock",
     "interspire-iem-mock",
     "invision-power-board-mock",
+    "invohost-mock",
     "ipmi-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -3891,6 +3892,15 @@ target "invision-power-board-mock" {
   context    = "../docker/invision-power-board-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/invision-power-board-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "invohost-mock" {
+  name       = "invohost-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invohost-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invohost-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
