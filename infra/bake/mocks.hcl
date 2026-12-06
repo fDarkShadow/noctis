@@ -253,6 +253,7 @@ group "default" {
     "elog-mock",
     "emc-cta-mock",
     "energine-mock",
+    "episodex-guestbook-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
     "esesix-thintune-mock",
@@ -3223,6 +3224,15 @@ target "energine-mock" {
   context    = "../docker/energine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/energine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "episodex-guestbook-mock" {
+  name       = "episodex-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/episodex-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/episodex-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
