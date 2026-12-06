@@ -32,6 +32,11 @@ e107_files/resetcore.php (CVE-2005-3521), from the real source (tags v0.6.17 / v
 - resetcore_patched: same page, a_name escaped (addslashes, "/*" removed) before the query.
 - 0.7.x (vuln / patched modes): resetcore.php redirects to resetcore/resetcore.php, which
   is disabled until the admin edits it ("Currently disabled").
+e107_plugins/easyshop/easyshop.php (CVE-2008-4786, EasyShop plugin for e107 0.7.13), modes
+easyshop_vuln / easyshop_patched: the page title is "e107 Powered Website: EasyShop";
+`?choose_category=1&category_id=N` runs `SELECT ... WHERE category_id = N` (N concatenated
+as is when vulnerable, int()-cast when patched) on an in-memory SQLite table; rows print the
+product list, none prints "No products available".
 E107_DIR (e.g. /e107) serves the install under a sub-directory.
 E107_MAGIC_QUOTES=1 adds PHP magic_quotes_gpc backslashes to POST values.
 """
@@ -177,6 +182,30 @@ def resetcore_page(form):
             "database / incorrect password / insufficient permissions - aborting.</b><br /></span></div><br />" + RC_END)
 
 
+def easyshop_page(query):
+    """easyshop.php?choose_category=1&category_id=N (CVE-2008-4786)."""
+    q = urllib.parse.parse_qs(query, keep_blank_values=True)
+    cat = q.get("category_id", ["1"])[0]
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE easyshop_items (item_id INTEGER, category_id INTEGER, name TEXT)")
+    db.executemany("INSERT INTO easyshop_items VALUES (?,?,?)",
+                   [(1, 1, "Mug"), (2, 1, "T-shirt"), (3, 2, "Poster")])
+    if MODE == "easyshop_patched":
+        m = re.match(r"\s*(-?\d+)", cat)
+        cat = m.group(1) if m else "0"
+    try:
+        rows = db.execute("SELECT name FROM easyshop_items WHERE category_id = " + cat).fetchall()
+    except sqlite3.Error:
+        rows = []
+    body = ("<html><head><title>e107 Powered Website: EasyShop</title></head><body>\n"
+            "<div class='easyshop'>\n")
+    if rows:
+        body += "".join("<div class='easyshop_item'>" + html.escape(r[0]) + "</div>\n" for r in rows)
+    else:
+        body += "<div>No products available</div>\n"
+    return body + "</div>\n</body></html>\n"
+
+
 RC_DISABLED = (
     "<?xml version='1.0' encoding='iso-8859-1' ?>\n<html><head><title><e107 resetcore></title></head><body>\n"
     "<div class='mainbox'>\n<span class='headertext'>e107 Reset Core Utility</span>\n<br />\n"
@@ -221,7 +250,9 @@ class Handler(BaseHTTPRequestHandler):
         path = self._route()
         if self._resetcore(path, {}):
             return
-        if path in (BASE + "/contact.php",):
+        if path == BASE + "/e107_plugins/easyshop/easyshop.php" and MODE.startswith("easyshop_"):
+            self._send(200, easyshop_page(urllib.parse.urlsplit(self.path).query))
+        elif path in (BASE + "/contact.php",):
             self._send(200, HEADER + contact_form() + FOOTER)
         elif path in (BASE + "/", BASE + "/index.php", BASE + "/news.php"):
             self._send(200, HEADER + "<div class='news'>Welcome to e107</div>\n" + FOOTER)
