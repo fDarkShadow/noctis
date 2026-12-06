@@ -231,6 +231,17 @@ shipped feed also names the dialect and flags legacy-only 2.x servers):
 When a later frame depends on a value from an earlier reply (challenge–response), use
 `tcp_open` / `tcp_send` / `tcp_close` instead and build the next `send_hex` in the `script`.
 
+**Reply timing** (`tcp_dialogue`, `tcp_send`, `tcp_open` with `read_banner: true`): each
+read waits up to the step's `timeout_secs` (default 10) for the **first** reply byte, then
+stops after a 500 ms idle gap, EOF or 64 KiB. A slow server is therefore read without a
+"wait then re-read" step, but a read that gets no reply costs the full `timeout_secs` (a
+peer that closes ends it at once; `tcp_open` uses `timeout_secs` for the connect and again
+for the greeting). Keep it short on drain reads and on greeting reads of feeds that run on
+`unknown` ports. A
+timing proof that needs a read to come back *before* a delayed reply (sleep injection) sets
+a short `timeout_secs` (e.g. `1`) on that read — see
+`tests/vulnerabilities/spamass-milter/CVE-2010-1132.yaml`.
+
 ## Validate a feed
 
 ```sh

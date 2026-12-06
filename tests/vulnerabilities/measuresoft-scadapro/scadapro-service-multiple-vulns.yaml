@@ -87,7 +87,9 @@ steps:
     port: "{{port}}"
     read_banner: true
     send_hex: "{{rf}}"
-    timeout_secs: 10
+    # Runs on unknown ports: a service that never greets costs the whole
+    # first-byte wait (timeout_secs), so keep it short.
+    timeout_secs: 3
     store_as: r
 
   - id: file-content
