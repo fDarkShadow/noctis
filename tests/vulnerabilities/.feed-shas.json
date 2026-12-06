@@ -740,6 +740,7 @@
   "php-bible-search/CVE-2010-2616.yaml": "7180eea1bb2c919c1269933979d13618dd708cb79cd71d2377cc9a502bc4bd93",
   "php-bible-search/CVE-2010-2617.yaml": "fea110ff972f1224c25215c154e6a00f4b70a8279481229a6e4dc2f75e60738e",
   "php-calendar/CVE-2009-3702.yaml": "e6efc6a65babc4eaa7571a830646b8073fb6aad80a5ffb15921eba3b366fc672",
+  "php-cgi/CVE-2002-2029.yaml": "905e8d11c741d5f106e43d3d87a80150699d137c6133d68bb3684368c7aa46cc",
   "php-cgi/CVE-2024-4577.yaml": "99d44969192fc5f5443e907516105faddeac7d32e573b6f92060f1f0d5dadf6e",
   "php-cgi/php-cgi-query-string-arg-injection.yaml": "da4b9beded9f366bd0fde88e37e5922791adb6cb4d0390e6e6e53f33ec18e4e1",
   "php-fi/mlog-mylog-file-read.yaml": "91d33917ffbcf965efd6a75f2314364df689b8f448e31020797096035628cbd8",
