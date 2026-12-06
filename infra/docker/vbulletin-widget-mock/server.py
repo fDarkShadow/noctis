@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Mock for CVE-2020-17496 — vBulletin widget_tabbedcontainer_tab_panel (CVSS 9.8)
+Ported from OpenVAS NASL 2020/vbulletin/gb_vbulletin_rce_vuln_aug20.nasl (GPL-2.0-only, Greenbone Community Feed).
 
 Modes (VBULLETIN_MODE):
   vuln    — simulates the one effect the feed checks: for a widget_php subwidget
