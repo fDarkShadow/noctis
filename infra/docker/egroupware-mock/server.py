@@ -33,6 +33,17 @@ Modes (EGW_MODE):
            arithmetic unexpanded — must not be reported as execution.
 EGW_DIR (e.g. /egroupware) serves the install under a sub-directory.
 EGW_MAGIC_QUOTES=1 adds PHP magic_quotes_gpc backslashes to GET values.
+
+admin/remote.php (CVE-2011-4948, EGroupware < 1.8.001.20110805): the unpatched script passes
+the request's "type" (an admin_cmd class name) to the class autoloader, which includes
+"<type>" with the PHP NUL-byte path cut — so type=../../etc/passwd%00.jpg prints the file.
+The fix (1.8.001.20110805) adds preg_match('/^[a-z0-9_]+$/i', type) and answers
+"0 Bad format!". Only the benign canned files below are served.
+EGW_REMOTE (default: vuln when EGW_MODE=vuln, else patched):
+  vuln | patched | blanket (prints /etc/passwd on every remote.php request) |
+  honeypot (fake /etc/passwd for any type ENDING in etc/passwd).
+EGW_OS=windows serves only windows/win.ini, windows-bootini only boot.ini.
+
 EGW_LANG_ONLY=1 ignores aspell_path (an install whose admin hard-coded $aspell_prog):
 only spellchecker_lang is injectable.
 """
@@ -47,6 +58,19 @@ BASE = os.environ.get("EGW_DIR", "").rstrip("/")
 MAGIC = os.environ.get("EGW_MAGIC_QUOTES", "") == "1"
 LANG_ONLY = os.environ.get("EGW_LANG_ONLY", "") == "1"
 SPELL = "/phpgwapi/js/fckeditor/editor/dialog/fck_spellerpages/spellerpages/server-scripts/spellchecker.php"
+REMOTE = os.environ.get("EGW_REMOTE", "vuln" if MODE == "vuln" else "patched")
+OS = os.environ.get("EGW_OS", "linux")
+PASSWD = ("root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/bin/sh\n"
+          "www-data:x:33:33:www-data:/var/www:/bin/sh\nnobody:x:65534:65534:nobody:/nonexistent:/bin/sh\n")
+WIN_INI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n[files]\r\n"
+BOOT_INI = ("[boot loader]\r\ntimeout=30\r\ndefault=multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS\r\n"
+            "[operating systems]\r\n")
+if OS == "windows":
+    FILES = {"windows/win.ini": WIN_INI}
+elif OS == "windows-bootini":
+    FILES = {"boot.ini": BOOT_INI}
+else:
+    FILES = {"etc/passwd": PASSWD}
 LANG_RE = re.compile(r"^[a-z]{2}(-[a-z]{2})?$")
 
 
@@ -130,6 +154,29 @@ def spellchecker(q, form):
     )
 
 
+def remote(q):
+    """admin/remote.php type handling (see module docstring)."""
+    uid = q.get("uid", [""])[0]
+    typ = q.get("type", [""])[0]
+    if REMOTE == "blanket":
+        return PASSWD
+    if not uid or not typ or not q.get("creator_email", [""])[0]:
+        return "0 Bad format!"
+    if re.match(r"^[a-z0-9_]+$", typ, re.I):
+        return "0 Class not found"      # a plain class name: no file involved
+    if REMOTE == "patched":
+        return "0 Bad format!"
+    path = typ.split("\0")[0]          # PHP < 5.3.4 cuts the path at the NUL byte
+    parts = [x for x in path.split("/") if x not in ("", ".", "..")]
+    name = "/".join(parts)
+    if REMOTE == "honeypot" and name.endswith("etc/passwd"):
+        return PASSWD
+    for f, body in FILES.items():
+        if name == f:
+            return body
+    return "<br />\n<b>Warning</b>: include_once(%s): failed to open stream: No such file or directory\n" % path
+
+
 def login(q):
     lang = q.get("lang", [""])[0]
     if lang and (MODE != "patched" or LANG_RE.match(lang)):
@@ -173,6 +220,8 @@ class Handler(BaseHTTPRequestHandler):
         q = urllib.parse.parse_qs(url.query, keep_blank_values=True)
         if url.path == BASE + SPELL:
             return self._send(200, spellchecker(q, form))
+        if url.path == BASE + "/admin/remote.php":
+            return self._send(200, remote(q), "text/plain; charset=utf-8")
         if url.path in (BASE + "/login.php", BASE + "/"):
             return self._send(200, login(q))
         return self._send(404, "<h1>Not Found</h1>")
