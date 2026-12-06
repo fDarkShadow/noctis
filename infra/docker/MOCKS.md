@@ -1230,6 +1230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gforge-mock
 - gforge/CVE-2008-6189
 
+## github-enterprise-mock
+- github-enterprise/CVE-2017-18365
+
 ## gitlab-4191-mock
 - gitlab/CVE-2021-4191
 
