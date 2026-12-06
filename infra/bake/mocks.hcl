@@ -34,6 +34,7 @@ group "default" {
     "alstrasoft-askme-mock",
     "amcrest-mock",
     "analogx-simpleserver-mock",
+    "answerbook2-mock",
     "anti-web-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
@@ -1230,6 +1231,15 @@ target "analogx-simpleserver-mock" {
   context    = "../docker/analogx-simpleserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/analogx-simpleserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "answerbook2-mock" {
+  name       = "answerbook2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/answerbook2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/answerbook2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
