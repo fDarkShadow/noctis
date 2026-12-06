@@ -34,6 +34,9 @@ CCT_MODE:
               etc/passwd, whatever folders come before it.
   reflect     another application echoing the raw parameter (and a fake
               include_once( text) on every page.
+CCT_OB:     on (default) or off — output_buffering for the display_errors Off
+            modes: off flushes the included file before the fatal error, so
+            the page keeps a 200; on (or no output) gives the 500.
 CCT_OS:     linux (default, /etc/passwd) or windows (c:/windows/win.ini).
 CCT_DIR:    install folder (default /cctiddly).
 CCT_ASSIGN: included file name (default ccAssignments.php; later trunk code
@@ -52,6 +55,7 @@ from mocklib import serve
 
 MODE = os.environ.get("CCT_MODE", "patched")
 OS = os.environ.get("CCT_OS", "linux")
+OB = os.environ.get("CCT_OB", "on")
 CCT_DIR = os.environ.get("CCT_DIR", "/cctiddly").rstrip("/")
 ASSIGN = "includes/" + os.environ.get("CCT_ASSIGN", "ccAssignments.php")
 if OS == "windows":
@@ -213,7 +217,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             # display_errors Off: a fatal error gives an empty 500 (PHP >= 5.2.4)
             # after any output already flushed — here the included file's text.
-            self._send(500, text)
+            self._send(200 if (OB == "off" and text) else 500, text)
 
     def do_POST(self):
         self.do_GET()
