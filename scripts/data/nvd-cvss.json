@@ -324,6 +324,7 @@
   "CVE-2006-2666": {"primary":[],"secondary":[]},
   "CVE-2006-2861": {"primary":[],"secondary":[]},
   "CVE-2006-4602": {"primary":[],"secondary":[]},
+  "CVE-2015-2090": {"primary":[],"secondary":[]},
   "CVE-2016-8339": {"primary":[9.8],"secondary":[6.6]},
   "CVE-2025-34111": {"primary":[9.8],"secondary":[]},
   "CVE-2006-4905": {"primary":[],"secondary":[]},

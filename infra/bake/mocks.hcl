@@ -1165,6 +1165,7 @@ group "default" {
     "wp-simple-ads-manager-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
+    "wp-survey-poll-mock",
     "wp-symposium-mock",
     "wp-theme-tuner-mock",
     "wp-userpro-16562-mock",
@@ -11582,6 +11583,15 @@ target "wp-spider-calendar-mock" {
   context    = "../docker/wp-spider-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-spider-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-survey-poll-mock" {
+  name       = "wp-survey-poll-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-survey-poll-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-survey-poll-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
