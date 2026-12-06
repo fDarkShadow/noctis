@@ -541,6 +541,7 @@
   "manageengine/manageengine-desktop-central-dbqueryexecutor.yaml": "3c4cbfd0209c2d470bef3a4f68c505b6db3db577555d0097bccae751166d84d9",
   "manageengine/netflow-analyzer-file-download.yaml": "a3ac51b80a4405456f4077e63efe7de22f90871dd06b3a5fffefed4c633cf4c9",
   "manageengine/servicedesk-plus-fosagent-file-download.yaml": "43467d70281a046e532dcb533a92926763007b0df793d5dbcfeeff8019583d84",
+  "mantisbt/CVE-2005-3335.yaml": "600b0a3be8331158d929edc52ea72a6a0f263e74bde9b6fe89a9c8eeb8959652",
   "mantisbt/CVE-2017-7615.yaml": "a879f1a53b4ffb5d401474b4505a49cff83ea678ecb1860308b683f3b92580f3",
   "matt-wright-guestbook/CVE-1999-1053.yaml": "80b3179d911778e8459724c36b429ec52db88041470dea4f27151b92465647db",
   "mdpro/CVE-2009-2618.yaml": "98895d0a49608ec1467a33e770b5375f2ea7e40a44a0a269bfebc18ef85b1887",
