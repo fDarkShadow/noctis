@@ -757,6 +757,7 @@ group "default" {
     "phpgenealogie-mock",
     "phpgroupware-mock",
     "phpkick-mock",
+    "phpldapadmin-4075-mock",
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
     "phplinkadmin-mock",
@@ -7882,6 +7883,15 @@ target "phpkick-mock" {
   context    = "../docker/phpkick-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpkick-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpldapadmin-4075-mock" {
+  name       = "phpldapadmin-4075-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpldapadmin-4075-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpldapadmin-4075-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

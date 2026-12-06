@@ -2375,6 +2375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpkick-mock
 - phpkick/CVE-2010-3029
 
+## phpldapadmin-4075-mock
+- phpldapadmin/CVE-2011-4075
+
 ## phpldapadmin-4427-mock
 - phpldapadmin/CVE-2009-4427
 

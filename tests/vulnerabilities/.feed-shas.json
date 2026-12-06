@@ -847,6 +847,7 @@
   "phpgroupware/phpgroupware-sqli-lfi.yaml": "c44a1b7a69926eb8283c113008a9a993e9731498267fce9cceae6bee20aea1dd",
   "phpkick/CVE-2010-3029.yaml": "110154730b8b0fcb37eb2c179520116e8eaa0bf891dc6421ae112aa698df9276",
   "phpldapadmin/CVE-2009-4427.yaml": "07a8169bf8de7534a8d49de98b819c16fcb6a7b96597edb11c281b2f91e7fd35",
+  "phpldapadmin/CVE-2011-4075.yaml": "92d2811cad483f615f53d7618b1cc2b18ce195e90ba9716ab16d11a9edddc626",
   "phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml": "52ac9a4689ecbb86a9c7fe82c330bdacc37893ec8bdf654d7a79c8c9a6942336",
   "phplinkadmin/CVE-2009-1024.yaml": "add15852ac48b81970e91e1418dcc40cc79d2441eb1592478ff910d7ca55befa",
   "phplistpro/CVE-2006-1749.yaml": "1bab11bd282d190360bb6f6bd9e3f29e830fd2db139456a4f4af6e23f6d88160",
