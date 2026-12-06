@@ -58,6 +58,7 @@ group "default" {
     "asustor-mock",
     "atlassian-crowd-11580-mock",
     "atomcms-mock",
+    "atutor-mock",
     "audistat-mock",
     "av-arcade-mock",
     "avenger-news-system-mock",
@@ -1475,6 +1476,15 @@ target "atomcms-mock" {
   context    = "../docker/atomcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atomcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-mock" {
+  name       = "atutor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
