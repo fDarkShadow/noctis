@@ -89,6 +89,7 @@ group "default" {
     "bisonftp-mock",
     "bitweaver-mock",
     "bizdb-mock",
+    "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
     "bluekeep-mock",
     "boa-camera-mock",
@@ -1809,6 +1810,15 @@ target "bizdb-mock" {
   context    = "../docker/bizdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bizdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blackboard-newsboard-mock" {
+  name       = "blackboard-newsboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackboard-newsboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackboard-newsboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
