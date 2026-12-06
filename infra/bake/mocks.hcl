@@ -664,6 +664,7 @@ group "default" {
     "peoplesoft-mock",
     "peplink-balance-mock",
     "pgpmail-mock",
+    "photopost-mock",
     "php-bible-search-mock",
     "php-calendar-mock",
     "php-cgi-1823-mock",
@@ -6942,6 +6943,15 @@ target "pgpmail-mock" {
   context    = "../docker/pgpmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pgpmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "photopost-mock" {
+  name       = "photopost-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/photopost-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/photopost-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
