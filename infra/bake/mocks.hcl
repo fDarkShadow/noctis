@@ -460,6 +460,7 @@ group "default" {
     "netsweeper-mock",
     "nette-mock",
     "nextjs-mock",
+    "nforum-mock",
     "nfs-mock",
     "nisd-mock",
     "nostromo-16278-mock",
@@ -4873,6 +4874,15 @@ target "nextjs-mock" {
   context    = "../docker/nextjs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextjs-mock:${variant}"]
+}
+
+target "nforum-mock" {
+  name       = "nforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "nfs-mock" {
