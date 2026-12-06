@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Mock PaperCut NG/MF — CVE-2023-27351 SecurityRequestFilter auth bypass.
 
-Vuln mode: privileged REST endpoints suffixed with ";/keepalive" bypass the
-auth filter and respond as if authenticated.
-Patched mode: the ";/keepalive" trick no longer matches the allow-list, so the
-privileged endpoints answer 401.
+Vuln mode: /rpc/api/rest/master/* calls suffixed with ";/keepalive" bypass the
+auth filter and answer a base64 Java-serialized result (a null, as for the
+unknown user the feed looks up); without the suffix they answer 401.
+Patched mode: every unauthenticated RPC call answers 401.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
