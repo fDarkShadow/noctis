@@ -1194,6 +1194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
 
+## genixcms-mock
+- genixcms/CVE-2015-3933
+
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
