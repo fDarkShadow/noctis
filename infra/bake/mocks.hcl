@@ -717,6 +717,7 @@ group "default" {
     "servu-4800-mock",
     "servu-mock",
     "sfs-ez-hotscripts-mock",
+    "sgallery-mock",
     "shareaza-mock",
     "shellshock-mock",
     "sielco-winlog-mock",
@@ -7316,6 +7317,15 @@ target "sfs-ez-hotscripts-mock" {
   context    = "../docker/sfs-ez-hotscripts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sfs-ez-hotscripts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sgallery-mock" {
+  name       = "sgallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sgallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sgallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
