@@ -763,6 +763,7 @@ group "default" {
     "sgallery-mock",
     "shareaza-mock",
     "shellshock-mock",
+    "shopplus-mock",
     "sielco-winlog-mock",
     "siemens-scalance-mock",
     "simple-ads-manager-mock",
@@ -7789,6 +7790,15 @@ target "shellshock-mock" {
   context    = "../docker/shellshock-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shellshock-mock:${variant}"]
+}
+
+target "shopplus-mock" {
+  name       = "shopplus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shopplus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shopplus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sielco-winlog-mock" {
