@@ -2218,6 +2218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openemr-0991-mock
 - openemr/CVE-2012-0991
 
+## openemr-2115-mock
+- openemr/CVE-2012-2115
+
 ## openemr-mock
 - openemr/CVE-2018-1000020
 
