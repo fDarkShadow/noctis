@@ -18,7 +18,7 @@
 # Detection, per install directory ("", /frontaccounting, /FrontAccounting, /fa):
 #   1. GET <dir>/index.php: a FrontAccounting install shows its login form
 #      (user_name_entry_field + company_login_name) and "Version <v>   Build".
-#   2. Proof (QoD 97, CVE-2009-4037): one login POST whose user name is
+#   2. Proof (QoD 97, CVE-2009-4037; + CVE-2009-4046 on 2.2 Beta): one login POST whose user name is
 #      <rand>' AND extractvalue(1,concat(0x7e,A*B)) AND '1'='1 with random
 #      operands. The server's MySQL error "XPATH syntax error: '~<A*B>'" can
 #      only come from the database evaluating the injected expression (the
@@ -185,7 +185,7 @@ steps:
     code: |
       let b = if type_of(xp.body) == "string" { xp.body } else { "" };
       if fp.found && ereg("XPATH syntax error: ?('|&#0?39;|&#x27;|&apos;)?~" + rv.prod + "\\b", b, true) {
-        "proof: POST " + dir + "/index.php (FrontAccounting " + fp.version + ") with user name " + rv.u + "' AND extractvalue(1,concat(0x7e," + rv.a + "*" + rv.b + ")) AND '1'='1 returned the MySQL error XPATH syntax error: '~" + rv.prod + "' — the database computed " + rv.a + "*" + rv.b + " from the injected login user name"
+        (if fp.beta22 { "beta-" } else { "" }) + "proof: POST " + dir + "/index.php (FrontAccounting " + fp.version + ") with user name " + rv.u + "' AND extractvalue(1,concat(0x7e," + rv.a + "*" + rv.b + ")) AND '1'='1 returned the MySQL error XPATH syntax error: '~" + rv.prod + "' — the database computed " + rv.a + "*" + rv.b + " from the injected login user name"
       } else {
         ""
       }
@@ -203,6 +203,24 @@ steps:
         qod: 97
         evidence: "{{v97}}"
         remediation: "Upgrade FrontAccounting to 2.1.7, 2.2 RC or later (current releases escape every query value)."
+      stop: true
+
+  # Fallback proof for MySQL without extractvalue(): a lone quote must break
+  # the query, while the same user name without it must not.
+
+  - id: report-xpath-beta
+    action: match
+    source: v97
+    pattern: "^beta-proof: "
+    on_match:
+      finding:
+        cves: [CVE-2009-4037, CVE-2009-4046]
+        title: "FrontAccounting login SQL injection (user name, error-based)"
+        description: "The FrontAccounting login builds its user lookup query from the submitted user name without escaping it, so an unauthenticated attacker can run arbitrary SQL. This 2.2 Beta installation is also affected by the injections in its administration pages and database include files."
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "{{v97}}"
+        remediation: "Upgrade FrontAccounting to 2.2 RC or later (current releases escape every query value)."
       stop: true
 
   # Fallback proof for MySQL without extractvalue(): a lone quote must break
@@ -246,7 +264,7 @@ steps:
       let clean = ctl.status != 0 && !ereg("DATABASE ERROR", cb) && !ereg("SQL syntax", cb, true)
         && (ctl.status == 401 || ereg("Incorrect Password", cb, true));
       if fp.found && v97 == "" && broke && clean {
-        "proof: POST " + dir + "/index.php (FrontAccounting " + fp.version + ") with user name " + rv.u + "' returned the login query's DATABASE ERROR block with a MySQL syntax error (1064), while the same user name without the quote gave the normal failed login (HTTP " + ctl.status + ")"
+        (if fp.beta22 { "beta-" } else { "" }) + "proof: POST " + dir + "/index.php (FrontAccounting " + fp.version + ") with user name " + rv.u + "' returned the login query's DATABASE ERROR block with a MySQL syntax error (1064), while the same user name without the quote gave the normal failed login (HTTP " + ctl.status + ")"
       } else {
         ""
       }
@@ -264,6 +282,24 @@ steps:
         qod: 75
         evidence: "{{v75}}"
         remediation: "Upgrade FrontAccounting to 2.1.7, 2.2 RC or later (current releases escape every query value)."
+      stop: true
+
+  # Remember the first directory with an affected version; reported only after
+  # every directory was tried for a proof.
+
+  - id: report-quote-beta
+    action: match
+    source: v75
+    pattern: "^beta-proof: "
+    on_match:
+      finding:
+        cves: [CVE-2009-4037, CVE-2009-4046]
+        title: "FrontAccounting login SQL injection (user name, syntax error)"
+        description: "The FrontAccounting login builds its user lookup query from the submitted user name without escaping it, so an unauthenticated attacker can run arbitrary SQL. This 2.2 Beta installation is also affected by the injections in its administration pages and database include files."
+        confidence_delta: 0.50
+        qod: 75
+        evidence: "{{v75}}"
+        remediation: "Upgrade FrontAccounting to 2.2 RC or later (current releases escape every query value)."
       stop: true
 
   # Remember the first directory with an affected version; reported only after
