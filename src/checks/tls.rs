@@ -1,10 +1,10 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use rustls::client::danger::ServerCertVerifier;
+use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::client::WebPkiServerVerifier;
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
-use rustls::ClientConfig;
+use rustls::{CertificateError, ClientConfig, DigitallySignedStruct, SignatureScheme};
 use serde::{Deserialize, Serialize};
 use tokio::net::TcpStream;
 
@@ -76,7 +76,7 @@ pub async fn inspect(host: &str, port: u16, timeout_secs: u64) -> Result<TlsResu
 }
 
 /// The Mozilla-root (webpki-roots) verifier `tls_check` judges certificates by.
-fn webpki_verifier() -> Result<Arc<WebPkiServerVerifier>> {
+fn webpki_verifier() -> Result<Arc<ScanVerifier>> {
     let mut root_store = rustls::RootCertStore::empty();
     root_store.extend(TLS_SERVER_ROOTS.iter().cloned());
     WebPkiServerVerifier::builder_with_provider(
@@ -84,12 +84,70 @@ fn webpki_verifier() -> Result<Arc<WebPkiServerVerifier>> {
         crate::checks::tcp::crypto_provider(),
     )
     .build()
+    .map(|inner| Arc::new(ScanVerifier { inner }))
     .map_err(|e| NoctisError::Tls(format!("TLS verifier: {e}")))
+}
+
+/// The webpki verifier, except that a scan by IP address does not check the
+/// certificate's names: targets come from port scans, so a properly issued
+/// certificate (DNS names only) would otherwise always look invalid. A name
+/// mismatch still counts when the target was given as a host name.
+#[derive(Debug)]
+struct ScanVerifier {
+    inner: Arc<WebPkiServerVerifier>,
+}
+
+impl ServerCertVerifier for ScanVerifier {
+    fn verify_server_cert(
+        &self,
+        end_entity: &CertificateDer<'_>,
+        intermediates: &[CertificateDer<'_>],
+        server_name: &ServerName<'_>,
+        ocsp_response: &[u8],
+        now: UnixTime,
+    ) -> std::result::Result<ServerCertVerified, rustls::Error> {
+        match self.inner.verify_server_cert(
+            end_entity,
+            intermediates,
+            server_name,
+            ocsp_response,
+            now,
+        ) {
+            Err(rustls::Error::InvalidCertificate(
+                CertificateError::NotValidForName | CertificateError::NotValidForNameContext { .. },
+            )) if matches!(server_name, ServerName::IpAddress(_)) => {
+                Ok(ServerCertVerified::assertion())
+            }
+            other => other,
+        }
+    }
+
+    fn verify_tls12_signature(
+        &self,
+        message: &[u8],
+        cert: &CertificateDer<'_>,
+        dss: &DigitallySignedStruct,
+    ) -> std::result::Result<HandshakeSignatureValid, rustls::Error> {
+        self.inner.verify_tls12_signature(message, cert, dss)
+    }
+
+    fn verify_tls13_signature(
+        &self,
+        message: &[u8],
+        cert: &CertificateDer<'_>,
+        dss: &DigitallySignedStruct,
+    ) -> std::result::Result<HandshakeSignatureValid, rustls::Error> {
+        self.inner.verify_tls13_signature(message, cert, dss)
+    }
+
+    fn supported_verify_schemes(&self) -> Vec<SignatureScheme> {
+        self.inner.supported_verify_schemes()
+    }
 }
 
 /// Verify a chain (leaf first, DER) received over the legacy stack the way
 /// the rustls handshake would have.
-fn chain_verifies(verifier: &WebPkiServerVerifier, chain: &[Vec<u8>], host: &str) -> bool {
+fn chain_verifies(verifier: &ScanVerifier, chain: &[Vec<u8>], host: &str) -> bool {
     let Some((leaf, rest)) = chain.split_first() else {
         return false;
     };
@@ -205,5 +263,77 @@ mod tests {
         assert!(r.connected);
         assert!(!r.cert_valid);
         assert_eq!(r.protocol_version.as_deref(), Some("TLSv1_3"));
+    }
+
+    /// A CA-issued certificate for `legacy.test` (DNS name only): valid when
+    /// the target is scanned by IP address, invalid for another host name.
+    #[test]
+    fn ip_scan_skips_the_certificate_name_check() {
+        use openssl::asn1::Asn1Time;
+        use openssl::bn::BigNum;
+        use openssl::hash::MessageDigest;
+        use openssl::pkey::PKey;
+        use openssl::rsa::Rsa;
+        use openssl::x509::extension::{BasicConstraints, SubjectAlternativeName};
+        use openssl::x509::{X509NameBuilder, X509};
+
+        let cert = |cn: &str, ca: bool, issuer: Option<(&X509, &PKey<openssl::pkey::Private>)>| {
+            let key = PKey::from_rsa(Rsa::generate(2048).unwrap()).unwrap();
+            let mut name = X509NameBuilder::new().unwrap();
+            name.append_entry_by_text("CN", cn).unwrap();
+            let name = name.build();
+            let mut b = X509::builder().unwrap();
+            b.set_version(2).unwrap();
+            b.set_serial_number(
+                &BigNum::from_u32(if ca { 1 } else { 2 })
+                    .unwrap()
+                    .to_asn1_integer()
+                    .unwrap(),
+            )
+            .unwrap();
+            b.set_subject_name(&name).unwrap();
+            b.set_pubkey(&key).unwrap();
+            b.set_not_before(&Asn1Time::days_from_now(0).unwrap())
+                .unwrap();
+            b.set_not_after(&Asn1Time::days_from_now(30).unwrap())
+                .unwrap();
+            if ca {
+                b.append_extension(BasicConstraints::new().critical().ca().build().unwrap())
+                    .unwrap();
+                b.set_issuer_name(&name).unwrap();
+                b.sign(&key, MessageDigest::sha256()).unwrap();
+            } else {
+                let (ica, ikey) = issuer.unwrap();
+                let san = SubjectAlternativeName::new()
+                    .dns("legacy.test")
+                    .build(&b.x509v3_context(Some(ica), None))
+                    .unwrap();
+                b.append_extension(san).unwrap();
+                b.set_issuer_name(ica.subject_name()).unwrap();
+                b.sign(ikey, MessageDigest::sha256()).unwrap();
+            }
+            (b.build(), key)
+        };
+        let (ca, ca_key) = cert("noctis test CA", true, None);
+        let (leaf, _) = cert("legacy.test", false, Some((&ca, &ca_key)));
+
+        let mut roots = rustls::RootCertStore::empty();
+        roots
+            .add(CertificateDer::from(ca.to_der().unwrap()))
+            .unwrap();
+        let inner = WebPkiServerVerifier::builder_with_provider(
+            Arc::new(roots),
+            crate::checks::tcp::crypto_provider(),
+        )
+        .build()
+        .unwrap();
+        let v = ScanVerifier { inner };
+        let chain = vec![leaf.to_der().unwrap()];
+        assert!(chain_verifies(&v, &chain, "127.0.0.1"));
+        assert!(chain_verifies(&v, &chain, "legacy.test"));
+        assert!(!chain_verifies(&v, &chain, "other.test"));
+        // an untrusted self-signed certificate stays invalid, even by IP
+        let (stray, _) = cert("stray", true, None);
+        assert!(!chain_verifies(&v, &[stray.to_der().unwrap()], "127.0.0.1"));
     }
 }

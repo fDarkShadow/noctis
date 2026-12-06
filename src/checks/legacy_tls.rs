@@ -251,7 +251,8 @@ impl AsyncWrite for ClientTls {
 /// suite (`AES128-GCM-SHA256`, TLS 1.2) or TLS 1.0 only (`AES128-SHA`), and a
 /// fresh self-signed RSA certificate (CN `legacy.test`). It echoes `PING` as
 /// `PONG-LEGACY`, answers anything starting with an HTTP method with a fixed
-/// HTTP/1.0 reply (body `legacy-ok <request line>`), and closes.
+/// HTTP/1.0 reply (body `legacy-ok <request line>`), and closes. `/redirect`
+/// answers 302 to `/final`, `/away?to=<url>` 302 to that URL.
 #[cfg(test)]
 pub(crate) mod test_server {
     use openssl::asn1::Asn1Time;
@@ -345,6 +346,19 @@ pub(crate) mod test_server {
                         if got.windows(4).any(|w| w == b"\r\n\r\n") {
                             let text = String::from_utf8_lossy(&got).to_string();
                             let line = text.lines().next().unwrap_or("").to_string();
+                            // `/away?to=<url>` redirects (302) to that absolute URL.
+                            if let Some(rest) = line
+                                .strip_prefix("POST /away?to=")
+                                .or_else(|| line.strip_prefix("GET /away?to="))
+                            {
+                                let to = rest.split(' ').next().unwrap_or("");
+                                let reply = format!(
+                                    "HTTP/1.0 302 Found\r\nLocation: {to}\r\nContent-Length: 0\r\n\r\n"
+                                );
+                                let _ = s.write_all(reply.as_bytes()).await;
+                                let _ = s.shutdown().await;
+                                return;
+                            }
                             let body = if line.starts_with("GET /redirect ") {
                                 let _ = s
                                     .write_all(

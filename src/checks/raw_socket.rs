@@ -264,9 +264,15 @@ impl Conn {
                     }
                 }
             };
-            let tls = legacy_tls::connect(tcp, host, config, None, reconnect)
-                .await
-                .map_err(|e| NoctisError::Tcp(format!("TLS handshake {host}:{port}: {e}")))?;
+            let tls = legacy_tls::connect(
+                tcp,
+                host,
+                config,
+                Some(Duration::from_secs(timeout_secs.max(1))),
+                reconnect,
+            )
+            .await
+            .map_err(|e| NoctisError::Tcp(format!("TLS handshake {host}:{port}: {e}")))?;
             Ok(Conn::Tls(Box::new(tls)))
         } else {
             Ok(Conn::Plain(tcp))

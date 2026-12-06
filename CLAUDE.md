@@ -194,10 +194,14 @@ fails, the engine reconnects and retries with OpenSSL at security level 0 (`src/
 #2446): `tcp_connect`, `tcp_dialogue`, `tcp_open` with TLS, `tls_check`, and `http_request`
 steps with `tls_insecure: true` (the legacy path never checks certificates). `tcp_starttls`
 has no retry (the cleartext prelude cannot be replayed). Both stacks report
-`protocol_version` as `TLSv1_0`…`TLSv1_3`; on the legacy path `cipher_suite` is the IANA
-name (`TLS_RSA_WITH_AES_128_GCM_SHA256`). `tls_check` now also reports a server whose
-certificate fails verification (`cert_valid: false`) instead of erroring. CI mocks speak
-modern TLS, so this path is covered by unit tests (`legacy_tls::test_server`).
+`protocol_version` as `TLSv1_0`…`TLSv1_3`; `cipher_suite` is the IANA name for TLS ≤ 1.2 on
+both (`TLS_RSA_WITH_AES_128_GCM_SHA256`), but TLS 1.3 suites differ (rustls
+`TLS13_AES_128_GCM_SHA256`, OpenSSL `TLS_AES_128_GCM_SHA256`): don't match on that prefix.
+`tls_check` now also reports a server whose certificate fails verification
+(`cert_valid: false`) instead of erroring; a scan by IP address skips the name check. The
+static Alpine OpenSSL of the Docker image may lack 3DES/RC4, so servers offering only those
+can still be out of reach. CI mocks speak modern TLS, so this path is covered by unit tests
+(`legacy_tls::test_server`).
 
 ## YAML feed conventions
 

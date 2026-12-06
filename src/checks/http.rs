@@ -179,18 +179,26 @@ impl HttpCheck {
                     method = Method::GET;
                     body = None;
                     headers.retain(|k, _| {
-                        !k.eq_ignore_ascii_case("content-type")
-                            && !k.eq_ignore_ascii_case("content-length")
+                        ![
+                            "content-type",
+                            "content-length",
+                            "content-encoding",
+                            "transfer-encoding",
+                        ]
+                        .iter()
+                        .any(|h| k.eq_ignore_ascii_case(h))
                     });
                 }
                 // Credentials stay with the origin that was asked for.
-                if next.host_str() != url.host_str()
+                if next.scheme() != url.scheme()
+                    || next.host_str() != url.host_str()
                     || next.port_or_known_default() != url.port_or_known_default()
                 {
                     headers.retain(|k, _| {
                         ![
                             "authorization",
                             "cookie",
+                            "cookie2",
                             "proxy-authorization",
                             "www-authenticate",
                         ]
@@ -422,5 +430,54 @@ mod tests {
             .await
             .unwrap();
         assert!(res.body.starts_with("legacy-ok POST /p "), "{}", res.body);
+    }
+
+    /// Plain HTTP server that answers one request with its raw text as body.
+    async fn echo_server() -> u16 {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        tokio::spawn(async move {
+            while let Ok((mut sock, _)) = listener.accept().await {
+                let mut buf = vec![0u8; 4096];
+                let n = sock.read(&mut buf).await.unwrap_or(0);
+                let req = String::from_utf8_lossy(&buf[..n]).to_string();
+                let reply = format!(
+                    "HTTP/1.0 200 OK\r\nContent-Length: {}\r\n\r\n{req}",
+                    req.len()
+                );
+                let _ = sock.write_all(reply.as_bytes()).await;
+            }
+        });
+        port
+    }
+
+    /// A legacy-path redirect to another scheme/port drops credentials, and a
+    /// 302 turns POST into a body-less GET, as reqwest does.
+    #[tokio::test]
+    async fn legacy_redirect_to_other_origin_drops_credentials() {
+        let port = spawn(Mode::RsaKex).await;
+        let plain = echo_server().await;
+        let check = HttpCheck::new(true, true, 10).unwrap();
+        let mut headers = IndexMap::new();
+        headers.insert("Authorization".to_string(), "Basic c2VjcmV0".to_string());
+        headers.insert("Cookie".to_string(), "sid=secret".to_string());
+        headers.insert("Content-Type".to_string(), "text/plain".to_string());
+        headers.insert("X-Keep".to_string(), "1".to_string());
+        let res = check
+            .run(
+                "POST",
+                &format!("https://127.0.0.1:{port}/away?to=http://127.0.0.1:{plain}/landed"),
+                &headers,
+                Some("x=1"),
+            )
+            .await
+            .unwrap();
+        let echoed = res.body.to_ascii_lowercase();
+        assert!(echoed.starts_with("get /landed http/1.1"), "{echoed}");
+        assert!(echoed.contains("x-keep: 1"), "{echoed}");
+        for gone in ["authorization", "cookie", "content-type", "x=1"] {
+            assert!(!echoed.contains(gone), "{gone} kept: {echoed}");
+        }
+        assert_eq!(res.url, format!("http://127.0.0.1:{plain}/landed"));
     }
 }
