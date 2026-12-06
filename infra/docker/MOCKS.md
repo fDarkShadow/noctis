@@ -2376,6 +2376,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tcpdb-mock
 - tcpdb/CVE-2009-1670
 
+## tcwphpalbum-mock
+- tcwphpalbum/CVE-2010-2714
+- tcwphpalbum/CVE-2010-2715
+
 ## teamcity-27199-mock
 - teamcity/CVE-2024-27199
 

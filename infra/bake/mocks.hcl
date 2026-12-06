@@ -758,6 +758,7 @@ group "default" {
     "tautulli-mock",
     "tbk-dvr-mock",
     "tcpdb-mock",
+    "tcwphpalbum-mock",
     "teamcity-27199-mock",
     "teamcity-mock",
     "teamcity-token-mock",
@@ -7617,6 +7618,15 @@ target "tcpdb-mock" {
   context    = "../docker/tcpdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tcpdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcwphpalbum-mock" {
+  name       = "tcwphpalbum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcwphpalbum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcwphpalbum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
