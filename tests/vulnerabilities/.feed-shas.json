@@ -1,6 +1,7 @@
 {
   "a-blog/CVE-2010-4917.yaml": "5745b6ac52ff2c1d30c7374afe715f9bf7a91d4089ab29da52ddbcdfd08f77fd",
   "a4desk-event-calendar/CVE-2008-6104.yaml": "a428fe2366048874f4dc1ecb43d3e87717a8db77521ffedc0c5830449ff1469c",
+  "acidcat-cms/acidcat-cms-install-database-exposure.yaml": "d993af7a8aa10bc955eff25c01e96946859b1f13e31823e48ff407f6c21a7a9a",
   "acti/CVE-2017-3184.yaml": "f22195258eb2435818dda8a966a87efb7433c7d69c217473acc604373e27ec4c",
   "activdesk/activdesk-search-xss.yaml": "645b94c8ac591215d3b0441d86f6475cabeb82f8ef64e82209444ad224853ad4",
   "activemq/CVE-2016-3088.yaml": "29ce13a702fa62443a4fe0d0023b6b42b6a4d50b6807fb5b03be47296b4baa6d",

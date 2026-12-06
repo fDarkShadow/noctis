@@ -1,0 +1,10 @@
+- name: "acidcat-cms-install-database-exposure — Acidcat CMS installer left reachable + database download"
+  hosts: acidcat_cms_install_database_exposure
+  gather_facts: false
+  vars:
+    cve_id: "acidcat-cms-install-database-exposure"
+    # The install-only / database-only hosts prove each finding on its own.
+    expected_cves: "{{ acidcat_expected_cves | default(['CVE-2010-0976', 'CVE-2010-0984']) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/acidcat-cms/acidcat-cms-install-database-exposure.yaml"
+  roles:
+    - common_docker
