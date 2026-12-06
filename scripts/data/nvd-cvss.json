@@ -1040,6 +1040,7 @@
   "CVE-2015-2996": {"primary":[],"secondary":[]},
   "CVE-2015-3035": {"primary":[7.5],"secondary":[7.5]},
   "CVE-2015-3306": {"primary":[],"secondary":[10.0]},
+  "CVE-2015-3933": {"primary":[],"secondary":[]},
   "CVE-2015-3964": {"primary":[],"secondary":[]},
   "CVE-2015-4107": {"primary":[],"secondary":[]},
   "CVE-2015-4414": {"primary":[],"secondary":[]},

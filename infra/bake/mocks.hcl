@@ -378,6 +378,7 @@ group "default" {
     "ge-cimplicity-mock",
     "gemitel-mock",
     "generic-http-dir-trav-mock",
+    "genixcms-mock",
     "geoserver-mock",
     "gestioip-mock",
     "gforge-mock",
@@ -4574,6 +4575,15 @@ target "generic-http-dir-trav-mock" {
   context    = "../docker/generic-http-dir-trav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/generic-http-dir-trav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "genixcms-mock" {
+  name       = "genixcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/genixcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/genixcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
