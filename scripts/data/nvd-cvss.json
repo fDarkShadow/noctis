@@ -604,6 +604,7 @@
   "CVE-2012-10045": {"primary":[],"secondary":[]},
   "CVE-2012-10047": {"primary":[],"secondary":[]},
   "CVE-2012-10046": {"primary":[],"secondary":[]},
+  "CVE-2012-1495": {"primary":[9.8],"secondary":[]},
   "CVE-2012-1823": {"primary":[],"secondary":[9.8]},
   "CVE-2012-1841": {"primary":[],"secondary":[]},
   "CVE-2012-1842": {"primary":[],"secondary":[]},

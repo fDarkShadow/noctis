@@ -1066,6 +1066,7 @@
   "wd-mycloud/wd-mycloud-unauth-cmd-injection.yaml": "bec2cc0d4212f7ea8ad1bb6368e131aed938edc4af5e61de050a7b3c9c2298e8",
   "webalizer/CVE-2001-0835.yaml": "c147ed9494e4122ea3d4584916c4a8b7ac2ee0140d9aab0310859b2e228aa63f",
   "webapp/CVE-2005-1628.yaml": "835f67d6d08a667065b0abb559f0b0256c99c653afe8198f1503a842bf6dafb6",
+  "webcalendar/CVE-2012-1495.yaml": "cfabc74b33fd795229cc155f32d07643dc510a49f3c835ed813b3d256ec41e24",
   "webcalendar/view-entry-id-sqli.yaml": "b61b20624a94b61c89fafdace091f5a3f6b23fefa7141a2f8b7e05f40056666e",
   "webdiscount-eshop/CVE-2001-1014.yaml": "37d9390aed3c6a8da0b81751daf344cc00128a91c04cf1f787692758beae0a37",
   "webfileexplorer/CVE-2009-1323.yaml": "3f91615283690995ec5a23b3154768515817a33c84c377d92862774a272e4ea1",
