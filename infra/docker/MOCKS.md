@@ -551,6 +551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
 
+## coldusergroup-mock
+- coldusergroup/CVE-2010-4913
+
 ## comersus-0301-mock
 - comersus/CVE-2005-0301
 
@@ -929,6 +932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
+## emo-realty-manager-mock
+- emo-realty-manager/CVE-2010-5006
+
 ## emule-mock
 - emule/CVE-2004-1892
 
@@ -1261,6 +1267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## homematic-ccu-mock
 - homematic/homematic-ccu2-rega-script-rce
 
+## homeseer-hs2-mock
+- homeseer/CVE-2011-4836
+
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
 
@@ -1515,6 +1524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2010-2847
 - joomla/CVE-2010-2848
 
+## joomla-barter-sites-mock
+- joomla/CVE-2011-4829
+
 ## joomla-bfquiz-mock
 - joomla/CVE-2010-5032
 
@@ -1526,6 +1538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-estateagent-mock
 - joomla/CVE-2011-4571
+
+## joomla-filter-order-mock
+- joomla/joomla-filter-order-sqli
 
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
@@ -1547,6 +1562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-sqli-may17-mock
 - joomla/CVE-2017-8917
+
+## joomla-xobbix-mock
+- joomla/CVE-2010-5053
 
 ## joomla-youtube-gallery-mock
 - joomla/CVE-2014-4960
@@ -1922,6 +1940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybb-4569-mock
 - mybb/CVE-2011-4569
+
+## mybb-5277-mock
+- mybb/CVE-2011-5277
 
 ## mybb-6936-mock
 - mybb/CVE-2013-6936
@@ -2420,6 +2441,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmailer-10033-mock
 - phpmailer/CVE-2016-10033
 
+## phpmyadmin-2505-mock
+- phpmyadmin/CVE-2011-2505
+
 ## phpmyadmin-5159-mock
 - phpmyadmin/CVE-2012-5159
 
@@ -2836,6 +2860,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snitz-forums-mock
 - snitz-forums/CVE-2003-0286
+- snitz-forums/CVE-2010-4826
+- snitz-forums/CVE-2010-4827
 
 ## snmp-mock
 - general/snmp-default-community
@@ -3226,6 +3252,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vcenter-vsan-mock
 - vcenter-vsan/CVE-2021-21985
 - vcenter-vsan/CVE-2021-22005
+
+## vcms-mock
+- vcms/CVE-2011-4827
 
 ## veeam-mock
 - veeam/CVE-2024-40711
