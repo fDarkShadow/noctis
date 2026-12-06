@@ -31,9 +31,24 @@ QUIXPLORER_MODE:
              marker must be required, the bare string is not proof.
   reflector  not QuiXplorer: any URL is echoed unescaped into a form action
              (generic reflection) — must not be reported.
+
+CVE-2013-1641 (POST ?action=download_selected, selitems[]; virtual file tree:
+the home dir /srv/quix/home holds readme.txt, /etc/passwd exists outside it):
+  zip        QuiXplorer < 2.5.5 with require_login = true: login admin /
+             quixpass99 gives a PHPSESSID session; download_selected zips every
+             existing item, "../" included; a missing one prints "<path> does
+             not exist".
+  zipnologin same with require_login = false (no session needed).
+  zippatched QuiXplorer 2.5.5: an item that leaves the home dir is refused
+             ("You are not allowed to access this item").
+  zipalways  zips whatever it is asked for, existing or not — the control
+             request must stop a finding.
 """
 import html
+import io
 import os
+import posixpath
+import zipfile
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -43,6 +58,15 @@ MODE = os.environ.get("QUIXPLORER_MODE", "patched")
 PATHS = ("/src/index.php", "/quixplorer/src/index.php")
 FLAT_PATHS = ("/quixplorer/index.php",)
 OLD_VERSIONS = {"old23": "2.3", "old22": "2.2"}
+
+ZIP_MODES = ("zip", "zipnologin", "zippatched", "zipalways")
+HOME = "/srv/quix/home"
+FILES = {
+    "/srv/quix/home/readme.txt": b"QuiXplorer test file\n",
+    "/etc/passwd": b"root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n",
+}
+SESSION = "PHPSESSID=0123456789abcdef0123456789abcdef"
+ZIP_USER, ZIP_PASS = "admin", "quixpass99"
 
 HEAD = """<HTML lang="en" dir="ltr">
 <HEAD>
@@ -143,7 +167,73 @@ class Handler(BaseHTTPRequestHandler):
             body += FOOTER25.format(login='<small> - <a href="%s">LOGIN</a></small>' % link)
         self._send(200, body)
 
+    def _error_page(self, msg):
+        self._send(200, HEAD.format(title="Error") + "<BR><B>" + html.escape(msg) + "</B><BR>" + FOOTER25.format(login=""))
+
+    def _zip_post(self, parts, form):
+        """index.php of QuiXplorer <= 2.5.4 / 2.5.5 for the download_selected action."""
+        q = parse_qs(parts.query, keep_blank_values=True)
+        action = q.get("action", [""])[0]
+        authed = SESSION in (self.headers.get("Cookie") or "")
+        if action == "login":
+            ok = form.get("p_user", [""])[0] == ZIP_USER and form.get("p_pass", [""])[0] == ZIP_PASS
+            body = HEAD.format(title="Directory: /") + FOOTER25.format(login="")
+            raw = body.encode("latin-1")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=iso-8859-1")
+            self.send_header("Content-Length", str(len(raw)))
+            if ok:
+                self.send_header("Set-Cookie", SESSION + "; path=/")
+            self.end_headers()
+            self.wfile.write(raw)
+            return
+        if MODE != "zipnologin" and not authed:
+            self._send(200, HEAD.format(title="Login") + LOGIN.format(link=parts.path + "?action=login")
+                       + FOOTER25.format(login=""))
+            return
+        if action != "download_selected":
+            self._send(200, HEAD.format(title="Directory: /") + FOOTER25.format(login=""))
+            return
+        items = form.get("selitems[]", [])
+        if not items:
+            self._error_page("You must select at least one item.")
+            return
+        if len(items) == 1:
+            # one existing file is downloaded through download_item() (basename only)
+            self._error_page(posixpath.basename(items[0]) + ": file does not exist")
+            return
+        entries = []
+        for item in items:
+            absp = posixpath.normpath(HOME + "/" + item)
+            if MODE == "zippatched" and not (absp == HOME or absp.startswith(HOME + "/")):
+                self._error_page("You are not allowed to access this item")
+                return
+            if MODE != "zipalways" and absp not in FILES:
+                self._error_page(absp + " does not exist")
+                return
+            entries.append((item, FILES.get(absp, b"x" * 64)))
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            for name, data in entries:
+                z.writestr(zipfile.ZipInfo(name), data)
+        raw = buf.getvalue()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-zip")
+        self.send_header("Content-Disposition", 'attachment; filename="downloads.zip"')
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
     def do_POST(self):
+        if MODE in ZIP_MODES:
+            parts = urlsplit(self.path)
+            if parts.path in PATHS:
+                n = int(self.headers.get("Content-Length") or 0)
+                form = parse_qs(self.rfile.read(n).decode("latin-1"), keep_blank_values=True)
+                self._zip_post(parts, form)
+            else:
+                self._send(404, "<html><body><h1>Not Found</h1></body></html>")
+            return
         self.do_GET()
 
 
