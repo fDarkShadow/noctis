@@ -112,6 +112,7 @@ group "default" {
     "cactushop-mock",
     "calendar-express-mock",
     "calendarix-mock",
+    "campaign-enterprise-mock",
     "campsite-mock",
     "canon-11692-mock",
     "canon-lbp6030w-mock",
@@ -651,6 +652,7 @@ group "default" {
     "oracle-web-listener-mock",
     "orange-livebox-mock",
     "ortro-mock",
+    "osclass-mock",
     "oscommerce-mock",
     "osticket-mock",
     "otrs-faq-mock",
@@ -707,6 +709,7 @@ group "default" {
     "phplinkadmin-mock",
     "phplive-mock",
     "phpmailer-10033-mock",
+    "phpmyadmin-5159-mock",
     "phpmyadmin-mock",
     "phpmydirectory-mock",
     "phpmyfaq-mock",
@@ -814,6 +817,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
+    "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
     "siteengine-mock",
@@ -1011,6 +1015,7 @@ group "default" {
     "wordpress-2762-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
+    "wordpress-pma-mod-mock",
     "wordpress-setup-config-mock",
     "wordpress-wpss-mock",
     "workspace-one-mock",
@@ -1054,6 +1059,7 @@ group "default" {
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
+    "zenphoto-mock",
     "zeroboard-mock",
     "zerocms-mock",
     "zeroshell-12725-mock",
@@ -2060,6 +2066,15 @@ target "calendarix-mock" {
   context    = "../docker/calendarix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calendarix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "campaign-enterprise-mock" {
+  name       = "campaign-enterprise-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/campaign-enterprise-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/campaign-enterprise-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6859,6 +6874,15 @@ target "ortro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "osclass-mock" {
+  name       = "osclass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osclass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osclass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oscommerce-mock" {
   name       = "oscommerce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7355,6 +7379,15 @@ target "phpmailer-10033-mock" {
   context    = "../docker/phpmailer-10033-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmailer-10033-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyadmin-5159-mock" {
+  name       = "phpmyadmin-5159-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-5159-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-5159-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8300,6 +8333,15 @@ target "simplehrm-mock" {
   context    = "../docker/simplehrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simplehrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sit-mock" {
+  name       = "sit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10057,6 +10099,15 @@ target "wordpress-ghost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-pma-mod-mock" {
+  name       = "wordpress-pma-mod-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-pma-mod-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-pma-mod-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-setup-config-mock" {
   name       = "wordpress-setup-config-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10440,6 +10491,15 @@ target "zen-cart-mock" {
   context    = "../docker/zen-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenphoto-mock" {
+  name       = "zenphoto-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenphoto-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenphoto-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

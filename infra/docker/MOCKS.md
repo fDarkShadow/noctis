@@ -348,6 +348,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 
+## campaign-enterprise-mock
+- campaign-enterprise/campaign-enterprise-user-edit
+
 ## campsite-mock
 - campsite/CVE-2009-2181
 - campsite/CVE-2009-2182
@@ -1768,6 +1771,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mysql-mock
 - mysql/CVE-2012-2122
 - mysql/CVE-2017-3599
+- scrutinizer/CVE-2012-3951
 
 ## n8n-mock
 - n8n/CVE-2025-68613
@@ -2045,6 +2049,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ortro-mock
 - ortro/CVE-2009-4519
 
+## osclass-mock
+- osclass/CVE-2012-0973
+
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
 
@@ -2217,6 +2224,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmailer-10033-mock
 - phpmailer/CVE-2016-10033
+
+## phpmyadmin-5159-mock
+- phpmyadmin/CVE-2012-5159
 
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
@@ -2549,6 +2559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simplehrm-mock
 - simplehrm/CVE-2013-2498
+
+## sit-mock
+- support-incident-tracker/CVE-2011-5073
 
 ## site2nite-boat-classifieds-mock
 - site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli
@@ -3156,6 +3169,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
 
+## wordpress-pma-mod-mock
+- wordpress/CVE-2012-5469
+
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
 
@@ -3290,6 +3306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
+
+## zenphoto-mock
+- zenphoto/CVE-2012-0993
 
 ## zeroboard-mock
 - zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities
