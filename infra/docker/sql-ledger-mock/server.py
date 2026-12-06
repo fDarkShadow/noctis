@@ -212,8 +212,11 @@ DATASETS_PANEL = """
 """
 
 
-def cgi_page(title, body):
-    # The CGI prints its own "Content-Type" line followed by the page.
+def cgi_page(title, body, ua=True):
+    # The CGI prints its own "Content-Type" line followed by the page; SL/Form.pm
+    # header() prints the <head> block only when HTTP_USER_AGENT is set.
+    if not ua:
+        return "\n" + body
     return (HEAD % title).split("\n\n", 1)[1] + body
 
 
@@ -242,41 +245,49 @@ class Handler(BaseHTTPRequestHandler):
         form = {k: v[0] for k, v in parse_qs(data, keep_blank_values=True).items()}
         return parts.path, form
 
-    def _users_panel(self):
-        return cgi_page("SQL-Ledger Accounting Administration - SQL-Ledger Version", USERS_PANEL)
+    def _users_panel(self, ua=True):
+        return cgi_page("SQL-Ledger Accounting Administration - SQL-Ledger Version", USERS_PANEL, ua)
 
     def handle_any(self):
         path, form = self._form()
+        ua = bool(self.headers.get("User-Agent"))
 
         if MODE == "catchall":
             self._send(200, self._users_panel())
             return
 
-        if path == DIR + "/login.pl":
-            self._send(200, cgi_page("SQL-Ledger Version", LOGIN_SCREEN % VERSION))
+        if path not in (DIR + "/login.pl", DIR + "/admin.pl"):
+            self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
 
-        if path != DIR + "/admin.pl":
-            self._send(404, "<html><body><h1>Not Found</h1></body></html>")
+        # Top-level login.pl/admin.pl: without path= (or terminal=) the terminal
+        # comes from HTTP_USER_AGENT; with none (and no TERM in a CGI) the
+        # script answers "Unknown terminal".
+        if not ua and not form.get("path") and not form.get("terminal"):
+            self._send(200, "\nUnknown terminal\n")
+            return
+
+        if path == DIR + "/login.pl":
+            self._send(200, cgi_page("SQL-Ledger Version", LOGIN_SCREEN % VERSION, ua))
             return
 
         action = form.get("action", "").lower().replace(" ", "_")
         if not action:
             self._send(200, cgi_page("SQL-Ledger %s Administration - SQL-Ledger Version" % VERSION,
-                                     ADMIN_LOGIN % VERSION))
+                                     ADMIN_LOGIN % VERSION, ua))
             return
 
         if action != "logout" and ROOT_PASSWORD:
             if form.get("password", "") != ROOT_PASSWORD:
-                self._send(200, cgi_page("SQL-Ledger Version", GETPASSWORD % action))
+                self._send(200, cgi_page("SQL-Ledger Version", GETPASSWORD % action, ua))
                 return
 
         if action == "logout":
-            self._send(200, cgi_page("SQL-Ledger Version", "<body>You are logged out</body>"))
+            self._send(200, cgi_page("SQL-Ledger Version", "<body>You are logged out</body>", ua))
         elif V3 and action in ("list_datasets", "login"):
-            self._send(200, cgi_page("SQL-Ledger Administration - SQL-Ledger Version", DATASETS_PANEL))
+            self._send(200, cgi_page("SQL-Ledger Administration - SQL-Ledger Version", DATASETS_PANEL, ua))
         elif not V3 and action in ("list_users", "login"):
-            self._send(200, self._users_panel())
+            self._send(200, self._users_panel(ua))
         else:
             # &{ $locale->findsub($form->{action}) } on an unknown sub: the CGI dies.
             self._send(500, "<html><head><title>500 Internal Server Error</title></head>"

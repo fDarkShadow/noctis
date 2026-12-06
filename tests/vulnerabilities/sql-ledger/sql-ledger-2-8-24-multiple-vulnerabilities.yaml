@@ -14,7 +14,8 @@
 # login screen every SQL-Ledger release shows:
 #   <title>SQL-Ledger Version</title> ... <h1 class=login ...>Version 2.8.24
 # (bin/mozilla/login.pl, login_screen), in /sql-ledger, /SQL-Ledger, /ledger
-# and the web root. The admin interface left without a password
+# and the web root, with a browser User-Agent (without one, login.pl answers
+# "Unknown terminal" and prints no page head). The admin interface left without a password
 # (CVE-2009-4402, same NVT) is proven by CVE-2009-4402.yaml.
 #
 # Fixed version: NVD lists 2.8.24 as the vulnerable release; 2.8.25
@@ -71,6 +72,8 @@ steps:
     method: GET
     path: "{{dir}}/login.pl"
     port: "{{port}}"
+    headers:
+      User-Agent: "Mozilla/5.0 (compatible; noctis)"
     tls_insecure: true
     timeout_secs: 15
     store_as: page
