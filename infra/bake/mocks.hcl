@@ -369,6 +369,7 @@ group "default" {
     "jetspeed-mock",
     "jetty-2080-mock",
     "jetty-28169-mock",
+    "jetty-test-webapp-mock",
     "jetty-webinf-mock",
     "jira-8442-mock",
     "jira-mock",
@@ -4173,6 +4174,15 @@ target "jetty-28169-mock" {
   context    = "../docker/jetty-28169-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetty-28169-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jetty-test-webapp-mock" {
+  name       = "jetty-test-webapp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jetty-test-webapp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jetty-test-webapp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
