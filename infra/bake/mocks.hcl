@@ -1061,6 +1061,7 @@ group "default" {
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
     "vcms-mock",
+    "vdg-security-sense-mock",
     "veeam-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
@@ -10628,6 +10629,15 @@ target "vcms-mock" {
   context    = "../docker/vcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vdg-security-sense-mock" {
+  name       = "vdg-security-sense-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vdg-security-sense-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vdg-security-sense-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
