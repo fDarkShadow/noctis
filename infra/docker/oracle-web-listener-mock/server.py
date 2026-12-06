@@ -7,8 +7,8 @@ cmd.exe, with the query string on the command line: "?&<command>" appends a
 second command that cmd.exe runs, and its output ends up in the page.
 
 The mock emulates the two cmd.exe builtins the feed uses after "&":
-  set/a<A>*<B>   prints the product (only in command-line context: cmd.exe
-                 does not print a set/a result inside a batch file)
+  set/a0x<H>     prints the decimal value of H (only in command-line context:
+                 cmd.exe does not print a set/a result inside a batch file)
   dir            prints a directory listing that carries the "ows-bin:" text
                  the reference check matches
 Anything else after "&" prints nothing.
@@ -71,11 +71,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def _cmd(self, command):
         """Output of one injected cmd.exe command."""
-        m = re.fullmatch(r"set/a(\d+)\*(\d+)", command, re.I)
+        m = re.fullmatch(r"set/a0x([0-9a-f]+)", command, re.I)
         if m:
             if MODE == "vuln_batch":
                 return ""
-            return str(int(m.group(1)) * int(m.group(2)))
+            return str(int(m.group(1), 16))
         if command.lower() == "dir":
             return DIR_LISTING
         return ""
