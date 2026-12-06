@@ -655,6 +655,7 @@
   "mssql/mssql-default-credentials.yaml": "3b29369e8516fa9715d7b390d9caadff3678a5be96082e3f5f2a734f2199b9d3",
   "mybb/CVE-2011-10018.yaml": "ba13bc9cd44651846e41cf631c7789c3478e6630f4e8ed5b5bcbf970ea86b778",
   "mybloggie/CVE-2005-1500.yaml": "c594d8370e6baecebcea98ed67f9ee08e624b60fd5824f6d2c968da42dddfc15",
+  "myevent/CVE-2006-1890.yaml": "c8c2b8160a66f5a48a4535b722317c0ecab9fffbd3b1d3d926ab358a4c596271",
   "mysql/CVE-2012-2122.yaml": "0733722b0eb805ddbf63303859ebfa067d3633a3d8dac4c06b3a380aa3ef6b9b",
   "mysql/CVE-2017-3599.yaml": "70583b9480b7f59d7b0eb6c3acb64ed68e7dcfe6d2ade8b1942a798f52254f06",
   "n8n/CVE-2025-68613.yaml": "eb5aa156fa7ff63a59d73641b3df119f546fef30db3aa08d198e4e4d7754f2e9",
