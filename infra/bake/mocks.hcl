@@ -48,6 +48,7 @@ group "default" {
     "asustor-mock",
     "atlassian-crowd-11580-mock",
     "atomcms-mock",
+    "audistat-mock",
     "av-arcade-mock",
     "aviatrix-mock",
     "avtech-dvr-mock",
@@ -516,6 +517,7 @@ group "default" {
     "opensis-mock",
     "opensmtpd-mock",
     "openssl-heartbleed-mock",
+    "openurgence-vaccin-mock",
     "openwebmail-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
@@ -597,6 +599,7 @@ group "default" {
     "qnap-qts-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
+    "quicksilver-forums-mock",
     "quixplorer-mock",
     "rails-mock",
     "raritan-poweriq-mock",
@@ -1278,6 +1281,15 @@ target "atomcms-mock" {
   context    = "../docker/atomcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atomcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "audistat-mock" {
+  name       = "audistat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/audistat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/audistat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5431,6 +5443,15 @@ target "openssl-heartbleed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openurgence-vaccin-mock" {
+  name       = "openurgence-vaccin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openurgence-vaccin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openurgence-vaccin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openwebmail-mock" {
   name       = "openwebmail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6142,6 +6163,15 @@ target "quest-kace-11138-mock" {
   context    = "../docker/quest-kace-11138-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quest-kace-11138-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quicksilver-forums-mock" {
+  name       = "quicksilver-forums-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quicksilver-forums-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quicksilver-forums-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

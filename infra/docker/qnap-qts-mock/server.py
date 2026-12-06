@@ -47,6 +47,32 @@ def shell_eval(payload):
     return "\n" + "\n".join(out) + "\n" if out else ""
 
 
+# CVE-2023-47218 — the CGI directory (/home/httpd/cgi-bin/quick/) as the injected
+# commands see it. Starts with a stale probe file of the old fixed name, so a feed that
+# still reads it would fire on the patched image too.
+QUICK_FILES = {"noctis47218probe": "uid=0(root) gid=0(root) groups=0(root)\n"}
+
+
+def quick_shell(body):
+    """Stand-in for the shell running quick.cgi's command: evaluates the
+    `$(echo -n <b64>|base64 -d|sh)` filename substitution, where the decoded script is
+    `echo X$((a+b))>file` or `rm -f file` (relative to the CGI directory)."""
+    m = re.search(rb'zczqildp="\$\(echo -n ([A-Za-z0-9+/=]+)\|base64 -d\|sh\)"', body)
+    if not m:
+        return
+    try:
+        script = base64.b64decode(m.group(1)).decode()
+    except Exception:
+        return
+    w = re.fullmatch(r"echo ([A-Za-z]*)\$\(\((\d+)\+(\d+)\)\)>([A-Za-z0-9_.-]+)", script)
+    if w:
+        QUICK_FILES[w.group(4)] = w.group(1) + str(int(w.group(2)) + int(w.group(3))) + "\n"
+        return
+    r = re.fullmatch(r"rm -f ([A-Za-z0-9_.-]+)", script)
+    if r:
+        QUICK_FILES.pop(r.group(1), None)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
@@ -92,19 +118,18 @@ class Handler(BaseHTTPRequestHandler):
             self._auth_login()
         elif path == "/":
             self._send(200, "<html><body><h1>QNAP NAS Login</h1></body></html>", "text/html")
-        elif path == "/cgi-bin/quick/noctis47218probe":
-            if VULN_MODE:
-                self._send(200, "uid=0(root) gid=0(root) groups=0(root)\n")
-            else:
-                self._send(404, "Not found")
+        elif path.startswith("/cgi-bin/quick/") and path[len("/cgi-bin/quick/"):] in QUICK_FILES:
+            # CVE-2023-47218: files the injected commands wrote in the CGI directory.
+            self._send(200, QUICK_FILES[path[len("/cgi-bin/quick/"):]])
         else:
             self._send(404, "Not found")
 
     def do_POST(self):
         path = self.path.split("?")[0]
         if path == "/cgi-bin/quick/quick.cgi":
-            self._read_body()
+            body = self._read_body()
             if VULN_MODE:
+                quick_shell(body)
                 self._send(200, '{"code": 200, "full_path_filename success": true}', "application/json")
             else:
                 self._send(400, '{"code": 400, "error": "Invalid parameter"}', "application/json")

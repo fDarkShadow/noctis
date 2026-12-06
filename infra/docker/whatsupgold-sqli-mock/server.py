@@ -1,12 +1,29 @@
 #!/usr/bin/env python3
-import json, os, re, ssl, threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+"""WhatsUp Gold HasErrors mock (CVE-2024-6670).
+
+WHATSUPGOLD_SQLI_MODE:
+  vuln     classId is concatenated into the SQL: a stacked
+           "';WAITFOR DELAY '0:0:N'" holds the reply N seconds.
+  patched  classId is a bound parameter: no delay, same reply.
+  tarpit   patched, behind a WAF that holds every request carrying a quote
+           in classId by the same 3 s (constant delay under the feed's 5 s
+           baseline cap, so the delay differential is what must keep it clean).
+
+A write in the injected SQL (UPDATE/INSERT/DELETE…) or any POST to the
+JMXSecurity settings page marks the mock "written": from then on vuln mode
+stops delaying, so a feed that writes to the target fails its TP host.
+"""
+import json, os, re, threading, time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("WHATSUPGOLD_SQLI_MODE", "patched") == "vuln"
+MODE = os.environ.get("WHATSUPGOLD_SQLI_MODE", "patched")
 
-_state_lock = threading.Lock()
-_alert_name = None
+_lock = threading.Lock()
+_written = False
+
+WAIT_RE = re.compile(r"^[0-9A-Fa-f-]*';\s*WAITFOR\s+DELAY\s+'0:0:(\d{1,2})'\s*;?\s*--", re.I)
+WRITE_RE = re.compile(r"\b(UPDATE|INSERT|DELETE|DROP|ALTER|EXEC|TRUNCATE|MERGE|CREATE)\b", re.I)
 
 
 def _read_body(handler):
@@ -17,7 +34,7 @@ def _read_body(handler):
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
-    def _send(self, code, body, ct="application/json"):
+    def _send(self, code, body, ct="application/json; charset=utf-8"):
         if isinstance(body, str):
             body = body.encode()
         self.send_response(code)
@@ -27,47 +44,43 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path.startswith("/NmConsole/Platform/Filter/AlertCenterItemsReportThresholds"):
-            with _state_lock:
-                name = _alert_name
-            if VULN_MODE and name:
-                self._send(200, json.dumps({"data": [{"DisplayName": name}]}))
-            else:
-                self._send(200, json.dumps({"data": []}))
-        else:
-            self._send(404, json.dumps({"error": "not found"}))
+        self._send(404, json.dumps({"error": "not found"}))
 
     def do_POST(self):
-        global _alert_name
+        global _written
         body = _read_body(self)
 
         if self.path.startswith("/NmConsole/WugSystemAppSettings/JMXSecurity"):
-            resp = json.dumps({"initialized": True})
-            resp_bytes = resp.encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(resp_bytes)))
-            self.send_header("Set-Cookie", "ASP.NET_SessionId=noctis_session; Path=/; HttpOnly")
-            self.end_headers()
-            self.wfile.write(resp_bytes)
+            with _lock:
+                _written = True
+            self._send(200, "<html><body>JMX Security Successfully Saved</body></html>",
+                       "text/html; charset=utf-8")
+            return
 
-        elif self.path.startswith("/NmConsole/Platform/PerformanceMonitorErrors/HasErrors"):
-            if VULN_MODE:
-                try:
-                    data = json.loads(body)
-                    class_id = data.get("classId", "")
-                    m = re.search(r"sAlertName='([^']+)'", class_id)
-                    if m:
-                        with _state_lock:
-                            _alert_name = m.group(1)
-                except Exception:
-                    pass
-                self._send(200, "true", "text/plain")
-            else:
-                self._send(400, json.dumps({"error": "bad request"}))
-        else:
+        if not self.path.startswith("/NmConsole/Platform/PerformanceMonitorErrors/HasErrors"):
             self._send(404, json.dumps({"error": "not found"}))
+            return
+
+        try:
+            class_id = str(json.loads(body).get("classId", ""))
+        except Exception:
+            self._send(500, json.dumps({"error": "invalid request"}))
+            return
+
+        if MODE == "vuln":
+            if WRITE_RE.search(class_id):
+                with _lock:
+                    _written = True
+            m = WAIT_RE.match(class_id)
+            with _lock:
+                written = _written
+            if m and not written:
+                time.sleep(int(m.group(1)))
+        elif MODE == "tarpit" and "'" in class_id:
+            time.sleep(3)
+
+        self._send(200, "false")
 
 
 if __name__ == "__main__":
-    serve(Handler, HTTPServer)
+    serve(Handler, ThreadingHTTPServer)

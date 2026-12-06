@@ -147,6 +147,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atomcms-mock
 - atomcms/CVE-2014-4852
 
+## audistat-mock
+- audistat/CVE-2010-1050
+- audistat/CVE-2010-1052
+
 ## av-arcade-mock
 - av-arcade/CVE-2010-2933
 
@@ -1591,6 +1595,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openssl-heartbleed-mock
 - openssl/CVE-2014-0160
 
+## openurgence-vaccin-mock
+- openurgence-vaccin/CVE-2010-1466
+- openurgence-vaccin/CVE-2010-1467
+
 ## openwebmail-mock
 - openwebmail/CVE-2004-2284
 
@@ -1839,6 +1847,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quest-kace-11138-mock
 - kace/CVE-2018-11138
+
+## quicksilver-forums-mock
+- quicksilver-forums/CVE-2008-7064
 
 ## quixplorer-mock
 - quixplorer/CVE-2013-1642
