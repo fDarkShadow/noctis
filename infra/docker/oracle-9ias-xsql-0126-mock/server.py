@@ -12,6 +12,8 @@ XSQL_MODE:
            always rendered through its own stylesheet (HTML)
   echo     honeypot-like: every .xsql URL returns the same raw-looking XML
            (echoing the query), whatever the parameter; fetches nothing
+  fetchall catch-all honeypot: 200 on every path, and fetches any http(s)
+           URL found in the query string (no finding expected)
 """
 import html
 import os
@@ -55,6 +57,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         style = parse_qs(url.query).get("xml-stylesheet", [None])[0]
+        if MODE == "fetchall":
+            for vals in parse_qs(url.query).values():
+                for v in vals:
+                    if v.startswith(("http://", "https://")):
+                        try:
+                            urllib.request.urlopen(v, timeout=5).read()
+                        except Exception:
+                            pass
+            self._send(200, "<html><body>Welcome</body></html>")
+            return
         if MODE == "echo" and url.path.endswith(".xsql"):
             self._send(200, "<?xml version = '1.0'?>\n<ROWSET><ROW num=\"1\"><Q>"
                             + html.escape(url.query) + "</Q></ROW></ROWSET>", "text/xml")
