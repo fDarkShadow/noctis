@@ -441,6 +441,7 @@ group "default" {
     "joomla-artforms-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
+    "joomla-estateagent-mock",
     "joomla-jimtawl-mock",
     "joomla-joomradio-mock",
     "joomla-mock",
@@ -4991,6 +4992,15 @@ target "joomla-eq-calendar-mock" {
   context    = "../docker/joomla-eq-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-eq-calendar-mock:${variant}"]
+}
+
+target "joomla-estateagent-mock" {
+  name       = "joomla-estateagent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-estateagent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-estateagent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "joomla-jimtawl-mock" {

@@ -565,6 +565,7 @@
   "CVE-2011-4508": {"primary":[],"secondary":[]},
   "CVE-2011-4509": {"primary":[],"secondary":[]},
   "CVE-2011-4512": {"primary":[],"secondary":[]},
+  "CVE-2011-4571": {"primary":[],"secondary":[]},
   "CVE-2011-4626": {"primary":[6.1],"secondary":[]},
   "CVE-2011-4627": {"primary":[6.5],"secondary":[]},
   "CVE-2011-4628": {"primary":[9.8],"secondary":[]},
