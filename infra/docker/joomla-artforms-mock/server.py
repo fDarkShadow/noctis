@@ -17,7 +17,9 @@
 # concat(0x7e,<a>*<b>)). Anything else is a syntax error.
 #
 # ARTFORMS_MODE
-#   vuln    : the flaws above (magic_quotes_gpc on, PHP < 5.3.4).
+#   vuln    : the flaws above on PHP < 5.3.4. afmsg gets magic quotes
+#             (magic_quotes_gpc on); playcode.php models magic_quotes_gpc off,
+#             the only setting where the NUL byte reaches the path.
 #   patched : a hand-hardened install (no fixed release exists): viewform/id
 #             cast to int, afmsg HTML-escaped, PHP >= 5.3.4 (a path holding a
 #             NUL byte is never opened).
@@ -25,6 +27,8 @@
 #             index.php echoes the raw (still percent-encoded) query string.
 #   honeypot: playcode.php serves a fake /etc/passwd for any l ENDING in
 #             etc/passwd; index.php is the patched one.
+#   reflector: a non-ArtForms page: every index.php request prints all its
+#             parameters decoded and unescaped (generic XSS, wrong product).
 # ARTFORMS_OS      linux (default) | windows (win.ini) | windows-bootini (boot.ini)
 # ARTFORMS_DIR     Joomla folder, default "" (web root).
 # ARTFORMS_SQLERR  1 = Joomla debug on: database errors are printed (the
@@ -249,10 +253,18 @@ class Handler(BaseHTTPRequestHandler):
         params = {}
         for k, v in parse_qsl(parts.query, keep_blank_values=True):
             params[k] = v
+        if MODE == "reflector":
+            if parts.path in INDEX:
+                self._send(200, "<html><body>" + "".join("<p>%s=%s</p>" % kv for kv in params.items()) + "</body></html>")
+            else:
+                self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
+            return
         if parts.path == PLAYCODE:
             self.playcode(params)
         elif parts.path in INDEX and params.get("option") == "com_artforms":
             self.artforms(params, parts.query)
+        elif parts.path in INDEX and params.get("option"):
+            self._send(404, HEAD + "<p>Component not found.</p>\n</div></body></html>\n")
         elif parts.path in INDEX:
             self._send(200, HEAD + "<p>Welcome</p>\n</div></body></html>\n")
         else:
