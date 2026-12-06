@@ -36,6 +36,11 @@
 #   "rce,lfi,xss"; "xss" alone is 1.5.1 with register_globals off.
 # ATUTOR_OS   linux (default) | windows (only c:/windows/win.ini exists).
 # ATUTOR_DIR  install folder, default "/ATutor"; every other path is a 404.
+# ATUTOR_MAGIC_QUOTES=1  magic_quotes_gpc on (PHP's default): ' " \ and NUL in
+#             GET values become \' \" \\ and \0 — the XSS still works (value="\">),
+#             the NUL-byte include does not.
+# ATUTOR_DISPLAY_ERRORS=off  errors hidden: warnings are not printed and a failed
+#             require() answers 500 with an empty body (PHP >= 5.2.4).
 import os
 import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -47,6 +52,8 @@ MODE = os.environ.get("ATUTOR_MODE", "patched")
 FLAWS = set(os.environ.get("ATUTOR_FLAWS", "rce,lfi,xss").split(","))
 OS = os.environ.get("ATUTOR_OS", "linux")
 DIR = os.environ.get("ATUTOR_DIR", "/ATutor")
+MAGIC_QUOTES = os.environ.get("ATUTOR_MAGIC_QUOTES", "0") == "1"
+DISPLAY_ERRORS = os.environ.get("ATUTOR_DISPLAY_ERRORS", "on") != "off"
 if OS == "windows":
     ROOT = "c:/inetpub/wwwroot" + DIR
 else:
@@ -63,6 +70,8 @@ PAGES_INC = "<?php $_pages = array('introduction.php' => 'Introduction'); ?>"
 
 
 def warn(fn, msg, path, line):
+    if not DISPLAY_ERRORS:
+        return ""
     return ("<br />\n<b>Warning</b>:  %s(): %s in <b>%s</b> on line <b>%d</b><br />\n"
             % (fn, msg, path, line))
 
@@ -120,6 +129,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parts = urlsplit(self.path)
         q = dict(parse_qsl(parts.query, keep_blank_values=True))
+        if MAGIC_QUOTES:
+            q = {k: v.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
+                 .replace("\0", "\\0") for k, v in q.items()}
         path = parts.path
         if not path.startswith(DIR + "/"):
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
@@ -200,6 +212,9 @@ class Handler(BaseHTTPRequestHandler):
             rel = rel.split("\0")[0]              # PHP < 5.3.4
         content = include(rel, cwd)
         if content is None:
+            if not DISPLAY_ERRORS:
+                self._send(500, "")
+                return
             f = cwd + "/print.php"
             self._send(200, head + warn("main", "Failed opening required '%s' (include_path='.:/usr/share/php')"
                                         % rel.replace("\0", ""), f, 34))
