@@ -21,6 +21,8 @@ EFTP_FILES       comma list of drive files that exist (default
 EFTP_NO_PATH_ECHO 1: MDTM errors quote no path (vuln mode too).
 EFTP_HOME_ROOT   1: the account home is the drive root c:\\.
 EFTP_BLANKET     1: every SIZE / MDTM answers 213 (a server that lies).
+EFTP_ECHO_DENIED 1: (patched) a refused ".." path is quoted in the error
+                 ("550 'c:\\restricted\\..\\x': access denied").
 EFTP_REPLY_DELAY seconds before every reply (greeting included).
 FTP_PORT         listening port (default 21).
 """
@@ -38,6 +40,7 @@ USER = os.environ.get("EFTP_USER", "")
 PASSWD = os.environ.get("EFTP_PASS", "")
 NO_ECHO = os.environ.get("EFTP_NO_PATH_ECHO", "0") == "1"
 BLANKET = os.environ.get("EFTP_BLANKET", "0") == "1"
+ECHO_DENIED = os.environ.get("EFTP_ECHO_DENIED", "0") == "1"
 HOME = "" if os.environ.get("EFTP_HOME_ROOT", "0") == "1" else "restricted"
 FILES = {
     f.strip().lower().replace("\\", "/")
@@ -105,7 +108,10 @@ def session(conn):
                         reply(conn, "213 %s\r\n" % ("900" if cmd == "SIZE" else "20010901063342.000"))
                         continue
                     path = resolve(arg)
-                    if path is None:
+                    joined = "c:\\" + (HOME + "\\" if HOME else "") + arg.replace("/", "\\")
+                    if path is None and ECHO_DENIED:
+                        reply(conn, "550 '%s': access denied\r\n" % joined)
+                    elif path is None:
                         reply(conn, "550 Permission denied.\r\n")
                     elif path in FILES:
                         if cmd == "SIZE":
@@ -115,7 +121,6 @@ def session(conn):
                     elif cmd == "SIZE" or NO_ECHO or MODE != "vuln":
                         reply(conn, "550 Command failed: File not found.\r\n")
                     else:
-                        joined = "c:\\" + (HOME + "\\" if HOME else "") + arg.replace("/", "\\")
                         reply(conn, "550 '%s':no such file or directory\r\n" % joined)
                 elif cmd == "PWD":
                     reply(conn, '257 "/" is current directory.\r\n')
