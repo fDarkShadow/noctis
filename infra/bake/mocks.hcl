@@ -481,6 +481,7 @@ group "default" {
     "mikrotik-winbox-mock",
     "milesight-mock",
     "minio-mock",
+    "minishare-mock",
     "mirth-connect-mock",
     "mobileiron-mock",
     "mongodb-mock",
@@ -5201,6 +5202,15 @@ target "minio-mock" {
   context    = "../docker/minio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "minishare-mock" {
+  name       = "minishare-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minishare-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minishare-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

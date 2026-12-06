@@ -1517,6 +1517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## minio-mock
 - minio/CVE-2023-28432
 
+## minishare-mock
+- minishare/CVE-2004-2271
+
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 
