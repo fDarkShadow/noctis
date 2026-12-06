@@ -444,6 +444,7 @@ group "default" {
     "machform-mock",
     "magento-mock",
     "magicinfo-mock",
+    "mailgust-mock",
     "mailreader-mock",
     "majordomo2-mock",
     "manageengine-10189-mock",
@@ -4877,6 +4878,15 @@ target "magicinfo-mock" {
   context    = "../docker/magicinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magicinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailgust-mock" {
+  name       = "mailgust-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailgust-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailgust-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
