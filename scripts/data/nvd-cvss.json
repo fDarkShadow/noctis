@@ -1699,5 +1699,6 @@
   "CVE-2012-4964": {"primary":[],"secondary":[]},
   "CVE-2017-11587": {"primary":[7.5],"secondary":[]},
   "CVE-2017-11588": {"primary":[9.8],"secondary":[]},
-  "CVE-2017-11589": {"primary":[9.8],"secondary":[]}
+  "CVE-2017-11589": {"primary":[9.8],"secondary":[]},
+  "CVE-2001-1130": {"primary":[],"secondary":[]}
 }
