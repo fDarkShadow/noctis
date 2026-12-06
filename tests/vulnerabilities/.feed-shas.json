@@ -601,6 +601,8 @@
   "php-fusion/CVE-2009-4889.yaml": "b4c4696b58e12337a3cb8a32036a71d65b1732351ea9e1d6a1264665a017d6b9",
   "php-fusion/CVE-2020-24949.yaml": "9983fb8d10e79caa2130a7d1700be8bf8aac8d4c753e2ac1154ccedccac778c5",
   "php-nuke/CVE-2001-0320.yaml": "4409074ee3ec57359aa7bd6fa70038c2685a293434e48c3e57b4464613b5dde0",
+  "phpdatingclub/CVE-2009-2178.yaml": "ec7e6ad8660c136a4c2eb20807a81effb51ab9cbc1b307ba11805d5ca5cf5ef7",
+  "phpdatingclub/CVE-2009-2179.yaml": "9cd3d14e331e431f4140c8bc534d6be69dc6e1ee402edadc2d4f7e684399a626",
   "phpgenealogie/CVE-2009-3541.yaml": "69a152f514693c36bf6bd92c385e563f3759f472be2ebd8a0dea7fefbadfd3f2",
   "phpldapadmin/CVE-2009-4427.yaml": "07a8169bf8de7534a8d49de98b819c16fcb6a7b96597edb11c281b2f91e7fd35",
   "phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml": "52ac9a4689ecbb86a9c7fe82c330bdacc37893ec8bdf654d7a79c8c9a6942336",
