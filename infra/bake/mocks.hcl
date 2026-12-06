@@ -58,6 +58,7 @@ group "default" {
     "asustor-mock",
     "atlassian-crowd-11580-mock",
     "atomcms-mock",
+    "atutor-mock",
     "audistat-mock",
     "av-arcade-mock",
     "avenger-news-system-mock",
@@ -190,6 +191,7 @@ group "default" {
     "deluxebb-mock",
     "deonix-web-templates-mock",
     "devana-mock",
+    "digital-scribe-mock",
     "directory-php-mock",
     "discloser-mock",
     "distcc-mock",
@@ -252,6 +254,7 @@ group "default" {
     "elog-mock",
     "emc-cta-mock",
     "energine-mock",
+    "episodex-guestbook-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
     "esesix-thintune-mock",
@@ -336,6 +339,7 @@ group "default" {
     "horde-mock",
     "horizon-qcms-mock",
     "hp-data-protector-mock",
+    "hp-jetdirect-snmp-mock",
     "hp-laserjet-pro-mock",
     "hp-ovpi-mock",
     "hp-printer-pjl-mock",
@@ -474,6 +478,7 @@ group "default" {
     "manageengine-netflow-mock",
     "manageengine-sdp-fosagent-mock",
     "mantisbt-mock",
+    "matt-wright-guestbook-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
     "memcached-mock",
@@ -517,6 +522,7 @@ group "default" {
     "navis-webaccess-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
+    "netdynamics-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
@@ -950,6 +956,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xwiki-mock",
     "yabb-mock",
+    "yapig-mock",
     "yealink-mock",
     "yii2-mock",
     "zabbix-mock",
@@ -962,9 +969,9 @@ group "default" {
     "zeuscart-mock",
     "zeuscms-mock",
     "zimbra-7091-mock",
+    "zimbra-9621-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
-    "zimbra-xxe-mock",
     "zookeeper-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
@@ -1476,6 +1483,15 @@ target "atomcms-mock" {
   context    = "../docker/atomcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atomcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-mock" {
+  name       = "atutor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2659,6 +2675,15 @@ target "devana-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "digital-scribe-mock" {
+  name       = "digital-scribe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digital-scribe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digital-scribe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "directory-php-mock" {
   name       = "directory-php-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3210,6 +3235,15 @@ target "energine-mock" {
   context    = "../docker/energine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/energine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "episodex-guestbook-mock" {
+  name       = "episodex-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/episodex-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/episodex-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3956,6 +3990,14 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+}
+
+target "hp-jetdirect-snmp-mock" {
+  name       = "hp-jetdirect-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-jetdirect-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-jetdirect-snmp-mock:${variant}"]
 }
 
 target "hp-laserjet-pro-mock" {
@@ -5181,6 +5223,15 @@ target "mantisbt-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "matt-wright-guestbook-mock" {
+  name       = "matt-wright-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/matt-wright-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/matt-wright-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mdpro-mock" {
   name       = "mdpro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5556,6 +5607,15 @@ target "netatalk-mock" {
   context    = "../docker/netatalk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netatalk-mock:${variant}"]
+}
+
+target "netdynamics-mock" {
+  name       = "netdynamics-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netdynamics-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netdynamics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netgear-prosafe-mock" {
@@ -9408,6 +9468,15 @@ target "yabb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "yapig-mock" {
+  name       = "yapig-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yapig-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yapig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "yealink-mock" {
   name       = "yealink-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9516,6 +9585,15 @@ target "zimbra-7091-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "zimbra-9621-mock" {
+  name       = "zimbra-9621-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zimbra-9621-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zimbra-9621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "zimbra-9670-mock" {
   name       = "zimbra-9670-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9531,15 +9609,6 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
-}
-
-target "zimbra-xxe-mock" {
-  name       = "zimbra-xxe-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/zimbra-xxe-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/zimbra-xxe-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "zookeeper-mock" {

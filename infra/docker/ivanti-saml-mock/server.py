@@ -59,12 +59,10 @@ def _handler_class():
                 self._send(400, b"<error>Invalid SAML request</error>", "text/xml")
                 return
 
-            if not VULN_MODE:
-                self._send(400, b"<error>SAML validation failed</error>", "text/xml")
-                return
-
-            # Vulnerable: follow the RetrievalMethod URI (SSRF), return Ivanti markers
-            _ssrf_fetch(uri)
+            # Fixed and vulnerable appliances answer alike; only the
+            # vulnerable one follows the RetrievalMethod URI (SSRF).
+            if VULN_MODE:
+                _ssrf_fetch(uri)
             self._send(200, IVANTI_RESPONSE)
 
         def do_GET(self):

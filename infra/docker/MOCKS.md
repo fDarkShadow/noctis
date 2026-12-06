@@ -178,6 +178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atomcms-mock
 - atomcms/CVE-2014-4852
 
+## atutor-mock
+- atutor/atutor-multiple-flaws
+
 ## audistat-mock
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
@@ -588,6 +591,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## devana-mock
 - devana/CVE-2010-2673
 
+## digital-scribe-mock
+- digital-scribe/CVE-2005-2987
+
 ## directory-php-mock
 - directory-php/CVE-2002-0434
 
@@ -775,6 +781,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## energine-mock
 - energine/CVE-2010-4185
+
+## episodex-guestbook-mock
+- episodex-guestbook/CVE-2005-1685
 
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
@@ -1064,6 +1073,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-data-protector-mock
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
+
+## hp-jetdirect-snmp-mock
+- hp-printers/CVE-2002-1048
 
 ## hp-laserjet-pro-mock
 - hp-printers/CVE-2013-4807
@@ -1497,6 +1509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
 
+## matt-wright-guestbook-mock
+- matt-wright-guestbook/CVE-1999-1053
+
 ## mdpro-mock
 - mdpro/CVE-2009-2618
 
@@ -1628,6 +1643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netatalk-mock
 - netatalk/CVE-2018-1160
+
+## netdynamics-mock
+- netdynamics/CVE-2001-0922
 
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
@@ -2970,6 +2988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yabb-mock
 - yabb/yabb-1-gold-imsend-xss
 
+## yapig-mock
+- yapig/yapig-multiple-flaws
+
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
 
@@ -3007,14 +3028,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zimbra-7091-mock
 - zimbra/CVE-2013-7091
 
+## zimbra-9621-mock
+- zimbra/CVE-2019-9621
+
 ## zimbra-9670-mock
 - zimbra/CVE-2019-9670
 
 ## zimbra-mock
 - zimbra/CVE-2024-45519
-
-## zimbra-xxe-mock
-- zimbra/CVE-2019-9621
 
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
