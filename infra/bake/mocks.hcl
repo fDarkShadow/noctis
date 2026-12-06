@@ -753,6 +753,7 @@ group "default" {
     "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
+    "webfileexplorer-mock",
     "webgrind-mock",
     "webid-mock",
     "webjump-mock",
@@ -7479,6 +7480,15 @@ target "web-inf-disclosure-mock" {
   context    = "../docker/web-inf-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webfileexplorer-mock" {
+  name       = "webfileexplorer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webfileexplorer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webfileexplorer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
