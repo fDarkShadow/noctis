@@ -1733,6 +1733,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-mock
 - mybb/CVE-2011-10018
 
+## mybloggie-mock
+- mybloggie/CVE-2005-1500
+
 ## mysql-mock
 - mysql/CVE-2012-2122
 - mysql/CVE-2017-3599

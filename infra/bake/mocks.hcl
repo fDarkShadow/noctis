@@ -551,6 +551,7 @@ group "default" {
     "ms4w-mock",
     "mssql-mock",
     "mybb-mock",
+    "mybloggie-mock",
     "mysql-mock",
     "n8n-mock",
     "nagios-xi-mock",
@@ -5941,6 +5942,15 @@ target "mybb-mock" {
   context    = "../docker/mybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybloggie-mock" {
+  name       = "mybloggie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybloggie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybloggie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
