@@ -167,6 +167,7 @@ group "default" {
     "deluxebb-mock",
     "deonix-web-templates-mock",
     "directory-php-mock",
+    "discloser-mock",
     "distcc-mock",
     "dlink-dap2020-mock",
     "dlink-dcs-1599-mock",
@@ -2331,6 +2332,15 @@ target "directory-php-mock" {
   context    = "../docker/directory-php-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/directory-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "discloser-mock" {
+  name       = "discloser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/discloser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/discloser-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
