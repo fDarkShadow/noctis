@@ -2209,6 +2209,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tapestry/CVE-2021-27850
 
 ## taskfreak-mock
+- taskfreak/CVE-2010-1520
+- taskfreak/CVE-2010-1521
 - taskfreak/CVE-2010-1583
 
 ## tautulli-mock
