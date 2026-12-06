@@ -62,6 +62,7 @@
   "av-arcade/CVE-2010-2933.yaml": "6e16b27c66fc8390d0937a82b64415a5f569eb4d50f03ed6e1e2af735bca9a85",
   "avenger-news-system/CVE-2002-0307.yaml": "f6ec66d793bb9e2a593948d6d26fea5435e6d2f1ffa5901db62e0ec40d2c2c5a",
   "aviatrix/CVE-2024-50603.yaml": "1dd96dc43d7a903af5ec949cb9576cdf03b81fe748fb2c3e1fc5acea1e2a07ec",
+  "avirt-gateway/CVE-2002-0134.yaml": "b69968c2cfaf623150bda02647410c85efd7a43b011cd2cb7a09e5558cec29ef",
   "avtech/avtech-dvr-captcha-bypass.yaml": "c4238ddf6338827ac549879062f30effbf2e88d9bea334407df32ea7cbcdc0b0",
   "awcm/CVE-2010-4810.yaml": "a537b7b86d12be06b10e8dae95485d51aba8980c3ef1b765281d5d7a1996a888",
   "awstats-totals/CVE-2008-3922.yaml": "9ecac7fc33a058d55e7a2eca57f7e45459adc71fd54a4203f80039ec204c0b0d",
