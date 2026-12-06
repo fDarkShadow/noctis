@@ -1032,6 +1032,7 @@ group "default" {
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
+    "vcms-mock",
     "veeam-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
@@ -10337,6 +10338,15 @@ target "vcenter-vsan-mock" {
   context    = "../docker/vcenter-vsan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vcenter-vsan-mock:${variant}"]
+}
+
+target "vcms-mock" {
+  name       = "vcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "veeam-mock" {
