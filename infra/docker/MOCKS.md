@@ -837,6 +837,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - merak-webmail/CVE-2015-1503
 - metabase/CVE-2021-41277
 - novell-file-reporter/nfragent-file-read
+- php-fi/mlog-mylog-file-read
 - php-nuke/CVE-2001-0320
 - servu/CVE-2024-28995
 - sysaid/CVE-2015-2996
@@ -1903,6 +1904,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-cgi-mock
 - php-cgi/CVE-2024-4577
+
+## php-fi-mock
+- php-fi/mlog-mylog-file-read
 
 ## php-fpm-mock
 - php-fpm/CVE-2019-11043

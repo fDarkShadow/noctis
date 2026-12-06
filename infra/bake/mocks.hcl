@@ -606,6 +606,7 @@ group "default" {
     "php-calendar-mock",
     "php-cgi-1823-mock",
     "php-cgi-mock",
+    "php-fi-mock",
     "php-fpm-mock",
     "php-fusion-4889-mock",
     "php-fusion-mock",
@@ -6326,6 +6327,15 @@ target "php-cgi-mock" {
   context    = "../docker/php-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-cgi-mock:${variant}"]
+}
+
+target "php-fi-mock" {
+  name       = "php-fi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-fi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-fi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "php-fpm-mock" {

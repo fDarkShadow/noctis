@@ -1,0 +1,9 @@
+- name: "PHP/FI mylog.html / mlog.html arbitrary file read (CVE-1999-0068, CVE-1999-0346)"
+  hosts: php_fi_mlog_mylog_file_read
+  gather_facts: false
+  vars:
+    cve_id: "mlog-mylog-file-read"
+    expected_cves: ["CVE-1999-0068", "CVE-1999-0346"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-fi/mlog-mylog-file-read.yaml"
+  roles:
+    - common_docker
