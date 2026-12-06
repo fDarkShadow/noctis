@@ -77,6 +77,7 @@ group "default" {
     "bacula-web-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
+    "bblog-mock",
     "belkin-mock",
     "beward-mock",
     "beyondtrust-mock",
@@ -1692,6 +1693,15 @@ target "barracuda-mock" {
   context    = "../docker/barracuda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bblog-mock" {
+  name       = "bblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

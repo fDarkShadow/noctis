@@ -240,6 +240,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## barracuda-mock
 - barracuda/CVE-2010-20109
 
+## bblog-mock
+- bblog/CVE-2004-1570
+
 ## belkin-mock
 - belkin/CVE-2014-2962
 
