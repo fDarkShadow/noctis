@@ -95,6 +95,7 @@ group "default" {
     "bigip-46747-mock",
     "bigip-5902-mock",
     "bigip-mock",
+    "bigtree-4879-mock",
     "bisonftp-mock",
     "bitweaver-mock",
     "bizdb-mock",
@@ -1958,6 +1959,15 @@ target "bigip-mock" {
   context    = "../docker/bigip-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigip-mock:${variant}"]
+}
+
+target "bigtree-4879-mock" {
+  name       = "bigtree-4879-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigtree-4879-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigtree-4879-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "bisonftp-mock" {

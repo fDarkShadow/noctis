@@ -774,6 +774,7 @@
   "CVE-2013-4789": {"primary":[],"secondary":[]},
   "CVE-2013-4807": {"primary":[],"secondary":[]},
   "CVE-2013-4810": {"primary":[9.8],"secondary":[9.8]},
+  "CVE-2013-4879": {"primary":[],"secondary":[]},
   "CVE-2013-4937": {"primary":[],"secondary":[]},
   "CVE-2013-4982": {"primary":[9.8],"secondary":[]},
   "CVE-2013-4983": {"primary":[],"secondary":[]},
