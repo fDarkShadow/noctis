@@ -752,6 +752,7 @@
   "netgear-routers/CVE-2016-5649.yaml": "d59f74438afe1f111df8441f04834f245b017801db2fc8e5cf17cd5396b15faf",
   "netgear-routers/CVE-2016-6277.yaml": "1cf13fde4c3b0f27460335f82c5a58f4d87836e120f462132f57db88d21bfbb9",
   "netgear-routers/CVE-2017-5521.yaml": "8f03be0d7019fcbb845bcdf08e7211ef6aefa581dd5d55eadcfe859dd3d78ce5",
+  "netgear-routers/CVE-2019-17373.yaml": "5d8197a205865f93d6f11c2a64b18802142c1b2cd87d5648c3eb21d8d074e0bd",
   "netgear-routers/CVE-2024-12847.yaml": "49a45966e56f895d8062a7e4e123cae86c82a699ec959e53cd7c5f364bf6ddb4",
   "netgear-wnap320/CVE-2016-1555.yaml": "d986c9f7642018677b4b503d426771953fd70cd199f4e95077d32bb486296d95",
   "netgear-wndap350/CVE-2024-6646.yaml": "3cdd469fd97550dfddaadd0cce5ba0aa81be4036504870c016e9689bdf37e620",
