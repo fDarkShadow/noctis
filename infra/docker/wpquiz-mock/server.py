@@ -13,6 +13,8 @@ WPQUIZ_MODE:
                  SELECT * FROM users WHERE username='$user' AND password='$pass'.
   vuln_md5     — the password is hashed (md5) before the query: only the user field
                  can be injected (the "-- -" comment drops the password check).
+  vuln_paren   — vuln, WHERE clause wrapped in parentheses: a "-- -" comment also drops
+                 the closing parenthesis (syntax error), only comment-free payloads work.
   vuln_dropctl — vuln, but a login holding an always-false N=M condition gets no reply
                  (connection closed), to exercise the control-lost branch.
   magicquotes  — the vulnerable code under magic_quotes_gpc: every quote arrives escaped.
@@ -104,6 +106,9 @@ class Handler(BaseHTTPRequestHandler):
             pw = hashlib.md5(pw.encode("latin-1")).hexdigest()
         q = ("SELECT * FROM users WHERE username='" + user + "' AND password='" + pw
              + "' AND admin=1")
+        if MODE == "vuln_paren":
+            q = ("SELECT * FROM users WHERE (username='" + user + "' AND password='" + pw
+                 + "') AND admin=1")
         try:
             return DB.execute(q).fetchall()
         except sqlite3.Error:
