@@ -12,6 +12,9 @@ SHOPPLUS_MODE
   vuln          the query string is URL-decoded (CGI.pm-style parser).
   vuln_rawqs    the query string is used raw (never decoded) — the feed's
                 single ${IFS} payload must work here too.
+  vuln_cgipm    CGI.pm-style parser: the query is split on `&` AND `;`, so
+                file=;cmd| arrives empty — only the feed's `;`-free
+                file=|cmd| fallback reaches the shell.
   patched       file= is restricted to [A-Za-z0-9_.-]; an invalid name is
                 reflected raw in a "File … not found" line (a reflector, to
                 prove the feed needs real shell arithmetic, not an echo).
@@ -30,7 +33,7 @@ from urllib.parse import unquote_plus
 from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("SHOPPLUS_MODE", "patched")
-VULN = MODE in ("vuln", "vuln_rawqs")
+VULN = MODE in ("vuln", "vuln_rawqs", "vuln_cgipm")
 DECODE = MODE != "vuln_rawqs"
 
 SCRIPT = re.compile(r"^/cgi-bin/shopplus\.cgi$")
@@ -81,7 +84,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
         params = {"dn": "example.com", "file": "index.html"}
-        for pair in query.split("&"):
+        pairs = re.split(r"[&;]", query) if MODE == "vuln_cgipm" else query.split("&")
+        for pair in pairs:
             k, _, v = pair.partition("=")
             if k in params:
                 params[k] = unquote_plus(v, encoding="latin-1") if DECODE else v
