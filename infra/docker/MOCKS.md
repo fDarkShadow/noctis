@@ -1950,6 +1950,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## milw0rm-clone-mock
 - milw0rm-clone/CVE-2015-4137
 
+## minibb-mock
+- minibb/CVE-2014-9254
+
 ## minio-mock
 - minio/CVE-2023-28432
 
