@@ -1823,6 +1823,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## planex-mock
 - planex/CVE-2017-12574
 
+## pligg-mock
+- pligg/CVE-2010-2577
+- pligg/CVE-2010-3013
+
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 
