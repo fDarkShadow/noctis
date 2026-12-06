@@ -814,6 +814,7 @@ group "default" {
     "yii2-mock",
     "zabbix-mock",
     "zavio-mock",
+    "zen-cart-mock",
     "zerocms-mock",
     "zeroshell-12725-mock",
     "zeroshell-mock",
@@ -8031,6 +8032,15 @@ target "zavio-mock" {
   context    = "../docker/zavio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zavio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-cart-mock" {
+  name       = "zen-cart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-cart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-cart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
