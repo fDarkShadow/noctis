@@ -112,6 +112,7 @@ group "default" {
     "cactushop-mock",
     "calendar-express-mock",
     "calendarix-mock",
+    "campaign-enterprise-mock",
     "campsite-mock",
     "canon-11692-mock",
     "canon-lbp6030w-mock",
@@ -2063,6 +2064,15 @@ target "calendarix-mock" {
   context    = "../docker/calendarix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calendarix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "campaign-enterprise-mock" {
+  name       = "campaign-enterprise-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/campaign-enterprise-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/campaign-enterprise-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

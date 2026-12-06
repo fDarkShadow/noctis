@@ -348,6 +348,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 
+## campaign-enterprise-mock
+- campaign-enterprise/campaign-enterprise-user-edit
+
 ## campsite-mock
 - campsite/CVE-2009-2181
 - campsite/CVE-2009-2182
