@@ -15,12 +15,15 @@ the message is refused before any query. Patched mode never waits.
 Env: FORTICLIENTEMS_MODE vuln|patched, FCT_EMSVER (7 digits, default 7002002
 vuln / 7002003 patched), FCT_REPLY text|close, FCT_ASYNC=1 (answer before the
 query runs: the delay is not observable), FCT_TARPIT_MS (extra delay on every
-register answer — a slow, non-vulnerable server).
+register answer — a slow, non-vulnerable server), FCT_TARPIT_SEQ (per-register
+extra delays in s, cycled — latency that varies), FCT_QUERIES (the FCTUID reaches
+that many queries, so each WAITFOR runs that many times).
 """
 import os
 import re
 import socketserver
 import ssl
+import threading
 import time
 
 from mocklib import CERT_FILE, KEY_FILE
@@ -30,6 +33,12 @@ EMSVER = os.environ.get("FCT_EMSVER", "7002002" if VULN_MODE else "7002003")
 REPLY = os.environ.get("FCT_REPLY", "text")
 ASYNC = os.environ.get("FCT_ASYNC", "0") == "1"
 TARPIT_MS = int(os.environ.get("FCT_TARPIT_MS", "0"))
+# Per-register extra delays in seconds, cycled ("0,6,0": only the 2nd register is slow).
+TARPIT_SEQ = [float(x) for x in os.environ.get("FCT_TARPIT_SEQ", "").split(",") if x.strip()]
+# Number of queries the FCTUID reaches during a registration (each one waits).
+QUERIES = int(os.environ.get("FCT_QUERIES", "1"))
+REGISTERS = [0]
+LOCK = threading.Lock()
 IS72 = int(EMSVER[2:4]) >= 2
 
 WAITFOR = re.compile(r"^[^']*';\s*WAITFOR DELAY '(\d\d):(\d\d):(\d\d)'\s*;?\s*--", re.I)
@@ -45,7 +54,7 @@ def query_delay(fctuid):
     if not m:
         return 0
     h, mi, s = (int(x) for x in m.groups())
-    return h * 3600 + mi * 60 + s
+    return (h * 3600 + mi * 60 + s) * QUERIES
 
 
 class Handler(socketserver.BaseRequestHandler):
@@ -83,7 +92,11 @@ class Handler(socketserver.BaseRequestHandler):
                 self._answer()
                 time.sleep(delay)
                 return
-            time.sleep(delay + TARPIT_MS / 1000.0)
+            with LOCK:
+                n = REGISTERS[0]
+                REGISTERS[0] += 1
+            extra = TARPIT_SEQ[n % len(TARPIT_SEQ)] if TARPIT_SEQ else 0
+            time.sleep(delay + TARPIT_MS / 1000.0 + extra)
             self._answer()
 
     def _answer(self):
