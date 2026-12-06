@@ -31,9 +31,28 @@ QUIXPLORER_MODE:
              marker must be required, the bare string is not proof.
   reflector  not QuiXplorer: any URL is echoed unescaped into a form action
              (generic reflection) — must not be reported.
+
+CVE-2013-1641 (download_selected zip path traversal; POST action=download_selected
+with selitems[]= entries, p_user/p_pass in the same request). Modes:
+  zip          QuiXplorer 2.5.4 with require_login = false: every ../ in selitems[]
+               is followed, an existing file is streamed into a zip under the name
+               given; a missing one gives the HTML "does not exist" error.
+  zip_login    same, require_login = true: needs p_user=admin p_pass=noctis in the
+               request, else the login page.
+  zip_flat     zip with src/ copied to /quixplorer/ (index.php only there).
+  zip_win      zip on Windows: only /windows/win.ini exists, not /etc/passwd.
+  zip_patched  QuiXplorer 2.5.5+: ".." in an item is refused ("access denied"), the
+               login is still honoured when sent.
+  zip_always   a honeypot that answers a zip archive for any selitems[] (even a
+               nonexistent file) — the nonexistent-file control must reject it.
+The image's default `patched` mode behaves as zip_patched on this action, `vuln` as
+the login-gated 2.5.x of the XSS feed (login page, no zip).
 """
 import html
 import os
+import io
+import posixpath
+import zipfile
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -77,6 +96,14 @@ FOOTER24 = """
 <HR><SMALL><A class="title" href="http://quixplorer.sourceforge.net" target="_blank">QuiXplorer 2.4.3</A> - Copyright &copy; 2002-2004 The QuiX project</SMALL>
 </center></BODY></HTML>
 """
+
+
+ZIP_HOME = "/var/www/quixplorer/home"
+ZIP_FILES = {
+    "/etc/passwd": b"root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n",
+    "/windows/win.ini": b"; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n",
+}
+ZIP_MODES = ("zip", "zip_login", "zip_flat", "zip_win", "zip_patched", "zip_always", "patched")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -143,7 +170,61 @@ class Handler(BaseHTTPRequestHandler):
             body += FOOTER25.format(login='<small> - <a href="%s">LOGIN</a></small>' % link)
         self._send(200, body)
 
+    def _download_selected(self, parts):
+        """POST index.php?action=download_selected (fun_down.php, QuiXplorer 2.5.4)."""
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        form = parse_qs(self.rfile.read(length).decode("latin-1"), keep_blank_values=True)
+        paths = ("/quixplorer/index.php",) if MODE == "zip_flat" else ("/src/index.php", "/quixplorer/src/index.php")
+        if parts.path not in paths:
+            self._send(404, "<html><body><h1>Not Found</h1></body></html>")
+            return
+        login_page = HEAD.format(title="Login") + LOGIN.format(link=parts.path + "?action=login") + FOOTER25.format(login="")
+        creds = form.get("p_user", [""])[0] == "admin" and form.get("p_pass", [""])[0] == "noctis"
+        if MODE == "zip_login" and not creds:
+            self._send(200, login_page)
+            return
+        items = form.get("selitems[]", [])
+        if MODE == "zip_patched" or MODE == "patched":
+            if not creds:
+                self._send(200, login_page)
+            else:
+                self._send(200, HEAD.format(title="Error") + "<p>You are not allowed to access this item</p>" + FOOTER25.format(login=""))
+            return
+        if not items:
+            self._send(200, HEAD.format(title="Error") + "<p>You haven't selected any items</p>" + FOOTER25.format(login=""))
+            return
+        if len(items) == 1:
+            # count == 1 && is_file(): download_item() takes basename($item) inside
+            # home_dir -> "<name>: file does not exist".
+            self._send(200, HEAD.format(title="Error") + "<p>%s: file does not exist</p>" % html.escape(posixpath.basename(items[0])) + FOOTER25.format(login=""))
+            return
+        files = {"/windows/win.ini": ZIP_FILES["/windows/win.ini"]} if MODE == "zip_win" else {"/etc/passwd": ZIP_FILES["/etc/passwd"]}
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            for item in items:
+                real = posixpath.normpath(ZIP_HOME + "/" + item)
+                data = files.get(real)
+                if data is None and MODE == "zip_always":
+                    data = b"x"
+                if data is None:
+                    self._send(200, HEAD.format(title="Error") + "<p>%s/%s does not exist</p>" % (ZIP_HOME, html.escape(item)) + FOOTER25.format(login=""))
+                    return
+                info = zipfile.ZipInfo(item)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, data)
+        body = buf.getvalue()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-zip")
+        self.send_header("Content-Disposition", 'attachment; filename="downloads.zip"')
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_POST(self):
+        parts = urlsplit(self.path)
+        if MODE in ZIP_MODES and parse_qs(parts.query).get("action") == ["download_selected"]:
+            self._download_selected(parts)
+            return
         self.do_GET()
 
 
