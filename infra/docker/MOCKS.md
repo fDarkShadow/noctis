@@ -1855,6 +1855,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pbboard-mock
 - pbboard/CVE-2014-9215
 
+## pdg-shopping-cart-mock
+- pdg-shopping-cart/CVE-2000-0401
+
 ## pelco-videoxpert-mock
 - pelco-videoxpert/CVE-2017-9965
 
