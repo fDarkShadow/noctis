@@ -407,6 +407,7 @@ group "default" {
     "konica-ftp-utility-mock",
     "koschtit-mock",
     "kubernetes-mock",
+    "land-down-under-mock",
     "langflow-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
@@ -4528,6 +4529,15 @@ target "kubernetes-mock" {
   context    = "../docker/kubernetes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kubernetes-mock:${variant}"]
+}
+
+target "land-down-under-mock" {
+  name       = "land-down-under-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/land-down-under-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/land-down-under-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "langflow-mock" {

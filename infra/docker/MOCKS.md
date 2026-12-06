@@ -1291,6 +1291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kubernetes-mock
 - general/kubernetes-anonymous
 
+## land-down-under-mock
+- land-down-under/CVE-2005-2675
+
 ## langflow-mock
 - langflow/CVE-2025-3248
 
