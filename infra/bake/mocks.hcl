@@ -792,6 +792,7 @@ group "default" {
     "xceedium-xsuite-mock",
     "xclassified-mock",
     "xhp-cms-mock",
+    "xm-events-diary-mock",
     "xoda-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
@@ -7820,6 +7821,15 @@ target "xhp-cms-mock" {
   context    = "../docker/xhp-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xhp-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xm-events-diary-mock" {
+  name       = "xm-events-diary-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xm-events-diary-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xm-events-diary-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

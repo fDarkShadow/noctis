@@ -1,0 +1,240 @@
+# ASP-DEv XM Events Diary — cat SQL injection (default.asp, diary_viewC.asp)
+# — CVE-2008-5923 / CVE-2008-5924   (diary.mdb download: CVE-2008-5925.yaml)
+#
+# XM Events Diary is a classic ASP + Microsoft Access events calendar. Its
+# listing pages splice the `cat` query parameter between quotes into a JET SQL
+# query (CVE-2008-5923: default.asp, EDB-32658 / BID 32809; CVE-2008-5924:
+# diary_viewC.asp), and its database diary.mdb sits under the web root with no
+# access control (CVE-2008-5925). The vendor (asp-dev.com) is gone and no source
+# archive could be found, so the query layout comes from the advisories.
+#
+# Detection, per candidate install directory:
+#   - SQLi (QoD 75, per page): once the "Powered by ASP-DEv XM Diary" footer is
+#     found on default.asp, request the page with cat=<random>' and with
+#     cat=<random>''. An unterminated-string JET/ADO error on the lone quote and none on the
+#     doubled quote proves the value reaches the SQL text unescaped. Each
+#     finding names only the CVE of the page that answered.
+#     The control must come back as the diary page (footer) or as a database
+#     error other than an unterminated string ("Syntax error (missing
+#     operator)" when cat is used unquoted): a WAF 403 or a generic error page
+#     on the control is not a proof, and an unquoted cat is still caught.
+#
+# Better than the source NASL: the NASL only probes /diary/default.asp and
+# reports a lone-quote error, so a page that always shows a JET error (broken
+# install) is a false positive; it never tests diary_viewC.asp (CVE-2008-5924)
+# nor the diary.mdb download (CVE-2008-5925, separate feed), and misses
+# installs at the web root. This feed adds the doubled-quote control, both
+# pages and the web-root / /events install paths.
+#
+# Source: OpenVAS/Greenbone NVT 2009/gb_event_diary_mult_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.900452, GPL-2.0-only).
+uid: b830d580-090c-4ce4-9861-8467aaefc187
+name: "ASP-DEv XM Events Diary default.asp / diary_viewC.asp cat SQL Injection"
+description: |
+  ASP-DEv XM Events Diary, a classic ASP events calendar backed by a Microsoft
+  Access database, copies the cat parameter of default.asp (CVE-2008-5923) and
+  diary_viewC.asp (CVE-2008-5924) unescaped into SQL queries, so an
+  unauthenticated attacker can read or change the diary database.
+
+  For the default install directory, the web root and /events, this check
+  looks for the "Powered by ASP-DEv XM Diary" footer on default.asp. Where it
+  is found, it requests default.asp and diary_viewC.asp with a random category
+  followed by a single quote, then by a doubled quote. A page is reported as
+  injectable when the single quote makes the database engine raise a syntax
+  error while the doubled quote still returns the diary page (or, when the
+  value is used without quotes, a different database error), which shows the
+  value is inserted into the SQL text without escaping. A doubled quote that
+  is blocked or answered with an unrelated error page is not counted. Only
+  read queries are triggered and nothing is written.
+cves: [CVE-2008-5923, CVE-2008-5924]
+cvss: 7.5
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [xm-events-diary, asp-dev, sqli, error-based, asp, access]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2008-5923"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2008-5924"
+  - "https://www.exploit-db.com/exploits/32658"
+
+steps:
+  # ── Random category and the per-CVE result slots ──────────────────────────
+  - id: gen-marker
+    action: script
+    code: '"noctis" + rand_str(8)'
+    store_as: mark
+
+  - id: init-hit-default
+    action: set_var
+    var_name: hit_default
+    var_value: ""
+
+  - id: init-hit-viewc
+    action: set_var
+    var_name: hit_viewc
+    var_value: ""
+
+  # ── Per candidate install directory (loop group) ──────────────────────────
+  - id: init-landing
+    action: set_var
+    var_name: landing
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/diary", "", "/events"]
+
+  - id: init-dq
+    action: set_var
+    var_name: dq
+    var_value: {status: 0, body: ""}
+
+  - id: init-dd
+    action: set_var
+    var_name: dd
+    var_value: {status: 0, body: ""}
+
+  - id: init-vq
+    action: set_var
+    var_name: vq
+    var_value: {status: 0, body: ""}
+
+  - id: init-vd
+    action: set_var
+    var_name: vd
+    var_value: {status: 0, body: ""}
+
+  - id: dir-label
+    action: script
+    code: 'dir + "/"'
+    store_as: dlabel
+
+  - id: fetch-default
+    action: http_request
+    method: GET
+    path: "{{dir}}/default.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit_default == "" || hit_viewc == ""'
+    store_as: landing
+
+  - id: fingerprint
+    action: script
+    code: |
+      let body = if type_of(landing.body) == "string" { landing.body } else { "" };
+      ereg("(?i)Powered\\s+by\\s+(<[^>]*>\\s*)?ASP-DEv\\s+XM\\s+(Events\\s+)?Diary", body)
+    store_as: is_diary
+
+  # default.asp — CVE-2008-5923
+  - id: default-quote
+    action: http_request
+    method: GET
+    path: "{{dir}}/default.asp?cat={{mark}}%27"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'is_diary == true && hit_default == ""'
+    store_as: dq
+
+  - id: default-double
+    action: http_request
+    method: GET
+    path: "{{dir}}/default.asp?cat={{mark}}%27%27"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'is_diary == true && hit_default == ""'
+    store_as: dd
+
+  - id: default-check
+    action: script
+    condition: 'is_diary == true && hit_default == ""'
+    code: |
+      let bq = if type_of(dq.body) == "string" { dq.body } else { "" };
+      let bd = if type_of(dd.body) == "string" { dd.body } else { "" };
+      let dberr = "(?i)(error '80040e[0-9a-f]{2}'|Microsoft JET Database Engine|\\[Microsoft\\]\\[ODBC|Syntax error[^<]{0,60}query expression|Unclosed quotation mark)";
+      let strerr = "(?i)(Syntax error in string|Unclosed quotation mark|Unterminated string)";
+      let footer = "(?i)Powered\\s+by\\s+(<[^>]*>\\s*)?ASP-DEv\\s+XM\\s+(Events\\s+)?Diary";
+      if ereg(strerr, bq) && !ereg(strerr, bd) && (ereg(footer, bd) || ereg(dberr, bd)) { dlabel } else { "" }
+    store_as: hit_default
+
+  # diary_viewC.asp — CVE-2008-5924
+  - id: viewc-quote
+    action: http_request
+    method: GET
+    path: "{{dir}}/diary_viewC.asp?cat={{mark}}%27"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'is_diary == true && hit_viewc == ""'
+    store_as: vq
+
+  - id: viewc-double
+    action: http_request
+    method: GET
+    path: "{{dir}}/diary_viewC.asp?cat={{mark}}%27%27"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'is_diary == true && hit_viewc == ""'
+    store_as: vd
+
+  - id: viewc-check
+    action: script
+    condition: 'is_diary == true && hit_viewc == ""'
+    code: |
+      let bq = if type_of(vq.body) == "string" { vq.body } else { "" };
+      let bd = if type_of(vd.body) == "string" { vd.body } else { "" };
+      let dberr = "(?i)(error '80040e[0-9a-f]{2}'|Microsoft JET Database Engine|\\[Microsoft\\]\\[ODBC|Syntax error[^<]{0,60}query expression|Unclosed quotation mark)";
+      let strerr = "(?i)(Syntax error in string|Unclosed quotation mark|Unterminated string)";
+      let footer = "(?i)Powered\\s+by\\s+(<[^>]*>\\s*)?ASP-DEv\\s+XM\\s+(Events\\s+)?Diary";
+      if ereg(strerr, bq) && !ereg(strerr, bd) && (ereg(footer, bd) || ereg(dberr, bd)) { dlabel } else { "" }
+    store_as: hit_viewc
+
+  # ── Findings (second loop group: runs once, after the directory loop) ────
+  - id: after-loop
+    action: set_var
+    var_name: loop_done
+    var_value: true
+    loop:
+      var: pass
+      over: ["once"]
+
+  - id: report-default
+    action: match
+    source: hit_default
+    pattern: "^/"
+    on_match:
+      finding:
+        cves: [CVE-2008-5923]
+        cvss: 7.5
+        severity: high
+        title: "ASP-DEv XM Events Diary default.asp cat SQL Injection (CVE-2008-5923)"
+        description: "default.asp inserted the cat parameter unescaped into its SQL query: a single quote made the database engine report an unterminated string, while a doubled quote did not (the page or a different database error came back). An unauthenticated attacker can read or modify the diary database."
+        remediation: "No fixed release of XM Events Diary is known. Remove the application or restrict access to it; if it must stay, escape the cat parameter (double single quotes) or use parameterised queries in default.asp."
+        confidence_delta: 0.50
+        qod: 75
+        evidence: "GET {{hit_default}}default.asp?cat={{mark}}' raised an unterminated-string database error, cat={{mark}}'' did not"
+
+  - id: report-viewc
+    action: match
+    source: hit_viewc
+    pattern: "^/"
+    on_match:
+      finding:
+        cves: [CVE-2008-5924]
+        cvss: 7.5
+        severity: high
+        title: "ASP-DEv XM Events Diary diary_viewC.asp cat SQL Injection (CVE-2008-5924)"
+        description: "diary_viewC.asp inserted the cat parameter unescaped into its SQL query: a single quote made the database engine report an unterminated string, while a doubled quote did not (the page or a different database error came back). An unauthenticated attacker can read or modify the diary database."
+        remediation: "No fixed release of XM Events Diary is known. Remove the application or restrict access to it; if it must stay, escape the cat parameter (double single quotes) or use parameterised queries in diary_viewC.asp."
+        confidence_delta: 0.50
+        qod: 75
+        evidence: "GET {{hit_viewc}}diary_viewC.asp?cat={{mark}}' raised an unterminated-string database error, cat={{mark}}'' did not"
