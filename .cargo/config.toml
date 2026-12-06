@@ -9,8 +9,9 @@
 # are unaffected: libssh2 still prefers the newer algorithms they offer.
 #
 # cc-rs (libssh2-sys's build script) appends CFLAGS to its own flags. An
-# explicit CFLAGS in the build environment takes precedence over this value —
-# keep the three -D flags in it. `cargo test` fails
+# explicit CFLAGS (or CFLAGS_<target> / TARGET_CFLAGS, which cc-rs prefers) in
+# the build environment takes precedence over this value — keep the three -D
+# flags in it. `cargo test` fails
 # (checks::ssh::tests::legacy_algorithms_compiled_in) when they are missing.
 [env]
 CFLAGS = "-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE"

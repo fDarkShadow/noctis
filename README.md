@@ -48,7 +48,8 @@
 ### 1. With cargo (crates.io)
 
 ```sh
-cargo install noctis --locked
+CFLAGS="-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE" \
+  cargo install noctis --locked   # the CFLAGS enable legacy SSH algorithms
 noctis feeds update          # downloads the detection feeds → ~/.local/share/noctis/feeds
 noctis serve --port 8080
 ```
@@ -56,7 +57,9 @@ noctis serve --port 8080
 The crate is the engine. `noctis feeds update` installs the matching feed set from the GitHub
 Release (sha256-checked); run it again to update. Building needs a stable Rust toolchain plus
 `pkg-config` and the libssh2 headers (`sudo apt-get install -y pkg-config libssh2-1-dev` on
-Debian/Ubuntu).
+Debian/Ubuntu). The `CFLAGS` build the SSH checks with the legacy algorithms (SHA-1 key
+exchange, `ssh-dss`) that end-of-life appliances require; see the
+[installation guide](https://fdarkshadow.github.io/noctis/installation.html).
 
 ### 2. With Docker
 

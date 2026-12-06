@@ -35,7 +35,10 @@ RUN mkdir src && echo 'fn main() {}' > src/main.rs \
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 # The grep fails the build if libssh2 was compiled without the legacy SSH
-# algorithms (CFLAGS from .cargo/config.toml lost, #1455).
+# algorithms (CFLAGS from .cargo/config.toml lost, #1455). It checks the SHA-1
+# kex only (ssh-dss names also appear in noctis's own strings); the unit test
+# checks::ssh::tests::legacy_algorithms_compiled_in covers ssh-dss. Keep that kex name
+# out of non-test Rust code or the guard always passes.
 RUN touch src/main.rs && cargo build --release --locked \
     && grep -q diffie-hellman-group-exchange-sha1 target/release/noctis
 

@@ -19,6 +19,9 @@ JUNIPER_MODE
 JUNIPER_SSH_EXEC=0 makes the SSH side refuse exec requests (a ScreenOS SSH
 build that only offers an interactive CLI): the feed then falls back to the
 backdoor-authentication-only finding.
+
+JUNIPER_SSH_LEGACY=1 makes the SSH side offer only diffie-hellman-group14-sha1
+key exchange and an ssh-dss host key, like real ScreenOS 6.x (needs paramiko < 4).
 """
 import os
 import socket
@@ -181,7 +184,7 @@ def serve_forever(srv, handler):
 
 
 if __name__ == "__main__":
-    # Bind both ports first; the slow RSA key generation happens before any
+    # Bind both ports first; the slow host key generation happens before any
     # connection is accepted, so early connections just wait in the backlog.
     ssh_srv, telnet_srv = bind(SSH_PORT), bind(TELNET_PORT)
     HOST_KEY = paramiko.DSSKey.generate(1024) if SSH_LEGACY else paramiko.RSAKey.generate(2048)

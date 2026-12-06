@@ -264,7 +264,7 @@ reference in `condition:`, `code:` and `source:`.
 `.cargo/config.toml` passes `-DLIBSSH2_KEX_SHA1_ENABLE -DLIBSSH2_DSA_ENABLE -DLIBSSH2_RSA_SHA1_ENABLE`
 through `CFLAGS` to the vendored libssh2, so `ssh_check` / `ssh_exec` can handshake with EOL
 appliances offering only SHA-1 key exchange / `ssh-dss` (modern servers still get modern
-algorithms). An explicit `CFLAGS` in the build environment replaces it — keep the three flags;
+algorithms). An explicit `CFLAGS` (or `CFLAGS_<target>` / `TARGET_CFLAGS`) in the build environment replaces it — keep the three flags;
 `checks::ssh::tests::legacy_algorithms_compiled_in` and the Dockerfile's grep fail without them.
 A legacy-only SSH mock: `infra/docker/juniper-screenos-mock` with `JUNIPER_SSH_LEGACY=1`
 (paramiko pinned < 4, which still serves group14-sha1 + ssh-dss).
