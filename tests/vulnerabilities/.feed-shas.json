@@ -396,6 +396,7 @@
   "idealbb/CVE-2004-2208.yaml": "511052974f385fa85b1ecbb72403fdbaeea5428d44ec6da916dd17aa0d3948db",
   "idealbb/CVE-2004-2209.yaml": "206d45e5bf79e53ad2c892995857f9b684eaedcea08a9097ed8b635b8608bd1e",
   "igss/igss-dataserver-multiple-vulns.yaml": "de05286d427f9f1025def65ff8dbf27761975b3746eaa60783a228da47a731ee",
+  "includer/CVE-2005-0689.yaml": "9132d003b5d5e722dd1347a476faa34a447f4684ef895d8a4996555896aac526",
   "infoblox-netmri/CVE-2014-3418.yaml": "e1b6a51c1b2dcbf1a4ea5762ded0ab50a5aa22129dc75f47b9ee58a8e2318afa",
   "infusionsoft-gravityforms/CVE-2014-6446.yaml": "095f833324343344f8eb182f0d2fa110a33a7b56903ba9e4b09bf51bbd3c3f0a",
   "ingress-nginx/CVE-2025-1974.yaml": "a7095c8247a310b598f44deed95b824957048f2fa91ca11206372ee4a2aae15d",
