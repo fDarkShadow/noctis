@@ -1048,6 +1048,7 @@ group "default" {
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
+    "zenphoto-mock",
     "zeroboard-mock",
     "zerocms-mock",
     "zeroshell-12725-mock",
@@ -10381,6 +10382,15 @@ target "zen-cart-mock" {
   context    = "../docker/zen-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenphoto-mock" {
+  name       = "zenphoto-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenphoto-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenphoto-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
