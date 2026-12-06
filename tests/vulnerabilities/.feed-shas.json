@@ -1094,7 +1094,7 @@
   "whd/CVE-2024-28987.yaml": "768b91d9d9f3fe779d07224d564d570cf98178b853e721b07cfa4dafabd87ee6",
   "whd/CVE-2025-26399.yaml": "0a9fad46408d2c3b0e6b2efdb82f1a41e6dbfc7a2729f0e218da15ab06afb16b",
   "wificam/CVE-2017-8225.yaml": "cbfcd82129e5a4c99a0a0acd1b1310d6686c98d26e24568bf0d9d71312389d1f",
-  "wikidforum/CVE-2012-2099.yaml": "706096b5eb12d7461e88c17103e5328f855449a15f444559f6d424577fd6d046",
+  "wikidforum/CVE-2012-2099.yaml": "6a5c38a9a66cf1801a717d9c0e208b33c7753f9d38b9ee0cd9ccd5001e03649c",
   "wikiwebhelp/CVE-2010-4970.yaml": "a909c826e020ac32f81339a4ef5df0bd86224926be67899b332a449573bc4de3",
   "wincc/simatic-hmi-default-admin-password.yaml": "f4b75f2435437af50240b95758f752b817e949f0f3ed6b527c7ef8b0bad9c459",
   "wincc/simatic-wincc-input-validation.yaml": "a4c8178c22a2e95d9e21a66d61bb82e88eea984134fdb0d3ee259d4a73b86ef9",
