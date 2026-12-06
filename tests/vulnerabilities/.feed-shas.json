@@ -798,7 +798,7 @@
   "servu/CVE-2026-28318.yaml": "826580a2b31031baa27039fa6844a38612da431d17768445b78285bdaa4bc7df",
   "sfs-ez-hotscripts/CVE-2008-6237.yaml": "3dd606d409c98b81802eb925b0a93ae2caf7778d8d8f246f50f6414ba49d1e71",
   "shareaza/CVE-2008-7164.yaml": "00087c5cf41b76c985627b0a599ee24b69ac98a2e9730cc39c12c51ded4c7f66",
-  "shellshock/CVE-2014-6271.yaml": "338d3d494366272d9ee70600381691fcae3ee723409b7b70c3cd3c117f7a92f2",
+  "shellshock/CVE-2014-6271.yaml": "c3e43962cfa6262e4d16a0a1008470dd431f20c9d80d2f1ce560e4a5e58cc7d2",
   "sielco-winlog/winlog-runtime-multiple-vulns.yaml": "8c6eb92c2ee00da4b5cb0f6afe3525bfbe62f0a620f7c0064e11518c6ac7441e",
   "siemens-scalance/CVE-2013-5709.yaml": "1b43836566f080bc31535e2c32ac5c7242c68d90f0705199aef3ca81d3f1d6b2",
   "simple-ads-manager/CVE-2015-2825.yaml": "99e4272ac32b4b27607af5124ab6c4edd1aeb16b1bac1165f531df6af0224a5f",
