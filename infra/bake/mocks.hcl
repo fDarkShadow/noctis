@@ -765,6 +765,7 @@ group "default" {
     "struts-9805-mock",
     "struts-mock",
     "subversion-mock",
+    "sugarcrm-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "superset-mock",
@@ -7712,6 +7713,15 @@ target "subversion-mock" {
   context    = "../docker/subversion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/subversion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sugarcrm-mock" {
+  name       = "sugarcrm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sugarcrm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sugarcrm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

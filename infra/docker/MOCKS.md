@@ -2398,6 +2398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## subversion-mock
 - subversion/CVE-2004-0413
 
+## sugarcrm-mock
+- sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion
+
 ## sunny-webbox-mock
 - sunny-webbox/CVE-2015-3964
 
