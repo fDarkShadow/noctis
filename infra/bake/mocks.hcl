@@ -1051,6 +1051,7 @@ target "activemq-mock" {
   context    = "../docker/activemq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "acute-control-panel-mock" {
