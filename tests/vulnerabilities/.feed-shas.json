@@ -630,6 +630,7 @@
   "proftpd/CVE-2010-20103.yaml": "25e90e6f32baab9900e97a980461dc37dcbda0f22ff18aa4c55892bd72976f40",
   "proftpd/CVE-2015-3306.yaml": "0e34ce2876a4655c861fcf50d25e1541423c16ee66c51f3d650f263a958133a9",
   "progea-movicon/CVE-2011-2963.yaml": "22b27a86415d9478f606f60fb7c0d878aa8c5e52292af6cc3045f81c569ccabb",
+  "projectbutler/CVE-2009-2791.yaml": "fe8c1cd820dfe89b74cc5aa46810ea3dd6a8999c15968aeb25ae30b524e23e78",
   "projectsend/CVE-2024-11680.yaml": "abf5b6d4c201fa35d12586157f22a1cfedc264d10f631d13c2645c2beebd0401",
   "proquiz/proquiz-admin-login-sqli.yaml": "853aaa3adb984c210d61758a3b204dd50b822a19dfc0e7314034825bd903b90c",
   "ptzoptics/CVE-2024-8956.yaml": "e3b7220fea6dfef84b57cf7b5625aebc1a55fd935978d33caf0b3401672ed5e2",

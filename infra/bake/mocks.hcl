@@ -570,6 +570,7 @@ group "default" {
     "proftpd-backdoor-mock",
     "proftpd-mock",
     "progea-movicon-mock",
+    "projectbutler-mock",
     "projectsend-mock",
     "prometheus-mock",
     "proquiz-mock",
@@ -5873,6 +5874,15 @@ target "progea-movicon-mock" {
   context    = "../docker/progea-movicon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/progea-movicon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "projectbutler-mock" {
+  name       = "projectbutler-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/projectbutler-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/projectbutler-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
