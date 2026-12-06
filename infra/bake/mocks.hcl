@@ -673,6 +673,7 @@ group "default" {
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openwebmail-mock",
+    "openx-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
     "oracle-9ias-plsql-mock",
@@ -7116,6 +7117,15 @@ target "openwebmail-mock" {
   context    = "../docker/openwebmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openwebmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openx-mock" {
+  name       = "openx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
