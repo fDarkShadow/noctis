@@ -1,0 +1,10 @@
+---
+- name: "gnew-2013-1-traversal-xss — gnew"
+  hosts: gnew_traversal_xss
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2013-5639"
+    expected_cves: ["CVE-2013-5639", "CVE-2013-7368"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/gnew/gnew-2013-1-traversal-xss.yaml"
+  roles:
+    - common_docker

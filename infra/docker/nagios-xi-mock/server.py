@@ -11,6 +11,12 @@ a single-column SELECT whose value is echoed. The mock emulates that query: a
 NAGIOSXI_MODE=vuln_info: commandline.php answers 403, only info.php is
 injectable (tests the feed's info.php fallback).
 
+CVE-2013-6875 (< 2012R2.4): /nagiosql/index.php login concatenates tfPassword
+into the query; `') OR 1=1 limit 1;-- ` logs in (302 + session), `OR 1=2` does not.
+/nagiosql/admin.php answers 200 "Core Config Manager" only for a logged-in
+session cookie, otherwise 302 to the login form. Patched mode keeps the login
+form but never authenticates an injected password.
+
 Patched (5.4.13): unauthenticated requests are refused with 403 Forbidden. The
 403 page reflects the requested URI (HTML-escaped) to prove that plain
 reflection of the payload does not satisfy the feed.
@@ -47,6 +53,13 @@ def fake_select(value, table):
 
 
 
+
+
+SESSIONS = {}  # cookie value -> logged in?
+LOGIN_FORM = ("<html><head><title>NagiosQL</title></head><body><form method='post'>"
+              "<input name='tfUsername'><input type='password' name='tfPassword'>"
+              "<input type='submit' name='Submit'></form></body></html>")
+INJECT_TRUE = re.compile(r"'\)\s*or\s+1\s*=\s*1\b", re.I)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -86,6 +99,21 @@ class Handler(BaseHTTPRequestHandler):
                        extra={"Location": "/nagiosxi/login.php"})
             return
 
+        if path == "/nagiosql/index.php":
+            sid = "NQL%d" % (len(SESSIONS) + 1)
+            SESSIONS[sid] = False
+            self._send(200, LOGIN_FORM, extra={"Set-Cookie": "PHPSESSID=%s; path=/" % sid})
+            return
+
+        if path == "/nagiosql/admin.php":
+            m = re.search(r"PHPSESSID=([A-Za-z0-9]+)", self.headers.get("Cookie", ""))
+            if m and SESSIONS.get(m.group(1)):
+                self._send(200, "<html><head><title>Core Config Manager</title></head><body>"
+                                "nagiosadmin <a href='logout.php'>Logout</a></body></html>")
+            else:
+                self._send(302, "", extra={"Location": "index.php"})
+            return
+
         if path in ("/", "/nagiosxi/", "/nagiosxi/login.php"):
             self._send(200, "<html><head><title>Nagios XI</title></head><body>"
                             "<form>Login</form></body></html>")
@@ -94,6 +122,17 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, "<html><body>404 Not Found</body></html>")
 
     def do_POST(self):
+        if urlsplit(self.path).path == "/nagiosql/index.php":
+            n = int(self.headers.get("Content-Length", "0") or 0)
+            body = self.rfile.read(n).decode(errors="replace") if n else ""
+            pw = parse_qs(body, keep_blank_values=True).get("tfPassword", [""])[0]
+            m = re.search(r"PHPSESSID=([A-Za-z0-9]+)", self.headers.get("Cookie", ""))
+            if VULN_MODE and m and m.group(1) in SESSIONS and INJECT_TRUE.match(pw):
+                SESSIONS[m.group(1)] = True
+                self._send(302, "", extra={"Location": "admin.php"})
+            else:
+                self._send(200, LOGIN_FORM)
+            return
         self.do_GET()
 
 

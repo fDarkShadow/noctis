@@ -116,6 +116,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alefmentor-mock
 - alefmentor/CVE-2009-4256
 
+## alienvault-ossim-5967-mock
+- alienvault-ossim/CVE-2013-5967
+
 ## alienvault-ossim-7955-mock
 - alienvault-ossim/CVE-2016-7955
 
@@ -957,6 +960,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expedition-sqli-mock
 - expedition/CVE-2024-9465
 
+## exponent-cms-3295-mock
+- exponent-cms/CVE-2013-3295
+
 ## exponent-cms-5879-mock
 - exponent-cms/CVE-2017-5879
 
@@ -1170,6 +1176,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gnat-tgp-mock
 - gnat-tgp/CVE-2010-1272
 
+## gnew-mock
+- gnew/gnew-2013-1-traversal-xss
+
 ## goahead-mock
 - goahead/CVE-2017-17562
 
@@ -1368,6 +1377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
 
+## iscripts-autohoster-mock
+- iscripts-autohoster/CVE-2013-7190
+
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529
 
@@ -1474,6 +1486,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
 
+## joomla-1453-mock
+- joomla/CVE-2013-1453
+
 ## joomla-artforms-mock
 - joomla/CVE-2010-2846
 - joomla/CVE-2010-2847
@@ -1554,6 +1569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koha-mock
 - koha/CVE-2014-1922
 
+## kolibri-mock
+- kolibri/CVE-2010-5301
+
 ## konica-ftp-utility-mock
 - konica-minolta-ftp-utility/CVE-2015-7603
 - konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows
@@ -1606,6 +1624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lighttpd-mock
 - lighttpd/lighttpd-host-header-docroot-traversal
+
+## lil-http-server-mock
+- lil-http-server/CVE-2002-1009
 
 ## limbo-cms-mock
 - limbo-cms/CVE-2005-4317
@@ -1875,6 +1896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials
 
+## mybb-4569-mock
+- mybb/CVE-2011-4569
+
 ## mybb-6936-mock
 - mybb/CVE-2013-6936
 
@@ -1896,6 +1920,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - n8n/CVE-2025-68613
 
 ## nagios-xi-mock
+- nagios-xi/CVE-2013-6875
 - nagios-xi/CVE-2018-10735
 
 ## nakivo-mock
@@ -2293,6 +2318,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-fpm-mock
 - php-fpm/CVE-2019-11043
 
+## php-fusion-1803-mock
+- php-fusion/CVE-2013-1803
+
 ## php-fusion-3161-mock
 - php-fusion/php-fusion-6-00-110-sqli
 
@@ -2301,6 +2329,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-fusion-mock
 - php-fusion/CVE-2020-24949
+
+## php-inventory-mock
+- php-inventory/CVE-2009-4597
 
 ## php-nuke-2001-1032-mock
 - php-nuke/CVE-2001-1032
@@ -2343,6 +2374,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpkick-mock
 - phpkick/CVE-2010-3029
+
+## phpldapadmin-4075-mock
+- phpldapadmin/CVE-2011-4075
 
 ## phpldapadmin-4427-mock
 - phpldapadmin/CVE-2009-4427
@@ -2442,6 +2476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## playsms-mock
 - playsms/CVE-2004-2263
+
+## plesk-4878-mock
+- plesk/CVE-2013-4878
 
 ## pligg-mock
 - pligg/CVE-2010-2577
@@ -3497,6 +3534,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
+
+## zenworks-mobile-1081-mock
+- novell-zenworks-mobile/CVE-2013-1081
 
 ## zenworks-mobile-1082-mock
 - novell-zenworks-mobile/CVE-2013-1082
