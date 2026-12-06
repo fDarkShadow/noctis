@@ -1180,6 +1180,7 @@
   "CVE-2017-1000486": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2017-1000501": {"primary":[9.8],"secondary":[]},
   "CVE-2017-1002008": {"primary":[9.8],"secondary":[]},
+  "CVE-2017-10271": {"primary":[7.5],"secondary":[7.5]},
   "CVE-2017-11511": {"primary":[7.5],"secondary":[]},
   "CVE-2017-11512": {"primary":[7.5],"secondary":[]},
   "CVE-2017-12149": {"primary":[9.8],"secondary":[9.8]},
