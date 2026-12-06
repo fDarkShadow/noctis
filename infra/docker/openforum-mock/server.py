@@ -14,7 +14,7 @@ gets the public view. Footer reports 0.78.
 Env:
   OPENFORUM_DIR    serve the forum under a sub-directory (e.g. /OpenForum)
   OPENFORUM_LINKS  "0" = index lists no member link (the check falls back to
-                   "admin")
+                   "admin"); "ghost" = the only link names a deleted account
   OPENFORUM_ADMIN  administrator account name (default "admin"); with LINKS=0
                    and another name, only the version fallback can fire
 """
@@ -27,9 +27,10 @@ from mocklib import serve
 
 VULN = os.environ.get("OPENFORUM_MODE", "patched") == "vuln"
 BASE = os.environ.get("OPENFORUM_DIR", "").rstrip("/")
-LINKS = os.environ.get("OPENFORUM_LINKS", "1") != "0"
+LINKS = os.environ.get("OPENFORUM_LINKS", "1")
+LINK_USERS = {"0": (), "ghost": ("ghost",)}.get(LINKS, ("alice",))
 ADMIN = os.environ.get("OPENFORUM_ADMIN", "admin")
-VERSION = "0.66 Beta" if VULN else "0.78"
+VERSION = "0.66" if VULN else "0.78"
 USERS = {
     ADMIN: {"group": "administrator", "email": "root@forum.example", "signature": "The admin"},
     "alice": {"group": "registered", "email": "alice@forum.example", "signature": "Hi there"},
@@ -42,7 +43,8 @@ def page(title, body):
         "<table width=\"100%%\"><tr><td><a href=\"index.php\">openForum</a></td></tr></table>"
         "%s"
         "<p align=\"center\">Powered by <a title=\"OpenForum@SourceForge\" "
-        "href=\"http://openforum.sourceforge.net/\">OpenForum</a> %s</p>"
+        "href=\"http://openforum.sourceforge.net/\">OpenForum</a> Version %s Beta Release: "
+        "not for deployment in production environment</p>"
         "</body></html>" % (title, body, VERSION)
     )
 
@@ -112,8 +114,8 @@ class Handler(BaseHTTPRequestHandler):
         q.update(params)
         if path in ("/", "/index.php"):
             links = "".join(
-                "<a href=\"profile.php?user=%s\">%s</a> " % (u, u) for u in ("alice",)
-            ) if LINKS else ""
+                "<a href=\"profile.php?user=%s\">%s</a> " % (u, u) for u in LINK_USERS
+            )
             body = page("Forums", "<table><tr><td>General</td><td>last post by %s</td></tr></table>" % links)
             sid = secrets.token_hex(8)
             cookie = ("sessid=%s; path=/" % sid) if VULN else ("PHPSESSID=%s; path=/" % sid)
