@@ -696,6 +696,7 @@ group "default" {
     "smarterstats-mock",
     "smb-mock",
     "smbghost-mock",
+    "smbind-mock",
     "smc8024l2-mock",
     "smtp-mock",
     "snipegallery-mock",
@@ -7073,6 +7074,15 @@ target "smbghost-mock" {
   context    = "../docker/smbghost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smbghost-mock:${variant}"]
+}
+
+target "smbind-mock" {
+  name       = "smbind-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smbind-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smbind-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "smc8024l2-mock" {
