@@ -474,6 +474,7 @@
   "horizon-qcms/CVE-2013-7139.yaml": "3ed3faebde301ecea7e763789f538ec350169d996c0eab36aea20c13310f69e7",
   "hp-data-protector/CVE-2016-2004.yaml": "3311c62d8b55a18c8cb304c3e0089c06a4afd220b13e00956f3e741d149fa5d4",
   "hp-data-protector/hp-data-protector-exec-bar-rce.yaml": "d185905289471256125db51f11b8f95d1d43c86bd0b88cbe9da99c409821caf4",
+  "hp-mpa/hp-managed-printing-admin-multi.yaml": "87f257694de15885e28c7fc1fb241c89baddc59cd56a5324f163aec151a1db45",
   "hp-ovpi/CVE-2011-0276.yaml": "8ff670082957156c2fe0f5e062965c44ed1a7b209a3d7f9a8fad3efaa1e663d2",
   "hp-printers/CVE-1999-1061.yaml": "86dcc85d8101165f8b12580cca05497dd1ca57ba07ca9d7d9c20e87eef46eb2a",
   "hp-printers/CVE-2002-1048.yaml": "21d1f57935e435c0878fc4bd51f381c645d44b87f9ab525f66f4348b7925e407",

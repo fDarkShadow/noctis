@@ -1311,6 +1311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-laserjet-pro-mock
 - hp-printers/CVE-2013-4807
 
+## hp-mpa-mock
+- hp-mpa/hp-managed-printing-admin-multi
+
 ## hp-ovpi-mock
 - hp-ovpi/CVE-2011-0276
 
