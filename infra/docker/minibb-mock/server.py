@@ -56,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         base = next((b for b in BASES if b and url.path.startswith(b + "/")), "")
         path = url.path[len(base):]
-        if path == "/bb_admin.php" and True:
+        if path == "/bb_admin.php":
             return self._send(200, ADMIN_PAGE)
         if path == "/index.php":
             qs = parse_qs(url.query, keep_blank_values=True)
