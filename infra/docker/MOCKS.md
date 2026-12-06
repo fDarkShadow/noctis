@@ -2169,6 +2169,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oim-mock
 - oim/CVE-2025-61757
 
+## oneorzero-mock
+- oneorzero/CVE-2011-4215
+
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
