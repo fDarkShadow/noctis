@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-import os, re, ssl, threading
+import os, re, threading, time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
 import urllib.request
 from mocklib import serve
 
 VULN_MODE = os.environ.get("AVIATRIX_MODE", "patched") == "vuln"
+
+def _fetch(url):
+    try:
+        urllib.request.urlopen(url, timeout=5)
+    except Exception:
+        pass
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -27,24 +34,27 @@ class Handler(BaseHTTPRequestHandler):
         cloud_type = params.get("cloud_type", [""])[0]
 
         if self.path == "/v1/api":
+            # Both modes serve the API action without auth (the fix only
+            # sanitises cloud_type), so a presence-only check fires on both.
+            plain = cloud_type == "1"
             if VULN_MODE:
-                if "|curl" in cloud_type:
-                    m = re.search(r'http://\S+', cloud_type)
+                # Shell command substitution runs before the API answers.
+                for cmd in re.findall(r"\$\(([^)]*)\)", cloud_type):
+                    m = re.match(r"\s*sleep\s+(\d+)\s*$", cmd)
                     if m:
-                        try:
-                            urllib.request.urlopen(m.group(0), timeout=5)
-                        except Exception:
-                            pass
-                    self._send(200, b'{"return":true,"reason":"","results":[]}')
-                elif cloud_type == "1":
+                        time.sleep(min(int(m.group(1)), 10))
+                    m = re.search(r"curl\s.*?(https?://\S+)", cmd)
+                    if m:
+                        threading.Thread(target=_fetch, args=(m.group(1),), daemon=True).start()
+                if plain:
                     self._send(200, b'{"return":true,"reason":"","results":["us-east-1","us-west-2"]}')
                 else:
                     self._send(200, b'{"return":true,"reason":"","results":[]}')
             else:
-                if any(c in cloud_type for c in ["|", ";", "$", "`"]):
-                    self._send(400, b'{"return":false,"reason":"Invalid cloud_type parameter"}')
+                if plain:
+                    self._send(200, b'{"return":true,"reason":"","results":["us-east-1","us-west-2"]}')
                 else:
-                    self._send(200, b'{"return":false,"reason":"Authentication required"}')
+                    self._send(200, b'{"return":false,"reason":"Invalid cloud_type"}')
         else:
             self._send(404, b'{"error":"Not found"}')
 
