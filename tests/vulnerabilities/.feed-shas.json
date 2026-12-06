@@ -1,4 +1,5 @@
 {
+  "a-blog/CVE-2010-4917.yaml": "5745b6ac52ff2c1d30c7374afe715f9bf7a91d4089ab29da52ddbcdfd08f77fd",
   "a4desk-event-calendar/CVE-2008-6104.yaml": "a428fe2366048874f4dc1ecb43d3e87717a8db77521ffedc0c5830449ff1469c",
   "acti/CVE-2017-3184.yaml": "f22195258eb2435818dda8a966a87efb7433c7d69c217473acc604373e27ec4c",
   "activdesk/activdesk-search-xss.yaml": "645b94c8ac591215d3b0441d86f6475cabeb82f8ef64e82209444ad224853ad4",
