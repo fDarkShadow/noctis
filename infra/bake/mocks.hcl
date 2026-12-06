@@ -730,6 +730,7 @@ group "default" {
     "phpmailer-10033-mock",
     "phpmyadmin-5159-mock",
     "phpmyadmin-mock",
+    "phpmyagenda-mock",
     "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmyrealty-mock",
@@ -7593,6 +7594,15 @@ target "phpmyadmin-mock" {
   context    = "../docker/phpmyadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyagenda-mock" {
+  name       = "phpmyagenda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyagenda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyagenda-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
