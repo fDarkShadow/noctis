@@ -838,6 +838,7 @@ group "default" {
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
+    "redaxscript-mock",
     "redis-mock",
     "refbase-mock",
     "regresshion-mock",
@@ -8619,6 +8620,15 @@ target "realty-web-base-mock" {
   context    = "../docker/realty-web-base-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/realty-web-base-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redaxscript-mock" {
+  name       = "redaxscript-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redaxscript-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redaxscript-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
