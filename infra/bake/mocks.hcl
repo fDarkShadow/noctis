@@ -14,6 +14,7 @@ group "default" {
     "admentor-mock",
     "admin-news-tools-mock",
     "adobe-aem-mock",
+    "adpeeps-mock",
     "advantech-mock",
     "aihs-mock",
     "airflow-13927-mock",
@@ -1000,6 +1001,15 @@ target "adobe-aem-mock" {
   context    = "../docker/adobe-aem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adobe-aem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adpeeps-mock" {
+  name       = "adpeeps-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adpeeps-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adpeeps-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
