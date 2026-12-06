@@ -579,6 +579,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlxspot-mock
 - dlxspot/dlxspot-verify-sqli-login-bypass
 
+## dmanager-mock
+- dmanager/CVE-2010-0612
+
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
 

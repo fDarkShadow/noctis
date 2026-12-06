@@ -192,6 +192,7 @@
   "dlink-routers/dir300-dir600-command-php-rce.yaml": "ee3fea6c743be0cbf1ec58da7713dbc16a287b3e2c1e4603e1d1ad134de2377d",
   "dlink-routers/dlink-dsl-2888a-auth-bypass-rce.yaml": "d4504835ebe07125d9c48970fc0c415f5ebc0eefe6bee35a9033c95948923fcf",
   "dlxspot/dlxspot-verify-sqli-login-bypass.yaml": "a5275d0b3a9561539ed0b0e276a6b9244e0e35599c0ad06047dad46f16edce6f",
+  "dmanager/CVE-2010-0612.yaml": "1e27daf2a728d7e404ffd34df3e8561249d3b4a5bcef737540cb3f4b9e1cf2c1",
   "dnalims/dnalims-sysadmin-shell-traversal.yaml": "3e3f65dc033e63272e2eba547df34972bff85086bdd276fbf24d9a20c6e17c0e",
   "dokeos/CVE-2008-3363.yaml": "12753dc453368071f1ffc722bd233c0e94e76434e00d69395207eb35d612f223",
   "dokeos/CVE-2013-6341.yaml": "90af0909f730a9fdf90369475f78f604f497583ffc26dec2901f2e3765b6f9f7",
