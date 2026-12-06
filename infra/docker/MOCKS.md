@@ -1946,6 +1946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pop3-mock
 - general/pop3-cleartext-auth
 
+## poptop-pptpd-mock
+- poptop/CVE-2003-0213
+
 ## posh-mock
 - posh/CVE-2014-2211
 - posh/CVE-2014-2213
