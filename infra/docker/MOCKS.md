@@ -362,6 +362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## civicrm-mock
 - civicrm/CVE-2013-5957
 
+## clearsite-mock
+- clearsite/CVE-2009-3306
+
 ## cleo-55956-mock
 - cleo/CVE-2024-55956
 

@@ -116,6 +116,7 @@ group "default" {
     "cisco-vsm-mock",
     "cisco-wsma-mock",
     "civicrm-mock",
+    "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
     "clipbucket-mock",
@@ -1929,6 +1930,15 @@ target "civicrm-mock" {
   context    = "../docker/civicrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/civicrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clearsite-mock" {
+  name       = "clearsite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clearsite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clearsite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
