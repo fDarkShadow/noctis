@@ -622,6 +622,7 @@ group "default" {
     "pligg-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
+    "poptop-pptpd-mock",
     "posh-mock",
     "postgres-mock",
     "ppim-mock",
@@ -6433,6 +6434,14 @@ target "pop3-mock" {
   context    = "../docker/pop3-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pop3-mock:${variant}"]
+}
+
+target "poptop-pptpd-mock" {
+  name       = "poptop-pptpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/poptop-pptpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/poptop-pptpd-mock:${variant}"]
 }
 
 target "posh-mock" {
