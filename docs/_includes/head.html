@@ -50,7 +50,7 @@ would append " | noctis" to it. {%- endcomment %}
   "author": { "@type": "Person", "name": "fDarkShadow", "url": "https://github.com/fDarkShadow" }
 }
 </script>
-{%- elsif page.nav_order %}
+{%- elsif page.nav_order or page.breadcrumb %}
 {%- comment -%} Docs pages: Home › page. Feed catalog pages emit their own (gen_feed_catalog.py). {%- endcomment %}
 <script type="application/ld+json">
 {

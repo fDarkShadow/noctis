@@ -60,6 +60,9 @@ means and how scans are driven:
 **Where Nuclei wins today:** catalogue size and community. Nuclei has thousands of templates
 and a large contributor base; noctis's [feed catalog](feeds/) is smaller and growing.
 
+A template and a feed are compared side by side on the
+[Nuclei alternative](nuclei-alternative/) page.
+
 ## noctis as an OpenVAS alternative
 
 OpenVAS gives you QoD-graded findings and an enormous plugin feed, but most of its checks infer
@@ -88,6 +91,9 @@ noctis doesn't discover ports: you give it the services to test (`port`, `servic
 2. noctis runs the matching feeds against them and returns QoD-graded findings.
 3. Keep Nuclei or OpenVAS for breadth; use noctis where you want findings you can act on
    without re-verifying them by hand.
+
+To run it from a pipeline, see [vulnerability scanning in CI/CD](vulnerability-scanning-ci-cd/);
+for how findings are proven, the [CVE scanner](cve-scanner/) page.
 
 See [Getting started](getting-started.html) to run a first scan, or
 [Writing feeds](writing-feeds.html) to turn a check you already have into a noctis feed.
