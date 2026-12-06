@@ -73,6 +73,7 @@ group "default" {
     "atomcms-mock",
     "atutor-mock",
     "audistat-mock",
+    "authenex-asas-mock",
     "av-arcade-mock",
     "avenger-news-system-mock",
     "aviatrix-mock",
@@ -197,6 +198,7 @@ group "default" {
     "cpanel-whm-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
+    "cre-loaded-mock",
     "crestron-airmedia-3929-mock",
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
@@ -470,6 +472,7 @@ group "default" {
     "jira-mock",
     "jobhut-mock",
     "jojo-cms-mock",
+    "joomla-1453-mock",
     "joomla-artforms-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
@@ -757,6 +760,7 @@ group "default" {
     "phpgenealogie-mock",
     "phpgroupware-mock",
     "phpkick-mock",
+    "phpldapadmin-4075-mock",
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
     "phplinkadmin-mock",
@@ -1789,6 +1793,15 @@ target "audistat-mock" {
   context    = "../docker/audistat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/audistat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "authenex-asas-mock" {
+  name       = "authenex-asas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/authenex-asas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/authenex-asas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2897,6 +2910,15 @@ target "craftcms-mock" {
   context    = "../docker/craftcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/craftcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cre-loaded-mock" {
+  name       = "cre-loaded-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cre-loaded-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cre-loaded-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5329,6 +5351,15 @@ target "jojo-cms-mock" {
   context    = "../docker/jojo-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jojo-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-1453-mock" {
+  name       = "joomla-1453-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-1453-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-1453-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7882,6 +7913,15 @@ target "phpkick-mock" {
   context    = "../docker/phpkick-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpkick-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpldapadmin-4075-mock" {
+  name       = "phpldapadmin-4075-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpldapadmin-4075-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpldapadmin-4075-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

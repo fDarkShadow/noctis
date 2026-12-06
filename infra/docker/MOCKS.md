@@ -226,6 +226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
 
+## authenex-asas-mock
+- authenex-asas/CVE-2011-4801
+
 ## av-arcade-mock
 - av-arcade/CVE-2010-2933
 
@@ -610,6 +613,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## craftcms-mock
 - craftcms/CVE-2025-32432
+
+## cre-loaded-mock
+- cre-loaded/cre-loaded-admin-auth-bypass
 
 ## crestron-airmedia-3929-mock
 - crestron-airmedia/CVE-2019-3929
@@ -1488,6 +1494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
+
+## joomla-1453-mock
+- joomla/CVE-2013-1453
 
 ## joomla-artforms-mock
 - joomla/CVE-2010-2846
@@ -2374,6 +2383,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpkick-mock
 - phpkick/CVE-2010-3029
+
+## phpldapadmin-4075-mock
+- phpldapadmin/CVE-2011-4075
 
 ## phpldapadmin-4427-mock
 - phpldapadmin/CVE-2009-4427
