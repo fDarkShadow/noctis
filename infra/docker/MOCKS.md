@@ -2481,6 +2481,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpnagios-mock
 - phpnagios/CVE-2009-4626
 
+## phportfolio-mock
+- phportfolio/CVE-2008-4348
+
 ## phpraincheck-mock
 - phpraincheck/CVE-2010-1538
 

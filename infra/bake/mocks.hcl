@@ -791,6 +791,7 @@ group "default" {
     "phpmyrecipes-mock",
     "phpmyspace-mock",
     "phpnagios-mock",
+    "phportfolio-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
     "phpsurveyor-2398-mock",
@@ -8213,6 +8214,15 @@ target "phpnagios-mock" {
   context    = "../docker/phpnagios-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpnagios-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phportfolio-mock" {
+  name       = "phportfolio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phportfolio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phportfolio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
