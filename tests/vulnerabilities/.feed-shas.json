@@ -1213,6 +1213,7 @@
   "woltlab-burning-board/info-db-fileid-sqli.yaml": "f710bfa4ee6ce4446215115adb6df147d5e97c598fe6391fda0e9207416e7642",
   "wordpress/CVE-2007-6369.yaml": "d83d2f3155ce212b90d06d8cc0185c2499f2871f12f9b4f290a77bcad15fc05e",
   "wordpress/CVE-2009-2762.yaml": "f736aa4d1c47a5527e67af7fe3f83e8ded6964c1bfe86966aea5f5bf2a7c994b",
+  "wordpress/CVE-2011-4342.yaml": "ca1ecbe06bc985eb8896738d8a6c2182fd8a52972c5a67cfb53a3ddf27edcdbe",
   "wordpress/CVE-2012-0934.yaml": "541c630c7ebbba91208b7de380bc8b28d35a016daa9b3fc1012202590ecea056",
   "wordpress/CVE-2012-3576.yaml": "2f4f45c25e47e9c2987cb0adac6abeae0f01156ce3d74f2c4b64559390bd7da5",
   "wordpress/CVE-2012-3577.yaml": "d0ba393c0b2d117bbcad9b613a8b342db499b10ecaaa72b3119e6c41e1059612",
