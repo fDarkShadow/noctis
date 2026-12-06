@@ -452,6 +452,7 @@ group "default" {
     "narcissus-mock",
     "natterchat-mock",
     "navis-webaccess-mock",
+    "netartmedia-websiteadmin-mock",
     "netatalk-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
@@ -4836,6 +4837,15 @@ target "navis-webaccess-mock" {
   context    = "../docker/navis-webaccess-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/navis-webaccess-mock:${variant}"]
+}
+
+target "netartmedia-websiteadmin-mock" {
+  name       = "netartmedia-websiteadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netartmedia-websiteadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netartmedia-websiteadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netatalk-mock" {
