@@ -13,7 +13,7 @@ Only the latest release receives security fixes.
 
 **Do not open a public issue for security vulnerabilities.**
 
-Report vulnerabilities by email to **florian.schaal.16@gmail.com** with the subject line `[noctis] Security Report`.
+Report vulnerabilities by email to **security@noctis-scanner.dev** with the subject line `[noctis] Security Report`.
 
 Please include:
 - A description of the vulnerability and its potential impact
