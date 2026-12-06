@@ -613,6 +613,7 @@ group "default" {
     "php-fpm-mock",
     "php-fusion-4889-mock",
     "php-fusion-mock",
+    "php-nuke-2001-1032-mock",
     "php-nuke-mock",
     "php-quick-arcade-mock",
     "phpaacms-mock",
@@ -6394,6 +6395,15 @@ target "php-fusion-mock" {
   context    = "../docker/php-fusion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-fusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-nuke-2001-1032-mock" {
+  name       = "php-nuke-2001-1032-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-nuke-2001-1032-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-nuke-2001-1032-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
