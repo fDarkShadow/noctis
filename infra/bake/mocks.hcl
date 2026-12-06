@@ -72,6 +72,7 @@ group "default" {
     "buffalo-linkstation-mock",
     "bugbear-mock",
     "burden-mock",
+    "butterfly-organizer-mock",
     "ca-license-mock",
     "cacti-mock",
     "campsite-mock",
@@ -1438,6 +1439,15 @@ target "burden-mock" {
   context    = "../docker/burden-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/burden-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "butterfly-organizer-mock" {
+  name       = "butterfly-organizer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/butterfly-organizer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/butterfly-organizer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
