@@ -642,6 +642,7 @@ group "default" {
     "password-protect-mock",
     "payara-mock",
     "pbboard-mock",
+    "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
@@ -6725,6 +6726,15 @@ target "pbboard-mock" {
   context    = "../docker/pbboard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pbboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pccs-mysqladm-mock" {
+  name       = "pccs-mysqladm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pccs-mysqladm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pccs-mysqladm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
