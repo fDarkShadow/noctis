@@ -1513,7 +1513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - open-web-analytics/CVE-2014-1206
 
 ## opendocman-mock
+- opendocman/CVE-2009-3789
 - opendocman/CVE-2014-1945
+- opendocman/opendocman-login-sqli
 
 ## openemr-0991-mock
 - openemr/CVE-2012-0991
