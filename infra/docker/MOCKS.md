@@ -113,6 +113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 
+## alt-n-webadmin-mock
+- alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
+
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
@@ -181,6 +184,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asustor/CVE-2018-11509
 - asustor/asustor-adm-snmp-password-disclosure
 
+## athena-web-registration-mock
+- athena-web-registration/CVE-2004-1782
+
 ## atlassian-crowd-11580-mock
 - atlassian-crowd/CVE-2019-11580
 
@@ -188,6 +194,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atomcms/CVE-2014-4852
 
 ## atutor-mock
+- atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
 
 ## audistat-mock
@@ -323,6 +330,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cacti-mock
 - cacti/CVE-2022-46169
+
+## cactushop-mock
+- cactushop/CVE-2004-1881
+- cactushop/CVE-2004-1882
 
 ## calendarix-mock
 - calendarix/CVE-2005-1865
@@ -793,6 +804,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## efront-mock
 - efront/CVE-2010-1918
+
+## eftp-mock
+- eftp/CVE-2001-1109
 
 ## egroupware-mock
 - egroupware/CVE-2010-3313
@@ -2062,6 +2076,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
 
+## pgpmail-mock
+- pgpmail/CVE-2001-0937
+
 ## php-bible-search-mock
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
@@ -2171,6 +2188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phprecipebook-mock
 - phprecipebook/CVE-2009-4883
+
+## phpsurveyor-mock
+- phpsurveyor/CVE-2005-4586
 
 ## phptraverse-mock
 - phptraverse/CVE-2009-4085
@@ -2966,6 +2986,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webapp-mock
 - webapp/CVE-2005-1628
 
+## webcalendar-viewentry-mock
+- webcalendar/view-entry-id-sqli
+
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 
@@ -3011,6 +3034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webtitan-mock
 - webtitan/CVE-2014-4306
 - webtitan/CVE-2014-4307
+
+## whatsupgold-maincfgret-mock
+- whatsupgold/CVE-2004-0798
 
 ## whatsupgold-mock
 - whatsupgold/CVE-2024-4885
