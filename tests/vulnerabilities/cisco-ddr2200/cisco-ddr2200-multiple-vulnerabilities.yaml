@@ -187,10 +187,17 @@ steps:
     code: |
       hit1 || (type_of(ping2.banner) == "string" && stridx(ping2.banner, p.marker) >= 0)
 
+  # Reduce the reply to a token so the finding never carries the raw /PingMsg.cmd page.
+  - id: ping-reduce
+    action: script
+    store_as: ping_marker
+    code: |
+      if hit2 { "cisco-ddr2200-cmdi" } else { "none" }
+
   - id: ping-detect1
     action: match
-    source: ping1.banner
-    pattern: "NOCTIS[0-9]{6}"
+    source: ping_marker
+    pattern: "cisco-ddr2200-cmdi"
     condition: "hit1 == true"
     on_match:
       finding:
@@ -204,8 +211,8 @@ steps:
 
   - id: ping-detect2
     action: match
-    source: ping2.banner
-    pattern: "NOCTIS[0-9]{6}"
+    source: ping_marker
+    pattern: "cisco-ddr2200-cmdi"
     condition: "hit1 == false && hit2 == true"
     on_match:
       finding:
