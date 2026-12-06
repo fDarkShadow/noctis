@@ -24,6 +24,10 @@ patched: the clean 3.2.8.1 tarball (md5 7b741e94...): no system() call.
 tarpit:  a clean server that answers every line 7 s late (lag / flood
          throttling). Must produce no finding: the feed's control line is slow
          too.
+
+AUTH_DELAY=<s> (any mode): read nothing from a new client for <s> seconds,
+like Unreal while its ident (port 113) / DNS lookups for the client are still
+running — e.g. a scanner whose port 113 silently drops packets.
 """
 import os
 import selectors
@@ -33,11 +37,13 @@ import time
 
 MODE = os.environ.get("UNREAL_MODE", "patched")
 PORT = int(os.environ.get("IRC_PORT", "6667"))
+AUTH_DELAY = float(os.environ.get("AUTH_DELAY", "0"))
 ME = "irc.noctis-mock.net"
 
 READBUF = bytearray(8192)  # static, shared by every client, never NUL-terminated
 sel = selectors.DefaultSelector()
 inbuf = {}
+pending = []  # (ready_at, conn): clients whose ident / DNS lookup is "running"
 
 
 def send(conn, text):
@@ -50,9 +56,18 @@ def send(conn, text):
 def on_accept(srv):
     conn, _ = srv.accept()
     inbuf[conn] = b""
-    sel.register(conn, selectors.EVENT_READ, on_read)
     send(conn, f":{ME} NOTICE AUTH :*** Looking up your hostname...\r\n"
+               f":{ME} NOTICE AUTH :*** Checking ident...\r\n")
+    if AUTH_DELAY > 0:
+        pending.append((time.time() + AUTH_DELAY, conn))
+    else:
+        auth_done(conn)
+
+
+def auth_done(conn):
+    send(conn, f":{ME} NOTICE AUTH :*** No ident response; username prefixed with ~\r\n"
                f":{ME} NOTICE AUTH :*** Couldn't resolve your hostname; using your IP address instead\r\n")
+    sel.register(conn, selectors.EVENT_READ, on_read)
 
 
 def close(conn):
@@ -114,7 +129,11 @@ def main():
     srv.listen(16)
     sel.register(srv, selectors.EVENT_READ, on_accept)
     while True:
-        for key, _ in sel.select():
+        now = time.time()
+        for item in [p for p in pending if p[0] <= now]:
+            pending.remove(item)
+            auth_done(item[1])
+        for key, _ in sel.select(timeout=0.2):
             key.data(key.fileobj)
 
 
