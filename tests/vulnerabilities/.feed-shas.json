@@ -583,6 +583,7 @@
   "lightneasy/lightneasy-login-sqli.yaml": "793829c5e5f9f95f7f22ce532fd670e155b02c84a6b3c82b891a52a8fa0bc6ee",
   "lightopencms/CVE-2009-2223.yaml": "b07f44485cd8cd3a16a7df1ce403c31a67a3cb976bc4c130f830e5c71243eb90",
   "lighttpd/lighttpd-host-header-docroot-traversal.yaml": "882825a8dc787a190e52f43fecf32056428581a2c59d61457b9889938ab8622f",
+  "lil-http-server/CVE-2002-1009.yaml": "64604c68a842b7702c86c5fa33f3df79047ebd77a71bcc02fd66bd872a4e65dc",
   "limbo-cms/CVE-2005-4317.yaml": "f24cb67cd0ee9af3585abb9c4c890bc966cdc51aca16d50a29f8f234421058db",
   "linear-emerge/CVE-2019-7256.yaml": "319d1fd82c4976b118ebf0896fab52b9715c811c14978bb38a19425c938c82fe",
   "linknat-vos/CVE-2025-34118.yaml": "3ec46485d0b56859da9bb513b7e656d06e5ddaac47d1b22491dfa7f5f9b21082",

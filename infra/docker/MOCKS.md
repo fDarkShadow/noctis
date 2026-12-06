@@ -1610,6 +1610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lighttpd-mock
 - lighttpd/lighttpd-host-header-docroot-traversal
 
+## lil-http-server-mock
+- lil-http-server/CVE-2002-1009
+
 ## limbo-cms-mock
 - limbo-cms/CVE-2005-4317
 
