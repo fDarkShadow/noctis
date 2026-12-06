@@ -1,5 +1,5 @@
 # Oracle 9i Application Server mod_plsql — cross-site scripting in the
-# "No DAD configuration Found" error page (CVE-2002-0569, BID 4298).
+# "No DAD configuration Found" error page (no CVE).
 #
 # mod_plsql maps /pls/<DAD>/<procedure> to a PL/SQL procedure. When the DAD
 # (Database Access Descriptor) named in the path is not configured, it answers
@@ -13,6 +13,8 @@
 # unescaped. QoD 75 (response analysis; no script is sent).
 #
 # Better than the source NVT:
+#   - the echoed tag is matched case-insensitively (PL/SQL names may be
+#     printed upper-cased);
 #   - a random, inert tag instead of <SCRIPT>alert(document.domain)</SCRIPT>;
 #   - the NVT skips hosts that reflect anything (generic XSS flag set by
 #     another plugin). Here a control request to a random non-/pls/ path
@@ -20,12 +22,17 @@
 #     configuration" page, so a honeypot / catch-all reflector answering
 #     every path is not reported.
 #
-# CVSS: NVD has only a v2 score for CVE-2002-0569 (7.5), no v3.
+# CVE mapping: the source NVT lists CVE-2002-0569 / BID 4298, but that NVD
+# record describes the XSQL Servlet configuration-file access bypass
+# ("bypass access restrictions for configuration files via a direct request to
+# the XSQL Servlet"), not this mod_plsql XSS. No other CVE covers the "No DAD
+# configuration" reflection (CVE-2002-1636 is the htp cbuf XSS), so
+# `cves: []` and the classifier is `category: xss`.
 #
 # Ported from OpenVAS/Greenbone NVT pre2008/oracle9i_modplsql_css.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.10853, GPL-2.0-only).
 uid: 82e57194-1760-4b9a-b76e-06b19519a5aa
-name: "Oracle 9iAS mod_plsql \"No DAD configuration\" page cross-site scripting (CVE-2002-0569)"
+name: "Oracle 9iAS mod_plsql \"No DAD configuration\" page cross-site scripting"
 description: |
   Tests the Oracle 9i Application Server PL/SQL gateway (mod_plsql) for
   cross-site scripting in its "No DAD configuration Found" error page. The
@@ -35,9 +42,8 @@ description: |
   rendered in the visitor's browser. A control request for a random path
   outside /pls/ carrying the same tag must not produce that page, so a
   server that reflects every path is not reported. No script is sent.
-cves: [CVE-2002-0569]
-cvss: 7.5
-severity: high
+cves: []
+severity: medium
 category: xss
 confidence_base: 0.30
 tags: [oracle, oracle-9ias, mod_plsql, xss, unauthenticated]
@@ -45,8 +51,7 @@ services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
-  - "https://nvd.nist.gov/vuln/detail/CVE-2002-0569"
-  - "http://www.securityfocus.com/bid/4298"
+  - "http://www.nextgenss.com/papers/hpoas.pdf"
   # OpenVAS/Greenbone NVT pre2008/oracle9i_modplsql_css.nasl (GPL-2.0-only)
 
 steps:
@@ -79,7 +84,7 @@ steps:
       type_of(probe.banner) == "string"
         && ereg("^HTTP/1\\.[01] 200", probe.banner)
         && stridx(probe.banner, "No DAD configuration") >= 0
-        && stridx(probe.banner, "<" + p.tag + ">") >= 0
+        && stridx(tolower(probe.banner), "<" + p.tag + ">") >= 0
 
   # Control: same tag on a random path outside /pls/ — mod_plsql does not serve it.
   - id: control
@@ -95,7 +100,7 @@ steps:
     store_as: proof
     code: |
       if hit == true && type_of(ctl.banner) == "string" && strlen(ctl.banner) > 0
-        && !(stridx(ctl.banner, "No DAD configuration") >= 0 && stridx(ctl.banner, "<" + p.tag + ">") >= 0) {
+        && !(stridx(ctl.banner, "No DAD configuration") >= 0 && stridx(tolower(ctl.banner), "<" + p.tag + ">") >= 0) {
         "reflected: /pls/help/<" + p.tag + ">"
       } else { "" }
 
@@ -105,7 +110,7 @@ steps:
     pattern: "^reflected: /pls/help/<noctis[a-z0-9]{10}>$"
     on_match:
       finding:
-        title: "Oracle 9iAS mod_plsql \"No DAD configuration\" page cross-site scripting (CVE-2002-0569)"
+        title: "Oracle 9iAS mod_plsql \"No DAD configuration\" page cross-site scripting"
         description: "The mod_plsql \"No DAD configuration Found\" error page echoes the requested path without HTML escaping: a random tag sent in the URL came back unescaped. A link to this server can therefore run script in a visitor's browser in the context of the site."
         remediation: "Apply the Oracle 9iAS mod_plsql security patches, or disable mod_plsql (/pls/) when it is not used."
         confidence_delta: 0.50   # 0.30 + 0.50 = 0.80

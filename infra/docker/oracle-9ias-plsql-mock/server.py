@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Oracle 9iAS mod_plsql mock — "No DAD configuration Found" error page (CVE-2002-0569).
+"""Oracle 9iAS mod_plsql mock — "No DAD configuration Found" error page (no CVE).
 
 PLSQL_MODE:
   vuln      /pls/<dad>/<procedure> for an unknown DAD answers 200 with the
