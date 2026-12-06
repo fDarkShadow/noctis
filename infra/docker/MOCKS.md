@@ -338,6 +338,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cactushop/CVE-2004-1881
 - cactushop/CVE-2004-1882
 
+## calendar-express-mock
+- calendar-express/calendar-express-search-xss
+
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 
