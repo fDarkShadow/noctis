@@ -110,6 +110,7 @@ group "default" {
     "bizdb-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "bluedragon-5370-mock",
     "bluekeep-mock",
     "boa-camera-mock",
     "bofra-mock",
@@ -2172,6 +2173,15 @@ target "blackjumbodog-ftp-mock" {
   context    = "../docker/blackjumbodog-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackjumbodog-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluedragon-5370-mock" {
+  name       = "bluedragon-5370-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluedragon-5370-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluedragon-5370-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
