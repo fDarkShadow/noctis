@@ -8,8 +8,9 @@ action=import formats signatureid unquoted into SQL.
 
 Modes (EXPEDITION_SQLI_MODE):
   vuln     a SLEEP(n) in signatureid delays the reply by n seconds (once).
-  tarpit   no injection; every request carrying SLEEP is delayed by the same
-           ~8 s, like a WAF/IPS tarpit (timing FP trap).
+  tarpit   no injection; every request carrying a non-zero SLEEP is delayed
+           by the same ~8 s, like a WAF/IPS tarpit: the SLEEP(0) control stays
+           fast, so the per-sleep windows are what must reject it.
   slow     no injection; every request is delayed by ~7 s (slow server).
   patched  signatureid is bound as a parameter: no delay.
 """
@@ -55,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, b'{"success":true,"ruleBasesNames":[]}')
             return
         if action == "import":
-            if MODE == "tarpit" and "SLEEP" in sig.upper():
+            if MODE == "tarpit" and re.search(r"SLEEP\([1-9]", sig, re.I):
                 time.sleep(8)
             elif MODE == "vuln":
                 m = re.search(r"SLEEP\((\d+)\)", sig, re.I)
