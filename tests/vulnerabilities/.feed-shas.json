@@ -5,6 +5,7 @@
   "activemq/CVE-2016-3088.yaml": "29ce13a702fa62443a4fe0d0023b6b42b6a4d50b6807fb5b03be47296b4baa6d",
   "activemq/CVE-2023-46604.yaml": "585a359efbed7b03b7b6ceeac230df7fcf5fe2a22d576c7ae0390d1ec9dcd031",
   "activemq/CVE-2026-34197.yaml": "3e7027e3c9312b8b8aa6ab300465ffdbe574aa45f1fa093e77e5413535b9be96",
+  "acute-control-panel/CVE-2009-1247.yaml": "3a953d46b79777306f4e7bd3148243beb1c405d8b616c6e0b38f4142e1afe8e9",
   "admentor/CVE-2002-0308.yaml": "2b672bac85ed128aa4b636006ca9d0d30d3b42ab6de67346d22c307ffd0c87c2",
   "admin-news-tools/CVE-2009-2557.yaml": "260f6ee584c90c74d1bb07c454dec958de447bcfb6415f1b04f37dd595c55ffd",
   "adobe-aem/CVE-2016-0956.yaml": "cc705b27c117523bf67f292170a08b733fac9d653023a554c7d327fd173a009f",
