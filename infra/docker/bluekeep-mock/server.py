@@ -23,6 +23,13 @@ BLUEKEEP_SECURITY
                  Security at 128-bit; any PDU whose MAC does not match the
                  decrypted data closes the connection.
   nla            answers HYBRID_REQUIRED_BY_SERVER (Network Level Authentication).
+  negotiate_tls10  Windows 7 / 2008 R2 out of the box ("Negotiate"): selects TLS
+                 when asked but speaks TLS 1.0 only (a modern client's handshake
+                 fails), and runs Standard RDP Security for a client that asks
+                 for no TLS.
+
+BLUEKEEP_DROP_DELAY  seconds the drop mode waits after the Font List before
+                 sending its Ultimatum (default 0).
 
 The HTTP:80/443 listeners of the base image only say "RDP mock" (inventory TN
 host on the http service).
@@ -34,12 +41,14 @@ import socket
 import ssl
 import struct
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocklib import CERT_FILE, KEY_FILE, serve
 
 MODE = os.environ.get("BLUEKEEP_MODE", "patched")
 SECURITY = os.environ.get("BLUEKEEP_SECURITY", "tls")
+DROP_DELAY = float(os.environ.get("BLUEKEEP_DROP_DELAY", "0"))
 RDP_PORT = int(os.environ.get("BLUEKEEP_RDP_PORT", "3389"))
 DPUM = bytes.fromhex("0300000902f0802180")
 
@@ -198,7 +207,10 @@ class Session:
             requested = struct.unpack("<I", x224[-4:])[0]
         if SECURITY == "nla":
             return self._neg_failure(5)
-        if SECURITY == "rdp":
+        if SECURITY == "negotiate_tls10":
+            self.selected = 1 if requested & 1 else 0
+            self.rdp_sec = self.selected == 0
+        elif SECURITY == "rdp":
             if requested & 1:
                 return self._neg_failure(2)
             self.selected = 0
@@ -211,6 +223,10 @@ class Session:
         if self.selected == 1:
             ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             ctx.load_cert_chain(CERT_FILE, KEY_FILE)
+            if SECURITY == "negotiate_tls10":
+                ctx.set_ciphers("DEFAULT:@SECLEVEL=0")
+                ctx.minimum_version = ssl.TLSVersion.TLSv1
+                ctx.maximum_version = ssl.TLSVersion.TLSv1
             self.sock = ctx.wrap_socket(self.sock, server_side=True)
         return True
 
@@ -345,6 +361,7 @@ class Session:
             if plain[14] == 0x27:  # Font List → Font Map (+ drop mode)
                 self.send(send_indication(1003, share_data(0x28, b"\x00\x00\x00\x00\x03\x00\x04\x00")))
                 if MODE == "drop":
+                    time.sleep(DROP_DELAY)
                     self.send(DPUM)
                     return False
             elif plain[14] == 0x1F:  # Synchronize → Synchronize

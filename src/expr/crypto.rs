@@ -70,12 +70,14 @@ fn raw_digest_hex<D: Digest>(data_hex: &str) -> String {
 /// is a stream cipher whose state runs across packets, so a feed that encrypts
 /// several packets with one key passes the number of bytes it already
 /// encrypted as `skip` (RDP Standard Security, MS-RDPBCGR 5.3.6). Malformed
-/// hex, an empty key or a key over 256 bytes yields "".
+/// hex, an empty key, a key over 256 bytes or a `skip` outside 0..=16 MiB
+/// yields "".
 fn rc4_hex(key_hex: &str, data_hex: &str, skip: i64) -> String {
     let (Some(key), Some(data)) = (decode_hex_strict(key_hex), decode_hex_strict(data_hex)) else {
         return String::new();
     };
-    if key.is_empty() || key.len() > 256 {
+    // `skip` runs natively, outside Rhai's operation budget: cap it (16 MiB).
+    if key.is_empty() || key.len() > 256 || !(0..=16 << 20).contains(&skip) {
         return String::new();
     }
     let mut s: [u8; 256] = std::array::from_fn(|i| i as u8);
@@ -91,7 +93,7 @@ fn rc4_hex(key_hex: &str, data_hex: &str, skip: i64) -> String {
         s.swap(i as usize, j as usize);
         s[s[i as usize].wrapping_add(s[j as usize]) as usize]
     };
-    for _ in 0..skip.max(0) {
+    for _ in 0..skip {
         next();
     }
     let out: Vec<u8> = data.iter().map(|b| b ^ next()).collect();
@@ -318,6 +320,8 @@ mod tests {
         );
         assert_eq!(eval_str(r#"rc4_hex("", "00", 0)"#), "");
         assert_eq!(eval_str(r#"rc4_hex("4b", "zz", 0)"#), "");
+        assert_eq!(eval_str(r#"rc4_hex("4b", "00", -1)"#), "");
+        assert_eq!(eval_str(r#"rc4_hex("4b", "00", 16777217)"#), "");
     }
 
     #[test]
