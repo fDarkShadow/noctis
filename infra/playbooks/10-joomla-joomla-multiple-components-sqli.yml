@@ -1,0 +1,9 @@
+- name: "Joomla! multiple components SQL Injection (CVE-2010-4865 and siblings)"
+  hosts: jmc_sqli
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2010-4865"
+    expected_cves: ["CVE-2010-4865", "CVE-2010-4902", "CVE-2010-4904", "CVE-2010-4927", "CVE-2010-4928", "CVE-2010-4929", "CVE-2010-4937", "CVE-2010-4945"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-multiple-components-sqli.yaml"
+  roles:
+    - common_docker
