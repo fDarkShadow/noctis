@@ -614,6 +614,7 @@
   "movabletype/CVE-2021-20837.yaml": "556db52b3c02dcbd8dad14109438405ce39b7fc3b39f024f88235255514760cd",
   "moveit/CVE-2023-34362.yaml": "6b21211beb7e11fa5b673dbc2c83a913ae1484d1a95f8c5f3ca05e8ca98ff3f0",
   "moxa-edr/moxa-edr-g903-unauth-status-disclosure.yaml": "b7a01883d23c34bfb9db521e75036b82bd8cc477b88eefec32d9df35701a0438",
+  "mozilla-nss/CVE-2004-0826.yaml": "822fff1c619a019e6e8499189064a917745992ea786552a86cd7c3b8f9b3d93b",
   "ms4w/CVE-2012-2950.yaml": "2e9e80f1c9951cdda7bcd16785ad8cb8ba9008f84768c26a5a5bd89e53a8c4cb",
   "mssql/CVE-2000-1209.yaml": "0fab0d917955b03004d028e51b80a7c0febeb75c2d7dc52be555fe99306a3bb3",
   "mssql/mssql-default-credentials.yaml": "3b29369e8516fa9715d7b390d9caadff3678a5be96082e3f5f2a734f2199b9d3",
