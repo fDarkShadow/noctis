@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import os, ssl, threading
+from html import escape
+from urllib.parse import urlsplit, parse_qs
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -45,6 +47,13 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200,
                     "<html><body>"
                     "<div class=\"rating\">Thanks for rating.</div></body></html>")
+        # search/v/ — the 'q' parameter is echoed in the results page (CVE-2015-1363).
+        elif p.startswith("/search/v/"):
+            q = parse_qs(urlsplit(p).query).get("q", [""])[0]
+            shown = q if VULN_MODE else escape(q)
+            self._send(200,
+                "<html><body><h1>ArticleFR CMS</h1><h2>Search results for: %s</h2>%s</body></html>"
+                % (shown, FINGERPRINT))
         else:
             self._send(404, "<html><body>404 Not Found</body></html>")
 
