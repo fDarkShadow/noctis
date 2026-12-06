@@ -1588,6 +1588,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openssl-heartbleed-mock
 - openssl/CVE-2014-0160
 
+## openurgence-vaccin-mock
+- openurgence-vaccin/CVE-2010-1466
+- openurgence-vaccin/CVE-2010-1467
+
 ## openwebmail-mock
 - openwebmail/CVE-2004-2284
 

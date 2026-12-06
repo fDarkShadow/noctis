@@ -515,6 +515,7 @@ group "default" {
     "opensis-mock",
     "opensmtpd-mock",
     "openssl-heartbleed-mock",
+    "openurgence-vaccin-mock",
     "openwebmail-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
@@ -5417,6 +5418,15 @@ target "openssl-heartbleed-mock" {
   context    = "../docker/openssl-heartbleed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openssl-heartbleed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openurgence-vaccin-mock" {
+  name       = "openurgence-vaccin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openurgence-vaccin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openurgence-vaccin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
