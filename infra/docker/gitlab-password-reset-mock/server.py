@@ -1,82 +1,71 @@
 #!/usr/bin/env python3
+"""GitLab sign-in / password-reset mock for gitlab/CVE-2023-7028.
+
+Real GitLab renders its gon page variables only for an HTML request
+(Accept: text/html): gon.revision is the 11-hex short SHA of the release commit.
+GITLAB_MODE=vuln serves the 16.7.0 CE revision (affected), patched the 16.7.2 CE
+revision (fixed); GITLAB_REVISION overrides it (e.g. an EE release commit).
+POST /users/password answers the same 302 to the sign-in page in both modes, as
+real GitLab does (Devise paranoid mode) — the reply never shows the bug.
+"""
 import os
-import ssl
-import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, unquote_plus
+from mocklib import serve
 
-VULN_MODE = os.environ.get("GITLAB_MODE", "vuln") == "vuln"
+VULN_MODE = os.environ.get("GITLAB_MODE", "patched") == "vuln"
+REVISION = os.environ.get("GITLAB_REVISION") or ("0fb7483d0df" if VULN_MODE else "3c9094d88ea")
 
-CSRF_TOKEN = "test_csrf_token_noctis_12345"
 
-def _sign_in_html():
-    return f"""<!DOCTYPE html>
-<html>
-<head><title>Sign in · GitLab</title></head>
-<body>
-  <form action="/users/sign_in" method="post">
-    <input type="hidden" name="authenticity_token" value="{CSRF_TOKEN}" />
-    <input type="text" name="user[login]" />
-    <input type="password" name="user[password]" />
-    <button type="submit">Sign in</button>
-  </form>
-</body>
-</html>""".encode()
+def _sign_in_html(with_gon):
+    gon = ""
+    if with_gon:
+        gon = ('gon.api_version="v4";gon.relative_url_root="";'
+               'gon.gitlab_url="http://localhost";gon.revision="%s";'
+               'gon.feature_category="system_access";' % REVISION)
+    return (
+        "<!DOCTYPE html>\n<html class=\"html-devise-layout ui-light-gray\" lang=\"en\">\n"
+        "<head>\n<title>Sign in · GitLab</title>\n<script>\n//<![CDATA[\n"
+        "window.gon={};" + gon + "\n//]]>\n</script>\n</head>\n<body>\n"
+        "<form action=\"/users/sign_in\" method=\"post\">\n"
+        "<input type=\"hidden\" name=\"authenticity_token\" value=\"mock_csrf_token\" />\n"
+        "<input type=\"text\" name=\"user[login]\" />\n"
+        "<input type=\"password\" name=\"user[password]\" />\n"
+        "<button type=\"submit\">Sign in</button>\n</form>\n</body>\n</html>\n"
+    )
 
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def _send(self, code, body, content_type="text/html; charset=utf-8", extra_headers=None):
+    def _send(self, code, body, ct="text/html; charset=utf-8", extra=None):
+        if isinstance(body, str):
+            body = body.encode()
         self.send_response(code)
-        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
-        if extra_headers:
-            for k, v in extra_headers.items():
-                self.send_header(k, v)
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/users/sign_in":
-            self._send(200, _sign_in_html())
+            html = "text/html" in self.headers.get("Accept", "")
+            self._send(200, _sign_in_html(html))
         else:
-            self._send(404, b"Not Found")
+            self._send(404, "Not Found")
 
     def do_POST(self):
         path = self.path.split("?")[0]
-        if path != "/users/password":
-            self._send(404, b"Not Found")
-            return
-
-        length = int(self.headers.get("Content-Length", 0))
-        raw_body = self.rfile.read(length).decode("utf-8", errors="replace")
-
-        # Detect array email syntax: user[email][] appears more than once
-        # or the key ends with []
-        params = parse_qs(raw_body, keep_blank_values=True)
-        has_array_email = "user[email][]" in params and len(params["user[email][]"]) > 1
-
-        if VULN_MODE and has_array_email:
-            # Vulnerable: accept multi-email array, redirect to sign_in
-            self._send(302, b"", extra_headers={"Location": "/users/sign_in"})
+        length = int(self.headers.get("Content-Length", 0) or 0)
+        self.rfile.read(length)
+        if path == "/users/password":
+            self._send(302, "", extra={"Location": "/users/sign_in"})
         else:
-            # Patched or no array syntax: reject with 200 (form re-render)
-            self._send(200, b"<html><body>Email is invalid</body></html>")
-
-
-def _make_https_server(port):
-    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-    ctx.load_cert_chain("/cert/server.crt", "/cert/server.key")
-    srv = HTTPServer(("0.0.0.0", port), Handler)
-    srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
-    return srv
+            self._send(404, "Not Found")
 
 
 if __name__ == "__main__":
-    http_srv = HTTPServer(("0.0.0.0", 80), Handler)
-    https_srv = _make_https_server(443)
-    threading.Thread(target=https_srv.serve_forever, daemon=True).start()
-    http_srv.serve_forever()
+    serve(Handler, HTTPServer)
