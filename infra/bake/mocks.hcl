@@ -102,6 +102,7 @@ group "default" {
     "bofra-mock",
     "brother-debut-mock",
     "brother-mock",
+    "browsercrm-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "bugbear-mock",
@@ -1988,6 +1989,15 @@ target "brother-mock" {
   context    = "../docker/brother-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brother-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "browsercrm-mock" {
+  name       = "browsercrm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/browsercrm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/browsercrm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
