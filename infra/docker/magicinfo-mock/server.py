@@ -1,10 +1,30 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+import os, re, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 from mocklib import serve
 
-VULN_MODE = os.environ.get("MAGICINFO_MODE", "patched") == "vuln"
+MODE = os.environ.get("MAGICINFO_MODE", "patched")
+VULN_MODE = MODE == "vuln"
+# MAGICINFO_MODE=echo: a non-MagicINFO server that answers 200 and quotes the
+# raw request in the body (debug page / WAF block page / honeypot) — a true
+# negative for CVE-2024-7399.
+ECHO_MODE = MODE == "echo"
+
+# JSPs "written" into the MagicINFO server/ directory (the /MagicInfo web
+# context) by the SWUpdateFileUploader traversal: name -> source.
+WRITTEN = {}
+LOCK = threading.Lock()
+
+# The only JSP construct emulated: out.print("<p>" + (A + B) + "<s>").
+PRINT_SUM = re.compile(r'out\.print\(\s*"(\w*)"\s*\+\s*\(\s*(\d+)\s*\+\s*(\d+)\s*\)\s*\+\s*"(\w*)"\s*\)')
+
+
+def run_jsp(src):
+    """Emulate executing the uploaded JSP: evaluate out.print of a sum and the
+    self-delete (the caller drops the file when the source asks for it)."""
+    return "".join(f"{p}{int(a) + int(b)}{s}" for p, a, b, s in PRINT_SUM.findall(src))
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -17,31 +37,43 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _echo(self, body=b""):
+        raw = self.requestline + "\r\n" + str(self.headers) + "\r\n" + body.decode("latin-1")
+        self._send(200, "<html><body><pre>" + raw + "</pre></body></html>", "text/html")
+
     def do_GET(self):
-        parsed = urlparse(self.path)
-        path = parsed.path
-        params = parse_qs(parsed.query)
-        if path == "/MagicInfo/noctis_probe.jsp":
-            if VULN_MODE:
-                noctis_val = params.get("noctis", [""])[0]
-                self._send(200, noctis_val if noctis_val else "executed")
-            else:
-                self._send(404, "Not Found")
-        else:
-            self._send(404, "Not Found")
+        if ECHO_MODE:
+            return self._echo()
+        path = urlparse(self.path).path
+        m = re.fullmatch(r"/MagicInfo/([\w.-]+\.jsp)", path)
+        if VULN_MODE and m:
+            with LOCK:
+                src = WRITTEN.get(m.group(1))
+                if src is not None and "delete()" in src:
+                    del WRITTEN[m.group(1)]
+            if src is not None:
+                return self._send(200, run_jsp(src), "text/html")
+        self._send(404, "Not Found")
 
     def do_POST(self):
         parsed = urlparse(self.path)
-        path = parsed.path
         length = int(self.headers.get("Content-Length", 0))
-        self.rfile.read(length)
-        if path == "/MagicInfo/servlet/SWUpdateFileUploader":
+        body = self.rfile.read(length)
+        if ECHO_MODE:
+            return self._echo(body)
+        if parsed.path == "/MagicInfo/servlet/SWUpdateFileUploader":
             if VULN_MODE:
-                self._send(200, "Upload accepted")
-            else:
-                self._send(403, "Access denied")
-        else:
-            self._send(404, "Not Found")
+                # Saved as UPLOAD_HOME/admin/software/application/<millis><fileName>:
+                # six "../" after "./" reach the install root, then server/.
+                name = parse_qs(parsed.query).get("fileName", [""])[0]
+                m = re.fullmatch(r"\./(?:\.\./){6}server/([\w.-]+\.jsp)", name)
+                if m:
+                    with LOCK:
+                        WRITTEN[m.group(1)] = body.decode("utf-8", "replace")
+                return self._send(200, "")
+            # Fixed: the traversal in fileName is rejected.
+            return self._send(200, "")
+        self._send(404, "Not Found")
 
 
 if __name__ == "__main__":
