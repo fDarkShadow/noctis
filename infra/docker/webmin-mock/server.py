@@ -4,6 +4,8 @@
 vuln:    POST /password_change.cgi with a pipe-injected `old`/`expired` field runs the
          command and reflects its output (uid=.. gid=..), mirroring Webmin 1.890-1.921.
 patched: the same request returns the benign "incorrect password" page, no command output.
+CVE-2002-0756: POST /session_login.cgi echoes `user` unencoded in vuln mode (WEBMIN_XSS=encoded
+encodes it, like newer builds).
 Serves HTTP:80 and HTTPS:443 (self-signed), per the noctis mock convention.
 """
 import os
