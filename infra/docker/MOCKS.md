@@ -194,6 +194,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atomcms/CVE-2014-4852
 
 ## atutor-mock
+- atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
 
 ## audistat-mock
