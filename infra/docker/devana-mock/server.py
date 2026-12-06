@@ -5,7 +5,7 @@ profile_view.php?id=N runs, as in the real func.php towns():
     select * from towns where owner=$id order by isCapital desc
 and prints each town row's name (3rd of the 21 columns) as
     <td><a class='q_link' href='map.php?x=..&y=..'>NAME</a></td>
-id first goes through clean() (1.5.3+): " ' \\ = ; : are removed.
+id first goes through clean() (1.6.6): " ' \\ = ; : are removed.
 
 DEVANA_MODE:
   vuln     id reaches the query raw: a number lists that player's towns; a
