@@ -1,0 +1,12 @@
+---
+- name: "domino-default-databases — HCL / IBM / Lotus Domino default databases readable anonymously (CVE-2002-0664)"
+  hosts: domino_default_db
+  gather_facts: false
+  vars:
+    cve_id: "domino-default-databases"
+    # Only the ZMerge database finding names a CVE (CVE-2002-0664); the other databases
+    # are reported with cves: [] — per-host override, [] skips the CVE assertion.
+    expected_cves: "{{ domino_expected_cves | default([]) }}"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lotus-domino/domino-default-databases.yaml"
+  roles:
+    - common_docker
