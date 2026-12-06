@@ -514,6 +514,7 @@ group "default" {
     "manageengine-5337-mock",
     "manageengine-7390-mock",
     "manageengine-8249-mock",
+    "manageengine-applications-manager-mock",
     "manageengine-eventlog-6037-mock",
     "manageengine-mock",
     "manageengine-netflow-mock",
@@ -5642,6 +5643,15 @@ target "manageengine-8249-mock" {
   context    = "../docker/manageengine-8249-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-8249-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-applications-manager-mock" {
+  name       = "manageengine-applications-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-applications-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-applications-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
