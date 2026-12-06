@@ -1743,6 +1743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-netware-perl-mock
 - novell-netware/CVE-2002-1436
 
+## novell-web-server-nds-mock
+- novell-netware/CVE-1999-1020
+
 ## novell-zam-mock
 - novell-zenworks-asset-management/CVE-2012-4933
 
