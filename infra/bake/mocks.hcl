@@ -482,6 +482,7 @@ group "default" {
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
+    "joomla-filter-order-mock",
     "joomla-googlemaps-mock",
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
@@ -5447,6 +5448,15 @@ target "joomla-estateagent-mock" {
   context    = "../docker/joomla-estateagent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-estateagent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-filter-order-mock" {
+  name       = "joomla-filter-order-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-filter-order-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-filter-order-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
