@@ -18,6 +18,7 @@ group "default" {
     "adpeeps-mock",
     "advantech-mock",
     "aihs-mock",
+    "aiocp-mock",
     "airflow-13927-mock",
     "airlink101-skyipcam-mock",
     "airlive-mock",
@@ -1059,6 +1060,15 @@ target "aihs-mock" {
   context    = "../docker/aihs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aihs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aiocp-mock" {
+  name       = "aiocp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aiocp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aiocp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
