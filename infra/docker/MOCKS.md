@@ -192,6 +192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## astium-mock
 - astium/CVE-2013-10043
 
+## astrospaces-mock
+- astrospaces/CVE-2008-4642
+
 ## asus-mock
 - asus/CVE-2013-4937
 - asus/CVE-2021-32030
@@ -840,6 +843,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## e107-mock
 - e107/CVE-2005-3521
+- e107/CVE-2008-4785
 - e107/CVE-2008-4786
 - e107/CVE-2010-2099
 
@@ -937,6 +941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exposed-paths-mock
 - general/exposed-paths
+
+## eyeos-mock
+- eyeos/CVE-2006-0636
 
 ## eyesofnetwork-1000060-mock
 - eyesofnetwork/CVE-2017-1000060
@@ -1825,6 +1832,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
 
+## myevent-mock
+- myevent/CVE-2006-1890
+
 ## mysql-mock
 - mysql/CVE-2012-2122
 - mysql/CVE-2017-3599
@@ -2282,6 +2292,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
+## phplistpro-mock
+- phplistpro/CVE-2006-1749
+
 ## phplive-mock
 - phplive/CVE-2009-3062
 
@@ -2293,6 +2306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
+
+## phpmyagenda-mock
+- phpmyagenda/CVE-2006-2009
 
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
@@ -2846,6 +2862,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## superset-mock
 - superset/CVE-2023-27524
 
+## suse-sdbsearch-mock
+- suse-sdb/CVE-2001-1130
+
 ## symantec-epm-mock
 - symantec-sepm/CVE-2013-5014
 
@@ -3090,6 +3109,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vigorconnect-mock
 - vigorconnect/CVE-2021-20123
 
+## viralator-mock
+- viralator/CVE-2001-0849
+
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
@@ -3238,6 +3260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
+
+## woltlab-info-db-mock
+- woltlab-burning-board/info-db-fileid-sqli
 
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762

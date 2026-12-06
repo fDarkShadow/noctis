@@ -77,6 +77,7 @@
   "CVE-2001-0614": {"primary":[],"secondary":[]},
   "CVE-2001-0835": {"primary":[],"secondary":[]},
   "CVE-2001-0839": {"primary":[],"secondary":[]},
+  "CVE-2001-0849": {"primary":[],"secondary":[]},
   "CVE-2001-0871": {"primary":[],"secondary":[]},
   "CVE-2001-0922": {"primary":[],"secondary":[]},
   "CVE-2001-0937": {"primary":[],"secondary":[]},
@@ -284,12 +285,14 @@
   "CVE-2005-4875": {"primary":[],"secondary":[]},
   "CVE-2006-0517": {"primary":[],"secondary":[]},
   "CVE-2006-0519": {"primary":[],"secondary":[]},
+  "CVE-2006-0636": {"primary":[],"secondary":[]},
   "CVE-2006-0899": {"primary":[],"secondary":[]},
   "CVE-2006-1255": {"primary":[],"secondary":[]},
   "CVE-2006-1346": {"primary":[],"secondary":[]},
   "CVE-2006-1350": {"primary":[],"secondary":[]},
   "CVE-2006-1371": {"primary":[],"secondary":[]},
   "CVE-2006-1781": {"primary":[],"secondary":[]},
+  "CVE-2006-2009": {"primary":[],"secondary":[]},
   "CVE-2006-2666": {"primary":[],"secondary":[]},
   "CVE-2006-2861": {"primary":[],"secondary":[]},
   "CVE-2006-4602": {"primary":[],"secondary":[]},
@@ -309,6 +312,7 @@
   "CVE-2008-4046": {"primary":[],"secondary":[]},
   "CVE-2008-4425": {"primary":[],"secondary":[]},
   "CVE-2008-4428": {"primary":[],"secondary":[]},
+  "CVE-2008-4642": {"primary":[],"secondary":[]},
   "CVE-2008-4786": {"primary":[],"secondary":[]},
   "CVE-2008-5191": {"primary":[],"secondary":[]},
   "CVE-2008-5923": {"primary":[],"secondary":[]},
@@ -1698,5 +1702,6 @@
   "CVE-2012-4964": {"primary":[],"secondary":[]},
   "CVE-2017-11587": {"primary":[7.5],"secondary":[]},
   "CVE-2017-11588": {"primary":[9.8],"secondary":[]},
-  "CVE-2017-11589": {"primary":[9.8],"secondary":[]}
+  "CVE-2017-11589": {"primary":[9.8],"secondary":[]},
+  "CVE-2001-1130": {"primary":[],"secondary":[]}
 }
