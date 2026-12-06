@@ -669,6 +669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
+## energine-mock
+- energine/CVE-2010-4185
+
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
 
