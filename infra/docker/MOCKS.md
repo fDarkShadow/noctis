@@ -2839,6 +2839,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snitz-forums-mock
 - snitz-forums/CVE-2003-0286
+- snitz-forums/CVE-2010-4826
+- snitz-forums/CVE-2010-4827
 
 ## snmp-mock
 - general/snmp-default-community
