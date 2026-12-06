@@ -3162,6 +3162,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
 
+## wp-theme-tuner-mock
+- wordpress/CVE-2012-0934
+
 ## wp-userpro-16562-mock
 - wordpress/CVE-2017-16562
 
