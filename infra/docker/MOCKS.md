@@ -2278,6 +2278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - unraid/CVE-2020-5847
 - unraid/CVE-2020-5849
 
+## unrealircd-mock
+- unrealircd/CVE-2010-2075
+
 ## v-webmail-mock
 - v-webmail/v-webmail-config-rfi
 
