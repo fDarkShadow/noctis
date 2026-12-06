@@ -333,6 +333,7 @@
   "CVE-2016-2296": {"primary":[9.4],"secondary":[]},
   "CVE-2016-8339": {"primary":[9.8],"secondary":[6.6]},
   "CVE-2016-9835": {"primary":[9.8],"secondary":[]},
+  "CVE-2017-18365": {"primary":[9.8],"secondary":[]},
   "CVE-2019-17373": {"primary":[9.8],"secondary":[]},
   "CVE-2025-34111": {"primary":[9.8],"secondary":[]},
   "CVE-2006-4905": {"primary":[],"secondary":[]},
