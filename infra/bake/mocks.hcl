@@ -571,6 +571,7 @@ group "default" {
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
     "phprecipebook-mock",
+    "phptroubleticket-mock",
     "phpunit-mock",
     "phpwiki-mock",
     "piwigo-2014-9115-mock",
@@ -5922,6 +5923,15 @@ target "phprecipebook-mock" {
   context    = "../docker/phprecipebook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phprecipebook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phptroubleticket-mock" {
+  name       = "phptroubleticket-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phptroubleticket-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phptroubleticket-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
