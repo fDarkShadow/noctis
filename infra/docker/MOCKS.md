@@ -1185,6 +1185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-jetdirect-snmp-mock
 - hp-printers/CVE-2002-1048
 
+## hp-jetdirect-telnet-mock
+- hp-printers/CVE-1999-1061
+
 ## hp-laserjet-pro-mock
 - hp-printers/CVE-2013-4807
 
