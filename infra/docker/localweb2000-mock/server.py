@@ -22,8 +22,9 @@
 #   "Apache") makes a traversable non-LocalWEB2000 server: the feed's product
 #   gate must keep it clean.
 #
-# The page body always carries the decoy string "LocalWEB2000", so a host
-# whose Server header names another product proves the gate reads the header.
+# The page body always carries the decoy line "Server: LocalWEB2000/2.1.0",
+# so a host whose Server header names another product proves the gate reads
+# the header block only.
 import os
 import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -55,6 +56,7 @@ BOOT_INI = (
 INDEX = (
     "<html><head><title>Welcome</title></head><body>\r\n"
     "<p>Powered by LocalWEB2000 HTTP Server</p>\r\n"
+    "Server: LocalWEB2000/2.1.0\r\n"
     "</body></html>\r\n"
 )
 if OS == "winnt":

@@ -128,7 +128,8 @@ steps:
   - id: server-header
     action: match
     source: root_r.banner
-    pattern: "(?mi)^Server:[ \\t]*(LocalWEB2000[^\\r\\n]{0,60})"
+    # Anchored to the header block (a "Server:" line in the page body does not count).
+    pattern: "(?i)\\A(?:[^\\r\\n]+\\r?\\n)*?Server[ \\t]*:[ \\t]*(LocalWEB2000[^\\r\\n]{0,60})"
     condition: 'root_r.connected == true && type_of(root_r.banner) == "string"'
     store_as: server_m
 
