@@ -85,9 +85,11 @@ description: |
   produce the login query's database error page while the same name without
   the quote does not. The test user names are always false and an injected
   query fails before anything is recorded, so no session is opened. On an
-  installation that is not injectable, the feed sends a single login, which
-  phpGroupWare records as an ordinary failed login in its access log (it locks
-  an address out after three within 30 minutes by default). When nothing can
+  installation that is not injectable, at most one of the feed's logins is
+  recorded by phpGroupWare as an ordinary failed login in its access log (it
+  locks an address out after three within 30 minutes by default, so scanning
+  the same installation over several ports or repeatedly within that window
+  adds up). When nothing can
   be proven (for example with magic_quotes_gpc
   enabled), the feed reports the version shown on the login page when it is
   before 0.9.16.016.

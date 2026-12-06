@@ -653,7 +653,7 @@
   "phpdatingclub/CVE-2009-2178.yaml": "83152c78b892ec8af86858234d07f10496e7d21618085684650bbce5fb9bdaae",
   "phpdatingclub/CVE-2009-2179.yaml": "9cd3d14e331e431f4140c8bc534d6be69dc6e1ee402edadc2d4f7e684399a626",
   "phpgenealogie/CVE-2009-3541.yaml": "69a152f514693c36bf6bd92c385e563f3759f472be2ebd8a0dea7fefbadfd3f2",
-  "phpgroupware/phpgroupware-sqli-lfi.yaml": "708cd4984a8a7de456d34225078240b440fd0ef6551f2491d4cbd3e7181decd8",
+  "phpgroupware/phpgroupware-sqli-lfi.yaml": "c44a1b7a69926eb8283c113008a9a993e9731498267fce9cceae6bee20aea1dd",
   "phpkick/CVE-2010-3029.yaml": "110154730b8b0fcb37eb2c179520116e8eaa0bf891dc6421ae112aa698df9276",
   "phpldapadmin/CVE-2009-4427.yaml": "07a8169bf8de7534a8d49de98b819c16fcb6a7b96597edb11c281b2f91e7fd35",
   "phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml": "52ac9a4689ecbb86a9c7fe82c330bdacc37893ec8bdf654d7a79c8c9a6942336",
