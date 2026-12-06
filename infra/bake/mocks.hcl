@@ -131,6 +131,7 @@ group "default" {
     "calendarix-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
+    "candid-mock",
     "canon-11692-mock",
     "canon-4613-mock",
     "canon-lbp6030w-mock",
@@ -2381,6 +2382,15 @@ target "campsite-mock" {
   context    = "../docker/campsite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/campsite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "candid-mock" {
+  name       = "candid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/candid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/candid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
