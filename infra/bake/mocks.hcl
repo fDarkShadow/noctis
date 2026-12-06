@@ -150,6 +150,7 @@ group "default" {
     "cisco-wsma-mock",
     "citrix-nfuse-mock",
     "civicrm-mock",
+    "clanlite-mock",
     "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
@@ -2439,6 +2440,15 @@ target "civicrm-mock" {
   context    = "../docker/civicrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/civicrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clanlite-mock" {
+  name       = "clanlite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clanlite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clanlite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
