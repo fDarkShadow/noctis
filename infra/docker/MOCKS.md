@@ -1801,6 +1801,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phprecipebook-mock
 - phprecipebook/CVE-2009-4883
 
+## phptraverse-mock
+- phptraverse/CVE-2009-4085
+
 ## phptroubleticket-mock
 - phptroubleticket/CVE-2010-1089
 

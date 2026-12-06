@@ -583,6 +583,7 @@ group "default" {
     "phpnagios-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
+    "phptraverse-mock",
     "phptroubleticket-mock",
     "phpunit-mock",
     "phpwiki-mock",
@@ -6045,6 +6046,15 @@ target "phprecipebook-mock" {
   context    = "../docker/phprecipebook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phprecipebook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phptraverse-mock" {
+  name       = "phptraverse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phptraverse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phptraverse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
