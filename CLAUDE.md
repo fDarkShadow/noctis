@@ -188,6 +188,17 @@ YAML feeds must not redefine `port:` or `scheme:` in their `vars:` section — t
 ### `tcp_connect` and HTTPS
 `tcp_connect` auto-detects TLS from `{{scheme}}`: when the matched service is `https`, the raw TCP connection is wrapped in TLS (self-signed certs are accepted via `NoCertVerifier`). No change needed in the YAML — the same step works for both HTTP and HTTPS targets.
 
+### Legacy TLS servers (TLS 1.0/1.1, static-RSA key exchange)
+rustls (the default stack) has no RSA key exchange and no TLS 1.0/1.1. When its handshake
+fails, the engine reconnects and retries with OpenSSL at security level 0 (`src/checks/legacy_tls.rs`,
+#2446): `tcp_connect`, `tcp_dialogue`, `tcp_open` with TLS, `tls_check`, and `http_request`
+steps with `tls_insecure: true` (the legacy path never checks certificates). `tcp_starttls`
+has no retry (the cleartext prelude cannot be replayed). Both stacks report
+`protocol_version` as `TLSv1_0`…`TLSv1_3`; on the legacy path `cipher_suite` is the IANA
+name (`TLS_RSA_WITH_AES_128_GCM_SHA256`). `tls_check` now also reports a server whose
+certificate fails verification (`cert_valid: false`) instead of erroring. CI mocks speak
+modern TLS, so this path is covered by unit tests (`legacy_tls::test_server`).
+
 ## YAML feed conventions
 
 ### Required structure

@@ -83,6 +83,17 @@ hmac = "0.13"
 flate2 = "1.1"
 tar = { version = "0.4.46", default-features = false }
 
+# Legacy TLS fallback (#2446): rustls has no static-RSA key exchange and no
+# TLS 1.0/1.1, so handshakes that rustls cannot complete are retried with
+# OpenSSL (already linked through libssh2-sys) at security level 0; HTTP over
+# such a connection goes through hyper directly.
+openssl = "0.10.82"
+tokio-openssl = "0.6.5"
+bytes = "1.12.2"
+http-body-util = "0.1.5"
+hyper = { version = "1.13.0", features = ["client", "http1"] }
+hyper-util = { version = "0.1.21", features = ["tokio"] }
+
 [profile.release]
 opt-level = 3
 lto = true
