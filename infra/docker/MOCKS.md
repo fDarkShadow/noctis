@@ -3665,6 +3665,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeuscart-mock
 - zeuscart/CVE-2009-4940
+- zeuscart/CVE-2015-2184
 
 ## zeuscms-mock
 - zeuscms/CVE-2010-0680
