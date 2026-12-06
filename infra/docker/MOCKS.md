@@ -330,6 +330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## carel-pcoweb-telnet-mock
 - carel-pcoweb/CVE-2019-13553
 
+## carello-mock
+- carello/carello-vbexe-command-execution
+
 ## cassandra-mock
 - general/cassandra-no-auth
 
@@ -457,6 +460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
+
+## comersus-0681-mock
+- comersus/CVE-2004-0681
 
 ## comicshout-mock
 - comicshout/CVE-2008-6425
@@ -590,6 +596,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## deonix-web-templates-mock
 - deonix-web-templates/CVE-2007-5233
+
+## desknow-mock
+- desknow/CVE-2005-0332
 
 ## devana-mock
 - devana/CVE-2010-2673
@@ -814,6 +823,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exchange-mock
 - exchange/CVE-2021-26855
+
+## exchange-xexch50-mock
+- exchange/CVE-2003-0714
 
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
@@ -1537,6 +1549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## measuresoft-scadapro-mock
 - measuresoft-scadapro/scadapro-service-multiple-vulns
 
+## mediahouse-statistics-server-mock
+- mediahouse-statistics-server/CVE-2000-0776
+
 ## memcached-mock
 - general/memcached-udp-exposed
 
@@ -1730,6 +1745,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nette-mock
 - nette/CVE-2020-15227
+
+## netwin-webnews-mock
+- netwin-webnews/CVE-2002-0290
 
 ## nextjs-mock
 - nextjs/CVE-2025-29927
@@ -2017,6 +2035,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-quick-arcade-mock
 - php-quick-arcade/php-quick-arcade-sqli-xss
 
+## php-version-mock
+- php/php-mail-function-injection
+
 ## phpaacms-mock
 - phpaacms/phpaacms-id-sqli
 
@@ -2117,6 +2138,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## planex-mock
 - planex/CVE-2017-12574
+
+## playsms-mock
+- playsms/CVE-2004-2263
 
 ## pligg-mock
 - pligg/CVE-2010-2577
@@ -2302,6 +2326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagull-mock
 - seagull/CVE-2010-3212
+
+## selena-sol-guestbook-mock
+- selena-sol-guestbook/CVE-1999-0237
 
 ## sendmail-mock
 - sendmail/CVE-1999-0095
@@ -2555,6 +2582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sugarcrm-mock
 - sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion
+
+## sunftp-mock
+- sunftp/CVE-2000-0856
 
 ## sunny-webbox-mock
 - sunny-webbox/CVE-2015-3964
@@ -2853,6 +2883,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webalizer-mock
 - webalizer/CVE-2001-0835
+
+## webapp-mock
+- webapp/CVE-2005-1628
+
+## webdiscount-eshop-mock
+- webdiscount-eshop/CVE-2001-1014
 
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
