@@ -375,6 +375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## canon-11692-mock
 - canon/CVE-2018-11692
 
+## canon-4613-mock
+- canon/CVE-2013-4613
+
 ## canon-lbp6030w-mock
 - canon/CVE-2018-12049
 
