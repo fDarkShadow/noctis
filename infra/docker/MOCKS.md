@@ -807,6 +807,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## eftp-mock
 - eftp/CVE-2001-1109
+- eftp/CVE-2001-1112
 
 ## egroupware-mock
 - egroupware/CVE-2010-3313
