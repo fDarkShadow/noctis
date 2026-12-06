@@ -18,7 +18,7 @@ a*b, CONCAT(), null); "-- ", "#" and "/*" comments end the statement.
 PHPWT_MODE:
   vuln     — the code above (1.4.x).
   patched  — 1.5.0: forum/msg cast with intval(), act=split needs a moderator (anonymous →
-             no form, "not allowed" text).
+             empty page body, no form).
   reflect  — (TN) a fixed install whose template echoes the raw forum / msg values verbatim
              into the page (search title, hidden input, split field) without running them.
 PHPWT_DIR (default /phpwebthings) is where forum.php is served ("/" = web root).
@@ -141,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def split_form(self, msg, forum):
         if MODE == "patched":
-            return "<div class=\"centerboxtitle\">Forum</div>You are not allowed to do this."
+            return ""  # 1.5.0: non-moderator → the case breaks without output
         if MODE == "vuln":
             try:
                 title = run_where(MSGS, 14, 5, msg + " AND forum = " + forum) or ""

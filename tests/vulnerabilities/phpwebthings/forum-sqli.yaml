@@ -131,7 +131,7 @@ steps:
     port: "{{port}}"
     tls_insecure: true
     timeout_secs: 15
-    condition: 'msg_hit == "" && (forum_hit != "" || (f_resp.status > 0 && f_resp.status != 404))'
+    condition: 'msg_hit == "" && f_resp.status > 0 && f_resp.status != 404'
     store_as: m_resp
 
   - id: check-msg
