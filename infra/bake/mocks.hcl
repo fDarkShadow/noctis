@@ -120,6 +120,7 @@ group "default" {
     "campaign-enterprise-mock",
     "campsite-mock",
     "canon-11692-mock",
+    "canon-4613-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
     "carel-pcoweb-telnet-mock",
@@ -2171,6 +2172,15 @@ target "canon-11692-mock" {
   context    = "../docker/canon-11692-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/canon-11692-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "canon-4613-mock" {
+  name       = "canon-4613-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/canon-4613-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/canon-4613-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
