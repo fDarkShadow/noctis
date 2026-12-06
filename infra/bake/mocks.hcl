@@ -398,6 +398,7 @@ group "default" {
     "idealbb-mock",
     "igss-dataserver-mock",
     "imap-mock",
+    "impresspages-mock",
     "includer-mock",
     "infoblox-netmri-mock",
     "infusionsoft-gravityforms-mock",
@@ -4629,6 +4630,15 @@ target "imap-mock" {
   context    = "../docker/imap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/imap-mock:${variant}"]
+}
+
+target "impresspages-mock" {
+  name       = "impresspages-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/impresspages-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/impresspages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "includer-mock" {
