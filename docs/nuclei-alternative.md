@@ -77,7 +77,7 @@ And the noctis feed:
 
 {% raw %}
 ```yaml
-uid: 7f3d1b9a-4c62-4e8d-9a07-2b5e6c1f84d0
+uid: 35493c59-e757-4936-a7b0-00f1f650fd19   # a UUID v4 of your own
 name: "Elasticsearch exposed without authentication"
 cves: []
 category: exposure
