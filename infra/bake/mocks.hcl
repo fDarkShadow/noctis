@@ -615,6 +615,7 @@ group "default" {
     "roundcube-mock",
     "rsync-mock",
     "rtwebalbum-mock",
+    "ruby-webrick-mock",
     "ruckus-unleashed-mock",
     "safenet-sas-owa-mock",
     "sahana-mock",
@@ -6305,6 +6306,15 @@ target "rtwebalbum-mock" {
   context    = "../docker/rtwebalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rtwebalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ruby-webrick-mock" {
+  name       = "ruby-webrick-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruby-webrick-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruby-webrick-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
