@@ -794,6 +794,7 @@ group "default" {
     "sendcard-mock",
     "sendmail-mock",
     "seowonintech-mock",
+    "serendipity-2762-mock",
     "serendipity-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
@@ -8122,6 +8123,15 @@ target "seowonintech-mock" {
   context    = "../docker/seowonintech-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seowonintech-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serendipity-2762-mock" {
+  name       = "serendipity-2762-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serendipity-2762-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serendipity-2762-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
