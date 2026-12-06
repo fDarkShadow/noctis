@@ -935,6 +935,7 @@
   "solarwinds-fsm/CVE-2015-2284.yaml": "05e9e443a3f04eef0a1aee89ce2452573d8aca9016b830c57560b8894975e702",
   "solarwinds-srm/CVE-2016-4350.yaml": "141b883f1141d49c9db700f2b967370e0304590f8c5e681ced1a7e4b5b3a02d3",
   "sollae/CVE-2018-12924.yaml": "b5ddda66d15c13b35e1342025f64030a380e080b6c8b7ca6da87a9a50307822f",
+  "sonicwall-gms/CVE-2011-5169.yaml": "1fab4f34681e6f5fee85042e824daff189002b79a17e23c468d884263036778b",
   "sonicwall-gms/gms-appliance-auth-bypass-upload.yaml": "b73528d16a9c308a78223e45f2e0bca81ea43dde3af38cda8134a9153b91ae45",
   "sonicwall-sma/CVE-2021-20038.yaml": "e35157a7376cbd7cad5925734d3f6bbeaf8567e230594763495b0cbd1815ae24",
   "sonicwall-sma/CVE-2024-38475.yaml": "d0097eea4b675e951a6895bc1bcf89ccb7ec5e64a68c891bd6878e623fc01551",
