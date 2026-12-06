@@ -23,6 +23,8 @@ Environment:
                      keeps the connection open. Past 220 buffered bytes the
                      real process overflows its stack buffer: the mock then
                      drops the connection (the feed never sends that much).
+                     This is a 32-bit pptpd: a 64-bit build gets EFAULT from
+                     read() and closes like a fixed release.
   PPTP_MODE=patched  fixed releases: a length <= 10 or > 220 loses sync and
                      the control connection is closed at once.
   PPTP_VENDOR        vendor string of the reply (default "linux").
