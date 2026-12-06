@@ -106,6 +106,7 @@ group "default" {
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
     "carel-pcoweb-telnet-mock",
+    "carello-mock",
     "cassandra-mock",
     "cctiddly-mock",
     "centreon-mock",
@@ -1925,6 +1926,15 @@ target "carel-pcoweb-telnet-mock" {
   context    = "../docker/carel-pcoweb-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/carel-pcoweb-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "carello-mock" {
+  name       = "carello-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/carello-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/carello-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

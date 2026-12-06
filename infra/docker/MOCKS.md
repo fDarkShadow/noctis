@@ -330,6 +330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## carel-pcoweb-telnet-mock
 - carel-pcoweb/CVE-2019-13553
 
+## carello-mock
+- carello/carello-vbexe-command-execution
+
 ## cassandra-mock
 - general/cassandra-no-auth
 

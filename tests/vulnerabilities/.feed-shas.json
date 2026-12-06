@@ -112,6 +112,7 @@
   "canon/CVE-2018-11711.yaml": "18efc9ea50d68e1598392ef1e5be8dd4e00f1793e81f31efa173eac0777045ff",
   "canon/CVE-2018-12049.yaml": "8af48addf3fd91d1af63e555a759f316c9c3f6964a06e978f8ee2296fb4bc970",
   "carel-pcoweb/CVE-2019-13553.yaml": "840c1fc4ee15b3daa5d4ab218c6623fb501450f515199072861b5dada913f6b0",
+  "carello/carello-vbexe-command-execution.yaml": "b73918919aedf7520ebe39b5dfb556b0a77e444bab6dbbc257c79479ceb0578b",
   "cctiddly/CVE-2008-5949.yaml": "ca245984c2d64c64da7820291d6351f4fe0f89bb55aa90edbb17c8332326a352",
   "centreon/CVE-2014-3828.yaml": "2f5443c276034d64beb71f85a9fc9097de166dc0f7fe87e5402fb765e29a9041",
   "centrestack/CVE-2025-30406.yaml": "bfbeb6f067451f42b318c2ae24ab92dd2a7a0a86272c6e35489726d954c1bfc6",
