@@ -107,7 +107,9 @@ marked `requires_credentials: true` is skipped when no credentials are sent.
 > Credentials are write-only. They never appear in `GET /scans`, webhook payloads or `Debug`
 > output, and password / token values are replaced by `<redacted>` in findings and engine
 > logs, including their lowercase hex and percent-encoded forms and the Basic-auth base64 of
-> `username:password`. Other encodings a feed builds itself are not recognised.
+> `username:password`. Other encodings a feed builds itself are not recognised. A secret
+> under 8 bytes (a default password such as `admin`) is masked only as a whole token,
+> so `administrator` stays readable.
 
 ### Findings
 

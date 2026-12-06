@@ -612,7 +612,8 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
   (path/body/send…) errors when the request had no password. Password/token values (literal, lowercase hex,
   percent-encoded, and the Basic-auth base64 of `user:pass`) are replaced by `<redacted>` in every finding
   field, engine log line and step error; other encodings are not recognised, so never put credentials or
-  derived values in `evidence:`. Very short passwords also mask unrelated matching text. In an inventory, pass them with `noctis_credentials: {username: …,
+  derived values in `evidence:`. Only the values a template substitutes are redacted, never the feed's own
+  words, and a secret under 8 bytes (`admin`) is masked only as a whole token (`administrator` stays). In an inventory, pass them with `noctis_credentials: {username: …,
   password: …}` on the host — the `common_docker` role adds `credentials` to POST /scans and
   `no_log`s those tasks.
 - **`cves: []` empty is valid and normal** — don't invent a placeholder CVE ID for a misconfiguration/heuristic check. `category:` is the classifier for 0-CVE feeds, not `cves`.

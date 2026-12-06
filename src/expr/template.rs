@@ -36,6 +36,64 @@ pub fn interpolate_lenient(template: &str, vars: &HashMap<String, serde_json::Va
     interpolate(template, vars).unwrap_or_else(|_| template.to_string())
 }
 
+/// Like [`interpolate_lenient`], but passes each substituted value through
+/// `map` before it is inserted, leaving the template's literal text untouched.
+/// Used to redact credential secrets in finding text without masking words the
+/// feed author wrote (a password `admin` must not rewrite `/admin/admin.php`).
+/// Single pass: a substituted value is never re-scanned for placeholders.
+/// On an undefined variable the template is returned as-is, like the lenient form.
+pub fn interpolate_lenient_mapped(
+    template: &str,
+    vars: &HashMap<String, serde_json::Value>,
+    map: impl Fn(&str) -> String,
+) -> String {
+    let mut undefined = false;
+    let out = TEMPLATE_RE.replace_all(template, |cap: &regex::Captures| {
+        match resolve_path(cap[1].trim(), vars) {
+            Some(serde_json::Value::String(s)) => map(&s),
+            // Map each string inside an object / array before it is written
+            // out as JSON: the escapes (`\n` → `\\n`) would otherwise glue a
+            // secret to a word character or split it.
+            Some(other) => map_strings(&other, &map).to_string(),
+            None => {
+                undefined = true;
+                String::new()
+            }
+        }
+    });
+    if undefined {
+        template.to_string()
+    } else {
+        out.into_owned()
+    }
+}
+
+/// Apply `map` to every string (object keys included) inside a JSON value.
+fn map_strings(v: &serde_json::Value, map: &impl Fn(&str) -> String) -> serde_json::Value {
+    use serde_json::Value;
+    match v {
+        Value::String(s) => Value::String(map(s)),
+        Value::Array(a) => Value::Array(a.iter().map(|x| map_strings(x, map)).collect()),
+        Value::Object(o) => Value::Object(
+            o.iter()
+                .map(|(k, x)| (map(k), map_strings(x, map)))
+                .collect(),
+        ),
+        // A number leaf can spell a numeric password (`1234`): keep it as a
+        // number unless redaction changed its text.
+        Value::Number(n) => {
+            let text = n.to_string();
+            let mapped = map(&text);
+            if mapped == text {
+                v.clone()
+            } else {
+                Value::String(mapped)
+            }
+        }
+        other => other.clone(),
+    }
+}
+
 fn resolve_path(
     path: &str,
     vars: &HashMap<String, serde_json::Value>,
