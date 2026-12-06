@@ -11,6 +11,10 @@ POST /uploads/user   — Workhorse runs ExifTool on every uploaded file named *.
                        well-formed DjVu ANTa chunk. Fixed releases only pass real JPEG/TIFF
                        content to ExifTool: the patched mode never calls back. Both answer
                        422 (no logged-in user), as the real Rails controller does.
+
+GITLAB_MODE=fixed_shared_hash: a fixed 13.10.3 — no callback, but the same CSS hash
+as the vulnerable 13.10.x it patches; only gon.revision (sent with Accept: text/html,
+like real GitLab) tells it apart.
 """
 import os
 import re
@@ -21,17 +25,22 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocklib import serve
 
-VULN_MODE = os.environ.get("GITLAB_MODE", "vuln") == "vuln"
+MODE = os.environ.get("GITLAB_MODE", "vuln")
+VULN_MODE = MODE == "vuln"
 
 # A known-vulnerable CSS hash (GitLab 13.10.1, from the Nuclei template hash list)
 VULN_HASH = "015d088713b23c749d8be0118caeb21039491d9812c75c913f48d53559ab09df"
 # A hash that is NOT in the vulnerable list (patched release)
 PATCHED_HASH = "00000000000000000000000000000000000000000000000000000000deadbeef"
 
+# gon.revision = release commit: 13.10.1 (vuln), 13.10.3 (fixed, same CSS), 13.11.0
+REVISION = {"vuln": "c93927607f5", "fixed_shared_hash": "b1774ad36a9"}.get(MODE, "fe69f9a3841")
+
 CSRF_TOKEN = "mOckCsrfT0ken+noctis/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
 
 
-def _sign_in_html(css_hash):
+def _sign_in_html(css_hash, html_accept):
+    gon = f'gon.revision="{REVISION}";gon.gitlab_url="http://localhost";' if html_accept else ""
     return f"""<!DOCTYPE html>
 <html class="devise-layout-html">
 <head>
@@ -40,6 +49,11 @@ def _sign_in_html(css_hash):
   <link rel="stylesheet" media="all" href="/assets/application-{css_hash}.css" />
   <meta name="csrf-param" content="authenticity_token" />
   <meta name="csrf-token" content="{CSRF_TOKEN}" />
+  <script>
+//<![CDATA[
+window.gon={{}};{gon}
+//]]>
+</script>
 </head>
 <body class="ui-indigo login-page application navless">
   <div class="login-page">
@@ -116,8 +130,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/users/sign_in":
-            css_hash = VULN_HASH if VULN_MODE else PATCHED_HASH
-            self._send(200, _sign_in_html(css_hash),
+            css_hash = VULN_HASH if MODE in ("vuln", "fixed_shared_hash") else PATCHED_HASH
+            html_accept = "text/html" in (self.headers.get("Accept") or "")
+            self._send(200, _sign_in_html(css_hash, html_accept),
                        extra=[("Set-Cookie", "_gitlab_session=0123456789abcdef0123456789abcdef; path=/; HttpOnly")])
         else:
             self._send(404, b"Not Found", content_type="text/plain")
