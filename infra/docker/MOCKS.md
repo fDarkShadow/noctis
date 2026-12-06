@@ -915,6 +915,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## foscam-mock
 - foscam/CVE-2013-2560
 
+## foxweb-mock
+- foxweb/CVE-2003-0762
+
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
