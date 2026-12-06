@@ -923,6 +923,7 @@
   "CVE-2014-2951": {"primary":[],"secondary":[]},
   "CVE-2014-2955": {"primary":[],"secondary":[]},
   "CVE-2014-2962": {"primary":[],"secondary":[]},
+  "CVE-2014-3080": {"primary":[],"secondary":[]},
   "CVE-2014-3120": {"primary":[8.1],"secondary":[8.1]},
   "CVE-2014-3206": {"primary":[9.8],"secondary":[]},
   "CVE-2014-3418": {"primary":[],"secondary":[]},
