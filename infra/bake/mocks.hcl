@@ -497,6 +497,7 @@ group "default" {
     "microsoft-iis-0500-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-7269-mock",
+    "microsoft-iis-htr-mock",
     "microsoft-iis-w3who-mock",
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
@@ -5392,6 +5393,15 @@ target "microsoft-iis-7269-mock" {
   context    = "../docker/microsoft-iis-7269-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-7269-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-iis-htr-mock" {
+  name       = "microsoft-iis-htr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-htr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-htr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

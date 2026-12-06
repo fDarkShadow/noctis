@@ -1,0 +1,10 @@
+---
+- name: "iis-htr-source-fragment-disclosure — Microsoft IIS .htr source fragment disclosure (CVE-2000-0457, CVE-2000-0630)"
+  hosts: iis_htr_frag
+  gather_facts: false
+  vars:
+    cve_id: "iis-htr-source-fragment-disclosure"
+    expected_cves: ["CVE-2000-0457", "CVE-2000-0630"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/iis-htr-source-fragment-disclosure.yaml"
+  roles:
+    - common_docker
