@@ -299,6 +299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## belkin-mock
 - belkin/CVE-2014-2962
 
+## berta-cms-mock
+- berta-cms/CVE-2015-2780
+
 ## beward-mock
 - beward/CVE-2025-34042
 

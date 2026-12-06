@@ -96,6 +96,7 @@ group "default" {
     "barracuda-mock",
     "bblog-mock",
     "belkin-mock",
+    "berta-cms-mock",
     "beward-mock",
     "beyondtrust-mock",
     "bigip-22986-mock",
@@ -2039,6 +2040,15 @@ target "belkin-mock" {
   context    = "../docker/belkin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/belkin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "berta-cms-mock" {
+  name       = "berta-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/berta-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/berta-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
