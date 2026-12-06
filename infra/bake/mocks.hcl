@@ -614,6 +614,7 @@ group "default" {
     "microsoft-ssrs-mock",
     "mikrotik-winbox-mock",
     "milesight-mock",
+    "milw0rm-clone-mock",
     "minio-mock",
     "minishare-mock",
     "mirth-connect-mock",
@@ -6663,6 +6664,15 @@ target "milesight-mock" {
   context    = "../docker/milesight-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/milesight-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "milw0rm-clone-mock" {
+  name       = "milw0rm-clone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/milw0rm-clone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/milw0rm-clone-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
