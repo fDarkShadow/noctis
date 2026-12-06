@@ -143,6 +143,7 @@
   "cmsqlite/CVE-2010-2095.yaml": "94d919d59a8c1ed5c76337b6d2c46488e032bb5830320f6b855fdfdd5afd27d4",
   "cmsqlite/CVE-2010-2096.yaml": "5c7d5f6b04e4e52106bcf1c64de8ee7b44c3fcb855979588a6523bfcab21f014",
   "cobalt-raq/CVE-2002-1361.yaml": "c6b9d195808827f293eb0ca905a6e8fad3a3d80bae4592be2fe124c59c26100c",
+  "cobalt-raq/cgiwrap-cross-site-access.yaml": "e251f784e0dbb34f37ee61a1ed480f73baee2235cf7e12765f81e0be20be10d2",
   "codesys/codesys-runtime-unauthenticated-shell.yaml": "156372537859dc3ea403fb95ebcfacc810fea740a6bb6e8c03feb53f7768f49b",
   "cohu/CVE-2017-8860.yaml": "ce6963d04c7643d08122a99e9e2556914e1f29809530e865b1923f3ba0781ca6",
   "coldfusion/CVE-2009-3960.yaml": "e1d1fc7cd76cdf84fb3cf29ab9e31200023d5a60514266b5caf57542acbf633c",

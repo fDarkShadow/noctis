@@ -413,6 +413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
 
+## cobalt-raq-cgiwrap-mock
+- cobalt-raq/cgiwrap-cross-site-access
+
 ## cobalt-raq-mock
 - cobalt-raq/CVE-2002-1361
 
