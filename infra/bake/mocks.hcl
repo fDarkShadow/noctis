@@ -164,6 +164,7 @@ group "default" {
     "comicshout-mock",
     "community-cms-mock",
     "commvault-mock",
+    "compaq-wbem-mock",
     "confluence-26084-mock",
     "confluence-3396-mock",
     "confluence-8398-mock",
@@ -2497,6 +2498,15 @@ target "commvault-mock" {
   context    = "../docker/commvault-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/commvault-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "compaq-wbem-mock" {
+  name       = "compaq-wbem-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/compaq-wbem-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/compaq-wbem-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -511,6 +511,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## commvault-mock
 - commvault/CVE-2025-34028
 
+## compaq-wbem-mock
+- compaq-wbem/CVE-2001-0374
+
 ## confluence-26084-mock
 - confluence/CVE-2021-26084
 
