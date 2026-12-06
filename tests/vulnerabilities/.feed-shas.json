@@ -388,6 +388,7 @@
   "hp-data-protector/CVE-2016-2004.yaml": "3311c62d8b55a18c8cb304c3e0089c06a4afd220b13e00956f3e741d149fa5d4",
   "hp-data-protector/hp-data-protector-exec-bar-rce.yaml": "d185905289471256125db51f11b8f95d1d43c86bd0b88cbe9da99c409821caf4",
   "hp-ovpi/CVE-2011-0276.yaml": "8ff670082957156c2fe0f5e062965c44ed1a7b209a3d7f9a8fad3efaa1e663d2",
+  "hp-printers/CVE-2002-1048.yaml": "afc390da46b74dae3dc14202fb0a70130dc349b027a4d34d86adeb62d9922206",
   "hp-printers/CVE-2013-4807.yaml": "e698ae3f1a6e8b539d4fc073d418cccec4b9ba1ec8758e7e6d60ecc81e6e4684",
   "hp-printers/CVE-2017-2741.yaml": "d7ec0a8076e265f202400f6fc3eff648b70127c20fd2f53257abd94c90ba1eb9",
   "hp-saniq/CVE-2012-2986.yaml": "c0b0143684a38d8c01a4d1dbe2b28a730d045b606e89f6b5d37a6e8bf36d8fbc",
