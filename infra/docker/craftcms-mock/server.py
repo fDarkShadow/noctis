@@ -2,7 +2,7 @@
 """Craft CMS mock for CVE-2025-32432 (assets/generate-transform object injection).
 
 Models the real request flow:
-  * GET /index.php?p=admin/actions/assets/generate-transform -> 400 CP error page
+  * GET /index.php?p=admin/actions/assets/generate-transform -> 500 CP error page
     ("Request missing required body param") carrying window.Craft's
     "csrfTokenValue", with two Set-Cookie headers (CRAFT_CSRF_TOKEN, then
     CraftSessionId: http_request keeps only the last one, so a feed must read them all).
@@ -93,7 +93,7 @@ class Handler(BaseHTTPRequestHandler):
                 "</head><body><h1>Bad Request</h1><p>Request missing required body param.</p></body></html>"
             )
             self._send(
-                400,
+                500,  # ServerErrorHttpException wraps the missing-param BadRequest
                 page,
                 ct="text/html; charset=UTF-8",
                 cookies=(
