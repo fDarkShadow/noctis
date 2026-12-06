@@ -211,6 +211,8 @@
   "CVE-2004-2181": {"primary":[],"secondary":[]},
   "CVE-2004-2207": {"primary":[],"secondary":[]},
   "CVE-2004-2208": {"primary":[],"secondary":[]},
+  "CVE-2013-5639": {"primary":[],"secondary":[]},
+  "CVE-2013-7368": {"primary":[],"secondary":[]},
   "CVE-2004-2209": {"primary":[],"secondary":[]},
   "CVE-2004-2232": {"primary":[],"secondary":[]},
   "CVE-2004-2263": {"primary":[],"secondary":[]},
@@ -714,6 +716,7 @@
   "CVE-2013-0724": {"primary":[],"secondary":[]},
   "CVE-2013-1412": {"primary":[],"secondary":[]},
   "CVE-2013-1453": {"primary":[],"secondary":[]},
+  "CVE-2013-4878": {"primary":[],"secondary":[]},
   "CVE-2013-6936": {"primary":[],"secondary":[]},
   "CVE-2013-10033": {"primary":[],"secondary":[]},
   "CVE-2013-10043": {"primary":[],"secondary":[]},
@@ -1729,5 +1732,6 @@
   "CVE-2013-7190": {"primary":[],"secondary":[]},
   "CVE-2013-7433": {"primary":[6.1],"secondary":[]},
   "CVE-2013-7429": {"primary":[9.8],"secondary":[]},
-  "CVE-2013-3082": {"primary":[],"secondary":[]}
+  "CVE-2013-3082": {"primary":[],"secondary":[]},
+  "CVE-2013-6875": {"primary":[],"secondary":[]}
 }

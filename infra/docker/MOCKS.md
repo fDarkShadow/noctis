@@ -116,6 +116,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alefmentor-mock
 - alefmentor/CVE-2009-4256
 
+## alienvault-ossim-5967-mock
+- alienvault-ossim/CVE-2013-5967
+
 ## alienvault-ossim-7955-mock
 - alienvault-ossim/CVE-2016-7955
 
@@ -1173,6 +1176,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gnat-tgp-mock
 - gnat-tgp/CVE-2010-1272
 
+## gnew-mock
+- gnew/gnew-2013-1-traversal-xss
+
 ## goahead-mock
 - goahead/CVE-2017-17562
 
@@ -1905,6 +1911,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - n8n/CVE-2025-68613
 
 ## nagios-xi-mock
+- nagios-xi/CVE-2013-6875
 - nagios-xi/CVE-2018-10735
 
 ## nakivo-mock
@@ -2451,6 +2458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## playsms-mock
 - playsms/CVE-2004-2263
+
+## plesk-4878-mock
+- plesk/CVE-2013-4878
 
 ## pligg-mock
 - pligg/CVE-2010-2577

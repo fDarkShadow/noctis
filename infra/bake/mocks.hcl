@@ -38,6 +38,7 @@ group "default" {
     "alcatel-speedtouch-mock",
     "alchemy-eye-mock",
     "alefmentor-mock",
+    "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
@@ -370,6 +371,7 @@ group "default" {
     "glassfish-mock",
     "glfusion-mock",
     "gnat-tgp-mock",
+    "gnew-mock",
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
@@ -782,6 +784,7 @@ group "default" {
     "pixie-cms-mock",
     "planex-mock",
     "playsms-mock",
+    "plesk-4878-mock",
     "pligg-mock",
     "poll-it-mock",
     "polyfill-cdn-mock",
@@ -1469,6 +1472,15 @@ target "alefmentor-mock" {
   context    = "../docker/alefmentor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alefmentor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alienvault-ossim-5967-mock" {
+  name       = "alienvault-ossim-5967-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienvault-ossim-5967-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienvault-ossim-5967-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4435,6 +4447,15 @@ target "gnat-tgp-mock" {
   context    = "../docker/gnat-tgp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gnat-tgp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gnew-mock" {
+  name       = "gnew-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gnew-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gnew-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8098,6 +8119,15 @@ target "playsms-mock" {
   context    = "../docker/playsms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/playsms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plesk-4878-mock" {
+  name       = "plesk-4878-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-4878-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-4878-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
