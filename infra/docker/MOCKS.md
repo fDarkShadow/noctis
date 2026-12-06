@@ -1767,6 +1767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpmyrecipes/CVE-2014-9347
 - phpmyrecipes/CVE-2014-9440
 
+## phpraincheck-mock
+- phpraincheck/CVE-2010-1538
+
 ## phprecipebook-mock
 - phprecipebook/CVE-2009-4883
 
