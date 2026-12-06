@@ -22,6 +22,8 @@ QUIXPLORER_MODE:
              same vulnerable login page at /quixplorer/index.php only.
   magicquotes  QuiXplorer 2.5.8 (no stripslashes) under PHP magic_quotes_gpc:
              the reflected quote comes back as \" — still a breakout.
+  old23 / old22  QuiXplorer 2.3 / 2.2 (CVE-2011-5005 version feed): the 2.4-style
+             page with footer "QuiXplorer 2.3" / "QuiXplorer 2.2".
   patched    a QuiXplorer whose make_link() HTML-escapes the query values
              (htmlspecialchars): the payload comes back as &quot;&gt;&lt;...
   static     a QuiXplorer page that always prints the fixed string
@@ -40,6 +42,7 @@ from mocklib import serve
 MODE = os.environ.get("QUIXPLORER_MODE", "patched")
 PATHS = ("/src/index.php", "/quixplorer/src/index.php")
 FLAT_PATHS = ("/quixplorer/index.php",)
+OLD_VERSIONS = {"old23": "2.3", "old22": "2.2"}
 
 HEAD = """<HTML lang="en" dir="ltr">
 <HEAD>
@@ -134,6 +137,8 @@ class Handler(BaseHTTPRequestHandler):
         body = HEAD.format(title="Login") + LOGIN.format(link=link)
         if MODE == "vuln24":
             body += FOOTER24
+        elif MODE in OLD_VERSIONS:
+            body += FOOTER24.replace("QuiXplorer 2.4.3", "QuiXplorer " + OLD_VERSIONS[MODE])
         else:
             body += FOOTER25.format(login='<small> - <a href="%s">LOGIN</a></small>' % link)
         self._send(200, body)

@@ -2406,6 +2406,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quicksilver-forums/CVE-2008-7064
 
 ## quixplorer-mock
+- quixplorer/CVE-2011-5005
 - quixplorer/CVE-2013-1642
 
 ## rails-mock
