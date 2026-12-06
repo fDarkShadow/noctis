@@ -1051,6 +1051,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freenas/CVE-2010-20059
 
 ## freepbx-mock
+- freepbx/CVE-2012-4870
 - freepbx/CVE-2014-1903
 - freepbx/CVE-2014-7235
 
