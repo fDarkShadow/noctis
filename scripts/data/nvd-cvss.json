@@ -1107,6 +1107,7 @@
   "CVE-2017-7886": {"primary":[9.8],"secondary":[]},
   "CVE-2017-7887": {"primary":[6.1],"secondary":[]},
   "CVE-2017-7888": {"primary":[9.8],"secondary":[]},
+  "CVE-2017-7909": {"primary":[9.8],"secondary":[]},
   "CVE-2017-7921": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2017-7925": {"primary":[9.8],"secondary":[]},
   "CVE-2017-7927": {"primary":[7.3],"secondary":[]},

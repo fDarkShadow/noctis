@@ -19,6 +19,7 @@ group "default" {
     "adobe-aem-mock",
     "adpeeps-mock",
     "advanced-guestbook-mock",
+    "advantech-mesr901-mock",
     "advantech-mock",
     "agora-mock",
     "aihs-mock",
@@ -1238,6 +1239,15 @@ target "advanced-guestbook-mock" {
   context    = "../docker/advanced-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advanced-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advantech-mesr901-mock" {
+  name       = "advantech-mesr901-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advantech-mesr901-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advantech-mesr901-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
