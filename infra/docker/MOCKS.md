@@ -1819,6 +1819,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-reports-3153-mock
 - oracle-reports/CVE-2012-3153
 
+## oracle-web-listener-mock
+- oracle-web-listener/CVE-2000-0169
+
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
 

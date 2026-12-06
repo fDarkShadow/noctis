@@ -578,6 +578,7 @@ group "default" {
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
+    "oracle-web-listener-mock",
     "orange-livebox-mock",
     "ortro-mock",
     "oscommerce-mock",
@@ -6082,6 +6083,15 @@ target "oracle-reports-3153-mock" {
   context    = "../docker/oracle-reports-3153-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-reports-3153-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-web-listener-mock" {
+  name       = "oracle-web-listener-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-web-listener-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-web-listener-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
