@@ -1724,6 +1724,7 @@ target "bluekeep-mock" {
   context    = "../docker/bluekeep-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluekeep-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "boa-camera-mock" {
