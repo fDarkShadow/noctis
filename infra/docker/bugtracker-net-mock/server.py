@@ -5,7 +5,8 @@ BTNET_MODE=vuln    3.4.3: search.aspx copies a text custom field straight into
                    "[col] like '%<value>%'" (CVE-2010-3188).
 BTNET_MODE=patched 3.4.4: same page, single quotes doubled first.
 BTNET_DIR          install directory ("" = web root, e.g. "/btnet").
-BTNET_VERSION      override the about.html version line ("" = no version).
+BTNET_VERSION      override the about.html version line ("" = no version;
+                   patched + "3.4.3 …" = search.aspx fixed by hand).
 
 The search query really runs on an in-memory SQLite copy of the bugs table,
 with the WHERE clause wrapped the way Util.alter_sql_per_project_permissions
@@ -203,7 +204,9 @@ class Handler(BaseHTTPRequestHandler):
                 if not VULN_MODE:
                     cust = cust.replace("'", "''")   # the 3.4.4 fix
                 clauses.append(" [my cust] like '%" + cust + "%'\n")
-        where = (" where " + " and ".join(clauses)) if clauses else ""
+        # build_where joins with "and" only when the and_or radio says so
+        joiner = " and " if form.get("and_or", [""])[0] == "and" else " or "
+        where = (" where " + joiner.join(clauses)) if clauses else ""
         sql = "select bg_id, bg_short_desc from bugs" + where + " order by bg_id desc"
         # Util.alter_sql_per_project_permissions (non-admin user)
         wpos = sql.upper().find("WHERE")
