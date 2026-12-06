@@ -26,6 +26,11 @@
 #     rejection (no reply, error page) → QoD 75. Control also redirected to admin.php →
 #     separate QoD 50 hint without CVE (a login that admits anyone is not this bug).
 #   - Also tries /ProQuiz, /quiz and the web root.
+# Also counted as a login: a 200 page with "headers already sent" (display_errors on,
+# no output buffering: 1.0 prints notices before header()) that keeps the
+# "New Session Started" message, which a POST only leaves when a row matched.
+# Known limit: an empty pq_admin table (no administrator) gives no row for any
+# condition — nothing to bypass then. The installer always creates one.
 # No version fallback: the admin page shows no version, and an install whose quotes are
 # escaped (magic_quotes_gpc) is not exploitable — reporting it would be a false positive.
 # The requests are login attempts with random user names; at most a session is opened as
@@ -185,7 +190,17 @@ steps:
     action: script
     code: |
       fn admitted(r) {
-        if type_of(r) != "map" || r.status < 300 || r.status > 399 { return false; }
+        if type_of(r) != "map" { return false; }
+        // display_errors + no output buffering: a notice printed before header()
+        // loses the redirect, but the page still shows the session-started message
+        // that only a matching row leaves in place after a POST.
+        if r.status == 200 && type_of(r.body) == "string" {
+          return ereg("This is the Admin Panel of TRDC\\.IN", r.body)
+            && ereg("New Session Started", r.body)
+            && ereg("headers already sent", r.body)
+            && !ereg("No Admin with such a Username", r.body);
+        }
+        if r.status < 300 || r.status > 399 { return false; }
         let h = r.headers;
         if type_of(h) != "map" { return false; }
         let loc = h["location"];
@@ -226,7 +241,7 @@ steps:
         description: "The ProQuiz administration login (admin/index.php) concatenates the username field into its SQL query, so an unauthenticated attacker bypasses the password check and opens an administrator session."
         confidence_delta: 0.65
         qod: 97
-        evidence: "ProQuiz admin panel at {{dir}}/admin/index.php: POST with username ending in ' or {{rv.n}}={{rv.n}}-- - answered status {{v.us}} with a redirect to admin.php; the same login with the false condition {{rv.n}}={{rv.f}} was refused (\"No Admin with such a Username\")."
+        evidence: "ProQuiz admin panel at {{dir}}/admin/index.php: POST with username ending in ' or {{rv.n}}={{rv.n}}-- - answered status {{v.us}} and logged in (redirect to admin.php, or the session-started page after a \"headers already sent\" warning); the same login with the false condition {{rv.n}}={{rv.f}} was refused (\"No Admin with such a Username\")."
         remediation: "ProQuiz 1.0 is no longer maintained and was never fixed: remove it, or restrict access to its admin/ directory to trusted users and change the login query to a prepared statement."
 
   - id: user-unconfirmed-control
@@ -241,7 +256,7 @@ steps:
         description: "The ProQuiz administration login (admin/index.php) concatenates the username field into its SQL query, so an unauthenticated attacker bypasses the password check and opens an administrator session."
         confidence_delta: 0.50
         qod: 75
-        evidence: "ProQuiz admin panel at {{dir}}/admin/index.php: POST with username ending in ' or {{rv.n}}={{rv.n}}-- - answered status {{v.us}} with a redirect to admin.php; the false-condition control login was not refused normally ({{v.uc}})."
+        evidence: "ProQuiz admin panel at {{dir}}/admin/index.php: POST with username ending in ' or {{rv.n}}={{rv.n}}-- - answered status {{v.us}} and logged in (redirect to admin.php, or the session-started page after a \"headers already sent\" warning); the false-condition control login was not refused normally ({{v.uc}})."
         remediation: "ProQuiz 1.0 is no longer maintained and was never fixed: remove it, or restrict access to its admin/ directory to trusted users and change the login query to a prepared statement."
 
   - id: pass-confirmed
@@ -256,7 +271,7 @@ steps:
         description: "The ProQuiz administration login (admin/index.php) concatenates the password field into its SQL query, so an unauthenticated attacker bypasses the password check and opens an administrator session."
         confidence_delta: 0.65
         qod: 97
-        evidence: "ProQuiz admin panel at {{dir}}/admin/index.php: POST with a random username and a password ending in ' or '{{rv.n}}'='{{rv.n}} answered status {{v.ps}} with a redirect to admin.php; the same login with the false condition '{{rv.n}}'='{{rv.f}} was refused (\"No Admin with such a Username\")."
+        evidence: "ProQuiz admin panel at {{dir}}/admin/index.php: POST with a random username and a password ending in ' or '{{rv.n}}'='{{rv.n}} answered status {{v.ps}} and logged in (redirect to admin.php, or the session-started page after a \"headers already sent\" warning); the same login with the false condition '{{rv.n}}'='{{rv.f}} was refused (\"No Admin with such a Username\")."
         remediation: "ProQuiz 1.0 is no longer maintained and was never fixed: remove it, or restrict access to its admin/ directory to trusted users and change the login query to a prepared statement."
 
   - id: pass-unconfirmed-control
@@ -271,7 +286,7 @@ steps:
         description: "The ProQuiz administration login (admin/index.php) concatenates the password field into its SQL query, so an unauthenticated attacker bypasses the password check and opens an administrator session."
         confidence_delta: 0.50
         qod: 75
-        evidence: "ProQuiz admin panel at {{dir}}/admin/index.php: POST with a random username and a password ending in ' or '{{rv.n}}'='{{rv.n}} answered status {{v.ps}} with a redirect to admin.php; the false-condition control login was not refused normally ({{v.pc}})."
+        evidence: "ProQuiz admin panel at {{dir}}/admin/index.php: POST with a random username and a password ending in ' or '{{rv.n}}'='{{rv.n}} answered status {{v.ps}} and logged in (redirect to admin.php, or the session-started page after a \"headers already sent\" warning); the false-condition control login was not refused normally ({{v.pc}})."
         remediation: "ProQuiz 1.0 is no longer maintained and was never fixed: remove it, or restrict access to its admin/ directory to trusted users and change the login query to a prepared statement."
 
   - id: any-login

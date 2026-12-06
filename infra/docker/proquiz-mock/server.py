@@ -12,6 +12,9 @@ PROQUIZ_MODE:
   vuln         — fields concatenated into the query.
   vuln_dropctl — vuln, but a login holding an always-false N=M condition gets no reply
                  (connection closed), to exercise the control-lost branch.
+  vuln_notice  — vuln under display_errors=On + output_buffering=0: the notice printed
+                 before header() makes it fail ("headers already sent"), so a matching
+                 row answers 200 with the session-started message instead of a 302.
   magicquotes  — the vulnerable 1.0 code under magic_quotes_gpc: every quote in the
                  fields arrives escaped, so the injection cannot leave the string.
   anylogin     — (control case) any login redirects to admin.php.
@@ -122,6 +125,17 @@ class Handler(BaseHTTPRequestHandler):
                 except OSError:
                     pass
                 return
+        notice = ("<br />\n<b>Notice</b>:  Undefined index:  menu in <b>/var/www/proquiz/admin/index.php"
+                  "</b> on line <b>7</b><br />\n")
+        if MODE == "vuln_notice":
+            if self._rows(user, pw):
+                warn = ("<br />\n<b>Warning</b>:  Cannot modify header information - headers already sent by "
+                        "(output started at /var/www/proquiz/admin/index.php:7) in "
+                        "<b>/var/www/proquiz/admin/index.php</b> on line <b>20</b><br />\n")
+                self._send(200, notice + warn + self._page(WELCOME))
+            else:
+                self._send(200, notice + self._page(REFUSED))
+            return
         if MODE == "anylogin" or self._rows(user, pw):
             self._send(302, self._page(WELCOME), extra={"Location": "admin.php"})
         else:
