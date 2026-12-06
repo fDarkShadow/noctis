@@ -26,19 +26,19 @@ from mocklib import serve  # provided by noctis/py-mock-base
 MODE = os.environ.get("NDCGI_MODE", "patched")
 
 
-def login_page():
+def login_page(action="/cgi-bin/ndcgi.exe/App/pgLogin"):
     sid = "%d" % random.randint(10**9, 10**10 - 1)
     uniq = "%d" % random.randint(10**12, 10**13 - 1)
     return (
         "<HTML><HEAD><TITLE>Login</TITLE></HEAD>\n"
         "<BODY BGCOLOR=\"#FFFFFF\">\n"
-        "<FORM METHOD=\"POST\" ACTION=\"/cgi-bin/ndcgi.exe/App/pgLogin\">\n"
+        "<FORM METHOD=\"POST\" ACTION=\"%s\">\n"
         "<INPUT TYPE=\"text\" NAME=\"Login\" VALUE=\"\">\n"
         "<INPUT TYPE=\"password\" NAME=\"Password\" VALUE=\"\">\n"
         "<INPUT TYPE=\"hidden\" NAME=\"SPIDERSESSION\" VALUE=\"%s\">\n"
         "<INPUT TYPE=\"hidden\" NAME=\"uniqueValue\" VALUE=\"%s\">\n"
         "<INPUT TYPE=\"submit\" VALUE=\"Login\">\n"
-        "</FORM></BODY></HTML>\n" % (sid, uniq)
+        "</FORM></BODY></HTML>\n" % (action, sid, uniq)
     )
 
 
@@ -75,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
         elif MODE == "redirect" and path == "/ndcgi.exe":
             self._send(302, "", extra={"Location": "/ndcgi.exe/App/pgLogin"})
         elif MODE == "redirect" and path == "/ndcgi.exe/App/pgLogin":
-            self._send(200, login_page())
+            self._send(200, login_page("/ndcgi.exe/App/pgLogin"))
         elif MODE == "download" and path == "/cgi-bin/ndcgi.exe":
             self._send(200, b"MZ\x90\x00\x03\x00\x00\x00\x04\x00" + b"\x00" * 54,
                        ct="application/octet-stream")
