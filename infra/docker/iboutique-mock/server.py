@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NetArt Media iBoutique 4.0 mock — CVE-2012-4039.
+"""NetArt Media iBoutique 4.0 mock — CVE-2012-4039 (`key`) and CVE-2010-5020 (`page`).
 
 Emulates /index.php (front page, "Why iBoutique?") and
 /index.php?mod=products&key=<key>, which puts `key` unescaped into a quoted
@@ -51,9 +51,11 @@ class Handler(BaseHTTPRequestHandler):
         if u.path not in ("/index.php", "/iboutique/index.php"):
             return self._send(404, "Not found")
         q = parse_qs(u.query, keep_blank_values=True)
-        if q.get("mod", [""])[0] != "products":
+        # CVE-2010-5020: index.php?page=<value> (no mod) — same sink behaviour as `key`.
+        is_page = "page" in q and "mod" not in q
+        if not is_page and q.get("mod", [""])[0] != "products":
             return self._send(200, HOME)
-        key = q.get("key", [""])[0]
+        key = q.get("page" if is_page else "key", [""])[0]
         page = "<html><body><h1>Products</h1>%s</body></html>"
         if MODE == "patched":
             return self._send(200, page % "<p>No product found</p>")

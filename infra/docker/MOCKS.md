@@ -499,6 +499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## cms-faethon-mock
+- cms-faethon/CVE-2009-5094
+
 ## cms-made-simple-mock
 - cms-made-simple/CVE-2010-2797
 
@@ -520,6 +523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cohu-camera-mock
 - cohu/CVE-2017-8860
+
+## coldcalendar-mock
+- coldcalendar/CVE-2010-4910
 
 ## coldfusion-15961-mock
 - coldfusion/CVE-2018-15961
@@ -894,6 +900,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## egroupware-mock
 - egroupware/CVE-2010-3313
 - egroupware/CVE-2010-3314
+- egroupware/CVE-2011-4948
 
 ## ektron-mock
 - ektron/CVE-2012-5357
@@ -921,6 +928,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
+
+## emo-realty-manager-mock
+- emo-realty-manager/CVE-2010-5006
 
 ## emule-mock
 - emule/CVE-2004-1892
@@ -1325,6 +1335,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-platform-symphony/CVE-2013-5400
 
 ## iboutique-mock
+- iboutique/CVE-2010-5020
 - iboutique/CVE-2012-4039
 
 ## ibproarcade-mock
@@ -1506,6 +1517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - joomla/CVE-2010-2846
 - joomla/CVE-2010-2847
 - joomla/CVE-2010-2848
+
+## joomla-barter-sites-mock
+- joomla/CVE-2011-4829
 
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
@@ -2734,6 +2748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## servu-mock
 - servu/CVE-2024-28995
 
+## setseed-mock
+- setseed/CVE-2011-5116
+
 ## sfs-ez-hotscripts-mock
 - sfs-ez-hotscripts/CVE-2008-6237
 
@@ -2822,6 +2839,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snitz-forums-mock
 - snitz-forums/CVE-2003-0286
+- snitz-forums/CVE-2010-4826
+- snitz-forums/CVE-2010-4827
 
 ## snmp-mock
 - general/snmp-default-community
@@ -3337,6 +3356,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webmaid/CVE-2010-1266
 
 ## webmin-mock
+- webmin/CVE-2002-0756
 - webmin/CVE-2019-15107
 
 ## webnms-mock
@@ -3433,6 +3453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
+
+## wp-forum-server-1047-mock
+- wp-forum-server/CVE-2011-1047
 
 ## wp-gde-mock
 - wordpress/CVE-2014-9173

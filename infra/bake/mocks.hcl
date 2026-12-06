@@ -160,6 +160,7 @@ group "default" {
     "cleo-55956-mock",
     "cleo-mock",
     "clipbucket-mock",
+    "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmsqlite-mock",
     "cobalt-raq-cgiwrap-mock",
@@ -167,6 +168,7 @@ group "default" {
     "codesys-mock",
     "codethat-shoppingcart-mock",
     "cohu-camera-mock",
+    "coldcalendar-mock",
     "coldfusion-15961-mock",
     "coldfusion-26360-mock",
     "coldfusion-2861-mock",
@@ -298,6 +300,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emc-cta-mock",
+    "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
     "episodex-guestbook-mock",
@@ -475,6 +478,7 @@ group "default" {
     "jojo-cms-mock",
     "joomla-1453-mock",
     "joomla-artforms-mock",
+    "joomla-barter-sites-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
@@ -872,6 +876,7 @@ group "default" {
     "servu-28318-mock",
     "servu-4800-mock",
     "servu-mock",
+    "setseed-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
     "shareaza-mock",
@@ -1099,6 +1104,7 @@ group "default" {
     "wp-cp-multiview-calendar-mock",
     "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
+    "wp-forum-server-1047-mock",
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
     "wp-mailpoet-4725-mock",
@@ -2576,6 +2582,15 @@ target "clipbucket-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cms-faethon-mock" {
+  name       = "cms-faethon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cms-faethon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cms-faethon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cms-made-simple-mock" {
   name       = "cms-made-simple-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2636,6 +2651,15 @@ target "cohu-camera-mock" {
   context    = "../docker/cohu-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cohu-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldcalendar-mock" {
+  name       = "coldcalendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldcalendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldcalendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3808,6 +3832,15 @@ target "emc-cta-mock" {
   context    = "../docker/emc-cta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-cta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emo-realty-manager-mock" {
+  name       = "emo-realty-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emo-realty-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emo-realty-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5380,6 +5413,15 @@ target "joomla-artforms-mock" {
   context    = "../docker/joomla-artforms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-artforms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-barter-sites-mock" {
+  name       = "joomla-barter-sites-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-barter-sites-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-barter-sites-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8910,6 +8952,15 @@ target "servu-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "setseed-mock" {
+  name       = "setseed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/setseed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/setseed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sfs-ez-hotscripts-mock" {
   name       = "sfs-ez-hotscripts-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10929,6 +10980,15 @@ target "wp-file-manager-25213-mock" {
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-forum-server-1047-mock" {
+  name       = "wp-forum-server-1047-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-forum-server-1047-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-forum-server-1047-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
