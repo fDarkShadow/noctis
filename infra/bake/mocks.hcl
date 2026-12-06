@@ -919,6 +919,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "webalizer-mock",
     "webapp-mock",
+    "webdiscount-eshop-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
     "webid-mock",
@@ -9156,6 +9157,15 @@ target "webapp-mock" {
   context    = "../docker/webapp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webapp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webdiscount-eshop-mock" {
+  name       = "webdiscount-eshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webdiscount-eshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webdiscount-eshop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
