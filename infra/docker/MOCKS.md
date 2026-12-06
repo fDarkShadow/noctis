@@ -887,6 +887,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## egroupware-mock
 - egroupware/CVE-2010-3313
 - egroupware/CVE-2010-3314
+- egroupware/CVE-2011-4948
 
 ## ektron-mock
 - ektron/CVE-2012-5357
