@@ -963,9 +963,9 @@ group "default" {
     "zeuscart-mock",
     "zeuscms-mock",
     "zimbra-7091-mock",
+    "zimbra-9621-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
-    "zimbra-xxe-mock",
     "zookeeper-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
@@ -9526,6 +9526,15 @@ target "zimbra-7091-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "zimbra-9621-mock" {
+  name       = "zimbra-9621-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zimbra-9621-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zimbra-9621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "zimbra-9670-mock" {
   name       = "zimbra-9670-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9541,15 +9550,6 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
-}
-
-target "zimbra-xxe-mock" {
-  name       = "zimbra-xxe-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/zimbra-xxe-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/zimbra-xxe-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "zookeeper-mock" {

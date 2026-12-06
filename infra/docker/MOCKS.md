@@ -3010,14 +3010,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zimbra-7091-mock
 - zimbra/CVE-2013-7091
 
+## zimbra-9621-mock
+- zimbra/CVE-2019-9621
+
 ## zimbra-9670-mock
 - zimbra/CVE-2019-9670
 
 ## zimbra-mock
 - zimbra/CVE-2024-45519
-
-## zimbra-xxe-mock
-- zimbra/CVE-2019-9621
 
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
