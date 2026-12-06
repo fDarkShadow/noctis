@@ -20,6 +20,9 @@ Replies follow the PJL file-system format:
 
 PJL_MODE     vuln    -> names escape the volume through "../"
              patched -> 1708D+: a name that leaves the volume gets FILEERROR
+             honeypot -> not a printer file system: every FSUPLOAD, whatever
+                         the name, gets the same passwd content (true negative
+                         for the feed's absent-file control)
 PJL_NAMING   any (default: volume-less names resolve against 0:)
              volume   (only "0:/..." names are accepted; others get FILEERROR —
                        a printer the volume-less request alone would miss)
@@ -96,10 +99,13 @@ def fsupload(line):
     name = raw.decode("latin-1")
     offset = int(m.group(2) or 0)
     size = int(m.group(3) or 0)
-    res = resolve(name)
+    if MODE == "honeypot":
+        res = ("etc/passwd", True)
+    else:
+        res = resolve(name)
     if res is not None:
         path, escaped = res
-        if escaped and MODE != "vuln":
+        if escaped and MODE not in ("vuln", "honeypot"):
             res = None  # 1708D+: the name must stay inside the volume
     data = FILES.get(res[0]) if res is not None else None
     if data is None:
@@ -117,10 +123,10 @@ def handle(conn):
             data = conn.recv(4096)
             if not data:
                 return
-            if MODE != "vuln" and ECHO:
+            if MODE == "patched" and ECHO:
                 conn.sendall(data)
                 continue
-            if MODE != "vuln" and SILENT:
+            if MODE == "patched" and SILENT:
                 continue
             buf += data
             while b"\n" in buf:
