@@ -563,6 +563,7 @@ group "default" {
     "oracle-9ias-xsql-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
+    "oracle-jsp-mock",
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
@@ -5928,6 +5929,15 @@ target "oracle-forms-mock" {
   context    = "../docker/oracle-forms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-forms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-jsp-mock" {
+  name       = "oracle-jsp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-jsp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-jsp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
