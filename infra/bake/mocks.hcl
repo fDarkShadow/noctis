@@ -774,6 +774,7 @@ group "default" {
     "tomcat-jk-mock",
     "tomcat-put-mock",
     "torrenttrader-mock",
+    "totalcalendar-mock",
     "totaljs-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
@@ -7749,6 +7750,15 @@ target "torrenttrader-mock" {
   context    = "../docker/torrenttrader-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/torrenttrader-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "totalcalendar-mock" {
+  name       = "totalcalendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/totalcalendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/totalcalendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
