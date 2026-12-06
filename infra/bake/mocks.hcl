@@ -588,6 +588,7 @@ group "default" {
     "password-protect-mock",
     "payara-mock",
     "pbboard-mock",
+    "pdg-shopping-cart-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-mock",
@@ -6153,6 +6154,15 @@ target "pbboard-mock" {
   context    = "../docker/pbboard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pbboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pdg-shopping-cart-mock" {
+  name       = "pdg-shopping-cart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pdg-shopping-cart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pdg-shopping-cart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
