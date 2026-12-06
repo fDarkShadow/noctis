@@ -42,6 +42,7 @@ group "default" {
     "alienvault-ossim-7955-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
+    "allwebmenus-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-mock",
     "amcrest-mock",
@@ -1526,6 +1527,15 @@ target "allegro-rompager-mock" {
   context    = "../docker/allegro-rompager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/allegro-rompager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allwebmenus-mock" {
+  name       = "allwebmenus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allwebmenus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allwebmenus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

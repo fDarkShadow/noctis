@@ -128,6 +128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
 
+## allwebmenus-mock
+- wordpress/CVE-2011-3981
+
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 
