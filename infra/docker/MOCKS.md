@@ -1332,6 +1332,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ibm-platform-symphony/CVE-2013-5400
 
 ## iboutique-mock
+- iboutique/CVE-2010-5020
 - iboutique/CVE-2012-4039
 
 ## ibproarcade-mock
