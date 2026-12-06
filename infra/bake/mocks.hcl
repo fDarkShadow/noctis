@@ -109,6 +109,7 @@ group "default" {
     "ca-license-mock",
     "cacti-mock",
     "cactushop-mock",
+    "calendar-express-mock",
     "calendarix-mock",
     "campsite-mock",
     "canon-11692-mock",
@@ -2013,6 +2014,15 @@ target "cactushop-mock" {
   context    = "../docker/cactushop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cactushop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "calendar-express-mock" {
+  name       = "calendar-express-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calendar-express-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calendar-express-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
