@@ -26,6 +26,8 @@ PHPBAZAR_MODE:
             admin/ protected as in patched.
   static    classified.php shows the Vehicles page for any catid (a site that ignores the
             parameter) — TN for the arithmetic check; admin/ protected as in patched.
+  fallback  classified.php validates catid: a plain number shows that category, anything
+            else the default (first) category — TN; admin/ protected as in patched.
   catchall  classified.php as patched; every path under admin/ answers 200 with the
             panel title (front end serving one page for any path) — TN for CVE-2009-4222.
   login     classified.php as patched; admin/admin.php answers 200 with a password
@@ -201,6 +203,9 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(200, HEAD + DIED)
                 return self._send(200, cat_page(catid, res[0], res[1]))
             n = int_prefix(catid)
+            if MODE == "fallback":
+                v = int(catid) if re.fullmatch(r"\d+", catid) else 2
+                return self._send(200, cat_page(str(v), CATS.get(v, ""), SUBCATS.get(v, [])))
             if MODE == "static":
                 return self._send(200, cat_page("2", CATS[2], SUBCATS[2]))
             if MODE == "reflect":
@@ -214,7 +219,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, PANEL)
             if MODE == "login" and rel == "/admin/admin.php":
                 return self._send(200, LOGIN)
-            if MODE in ("patched", "reflect", "static"):
+            if MODE in ("patched", "reflect", "static", "fallback"):
                 return self._send(401, "<html><body><h1>401 Authorization Required</h1></body></html>",
                                   extra={"WWW-Authenticate": 'Basic realm="phpBazar Admin"'})
         return self._send(404, "<html><body><h1>Not Found</h1></body></html>")

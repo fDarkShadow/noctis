@@ -638,7 +638,7 @@
   "php-nuke/CVE-2001-0320.yaml": "4409074ee3ec57359aa7bd6fa70038c2685a293434e48c3e57b4464613b5dde0",
   "php-quick-arcade/php-quick-arcade-sqli-xss.yaml": "95df8698481fbb336867ac0586f916bf7096d2d8656a456bf83bccda875beae6",
   "phpaacms/phpaacms-id-sqli.yaml": "abf0358378ee975e1da5c1ddc7f3c945e0ed3d5588e0b548f7548df805af2f46",
-  "phpbazar/CVE-2009-4221.yaml": "8a979cc4e712664a49e4a34ae88aa096c8b50251fb05cc84e3a0e0aac4ed23f4",
+  "phpbazar/CVE-2009-4221.yaml": "e76e8375df1be2acfd20ddfbd5fb5667301a5a6361f582edba9f3ad1c61d95d4",
   "phpbazar/CVE-2009-4222.yaml": "5e1bda6a34efff82471e6d6abeeab92edfb098c2b754c1b74a7a629c817c8a21",
   "phpcdb/CVE-2010-1537.yaml": "33d7c9b952b12a3d42a7c08de18455de4d3501a26f1ef90cb5514b2812b0193d",
   "phpdatingclub/CVE-2009-2178.yaml": "83152c78b892ec8af86858234d07f10496e7d21618085684650bbce5fb9bdaae",
