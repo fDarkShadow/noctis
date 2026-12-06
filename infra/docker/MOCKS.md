@@ -66,6 +66,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-mock
 - advantech/CVE-2013-1627
 
+## aflog-mock
+- aflog/CVE-2008-4784
+
 ## agora-mock
 - agora/CVE-2001-1199
 

@@ -22,6 +22,7 @@ group "default" {
     "advantech-5152-mock",
     "advantech-mesr901-mock",
     "advantech-mock",
+    "aflog-mock",
     "agora-mock",
     "aihs-mock",
     "aiocp-mock",
@@ -1307,6 +1308,15 @@ target "advantech-mock" {
   context    = "../docker/advantech-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advantech-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aflog-mock" {
+  name       = "aflog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aflog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aflog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
