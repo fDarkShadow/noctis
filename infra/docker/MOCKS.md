@@ -348,6 +348,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 
+## campaign-enterprise-mock
+- campaign-enterprise/campaign-enterprise-user-edit
+
 ## campsite-mock
 - campsite/CVE-2009-2181
 - campsite/CVE-2009-2182
@@ -1768,6 +1771,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mysql-mock
 - mysql/CVE-2012-2122
 - mysql/CVE-2017-3599
+- scrutinizer/CVE-2012-3951
 
 ## n8n-mock
 - n8n/CVE-2025-68613
@@ -2045,6 +2049,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ortro-mock
 - ortro/CVE-2009-4519
 
+## osclass-mock
+- osclass/CVE-2012-0973
+
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
 
@@ -2269,6 +2276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpwiki-mock
 - phpwiki/CVE-2014-5519
+
+## phux-download-manager-mock
+- phux-download-manager/CVE-2012-0980
 
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials

@@ -112,6 +112,7 @@ group "default" {
     "cactushop-mock",
     "calendar-express-mock",
     "calendarix-mock",
+    "campaign-enterprise-mock",
     "campsite-mock",
     "canon-11692-mock",
     "canon-lbp6030w-mock",
@@ -651,6 +652,7 @@ group "default" {
     "oracle-web-listener-mock",
     "orange-livebox-mock",
     "ortro-mock",
+    "osclass-mock",
     "oscommerce-mock",
     "osticket-mock",
     "otrs-faq-mock",
@@ -724,6 +726,7 @@ group "default" {
     "phpunit-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
+    "phux-download-manager-mock",
     "pirelli-age-mb-telnet-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
@@ -2064,6 +2067,15 @@ target "calendarix-mock" {
   context    = "../docker/calendarix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calendarix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "campaign-enterprise-mock" {
+  name       = "campaign-enterprise-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/campaign-enterprise-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/campaign-enterprise-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6863,6 +6875,15 @@ target "ortro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "osclass-mock" {
+  name       = "osclass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osclass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osclass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oscommerce-mock" {
   name       = "oscommerce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7511,6 +7532,15 @@ target "phpwiki-mock" {
   context    = "../docker/phpwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phux-download-manager-mock" {
+  name       = "phux-download-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phux-download-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phux-download-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
