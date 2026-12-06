@@ -953,6 +953,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "webalizer-mock",
     "webapp-mock",
+    "webcalendar-viewentry-mock",
     "webdiscount-eshop-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
@@ -9499,6 +9500,15 @@ target "webapp-mock" {
   context    = "../docker/webapp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webapp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webcalendar-viewentry-mock" {
+  name       = "webcalendar-viewentry-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webcalendar-viewentry-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webcalendar-viewentry-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
