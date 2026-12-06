@@ -1184,6 +1184,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intelbras-wrn-mock
 - intelbras/CVE-2017-14942
 
+## interscan-emanager-mock
+- interscan-viruswall/CVE-2001-0958
+
 ## interscan-viruswall-mock
 - interscan-viruswall/CVE-2001-0432
 

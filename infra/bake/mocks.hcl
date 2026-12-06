@@ -374,6 +374,7 @@ group "default" {
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
+    "interscan-emanager-mock",
     "interscan-viruswall-mock",
     "interspire-iem-mock",
     "invision-power-board-mock",
@@ -4337,6 +4338,15 @@ target "intelbras-wrn-mock" {
   context    = "../docker/intelbras-wrn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-wrn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interscan-emanager-mock" {
+  name       = "interscan-emanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interscan-emanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interscan-emanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

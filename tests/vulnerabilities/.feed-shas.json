@@ -430,6 +430,7 @@
   "intelbras/CVE-2017-14942.yaml": "d9fac6e1d539d14ee0897a45cf50fce6ba916b0b2079eb45b8123c1c15bc79fa",
   "intelbras/CVE-2018-11094.yaml": "0c10ab38431d10c0b84485a5c512c35f50b82c98bdae5707cc944e22273846b8",
   "interscan-viruswall/CVE-2001-0432.yaml": "820d8482d9bf2c30c49835834f2045263ad093868cccff2556bdf96d3138e371",
+  "interscan-viruswall/CVE-2001-0958.yaml": "75c203d0b4ebd828cb1c3aae61d495b5a62ae21ee6797252dc6e46c7c6e8c0af",
   "interspire-iem/CVE-2017-14322.yaml": "2ca8c8c8e5f1138d0954d09b8824e398e0b4e338c55d29ec0e6eaaca797986f6",
   "invision-power-board/CVE-2012-5692.yaml": "eb77b68ac26510aabc17004ac13308b3edf60df9597222c234922a3fbde1a96e",
   "invohost/CVE-2010-1336.yaml": "d7289f4b6ab5e22d7b918ee3702ddb3812efc574e921ecf32ac4689d09e3016f",
