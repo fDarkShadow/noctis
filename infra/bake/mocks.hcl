@@ -53,6 +53,7 @@ group "default" {
     "arris-muhttpd-mock",
     "articlefr-mock",
     "artmedic-links-mock",
+    "asp-inline-calendar-mock",
     "astium-mock",
     "asus-mock",
     "asustor-mock",
@@ -1468,6 +1469,15 @@ target "artmedic-links-mock" {
   context    = "../docker/artmedic-links-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/artmedic-links-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asp-inline-calendar-mock" {
+  name       = "asp-inline-calendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asp-inline-calendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asp-inline-calendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

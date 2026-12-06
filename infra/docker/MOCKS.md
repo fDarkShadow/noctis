@@ -161,6 +161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## artmedic-links-mock
 - artmedic-links/artmedic-links-index-file-read
 
+## asp-inline-calendar-mock
+- asp-inline-calendar/CVE-2005-1481
+
 ## astium-mock
 - astium/CVE-2013-10043
 
