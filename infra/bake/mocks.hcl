@@ -38,6 +38,7 @@ group "default" {
     "alcatel-speedtouch-mock",
     "alchemy-eye-mock",
     "alefmentor-mock",
+    "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-mock",
@@ -1469,6 +1470,15 @@ target "alefmentor-mock" {
   context    = "../docker/alefmentor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alefmentor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alienvault-ossim-5967-mock" {
+  name       = "alienvault-ossim-5967-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienvault-ossim-5967-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienvault-ossim-5967-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
