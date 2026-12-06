@@ -815,6 +815,7 @@
   "phpldapadmin/CVE-2009-4427.yaml": "07a8169bf8de7534a8d49de98b819c16fcb6a7b96597edb11c281b2f91e7fd35",
   "phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml": "52ac9a4689ecbb86a9c7fe82c330bdacc37893ec8bdf654d7a79c8c9a6942336",
   "phplinkadmin/CVE-2009-1024.yaml": "add15852ac48b81970e91e1418dcc40cc79d2441eb1592478ff910d7ca55befa",
+  "phplistpro/CVE-2006-1749.yaml": "1bab11bd282d190360bb6f6bd9e3f29e830fd2db139456a4f4af6e23f6d88160",
   "phplive/CVE-2009-3062.yaml": "3a0b33d0094373efa8438e405057729366743fa93b01d62afdf55bab1509b1c2",
   "phpmailer/CVE-2016-10033.yaml": "5c452a308e554d2e250c31d8a89116ba6be4bd2a132237525490d3c9c8d71a52",
   "phpmyadmin/CVE-2010-3055.yaml": "1a1605796dfc0659b01f40cee8820b0aa8a3de5e0681a5c58a85525ba6c328c4",
