@@ -25,8 +25,11 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == "/api/geojson":
             params = parse_qs(parsed.query)
             url = params.get("url", [""])[0]
-            if VULN_MODE and url.startswith("file://"):
+            if VULN_MODE and url == "file:///etc/passwd":
                 self._send(200, PASSWD_CONTENT)
+            elif VULN_MODE and url.startswith("file://"):
+                # The URL is fetched but the file does not exist.
+                self._send(400, b'{"message":"GeoJSON URL failed to load"}', "application/json")
             else:
                 self._send(400, b'{"errors":{"url":"Only http/https URLs are supported."}}', "application/json")
         else:
