@@ -402,6 +402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
 
+## citrix-nfuse-mock
+- citrix-nfuse/CVE-2002-0504
+
 ## civicrm-mock
 - civicrm/CVE-2013-5957
 
