@@ -163,8 +163,11 @@ mod tests {
             assert!(help.contains(url), "missing {url}");
             assert!(url.starts_with("https://"));
         }
-        // render_help() without a terminal is uncoloured: no stray escape codes
+        // the plain rendering (what a pipe or NO_COLOR gets) carries no escape codes,
+        // while the styled one gives the heading clap's header style
         assert!(!help.contains('\x1b'));
+        let styled = Cli::command().render_help().ansi().to_string();
+        assert!(styled.contains("\x1b[1m\x1b[4mGet involved:\x1b[0m"));
         for line in help.lines() {
             assert!(
                 line.chars().count() <= 80,
