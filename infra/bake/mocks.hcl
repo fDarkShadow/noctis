@@ -303,6 +303,7 @@ group "default" {
     "expedition-sqli-mock",
     "exponent-cms-5879-mock",
     "exposed-paths-mock",
+    "eyeos-mock",
     "eyesofnetwork-1000060-mock",
     "eyesofnetwork-8657-mock",
     "eyesofnetwork-9465-mock",
@@ -3796,6 +3797,15 @@ target "exposed-paths-mock" {
   context    = "../docker/exposed-paths-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exposed-paths-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eyeos-mock" {
+  name       = "eyeos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eyeos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eyeos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
