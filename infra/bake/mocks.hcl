@@ -329,6 +329,7 @@ group "default" {
     "fortiweb-25257-mock",
     "foscam-mock",
     "foxweb-mock",
+    "free-articles-directory-mock",
     "freebsd-telnetd-mock",
     "freenas-mock",
     "freepbx-mock",
@@ -4025,6 +4026,15 @@ target "foxweb-mock" {
   context    = "../docker/foxweb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/foxweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "free-articles-directory-mock" {
+  name       = "free-articles-directory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/free-articles-directory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/free-articles-directory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
