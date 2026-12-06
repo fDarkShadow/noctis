@@ -1537,6 +1537,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## measuresoft-scadapro-mock
 - measuresoft-scadapro/scadapro-service-multiple-vulns
 
+## mediahouse-statistics-server-mock
+- mediahouse-statistics-server/CVE-2000-0776
+
 ## memcached-mock
 - general/memcached-udp-exposed
 
