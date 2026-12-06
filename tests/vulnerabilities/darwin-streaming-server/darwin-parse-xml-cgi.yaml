@@ -44,6 +44,10 @@
 # traversal), fixed by the same update, so a server that still runs the
 # unfixed parse_xml.cgi carries them too. Not probed separately: no further
 # benign proof beyond the one that already shows full command execution.
+# CVE-2003-0054 (rtsp DESCRIBE log XSS, port 7070) and CVE-2003-0055 (MP3
+# module overflow) sit in other components and are inferred from the unfixed
+# release only. Note: exclude_cve matches on overlap, so excluding any of the
+# seven IDs drops this check.
 uid: e2318b61-9cf3-4c13-9282-3849946825a8
 name: "QuickTime / Darwin Streaming Administration Server parse_xml.cgi Command Execution"
 description: |

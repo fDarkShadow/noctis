@@ -103,6 +103,8 @@ class Handler(BaseHTTPRequestHandler):
     def _cgi(self, qs):
         filename = params(qs).get("filename", "")
         if not VULN and not SAFE.match(filename):
+            # The real fixed script says "Can't access HTML file!" without the
+            # name; quoting it here makes the mock a stricter reflector.
             self._perl_error("Can't access HTML file '%s'!" % filename)
             return
         if filename in ("", "frameset.html"):
