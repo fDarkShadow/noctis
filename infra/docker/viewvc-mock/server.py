@@ -12,7 +12,7 @@ Environment:
   VIEWVC_MODE     vuln (default version 1.1.2) | patched (default 1.1.3)
   VIEWVC_VERSION  overrides the version printed in the page
   VIEWVC_DIR      script path, e.g. /viewvc (default), /cgi-bin/viewvc.cgi
-  VIEWVC_PAGE     classic | default12 | redirect | decoy
+  VIEWVC_PAGE     classic | custom | default12 | redirect | decoy
                     classic:   1.0/1.1 "Repository Listing" page
                     default12: 1.2+ "default" template set (viewvc.org link)
                     custom:    1.1 page whose site template dropped the footer
