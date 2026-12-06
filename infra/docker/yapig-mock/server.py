@@ -37,6 +37,17 @@ YAPIG_MODE:
               require_once( text) on every page, plus a "Powered by YaPig
               V0.95.0" text: nothing to report.
 YAPIG_DIR: install folder (default /yapig).
+YAPIG_GALLERY: "1" (default) — one gallery (gid 1) holding two images
+  (phid 0, 1), linked from the index; "0" — no gallery.
+YAPIG_PHP8: "1" — PHP 8 string/int comparison: view.php?phid=<n>"><x> no
+  longer matches image <n>, the navigation bar (and its slideshow link) is
+  not printed.
+
+view.php (0.94u, no register_globals needed): print_navigation_bar() writes
+the raw $phid into <a href="slideshow?gid=$gid&amp;phid=$phid" ...>, and
+get_prev_and_next() compares the integer image key with $phid using ==
+(PHP < 8: 0 == "0\"><x>" is true). 0.95 first checks is_file() on the
+image named by the exact key and stops with "Image not found" (CVE-2005-1886).
 """
 import hashlib
 import html
@@ -52,16 +63,53 @@ MODE = os.environ.get("YAPIG_MODE", "patched")
 YDIR = os.environ.get("YAPIG_DIR", "/yapig").rstrip("/")
 SCRIPT = "/var/www" + YDIR + "/last_gallery.php"
 
+GALLERY_ON = os.environ.get("YAPIG_GALLERY", "1") == "1"
+PHP8 = os.environ.get("YAPIG_PHP8", "0") == "1"
+IMAGES = {"0": "img_0001.jpg", "1": "img_0002.jpg"}
+
 VERSION = {"old": "0.92b", "patched": "0.95.0", "reflect": "0.95.0"}.get(MODE, "0.94.0u")
 
 GALLERY = (
     "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\">\n"
     "<html><head><title>Yapig - Yet Another PHP Image Gallery</title>\n"
     "<link rel=\"stylesheet\" href=\"template/default/gallery.css\" type=\"text/css\" /></head>\n"
-    "<body><h1>Galleries</h1>\n<table class=\"gallery_index\"><tr><td>No galleries</td></tr></table>\n"
+    "<body><h1>Galleries</h1>\n<table class=\"gallery_index\"><tr><td>%s</td></tr></table>\n"
     "<address>Powered by <a href=\"http://yapig.sourceforge.net\" title=\"Yet Another PHP Image Gallery\">"
-    "YaPig</a> V%s</address>\n</body></html>\n" % VERSION
+    "YaPig</a> V%s</address>\n</body></html>\n"
+    % ('<a href="view.php?hit=yes&amp;gid=1" title="Holidays">Holidays</a>' if GALLERY_ON else "No galleries",
+       VERSION)
 )
+FOOTER = GALLERY[GALLERY.index("<address>"):]
+
+
+def view_page(q):
+    """view.php for gid 1 (gallery page, or an image page)."""
+    gid = q.get("gid", [""])[0]
+    if not GALLERY_ON or gid != "1":
+        return "<html><body><div class=\"error\">Gallery not found</div></body></html>"
+    if "phid" not in q:
+        thumbs = "".join('<a href="view.php?gid=1&amp;phid=%s"><img src="photos/1/thumb_%s" /></a>\n' % (k, v)
+                         for k, v in IMAGES.items())
+        return "<html><body><h1>Holidays</h1>\n%s%s" % (thumbs, FOOTER)
+    phid = q["phid"][0]
+    if MODE == "patched":
+        if phid not in IMAGES:  # 0.95: is_file() on the exact key fails
+            return "<html><body><div class=\"error\">Image not found</div></body></html>"
+        shown = phid
+    elif phid in IMAGES:
+        shown = phid
+    else:
+        lead = re.match(r"\d+", phid)
+        if PHP8 or not lead or lead.group(0) not in IMAGES:
+            return ("<html><body><h1>Holidays- <small>0</small></h1>\n"
+                    "<div class=\"warning\">could not display gallery navigation bar</div>\n" + FOOTER)
+        shown = phid  # raw, unescaped: the CVE-2005-1886 reflection
+    return ("<html><body><h1>Holidays- <small>%s</small></h1>\n"
+            "<table class=\"main\"><tr><td>&laquo;&laquo; Previous image</td>\n"
+            "<td> (1/2) <a href=\"view.php?gid=1&amp;page=0\">Up</a> "
+            "<a href=\"slideshow?gid=1&amp;phid=%s\" id=\"popuplnk\" target=\"Slideshow\" "
+            "onclick=\"slideshow();\">[Slideshow]</a></td></tr></table>\n%s"
+            % (IMAGES.get(phid, "0"), shown, FOOTER))
 
 SNIPPET = re.compile(r"<\?php echo md5\((\d+)\*(\d+)\);exit;\?>")
 
@@ -140,8 +188,9 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "reflect":
             raw = urllib.parse.unquote(parsed.query)
             self._send(200, "<html><body>Unknown page %s<br>require_once(%s) skipped<br>"
+                       "<a href=\"view.php?hit=yes&amp;gid=1\">g</a> <a href=\"view.php?gid=1&amp;phid=0\">i</a> %s<br>"
                        "<address>Powered by YaPig V0.95.0</address></body></html>"
-                       % (html.escape(self.path), html.escape(raw)))
+                       % (html.escape(self.path), html.escape(raw), raw))
             return
 
         path = parsed.path
@@ -153,6 +202,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Location", YDIR + "/")
             self.send_header("Content-Length", "0")
             self.end_headers()
+            return
+
+        if path == YDIR + "/view.php":
+            self._send(200, view_page(q))
             return
 
         if path == YDIR + "/last_gallery.php" and MODE != "old":

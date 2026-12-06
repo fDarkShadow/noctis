@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
     cve_id: "yapig-multiple-flaws"
-    expected_cves: [CVE-2005-1882]
+    expected_cves: [CVE-2005-1881, CVE-2005-1882, CVE-2005-1883, CVE-2005-1884, CVE-2005-1885, CVE-2005-1886]
     feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/yapig/yapig-multiple-flaws.yaml"
   roles:
     - common_docker

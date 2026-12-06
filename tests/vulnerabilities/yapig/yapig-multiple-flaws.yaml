@@ -36,11 +36,15 @@
 #      carry PHP's require_once()/main() warning or "Failed opening required"
 #      error naming "<random>/config.php": the value reached require_once().
 #      A page echoing its query string never adds "config.php".
-#   4. Version fallback (QoD 70, all six CVEs): only when 1–3 found nothing in
+#   4. view.php reflected XSS (QoD 75, CVE-2005-1886, no register_globals
+#      needed): the first gallery linked from the index and its first image
+#      give gid / phid; view.php?gid=<g>&phid=<n>"><noctis…> echoes the tag
+#      raw in the slideshow link (PHP < 8 loose key compare, no existence
+#      check before 0.95). Needs a gallery holding an image.
+#   5. Version fallback (QoD 70, all six CVEs): only when 1–4 found nothing in
 #      any folder. The folder page shows "Powered by … YaPig</a> V<version>";
-#      any version below 0.95 is reported. Without register_globals the file
-#      inclusions are out of reach, but the upload, traversal and XSS flaws
-#      remain, and they cannot be proven without writing on the server.
+#      any version below 0.95 is reported. The upload and directory flaws
+#      cannot be proven without writing on the server.
 #
 # CVSS: NVD v2 only (no v3 score): 7.5 for CVE-2005-1881/1882, which the
 # findings carry.
@@ -48,7 +52,8 @@
 # Ported from OpenVAS/Greenbone NVT pre2008/yapig_multiple_flaws.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.18523, GPL-2.0-only), a version-only check.
 # Improvements: real code execution / OOB / include-error proof of
-# CVE-2005-1882 before any version fallback, and a version regex that also
+# CVE-2005-1882 and a reflected-XSS proof of CVE-2005-1886 before any
+# version fallback, and a version regex that also
 # matches the real 0.93u / 0.94u footers ("V0.93.0u", "V0.94.0u"), which the
 # source regex V0\.(…|9([0-4][a-z]|5a)) misses.
 uid: 8d988575-0124-4fde-bdf7-3337d5cb6a82
@@ -63,7 +68,10 @@ description: |
   and a fetch of that URL confirms the remote inclusion even when PHP output
   and errors are hidden. Otherwise, a PHP require_once error naming a random
   folder followed by "config.php" shows that the value reaches the include
-  unchecked. When none of these succeeds, the gallery page's "Powered by
+  unchecked. The feed also opens the first gallery and image linked from the
+  gallery index and requests view.php with an HTML tag appended to the image
+  number; the tag echoed unescaped in the page confirms the cross-site
+  scripting flaw. When none of these succeeds, the gallery page's "Powered by
   YaPig" footer is read, and a version below 0.95 is reported with a lower
   confidence, as such versions also allow PHP file upload, directory
   traversal in upload.php and cross-site scripting in view.php. The snippet
@@ -73,7 +81,7 @@ cvss: 7.5
 severity: high
 category: rce
 confidence_base: 0.30
-tags: [yapig, php, rfi, remote-file-inclusion, rce, register-globals, intrusive, unauthenticated]
+tags: [yapig, php, rfi, remote-file-inclusion, rce, register-globals, xss, intrusive, unauthenticated]
 services: [http, https]
 author: noctis
 version: "1.0.0"
@@ -126,6 +134,21 @@ steps:
     var_name: ver_hit
     var_value: ""
 
+  - id: init-xss-proof
+    action: set_var
+    var_name: xss_proof
+    var_value: ""
+
+  - id: init-xss-dir
+    action: set_var
+    var_name: xss_dir
+    var_value: ""
+
+  - id: init-xss-tmp
+    action: set_var
+    var_name: xss_tmp
+    var_value: ""
+
   # ── Loop group: every following step up to the OOB wait runs once per
   # install folder. Each pass resets the values it reads.
   - id: init-rce-r
@@ -144,6 +167,16 @@ steps:
   - id: init-page
     action: set_var
     var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-gal
+    action: set_var
+    var_name: gal
+    var_value: {status: 0, body: ""}
+
+  - id: init-xss-r
+    action: set_var
+    var_name: xss_r
     var_value: {status: 0, body: ""}
 
   - id: init-rce-proof
@@ -230,7 +263,7 @@ steps:
     var_value: true
     condition: "warn_hit"
 
-  # ── 4. Gallery page footer — version candidate for the last fallback ─────
+  # ── 4. Gallery index page: footer version + first gallery link ──────────
   - id: page-probe
     action: http_request
     method: GET
@@ -239,7 +272,7 @@ steps:
     tls_insecure: true
     follow_redirects: true
     timeout_secs: 10
-    condition: 'ver_hit == ""'
+    condition: 'ver_hit == "" || xss_proof == ""'
     store_as: page
 
   - id: page-check
@@ -252,6 +285,77 @@ steps:
         (if dir == "" { "/" } else { dir }) + " (YaPiG version " + m[1] + ")"
       } else { "" }
     store_as: ver_hit
+
+  # ── 5. view.php phid reflected XSS (CVE-2005-1886) ───────────────────────
+  # The index links each gallery as view.php?hit=yes&amp;gid=<gid>, the
+  # gallery page each image as view.php?gid=<gid>&amp;phid=<n>. On an image
+  # page, print_navigation_bar() writes the raw phid into the slideshow link
+  # (slideshow?gid=<gid>&amp;phid=<phid>"). Before 0.95 nothing checks that
+  # phid names an existing image, and the image lookup compares the integer
+  # key with == (PHP < 8: "<n>\"><x>" == <n>), so phid "<n>"><noctis…>" is
+  # echoed unescaped. 0.95 stops with "Image not found" first.
+  - id: xss-gid
+    action: script
+    condition: 'xss_proof == ""'
+    code: |
+      let body = if type_of(page.body) == "string" { page.body } else { "" };
+      let m = eregmatch("view\\.php\\?(?:hit=yes&amp;)?gid=([0-9A-Za-z_]+)", body);
+      if type_of(m) == "array" && m.len() > 1 { m[1] } else { "" }
+    store_as: xgid
+
+  - id: gal-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/view.php?gid={{xgid}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'xss_proof == "" && xgid != ""'
+    store_as: gal
+
+  - id: xss-phid
+    action: script
+    condition: 'xss_proof == "" && xgid != ""'
+    code: |
+      let body = if type_of(gal.body) == "string" { gal.body } else { "" };
+      let m = eregmatch("view\\.php\\?gid=" + xgid + "&amp;phid=([0-9]+)", body);
+      if type_of(m) == "array" && m.len() > 1 { m[1] } else { "" }
+    store_as: xphid
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/view.php?gid={{xgid}}&phid={{xphid}}%22%3E%3C{{probe.marker}}%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'xss_proof == "" && xgid != "" && xphid != ""'
+    store_as: xss_r
+
+  # The raw marker must follow the HTML-escaped "&amp;phid=" of the link: a
+  # page echoing its query string gives "&phid=" (or escapes the quote).
+  - id: xss-check
+    action: script
+    condition: 'xss_proof == "" && xgid != "" && xphid != ""'
+    code: |
+      let body = if type_of(xss_r.body) == "string" { xss_r.body } else { "" };
+      let want = "gid=" + xgid + "&amp;phid=" + xphid + "\"><" + probe.marker + ">";
+      if body.contains(want) { want } else { "" }
+    store_as: xss_tmp
+
+  - id: xss-dir
+    action: script
+    code: "dir"
+    condition: 'xss_proof == "" && xss_tmp != ""'
+    store_as: xss_dir
+
+  - id: xss-found
+    action: script
+    code: "xss_tmp"
+    condition: 'xss_proof == "" && xss_tmp != ""'
+    store_as: xss_proof
 
   # ── 2. Callback URL — remote inclusion seen out of band ──────────────────
   # Sent to every folder not answering 404 (also when the code probe got no
@@ -307,6 +411,25 @@ steps:
         evidence: "GET {{warn_dir}}/last_gallery.php?YAPIG_PATH={{probe.marker}}/ returned a PHP require_once error for {{warn_proof}}"
       stop: true
 
+  # ── view.php reflected XSS ───────────────────────────────────────────────
+  - id: report-xss
+    action: match
+    source: xss_proof
+    pattern: "&amp;phid=[0-9]+\"><noctis[0-9a-z]+>$"
+    condition: 'xss_proof != ""'
+    on_match:
+      finding:
+        cves: [CVE-2005-1886]
+        cvss: 4.3
+        severity: medium
+        title: "YaPiG view.php phid Cross-Site Scripting (CVE-2005-1886)"
+        description: "An unauthenticated view.php request whose phid parameter carried an HTML tag after an existing image number returned that tag unescaped inside the page's slideshow link: view.php accepts any phid that starts with an image number and writes it raw into the page, so an attacker can run script in a visitor's browser. YaPiG versions before 0.95 also allow PHP file upload, file inclusion and directory traversal (CVE-2005-1881 to CVE-2005-1884)."
+        remediation: "Upgrade YaPiG to 0.95 or later (the project is no longer maintained: consider removing it)."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{xss_dir}}/view.php?gid=<gallery>&phid=<image>\"><{{probe.marker}}> returned the tag unescaped: {{xss_proof}}"
+      stop: true
+
   # ── Version fallback: footer version below 0.95 ──────────────────────────
   - id: report-version
     action: match
@@ -316,7 +439,7 @@ steps:
     on_match:
       finding:
         title: "YaPiG < 0.95 Multiple Vulnerabilities (version check)"
-        description: "The gallery page reports a YaPiG version below 0.95. These versions allow PHP file upload through upload.php (CVE-2005-1881), remote and local file inclusion through last_gallery.php and global.php (CVE-2005-1882, CVE-2005-1883), directory creation and removal outside the gallery folder (CVE-2005-1884), path disclosure and cross-site scripting through view.php (CVE-2005-1885, CVE-2005-1886). The file inclusion could not be confirmed (it needs register_globals), and the other flaws were not exercised, as proving them would write on the server."
+        description: "The gallery page reports a YaPiG version below 0.95. These versions allow PHP file upload through upload.php (CVE-2005-1881), remote and local file inclusion through last_gallery.php and global.php (CVE-2005-1882, CVE-2005-1883), directory creation and removal outside the gallery folder (CVE-2005-1884), path disclosure and cross-site scripting through view.php (CVE-2005-1885, CVE-2005-1886). The file inclusion could not be confirmed (it needs register_globals), the cross-site scripting could not be confirmed (it needs a gallery holding an image, and PHP before 8), and the upload and directory flaws were not exercised, as proving them would write on the server."
         remediation: "Upgrade YaPiG to 0.95 or later (the project is no longer maintained: consider removing it)."
         confidence_delta: 0.40
         qod: 70
