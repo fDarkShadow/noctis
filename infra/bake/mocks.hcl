@@ -886,6 +886,7 @@ group "default" {
     "wordpress-ghost-mock",
     "wordpress-wpss-mock",
     "workspace-one-mock",
+    "wowbb-mock",
     "wp-adrotate-mock",
     "wp-cm-download-manager-mock",
     "wp-cp-multiview-calendar-mock",
@@ -8790,6 +8791,15 @@ target "workspace-one-mock" {
   context    = "../docker/workspace-one-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/workspace-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wowbb-mock" {
+  name       = "wowbb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wowbb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wowbb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
