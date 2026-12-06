@@ -70,12 +70,12 @@ WIN_INI = (
 FILES = {"c:/windows/win.ini": WIN_INI} if OS == "windows" else {"/etc/passwd": PASSWD}
 # Shipped language and theme files (PHP only, print nothing).
 APP_FILES = {
-    "languages/arabic.php": "",
-    "languages/english.php": "",
+    "languages/ar.php": "",
+    "languages/en.php": "",
     "themes/default/settings.php": "",
     "themes/default/window_top.html": "<table class=\"window_top\"><tr><td>",
 }
-LANGS = ("arabic.php", "english.php")
+LANGS = ("ar.php", "en.php")
 THEMES = ("default", "nice_blue", "nice_motorcycle")
 
 HEAD = '<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /></head>'
@@ -177,22 +177,14 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, DB_ERROR)
             return
         theme = cookies.get("awcm_theme", "default")
-        lang = cookies.get("awcm_lang", "arabic.php")
+        lang = cookies.get("awcm_lang", "ar.php")
         if MODE == "patched":
             theme = theme if theme in THEMES else "default"
-            lang = lang if lang in LANGS else "arabic.php"
+            lang = lang if lang in LANGS else "ar.php"
         body = HEAD
         body += include("themes/%s/settings.php" % theme, APP_DIR, old_php) or ""
-        content = include("languages/%s" % lang, APP_DIR, old_php)
-        if content is None:
-            shown = lang.split("\0")[0]
-            body += (
-                "<br />\n<b>Warning</b>:  include(languages/%s) [function.include]: failed to "
-                "open stream: No such file or directory in <b>%s/header.php</b> on line "
-                "<b>47</b><br />\n" % (shown, APP_DIR)
-            )
-        else:
-            body += content
+        # @include: a failed include prints nothing.
+        body += include("languages/%s" % lang, APP_DIR, old_php) or ""
         self._send(200, body + PAGE)
 
     def do_POST(self):
