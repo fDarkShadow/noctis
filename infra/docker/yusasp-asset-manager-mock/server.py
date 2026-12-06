@@ -13,6 +13,8 @@ YUSASP_MODE:
   catchall  not the product: every path returns the same file-manager page
             (the random-sibling control must keep the feed clean)
   login     200 login form that only mentions inpAssetBaseFolder in a script
+  nocontrol 200 page with a filled inpAssetBaseFolder field but no file-manager
+            control (folder selector, delete or upload form)
 YUSASP_DIR:   install dir (default /editor/assetmanager)
 YUSASP_STYLE: "innova" (default, inpAssetBaseFolder0..3) or "legacy" (a single
               inpAssetBaseFolder field, value before name)
@@ -131,6 +133,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, asset_page())
             elif MODE == "source":
                 self._send(200, SOURCE % (), ct="text/plain")
+            elif MODE == "nocontrol":
+                self._send(200, "<html><body>\n" + FIELDS_INNOVA % BASE + "</body></html>\n")
             elif MODE == "login":
                 self._send(200, LOGIN)
             else:

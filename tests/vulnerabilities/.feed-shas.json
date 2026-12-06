@@ -1080,7 +1080,7 @@
   "yapig/yapig-multiple-flaws.yaml": "2d3eaafd0cc74bc1444a3dcac84242d23619b5139c347d3a5a723b7c6e02d090",
   "yealink/yealink-sip-t38g-default-credentials.yaml": "d025cc5c299e1dba39bf8487f85ebc606b28875dfeee572cef27159a82d151a2",
   "yii2/CVE-2024-58136.yaml": "cd89c436153efe82fadc69649dd47f2d459020b848b445ad1d7f6cdbea5a1327",
-  "yusasp-asset-manager/CVE-2005-1668.yaml": "72fecbb0ac4bb59260f1de8de79e41d9c507ea1a4e7443acbd389a8407c096d7",
+  "yusasp-asset-manager/CVE-2005-1668.yaml": "5525908f9717cf866d555b3811afae2ebbbd4af939e770dcf66646a187286b1f",
   "zabbix/CVE-2013-5743.yaml": "8e4506e30c243200f8a7756396229a748edbd3a5e386ca8f7d407fa94b759696",
   "zavio/CVE-2013-2567.yaml": "454f8416edf69c921b16061858429d7cd1f1ffb3b95b5af6ba77cb678d3aaef7",
   "zen-cart/CVE-2009-2254.yaml": "5451dfb02de6f336cd96f8f11395e6d18d38ee3bc355769b9d5afc507fdfe8a0",
