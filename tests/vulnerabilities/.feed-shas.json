@@ -1104,6 +1104,7 @@
   "wordpress/CVE-2009-2762.yaml": "f736aa4d1c47a5527e67af7fe3f83e8ded6964c1bfe86966aea5f5bf2a7c994b",
   "wordpress/CVE-2012-0934.yaml": "541c630c7ebbba91208b7de380bc8b28d35a016daa9b3fc1012202590ecea056",
   "wordpress/CVE-2012-3576.yaml": "2f4f45c25e47e9c2987cb0adac6abeae0f01156ce3d74f2c4b64559390bd7da5",
+  "wordpress/CVE-2012-5469.yaml": "c2c74c6e5df4e0b5d01c67e289723d6deeaa8091fa904022f7e1a694fa686367",
   "wordpress/CVE-2013-0724.yaml": "db0df0198450ffdc623de3c2c306052f7e094287429c85ddefe83518d25bb71f",
   "wordpress/CVE-2014-1854.yaml": "4c94a964f802c8b5487cee68fb16e189a6e545482f4ee42030a2f669a66c195f",
   "wordpress/CVE-2014-1905.yaml": "7bfbb63ebec25a74a1c1abc3930712bebb80bede92d17a41b31e936cf52f66d9",
