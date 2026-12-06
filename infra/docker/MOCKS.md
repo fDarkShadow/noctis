@@ -957,6 +957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expedition-sqli-mock
 - expedition/CVE-2024-9465
 
+## exponent-cms-3295-mock
+- exponent-cms/CVE-2013-3295
+
 ## exponent-cms-5879-mock
 - exponent-cms/CVE-2017-5879
 
@@ -1368,6 +1371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
 
+## iscripts-autohoster-mock
+- iscripts-autohoster/CVE-2013-7190
+
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529
 
@@ -1493,6 +1499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
+
+## joomla-jevents-mock
+- joomla/jevents-year-sqli
 
 ## joomla-jimtawl-mock
 - joomla/CVE-2010-4769
@@ -2536,6 +2545,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quixplorer/CVE-2013-1642
 
 ## rails-mock
+- rails/CVE-2013-0156
 - rails/CVE-2019-5418
 
 ## raritan-poweriq-mock
@@ -3496,6 +3506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
+
+## zenworks-mobile-1081-mock
+- novell-zenworks-mobile/CVE-2013-1081
 
 ## zeroboard-mock
 - zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities

@@ -310,6 +310,7 @@ group "default" {
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
+    "exponent-cms-3295-mock",
     "exponent-cms-5879-mock",
     "exposed-paths-mock",
     "eyeos-mock",
@@ -432,6 +433,7 @@ group "default" {
     "invision-power-board-mock",
     "invohost-mock",
     "ipmi-mock",
+    "iscripts-autohoster-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
     "ivanti-epm-mock",
@@ -471,6 +473,7 @@ group "default" {
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
     "joomla-googlemaps-mock",
+    "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-joomradio-mock",
     "joomla-mock",
@@ -1120,6 +1123,7 @@ group "default" {
     "zavio-mock",
     "zen-cart-mock",
     "zenphoto-mock",
+    "zenworks-mobile-1081-mock",
     "zeroboard-mock",
     "zerocms-mock",
     "zeroshell-12725-mock",
@@ -3898,6 +3902,15 @@ target "expedition-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "exponent-cms-3295-mock" {
+  name       = "exponent-cms-3295-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exponent-cms-3295-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exponent-cms-3295-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exponent-cms-5879-mock" {
   name       = "exponent-cms-5879-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4983,6 +4996,15 @@ target "ipmi-mock" {
   tags       = ["noctis/ipmi-mock:${variant}"]
 }
 
+target "iscripts-autohoster-mock" {
+  name       = "iscripts-autohoster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iscripts-autohoster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iscripts-autohoster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ivanti-csa-44529-mock" {
   name       = "ivanti-csa-44529-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5324,6 +5346,15 @@ target "joomla-googlemaps-mock" {
   context    = "../docker/joomla-googlemaps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-googlemaps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jevents-mock" {
+  name       = "joomla-jevents-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jevents-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jevents-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11099,6 +11130,15 @@ target "zenphoto-mock" {
   context    = "../docker/zenphoto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenphoto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenworks-mobile-1081-mock" {
+  name       = "zenworks-mobile-1081-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenworks-mobile-1081-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenworks-mobile-1081-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
