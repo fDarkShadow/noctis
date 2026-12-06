@@ -644,6 +644,7 @@
   "CVE-2012-5932": {"primary":[],"secondary":[]},
   "CVE-2012-6068": {"primary":[],"secondary":[9.8]},
   "CVE-2012-6069": {"primary":[],"secondary":[10.0]},
+  "CVE-2012-6329": {"primary":[],"secondary":[]},
   "CVE-2012-6392": {"primary":[],"secondary":[]},
   "CVE-2012-6642": {"primary":[],"secondary":[]},
   "CVE-2012-6643": {"primary":[],"secondary":[]},
