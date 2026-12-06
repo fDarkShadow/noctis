@@ -337,6 +337,7 @@ group "default" {
     "horde-mock",
     "horizon-qcms-mock",
     "hp-data-protector-mock",
+    "hp-jetdirect-snmp-mock",
     "hp-laserjet-pro-mock",
     "hp-ovpi-mock",
     "hp-printer-pjl-mock",
@@ -3969,6 +3970,14 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+}
+
+target "hp-jetdirect-snmp-mock" {
+  name       = "hp-jetdirect-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-jetdirect-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-jetdirect-snmp-mock:${variant}"]
 }
 
 target "hp-laserjet-pro-mock" {
