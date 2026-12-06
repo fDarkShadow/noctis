@@ -11,8 +11,6 @@ Modes (LIMBO_MODE):
   vuln     evaluates the injected exit('NOCTIS'.(a*b)) like PHP would (prints
            the string, ends the script); any other value that breaks out of
            the literal gives a PHP parse error.
-  magicq   vulnerable code, but magic_quotes_gpc is on: `'` arrives as `\\'`
-           and stays inside the literal, so nothing runs (normal page).
   reflect  the stats module prints the overwritten REMOTE_ADDR unescaped,
            never evaluates it (FP trap: the operands are reflected).
   patched  $_SERVER cannot be overwritten from the request (normal page).
@@ -65,8 +63,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "reflect":
             self._send(200, PAGE % ("<div class=\"stats\">Your IP: %s</div>" % ip))
             return
-        if MODE == "magicq" or not wrapper:
-            # \' keeps the payload inside the literal: a plain comparison.
+        if not wrapper:
             self._send(200, PAGE % "<div class=\"wrapper\"><iframe src=\"about:blank\"></iframe></div>")
             return
         m = INJECT.match(ip)
