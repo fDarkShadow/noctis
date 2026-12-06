@@ -5,10 +5,33 @@ from urllib.request import urlopen
 from mocklib import serve
 
 VULN_MODE = os.environ.get("GITLAB_MODE", "patched") == "vuln"
+# GITLAB_SIGNUP=open models an instance with self sign-up enabled: the sign-in
+# page shows the Register tab and a fixed release from 13.9.1 on still lints
+# anonymously (lib/api/lint.rb refuses them when sign-up is off/limited).
+# GITLAB_SSO_ONLY=1 drops the password form (password sign-in disabled).
+SIGNUP_OPEN = os.environ.get("GITLAB_SIGNUP", "closed") == "open"
+SSO_ONLY = os.environ.get("GITLAB_SSO_ONLY", "") == "1"
 
-HOMEPAGE = b"<html><head><title>GitLab</title></head><body>Welcome to GitLab</body></html>"
+REGISTER_TAB = (
+    '<li class="nav-item"><a class="nav-link" href="#register-pane" '
+    'data-qa-selector="register_tab" role="tab">Register</a></li>'
+) if SIGNUP_OPEN else ""
+SIGNIN_PAGE = (
+    '<!DOCTYPE html><html lang="en"><head>'
+    '<meta content="GitLab" property="og:site_name">'
+    '<title>Sign in \u00b7 GitLab</title></head><body class="login-page">'
+    '<ul class="nav-links new-session-tabs nav-tabs nav">'
+    '<li class="nav-item"><a class="nav-link active" href="#login-pane" role="tab">Sign in</a></li>'
+    + REGISTER_TAB +
+    '</ul>'
+    + ('<a class="oauth-login" href="/users/auth/saml">SAML</a>' if SSO_ONLY else
+       '<form class="new_user gl-show-field-errors" id="new_user" action="/users/sign_in" method="post">'
+       '<input type="text" name="user[login]" id="user_login">'
+       '<input type="password" name="user[password]" id="user_password"></form>') +
+    '</body></html>'
+).encode()
 LINT_OK = b'{"status":"valid","errors":[],"warnings":[]}'
-LINT_BLOCKED = b'{"status":"invalid","errors":["Remote includes are not allowed"],"warnings":[]}'
+LINT_401 = b'{"message":"401 Unauthorized"}'
 REMOTE_RE = re.compile(r"remote:\s*'([^']+)'")
 
 
@@ -30,10 +53,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/":
-            if VULN_MODE:
-                self._send(200, HOMEPAGE)
-            else:
-                self._send(403, b"Forbidden")
+            self.send_response(302)
+            self.send_header("Location", "/users/sign_in")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+        elif path == "/users/sign_in":
+            self._send(200, SIGNIN_PAGE)
         else:
             self._send(404, b"Not found")
 
@@ -44,8 +69,8 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         raw = self._read_body()
-        if not VULN_MODE:
-            self._send(200, LINT_BLOCKED, "application/json")
+        if not VULN_MODE and not SIGNUP_OPEN and not SSO_ONLY:
+            self._send(401, LINT_401, "application/json")
             return
 
         try:
