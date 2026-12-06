@@ -219,6 +219,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emc-cta-mock",
+    "energine-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
     "esesix-thintune-mock",
@@ -2784,6 +2785,15 @@ target "emc-cta-mock" {
   context    = "../docker/emc-cta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-cta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "energine-mock" {
+  name       = "energine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/energine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/energine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
