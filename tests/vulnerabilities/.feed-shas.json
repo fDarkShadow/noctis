@@ -342,7 +342,7 @@
   "general/zookeeper-4lw-exposed.yaml": "75d4276844060cda1b6b89fcae4af6bb8585b5484bd5a0d14469fd5a353f8335",
   "generic-http/generic-http-param-dir-traversal.yaml": "8f69f89633ae346c74b8b8d3007e32176b2bfa864d88241ba6a42980ef665c4b",
   "generic-http/web-inf-descriptor-disclosure.yaml": "11fd30d53b415115477c089dcb59f56d42e52f564ea554abf9d5031b476c73fa",
-  "geoserver/CVE-2024-36401.yaml": "cc12bba17878af55c7890f3baaec93b267cd605374ddc9f3894c15996daad3b2",
+  "geoserver/CVE-2024-36401.yaml": "421e30ccfb9523d4919b7c1c3ea9665cad6fca8e3fb06f37363e2fe49e37dcee",
   "gforge/CVE-2008-6189.yaml": "ea7a5edf095e4dfea0b5c4623ddf859c9777180734abe7905f93ba164cf2138b",
   "gitlab/CVE-2021-22175.yaml": "fd561cdc357144c2a02168c4d3eadca38d4338312eea1fddb2fdd5b4b1695fbf",
   "gitlab/CVE-2021-22205.yaml": "cc7373a35594123027843879328e25478895954b3ecba86a2d72ae466f28af0c",
