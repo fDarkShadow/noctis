@@ -525,6 +525,7 @@
   "log4shell/CVE-2021-44228.yaml": "6b2102898e5fd7b2bfa37399f9c8d5b1e1985a342b2a59d8426c42bbbca41224",
   "log4shell/CVE-2021-45046.yaml": "05d1edc2a6f5810328b02921977e9fab03e7cd940415e2cea857597f8b25583c",
   "logrover/CVE-2009-3532.yaml": "2a70903b5b7cc5061318a0f88cdf9939315899595ceec20a6bd157fe0aebb084",
+  "lotus-domino/domino-default-databases.yaml": "3cecf98fe3012c6a81248d43f90cc1da5d1f8b5573034c709fa3598a59bb9354",
   "lucee/CVE-2021-21307.yaml": "7f424376557bf08195aff0c9980afe3fed5d39c74fecdb6f384ba0fd93d6a1c8",
   "lutron/lutron-telnet-default-credentials.yaml": "26c80299d21b2e8cfac44a220987928a2c9cba0834d20b206eb23637783a6216",
   "machform/CVE-2018-6410.yaml": "d61ba3eaa252b15fdade667d83fb0f1378d207c9168060d275b43135bb05bb1f",
