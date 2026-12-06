@@ -2049,6 +2049,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ortro-mock
 - ortro/CVE-2009-4519
 
+## osclass-mock
+- osclass/CVE-2012-0973
+
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
 
