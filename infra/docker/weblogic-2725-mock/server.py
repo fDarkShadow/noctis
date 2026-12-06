@@ -1,84 +1,132 @@
 #!/usr/bin/env python3
 """Oracle WebLogic Server mock for CVE-2019-2725 (noctis).
 
-The wls-wsat coordinator deserializes the SOAP <work:WorkContext> element with
-java.beans.XMLDecoder. This is the genuine, benign *detection* behaviour this
-mock reproduces (it does NOT execute any command):
-
-  When a vulnerable wls-wsat endpoint is handed a WorkContext/XMLDecoder
-  envelope that references a class it cannot resolve, XMLDecoder tries to
-  instantiate that class, fails, and WebLogic returns an HTTP 500 SOAP fault
-  whose <faultstring> reflects the exact class name that was supplied — e.g.
-  `java.lang.ClassNotFoundException: <the name from our envelope>`. A patched
-  server removes/guards the wls-wsat endpoint (404) or never processes the
-  WorkContext, so the supplied class name is never echoed back.
+/_async/AsyncResponseService (bea_wls9_async_response.war) hands the SOAP
+<work:WorkContext> header to java.beans.XMLDecoder. A real server answers the
+POST at once (200 on vulhub 10.3.6, 202 in some writeups; empty body) and processes the WorkContext on another thread,
+so nothing about the deserialization ever shows up in the HTTP reply: no
+reflected class name, no timing difference (Thread.sleep(3000) returns in 4 ms
+on vulhub/weblogic:10.3.6.0-2017). The only external effect a benign probe can
+have is a constructor that makes a network request, such as the bundled Spring
+ClassPathXmlApplicationContext(<url>) fetching its config location.
 
 WEBLOGIC_2725_MODE:
-  vuln     /wls-wsat/* processes the WorkContext/XMLDecoder envelope and
-           reflects the UNRESOLVABLE class name taken FROM THE POSTED BODY in a
-           500 SOAP ClassNotFoundException fault.
-  patched  the wls-wsat endpoint returns 404 and never reflects anything.
+  vuln         10.3.6.0, no patch: any XMLDecoder construct runs.
+  vuln_10271   10.3.6.0 with only the CVE-2017-10271 fix: <object>, <new>,
+               <method>, <void> with a non-index attribute and non-byte <array>
+               are rejected, <class> still passes (the CVE-2019-2725 bypass).
+  patched_cpu  10.3.6.0 with the CVE-2019-2725 fix: <class> is rejected too.
+               Same version string as vuln, so only the OOB proof tells them apart.
+  patched      12.2.1.3.0 (unaffected release), same filter as patched_cpu.
 
-The reflected string is derived entirely from the request the scanner sent, not
-from a constant the mock invents: change the class marker the feed sends and the
-fault reflects the new marker. This mirrors a real vulnerable WebLogic, on which
-the same unresolvable-class probe yields the same reflected ClassNotFoundException
-— so the feed's match proves the endpoint processed OUR input, not a fixture.
+Every mode serves the async service page on GET and the console login page.
 """
 import os
 import re
+import threading
+import urllib.request
+import xml.etree.ElementTree as ET
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("WEBLOGIC_2725_MODE", "patched")
-if MODE not in ("vuln", "patched"):
+if MODE not in ("vuln", "vuln_10271", "patched_cpu", "patched"):
     raise SystemExit("unknown WEBLOGIC_2725_MODE: %r" % MODE)
 
-# wls-wsat endpoints that expose the vulnerable WorkContext deserialization.
-WSAT_PATHS = (
-    "/wls-wsat/CoordinatorPortType",
-    "/wls-wsat/CoordinatorPortType11",
-    "/wls-wsat/RegistrationPortTypeRPC",
-    "/wls-wsat/ParticipantPortType",
-    "/_async/AsyncResponseService",
+VERSION = "12.2.1.3.0" if MODE == "patched" else "10.3.6.0"
+
+ASYNC_PATH = "/_async/AsyncResponseService"
+
+# Constructors that fetch a String URL argument (Spring resolves http: locations
+# through UrlResource), and java.net.URL used with openStream.
+SPRING_CTX = (
+    "com.bea.core.repackaged.springframework.context.support.ClassPathXmlApplicationContext",
+    "com.bea.core.repackaged.springframework.context.support.FileSystemXmlApplicationContext",
 )
 
-# Classes XMLDecoder resolves without error — a reference to any of these is not
-# what triggers the reflected ClassNotFoundException on a real target.
-RESOLVABLE = {
-    "java.beans.XMLDecoder",
-    "java.lang.String",
-    "java.lang.ProcessBuilder",
-    "java.util.ArrayList",
-    "java.util.HashMap",
-}
+ASYNC_PAGE = (
+    "<html><head><title>Web Services</title></head><body>"
+    "<h1>Welcome to the {http://www.bea.com/async/AsyncResponseService}"
+    "AsyncResponseService home page</h1>"
+    '<a href="/_async/AsyncResponseService?WSDL">WSDL page</a>'
+    "</body></html>"
+)
 
-CLASS_ATTR = re.compile(r'class\s*=\s*"([^"]+)"')
+LOGIN_PAGE = (
+    "<html><head><title>Oracle WebLogic Server Administration Console</title></head>"
+    "<body><form method=\"post\" action=\"j_security_check\"></form>"
+    "<div id=\"footer\"><p id=\"footerVersion\">WebLogic Server Version: "
+    + VERSION + "</p></div></body></html>"
+)
 
 NOT_FOUND = "<html><head><title>Error 404--Not Found</title></head><body></body></html>"
 
 
-def unresolvable_class(body):
-    """Return the first class="..." reference XMLDecoder could not load, exactly
-    as it appears in the posted body (this is what a real server reflects)."""
-    for name in CLASS_ATTR.findall(body):
-        if name not in RESOLVABLE:
-            return name
-    return None
+def _local(tag):
+    return tag.rsplit("}", 1)[-1]
 
 
-def fault_500(classname):
-    # Mirrors the WebLogic SOAP fault returned when XMLDecoder fails to resolve a
-    # referenced class. The class name is taken verbatim from the request body.
-    return (
-        '<?xml version="1.0" encoding="UTF-8"?>'
-        '<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">'
-        "<S:Header/><S:Body>"
-        '<S:Fault xmlns:ns4="http://www.w3.org/2003/05/soap-envelope">'
-        "<faultcode>S:Server</faultcode>"
-        "<faultstring>java.lang.ClassNotFoundException: " + classname + "</faultstring>"
-        "</S:Fault></S:Body></S:Envelope>"
-    )
+def passes_filter(java):
+    """WorkContextXmlInputAdapter.validate() as each patch level applies it."""
+    if MODE == "vuln":
+        return True
+    for el in java.iter():
+        name = _local(el.tag).lower()
+        if name in ("object", "new", "method"):
+            return False
+        if name == "void" and any(a.lower() != "index" for a in el.attrib):
+            return False
+        cls = el.attrib.get("class")
+        if name == "array" and cls is not None and cls.lower() != "byte":
+            return False
+        if name == "class" and MODE != "vuln_10271":
+            return False  # the CVE-2019-2725 fix
+    return True
+
+
+def _string(el):
+    s = el.find("string")
+    return (s.text or "").strip() if s is not None else None
+
+
+def urls_fetched(java):
+    """URLs the decoded object graph would fetch (only the constructs above)."""
+    out = []
+    for el in java.iter():
+        tag = _local(el.tag)
+        if tag == "class":
+            # <class><string>C</string><void><string>U</string></void></class>
+            cls = _string(el)
+            void = el.find("void")
+            if cls in SPRING_CTX and void is not None and not void.attrib:
+                out.append(_string(void))
+        elif tag in ("void", "object") and el.attrib.get("class") == "java.net.URL":
+            # <void class="java.net.URL"><string>U</string><void method="openStream"/></void>
+            if any(v.attrib.get("method") == "openStream" for v in el.findall("void")):
+                out.append(_string(el))
+    return [u for u in out if u and re.match(r"https?://", u)]
+
+
+def _fetch(url):
+    try:
+        urllib.request.urlopen(url, timeout=5).read()
+    except Exception:
+        pass  # not a bean definition / unreachable: the context fails, like on a real server
+
+
+def process_workcontext(body):
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError:
+        return
+    for wc in root.iter():
+        if _local(wc.tag) != "WorkContext":
+            continue
+        for java in wc:
+            if _local(java.tag) != "java" or not passes_filter(java):
+                continue
+            for url in urls_fetched(java):
+                _fetch(url)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -99,33 +147,21 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = self.path.split("?", 1)[0]
         body = self._read_body()
-        # Vulnerable only when the XMLDecoder WorkContext payload actually
-        # reaches wls-wsat: endpoint present AND the request carries the
-        # XMLDecoder/WorkContext deserialization envelope.
-        if (
-            MODE == "vuln"
-            and path in WSAT_PATHS
-            and "WorkContext" in body
-            and "java.beans.XMLDecoder" in body
-        ):
-            name = unresolvable_class(body)
-            if name is not None:
-                # Reflect the unresolvable class name taken from OUR request.
-                self._send(500, fault_500(name), "text/xml; charset=UTF-8")
-                return
-            # WorkContext processed but nothing unresolvable to report — a
-            # vulnerable server still accepts it; return a generic fault with no
-            # reflected marker (the feed's marker-based match will not fire).
-            self._send(
-                500,
-                fault_500("weblogic.wsee.jaxws.workcontext.WorkContextXmlInputAdapter"),
-                "text/xml; charset=UTF-8",
-            )
+        if path == ASYNC_PATH:
+            # Accepted at once; the WorkContext is decoded on another thread.
+            threading.Thread(target=process_workcontext, args=(body,), daemon=True).start()
+            self._send(202, "")
         else:
             self._send(404, NOT_FOUND, "text/html")
 
     def do_GET(self):
-        self._send(404, NOT_FOUND, "text/html")
+        path = self.path.split("?", 1)[0]
+        if path == ASYNC_PATH:
+            self._send(200, ASYNC_PAGE, "text/html")
+        elif path == "/console/login/LoginForm.jsp":
+            self._send(200, LOGIN_PAGE, "text/html")
+        else:
+            self._send(404, NOT_FOUND, "text/html")
 
 
 if __name__ == "__main__":
