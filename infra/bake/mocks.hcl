@@ -110,6 +110,7 @@ group "default" {
     "bizdb-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "bluedragon-5370-mock",
     "bluekeep-mock",
     "boa-camera-mock",
     "bofra-mock",
@@ -388,6 +389,7 @@ group "default" {
     "glfusion-mock",
     "gnat-tgp-mock",
     "gnew-mock",
+    "goahead-9707-mock",
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
@@ -614,6 +616,7 @@ group "default" {
     "microsoft-ssrs-mock",
     "mikrotik-winbox-mock",
     "milesight-mock",
+    "milw0rm-clone-mock",
     "minio-mock",
     "minishare-mock",
     "mirth-connect-mock",
@@ -799,6 +802,7 @@ group "default" {
     "phplistpro-mock",
     "phplive-mock",
     "phpmailer-10033-mock",
+    "phpmoadmin-mock",
     "phpmyadmin-2505-mock",
     "phpmyadmin-5159-mock",
     "phpmyadmin-mock",
@@ -1062,6 +1066,7 @@ group "default" {
     "valarsoft-webmatic-mock",
     "vbulletin-16759-mock",
     "vbulletin-6129-mock",
+    "vbulletin-7808-mock",
     "vbulletin-forumrunner-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
@@ -2172,6 +2177,15 @@ target "blackjumbodog-ftp-mock" {
   context    = "../docker/blackjumbodog-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackjumbodog-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluedragon-5370-mock" {
+  name       = "bluedragon-5370-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluedragon-5370-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluedragon-5370-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4660,6 +4674,15 @@ target "gnew-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "goahead-9707-mock" {
+  name       = "goahead-9707-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goahead-9707-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goahead-9707-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "goahead-mock" {
   name       = "goahead-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6667,6 +6690,15 @@ target "milesight-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "milw0rm-clone-mock" {
+  name       = "milw0rm-clone-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/milw0rm-clone-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/milw0rm-clone-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "minio-mock" {
   name       = "minio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8312,6 +8344,15 @@ target "phpmailer-10033-mock" {
   context    = "../docker/phpmailer-10033-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmailer-10033-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmoadmin-mock" {
+  name       = "phpmoadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmoadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmoadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10648,6 +10689,15 @@ target "vbulletin-6129-mock" {
   context    = "../docker/vbulletin-6129-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-6129-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbulletin-7808-mock" {
+  name       = "vbulletin-7808-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-7808-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-7808-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

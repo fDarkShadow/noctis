@@ -200,6 +200,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## articlefr-mock
 - articlefr/CVE-2014-5097
+- articlefr/CVE-2015-1363
 
 ## artmedic-links-mock
 - artmedic-links/artmedic-links-index-file-read
@@ -340,6 +341,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
+
+## bluedragon-5370-mock
+- bluedragon/CVE-2014-5370
 
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
@@ -1230,6 +1234,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gnew-mock
 - gnew/gnew-2013-1-traversal-xss
 
+## goahead-9707-mock
+- goahead/CVE-2014-9707
+
 ## goahead-mock
 - goahead/CVE-2017-17562
 
@@ -1931,6 +1938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## milesight-mock
 - milesight/CVE-2016-2359
 
+## milw0rm-clone-mock
+- milw0rm-clone/CVE-2015-4137
+
 ## minio-mock
 - minio/CVE-2023-28432
 
@@ -2504,6 +2514,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmailer-10033-mock
 - phpmailer/CVE-2016-10033
+
+## phpmoadmin-mock
+- phpmoadmin/CVE-2015-2208
 
 ## phpmyadmin-2505-mock
 - phpmyadmin/CVE-2011-2505
@@ -3325,6 +3338,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vbulletin-6129-mock
 - vbulletin/CVE-2013-6129
+
+## vbulletin-7808-mock
+- vbulletin/CVE-2015-7808
 
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
