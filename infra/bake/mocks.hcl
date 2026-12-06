@@ -19,6 +19,7 @@ group "default" {
     "adobe-aem-mock",
     "adpeeps-mock",
     "advanced-guestbook-mock",
+    "advantech-5152-mock",
     "advantech-mock",
     "agora-mock",
     "aihs-mock",
@@ -854,6 +855,7 @@ group "default" {
     "sonicwall-sma1000-mock",
     "sonicwall-sra-mock",
     "sonicwall-sslvpn-mock",
+    "sonicwall-viewpoint-5169-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
     "spamass-milter-mock",
@@ -1242,6 +1244,15 @@ target "advanced-guestbook-mock" {
   context    = "../docker/advanced-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/advanced-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "advantech-5152-mock" {
+  name       = "advantech-5152-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/advantech-5152-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/advantech-5152-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8669,6 +8680,15 @@ target "sonicwall-sslvpn-mock" {
   context    = "../docker/sonicwall-sslvpn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonicwall-sslvpn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonicwall-viewpoint-5169-mock" {
+  name       = "sonicwall-viewpoint-5169-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-viewpoint-5169-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-viewpoint-5169-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

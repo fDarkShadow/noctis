@@ -57,6 +57,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advanced-guestbook-mock
 - advanced-guestbook/CVE-2005-1548
 
+## advantech-5152-mock
+- advantech/CVE-2017-5152
+
 ## advantech-mock
 - advantech/CVE-2013-1627
 
@@ -2671,6 +2674,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-sslvpn-mock
 - sonicwall-sslvpn/CVE-2024-53704
+
+## sonicwall-viewpoint-5169-mock
+- sonicwall-gms/CVE-2011-5169
 
 ## sophos-utm-25223-mock
 - sophos-utm/CVE-2020-25223
