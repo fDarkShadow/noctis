@@ -389,6 +389,7 @@ group "default" {
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
     "interspire-iem-mock",
+    "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invohost-mock",
     "ipmi-mock",
@@ -4490,6 +4491,15 @@ target "interspire-iem-mock" {
   context    = "../docker/interspire-iem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interspire-iem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "invision-power-board-1785-mock" {
+  name       = "invision-power-board-1785-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invision-power-board-1785-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invision-power-board-1785-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

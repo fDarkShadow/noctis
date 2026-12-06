@@ -445,6 +445,7 @@
   "interscan-viruswall/CVE-2001-0432.yaml": "820d8482d9bf2c30c49835834f2045263ad093868cccff2556bdf96d3138e371",
   "interscan-viruswall/CVE-2001-0958.yaml": "75c203d0b4ebd828cb1c3aae61d495b5a62ae21ee6797252dc6e46c7c6e8c0af",
   "interspire-iem/CVE-2017-14322.yaml": "2ca8c8c8e5f1138d0954d09b8824e398e0b4e338c55d29ec0e6eaaca797986f6",
+  "invision-power-board/CVE-2004-1785.yaml": "e2194c79491604dde1bd50321698dd2f3546a0b0977ca74483f66dfd286eb3a1",
   "invision-power-board/CVE-2012-5692.yaml": "eb77b68ac26510aabc17004ac13308b3edf60df9597222c234922a3fbde1a96e",
   "invohost/CVE-2010-1336.yaml": "d7289f4b6ab5e22d7b918ee3702ddb3812efc574e921ecf32ac4689d09e3016f",
   "ipmi/ipmi-cipher-zero-auth-bypass.yaml": "31a2de732f5be1ee8e39f49448183a969f56f0586590ac505e5186f85010bee1",

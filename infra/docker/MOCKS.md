@@ -1230,6 +1230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interspire-iem-mock
 - interspire-iem/CVE-2017-14322
 
+## invision-power-board-1785-mock
+- invision-power-board/CVE-2004-1785
+
 ## invision-power-board-mock
 - invision-power-board/CVE-2012-5692
 
