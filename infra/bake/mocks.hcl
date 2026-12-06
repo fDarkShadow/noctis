@@ -716,6 +716,7 @@ group "default" {
     "redis-mock",
     "refbase-mock",
     "regresshion-mock",
+    "reviewpost-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "roundcube-12641-mock",
@@ -7354,6 +7355,15 @@ target "regresshion-mock" {
   context    = "../docker/regresshion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/regresshion-mock:${variant}"]
+}
+
+target "reviewpost-mock" {
+  name       = "reviewpost-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reviewpost-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reviewpost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "rips-scanner-mock" {
