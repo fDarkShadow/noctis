@@ -2224,6 +2224,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
 
+## phpmydirectory-mock
+- phpmydirectory/CVE-2012-5288
+
 ## phpmyfaq-mock
 - phpmyfaq/CVE-2010-4558
 
@@ -2919,6 +2922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
+## twiki-mock
+- twiki/CVE-2012-6329
+
 ## twonky-mock
 - twonky/CVE-2025-13315
 
@@ -3143,6 +3149,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
+
+## wordpress-setup-config-mock
+- wordpress/wordpress-setup-config-xss
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
