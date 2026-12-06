@@ -13,10 +13,23 @@ WEBLOGIC_MODE:
                 does); the admin console still reports WEBLOGIC_VERSION.
   patched       WebLogic 14.1.2.0.0, an unaffected release: T3 HELO reports
                 14.1.2.0.0 and there is no admin console (removed in 14.1.2).
+  WEBLOGIC_COLD=N: the first N console requests get the "Deploying Application"
+  placeholder (cold console, as after a restart).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
+
+# Cold console: the first N requests to the console login page get the
+# "Deploying Application" placeholder a freshly started WebLogic serves.
+COLD_LEFT = int(os.environ.get("WEBLOGIC_COLD", "0"))
+
+DEPLOYING_PAGE = (
+    "<HTML><HEAD><TITLE>Deploying Application</TITLE>"
+    '<META http-equiv="Refresh" content="2" /></HEAD><BODY>'
+    "<H2> Deploying application for /console/login/LoginForm.jsp... </H2>"
+    "This application is deployed on the first access.</BODY></HTML>"
+)
 
 MODE = os.environ.get("WEBLOGIC_MODE", "patched")
 if MODE not in ("vuln", "vuln_console", "patched"):
@@ -70,8 +83,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        global COLD_LEFT
         if MODE != "patched" and path == "/console/login/LoginForm.jsp":
-            self._send(200, LOGIN_PAGE, "text/html; charset=UTF-8")
+            if COLD_LEFT > 0:
+                COLD_LEFT -= 1
+                self._send(200, DEPLOYING_PAGE, "text/html; charset=UTF-8")
+            else:
+                self._send(200, LOGIN_PAGE, "text/html; charset=UTF-8")
         else:
             self._send(404, "<html><body><h1>Error 404--Not Found</h1></body></html>", "text/html")
 

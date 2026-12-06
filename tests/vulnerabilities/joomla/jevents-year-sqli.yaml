@@ -1,0 +1,102 @@
+# Joomla! JEvents 1.5.0 (com_events) — 'year' parameter SQL injection
+#
+# The com_events component of JEvents 1.5.0 pastes the `year` request parameter of
+# index.php?option=com_events&task=view_year into an SQL query without sanitising
+# it. A quote breaks the query, its result is then not an array and PHP prints
+# "Warning: array_merge(): Argument #1 is not an array" in the page.
+#
+# Detection (QoD 75, response analysis): for the web root and the /joomla install
+# directory, request task=view_year with a valid year (control) and with year=' .
+# The finding needs the warning (with the array_merge() call) in the probe reply and
+# NOT in the control reply, so a page that always prints the warning, or one that
+# echoes the request, does not match. Read-only: one extra quote, no payload data.
+#
+# Better than the source NASL: it matched the warning on the single quote request;
+# the differential control removes pages that carry the warning for any input.
+#
+# CVE mapping: the issue tracks CVE-2010-0635, but NVD describes that CVE as a SQL
+# injection in the JEvents *Search plugin* (eventsearch.php, 1.5 through 1.5.3) with
+# unspecified vectors, not the com_events `year` parameter tested here, so the feed
+# carries no CVE ID (the issue is still closed by its PR).
+#
+# Source: OpenVAS/Greenbone NVT 2013/gb_joomla_jevents_com_sql_inj_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.903104, GPL-2.0-only).
+uid: 0b9e6f1d-5a3c-4b7e-8d24-7c1f9a6e3b52
+name: "Joomla! JEvents com_events year parameter SQL Injection"
+description: |
+  Tests the JEvents (com_events) component of Joomla! 1.5.0 for SQL injection in the
+  `year` parameter of the yearly view. A request with a single quote as the year makes
+  the SQL query fail, so the page prints PHP's "array_merge(): Argument #1 is not an
+  array" warning, while the same request with a valid year does not. The warning in
+  the quote reply only, absent from the control reply, confirms the injection. Nothing
+  is read or written on the target.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, joomla-component, jevents, com_events, sqli, error-based, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-0635"
+  # OpenVAS/Greenbone NASL 2013/gb_joomla_jevents_com_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit_dir
+    var_value: "-"
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["", "/joomla"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php?option=com_events&task=view_year&year=2010 HTTP/1.0\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    condition: 'hit_dir == "-"'
+    store_as: ctl
+
+  - id: sqli-probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php?option=com_events&task=view_year&year=%27 HTTP/1.0\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    condition: 'hit_dir == "-" && ctl.connected'
+    store_as: probe
+
+  - id: check
+    action: script
+    condition: 'hit_dir == "-"'
+    code: |
+      let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let p = if type_of(probe.banner) == "string" { probe.banner } else { "" };
+      if p.contains("Argument #1 is not an array") && p.contains("array_merge()")
+         && !c.contains("Argument #1 is not an array") { "hit" + dir } else { "-" }
+    store_as: hit_dir
+
+  - id: report
+    action: match
+    source: hit_dir
+    pattern: "^hit"
+    on_match:
+      finding:
+        title: "Joomla! JEvents com_events year parameter SQL Injection"
+        description: "A single quote in the year parameter of the JEvents yearly view made the SQL query fail and PHP print the array_merge() 'Argument #1 is not an array' warning, which the same request with a valid year does not produce: the parameter is pasted unsanitised into an SQL query."
+        remediation: "Upgrade the JEvents component to a release that validates the year parameter, or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "index.php?option=com_events&task=view_year&year=' printed the array_merge() warning; year=2010 did not"
+      stop: true

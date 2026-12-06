@@ -21,6 +21,26 @@ WOWBB_MODE:
                prints the SQL error, control included — must stay clean.
   patched      sort_by restricted to known columns (anything else falls back
                to the default user_name sort) — must stay clean.
+
+WowBB <= 1.61 flaws (CVE-2004-2180 XSS / CVE-2004-2181 SQLi), off by default so
+the view_user.php sort_by behaviour above is unchanged:
+  WOWBB_VERSION  version in every footer (default 1.62).
+  WOWBB_XSS      raw     — search.php q, index.php / view_forum.php show and
+                           view_user.php letter / country echoed unencoded;
+                 escaped — echoed HTML-encoded (default);
+                 echo    — raw echo of the query string on ANY path, even
+                           404s (generic reflector) — must stay clean.
+  WOWBB_SQLI     on      — view_topic.php forum_id (numeric WHERE) and
+                           view_user.php page (LIMIT offset) unfiltered, MySQL
+                           4.1+ (IF/UNION two-row subquery fails on a wrong sum);
+                 mysql40 — same sinks without subqueries (any SELECT inside is
+                           a syntax error) — quote branch only;
+                 anyerror— view_topic.php prints the SQL error on every
+                           forum_id (control included), view_user.php page
+                           errors on any value but the default — must stay clean;
+                 page    — only view_user.php page unfiltered (forum_id cast
+                           to int) — page quote branch;
+                 off     — forum_id / page cast to int (default).
 """
 import html
 import os
@@ -31,6 +51,10 @@ from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("WOWBB_MODE", "patched")
+VERSION = os.environ.get("WOWBB_VERSION", "1.62")
+XSS = os.environ.get("WOWBB_XSS", "escaped")
+SQLI = os.environ.get("WOWBB_SQLI", "off")
+DIRS = ("", "/wowbb", "/forum", "/forums", "/board")
 PAGES = {"/view_user.php", "/wowbb/view_user.php", "/forum/view_user.php"}
 COLUMNS = {"user_name", "user_joined", "user_posts", "user_id"}
 
@@ -40,7 +64,7 @@ HEAD = ("<HTML><HEAD><TITLE>WowBB Forums</TITLE>"
         "<LINK REL=\"stylesheet\" HREF=\"templates/default/style.css\"></HEAD><BODY>\n"
         "<TABLE WIDTH=\"100%\"><TR><TD CLASS=\"title\">Members</TD></TR></TABLE>\n")
 FOOT = ("<P ALIGN=\"center\" CLASS=\"small\">Powered by <A HREF=\"http://www.wowbb.com/\" "
-        "TITLE=\"WowBB Forum Software - Bulletin Board\">WowBB 1.62</A></P></BODY></HTML>\n")
+        "TITLE=\"WowBB Forum Software - Bulletin Board\">WowBB %s</A></P></BODY></HTML>\n" % VERSION)
 ROWS = ("<TABLE><TR><TD>admin</TD><TD>12</TD></TR>"
         "<TR><TD>bob</TD><TD>3</TD></TR></TABLE>\n")
 
@@ -74,12 +98,78 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _echo(self, value):
+        return value if XSS == "raw" else html.escape(value)
+
+    def _sql_page(self, query, err):
+        self._send(200, HEAD + "<P><B>Invalid SQL query: %s</B><BR>%s</P>\n"
+                   % (html.escape(query), html.escape(err)) + FOOT)
+
+    def _numeric_where(self, value):
+        """MySQL outcome of `... WHERE forum_id = <value>`: error text or None."""
+        if SQLI == "anyerror":
+            return "Unknown column 'forum_id' in 'where clause'"
+        if re.fullmatch(r"\d+", value):
+            return None
+        m = BOOL_RE.match(value)
+        if m and SQLI == "on":
+            if int(m.group(1)) + int(m.group(2)) != int(m.group(3)):
+                return "Subquery returns more than 1 row"
+            return None
+        return ("You have an error in your SQL syntax; check the manual that corresponds "
+                "to your MySQL server version for the right syntax to use near '%s' at line 1"
+                % value[:40])
+
+    def _wowbb_2004(self, url, qs):
+        """CVE-2004-2180/2181 pages; True when the request was answered."""
+        page = None
+        for d in DIRS:
+            if url.path.startswith(d + "/") and url.path[len(d):].count("/") == 1:
+                page = url.path[len(d):]
+                break
+        if page in ("/index.php", "/view_forum.php"):
+            show = qs.get("show", [""])[0]
+            body = "<P>Forums</P>"
+            if show:
+                body += "<P>Showing: <B>%s</B></P>" % self._echo(show)
+            self._send(200, HEAD + body + "\n" + FOOT)
+            return True
+        if page == "/search.php":
+            q = qs.get("q", [""])[0]
+            body = "<FORM ACTION=\"search.php\"><INPUT NAME=\"q\" VALUE=\"\"></FORM>"
+            if q:
+                body += "<P>No posts found matching <B>%s</B></P>" % self._echo(q)
+            self._send(200, HEAD + body + "\n" + FOOT)
+            return True
+        if page == "/view_topic.php":
+            forum_id = qs.get("forum_id", ["1"])[0]
+            topic_id = qs.get("topic_id", ["1"])[0]
+            if SQLI not in ("off", "page"):
+                query = ("SELECT forum_name, forum_status FROM wowbb_forums WHERE forum_id = %s"
+                         % forum_id)
+                err = self._numeric_where(forum_id)
+                if err:
+                    self._sql_page(query, err)
+                    return True
+            elif not re.fullmatch(r"\d+", forum_id):
+                forum_id = "0"
+            self._send(200, HEAD + "<P>Topic %s in forum %s</P>\n"
+                       % (html.escape(topic_id[:10]), html.escape(forum_id[:10])) + FOOT)
+            return True
+        return False
+
     def do_GET(self):
         url = urlsplit(self.path)
+        qs = parse_qs(url.query, keep_blank_values=True)
+        if XSS == "echo":
+            self._send(200 if url.path.endswith(".php") else 404,
+                       HEAD + "<P>%s</P>\n" % url.query + FOOT)
+            return
+        if url.path not in PAGES and self._wowbb_2004(url, qs):
+            return
         if url.path not in PAGES:
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
-        qs = parse_qs(url.query, keep_blank_values=True)
         letter = qs.get("letter", [""])[0]
         sort_by = qs.get("sort_by", ["user_name"])[0]
         if MODE == "patched" and sort_by not in COLUMNS and not re.fullmatch(r"[1-4]", sort_by):
@@ -91,7 +181,19 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, HEAD + "<P><B>Invalid SQL query: %s</B><BR>%s</P>\n"
                        % (html.escape(query), html.escape(err)) + FOOT)
             return
-        self._send(200, HEAD + ROWS + FOOT)
+        extra = ""
+        if XSS != "escaped" and (letter or qs.get("country")):
+            extra = "<P>Members: <B>%s</B> %s</P>\n" % (
+                self._echo(letter), self._echo(qs.get("country", [""])[0]))
+        pg = qs.get("page", [""])[0]
+        if SQLI != "off" and pg:
+            lim = "SELECT user_id, user_name FROM wowbb_users LIMIT %s, 25" % pg
+            if SQLI == "anyerror" or not re.fullmatch(r"\d+", pg):
+                self._sql_page(lim, "You have an error in your SQL syntax; check the manual "
+                               "that corresponds to your MySQL server version for the right "
+                               "syntax to use near '%s, 25' at line 1" % pg[:40])
+                return
+        self._send(200, HEAD + extra + ROWS + FOOT)
 
     def do_POST(self):
         self.do_GET()

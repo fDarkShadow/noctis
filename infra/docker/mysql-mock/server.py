@@ -24,9 +24,15 @@ This mock speaks just enough of the protocol for the detection feed:
                       so the TP test never flakes).
   MYSQL_MODE=patched  a wrong password is never accepted (fixed / official build).
 
+MYSQL_ACCEPT_CREDS=user:password (comma separated list) makes the server accept a
+correct mysql_native_password login for those accounts (a default-credentials
+stand-in, CVE-2012-3951 Scrutinizer); the token is checked against the greeting's
+salt, a wrong password still gets ERR 1045. Unset by default.
+
 MYSQL_GREETING_ERROR=1 makes the server answer every connection with an ERR
 packet instead of a greeting ("Host ... is blocked"), like a blocked client.
 """
+import hashlib
 import os
 import re
 import socket
@@ -38,6 +44,9 @@ VERSION = os.environ.get("MYSQL_VERSION", "5.5.23")
 GREETING_ERROR = os.environ.get("MYSQL_GREETING_ERROR", "") == "1"
 PORT = int(os.environ.get("MYSQL_PORT", "3306"))
 BYPASS_EVERY = 256
+ACCEPT_CREDS = dict(
+    c.split(":", 1) for c in os.environ.get("MYSQL_ACCEPT_CREDS", "").split(",") if ":" in c
+)
 
 _lock = threading.Lock()
 _auth_attempts = 0
@@ -56,8 +65,21 @@ def err_payload(code: int, state: bytes, msg: str) -> bytes:
     return b"\xff" + struct.pack("<H", code) + b"#" + state + msg.encode()
 
 
-def greeting(conn_id: int) -> bytes:
-    scramble = os.urandom(20).translate(bytes(range(1, 256)) + b"\x01")
+def new_scramble() -> bytes:
+    return os.urandom(20).translate(bytes(range(1, 256)) + b"\x01")
+
+
+def native_token_ok(user: str, token: bytes, scramble: bytes) -> bool:
+    """mysql_native_password: token = SHA1(pw) XOR SHA1(salt + SHA1(SHA1(pw)))."""
+    pw = ACCEPT_CREDS.get(user)
+    if pw is None:
+        return False
+    h1 = hashlib.sha1(pw.encode()).digest()
+    h3 = hashlib.sha1(scramble + hashlib.sha1(h1).digest()).digest()
+    return token == bytes(a ^ b for a, b in zip(h1, h3))
+
+
+def greeting(conn_id: int, scramble: bytes) -> bytes:
     p = b"\x0a" + VERSION.encode() + b"\x00"
     p += struct.pack("<I", conn_id)
     p += scramble[:8] + b"\x00"
@@ -141,12 +163,13 @@ def handle(sock, conn_id):
                 1129, b"HY000",
                 "Host '127.0.0.1' is blocked because of many connection errors")))
             return
-        sock.sendall(greeting(conn_id))
+        scramble = new_scramble()
+        sock.sendall(greeting(conn_id, scramble))
         seq, body = recv_packet(sock)
         if body is None:
             return
-        user, _token = parse_auth(body)
-        if not wrong_password_accepted():
+        user, token = parse_auth(body)
+        if not (native_token_ok(user, token, scramble) or wrong_password_accepted()):
             sock.sendall(packet(seq + 1, err_payload(
                 1045, b"28000",
                 f"Access denied for user '{user}'@'localhost' (using password: YES)")))

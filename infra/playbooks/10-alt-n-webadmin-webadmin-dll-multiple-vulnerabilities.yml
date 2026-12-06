@@ -1,0 +1,9 @@
+- name: "webadmin-dll-multiple-vulnerabilities — Alt-N WebAdmin 2.0.4 and older WebAdmin.dll multiple vulnerabilities"
+  hosts: webadmin_dll_multiple_vulnerabilities
+  gather_facts: false
+  vars:
+    cve_id: "webadmin-dll-multiple-vulnerabilities"
+    expected_cves: ["CVE-2003-0471", "CVE-2003-1463"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alt-n-webadmin/webadmin-dll-multiple-vulnerabilities.yaml"
+  roles:
+    - common_docker

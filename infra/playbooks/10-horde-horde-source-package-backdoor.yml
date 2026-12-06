@@ -1,0 +1,9 @@
+- name: "CVE-2012-0209 — horde source package backdoor"
+  hosts: horde_source_package_backdoor
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2012-0209"
+    expected_cves: ["CVE-2012-0209"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/horde/horde-source-package-backdoor.yaml"
+  roles:
+    - common_docker

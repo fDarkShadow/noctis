@@ -1,0 +1,10 @@
+---
+- name: "atutor-multiple-flaws — ATutor <= 1.5.1-pl1 PHP function execution, file inclusion, XSS"
+  hosts: atutor_multiple_flaws
+  gather_facts: false
+  vars:
+    cve_id: "atutor-multiple-flaws"
+    expected_cves: ["CVE-2005-3405", "CVE-2005-3404", "CVE-2005-3403"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/atutor/atutor-multiple-flaws.yaml"
+  roles:
+    - common_docker

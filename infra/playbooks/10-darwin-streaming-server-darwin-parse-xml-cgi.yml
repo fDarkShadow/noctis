@@ -1,0 +1,9 @@
+- name: "darwin-parse-xml-cgi — darwin-streaming-server (parse_xml.cgi filename command execution)"
+  hosts: darwin_parse_xml_cgi
+  gather_facts: false
+  vars:
+    cve_id: "darwin-parse-xml-cgi"
+    expected_cves: ["CVE-2003-0050", "CVE-2003-0051", "CVE-2003-0052", "CVE-2003-0053", "CVE-2003-0054", "CVE-2003-0055", "CVE-2003-1414"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/darwin-streaming-server/darwin-parse-xml-cgi.yaml"
+  roles:
+    - common_docker

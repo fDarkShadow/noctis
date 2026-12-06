@@ -1,0 +1,9 @@
+- name: "Burning Board Info-DB info_db.php fileid SQL injection (CVE-2005-3369, CVE-2006-1094)"
+  hosts: info_db_fileid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "info-db-fileid-sqli"
+    expected_cves: ["CVE-2005-3369", "CVE-2006-1094"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/woltlab-burning-board/info-db-fileid-sqli.yaml"
+  roles:
+    - common_docker

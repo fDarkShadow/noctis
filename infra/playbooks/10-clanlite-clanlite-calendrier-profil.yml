@@ -1,0 +1,10 @@
+---
+- name: "ClanLite calendrier.php XSS + profil.php SQLi (CVE-2008-5214, CVE-2008-5215)"
+  hosts: clanlite_calendrier_profil
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2008-5214"
+    expected_cves: ["CVE-2008-5214", "CVE-2008-5215"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/clanlite/clanlite-calendrier-xss-profil-sqli.yaml"
+  roles:
+    - common_docker

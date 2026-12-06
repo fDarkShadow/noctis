@@ -1,0 +1,10 @@
+---
+- name: "Carello E-Commerce Carello.dll VBEXE command execution (CVE-2001-0614, CVE-2002-0683)"
+  hosts: carello_vbexe
+  gather_facts: false
+  vars:
+    cve_id: "carello-vbexe-command-execution"
+    expected_cves: ["CVE-2001-0614", "CVE-2002-0683"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/carello/carello-vbexe-command-execution.yaml"
+  roles:
+    - common_docker

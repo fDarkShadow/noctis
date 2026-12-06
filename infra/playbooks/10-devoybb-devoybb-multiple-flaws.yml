@@ -1,0 +1,10 @@
+---
+- name: "DevoyBB Web Forum 1.0.0 SQL injection and XSS (CVE-2004-2177, CVE-2004-2178)"
+  hosts: devoybb_multiple_flaws
+  gather_facts: false
+  vars:
+    cve_id: "devoybb-multiple-flaws"
+    expected_cves: [CVE-2004-2177, CVE-2004-2178]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/devoybb/devoybb-multiple-flaws.yaml"
+  roles:
+    - common_docker

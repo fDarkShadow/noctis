@@ -1,0 +1,10 @@
+---
+- name: "webcalendar-view-entry-id-sqli — WebCalendar view_entry.php 'id' SQL injection"
+  hosts: webcalendar_view_entry_id_sqli
+  gather_facts: false
+  vars:
+    cve_id: "webcalendar-view-entry-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webcalendar/view-entry-id-sqli.yaml"
+  roles:
+    - common_docker

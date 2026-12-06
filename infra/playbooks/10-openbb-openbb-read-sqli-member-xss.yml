@@ -1,0 +1,12 @@
+---
+- name: "openbb-read-sqli-member-xss — OpenBB 1.0.8 read.php TID SQL injection + member.php reverse XSS"
+  hosts: openbb_read_sqli_member_xss
+  gather_facts: false
+  vars:
+    cve_id: "openbb-read-sqli-member-xss"
+    expected_cves:
+      - CVE-2005-1612
+      - CVE-2005-1613
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openbb/openbb-read-sqli-member-xss.yaml"
+  roles:
+    - common_docker
