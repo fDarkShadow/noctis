@@ -576,7 +576,7 @@
   "mailgust/CVE-2005-3063.yaml": "ba2630ec3da8f1d3fc841f776cba54f257300c0c159afc16ce1dd2db5a21aa7a",
   "mailreader/mailreader-configlanguage-traversal.yaml": "bd8e8a00c50410352acd0eb00ecd2bfc89ca871acf0845e4dd01c6ef1656ce36",
   "majordomo2/majordomo2-help-traversal.yaml": "3a8eec609f054b075ddd96d8e833dc444f2e9c4b67a7cb8fc056a37e41555ba5",
-  "manageengine/CVE-2012-1062.yaml": "e1b2aaed0bd1574f675256a7b8688c09b5f98ebe674ad883394e0f24d6dd2d22",
+  "manageengine/CVE-2012-1062.yaml": "d44e750a8a2aa3c6f0628381efc8d2309cd8f89e38753b7cb7ea2b4f1682916b",
   "manageengine/CVE-2014-6037.yaml": "d5621b22f8f2c19b4d9f0a662fc29c37f6c2694c051b92ee638b95cd891b7b6c",
   "manageengine/CVE-2014-7868.yaml": "c782a48a69479cccce418724eeae7301319aa2a02c2643a0e282210a9e199c4b",
   "manageengine/CVE-2015-7765.yaml": "28d1c9eb517b54377aecb142f390aacd88fdd0a1e4e2d033fc9eeced19fb8935",
