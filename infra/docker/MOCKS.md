@@ -1691,6 +1691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
 
+## moodle-mock
+- moodle/moodle-1-4-2-multiple-vulnerabilities
+
 ## movabletype-mock
 - movabletype/CVE-2021-20837
 
