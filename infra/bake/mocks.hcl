@@ -309,6 +309,7 @@ group "default" {
     "greenbone-gsad-mock",
     "gscripts-dns-tools-mock",
     "hadoop-yarn-mock",
+    "hassan-shopping-cart-mock",
     "hfs-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
@@ -3653,6 +3654,15 @@ target "hadoop-yarn-mock" {
   context    = "../docker/hadoop-yarn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hadoop-yarn-mock:${variant}"]
+}
+
+target "hassan-shopping-cart-mock" {
+  name       = "hassan-shopping-cart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hassan-shopping-cart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hassan-shopping-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hfs-mock" {
