@@ -12,15 +12,19 @@ SPEEDTOUCH_MODE
   vuln            no password: empty user -> CLI; ip config: Firewalling off.
   vuln_fw_on      same, but ip config shows Firewalling on (still a blank
                   password: the console is reachable from the LAN side).
-  vuln_password   "SpeedTouch (<MAC>)" + "Password : " prompt after the user
-                  name; the empty (default) password is accepted. Banner and
-                  ip config output come ~1.5 s late (slow CLI).
+  vuln_password   "SpeedTouch (<MAC>)" + "Password : " prompt ~1 s after the
+                  user name (after the first read ended); the empty (default)
+                  password is accepted. The banner comes in two parts 0.6 s
+                  apart and ip config output ~1.5 s late (slow CLI).
   vuln_no_ipconfig  no password, but `ip config` is not understood
                   ("Unknown command") -> login-only proof.
   patched         a password is set: the empty password is refused
                   ("Invalid password") and "User : " is asked again.
   echo            not this device: "User : " greeting, then every line is
                   echoed back with a "=>" prompt (must stay clean).
+
+SPEEDTOUCH_GREETING_DELAY=<s>  wait that long between the Telnet option
+                  negotiation and the "User : " prompt (any mode).
 """
 import os
 import socket
@@ -29,6 +33,7 @@ import time
 
 MODE = os.environ.get("SPEEDTOUCH_MODE", "patched")
 PORT = int(os.environ.get("TELNET_PORT", "23"))
+GREETING_DELAY = float(os.environ.get("SPEEDTOUCH_GREETING_DELAY", "0"))
 
 IAC = 0xFF
 NEGOTIATION = bytes([IAC, 0xFB, 1, IAC, 0xFB, 3])  # WILL ECHO, WILL SGA
@@ -89,8 +94,12 @@ def read_line(conn, echo=True):
 
 def cli(conn, fw, slow=False, ipconfig=True):
     if slow:
-        time.sleep(1.5)
-    conn.sendall(BANNER)
+        half = len(BANNER) // 2
+        conn.sendall(BANNER[:half])
+        time.sleep(0.6)
+        conn.sendall(BANNER[half:])
+    else:
+        conn.sendall(BANNER)
     while True:
         line = read_line(conn)
         if line is None:
@@ -115,6 +124,8 @@ def login(conn, password_prompt):
         return False
     if not password_prompt:
         return True
+    if password_prompt == "blank":
+        time.sleep(1.0)  # prompt after the first read ended
     conn.sendall(("SpeedTouch (%s)\r\nPassword : " % MAC).encode())
     pw = read_line(conn, echo=False)
     if pw is None:
@@ -125,6 +136,8 @@ def login(conn, password_prompt):
 def handle(conn):
     try:
         conn.sendall(NEGOTIATION)
+        if GREETING_DELAY:
+            time.sleep(GREETING_DELAY)
         if MODE == "echo":
             conn.sendall(b"User : ")
             while True:
