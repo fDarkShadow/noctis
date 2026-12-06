@@ -1662,5 +1662,6 @@
   "CVE-2026-41940": {"primary":[],"secondary":[9.8]},
   "CVE-2026-48282": {"primary":[],"secondary":[10.0]},
   "CVE-2026-48558": {"primary":[],"secondary":[10.0]},
-  "CVE-2026-9082": {"primary":[],"secondary":[9.8]}
+  "CVE-2026-9082": {"primary":[],"secondary":[9.8]},
+  "CVE-2012-4964": {"primary":[],"secondary":[]}
 }

@@ -780,6 +780,7 @@ group "default" {
     "saltstack-16846-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
+    "samsung-printer-snmp-mock",
     "samsung-srn-mock",
     "sangoma-nsc-mock",
     "sap-netweaver-mock",
@@ -7999,6 +8000,14 @@ target "samsung-dvr-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/samsung-dvr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "samsung-printer-snmp-mock" {
+  name       = "samsung-printer-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samsung-printer-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samsung-printer-snmp-mock:${variant}"]
 }
 
 target "samsung-srn-mock" {
