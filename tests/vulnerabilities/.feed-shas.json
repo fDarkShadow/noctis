@@ -994,6 +994,7 @@
   "sunny-webbox/CVE-2015-3964.yaml": "4fcb7a03c84583cb1c082c5b11725d8c6724a7f2d1a279820fedcc8aa5556304",
   "superset/CVE-2023-27524.yaml": "2146c366142317ff94dea03aafd64aaac750e2b66214e7432479b1cbab63bc2e",
   "support-incident-tracker/CVE-2011-5073.yaml": "2262da27fc4f3ac47ff6883d7b786a82dce051da550080382d9db8adf87c967c",
+  "suse-sdb/CVE-2001-1130.yaml": "a8b578a7ebeee4143651d8b78ce73a30dc79c109bbff12ecdb326d63118c8ae3",
   "symantec-sepm/CVE-2013-5014.yaml": "2b044eb43bdd5a8618d23814622e8c8ee9fcb245945515e3611370ca81f39b76",
   "symantec-sepm/CVE-2014-3437.yaml": "25be51315b8c0326d65f617ff13c317e3abb028a3c0191f925c2ab1dc17fa164",
   "symantec-web-gateway/CVE-2012-2953.yaml": "c5c1ae5447da1f0fc115ad33a219bd69fe6444d340c4d5f7ef48fa20501400f9",

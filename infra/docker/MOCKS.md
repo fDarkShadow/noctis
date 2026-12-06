@@ -2833,6 +2833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## superset-mock
 - superset/CVE-2023-27524
 
+## suse-sdbsearch-mock
+- suse-sdb/CVE-2001-1130
+
 ## symantec-epm-mock
 - symantec-sepm/CVE-2013-5014
 

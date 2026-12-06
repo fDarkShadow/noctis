@@ -906,6 +906,7 @@ group "default" {
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "superset-mock",
+    "suse-sdbsearch-mock",
     "symantec-epm-mock",
     "symantec-sepm-mock",
     "symantec-web-gateway-mock",
@@ -9147,6 +9148,15 @@ target "superset-mock" {
   context    = "../docker/superset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/superset-mock:${variant}"]
+}
+
+target "suse-sdbsearch-mock" {
+  name       = "suse-sdbsearch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/suse-sdbsearch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/suse-sdbsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "symantec-epm-mock" {
