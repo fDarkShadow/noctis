@@ -545,6 +545,7 @@ group "default" {
     "novell-netware-perl-mock",
     "novell-zam-mock",
     "novell-zenworks-mock",
+    "nph-publish-mock",
     "ntp-mock",
     "nullam-blog-mock",
     "nuuo-1338-mock",
@@ -5800,6 +5801,15 @@ target "novell-zenworks-mock" {
   context    = "../docker/novell-zenworks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-zenworks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nph-publish-mock" {
+  name       = "nph-publish-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nph-publish-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nph-publish-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
