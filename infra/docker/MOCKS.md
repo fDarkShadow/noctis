@@ -1814,6 +1814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-plsql-mock
 - oracle-9ias/mod-plsql-no-dad-xss
 
+## oracle-9ias-xsql-0126-mock
+- oracle-9ias/CVE-2001-0126
+
 ## oracle-9ias-xsql-mock
 - oracle-9ias/CVE-2002-1631
 
