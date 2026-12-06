@@ -67,7 +67,7 @@ def run_count(wherecatin):
         return None
     if IDENT.match(wherecatin):
         return "Unknown column '%s' in 'where clause'" % wherecatin
-    return SYNTAX % (wherecatin + ")")[:80]
+    return SYNTAX % ((wherecatin + ")")[:80])
 
 
 class Handler(BaseHTTPRequestHandler):
