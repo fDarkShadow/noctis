@@ -388,6 +388,7 @@ group "default" {
     "glfusion-mock",
     "gnat-tgp-mock",
     "gnew-mock",
+    "goahead-9707-mock",
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
@@ -4656,6 +4657,15 @@ target "gnew-mock" {
   context    = "../docker/gnew-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gnew-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "goahead-9707-mock" {
+  name       = "goahead-9707-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goahead-9707-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goahead-9707-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
