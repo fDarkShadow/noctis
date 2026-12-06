@@ -158,6 +158,9 @@ when a scan operator genuinely needs to exclude that group on its own.
 ### Service → port matching
 - Feed `services: []` → runs on **all** discovered ports
 - Feed `services: [http]` → only ports whose `service == "http"`
+- Feed `services: [winbox]` + `ports: [8291]` → ports whose service is `winbox` **or** whose
+  port is 8291, whatever its service name (nmap reports many well-known non-IANA ports as
+  `unknown`). One task per port even when both match; `ports:` has no effect with `services: []`
 - No match → feed does not run (no task created)
 
 ### Context variables (injected automatically)
@@ -199,6 +202,7 @@ severity: critical
 confidence_base: 0.30   # low — steps raise it
 tags: [...]
 services: [http, https] # always set
+# ports: [8291]         # optional — also run on these ports whatever their service name
 author: noctis
 version: "1.0.0"
 

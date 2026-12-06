@@ -302,7 +302,10 @@ impl ScanManager {
 ///
 /// Rules:
 /// - `def.services` empty: run on every discovered (port, service).
-/// - `def.services` non-empty: only entries whose service name matches.
+/// - `def.services` non-empty: only entries whose service name matches, or
+///   whose port is listed in `def.ports` (whatever its service name). Each
+///   discovered entry yields at most one pair, so a port matching both rules
+///   still runs the test once.
 fn matched_services(def: &TestDef, request: &ScanRequest) -> Vec<(u16, String)> {
     if def.services.is_empty() {
         return request
@@ -314,7 +317,7 @@ fn matched_services(def: &TestDef, request: &ScanRequest) -> Vec<(u16, String)> 
     request
         .services
         .iter()
-        .filter(|s| def.services.contains(&s.service))
+        .filter(|s| def.services.contains(&s.service) || def.ports.contains(&s.port))
         .map(|s| (s.port, s.service.clone()))
         .collect()
 }
@@ -369,6 +372,69 @@ mod tests {
             tokio::time::sleep(std::time::Duration::from_millis(10)).await;
         }
         panic!("scan did not finish");
+    }
+
+    fn svc(port: u16, service: &str) -> DiscoveredService {
+        DiscoveredService {
+            port,
+            service: service.into(),
+            protocol: "tcp".into(),
+        }
+    }
+
+    fn match_def(yaml_extra: &str, services: Vec<DiscoveredService>) -> Vec<(u16, String)> {
+        let def: TestDef = serde_saphyr::from_str(&format!(
+            "uid: {}\nname: M\nseverity: info\n{yaml_extra}\nsteps: []\n",
+            Uuid::new_v4()
+        ))
+        .unwrap();
+        let req = ScanRequest {
+            host: "127.0.0.1".into(),
+            services,
+            tests: vec![],
+            concurrency: 1,
+            webhook_url: None,
+            oob: None,
+            filters: None,
+            credentials: None,
+        };
+        matched_services(&def, &req)
+    }
+
+    #[test]
+    fn ports_match_whatever_the_service_name() {
+        let got = match_def(
+            "services: [winbox]\nports: [8291]",
+            vec![svc(8291, "unknown"), svc(80, "http"), svc(9000, "winbox")],
+        );
+        assert_eq!(got, vec![(8291, "unknown".into()), (9000, "winbox".into())]);
+    }
+
+    #[test]
+    fn port_matching_both_rules_yields_one_task() {
+        let got = match_def(
+            "services: [winbox]\nports: [8291]",
+            vec![svc(8291, "winbox")],
+        );
+        assert_eq!(got, vec![(8291, "winbox".into())]);
+    }
+
+    #[test]
+    fn no_ports_keeps_service_name_matching() {
+        let got = match_def(
+            "services: [http]",
+            vec![svc(8291, "unknown"), svc(8080, "http")],
+        );
+        assert_eq!(got, vec![(8080, "http".into())]);
+    }
+
+    #[test]
+    fn empty_services_still_runs_everywhere() {
+        let got = match_def(
+            "services: []\nports: [8291]",
+            vec![svc(1, "a"), svc(2, "b")],
+        );
+        assert_eq!(got, vec![(1, "a".into()), (2, "b".into())]);
     }
 
     #[tokio::test]

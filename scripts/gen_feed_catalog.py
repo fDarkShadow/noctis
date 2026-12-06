@@ -181,6 +181,7 @@ def load():
             "severity": str(doc.get("severity") or "").lower(),
             "category": doc.get("category"),
             "services": doc.get("services") or [],
+            "ports": [int(p) for p in doc.get("ports") or []],
             "references": [str(r) for r in doc.get("references") or []],
             "qod": max_qod(doc.get("steps")),
             "actions": actions(doc.get("steps")),
@@ -421,6 +422,8 @@ def product_page(slug: str, label: str, feeds) -> str:
                        f'{esc(CATEGORY_LABELS.get(f["category"], f["category"]))}</td></tr>\n')
         if f["services"]:
             out.append(f'<tr><th>Services</th><td>{", ".join("<code>" + esc(s) + "</code>" for s in f["services"])}</td></tr>\n')
+        if f["ports"] and f["services"]:
+            out.append(f'<tr><th>Ports</th><td>{", ".join("<code>" + str(p) + "</code>" for p in f["ports"])}</td></tr>\n')
         how = ", ".join("<code>" + esc(a) + "</code>" for a in f["actions"])
         if f["qod"]:
             how += f" · highest QoD {f['qod']}"
