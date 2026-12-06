@@ -76,7 +76,8 @@ def mysql_value(expr):
 
 
 def run_query(raw, table, ncols):
-    """Rows of a 'WHERE col=<raw>' query on table, or None on an SQL error."""
+    """Rows of a 'WHERE col=<raw>' query on table; None on a syntax error, "columns" on a
+    UNION column-count error."""
     m = re.match(r"\s*(-?\d+)\s*(.*)$", raw, re.S)
     if not m:
         return None
@@ -91,7 +92,7 @@ def run_query(raw, table, ncols):
         return None
     cols = split_top(u.group(1))
     if len(cols) != ncols:
-        return None                       # "different number of columns"
+        return "columns"                  # "different number of columns"
     vals = [mysql_value(c) for c in cols]
     if any(v is None for v in vals):
         return None
@@ -102,7 +103,10 @@ def run_query(raw, table, ncols):
     return rows
 
 
-def sql_error(query, raw):
+def sql_error(query, raw, columns=False):
+    if columns:
+        return ("SQL failed.<br>\r<b>Data:</b>%s<Br>\r<b>Error:</b>The used SELECT statements "
+                "have a different number of columns<Br>\r" % query)
     near = query[query.find(raw):] if raw in query else query
     return ("SQL failed.<br>\r<b>Data:</b>%s<Br>\r<b>Error:</b>You have an error in your SQL "
             "syntax.  Check the manual that corresponds to your MySQL server version for the "
@@ -125,8 +129,8 @@ def album_page(raw):
     albums, pictures = [], []
     for q, table, ncols in queries:
         rows = run_query(raw, table or "albums", ncols)
-        if rows is None:
-            out += sql_error(q, raw)
+        if rows is None or rows == "columns":
+            out += sql_error(q, raw, rows == "columns")
         elif table == "albums":
             albums = rows
         elif table == "images":
