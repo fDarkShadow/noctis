@@ -2611,6 +2611,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zeus-mock
 - zeus/CVE-2010-0359
 
+## zeuscart-mock
+- zeuscart/CVE-2009-4940
+
 ## zeuscms-mock
 - zeuscms/CVE-2010-0680
 - zeuscms/CVE-2010-0681
