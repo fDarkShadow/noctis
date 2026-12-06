@@ -220,6 +220,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emc-cta-mock",
+    "energine-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
     "esesix-thintune-mock",
@@ -550,6 +551,7 @@ group "default" {
     "php-nuke-mock",
     "phpdatingclub-mock",
     "phpgenealogie-mock",
+    "phpkick-mock",
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
     "phplinkadmin-mock",
@@ -2794,6 +2796,15 @@ target "emc-cta-mock" {
   context    = "../docker/emc-cta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-cta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "energine-mock" {
+  name       = "energine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/energine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/energine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5711,6 +5722,15 @@ target "phpgenealogie-mock" {
   context    = "../docker/phpgenealogie-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpgenealogie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpkick-mock" {
+  name       = "phpkick-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpkick-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpkick-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
