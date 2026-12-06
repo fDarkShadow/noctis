@@ -125,6 +125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
+## apache-modssl-mock
+- apache-httpd/CVE-2004-0700
+
 ## apisix-24112-mock
 - apisix/CVE-2022-24112
 

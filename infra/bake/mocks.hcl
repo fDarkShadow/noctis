@@ -41,6 +41,7 @@ group "default" {
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
     "apache-mod-proxy-mock",
+    "apache-modssl-mock",
     "apisix-24112-mock",
     "apoll-mock",
     "apprain-mock",
@@ -1301,6 +1302,15 @@ target "apache-mod-proxy-mock" {
   context    = "../docker/apache-mod-proxy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-mod-proxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-modssl-mock" {
+  name       = "apache-modssl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-modssl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-modssl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
