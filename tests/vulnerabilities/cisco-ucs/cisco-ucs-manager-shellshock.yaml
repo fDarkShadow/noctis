@@ -40,7 +40,7 @@ description: |
   giving unauthenticated remote command execution. This feed injects an inert
   `echo` of a per-run arithmetic expansion and confirms that bash evaluated it.
 cves: [CVE-2014-6271, CVE-2014-6278]
-cvss: 10.0
+cvss: 9.8
 severity: critical
 category: rce
 confidence_base: 0.20

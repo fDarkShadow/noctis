@@ -84,6 +84,12 @@ tasks:
     cmds:
       - python3 ../scripts/check_feeds.py {{.CLI_ARGS}}
 
+  feeds-cvss:
+    desc: "Check feed cvss against cached NVD v3.x scores — pass -- --refresh to fetch CVEs missing from scripts/data/nvd-cvss.json"
+    dir: "{{.TASKFILE_DIR}}"
+    cmds:
+      - python3 ../scripts/check_cvss.py {{.CLI_ARGS}}
+
   bake-gen:
     desc: "Regenerate infra/bake/mocks.hcl from infra/docker/ — pass -- --check to verify it"
     dir: "{{.TASKFILE_DIR}}"
