@@ -145,6 +145,7 @@ group "default" {
     "confluence-setup-mock",
     "confluence-ssti-mock",
     "consul-mock",
+    "contec-smart-home-mock",
     "corehttp-mock",
     "cotonti-mock",
     "coturn-mock",
@@ -2192,6 +2193,15 @@ target "consul-mock" {
   context    = "../docker/consul-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/consul-mock:${variant}"]
+}
+
+target "contec-smart-home-mock" {
+  name       = "contec-smart-home-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/contec-smart-home-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/contec-smart-home-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "corehttp-mock" {

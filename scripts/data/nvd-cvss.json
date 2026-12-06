@@ -1067,6 +1067,7 @@
   "CVE-2018-8823": {"primary":[9.8],"secondary":[]},
   "CVE-2018-8824": {"primary":[9.8],"secondary":[]},
   "CVE-2018-9118": {"primary":[7.5],"secondary":[]},
+  "CVE-2018-9162": {"primary":[9.8],"secondary":[]},
   "CVE-2018-9206": {"primary":[9.8],"secondary":[]},
   "CVE-2018-9995": {"primary":[9.8],"secondary":[]},
   "CVE-2019-0708": {"primary":[9.8],"secondary":[9.8]},
