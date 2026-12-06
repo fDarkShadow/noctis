@@ -508,6 +508,7 @@
   "humax/humax-hg100r-gatewaysettings-download.yaml": "fd501f85f1765bdeadb2e1e8c3ca02208807b56e12a69be8765cf17382671989",
   "iball/iball-baton-password-cgi-auth-bypass.yaml": "859a17ce4a297dcc94844ba1cb61e2d3831ae77cbace63b089a20d1682480469",
   "ibill/CVE-2001-0839.yaml": "ffd2b2190fb97dba5b72fd4b4ad751831956c73be51333a86a98f083a12e94ea",
+  "ibm-gcm/CVE-2014-3080.yaml": "a187df4d5619b5789f58952e68ecdbf943f045126244a4dbf80371aa7c685208",
   "ibm-platform-symphony/CVE-2013-5400.yaml": "365f03fa16c4056cacf6e7203503ab6cf90334d3d4986cdfee0152ad1330213a",
   "iboutique/CVE-2010-5020.yaml": "169bc6673ad8cd47021e9995996f7f26b3cfa020697fca7493efa8d4b97af0f2",
   "iboutique/CVE-2012-4039.yaml": "e9a5919b8e5123c6d21a5bdec49bd34824a6bd4fa3f9187213f73898e86c0347",
