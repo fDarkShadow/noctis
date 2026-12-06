@@ -1235,6 +1235,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jetty-webinf-mock
 - jetty/web-inf-dot-encoding-disclosure
 
+## jgs-portal-mock
+- jgs-portal/CVE-2005-1633
+
 ## jira-8442-mock
 - jira/CVE-2019-8442
 

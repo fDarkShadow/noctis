@@ -389,6 +389,7 @@ group "default" {
     "jetty-28169-mock",
     "jetty-test-webapp-mock",
     "jetty-webinf-mock",
+    "jgs-portal-mock",
     "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
@@ -4402,6 +4403,15 @@ target "jetty-webinf-mock" {
   context    = "../docker/jetty-webinf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jetty-webinf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jgs-portal-mock" {
+  name       = "jgs-portal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jgs-portal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jgs-portal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
