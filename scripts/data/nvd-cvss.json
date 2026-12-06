@@ -169,6 +169,8 @@
   "CVE-2004-1722": {"primary":[],"secondary":[]},
   "CVE-2004-2048": {"primary":[],"secondary":[]},
   "CVE-2004-2061": {"primary":[9.8],"secondary":[]},
+  "CVE-2004-2177": {"primary":[],"secondary":[]},
+  "CVE-2004-2178": {"primary":[],"secondary":[]},
   "CVE-2004-2180": {"primary":[],"secondary":[]},
   "CVE-2004-2181": {"primary":[],"secondary":[]},
   "CVE-2004-2207": {"primary":[],"secondary":[]},
