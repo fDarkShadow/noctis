@@ -822,6 +822,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## e107-mock
 - e107/CVE-2005-3521
+- e107/CVE-2008-4786
 - e107/CVE-2010-2099
 
 ## easycafe-mock
