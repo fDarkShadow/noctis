@@ -815,6 +815,7 @@ group "default" {
     "phpwiki-mock",
     "phux-download-manager-mock",
     "pirelli-age-mb-telnet-mock",
+    "pivotx-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
     "pixie-cms-mock",
@@ -8441,6 +8442,15 @@ target "pirelli-age-mb-telnet-mock" {
   context    = "../docker/pirelli-age-mb-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pirelli-age-mb-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pivotx-mock" {
+  name       = "pivotx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pivotx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pivotx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
