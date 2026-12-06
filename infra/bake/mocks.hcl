@@ -710,6 +710,7 @@ group "default" {
     "sysaid-mock",
     "taifajobs-mock",
     "tapestry-mock",
+    "taskfreak-mock",
     "tautulli-mock",
     "tbk-dvr-mock",
     "tcpdb-mock",
@@ -7136,6 +7137,15 @@ target "tapestry-mock" {
   context    = "../docker/tapestry-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tapestry-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "taskfreak-mock" {
+  name       = "taskfreak-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/taskfreak-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/taskfreak-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
