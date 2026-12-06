@@ -196,6 +196,7 @@ group "default" {
     "deonix-web-templates-mock",
     "desknow-mock",
     "devana-mock",
+    "devoybb-mock",
     "digital-scribe-mock",
     "directory-php-mock",
     "discloser-mock",
@@ -2750,6 +2751,15 @@ target "devana-mock" {
   context    = "../docker/devana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/devana-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "devoybb-mock" {
+  name       = "devoybb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/devoybb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/devoybb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
