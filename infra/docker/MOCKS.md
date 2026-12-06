@@ -54,6 +54,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adpeeps/CVE-2009-4939
 - adpeeps/CVE-2009-4943
 
+## advanced-guestbook-mock
+- advanced-guestbook/CVE-2005-1548
+
 ## advantech-mock
 - advantech/CVE-2013-1627
 
