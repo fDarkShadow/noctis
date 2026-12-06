@@ -1022,6 +1022,7 @@ group "default" {
     "webnms-mock",
     "websphere-mock",
     "webtitan-mock",
+    "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
     "whatsupgold-sqli-mock",
@@ -10181,6 +10182,15 @@ target "webtitan-mock" {
   context    = "../docker/webtitan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtitan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whatsupgold-2531-mock" {
+  name       = "whatsupgold-2531-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whatsupgold-2531-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whatsupgold-2531-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
