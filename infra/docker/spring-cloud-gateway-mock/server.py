@@ -35,6 +35,14 @@ ARITH_RE = re.compile(r"#\{\s*(\d+)\s*\*\s*(\d+)\s*\}")
 ROUTES = {}
 
 
+def _java_int_mul(a, b):
+    """Multiply like SpEL does with int literals: Java 32-bit int, wrapping on
+    overflow (87654 * 91234 -> -592909556 on a real Gateway). Keeps CI honest
+    about operands whose product does not fit in an int (#2462)."""
+    p = (a * b) & 0xFFFFFFFF
+    return p - (1 << 32) if p >= (1 << 31) else p
+
+
 def _apply_filters(route, evaluate):
     """Return a copy of the route with filter values resolved.
 
@@ -48,7 +56,7 @@ def _apply_filters(route, evaluate):
             continue
         m = ARITH_RE.search(val)
         if m and evaluate:
-            args["value"] = str(int(m.group(1)) * int(m.group(2)))
+            args["value"] = str(_java_int_mul(int(m.group(1)), int(m.group(2))))
     return applied
 
 
