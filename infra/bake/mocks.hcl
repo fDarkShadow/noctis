@@ -351,6 +351,7 @@ group "default" {
     "gemitel-mock",
     "generic-http-dir-trav-mock",
     "geoserver-mock",
+    "gestioip-mock",
     "gforge-mock",
     "gitlab-4191-mock",
     "gitlab-ci-mock",
@@ -4239,6 +4240,15 @@ target "geoserver-mock" {
   context    = "../docker/geoserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geoserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gestioip-mock" {
+  name       = "gestioip-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gestioip-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gestioip-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
