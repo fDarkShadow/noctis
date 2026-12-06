@@ -2,9 +2,7 @@
 # Mock for Horde IMP 2.2.x / Horde 1.2.x status.php3 reflected cross-site
 # scripting (CVE-2002-0181, BID 4444, fixed in IMP 2.2.8 / Horde 1.2.8).
 #
-# The IMP 2.2 source is no longer reachable from the sandbox (ftp.horde.org,
-# sources.debian.org and snapshot.debian.org are refused). The mock follows the
-# CVE record and the advisories: status.php3 prints its "script" request
+# The mock follows the CVE record and the advisories: status.php3 prints its "script" request
 # parameter into the page without HTML escaping. The payload the feed sends
 # has no quote, so magic_quotes_gpc (on in PHP 3/4 defaults) changes nothing.
 #
