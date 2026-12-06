@@ -20,7 +20,7 @@ Modes (IPB_MODE):
   vuln     IPB 1.3 Final on MySQL 5.1+.
   mysql4   no EXTRACTVALUE (MySQL 4.x / 5.0): every non-numeric month ends in
            a syntax error page.
-  php5     a PHP build whose checkdate() rejects a non-numeric month: it prints
+  zpp_strict  a PHP build (5.0.x) whose checkdate() rejects a non-numeric month: it prints
            "checkdate() expects parameter 1 to be long, string given in
            .../sources/calendar.php" and the month falls back to the current
            one (no query error).
@@ -28,6 +28,8 @@ Modes (IPB_MODE):
   reflect  honeypot: echoes the raw month in fake XPath / SQL error text,
            without evaluating anything.
 IPB_DIR (default "") is the board directory, e.g. "/forums".
+IPB_BDAY (default "1"): "0" turns the birthday calendar off, so the first
+failing query is the multi-line ibf_calendar_events one (as in calendar.php).
 """
 import html
 import os
@@ -54,7 +56,11 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 SYNTAX = ("You have an error in your SQL syntax; check the manual that corresponds to your "
           "MySQL server version for the right syntax to use near '%s' at line 1")
 XPATH = re.compile(r"^\d+ AND extractvalue\(1,concat\(0x7e,(\d+)\*(\d+)\)\)$", re.I)
-QUERY = "SELECT bday_day from ibf_members WHERE bday_month=%s"
+BDAY_QUERY = "SELECT bday_day from ibf_members WHERE bday_month=%s"
+EVENTS_QUERY = ("SELECT * FROM ibf_calendar_events\n        \t\t\tWHERE event_repeat=1\n"
+                "        \t\t\tAND ( repeat_unit IN ('w','m') OR (repeat_unit='y' AND month=%s) )\n"
+                "        \t\t\t")
+QUERY = BDAY_QUERY if os.environ.get("IPB_BDAY", "1") != "0" else EVENTS_QUERY
 CHECKDATE = ("<br />\n<b>Warning</b>:  checkdate() expects parameter 1 to be long, string given in "
              "<b>/var/www/html/forums/sources/calendar.php</b> on line <b>86</b><br />\n")
 
@@ -153,7 +159,7 @@ class Handler(BaseHTTPRequestHandler):
             if not 1 <= month <= 12:
                 month = now.tm_mon
             return self._send(200, calendar_page(month, year))
-        if MODE == "php5":
+        if MODE == "zpp_strict":
             return self._send(200, calendar_page(now.tm_mon, year, CHECKDATE))
         month = clean_value(raw_m)
         try:
