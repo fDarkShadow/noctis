@@ -27,6 +27,7 @@
   "alcatel-omniswitch/CVE-2002-1272.yaml": "51c35ff6f5b924db133ad6c7ed7649204a9d4f3a26ce086a089ba9ac123872e8",
   "alcatel-omnivista/CVE-2016-9796.yaml": "74bea09aec9c9fd23dc31e751d73082e798c10ca1ccef61e926257e192a32484",
   "alcatel-speedtouch/CVE-2001-1424.yaml": "ecb6925dc43376679a62cee72fc136679acd68ae8eae896784ae67d5349d568e",
+  "alchemy-eye/CVE-2001-0871.yaml": "3e8719c99dc09fc3b82d62770a9f01cda93e4645f6809b2832129cd3a58a7bdb",
   "alefmentor/CVE-2009-4256.yaml": "837aa74f01f5b5114d90fe6a310ed91de74d23aabc599aabb4f14699cc4605b5",
   "alienvault-ossim/ossim-av-centerd-soap-rce.yaml": "89a4bdbf47511aae489cc53805c9e441166f85425f3ccea8aad177e235e3c3dc",
   "allegro-rompager/CVE-2014-9222.yaml": "eed618c18063d4304568dfa63f4106e4222d5e618f17ab91869cd16633c4ed49",
