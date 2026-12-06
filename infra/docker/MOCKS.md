@@ -591,6 +591,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## deonix-web-templates-mock
 - deonix-web-templates/CVE-2007-5233
 
+## desknow-mock
+- desknow/CVE-2005-0332
+
 ## devana-mock
 - devana/CVE-2010-2673
 

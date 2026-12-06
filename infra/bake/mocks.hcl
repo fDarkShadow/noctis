@@ -191,6 +191,7 @@ group "default" {
     "dd-wrt-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
+    "desknow-mock",
     "devana-mock",
     "digital-scribe-mock",
     "directory-php-mock",
@@ -2690,6 +2691,15 @@ target "deonix-web-templates-mock" {
   context    = "../docker/deonix-web-templates-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deonix-web-templates-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "desknow-mock" {
+  name       = "desknow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/desknow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/desknow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
