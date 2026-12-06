@@ -258,6 +258,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 
+## blackjumbodog-ftp-mock
+- blackjumbodog/CVE-2004-1439
+
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
