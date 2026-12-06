@@ -714,6 +714,8 @@
   "spring-cloud-gateway/CVE-2022-22947.yaml": "23e7054f7c975f4bf55980c0e1b30c9141acab9dcbe91d12b7edd257cedc00f8",
   "spring-data/CVE-2018-1273.yaml": "2a9fc017ca6e7d29fc27d778dfc2c8ce16144e860aba427f2f2a74a65e29dd5f",
   "spring4shell/CVE-2022-22965.yaml": "b9aadb7a6371e659f8202d795318087c442996e29441b40692caaadb9abe8b68",
+  "sql-ledger/CVE-2009-4402.yaml": "609e02a726f4a8bab9f7e0e278668348e73277a6535c102c36d9020f8329da05",
+  "sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities.yaml": "9a13510e25c95ffc8e5743729e71439f47ea251bdbb1b53a43943700579f578b",
   "ssh-terrapin/CVE-2023-48795.yaml": "faa31224942e8ef2530ef928bb230f8393a3fd2ca4a69d0ca0c5ee9568a7d3b0",
   "status2k/status2k-multiple-vulnerabilities.yaml": "982964abe1f51629980bebfe878d07b50385ea2d97fe60b78961122760690a56",
   "struts/CVE-2010-1870.yaml": "9475cd7c704b284ec956466b9d38860e5c9f800ca3ef9cbb2dba6e88888daf38",

@@ -2016,6 +2016,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spring4shell-mock
 - spring4shell/CVE-2022-22965
 
+## sql-ledger-mock
+- sql-ledger/CVE-2009-4402
+- sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
+
 ## ssh-mock
 - general/ssh-default-credentials
 
