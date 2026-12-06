@@ -1,3 +1,5 @@
 FROM noctis/py-mock-base:latest
 COPY server.py /app/server.py
+COPY script_server.sh /app/script_server.sh
+RUN chmod 755 /app/script_server.sh
 ENV CACTI_MODE=vuln
