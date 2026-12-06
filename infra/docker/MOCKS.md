@@ -932,6 +932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glfusion-mock
 - glfusion/CVE-2009-4796
 
+## gnat-tgp-mock
+- gnat-tgp/CVE-2010-1272
+
 ## goahead-mock
 - goahead/CVE-2017-17562
 

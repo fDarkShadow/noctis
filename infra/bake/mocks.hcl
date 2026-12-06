@@ -294,6 +294,7 @@ group "default" {
     "glassfish-0807-mock",
     "glassfish-mock",
     "glfusion-mock",
+    "gnat-tgp-mock",
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
@@ -3507,6 +3508,15 @@ target "glfusion-mock" {
   context    = "../docker/glfusion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glfusion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gnat-tgp-mock" {
+  name       = "gnat-tgp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gnat-tgp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gnat-tgp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
