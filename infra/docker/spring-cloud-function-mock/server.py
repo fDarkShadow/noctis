@@ -16,6 +16,9 @@ SPRING_MODE:
              Must stay clean (soft-404 gate on the OOB branch).
   slow     — decoy: every reply is delayed by a fixed 3.5 s whatever the
              header. Must stay clean (fast control + scaling delay).
+  ramp     — decoy: a tarpit whose delay grows by 2.5 s with every POST
+             (0, 2.5, 5, 7.5 s…) whatever the header. Must stay clean
+             (trailing fast control).
 """
 import json
 import os
@@ -31,6 +34,7 @@ MODE = os.environ.get("SPRING_MODE", "patched")
 
 ROUTING_HEADER = "spring.cloud.function.routing-expression"
 URL_RE = re.compile(r"https?://[^\s\"'})]+")
+RAMP_COUNT = 0
 SLEEP_RE = re.compile(r"T\(\s*java\.lang\.Thread\s*\)\s*\.\s*sleep\(\s*(\d+)\s*\)")
 
 
@@ -60,6 +64,7 @@ class Handler(BaseHTTPRequestHandler):
             "path": path,
             "status": status,
             "error": error,
+            "message": None,
             "requestId": uuid.uuid4().hex[:8] + "-1",
         })
         self._send(status, body, "application/json")
@@ -79,6 +84,11 @@ class Handler(BaseHTTPRequestHandler):
 
         if MODE == "slow":
             time.sleep(3.5)
+
+        if MODE == "ramp":
+            global RAMP_COUNT
+            time.sleep(min(RAMP_COUNT * 2.5, 12.0))
+            RAMP_COUNT += 1
 
         if path != "/functionRouter":
             self._error(path, 404, "Not Found")
