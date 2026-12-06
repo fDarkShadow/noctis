@@ -126,7 +126,7 @@
   "cisco-wsma/CVE-2023-20198.yaml": "2bdd810f759aa642ad3fd8a4e4ea06928be38dfb4b57979630a78b87fa2ad8b9",
   "civicrm/CVE-2013-5957.yaml": "c142bb0a4555acf9f62790ff1cb07cde0d438e12c57b1acedd0b8a725577f717",
   "clearsite/CVE-2009-3306.yaml": "d4f5f2be0279fdef10151896715c1cc6fb6da1e8cbf7df94dccd43fd640850fb",
-  "cleo/CVE-2024-50623.yaml": "82aee013c57d2ef86b3f3ca5204f227c8c36b1f1e74a1bf590b1ddb91ff9cc93",
+  "cleo/CVE-2024-50623.yaml": "f534bf46cb9f7a13eac41e22f8ad04a4ae0578f28c76f71a2a063e7e34291d35",
   "cleo/CVE-2024-55956.yaml": "b117989d25a7d2e887a99f0b832d787ed1076b65563bc930a68a9e71c7a0763c",
   "clipbucket/CVE-2012-5849.yaml": "0e5db1507a1de8a71ec2fdee31ec1f3d3a35818b78311dd8370f1f04a58b9c3b",
   "clipbucket/clipbucket-multiple-vulns.yaml": "e1259490ba80ff5a07eba2942c8675a1ffcc094d9cab18b971d3b6aeef9096b6",
