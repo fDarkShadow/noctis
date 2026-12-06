@@ -500,6 +500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cslu-mock
 - cslu/CVE-2024-20439
 
+## csnews-mock
+- csnews/CVE-2002-0923
+
 ## csp-mysql-user-manager-mock
 - csp-mysql-user-manager/CVE-2014-1466
 
