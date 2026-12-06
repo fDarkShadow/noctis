@@ -648,6 +648,7 @@
   "minio/CVE-2023-28432.yaml": "e50b110cd9e983cdfbdf0d4f2d8c1958220fce6de6daabb8dd3ae325621acff1",
   "minishare/CVE-2004-2271.yaml": "9c197902a79b490d11b9e9d978b76839fc8dfcaef3a80f3d4c72ee16f4f552e5",
   "mirth-connect/CVE-2023-43208.yaml": "66c177a0ca9de3470f4195410bd7b306c7870c3c9f80932e2dc21e44ab925ceb",
+  "mnogosearch/search-cgi-template-include.yaml": "e9dda76438cdaf5658464bf68998108d7ed6587f5702cc5850c7e1fe20a7514f",
   "mobileiron/CVE-2020-15505.yaml": "eee820f2142c8e6a6512540f7021586062cdc0bc8e4e9752d00d46499f834700",
   "monkey-httpd/CVE-2003-0218.yaml": "f5be7241b4dabc7ffb4f161703c421bc2f6f12b0275eabcf06876bc82b1fc063",
   "monster-top-list/CVE-2006-1781.yaml": "d64cc860505dc1a761bb577b5ac4c3c90b2dca8ff141cc3d79c040561345246e",
