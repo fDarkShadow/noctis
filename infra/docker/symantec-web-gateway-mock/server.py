@@ -14,6 +14,13 @@ Modes (SWG_MODE):
            same ~8 s, like a WAF/IPS tarpit (timing FP trap).
   patched  filename that is not [A-Za-z0-9._-] is rejected, nothing runs.
 
+CVE-2012-2957 (/spywall/languageTest.php, `language` include path):
+  vuln          serves a canned /etc/passwd when the traversal resolves to it
+                (the trailing NUL cuts the script's suffix); any other file gives
+                the PHP include warning.
+  lfi_honeypot  serves the passwd content whatever `language` holds (FP trap).
+  other modes   the script answers 200 without including anything.
+
 Only the commands the noctis feed sends are emulated (echo with $((a+b)),
 sleep N, wget/curl to the OOB URL); nothing is passed to a real shell.
 """
@@ -28,6 +35,10 @@ from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("SWG_MODE", "patched")
 PATH = "/spywall/pbcontrol.php"
+LANG_PATH = "/spywall/languageTest.php"
+
+PASSWD = ("root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
+          "www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n")
 
 LOGIN = """<html><head><title>Symantec Web Gateway</title></head><body>
 <form method="post" action="/spywall/login.php">
@@ -93,6 +104,9 @@ class Handler(BaseHTTPRequestHandler):
         if parts.path in ("/spywall/login.php", "/"):
             self._send(200, LOGIN)
             return
+        if parts.path == LANG_PATH:
+            self._language_test(parts)
+            return
         if parts.path != PATH:
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
@@ -123,6 +137,27 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "1", "text/plain")
             return
         self._send(200, "1\n" + "\n".join(out) + "\n", "text/plain")
+
+    def _language_test(self, parts):
+        params = {}
+        for kv in parts.query.split("&"):
+            k, _, v = kv.partition("=")
+            params[unquote(k)] = unquote(v)
+        lang = params.get("language", "")
+        if MODE == "lfi_honeypot":
+            self._send(200, PASSWD, "text/plain")
+            return
+        if MODE != "vuln":
+            self._send(200, "<html><body>Language test</body></html>")
+            return
+        # A NUL byte truncates the path (the script appends ".php" otherwise).
+        target = lang.split("\x00", 1)[0]
+        if "\x00" in lang and os.path.normpath("/spywall/lang/" + target) == "/etc/passwd":
+            self._send(200, PASSWD, "text/plain")
+            return
+        self._send(200, "<br />\n<b>Warning</b>: include(%s.php): failed to open stream: "
+                   "No such file or directory in <b>/var/www/html/spywall/languageTest.php</b> "
+                   "on line <b>12</b><br />\n" % target.replace("<", ""))
 
     def do_POST(self):
         self.do_GET()
