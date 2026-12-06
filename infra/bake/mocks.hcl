@@ -585,6 +585,7 @@ group "default" {
     "phpmyfaq-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
+    "phpmyspace-mock",
     "phpnagios-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
@@ -6071,6 +6072,15 @@ target "phpmyrecipes-mock" {
   context    = "../docker/phpmyrecipes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyrecipes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyspace-mock" {
+  name       = "phpmyspace-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyspace-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyspace-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
