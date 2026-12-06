@@ -406,6 +406,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - campsite/CVE-2009-2183
 - campsite/CVE-2010-1867
 
+## candid-mock
+- candid/CVE-2010-4978
+- candid/CVE-2010-4979
+
 ## canon-11692-mock
 - canon/CVE-2018-11692
 
