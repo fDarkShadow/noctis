@@ -335,6 +335,7 @@ group "default" {
     "ibill-pm-mock",
     "ibm-symphony-mock",
     "icingaweb2-mock",
+    "idealbb-mock",
     "igss-dataserver-mock",
     "imap-mock",
     "infoblox-netmri-mock",
@@ -3887,6 +3888,15 @@ target "icingaweb2-mock" {
   context    = "../docker/icingaweb2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icingaweb2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "idealbb-mock" {
+  name       = "idealbb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/idealbb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/idealbb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
