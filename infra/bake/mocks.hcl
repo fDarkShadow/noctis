@@ -842,6 +842,7 @@ group "default" {
     "terramaster-35665-mock",
     "terramaster-9328-mock",
     "terramaster-mock",
+    "textor-listrec-mock",
     "thinkphp-20062-mock",
     "tiger-dms-mock",
     "tinx-cms-mock",
@@ -8456,6 +8457,15 @@ target "terramaster-mock" {
   context    = "../docker/terramaster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/terramaster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "textor-listrec-mock" {
+  name       = "textor-listrec-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/textor-listrec-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/textor-listrec-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
