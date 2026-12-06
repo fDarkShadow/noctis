@@ -28,6 +28,9 @@ VULN_MODE = os.environ.get("CONFLUENCE_MODE", "patched") == "vuln"
 # CONFLUENCE_BLIND=1: still evaluates the OGNL but drops the injected header
 # (a proxy in front strips unknown headers) — only the OOB branch can confirm.
 BLIND = os.environ.get("CONFLUENCE_BLIND", "") == "1"
+# CONFLUENCE_CONTEXT=/confluence: deployed under a context path, like many real
+# installs — the template is then only served below it.
+SINK = os.environ.get("CONFLUENCE_CONTEXT", "") + "/template/aui/text-inline.vm"
 
 Q = r"(?:\\u0027|')"
 BREAKOUT = re.compile(
@@ -87,7 +90,7 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0) or 0)
         raw = self.rfile.read(length).decode("utf-8", "replace") if length else ""
         path = self.path.split("?", 1)[0]
-        if path != "/template/aui/text-inline.vm":
+        if path != SINK:
             self._send(404, "Not Found", "text/plain")
             return
         params = parse_qs(raw, keep_blank_values=True)
@@ -102,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, PAGE.format(label="noctis" if extra else ""), extra=extra)
 
     def do_GET(self):
-        if self.path.split("?", 1)[0] == "/template/aui/text-inline.vm":
+        if self.path.split("?", 1)[0] == SINK:
             self._send(200, PAGE.format(label=""))
         else:
             self._send(404, "Not Found", "text/plain")
