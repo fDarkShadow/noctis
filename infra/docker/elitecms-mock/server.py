@@ -21,6 +21,8 @@ Modes (ELITE_MODE):
   mysql50      as vuln, but the database has no EXTRACTVALUE (MySQL 5.0).
   magicquotes  magic_quotes_gpc on: the quote is escaped, no injection.
   patched      hardened install: page cast to an integer, errors not shown.
+  numeric      as vuln, but the lookup is unquoted (WHERE id = <page>), as the
+               1.0 advisory's quote-less exploit suggests.
   reflect      honeypot: eliteCMS pages that print a fake SQL syntax error
                quoting the raw page value for every request, without
                evaluating anything (the source check's false-positive case).
@@ -62,6 +64,7 @@ Password: <input type="password" name="password" /><br />
 """
 
 DIE = "Database Query failed !<br>Check Database Settings.<br>"
+XPATH_NUM = re.compile(r"^-?\d+\s+AND\s+extractvalue\(1,concat\(0x7e,(\d+)\*(\d+)\)\)$", re.I)
 XPATH = re.compile(r"^\s*AND\s+extractvalue\(1,concat\(0x7e,(\d+)\*(\d+)\)\)\s+AND\s+'1'='1$", re.I)
 
 
@@ -81,6 +84,24 @@ def first_breaking_quote(value):
             return i
         i += 1
     return -1
+
+
+def run_numeric(value):
+    """Return (title, error) for SELECT * FROM pages WHERE id = <value>."""
+    m = XPATH_NUM.match(value)
+    if m:
+        return None, "XPATH syntax error: '~%d'" % (int(m.group(1)) * int(m.group(2)))
+    q = value.find("'")
+    if q >= 0:
+        return None, ("You have an error in your SQL syntax; check the manual that corresponds "
+                      "to your MySQL server version for the right syntax to use near '%s' at line 1" % value[q:q + 80])
+    if re.fullmatch(r"-?\d+", value):
+        return PAGES.get(value), None
+    m = re.match(r"-?\d*([A-Za-z_]\w*)", value)
+    if m:
+        return None, "Unknown column '%s' in 'where clause'" % value.lstrip("-")
+    return None, ("You have an error in your SQL syntax; check the manual that corresponds "
+                  "to your MySQL server version for the right syntax to use near '%s' at line 1" % value[:80])
 
 
 def run_query(value):
@@ -128,7 +149,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, PAGE.format(title=title or ""))
         if MODE == "magicquotes":
             page = addslashes(page)
-        title, err = run_query(page)
+        title, err = run_numeric(page) if MODE == "numeric" else run_query(page)
         if err:
             return self._send(200, DIE + err)
         return self._send(200, PAGE.format(title=title or ""))
