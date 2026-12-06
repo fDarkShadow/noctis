@@ -766,7 +766,7 @@
   "posh/CVE-2014-2211.yaml": "59233e40525cb3a9f9718536f5027c43b6f9febad50895b29dddb7b3f7a4e38f",
   "posh/CVE-2014-2213.yaml": "b91a02af5908d1c690cee450c32701f0618d274e7898a0a9e95c73d88fa59b61",
   "posh/CVE-2014-2214.yaml": "503bcec7ef95c75ed666fa5e53d94ed2e68305b6fb8b27582cb2e2306f2f672c",
-  "powerup-html/CVE-2001-1138.yaml": "f054f6daa6b6c793a16aa1d5520ea545358fff8ed4bef93247e9d2ead8974ee1",
+  "powerup-html/CVE-2001-1138.yaml": "4f0bb889fadc7a2104374e4a837106abd789d061c5c49f755c3ec4d57af66744",
   "ppim/CVE-2008-4425.yaml": "8b8ce1e5f74bb3b0109d5eba6148d6b52a4364cf51e439642a31f67c7ed7768c",
   "pragyan-cms/CVE-2015-1471.yaml": "8b2dead2e624f7ce35f3d8ac671a13508d9ee5a22056d04d7a529db3c2f4e5d3",
   "prestashop/prestashop-bamegamenu-rce.yaml": "65c0ffccc1428a8fc46a281ab9782c8a95ce7e0575bd996241f39ea9bda0d87c",
