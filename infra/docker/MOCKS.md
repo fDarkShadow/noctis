@@ -1771,6 +1771,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-forms-mock
 - oracle-forms/CVE-2014-4278
 
+## oracle-jsp-mock
+- oracle-jsp/oracle-jsp-jserv-path-translation
+
 ## oracle-oam-mock
 - oracle-oam/CVE-2021-35587
 

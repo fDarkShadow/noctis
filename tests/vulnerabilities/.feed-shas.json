@@ -634,6 +634,7 @@
   "oracle-9ias/CVE-2002-1631.yaml": "2a8624037662f2583cb05478f0250346ebb398076dcc00b3cde29a9e6ad38193",
   "oracle-ebs/CVE-2017-3549.yaml": "027d34e4a7064785abce29ee947193c37520517e08c95bc6d46c4603dd97c29f",
   "oracle-forms/CVE-2014-4278.yaml": "fb1f231bd91d422062c2835a53cf395f972ca838ceb5ed2bb1a71f6d30ad1cb9",
+  "oracle-jsp/oracle-jsp-jserv-path-translation.yaml": "3993709c914c40b2c9e10855c33a26993489f8d3588e2f50874701e9e40ab901",
   "oracle-oam/CVE-2021-35587.yaml": "17b1b6f9e622be777dcbdba2d934732605bcd53c8fac5ef09d4af7b61eb4e973",
   "oracle-reports/CVE-2012-3152.yaml": "f301b89876b079a00112e67351920575d8ad98578acadee1b5284e6fc16c2c51",
   "oracle-reports/CVE-2012-3153.yaml": "aec9a63f480faf2719e0658ca8ab88f2352dbb2a89b91e9073b616d96bbfa9bb",
