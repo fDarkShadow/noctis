@@ -272,6 +272,7 @@ group "default" {
     "elitecms-mock",
     "elog-mock",
     "emc-cta-mock",
+    "emule-mock",
     "energine-mock",
     "episodex-guestbook-mock",
     "epmm-mock",
@@ -3459,6 +3460,15 @@ target "emc-cta-mock" {
   context    = "../docker/emc-cta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/emc-cta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emule-mock" {
+  name       = "emule-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emule-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emule-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
