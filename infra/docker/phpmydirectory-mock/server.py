@@ -3,7 +3,7 @@
 
 page.php runs `SELECT ... FROM pages WHERE id=<id>` and prints the MySQL error
 when the query breaks (behaviour of MariaDB for these shapes):
-  - `1'` is a syntax error; `1''` and plain numbers are valid;
+  - `1'` is a syntax error; plain numbers are valid;
   - `1 and 1=IF(a+b=s,1,(SELECT 1 UNION SELECT 2))` fails ("Subquery returns
     more than 1 row") whenever a+b != s.
 
@@ -30,7 +30,7 @@ SUBQ = "Subquery returns more than 1 row"
 
 
 def sql_error(idv):
-    if re.fullmatch(r"\d+(''|)", idv):
+    if re.fullmatch(r"\d+", idv):
         return None
     m = BOOL_RE.match(idv)
     if m:
