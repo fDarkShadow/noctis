@@ -5,9 +5,11 @@ Modes (CACHEMGR_MODE):
   vuln     — Squid 3.x–6.x cachemgr.cgi with no target restriction: really
              connects to the host/port of the query string and prints
              "connect <host>:<port>: (111) Connection refused" on failure
-  legacy   — Squid 2.x wording: "connect: Connection refused"
+  legacy   — Squid 2.x wording: "connect: (111) Connection refused"
   patched  — cachemgr.conf restriction: "target <host>:<port> not allowed in
              cachemgr.conf" for anything but the listed cache
+  localhost — cachemgr.conf "localhost:*": the IP is "not allowed", but
+             host=localhost reaches any port (still a relay to the web server)
   static   — honeypot-like page that always shows the refused report, query
              or not (must not be reported)
 The CGI is served as /cgi-bin/cachemgr.cgi (/scripts/cachemgr.cgi in legacy
@@ -63,7 +65,7 @@ def try_connect(host, port):
     except OSError as e:
         code = e.errno or errno.ETIMEDOUT
         if MODE == "legacy":
-            return f"connect: {os.strerror(code)}\n"
+            return f"connect: ({code}) {os.strerror(code)}\n"
         return f"connect {host}:{port}: ({code}) {os.strerror(code)}\n"
     s.close()
     return None
@@ -100,6 +102,9 @@ class Handler(BaseHTTPRequestHandler):
             port = int(q.get("port", ["3128"])[0])
         except ValueError:
             port = 3128
+        if MODE == "localhost" and host != "localhost":
+            self._send(200, error_page(f"target {host}:{port} not allowed in cachemgr.conf\n"))
+            return
         if MODE == "patched" and not (host == "localhost" and port == 3128):
             self._send(200, error_page(f"target {host}:{port} not allowed in cachemgr.conf\n"))
             return
