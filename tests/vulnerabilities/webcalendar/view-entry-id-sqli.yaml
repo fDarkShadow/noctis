@@ -10,8 +10,9 @@
 # A failed query ends in includes/php-dbi.php dbi_fatal_error():
 #   <h2>Error</h2>\n<!--begin_error(dbierror)-->\n<msg>\n<!--end_error-->
 # where <msg> is "Error executing query: <mysql_error()>\n\n<br />\n<sql>" up to
-# 0.9.44, and only "Error executing query." from 0.9.45 (CVS 2004-11) to
-# 1.0RC3 (the details are commented out, later behind $phpdbiVerbose).
+# 0.9.44, only "Error executing query." in 0.9.45 (details commented out, CVS
+# 2004-10), and again the MySQL error + SQL in 1.0RC1–RC3 (the new
+# $phpdbiVerbose ternary lacks parentheses, so it always prints the details).
 # Checked against the upstream CVS history (github.com/craigk5n/webcalendar,
 # view_entry.php and includes/php-dbi.php at 0.9.44, 0.9.45 and 1.0RC4).
 # The page is reached unauthenticated when public access is enabled (otherwise
@@ -28,18 +29,19 @@
 #      magic_quotes_gpc does not matter. QoD 97.
 #   3. Fallback: id=1' (the source check's request) returns the database error
 #      page ("Error executing query", the MySQL syntax error or the echoed
-#      webcal_entry query) while the control did not. Covers the 0.9.45–1.0RC3
-#      releases that hide the SQL, and older MySQL servers. QoD 75.
+#      webcal_entry query) while the control did not. Covers 0.9.45, which
+#      hides the SQL, and older MySQL servers. QoD 75.
 #
 # Improvements over the source NASL: a database-computed proof (QoD 97), an
 # error-free control request (a page that always shows SQL error text is not
-# reported), the 0.9.45–1.0RC3 releases whose error page no longer quotes the
-# query (the NASL misses them), and the usual install directories.
+# reported), the 0.9.45 release whose error page no longer quotes the query
+# (the NASL misses it), and the usual install directories.
 #
 # CVE mapping: the source check lists CVE-2004-1506..1510 (Joxean Koret's
 # Bugtraq advisory, BID 11651), but none of those records describes this SQL
 # injection (1506 XSS, 1507 CRLF, 1508 init.php include, 1509 path disclosure,
-# 1510 variable poisoning), and no CVE record covers it, so cves is empty.
+# 1510 variable poisoning: is_admin=true etc. on view_entry.php / upcoming.php,
+# considered and not matched), and no CVE record covers it, so cves is empty.
 #
 # Ported from OpenVAS/Greenbone NVT pre2008/webcalendar_sql_injection.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.15752, GPL-2.0-only).

@@ -9,7 +9,7 @@ view_entry.php (up to 1.0RC3) pastes $id unquoted into
 A failed query ends in includes/php-dbi.php dbi_fatal_error():
     <h2>Error</h2>\\n<!--begin_error(dbierror)-->\\n<msg>\\n<!--end_error-->
 with <msg> = "Error executing query: <mysql_error>\\n\\n<br />\\n<sql>" up to
-0.9.44 and "Error executing query." from 0.9.45 to 1.0RC3.
+0.9.44 (and in 1.0RC1–RC3), and only "Error executing query." in 0.9.45.
 
 magic_quotes_gpc is on (PHP 4 default): ' arrives as \\'.
 
@@ -20,7 +20,7 @@ SQL shapes emulated:
 
 Modes (WEBCAL_MODE):
   vuln     0.9.44 on MySQL 5.1+ (verbose error page).
-  silent   0.9.45 – 1.0RC3: error page without details.
+  silent   0.9.45: error page without details.
   mysql4   0.9.44 on MySQL 4.x / 5.0: no EXTRACTVALUE, syntax error instead.
   patched  1.0.0: non-numeric id → "Invalid entry id." (no query).
   reflect  honeypot: echoes the raw id in fake XPath error text, evaluates nothing.
