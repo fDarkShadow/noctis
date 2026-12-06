@@ -23,6 +23,8 @@ FISHCART_MODE:
                database error, control included — must stay clean.
   patched      cartid escaped (addslashes) — every query is valid, clean.
 FISHCART_PREFIX: table prefix (default "mwest"; the vendor demo used "cvsdemo31").
+FISHCART_REDIRECT=1: a successful query answers 302 to the cart page (a query
+  error still halts with the 200 error page).
 """
 import html
 import os
@@ -34,6 +36,7 @@ from mocklib import serve
 
 MODE = os.environ.get("FISHCART_MODE", "patched")
 PREFIX = os.environ.get("FISHCART_PREFIX", "mwest")
+REDIRECT = os.environ.get("FISHCART_REDIRECT", "") == "1"
 PAGES = {"/upstnt.php", "/fishcart/upstnt.php", "/demo31/upstnt.php"}
 
 BOOL_RE = re.compile(
@@ -88,6 +91,12 @@ class Handler(BaseHTTPRequestHandler):
             return
         cartid = parse_qs(url.query, keep_blank_values=True).get("cartid", [""])[0]
         err = query_error(cartid)
+        if err is None and REDIRECT:
+            self.send_response(302)
+            self.send_header("Location", "display.php?zid=1&lid=1")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if err is None:
             self._send(200, PAGE)
             return
