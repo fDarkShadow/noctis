@@ -285,6 +285,7 @@ group "default" {
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
     "dolibarr-mock",
+    "dotcms-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-mock",
     "dragonfly-mock",
@@ -683,6 +684,7 @@ group "default" {
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
+    "nostromo-0751-mock",
     "nostromo-16278-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-1195-mock",
@@ -3757,6 +3759,15 @@ target "dolibarr-mock" {
   context    = "../docker/dolibarr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dotcms-mock" {
+  name       = "dotcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7292,6 +7303,15 @@ target "nisd-mock" {
   context    = "../docker/nisd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nisd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nostromo-0751-mock" {
+  name       = "nostromo-0751-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nostromo-0751-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nostromo-0751-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
