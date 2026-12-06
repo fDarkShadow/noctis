@@ -1566,6 +1566,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
 
+## opencart-mock
+- opencart/CVE-2010-0956
+
 ## opendocman-mock
 - opendocman/CVE-2009-3789
 - opendocman/CVE-2014-1945
