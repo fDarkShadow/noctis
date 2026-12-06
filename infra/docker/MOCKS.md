@@ -1916,6 +1916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpwiki-mock
 - phpwiki/CVE-2014-5519
 
+## pirelli-age-mb-telnet-mock
+- pirelli/pirelli-age-mb-default-credentials
+
 ## piwigo-2014-9115-mock
 - piwigo/CVE-2014-9115
 

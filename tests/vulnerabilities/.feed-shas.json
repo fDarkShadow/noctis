@@ -684,6 +684,7 @@
   "phptroubleticket/CVE-2010-1089.yaml": "cb99be2254b9cd469ae10574a383684f52bff7076e90971a275dc41a1e0914bc",
   "phpunit/CVE-2017-9841.yaml": "a4d8b5f8bda28b06b747104b703ac45076f077b1c524b5f4445dea6efbacede7",
   "phpwiki/CVE-2014-5519.yaml": "3ae5fcef300ae516c1d4ec172db6f7866b3546296b3b2fe175997442b77f5c0b",
+  "pirelli/pirelli-age-mb-default-credentials.yaml": "10a0f8273504f926b78a298587ae5ea9a1045b54b9d5d468a0657bffcb1d5cd1",
   "piwigo/CVE-2013-1469.yaml": "c46d6d1e36159becc8a15ad4b86bc3860edeee8da651aa99e1da737b885ce33c",
   "piwigo/CVE-2014-9115.yaml": "317a8492a392a26336b6d9ec95e8065e1eb456831dc36371fb07d4b03cbfef62",
   "pixie-cms/CVE-2009-1066.yaml": "6d8672298e496b7327f681975149d155fa5c8867d1e02431a5d6bd99933a1798",
