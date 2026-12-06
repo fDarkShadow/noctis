@@ -19,7 +19,7 @@ MOVEIT_MODE:
            the other dialect's statement is a syntax error (no wait).
   patched  quotes are escaped, nothing after the value runs.
   tarpit   patched, but every secmsgpost whose recipients hold a quote is held
-           for a fixed 8 s (WAF/IPS) — must stay clean.
+           for a fixed 5 s (WAF/IPS) — must stay clean.
 Any INSERT/UPDATE/DELETE reaching the lookup is counted in /__noctis/writes
 (the feed must never send one) and makes the post fail.
 """
@@ -179,8 +179,13 @@ class Handler(BaseHTTPRequestHandler):
             ok = self._lookup_vuln(recips)
         else:
             if MODE == "tarpit" and "'" in recips:
-                time.sleep(8)
+                time.sleep(5)
             ok = True
+        if not ok:
+            # Unhandled SQL error: the guest session is dropped, as an
+            # exception in the post would; the next pass must start over.
+            with _lock:
+                _sessions[sid] = {}
         if ok:
             self._send(200, "<html><body>Your message could not be sent: unknown recipient.</body></html>")
         else:
