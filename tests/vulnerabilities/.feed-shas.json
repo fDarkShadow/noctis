@@ -624,6 +624,7 @@
   "mantisbt/CVE-2005-3335.yaml": "008bf7409f5f2956353dece7f7fa92cb7c578884fdc88828131400f681a53203",
   "mantisbt/CVE-2017-7615.yaml": "a879f1a53b4ffb5d401474b4505a49cff83ea678ecb1860308b683f3b92580f3",
   "matt-wright-guestbook/CVE-1999-1053.yaml": "80b3179d911778e8459724c36b429ec52db88041470dea4f27151b92465647db",
+  "maygion/CVE-2013-1604.yaml": "217c50927eda627743c52607f1f46fe9c8e30710c97034ac9177a5dcbbcfc488",
   "mdpro/CVE-2009-2618.yaml": "98895d0a49608ec1467a33e770b5375f2ea7e40a44a0a269bfebc18ef85b1887",
   "measuresoft-scadapro/scadapro-service-multiple-vulns.yaml": "377151ee84e2bfda564e0d83407e96009ef8cf68cf816e2cddcc161214b1f0fe",
   "mediahouse-statistics-server/CVE-2000-0776.yaml": "9a2765f0f01d7391e714363ebde8a20c81ae0af566cde656e78947772f6aa573",

@@ -726,6 +726,7 @@
   "CVE-2013-1597": {"primary":[6.5],"secondary":[]},
   "CVE-2013-1598": {"primary":[8.8],"secondary":[]},
   "CVE-2013-1599": {"primary":[9.8],"secondary":[]},
+  "CVE-2013-1604": {"primary":[],"secondary":[]},
   "CVE-2013-1627": {"primary":[],"secondary":[]},
   "CVE-2013-1642": {"primary":[6.1],"secondary":[]},
   "CVE-2013-1852": {"primary":[],"secondary":[]},
