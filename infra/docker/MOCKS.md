@@ -3294,6 +3294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
 
+## tikiwiki-0911-mock
+- tikiwiki/CVE-2012-0911
+
 ## tikiwiki-34111-mock
 - tikiwiki/CVE-2025-34111
 
