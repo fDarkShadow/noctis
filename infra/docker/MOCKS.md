@@ -2851,6 +2851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webalizer-mock
 - webalizer/CVE-2001-0835
 
+## webapp-mock
+- webapp/CVE-2005-1628
+
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
 
