@@ -2456,6 +2456,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## playsms-mock
 - playsms/CVE-2004-2263
 
+## plesk-4878-mock
+- plesk/CVE-2013-4878
+
 ## pligg-mock
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
