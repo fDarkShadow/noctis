@@ -30,7 +30,7 @@ import yaml
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 FEEDS_DIR = os.path.join(ROOT, "tests", "vulnerabilities")
 REPO = "https://github.com/fDarkShadow/noctis"
-SITE = "https://fdarkshadow.github.io/noctis"
+SITE = "https://noctis-scanner.dev"
 SEVERITIES = ["critical", "high", "medium", "low", "info"]
 
 # Display names the feed names can't give (see product_label): the directory

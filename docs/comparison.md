@@ -129,7 +129,7 @@ Search the [feed catalog](feeds/) by CVE ID, product or check name.
     {"@type": "Question", "name": "Is noctis free and open source?",
      "acceptedAnswer": {"@type": "Answer", "text": "Yes. noctis is MIT-licensed, written in Rust, and its source and every check are on GitHub."}},
     {"@type": "Question", "name": "Which CVEs does noctis detect?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Search the feed catalog by CVE ID, product or check name at https://fdarkshadow.github.io/noctis/feeds/."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "Search the feed catalog by CVE ID, product or check name at https://noctis-scanner.dev/feeds/."}}
   ]
 }
 </script>

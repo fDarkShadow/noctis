@@ -33,4 +33,4 @@ body:
     attributes:
       label: Location
       description: File and/or URL, if you can point to it.
-      placeholder: "README.md → 'Writing feeds', or https://fdarkshadow.github.io/noctis/..."
+      placeholder: "README.md → 'Writing feeds', or https://noctis-scanner.dev/..."

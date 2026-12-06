@@ -14,16 +14,16 @@
   <a href="https://crates.io/crates/noctis"><img src="https://img.shields.io/crates/v/noctis?logo=rust" alt="crates.io"></a>
   <a href="https://github.com/fDarkShadow/noctis/pkgs/container/noctis"><img src="https://ghcr-badge.egpl.dev/fdarkShadow/noctis/size?tag=latest&label=docker%20image" alt="Docker image"></a>
   <a href="https://github.com/fDarkShadow/noctis/actions/workflows/ci.yml"><img src="https://github.com/fDarkShadow/noctis/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://fdarkshadow.github.io/noctis/feeds/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FfDarkShadow%2Fnoctis%2Fbadges%2Ffeeds.json&cacheSeconds=1800" alt="Vulnerability tests"></a>
-  <a href="https://fdarkshadow.github.io/noctis/feeds/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FfDarkShadow%2Fnoctis%2Fbadges%2Fcves.json&cacheSeconds=1800" alt="CVEs covered"></a>
+  <a href="https://noctis-scanner.dev/feeds/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FfDarkShadow%2Fnoctis%2Fbadges%2Ffeeds.json&cacheSeconds=1800" alt="Vulnerability tests"></a>
+  <a href="https://noctis-scanner.dev/feeds/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FfDarkShadow%2Fnoctis%2Fbadges%2Fcves.json&cacheSeconds=1800" alt="CVEs covered"></a>
   <a href="https://github.com/fDarkShadow/noctis/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
 <p align="center">
-  <a href="https://fdarkshadow.github.io/noctis/">Documentation</a> ·
-  <a href="https://fdarkshadow.github.io/noctis/installation.html">Installation</a> ·
-  <a href="https://fdarkshadow.github.io/noctis/feeds/">Feed catalog</a> ·
-  <a href="https://fdarkshadow.github.io/noctis/comparison.html">vs Nuclei / OpenVAS</a>
+  <a href="https://noctis-scanner.dev/">Documentation</a> ·
+  <a href="https://noctis-scanner.dev/installation.html">Installation</a> ·
+  <a href="https://noctis-scanner.dev/feeds/">Feed catalog</a> ·
+  <a href="https://noctis-scanner.dev/comparison.html">vs Nuclei / OpenVAS</a>
 </p>
 
 ---
@@ -59,7 +59,7 @@ Release (sha256-checked); run it again to update. Building needs a stable Rust t
 `pkg-config` and the libssh2 headers (`sudo apt-get install -y pkg-config libssh2-1-dev` on
 Debian/Ubuntu). The `CFLAGS` build the SSH checks with the legacy algorithms (SHA-1 key
 exchange, `ssh-dss`) that end-of-life appliances require; see the
-[installation guide](https://fdarkshadow.github.io/noctis/installation.html).
+[installation guide](https://noctis-scanner.dev/installation.html).
 
 ### 2. With Docker
 
@@ -78,7 +78,7 @@ cargo build --release
 ./target/release/noctis serve --port 8080 --feeds-dir tests   # the checkout's feeds
 ```
 
-The [installation guide](https://fdarkshadow.github.io/noctis/installation.html) covers
+The [installation guide](https://noctis-scanner.dev/installation.html) covers
 requirements, updates and offline installs.
 
 ---
@@ -118,7 +118,7 @@ curl -s http://localhost:8080/scans/<id>/findings
 
 `"tests": ["vulnerabilities/"]` finds the installed feeds with all three install methods. Filters
 (by CVE, tag or `category`), authenticated scans, webhooks and out-of-band callbacks are
-described in the [REST API guide](https://fdarkshadow.github.io/noctis/usage.html).
+described in the [REST API guide](https://noctis-scanner.dev/usage.html).
 
 ---
 
@@ -134,7 +134,7 @@ They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citri
 GitLab, Jenkins…) and protocol-level exposures: unauthenticated Redis, MongoDB, Elasticsearch
 or Docker API; SMBv1 and SMB signing; weak TLS and SSH configurations; default credentials, and
 more. Browse and search them by CVE in the
-**[feed catalog](https://fdarkshadow.github.io/noctis/feeds/)**.
+**[feed catalog](https://noctis-scanner.dev/feeds/)**.
 
 A feed is plain YAML. This excerpt is the first check of
 [`apache-httpd/CVE-2021-41773.yaml`](https://github.com/fDarkShadow/noctis/blob/main/tests/vulnerabilities/apache-httpd/CVE-2021-41773.yaml):
@@ -167,7 +167,7 @@ steps:
       stop: true
 ```
 
-[Writing feeds](https://fdarkshadow.github.io/noctis/writing-feeds.html) documents every
+[Writing feeds](https://noctis-scanner.dev/writing-feeds.html) documents every
 action, variable and the QoD scale.
 
 ---
@@ -178,7 +178,7 @@ noctis sits between **Nuclei** and **OpenVAS**: its checks are data-driven YAML 
 templates, and its findings are graded with a QoD score like OpenVAS. Unlike either, a finding
 needs a step that proved the bug. Mature scanners still ship far more checks; noctis's set is
 smaller and growing. The details are in
-[noctis vs Nuclei vs OpenVAS](https://fdarkshadow.github.io/noctis/comparison.html).
+[noctis vs Nuclei vs OpenVAS](https://noctis-scanner.dev/comparison.html).
 
 ---
 
@@ -186,12 +186,12 @@ smaller and growing. The details are in
 
 | Page | What's in it |
 |------|--------------|
-| [Installation](https://fdarkshadow.github.io/noctis/installation.html) | cargo, Docker, source builds, updates, offline installs |
-| [Getting started](https://fdarkshadow.github.io/noctis/getting-started.html) | a first scan, step by step |
-| [Usage & REST API](https://fdarkshadow.github.io/noctis/usage.html) | endpoints, request fields, filters, credentials, OOB, performance |
-| [Writing feeds](https://fdarkshadow.github.io/noctis/writing-feeds.html) | feed format, actions, variables, QoD |
-| [Docker](https://fdarkshadow.github.io/noctis/docker.html) | image tags, feed mounts, compose |
-| [Feed catalog](https://fdarkshadow.github.io/noctis/feeds/) | every check, searchable by CVE and product |
+| [Installation](https://noctis-scanner.dev/installation.html) | cargo, Docker, source builds, updates, offline installs |
+| [Getting started](https://noctis-scanner.dev/getting-started.html) | a first scan, step by step |
+| [Usage & REST API](https://noctis-scanner.dev/usage.html) | endpoints, request fields, filters, credentials, OOB, performance |
+| [Writing feeds](https://noctis-scanner.dev/writing-feeds.html) | feed format, actions, variables, QoD |
+| [Docker](https://noctis-scanner.dev/docker.html) | image tags, feed mounts, compose |
+| [Feed catalog](https://noctis-scanner.dev/feeds/) | every check, searchable by CVE and product |
 
 ---
 
