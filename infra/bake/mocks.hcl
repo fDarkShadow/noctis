@@ -215,6 +215,7 @@ group "default" {
     "digital-scribe-mock",
     "directory-php-mock",
     "discloser-mock",
+    "discuz-mock",
     "distcc-mock",
     "diy-cms-mock",
     "dlink-dap2020-mock",
@@ -2964,6 +2965,15 @@ target "discloser-mock" {
   context    = "../docker/discloser-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/discloser-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "discuz-mock" {
+  name       = "discuz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/discuz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/discuz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
