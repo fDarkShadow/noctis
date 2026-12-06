@@ -8,17 +8,14 @@ Models the Gateway Actuator route API used by the vulnerability:
     GET    /actuator/gateway/routes/<id>   read the applied route back
     DELETE /actuator/gateway/routes/<id>   delete a route
 
-Vuln mode: when a route's filter value contains a SpEL expression #{ A * B }
-(benign integer multiplication), the `refresh` step *evaluates* the arithmetic
-and the stored/applied route reflects the computed product. This mirrors the
-real vulnerability's sink: SpEL in a filter value is evaluated server-side.
-Only pure `<int> * <int>` arithmetic is evaluated here — the mock contains no
-code-execution capability of any kind.
-
-Patched mode: the Actuator refuses to evaluate the expression; the route is
-stored with the filter value kept *literal* (#{ A * B } verbatim), so the
-computed product never appears. (A real patched/locked-down deployment may also
-simply 404 the Actuator; either way the arithmetic differential stays clean.)
+Both modes evaluate plain SpEL arithmetic #{ A * B } on refresh, like the real
+Gateway: the 3.1.1 / 3.0.7 fix moved to a SimpleEvaluationContext, which still
+does arithmetic (checked on a real 3.1.1, #2470). The difference is type
+references: in vuln mode #{ T(java.lang.Math).multiplyExact(A, B) } is
+evaluated (StandardEvaluationContext) and the applied route reflects A*B; in
+patched mode the refresh fails ("EL1005E: Type cannot be found") and the
+previous route cache is kept, so GET /actuator/gateway/routes/<id> 404s. Only
+integer multiplication is evaluated — the mock has no code-execution capability.
 """
 import json
 import os
@@ -28,11 +25,27 @@ from mocklib import serve
 
 VULN_MODE = os.environ.get("SCG_MODE", "patched") == "vuln"
 
-# Matches a benign SpEL integer-multiplication expression: #{ 12345 * 67890 }
+# Plain SpEL integer multiplication: #{ 12345 * 23456 }. Evaluated by BOTH
+# vulnerable and fixed Gateways (the 3.1.1 / 3.0.7 fix swaps
+# StandardEvaluationContext for a SimpleEvaluationContext, which still does
+# arithmetic) — so it is NOT a vulnerability proof (#2470).
 ARITH_RE = re.compile(r"#\{\s*(\d+)\s*\*\s*(\d+)\s*\}")
 
-# In-memory route store: id -> route definition dict (as applied).
+# Type reference + static method call:
+#   #{ T(java.lang.Math).multiplyExact(12345, 23456) }
+# Only StandardEvaluationContext (vulnerable) resolves T(...); a fixed Gateway
+# throws "EL1005E: Type cannot be found 'java.lang.Math'" during refresh.
+TYPEREF_RE = re.compile(
+    r"#\{\s*T\(\s*java\.lang\.Math\s*\)\.multiplyExact\(\s*(\d+)\s*,\s*(\d+)\s*\)\s*\}")
+
+# Route definitions as POSTed, and the applied route cache that a refresh
+# builds from them (what GET /actuator/gateway/routes/<id> reads).
 ROUTES = {}
+APPLIED = {}
+
+
+class RefreshError(Exception):
+    pass
 
 
 def _java_int_mul(a, b):
@@ -43,21 +56,46 @@ def _java_int_mul(a, b):
     return p - (1 << 32) if p >= (1 << 31) else p
 
 
-def _apply_filters(route, evaluate):
-    """Return a copy of the route with filter values resolved.
+def _eval_value(val):
+    """Evaluate a filter value the way the Gateway does on refresh."""
+    if not isinstance(val, str) or not (val.strip().startswith("#{") and val.endswith("}")):
+        return val
+    m = TYPEREF_RE.search(val)
+    if m:
+        if not VULN_MODE:
+            raise RefreshError("EL1005E: Type cannot be found 'java.lang.Math'")
+        p = int(m.group(1)) * int(m.group(2))
+        if p >= (1 << 31):
+            raise RefreshError("ArithmeticException: integer overflow")
+        return str(p)
+    m = ARITH_RE.search(val)
+    if m:
+        # Both modes: SimpleEvaluationContext still evaluates arithmetic.
+        return str(_java_int_mul(int(m.group(1)), int(m.group(2))))
+    if "T(" in val:
+        if not VULN_MODE:
+            raise RefreshError("EL1005E: Type cannot be found")
+    return val
 
-    When `evaluate` is True, a #{A*B} filter value is replaced by the product
-    A*B (SpEL evaluated). When False, the value is kept verbatim (literal)."""
+
+def _apply_filters(route):
     applied = json.loads(json.dumps(route))
     for flt in applied.get("filters", []):
         args = flt.get("args", {}) if isinstance(flt, dict) else {}
-        val = args.get("value")
-        if not isinstance(val, str):
-            continue
-        m = ARITH_RE.search(val)
-        if m and evaluate:
-            args["value"] = str(_java_int_mul(int(m.group(1)), int(m.group(2))))
+        if "value" in args:
+            args["value"] = _eval_value(args["value"])
     return applied
+
+
+def _refresh():
+    """Rebuild every route. Like CachingRouteLocator, one failing route makes
+    the whole refresh fail and the previous cache is kept (logged as
+    "Refresh routes error !!!"; the HTTP reply is still 200)."""
+    global APPLIED
+    try:
+        APPLIED = {rid: _apply_filters(r) for rid, r in ROUTES.items()}
+    except RefreshError:
+        pass
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -89,9 +127,7 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length) if length else b""
 
         if path == "/actuator/gateway/refresh":
-            # (Re)build every route. Vuln mode evaluates SpEL arithmetic now.
-            for rid, route in list(ROUTES.items()):
-                ROUTES[rid] = _apply_filters(route, evaluate=VULN_MODE)
+            _refresh()
             self._send(200, "")
             return
 
@@ -112,11 +148,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path == "/actuator/gateway/routes":
-            self._send(200, list(ROUTES.values()))
+            self._send(200, list(APPLIED.values()))
             return
         rid = self._route_id(path)
         if rid is not None:
-            route = ROUTES.get(rid)
+            route = APPLIED.get(rid)
             if route is None:
                 self._send(404, {"status": 404, "error": "Not Found"})
                 return
