@@ -98,5 +98,5 @@ steps:
         remediation: "Upgrade the JEvents component to a release that validates the year parameter, or remove it."
         confidence_delta: 0.45
         qod: 75
-        evidence: "{{hit_dir}}/index.php?option=com_events&task=view_year&year=' printed the array_merge() warning; year=2010 did not"
+        evidence: "index.php?option=com_events&task=view_year&year=' printed the array_merge() warning; year=2010 did not"
       stop: true
