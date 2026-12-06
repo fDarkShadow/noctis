@@ -228,6 +228,7 @@
   "dahua/dahua-config-disclosure-pass-the-hash.yaml": "dd9c5f2bf75dc86008de7b546bed2b6c62270560b746e1301d0116c0ef9cb402",
   "darwin-streaming-server/darwin-parse-xml-cgi.yaml": "fcb6ab90ac30e1a5e084068fd2d7079c121564feee548e77c210afe256421af2",
   "dasan-gpon/CVE-2018-10562.yaml": "c57babd17bdb8f6ced8181573ce03e419e27c8c8dd1cfbb8902a72d4307994b5",
+  "datalife-engine/CVE-2013-1412.yaml": "2e57240ece696f6802d26b3e3e62298d2979ea59eccd4afe285d7c5d171ebf64",
   "datum-psm/datum-psm-default-credentials.yaml": "5af4eb498ebb4626f5d03970d78ca1877977eefba749ee4a70fe34e9a2749865",
   "dd-wrt/CVE-2009-2765.yaml": "7bf616efae702e7df7f2a0a19a0e0fe4562b24493bb06b9a7b4f98b8116c5053",
   "delegate/CVE-2005-0861.yaml": "bdc17da9c13435b6da34323547fd7680a00c84a4f33edb3c03ea91e590d63f8e",
