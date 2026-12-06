@@ -97,6 +97,9 @@ jobs:
       - name: Feed integrity (sha lockfile + uid uniqueness + feed lint)
         run: python3 scripts/check_feeds.py
 
+      - name: Feed cvss matches NVD (cached scores)
+        run: python3 scripts/check_cvss.py
+
       - name: Mock manifest up to date
         run: python3 scripts/gen_mocks_manifest.py --check
 

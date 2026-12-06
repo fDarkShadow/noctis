@@ -40,7 +40,7 @@ description: |
   giving unauthenticated remote command execution. This feed injects an inert
   `echo` of a per-run arithmetic expansion and confirms that bash evaluated it.
 cves: [CVE-2014-6271, CVE-2014-6278]
-cvss: 10.0
+cvss: 9.8
 severity: critical
 category: rce
 confidence_base: 0.20
@@ -148,6 +148,8 @@ steps:
         description: "/ucsm/isSamInstalled.cgi runs through a GNU Bash that is patched for CVE-2014-6271/CVE-2014-7169 but still executes commands through the CVE-2014-6278 function-definition parser flaw. An inert `echo` of a per-run arithmetic expansion injected in the User-Agent header was evaluated by bash, confirming unauthenticated remote command execution."
         remediation: "Upgrade Cisco UCS Manager to a release fixed for cisco-sa-20140926-bash (GNU Bash with the CVE-2014-6277/6278 fixes)."
         cves: [CVE-2014-6278]
+        cvss: 8.8       # NVD shows only the CISA ADP v3.1 score for CVE-2014-6278
+        severity: high
         confidence_delta: 0.75
         qod: 97
         evidence: "GET /ucsm/isSamInstalled.cgi with User-Agent `() { _; NOCTIS; } >_[$($())] { ... echo {{calc.expr}}; }` returned the evaluated token {{calc.token}} — bash executed the injected command (CVE-2014-6278)"

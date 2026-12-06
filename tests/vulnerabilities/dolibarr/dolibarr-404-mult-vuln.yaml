@@ -22,8 +22,8 @@ description: |
   endpoint and checks whether the HTTP 200 response reflects the database
   error for the overwrite_trans translation query.
 cves: [CVE-2017-7886, CVE-2017-7887, CVE-2017-7888, CVE-2017-8879]
-cvss: 7.5
-severity: high
+cvss: 9.8
+severity: critical
 category: sqli
 confidence_base: 0.10
 tags: [dolibarr, sqli, erp, crm, php]

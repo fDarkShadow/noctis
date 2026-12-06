@@ -18,8 +18,8 @@ description: |
   DBQueryExecutor.jsp answers database queries without authentication.
   A read-only SELECT on the aaauser table returns the query result page.
 cves: [CVE-2018-5337, CVE-2018-5338, CVE-2018-5339, CVE-2018-5341]
-cvss: 7.5
-severity: high
+cvss: 9.8
+severity: critical
 category: auth-bypass
 confidence_base: 0.30
 tags: [manageengine, desktop-central, zoho, auth-bypass, sqli, openvas-port]

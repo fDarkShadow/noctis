@@ -31,7 +31,7 @@ description: |
   string; a vulnerable instance evaluates both and returns 302 responses
   whose Location carries the computed values (10 then 15).
 cves: [CVE-2013-2248, CVE-2013-2251]
-cvss: 9.3
+cvss: 9.8
 severity: critical
 category: rce
 confidence_base: 0.30

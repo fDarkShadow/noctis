@@ -276,6 +276,7 @@ group "default" {
     "gitlist-mock",
     "glassfish-0807-mock",
     "glassfish-mock",
+    "glfusion-mock",
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
@@ -616,6 +617,7 @@ group "default" {
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
+    "seagull-mock",
     "sendmail-mock",
     "seowonintech-mock",
     "servicenow-fileread-mock",
@@ -3290,6 +3292,15 @@ target "glassfish-mock" {
   context    = "../docker/glassfish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glassfish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glfusion-mock" {
+  name       = "glfusion-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glfusion-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glfusion-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6294,6 +6305,15 @@ target "seagate-blackarmor-mock" {
   context    = "../docker/seagate-blackarmor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-blackarmor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seagull-mock" {
+  name       = "seagull-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagull-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagull-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

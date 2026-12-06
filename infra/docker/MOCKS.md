@@ -846,6 +846,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glassfish-mock
 - glassfish/CVE-2017-1000028
 
+## glfusion-mock
+- glfusion/CVE-2009-4796
+
 ## goahead-mock
 - goahead/CVE-2017-17562
 
@@ -1900,6 +1903,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagate-blackarmor-mock
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
+
+## seagull-mock
+- seagull/CVE-2010-3212
 
 ## sendmail-mock
 - sendmail/CVE-1999-0095

@@ -48,8 +48,8 @@ description: |
   OGNL; that marker in the reply confirms unauthenticated Java code
   execution. No OS command is run and nothing is written on the target.
 cves: [CVE-2013-1966, CVE-2013-2115]
-cvss: 9.3
-severity: critical
+cvss: 8.1
+severity: high
 confidence_base: 0.30
 category: rce
 tags:
