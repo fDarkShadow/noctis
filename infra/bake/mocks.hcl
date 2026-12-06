@@ -1042,6 +1042,7 @@ group "default" {
     "wikiwebhelp-mock",
     "wincc-mock",
     "wing-ftp-mock",
+    "woltlab-info-db-mock",
     "wordpress-2762-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
@@ -10370,6 +10371,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woltlab-info-db-mock" {
+  name       = "woltlab-info-db-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woltlab-info-db-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woltlab-info-db-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

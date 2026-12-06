@@ -1141,6 +1141,7 @@
   "wincc/simatic-hmi-default-admin-password.yaml": "f4b75f2435437af50240b95758f752b817e949f0f3ed6b527c7ef8b0bad9c459",
   "wincc/simatic-wincc-input-validation.yaml": "a4c8178c22a2e95d9e21a66d61bb82e88eea984134fdb0d3ee259d4a73b86ef9",
   "wing-ftp/CVE-2015-4107.yaml": "42608cf2033297f31d7fade780b125692aa380aef59cca3e9de6b4e83dfe2177",
+  "woltlab-burning-board/info-db-fileid-sqli.yaml": "f710bfa4ee6ce4446215115adb6df147d5e97c598fe6391fda0e9207416e7642",
   "wordpress/CVE-2007-6369.yaml": "d83d2f3155ce212b90d06d8cc0185c2499f2871f12f9b4f290a77bcad15fc05e",
   "wordpress/CVE-2009-2762.yaml": "f736aa4d1c47a5527e67af7fe3f83e8ded6964c1bfe86966aea5f5bf2a7c994b",
   "wordpress/CVE-2012-0934.yaml": "541c630c7ebbba91208b7de380bc8b28d35a016daa9b3fc1012202590ecea056",
