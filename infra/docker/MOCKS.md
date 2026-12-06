@@ -1909,6 +1909,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metabase-mock
 - metabase/CVE-2021-41277
 
+## meteocontrol-weblog-mock
+- meteocontrol-weblog/CVE-2016-2296
+
 ## micollab-mock
 - micollab/CVE-2024-41713
 
