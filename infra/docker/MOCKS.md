@@ -2711,6 +2711,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
+## tomcat-0682-mock
+- tomcat/CVE-2002-0682
+
 ## tomcat-12615-mock
 - tomcat/CVE-2017-12615
 

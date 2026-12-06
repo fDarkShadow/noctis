@@ -867,6 +867,7 @@ group "default" {
     "tiger-dms-mock",
     "tinx-cms-mock",
     "tinyweb-mock",
+    "tomcat-0682-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
     "tomcat-admin-mock",
@@ -8704,6 +8705,15 @@ target "tinyweb-mock" {
   context    = "../docker/tinyweb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinyweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-0682-mock" {
+  name       = "tomcat-0682-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-0682-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-0682-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
