@@ -6,7 +6,7 @@ removes only complete comments with  s/<!--(.|\\n)*-->//g  (plus, when
 $allow_html is 0, complete tags with  s/<([^>]|\\n)*>//g ). With no comments
 field it prints its no_comments() form, which echoes the filtered fields, and
 exits before touching guestbook.html. The mock reproduces that page (served at
-/cgi-bin/guestbook.pl, GET or POST) byte for byte; it never stores an entry.
+GUESTBOOK_PATH, GET or POST) byte for byte; it never stores an entry.
 
 GUESTBOOK_MODE
   vuln          guestbook.pl 2.3.1 defaults ($allow_html = 1).
@@ -15,6 +15,9 @@ GUESTBOOK_MODE
   patched       the NMS drop-in replacement: every field HTML-escaped.
   echo          a naive script with the same page that echoes the raw field
                 (no comment filter) — the feed must not report it.
+
+GUESTBOOK_PATH  where the script is served (default /cgi-bin/guestbook.pl), e.g.
+                /guestbook/guestbook.cgi for a copy renamed for a .cgi-only host.
 """
 import os
 import re
@@ -24,8 +27,8 @@ from urllib.parse import unquote_to_bytes
 from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("GUESTBOOK_MODE", "patched")
-SCRIPT = "/cgi-bin/guestbook.pl"
-CGIURL = "/cgi-bin/guestbook.pl"
+SCRIPT = os.environ.get("GUESTBOOK_PATH", "/cgi-bin/guestbook.pl")
+CGIURL = SCRIPT
 GBURL = "/guestbook.html"
 
 COMMENT = re.compile(r"<!--(.|\n)*-->", re.S)
