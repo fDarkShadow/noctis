@@ -506,6 +506,7 @@ group "default" {
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
     "joomla-googlemaps-mock",
+    "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
     "joomla-jevents-mock",
@@ -5722,6 +5723,15 @@ target "joomla-googlemaps-mock" {
   context    = "../docker/joomla-googlemaps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-googlemaps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-j2store-mock" {
+  name       = "joomla-j2store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-j2store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-j2store-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
