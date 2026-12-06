@@ -16,7 +16,10 @@
 #     traversal in File:Name / Directory:Name, fixed in 2.0.3.
 #
 # Detection (QoD 70, version): for /, /scripts and /cgi-bin, GET <dir>/WebAdmin.dll and
-# read the WebAdmin version from the login page. 2.0.0–2.0.2 → both CVEs; 2.0.3–2.0.4
+# read the first "vX.Y.Z" after "WebAdmin" on one line of the login page (case-sensitive,
+# as the Metasploit regex). The page must also name Alt-N or MDaemon or carry the
+# WebAdmin.dll?View=Logon form, and a control GET of a random <dir>/<name>.dll must not
+# return a WebAdmin page (catch-all servers). 2.0.0–2.0.2 → both CVEs; 2.0.3–2.0.4
 # (and any 1.x) → CVE-2003-0471 only. No in-band proof: the overflow can only be
 # proven by crashing or hijacking the service, and the traversal needs an
 # administrator session — so the version is the best benign signal.
@@ -34,8 +37,11 @@ description: |
   lets an unauthenticated attacker run code with SYSTEM privileges, and, for 2.0.0
   through 2.0.2, by the Name parameter path disclosure and absolute path traversal
   (CVE-2003-1463). The feed requests WebAdmin.dll in the web root, /scripts and
-  /cgi-bin, and reads the version number that the WebAdmin login page shows. It
-  reports the service when the page shows WebAdmin 2.0.4 or older; versions 2.0.0
+  /cgi-bin, and reads the version number that the WebAdmin login page shows. The
+  page must name Alt-N or MDaemon or carry the WebAdmin.dll logon form, and a request
+  for a random .dll name in the same directory must not return a WebAdmin page, so a
+  server that answers every path is not reported. It reports the service when the
+  page shows WebAdmin 2.0.4 or older; versions 2.0.0
   to 2.0.2 are also reported for the path traversal. The finding rests on the version
   only: the overflow is never sent and no login is attempted.
 category: rce
@@ -57,6 +63,13 @@ references:
   - "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/http/altn_webadmin.rb"
 
 steps:
+  # Random name for the catch-all control request.
+  - id: gen
+    action: script
+    code: |
+      "noctis" + rand_str(10)
+    store_as: ctl_name
+
   # Loop group: every following step runs once per directory. Pre-initialise the
   # stored result so a failed request never leaves it undefined or holding the
   # previous directory's reply.
@@ -68,6 +81,11 @@ steps:
       var: dir
       over: ["", "/scripts", "/cgi-bin"]
 
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
   - id: login-page
     action: http_request
     method: GET
@@ -78,13 +96,31 @@ steps:
     timeout_secs: 10
     store_as: page
 
-  # Read "WebAdmin … vX.Y.Z" from one line of the login page and compare it.
+  # Control: a random .dll name in the same directory. A server that answers it
+  # with a WebAdmin-like page is a catch-all, not WebAdmin.
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{ctl_name}}.dll"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "page.status == 200"
+    store_as: ctl
+
+  # Read "WebAdmin … vX.Y.Z" (first version after "WebAdmin" on the same line) from
+  # a page that names Alt-N / MDaemon or carries the WebAdmin.dll?View=Logon form,
+  # unless the random control name got a WebAdmin page too.
   - id: version
     action: script
     code: |
       let b = if page.status == 200 && type_of(page.body) == "string" { page.body } else { "" };
-      let m = eregmatch("WebAdmin[^\r\n]*[^A-Za-z0-9.]v([0-9]+)\\.([0-9]+)\\.([0-9]+)", b, true);
-      if type_of(m) == "array" && m.len() > 3 {
+      let cb = if type_of(ctl) == "map" && ctl.status == 200 && type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let product = ereg("Alt-N|MDaemon|WebAdmin\\.dll\\?View=Logon", b, true);
+      let catchall = stridx(cb, "WebAdmin") >= 0;
+      let m = eregmatch("WebAdmin[^\r\n]*?[^A-Za-z0-9.]v([0-9]+)\\.([0-9]+)\\.([0-9]+)", b);
+      if product && !catchall && type_of(m) == "array" && m.len() > 3 {
         let a = int(m[1]);
         let c = int(m[2]);
         let d = int(m[3]);

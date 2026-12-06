@@ -14,6 +14,9 @@ from mocklib import serve
 VULN_MODE = os.environ.get("WEBADMIN_MODE", "patched") == "vuln"
 VERSION = os.environ.get("WEBADMIN_VERSION") or ("2.0.2" if VULN_MODE else "2.0.5")
 DIR = os.environ.get("WEBADMIN_DIR", "")
+LAYOUT = os.environ.get("WEBADMIN_LAYOUT", "")
+
+GENERIC = """<html><head><title>WebAdmin</title><script src="/js/jquery.min.js?v1.12.4"></script></head><body><form method="POST" action="login.cgi">Router webadmin login - firmware v1.0.3</form></body></html>"""
 
 PAGE = """<html>
 <head>
@@ -49,10 +52,20 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _page(self):
+        if LAYOUT == "generic":
+            return GENERIC
+        page = PAGE.format(version=VERSION)
+        if LAYOUT == "oneline":
+            page = page.replace("WebAdmin v%s</p>" % VERSION,
+                                "WebAdmin v%s for MDaemon v6.8.5</p>" % VERSION)
+        return page
+
     def do_GET(self):
         path = self.path.split("?", 1)[0].lower()
-        if path == (DIR + "/webadmin.dll").lower():
-            self._send(200, PAGE.format(version=VERSION))
+        if path == (DIR + "/webadmin.dll").lower() or (
+                LAYOUT == "catchall" and path.endswith(".dll")):
+            self._send(200, self._page())
         elif path == "/":
             self._send(200, "<html><body>It works</body></html>")
         else:
