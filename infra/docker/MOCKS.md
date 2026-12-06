@@ -223,6 +223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
 
+## authenex-asas-mock
+- authenex-asas/CVE-2011-4801
+
 ## av-arcade-mock
 - av-arcade/CVE-2010-2933
 

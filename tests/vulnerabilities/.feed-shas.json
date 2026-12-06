@@ -73,6 +73,7 @@
   "atutor/atutor-multiple-flaws.yaml": "7867a3beabe26886965de0b372879371a35411efc8ba1727c67f57ca7b5a5212",
   "audistat/CVE-2010-1050.yaml": "e8b1cc20e4f54f1b112c7f73ab3ed32a6e253990b8b729a712299091839b3a5c",
   "audistat/CVE-2010-1052.yaml": "ce9b213589b433bb75c2148f7ca46a8b1c5d2bd58f1eb188e9f798e31012146e",
+  "authenex-asas/CVE-2011-4801.yaml": "d0ff4ef80cfe0dd56be9735beb13b571bca061be3d9537d7fb0f8c07de55d275",
   "av-arcade/CVE-2010-2933.yaml": "6e16b27c66fc8390d0937a82b64415a5f569eb4d50f03ed6e1e2af735bca9a85",
   "avenger-news-system/CVE-2002-0307.yaml": "f6ec66d793bb9e2a593948d6d26fea5435e6d2f1ffa5901db62e0ec40d2c2c5a",
   "aviatrix/CVE-2024-50603.yaml": "1dd96dc43d7a903af5ec949cb9576cdf03b81fe748fb2c3e1fc5acea1e2a07ec",
