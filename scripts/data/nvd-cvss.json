@@ -1050,6 +1050,7 @@
   "CVE-2018-5338": {"primary":[9.8],"secondary":[]},
   "CVE-2018-5339": {"primary":[9.8],"secondary":[]},
   "CVE-2018-5341": {"primary":[9.8],"secondary":[]},
+  "CVE-2018-6410": {"primary":[9.8],"secondary":[]},
   "CVE-2018-6530": {"primary":[9.8],"secondary":[9.8]},
   "CVE-2018-7296": {"primary":[5.3],"secondary":[]},
   "CVE-2018-7297": {"primary":[9.8],"secondary":[]},

@@ -429,6 +429,7 @@ group "default" {
     "logrover-mock",
     "lucee-mock",
     "lutron-telnet-mock",
+    "machform-mock",
     "magento-mock",
     "magicinfo-mock",
     "mailreader-mock",
@@ -4709,6 +4710,15 @@ target "lutron-telnet-mock" {
   context    = "../docker/lutron-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lutron-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "machform-mock" {
+  name       = "machform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/machform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/machform-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
