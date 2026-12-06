@@ -487,6 +487,7 @@ group "default" {
     "netgear-wnr1000-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
+    "netpet-cms-mock",
     "netrisk-mock",
     "netscaler-19781-mock",
     "netscaler-5777-mock",
@@ -5200,6 +5201,15 @@ target "netis-backdoor-mock" {
   context    = "../docker/netis-backdoor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netis-backdoor-mock:${variant}"]
+}
+
+target "netpet-cms-mock" {
+  name       = "netpet-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netpet-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netpet-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netrisk-mock" {
