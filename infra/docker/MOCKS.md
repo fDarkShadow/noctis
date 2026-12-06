@@ -1284,6 +1284,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## livezilla-mock
 - livezilla/CVE-2013-7034
 
+## lm-starmail-mock
+- lm-starmail/CVE-2009-4992
+- lm-starmail/CVE-2009-4993
+
 ## loadmaster-mock
 - loadmaster/CVE-2024-1212
 
