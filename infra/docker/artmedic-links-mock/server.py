@@ -20,6 +20,9 @@
 #   blanket  : a tarpit that prints the index.php source and /etc/passwd on
 #              every index.php request — the feed's absent-file control must
 #              keep it from being reported.
+#   static   : PHP not running — every index.php request returns the raw
+#              source as a static file; the feed's no-id control must keep
+#              it from being reported.
 #   honeypot : leaks the source for id=index.php and serves a fake /etc/passwd
 #              for any id ENDING in etc/passwd — the control path, which ends
 #              with the same file, must keep it from being reported.
@@ -169,6 +172,9 @@ class Handler(BaseHTTPRequestHandler):
         for k, v in parse_qsl(parts.query, keep_blank_values=True):
             if k == "id":
                 ident = v
+        if MODE == "static":
+            self._send(200, SOURCE, "application/x-httpd-php")
+            return
         if MODE == "blanket":
             self._send(200, SOURCE + PASSWD)
             return

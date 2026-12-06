@@ -16,7 +16,9 @@
 #   1. GET index.php?id=index.php: the reply must be HTTP 200 and carry the RAW
 #      PHP source of the script itself (its `require("linksscript/include.php");`
 #      line), which PHP never prints when it runs the file. This both
-#      identifies artmedic links and proves the read (QoD 75).
+#      identifies artmedic links and proves the read (QoD 75). Control:
+#      index.php WITHOUT id must not show that source (folder served as
+#      static files / PHP not running / tarpit).
 #   2. In that folder only: id=<10x../>etc/passwd, then windows/win.ini, then
 #      boot.ini; the file content must come back while a control request for
 #      an absent random file (in a missing directory, same file name at the
@@ -48,7 +50,9 @@ description: |
   check. In each candidate folder (/artmedic_links5, /links, the web root)
   the feed requests index.php?id=index.php and looks for the raw PHP source
   of the script itself (its require("linksscript/include.php"); line), which
-  identifies the product and shows that the parameter reads files. In that
+  identifies the product and shows that the parameter reads files; the same
+  page requested without id must not show that source, so a folder served as
+  static files (PHP not running) is not reported. In that
   folder it then reads /etc/passwd through a ../ sequence (then
   windows/win.ini and boot.ini on Windows); a control request for an absent
   random file through the same parameter must not return any of these files,
@@ -108,6 +112,11 @@ steps:
   - id: init-src-r
     action: set_var
     var_name: src_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-plain-r
+    action: set_var
+    var_name: plain_r
     var_value: {status: 0, body: ""}
 
   - id: init-passwd-r
@@ -171,6 +180,35 @@ steps:
     on_match:
       set_vars:
         here: true
+
+  # Control: index.php WITHOUT id must run the script (no raw source). A
+  # server that hands out the source on every request (PHP not mapped, the
+  # folder served as static files, a tarpit) is not the readfile() flaw.
+  - id: plain-index
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "here"
+    store_as: plain_r
+
+  - id: plain-index-source
+    action: match
+    source: plain_r.body
+    pattern: "require\\(\\s*[\"']linksscript/include\\.php[\"']\\s*\\)\\s*;"
+    condition: "here && plain_r.status != 0"
+    on_match:
+      set_vars:
+        here: false
+
+  - id: plain-index-failed
+    action: set_var
+    var_name: here
+    var_value: false
+    condition: "here && plain_r.status == 0"
 
   - id: source-dir
     action: script
