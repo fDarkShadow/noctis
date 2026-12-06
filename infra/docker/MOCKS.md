@@ -1928,6 +1928,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## milesight-mock
 - milesight/CVE-2016-2359
 
+## minibb-mock
+- minibb/CVE-2014-9254
+
 ## minio-mock
 - minio/CVE-2023-28432
 
