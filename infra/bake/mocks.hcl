@@ -776,6 +776,7 @@ group "default" {
     "pixie-cms-mock",
     "planex-mock",
     "playsms-mock",
+    "plesk-4878-mock",
     "pligg-mock",
     "poll-it-mock",
     "polyfill-cdn-mock",
@@ -8037,6 +8038,15 @@ target "playsms-mock" {
   context    = "../docker/playsms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/playsms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plesk-4878-mock" {
+  name       = "plesk-4878-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-4878-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-4878-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
