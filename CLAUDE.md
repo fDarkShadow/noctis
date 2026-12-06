@@ -46,6 +46,7 @@ noctis/
 │   ├── gen_mocks_manifest.py # generates infra/docker/MOCKS.md (mock → consumer feeds)
 │   ├── gen_bake.py           # generates infra/bake/mocks.hcl — task bake-gen
 │   ├── check_feeds.py        # sha lockfile + uid-uniqueness + feed lint — task feeds-check
+│   ├── check_cvss.py         # feed cvss vs cached NVD v3.x scores (data/nvd-cvss.json) — task feeds-cvss
 │   ├── feed_stats.py         # feed / CVE counters for README + Pages — task feeds-stats
 │   ├── gen_feed_catalog.py   # Pages feed catalog docs/feeds/ (git-ignored, built by pages.yml) — task docs-catalog
 │   └── release_highlights.py # counts block at the top of the GitHub Release notes (release.yml)
@@ -77,6 +78,7 @@ task mocks-manifest                    # regenerate infra/docker/MOCKS.md
 task bake-gen                          # regenerate infra/bake/mocks.hcl (-- --check to verify)
 task feeds-check                       # sha lockfile, uid uniqueness, feed lint (includes, categories, refs)
 task feeds-check -- --write            # regenerate the lockfile after an intentional feed edit
+task feeds-cvss                        # feed cvss vs NVD v3.x (cached); -- --refresh fetches new CVEs
 task feeds-stats                       # count feeds / CVEs / products
 task feeds-stats -- --write            # refresh the <!-- feed-stats:* --> counters in README.md + docs/
 task docs-catalog                      # generate the Pages feed catalog (docs/feeds/, git-ignored) for a local preview
@@ -192,7 +194,7 @@ name: "..."              # what is detected — e.g. "NUUO NVR users_xml.php bac
 description: "..."       # required: what the feed detects and how (shown on its catalog page)
 category: rce            # required — closed vocabulary, see above
 cves: [CVE-XXXX-XXXXX]  # [] if no CVE applies, or several for a chain
-cvss: 9.8               # omit if cves is empty
+cvss: 9.8               # NVD v3.x base score of the proven CVE; omit if cves is empty
 severity: critical
 confidence_base: 0.30   # low — steps raise it
 tags: [...]

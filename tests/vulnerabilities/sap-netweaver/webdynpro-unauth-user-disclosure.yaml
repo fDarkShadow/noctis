@@ -39,7 +39,7 @@ name: "SAP NetWeaver AS Java Unauthenticated Web Dynpro User Disclosure (RTC Cha
 description: "Detects SAP NetWeaver AS Java 7.10-7.50 systems missing SAP notes 2255990/2256846 by opening the Real-Time Collaboration chat and the Universal Worklist JWFTestAddAssignees Web Dynpro applications without authentication (CVE-2016-3973, CVE-2016-2388)."
 cves: [CVE-2016-2388, CVE-2016-3973]
 cvss: 5.3
-severity: high
+severity: medium
 category: auth-bypass
 confidence_base: 0.30
 tags: [sap, netweaver, java, webdynpro, auth-bypass, information-disclosure, kev]
