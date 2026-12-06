@@ -1359,6 +1359,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
 
+## iscripts-autohoster-mock
+- iscripts-autohoster/CVE-2013-7190
+
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529
 
