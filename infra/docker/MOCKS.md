@@ -674,6 +674,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
 
+## datalife-1412-mock
+- datalife-engine/CVE-2013-1412
+
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
 
@@ -819,6 +822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dolibarr-mock
 - dolibarr/dolibarr-404-mult-vuln
+
+## dotnetnuke-5117-mock
+- dotnetnuke/CVE-2013-5117
 
 ## dotnetnuke-mock
 - dotnetnuke/CVE-2017-9822
@@ -1195,6 +1201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greenbone-gsad-mock
 - greenbone/CVE-2018-25016
 
+## greenbone-omp-mock
+- greenbone/CVE-2013-6765
+
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
@@ -1464,6 +1473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jobhut-mock
 - jobhut/CVE-2009-4797
+
+## jojo-cms-mock
+- jojo-cms/CVE-2013-3082
 
 ## joomla-artforms-mock
 - joomla/CVE-2010-2846
@@ -1838,6 +1850,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/moodle-1-4-2-multiple-vulnerabilities
 
 ## movabletype-mock
+- movabletype/CVE-2013-0209
 - movabletype/CVE-2021-20837
 
 ## moveit-mock
@@ -1861,6 +1874,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mssql-mock
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials
+
+## mybb-6936-mock
+- mybb/CVE-2013-6936
 
 ## mybb-mock
 - mybb/CVE-2011-10018
@@ -2106,6 +2122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openwebmail-mock
 - openwebmail/CVE-2004-2284
+
+## openx-mock
+- openx/CVE-2013-4211
 
 ## opmanager-7868-mock
 - manageengine/CVE-2014-7868
