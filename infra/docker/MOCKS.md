@@ -817,6 +817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolibarr-mock
 - dolibarr/dolibarr-404-mult-vuln
 
+## dotnetnuke-5117-mock
+- dotnetnuke/CVE-2013-5117
+
 ## dotnetnuke-mock
 - dotnetnuke/CVE-2017-9822
 
