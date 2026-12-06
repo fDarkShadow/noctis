@@ -160,6 +160,7 @@ group "default" {
     "cleo-55956-mock",
     "cleo-mock",
     "clipbucket-mock",
+    "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmsqlite-mock",
     "cobalt-raq-cgiwrap-mock",
@@ -2574,6 +2575,15 @@ target "clipbucket-mock" {
   context    = "../docker/clipbucket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cms-faethon-mock" {
+  name       = "cms-faethon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cms-faethon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cms-faethon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
