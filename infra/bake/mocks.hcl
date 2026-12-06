@@ -585,6 +585,7 @@ group "default" {
     "netsweeper-mock",
     "nette-mock",
     "netwin-webnews-mock",
+    "newscoop-1935-mock",
     "nextjs-mock",
     "nforum-mock",
     "nfs-mock",
@@ -6246,6 +6247,15 @@ target "netwin-webnews-mock" {
   context    = "../docker/netwin-webnews-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netwin-webnews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "newscoop-1935-mock" {
+  name       = "newscoop-1935-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/newscoop-1935-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/newscoop-1935-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

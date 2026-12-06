@@ -659,6 +659,7 @@
   "netsweeper/CVE-2014-9612.yaml": "a569fbe39a9eb093d16918be6362cb4b7731f910ea552d359f103c9ae8deec82",
   "nette/CVE-2020-15227.yaml": "289afec9e64b2cfdc063f9f68944e5aec11ad5b6b9d8b9f4d9601adabce42b87",
   "netwin-webnews/CVE-2002-0290.yaml": "e803bf9e50ccb6d05eafbd6103d954af87cf28df3f6c1dd0898feb74a886cc88",
+  "newscoop/CVE-2012-1935.yaml": "00740518881f2ed5894dda401d19605618b877a1e6f78e947cf2f1c2ee455913",
   "nextjs/CVE-2025-29927.yaml": "a2c2aadefb56db5b89d39943f5006c3ba011148ac833910d4a6e27ffd085c641",
   "nforum/CVE-2009-0882.yaml": "9500b925cb1db0b3f7796725d847a47e06286b68e201f1fd1af4e1832075bef7",
   "nfs-utils/rpc-statd-format-string.yaml": "50a775ae2622d89609046e548095da7f223e7fe00d7659d1c5b8e7faa72e35f8",
