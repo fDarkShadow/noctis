@@ -386,6 +386,7 @@
   "home-assistant/CVE-2023-27482.yaml": "06296c3be7a01329915ff11a0d2ba9e83456d88d157cf8af88ece69974a22ecc",
   "homematic/homematic-ccu2-rega-script-rce.yaml": "5750a2dc545a9c1c59abaed3d04848fdca0cbb17c996a90f47156a54d2f543be",
   "honeywell-xlweb/CVE-2015-0984.yaml": "06a87e8f25c4fbaa4bb28fe475b0b0461e99a884d787e03e198044d3d6535e44",
+  "horde/CVE-2002-0181.yaml": "ab91a9689ccc1f7a0a78cb3f911dda949b30ab0dfe21bde08e0bb73fcd8547a6",
   "horde/CVE-2014-1691.yaml": "9ae056617c08db6a249ef943b1fd227cad9f5c87342baaa180730046ef47ade5",
   "horizon-qcms/CVE-2013-7138.yaml": "110c56e53dd939a75eaeb85c7ddab7c4ed1b6325916056e81a8203a0e6f46e37",
   "horizon-qcms/CVE-2013-7139.yaml": "3ed3faebde301ecea7e763789f538ec350169d996c0eab36aea20c13310f69e7",

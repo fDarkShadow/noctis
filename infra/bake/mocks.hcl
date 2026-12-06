@@ -337,6 +337,7 @@ group "default" {
     "home-assistant-mock",
     "homematic-ccu-mock",
     "honeywell-xlweb-ftp-mock",
+    "horde-imp-mock",
     "horde-mock",
     "horizon-qcms-mock",
     "hp-data-protector-mock",
@@ -3977,6 +3978,15 @@ target "honeywell-xlweb-ftp-mock" {
   context    = "../docker/honeywell-xlweb-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/honeywell-xlweb-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horde-imp-mock" {
+  name       = "horde-imp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-imp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-imp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
