@@ -43,6 +43,23 @@ CAMPSITE_MODE:
            value, never a real inclusion.
   honeypot answers every request with an /etc/passwd body.
 CAMPSITE_DIR: install folder (default /campsite).
+
+javascript/tinymce/plugins/campsiteattachment/attachments.php (CVE-2010-1867,
+Campsite 3.3.5 and older) needs no login and passes article_id unquoted to
+ArticleAttachment::GetAttachmentsByArticleNumber():
+
+    SELECT <12 Attachments columns> FROM Attachments, ArticleAttachments
+    WHERE ArticleAttachments.fk_article_number=<article_id> AND ...
+
+SQL errors are never shown (ADOdb, debug off): a failed query lists no
+attachment. Each listed row prints its file_name (3rd column) as link text.
+In every mode but patched the page is served without login; a UNION SELECT
+of 12 columns ending in "-- " lists a row whose file_name is the evaluated
+3rd column (CONCAT of hex strings and a*b products).
+  patched      Campsite 3.3.6: not logged in -> 302 to the admin login page.
+  attach_nobase  FILE_DIRECTORY missing: "Invalid base directory", no query.
+  attach_cols  Attachments table with another column count: the 12-column
+               UNION fails, the page shows "No Attachments Found".
 """
 import hashlib
 import html
@@ -142,6 +159,81 @@ def require(script, value):
     return warns(script, line, target, "No such file or directory")
 
 
+ATTACH = "/javascript/tinymce/plugins/campsiteattachment/attachments.php"
+UNION = re.compile(r"^\s*-?\d+\s+UNION\s+(?:ALL\s+)?SELECT\s+(.*?)\s*--\s.*$", re.I | re.S)
+
+
+def split_cols(expr):
+    cols, depth, cur = [], 0, ""
+    for ch in expr:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if ch == "," and depth == 0:
+            cols.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    cols.append(cur.strip())
+    return cols
+
+
+def sql_value(e):
+    m = re.fullmatch(r"(?i)CONCAT\((.*)\)", e)
+    if m:
+        return "".join(sql_value(x) for x in split_cols(m.group(1)))
+    if re.fullmatch(r"(?i)0x([0-9a-f]{2})+", e):
+        return bytes.fromhex(e[2:]).decode("latin-1")
+    m = re.fullmatch(r"(\d+)\*(\d+)", e)
+    if m:
+        return str(int(m.group(1)) * int(m.group(2)))
+    if re.fullmatch(r"\d+", e):
+        return e
+    if e.upper() == "NULL":
+        return ""
+    raise ValueError(e)
+
+
+def attachment_rows(article_id):
+    if re.fullmatch(r"\d+", article_id):
+        return []  # no attachment on the probed articles
+    m = UNION.match(article_id)
+    if not m or MODE == "attach_cols":
+        return []  # SQL error: ADOdb returns false, nothing listed
+    cols = split_cols(m.group(1))
+    if len(cols) != 12:
+        return []
+    try:
+        return [(sql_value(cols[0]) or "0", sql_value(cols[2]))]
+    except ValueError:
+        return []
+
+
+def attachments_page(article_id):
+    head = ('<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" '
+            '"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n<html>\n<head>\n'
+            '  <title>Image List</title>\n'
+            '  <link href="css/attachmentlist.css" rel="stylesheet" type="text/css" />\n'
+            '  <script type="text/javascript" src="js/campsiteattachment.js"></script>\n</head>\n<body>\n')
+    if MODE == "attach_nobase":
+        return head + ('<table width="100%">\n  <tr>\n    <td class="error">Invalid base directory: '
+                       '/var/www/campsite/html/files</td>\n  </tr>\n</table>\n</body>\n</html>\n')
+    rows = attachment_rows(article_id)
+    if not rows:
+        return head + ('<table width="100%">\n  <tr>\n    <td class="noResult"><script>'
+                       'document.write(i18n("No Attachments Found"));</script></td>\n  </tr>\n'
+                       '</table>\n</body>\n</html>\n')
+    out = head + "  <table>\n  <tr>\n"
+    for n, (aid, name) in enumerate(rows, 1):
+        url = "/attachment/%09d?g_download=1" % int(aid)
+        out += ('    <td>\n      <table width="100" cellpadding="0" cellspacing="0">\n      <tr>\n'
+                '        <td class="block" id="block_%d" onclick="CampsiteAttachmentDialog.select(%s, \'%s\', \'\', \'%d\');">\n'
+                '          <a href="javascript:;" onclick="CampsiteAttachmentDialog.select(%s, \'%s\', \'\');" title="">%s</a><br />\n'
+                '        </td>\n      </tr>\n      </table>\n    </td>\n' % (n, aid, url, n, aid, url, name))
+    return out + "  </tr>\n  </table>\n</body>\n</html>\n"
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -173,6 +265,16 @@ class Handler(BaseHTTPRequestHandler):
             return
         script = parsed.path[len(DIR):]
         rg = MODE != "patched"  # register_globals
+
+        if script == ATTACH:
+            if MODE == "patched":
+                self.send_response(302)
+                self.send_header("Location", "/admin/login.php")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            self._send(200, attachments_page(q.get("article_id", [""])[0]))
+            return
 
         if script in SINKS:
             value = ""
