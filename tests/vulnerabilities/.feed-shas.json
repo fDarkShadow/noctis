@@ -657,6 +657,7 @@
   "phpdirectorysource/CVE-2009-4680.yaml": "632f725e42c0a75d5fa8f27813a375bbc2035ac34057668bbce30a30d2460ad0",
   "phpdirectorysource/CVE-2009-4681.yaml": "9c86c03a0201b32b92b1f44c6835a9c503d906d6fe4f4bdcaebef8a0e60847c5",
   "phpgenealogie/CVE-2009-3541.yaml": "69a152f514693c36bf6bd92c385e563f3759f472be2ebd8a0dea7fefbadfd3f2",
+  "phpgroupware/phpgroupware-sqli-lfi.yaml": "c44a1b7a69926eb8283c113008a9a993e9731498267fce9cceae6bee20aea1dd",
   "phpkick/CVE-2010-3029.yaml": "110154730b8b0fcb37eb2c179520116e8eaa0bf891dc6421ae112aa698df9276",
   "phpldapadmin/CVE-2009-4427.yaml": "07a8169bf8de7534a8d49de98b819c16fcb6a7b96597edb11c281b2f91e7fd35",
   "phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml": "52ac9a4689ecbb86a9c7fe82c330bdacc37893ec8bdf654d7a79c8c9a6942336",
