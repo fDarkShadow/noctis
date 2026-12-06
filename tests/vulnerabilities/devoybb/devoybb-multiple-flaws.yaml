@@ -12,14 +12,21 @@
 #   <title>$boardname: Main Page - Powered by DevoyBB</title>
 #   ...
 #   Powered by <a href="http://www.devoybb.com" target="_blank"><strong>$version</strong></a>
-# with $version = "DevoyBB 1.0.2a" (libraries/sql.php).
+# with $version = "DevoyBB 1.0.2a" (libraries/sql.php). In 1.0.0 the footer
+# link pointed to xtreme-boards.com (the product's former name): the 1.0.2a
+# DOCS/Changelog.txt, "1.0.1 RC 1", changes $version="DevoyBB 1.0.0" and
+# "Fixes all links from Xtreme-Boards.com to DevoyBB.com", footer.htm
+# included. Both link hosts are accepted.
 #
 # Ported from OpenVAS/Greenbone NVT pre2008/devoyBB_flaws.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.15556, GPL-2.0-only). Improvements: the source
 # check runs one line-based egrep needing title AND footer on the same line,
-# which the real multi-line page never satisfies; this feed checks the two
-# markers separately over the whole page. It also tries the usual install
-# folders (/devoybb, /forum, /forums, /board) and not only the web root.
+# which the real multi-line page never satisfies, and its footer regex wants
+# the devoybb.com link that only appeared in the fixed 1.0.1, so it could not
+# fire on a real 1.0.0. This feed checks the two markers separately over the
+# whole page and accepts the xtreme-boards.com link of 1.0.0. It also tries
+# the usual install folders (/devoybb, /forum, /forums, /board), not only the
+# web root.
 #
 # CVSS: NVD v2 only (no v3 score): 7.5 for CVE-2004-2178.
 uid: f2fc7066-5d39-411c-9a30-0ead2a39d6de
@@ -28,7 +35,8 @@ description: |
   Requests index.php of a DevoyBB Web Forum at the web root and under the
   usual install folders (/devoybb, /forum, /forums, /board). The page is
   recognised as DevoyBB by its "- Powered by DevoyBB" title, and the version
-  is read from the "Powered by DevoyBB <version>" footer link to devoybb.com.
+  is read from the "Powered by DevoyBB <version>" footer link (to
+  xtreme-boards.com in 1.0.0, to devoybb.com from 1.0.1 on).
   Versions 0.x and 1.0.0 are reported: they are affected by an SQL injection
   (CVE-2004-2178) and a cross-site scripting flaw (CVE-2004-2177), fixed in
   1.0.1. The flaws themselves are not exercised, as their entry points were
@@ -76,9 +84,9 @@ steps:
       let body = if page.status == 200 && type_of(page.body) == "string" { page.body } else { "" };
       let hit = "";
       if body.contains(" - Powered by DevoyBB</title>") {
-        let m = eregmatch("Powered by <a href=[\"']?http://www\\.devoybb\\.com[^>]*><strong>DevoyBB ([0-9][0-9A-Za-z.]*)</strong>", body, true);
-        if type_of(m) == "array" && m.len() > 1 {
-          let v = m[1];
+        let m = eregmatch("Powered by <a href=[\"']?http://www\\.(devoybb|xtreme-boards)\\.com[^>]*><strong>DevoyBB ([0-9][0-9A-Za-z.]*)</strong>", body, true);
+        if type_of(m) == "array" && m.len() > 2 {
+          let v = m[2];
           if ereg("^(0\\.[0-9]|1\\.0(\\.0)?$)", v) {
             hit = (if dir == "" { "/" } else { dir }) + " (DevoyBB " + v + ")";
           }

@@ -7,6 +7,8 @@ Env:
   DEVOYBB_MODE     vuln (1.0.0) | patched (1.0.2a)
   DEVOYBB_VERSION  overrides the footer version string
   DEVOYBB_DIR      install folder ("" = web root, default "/forum")
+  DEVOYBB_LINK     footer link host (default: xtreme-boards.com for 1.0.0 as in
+                   the real 1.0.0 footer.htm, devoybb.com otherwise, since 1.0.1)
   DEVOYBB_NOTITLE  "1" = drop the DevoyBB <title> (another app quoting the footer)
 """
 import os
@@ -16,6 +18,8 @@ from mocklib import serve
 VULN_MODE = os.environ.get("DEVOYBB_MODE", "patched") == "vuln"
 VERSION = os.environ.get("DEVOYBB_VERSION") or ("1.0.0" if VULN_MODE else "1.0.2a")
 DIR = os.environ.get("DEVOYBB_DIR", "/forum").rstrip("/")
+LINK = os.environ.get("DEVOYBB_LINK") or (
+    "www.xtreme-boards.com" if VERSION == "1.0.0" else "www.devoybb.com")
 NOTITLE = os.environ.get("DEVOYBB_NOTITLE") == "1"
 
 TITLE = "Noctis Forum: Main Page - Powered by DevoyBB" if not NOTITLE else "Noctis Links"
@@ -41,7 +45,7 @@ PAGE = f"""<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 									<a href="index.php">Home</a> - 
 									<a href="mailto:admin@example.com">Contact Us</a> &gt; 
 									<br>
-									Powered by <a href="http://www.devoybb.com" target="_blank"><strong>DevoyBB {VERSION}</strong></a> &copy; 2002 - 2004.
+									Powered by <a href="http://{LINK}" target="_blank"><strong>DevoyBB {VERSION}</strong></a> &copy; 2002 - 2004.
 									<br>
 									[ 7 queries used ] 
 									[ Generated with 21% sql and 79% php ]
