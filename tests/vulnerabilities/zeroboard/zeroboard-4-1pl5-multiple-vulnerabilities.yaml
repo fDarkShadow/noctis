@@ -30,7 +30,9 @@
 #        third party is contacted. The fixed pages never include a URL.
 #      - OOB (QoD 97, only when OOB is enabled): dir=<callback URL>? on the same
 #        two pages; a fetch of the URL is the remote inclusion (also when PHP
-#        errors are hidden). The callback serves no PHP code.
+#        errors are hidden). The callback serves no PHP code. Sent only in a
+#        folder where an absent random page answers 404, so a catch-all site
+#        or a middlebox fetching URLs seen in query strings is not reported.
 #   2. File read (CVE-2005-0379, QoD 75): _head.php?_zb_path=, include/write.php?dir=
 #      and outlogin.php?_zb_path= set to ten "../" + etc/passwd + %00, then
 #      windows/win.ini and boot.ini when the page answered 200 without a passwd
@@ -137,6 +139,11 @@ steps:
     var_name: zv_r
     var_value: {status: 0, body: ""}
 
+  - id: init-s404-r
+    action: set_var
+    var_name: s404_r
+    var_value: {status: 0, body: ""}
+
   - id: init-rfi-hit
     action: set_var
     var_name: rfi_hit
@@ -195,7 +202,20 @@ steps:
     condition: 'rfi_hit != ""'
 
   # ── OOB: callback URL followed by "?", so the appended file name lands in
-  # the query string — only to pages that answered 200 ──────────────────────
+  # the query string — only to pages that answered 200 in a folder where an
+  # absent random page answers 404 (a catch-all site or a link-fetching
+  # middlebox would otherwise fetch the URL and look like an inclusion) ──────
+  - id: soft404-control
+    action: http_request
+    method: GET
+    path: "{{dir}}/include/{{probe.marker}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "oob_enabled && (pc_r.status == 200 || zv_r.status == 200)"
+    store_as: s404_r
+
   - id: oob-category
     action: http_request
     method: GET
@@ -204,7 +224,7 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 15
-    condition: "oob_enabled && pc_r.status == 200"
+    condition: "oob_enabled && s404_r.status == 404 && pc_r.status == 200"
 
   - id: oob-vote
     action: http_request
@@ -214,13 +234,13 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 15
-    condition: "oob_enabled && zv_r.status == 200"
+    condition: "oob_enabled && s404_r.status == 404 && zv_r.status == 200"
 
   - id: oob-sent
     action: set_var
     var_name: oob_sent
     var_value: true
-    condition: "oob_enabled && (pc_r.status == 200 || zv_r.status == 200)"
+    condition: "oob_enabled && s404_r.status == 404 && (pc_r.status == 200 || zv_r.status == 200)"
 
   # ── Remote file inclusion findings (no stop: the file read is tested too) ─
   - id: oob-wait
@@ -249,7 +269,7 @@ steps:
     on_match:
       finding:
         title: "Zeroboard print_category.php / zero_vote dir Remote File Inclusion (CVE-2005-0380)"
-        description: "An unauthenticated request with the dir parameter set to a URL returned a PHP include warning naming that URL followed by the file name the page appends: the page passes dir to include() without any check. Where allow_url_fopen is On (the default on the PHP versions Zeroboard 4.1 runs on), an attacker can make Zeroboard fetch and run PHP code from a server they control. The fetch itself was not observed (OOB disabled or no callback)."
+        description: "An unauthenticated request with the dir parameter set to a URL returned a PHP include warning naming that URL followed by the file name the page appends: the page passes dir to include() without any check. Where URL includes are allowed (allow_url_fopen On, and allow_url_include On on PHP 5.2 and later), an attacker can make Zeroboard fetch and run PHP code from a server they control; otherwise the same parameter still includes local files. The fetch itself was not observed (OOB disabled or no callback)."
         remediation: "Upgrade Zeroboard to 4.1pl6 or later (4.1pl9 is the last release; the product is no longer maintained, consider replacing it), or add the vendor check that resets dir when it contains \"://\" or \"..\". Disable register_globals and set allow_url_fopen and allow_url_include to Off."
         cves: [CVE-2005-0380]
         cvss: 7.5

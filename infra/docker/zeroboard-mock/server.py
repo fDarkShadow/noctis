@@ -29,6 +29,9 @@
 #   patched : the fixed sinks — no traversal, no URL include.
 #   blanket : a tarpit printing /etc/passwd on every request.
 #   honeypot: a fake /etc/passwd for any parameter value ENDING in etc/passwd.
+#   fetchall: a catch-all site (200 on every path) behind a middlebox that
+#             fetches every URL seen in a query string — the feed's soft-404
+#             gate must keep it from being reported as a remote inclusion.
 # ZB_OS        linux (default) | windows (win.ini only) | windows-bootini (boot.ini only)
 # ZB_DIR       board folder, default "/bbs"; every other path answers 404.
 # ZB_SINKS     comma list of the vulnerable sinks in vuln mode, default all:
@@ -130,15 +133,18 @@ def read_file(path, cwd):
     return FILES.get(key)
 
 
-def warn(msg, script, line):
-    if not ERRORS:
+def _warn(msg, script, line, silent=False):
+    if not ERRORS or silent:
         return ""
     return "<br />\n<b>Warning</b>:  %s in <b>%s%s</b> on line <b>%d</b><br />\n" % (
         msg, APP_DIR, script, line)
 
 
-def include(target, script, line, cwd):
-    """PHP include of target (local path or URL) from script; returns output."""
+def include(target, script, line, cwd, silent=False):
+    """PHP include of target (local path or URL) from script; returns output.
+    silent: @include — warnings suppressed."""
+    def warn(msg, sc, ln):
+        return _warn(msg, sc, ln, silent)
     if "://" in target:
         if not URL_FOPEN:
             return (warn("include() [function.include]: URL file-access is disabled "
@@ -190,6 +196,15 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         q = dict(parse_qsl(parts.query, keep_blank_values=True))
         path = parts.path
+        if MODE == "fetchall":
+            for v in q.values():
+                if v.startswith("http://"):
+                    try:
+                        urllib.request.urlopen(v.split("\0")[0], timeout=5).read(64)
+                    except Exception:
+                        pass
+            self._send(200, PAGE_HEAD + "<p>Welcome</p>" + PAGE_TAIL)
+            return
         if not path.startswith(DIR + "/"):
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
             return
@@ -217,7 +232,7 @@ class Handler(BaseHTTPRequestHandler):
             if read_file(zb + "lib.php", APP_DIR) is None:
                 self._send(200, "Zeroboard directory not found")
                 return
-            out = include(zb + "_head.php", rel, 70, APP_DIR)
+            out = include(zb + "_head.php", rel, 70, APP_DIR, silent=True)
             self._send(200, out)
         elif rel == "/include/write.php":
             if not vuln("write"):
