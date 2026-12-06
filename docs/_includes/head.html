@@ -19,16 +19,6 @@ would append " | noctis" to it. {%- endcomment %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "noctis",
-  "url": {{ '/' | absolute_url | jsonify }},
-  "description": {{ seo_desc | jsonify }},
-  "inLanguage": "en"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "noctis",
   "description": {{ seo_desc | jsonify }},
