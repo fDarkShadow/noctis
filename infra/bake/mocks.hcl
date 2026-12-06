@@ -130,6 +130,7 @@ group "default" {
     "confluence-setup-mock",
     "confluence-ssti-mock",
     "consul-mock",
+    "corehttp-mock",
     "cotonti-mock",
     "coturn-mock",
     "couchdb-erlang-mock",
@@ -1978,6 +1979,15 @@ target "consul-mock" {
   context    = "../docker/consul-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/consul-mock:${variant}"]
+}
+
+target "corehttp-mock" {
+  name       = "corehttp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/corehttp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/corehttp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "cotonti-mock" {
