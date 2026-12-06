@@ -568,6 +568,7 @@ group "default" {
     "minio-mock",
     "minishare-mock",
     "mirth-connect-mock",
+    "mnogosearch-mock",
     "mobileiron-mock",
     "mongodb-mock",
     "monkey-httpd-mock",
@@ -6161,6 +6162,15 @@ target "mirth-connect-mock" {
   context    = "../docker/mirth-connect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mirth-connect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mnogosearch-mock" {
+  name       = "mnogosearch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mnogosearch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mnogosearch-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
