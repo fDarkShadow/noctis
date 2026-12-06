@@ -146,6 +146,7 @@ group "default" {
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
     "codesys-mock",
+    "codethat-shoppingcart-mock",
     "cohu-camera-mock",
     "coldfusion-15961-mock",
     "coldfusion-26360-mock",
@@ -2324,6 +2325,15 @@ target "codesys-mock" {
   context    = "../docker/codesys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codesys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codethat-shoppingcart-mock" {
+  name       = "codethat-shoppingcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codethat-shoppingcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codethat-shoppingcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

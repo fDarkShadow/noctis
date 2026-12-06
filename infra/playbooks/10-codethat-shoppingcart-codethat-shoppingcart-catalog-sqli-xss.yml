@@ -1,0 +1,12 @@
+---
+- name: "CodeThat ShoppingCart catalog.php id SQL injection + XSS (CVE-2005-1594, CVE-2005-1593)"
+  hosts: codethat_catalog_id_sqli_xss
+  gather_facts: false
+  vars:
+    cve_id: "codethat-shoppingcart-catalog-sqli-xss"
+    expected_cves:
+      - CVE-2005-1594
+      - CVE-2005-1593
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss.yaml"
+  roles:
+    - common_docker

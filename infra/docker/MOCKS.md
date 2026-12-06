@@ -455,6 +455,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## codesys-mock
 - codesys/codesys-runtime-unauthenticated-shell
 
+## codethat-shoppingcart-mock
+- codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
+
 ## cohu-camera-mock
 - cohu/CVE-2017-8860
 
