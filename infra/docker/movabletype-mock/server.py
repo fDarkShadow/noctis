@@ -23,6 +23,12 @@ HONEYPOT_BODY = (
 B64_RE = re.compile(r"<base64>([A-Za-z0-9+/=]+)</base64>")
 ARITH_RE = re.compile(r"^`printf NOCTIS;expr (\d+) \+ (\d+)`$")
 
+# CVE-2013-0209 (mt-upgrade.cgi, unauthenticated core_drop_meta_for_table eval
+# injection): our probe base64-encodes a bare `printf NOCTIS;expr A + B` shell
+# command (no backticks — it is spliced straight into an eval'd Perl string).
+UPGRADE_RE = re.compile(r"steps=core_drop_meta_for_table:([A-Za-z0-9+/=]+)")
+ARITH_PLAIN_RE = re.compile(r"^printf NOCTIS;expr (\d+) \+ (\d+)$")
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
@@ -68,6 +74,21 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, "<?xml version=\"1.0\"?><methodResponse><fault><value><struct>"
                                 "<member><name>faultString</name><value><string>Not allowed</string></value></member>"
                                 "</struct></value></fault></methodResponse>", ct="text/xml")
+        elif self.path == "/mt-upgrade.cgi":
+            data = self._body()
+            u = UPGRADE_RE.search(data)
+            try:
+                cmd = base64.b64decode(u.group(1)).decode() if u else ""
+            except ValueError:
+                cmd = ""
+            m = ARITH_PLAIN_RE.match(cmd)
+            if VULN_MODE and m:
+                out = f"NOCTIS{int(m.group(1)) + int(m.group(2))}"
+                self._send(200, "Can't locate object method \"new\" via package "
+                                f"\"{out}\" (perhaps you forgot to load \"{out}\"?) "
+                                "at lib/MT/Upgrade.pm line 1234.", ct="text/plain")
+            else:
+                self._send(200, "Invalid request.", ct="text/plain")
         else:
             self._send(404, "Not found")
 
