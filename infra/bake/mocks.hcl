@@ -273,6 +273,7 @@ group "default" {
     "dnalims-mock",
     "dns-mock",
     "docker-api-mock",
+    "docusafe-mock",
     "dokeos-3363-mock",
     "dokeos-mock",
     "dokuwiki-18123-mock",
@@ -415,6 +416,7 @@ group "default" {
     "hp-jetdirect-snmp-mock",
     "hp-jetdirect-telnet-mock",
     "hp-laserjet-pro-mock",
+    "hp-mpa-mock",
     "hp-ovpi-mock",
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
@@ -484,8 +486,10 @@ group "default" {
     "jobhut-mock",
     "jojo-cms-mock",
     "joomla-1453-mock",
+    "joomla-4865-mock",
     "joomla-artforms-mock",
     "joomla-barter-sites-mock",
+    "joomla-bfquiz-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
@@ -3610,6 +3614,15 @@ target "docker-api-mock" {
   tags       = ["noctis/docker-api-mock:${variant}"]
 }
 
+target "docusafe-mock" {
+  name       = "docusafe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docusafe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docusafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dokeos-3363-mock" {
   name       = "dokeos-3363-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4875,6 +4888,15 @@ target "hp-laserjet-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-mpa-mock" {
+  name       = "hp-mpa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-mpa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-mpa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-ovpi-mock" {
   name       = "hp-ovpi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5486,6 +5508,15 @@ target "joomla-1453-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-4865-mock" {
+  name       = "joomla-4865-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-4865-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-4865-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-artforms-mock" {
   name       = "joomla-artforms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5501,6 +5532,15 @@ target "joomla-barter-sites-mock" {
   context    = "../docker/joomla-barter-sites-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-barter-sites-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-bfquiz-mock" {
+  name       = "joomla-bfquiz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-bfquiz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-bfquiz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

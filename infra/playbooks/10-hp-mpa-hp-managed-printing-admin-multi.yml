@@ -1,0 +1,10 @@
+---
+- name: "HP Managed Printing Administration < 2.6.4 (CVE-2011-4166/4167/4168/4169)"
+  hosts: hp_mpa_multi
+  gather_facts: false
+  vars:
+    cve_id: "HP-MPA-MULTI"
+    expected_cves: ["CVE-2011-4166", "CVE-2011-4167", "CVE-2011-4168", "CVE-2011-4169"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-mpa/hp-managed-printing-admin-multi.yaml"
+  roles:
+    - common_docker
