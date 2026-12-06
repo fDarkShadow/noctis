@@ -15,6 +15,11 @@ KOOBI_MODE:
   patched   values escaped (addslashes): never an SQL error, the page / search
             result just shows nothing found (HTML-encoded value).
   echo      not Koobi: a catch-all 200 page echoing the decoded URL raw.
+  generic   not Koobi: another PHP app with the same index.php?p= / ?q= SQL
+            injection (MySQL >= 5.1) and a plain error page, no Koobi branding —
+            this CVE must not be reported.
+KOOBI_CONTEXT: "numeric" splices p unquoted (WHERE c_id=<p>) — an unknown
+  word is then an "Unknown column" error, a stray quote a syntax error.
 KOOBI_DIR: install dir (default "" = web root; e.g. /koobi).
 KOOBI_FIXED: comma list of parameters (p, q) that behave as patched in vuln
   modes — to exercise one vector at a time.
@@ -29,6 +34,7 @@ from mocklib import serve
 
 MODE = os.environ.get("KOOBI_MODE", "patched")
 BASE = os.environ.get("KOOBI_DIR", "")
+CONTEXT = os.environ.get("KOOBI_CONTEXT", "quoted")
 FIXED = {x.strip() for x in os.environ.get("KOOBI_FIXED", "").lower().split(",") if x.strip()}
 
 PAGE = """<html><head><title>Koobi CMS</title>
@@ -45,10 +51,37 @@ MYSQL_SYNTAX = ("You have an error in your SQL syntax; check the manual that cor
 XV = re.compile(r"extractvalue\(1,concat\(0x7e,(\d+)\*(\d+)\)\)", re.I)
 
 
+GENERIC_PAGE = """<html><head><title>My Site</title></head>
+<body><div>{content}</div></body></html>
+"""
+
+
+def _page():
+    return GENERIC_PAGE if MODE == "generic" else PAGE
+
+
 def koobi_error(query, err):
+    if MODE == "generic":
+        return GENERIC_PAGE.format(content="<b>Database error:</b> %s<br>\n" % err)
     return PAGE.format(content=(
         "<b>KOOBI-ERROR</b><br>\n<b>SQL-Error:</b> %s<br>\n<b>SQL-Query:</b> %s<br>\n"
         % (err, query)))
+
+
+def run_numeric(value, suffix):
+    """Emulate MySQL on  WHERE c_id=<value><suffix>  (unquoted context)."""
+    if re.fullmatch(r"\d+", value):
+        return None
+    m = XV.fullmatch(value)
+    if m:
+        if MODE == "vuln_old":
+            return "FUNCTION koobi.extractvalue does not exist"
+        return "XPATH syntax error: '~%d'" % (int(m.group(1)) * int(m.group(2)))
+    if "'" in value:
+        return MYSQL_SYNTAX % (value[value.index("'"):] + suffix)[:80]
+    if re.fullmatch(r"[A-Za-z_]\w*", value):
+        return "Unknown column '%s' in 'where clause'" % value
+    return MYSQL_SYNTAX % (value + suffix)[:80]
 
 
 def run_query(prefix, value, suffix):
@@ -101,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
         self.do_GET()
 
     def index(self, q):
-        vuln = MODE in ("vuln", "vuln_old")
+        vuln = MODE in ("vuln", "vuln_old", "generic")
         if "q" in q:
             val = q["q"]
             prefix, suffix = "SELECT * FROM koobi_content WHERE c_text LIKE '%", "%'"
@@ -111,22 +144,30 @@ class Handler(BaseHTTPRequestHandler):
                 if err:
                     self._send(200, koobi_error(prefix + val + suffix, err))
                     return
-            self._send(200, PAGE.format(content="<h2>Suche</h2><p>Keine Treffer f&uuml;r &quot;%s&quot;.</p>"
+            self._send(200, _page().format(content="<h2>Suche</h2><p>Keine Treffer f&uuml;r &quot;%s&quot;.</p>"
                                         % html.escape(val)))
             return
         if "p" in q:
             val = q["p"]
             prefix, suffix = "SELECT * FROM koobi_content WHERE c_name='", "' LIMIT 1"
             raw = vuln and "p" not in FIXED
-            if raw:
+            if raw and CONTEXT == "numeric":
+                err = run_numeric(val, " LIMIT 1")
+                if err:
+                    self._send(200, koobi_error("SELECT * FROM koobi_content WHERE c_id=" + val + " LIMIT 1", err))
+                    return
+            elif raw:
                 err = run_query(prefix, val, suffix)
                 if err:
                     self._send(200, koobi_error(prefix + val + suffix, err))
                     return
-            self._send(200, PAGE.format(content="<p>Die Seite &quot;%s&quot; wurde nicht gefunden.</p>"
+            self._send(200, _page().format(content="<p>Die Seite &quot;%s&quot; wurde nicht gefunden.</p>"
                                         % html.escape(val)))
             return
-        self._send(200, PAGE.format(content='<h1>Willkommen</h1><a href="index.php?p=news">News</a>'))
+        if MODE == "generic":
+            self._send(200, GENERIC_PAGE.format(content="<h1>Welcome</h1>"))
+            return
+        self._send(200, _page().format(content='<h1>Willkommen</h1><a href="index.php?p=news">News</a>'))
 
 
 if __name__ == "__main__":

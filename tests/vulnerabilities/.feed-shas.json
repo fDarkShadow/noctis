@@ -494,7 +494,7 @@
   "koha/CVE-2014-1922.yaml": "77631b0534924b7cb14d8a7a593b2e8c95273945c9eaa84a9e4c9e2adf1654e0",
   "konica-minolta-ftp-utility/CVE-2015-7603.yaml": "2f0035a574fb3607d7bc8b4abbbb8095ae191ef6f566e81ba8e56a6307e6039d",
   "konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows.yaml": "c6b4ac178fa3c69f6d51862ec1de3282e7f4f1c90252599231bccb7aa7b41a2f",
-  "koobi-cms/CVE-2005-1373.yaml": "42c57c2a6a2dda28e2d0702a9b3581a9832d9c256d41ab15ca4cb70fe61f6036",
+  "koobi-cms/CVE-2005-1373.yaml": "3749f7bf64f1e451bc7b9c15d3927c6b0d828d037a14b0ffb31d345d0962a510",
   "koschtit/CVE-2009-1510.yaml": "a2f10de8407ddc0f46b53754702c94544ea3228a30c15e96a74975a3263cabf8",
   "land-down-under/CVE-2005-2675.yaml": "7674f52a0d164f59be9efb7669ef733660c865d6679ed6dc056fcac619d27bda",
   "langflow/CVE-2025-3248.yaml": "cdda69977007296a4b90bdfdfe7b64a306813e08ce340221c7585b2a844e821e",
