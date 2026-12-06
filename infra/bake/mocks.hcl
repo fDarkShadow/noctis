@@ -852,6 +852,7 @@ group "default" {
     "xhp-cms-mock",
     "xm-events-diary-mock",
     "xoda-mock",
+    "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
     "xwiki-mock",
@@ -8422,6 +8423,15 @@ target "xoda-mock" {
   context    = "../docker/xoda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoops-celepar-mock" {
+  name       = "xoops-celepar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoops-celepar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoops-celepar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
