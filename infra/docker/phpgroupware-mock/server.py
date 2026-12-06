@@ -28,11 +28,21 @@ PGW_MODE:
   vuln_ldap     0.9.16.015, MySQL 5.1+, LDAP auth (login not injectable), db sessions.
   vuln_mysql50  0.9.16.012, MySQL 5.0 (no extractvalue), sql auth, PHP sessions.
   magicquotes   0.9.16.015 under magic_quotes_gpc: quotes arrive escaped.
-  noversion     0.9.16.015, MySQL, sql auth, login template without {version}.
+  noversion     0.9.16.015, MySQL 5.1+, sql auth, PHP sessions, login template
+                without {version}.
   patched       0.9.16.016: values escaped, sessionid sanitised.
   patched_017   0.9.16.017 under magic_quotes_gpc off.
 PGW_DIR: install directory prefix (default "/phpgroupware"; "" = web root).
+PGW_BARE=1: login template printing the bare version (idsociety/justweb/verdilak)
+  instead of "phpGroupWare <version>".
+
+Like the real login code, every failed login that reaches the end of
+session->create() is "logged" per client address, and the 4th within the run is
+refused with cd=99 (num_unsuccessful_ip, default 3); each one is also reported on
+stderr ("failed login logged") so a manual run can count them. An injected query
+that halts is never logged (halt() exits first).
 """
+import sys
 import os
 import re
 import urllib.parse
@@ -46,8 +56,10 @@ VULN = MODE in ("vuln", "vuln_pgsql", "vuln_ldap", "vuln_mysql50", "noversion")
 DB = "pgsql" if MODE == "vuln_pgsql" else "mysql"
 MYSQL50 = MODE == "vuln_mysql50"
 LOGIN_SQL = MODE != "vuln_ldap"
-SESS_DB = MODE in ("vuln", "vuln_ldap", "noversion", "patched", "patched_017")
+SESS_DB = MODE in ("vuln", "vuln_ldap", "patched", "patched_017")
 MAGIC = MODE == "magicquotes"
+BARE = os.environ.get("PGW_BARE", "") == "1"
+FAILED = {}
 VERSION = {
     "vuln_mysql50": "0.9.16.012",
     "patched": "0.9.16.016", "patched_017": "0.9.16.017",
@@ -99,6 +111,7 @@ LOGIN = """<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 
 CD = {
     "5": '<font color="FF0000">Bad login or password</font>',
+    "99": '<font color="FF0000">Blocked, too many attempts</font>',
     "10": "<font color=#FF0000>Your session could not be verified.</font>",
 }
 
@@ -158,7 +171,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _login_page(self, query):
         cd = urllib.parse.parse_qs(query).get("cd", [""])[0]
-        ver = "" if MODE == "noversion" else "phpGroupWare " + VERSION
+        ver = "" if MODE == "noversion" else (VERSION if BARE else "phpGroupWare " + VERSION)
         self._send(200, LOGIN.replace("{d}", DIR).replace("{ver}", ver)
                    .replace("{cd}", CD.get(cd, "&nbsp;")))
 
@@ -199,7 +212,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, "<html><body><h1>Not Found</h1></body></html>")
         n = int(self.headers.get("Content-Length") or 0)
         form = urllib.parse.parse_qs(self.rfile.read(n).decode("latin-1"), keep_blank_values=True)
-        if "passwd_type" not in form and "submitit" not in form:
+        # login.php: isset($_POST['passwd_type']) || $_POST['submit'] || submit_x || submit_y
+        if not ("passwd_type" in form or any(form.get(k, [""])[0] for k in ("submit", "submit_x", "submit_y"))):
             return self._login_page(url.query)
         login = form.get("login", [""])[0]
         lid = login.split("@", 1)[0]
@@ -212,7 +226,11 @@ class Handler(BaseHTTPRequestHandler):
             if err:
                 return self._send(200, halt(query, err,
                     "/var/www/phpgroupware/phpgwapi/inc/class.auth_sql.inc.php", 50))
-        self._redirect("5")
+        ip = self.client_address[0]
+        blocked = FAILED.get(ip, 0) >= 3
+        FAILED[ip] = FAILED.get(ip, 0) + 1
+        sys.stderr.write("failed login logged (%d from %s)\n" % (FAILED[ip], ip))
+        self._redirect("99" if blocked else "5")
 
     def do_HEAD(self):
         self.do_GET()
