@@ -67,25 +67,16 @@ fn build_finding(
         title: spec
             .title
             .as_ref()
-            .map(|t| ctx.redact(&expr::interpolate_lenient(t, &ctx.vars)))
+            .map(|t| ctx.render_redacted(t))
             .unwrap_or_else(|| def.name.clone()),
-        description: spec
-            .description
-            .as_ref()
-            .map(|d| ctx.redact(&expr::interpolate_lenient(d, &ctx.vars))),
-        remediation: spec
-            .remediation
-            .as_ref()
-            .map(|r| ctx.redact(&expr::interpolate_lenient(r, &ctx.vars))),
+        description: spec.description.as_ref().map(|d| ctx.render_redacted(d)),
+        remediation: spec.remediation.as_ref().map(|r| ctx.render_redacted(r)),
     };
 
     let evidence = Evidence {
         matched: evidence_raw.map(|m| ctx.redact(&m)),
         request: None,
-        response_excerpt: spec
-            .evidence
-            .as_ref()
-            .map(|e| ctx.redact(&expr::interpolate_lenient(e, &ctx.vars))),
+        response_excerpt: spec.evidence.as_ref().map(|e| ctx.render_redacted(e)),
     };
 
     let finding = Finding::new(

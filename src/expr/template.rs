@@ -31,6 +31,35 @@ pub fn interpolate_lenient(template: &str, vars: &HashMap<String, serde_json::Va
     interpolate(template, vars).unwrap_or_else(|_| template.to_string())
 }
 
+/// Like [`interpolate_lenient`], but passes each substituted value through
+/// `map` before it is inserted, leaving the template's literal text untouched.
+/// Used to redact credential secrets in finding text without masking words the
+/// feed author wrote (a password `admin` must not rewrite `/admin/admin.php`).
+/// Single pass: a substituted value is never re-scanned for placeholders.
+/// On an undefined variable the template is returned as-is, like the lenient form.
+pub fn interpolate_lenient_mapped(
+    template: &str,
+    vars: &HashMap<String, serde_json::Value>,
+    map: impl Fn(&str) -> String,
+) -> String {
+    let mut undefined = false;
+    let out = TEMPLATE_RE.replace_all(template, |cap: &regex::Captures| {
+        match resolve_path(cap[1].trim(), vars) {
+            Some(serde_json::Value::String(s)) => map(&s),
+            Some(other) => map(&other.to_string()),
+            None => {
+                undefined = true;
+                String::new()
+            }
+        }
+    });
+    if undefined {
+        template.to_string()
+    } else {
+        out.into_owned()
+    }
+}
+
 fn resolve_path(
     path: &str,
     vars: &HashMap<String, serde_json::Value>,
