@@ -538,6 +538,7 @@ group "default" {
     "netiq-pum-mock",
     "netis-backdoor-mock",
     "netpet-cms-mock",
+    "netref-mock",
     "netrisk-mock",
     "netscaler-19781-mock",
     "netscaler-5777-mock",
@@ -5755,6 +5756,15 @@ target "netpet-cms-mock" {
   context    = "../docker/netpet-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netpet-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netref-mock" {
+  name       = "netref-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netref-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netref-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
