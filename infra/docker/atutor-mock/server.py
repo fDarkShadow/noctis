@@ -299,9 +299,9 @@ class Handler(BaseHTTPRequestHandler):
                     # PHP 5.3+ parameter warnings have no ":" after "()".
                     if DISPLAY_ERRORS:
                         out += ("<br />\n<b>Warning</b>:  mysql_fetch_assoc() expects parameter 1 to be "
-                                "resource, boolean given in <b>%s</b> on line <b>%d</b><br />\n" % (f, 25))
+                                "resource, boolean given in <b>%s</b> on line <b>%d</b><br />\n" % (f, 26))
                 else:
-                    out += warn("mysql_fetch_assoc", "supplied argument is not a valid MySQL result resource", f, 25)
+                    out += warn("mysql_fetch_assoc", "supplied argument is not a valid MySQL result resource", f, 26)
             out += ('<div class="error">\n<h3>Error</h3>\n<ul>\n'
                     '\t<li>No account found with that email address.</li>\n</ul>\n</div>\n')
         self._send(200, head + out + form_html)
