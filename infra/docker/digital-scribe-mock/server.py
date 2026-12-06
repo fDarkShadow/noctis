@@ -13,6 +13,8 @@ DS_MODE:
                  reply (connection closed), to exercise the control-lost branch.
   magicquotes  — the 1.4 code under magic_quotes_gpc: the double quote arrives escaped,
                  so the injection stays inside the string (only the version identifies it).
+  vuln_pending — vuln, but the first account is a self-registered one awaiting activation
+                 (level 5): the bypass gets "Your account has yet to be activated", no redirect.
   patched      — Digital Scribe 1.4.1: the user name is stripped to [a-zA-Z0-9]
                  (sanitize_paranoid_string), footer v.1.4.1.
 DS_DIR: install directory prefix (default "/DigitalScribe"; "" = web root).
@@ -32,7 +34,7 @@ VER = "1.4.1" if MODE == "patched" else "1.4"
 DB = sqlite3.connect(":memory:", check_same_thread=False)
 DB.execute("CREATE TABLE ds_teachers (ID INTEGER, user TEXT, pass TEXT, level TEXT)")
 DB.executemany("INSERT INTO ds_teachers VALUES (?, ?, ?, ?)", [
-    (1, "admin", hashlib.md5(b"Adm1nPass").hexdigest(), "1"),
+    (1, "admin", hashlib.md5(b"Adm1nPass").hexdigest(), "5" if MODE == "vuln_pending" else "1"),
     (2, "msmith", hashlib.md5(b"s3cret").hexdigest(), "3"),
 ])
 
@@ -91,7 +93,9 @@ class Handler(BaseHTTPRequestHandler):
     def _row(self, user, pw):
         if MODE == "patched":
             user = re.sub(r"[^a-zA-Z0-9]", "", user)
-        elif MODE == "magicquotes":  # \" keeps the quote inside the string literal
+        elif MODE == "magicquotes":
+            # PHP turns " into \" (MySQL escape); SQLite has no backslash escape, so the
+            # doubled quote "" is its equivalent: the quote stays inside the literal.
             user = user.replace('"', '""')
         md = hashlib.md5(pw.encode("latin-1")).hexdigest()
         try:
@@ -119,6 +123,8 @@ class Handler(BaseHTTPRequestHandler):
         row = self._row(user, pw)
         if not row:
             self._send(200, PAGE.format(msg=BAD, ver=VER))
+        elif row[1] in ("0", "5"):
+            self._send(200, PAGE.format(msg="<P><B>Your account has yet to be activated.  Please contact the system administrator for details.</B>", ver=VER))
         elif row[1] == "1":
             self._send(302, PAGE.format(msg="", ver=VER), "admin/admin.php")
         else:
