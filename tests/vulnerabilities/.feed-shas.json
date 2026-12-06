@@ -565,6 +565,7 @@
   "microsoft-iis/CVE-2002-0148.yaml": "7dc1691714a5e893d05d6945b78b3edfc7a1b18635b36c3a177019ca4ff707ed",
   "microsoft-iis/CVE-2009-1535.yaml": "d0e35b8b4316b21684e569fd9f71daae7fac50cba6dae22dab46c8f9afae8f61",
   "microsoft-iis/CVE-2017-7269.yaml": "3cdfb06e436110d41531ab089fe80354fb23c6c13cff7cec4a0e9fe0e4c18b0b",
+  "microsoft-iis/iis-htr-source-fragment-disclosure.yaml": "11fb694988e155ae3ff25f9e58b062332adbc61db43b1ed57b762fd20420ba05",
   "microsoft-iis/w3who-dll-xss-overflow.yaml": "c0c4620480214e3fe621637b0fda5bb81901a389722183ac53bab4bae79b5939",
   "microsoft-omi/CVE-2021-38647.yaml": "5cbf9902d2edff38381d11a87ed8fef1c38cf09ff4e59f4df8b131bb327e8a5b",
   "microsoft-ssrs/CVE-2020-0618.yaml": "188e2d74c3ca7df6f7eab030784569d0fee58065955b71b7d2ea73c84186aad5",
