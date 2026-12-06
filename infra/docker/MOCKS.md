@@ -581,6 +581,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dlink-dir8xx/CVE-2017-14421
 
 ## dlink-dir8xx-16190-mock
+- dlink-dir8xx/CVE-2018-9032
 - dlink-dir8xx/CVE-2019-16190
 
 ## dlink-dir8xx-mock
