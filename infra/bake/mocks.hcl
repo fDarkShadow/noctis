@@ -403,6 +403,7 @@ group "default" {
     "lexmark-mock",
     "lexmark-mve-mock",
     "liferay-mock",
+    "lightneasy-mock",
     "lightopencms-mock",
     "lighttpd-mock",
     "linear-emerge-7256-mock",
@@ -4456,6 +4457,15 @@ target "liferay-mock" {
   context    = "../docker/liferay-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liferay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lightneasy-mock" {
+  name       = "lightneasy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lightneasy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lightneasy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
