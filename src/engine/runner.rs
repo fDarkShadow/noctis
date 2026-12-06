@@ -213,6 +213,7 @@ mod tests {
             cvss: None,
             category: None,
             services: vec![],
+            ports: vec![],
             requires_credentials: requires,
             includes: vec![],
             vars: IndexMap::new(),

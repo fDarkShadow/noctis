@@ -1,0 +1,9 @@
+- name: "mod-plsql-no-dad-xss — Oracle 9iAS mod_plsql No DAD configuration page cross-site scripting"
+  hosts: oracle_9ias_mod_plsql_no_dad_xss
+  gather_facts: false
+  vars:
+    cve_id: "mod-plsql-no-dad-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-9ias/mod-plsql-no-dad-xss.yaml"
+  roles:
+    - common_docker

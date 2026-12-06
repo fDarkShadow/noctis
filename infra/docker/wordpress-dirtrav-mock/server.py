@@ -15,15 +15,20 @@
 #                  plugin strips the path to its basename, so a traversal request
 #                  never escapes the backup directory and the secret is never
 #                  disclosed (no blanket 404 — the product is served realistically).
-import os, ssl, threading, urllib.parse
+import os, posixpath, ssl, threading, urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 VULN_MODE = os.environ.get("WORDPRESS_DIRTRAV_MODE", "patched") == "vuln"
+# WORDPRESS_DIRTRAV_CONFIG=absent: no wp-config.php at the expected place (moved
+# above the web root), so only the /etc/passwd pass of the feed can report.
+CONFIG_PRESENT = os.environ.get("WORDPRESS_DIRTRAV_CONFIG", "present") != "absent"
 CERT_DIR = os.environ.get("CERT_DIR", "/certs")
 PORT_HTTP = int(os.environ.get("PORT_HTTP", "80"))
 PORT_HTTPS = int(os.environ.get("PORT_HTTPS", "443"))
 
 DOWNLOAD_PATH = "/wp-content/plugins/db-backup/download.php"
+# download.php reads `file` relative to its own directory.
+PLUGIN_DIR = "/var/www/html/wp-content/plugins/db-backup"
 
 # Leaked host files the traversal can reach.
 WP_CONFIG = (
@@ -62,11 +67,13 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def _serve_leak(self, file_val):
-        # Decide which host file the traversal resolves to.
-        if "wp-config.php" in file_val:
+        # Resolve the path as the plugin does: only a climb that really lands on
+        # wp-config.php or /etc/passwd leaks it (an absent file comes back empty).
+        resolved = posixpath.normpath(posixpath.join(PLUGIN_DIR, file_val))
+        if CONFIG_PRESENT and resolved == "/var/www/html/wp-config.php":
             self._send(200, WP_CONFIG, ct="application/octet-stream",
                        extra_headers={"Content-Disposition": "attachment; filename=\"wp-config.php\""})
-        elif "passwd" in file_val:
+        elif resolved == "/etc/passwd":
             self._send(200, ETC_PASSWD, ct="application/octet-stream",
                        extra_headers={"Content-Disposition": "attachment; filename=\"passwd\""})
         else:

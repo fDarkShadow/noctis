@@ -16,9 +16,6 @@ use serde::{Deserialize, Serialize};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tokio::time::timeout;
-use tokio_rustls::TlsConnector;
-
-use rustls::pki_types::ServerName;
 
 use super::tcp::insecure_client_config;
 use crate::error::{NoctisError, Result};
@@ -148,11 +145,16 @@ pub async fn run(
     let send_hex = send_hex.as_deref();
     let first_wait = super::raw_socket::first_byte_wait(timeout_secs);
     let ex = if use_tls {
-        let connector = TlsConnector::from(Arc::new(insecure_client_config()?));
-        let server_name = ServerName::try_from(host.to_string())
-            .map_err(|e| NoctisError::Tcp(format!("invalid host for TLS SNI: {e}")))?;
-        let mut stream = connector
-            .connect(server_name, tcp)
+        // rustls first, then the legacy OpenSSL stack on a new connection (#2446).
+        let limit = Duration::from_secs(timeout_secs);
+        let reconnect = || async {
+            timeout(limit, TcpStream::connect(&addr))
+                .await
+                .map_err(|_| NoctisError::Tcp(format!("connect timeout: {addr}")))?
+                .map_err(|e| NoctisError::Tcp(format!("connect {addr}: {e}")))
+        };
+        let config = Arc::new(insecure_client_config()?);
+        let mut stream = super::legacy_tls::connect(tcp, host, config, Some(limit), reconnect)
             .await
             .map_err(|e| NoctisError::Tcp(format!("TLS handshake {addr}: {e}")))?;
         converse(
@@ -215,6 +217,27 @@ pub async fn run(
 
 #[cfg(test)]
 mod tests {
+    /// `tcp_dialogue` over TLS reaches a TLS 1.0-only server (#2446).
+    #[tokio::test]
+    async fn tls_dialogue_falls_back_to_legacy_stack() {
+        use crate::checks::legacy_tls::test_server::{spawn, Mode};
+        let port = spawn(Mode::Tls10).await;
+        let r = run(
+            "127.0.0.1",
+            port,
+            true,
+            false,
+            vec!["PING".to_string()],
+            "\n".to_string(),
+            None,
+            5,
+        )
+        .await
+        .unwrap();
+        assert!(r.connected);
+        assert_eq!(r.responses, vec!["PONG-LEGACY".to_string()]);
+    }
+
     use super::*;
     use tokio::io::AsyncWriteExt;
     use tokio::net::TcpListener;

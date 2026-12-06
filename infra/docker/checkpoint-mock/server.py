@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+import os, posixpath, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -31,8 +31,14 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(length).decode("utf-8", errors="replace")
 
         if self.path == "/clients/MyCRL":
-            if VULN_MODE and "aCSHELL" in body:
-                self._send(200, FAKE_PASSWD, ct="text/plain")
+            if VULN_MODE and body.startswith("aCSHELL"):
+                # The body is a file path under the gateway's install tree;
+                # ../ walks out of it. Only /etc/passwd exists in this mock.
+                target = posixpath.normpath(posixpath.join("/opt/CPsuite-R81/fw1/clients", body))
+                if target == "/etc/passwd":
+                    self._send(200, FAKE_PASSWD, ct="text/plain")
+                else:
+                    self._send(404, "File not found")
             else:
                 self._send(403, "Forbidden")
         else:

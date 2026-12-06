@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+import os, re, ssl, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -44,10 +44,20 @@ class Handler(BaseHTTPRequestHandler):
 
         raw = self._read_body()
 
-        if VULN_MODE and (b"file:///etc/passwd" in raw or b"ENTITY xxe" in raw):
+        if not VULN_MODE:
+            self._send(200, SAFE_BODY)
+            return
+        # Vulnerable parser: resolve the external entity. Only a file that
+        # exists (/etc/passwd) comes back; a missing one is a parse error.
+        m = re.search(rb'<!ENTITY\s+\w+\s+SYSTEM\s+"([^"]*)"', raw)
+        if not m:
+            self._send(200, SAFE_BODY)
+        elif m.group(1) == b"file:///etc/passwd":
             self._send(200, PASSWD_BODY)
         else:
-            self._send(200, SAFE_BODY)
+            self._send(503, b'<?xml version="1.0"?><Autodiscover><Response><Error>'
+                            b"java.io.FileNotFoundException: " + m.group(1)[7:] +
+                            b" (No such file or directory)</Error></Response></Autodiscover>")
 
     def do_GET(self):
         self._send(404, b"Not found")

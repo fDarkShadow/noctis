@@ -24,6 +24,8 @@ use tokio::time::timeout;
 use tokio_rustls::client::TlsStream;
 use tokio_rustls::TlsConnector;
 
+use super::legacy_tls::{self, ClientTls};
+
 use rustls::pki_types::ServerName;
 
 use super::tcp::insecure_client_config;
@@ -43,7 +45,7 @@ const RESERVED_PORT_ATTEMPTS: usize = 64;
 /// A live connection held in the execution context across steps.
 pub enum Conn {
     Plain(TcpStream),
-    Tls(Box<TlsStream<TcpStream>>),
+    Tls(Box<ClientTls>),
 }
 
 /// Result of `tcp_open` — stored via `store_as`.
@@ -240,7 +242,38 @@ impl Conn {
             }
         };
         if use_tls {
-            Ok(Conn::Tls(Box::new(tls_handshake(tcp, host, None).await?)))
+            // rustls first, then the legacy OpenSSL stack on a new connection
+            // (from a reserved port again when one was asked for, #2446).
+            let config = Arc::new(insecure_client_config()?);
+            let reconnect = || async move {
+                let again = if reserved_source_port {
+                    connect_from_reserved_port(&addr, timeout_secs).await?
+                } else {
+                    None
+                };
+                match again {
+                    Some(s) => Ok(s),
+                    None => {
+                        match timeout(Duration::from_secs(timeout_secs), TcpStream::connect(&addr))
+                            .await
+                        {
+                            Ok(Ok(s)) => Ok(s),
+                            Ok(Err(e)) => Err(NoctisError::Tcp(format!("connect {addr}: {e}"))),
+                            Err(_) => Err(NoctisError::Tcp(format!("connect {addr}: timed out"))),
+                        }
+                    }
+                }
+            };
+            let tls = legacy_tls::connect(
+                tcp,
+                host,
+                config,
+                Some(Duration::from_secs(timeout_secs.max(1))),
+                reconnect,
+            )
+            .await
+            .map_err(|e| NoctisError::Tcp(format!("TLS handshake {host}:{port}: {e}")))?;
+            Ok(Conn::Tls(Box::new(tls)))
         } else {
             Ok(Conn::Plain(tcp))
         }
@@ -268,17 +301,20 @@ impl Conn {
                 ))
             }
         };
-        let stream = tls_handshake(tcp, host, Some(timeout_secs))
-            .await
-            .map_err(|e| (None, e))?;
-        let session = stream.get_ref().1;
-        let cert = super::tls::peer_cert_info(session);
+        // rustls only: a failed handshake leaves the upgraded session unusable
+        // and the cleartext prelude cannot be replayed, so there is no legacy
+        // OpenSSL retry here (unlike `tls: true` connections).
+        let stream = ClientTls::Rustls(Box::new(
+            tls_handshake(tcp, host, Some(timeout_secs))
+                .await
+                .map_err(|e| (None, e))?,
+        ));
+        let session = stream.session_info();
+        let cert = super::tls::cert_info(session.chain.first().map(Vec::as_slice));
         let result = StartTlsResult {
             upgraded: true,
-            protocol_version: session.protocol_version().map(|v| format!("{v:?}")),
-            cipher_suite: session
-                .negotiated_cipher_suite()
-                .map(|cs| format!("{cs:?}")),
+            protocol_version: session.protocol_version,
+            cipher_suite: session.cipher_suite,
             cert_subject: cert.subject,
             cert_issuer: cert.issuer,
             cert_expiry: cert.expiry,
@@ -293,7 +329,7 @@ impl Conn {
     pub fn local_port(&self) -> u16 {
         let tcp = match self {
             Conn::Plain(s) => s,
-            Conn::Tls(s) => s.get_ref().0,
+            Conn::Tls(s) => s.tcp(),
         };
         tcp.local_addr().map(|a| a.port()).unwrap_or(0)
     }
@@ -368,6 +404,23 @@ pub(crate) mod starttls_test_server {
         TlsAcceptor::from(Arc::new(config))
     }
 
+    /// Serve direct TLS (no STARTTLS prelude) with this modern rustls config,
+    /// keeping each session open briefly; returns the port.
+    pub(crate) async fn spawn_direct_tls() -> (u16, tokio::task::JoinHandle<()>) {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let h = tokio::spawn(async move {
+            while let Ok((sock, _)) = listener.accept().await {
+                tokio::spawn(async move {
+                    if let Ok(_tls) = acceptor().accept(sock).await {
+                        tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+                    }
+                });
+            }
+        });
+        (port, h)
+    }
+
     /// Serve one connection; returns the listening address.
     pub async fn spawn() -> std::net::SocketAddr {
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -432,6 +485,19 @@ mod tests {
             }
         });
         addr
+    }
+
+    /// `tcp_open` with `tls: true` reaches an RSA-key-exchange-only server
+    /// through the legacy OpenSSL retry (#2446).
+    #[tokio::test]
+    async fn tls_open_falls_back_to_legacy_stack() {
+        use crate::checks::legacy_tls::test_server::{spawn, Mode};
+        let port = spawn(Mode::RsaKex).await;
+        let mut c = Conn::open("127.0.0.1", port, true, 5, false).await.unwrap();
+        assert!(c.local_port() > 0);
+        c.send(b"PING\n").await.unwrap();
+        let reply = c.read_reply(first_byte_wait(5)).await;
+        assert_eq!(to_text(&reply), "PONG-LEGACY");
     }
 
     #[tokio::test]

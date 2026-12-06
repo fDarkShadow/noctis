@@ -1,0 +1,9 @@
+- name: "lightneasy-login-sqli — LightNEasy login SQL injection (handle parameter and userhandle cookie)"
+  hosts: lightneasy_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "lightneasy-login-sqli"
+    expected_cves: ["CVE-2010-3484", "CVE-2010-3485"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lightneasy/lightneasy-login-sqli.yaml"
+  roles:
+    - common_docker

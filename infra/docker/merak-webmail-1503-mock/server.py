@@ -10,6 +10,7 @@ ICEWARP_MODE:
                  answers an empty stylesheet, the minimizer a 403
 """
 import os
+import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import unquote
 
@@ -24,6 +25,7 @@ PASSWD = (
     "daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
     "icewarp:x:1000:1000:IceWarp:/opt/icewarp:/bin/sh\n"
 )
+SKIN_DIR = "/opt/icewarp/html/webmail/client/skins/default/css"
 SKIN_CSS = "/* IceWarp default skin */\nbody{font-family:Arial}\n"
 
 
@@ -38,7 +40,9 @@ def query_param(qs, name):
 def resolve(path):
     """Very small fake filesystem: only /etc/passwd exists outside the skin."""
     p = path.replace("\\", "/")
-    if "../" in p and p.endswith("etc/passwd"):
+    # Resolved against the skin directory, so a traversal into a missing
+    # directory finds nothing.
+    if "../" in p and posixpath.normpath(posixpath.join(SKIN_DIR, p)) == "/etc/passwd":
         return PASSWD
     return None
 

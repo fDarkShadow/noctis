@@ -11,27 +11,36 @@ at byte 4. The mock picks the highest offered dialect it supports and answers a
 proper SMB2 NEGOTIATE response:
 vuln:    SecurityMode 0x01 (signing enabled, NOT required).
 patched: SecurityMode 0x03 (signing enabled AND required).
+
+Extra modes, set through SMB_MODE (default replies otherwise unchanged):
+echo:       mirror every request byte-for-byte (echo service on an SMB port).
+nodialect:  SMB1 NEGOTIATE response with DialectIndex 0xFFFF (no dialect
+            accepted: SMBv1 disabled, as Samba answers with min protocol SMB2).
 """
 import os
 import socket
 import struct
 import threading
 
-VULN = os.environ.get("SMB_MODE", "patched") == "vuln"
+MODE = os.environ.get("SMB_MODE", "patched")
+VULN = MODE == "vuln"
 PORT = int(os.environ.get("SMB_PORT", "445"))
 
 
-def negotiate_response(signature: bytes) -> bytes:
+def negotiate_response(signature: bytes, dialect_index: int = 0) -> bytes:
     # Minimal NEGOTIATE response header with the given protocol signature.
     hdr = signature + bytes([0x72]) + b"\x00\x00\x00\x00" + bytes([0x98])
     hdr += struct.pack("<H", 0xC853) + b"\x00\x00" + b"\x00" * 8
     hdr += b"\x00\x00" + b"\x00\x00" + struct.pack("<H", 0x4B2F) + b"\x00\x00" + b"\x00\x00"
-    body = hdr + b"\x01\x00\x00"  # wordcount + minimal params/bytecount
+    body = hdr + b"\x01" + struct.pack("<H", dialect_index)  # WordCount 1 + DialectIndex
     # NBSS: 1-byte session type 0x00 + 3-byte big-endian length.
     return b"\x00" + struct.pack(">I", len(body))[1:] + body
 
 
-REPLY = negotiate_response(b"\xffSMB" if VULN else b"\xfeSMB")
+if MODE == "nodialect":
+    REPLY = negotiate_response(b"\xffSMB", 0xFFFF)
+else:
+    REPLY = negotiate_response(b"\xffSMB" if VULN else b"\xfeSMB")
 
 SMB2_DIALECTS = (0x0202, 0x0210, 0x0300, 0x0302, 0x0311)
 SMB2_SECURITY_MODE = 0x01 if VULN else 0x03  # 0x01 signing enabled, 0x02 required
@@ -67,7 +76,9 @@ def handle(conn):
     try:
         conn.settimeout(5)
         req = conn.recv(1024)
-        if req[4:8] == b"\xfeSMB":
+        if MODE == "echo":
+            conn.sendall(req)
+        elif req[4:8] == b"\xfeSMB":
             conn.sendall(smb2_negotiate_response(req))
         else:
             conn.sendall(REPLY)  # SMB1 NEGOTIATE (or anything else): unchanged reply

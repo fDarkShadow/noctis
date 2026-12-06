@@ -9,7 +9,6 @@ use serde::{Deserialize, Serialize};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpStream;
 use tokio::time::timeout;
-use tokio_rustls::TlsConnector;
 
 use crate::error::{NoctisError, Result};
 
@@ -162,12 +161,15 @@ async fn connect_and_grab_tls(
         .map_err(|_| NoctisError::Tcp(format!("connect timeout: {addr}")))?
         .map_err(|e| NoctisError::Tcp(format!("connect {addr}: {e}")))?;
 
-    let connector = TlsConnector::from(Arc::new(insecure_client_config()?));
-    let server_name = ServerName::try_from(host.to_string())
-        .map_err(|e| NoctisError::Tcp(format!("invalid host for TLS SNI: {e}")))?;
-
-    let mut stream = connector
-        .connect(server_name, tcp)
+    let limit = Duration::from_secs(timeout_secs);
+    let reconnect = || async {
+        timeout(limit, TcpStream::connect(&addr))
+            .await
+            .map_err(|_| NoctisError::Tcp(format!("connect timeout: {addr}")))?
+            .map_err(|e| NoctisError::Tcp(format!("connect {addr}: {e}")))
+    };
+    let config = Arc::new(insecure_client_config()?);
+    let mut stream = super::legacy_tls::connect(tcp, host, config, Some(limit), reconnect)
         .await
         .map_err(|e| NoctisError::Tcp(format!("TLS handshake {addr}: {e}")))?;
 
@@ -199,5 +201,23 @@ async fn read_banner<R: AsyncReadExt + Unpin>(stream: &mut R) -> Option<String> 
         None
     } else {
         Some(String::from_utf8_lossy(&acc).trim().to_string())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::checks::legacy_tls::test_server::{spawn, Mode};
+
+    /// `tcp_connect` over TLS reaches a server only OpenSSL can talk to (#2446).
+    #[tokio::test]
+    async fn tls_connect_falls_back_to_legacy_stack() {
+        let port = spawn(Mode::Tls10).await;
+        let r = connect_and_grab("127.0.0.1", port, Some("GET /x HTTP/1.0\r\n\r\n"), 5, true)
+            .await
+            .unwrap();
+        assert!(r.connected);
+        let banner = r.banner.unwrap();
+        assert!(banner.contains("legacy-ok GET /x HTTP/1.0"), "{banner}");
     }
 }

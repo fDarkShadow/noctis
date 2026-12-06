@@ -2,7 +2,10 @@
 import os
 import posixpath
 
-VULN_MODE = os.environ.get("GRAFANA_MODE", "patched") == "vuln"
+# GRAFANA_MODE: vuln | vuln_ini (traversal open, /etc/passwd unreadable —
+# only conf/defaults.ini comes back) | patched
+MODE = os.environ.get("GRAFANA_MODE", "patched")
+VULN_MODE = MODE in ("vuln", "vuln_ini")
 
 FAKE_PASSWD = b"root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\n"
 FAKE_DEFAULTS_INI = b"[paths]\ndata = /var/lib/grafana\nlogs = /var/log/grafana\n[server]\nprotocol = http\nhttp_port = 3000\n[database]\ntype = sqlite3\n"
@@ -34,12 +37,15 @@ def _handler_class():
                     self._send(400, b"Bad Request")
                     return
                 resolved = _resolve_traversal(raw)
-                if resolved == "/etc/passwd":
+                if resolved == "/etc/passwd" and MODE == "vuln":
                     self._send(200, FAKE_PASSWD)
-                elif "defaults.ini" in resolved:
+                elif resolved == "/conf/defaults.ini":
+                    # 5 x ../ from /public/plugins/alertlist reach the install
+                    # root (modelled as /), where conf/defaults.ini lives.
                     self._send(200, FAKE_DEFAULTS_INI)
                 else:
-                    self._send(200, FAKE_PASSWD)
+                    # Absent file (absent-file control): Grafana answers 404.
+                    self._send(404, b"Plugin file not found")
                 return
 
             if raw.startswith("/public/plugins/"):
