@@ -24,8 +24,12 @@ XOOPS_CELEPAR_MODE:
   tarpit   not vulnerable (ids cast to int, output escaped) but a WAF delays
            every request containing SLEEP by the same 8 s.
   patched  ids cast to int, all reflected input HTML-escaped.
+  reflector  not XOOPS: a catch-all 200 page echoing the raw URL ("Page … not
+           found") — the XSS feeds must not report it.
 XOOPS_CELEPAR_XSS: comma list of the reflected vectors left unescaped
 (cod_categoria, opcao, categoria_path, index_path, quiz_path; default all).
+XOOPS_CELEPAR_QUERIES (default 1): how many queries the id goes through, i.e. how
+many times a SLEEP runs per request.
 XOOPS_CELEPAR_COLS (default 8): column count of the aviso/imprimir query, to
 exercise the column-count walk.
 """
@@ -111,7 +115,7 @@ def run_query(script, raw):
         return None
     m = SLEEP_RE.match(v)
     if m:
-        time.sleep(min(int(m.group(1)), 15))
+        time.sleep(min(int(m.group(1)) * int(os.environ.get("XOOPS_CELEPAR_QUERIES", "1")), 40))
         return []
     m = UNION_RE.match(v)
     if m:
@@ -147,8 +151,11 @@ class Handler(BaseHTTPRequestHandler):
         return s if XSS and vector in VECTORS else html.escape(s, quote=True)
 
     def do_GET(self):
-        if MODE == "tarpit" and "sleep" in unquote(self.path).lower():
-            time.sleep(8)
+        if MODE == "tarpit" and re.search(r"sleep\(\s*[1-9]", unquote(self.path), re.I):
+            time.sleep(8)  # the sleep(0) baseline passes, every real SLEEP gets the same 8 s
+        if MODE == "reflector":
+            return self._send(200, "<html><body><p>Page " + unquote_plus(self.path)
+                              + " not found</p></body></html>")
         parts = urlsplit(self.path)
         path = parts.path
         params = {}
