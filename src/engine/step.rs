@@ -20,8 +20,10 @@ pub async fn execute_step(
     }
 
     if let Some(cond) = &step.condition {
-        let interp = expr::interpolate_lenient(cond, &ctx.vars);
-        if !expr::eval_condition(&interp, &ctx.vars).unwrap_or(false) {
+        // Never template-interpolated: every variable is already in Rhai scope, and
+        // splicing a target-controlled value into the source would let the target
+        // rewrite the expression (#2409).
+        if !expr::eval_condition(cond, &ctx.vars).unwrap_or(false) {
             tracing::debug!(step = %step.id, "condition false — skipping");
             return Ok(false);
         }
