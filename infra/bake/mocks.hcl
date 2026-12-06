@@ -719,6 +719,7 @@ group "default" {
     "unraid-mock",
     "v-webmail-mock",
     "vacron-mock",
+    "valarsoft-webmatic-mock",
     "vbulletin-16759-mock",
     "vbulletin-forumrunner-mock",
     "vbulletin-widget-mock",
@@ -7172,6 +7173,15 @@ target "vacron-mock" {
   context    = "../docker/vacron-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vacron-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "valarsoft-webmatic-mock" {
+  name       = "valarsoft-webmatic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/valarsoft-webmatic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/valarsoft-webmatic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
