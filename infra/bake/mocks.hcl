@@ -557,6 +557,7 @@ group "default" {
     "movabletype-mock",
     "moveit-mock",
     "moxa-edr-mock",
+    "moxa-nport-mock",
     "mozilla-nss-sslv2-mock",
     "mqtt-mock",
     "ms4w-mock",
@@ -6029,6 +6030,14 @@ target "moxa-edr-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-edr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-nport-mock" {
+  name       = "moxa-nport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-nport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-nport-mock:${variant}"]
 }
 
 target "mozilla-nss-sslv2-mock" {
