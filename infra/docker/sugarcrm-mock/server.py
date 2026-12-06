@@ -37,6 +37,8 @@ SUGAR_MODE:
               whatever folders come before it.
   reflect     another application echoing the raw parameter (and a fake
               require_once( text) on every page.
+  catchall    a site answering 200 on every path that fetches any http:// URL
+              found in the query string (link-preview / pre-fetching proxy).
 SUGAR_OB:   on (default) or off — output_buffering for the display_errors Off
             modes: off flushes the included file before the fatal error, so the
             page keeps a 200; on (or no output) gives an empty-or-file 500.
@@ -190,6 +192,14 @@ class Handler(BaseHTTPRequestHandler):
         files_in = q.get("beanFiles[1]", [None])[0]
         list_in = q.get("beanList[1]", [None])[0]
         module = q.get("module", [""])[0]
+
+        if MODE == "catchall":
+            for vals in q.values():
+                for v in vals:
+                    if v.lower().startswith(("http://", "https://")):
+                        fetch(v)
+            self._send(200, "<html><body>Welcome</body></html>")
+            return
 
         if MODE == "reflect":
             self._send(200, "<html><body>Unknown page %s<br>require_once(%s) skipped</body></html>"

@@ -28,7 +28,9 @@
 #   2. OOB (QoD 97, CVE-2005-4086, only when OOB is enabled): beanFiles[1] is
 #      the noctis callback URL; a fetch of it is the remote inclusion (PHP 4 /
 #      5.0 / 5.1 with allow_url_fopen, allow_url_include later). Also covers
-#      servers hiding PHP output and errors.
+#      servers hiding PHP output and errors. Sent only to a folder where an
+#      absent .php file answers 404, so a site answering every path (or a
+#      proxy pre-fetching URLs seen in query strings) is not reported.
 #   3. Local inclusion (QoD 75, CVE-2005-4087): the source check's request —
 #      beanFiles[1] is a ../ sequence to etc/passwd (then windows/win.ini,
 #      boot.ini). No NUL byte is needed, nothing is appended. Reported only
@@ -136,6 +138,11 @@ steps:
     var_name: oob_sent
     var_value: false
 
+  - id: init-oob-dirs
+    action: set_var
+    var_name: oob_dirs
+    var_value: ""
+
   # ── Loop group: every following step up to the OOB wait runs once per
   # install folder. Each pass resets the values it reads.
   - id: init-rce-r
@@ -200,6 +207,11 @@ steps:
     action: set_var
     var_name: ctrl_hit
     var_value: false
+
+  - id: init-absent-php-r
+    action: set_var
+    var_name: absent_php_r
+    var_value: {status: 0, body: ""}
 
   # ── 1. data: URL — in-band code execution ────────────────────────────────
   - id: rce-probe
@@ -431,6 +443,21 @@ steps:
     condition: 'lfi_hit != ""'
 
   # ── 2. Callback URL — remote inclusion seen out of band ──────────────────
+  # A fetch alone is the proof, so the callback URL only goes to a folder
+  # where acceptDecline.php exists while an absent .php file answers 404: a
+  # site answering every path (or a proxy pre-fetching URLs it sees in query
+  # strings) would otherwise call back too.
+  - id: absent-php
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{probe.marker}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "oob_enabled && rce_r.status != 404"
+    store_as: absent_php_r
+
   - id: oob-probe
     action: http_request
     method: GET
@@ -439,13 +466,21 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 15
-    condition: "oob_enabled && rce_r.status != 404"
+    condition: "oob_enabled && absent_php_r.status == 404"
 
   - id: oob-sent
     action: set_var
     var_name: oob_sent
     var_value: true
-    condition: "oob_enabled && rce_r.status != 404"
+    condition: "oob_enabled && absent_php_r.status == 404"
+
+  - id: oob-dirs
+    action: script
+    code: |
+      let d = if dir == "" { "/" } else { dir };
+      if oob_dirs == "" { d } else { oob_dirs + ", " + d }
+    condition: "oob_enabled && absent_php_r.status == 404"
+    store_as: oob_dirs
 
   - id: oob-wait
     action: wait_oob
@@ -459,7 +494,7 @@ steps:
         remediation: "Upgrade SugarCRM: 4.0.0 and later reset the module arrays before use. Until then, disable register_globals (or upgrade PHP to 5.4 or later, where it no longer exists) and set allow_url_include and allow_url_fopen to Off."
         confidence_delta: 0.65
         qod: 97
-        evidence: "OOB HTTP callback received after GET <dir>/acceptDecline.php?beanFiles[1]=<OOB URL>&beanList[1]=1&module=1 (remote file inclusion)"
+        evidence: "OOB HTTP callback received after GET <folder>/acceptDecline.php?beanFiles[1]=<OOB URL>&beanList[1]=1&module=1 sent to folder(s) {{oob_dirs}} (remote file inclusion)"
       stop: true
 
   # ── Local file read through ../, control clean ───────────────────────────

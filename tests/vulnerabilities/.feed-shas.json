@@ -842,7 +842,7 @@
   "struts/s2-013-s2-014-includeparams-ognl.yaml": "6329c4a6dab87e35c238e2f8d25bdb8bd8891f5380da2df05405651b62317eb6",
   "struts/struts-s2-016-s2-017-ognl-redirect.yaml": "92fd62e52039c06e2d1985207d457b8ad3baa94e6fd2cbf4b53438cc58cd14ea",
   "subversion/CVE-2004-0413.yaml": "b73bae8f61496f68cc27e10024bf5836affb5b4dbfd515ec551f1176a90839c4",
-  "sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion.yaml": "fc0bdd1f2802286d80cd04769cc8dfa70e1551f45e62f667dd7f4ff165a7601e",
+  "sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion.yaml": "10106816ababbccc459902773534c077654645070aeb211991854942c598cc8e",
   "sunny-webbox/CVE-2015-3964.yaml": "4fcb7a03c84583cb1c082c5b11725d8c6724a7f2d1a279820fedcc8aa5556304",
   "superset/CVE-2023-27524.yaml": "2146c366142317ff94dea03aafd64aaac750e2b66214e7432479b1cbab63bc2e",
   "symantec-sepm/CVE-2013-5014.yaml": "2b044eb43bdd5a8618d23814622e8c8ee9fcb245945515e3611370ca81f39b76",
