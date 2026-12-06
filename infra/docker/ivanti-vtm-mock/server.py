@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
-import os, ssl, threading
+import os
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 from mocklib import serve
 
 VULN_MODE = os.environ.get("IVANTI_VTM_MODE", "patched") == "vuln"
 
-CREATED_USERS = {}
-
-WIZARD_HTML = b'<html><body class="wizardtitletext">Ivanti vTM Setup Wizard - Create Admin User</body></html>'
+# Wizard result pages, modelled on what the Metasploit ivanti_vtm_admin module
+# parses: <title>2</title> after a user is created, <title>0</title> plus an
+# "ERROR: ..." line when the form is rejected.
+WIZARD_OK = (b'<html><head><title>2</title></head><body class="wizardtitletext">'
+             b'Ivanti vTM - User created</body></html>')
+WIZARD_BAD_NAME = (b'<html><head><title>0</title></head><body class="wizardtitletext">'
+                   b'ERROR: Username must contain only: letters, numbers, underscores (_), '
+                   b'and hyphens (-).</body></html>')
+WIZARD_BAD_PW = (b'<html><head><title>0</title></head><body class="wizardtitletext">'
+                 b'ERROR: Passwords do not match.</body></html>')
+VALID_NAME = re.compile(r"^[A-Za-z0-9_-]+$")
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -29,15 +38,20 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
 
         if path == "/apps/zxtm/wizard.fcgi":
-            if VULN_MODE:
-                username = params.get("username", [""])[0]
+            query = parse_qs(urlparse(self.path).query)
+            if VULN_MODE and query.get("error") == ["1"]:
+                # error=1 skips the wizard's access control (CVE-2024-7593).
+                # The mock never stores a user: it only answers what the real
+                # handler would, validation errors included.
+                username = params.get("newusername", [""])[0]
                 password1 = params.get("password1", [""])[0]
                 password2 = params.get("password2", [""])[0]
-                if username and password1 and password1 == password2:
-                    CREATED_USERS[username] = password1
-                    self._send(200, WIZARD_HTML)
+                if not VALID_NAME.match(username):
+                    self._send(200, WIZARD_BAD_NAME)
+                elif password1 != password2:
+                    self._send(200, WIZARD_BAD_PW)
                 else:
-                    self._send(400, b"Bad request")
+                    self._send(200, WIZARD_OK)
             else:
                 self.send_response(302)
                 self.send_header("Location", "/apps/zxtm/login.cgi")
@@ -45,16 +59,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers()
 
         elif path == "/apps/zxtm/login.cgi":
-            username = params.get("username", [""])[0]
-            password = params.get("password", [""])[0]
-            if VULN_MODE and username in CREATED_USERS and CREATED_USERS.get(username) == password:
-                self.send_response(302)
-                self.send_header("Location", "/apps/zxtm/")
-                self.send_header("Set-Cookie", "ZeusTMZAUTH=abcdef1234567890; Path=/apps/zxtm")
-                self.send_header("Content-Length", "0")
-                self.end_headers()
-            else:
-                self._send(200, b"<html><body>Login failed</body></html>")
+            self._send(200, b"<html><head><title>Login (Virtual Traffic Manager)</title></head></html>")
         else:
             self._send(404, b"Not found")
 
