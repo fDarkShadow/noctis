@@ -19,7 +19,7 @@ fn is_word_char(c: char) -> bool {
     c.is_alphanumeric() || c == '_'
 }
 
-/// For a short secret matched at `start`, no word character may touch an edge
+/// For a short raw secret matched at `start`, no word character may touch an edge
 /// of the match that is itself a word character (the `\b` rule). Long secrets
 /// always pass.
 fn boundary_ok(s: &str, start: usize, secret: &str) -> bool {
@@ -68,6 +68,10 @@ pub struct Context {
     /// One alternation over `secrets` (longest first), so redaction is a single
     /// pass and a short secret can never match inside an inserted `<redacted>`.
     secret_re: Option<regex::Regex>,
+    /// The raw password / token values as supplied. Only these follow the
+    /// whole-token rule when short; their encodings (hex, percent, Basic
+    /// base64) are always masked anywhere.
+    raw_secrets: Vec<String>,
 }
 
 impl Context {
@@ -117,6 +121,7 @@ impl Context {
             connections: HashMap::new(),
             secrets: Vec::new(),
             secret_re: None,
+            raw_secrets: Vec::new(),
         }
     }
 
@@ -142,6 +147,12 @@ impl Context {
             }
         }
         self.secrets = c.secrets();
+        self.raw_secrets = [&c.password, &c.token]
+            .into_iter()
+            .flatten()
+            .filter(|v| !v.is_empty())
+            .cloned()
+            .collect();
         // Longest first so a secret that contains another is masked whole.
         self.secrets.sort_by_key(|s| std::cmp::Reverse(s.len()));
         self.secret_re = if self.secrets.is_empty() {
@@ -183,10 +194,11 @@ impl Context {
     /// URLs so a feed that echoes a response (or templates a secret into a URL)
     /// never leaks it.
     ///
-    /// A secret shorter than [`SHORT_SECRET_LEN`] (a default password such as
-    /// `admin`) is only masked as a whole token: not where a word character
+    /// A raw password / token shorter than [`SHORT_SECRET_LEN`] (a default
+    /// password such as `admin`) is only masked as a whole token: not where a word character
     /// (alphanumeric or `_`) directly precedes or follows it, so `administrator`
-    /// and `sysadmin` stay readable. Longer secrets are masked anywhere.
+    /// and `sysadmin` stay readable. Longer secrets, and every encoded form
+    /// (hex, percent, Basic base64), are masked anywhere.
     pub fn redact(&self, s: &str) -> String {
         if self.secrets.is_empty() {
             return s.to_string();
@@ -214,10 +226,10 @@ impl Context {
                 },
             };
             // Longest secret at `start` that passes the token-boundary rule.
-            let hit = self
-                .secrets
-                .iter()
-                .find(|sec| s[start..].starts_with(sec.as_str()) && boundary_ok(s, start, sec));
+            let hit = self.secrets.iter().find(|sec| {
+                s[start..].starts_with(sec.as_str())
+                    && (!self.raw_secrets.contains(sec) || boundary_ok(s, start, sec))
+            });
             match hit {
                 Some(sec) => {
                     out.push_str(&s[last..start]);
@@ -393,6 +405,29 @@ mod tests {
             ctx.redact("Authorization: Basic YWRtaW46YWRtaW4="),
             "Authorization: Basic <redacted>"
         );
+    }
+
+    #[test]
+    fn short_secret_hex_form_is_masked_inside_hex() {
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(None, Some("pw1"), None)));
+        assert_eq!(
+            ctx.redact("0000000a707731000000"),
+            "0000000a<redacted>000000"
+        );
+    }
+
+    #[test]
+    fn render_redacted_masks_strings_inside_objects_before_escaping() {
+        let mut ctx = Context::new("h", Some(80), "http", None);
+        ctx.inject_credentials(Some(&creds(Some("admin"), Some("admin"), None)));
+        ctx.set(
+            "r",
+            serde_json::json!({"responses": ["+OK\r\nadmin\r\n"], "admin": 1}),
+        );
+        let out = ctx.render_redacted("{{r.responses}} {{r}}");
+        assert!(!out.contains("admin"), "leaked: {out}");
+        assert!(out.contains("<redacted>"));
     }
 
     #[test]

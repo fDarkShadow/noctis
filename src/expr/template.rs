@@ -46,7 +46,10 @@ pub fn interpolate_lenient_mapped(
     let out = TEMPLATE_RE.replace_all(template, |cap: &regex::Captures| {
         match resolve_path(cap[1].trim(), vars) {
             Some(serde_json::Value::String(s)) => map(&s),
-            Some(other) => map(&other.to_string()),
+            // Map each string inside an object / array before it is written
+            // out as JSON: the escapes (`\n` → `\\n`) would otherwise glue a
+            // secret to a word character or split it.
+            Some(other) => map_strings(&other, &map).to_string(),
             None => {
                 undefined = true;
                 String::new()
@@ -57,6 +60,21 @@ pub fn interpolate_lenient_mapped(
         template.to_string()
     } else {
         out.into_owned()
+    }
+}
+
+/// Apply `map` to every string (object keys included) inside a JSON value.
+fn map_strings(v: &serde_json::Value, map: &impl Fn(&str) -> String) -> serde_json::Value {
+    use serde_json::Value;
+    match v {
+        Value::String(s) => Value::String(map(s)),
+        Value::Array(a) => Value::Array(a.iter().map(|x| map_strings(x, map)).collect()),
+        Value::Object(o) => Value::Object(
+            o.iter()
+                .map(|(k, x)| (map(k), map_strings(x, map)))
+                .collect(),
+        ),
+        other => other.clone(),
     }
 }
 

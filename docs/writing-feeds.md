@@ -156,7 +156,7 @@ Basic-auth base64 of `username:password`. Any other encoding (hashes, JSON escap
 custom `base64_encode` of something else) is not recognised, so never put credentials or
 values derived from them in evidence. Only the values a `{{…}}` template substitutes
 are redacted, never the words the feed itself wrote (a password `admin` leaves
-`/admin/admin.php` in a title alone), and a secret shorter than 8 bytes is masked only
+`/admin/admin.php` in a title alone), and a password or token shorter than 8 bytes is masked only
 as a whole token — not inside a longer word such as `administrator`.
 
 ## Confidence / QoD
