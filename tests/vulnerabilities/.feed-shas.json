@@ -982,6 +982,7 @@
   "wso2/CVE-2022-29464.yaml": "9018339052a2b5ddbf0c6bd18426642e0cd55cf16fac8b684c913f130941d792",
   "wu-ftpd/ftpd-glob-heap-corruption.yaml": "80c978bf5ccea3de0a48d4d2c75043dd57ad9eabed9cc41439973308b7c341dc",
   "wwwboard/CVE-1999-0953.yaml": "8a452084aecf69012f5df030c3c88038a869372a7d51a5b0b845a4d97fb7ad45",
+  "wwwcount/CVE-1999-0021.yaml": "44d8e86a80c312b4743db80fb66ccb689a5746ed661ccd9f77e107a7b2bd6745",
   "xceedium-xsuite/CVE-2015-4666.yaml": "d79057c45ab7ef6ff0d68c21a40c33aa85e8042e8e8ec8fdcdc43079fe386cd9",
   "xclassified/CVE-2014-4741.yaml": "cd9f445dcf02a2990c4b4a7ab6b1f219c06a2ca74706d65a28db08c73d908e73",
   "xhp-cms/CVE-2006-1371.yaml": "4b547c26d8c2e45aac9e18ed98c4446d98a718c64249c29cdfc2036462a71385",
