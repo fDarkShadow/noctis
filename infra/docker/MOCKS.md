@@ -1494,6 +1494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lucee-mock
 - lucee/CVE-2021-21307
 
+## lucent-vitalsuite-mock
+- lucent-vitalsuite/CVE-2002-0236
+
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
 
