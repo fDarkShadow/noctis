@@ -24,6 +24,9 @@
 #   linux (default) : /etc/passwd exists.
 #   windows         : only c:/windows/win.ini exists.
 #   windows-bootini : only c:/boot.ini exists — the feed's boot.ini fallback.
+# POLLIT_DIE
+#   "1": the script dies (500 Internal Server Error) when it cannot open its
+#   data file, instead of printing an error line in a 200 page.
 # POLLIT_DIR
 #   folder holding the script, default "/cgi-bin/pollit"; every other path 404s.
 import os
@@ -36,6 +39,7 @@ from mocklib import serve
 MODE = os.environ.get("POLLIT_MODE", "patched")
 OS = os.environ.get("POLLIT_OS", "linux")
 DIR = os.environ.get("POLLIT_DIR", "/cgi-bin/pollit")
+DIE = os.environ.get("POLLIT_DIE", "") == "1"
 SCRIPT = DIR + "/Poll_It_SSI_v2.0.cgi"
 DATA_FILE = "polldata.txt"
 DEFAULT_DATA_DIR = "/home/www/pollit/data"
@@ -129,6 +133,10 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "vuln" and user_dir is not None:
             data_dir = user_dir
         content = open_data(data_dir)
+        if content is None and DIE:
+            self._send(500, "<html><head><title>500 Internal Server Error</title></head>"
+                            "<body><h1>Internal Server Error</h1></body></html>")
+            return
         if content is None:
             self._send(200, PAGE_HEAD + "<tr><td>Error: cannot open poll data file</td></tr>\n" + PAGE_TAIL)
             return
