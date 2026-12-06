@@ -66,6 +66,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## advantech-mock
 - advantech/CVE-2013-1627
 
+## aflog-mock
+- aflog/CVE-2008-4784
+
 ## agora-mock
 - agora/CVE-2001-1199
 
@@ -295,6 +298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bigip-mock
 - bigip/CVE-2022-1388
+
+## bigtree-4879-mock
+- bigtree/CVE-2013-4879
 
 ## bisonftp-mock
 - bisonftp/CVE-2015-7602
@@ -1069,6 +1075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
+## freenac-mock
+- freenac/CVE-2012-6559
+
 ## freenas-mock
 - freenas/CVE-2010-20059
 
@@ -1121,6 +1130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## geoserver-mock
 - geoserver/CVE-2024-36401
+
+## gestioip-mock
+- gestioip/CVE-2013-10039
 
 ## gforge-mock
 - gforge/CVE-2008-6189
@@ -1467,6 +1479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-estateagent-mock
 - joomla/CVE-2011-4571
 
+## joomla-googlemaps-mock
+- joomla/CVE-2013-7433
+
 ## joomla-jimtawl-mock
 - joomla/CVE-2010-4769
 
@@ -1654,6 +1669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
+## magnolia-4621-mock
+- magnolia/CVE-2013-4621
+
 ## mailgust-mock
 - mailgust/CVE-2005-3063
 
@@ -1713,6 +1731,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## matt-wright-guestbook-mock
 - matt-wright-guestbook/CVE-1999-1053
+
+## maygion-mock
+- maygion/CVE-2013-1604
 
 ## mdpro-mock
 - mdpro/CVE-2009-2618
@@ -1797,6 +1818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
+
+## mnogosearch-mock
+- mnogosearch/search-cgi-template-include
 
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
@@ -2142,6 +2166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## osticket-mock
 - osticket/CVE-2004-0613
+
+## otrs-3894-mock
+- otrs/CVE-2005-3894
 
 ## otrs-faq-mock
 - otrs/CVE-2016-5843
@@ -2781,6 +2808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sphider-mock
 - sphider/CVE-2014-5082
 
+## spip-4557-mock
+- spip/CVE-2013-4557
+
 ## spip-mock
 - spip/CVE-2006-0517
 
@@ -3096,6 +3126,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vbulletin-16759-mock
 - vbulletin/CVE-2019-16759
+
+## vbulletin-6129-mock
+- vbulletin/CVE-2013-6129
 
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195

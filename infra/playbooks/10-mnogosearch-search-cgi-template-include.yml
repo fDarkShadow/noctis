@@ -1,0 +1,10 @@
+---
+- name: "mnoGoSearch search.cgi template INCLUDE file disclosure"
+  hosts: mnogosearch_search_cgi
+  gather_facts: false
+  vars:
+    cve_id: "mnogosearch-search-cgi-template-include"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mnogosearch/search-cgi-template-include.yaml"
+  roles:
+    - common_docker
