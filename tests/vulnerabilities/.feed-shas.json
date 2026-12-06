@@ -364,7 +364,7 @@
   "gscripts-dns-tools/gscripts-dns-tools-dig-rce.yaml": "97c59b9746f5be53d9e48d95ba6a7a2803be4cb5874a39e7c5c2f4f28ca2e693",
   "hassan-shopping-cart/CVE-2001-0985.yaml": "436da7acc960d9e9e2f5f25793e02abc978d67fb7fd52588deadbab97acd099d",
   "helpcenterlive/CVE-2005-3639.yaml": "c8926dee5914438ab0aec02d72fc5467067c5521cd0723303bd777139252c0a6",
-  "hfs/CVE-2014-6287.yaml": "4ed2c7bf67ae6f95050c58887590ce7eb6ada1fbeeb81f8e816a407fa0b10401",
+  "hfs/CVE-2014-6287.yaml": "da7c9dc8b40a31f889dbb115e7bab6da49c51a323eace6fed407d38197da52c8",
   "hfs/CVE-2024-23692.yaml": "0928c2ed94eb4d7c140c6b4ebfa67ec51cc4a1b270c51aabb2f0cc3c867211c8",
   "hikvision/CVE-2017-7921.yaml": "fcfee4dbe294dc0270ee504a55552bc6f001231bf5f86d6f04ea67703401ddc2",
   "hikvision/CVE-2021-36260.yaml": "6893c167c1e7847a918aceeaa5eed4870413100dc5e7882b95911ac69b21cb7c",
