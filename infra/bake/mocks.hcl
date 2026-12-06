@@ -429,6 +429,7 @@ group "default" {
     "kodi-mock",
     "koha-mock",
     "konica-ftp-utility-mock",
+    "koobi-cms-mock",
     "koschtit-mock",
     "kubernetes-mock",
     "land-down-under-mock",
@@ -4797,6 +4798,15 @@ target "konica-ftp-utility-mock" {
   context    = "../docker/konica-ftp-utility-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/konica-ftp-utility-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "koobi-cms-mock" {
+  name       = "koobi-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koobi-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koobi-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

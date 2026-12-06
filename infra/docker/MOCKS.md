@@ -1360,6 +1360,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - konica-minolta-ftp-utility/CVE-2015-7603
 - konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows
 
+## koobi-cms-mock
+- koobi-cms/CVE-2005-1373
+
 ## koschtit-mock
 - koschtit/CVE-2009-1510
 
