@@ -25,6 +25,8 @@ BB_MODE:
   reflect     another application echoing the raw request (and a fake
               include( text) on every page.
   honeypot    returns a passwd file for any request.
+  honeypot_passwd  LFI-emulating honeypot: a passwd file for any request whose
+              query names etc/passwd, an empty 200 for everything else.
 BB_DIR: install folder (default /blackboard).
 """
 import hashlib
@@ -153,6 +155,10 @@ class Handler(BaseHTTPRequestHandler):
 
         if MODE == "honeypot":
             self._send(200, PASSWD)
+            return
+
+        if MODE == "honeypot_passwd":
+            self._send(200, PASSWD if "etc/passwd" in urllib.parse.unquote(parsed.query) else "")
             return
 
         if parsed.path == BB_DIR + "/forum.php":
