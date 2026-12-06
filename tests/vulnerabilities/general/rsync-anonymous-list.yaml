@@ -29,7 +29,7 @@ steps:
     line_ending: "\n"
     # The daemon answers the version line with nothing until the module request
     # (the empty line) arrives, and each read waits up to timeout_secs for a first
-    # byte: keep it short so the module request goes out before the daemon gives up.
+    # byte: keep it short so the module request is not held back for long.
     timeout_secs: 2
     commands:
       - "@RSYNCD: 31.0"

@@ -299,8 +299,11 @@ frame depends on a value a previous reply produced.
 - **`tcp_close`** — drop the socket. Idempotent; closing an unknown handle is not an error.
 
 Reply reads (`tcp_dialogue`, `tcp_send`, `tcp_open` + `read_banner`) wait up to the step's
-`timeout_secs` for the **first** reply byte, then end on a 500 ms idle gap / EOF / 64 KiB.
-A read that gets no reply therefore costs the full `timeout_secs` (default 10). A timing
+`timeout_secs` for the **first** reply byte, then end on a 500 ms idle gap / EOF / 64 KiB
+(a peer that closes ends the read at once). A read that gets no reply therefore costs the
+full `timeout_secs` (default 10), and `tcp_open` spends it twice at most (connect, then
+greeting). Keep it short on drain reads and on greeting reads of feeds that run on
+`unknown` ports, where most services never greet. A timing
 proof that must see a read come back *before* a delayed reply sets a short `timeout_secs`
 on that read (`tests/vulnerabilities/spamass-milter/CVE-2010-1132.yaml`).
 
