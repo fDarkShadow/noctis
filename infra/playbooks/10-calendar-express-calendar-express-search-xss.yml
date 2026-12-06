@@ -1,0 +1,10 @@
+---
+- name: "calendar-express-search-xss — calendar-express"
+  hosts: calendar_express_xss
+  gather_facts: false
+  vars:
+    cve_id: "calendar-express-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/calendar-express/calendar-express-search-xss.yaml"
+  roles:
+    - common_docker
