@@ -37,6 +37,10 @@ easyshop_vuln / easyshop_patched: the page title is "e107 Powered Website: EasyS
 `?choose_category=1&category_id=N` runs `SELECT ... WHERE category_id = N` (N concatenated
 as is when vulnerable, int()-cast when patched) on an in-memory SQLite table; rows print the
 product list, none prints "No products available".
+e107_plugins/alternate_profiles/newuser.php (CVE-2008-4785), modes altprof_vuln / altprof_patched:
+`?id=N` runs `SELECT * FROM alt_profiles WHERE id = N` (31 columns, N concatenated as is when
+vulnerable, int()-cast when patched) on an in-memory SQLite table and prints column 2 (the
+user name) in the profile page; CONCAT()/CHAR() are provided like MySQL's.
 E107_DIR (e.g. /e107) serves the install under a sub-directory.
 E107_MAGIC_QUOTES=1 adds PHP magic_quotes_gpc backslashes to POST values.
 """
@@ -206,6 +210,30 @@ def easyshop_page(query):
     return body + "</div>\n</body></html>\n"
 
 
+def altprof_page(query):
+    """alternate_profiles/newuser.php?id=N (CVE-2008-4785)."""
+    q = urllib.parse.parse_qs(query, keep_blank_values=True)
+    ident = q.get("id", ["1"])[0]
+    db = sqlite3.connect(":memory:")
+    db.create_function("concat", -1, lambda *a: "".join(str(x) for x in a))
+    cols = ["id"] + ["c%d" % i for i in range(2, 32)]
+    db.execute("CREATE TABLE alt_profiles (%s)" % ",".join(cols))
+    db.execute("INSERT INTO alt_profiles VALUES (%s)" % ",".join(["1", "'admin'"] + [str(i) for i in range(3, 32)]))
+    if MODE == "altprof_patched":
+        m = re.match(r"\s*(-?\d+)", ident)
+        ident = m.group(1) if m else "0"
+    try:
+        rows = db.execute("SELECT * FROM alt_profiles WHERE id = " + ident).fetchall()
+    except sqlite3.Error:
+        rows = []
+    body = "<html><head><title>e107 Powered Website :: New users</title></head><body>\n<div class='newuser'>\n"
+    if rows:
+        body += "<div class='profile'>Profile: " + html.escape(str(rows[0][1])) + "</div>\n"
+    else:
+        body += "<div>No such user</div>\n"
+    return body + "</div>\n</body></html>\n"
+
+
 RC_DISABLED = (
     "<?xml version='1.0' encoding='iso-8859-1' ?>\n<html><head><title><e107 resetcore></title></head><body>\n"
     "<div class='mainbox'>\n<span class='headertext'>e107 Reset Core Utility</span>\n<br />\n"
@@ -252,6 +280,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == BASE + "/e107_plugins/easyshop/easyshop.php" and MODE.startswith("easyshop_"):
             self._send(200, easyshop_page(urllib.parse.urlsplit(self.path).query))
+        elif path == BASE + "/e107_plugins/alternate_profiles/newuser.php" and MODE.startswith("altprof_"):
+            self._send(200, altprof_page(urllib.parse.urlsplit(self.path).query), "text/html")
         elif path in (BASE + "/contact.php",):
             self._send(200, HEADER + contact_form() + FOOTER)
         elif path in (BASE + "/", BASE + "/index.php", BASE + "/news.php"):
