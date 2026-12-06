@@ -650,6 +650,7 @@
   "majordomo2/majordomo2-help-traversal.yaml": "3a8eec609f054b075ddd96d8e833dc444f2e9c4b67a7cb8fc056a37e41555ba5",
   "manageengine/CVE-2012-1062.yaml": "d44e750a8a2aa3c6f0628381efc8d2309cd8f89e38753b7cb7ea2b4f1682916b",
   "manageengine/CVE-2014-6037.yaml": "d5621b22f8f2c19b4d9f0a662fc29c37f6c2694c051b92ee638b95cd891b7b6c",
+  "manageengine/CVE-2014-7864.yaml": "d2e6121cb2547f9ab89a2792c7e485b7d2f969415809df1e6a7d625332883cd8",
   "manageengine/CVE-2014-7868.yaml": "c782a48a69479cccce418724eeae7301319aa2a02c2643a0e282210a9e199c4b",
   "manageengine/CVE-2015-7765.yaml": "28d1c9eb517b54377aecb142f390aacd88fdd0a1e4e2d033fc9eeced19fb8935",
   "manageengine/CVE-2015-8249.yaml": "78fd0220d453000f8cc957d5f3ecf4a531a86057a10a56da92a2ead45620a5d1",
