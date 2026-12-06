@@ -642,6 +642,7 @@ group "default" {
     "phpcdb-mock",
     "phpdatingclub-mock",
     "phpdirectorysource-mock",
+    "phpdocumentor-mock",
     "phpgenealogie-mock",
     "phpgroupware-mock",
     "phpkick-mock",
@@ -6684,6 +6685,15 @@ target "phpdirectorysource-mock" {
   context    = "../docker/phpdirectorysource-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpdirectorysource-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpdocumentor-mock" {
+  name       = "phpdocumentor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpdocumentor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpdocumentor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
