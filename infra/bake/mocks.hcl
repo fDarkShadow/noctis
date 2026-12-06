@@ -63,6 +63,7 @@ group "default" {
     "av-arcade-mock",
     "avenger-news-system-mock",
     "aviatrix-mock",
+    "avirt-gateway-mock",
     "avtech-dvr-mock",
     "awcm-mock",
     "awstats-mock",
@@ -1528,6 +1529,15 @@ target "aviatrix-mock" {
   context    = "../docker/aviatrix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aviatrix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avirt-gateway-mock" {
+  name       = "avirt-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avirt-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avirt-gateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
