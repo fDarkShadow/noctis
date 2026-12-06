@@ -2318,6 +2318,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagull-mock
 - seagull/CVE-2010-3212
 
+## selena-sol-guestbook-mock
+- selena-sol-guestbook/CVE-1999-0237
+
 ## sendmail-mock
 - sendmail/CVE-1999-0095
 
