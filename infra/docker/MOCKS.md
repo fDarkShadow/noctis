@@ -1118,6 +1118,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jobhut-mock
 - jobhut/CVE-2009-4797
 
+## joomla-artforms-mock
+- joomla/CVE-2010-2846
+- joomla/CVE-2010-2847
+- joomla/CVE-2010-2848
+
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
 
@@ -1572,6 +1577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
+
+## opencart-mock
+- opencart/CVE-2010-0956
 
 ## opendocman-mock
 - opendocman/CVE-2009-3789

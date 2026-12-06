@@ -362,6 +362,7 @@ group "default" {
     "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
+    "joomla-artforms-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-jimtawl-mock",
@@ -510,6 +511,7 @@ group "default" {
     "op5-monitor-mock",
     "open-ftpd-mock",
     "open-web-analytics-mock",
+    "opencart-mock",
     "opendocman-mock",
     "openemr-0991-mock",
     "openemr-mock",
@@ -4081,6 +4083,15 @@ target "jobhut-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-artforms-mock" {
+  name       = "joomla-artforms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-artforms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-artforms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-contenthistory-mock" {
   name       = "joomla-contenthistory-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5385,6 +5396,15 @@ target "open-web-analytics-mock" {
   context    = "../docker/open-web-analytics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-web-analytics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencart-mock" {
+  name       = "opencart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
