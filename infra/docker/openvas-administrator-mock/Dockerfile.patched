@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV OAP_MODE=patched
+EXPOSE 9393
+CMD ["python3","/app/server.py"]

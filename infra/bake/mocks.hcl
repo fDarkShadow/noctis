@@ -655,6 +655,7 @@ group "default" {
     "opensmtpd-mock",
     "openssl-heartbleed-mock",
     "openurgence-vaccin-mock",
+    "openvas-administrator-mock",
     "openwebmail-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
@@ -6928,6 +6929,15 @@ target "openurgence-vaccin-mock" {
   context    = "../docker/openurgence-vaccin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openurgence-vaccin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openvas-administrator-mock" {
+  name       = "openvas-administrator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openvas-administrator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openvas-administrator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
