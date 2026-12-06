@@ -471,6 +471,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## civicrm-mock
 - civicrm/CVE-2013-5957
 
+## clanlite-mock
+- clanlite/clanlite-calendrier-profil
+
 ## clearsite-mock
 - clearsite/CVE-2009-3306
 
@@ -917,6 +920,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## etcd-mock
 - general/etcd-unauth
+
+## eticket-mock
+- eticket/CVE-2008-5165
 
 ## etiko-cms-mock
 - etiko-cms/CVE-2014-8505
@@ -1798,6 +1804,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
 
+## monster-top-list-mock
+- monster-top-list/CVE-2006-1781
+
 ## moodle-mock
 - moodle/moodle-1-4-2-multiple-vulnerabilities
 
@@ -1831,6 +1840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
+
+## myevent-mock
+- myevent/CVE-2006-1890
 
 ## mysql-mock
 - mysql/CVE-2012-2122
@@ -2289,6 +2301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
+## phplistpro-mock
+- phplistpro/CVE-2006-1749
+
 ## phplive-mock
 - phplive/CVE-2009-3062
 
@@ -2343,6 +2358,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpunit-mock
 - phpunit/CVE-2017-9841
+
+## phpwebgallery-mock
+- phpwebgallery/CVE-2008-4591
+- phpwebgallery/CVE-2008-4702
 
 ## phpwebthings-mock
 - phpwebthings/forum-sqli
@@ -2566,6 +2585,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagull-mock
 - seagull/CVE-2010-3212
+
+## segue-cms-mock
+- segue-cms/CVE-2006-5497
 
 ## selena-sol-guestbook-mock
 - selena-sol-guestbook/CVE-1999-0237
@@ -3103,6 +3125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vigorconnect-mock
 - vigorconnect/CVE-2021-20123
 
+## viralator-mock
+- viralator/CVE-2001-0849
+
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
@@ -3251,6 +3276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
+
+## woltlab-info-db-mock
+- woltlab-burning-board/info-db-fileid-sqli
 
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762
