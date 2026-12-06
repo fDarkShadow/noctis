@@ -174,6 +174,7 @@ group "default" {
     "dd-wrt-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
+    "devana-mock",
     "directory-php-mock",
     "discloser-mock",
     "distcc-mock",
@@ -2441,6 +2442,15 @@ target "deonix-web-templates-mock" {
   context    = "../docker/deonix-web-templates-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/deonix-web-templates-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "devana-mock" {
+  name       = "devana-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/devana-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/devana-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
