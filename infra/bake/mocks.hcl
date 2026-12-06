@@ -575,6 +575,7 @@ group "default" {
     "opmanager-7868-mock",
     "opmanager-mock",
     "oracle-9ias-plsql-mock",
+    "oracle-9ias-xsql-0126-mock",
     "oracle-9ias-xsql-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
@@ -6062,6 +6063,15 @@ target "oracle-9ias-plsql-mock" {
   context    = "../docker/oracle-9ias-plsql-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-9ias-plsql-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-xsql-0126-mock" {
+  name       = "oracle-9ias-xsql-0126-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-xsql-0126-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-xsql-0126-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
