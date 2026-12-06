@@ -566,6 +566,7 @@
   "kloxo/CVE-2014-125124.yaml": "32b0b6b02cb5a4ec5397ce7ce557312bdb4b8f2c289e1083615df21c964f647c",
   "kodi/CVE-2017-5982.yaml": "0b27a369642a5c7ff0dd80e0c23656101fdcbdca1d2cb4e21dd28136d2a5c1ae",
   "koha/CVE-2014-1922.yaml": "77631b0534924b7cb14d8a7a593b2e8c95273945c9eaa84a9e4c9e2adf1654e0",
+  "kolibri/CVE-2010-5301.yaml": "b9b2bbcf52b98c8c3d7c9b7d7fe0bd40325cd3581f2261b7c9fdb39383f794ed",
   "konica-minolta-ftp-utility/CVE-2015-7603.yaml": "2f0035a574fb3607d7bc8b4abbbb8095ae191ef6f566e81ba8e56a6307e6039d",
   "konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows.yaml": "c6b4ac178fa3c69f6d51862ec1de3282e7f4f1c90252599231bccb7aa7b41a2f",
   "koobi-cms/CVE-2005-1373.yaml": "3749f7bf64f1e451bc7b9c15d3927c6b0d828d037a14b0ffb31d345d0962a510",

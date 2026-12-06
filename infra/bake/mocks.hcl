@@ -492,6 +492,7 @@ group "default" {
     "kloxo-mock",
     "kodi-mock",
     "koha-mock",
+    "kolibri-mock",
     "konica-ftp-utility-mock",
     "koobi-cms-mock",
     "koschtit-mock",
@@ -5513,6 +5514,15 @@ target "koha-mock" {
   context    = "../docker/koha-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kolibri-mock" {
+  name       = "kolibri-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kolibri-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kolibri-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
