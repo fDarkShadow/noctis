@@ -1027,6 +1027,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exponent-cms-5879-mock
 - exponent-cms/CVE-2017-5879
 
+## exponent-cms-9284-mock
+- exponent-cms/CVE-2016-9284
+
 ## exposed-paths-mock
 - general/exposed-paths
 
