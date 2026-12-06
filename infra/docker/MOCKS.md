@@ -1841,6 +1841,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## safenet-sas-owa-mock
 - safenet-sas/CVE-2014-5359
 
+## sahana-mock
+- sahana/CVE-2009-3625
+
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 
