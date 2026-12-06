@@ -133,7 +133,7 @@ steps against the live service, and returns findings graded by how strong the ev
 - [x] **Non-HTTP protocols** — line & binary TCP dialogues, UDP, TLS (rustls), SSH (libssh2), SNMP v2c
 - [x] **Persistent sockets** — `tcp_open` / `tcp_send` / `tcp_close` keep one TCP/TLS connection across steps for multi-round-trip challenge–response protocols (e.g. the Erlang-cookie handshake in `couchdb/CVE-2022-24706.yaml`)
 - [x] **OpenVAS-style QoD** grading on every finding
-- [x] **Out-of-band detection** — built-in HTTP callback server (Log4Shell, SSRF, XXE)
+- [x] **Out-of-band detection** — built-in callback server answering HTTP and LDAP on one port (Log4Shell JNDI, SSRF, XXE)
 - [x] **Scripting** — [Rhai](https://rhai.rs) with string/regex, crypto/encoding, and binary pack/unpack builtins
 - [x] **SMB negotiate checks** — SMBv1 enabled, SMB2/3 signing not required (negotiated dialect in the evidence), done at the feed level with binary `send_hex` frames parsed by `script` ([#354](https://github.com/fDarkShadow/noctis/issues/354))
 - [x] **REST API** — submit scans, poll status, fetch findings; optional result webhook

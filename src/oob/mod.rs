@@ -144,15 +144,8 @@ impl OobServer {
     /// Wait asynchronously until a callback for `token` arrives.
     /// Returns the captured request payload, or None on timeout (handled by caller).
     pub async fn wait_for_token(&self, token: &str) -> Option<Value> {
-        // Check if already received
-        {
-            let map = self.callbacks.lock().await;
-            if let Some(v) = map.get(token) {
-                return Some(v.clone());
-            }
-        }
-
-        // Register notifier
+        // Register the notifier and arm its `Notified` future *before* checking
+        // the map, so a callback recorded in between cannot be missed.
         let notify = {
             let mut notifiers = self.notifiers.lock().await;
             notifiers
@@ -160,11 +153,18 @@ impl OobServer {
                 .or_insert_with(|| Arc::new(Notify::new()))
                 .clone()
         };
-
-        notify.notified().await;
-
-        let map = self.callbacks.lock().await;
-        map.get(token).cloned()
+        loop {
+            let notified = notify.notified();
+            tokio::pin!(notified);
+            notified.as_mut().enable();
+            {
+                let map = self.callbacks.lock().await;
+                if let Some(v) = map.get(token) {
+                    return Some(v.clone());
+                }
+            }
+            notified.await;
+        }
     }
 
     async fn record(&self, token: &str, data: Value) {
