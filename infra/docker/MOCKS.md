@@ -411,6 +411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cassandra-mock
 - general/cassandra-no-auth
 
+## cauposhop-mock
+- cauposhop/CVE-2011-4832
+
 ## cctiddly-mock
 - cctiddly/CVE-2008-5949
 

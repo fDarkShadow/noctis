@@ -132,6 +132,7 @@ group "default" {
     "carel-pcoweb-telnet-mock",
     "carello-mock",
     "cassandra-mock",
+    "cauposhop-mock",
     "cctiddly-mock",
     "centreon-mock",
     "centrestack-mock",
@@ -2342,6 +2343,15 @@ target "cassandra-mock" {
   context    = "../docker/cassandra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cassandra-mock:${variant}"]
+}
+
+target "cauposhop-mock" {
+  name       = "cauposhop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cauposhop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cauposhop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "cctiddly-mock" {
