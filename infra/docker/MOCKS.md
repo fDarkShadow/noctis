@@ -1503,6 +1503,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openemr-mock
 - openemr/CVE-2018-1000020
 
+## openforum-mock
+- openforum/CVE-2008-7066
+
 ## openmrs-mock
 - openmrs/CVE-2018-19276
 

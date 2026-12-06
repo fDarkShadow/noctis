@@ -488,6 +488,7 @@ group "default" {
     "opendocman-mock",
     "openemr-0991-mock",
     "openemr-mock",
+    "openforum-mock",
     "openmrs-mock",
     "opennms-mock",
     "openpro-mock",
@@ -5127,6 +5128,15 @@ target "openemr-mock" {
   context    = "../docker/openemr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openforum-mock" {
+  name       = "openforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openforum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
