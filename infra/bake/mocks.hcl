@@ -580,6 +580,7 @@ group "default" {
     "roundcube-12641-mock",
     "roundcube-mock",
     "rsync-mock",
+    "rtwebalbum-mock",
     "ruckus-unleashed-mock",
     "safenet-sas-owa-mock",
     "saltstack-16846-mock",
@@ -5935,6 +5936,15 @@ target "rsync-mock" {
   context    = "../docker/rsync-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rsync-mock:${variant}"]
+}
+
+target "rtwebalbum-mock" {
+  name       = "rtwebalbum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rtwebalbum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rtwebalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ruckus-unleashed-mock" {
