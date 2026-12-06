@@ -73,7 +73,12 @@ pub struct TcpResult {
 /// A rustls client config that accepts any certificate — shared by the raw-TLS
 /// paths (`tcp_connect`, `tcp_dialogue`) that probe self-signed test targets.
 pub(crate) fn insecure_client_config() -> Result<ClientConfig> {
-    ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    // rustls 0.23.48 deprecates the ring provider for lacking post-quantum key
+    // exchange. A scanner probing targets doesn't need PQ, and ring keeps the
+    // static musl build free of the aws-lc C toolchain, so stay on it for now.
+    #[allow(deprecated)]
+    let provider = rustls::crypto::ring::default_provider();
+    ClientConfig::builder_with_provider(Arc::new(provider))
         .with_safe_default_protocol_versions()
         .map_err(|e| NoctisError::Tcp(format!("TLS config: {e}")))
         .map(|c| {
