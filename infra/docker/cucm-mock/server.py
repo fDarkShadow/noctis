@@ -5,6 +5,7 @@ CUCM_MODE:
   vuln     UDS version document + WebDialer SOAP service enabled (WSDL served
            at /webdialer/services/WebdialerSoapService70 and WebdialerSoapImpl)
   impl     as vuln, but only the WebdialerSoapImpl service path exists
+  static   as vuln, but ?wsdl disabled: only the static /webdialer/wsdl/wd70.wsdl
   patched  UDS version document, WebDialer disabled (404) — the default
   echo     a non-CUCM server that answers 200 everywhere and quotes the raw
            request in the body (debug page / WAF page / honeypot) — true
@@ -19,7 +20,8 @@ WEBDIALER_PATHS = {
     "vuln": ("/webdialer/services/WebdialerSoapService70", "/webdialer/services/WebdialerSoapImpl"),
     "impl": ("/webdialer/services/WebdialerSoapImpl",),
 }.get(MODE, ())
-CUCM_VERSION = "14.0.1.13900(155)" if MODE in ("vuln", "impl") else "14.0.1.16900(20)"
+STATIC_WSDL = MODE == "static"
+CUCM_VERSION = "14.0.1.13900(155)" if MODE in ("vuln", "impl", "static") else "14.0.1.16900(20)"
 
 # Shape of the documented UDS GET /cucm-uds/version reply.
 UDS_VERSION = (
@@ -73,6 +75,10 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/cucm-uds/version":
             self._send(200, UDS_VERSION, "application/xml")
+            return
+
+        if STATIC_WSDL and path == "/webdialer/wsdl/wd70.wsdl":
+            self._send(200, WSDL, "text/xml")
             return
 
         if path in WEBDIALER_PATHS:
