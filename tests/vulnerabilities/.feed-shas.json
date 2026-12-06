@@ -1087,6 +1087,7 @@
   "vicon/CVE-2018-14019.yaml": "a4d91ddfed41c40c83dd3e6a7948d2411acb3fdd4f4603e65c2826ead7e7f886",
   "viewvc/viewvc-per-root-authz-bypass.yaml": "4988df58ce73f91ca35363fcfa29956e3c5f5ec5d1633516fd8bb390cfcc908f",
   "vigorconnect/CVE-2021-20123.yaml": "88b23830cd8dd712ec72d045e3b0cbc8a5c50f6d8e2046bc5a6a67657c58122a",
+  "viralator/CVE-2001-0849.yaml": "94b9f92289adb9cf478d3be5bbf4a677aed30b679ada289a009590382cab982b",
   "vivotek/CVE-2013-1594.yaml": "bda09d473bf4b3ef8f04968dd0e3c46188b2e2f867dc5dfa9b0bf45d04296ccd",
   "vmturbo/CVE-2014-5073.yaml": "811c3f45ffb62ce966e48c8b2dc52ff115aa59b229a75bc43c7189eb68146105",
   "vsftpd/CVE-2011-2523.yaml": "33e799c9cd10043d87d56143739efd0f5b6a8debdbd8f3a794e61cca91e68c80",
