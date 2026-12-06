@@ -107,7 +107,7 @@ def head():
             '<body>\n<center><img src="img/crazy_dance.gif" alt="nForum"></center><br>\n')
 
 
-def theme_page(raw_id, row):
+def theme_page(raw_id, row, tail=""):
     out = ('<table class="THEME" align=center bgcolor="#25324e"><tr><td>\n'
            '\t\t<a class="NAVIGATION" href="answer.php?theme_id=' + raw_id + '">\n'
            '\t\t<img border=0 src="img/novelization/answer.jpg" alt="answer"></a></td></tr></table><br>\n')
@@ -119,7 +119,7 @@ def theme_page(raw_id, row):
     out += "</td></tr>\n"
     out += ('<table align=center width="95%" border=1><tr><td class="THEMEAUTHOR">'
             '<em class="GUEST">Guest</em><br><br><br>\n</td><td valign=top>' + row[4] + "</td></tr></table>")
-    return out + '\n<p class="NAVBAR"><a href="index.php">nForum</a></p>\n</body>\n</html>\n'
+    return out + (tail or '\n<p class="NAVBAR"><a href="index.php">nForum</a></p>\n</body>\n</html>\n')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -142,7 +142,8 @@ class Handler(BaseHTTPRequestHandler):
         q = urllib.parse.parse_qs(url.query, keep_blank_values=True)
         raw_id = q.get("id", [""])[0]
         if MODE == "reflect":
-            return self._send(200, head() + "<p>No theme " + html.escape(raw_id) + "</p></body></html>")
+            return self._send(200, head() + '<a href="answer.php?theme_id=">answer</a><p>No theme '
+                              + html.escape(raw_id) + "</p></body></html>")
         if MODE != "vuln":
             # magic_quotes_gpc on: id='-1\' UNION ...' is a string MySQL casts to -1
             row = THEMES.get(leading_int(raw_id))
@@ -154,7 +155,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, head() + "File: /var/www/nforum/themes.inc.php:63<br>Function: show_theme()<br>\n"
                               "MySQL error #1064: You have an error in your SQL syntax near '"
                               + str(e)[:40] + "'\n")
-        return self._send(200, head() + theme_page(raw_id, rows[0] if len(rows) == 1 else None))
+        # show_answers() then reuses the id unquoted: an injected id is a syntax error there
+        tail = ("File: /var/www/nforum/answers.inc.php:14<br>Function: show_answers()<br>\n"
+                "MySQL error #1064: You have an error in your SQL syntax\n") if "'" in raw_id else ""
+        return self._send(200, head() + theme_page(raw_id, rows[0] if len(rows) == 1 else None, tail))
 
     def do_POST(self):
         self.do_GET()
