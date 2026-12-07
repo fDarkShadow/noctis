@@ -392,6 +392,7 @@ group "default" {
     "geoserver-mock",
     "gestioip-mock",
     "gforge-mock",
+    "gigs-6901-mock",
     "github-enterprise-mock",
     "gitlab-4191-mock",
     "gitlab-ci-mock",
@@ -4734,6 +4735,15 @@ target "gforge-mock" {
   context    = "../docker/gforge-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gforge-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gigs-6901-mock" {
+  name       = "gigs-6901-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gigs-6901-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gigs-6901-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
