@@ -2001,6 +2001,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
 
+## mambo-site-server-mock
+- mambo-site-server/CVE-2003-1204
+
 ## manageengine-10189-mock
 - manageengine/CVE-2020-10189
 
