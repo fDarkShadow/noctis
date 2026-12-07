@@ -850,6 +850,7 @@ group "default" {
     "phportfolio-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
+    "phpscheduleit-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
     "phptraverse-mock",
@@ -8819,6 +8820,15 @@ target "phprecipebook-mock" {
   context    = "../docker/phprecipebook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phprecipebook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpscheduleit-mock" {
+  name       = "phpscheduleit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpscheduleit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpscheduleit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
