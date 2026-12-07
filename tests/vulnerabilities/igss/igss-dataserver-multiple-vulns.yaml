@@ -76,14 +76,21 @@ steps:
     action: script
     store_as: frame
     code: |
-      let name = "";
-      for i in 0..16 { name += "..\\"; }
-      name += file;
-      let h = "9b0001003412" + "0d00000000000000" + "01000000" + "03000000";
-      h += hexstr(name);
-      let pad = 133 - strlen(name);
-      for i in 0..pad { h += "00"; }
-      h
+      let frames = #{};
+      for kind in ["probe", "control"] {
+        // The control asks for the same file behind a directory that does not
+        // exist: a server that serves the file for every name answers it too.
+        let name = "";
+        for i in 0..16 { name += "..\\"; }
+        if kind == "control" { name += "noctis-absent-" + substr(oob_token, 0, 8) + "\\"; }
+        name += file;
+        let h = "9b0001003412" + "0d00000000000000" + "01000000" + "03000000";
+        h += hexstr(name);
+        let pad = 133 - strlen(name);
+        for i in 0..pad { h += "00"; }
+        frames[kind] = h;
+      }
+      frames
     loop:
       over:
         - "windows/win.ini"
@@ -96,13 +103,35 @@ steps:
     port: "{{port}}"
     # The service sends no greeting: go straight to the request.
     read_banner: false
-    send_hex: "{{frame}}"
+    send_hex: "{{frame.probe}}"
     timeout_secs: 10
     store_as: r
 
+  # Absent-file control: same request shape, file behind a missing directory.
+  # A server that answers every request with the same file text (honeypot,
+  # tarpit) returns the signature here too and is not reported.
+  - id: absent-file-control
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{frame.control}}"
+    timeout_secs: 10
+    store_as: rc
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let sig = "(?i)(\\[boot loader\\]|; for 16-bit app support|\\[fonts\\][\\s\\S]*\\[extensions\\])";
+      let t = if type_of(r.transcript) == "string" { r.transcript } else { "" };
+      let tc = if type_of(rc.transcript) == "string" { rc.transcript } else { "" };
+      let hit = r.connected == true && ereg(sig, t);
+      let ctrl_ok = rc.connected == true && !ereg(sig, tc);
+      #{ report: hit && ctrl_ok }
+
   - id: file-content
     action: match
-    condition: "r.connected == true"
+    condition: "v.report == true"
     source: r.transcript
     pattern: "(?i)(\\[boot loader\\]|; for 16-bit app support|\\[fonts\\][\\s\\S]*\\[extensions\\])"
     on_match:

@@ -13,6 +13,8 @@ system and never touches the container's disk.
 EASYCAFE_MODE   vuln    -> serves the requested file without authentication
                 patched -> refuses a request the server did not offer first:
                            a 261-byte header announcing 0 bytes, no contents
+                honeypot -> every 261-byte frame (any opcode, any path) is answered
+                           with a header and win.ini text — must not be reported
 EASYCAFE_LATE   vuln: the file contents come 1.5 s after the header (a single
                 read sees only the header)
 EASYCAFE_ECHO   patched: echoes the 261-byte request back, then closes (an
@@ -66,6 +68,10 @@ def handle(conn):
                 return
             req += chunk
         req = req[:REQ_LEN]
+        if MODE == "honeypot":
+            conn.sendall(header(req, len(WIN_INI)) + WIN_INI)
+            time.sleep(0.5)
+            return
         if req[0] != 0x43 or req[256:REQ_LEN] != b"\x01\x00\x00\x00\x01":
             return  # unknown opcode or malformed request: drop the client
         if MODE != "vuln":

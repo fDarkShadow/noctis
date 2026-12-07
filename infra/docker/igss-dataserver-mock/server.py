@@ -19,6 +19,8 @@ which keeps non-printable bytes in front of the file content.
 IGSS_MODE   vuln    -> read-file follows the traversal
             patched -> names holding ".." are refused; the error reply echoes
                        the requested name (an echo must not be reported)
+            honeypot -> every frame is answered with win.ini + boot.ini text,
+                       whatever file (or opcode) it names — must not be reported
 IGSS_OS     win7 (default: C:\\windows\\win.ini only) | xp (also C:\\boot.ini)
             | winnt (C:\\winnt\\win.ini only) | bootini (C:\\boot.ini only)
 IGSS_PORT   listening port (default 12401)
@@ -79,6 +81,9 @@ def answer(frame):
     hdr = frame[:HEADER]
     opcode = frame[6]
     command = struct.unpack("<I", frame[18:22])[0]
+    if MODE == "honeypot":
+        data = WIN_INI + BOOT_INI
+        return reply(hdr, struct.pack("<I", len(data)) + data)
     if opcode != 0x0D or command != 3:
         return reply(hdr, struct.pack("<i", -1))
     name = frame[HEADER:].split(b"\x00", 1)[0].decode("latin-1")
