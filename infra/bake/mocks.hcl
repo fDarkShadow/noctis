@@ -1088,6 +1088,7 @@ group "default" {
     "taskfreak-mock",
     "tautulli-mock",
     "tbk-dvr-mock",
+    "tcexam-mock",
     "tcpdb-mock",
     "tcwphpalbum-mock",
     "teamcity-27199-mock",
@@ -10981,6 +10982,15 @@ target "tbk-dvr-mock" {
   context    = "../docker/tbk-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tbk-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcexam-mock" {
+  name       = "tcexam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcexam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcexam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
