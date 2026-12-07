@@ -8,7 +8,7 @@
 #
 # MICROCMS_MODE
 #   vuln    : include() of the raw page value, NUL-truncated, as above.
-#   patched : a fixed script that maps page to a fixed path, so traversal includes nothing (empty 200).
+#   patched : a fixed script that maps page to a fixed path, so traversal includes nothing (200 front page).
 #   blanket : a tarpit that prints /etc/passwd on every request — the feed's
 #             absent-file control must keep it from being reported.
 #   honeypot: serves a fake /etc/passwd for any page ENDING in etc/passwd
