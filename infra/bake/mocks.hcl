@@ -50,6 +50,7 @@ group "default" {
     "alt-n-webadmin-mock",
     "amcrest-mock",
     "analogx-simpleserver-mock",
+    "anodyne-simm-mock",
     "answerbook2-mock",
     "anti-web-mock",
     "apache-cve-2021-41773",
@@ -1729,6 +1730,15 @@ target "analogx-simpleserver-mock" {
   context    = "../docker/analogx-simpleserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/analogx-simpleserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anodyne-simm-mock" {
+  name       = "anodyne-simm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anodyne-simm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anodyne-simm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
