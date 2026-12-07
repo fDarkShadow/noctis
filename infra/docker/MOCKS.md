@@ -1014,6 +1014,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - etiko-cms/CVE-2014-8505
 - etiko-cms/CVE-2014-8506
 
+## etomite-mock
+- etomite/CVE-2006-6048
+
 ## etouch-samepage-mock
 - etouch-samepage/CVE-2015-2070
 
@@ -2044,6 +2047,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mssql-mock
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials
+- wincc/CVE-2010-2772
 
 ## mybb-4569-mock
 - mybb/CVE-2011-4569
@@ -2896,6 +2900,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sendmail-mock
 - sendmail/CVE-1999-0095
 - sendmail/CVE-1999-0145
+- sendmail/sendmail-mail-relay
 
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
