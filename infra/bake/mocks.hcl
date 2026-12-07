@@ -231,6 +231,7 @@ group "default" {
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclope-mock",
+    "dagger-mock",
     "dahua-2017-mock",
     "dahua-33045-mock",
     "dahua-mock",
@@ -3297,6 +3298,15 @@ target "cyclope-mock" {
   context    = "../docker/cyclope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyclope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dagger-mock" {
+  name       = "dagger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dagger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dagger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
