@@ -1080,6 +1080,7 @@ group "default" {
     "spring4shell-mock",
     "sql-ledger-mock",
     "squid-cachemgr-mock",
+    "squirrelmail-3090-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
     "statd-mock",
@@ -10954,6 +10955,15 @@ target "squid-cachemgr-mock" {
   context    = "../docker/squid-cachemgr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/squid-cachemgr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "squirrelmail-3090-mock" {
+  name       = "squirrelmail-3090-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/squirrelmail-3090-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/squirrelmail-3090-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
