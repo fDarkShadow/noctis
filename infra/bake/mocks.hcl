@@ -993,6 +993,7 @@ group "default" {
     "shopplus-mock",
     "sielco-winlog-mock",
     "siemens-scalance-mock",
+    "siestta-mock",
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
@@ -10130,6 +10131,15 @@ target "siemens-scalance-mock" {
   context    = "../docker/siemens-scalance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-scalance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siestta-mock" {
+  name       = "siestta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siestta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siestta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
