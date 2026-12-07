@@ -1529,6 +1529,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
 
+## irokez-cms-mock
+- irokez-cms/CVE-2009-4982
+
 ## iscripts-autohoster-mock
 - iscripts-autohoster/CVE-2013-7190
 
