@@ -766,6 +766,7 @@ group "default" {
     "openforum-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
+    "openmairie-opencourrier-mock",
     "openmairie-openfoncier-mock",
     "openmairie-openplanning-mock",
     "openmeetings-mock",
@@ -992,6 +993,7 @@ group "default" {
     "shopplus-mock",
     "sielco-winlog-mock",
     "siemens-scalance-mock",
+    "siestta-mock",
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
@@ -8112,6 +8114,15 @@ target "openmairie-opencominterne-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openmairie-opencourrier-mock" {
+  name       = "openmairie-opencourrier-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-opencourrier-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-opencourrier-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openmairie-openfoncier-mock" {
   name       = "openmairie-openfoncier-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10121,6 +10132,15 @@ target "siemens-scalance-mock" {
   context    = "../docker/siemens-scalance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-scalance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siestta-mock" {
+  name       = "siestta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siestta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siestta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
