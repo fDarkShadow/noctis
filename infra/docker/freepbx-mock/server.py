@@ -31,6 +31,9 @@ from urllib.parse import parse_qs, unquote_plus
 from mocklib import serve
 
 VULN_MODE = os.environ.get("FREEPBX_MODE", "patched") == "vuln"
+# honeypot: any page of any path answers 200 and echoes the raw request line (decoded), like a
+# generic reflector; it is not FreePBX.
+HONEYPOT = os.environ.get("FREEPBX_MODE") == "honeypot"
 
 ARI_CRYPT_PASSWORD = b"z1Mc6KRxA7Nw90dGjY5qLXhtrPgJOfeCaUmHvQT3yW8nDsI2VkEpiS4blFoBuZ"
 ARI_ADMIN_USERNAME = "admin"
@@ -206,6 +209,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, _, query = self.path.partition("?")
+        if HONEYPOT:
+            self._send(200, "<html><body><pre>GET " + unquote_plus(self.path) + " HTTP/1.0</pre></body></html>")
+            return
         if path == "/admin/config.php":
             body = ""
             if self.command == "POST":
