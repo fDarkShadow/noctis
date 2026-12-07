@@ -370,6 +370,7 @@ group "default" {
     "ez-blog-mock",
     "ezcontents-mock",
     "f3site-mock",
+    "family-connections-mock",
     "file-read-honeypot-mock",
     "finger-mock",
     "fishcart-mock",
@@ -4605,6 +4606,15 @@ target "f3site-mock" {
   context    = "../docker/f3site-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f3site-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "family-connections-mock" {
+  name       = "family-connections-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/family-connections-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/family-connections-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
