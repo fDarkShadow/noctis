@@ -2278,6 +2278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nisd-mock
 - solaris/CVE-1999-0008
 
+## nodesforum-mock
+- nodesforum/CVE-2010-1351
+
 ## nostromo-0751-mock
 - nostromo/CVE-2011-0751
 
@@ -2377,6 +2380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-mock
 - opencart/CVE-2010-0956
 
+## opencatalogue-mock
+- openmairie-opencatalogue/CVE-2010-1999
+
 ## opendocman-mock
 - opendocman/CVE-2009-3789
 - opendocman/CVE-2014-1945
@@ -2393,6 +2399,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openforum-mock
 - openforum/CVE-2008-7066
+
+## openmairie-openannuaire-mock
+- openmairie-openannuaire/CVE-2010-1920
+- openmairie-openannuaire/CVE-2010-1921
 
 ## openmairie-opencourrier-mock
 - openmairie-opencourrier/CVE-2010-1926
@@ -2752,6 +2762,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpsurveyor-mock
 - phpsurveyor/CVE-2005-4586
+
+## phpthumb-mock
+- phpthumb/CVE-2010-1598
 
 ## phptraverse-mock
 - phptraverse/CVE-2009-4085
