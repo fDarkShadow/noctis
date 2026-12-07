@@ -850,6 +850,7 @@ group "default" {
     "php-cgi-mock",
     "php-fi-mock",
     "php-fpm-mock",
+    "php-fusion-0512-mock",
     "php-fusion-1803-mock",
     "php-fusion-3161-mock",
     "php-fusion-4889-mock",
@@ -8879,6 +8880,15 @@ target "php-fpm-mock" {
   context    = "../docker/php-fpm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-fpm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-fusion-0512-mock" {
+  name       = "php-fusion-0512-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-fusion-0512-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-fusion-0512-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
