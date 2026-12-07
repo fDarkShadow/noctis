@@ -8,7 +8,14 @@ Environment:
   ACORA_DIR    install path ("" = web root, or "/AcoraCMS")
   ACORA_PAGE   default | reflector
                  reflector: not Acora CMS — a generic page that echoes the
-                 query value raw (no Acora banner)
+                 query value raw (no Acora banner); every .aspx page also
+                 redirects any l=http... URL (generic redirector)
+
+track.aspx (CVE-2013-4723 open redirect, CVE-2013-4728 path disclosure; the
+CVE records give no source, the error wording is reconstructed):
+  vuln:    l=http... -> 302 to that URL; l=.. -> 500 "Could not find a part of
+           the path 'C:\\Inetpub\\wwwroot\\cm3\\tracking\\..'"
+  patched: only site-relative redirects; l=.. -> 400 without a path
 """
 import html
 import os
@@ -34,18 +41,48 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def _send(self, code, body, ct="text/html"):
+    def _send(self, code, body, ct="text/html", extra=None):
         if isinstance(body, str):
             body = body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(body)
 
+    def _track(self, link):
+        if MODE == "vuln":
+            if ".." in link:
+                self._send(500, "<html><body><h2>Server Error in '/' Application.</h2>"
+                           "System.IO.DirectoryNotFoundException: Could not find a part of the path "
+                           "'C:\\Inetpub\\wwwroot\\cm3\\tracking\\..'.</body></html>")
+            elif link.startswith("http"):
+                self._send(302, "", extra={"Location": link})
+            else:
+                self._send(200, "<html><body>tracked</body></html>")
+        elif ".." in link:
+            self._send(400, "<html><body>Bad request</body></html>")
+        elif link.startswith("/") and not link.startswith("//"):
+            self._send(302, "", extra={"Location": link})
+        else:
+            self._send(200, "<html><body>tracked</body></html>")
+
     def do_GET(self):
         u = urlsplit(self.path)
-        user = parse_qs(u.query).get("username", [""])[0]
+        q = parse_qs(u.query)
+        user = q.get("username", [""])[0]
+        link = q.get("l", [""])[0]
+        if PAGE == "reflector" and u.path.lower().endswith(".aspx"):
+            if link.startswith("http"):
+                self._send(302, "", extra={"Location": link})
+            else:
+                self._send(200, "<html><body>%s</body></html>" % link)
+            return
+        if PAGE != "reflector" and u.path.lower() == DIR.lower() + "/track.aspx":
+            self._track(link)
+            return
         if u.path == DIR + "/Admin/login/default.asp":
             if PAGE == "reflector":
                 self._send(200, "<html><head><title>Echo</title></head><body>%s</body></html>" % user)

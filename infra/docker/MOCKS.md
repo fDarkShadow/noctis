@@ -31,6 +31,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## acora-cms-mock
 - acora-cms/CVE-2013-4722
+- acora-cms/CVE-2013-4723
+- acora-cms/CVE-2013-4728
 
 ## acti-camera-mock
 - acti/CVE-2017-3184
