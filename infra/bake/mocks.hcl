@@ -757,6 +757,7 @@ group "default" {
     "open-web-analytics-mock",
     "openbb-mock",
     "opencart-mock",
+    "opencatalogue-mock",
     "opendocman-mock",
     "openemr-0991-mock",
     "openemr-2115-mock",
@@ -879,6 +880,7 @@ group "default" {
     "phpscheduleit-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
+    "phpthumb-mock",
     "phptraverse-mock",
     "phptroubleticket-mock",
     "phpunit-mock",
@@ -8020,6 +8022,15 @@ target "opencart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencatalogue-mock" {
+  name       = "opencatalogue-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencatalogue-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencatalogue-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opendocman-mock" {
   name       = "opendocman-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9110,6 +9121,15 @@ target "phpsurveyor-mock" {
   context    = "../docker/phpsurveyor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpsurveyor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpthumb-mock" {
+  name       = "phpthumb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpthumb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpthumb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
