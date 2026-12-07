@@ -332,6 +332,7 @@ group "default" {
     "exchange-34473-mock",
     "exchange-mock",
     "exchange-xexch50-mock",
+    "exhibit-engine-mock",
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
@@ -4196,6 +4197,15 @@ target "exchange-xexch50-mock" {
   context    = "../docker/exchange-xexch50-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exchange-xexch50-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exhibit-engine-mock" {
+  name       = "exhibit-engine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exhibit-engine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exhibit-engine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
