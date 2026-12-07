@@ -1132,6 +1132,7 @@ group "default" {
     "tribisur-mock",
     "trombinoscope-mock",
     "trustport-webfilter-mock",
+    "tt-web-site-manager-mock",
     "turnkeyforms-classifieds-mock",
     "tvt-dvr-mock",
     "twiki-mock",
@@ -1274,6 +1275,7 @@ group "default" {
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
+    "zen-time-tracking-mock",
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
@@ -11376,6 +11378,15 @@ target "trustport-webfilter-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tt-web-site-manager-mock" {
+  name       = "tt-web-site-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tt-web-site-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tt-web-site-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "turnkeyforms-classifieds-mock" {
   name       = "turnkeyforms-classifieds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12643,6 +12654,15 @@ target "zen-cart-mock" {
   context    = "../docker/zen-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-time-tracking-mock" {
+  name       = "zen-time-tracking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-time-tracking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-time-tracking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
