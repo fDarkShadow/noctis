@@ -893,6 +893,7 @@
   "openmairie-openregistrecil/CVE-2010-1946.yaml": "f560e7e24b5932d8b37fdb98f2ea30b08e3e1db27a562f8adde1361fab1f1bef",
   "openmairie-openregistrecil/CVE-2010-1947.yaml": "46110fa3eb1d8ec5c07f219ae8562f6317c59cff650f1b32c6f1c89cb77ecf8f",
   "openmeetings/CVE-2016-3089.yaml": "7bfd9bc9e8bb317bf82617255611bb25d770507949d507c7764ddbb23fc42562",
+  "openmrs/CVE-2014-8071.yaml": "81be810d97eac253a8bd9dffe1660f9ecbd2a644b497d914da177983fe8bca69",
   "openmrs/CVE-2018-19276.yaml": "782eaf7edd97e2b1fe57bb5d237c47f043dbfa43a2b12625af7aa114a4ef3098",
   "opennms/CVE-2015-0975.yaml": "3657cb5c07e5c7d46d1802ea4dcd74a7cdd5e47645a0bbdd643e5fc61c206f08",
   "openpro/CVE-2008-7087.yaml": "ebe7a740f0fb235c511286f6bd96f55700854786d84051f33b227229a6046a4d",

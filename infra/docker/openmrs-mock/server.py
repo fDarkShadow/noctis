@@ -24,6 +24,8 @@ import json
 import os
 import re
 import threading
+import html
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -123,8 +125,21 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _merge_visits(self):
+        # CVE-2014-8071 (9): coreapps/mergeVisits.page puts returnUrl into an inline
+        # <script> string. Vulnerable: raw; patched: HTML/JS-escaped.
+        q = urllib.parse.urlsplit(self.path).query
+        ret = urllib.parse.parse_qs(q).get("returnUrl", [""])[0]
+        if not VULN_MODE:
+            ret = html.escape(ret).replace("/", "\\/")
+        self._send(200, "<html><head><title>OpenMRS - Merge Visits</title></head><body>"
+                        "<script>var returnUrl = '" + ret + "';</script>"
+                        "OpenMRS Platform</body></html>", "text/html")
+
     def do_GET(self):
-        if REST_RE.match(self.path):
+        if urllib.parse.urlsplit(self.path).path == CONTEXT + "/coreapps/mergeVisits.page":
+            self._merge_visits()
+        elif REST_RE.match(self.path):
             self._send(401, UNAUTH_ERROR)
         elif self.path.rstrip("/") == CONTEXT or self.path.startswith(CONTEXT + "/login"):
             self._send(200, "<html><head><title>OpenMRS - Login</title></head>"
