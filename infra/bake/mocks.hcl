@@ -220,6 +220,7 @@ group "default" {
     "cpanel-whm-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
+    "crawltrack-mock",
     "cre-loaded-mock",
     "creasito-mock",
     "crestron-airmedia-3929-mock",
@@ -3253,6 +3254,15 @@ target "craftcms-mock" {
   context    = "../docker/craftcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/craftcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crawltrack-mock" {
+  name       = "crawltrack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crawltrack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crawltrack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
