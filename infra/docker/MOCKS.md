@@ -44,6 +44,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
+## adaptcms-mock
+- adaptcms/CVE-2010-2618
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 
@@ -1659,6 +1662,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
 
+## joomla-gigcal-mock
+- joomla/CVE-2009-0730
+
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
 
@@ -2063,6 +2069,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - monster-top-list/CVE-2006-1781
 
 ## moodle-mock
+- moodle/CVE-2009-4297
 - moodle/moodle-1-4-2-multiple-vulnerabilities
 
 ## movabletype-mock
@@ -2232,6 +2239,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nostromo-16278-mock
 - nostromo/CVE-2019-16278
+
+## notftp-mock
+- notftp/CVE-2009-1407
 
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
@@ -2608,6 +2618,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpgenealogie/CVE-2009-3541
 
 ## phpgroupware-mock
+- phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
 
 ## phpkick-mock
@@ -2677,6 +2688,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phprecipebook-mock
 - phprecipebook/CVE-2009-4883
 
+## phpscheduleit-mock
+- phpscheduleit/CVE-2008-6132
+
 ## phpsurveyor-2398-mock
 - phpsurveyor/CVE-2005-2398
 
@@ -2736,6 +2750,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - plesk/CVE-2013-4878
 
 ## pligg-mock
+- pligg/CVE-2009-4788
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
 
@@ -3022,6 +3037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simplehrm-mock
 - simplehrm/CVE-2013-2498
+
+## sinecms-mock
+- sinecms/CVE-2008-7163
 
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
@@ -3841,6 +3859,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yabb-mock
 - yabb/yabb-1-gold-imsend-xss
+
+## yap-blog-mock
+- yap-blog/CVE-2008-1370
 
 ## yapig-mock
 - yapig/yapig-multiple-flaws
