@@ -450,6 +450,7 @@
   "CVE-2009-2338": {"primary":[],"secondary":[]},
   "CVE-2010-1003": {"primary":[],"secondary":[]},
   "CVE-2010-4406": {"primary":[],"secondary":[]},
+  "CVE-2010-1268": {"primary":[],"secondary":[]},
   "CVE-2010-2618": {"primary":[],"secondary":[]},
   "CVE-2009-2557": {"primary":[],"secondary":[]},
   "CVE-2009-2618": {"primary":[],"secondary":[]},
@@ -565,6 +566,8 @@
   "CVE-2010-1428": {"primary":[7.5],"secondary":[5.9]},
   "CVE-2010-1429": {"primary":[],"secondary":[]},
   "CVE-2010-1466": {"primary":[],"secondary":[]},
+  "CVE-2010-1920": {"primary":[],"secondary":[]},
+  "CVE-2010-1921": {"primary":[],"secondary":[]},
   "CVE-2010-1467": {"primary":[],"secondary":[]},
   "CVE-2010-1520": {"primary":[],"secondary":[]},
   "CVE-2010-1521": {"primary":[],"secondary":[]},
@@ -1877,5 +1880,6 @@
   "CVE-2010-1342": {"primary":[],"secondary":[]},
   "CVE-2010-0684": {"primary":[],"secondary":[]},
   "CVE-2010-1244": {"primary":[],"secondary":[]},
-  "CVE-2009-4925": {"primary":[],"secondary":[]}
+  "CVE-2009-4925": {"primary":[],"secondary":[]},
+  "CVE-2010-0948": {"primary":[],"secondary":[]}
 }
