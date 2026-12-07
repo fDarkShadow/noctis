@@ -29,6 +29,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
+## acora-cms-mock
+- acora-cms/cm3-acora-cms-multiple-vulnerabilities
+
 ## acti-camera-mock
 - acti/CVE-2017-3184
 
