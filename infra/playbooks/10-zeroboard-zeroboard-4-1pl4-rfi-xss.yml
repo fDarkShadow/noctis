@@ -1,0 +1,10 @@
+---
+- name: "zeroboard-4-1pl4-rfi-xss — Zeroboard <= 4.1pl4 write.php remote file inclusion + check_user_id.php XSS"
+  hosts: zeroboard_4_1pl4_rfi_xss
+  gather_facts: false
+  vars:
+    cve_id: "zeroboard-4-1pl4-rfi-xss"
+    expected_cves: ["CVE-2004-1419", "CVE-2004-2738"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zeroboard/zeroboard-4-1pl4-rfi-xss.yaml"
+  roles:
+    - common_docker
