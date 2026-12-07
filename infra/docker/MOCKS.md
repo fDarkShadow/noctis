@@ -44,6 +44,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
+## adaptcms-mock
+- adaptcms/CVE-2010-2618
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 
@@ -593,6 +596,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## coldusergroup-mock
 - coldusergroup/CVE-2010-4913
+
+## collabtive-mock
+- collabtive/CVE-2010-5284
 
 ## comersus-0301-mock
 - comersus/CVE-2005-0301
@@ -1662,6 +1668,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
 
+## joomla-gigcal-mock
+- joomla/CVE-2009-0730
+
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
 
@@ -2596,6 +2605,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpcommunity2-mock
 - phpcommunity2/CVE-2009-4884
+- phpcommunity2/CVE-2009-4885
+- phpcommunity2/CVE-2009-4886
 
 ## phpdatingclub-mock
 - phpdatingclub/CVE-2009-2178
