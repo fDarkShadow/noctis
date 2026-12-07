@@ -114,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
                 parts and parts.pop()
             elif seg not in ("", "."):
                 parts.append(seg)
-        if "/".join(parts) == "etc/passwd" and not val.startswith("noctis"):
+        if "/".join(parts) == "etc/passwd":
             return self._send(200, PASSWD, "text/plain")
         self._send(200, "<html><body>File not found</body></html>")
 
