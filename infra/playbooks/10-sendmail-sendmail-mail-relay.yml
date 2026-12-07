@@ -1,0 +1,10 @@
+---
+- name: "sendmail-mail-relay — Sendmail third-party mail relay (CVE-2002-1278, CVE-2003-0285)"
+  hosts: sendmail_mail_relay
+  gather_facts: false
+  vars:
+    cve_id: "sendmail-mail-relay"
+    expected_cves: ["CVE-2002-1278", "CVE-2003-0285"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sendmail/sendmail-mail-relay.yaml"
+  roles:
+    - common_docker

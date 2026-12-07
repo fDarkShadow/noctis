@@ -327,6 +327,7 @@ group "default" {
     "etcd-mock",
     "eticket-mock",
     "etiko-cms-mock",
+    "etomite-mock",
     "etouch-samepage-mock",
     "exchange-34473-mock",
     "exchange-mock",
@@ -367,6 +368,7 @@ group "default" {
     "foscam-mock",
     "foxweb-mock",
     "free-articles-directory-mock",
+    "free-directory-script-mock",
     "freebsd-telnetd-mock",
     "freenac-mock",
     "freenas-mock",
@@ -4150,6 +4152,15 @@ target "etiko-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "etomite-mock" {
+  name       = "etomite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/etomite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/etomite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "etouch-samepage-mock" {
   name       = "etouch-samepage-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4504,6 +4515,15 @@ target "free-articles-directory-mock" {
   context    = "../docker/free-articles-directory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/free-articles-directory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "free-directory-script-mock" {
+  name       = "free-directory-script-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/free-directory-script-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/free-directory-script-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
