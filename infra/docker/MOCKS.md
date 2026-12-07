@@ -152,11 +152,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
+## anodyne-simm-mock
+- anodyne-simm/CVE-2010-2313
+
 ## answerbook2-mock
 - solaris/CVE-1999-1417
 
 ## anti-web-mock
 - anti-web/antiweb-write-cgi-file-read
+
+## apache-archiva-mock
+- apache-archiva/CVE-2011-1026
 
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
@@ -2421,6 +2427,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmairie-openplanning/CVE-2010-1928
 - openmairie-openplanning/CVE-2010-1934
 
+## openmairie-openregistrecil-mock
+- openmairie-openregistrecil/CVE-2010-1946
+- openmairie-openregistrecil/CVE-2010-1947
+
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
 
@@ -3539,11 +3549,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
 
+## tribisur-mock
+- tribisur/CVE-2010-0958
+
 ## trombinoscope-mock
 - trombinoscope/CVE-2012-4282
 
 ## trustport-webfilter-mock
 - trustport/CVE-2013-5301
+
+## tt-web-site-manager-mock
+- tt-web-site-manager/CVE-2009-4732
 
 ## turnkeyforms-classifieds-mock
 - turnkeyforms-classifieds/CVE-2008-6302
@@ -3984,6 +4000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
+
+## zen-time-tracking-mock
+- zen-time-tracking/CVE-2010-1053
 
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
