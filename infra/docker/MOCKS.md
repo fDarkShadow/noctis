@@ -2763,6 +2763,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
 
+## phpcms-mock
+- phpcms/CVE-2004-1202
+
 ## phpcommunity2-mock
 - phpcommunity2/CVE-2009-4884
 - phpcommunity2/CVE-2009-4885
