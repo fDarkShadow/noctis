@@ -56,6 +56,7 @@ group "default" {
     "apache-httpd-0661-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
+    "apache-tiles-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
     "apoll-mock",
@@ -1740,6 +1741,15 @@ target "apache-modssl-mock" {
   context    = "../docker/apache-modssl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-modssl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-tiles-mock" {
+  name       = "apache-tiles-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-tiles-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-tiles-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
