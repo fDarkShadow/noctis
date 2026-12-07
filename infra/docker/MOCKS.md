@@ -32,6 +32,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activdesk-mock
 - activdesk/activdesk-search-xss
 
+## activemq-0684-mock
+- activemq/CVE-2010-0684
+
 ## activemq-3088-mock
 - activemq/CVE-2016-3088
 
@@ -678,6 +681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cre-loaded-mock
 - cre-loaded/cre-loaded-admin-auth-bypass
 
+## creasito-mock
+- creasito/CVE-2009-4925
+
 ## crestron-airmedia-3929-mock
 - crestron-airmedia/CVE-2019-3929
 
@@ -950,6 +956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ds3-authserver-mock
 - ds3-authserver/ds3-authserver-mult-vuln
 
+## e-xoopport-mock
+- e-xoopport/CVE-2010-3467
+
 ## e107-mock
 - e107/CVE-2005-3521
 - e107/CVE-2008-4785
@@ -965,6 +974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## edimax-router-mock
 - edimax/CVE-2004-1791
+
+## efront-1003-mock
+- efront/CVE-2010-1003
 
 ## efront-3660-mock
 - efront/CVE-2009-3660
@@ -1262,6 +1274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gallery-mock
 - gallery/CVE-2008-5296
 
+## gallo-mock
+- gallo/CVE-2010-1737
+
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
 
@@ -1398,6 +1413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
+
+## horde-3077-mock
+- horde/CVE-2010-3077
 
 ## horde-backdoor-0209-mock
 - horde/horde-source-package-backdoor

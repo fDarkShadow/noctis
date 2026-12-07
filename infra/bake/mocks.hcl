@@ -11,6 +11,7 @@ group "default" {
     "acidcat-cms-mock",
     "acti-camera-mock",
     "activdesk-mock",
+    "activemq-0684-mock",
     "activemq-3088-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
@@ -218,6 +219,7 @@ group "default" {
     "craftcms-56145-mock",
     "craftcms-mock",
     "cre-loaded-mock",
+    "creasito-mock",
     "crestron-airmedia-3929-mock",
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
@@ -308,10 +310,12 @@ group "default" {
     "drupal-7600-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
+    "e-xoopport-mock",
     "e107-mock",
     "easycafe-mock",
     "eclime-mock",
     "edimax-router-mock",
+    "efront-1003-mock",
     "efront-3660-mock",
     "efront-mock",
     "eftp-mock",
@@ -397,6 +401,7 @@ group "default" {
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "gallery-mock",
+    "gallo-mock",
     "ganglia-3448-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
@@ -442,6 +447,7 @@ group "default" {
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
     "honeywell-xlweb-ftp-mock",
+    "horde-3077-mock",
     "horde-backdoor-0209-mock",
     "horde-imp-mock",
     "horde-mock",
@@ -1352,6 +1358,15 @@ target "activdesk-mock" {
   context    = "../docker/activdesk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activdesk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activemq-0684-mock" {
+  name       = "activemq-0684-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-0684-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-0684-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3206,6 +3221,15 @@ target "cre-loaded-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "creasito-mock" {
+  name       = "creasito-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/creasito-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/creasito-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "crestron-airmedia-3929-mock" {
   name       = "crestron-airmedia-3929-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4012,6 +4036,15 @@ target "ds3-authserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "e-xoopport-mock" {
+  name       = "e-xoopport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/e-xoopport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/e-xoopport-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "e107-mock" {
   name       = "e107-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4045,6 +4078,15 @@ target "edimax-router-mock" {
   context    = "../docker/edimax-router-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edimax-router-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "efront-1003-mock" {
+  name       = "efront-1003-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-1003-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-1003-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4807,6 +4849,15 @@ target "gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gallo-mock" {
+  name       = "gallo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gallo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gallo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ganglia-3448-mock" {
   name       = "ganglia-3448-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5206,6 +5257,15 @@ target "honeywell-xlweb-ftp-mock" {
   context    = "../docker/honeywell-xlweb-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/honeywell-xlweb-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horde-3077-mock" {
+  name       = "horde-3077-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-3077-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-3077-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
