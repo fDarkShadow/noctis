@@ -577,6 +577,7 @@ group "default" {
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-mock",
+    "littlephpgallery-mock",
     "livelycart-mock",
     "livewire-mock",
     "livezilla-mock",
@@ -6390,6 +6391,15 @@ target "linksys-mock" {
   context    = "../docker/linksys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "littlephpgallery-mock" {
+  name       = "littlephpgallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/littlephpgallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/littlephpgallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
