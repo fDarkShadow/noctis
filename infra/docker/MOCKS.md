@@ -1832,6 +1832,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-mock
 - linksys/CVE-2013-5122
 
+## littlephpgallery-mock
+- littlephpgallery/CVE-2010-4406
+
 ## livelycart-mock
 - livelycart/CVE-2015-5148
 
