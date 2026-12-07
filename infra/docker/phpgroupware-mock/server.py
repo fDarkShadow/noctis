@@ -30,6 +30,10 @@ PGW_MODE:
   magicquotes   0.9.16.015 under magic_quotes_gpc: quotes arrive escaped.
   noversion     0.9.16.015, MySQL 5.1+, sql auth, PHP sessions, login template
                 without {version}.
+  vuln_012      0.9.16.012, MySQL 5.1+, sql auth, PHP sessions: the login user name AND
+                the passwd of a passwd_type=md5 login reach the query (CVE-2009-4414).
+  vuln_012_pgsql  same on PostgreSQL.
+  magic_012     0.9.16.012 under magic_quotes_gpc: quotes arrive escaped.
   patched       0.9.16.016: values escaped, sessionid sanitised.
   patched_017   0.9.16.017 under magic_quotes_gpc off.
 PGW_DIR: install directory prefix (default "/phpgroupware"; "" = web root).
@@ -52,16 +56,20 @@ from mocklib import serve
 MODE = os.environ.get("PGW_MODE", "patched")
 DIR = os.environ.get("PGW_DIR", "/phpgroupware")
 
-VULN = MODE in ("vuln", "vuln_pgsql", "vuln_ldap", "vuln_mysql50", "noversion")
-DB = "pgsql" if MODE == "vuln_pgsql" else "mysql"
+VULN = MODE in ("vuln", "vuln_pgsql", "vuln_ldap", "vuln_mysql50", "noversion",
+                "vuln_012", "vuln_012_pgsql")
+DB = "pgsql" if MODE in ("vuln_pgsql", "vuln_012_pgsql") else "mysql"
 MYSQL50 = MODE == "vuln_mysql50"
 LOGIN_SQL = MODE != "vuln_ldap"
 SESS_DB = MODE in ("vuln", "vuln_ldap", "patched", "patched_017")
-MAGIC = MODE == "magicquotes"
+MAGIC = MODE in ("magicquotes", "magic_012")
+# 0.9.16.014+ only lets hex through as the passwd of a passwd_type=md5 login
+PASSWD_RAW = MODE in ("vuln_012", "vuln_012_pgsql", "magic_012", "vuln_mysql50")
 BARE = os.environ.get("PGW_BARE", "") == "1"
 FAILED = {}
 VERSION = {
-    "vuln_mysql50": "0.9.16.012",
+    "vuln_mysql50": "0.9.16.012", "vuln_012": "0.9.16.012",
+    "vuln_012_pgsql": "0.9.16.012", "magic_012": "0.9.16.012",
     "patched": "0.9.16.016", "patched_017": "0.9.16.017",
 }.get(MODE, "0.9.16.015")
 
@@ -226,6 +234,17 @@ class Handler(BaseHTTPRequestHandler):
             if err:
                 return self._send(200, halt(query, err,
                     "/var/www/phpgroupware/phpgwapi/inc/class.auth_sql.inc.php", 50))
+        if LOGIN_SQL and form.get("passwd_type", [""])[0] == "md5" and PASSWD_RAW:
+            # class.auth_sql.inc.php (<= 0.9.16.013): $_passwd = $passwd, no escaping
+            pw = form.get("passwd", [""])[0]
+            if MAGIC:
+                pw = pw.replace("'", "\\'")
+            query = ("SELECT * FROM phpgw_accounts WHERE account_lid = '%s' AND "
+                     "account_pwd='%s' AND account_status ='A'" % (lid, pw))
+            err = None if MAGIC else db_error(pw)
+            if err:
+                return self._send(200, halt(query, err,
+                    "/var/www/phpgroupware/phpgwapi/inc/class.auth_sql.inc.php", 47))
         ip = self.client_address[0]
         blocked = FAILED.get(ip, 0) >= 3
         FAILED[ip] = FAILED.get(ip, 0) + 1
