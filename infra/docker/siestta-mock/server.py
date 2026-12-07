@@ -65,8 +65,6 @@ BOOT_INI = (
     "[operating systems]\r\n"
     "multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS=\"Windows Server 2003\" /fastdetect\r\n"
 )
-# A language file under idioma/, so a normal "idioma=es" request includes something.
-USER_FILE = "<?php $lang = 'es'; ?>"
 if OS == "windows":
     FILES = {"c:/windows/win.ini": WIN_INI}
 elif OS == "windows-bootini":
