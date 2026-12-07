@@ -1213,6 +1213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freepbx/CVE-2014-1903
 - freepbx/CVE-2014-7235
 
+## freephpblogsoftware-mock
+- freephpblogsoftware/CVE-2010-1978
+
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
 
