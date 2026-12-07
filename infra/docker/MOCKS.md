@@ -3372,6 +3372,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## torrenttrader-mock
 - torrenttrader/CVE-2009-2157
 
+## torrentvolve-mock
+- torrentvolve/CVE-2009-2101
+
 ## totalcalendar-mock
 - totalcalendar/CVE-2009-4973
 - totalcalendar/CVE-2009-4974
