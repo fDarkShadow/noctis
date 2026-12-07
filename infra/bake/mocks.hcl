@@ -946,6 +946,7 @@ group "default" {
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
+    "qnap-viostor-0142-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
     "quicksilver-forums-mock",
@@ -9739,6 +9740,15 @@ target "qnap-qts-mock" {
   context    = "../docker/qnap-qts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qnap-qts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qnap-viostor-0142-mock" {
+  name       = "qnap-viostor-0142-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-viostor-0142-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-viostor-0142-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
