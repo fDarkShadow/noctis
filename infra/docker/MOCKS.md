@@ -2278,6 +2278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nisd-mock
 - solaris/CVE-1999-0008
 
+## nodesforum-mock
+- nodesforum/CVE-2010-1351
+
 ## nostromo-0751-mock
 - nostromo/CVE-2011-0751
 
@@ -2393,6 +2396,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openforum-mock
 - openforum/CVE-2008-7066
+
+## openmairie-openannuaire-mock
+- openmairie-openannuaire/CVE-2010-1920
+- openmairie-openannuaire/CVE-2010-1921
 
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
