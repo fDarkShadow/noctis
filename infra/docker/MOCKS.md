@@ -2878,6 +2878,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ptzoptics-mock
 - ptzoptics/CVE-2024-8956
 
+## pulse-cms-mock
+- pulse-cms/CVE-2010-4330
+
 ## pulse-secure-mock
 - pulse-secure/CVE-2019-11510
 
