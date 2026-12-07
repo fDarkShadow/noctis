@@ -153,6 +153,7 @@ group "default" {
     "chamilo-mock",
     "checkpoint-mock",
     "chipmunk-guestbook-mock",
+    "chyrp-mock",
     "cis-manager-mock",
     "cisco-asa-mock",
     "cisco-ata-mock",
@@ -2653,6 +2654,15 @@ target "chipmunk-guestbook-mock" {
   context    = "../docker/chipmunk-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chipmunk-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chyrp-mock" {
+  name       = "chyrp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chyrp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chyrp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
