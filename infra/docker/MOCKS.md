@@ -325,6 +325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bigforum-mock
+- bigforum/CVE-2010-0948
+
 ## bigip-22986-mock
 - bigip/CVE-2021-22986
 

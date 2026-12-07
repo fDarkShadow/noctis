@@ -104,6 +104,7 @@ group "default" {
     "berta-cms-mock",
     "beward-mock",
     "beyondtrust-mock",
+    "bigforum-mock",
     "bigip-22986-mock",
     "bigip-46747-mock",
     "bigip-5902-mock",
@@ -2193,6 +2194,15 @@ target "beyondtrust-mock" {
   context    = "../docker/beyondtrust-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beyondtrust-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bigforum-mock" {
+  name       = "bigforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigforum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
