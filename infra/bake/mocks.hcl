@@ -332,6 +332,7 @@ group "default" {
     "exchange-34473-mock",
     "exchange-mock",
     "exchange-xexch50-mock",
+    "exhibit-engine-mock",
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
@@ -374,6 +375,7 @@ group "default" {
     "freepbx-mock",
     "freeswitch-19911-mock",
     "freeswitch-mock",
+    "freewebshop-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
     "ftp-mock",
@@ -634,6 +636,7 @@ group "default" {
     "mikrotik-winbox-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
+    "minibb-5673-mock",
     "minibb-mock",
     "minio-mock",
     "minishare-mock",
@@ -847,6 +850,7 @@ group "default" {
     "phpwebgallery-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
+    "phpx-mock",
     "phux-download-manager-mock",
     "pirelli-age-mb-telnet-mock",
     "pivotx-mock",
@@ -4196,6 +4200,15 @@ target "exchange-xexch50-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "exhibit-engine-mock" {
+  name       = "exhibit-engine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exhibit-engine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exhibit-engine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "expedition-5910-mock" {
   name       = "expedition-5910-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4569,6 +4582,15 @@ target "freeswitch-mock" {
   context    = "../docker/freeswitch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freeswitch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freewebshop-mock" {
+  name       = "freewebshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freewebshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freewebshop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6884,6 +6906,15 @@ target "milw0rm-clone-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "minibb-5673-mock" {
+  name       = "minibb-5673-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minibb-5673-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minibb-5673-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "minibb-mock" {
   name       = "minibb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8779,6 +8810,15 @@ target "phpwiki-mock" {
   context    = "../docker/phpwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpx-mock" {
+  name       = "phpx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1030,6 +1030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exchange-xexch50-mock
 - exchange/CVE-2003-0714
 
+## exhibit-engine-mock
+- exhibit-engine/CVE-2006-7184
+
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
 
@@ -1188,6 +1191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492
+
+## freewebshop-mock
+- freewebshop/CVE-2009-2338
 
 ## fritzbox-mock
 - fritzbox/CVE-2014-9727
@@ -1996,6 +2002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## milw0rm-clone-mock
 - milw0rm-clone/CVE-2015-4137
 
+## minibb-5673-mock
+- minibb/CVE-2006-5673
+
 ## minibb-mock
 - minibb/CVE-2014-9254
 
@@ -2657,6 +2666,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpwiki-mock
 - phpwiki/CVE-2014-5519
+
+## phpx-mock
+- phpx/CVE-2008-5000
 
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
