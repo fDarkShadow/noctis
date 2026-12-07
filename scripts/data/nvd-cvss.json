@@ -1861,5 +1861,6 @@
   "CVE-2015-8103": {"primary":[9.8],"secondary":[]},
   "CVE-2008-5296": {"primary":[],"secondary":[]},
   "CVE-2009-3714": {"primary":[],"secondary":[]},
-  "CVE-2009-3715": {"primary":[],"secondary":[]}
+  "CVE-2009-3715": {"primary":[],"secondary":[]},
+  "CVE-2010-1342": {"primary":[],"secondary":[]}
 }
