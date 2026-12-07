@@ -15,6 +15,8 @@ EASYCAFE_MODE   vuln    -> serves the requested file without authentication
                            a 261-byte header announcing 0 bytes, no contents
                 honeypot -> every 261-byte frame (any opcode, any path) is answered
                            with a header and win.ini text — must not be reported
+                honeypot_late -> same, but the win.ini text follows the header by
+                           1.5 s (a control read without a pause misses it)
 EASYCAFE_LATE   vuln: the file contents come 1.5 s after the header (a single
                 read sees only the header)
 EASYCAFE_ECHO   patched: echoes the 261-byte request back, then closes (an
@@ -70,6 +72,12 @@ def handle(conn):
         req = req[:REQ_LEN]
         if MODE == "honeypot":
             conn.sendall(header(req, len(WIN_INI)) + WIN_INI)
+            time.sleep(0.5)
+            return
+        if MODE == "honeypot_late":
+            conn.sendall(header(req, len(WIN_INI)))
+            time.sleep(1.5)
+            conn.sendall(WIN_INI)
             time.sleep(0.5)
             return
         if req[0] != 0x43 or req[256:REQ_LEN] != b"\x01\x00\x00\x00\x01":
