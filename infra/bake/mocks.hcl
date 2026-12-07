@@ -1148,6 +1148,7 @@ group "default" {
     "tomcat-0682-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
+    "tomcat-6816-mock",
     "tomcat-admin-mock",
     "tomcat-ajp-mock",
     "tomcat-invoker-mock",
@@ -11557,6 +11558,15 @@ target "tomcat-12617-mock" {
   context    = "../docker/tomcat-12617-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-12617-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-6816-mock" {
+  name       = "tomcat-6816-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-6816-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-6816-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
