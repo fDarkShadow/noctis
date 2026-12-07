@@ -316,4 +316,3 @@ steps:
         confidence_delta: 0.40
         qod: 70
         evidence: "{{dir}}/libs/smarty_ajax/index.php?_=&f=update_intro&page=noctis<token><noctisxss> reflected the tag unescaped in an HTML reply; the control request to an absent script did not reflect it"
-      stop: true

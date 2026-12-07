@@ -21,7 +21,7 @@ import html
 import os
 import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 from mocklib import serve
 
@@ -80,7 +80,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parts = urlsplit(self.path)
         if MODE == "reflector":
-            self._send(200, "<html><body>Not found: %s</body></html>" % self.path)
+            self._send(200, "<html><body>Not found: %s</body></html>" % unquote(self.path))
             return
         if parts.path != SCRIPT:
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
@@ -91,7 +91,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, PASSWD)
             return
         if MODE == "honeypot":
-            self._send(200, PASSWD if page.replace("\\", "/").endswith("etc/passwd") else "")
+            self._send(200, PASSWD if page.split("\0", 1)[0].replace("\\", "/").endswith("etc/passwd") else "")
             return
         if q.get("f") != "update_intro":
             self._send(200, "")
