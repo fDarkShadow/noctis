@@ -1285,7 +1285,7 @@ group "default" {
     "zimbra-9621-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
-    "ziproxy-mock",
+    "ziproxy-2350-mock",
     "zookeeper-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
@@ -12741,12 +12741,12 @@ target "zimbra-mock" {
   tags       = ["noctis/zimbra-mock:${variant}"]
 }
 
-target "ziproxy-mock" {
-  name       = "ziproxy-mock-${variant}"
+target "ziproxy-2350-mock" {
+  name       = "ziproxy-2350-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/ziproxy-mock"
+  context    = "../docker/ziproxy-2350-mock"
   dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/ziproxy-mock:${variant}"]
+  tags       = ["noctis/ziproxy-2350-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
