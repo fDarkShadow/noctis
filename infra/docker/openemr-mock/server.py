@@ -13,6 +13,8 @@
 #   vuln    : 5.0.0 behaviour (field name echoed raw).
 #   patched : sample page removed — 404 (5.0.1 and later).
 #   exit    : 5.0.0 patch 2 behaviour — 200 with only the DOCTYPE line.
+#   echo    : a honeypot / debug page that answers EVERY request 200 with the raw
+#             request inside <pre> — the feed must not report it.
 #   escaped : the page exists but escapes the field name too (htmlspecialchars)
 #             — the feed must not report it.
 # OPENEMR_DIR
@@ -21,7 +23,7 @@
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, unquote, unquote_plus
 
 from mocklib import serve
 
@@ -61,6 +63,20 @@ FOOT = """\t</table>
 """
 
 
+def echo_page(h):
+    """Raw-request echo (debug page / honeypot): request line, headers and body
+    inside <pre>, plus the percent-decoded text, for EVERY path and method."""
+    n = int(h.headers.get("Content-Length") or 0)
+    body = h.rfile.read(n).decode("latin-1") if n else ""
+    raw = h.requestline + "\r\n" + str(h.headers) + "\r\n" + body
+    out = ("<html><body><pre>" + raw + "</pre>\n" + unquote_plus(unquote(raw)) + "\n</body></html>").encode("latin-1", "replace")
+    h.send_response(200)
+    h.send_header("Content-Type", "text/html")
+    h.send_header("Content-Length", str(len(out)))
+    h.end_headers()
+    h.wfile.write(out)
+
+
 def php_key(k):
     # PHP turns " " and "." in form field names into "_".
     return k.replace(" ", "_").replace(".", "_")
@@ -95,6 +111,9 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, HEAD.split("\n", 1)[0] + "\n")
 
     def do_GET(self):
+        if MODE == "echo":
+            echo_page(self)
+            return
         path = self.path.split("?", 1)[0]
         if MODE == "patched" or path != SAMPLE:
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
@@ -105,6 +124,9 @@ class Handler(BaseHTTPRequestHandler):
         self._page([])
 
     def do_POST(self):
+        if MODE == "echo":
+            echo_page(self)
+            return
         path = self.path.split("?", 1)[0]
         length = int(self.headers.get("Content-Length") or 0)
         raw = self.rfile.read(length).decode("latin-1") if length else ""

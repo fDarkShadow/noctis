@@ -18,6 +18,8 @@ PL_MODE:
   php4silent  php4 with display_errors = Off: only the OOB fetch shows it.
   patched     fixed copy: returnpath from the request is ignored (the script's own
               folder is used), nothing attacker-chosen is included.
+  honeypot    answers every request with a password file, whatever returnpath is
+              (a blanket responder); never includes anything.
   reflect     another application echoing the raw parameter, even inside a
               fake "include(...)" text, on every page; never includes it.
 PL_DIR: install folder (default /phplistpro).
@@ -132,6 +134,10 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "reflect":
             self._send(200, "<html><body>Unknown page %s<br>include(%s) skipped</body></html>"
                        % (html.escape(self.path), html.escape(root)))
+            return
+
+        if MODE == "honeypot":
+            self._send(200, PASSWD)
             return
 
         if parsed.path != SCRIPT_PATH:

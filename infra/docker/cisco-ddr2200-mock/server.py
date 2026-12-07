@@ -5,6 +5,8 @@ vuln mode   : /info.html needs no login and shows serial number + system passwor
               /download.conf?filename=<path> reads any file (traversal);
               /waitPingqry.cgi?...&pingAddr=<x> runs <x> through a shell and
               /PingMsg.cmd returns the output.
+honeypot mode: download.conf serves a passwd file for ANY filename (a blanket responder);
+              nothing else is vulnerable.
 patched mode: every page answers 401.
 """
 import os
@@ -13,7 +15,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import unquote
 from mocklib import serve
 
-VULN = os.environ.get("CISCO_DDR_MODE", "patched") == "vuln"
+MODE = os.environ.get("CISCO_DDR_MODE", "patched")
+VULN = MODE == "vuln"
+HONEYPOT = MODE == "honeypot"
 LAST_PING = {"out": ""}
 
 INFO = (
@@ -51,6 +55,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, _, query = self.path.partition("?")
+        if HONEYPOT:
+            if path == "/download.conf":
+                return self._send(200, PASSWD, "application/octet-stream")
+            return self._send(404, "Not found")
         if not VULN:
             return self._send(401, "Unauthorized")
         if path == "/info.html":
@@ -58,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/download.conf":
             m = re.search(r"(?:^|&)filename=([^&]*)", query)
             fn = unquote(m.group(1)) if m else ""
-            if fn.endswith("/etc/passwd"):
+            if fn == "/etc/passwd":
                 return self._send(200, PASSWD, "application/octet-stream")
             return self._send(404, "Not found")
         if path == "/waitPingqry.cgi":
