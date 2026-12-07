@@ -2383,6 +2383,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencatalogue-mock
 - openmairie-opencatalogue/CVE-2010-1999
 
+## opencimetiere-mock
+- opencimetiere/CVE-2010-1944
+
 ## opendocman-mock
 - opendocman/CVE-2009-3789
 - opendocman/CVE-2014-1945

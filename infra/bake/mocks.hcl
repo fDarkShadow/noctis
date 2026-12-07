@@ -758,6 +758,7 @@ group "default" {
     "openbb-mock",
     "opencart-mock",
     "opencatalogue-mock",
+    "opencimetiere-mock",
     "opendocman-mock",
     "openemr-0991-mock",
     "openemr-2115-mock",
@@ -8031,6 +8032,15 @@ target "opencatalogue-mock" {
   context    = "../docker/opencatalogue-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencatalogue-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencimetiere-mock" {
+  name       = "opencimetiere-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencimetiere-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencimetiere-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

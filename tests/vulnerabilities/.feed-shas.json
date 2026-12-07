@@ -852,6 +852,7 @@
   "open-web-analytics/CVE-2014-1206.yaml": "0c5f53d2421ced0587f10c5639373631f9b621b4ea7821a48ca2b4f5d4f2fc83",
   "openbb/openbb-read-sqli-member-xss.yaml": "67772a7da880e47633c05f9c21c07adfb828671932636a576c0fc07bb51dfefc",
   "opencart/CVE-2010-0956.yaml": "07949bb374120b3cdc38aa4d3c693a7466abcac04ff3f3debee7b34846616502",
+  "opencimetiere/CVE-2010-1944.yaml": "29c12d40fbddc48fd739b71339f090a78916e4657f456f721df16f57af4ecc88",
   "opendocman/CVE-2009-3789.yaml": "9cbe050a9f970942ab335828d0d50fc73e6f3b42cd069ddc60aa9659fd6d6330",
   "opendocman/CVE-2014-1945.yaml": "bd80850d51b2ff0bd367040952dce6062970ad86e8c1e0c4ad72d5d750b903b1",
   "opendocman/opendocman-login-sqli.yaml": "76632798bcad0139b6f11de88a2552c05661d87f1c0915bf0854e977d29dbca6",
