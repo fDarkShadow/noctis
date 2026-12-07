@@ -1268,6 +1268,7 @@ group "default" {
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
+    "zen-time-tracking-mock",
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
@@ -12583,6 +12584,15 @@ target "zen-cart-mock" {
   context    = "../docker/zen-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-time-tracking-mock" {
+  name       = "zen-time-tracking-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-time-tracking-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-time-tracking-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
