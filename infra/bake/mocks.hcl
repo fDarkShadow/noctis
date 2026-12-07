@@ -3,6 +3,7 @@
 
 group "default" {
   targets = [
+    "11in1-mock",
     "4images-mock",
     "a-blog-mock",
     "a4desk-event-calendar-mock",
@@ -806,6 +807,7 @@ group "default" {
     "oracle-9ias-xsql-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
+    "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
@@ -822,6 +824,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
+    "owncloud-2269-mock",
     "owncloud-graphapi-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -1331,6 +1334,15 @@ target "py-mock-base" {
   context    = "../docker/_base/python-mock"
   dockerfile = "Dockerfile"
   tags       = ["noctis/py-mock-base:latest"]
+}
+
+target "11in1-mock" {
+  name       = "11in1-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/11in1-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/11in1-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "4images-mock" {
@@ -8498,6 +8510,15 @@ target "oracle-forms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-iplanet-mock" {
+  name       = "oracle-iplanet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-iplanet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-iplanet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-jsp-mock" {
   name       = "oracle-jsp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8639,6 +8660,15 @@ target "outreach-project-tool-mock" {
   context    = "../docker/outreach-project-tool-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/outreach-project-tool-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "owncloud-2269-mock" {
+  name       = "owncloud-2269-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owncloud-2269-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owncloud-2269-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

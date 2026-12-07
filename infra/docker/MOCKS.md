@@ -8,6 +8,9 @@ each `infra/docker/<mock>/` image. A mock listed with more than one consumer is
 a **shared mock** — before changing its `server.py`, read every consumer's feed
 and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
+## 11in1-mock
+- 11in1/CVE-2012-0996
+
 ## 4images-mock
 - 4images/CVE-2006-0899
 
@@ -2535,6 +2538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-forms-mock
 - oracle-forms/CVE-2014-4278
 
+## oracle-iplanet-mock
+- oracle-iplanet/CVE-2012-0516
+
 ## oracle-jsp-mock
 - oracle-jsp/oracle-jsp-jserv-path-translation
 
@@ -2582,6 +2588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
+
+## owncloud-2269-mock
+- owncloud/CVE-2012-2269
 
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
