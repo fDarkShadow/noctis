@@ -3024,6 +3024,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simplehrm-mock
 - simplehrm/CVE-2013-2498
 
+## sinecms-mock
+- sinecms/CVE-2008-7163
+
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
 
