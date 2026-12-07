@@ -327,6 +327,7 @@ group "default" {
     "etcd-mock",
     "eticket-mock",
     "etiko-cms-mock",
+    "etomite-6048-mock",
     "etouch-samepage-mock",
     "exchange-34473-mock",
     "exchange-mock",
@@ -4146,6 +4147,15 @@ target "etiko-cms-mock" {
   context    = "../docker/etiko-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/etiko-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "etomite-6048-mock" {
+  name       = "etomite-6048-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/etomite-6048-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/etomite-6048-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
