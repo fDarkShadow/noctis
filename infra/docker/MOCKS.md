@@ -1738,6 +1738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jupyter-mock
 - general/jupyter-no-auth
 
+## justvisual-mock
+- justvisual/CVE-2010-1268
+
 ## jv2-folder-gallery-mock
 - jv2-folder-gallery/CVE-2010-2127
 
