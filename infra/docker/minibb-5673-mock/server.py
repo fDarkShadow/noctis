@@ -70,7 +70,7 @@ elif OS == "windows-bootini":
     FILES = {"c:/boot.ini": BOOT_INI}
 else:
     FILES = {"/etc/passwd": PASSWD}
-USERS = {APP_DIR.lower() + "/bb_codes.php": ""}
+PHP_ONLY = {APP_DIR.lower() + "/bb_codes.php": ""}
 
 PAGE_HEAD = (
     "<html>\n<head><title>MiniBB forum</title>\n"
@@ -99,8 +99,8 @@ def lookup(filename):
         if not p.startswith("/"):
             p = APP_DIR + "/" + p
         key = posixpath.normpath("/" + p.lstrip("/"))
-    if key.lower() in USERS:
-        return USERS[key.lower()]
+    if key.lower() in PHP_ONLY:
+        return PHP_ONLY[key.lower()]
     return FILES.get(key)
 
 
