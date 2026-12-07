@@ -1,0 +1,99 @@
+# SMTP STARTTLS plaintext command injection (CVE-2011-0411 and the siblings
+# CVE-2011-1430/1431/1432/1506/1575/1926/2165 in other MTAs).
+#
+# An MTA that, after answering "220 Ready to start TLS", keeps the bytes the
+# client had already pipelined behind STARTTLS in its read buffer and later
+# executes them as if they arrived inside the TLS session. A man-in-the-middle
+# can thus inject SMTP commands into the encrypted session (CVE-2011-0411 and
+# siblings: Postfix, Kerio, Ipswitch, Qmail-TLS, Oracle, SCO, spamdyke, ISC...).
+#
+# Detection: send "STARTTLS\r\nNOOP\r\n" in ONE write, upgrade the socket to TLS
+# and read: a vulnerable MTA answers the buffered NOOP with a 250 line over the
+# TLS channel although the client sent nothing after the handshake. NOOP is
+# harmless; no mail transaction is started. A fixed MTA discards the buffer.
+#
+# Same method as the original NASL check, with additions: the feed requires
+# STARTTLS to be advertised in the EHLO reply, bounds the TLS handshake, and
+# reads over the real TLS handle so the proof is the 250 line itself.
+# CVSS: NVD publishes no v3.x score for these CVEs (v2 6.8), so `cvss:` is omitted.
+uid: 3ef60972-05fd-4f0c-a906-0a07f778ae88
+name: "SMTP STARTTLS plaintext command injection (CVE-2011-0411 and siblings)"
+description: |
+  After the STARTTLS command the SMTP server keeps commands that were pipelined
+  behind it in the cleartext stream and executes them inside the TLS session.
+  The check sends "STARTTLS" followed by a NOOP in the same write, upgrades the
+  connection to TLS and reads: a 250 reply to the NOOP that arrives without the
+  client sending anything over TLS proves the injection (a network attacker can
+  use it to inject arbitrary SMTP commands, e.g. to hijack the authenticated
+  session). Only the harmless NOOP command is used.
+cves: [CVE-2011-0411, CVE-2011-1430, CVE-2011-1431, CVE-2011-1432, CVE-2011-1506, CVE-2011-1575, CVE-2011-1926, CVE-2011-2165]
+category: exposure
+severity: medium
+confidence_base: 0.30
+tags: [smtp, starttls, command-injection, plaintext-injection]
+services: [smtp, submission]
+ports: [25, 587]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.kb.cert.org/vuls/id/555316"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-0411"
+
+steps:
+  - id: open
+    action: tcp_open
+    handle: smtp
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    store_as: conn
+
+  - id: ehlo
+    action: tcp_send
+    handle: smtp
+    condition: "conn.connected == true && type_of(conn.banner) == \"string\" && stridx(conn.banner, \"220\") == 0"
+    send: "EHLO noctis.test\r\n"
+    timeout_secs: 5
+    store_as: ehlo
+
+  # one write: STARTTLS + a pipelined NOOP
+  - id: starttls-pipelined
+    action: tcp_send
+    handle: smtp
+    condition: "ehlo.responded == true && egrep(\"(?i)(^|\\n)250[ -]STARTTLS\", ehlo.response) != \"\""
+    send: "STARTTLS\r\nNOOP\r\n"
+    timeout_secs: 5
+    store_as: st
+
+  - id: upgrade
+    action: tcp_starttls
+    handle: smtp
+    condition: "st.responded == true && stridx(st.response, \"220\") == 0"
+    timeout_secs: 10
+    store_as: tls
+
+  # read only: nothing is sent over TLS
+  - id: read-injected
+    action: tcp_send
+    handle: smtp
+    condition: "tls.upgraded == true"
+    timeout_secs: 3
+    store_as: inj
+
+  - id: check-injected
+    action: match
+    source: inj.response
+    condition: "tls.upgraded == true && inj.responded == true"
+    pattern: "^250[ -]"
+    on_match:
+      finding:
+        title: "SMTP STARTTLS plaintext command injection"
+        description: "The server answered a NOOP that was pipelined behind STARTTLS in the cleartext stream only after the TLS handshake, i.e. it executes plaintext-injected commands inside the TLS session (CVE-2011-0411 family)."
+        remediation: "Update the MTA to a release that discards buffered input when STARTTLS completes (Postfix 2.8.3+/2.7.4+ and the vendor patches for the other products)."
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "EHLO advertised STARTTLS; after the handshake the server sent: {{inj.response}}"
+
+  - id: close
+    action: tcp_close
+    handle: smtp

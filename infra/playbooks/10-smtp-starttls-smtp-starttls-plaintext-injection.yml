@@ -1,0 +1,10 @@
+---
+- name: "smtp-starttls-plaintext-injection — SMTP STARTTLS plaintext command injection"
+  hosts: smtp_starttls_injection
+  gather_facts: false
+  vars:
+    cve_id: "smtp-starttls-plaintext-injection"
+    expected_cves: ["CVE-2011-0411", "CVE-2011-1430", "CVE-2011-1431", "CVE-2011-1432", "CVE-2011-1506", "CVE-2011-1575", "CVE-2011-1926", "CVE-2011-2165"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/smtp-starttls/smtp-starttls-plaintext-injection.yaml"
+  roles:
+    - common_docker

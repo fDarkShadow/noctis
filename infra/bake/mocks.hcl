@@ -1040,6 +1040,7 @@ group "default" {
     "smbind-mock",
     "smc8024l2-mock",
     "smtp-mock",
+    "smtp-starttls-mock",
     "snapstream-pvs-mock",
     "snipegallery-mock",
     "snitz-forums-mock",
@@ -10587,6 +10588,15 @@ target "smtp-mock" {
   context    = "../docker/smtp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smtp-mock:${variant}"]
+}
+
+target "smtp-starttls-mock" {
+  name       = "smtp-starttls-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smtp-starttls-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smtp-starttls-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "snapstream-pvs-mock" {
