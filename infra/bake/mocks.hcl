@@ -375,6 +375,7 @@ group "default" {
     "eyesofnetwork-mock",
     "ez-blog-mock",
     "ezcontents-mock",
+    "ezpublish-mock",
     "f3site-mock",
     "family-connections-mock",
     "file-read-honeypot-mock",
@@ -4675,6 +4676,15 @@ target "ezcontents-mock" {
   context    = "../docker/ezcontents-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezcontents-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ezpublish-mock" {
+  name       = "ezpublish-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ezpublish-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ezpublish-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
