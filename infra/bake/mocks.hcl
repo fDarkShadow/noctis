@@ -52,6 +52,7 @@ group "default" {
     "analogx-simpleserver-mock",
     "answerbook2-mock",
     "anti-web-mock",
+    "apache-archiva-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
     "apache-httpd-0061-mock",
@@ -1747,6 +1748,15 @@ target "anti-web-mock" {
   context    = "../docker/anti-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anti-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-archiva-mock" {
+  name       = "apache-archiva-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-archiva-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-archiva-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -158,6 +158,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anti-web-mock
 - anti-web/antiweb-write-cgi-file-read
 
+## apache-archiva-mock
+- apache-archiva/CVE-2011-1026
+
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
 
