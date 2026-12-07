@@ -190,6 +190,7 @@ group "default" {
     "coldfusion-authbypass-mock",
     "coldfusion-mock",
     "coldusergroup-mock",
+    "collabtive-mock",
     "comersus-0301-mock",
     "comersus-0681-mock",
     "comicshout-mock",
@@ -2943,6 +2944,15 @@ target "coldusergroup-mock" {
   context    = "../docker/coldusergroup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldusergroup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "collabtive-mock" {
+  name       = "collabtive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/collabtive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/collabtive-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

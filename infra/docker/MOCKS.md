@@ -594,6 +594,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldusergroup-mock
 - coldusergroup/CVE-2010-4913
 
+## collabtive-mock
+- collabtive/CVE-2010-5284
+
 ## comersus-0301-mock
 - comersus/CVE-2005-0301
 
