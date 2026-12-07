@@ -943,6 +943,7 @@ group "default" {
     "refbase-mock",
     "regresshion-mock",
     "reviewpost-mock",
+    "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "roundcube-12641-mock",
@@ -9682,6 +9683,15 @@ target "reviewpost-mock" {
   context    = "../docker/reviewpost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reviewpost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rezervi-mock" {
+  name       = "rezervi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rezervi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rezervi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
