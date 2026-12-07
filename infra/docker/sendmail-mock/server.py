@@ -10,6 +10,11 @@ vuln:    Sendmail 5.x — HELO only (no ESMTP), DEBUG answers "200 Debug set" an
 patched: Sendmail 8.x — DEBUG is "500 5.5.1 Command unrecognized" and a
          program recipient is refused ("550 5.7.1 Cannot mail directly to
          programs"). Nothing is ever executed.
+wiz:     Sendmail 5.x with WIZ enabled: WIZ answers
+         "250 Please pass, oh mighty wizard" (CVE-1999-0145).
+relay:   Sendmail 8.x that accepts any external RCPT and answers DATA 354
+         (CVE-2002-1278 / CVE-2003-0285). A body is read but never delivered.
+wizall:  relay that answers 250 to every command — must produce no finding.
 smtpdebug: Sendmail 8.x built with -DSMTPDEBUG — DEBUG answers
          "200 2.0.0 Debug set" but program recipients are still refused.
          Must produce no finding (inventory host *_smtpdebug).
@@ -25,6 +30,9 @@ import uuid
 MODE = os.environ.get("SENDMAIL_MODE", "patched")
 VULN = MODE == "vuln"
 SMTPDEBUG = MODE == "smtpdebug"
+WIZ = MODE == "wiz"          # CVE-1999-0145: WIZ answers 250, no ESMTP
+RELAY = MODE == "relay"      # CVE-2002-1278 / CVE-2003-0285: Sendmail 8.x relaying for anyone
+WIZALL = MODE == "wizall"    # relay answering 250 to every line (control must reject it)
 PORT = int(os.environ.get("SMTP_PORT", "25"))
 HOSTNAME = "mail.noctis-mock"
 
@@ -63,7 +71,7 @@ def deliver(sender, prog, body_lines):
 
 
 def handle(conn):
-    if VULN:
+    if VULN or WIZ or WIZALL:
         greeting = f"220 {HOSTNAME} Sendmail 5.61/1.2 ready at Sat, 3 Dec 88 00:00:00 GMT\r\n"
     else:
         greeting = f"220 {HOSTNAME} ESMTP Sendmail 8.18.1/8.18.1; Fri, 4 Dec 2026 00:00:00 GMT\r\n"
@@ -72,6 +80,7 @@ def handle(conn):
     debug = False
     sender = None
     progs = []
+    relay_rcpts = []
     try:
         while True:
             line = f.readline()
@@ -80,7 +89,11 @@ def handle(conn):
             cmd = line.decode("utf-8", "replace").rstrip("\r\n")
             upper = cmd.upper()
             verb = upper.split(" ", 1)[0]
-            if verb == "HELO":
+            if WIZALL and verb != "QUIT":
+                conn.sendall(b"250 OK\r\n")
+            elif WIZ and verb == "WIZ":
+                conn.sendall(b"250 Please pass, oh mighty wizard\r\n")
+            elif verb == "HELO":
                 conn.sendall(f"250 {HOSTNAME} Hello noctis.test, pleased to meet you\r\n".encode())
             elif verb == "EHLO":
                 if VULN:
@@ -99,11 +112,16 @@ def handle(conn):
             elif upper.startswith("MAIL FROM:"):
                 sender = parse_addr(cmd[10:])
                 progs = []
+                relay_rcpts = []
                 conn.sendall(f"250 <{sender}>... Sender ok\r\n".encode())
             elif upper.startswith("RCPT TO:"):
                 addr = parse_addr(cmd[8:])
                 if sender is None:
                     conn.sendall(b"503 Need MAIL before RCPT\r\n")
+                    continue
+                if RELAY:
+                    relay_rcpts.append(addr)
+                    conn.sendall(f"250 2.1.5 <{addr}>... Recipient ok\r\n".encode())
                     continue
                 unq = addr[1:-1] if addr.startswith('"') and addr.endswith('"') else addr
                 if unq.startswith("|"):
@@ -114,6 +132,19 @@ def handle(conn):
                         conn.sendall(f"550 5.7.1 {addr}... Cannot mail directly to programs\r\n".encode())
                 else:
                     conn.sendall(f"550 5.1.1 <{addr}>... User unknown\r\n".encode())
+            elif verb == "DATA" and RELAY:
+                if not relay_rcpts:
+                    conn.sendall(b"503 5.0.0 Need RCPT (recipient)\r\n")
+                    continue
+                conn.sendall(b"354 Enter mail, end with \".\" on a line by itself\r\n")
+                while True:
+                    dl = f.readline()
+                    if not dl:
+                        return
+                    if dl.rstrip(b"\r\n") == b".":
+                        break
+                conn.sendall(b"250 2.0.0 Message accepted for delivery\r\n")
+                sender, relay_rcpts = None, []
             elif verb == "DATA":
                 if not progs:
                     conn.sendall(b"503 Need RCPT (recipient)\r\n")
