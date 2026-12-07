@@ -153,6 +153,7 @@ group "default" {
     "chamilo-mock",
     "checkpoint-mock",
     "chipmunk-guestbook-mock",
+    "chipmunk-pwngame-mock",
     "cis-manager-mock",
     "cisco-asa-mock",
     "cisco-ata-mock",
@@ -2654,6 +2655,15 @@ target "chipmunk-guestbook-mock" {
   context    = "../docker/chipmunk-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chipmunk-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chipmunk-pwngame-mock" {
+  name       = "chipmunk-pwngame-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chipmunk-pwngame-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chipmunk-pwngame-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
