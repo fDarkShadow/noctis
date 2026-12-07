@@ -3117,6 +3117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagull-mock
 - seagull/CVE-2010-3212
 
+## searchblox-3597-mock
+- searchblox/CVE-2013-3597
+
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
 

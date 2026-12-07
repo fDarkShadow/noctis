@@ -990,6 +990,7 @@ group "default" {
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "seagull-mock",
+    "searchblox-3597-mock",
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
     "sendcard-mock",
@@ -10136,6 +10137,15 @@ target "seagull-mock" {
   context    = "../docker/seagull-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagull-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "searchblox-3597-mock" {
+  name       = "searchblox-3597-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/searchblox-3597-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/searchblox-3597-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
