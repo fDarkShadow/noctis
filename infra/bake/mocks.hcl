@@ -305,6 +305,7 @@ group "default" {
     "drupal-7600-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
+    "e-xoopport-mock",
     "e107-mock",
     "easycafe-mock",
     "eclime-mock",
@@ -3975,6 +3976,15 @@ target "ds3-authserver-mock" {
   context    = "../docker/ds3-authserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ds3-authserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "e-xoopport-mock" {
+  name       = "e-xoopport-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/e-xoopport-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/e-xoopport-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
