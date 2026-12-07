@@ -172,6 +172,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
+## apache-tiles-mock
+- apache-tiles/CVE-2009-1275
+
 ## aphpkb-mock
 - aphpkb/CVE-2011-1546
 
