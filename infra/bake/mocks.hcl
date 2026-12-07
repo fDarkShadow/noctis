@@ -874,6 +874,7 @@ group "default" {
     "phpscheduleit-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
+    "phpthumb-mock",
     "phptraverse-mock",
     "phptroubleticket-mock",
     "phpunit-mock",
@@ -9060,6 +9061,15 @@ target "phpsurveyor-mock" {
   context    = "../docker/phpsurveyor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpsurveyor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpthumb-mock" {
+  name       = "phpthumb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpthumb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpthumb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
