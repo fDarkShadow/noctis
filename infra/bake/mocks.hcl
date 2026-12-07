@@ -252,6 +252,7 @@ group "default" {
     "devana-mock",
     "devoybb-mock",
     "digital-scribe-mock",
+    "direct-news-mock",
     "directory-manager-mock",
     "directory-php-mock",
     "discloser-mock",
@@ -3504,6 +3505,15 @@ target "digital-scribe-mock" {
   context    = "../docker/digital-scribe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/digital-scribe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "direct-news-mock" {
+  name       = "direct-news-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/direct-news-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/direct-news-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
