@@ -784,6 +784,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
 
+## direct-news-mock
+- direct-news/CVE-2010-1342
+
 ## directory-manager-mock
 - directory-manager/CVE-2001-1020
 
@@ -1215,6 +1218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freepbx/CVE-2012-4870
 - freepbx/CVE-2014-1903
 - freepbx/CVE-2014-7235
+
+## freephpblogsoftware-mock
+- freephpblogsoftware/CVE-2010-1978
 
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
@@ -1834,6 +1840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linksys-mock
 - linksys/CVE-2013-5122
+
+## littlephpgallery-mock
+- littlephpgallery/CVE-2010-4406
 
 ## livelycart-mock
 - livelycart/CVE-2015-5148

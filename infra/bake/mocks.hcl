@@ -253,6 +253,7 @@ group "default" {
     "devana-mock",
     "devoybb-mock",
     "digital-scribe-mock",
+    "direct-news-mock",
     "directory-manager-mock",
     "directory-php-mock",
     "discloser-mock",
@@ -383,6 +384,7 @@ group "default" {
     "freenac-mock",
     "freenas-mock",
     "freepbx-mock",
+    "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
     "freeswitch-mock",
     "freewebshop-mock",
@@ -581,6 +583,7 @@ group "default" {
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-mock",
+    "littlephpgallery-mock",
     "livelycart-mock",
     "livewire-mock",
     "livezilla-mock",
@@ -3516,6 +3519,15 @@ target "digital-scribe-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "direct-news-mock" {
+  name       = "direct-news-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/direct-news-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/direct-news-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "directory-manager-mock" {
   name       = "directory-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4674,6 +4686,15 @@ target "freepbx-mock" {
   context    = "../docker/freepbx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freepbx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freephpblogsoftware-mock" {
+  name       = "freephpblogsoftware-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freephpblogsoftware-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freephpblogsoftware-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6434,6 +6455,15 @@ target "linksys-mock" {
   context    = "../docker/linksys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "littlephpgallery-mock" {
+  name       = "littlephpgallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/littlephpgallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/littlephpgallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
