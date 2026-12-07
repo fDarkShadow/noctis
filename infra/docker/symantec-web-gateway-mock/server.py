@@ -21,8 +21,20 @@ CVE-2012-2957 (/spywall/languageTest.php, `language` include path):
   lfi_honeypot  serves the passwd content whatever `language` holds (FP trap).
   other modes   the script answers 200 without including anything.
 
-Only the commands the noctis feed sends are emulated (echo with $((a+b)),
-sleep N, wget/curl to the OOB URL); nothing is passed to a real shell.
+CVE-2012-0297 / CVE-2012-0299 (access-log poisoning via /spywall/releasenotes.php,
+`relfile` include path):
+  vuln     any request that doesn't match a known script is recorded verbatim
+           (self.path, undecoded) into an in-memory ACCESS_LOG; a releasenotes.php
+           relfile traversal ending in access_log scans ACCESS_LOG for the one PHP
+           statement the noctis feed can send (`<?="X".(A+B);?>`, the short echo
+           tag, which — unlike `<?php echo` — needs no whitespace, so the whole
+           statement is one HTTP request-line token) and prints its computed
+           output, i.e. runs the poisoned log as PHP.
+  patched  relfile holding ".." is rejected (403); nothing is logged or included.
+
+Only the commands/statements the noctis feeds send are emulated (echo with
+$((a+b)) or "X".(A+B), sleep N, wget/curl to the OOB URL); nothing is passed to
+a real shell or interpreter.
 """
 import os
 import re
@@ -36,6 +48,13 @@ from mocklib import serve  # provided by noctis/py-mock-base
 MODE = os.environ.get("SWG_MODE", "patched")
 PATH = "/spywall/pbcontrol.php"
 LANG_PATH = "/spywall/languageTest.php"
+RELNOTES_PATH = "/spywall/releasenotes.php"
+
+# In-memory stand-in for the server's access log: every request that falls
+# through to the final 404 branch is appended here, undecoded, exactly as a
+# real access log would record the raw request line.
+ACCESS_LOG = []
+POISON_RE = re.compile(r'<\?=\s*"([^"]*)"\.\((\d+)\+(\d+)\);\s*\?>')
 
 PASSWD = ("root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n"
           "www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n")
@@ -107,7 +126,17 @@ class Handler(BaseHTTPRequestHandler):
         if parts.path == LANG_PATH:
             self._language_test(parts)
             return
+        if parts.path == RELNOTES_PATH:
+            self._release_notes(parts)
+            return
         if parts.path != PATH:
+            # Unmatched request: record it into the access log, exactly like a
+            # real server logs every request whatever its outcome, then reply
+            # as before.
+            if MODE in ("vuln", "blind"):
+                ACCESS_LOG.append(self.path)
+                if len(ACCESS_LOG) > 200:
+                    del ACCESS_LOG[: len(ACCESS_LOG) - 200]
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
         params = {}
@@ -158,6 +187,36 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, "<br />\n<b>Warning</b>: include(%s.php): failed to open stream: "
                    "No such file or directory in <b>/var/www/html/spywall/languageTest.php</b> "
                    "on line <b>12</b><br />\n" % target.replace("<", ""))
+
+    def _release_notes(self, parts):
+        params = {}
+        for kv in parts.query.split("&"):
+            k, _, v = kv.partition("=")
+            params[unquote(k)] = unquote(v)
+        relfile = params.get("relfile", "")
+        if MODE == "patched":
+            if ".." in relfile:
+                self._send(403, "Access denied.", "text/plain")
+                return
+            self._send(200, "<html><body><h1>Release Notes</h1></body></html>")
+            return
+        if ".." not in relfile or not relfile.rstrip("/").endswith("access_log"):
+            self._send(200, "<br />\n<b>Warning</b>: include(%s): failed to open stream: "
+                       "No such file or directory in <b>/var/www/html/spywall/releasenotes.php</b> "
+                       "on line <b>9</b><br />\n" % relfile.replace("<", ""))
+            return
+        if MODE != "vuln":
+            # "blind" and any other non-"vuln" value: the log is included but
+            # holds nothing this mock treats as PHP — fail closed rather than
+            # guess at output. No noctis feed targets this branch.
+            self._send(200, "")
+            return
+        out = []
+        for raw in ACCESS_LOG:
+            m = POISON_RE.search(raw)
+            if m:
+                out.append(m.group(1) + str(int(m.group(2)) + int(m.group(3))))
+        self._send(200, "<html><body>" + "\n".join(out) + "</body></html>")
 
     def do_POST(self):
         self.do_GET()

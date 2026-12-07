@@ -21,6 +21,10 @@ PHPWT_MODE:
              empty page body, no form).
   reflect  — (TN) a fixed install whose template echoes the raw forum / msg values verbatim
              into the page (search title, hidden input, split field) without running them.
+core/editor.php?editor_insert_bottom=X — CVE-2006-6042 (<= 1.5.2, register_globals): include($editor_insert_bottom).
+  vuln: /proc/version (or /windows/win.ini when PHPWT_OS=win; PHPWT_OS=none = open_basedir, warning only) prints the file; any other path gives the PHP
+        "failed to open stream" warning; patched: the variable is ignored; reflect: echoes the raw value;
+        blanket: (TN) prints the kernel line for every value (honeypot / catch-all).
 PHPWT_DIR (default /phpwebthings) is where forum.php is served ("/" = web root).
 """
 import html
@@ -33,6 +37,11 @@ from mocklib import serve
 MODE = os.environ.get("PHPWT_MODE", "patched")
 BASE = os.environ.get("PHPWT_DIR", "/phpwebthings").rstrip("/")
 SCRIPT = BASE + "/forum.php"
+EDITOR = BASE + "/core/editor.php"
+WINDOWS = os.environ.get("PHPWT_OS", "") == "win"
+UNREADABLE = os.environ.get("PHPWT_OS", "") == "none"  # open_basedir: include() warns for every path
+KERNEL = "Linux version 5.15.0-91-generic (buildd@lcy02-amd64-045) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0) #101-Ubuntu SMP Tue Nov 14 13:30:08 UTC 2023"
+WININI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n"
 VERSION = "1.5.0" if MODE != "vuln" else "1.4"
 
 FORUMS = {1: "General discussion", 2: "Announcements"}
@@ -154,8 +163,25 @@ class Handler(BaseHTTPRequestHandler):
                 + "\" method=\"post\"><b>New subject: </b><input type=\"text\" name=\"subname\""
                 " value=\"" + title + "\" ></form>")
 
+    def editor(self, val):
+        if val is None or MODE == "patched":
+            return "<form name=\"editor\"><textarea name=\"text\"></textarea></form>"
+        if MODE == "reflect":
+            return "<div>editor_insert_bottom = " + html.escape(val) + "</div>"
+        if MODE == "blanket":
+            return "<pre>" + KERNEL + "</pre>"
+        real = "/windows/win.ini" if WINDOWS else "/proc/version"
+        if val == real and not UNREADABLE:
+            return "<pre>" + (WININI if WINDOWS else KERNEL) + "</pre>"
+        return ("<br />\n<b>Warning</b>:  main(" + val + "): failed to open stream: No such file or "
+                "directory in <b>/var/www/phpwebthings/core/editor.php</b> on line <b>57</b><br />")
+
     def do_GET(self):
         path, _, query = self.path.partition("?")
+        if path == EDITOR:
+            params = dict(urllib.parse.parse_qsl(query, keep_blank_values=True))
+            self._send(200, page(self.editor(params.get("editor_insert_bottom"))))
+            return
         if path != SCRIPT:
             self._send(404, "<html><body><h1>Not Found</h1></body></html>\n")
             return

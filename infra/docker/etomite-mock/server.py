@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
-"""Mock for CVE-2006-6048 — Etomite CMS index.php 'id' SQL injection (error echo).
+"""Etomite CMS mock — CVE-2006-6048 (index.php id parameter SQL injection).
 
-Etomite builds "... WHERE etomite_site_content.id = '<id>'" and, when the query
-fails, prints the statement in the page.
+index.php?id=<v> builds ... WHERE etomite_site_content.id = '<v>'. A failed query prints
+the statement and MySQL's error.
 
-ET_MODE:
-  vuln     — id spliced raw; a stray quote breaks the SQL and the statement is printed
-  patched  — id escaped (quote -> \\'): the query succeeds, no SQL error printed
-  escaped  — TN: statement echoed with the quote escaped by backslash
-  escape2  — TN: statement echoed with the quote doubled ('')
-  reflect  — TN: reflects the query string only (never prints a site_content statement)
-ET_DIR   — serve the application under a sub-directory (e.g. /etomite)
+ETOMITE_MODE:
+  vuln     unescaped id; syntax error on an odd number of quotes, EXTRACTVALUE evaluated (QoD 97).
+  vuln_old unescaped id, but no EXTRACTVALUE (MySQL 5.0): quote probe only (QoD 75).
+  patched  id escaped — never an error.
+  any      echoes statement + error for ANY quote, even a balanced pair (must stay clean).
 """
 import os
-import urllib.parse
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import urlsplit, parse_qs
+
 from mocklib import serve
 
-MODE = os.environ.get("ET_MODE", "patched")
-BASE = os.environ.get("ET_DIR", "").rstrip("/")
+MODE = os.environ.get("ETOMITE_MODE", "patched")
+DIRS = ("", "/etomite", "/cms")
+ERR = ("You have an error in your SQL syntax; check the manual that corresponds to your "
+       "MySQL server version for the right syntax to use near '%s' at line 1")
+XPATH = "XPATH syntax error: '~%d'"
+STMT = ("<b>Etomite encountered the following error</b><span id='sqlHolder'>SELECT * FROM "
+        "etomite_site_content WHERE etomite_site_content.id = '%s'</span></b>")
+XP = re.compile(r"extractvalue\(1,concat\(0x7e,(\d+)\*(\d+)\)\)", re.I)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -35,24 +41,21 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        url = urllib.parse.urlsplit(self.path)
-        if url.path not in (BASE + "/index.php", BASE + "/"):
+        u = urlsplit(self.path)
+        if not any(u.path == d + "/index.php" for d in DIRS):
             return self._send(404, "Not found")
-        q = urllib.parse.parse_qs(url.query, keep_blank_values=True)
-        pid = q.get("id", ["1"])[0]
-        if MODE == "reflect":
-            return self._send(200, "<html><body>You asked for: " + url.query + "</body></html>")
-        if MODE == "vuln" and "'" in pid:
-            sql = "SELECT sc.* FROM etomite_site_content sc WHERE etomite_site_content.id = '" + pid + "'"
-            return self._send(200, "<html><body><b>Etomite parse error</b><br>"
-                              "<span id='sqlHolder'>" + sql + "</span></b></body></html>")
-        if MODE in ("escaped", "escape2"):
-            esc = pid.replace("'", "\\'" if MODE == "escaped" else "''")
-            return self._send(200, "<html><body><b>Etomite parse error</b><br>"
-                              "<span id='sqlHolder'>SELECT 1 FROM etomite_site_content WHERE etomite_site_content.id = '" + esc + "'</span></body></html>")
-        if MODE == "patched":
-            pid = pid.replace("'", "\\'")
-        return self._send(200, "<html><body><h1>Etomite</h1><p>Page " + ("1" if pid == "1" else "not found") + "</p></body></html>")
+        v = parse_qs(u.query, keep_blank_values=True).get("id", [""])[0]
+        page = "<html><body>%s</body></html>"
+        if MODE in ("vuln", "vuln_old"):
+            m = XP.search(v)
+            if m and MODE == "vuln":
+                err = XPATH % (int(m.group(1)) * int(m.group(2)))
+                return self._send(200, page % (err + STMT % v))
+            if v.count("'") % 2 == 1:
+                return self._send(200, page % (ERR % v + STMT % v))
+        if MODE == "any" and "'" in v:
+            return self._send(200, page % (ERR % v + STMT % v))
+        return self._send(200, "<html><body><h1>Etomite page</h1></body></html>")
 
 
 if __name__ == "__main__":

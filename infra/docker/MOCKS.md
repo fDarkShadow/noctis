@@ -170,6 +170,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-modssl-mock
 - apache-httpd/CVE-2001-1379
 - apache-httpd/CVE-2004-0700
+- apache-httpd/CVE-2004-0940
 
 ## aphpkb-mock
 - aphpkb/CVE-2011-1546
@@ -1165,6 +1166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## free-articles-directory-mock
 - free-articles-directory/CVE-2006-1350
 
+## free-directory-script-mock
+- free-directory-script/CVE-2008-6305
+
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
@@ -1205,6 +1209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fuzzylime-cms-mock
 - fuzzylime-cms/CVE-2008-5291
 - fuzzylime-cms/CVE-2009-2176
+
+## gallery-mock
+- gallery/CVE-2008-5296
 
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
@@ -2044,6 +2051,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mssql-mock
 - mssql/CVE-2000-1209
 - mssql/mssql-default-credentials
+- wincc/CVE-2010-2772
 
 ## mybb-4569-mock
 - mybb/CVE-2011-4569
@@ -2644,6 +2652,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpwebgallery/CVE-2008-4702
 
 ## phpwebthings-mock
+- phpwebthings/CVE-2006-6042
 - phpwebthings/forum-sqli
 
 ## phpwiki-mock
@@ -2896,6 +2905,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sendmail-mock
 - sendmail/CVE-1999-0095
 - sendmail/CVE-1999-0145
+- sendmail/sendmail-mail-relay
 
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
@@ -3202,6 +3212,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - symantec-sepm/CVE-2014-3437
 
 ## symantec-web-gateway-mock
+- symantec-web-gateway/CVE-2012-0297
 - symantec-web-gateway/CVE-2012-2953
 - symantec-web-gateway/CVE-2012-2957
 
