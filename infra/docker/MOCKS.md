@@ -1190,6 +1190,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php-fi/mlog-mylog-file-read
 - php-nuke/CVE-2001-0320
 - servu/CVE-2024-28995
+- sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
 - vigorconnect/CVE-2021-20123
 - webnms/CVE-2016-6601
@@ -3469,6 +3470,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - syntax-desktop/CVE-2009-0448
 
 ## sysaid-mock
+- sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
 
 ## taifajobs-mock
