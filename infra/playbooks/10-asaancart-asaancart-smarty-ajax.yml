@@ -1,0 +1,10 @@
+---
+- name: "CVE-2012-5331 / CVE-2012-5330 — asaanCart smarty_ajax page parameter file inclusion and XSS"
+  hosts: asaancart_smarty_ajax
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2012-5331"
+    expected_cves: ["CVE-2012-5331", "CVE-2012-5330"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/asaancart/asaancart-smarty-ajax.yaml"
+  roles:
+    - common_docker
