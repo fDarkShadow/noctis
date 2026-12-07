@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""SysAid Help Desk mock — CVE-2015-2996 (getGfiUpgradeFile path traversal).
+"""SysAid Help Desk mock — CVE-2015-2996 (getGfiUpgradeFile path traversal)
+and CVE-2015-2995 (unauthenticated POST to /rdslogs accepted in vuln mode, 401 when patched).
 
 SYSAID_MODE=vuln     getGfiUpgradeFile joins the `fileName` parameter onto its
                      upgrade directory without canonicalising it, so a `../`
@@ -82,6 +83,17 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "<html><body>Not found</body></html>")
 
     def do_POST(self):
+        parts = urlsplit(self.path)
+        # CVE-2015-2995: rdslogs servlet writes the POST body without authentication
+        if parts.path == CONTEXT + "/rdslogs":
+            length = int(self.headers.get("Content-Length") or 0)
+            if length:
+                self.rfile.read(length)
+            if VULN_MODE:
+                self._send(200, "")
+            else:
+                self._send(401, "<html><body>Unauthorized</body></html>")
+            return
         self.do_GET()
 
 
