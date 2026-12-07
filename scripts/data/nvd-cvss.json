@@ -1892,5 +1892,7 @@
   "CVE-2010-1927": {"primary":[],"secondary":[]},
   "CVE-2010-0948": {"primary":[],"secondary":[]},
   "CVE-2010-1928": {"primary":[],"secondary":[]},
-  "CVE-2010-1934": {"primary":[],"secondary":[]}
+  "CVE-2010-1934": {"primary":[],"secondary":[]},
+  "CVE-2010-1946": {"primary":[],"secondary":[]},
+  "CVE-2010-1947": {"primary":[],"secondary":[]}
 }
