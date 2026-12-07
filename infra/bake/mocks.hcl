@@ -724,6 +724,7 @@ group "default" {
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
+    "nodesforum-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -756,6 +757,7 @@ group "default" {
     "open-web-analytics-mock",
     "openbb-mock",
     "opencart-mock",
+    "opencatalogue-mock",
     "opendocman-mock",
     "openemr-0991-mock",
     "openemr-2115-mock",
@@ -878,6 +880,7 @@ group "default" {
     "phpscheduleit-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
+    "phpthumb-mock",
     "phptraverse-mock",
     "phptroubleticket-mock",
     "phpunit-mock",
@@ -7724,6 +7727,15 @@ target "nisd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nodesforum-mock" {
+  name       = "nodesforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nodesforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nodesforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nostromo-0751-mock" {
   name       = "nostromo-0751-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8007,6 +8019,15 @@ target "opencart-mock" {
   context    = "../docker/opencart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencatalogue-mock" {
+  name       = "opencatalogue-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencatalogue-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencatalogue-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9100,6 +9121,15 @@ target "phpsurveyor-mock" {
   context    = "../docker/phpsurveyor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpsurveyor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpthumb-mock" {
+  name       = "phpthumb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpthumb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpthumb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
