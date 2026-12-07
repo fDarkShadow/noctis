@@ -807,6 +807,7 @@ group "default" {
     "oracle-9ias-xsql-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
+    "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
@@ -8504,6 +8505,15 @@ target "oracle-forms-mock" {
   context    = "../docker/oracle-forms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-forms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-iplanet-mock" {
+  name       = "oracle-iplanet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-iplanet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-iplanet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
