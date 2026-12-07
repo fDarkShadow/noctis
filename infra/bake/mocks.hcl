@@ -118,6 +118,7 @@ group "default" {
     "bizdb-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "bloggeruniverse-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "boa-camera-mock",
@@ -222,6 +223,7 @@ group "default" {
     "cpanel-whm-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
+    "crawltrack-mock",
     "cre-loaded-mock",
     "creasito-mock",
     "crestron-airmedia-3929-mock",
@@ -1174,6 +1176,7 @@ group "default" {
     "vnc-mock",
     "vsftpd-mock",
     "vtiger-crm-3822-mock",
+    "vtiger-crm-3910-mock",
     "vtiger-crm-mock",
     "vtls-virtua-mock",
     "vxworks-wdb-mock",
@@ -1276,6 +1279,7 @@ group "default" {
     "yealink-mock",
     "yii2-mock",
     "yusasp-asset-manager-mock",
+    "zabbix-4498-mock",
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
@@ -2348,6 +2352,15 @@ target "blackjumbodog-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bloggeruniverse-mock" {
+  name       = "bloggeruniverse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bloggeruniverse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bloggeruniverse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bluedragon-5370-mock" {
   name       = "bluedragon-5370-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3275,6 +3288,15 @@ target "craftcms-mock" {
   context    = "../docker/craftcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/craftcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "crawltrack-mock" {
+  name       = "crawltrack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crawltrack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crawltrack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11755,6 +11777,15 @@ target "vtiger-crm-3822-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vtiger-crm-3910-mock" {
+  name       = "vtiger-crm-3910-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-crm-3910-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-crm-3910-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vtiger-crm-mock" {
   name       = "vtiger-crm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12668,6 +12699,15 @@ target "yusasp-asset-manager-mock" {
   context    = "../docker/yusasp-asset-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yusasp-asset-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zabbix-4498-mock" {
+  name       = "zabbix-4498-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-4498-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-4498-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
