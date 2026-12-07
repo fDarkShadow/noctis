@@ -744,6 +744,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
 
+## db2-monitoring-console-mock
+- db2-monitoring-console/CVE-2008-7130
+
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 

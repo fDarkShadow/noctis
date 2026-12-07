@@ -240,6 +240,7 @@ group "default" {
     "dasan-gpon-10562-mock",
     "datalife-1412-mock",
     "datum-psm-mock",
+    "db2-monitoring-console-mock",
     "dd-wrt-mock",
     "delegate-mock",
     "deluxebb-mock",
@@ -3382,6 +3383,15 @@ target "datum-psm-mock" {
   context    = "../docker/datum-psm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datum-psm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "db2-monitoring-console-mock" {
+  name       = "db2-monitoring-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db2-monitoring-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db2-monitoring-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
