@@ -159,6 +159,7 @@ group "default" {
     "cisco-rv-mock",
     "cisco-smart-install-mock",
     "cisco-ucs-mock",
+    "cisco-unity-express-mock",
     "cisco-vsm-mock",
     "cisco-wsma-mock",
     "citrix-nfuse-mock",
@@ -2625,6 +2626,15 @@ target "cisco-ucs-mock" {
   context    = "../docker/cisco-ucs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ucs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-unity-express-mock" {
+  name       = "cisco-unity-express-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-unity-express-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-unity-express-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

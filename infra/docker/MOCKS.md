@@ -497,6 +497,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ucs-mock
 - cisco-ucs/cisco-ucs-manager-shellshock
 
+## cisco-unity-express-mock
+- cisco-unity-express/CVE-2013-1114
+
 ## cisco-vsm-mock
 - cisco-vsm/CVE-2013-3429
 
