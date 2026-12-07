@@ -1121,6 +1121,7 @@ group "default" {
     "tikiwiki-34111-mock",
     "tikiwiki-4602-mock",
     "tinx-cms-mock",
+    "tinybb-mock",
     "tinyweb-mock",
     "tomcat-0682-mock",
     "tomcat-12615-mock",
@@ -11288,6 +11289,15 @@ target "tinx-cms-mock" {
   context    = "../docker/tinx-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinx-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinybb-mock" {
+  name       = "tinybb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinybb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinybb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
