@@ -1095,6 +1095,7 @@ group "default" {
     "superset-mock",
     "suse-sdbsearch-mock",
     "symantec-epm-mock",
+    "symantec-message-filter-mock",
     "symantec-sepm-mock",
     "symantec-web-gateway-mock",
     "synology-6955-mock",
@@ -11069,6 +11070,15 @@ target "symantec-epm-mock" {
   context    = "../docker/symantec-epm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-epm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "symantec-message-filter-mock" {
+  name       = "symantec-message-filter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-message-filter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-message-filter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
