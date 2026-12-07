@@ -900,6 +900,7 @@
   "oracle-9ias/mod-plsql-no-dad-xss.yaml": "7407ba55e134b39bbe52f33350a06d8847ca0519dcfa5dc2e3d432dfb9d6a32c",
   "oracle-ebs/CVE-2017-3549.yaml": "027d34e4a7064785abce29ee947193c37520517e08c95bc6d46c4603dd97c29f",
   "oracle-forms/CVE-2014-4278.yaml": "fb1f231bd91d422062c2835a53cf395f972ca838ceb5ed2bb1a71f6d30ad1cb9",
+  "oracle-iplanet/CVE-2012-0516.yaml": "686fade5a9f7eff684d291b11f6471087d3fee2756dc54ff96ebbb02f7c6ea02",
   "oracle-jsp/oracle-jsp-jserv-path-translation.yaml": "8675098a640c35a46f193c7cbcb1d31af4e953d5d242168f464cc718dcf2e5e6",
   "oracle-oam/CVE-2021-35587.yaml": "17b1b6f9e622be777dcbdba2d934732605bcd53c8fac5ef09d4af7b61eb4e973",
   "oracle-reports/CVE-2012-3152.yaml": "f301b89876b079a00112e67351920575d8ad98578acadee1b5284e6fc16c2c51",
