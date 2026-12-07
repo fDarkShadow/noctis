@@ -1026,6 +1026,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exchange-xexch50-mock
 - exchange/CVE-2003-0714
 
+## exhibit-engine-mock
+- exhibit-engine/CVE-2006-7184
+
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
 
