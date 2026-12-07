@@ -987,6 +987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - e107/CVE-2008-4786
 - e107/CVE-2010-2099
 
+## ea-gbook-mock
+- ea-gbook/CVE-2009-5095
+
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
@@ -1145,6 +1148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## f3site-mock
 - f3site/CVE-2009-4435
+
+## family-connections-mock
+- family-connections/CVE-2011-5130
 
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
@@ -2471,6 +2477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openssl-heartbleed-mock
 - openssl/CVE-2014-0160
 
+## opensso-mock
+- opensso/CVE-2010-4444
+
 ## openurgence-vaccin-mock
 - openurgence-vaccin/CVE-2010-1466
 - openurgence-vaccin/CVE-2010-1467
@@ -2662,6 +2671,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-fpm-mock
 - php-fpm/CVE-2019-11043
+
+## php-fusion-0512-mock
+- php-fusion/CVE-2011-0512
 
 ## php-fusion-1803-mock
 - php-fusion/CVE-2013-1803
