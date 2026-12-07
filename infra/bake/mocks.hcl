@@ -443,6 +443,7 @@ group "default" {
     "grafana-26148-mock",
     "grafana-mock",
     "grandstream-telnet-mock",
+    "graphite-mock",
     "gravityboardx-mock",
     "greenbone-gsad-mock",
     "greenbone-omp-mock",
@@ -5272,6 +5273,15 @@ target "grandstream-telnet-mock" {
   context    = "../docker/grandstream-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grandstream-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "graphite-mock" {
+  name       = "graphite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/graphite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/graphite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
