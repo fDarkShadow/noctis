@@ -854,6 +854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlxspot-mock
 - dlxspot/dlxspot-verify-sqli-login-bypass
 
+## dm-filemanager-mock
+- dm-filemanager/CVE-2009-2399
+
 ## dmanager-mock
 - dmanager/CVE-2010-0612
 
