@@ -157,6 +157,7 @@ group "default" {
     "checkpoint-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
+    "chyrp-mock",
     "cis-manager-mock",
     "cisco-asa-mock",
     "cisco-ata-mock",
@@ -2704,6 +2705,15 @@ target "chipmunk-pwngame-mock" {
   context    = "../docker/chipmunk-pwngame-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chipmunk-pwngame-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chyrp-mock" {
+  name       = "chyrp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chyrp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chyrp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
