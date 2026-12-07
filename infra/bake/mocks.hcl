@@ -953,6 +953,7 @@ group "default" {
     "samsung-printer-snmp-mock",
     "samsung-srn-mock",
     "sangoma-nsc-mock",
+    "santafox-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "schneider-quantum-ftp-mock",
@@ -9764,6 +9765,15 @@ target "sangoma-nsc-mock" {
   context    = "../docker/sangoma-nsc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sangoma-nsc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "santafox-mock" {
+  name       = "santafox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/santafox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/santafox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
