@@ -927,6 +927,7 @@
   "outreach-project-tool/CVE-2009-4082.yaml": "8e32823cc5b425ba2cd26a87197902166768771d51762d0a2f1fcc2dc42c6489",
   "owncloud-graphapi/CVE-2023-49103.yaml": "7bac54d80d7721dc86f2a8c59853dcd1253a59b7746f444fe9ea5d8d4ba89474",
   "owncloud/CVE-2012-2269.yaml": "bbb2882731366da619f7d8089669b83af25363472cfde6712b504f6c1e3379b6",
+  "pagekit/CVE-2014-8070.yaml": "29cfaf86212df11c35ad9334e2b7f4090ff03bc0ee0809dbff44c7e8a6f5579e",
   "pandora-fms/CVE-2010-4278.yaml": "5af3a47856e578d5be27dce0e784bfd4e3c0e8bb05d41a9fe3b12c9af871e9d9",
   "pandora-fms/CVE-2014-125115.yaml": "5a5afc72b53d8aa25aec8dea46615c02c41fe89bfe76b96180ef75109bcffd6e",
   "panos/CVE-2016-3657.yaml": "c5800e40bacead6b8df3823fe521ddf27a6af60dd5c73054295e3584019f0aee",
