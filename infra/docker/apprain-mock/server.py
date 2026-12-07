@@ -40,6 +40,12 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 # Fingerprint page (both modes) / patched: appRain profile, no marker.
                 self._send(200, "<html><body>%s</body></html>" % FINGERPRINT)
+        # CVE-2012-1153: admin landing page fingerprints appRain (both modes);
+        # the Uploadify handler exists only in vuln mode (empty body, no file part).
+        elif p.startswith("/admin/system"):
+            self._send(200, "<html><body>%s</body></html>" % FINGERPRINT)
+        elif VULN_MODE and p == "/webroot/addons/uploadify/uploadify.php":
+            self._send(200, "", "text/plain")
         else:
             self._send(404, "<html><body>404 Not Found</body></html>")
 

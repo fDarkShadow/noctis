@@ -204,6 +204,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apprain-mock
 - apprain/CVE-2011-5228
+- apprain/CVE-2012-1153
 
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
@@ -544,6 +545,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ucs-mock
 - cisco-ucs/cisco-ucs-manager-shellshock
+
+## cisco-unity-express-mock
+- cisco-unity-express/CVE-2013-1114
 
 ## cisco-vsm-mock
 - cisco-vsm/CVE-2013-3429
@@ -3116,6 +3120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagull-mock
 - seagull/CVE-2010-3212
 
+## searchblox-3597-mock
+- searchblox/CVE-2013-3597
+
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
 
@@ -3437,6 +3444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-epm-mock
 - symantec-sepm/CVE-2013-5014
 
+## symantec-message-filter-mock
+- symantec-message-filter/CVE-2012-0300
+
 ## symantec-sepm-mock
 - symantec-sepm/CVE-2014-3437
 
@@ -3633,6 +3643,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## typo3-mock
 - typo3/CVE-2005-4875
+- typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
 
 ## uaepd-mock
@@ -4114,6 +4125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zimbra-mock
 - zimbra/CVE-2024-45519
+
+## ziproxy-2350-mock
+- ziproxy/CVE-2010-2350
 
 ## ziproxy-mock
 - ziproxy/CVE-2010-1513
