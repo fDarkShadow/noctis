@@ -1166,6 +1166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## free-articles-directory-mock
 - free-articles-directory/CVE-2006-1350
 
+## free-directory-script-mock
+- free-directory-script/CVE-2008-6305
+
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
