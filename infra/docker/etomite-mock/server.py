@@ -6,7 +6,9 @@ fails, prints the statement in the page.
 
 ET_MODE:
   vuln     — id spliced raw; a stray quote breaks the SQL and the statement is printed
-  patched  — id escaped (quote -> \\'): no SQL error, the page is a plain 404 page
+  patched  — id escaped (quote -> \\'): the query succeeds, no SQL error printed
+  escaped  — TN: statement echoed with the quote escaped by backslash
+  escape2  — TN: statement echoed with the quote doubled ('')
   reflect  — TN: reflects the query string only (never prints a site_content statement)
 ET_DIR   — serve the application under a sub-directory (e.g. /etomite)
 """
@@ -44,6 +46,10 @@ class Handler(BaseHTTPRequestHandler):
             sql = "SELECT sc.* FROM etomite_site_content sc WHERE etomite_site_content.id = '" + pid + "'"
             return self._send(200, "<html><body><b>Etomite parse error</b><br>"
                               "<span id='sqlHolder'>" + sql + "</span></b></body></html>")
+        if MODE in ("escaped", "escape2"):
+            esc = pid.replace("'", "\\'" if MODE == "escaped" else "''")
+            return self._send(200, "<html><body><b>Etomite parse error</b><br>"
+                              "<span id='sqlHolder'>SELECT 1 FROM etomite_site_content WHERE etomite_site_content.id = '" + esc + "'</span></body></html>")
         if MODE == "patched":
             pid = pid.replace("'", "\\'")
         return self._send(200, "<html><body><h1>Etomite</h1><p>Page " + ("1" if pid == "1" else "not found") + "</p></body></html>")
