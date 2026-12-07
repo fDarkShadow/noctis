@@ -325,6 +325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bigforum-mock
+- bigforum/CVE-2010-0948
+
 ## bigip-22986-mock
 - bigip/CVE-2021-22986
 
@@ -1554,6 +1557,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
 
+## irokez-cms-mock
+- irokez-cms/CVE-2009-4982
+
 ## iscripts-autohoster-mock
 - iscripts-autohoster/CVE-2013-7190
 
@@ -1755,6 +1761,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jupyter-mock
 - general/jupyter-no-auth
+
+## justvisual-mock
+- justvisual/CVE-2010-1268
 
 ## jv2-folder-gallery-mock
 - jv2-folder-gallery/CVE-2010-2127
@@ -2105,6 +2114,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-mock
 - moodle/CVE-2009-4297
 - moodle/moodle-1-4-2-multiple-vulnerabilities
+- moodle/moodle-1-9-9-xss-csrf
 
 ## movabletype-mock
 - movabletype/CVE-2013-0209
@@ -2349,6 +2359,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oneorzero-mock
 - oneorzero/CVE-2011-4215
 
+## online-grades-mock
+- online-grades/CVE-2009-2037
+
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
@@ -2383,6 +2396,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openforum-mock
 - openforum/CVE-2008-7066
+
+## openmairie-openannuaire-mock
+- openmairie-openannuaire/CVE-2010-1920
+- openmairie-openannuaire/CVE-2010-1921
 
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
@@ -2611,6 +2628,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-inventory-mock
 - php-inventory/CVE-2009-4597
+
+## php-microcms-mock
+- php-microcms/CVE-2010-3480
 
 ## php-nuke-1481-mock
 - php-nuke/CVE-2011-1481

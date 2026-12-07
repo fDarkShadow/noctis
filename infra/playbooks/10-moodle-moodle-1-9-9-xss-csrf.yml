@@ -1,0 +1,10 @@
+---
+- name: "moodle-1-9-9-xss-csrf — moodle"
+  hosts: moodle_1_9_9_xss_csrf
+  gather_facts: false
+  vars:
+    cve_id: "moodle-1-9-9-xss-csrf"
+    expected_cves: ["CVE-2010-2228", "CVE-2010-2229", "CVE-2010-2230", "CVE-2010-2231"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moodle/moodle-1-9-9-xss-csrf.yaml"
+  roles:
+    - common_docker
