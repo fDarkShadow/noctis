@@ -795,6 +795,7 @@
   "nfs-utils/rpc-statd-format-string.yaml": "50a775ae2622d89609046e548095da7f223e7fe00d7659d1c5b8e7faa72e35f8",
   "nostromo/CVE-2011-0751.yaml": "0a5182f6ee9c82f7d7c362f1df867e1b0b66dc805d15b02dcc552482293c2a7f",
   "nostromo/CVE-2019-16278.yaml": "7c2b2f0c6b22a36cb5a89dae8f7ceba9b0f410f1017bdc55e52f884abd632bc9",
+  "notftp/CVE-2009-1407.yaml": "19359c7f797a224b4f27216fbce3fcd6040dad1920fad46a907f213ae5427e87",
   "novell-file-reporter/nfragent-file-read.yaml": "a846bdad7cc426fba2d55fadd0dcfe385cf9d9adf40b6017181f68bfe30cbd8d",
   "novell-groupwise/CVE-2001-1195.yaml": "d9605d3d50a7238fb7810bd3997dc70049d4afead67a74483b2817ad6fcc3783",
   "novell-groupwise/CVE-2014-0600.yaml": "107dcc91877a109caaa2026c2f90a002f087ad40ba6167fac1191a1dc32e8869",
