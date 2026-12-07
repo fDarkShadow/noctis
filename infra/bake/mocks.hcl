@@ -218,6 +218,7 @@ group "default" {
     "craftcms-56145-mock",
     "craftcms-mock",
     "cre-loaded-mock",
+    "creasito-mock",
     "crestron-airmedia-3929-mock",
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
@@ -445,6 +446,7 @@ group "default" {
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
     "honeywell-xlweb-ftp-mock",
+    "horde-3077-mock",
     "horde-backdoor-0209-mock",
     "horde-imp-mock",
     "horde-mock",
@@ -489,6 +491,7 @@ group "default" {
     "invision-power-board-mock",
     "invohost-mock",
     "ipmi-mock",
+    "irokez-cms-mock",
     "iscripts-autohoster-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -553,6 +556,7 @@ group "default" {
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "jupyter-mock",
+    "justvisual-mock",
     "jv2-folder-gallery-mock",
     "kace-mock",
     "kaltura-mock",
@@ -746,6 +750,7 @@ group "default" {
     "ofbiz-mock",
     "oim-mock",
     "oneorzero-mock",
+    "online-grades-mock",
     "op5-monitor-mock",
     "open-ftpd-mock",
     "open-web-analytics-mock",
@@ -831,6 +836,7 @@ group "default" {
     "php-fusion-4889-mock",
     "php-fusion-mock",
     "php-inventory-mock",
+    "php-microcms-mock",
     "php-nuke-1481-mock",
     "php-nuke-2001-1032-mock",
     "php-nuke-mock",
@@ -3210,6 +3216,15 @@ target "cre-loaded-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "creasito-mock" {
+  name       = "creasito-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/creasito-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/creasito-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "crestron-airmedia-3929-mock" {
   name       = "crestron-airmedia-3929-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5240,6 +5255,15 @@ target "honeywell-xlweb-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "horde-3077-mock" {
+  name       = "horde-3077-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-3077-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-3077-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "horde-backdoor-0209-mock" {
   name       = "horde-backdoor-0209-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5628,6 +5652,15 @@ target "ipmi-mock" {
   context    = "../docker/ipmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipmi-mock:${variant}"]
+}
+
+target "irokez-cms-mock" {
+  name       = "irokez-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/irokez-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/irokez-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "iscripts-autohoster-mock" {
@@ -6195,6 +6228,15 @@ target "jupyter-mock" {
   context    = "../docker/jupyter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jupyter-mock:${variant}"]
+}
+
+target "justvisual-mock" {
+  name       = "justvisual-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/justvisual-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/justvisual-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jv2-folder-gallery-mock" {
@@ -7912,6 +7954,15 @@ target "oneorzero-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "online-grades-mock" {
+  name       = "online-grades-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/online-grades-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/online-grades-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "op5-monitor-mock" {
   name       = "op5-monitor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8670,6 +8721,15 @@ target "php-inventory-mock" {
   context    = "../docker/php-inventory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-microcms-mock" {
+  name       = "php-microcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-microcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-microcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
