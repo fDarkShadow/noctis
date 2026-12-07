@@ -1135,6 +1135,7 @@
   "suse-sdb/CVE-2001-1130.yaml": "a8b578a7ebeee4143651d8b78ce73a30dc79c109bbff12ecdb326d63118c8ae3",
   "symantec-sepm/CVE-2013-5014.yaml": "2b044eb43bdd5a8618d23814622e8c8ee9fcb245945515e3611370ca81f39b76",
   "symantec-sepm/CVE-2014-3437.yaml": "25be51315b8c0326d65f617ff13c317e3abb028a3c0191f925c2ab1dc17fa164",
+  "symantec-web-gateway/CVE-2012-0297.yaml": "85c2d9739b4301a08e8b17adf4e8e90c5fa3d4b80a34d5b74341dbab168caea7",
   "symantec-web-gateway/CVE-2012-2953.yaml": "c5c1ae5447da1f0fc115ad33a219bd69fe6444d340c4d5f7ef48fa20501400f9",
   "symantec-web-gateway/CVE-2012-2957.yaml": "3ebf48aa5b4793ab1f43df6a7c68269017d54c89146d9914e02c0c90dfb46514",
   "synology/CVE-2013-6955.yaml": "821b8aaf426a1f6276752caa39c63535fde6b0337c505e8c5de2b59061c6b4cb",
