@@ -91,6 +91,7 @@ group "default" {
     "awcm-mock",
     "awstats-mock",
     "awstats-totals-mock",
+    "axdcms-mock",
     "axis-camera-mock",
     "axis2-mock",
     "babygekko-mock",
@@ -153,6 +154,7 @@ group "default" {
     "chamilo-mock",
     "checkpoint-mock",
     "chipmunk-guestbook-mock",
+    "chipmunk-pwngame-mock",
     "chyrp-mock",
     "cis-manager-mock",
     "cisco-asa-mock",
@@ -1089,6 +1091,7 @@ group "default" {
     "taskfreak-mock",
     "tautulli-mock",
     "tbk-dvr-mock",
+    "tcexam-mock",
     "tcpdb-mock",
     "tcwphpalbum-mock",
     "teamcity-27199-mock",
@@ -1171,6 +1174,7 @@ group "default" {
     "vnc-mock",
     "vsftpd-mock",
     "vtiger-crm-3822-mock",
+    "vtiger-crm-3910-mock",
     "vtiger-crm-mock",
     "vtls-virtua-mock",
     "vxworks-wdb-mock",
@@ -1273,6 +1277,7 @@ group "default" {
     "yealink-mock",
     "yii2-mock",
     "yusasp-asset-manager-mock",
+    "zabbix-4498-mock",
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
@@ -1292,6 +1297,7 @@ group "default" {
     "zimbra-9621-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
+    "ziproxy-mock",
     "zookeeper-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
@@ -2103,6 +2109,15 @@ target "awstats-totals-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "axdcms-mock" {
+  name       = "axdcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axdcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axdcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "axis-camera-mock" {
   name       = "axis-camera-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2654,6 +2669,15 @@ target "chipmunk-guestbook-mock" {
   context    = "../docker/chipmunk-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chipmunk-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chipmunk-pwngame-mock" {
+  name       = "chipmunk-pwngame-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chipmunk-pwngame-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chipmunk-pwngame-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10994,6 +11018,15 @@ target "tbk-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tcexam-mock" {
+  name       = "tcexam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcexam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcexam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tcpdb-mock" {
   name       = "tcpdb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11721,6 +11754,15 @@ target "vtiger-crm-3822-mock" {
   context    = "../docker/vtiger-crm-3822-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtiger-crm-3822-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vtiger-crm-3910-mock" {
+  name       = "vtiger-crm-3910-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-crm-3910-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-crm-3910-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12640,6 +12682,15 @@ target "yusasp-asset-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "zabbix-4498-mock" {
+  name       = "zabbix-4498-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-4498-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-4498-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "zabbix-mock" {
   name       = "zabbix-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12808,6 +12859,15 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
+}
+
+target "ziproxy-mock" {
+  name       = "ziproxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ziproxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ziproxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "zookeeper-mock" {
