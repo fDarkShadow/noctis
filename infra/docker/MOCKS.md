@@ -2105,6 +2105,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-mock
 - moodle/CVE-2009-4297
 - moodle/moodle-1-4-2-multiple-vulnerabilities
+- moodle/moodle-1-9-9-xss-csrf
 
 ## movabletype-mock
 - movabletype/CVE-2013-0209
