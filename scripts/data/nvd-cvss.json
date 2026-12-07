@@ -224,6 +224,7 @@
   "CVE-2008-4348": {"primary":[],"secondary":[]},
   "CVE-2009-0730": {"primary":[],"secondary":[]},
   "CVE-2009-2608": {"primary":[],"secondary":[]},
+  "CVE-2010-1351": {"primary":[],"secondary":[]},
   "CVE-2010-2772": {"primary":[7.8],"secondary":[]},
   "CVE-2010-2854": {"primary":[],"secondary":[]},
   "CVE-2010-2855": {"primary":[],"secondary":[]},
