@@ -467,6 +467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## carello-mock
 - carello/carello-vbexe-command-execution
 
+## cart32-mock
+- cart32/CVE-2004-0675
+
 ## cassandra-mock
 - general/cassandra-no-auth
 
