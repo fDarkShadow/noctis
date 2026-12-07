@@ -984,6 +984,7 @@
   "qnap-qts/CVE-2023-47218.yaml": "96cb39c8523708370d58fece98e5a6da4f767e920a5d49f42f2edbe2b9d1ae77",
   "quantum/quantum-scalar-lfi.yaml": "66281baf26254ec5ba95d7a4aeeb5d945a38ea999b55e04eeffd7d8288cc7744",
   "quicksilver-forums/CVE-2008-7064.yaml": "95562de5b64c594b40ef374a93ec1ce64c4793c0f678d779f78a53f1b93cbe0b",
+  "quixplorer/CVE-2009-1911.yaml": "de8d872581d8e06c6cd120c7d2aca58cb5b9064a55487c5546d74feff8e99667",
   "quixplorer/CVE-2011-5005.yaml": "be1ca637f76a9ff8e8c8920978a91571da20a2b73a5ecda85598d49e8a19cc0b",
   "quixplorer/CVE-2013-1641.yaml": "dabe789438d52a5f015574edaafecd55361c97010783798f5f17a38f3a785a8e",
   "quixplorer/CVE-2013-1642.yaml": "919ad8056b2d23ec18498de92e809ef2a5b3664a8246eb737a6bc9ab055eed22",
