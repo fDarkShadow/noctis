@@ -8,6 +8,9 @@ each `infra/docker/<mock>/` image. A mock listed with more than one consumer is
 a **shared mock** — before changing its `server.py`, read every consumer's feed
 and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
+## 11in1-mock
+- 11in1/CVE-2012-0996
+
 ## 4images-mock
 - 4images/CVE-2006-0899
 
@@ -490,6 +493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chipmunk-pwngame-mock
 - chipmunk-pwngame/CVE-2010-4799
+
+## chyrp-mock
+- chyrp/CVE-2011-2780
 
 ## cis-manager-mock
 - cis-manager/CVE-2014-2847
@@ -1512,6 +1518,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibill-pm-mock
 - ibill/CVE-2001-0839
 
+## ibm-director-mock
+- ibm-director/CVE-2009-0880
+
 ## ibm-gcm-mock
 - ibm-gcm/CVE-2014-3080
 
@@ -1707,6 +1716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-4865-mock
 - joomla/joomla-multiple-components-sqli
 
+## joomla-5148-mock
+- joomla/CVE-2011-5148
+
 ## joomla-artforms-mock
 - joomla/CVE-2010-2846
 - joomla/CVE-2010-2847
@@ -1884,6 +1896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## limbo-cms-mock
 - limbo-cms/CVE-2005-4317
+
+## limny-mock
+- limny/CVE-2011-5210
 
 ## linear-emerge-7256-mock
 - linear-emerge/CVE-2019-7256
@@ -2523,6 +2538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-forms-mock
 - oracle-forms/CVE-2014-4278
 
+## oracle-iplanet-mock
+- oracle-iplanet/CVE-2012-0516
+
 ## oracle-jsp-mock
 - oracle-jsp/oracle-jsp-jserv-path-translation
 
@@ -2570,6 +2588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
+
+## owncloud-2269-mock
+- owncloud/CVE-2012-2269
 
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103

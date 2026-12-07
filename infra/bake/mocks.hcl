@@ -3,6 +3,7 @@
 
 group "default" {
   targets = [
+    "11in1-mock",
     "4images-mock",
     "a-blog-mock",
     "a4desk-event-calendar-mock",
@@ -157,6 +158,7 @@ group "default" {
     "checkpoint-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
+    "chyrp-mock",
     "cis-manager-mock",
     "cisco-asa-mock",
     "cisco-ata-mock",
@@ -478,6 +480,7 @@ group "default" {
     "humax-hg100r-mock",
     "iball-baton-mock",
     "ibill-pm-mock",
+    "ibm-director-mock",
     "ibm-gcm-mock",
     "ibm-symphony-mock",
     "iboutique-mock",
@@ -539,6 +542,7 @@ group "default" {
     "jojo-cms-mock",
     "joomla-1453-mock",
     "joomla-4865-mock",
+    "joomla-5148-mock",
     "joomla-artforms-mock",
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
@@ -597,6 +601,7 @@ group "default" {
     "lighttpd-mock",
     "lil-http-server-mock",
     "limbo-cms-mock",
+    "limny-mock",
     "linear-emerge-7256-mock",
     "linknat-vos-mock",
     "linkspheric-mock",
@@ -802,6 +807,7 @@ group "default" {
     "oracle-9ias-xsql-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
+    "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
     "oracle-reports-3152-mock",
@@ -818,6 +824,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
+    "owncloud-2269-mock",
     "owncloud-graphapi-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -1327,6 +1334,15 @@ target "py-mock-base" {
   context    = "../docker/_base/python-mock"
   dockerfile = "Dockerfile"
   tags       = ["noctis/py-mock-base:latest"]
+}
+
+target "11in1-mock" {
+  name       = "11in1-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/11in1-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/11in1-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "4images-mock" {
@@ -2704,6 +2720,15 @@ target "chipmunk-pwngame-mock" {
   context    = "../docker/chipmunk-pwngame-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chipmunk-pwngame-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chyrp-mock" {
+  name       = "chyrp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chyrp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chyrp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5576,6 +5601,15 @@ target "ibill-pm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-director-mock" {
+  name       = "ibm-director-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-director-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-director-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ibm-gcm-mock" {
   name       = "ibm-gcm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6117,6 +6151,15 @@ target "joomla-4865-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-5148-mock" {
+  name       = "joomla-5148-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-5148-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-5148-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-artforms-mock" {
   name       = "joomla-artforms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6629,6 +6672,15 @@ target "limbo-cms-mock" {
   context    = "../docker/limbo-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/limbo-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "limny-mock" {
+  name       = "limny-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/limny-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/limny-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8458,6 +8510,15 @@ target "oracle-forms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-iplanet-mock" {
+  name       = "oracle-iplanet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-iplanet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-iplanet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-jsp-mock" {
   name       = "oracle-jsp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8599,6 +8660,15 @@ target "outreach-project-tool-mock" {
   context    = "../docker/outreach-project-tool-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/outreach-project-tool-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "owncloud-2269-mock" {
+  name       = "owncloud-2269-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owncloud-2269-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owncloud-2269-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
