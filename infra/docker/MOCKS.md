@@ -1075,6 +1075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eyesofnetwork-mock
 - eyesofnetwork/CVE-2020-8656
 
+## ez-blog-mock
+- ez-blog/CVE-2009-4805
+
 ## ezcontents-mock
 - ezcontents/CVE-2004-0070
 
