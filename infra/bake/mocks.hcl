@@ -956,6 +956,7 @@ group "default" {
     "ptzoptics-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
+    "pwsphp-mock",
     "qlik-sense-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
@@ -9852,6 +9853,15 @@ target "pulse-secure-mock" {
   context    = "../docker/pulse-secure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pulse-secure-mock:${variant}"]
+}
+
+target "pwsphp-mock" {
+  name       = "pwsphp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pwsphp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pwsphp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "qlik-sense-mock" {

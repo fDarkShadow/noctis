@@ -3008,6 +3008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pulse-secure-mock
 - pulse-secure/CVE-2019-11510
 
+## pwsphp-mock
+- pwsphp/CVE-2005-1508
+
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
