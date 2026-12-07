@@ -269,6 +269,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## awcm-mock
 - awcm/CVE-2010-4810
+- awcm/CVE-2011-0903
 
 ## awstats-mock
 - awstats/CVE-2017-1000501
