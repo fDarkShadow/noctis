@@ -56,6 +56,7 @@ group "default" {
     "apache-httpd-0661-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
+    "apache-tiles-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
     "apoll-mock",
@@ -708,6 +709,7 @@ group "default" {
     "nisd-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
+    "notftp-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-1195-mock",
     "novell-groupwise-mock",
@@ -960,6 +962,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
+    "sinecms-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
@@ -1081,6 +1084,7 @@ group "default" {
     "tomcat-jk-mock",
     "tomcat-put-mock",
     "torrenttrader-mock",
+    "torrentvolve-mock",
     "totalcalendar-mock",
     "totaljs-mock",
     "tp-link-mock",
@@ -1223,6 +1227,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xwiki-mock",
     "yabb-mock",
+    "yap-blog-mock",
     "yapig-mock",
     "yealink-mock",
     "yii2-mock",
@@ -1739,6 +1744,15 @@ target "apache-modssl-mock" {
   context    = "../docker/apache-modssl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-modssl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-tiles-mock" {
+  name       = "apache-tiles-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-tiles-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-tiles-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7553,6 +7567,15 @@ target "nostromo-16278-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "notftp-mock" {
+  name       = "notftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/notftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/notftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novell-file-reporter-mock" {
   name       = "novell-file-reporter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9796,6 +9819,15 @@ target "simplehrm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sinecms-mock" {
+  name       = "sinecms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sinecms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sinecms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sit-mock" {
   name       = "sit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10870,6 +10902,15 @@ target "torrenttrader-mock" {
   context    = "../docker/torrenttrader-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/torrenttrader-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "torrentvolve-mock" {
+  name       = "torrentvolve-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/torrentvolve-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/torrentvolve-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12140,6 +12181,15 @@ target "yabb-mock" {
   context    = "../docker/yabb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yabb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yap-blog-mock" {
+  name       = "yap-blog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yap-blog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yap-blog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

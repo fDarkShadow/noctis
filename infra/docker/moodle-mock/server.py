@@ -16,6 +16,12 @@ MOODLE_MODE:
 MOODLE_DIR:     install dir (default "" = web root, e.g. /moodle)
 MOODLE_FORUM:   id of the site news forum (default 1)
 MOODLE_RELEASE: overrides the footer release, e.g. "1.3.5" (VERSION too)
+
+1.8/1.9 front page (CVE-2009-4297 version feed): print_footer('home') emits
+<div class="sitelink"><a title="Moodle $CFG->release" href="http://moodle.org/">.
+  v19           release "1.9.6 (Build: 20091021)" (override with MOODLE_RELEASE,
+                e.g. "1.8.10 (2007021590)", "1.9.5+ (Build: 20090930)")
+  v19decoy      the release only in the page body, footer link has no version
 """
 import os
 import re
@@ -101,6 +107,22 @@ class Handler(BaseHTTPRequestHandler):
 
         if MODE == "echo":
             self._send(200, "<html><body>You asked for %s</body></html>" % unquote(self.path))
+            return
+
+        if MODE in ("v19", "v19decoy") and (path in (BASE + "/", BASE + "/index.php") or (BASE and path == BASE)):
+            rel = os.environ.get("MOODLE_RELEASE", "1.9.6 (Build: 20091021)")
+            body = HEAD % ("Site", "Moodle Site", BASE)
+            body += '<table width="100%"><tr><td><h2>Site news</h2>'
+            if MODE == "v19decoy":
+                body += "<p>We run Moodle %s here.</p></td></tr></table>" % rel
+                body += ('<div class="sitelink"><a title="Moodle" href="http://moodle.org/">'
+                         '<img style="width:100px;height:30px" src="pix/moodlelogo.gif" alt="moodlelogo" /></a></div>')
+            else:
+                body += "</td></tr></table>"
+                body += ('<div class="sitelink"><a title="Moodle %s" href="http://moodle.org/">'
+                         '<img style="width:100px;height:30px" src="pix/moodlelogo.gif" alt="moodlelogo" /></a></div>') % rel
+            body += "</body></html>"
+            self._send(200, body)
             return
 
         if path in (BASE + "/", BASE + "/index.php") or (BASE and path == BASE):
