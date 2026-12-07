@@ -4,14 +4,16 @@
 Reflected XSS points: jsp/PopUp_Graph.jsp (attName), showHistoryData.do (period),
 showresource.do (selectedNetwork, network, group).
   APPMGR_MODE  vuln (parameter echoed raw) | patched (HTML-escaped)
+               | honeypot (every path answers 200 HTML echoing the decoded request line)
 """
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, unquote_plus
 from mocklib import serve
 
 VULN_MODE = os.environ.get("APPMGR_MODE", "patched") == "vuln"
+HONEYPOT = os.environ.get("APPMGR_MODE") == "honeypot"
 PARAMS = {
     "/jsp/PopUp_Graph.jsp": ["attName"],
     "/showHistoryData.do": ["period"],
@@ -31,6 +33,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if HONEYPOT:
+            return self._send(200, "<html><body><pre>GET " + unquote_plus(self.path) + " HTTP/1.0</pre></body></html>")
         u = urlsplit(self.path)
         q = parse_qs(u.query)
         names = PARAMS.get(u.path)

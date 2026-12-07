@@ -21,8 +21,9 @@ description: |
   The feed requests /info.html without credentials and reports it when the page shows the
   serial number, model name and system password (missing access control). It then requests
   /download.conf?filename=/etc/passwd and reports a path traversal when a passwd entry for
-  root comes back. Last, it injects `;echo NOCTIS<a-b>` (two random numbers, shell
-  arithmetic) through the pingAddr parameter of /waitPingqry.cgi and reads /PingMsg.cmd;
+  root comes back, unless the same request for a file that cannot exist returns a passwd
+  entry too (a server answering every filename with a passwd file is not reported). Last,
+  it injects `;echo NOCTIS<a-b>` (two random numbers, shell arithmetic) through the pingAddr parameter of /waitPingqry.cgi and reads /PingMsg.cmd;
   the finding fires only when the computed difference is returned, which proves the shell
   ran the command. The command injection probe is intrusive: it makes the gateway run a
   shell echo. The page body and the file content are never copied into a finding.
@@ -52,6 +53,16 @@ steps:
     action: set_var
     var_name: trav
     var_value: {connected: false, banner: ""}
+
+  - id: init-trav-ctrl
+    action: set_var
+    var_name: trav_ctrl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-trav-clean
+    action: set_var
+    var_name: trav_clean
+    var_value: false
 
   - id: init-ping1
     action: set_var
@@ -120,10 +131,29 @@ steps:
         "cisco-ddr2200-traversal"
       } else { "none" }
 
+  # Control: the same request for a file that cannot exist. A server that answers a
+  # passwd entry to any filename is a blanket responder, not this gateway. Fail-closed:
+  # the control must come back as a real HTTP reply without a passwd entry.
+  - id: trav-ctrl-probe
+    action: tcp_connect
+    port: "{{port}}"
+    condition: 'trav_marker == "cisco-ddr2200-traversal"'
+    send: "GET /download.conf?filename=/noctis-absent-{{oob_token}}/etc/passwd HTTP/1.0\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: trav_ctrl
+
+  - id: trav-ctrl-check
+    action: script
+    store_as: trav_clean
+    code: |
+      let b = if type_of(trav_ctrl.banner) == "string" { trav_ctrl.banner } else { "" };
+      ereg("^HTTP/1\\.[01] [0-9]{3}", b) && !ereg("root:[^:\r\n]*:0:0:", b)
+
   - id: trav-detect
     action: match
     source: trav_marker
     pattern: "cisco-ddr2200-traversal"
+    condition: "trav_clean == true"
     on_match:
       finding:
         title: "Cisco DDR2200 download.conf path traversal"
