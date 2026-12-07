@@ -556,6 +556,7 @@ group "default" {
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "jupyter-mock",
+    "justvisual-mock",
     "jv2-folder-gallery-mock",
     "kace-mock",
     "kaltura-mock",
@@ -6225,6 +6226,15 @@ target "jupyter-mock" {
   context    = "../docker/jupyter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jupyter-mock:${variant}"]
+}
+
+target "justvisual-mock" {
+  name       = "justvisual-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/justvisual-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/justvisual-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jv2-folder-gallery-mock" {
