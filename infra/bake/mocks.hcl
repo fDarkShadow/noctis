@@ -613,6 +613,7 @@ group "default" {
     "mantisbt-mock",
     "matt-wright-guestbook-mock",
     "maygion-mock",
+    "mcshoutbox-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
     "mediahouse-statistics-server-mock",
@@ -6704,6 +6705,15 @@ target "maygion-mock" {
   context    = "../docker/maygion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maygion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcshoutbox-mock" {
+  name       = "mcshoutbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcshoutbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcshoutbox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
