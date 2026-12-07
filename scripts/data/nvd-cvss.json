@@ -1903,5 +1903,9 @@
   "CVE-2010-1928": {"primary":[],"secondary":[]},
   "CVE-2010-1934": {"primary":[],"secondary":[]},
   "CVE-2010-1946": {"primary":[],"secondary":[]},
-  "CVE-2010-1947": {"primary":[],"secondary":[]}
+  "CVE-2010-1947": {"primary":[],"secondary":[]},
+  "CVE-2012-0300": {"primary":[],"secondary":[]},
+  "CVE-2012-0301": {"primary":[],"secondary":[]},
+  "CVE-2012-0302": {"primary":[],"secondary":[]},
+  "CVE-2012-0303": {"primary":[],"secondary":[]}
 }
