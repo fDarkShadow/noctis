@@ -392,6 +392,7 @@ group "default" {
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "gallery-mock",
+    "gallo-mock",
     "ganglia-3448-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
@@ -4754,6 +4755,15 @@ target "gallery-mock" {
   context    = "../docker/gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gallo-mock" {
+  name       = "gallo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gallo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gallo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
