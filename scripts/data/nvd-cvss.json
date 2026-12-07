@@ -1836,5 +1836,6 @@
   "CVE-2017-6458": {"primary":[8.8],"secondary":[]},
   "CVE-2017-6463": {"primary":[6.5],"secondary":[]},
   "CVE-2017-6464": {"primary":[6.5],"secondary":[]},
-  "CVE-2015-8103": {"primary":[9.8],"secondary":[]}
+  "CVE-2015-8103": {"primary":[9.8],"secondary":[]},
+  "CVE-2008-5296": {"primary":[],"secondary":[]}
 }
