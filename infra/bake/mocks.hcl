@@ -767,7 +767,9 @@ group "default" {
     "openforum-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
+    "openmairie-opencourrier-mock",
     "openmairie-openfoncier-mock",
+    "openmairie-openplanning-mock",
     "openmeetings-mock",
     "openmrs-mock",
     "opennms-mock",
@@ -923,6 +925,7 @@ group "default" {
     "prometheus-mock",
     "proquiz-mock",
     "ptzoptics-mock",
+    "pulse-cms-mock",
     "pulse-secure-mock",
     "qlik-sense-mock",
     "qnap-photostation-7195-mock",
@@ -942,6 +945,7 @@ group "default" {
     "refbase-mock",
     "regresshion-mock",
     "reviewpost-mock",
+    "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "roundcube-12641-mock",
@@ -958,6 +962,7 @@ group "default" {
     "samsung-printer-snmp-mock",
     "samsung-srn-mock",
     "sangoma-nsc-mock",
+    "santafox-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "schneider-quantum-ftp-mock",
@@ -8117,12 +8122,30 @@ target "openmairie-opencominterne-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openmairie-opencourrier-mock" {
+  name       = "openmairie-opencourrier-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-opencourrier-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-opencourrier-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openmairie-openfoncier-mock" {
   name       = "openmairie-openfoncier-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/openmairie-openfoncier-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmairie-openfoncier-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmairie-openplanning-mock" {
+  name       = "openmairie-openplanning-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-openplanning-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-openplanning-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9507,6 +9530,15 @@ target "ptzoptics-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pulse-cms-mock" {
+  name       = "pulse-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pulse-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pulse-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pulse-secure-mock" {
   name       = "pulse-secure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9675,6 +9707,15 @@ target "reviewpost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rezervi-mock" {
+  name       = "rezervi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rezervi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rezervi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rips-scanner-mock" {
   name       = "rips-scanner-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9814,6 +9855,15 @@ target "sangoma-nsc-mock" {
   context    = "../docker/sangoma-nsc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sangoma-nsc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "santafox-mock" {
+  name       = "santafox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/santafox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/santafox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

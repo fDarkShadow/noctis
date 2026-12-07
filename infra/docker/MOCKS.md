@@ -2413,8 +2413,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openmairie-opencominterne-mock
 - openmairie-opencominterne/CVE-2010-1936
 
+## openmairie-opencourrier-mock
+- openmairie-opencourrier/CVE-2010-1926
+- openmairie-opencourrier/CVE-2010-1927
+
 ## openmairie-openfoncier-mock
 - openmairie-openfoncier/CVE-2010-1945
+
+## openmairie-openplanning-mock
+- openmairie-openplanning/CVE-2010-1928
+- openmairie-openplanning/CVE-2010-1934
 
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
@@ -2899,6 +2907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ptzoptics-mock
 - ptzoptics/CVE-2024-8956
 
+## pulse-cms-mock
+- pulse-cms/CVE-2010-4330
+
 ## pulse-secure-mock
 - pulse-secure/CVE-2019-11510
 
@@ -2966,6 +2977,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
+## rezervi-mock
+- rezervi/CVE-2010-0983
+
 ## rips-scanner-mock
 - rips/CVE-2025-34126
 
@@ -3014,6 +3028,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
+
+## santafox-mock
+- santafox/CVE-2010-3463
 
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
