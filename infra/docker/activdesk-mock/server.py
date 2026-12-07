@@ -6,16 +6,19 @@ vuln:    ActivDesk 3.0 — search.cgi copies the keywordsN query parameters
          verbatim into the "Search results for" line of the results page.
 patched: ActivDesk 3.0.1 — same pages, same footer, but the keywords are
          HTML-escaped before they are written into the page.
+ACTIVDESK_ECHO=1 (any mode): a server that answers every request 200 with the raw
+         request inside <pre> (honeypot / debug echo) — must not be reported.
 Both:    /adesk/login.cgi serves the support login page (<title>Support</title>
          + "Help Desk Powered By ActivDesk" footer); anything else is a 404.
 """
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, unquote, unquote_plus
 from mocklib import serve
 
 VULN_MODE = os.environ.get("ACTIVDESK_MODE", "patched") == "vuln"
+ECHO = os.environ.get("ACTIVDESK_ECHO", "") not in ("", "0", "false")
 BASE = "/adesk"
 VERSION = "3.0" if VULN_MODE else "3.0.1"
 
@@ -32,6 +35,20 @@ def page(body):
     )
 
 
+def echo_page(h):
+    """Raw-request echo (debug page / honeypot): request line, headers and body
+    inside <pre>, plus the percent-decoded text, for EVERY path and method."""
+    n = int(h.headers.get("Content-Length") or 0)
+    body = h.rfile.read(n).decode("latin-1") if n else ""
+    raw = h.requestline + "\r\n" + str(h.headers) + "\r\n" + body
+    out = ("<html><body><pre>" + raw + "</pre>\n" + unquote_plus(unquote(raw)) + "\n</body></html>").encode("latin-1", "replace")
+    h.send_response(200)
+    h.send_header("Content-Type", "text/html")
+    h.send_header("Content-Length", str(len(out)))
+    h.end_headers()
+    h.wfile.write(out)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
@@ -44,6 +61,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if ECHO:
+            echo_page(self)
+            return
         path, _, qs = self.path.partition("?")
         if path == BASE + "/login.cgi":
             self._send(200, page(

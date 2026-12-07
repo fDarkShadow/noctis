@@ -107,15 +107,34 @@ steps:
     timeout_secs: 10
     store_as: resp
 
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {connected: false, banner: null}
+
+  # Control: the same payload under a parameter search.cgi does not read. The
+  # page reflects keywords0 only, so the marker must not come back; a server
+  # that returns the raw request (honeypot, debug echo) returns it here too.
+  - id: control-probe
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "adesk_page == true"
+    send: "GET {{dir}}/search.cgi?noctisctl=%3Cscript%3E{{marker}}%3C%2Fscript%3E HTTP/1.0\r\nHost: {{target_host}}\r\nAccept: text/html,*/*\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctrl
+
   # HTTP 200 and the raw <script>MARKER</script> tag in the reply. An
   # HTML-encoded echo (&lt;script&gt;…) from a fixed release does not match.
+  # The control reply must answer HTTP and carry no trace of the marker.
   - id: verify
     action: script
     code: |
       let b = resp.banner;
-      if type_of(b) != "string" { false }
+      let c = ctrl.banner;
+      if type_of(b) != "string" || type_of(c) != "string" { false }
       else {
-        ereg("^HTTP/1\\.[01] 200", b) && stridx(b, "<script>" + marker + "</script>") >= 0
+        ereg("^HTTP/1\\.[01] [0-9]{3}", c) && stridx(c, marker) < 0
+          && ereg("^HTTP/1\\.[01] 200", b) && stridx(b, "<script>" + marker + "</script>") >= 0
       }
     store_as: xss_hit
 

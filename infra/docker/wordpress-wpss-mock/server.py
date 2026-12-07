@@ -21,6 +21,8 @@
 #   static    : a page that always prints the well-known
 #               <script>alert(document.cookie);</script> and a "NOCTIS...END"
 #               string — both feeds must stay clean.
+#   echo      : a honeypot / debug page that answers EVERY request 200 with the raw
+#               request inside <pre> — the XSS feed must stay clean.
 # WPSS_MAGIC_QUOTES
 #   off (default) / on : PHP magic_quotes_gpc — ' " \ in ss_id get a backslash.
 # WPSS_DIR
@@ -32,7 +34,7 @@ import html
 import os
 import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, unquote_plus, urlsplit
 
 from mocklib import serve
 
@@ -162,6 +164,20 @@ def magic(s):
     return s.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"') if MAGIC else s
 
 
+def echo_page(h):
+    """Raw-request echo (debug page / honeypot): request line, headers and body
+    inside <pre>, plus the percent-decoded text, for EVERY path and method."""
+    n = int(h.headers.get("Content-Length") or 0)
+    body = h.rfile.read(n).decode("latin-1") if n else ""
+    raw = h.requestline + "\r\n" + str(h.headers) + "\r\n" + body
+    out = ("<html><body><pre>" + raw + "</pre>\n" + unquote_plus(unquote(raw)) + "\n</body></html>").encode("latin-1", "replace")
+    h.send_response(200)
+    h.send_header("Content-Type", "text/html")
+    h.send_header("Content-Length", str(len(out)))
+    h.end_headers()
+    h.wfile.write(out)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -176,6 +192,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "echo":
+            echo_page(self)
+            return
         url = urlsplit(self.path)
         if url.path != SCRIPT:
             self._send(404, "<h1>Not Found</h1>")

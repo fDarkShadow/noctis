@@ -19,6 +19,8 @@ SCADAPRO_MODE     vuln    -> RF reads through the traversal
 SCADAPRO_OS       win7 (default: C:\\windows\\win.ini only) | xp (also
                   C:\\boot.ini) | winnt (C:\\winnt\\win.ini only) | bootini
                   (C:\\boot.ini only — win.ini not readable)
+                  honeypot -> every request is answered with win.ini + boot.ini
+                             text, whatever file it names — must not be reported
 SCADAPRO_GREETING send a short binary greeting on connect (vuln only)
 SCADAPRO_ECHO     patched only: echo every request back verbatim (a generic
                   echo service — must not be reported)
@@ -71,6 +73,9 @@ def resolve(name):
 
 
 def answer(req):
+    if MODE == "honeypot":
+        data = WIN_INI + BOOT_INI
+        return struct.pack("<I", len(data)) + data
     if not req.upper().startswith(b"RF%"):
         return struct.pack("<i", -1)
     args = req[3:].split(b"\t")
@@ -88,7 +93,7 @@ def answer(req):
 
 def handle(conn):
     try:
-        if MODE != "vuln" and not ECHO:
+        if MODE not in ("vuln", "honeypot") and not ECHO:
             return  # 4.0.1+: the legacy IPC service no longer serves requests
         if MODE == "vuln" and GREETING:
             conn.sendall(b"\x01\x00SCADAPRO\x00")
@@ -105,7 +110,7 @@ def handle(conn):
                 req, buf = buf[:cut].rstrip(b"\r"), buf[cut + 1:]
                 if not req:
                     continue
-                if MODE == "vuln":
+                if MODE in ("vuln", "honeypot"):
                     conn.sendall(answer(req))
                 else:
                     conn.sendall(req + b"\x00")
