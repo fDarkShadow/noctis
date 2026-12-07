@@ -2894,6 +2894,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sendmail/CVE-1999-0095
 - sendmail/CVE-1999-0145
 
+## sendmail-relay-mock
+- sendmail/sendmail-mail-relay
+
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
 

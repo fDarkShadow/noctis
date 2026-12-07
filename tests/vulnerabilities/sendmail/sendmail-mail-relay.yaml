@@ -1,0 +1,96 @@
+# Sendmail mail relay — CVE-2002-1278 (Linuxconf-generated sendmail.cf on
+# Conectiva) and CVE-2003-0285 (AIX sendmail): the daemon accepts a message from
+# an outside sender to an outside recipient.
+#
+# Benign by design: the dialogue stops after RCPT TO, DATA is never sent, so no
+# mail is ever relayed through the target. A relay announces itself by answering
+# 250 to an external recipient; a hardened server answers 5xx.
+#
+# Two probes, each on its own connection:
+#   1. direct   RCPT TO:<relay-check@external-noctis.test>
+#   2. percent  RCPT TO:<relay-check%external-noctis.test@[<target>]>
+#      (the "percent hack" — only run when the direct probe was refused; finds
+#      relays that close the plain case but still re-route %-addresses)
+# Improvement over a plain DATA-based test: no message is sent, and the second
+# probe catches half-open configurations.
+#
+# Credit: detection logic adapted from the GPL-2.0 plugins
+# 2011/gb_sendmail_mail_relay_vuln.nasl (OID 1.3.6.1.4.1.25623.1.0.802194) and
+# pre2008/smtp_relay2.nasl (OID 1.3.6.1.4.1.25623.1.0.11852).
+uid: 5bb87c4c-1e0d-4c8a-9a52-3d8f6a0b7e41
+name: "Sendmail mail relay (CVE-2002-1278, CVE-2003-0285)"
+description: |
+  Checks whether a Sendmail SMTP server relays mail for outside domains. The test
+  opens an SMTP session, announces an external sender and asks to deliver to an
+  external recipient; a server that answers 250 to RCPT TO is relaying. If the
+  plain address is refused, the same recipient is retried in the percent-hack form
+  (user%domain@server), which some configurations still re-route. The session
+  stops before DATA, so no message is ever sent. Only servers whose greeting
+  identifies Sendmail are reported.
+cves: [CVE-2002-1278, CVE-2003-0285]
+cvss: 7.5
+severity: high
+category: exposure
+confidence_base: 0.45
+tags: [sendmail, smtp, open-relay, exposure]
+services: [smtp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2002-1278"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2003-0285"
+
+steps:
+  - id: relay-direct
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    commands:
+      - "EHLO noctis.test"
+      - "MAIL FROM:<prober@external-noctis.test>"
+      - "RCPT TO:<relay-check@external-noctis.test>"
+    store_as: direct
+
+  - id: init-via
+    action: set_var
+    var_name: via
+    var_value: "none"
+
+  - id: direct-accepted
+    action: set_var
+    condition: "direct.connected == true && type_of(direct.banner) == \"string\" && ereg(\"(?i)sendmail\", direct.banner) && direct.responses.len() == 3 && ereg(\"^250\", direct.responses[2])"
+    var_name: via
+    var_value: "direct"
+
+  - id: relay-percent
+    action: tcp_dialogue
+    condition: "via == \"none\" && direct.connected == true && type_of(direct.banner) == \"string\" && ereg(\"(?i)sendmail\", direct.banner)"
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    commands:
+      - "EHLO noctis.test"
+      - "MAIL FROM:<prober@external-noctis.test>"
+      - "RCPT TO:<relay-check%external-noctis.test@[{{target_host}}]>"
+    store_as: pct
+
+  - id: percent-accepted
+    action: set_var
+    condition: "via == \"none\" && type_of(pct) == \"map\" && pct.responses.len() == 3 && ereg(\"^250\", pct.responses[2])"
+    var_name: via
+    var_value: "percent"
+
+  - id: report
+    action: match
+    source: direct.banner
+    pattern: "(?i)sendmail"
+    condition: "via != \"none\""
+    on_match:
+      finding:
+        title: "Sendmail relays mail for external domains"
+        description: "The Sendmail server accepted an external recipient (250 to RCPT TO) from an external sender, so it can be used to relay mail for third parties."
+        remediation: "Restrict relaying to local and authenticated senders (access database / FEATURE(relay_hosts_only), upgrade to a fixed Sendmail) and disable the percent hack."
+        confidence_delta: 0.25
+        qod: 70
+        evidence: "Relay form accepted: {{via}} | Greeting: {{direct.banner}}"
