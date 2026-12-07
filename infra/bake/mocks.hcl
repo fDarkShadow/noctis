@@ -318,6 +318,7 @@ group "default" {
     "ds3-authserver-mock",
     "e-xoopport-mock",
     "e107-mock",
+    "ea-gbook-mock",
     "easycafe-mock",
     "eclime-mock",
     "edimax-router-mock",
@@ -4138,6 +4139,15 @@ target "e107-mock" {
   context    = "../docker/e107-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/e107-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ea-gbook-mock" {
+  name       = "ea-gbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ea-gbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ea-gbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
