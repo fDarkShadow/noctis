@@ -831,6 +831,7 @@ group "default" {
     "outreach-project-tool-mock",
     "owncloud-2269-mock",
     "owncloud-graphapi-mock",
+    "pagekit-mock",
     "pandora-fms-mock",
     "pandora-mock",
     "panos-0108-mock",
@@ -8732,6 +8733,15 @@ target "owncloud-graphapi-mock" {
   context    = "../docker/owncloud-graphapi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/owncloud-graphapi-mock:${variant}"]
+}
+
+target "pagekit-mock" {
+  name       = "pagekit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pagekit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pagekit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pandora-fms-mock" {
