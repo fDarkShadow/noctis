@@ -745,6 +745,7 @@ group "default" {
     "ofbiz-mock",
     "oim-mock",
     "oneorzero-mock",
+    "online-grades-mock",
     "op5-monitor-mock",
     "open-ftpd-mock",
     "open-web-analytics-mock",
@@ -7899,6 +7900,15 @@ target "oneorzero-mock" {
   context    = "../docker/oneorzero-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oneorzero-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "online-grades-mock" {
+  name       = "online-grades-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/online-grades-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/online-grades-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
