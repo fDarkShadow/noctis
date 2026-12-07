@@ -209,6 +209,7 @@ group "default" {
     "coturn-mock",
     "couchdb-erlang-mock",
     "couchdb-mock",
+    "cp-creator-mock",
     "cpanel-whm-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
@@ -3094,6 +3095,15 @@ target "couchdb-mock" {
   context    = "../docker/couchdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/couchdb-mock:${variant}"]
+}
+
+target "cp-creator-mock" {
+  name       = "cp-creator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cp-creator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cp-creator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "cpanel-whm-mock" {

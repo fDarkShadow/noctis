@@ -651,6 +651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## couchdb-mock
 - general/couchdb-unauth
 
+## cp-creator-mock
+- cp-creator/CVE-2009-3330
+
 ## cpanel-whm-mock
 - cpanel-whm/CVE-2026-41940
 
