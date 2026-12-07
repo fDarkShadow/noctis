@@ -275,6 +275,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## awcm-mock
 - awcm/CVE-2010-4810
+- awcm/CVE-2011-0903
 
 ## awstats-mock
 - awstats/CVE-2017-1000501
@@ -282,6 +283,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## awstats-totals-mock
 - awstats-totals/CVE-2008-3922
+
+## axdcms-mock
+- axdcms/CVE-2011-0506
 
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
@@ -477,6 +481,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chipmunk-guestbook-mock
 - chipmunk-guestbook/CVE-2008-6368
+
+## chipmunk-pwngame-mock
+- chipmunk-pwngame/CVE-2010-4799
 
 ## cis-manager-mock
 - cis-manager/CVE-2014-2847
@@ -3424,6 +3431,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tbk-dvr/CVE-2018-9995
 - tbk-dvr/CVE-2024-3721
 
+## tcexam-mock
+- tcexam/CVE-2010-2153
+
 ## tcpdb-mock
 - tcpdb/CVE-2009-1670
 
@@ -3675,6 +3685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vtiger-crm-3822-mock
 - vtiger-crm/CVE-2005-3822
+
+## vtiger-crm-3910-mock
+- vtiger-crm/CVE-2010-3910
 
 ## vtiger-crm-mock
 - vtiger-crm/CVE-2013-3215
@@ -3991,6 +4004,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yusasp-asset-manager-mock
 - yusasp-asset-manager/CVE-2005-1668
 
+## zabbix-4498-mock
+- zabbix/CVE-2009-4498
+
 ## zabbix-mock
 - zabbix/CVE-2011-4674
 - zabbix/CVE-2013-5743
@@ -4053,6 +4069,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ziproxy-2350-mock
 - ziproxy/CVE-2010-2350
+
+## ziproxy-mock
+- ziproxy/CVE-2010-1513
 
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
