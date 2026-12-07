@@ -922,6 +922,7 @@ group "default" {
     "prometheus-mock",
     "proquiz-mock",
     "ptzoptics-mock",
+    "pulse-cms-mock",
     "pulse-secure-mock",
     "qlik-sense-mock",
     "qnap-photostation-7195-mock",
@@ -9494,6 +9495,15 @@ target "ptzoptics-mock" {
   context    = "../docker/ptzoptics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ptzoptics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pulse-cms-mock" {
+  name       = "pulse-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pulse-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pulse-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
