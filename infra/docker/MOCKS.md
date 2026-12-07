@@ -669,6 +669,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cre-loaded-mock
 - cre-loaded/cre-loaded-admin-auth-bypass
 
+## creasito-mock
+- creasito/CVE-2009-4925
+
 ## crestron-airmedia-3929-mock
 - crestron-airmedia/CVE-2019-3929
 
