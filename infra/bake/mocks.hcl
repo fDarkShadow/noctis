@@ -725,6 +725,7 @@ group "default" {
     "netgear-wnap320-1555-mock",
     "netgear-wndap350-mock",
     "netgear-wnr1000-mock",
+    "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
     "netpet-cms-mock",
@@ -7780,6 +7781,15 @@ target "netgear-wnr1000-mock" {
   context    = "../docker/netgear-wnr1000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-wnr1000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netiq-access-manager-mock" {
+  name       = "netiq-access-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netiq-access-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netiq-access-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
