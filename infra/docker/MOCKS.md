@@ -2612,6 +2612,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpgenealogie/CVE-2009-3541
 
 ## phpgroupware-mock
+- phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
 
 ## phpkick-mock
@@ -3026,6 +3027,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simplehrm-mock
 - simplehrm/CVE-2013-2498
+
+## sinecms-mock
+- sinecms/CVE-2008-7163
 
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
@@ -3845,6 +3849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yabb-mock
 - yabb/yabb-1-gold-imsend-xss
+
+## yap-blog-mock
+- yap-blog/CVE-2008-1370
 
 ## yapig-mock
 - yapig/yapig-multiple-flaws

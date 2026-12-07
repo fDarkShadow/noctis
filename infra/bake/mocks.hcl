@@ -963,6 +963,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
+    "sinecms-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
@@ -1227,6 +1228,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xwiki-mock",
     "yabb-mock",
+    "yap-blog-mock",
     "yapig-mock",
     "yealink-mock",
     "yii2-mock",
@@ -9827,6 +9829,15 @@ target "simplehrm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sinecms-mock" {
+  name       = "sinecms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sinecms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sinecms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sit-mock" {
   name       = "sit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12180,6 +12191,15 @@ target "yabb-mock" {
   context    = "../docker/yabb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yabb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yap-blog-mock" {
+  name       = "yap-blog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yap-blog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yap-blog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
