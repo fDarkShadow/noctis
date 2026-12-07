@@ -991,6 +991,7 @@ group "default" {
     "samsung-dvr-mock",
     "samsung-printer-snmp-mock",
     "samsung-srn-mock",
+    "samsung-syncthru-mock",
     "sangoma-nsc-mock",
     "santafox-mock",
     "sap-netweaver-mock",
@@ -10162,6 +10163,15 @@ target "samsung-srn-mock" {
   context    = "../docker/samsung-srn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/samsung-srn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "samsung-syncthru-mock" {
+  name       = "samsung-syncthru-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samsung-syncthru-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samsung-syncthru-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
