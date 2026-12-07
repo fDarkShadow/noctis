@@ -852,7 +852,7 @@
   "openemr/CVE-2012-2115.yaml": "9bb93d9a412a77c02b1ffb69c97d91f4b8047f3a744f6e9f9985f7834cc9a0d1",
   "openemr/CVE-2018-1000020.yaml": "61c6fc13bfc40e6a3e0c618e58db5652f8e5e0b0ed8d9ad9b8b42bc233796730",
   "openforum/CVE-2008-7066.yaml": "d83a317929e1ee3bb3f0c091051c20b0dbd34ce1a7f4dfb62772d2fedc861e9e",
-  "openmairie-openannuaire/CVE-2010-1920.yaml": "3052d5e14f776f6d85fed6eb12453ed4b256f886f649dd82463f2ff8e751baff",
+  "openmairie-openannuaire/CVE-2010-1920.yaml": "ebad5560224065b06322ad9751f070c95b9241904ba97e37fa55eede4c39b17f",
   "openmairie-openannuaire/CVE-2010-1921.yaml": "1522da1bdbad4cfb940b1add6f59e39f1fd634f35976f29ef0532381d1a3730c",
   "openmeetings/CVE-2016-3089.yaml": "7bfd9bc9e8bb317bf82617255611bb25d770507949d507c7764ddbb23fc42562",
   "openmrs/CVE-2018-19276.yaml": "782eaf7edd97e2b1fe57bb5d237c47f043dbfa43a2b12625af7aa114a4ef3098",
