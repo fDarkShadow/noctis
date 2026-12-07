@@ -44,6 +44,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
+## adaptcms-mock
+- adaptcms/CVE-2010-2618
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 

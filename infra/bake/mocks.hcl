@@ -15,6 +15,7 @@ group "default" {
     "activemq-jolokia-mock",
     "activemq-mock",
     "acute-control-panel-mock",
+    "adaptcms-mock",
     "admentor-mock",
     "admin-news-tools-mock",
     "adobe-aem-mock",
@@ -1380,6 +1381,15 @@ target "acute-control-panel-mock" {
   context    = "../docker/acute-control-panel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acute-control-panel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adaptcms-mock" {
+  name       = "adaptcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adaptcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adaptcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
