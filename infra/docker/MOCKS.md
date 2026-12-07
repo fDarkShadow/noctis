@@ -2380,6 +2380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-mock
 - opencart/CVE-2010-0956
 
+## opencatalogue-mock
+- openmairie-opencatalogue/CVE-2010-1999
+
 ## opendocman-mock
 - opendocman/CVE-2009-3789
 - opendocman/CVE-2014-1945
@@ -2403,6 +2406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openmairie-opencominterne-mock
 - openmairie-opencominterne/CVE-2010-1936
+
+## openmairie-openfoncier-mock
+- openmairie-openfoncier/CVE-2010-1945
 
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
@@ -2758,6 +2764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpsurveyor-mock
 - phpsurveyor/CVE-2005-4586
+
+## phpthumb-mock
+- phpthumb/CVE-2010-1598
 
 ## phptraverse-mock
 - phptraverse/CVE-2009-4085
