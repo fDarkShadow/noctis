@@ -594,6 +594,7 @@
   "jobhut/CVE-2009-4797.yaml": "297587e8d30f977273403ca7bc6ecd29cde49abbe2d5fd8021af011620df9509",
   "jojo-cms/CVE-2013-3082.yaml": "883a1d73aaaec09fec26b3eee3aa3b76f75296e8fdca4d671ec3d06b7cc8ff3e",
   "joomla/CVE-2008-2633.yaml": "3cb31bd1e73a223f616874e57c8bc7b8c25b0eaa4880d4120597902d133ebc7c",
+  "joomla/CVE-2009-0730.yaml": "4de1ddacb4a4816652fa36fd5c98caf56b0a0ac5396f1021e3cb634b4f43d3d8",
   "joomla/CVE-2010-1602.yaml": "80bc1cfb90917181ea55c65054e6279dbc83e6fb123f9d244babf7155c4af0e2",
   "joomla/CVE-2010-2846.yaml": "310d42248fa69c9f2cd5b215c2e0e3faf85bcfb2ef8e63f0f23438849ca2cef0",
   "joomla/CVE-2010-2847.yaml": "b9c33eb2254410935dd43e3cb832ee91421ea7adce0f7beb54b9ed3da3b324e9",

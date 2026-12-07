@@ -523,6 +523,7 @@ group "default" {
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
+    "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
@@ -5913,6 +5914,15 @@ target "joomla-filter-order-mock" {
   context    = "../docker/joomla-filter-order-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-filter-order-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-gigcal-mock" {
+  name       = "joomla-gigcal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-gigcal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-gigcal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
