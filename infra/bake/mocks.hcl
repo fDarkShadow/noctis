@@ -308,6 +308,7 @@ group "default" {
     "easycafe-mock",
     "eclime-mock",
     "edimax-router-mock",
+    "efront-1003-mock",
     "efront-3660-mock",
     "efront-mock",
     "eftp-mock",
@@ -4000,6 +4001,15 @@ target "edimax-router-mock" {
   context    = "../docker/edimax-router-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edimax-router-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "efront-1003-mock" {
+  name       = "efront-1003-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-1003-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-1003-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
