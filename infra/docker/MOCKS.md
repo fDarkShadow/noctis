@@ -2398,6 +2398,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmairie-openannuaire/CVE-2010-1920
 - openmairie-openannuaire/CVE-2010-1921
 
+## openmairie-openregistrecil-mock
+- openmairie-openregistrecil/CVE-2010-1946
+- openmairie-openregistrecil/CVE-2010-1947
+
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
 
