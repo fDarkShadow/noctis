@@ -325,6 +325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bigforum-mock
+- bigforum/CVE-2010-0948
+
 ## bigip-22986-mock
 - bigip/CVE-2021-22986
 
@@ -1759,6 +1762,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jupyter-mock
 - general/jupyter-no-auth
 
+## justvisual-mock
+- justvisual/CVE-2010-1268
+
 ## jv2-folder-gallery-mock
 - jv2-folder-gallery/CVE-2010-2127
 
@@ -2619,6 +2625,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-inventory-mock
 - php-inventory/CVE-2009-4597
+
+## php-microcms-mock
+- php-microcms/CVE-2010-3480
 
 ## php-nuke-1481-mock
 - php-nuke/CVE-2011-1481
