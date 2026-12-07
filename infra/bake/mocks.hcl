@@ -149,6 +149,7 @@ group "default" {
     "canon-mf-access-bypass-mock",
     "carel-pcoweb-telnet-mock",
     "carello-mock",
+    "cart32-mock",
     "cassandra-mock",
     "cauposhop-mock",
     "cctiddly-mock",
@@ -2655,6 +2656,15 @@ target "carello-mock" {
   context    = "../docker/carello-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/carello-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cart32-mock" {
+  name       = "cart32-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cart32-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cart32-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
