@@ -764,6 +764,7 @@ group "default" {
     "openmeetings-mock",
     "openmrs-mock",
     "opennms-mock",
+    "openpresse-mock",
     "openpro-mock",
     "opensis-mock",
     "opensmtpd-mock",
@@ -8077,6 +8078,15 @@ target "opennms-mock" {
   context    = "../docker/opennms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opennms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openpresse-mock" {
+  name       = "openpresse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openpresse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openpresse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
