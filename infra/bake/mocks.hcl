@@ -104,6 +104,7 @@ group "default" {
     "berta-cms-mock",
     "beward-mock",
     "beyondtrust-mock",
+    "bigforum-mock",
     "bigip-22986-mock",
     "bigip-46747-mock",
     "bigip-5902-mock",
@@ -556,6 +557,7 @@ group "default" {
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "jupyter-mock",
+    "justvisual-mock",
     "jv2-folder-gallery-mock",
     "kace-mock",
     "kaltura-mock",
@@ -722,6 +724,7 @@ group "default" {
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
+    "nodesforum-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -759,6 +762,7 @@ group "default" {
     "openemr-2115-mock",
     "openemr-mock",
     "openforum-mock",
+    "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
     "openmeetings-mock",
     "openmrs-mock",
@@ -835,6 +839,7 @@ group "default" {
     "php-fusion-4889-mock",
     "php-fusion-mock",
     "php-inventory-mock",
+    "php-microcms-mock",
     "php-nuke-1481-mock",
     "php-nuke-2001-1032-mock",
     "php-nuke-mock",
@@ -2192,6 +2197,15 @@ target "beyondtrust-mock" {
   context    = "../docker/beyondtrust-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beyondtrust-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bigforum-mock" {
+  name       = "bigforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigforum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6228,6 +6242,15 @@ target "jupyter-mock" {
   tags       = ["noctis/jupyter-mock:${variant}"]
 }
 
+target "justvisual-mock" {
+  name       = "justvisual-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/justvisual-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/justvisual-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jv2-folder-gallery-mock" {
   name       = "jv2-folder-gallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7702,6 +7725,15 @@ target "nisd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nodesforum-mock" {
+  name       = "nodesforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nodesforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nodesforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nostromo-0751-mock" {
   name       = "nostromo-0751-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8030,6 +8062,15 @@ target "openforum-mock" {
   context    = "../docker/openforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmairie-openannuaire-mock" {
+  name       = "openmairie-openannuaire-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-openannuaire-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-openannuaire-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8710,6 +8751,15 @@ target "php-inventory-mock" {
   context    = "../docker/php-inventory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-microcms-mock" {
+  name       = "php-microcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-microcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-microcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
