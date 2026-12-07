@@ -373,6 +373,7 @@ group "default" {
     "freepbx-mock",
     "freeswitch-19911-mock",
     "freeswitch-mock",
+    "freewebshop-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
     "ftp-mock",
@@ -4558,6 +4559,15 @@ target "freeswitch-mock" {
   context    = "../docker/freeswitch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freeswitch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freewebshop-mock" {
+  name       = "freewebshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freewebshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freewebshop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
