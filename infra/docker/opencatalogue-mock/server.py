@@ -87,7 +87,7 @@ def warning(path, line):
 
 
 def page(inner):
-    return ("<html>\n<head><title>My Site</title></head>\n<body>\n"
+    return ("<html>\n<head><title>openCatalogue</title></head>\n<body>\n"
             "<div id=\"menu\"><a href=\"soustab.php?dsn[phptype]=home\">Home</a> | "
             "<a href=\"soustab.php?dsn[phptype]=about\">About</a></div>\n<div id=\"content\">\n%s</div>\n%s</body>\n</html>\n"
             % (inner, FOOTER))
