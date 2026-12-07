@@ -2349,6 +2349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oneorzero-mock
 - oneorzero/CVE-2011-4215
 
+## online-grades-mock
+- online-grades/CVE-2009-2037
+
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
