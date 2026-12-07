@@ -816,6 +816,7 @@ group "default" {
     "phpaacms-mock",
     "phpbazar-mock",
     "phpcdb-mock",
+    "phpcommunity2-mock",
     "phpdatingclub-mock",
     "phpdirectorysource-mock",
     "phpdocumentor-mock",
@@ -8506,6 +8507,15 @@ target "phpcdb-mock" {
   context    = "../docker/phpcdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpcdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpcommunity2-mock" {
+  name       = "phpcommunity2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpcommunity2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpcommunity2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
