@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Mock for ASUS routers: GT-AC2900 appGet.cgi authentication bypass
-# (CVE-2021-32030) and AiCloud /smb/ file read (CVE-2013-4937, see below).
+# (CVE-2021-32030), AiCloud /smb/ file read (CVE-2013-4937, see below) and
+# RT-G32 start_apply.htm next_page reflection (CVE-2015-2676).
 #
 # The privileged admin handler (get_cfg_clientlist) is gated on a valid
 # session. On a VULNERABLE router, the asus_token comparison mishandles a token
@@ -10,6 +11,8 @@
 # rejected even on the vulnerable mock — the bypass is the NUL byte, not a
 # constant. A PATCHED router rejects every unauthenticated request.
 import os
+import html
+from urllib.parse import urlparse, parse_qs
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -70,6 +73,20 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 # No valid session (or patched firmware) -> reject.
                 self._send(401, LOGIN, ct="application/json")
+        elif self.path.startswith("/start_apply.htm"):
+            # RT-G32 start_apply.htm (CVE-2015-2676 advisory): next_page is
+            # written into an inline JS string. Vulnerable firmware leaves the
+            # quote raw; fixed firmware escapes it.
+            nxt = parse_qs(urlparse(self.path).query).get("next_page", [""])[0]
+            if not VULN_MODE:
+                nxt = html.escape(nxt).replace("'", "\\x27")
+            self._send(
+                200,
+                "<html><head><script>var restart_time = 3;\n"
+                "function redirect(){ location.href = '" + nxt + "'; }\n"
+                "</script></head><body onload='redirect()'></body></html>",
+                ct="text/html",
+            )
         elif self.path.startswith("/smb/"):
             # AiCloud WebDAV tree (CVE-2013-4937).
             if VULN_MODE and self.path == "/smb/tmp/etc/passwd":
