@@ -218,6 +218,7 @@ group "default" {
     "craftcms-56145-mock",
     "craftcms-mock",
     "cre-loaded-mock",
+    "creasito-mock",
     "crestron-airmedia-3929-mock",
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
@@ -3206,6 +3207,15 @@ target "cre-loaded-mock" {
   context    = "../docker/cre-loaded-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cre-loaded-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "creasito-mock" {
+  name       = "creasito-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/creasito-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/creasito-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
