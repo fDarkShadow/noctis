@@ -3539,6 +3539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
 
+## tribisur-mock
+- tribisur/CVE-2010-0958
+
 ## trombinoscope-mock
 - trombinoscope/CVE-2012-4282
 

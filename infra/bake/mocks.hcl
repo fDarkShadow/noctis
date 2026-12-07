@@ -1126,6 +1126,7 @@ group "default" {
     "tp-link-wr841n-mock",
     "trac-mock",
     "trend-micro-officescan-mock",
+    "tribisur-mock",
     "trombinoscope-mock",
     "trustport-webfilter-mock",
     "turnkeyforms-classifieds-mock",
@@ -11315,6 +11316,15 @@ target "trend-micro-officescan-mock" {
   context    = "../docker/trend-micro-officescan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tribisur-mock" {
+  name       = "tribisur-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tribisur-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tribisur-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
