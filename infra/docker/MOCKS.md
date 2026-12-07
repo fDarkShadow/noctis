@@ -2383,6 +2383,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencatalogue-mock
 - openmairie-opencatalogue/CVE-2010-1999
 
+## opencimetiere-mock
+- opencimetiere/CVE-2010-1944
+
 ## opendocman-mock
 - opendocman/CVE-2009-3789
 - opendocman/CVE-2014-1945
@@ -2404,6 +2407,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmairie-openannuaire/CVE-2010-1920
 - openmairie-openannuaire/CVE-2010-1921
 
+## openmairie-opencominterne-mock
+- openmairie-opencominterne/CVE-2010-1936
+
+## openmairie-openfoncier-mock
+- openmairie-openfoncier/CVE-2010-1945
+
+## openmairie-openplanning-mock
+- openmairie-openplanning/CVE-2010-1928
+- openmairie-openplanning/CVE-2010-1934
+
 ## openmairie-openregistrecil-mock
 - openmairie-openregistrecil/CVE-2010-1946
 - openmairie-openregistrecil/CVE-2010-1947
@@ -2416,6 +2429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opennms-mock
 - opennms/CVE-2015-0975
+
+## openpresse-mock
+- openmairie-openpresse/CVE-2010-1935
 
 ## openpro-mock
 - openpro/CVE-2008-7087
@@ -2742,6 +2758,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyspace-mock
 - phpmyspace/CVE-2010-0377
 
+## phpmyvisites-mock
+- phpmyvisites/CVE-2009-4763
+
 ## phpnagios-mock
 - phpnagios/CVE-2009-4626
 
@@ -2885,6 +2904,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ptzoptics-mock
 - ptzoptics/CVE-2024-8956
 
+## pulse-cms-mock
+- pulse-cms/CVE-2010-4330
+
 ## pulse-secure-mock
 - pulse-secure/CVE-2019-11510
 
@@ -2952,6 +2974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
+## rezervi-mock
+- rezervi/CVE-2010-0983
+
 ## rips-scanner-mock
 - rips/CVE-2025-34126
 
@@ -3000,6 +3025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
+
+## santafox-mock
+- santafox/CVE-2010-3463
 
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
