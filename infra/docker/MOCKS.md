@@ -32,6 +32,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activdesk-mock
 - activdesk/activdesk-search-xss
 
+## activemq-0684-mock
+- activemq/CVE-2010-0684
+
 ## activemq-3088-mock
 - activemq/CVE-2016-3088
 
@@ -950,6 +953,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ds3-authserver-mock
 - ds3-authserver/ds3-authserver-mult-vuln
 
+## e-xoopport-mock
+- e-xoopport/CVE-2010-3467
+
 ## e107-mock
 - e107/CVE-2005-3521
 - e107/CVE-2008-4785
@@ -965,6 +971,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## edimax-router-mock
 - edimax/CVE-2004-1791
+
+## efront-1003-mock
+- efront/CVE-2010-1003
 
 ## efront-3660-mock
 - efront/CVE-2009-3660
@@ -1051,6 +1060,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## etouch-samepage-mock
 - etouch-samepage/CVE-2015-2070
 
+## event-horizon-mock
+- event-horizon/CVE-2010-2854
+- event-horizon/CVE-2010-2855
+
 ## exchange-34473-mock
 - exchange/CVE-2021-34473
 
@@ -1104,6 +1117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ezcontents-mock
 - ezcontents/CVE-2004-0070
+
+## f3site-mock
+- f3site/CVE-2009-4435
 
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
@@ -1219,6 +1235,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freepbx/CVE-2014-1903
 - freepbx/CVE-2014-7235
 
+## freephpblogsoftware-mock
+- freephpblogsoftware/CVE-2010-1978
+
 ## freeswitch-19911-mock
 - freeswitch/CVE-2018-19911
 
@@ -1251,6 +1270,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gallery-mock
 - gallery/CVE-2008-5296
+
+## gallo-mock
+- gallo/CVE-2010-1737
 
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
