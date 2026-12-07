@@ -380,6 +380,7 @@ group "default" {
     "ftpd-glob-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
+    "gallery-mock",
     "ganglia-3448-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
@@ -4621,6 +4622,15 @@ target "fuzzylime-cms-mock" {
   context    = "../docker/fuzzylime-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fuzzylime-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gallery-mock" {
+  name       = "gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

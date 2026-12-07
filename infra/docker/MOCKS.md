@@ -1210,6 +1210,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuzzylime-cms/CVE-2008-5291
 - fuzzylime-cms/CVE-2009-2176
 
+## gallery-mock
+- gallery/CVE-2008-5296
+
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
 
