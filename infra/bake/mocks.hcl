@@ -875,6 +875,7 @@ group "default" {
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
     "phpmyspace-mock",
+    "phpmyvisites-mock",
     "phpnagios-mock",
     "phportfolio-mock",
     "phpraincheck-mock",
@@ -9078,6 +9079,15 @@ target "phpmyspace-mock" {
   context    = "../docker/phpmyspace-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyspace-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyvisites-mock" {
+  name       = "phpmyvisites-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyvisites-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyvisites-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
