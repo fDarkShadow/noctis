@@ -1,0 +1,219 @@
+# MCshoutbox 1.1 scr_login.php login SQL injection (CVE-2009-3715) and admin_login.php
+# loginerror reflected XSS (CVE-2009-3714).
+#
+# Ported from OpenVAS/Greenbone NVT `2009/gb_mcshoutbox_mult_vuln.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.900883, GPL-2.0-only): for /MCshoutBox, /shoutbox, /box, / and
+# the CGI dirs, fingerprint <dir>/shoutbox.php (200 + ">Shoutbox<"), POST
+# username='or''='&password='or''=' (both fields) to scr_login.php and report a "Location: admin.php"
+# header; else GET admin_login.php?loginerror=<script>alert(document.cookie)</script>
+# and report the unescaped echo.
+#
+# Better than the NASL:
+#   - The NASL stops at the first directory that fingerprints and reports only one of the
+#     two bugs. This feed reports each CVE separately.
+#   - SQLi: an always-false control login of the same shape ('a'='b) must NOT redirect to
+#     admin.php (QoD 97 true/false differential). Control without a reply → QoD 75. A
+#     redirect for the false condition too means every login "succeeds": separate QoD 50
+#     hint without CVE (the NASL would report a false positive).
+#   - XSS: a random inert <script>marker</script> instead of alert(document.cookie), and
+#     the reply must be HTML.
+# NVD publishes only CVSS v2 scores for these CVEs (SQLi 6.8, XSS 4.3). SQLi needs
+# magic_quotes_gpc off (NVD). Both probes are ordinary requests; nothing is read or written.
+uid: 5b6d1f6e-8f1c-4c43-9a57-2f3c1e0d7a94
+name: "MCshoutbox login SQL injection and loginerror cross-site scripting"
+description: >-
+  Looks for MCshoutbox (a shoutbox.php page showing the "Shoutbox" heading) in the web
+  root and under /MCshoutBox, /shoutbox and /box. It posts two logins to scr_login.php
+  whose user name and password both end in an SQL condition, an always-false one
+  ('a'='b) and an always-true one ('a'='a), each after a random prefix. The SQL injection finding
+  fires when the true condition is redirected to admin.php while the false one is not:
+  the login query is built from the posted values and the password check is bypassed.
+  A login page that redirects to admin.php for both is reported separately, with lower
+  confidence. It then requests admin_login.php with a random inert script tag in the
+  loginerror parameter and reports the cross-site scripting finding when the HTML page
+  echoes the tag unescaped. No data is read or changed.
+category: sqli
+cves: [CVE-2009-3715]
+cvss: 6.8
+severity: medium
+confidence_base: 0.30
+tags: [mcshoutbox, php, sqli, xss, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-3714"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-3715"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ u: rand_str(8), p: rand_str(10), m: rand_str(10) }
+    store_as: rv
+
+  # Loop group: every following step runs once per directory. Pre-initialise the stored
+  # results so a failed request never leaves them undefined or holding the previous
+  # directory's reply.
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/MCshoutBox", "/shoutbox", "/box", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}}
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, headers: {}}
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{dir}}/shoutbox.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: page
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ ok: page.status == 200 && ereg(">Shoutbox<", b) }
+    store_as: fp
+
+  # Control: false condition of the same shape — must not log in.
+  - id: control
+    action: http_request
+    method: POST
+    path: "{{dir}}/scr_login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "fp.ok"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "username={{rv.u}}%27%20or%20%27a%27%3D%27b&password={{rv.p}}%27%20or%20%27a%27%3D%27b"
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: POST
+    path: "{{dir}}/scr_login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "fp.ok"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "username={{rv.u}}%27%20or%20%27a%27%3D%27a&password={{rv.p}}%27%20or%20%27a%27%3D%27a"
+    store_as: inj
+
+  - id: reflect
+    action: http_request
+    method: GET
+    path: "{{dir}}/admin_login.php?loginerror=%3Cscript%3E{{rv.m}}%3C/script%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "fp.ok"
+    store_as: xss
+
+  - id: verdict
+    action: script
+    code: |
+      fn admin(r) {
+        type_of(r) == "map" && r.status >= 300 && r.status < 400
+          && type_of(r.headers["location"]) == "string"
+          && ereg("^admin\\.php", r.headers["location"])
+      }
+      let hit = fp.ok && admin(inj);
+      let ctl_in = admin(ctl);
+      let ctl_none = type_of(ctl) != "map" || ctl.status == 0;
+      let ctl_desc = if ctl_none { "no reply" } else { "status " + ctl.status + ", not redirected to admin.php" };
+      let ct = if type_of(xss.headers["content-type"]) == "string" { xss.headers["content-type"] } else { "" };
+      let xb = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let xhit = fp.ok && xss.status == 200 && ereg("html", ct, true)
+        && ereg("><script>" + rv.m + "</script><", xb);
+      #{ sqli: hit && !ctl_none && !ctl_in, sqli_noctl: hit && ctl_none, any: hit && ctl_in,
+         xss: xhit, st: if hit { "" + inj.status } else { "" }, ctl: ctl_desc,
+         xst: if xhit { "" + xss.status } else { "" } }
+    store_as: v
+
+  - id: sqli-confirmed
+    action: match
+    source: v.st
+    pattern: "."
+    condition: "v.sqli"
+    on_match:
+      finding:
+        cves: [CVE-2009-3715]
+        title: "MCshoutbox scr_login.php login SQL injection"
+        description: "The MCshoutbox login script scr_login.php builds its SQL query from the posted user name and password, so an unauthenticated attacker bypasses the password check and is sent to the administration page."
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "MCshoutbox at {{dir}}/: POST {{dir}}/scr_login.php with a user name and a random password both ending in ' or 'a'='a was redirected to admin.php (status {{v.st}}); the same login with the false condition 'a'='b was not ({{v.ctl}})."
+        remediation: "Restrict access to the MCshoutbox administration scripts to trusted users, enable input escaping or replace the script. MCshoutbox 1.1 has no vendor fix."
+
+  - id: sqli-unconfirmed-control
+    action: match
+    source: v.st
+    pattern: "."
+    condition: "v.sqli_noctl"
+    on_match:
+      finding:
+        cves: [CVE-2009-3715]
+        title: "MCshoutbox scr_login.php login SQL injection"
+        description: "The MCshoutbox login script scr_login.php builds its SQL query from the posted user name and password, so an unauthenticated attacker bypasses the password check and is sent to the administration page."
+        confidence_delta: 0.50
+        qod: 75
+        evidence: "MCshoutbox at {{dir}}/: POST {{dir}}/scr_login.php with a user name and a random password both ending in ' or 'a'='a was redirected to admin.php (status {{v.st}}); the false-condition control login got no reply."
+        remediation: "Restrict access to the MCshoutbox administration scripts to trusted users, enable input escaping or replace the script. MCshoutbox 1.1 has no vendor fix."
+
+  - id: any-login
+    action: match
+    source: v.st
+    pattern: "."
+    condition: "v.any"
+    on_match:
+      finding:
+        cves: []
+        severity: medium
+        title: "MCshoutbox login redirects to the administration page for an invalid login"
+        description: "The MCshoutbox scr_login.php script redirected to admin.php both for an always-true and an always-false login condition. The administration area may be reachable without valid credentials; check it manually."
+        confidence_delta: 0.20
+        qod: 50
+        evidence: "POST {{dir}}/scr_login.php was redirected to admin.php for a user name and password both ending in ' or 'a'='a and also for the false condition 'a'='b."
+        remediation: "Restrict access to the MCshoutbox administration scripts to trusted users and check the login."
+
+  - id: xss-reflected
+    action: match
+    source: v.xst
+    pattern: "."
+    condition: "v.xss"
+    on_match:
+      finding:
+        cves: [CVE-2009-3714]
+        cvss: 4.3
+        severity: medium
+        title: "MCshoutbox admin_login.php loginerror cross-site scripting"
+        description: "The loginerror parameter of the MCshoutbox admin_login.php page is written into the HTML page without escaping, so a crafted link runs script in the browser of whoever opens it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/admin_login.php?loginerror=<script>{{rv.m}}</script> answered status {{v.xst}} (HTML) and echoed the script tag unescaped."
+        remediation: "Restrict access to the MCshoutbox administration scripts to trusted users and escape output, or replace the script. MCshoutbox 1.1 has no vendor fix."

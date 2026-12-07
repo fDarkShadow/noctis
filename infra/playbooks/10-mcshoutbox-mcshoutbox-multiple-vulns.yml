@@ -1,0 +1,9 @@
+- name: "CVE-2009-3714 / CVE-2009-3715 — MCshoutbox login SQL injection and loginerror XSS"
+  hosts: mcshoutbox
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2009-3715"
+    expected_cves: ["CVE-2009-3714", "CVE-2009-3715"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mcshoutbox/mcshoutbox-multiple-vulns.yaml"
+  roles:
+    - common_docker
