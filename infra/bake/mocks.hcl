@@ -1123,6 +1123,7 @@ group "default" {
     "trend-micro-officescan-mock",
     "trombinoscope-mock",
     "trustport-webfilter-mock",
+    "tt-web-site-manager-mock",
     "turnkeyforms-classifieds-mock",
     "tvt-dvr-mock",
     "twiki-mock",
@@ -11283,6 +11284,15 @@ target "trustport-webfilter-mock" {
   context    = "../docker/trustport-webfilter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trustport-webfilter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tt-web-site-manager-mock" {
+  name       = "tt-web-site-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tt-web-site-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tt-web-site-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

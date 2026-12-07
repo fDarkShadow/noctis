@@ -1886,6 +1886,7 @@
   "CVE-2010-1342": {"primary":[],"secondary":[]},
   "CVE-2010-0684": {"primary":[],"secondary":[]},
   "CVE-2010-1244": {"primary":[],"secondary":[]},
+  "CVE-2009-4732": {"primary":[],"secondary":[]},
   "CVE-2009-4925": {"primary":[],"secondary":[]},
   "CVE-2010-0948": {"primary":[],"secondary":[]}
 }
