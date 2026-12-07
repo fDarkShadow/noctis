@@ -3847,6 +3847,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yabb-mock
 - yabb/yabb-1-gold-imsend-xss
 
+## yap-blog-mock
+- yap-blog/CVE-2008-1370
+
 ## yapig-mock
 - yapig/yapig-multiple-flaws
 

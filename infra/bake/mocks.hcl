@@ -1227,6 +1227,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xwiki-mock",
     "yabb-mock",
+    "yap-blog-mock",
     "yapig-mock",
     "yealink-mock",
     "yii2-mock",
@@ -12180,6 +12181,15 @@ target "yabb-mock" {
   context    = "../docker/yabb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yabb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yap-blog-mock" {
+  name       = "yap-blog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yap-blog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yap-blog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
