@@ -371,6 +371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
+## bloggeruniverse-mock
+- bloggeruniverse/CVE-2009-5090
+
 ## bluedragon-5370-mock
 - bluedragon/CVE-2014-5370
 
@@ -694,6 +697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## craftcms-mock
 - craftcms/CVE-2025-32432
 
+## crawltrack-mock
+- crawltrack/CVE-2010-4537
+
 ## cre-loaded-mock
 - cre-loaded/cre-loaded-admin-auth-bypass
 
@@ -980,6 +986,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - e107/CVE-2008-4785
 - e107/CVE-2008-4786
 - e107/CVE-2010-2099
+
+## ea-gbook-mock
+- ea-gbook/CVE-2009-5095
 
 ## easycafe-mock
 - easycafe/CVE-2025-34119

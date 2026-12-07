@@ -119,6 +119,7 @@ group "default" {
     "bizdb-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "bloggeruniverse-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "boa-camera-mock",
@@ -223,6 +224,7 @@ group "default" {
     "cpanel-whm-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
+    "crawltrack-mock",
     "cre-loaded-mock",
     "creasito-mock",
     "crestron-airmedia-3929-mock",
@@ -317,6 +319,7 @@ group "default" {
     "ds3-authserver-mock",
     "e-xoopport-mock",
     "e107-mock",
+    "ea-gbook-mock",
     "easycafe-mock",
     "eclime-mock",
     "edimax-router-mock",
@@ -2359,6 +2362,15 @@ target "blackjumbodog-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bloggeruniverse-mock" {
+  name       = "bloggeruniverse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bloggeruniverse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bloggeruniverse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bluedragon-5370-mock" {
   name       = "bluedragon-5370-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3289,6 +3301,15 @@ target "craftcms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "crawltrack-mock" {
+  name       = "crawltrack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/crawltrack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/crawltrack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cre-loaded-mock" {
   name       = "cre-loaded-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4128,6 +4149,15 @@ target "e107-mock" {
   context    = "../docker/e107-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/e107-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ea-gbook-mock" {
+  name       = "ea-gbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ea-gbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ea-gbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
