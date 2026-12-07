@@ -817,6 +817,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
+    "owncloud-2269-mock",
     "owncloud-graphapi-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -8588,6 +8589,15 @@ target "outreach-project-tool-mock" {
   context    = "../docker/outreach-project-tool-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/outreach-project-tool-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "owncloud-2269-mock" {
+  name       = "owncloud-2269-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owncloud-2269-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owncloud-2269-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
