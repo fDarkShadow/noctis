@@ -476,6 +476,7 @@ group "default" {
     "humax-hg100r-mock",
     "iball-baton-mock",
     "ibill-pm-mock",
+    "ibm-director-mock",
     "ibm-gcm-mock",
     "ibm-symphony-mock",
     "iboutique-mock",
@@ -5550,6 +5551,15 @@ target "ibill-pm-mock" {
   context    = "../docker/ibill-pm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibill-pm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-director-mock" {
+  name       = "ibm-director-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-director-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-director-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
