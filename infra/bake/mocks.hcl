@@ -243,6 +243,7 @@ group "default" {
     "cucm-3315-mock",
     "cucm-mock",
     "cups-mock",
+    "cutenews-mock",
     "cwp-44877-mock",
     "cwp-48703-mock",
     "cyberpanel-mock",
@@ -3492,6 +3493,15 @@ target "cups-mock" {
   context    = "../docker/cups-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cups-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cutenews-mock" {
+  name       = "cutenews-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cutenews-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cutenews-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

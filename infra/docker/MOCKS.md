@@ -756,6 +756,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cups-mock
 - cups/cups-webui-xss
 
+## cutenews-mock
+- cutenews/CVE-2004-0660
+
 ## cwp-44877-mock
 - cwp/CVE-2022-44877
 
