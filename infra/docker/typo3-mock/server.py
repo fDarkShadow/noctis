@@ -29,18 +29,66 @@ debug script (CVE-2005-4875), served under TYPO3_PHPCHECK_DIR (default ""):
            (the scanner is treated as such a client)
   static   a saved copy of an "open" page (the query string is not echoed):
            must stay clean
+
+TYPO3_LFI (env, independent of the others) — sysext/workspaces/Classes/Controller/
+AbstractController.php, served under TYPO3_LFI_DIR (default "") + "/typo3/sysext/...".
+Its `require_once($GLOBALS['BACK_PATH'] . 'template.php')` (CVE-2011-4614):
+  none      (default) no such script: 404
+  vuln      TYPO3 4.5.x < 4.5.9 / 4.6.x < 4.6.2: BACK_PATH from the request, a NUL
+            byte (PHP < 5.3.4) cuts the suffix off -> any readable file is output
+  patched   fixed releases: the path is built from PATH_site, nothing is included
+  blanket   a tarpit that prints /etc/passwd on every request (must stay clean)
+  honeypot  fake /etc/passwd for any BACK_PATH ENDING in etc/passwd (must stay clean)
+TYPO3_LFI_OS: linux (default) | windows (only windows/win.ini) | windows-bootini (only boot.ini)
 """
 import html
 import os
+import posixpath
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, parse_qsl, unquote, urlparse, urlsplit
 
 from mocklib import serve
 
 MODE = os.environ.get("TYPO3_MODE", "patched")
 PHPCHECK = os.environ.get("TYPO3_PHPCHECK", "none")
 PHPCHECK_PATH = os.environ.get("TYPO3_PHPCHECK_DIR", "") + "/misc/phpcheck/index.php"
+
+LFI = os.environ.get("TYPO3_LFI", "none")
+LFI_OS = os.environ.get("TYPO3_LFI_OS", "linux")
+LFI_DIR = os.environ.get("TYPO3_LFI_DIR", "")
+LFI_PATH = LFI_DIR + "/typo3/sysext/workspaces/Classes/Controller/AbstractController.php"
+LFI_SCRIPT_DIR = ("c:/inetpub/wwwroot" if LFI_OS.startswith("windows") else "/var/www/html") \
+    + LFI_DIR + "/typo3/sysext/workspaces/Classes/Controller"
+# Benign canned system files (no real secret; root's field is the shadow "x").
+LFI_PASSWD = ("root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/bin/sh\n"
+              "www-data:x:33:33:www-data:/var/www:/bin/sh\nnobody:x:65534:65534:nobody:/nonexistent:/bin/sh\n")
+LFI_WIN_INI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n[files]\r\n"
+LFI_BOOT_INI = "[boot loader]\r\ntimeout=30\r\ndefault=multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS\r\n"
+LFI_FILES = {"windows": {"c:/windows/win.ini": LFI_WIN_INI},
+             "windows-bootini": {"c:/boot.ini": LFI_BOOT_INI}}.get(LFI_OS, {"/etc/passwd": LFI_PASSWD})
+
+
+def lfi_lookup(back_path):
+    """require_once($BACK_PATH . 'template.php'): a NUL byte truncates the suffix."""
+    if "\x00" in back_path:
+        back_path = back_path.split("\x00", 1)[0]
+    else:
+        back_path += "template.php"
+    p = back_path.replace("\\", "/")
+    if LFI_OS.startswith("windows"):
+        low = p.lower()
+        if low.startswith("c:"):
+            full = low[2:]
+        elif low.startswith("/"):
+            full = low
+        else:
+            full = LFI_SCRIPT_DIR[2:].lower() + "/" + low
+        return LFI_FILES.get("c:" + posixpath.normpath("/" + full.lstrip("/")))
+    if not p.startswith("/"):
+        p = LFI_SCRIPT_DIR + "/" + p
+    return LFI_FILES.get(posixpath.normpath("/" + p.lstrip("/")))
+
 
 PHPCHECK_DIE = ("In the source distribution of TYPO3, this script is disabled by a die() function call."
                 "<br/><b>Fix:</b> Open the file misc/phpcheck/incfile.php and remove/out-comment the line "
@@ -156,8 +204,31 @@ class Handler(BaseHTTPRequestHandler):
                 + PHPINFO.replace("{sfn}", sfn).replace("{qs}", q))
         self._send(200, body)
 
+    def _lfi(self):
+        back_path = ""
+        for k, v in parse_qsl(urlsplit(self.path).query, keep_blank_values=True):
+            if k == "BACK_PATH":
+                back_path = v
+        if LFI == "blanket":
+            self._send(200, LFI_PASSWD)
+        elif LFI == "honeypot":
+            ends = back_path.split("\x00", 1)[0].replace("\\", "/").endswith("etc/passwd")
+            self._send(200, LFI_PASSWD if ends else "")
+        elif LFI != "vuln":
+            self._send(200, "")  # fixed: PATH_site . TYPO3_mainDir . 'template.php'
+        else:
+            content = lfi_lookup(back_path)
+            if content is None:
+                self._send(200, "<br />\n<b>Warning</b>:  require_once(%s) [<a href='function.require-once'>"
+                                "function.require-once</a>]: failed to open stream: No such file or directory in "
+                                "<b>%s/AbstractController.php</b> on line <b>28</b><br />\n" % (back_path, LFI_SCRIPT_DIR))
+            else:
+                self._send(200, content)
+
     def do_GET(self):
-        if PHPCHECK != "none" and self._route() == PHPCHECK_PATH:
+        if LFI != "none" and self._route() == LFI_PATH:
+            self._lfi()
+        elif PHPCHECK != "none" and self._route() == PHPCHECK_PATH:
             self._phpcheck()
         elif self._route() in ("/typo3/index.php", "/typo3/"):
             self._send(200, self._page())
