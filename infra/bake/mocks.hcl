@@ -173,6 +173,7 @@ group "default" {
     "cisco-rv-mock",
     "cisco-smart-install-mock",
     "cisco-ucs-mock",
+    "cisco-unity-express-mock",
     "cisco-vsm-mock",
     "cisco-wsma-mock",
     "citrix-nfuse-mock",
@@ -990,6 +991,7 @@ group "default" {
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "seagull-mock",
+    "searchblox-3597-mock",
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
     "sendcard-mock",
@@ -1094,6 +1096,7 @@ group "default" {
     "superset-mock",
     "suse-sdbsearch-mock",
     "symantec-epm-mock",
+    "symantec-message-filter-mock",
     "symantec-sepm-mock",
     "symantec-web-gateway-mock",
     "synology-6955-mock",
@@ -1312,6 +1315,7 @@ group "default" {
     "zimbra-9621-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
+    "ziproxy-2350-mock",
     "ziproxy-mock",
     "zookeeper-mock",
     "zpanel-mock",
@@ -2854,6 +2858,15 @@ target "cisco-ucs-mock" {
   context    = "../docker/cisco-ucs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ucs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-unity-express-mock" {
+  name       = "cisco-unity-express-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-unity-express-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-unity-express-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10138,6 +10151,15 @@ target "seagull-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "searchblox-3597-mock" {
+  name       = "searchblox-3597-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/searchblox-3597-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/searchblox-3597-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "segue-cms-mock" {
   name       = "segue-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11058,6 +11080,15 @@ target "symantec-epm-mock" {
   context    = "../docker/symantec-epm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-epm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "symantec-message-filter-mock" {
+  name       = "symantec-message-filter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-message-filter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-message-filter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13009,6 +13040,15 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
+}
+
+target "ziproxy-2350-mock" {
+  name       = "ziproxy-2350-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ziproxy-2350-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ziproxy-2350-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ziproxy-mock" {
