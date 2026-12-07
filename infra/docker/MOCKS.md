@@ -4051,6 +4051,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xwiki-mock
 - xwiki/CVE-2025-24893
 
+## xzeres-442sr-mock
+- xzeres-442sr/CVE-2015-0985
+
 ## yabb-mock
 - yabb/yabb-1-gold-imsend-xss
 

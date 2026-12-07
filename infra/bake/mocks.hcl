@@ -1291,6 +1291,7 @@ group "default" {
     "xoops-content-mock",
     "xoops-glossaire-mock",
     "xwiki-mock",
+    "xzeres-442sr-mock",
     "yabb-mock",
     "yap-blog-mock",
     "yapig-mock",
@@ -12826,6 +12827,15 @@ target "xwiki-mock" {
   context    = "../docker/xwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xzeres-442sr-mock" {
+  name       = "xzeres-442sr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xzeres-442sr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xzeres-442sr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
