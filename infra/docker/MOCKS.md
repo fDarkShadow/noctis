@@ -1134,6 +1134,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f3site-mock
 - f3site/CVE-2009-4435
 
+## family-connections-mock
+- family-connections/CVE-2011-5130
+
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
 - apache-httpd/CVE-2021-42013
