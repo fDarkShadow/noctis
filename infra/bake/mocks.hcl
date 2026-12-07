@@ -279,6 +279,7 @@ group "default" {
     "dlink-routers-24579-mock",
     "dlink-routers-6026-mock",
     "dlxspot-mock",
+    "dm-filemanager-mock",
     "dmanager-mock",
     "dnalims-mock",
     "dns-mock",
@@ -3734,6 +3735,15 @@ target "dlxspot-mock" {
   context    = "../docker/dlxspot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlxspot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dm-filemanager-mock" {
+  name       = "dm-filemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dm-filemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dm-filemanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
