@@ -3102,6 +3102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
 
+## siestta-mock
+- siestta/CVE-2010-1710
+
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 

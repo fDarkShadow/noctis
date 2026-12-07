@@ -1108,6 +1108,7 @@
   "shopplus/CVE-2001-0992.yaml": "7c64dae305c41627ecf1ed05a154cb1378ed80d381eb103d111f6bb48f717072",
   "sielco-winlog/winlog-runtime-multiple-vulns.yaml": "8c6eb92c2ee00da4b5cb0f6afe3525bfbe62f0a620f7c0064e11518c6ac7441e",
   "siemens-scalance/CVE-2013-5709.yaml": "1b43836566f080bc31535e2c32ac5c7242c68d90f0705199aef3ca81d3f1d6b2",
+  "siestta/CVE-2010-1710.yaml": "38230eb04047b9e25ae40228497c36734f20b998128208f3f802d2aa0f06d3b2",
   "simple-ads-manager/CVE-2015-2825.yaml": "99e4272ac32b4b27607af5124ab6c4edd1aeb16b1bac1165f531df6af0224a5f",
   "simplehelp/CVE-2024-57727.yaml": "07eed049c52f1241cc22655776caeb55e8b562608548c18d69815b617f1b402c",
   "simplehelp/CVE-2026-48558.yaml": "4e59d3cf8c315f4e7dbc126d783877394fc55eda3ea4c1815df6650718d6ce19",
