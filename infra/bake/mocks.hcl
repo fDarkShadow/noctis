@@ -795,6 +795,7 @@ group "default" {
     "pfile-mock",
     "pgpmail-mock",
     "photopost-mock",
+    "php-address-book-mock",
     "php-bible-search-mock",
     "php-calendar-mock",
     "php-cgi-1823-mock",
@@ -8317,6 +8318,15 @@ target "photopost-mock" {
   context    = "../docker/photopost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/photopost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-address-book-mock" {
+  name       = "php-address-book-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-address-book-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-address-book-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
