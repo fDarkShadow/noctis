@@ -53,6 +53,7 @@ group "default" {
     "anodyne-simm-mock",
     "answerbook2-mock",
     "anti-web-mock",
+    "apache-archiva-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
     "apache-httpd-0061-mock",
@@ -1087,6 +1088,7 @@ group "default" {
     "taskfreak-mock",
     "tautulli-mock",
     "tbk-dvr-mock",
+    "tcexam-mock",
     "tcpdb-mock",
     "tcwphpalbum-mock",
     "teamcity-27199-mock",
@@ -1760,6 +1762,15 @@ target "anti-web-mock" {
   context    = "../docker/anti-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anti-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-archiva-mock" {
+  name       = "apache-archiva-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-archiva-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-archiva-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10972,6 +10983,15 @@ target "tbk-dvr-mock" {
   context    = "../docker/tbk-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tbk-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcexam-mock" {
+  name       = "tcexam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcexam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcexam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
