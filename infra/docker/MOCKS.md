@@ -368,6 +368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
+## bloggeruniverse-mock
+- bloggeruniverse/CVE-2009-5090
+
 ## bluedragon-5370-mock
 - bluedragon/CVE-2014-5370
 
@@ -3689,6 +3692,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vtiger-crm-3822-mock
 - vtiger-crm/CVE-2005-3822
 
+## vtiger-crm-3910-mock
+- vtiger-crm/CVE-2010-3910
+
 ## vtiger-crm-mock
 - vtiger-crm/CVE-2013-3215
 
@@ -4003,6 +4009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yusasp-asset-manager-mock
 - yusasp-asset-manager/CVE-2005-1668
+
+## zabbix-4498-mock
+- zabbix/CVE-2009-4498
 
 ## zabbix-mock
 - zabbix/CVE-2011-4674
