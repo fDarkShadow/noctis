@@ -43,6 +43,16 @@ the home dir /srv/quix/home holds readme.txt, /etc/passwd exists outside it):
              ("You are not allowed to access this item").
   zipalways  zips whatever it is asked for, existing or not — the control
              request must stop a finding.
+
+CVE-2009-1911 (QuiXplorer 2.3.2 / TinyWebGallery 1.7.6, admin/index.php?lang=, NUL
+byte cuts the ".php" suffix; web root /var/www/twg/admin, /etc/passwd + /windows/win.ini
+exist):
+  twg        vulnerable: lang is required from admin/_lang/ and a non-PHP file is
+             printed into the admin page; an unknown language falls back to en.
+  twgwin     same, Windows host: only /windows/win.ini exists.
+  twgpatched lang is reduced to a known language name (no inclusion).
+  twgalways  prints a password file for every lang value — the control request
+             must stop a finding.
 """
 import html
 import io
@@ -58,6 +68,14 @@ MODE = os.environ.get("QUIXPLORER_MODE", "patched")
 PATHS = ("/src/index.php", "/quixplorer/src/index.php")
 FLAT_PATHS = ("/quixplorer/index.php",)
 OLD_VERSIONS = {"old23": "2.3", "old22": "2.2"}
+
+TWG_MODES = ("twg", "twgwin", "twgpatched", "twgalways")
+TWG_PATHS = ("/admin/index.php", "/twg/admin/index.php")
+TWG_ROOT = "/var/www/twg/admin/_lang"
+TWG_FILES = {
+    "/etc/passwd": b"root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n",
+    "/windows/win.ini": b"; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n",
+}
 
 ZIP_MODES = ("zip", "zipnologin", "zippatched", "zipalways")
 HOME = "/srv/quix/home"
@@ -127,9 +145,33 @@ class Handler(BaseHTTPRequestHandler):
         host = self.headers.get("Host", "localhost")
         return "http://%s%s?action=%s&order=%s&srt=%s" % (host, script, action, order, srt)
 
+    def _twg(self, parts, q):
+        """admin/index.php of TinyWebGallery 1.7.6 (QuiXplorer 2.3.2 admin)."""
+        if parts.path not in TWG_PATHS:
+            self._send(404, "<html><body><h1>Not Found</h1></body></html>")
+            return
+        lang = q.get("lang", ["en"])[0]
+        content = b""
+        if MODE == "twgalways" and "lang" in q:
+            content = TWG_FILES["/etc/passwd"]
+        elif MODE in ("twg", "twgwin"):
+            lang = lang.split("\x00")[0]  # old PHP: NUL ends the file name
+            absp = posixpath.normpath(TWG_ROOT + "/" + lang)
+            if MODE == "twgwin":
+                absp = absp if absp == "/windows/win.ini" else ""
+            content = TWG_FILES.get(absp, b"")
+        body = (b"<html><head><title>TinyWebGallery Admin</title></head><body>\n"
+                b"<h2>Login</h2><form method=\"post\"><input name=\"user\"><input type=\"password\" name=\"pw\"></form>\n"
+                + content + b"</body></html>")
+        self._send(200, body)
+
     def do_GET(self):
         parts = urlsplit(self.path)
         q = parse_qs(parts.query, keep_blank_values=True)
+
+        if MODE in TWG_MODES:
+            self._twg(parts, q)
+            return
 
         if MODE == "reflector":
             self._send(200, '<html><body><form action="%s" method="post"></form></body></html>' % self.path)

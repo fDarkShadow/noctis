@@ -654,6 +654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## couchdb-mock
 - general/couchdb-unauth
 
+## cp-creator-mock
+- cp-creator/CVE-2009-3330
+
 ## cpanel-whm-mock
 - cpanel-whm/CVE-2026-41940
 
@@ -716,6 +719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cyclope-mock
 - cyclope/CVE-2012-10047
+
+## dagger-mock
+- dagger/CVE-2008-6635
 
 ## dahua-2017-mock
 - dahua/dahua-config-disclosure-pass-the-hash
@@ -1033,6 +1039,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exchange-xexch50-mock
 - exchange/CVE-2003-0714
 
+## exhibit-engine-mock
+- exhibit-engine/CVE-2006-7184
+
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
 
@@ -1068,6 +1077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## eyesofnetwork-mock
 - eyesofnetwork/CVE-2020-8656
+
+## ez-blog-mock
+- ez-blog/CVE-2009-4805
 
 ## ezcontents-mock
 - ezcontents/CVE-2004-0070
@@ -1245,6 +1257,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gforge-mock
 - gforge/CVE-2008-6189
+
+## gigs-6901-mock
+- gigs/CVE-2008-6901
 
 ## github-enterprise-mock
 - github-enterprise/CVE-2017-18365
@@ -1920,6 +1935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maygion-mock
 - maygion/CVE-2013-1604
+
+## mcshoutbox-mock
+- mcshoutbox/mcshoutbox-multiple-vulns
 
 ## mdpro-mock
 - mdpro/CVE-2009-2618
@@ -2667,6 +2685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpwiki-mock
 - phpwiki/CVE-2014-5519
 
+## phpx-mock
+- phpx/CVE-2008-5000
+
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
 
@@ -2788,6 +2809,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quicksilver-forums/CVE-2008-7064
 
 ## quixplorer-mock
+- quixplorer/CVE-2009-1911
 - quixplorer/CVE-2011-5005
 - quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
