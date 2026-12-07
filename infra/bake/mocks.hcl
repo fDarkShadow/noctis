@@ -849,6 +849,7 @@ group "default" {
     "phpwebgallery-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
+    "phpx-mock",
     "phux-download-manager-mock",
     "pirelli-age-mb-telnet-mock",
     "pivotx-mock",
@@ -8799,6 +8800,15 @@ target "phpwiki-mock" {
   context    = "../docker/phpwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpx-mock" {
+  name       = "phpx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
