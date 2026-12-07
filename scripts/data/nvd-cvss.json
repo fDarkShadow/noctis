@@ -1870,5 +1870,7 @@
   "CVE-2009-3714": {"primary":[],"secondary":[]},
   "CVE-2009-3715": {"primary":[],"secondary":[]},
   "CVE-2008-6132": {"primary":[],"secondary":[]},
-  "CVE-2010-1342": {"primary":[],"secondary":[]}
+  "CVE-2010-1342": {"primary":[],"secondary":[]},
+  "CVE-2010-0684": {"primary":[],"secondary":[]},
+  "CVE-2010-1244": {"primary":[],"secondary":[]}
 }

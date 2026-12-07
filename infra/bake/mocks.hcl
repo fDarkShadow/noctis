@@ -11,6 +11,7 @@ group "default" {
     "acidcat-cms-mock",
     "acti-camera-mock",
     "activdesk-mock",
+    "activemq-0684-mock",
     "activemq-3088-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
@@ -1351,6 +1352,15 @@ target "activdesk-mock" {
   context    = "../docker/activdesk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activdesk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activemq-0684-mock" {
+  name       = "activemq-0684-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-0684-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-0684-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
