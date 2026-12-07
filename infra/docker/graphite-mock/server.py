@@ -63,7 +63,7 @@ def sh_subst(s):
 
 def unpickle(body):
     # protocol 0: only `cposix\nsystem` + `S'<cmd>'` + REDUCE is simulated
-    if "cposix\nsystem\n" not in body or "\nR" not in body:
+    if "cposix\nsystem\n" not in body or "tR" not in body:
         return
     m = re.search(r"\(S'([^'\n]*)'", body)
     if m:
