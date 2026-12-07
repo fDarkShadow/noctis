@@ -10,6 +10,7 @@ group "default" {
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acidcat-cms-mock",
+    "acora-cms-mock",
     "acti-camera-mock",
     "activdesk-mock",
     "activemq-0684-mock",
@@ -1401,6 +1402,15 @@ target "acidcat-cms-mock" {
   context    = "../docker/acidcat-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acidcat-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acora-cms-mock" {
+  name       = "acora-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acora-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acora-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
