@@ -172,6 +172,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
+## apache-tiles-mock
+- apache-tiles/CVE-2009-1275
+
 ## aphpkb-mock
 - aphpkb/CVE-2011-1546
 
@@ -950,6 +953,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## edimax-router-mock
 - edimax/CVE-2004-1791
+
+## efront-3660-mock
+- efront/CVE-2009-3660
 
 ## efront-mock
 - efront/CVE-2010-1918
@@ -2054,6 +2060,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - monster-top-list/CVE-2006-1781
 
 ## moodle-mock
+- moodle/CVE-2009-4297
 - moodle/moodle-1-4-2-multiple-vulnerabilities
 
 ## movabletype-mock
@@ -2223,6 +2230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nostromo-16278-mock
 - nostromo/CVE-2019-16278
+
+## notftp-mock
+- notftp/CVE-2009-1407
 
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
@@ -2580,6 +2590,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
+
+## phpcommunity2-mock
+- phpcommunity2/CVE-2009-4884
 
 ## phpdatingclub-mock
 - phpdatingclub/CVE-2009-2178
@@ -3389,6 +3402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## torrenttrader-mock
 - torrenttrader/CVE-2009-2157
+
+## torrentvolve-mock
+- torrentvolve/CVE-2009-2101
 
 ## totalcalendar-mock
 - totalcalendar/CVE-2009-4973
