@@ -865,6 +865,8 @@
   "openmairie-opencatalogue/CVE-2010-1999.yaml": "70e7f7d1f7bb3ce9af68641255f70c2e24a7d034d05b551af5b319d4dfd3fa81",
   "openmairie-opencominterne/CVE-2010-1936.yaml": "9da1239a2d19c698729aab0d97a8f7728473b1b3dbbc799b3dc37b6f510aef10",
   "openmairie-openfoncier/CVE-2010-1945.yaml": "2cc713bae9ac8111e207577fd22d5c681f93e5b3011c69704bdec6a3b2b57a71",
+  "openmairie-openplanning/CVE-2010-1928.yaml": "27b949d62c72b0eda65cad0d1c7107dfd8bffa022897a09eb20788a36016aeb8",
+  "openmairie-openplanning/CVE-2010-1934.yaml": "6eb89215826d56a5156349fdb19311d6b9da77c43d539394fac45069d229aa53",
   "openmairie-openpresse/CVE-2010-1935.yaml": "1cf5e5111e1c1d433b715c41016458273587ac0d15f343e29fbb5fd4166c6896",
   "openmeetings/CVE-2016-3089.yaml": "7bfd9bc9e8bb317bf82617255611bb25d770507949d507c7764ddbb23fc42562",
   "openmrs/CVE-2018-19276.yaml": "782eaf7edd97e2b1fe57bb5d237c47f043dbfa43a2b12625af7aa114a4ef3098",

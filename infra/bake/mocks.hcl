@@ -767,6 +767,7 @@ group "default" {
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
     "openmairie-openfoncier-mock",
+    "openmairie-openplanning-mock",
     "openmeetings-mock",
     "openmrs-mock",
     "opennms-mock",
@@ -8114,6 +8115,15 @@ target "openmairie-openfoncier-mock" {
   context    = "../docker/openmairie-openfoncier-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmairie-openfoncier-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmairie-openplanning-mock" {
+  name       = "openmairie-openplanning-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-openplanning-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-openplanning-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
