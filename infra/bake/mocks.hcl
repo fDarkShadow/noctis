@@ -318,6 +318,7 @@ group "default" {
     "ds3-authserver-mock",
     "e-xoopport-mock",
     "e107-mock",
+    "ea-gbook-mock",
     "easycafe-mock",
     "eclime-mock",
     "edimax-router-mock",
@@ -369,6 +370,7 @@ group "default" {
     "ez-blog-mock",
     "ezcontents-mock",
     "f3site-mock",
+    "family-connections-mock",
     "file-read-honeypot-mock",
     "finger-mock",
     "fishcart-mock",
@@ -784,6 +786,7 @@ group "default" {
     "opensis-mock",
     "opensmtpd-mock",
     "openssl-heartbleed-mock",
+    "opensso-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openwebmail-mock",
@@ -847,6 +850,7 @@ group "default" {
     "php-cgi-mock",
     "php-fi-mock",
     "php-fpm-mock",
+    "php-fusion-0512-mock",
     "php-fusion-1803-mock",
     "php-fusion-3161-mock",
     "php-fusion-4889-mock",
@@ -1117,6 +1121,7 @@ group "default" {
     "tikiwiki-34111-mock",
     "tikiwiki-4602-mock",
     "tinx-cms-mock",
+    "tinybb-mock",
     "tinyweb-mock",
     "tomcat-0682-mock",
     "tomcat-12615-mock",
@@ -4141,6 +4146,15 @@ target "e107-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ea-gbook-mock" {
+  name       = "ea-gbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ea-gbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ea-gbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "easycafe-mock" {
   name       = "easycafe-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4594,6 +4608,15 @@ target "f3site-mock" {
   context    = "../docker/f3site-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/f3site-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "family-connections-mock" {
+  name       = "family-connections-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/family-connections-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/family-connections-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8289,6 +8312,15 @@ target "openssl-heartbleed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opensso-mock" {
+  name       = "opensso-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensso-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensso-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openurgence-vaccin-mock" {
   name       = "openurgence-vaccin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8849,6 +8881,15 @@ target "php-fpm-mock" {
   context    = "../docker/php-fpm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-fpm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-fusion-0512-mock" {
+  name       = "php-fusion-0512-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-fusion-0512-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-fusion-0512-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11248,6 +11289,15 @@ target "tinx-cms-mock" {
   context    = "../docker/tinx-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinx-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tinybb-mock" {
+  name       = "tinybb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinybb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinybb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
