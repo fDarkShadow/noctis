@@ -10,6 +10,13 @@ a*b, CONCAT()); "#" / "-- " comment the rest out. Any other search value returns
 empty result page. Patched (magic quotes / escaping): the quote is backslash-escaped, the
 injection stays inside the LIKE string and the result list is empty.
 PHPCOM2_MODE=reflect (TN) echoes the raw search term in the page without evaluating it.
+Added for CVE-2009-4885 / CVE-2009-4886 (existing search endpoint untouched):
+  templates/1/login.php?msg=<v>  vuln: msg printed raw; patched: HTML-escaped;
+                                 reflect: raw query string echoed (percent-encoded form)
+  module/admin/files/show_file.php?file= / show_source.php?path=
+                                 vuln: a path with ".." whose target resolves to a
+                                 file in the fake root is read (only /etc/passwd exists);
+                                 patched: 403; reflect: passwd returned for every request
 PHPCOM2_DIR (e.g. /phpcom) serves the application under a sub-directory.
 """
 import os
@@ -20,6 +27,9 @@ from mocklib import serve
 
 MODE = os.environ.get("PHPCOM2_MODE", "patched")
 BASE = os.environ.get("PHPCOM2_DIR", "").rstrip("/")
+
+
+PASSWD = "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n"
 
 
 class SqlError(Exception):
@@ -81,11 +91,42 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _login(self, q, raw):
+        msg = q.get("msg", [""])[0]
+        if MODE == "vuln":
+            shown = msg
+        elif MODE == "reflect":
+            shown = raw
+        else:
+            shown = msg.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        self._send(200, "<html><title>phpCommunity 2</title><body><form>Login</form><p>%s</p></body></html>" % shown)
+
+    def _viewer(self, q, script):
+        param = "file" if script == "show_file.php" else "path"
+        val = q.get(param, [""])[0]
+        if MODE == "reflect":
+            return self._send(200, PASSWD, "text/plain")
+        if MODE != "vuln":
+            return self._send(403, "Forbidden")
+        parts = []
+        for seg in val.split("/"):
+            if seg == "..":
+                parts and parts.pop()
+            elif seg not in ("", "."):
+                parts.append(seg)
+        if "/".join(parts) == "etc/passwd" and not val.startswith("noctis"):
+            return self._send(200, PASSWD, "text/plain")
+        self._send(200, "<html><body>File not found</body></html>")
+
     def do_GET(self):
         u = urllib.parse.urlsplit(self.path)
+        q = urllib.parse.parse_qs(u.query, keep_blank_values=True)
+        if u.path == BASE + "/templates/1/login.php":
+            return self._login(q, u.query)
+        if u.path in (BASE + "/module/admin/files/show_file.php", BASE + "/module/admin/files/show_source.php"):
+            return self._viewer(q, u.path.rsplit("/", 1)[1])
         if u.path != BASE + "/index.php":
             return self._send(404, "Not found")
-        q = urllib.parse.parse_qs(u.query, keep_blank_values=True)
         if q.get("m") != ["search"] or "wert" not in q:
             return self._send(200, "<html><title>phpCommunity 2</title><body>Welcome</body></html>")
         term = q["wert"][0]
