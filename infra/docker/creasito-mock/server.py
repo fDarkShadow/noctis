@@ -8,7 +8,7 @@ session; admin/amministrazione.php then shows the admin area to that session.
 The query really runs on an in-memory SQLite table (MySQL "#" comments are
 translated to "-- "). Sessions are keyed by the PHPSESSID cookie.
 
-CRE_MODE: vuln (default patched) — concatenated query; patched — bound parameters.
+CRE_MODE: open_admin — admin area served without login (control must stop the finding); vuln (default patched) — concatenated query; patched — bound parameters.
 CRE_DIR: install directory prefix ("" = web root).
 """
 import hashlib
@@ -30,7 +30,7 @@ SESSIONS = set()
 
 def login_ok(user, pwd):
     try:
-        if MODE == "vuln":
+        if MODE in ("vuln", "open_admin"):
             sql = "SELECT * FROM utenti WHERE username='%s' AND password='%s'" % (user, pwd)
             sql = re.sub(r"#\s*$", "-- ", sql)
             sql = re.sub(r"#.*", "-- ", sql)
@@ -67,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in (DIR + "/index.php", DIR + "/") or (DIR == "" and path == "/"):
             return self._send(200, "<html><body><h1>Home</h1><div>&copy; <a>Portale e-commerce Creasito </a>1.3.16</div></body></html>")
         if path == DIR + "/admin/amministrazione.php":
-            if session_id(self.headers.get("Cookie")) in SESSIONS:
+            if MODE == "open_admin" or session_id(self.headers.get("Cookie")) in SESSIONS:
                 return self._send(200, "<html><body><td>>ADMIN AREA<</td><a>>Cambio Password <</a></body></html>")
             return self._send(302, "", {"Location": DIR + "/admin/index.php"})
         self._send(404, "Not found")
@@ -81,7 +81,9 @@ class Handler(BaseHTTPRequestHandler):
         user = (form.get("username") or [""])[0]
         pwd = (form.get("password") or [""])[0]
         if login_ok(user, pwd):
-            SESSIONS.add(session_id(self.headers.get("Cookie")))
+            sid = session_id(self.headers.get("Cookie"))
+            if sid:
+                SESSIONS.add(sid)
             return self._send(302, "", {"Location": DIR + "/admin/amministrazione.php"})
         self._send(302, "", {"Location": DIR + "/admin/index.php?err=1"})
 
