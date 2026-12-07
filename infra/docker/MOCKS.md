@@ -2404,6 +2404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmairie-openannuaire/CVE-2010-1920
 - openmairie-openannuaire/CVE-2010-1921
 
+## openmairie-opencominterne-mock
+- openmairie-opencominterne/CVE-2010-1936
+
 ## openmairie-opencourrier-mock
 - openmairie-opencourrier/CVE-2010-1926
 - openmairie-opencourrier/CVE-2010-1927
@@ -2419,6 +2422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opennms-mock
 - opennms/CVE-2015-0975
+
+## openpresse-mock
+- openmairie-openpresse/CVE-2010-1935
 
 ## openpro-mock
 - openpro/CVE-2008-7087
