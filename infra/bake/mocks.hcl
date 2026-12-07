@@ -50,6 +50,7 @@ group "default" {
     "alt-n-webadmin-mock",
     "amcrest-mock",
     "analogx-simpleserver-mock",
+    "anodyne-simm-mock",
     "answerbook2-mock",
     "anti-web-mock",
     "apache-cve-2021-41773",
@@ -766,8 +767,10 @@ group "default" {
     "openforum-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
+    "openmairie-opencourrier-mock",
     "openmairie-openfoncier-mock",
     "openmairie-openplanning-mock",
+    "openmairie-openregistrecil-mock",
     "openmeetings-mock",
     "openmrs-mock",
     "opennms-mock",
@@ -943,6 +946,7 @@ group "default" {
     "refbase-mock",
     "regresshion-mock",
     "reviewpost-mock",
+    "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "roundcube-12641-mock",
@@ -959,6 +963,7 @@ group "default" {
     "samsung-printer-snmp-mock",
     "samsung-srn-mock",
     "sangoma-nsc-mock",
+    "santafox-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "schneider-quantum-ftp-mock",
@@ -990,6 +995,7 @@ group "default" {
     "shopplus-mock",
     "sielco-winlog-mock",
     "siemens-scalance-mock",
+    "siestta-mock",
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
@@ -1122,6 +1128,7 @@ group "default" {
     "tp-link-wr841n-mock",
     "trac-mock",
     "trend-micro-officescan-mock",
+    "tribisur-mock",
     "trombinoscope-mock",
     "trustport-webfilter-mock",
     "turnkeyforms-classifieds-mock",
@@ -1724,6 +1731,15 @@ target "analogx-simpleserver-mock" {
   context    = "../docker/analogx-simpleserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/analogx-simpleserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anodyne-simm-mock" {
+  name       = "anodyne-simm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anodyne-simm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anodyne-simm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8110,6 +8126,15 @@ target "openmairie-opencominterne-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openmairie-opencourrier-mock" {
+  name       = "openmairie-opencourrier-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-opencourrier-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-opencourrier-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openmairie-openfoncier-mock" {
   name       = "openmairie-openfoncier-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8125,6 +8150,15 @@ target "openmairie-openplanning-mock" {
   context    = "../docker/openmairie-openplanning-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmairie-openplanning-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmairie-openregistrecil-mock" {
+  name       = "openmairie-openregistrecil-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-openregistrecil-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-openregistrecil-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9686,6 +9720,15 @@ target "reviewpost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rezervi-mock" {
+  name       = "rezervi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rezervi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rezervi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rips-scanner-mock" {
   name       = "rips-scanner-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9825,6 +9868,15 @@ target "sangoma-nsc-mock" {
   context    = "../docker/sangoma-nsc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sangoma-nsc-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "santafox-mock" {
+  name       = "santafox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/santafox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/santafox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10101,6 +10153,15 @@ target "siemens-scalance-mock" {
   context    = "../docker/siemens-scalance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-scalance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siestta-mock" {
+  name       = "siestta-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siestta-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siestta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11276,6 +11337,15 @@ target "trend-micro-officescan-mock" {
   context    = "../docker/trend-micro-officescan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tribisur-mock" {
+  name       = "tribisur-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tribisur-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tribisur-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

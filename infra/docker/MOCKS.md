@@ -152,6 +152,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
+## anodyne-simm-mock
+- anodyne-simm/CVE-2010-2313
+
 ## answerbook2-mock
 - solaris/CVE-1999-1417
 
@@ -2410,12 +2413,20 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openmairie-opencominterne-mock
 - openmairie-opencominterne/CVE-2010-1936
 
+## openmairie-opencourrier-mock
+- openmairie-opencourrier/CVE-2010-1926
+- openmairie-opencourrier/CVE-2010-1927
+
 ## openmairie-openfoncier-mock
 - openmairie-openfoncier/CVE-2010-1945
 
 ## openmairie-openplanning-mock
 - openmairie-openplanning/CVE-2010-1928
 - openmairie-openplanning/CVE-2010-1934
+
+## openmairie-openregistrecil-mock
+- openmairie-openregistrecil/CVE-2010-1946
+- openmairie-openregistrecil/CVE-2010-1947
 
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
@@ -2970,6 +2981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
+## rezervi-mock
+- rezervi/CVE-2010-0983
+
 ## rips-scanner-mock
 - rips/CVE-2025-34126
 
@@ -3018,6 +3032,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
+
+## santafox-mock
+- santafox/CVE-2010-3463
 
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
@@ -3114,6 +3131,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
+
+## siestta-mock
+- siestta/CVE-2010-1710
 
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
@@ -3525,6 +3545,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
+
+## tribisur-mock
+- tribisur/CVE-2010-0958
 
 ## trombinoscope-mock
 - trombinoscope/CVE-2012-4282
