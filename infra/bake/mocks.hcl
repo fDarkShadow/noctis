@@ -339,6 +339,7 @@ group "default" {
     "etiko-cms-mock",
     "etomite-mock",
     "etouch-samepage-mock",
+    "event-horizon-mock",
     "exchange-34473-mock",
     "exchange-mock",
     "exchange-xexch50-mock",
@@ -357,6 +358,7 @@ group "default" {
     "eyesofnetwork-mock",
     "ez-blog-mock",
     "ezcontents-mock",
+    "f3site-mock",
     "file-read-honeypot-mock",
     "finger-mock",
     "fishcart-mock",
@@ -4287,6 +4289,15 @@ target "etouch-samepage-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "event-horizon-mock" {
+  name       = "event-horizon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/event-horizon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/event-horizon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exchange-34473-mock" {
   name       = "exchange-34473-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4445,6 +4456,15 @@ target "ezcontents-mock" {
   context    = "../docker/ezcontents-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezcontents-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f3site-mock" {
+  name       = "f3site-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f3site-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f3site-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
