@@ -15,6 +15,7 @@ group "default" {
     "activemq-jolokia-mock",
     "activemq-mock",
     "acute-control-panel-mock",
+    "adaptcms-mock",
     "admentor-mock",
     "admin-news-tools-mock",
     "adobe-aem-mock",
@@ -191,6 +192,7 @@ group "default" {
     "coldfusion-authbypass-mock",
     "coldfusion-mock",
     "coldusergroup-mock",
+    "collabtive-mock",
     "comersus-0301-mock",
     "comersus-0681-mock",
     "comicshout-mock",
@@ -524,6 +526,7 @@ group "default" {
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
+    "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
@@ -578,6 +581,7 @@ group "default" {
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-mock",
+    "littlephpgallery-mock",
     "livelycart-mock",
     "livewire-mock",
     "livezilla-mock",
@@ -855,6 +859,7 @@ group "default" {
     "phportfolio-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
+    "phpscheduleit-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
     "phptraverse-mock",
@@ -1379,6 +1384,15 @@ target "acute-control-panel-mock" {
   context    = "../docker/acute-control-panel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acute-control-panel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adaptcms-mock" {
+  name       = "adaptcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adaptcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adaptcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2954,6 +2968,15 @@ target "coldusergroup-mock" {
   context    = "../docker/coldusergroup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldusergroup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "collabtive-mock" {
+  name       = "collabtive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/collabtive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/collabtive-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5925,6 +5948,15 @@ target "joomla-filter-order-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-gigcal-mock" {
+  name       = "joomla-gigcal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-gigcal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-gigcal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-googlemaps-mock" {
   name       = "joomla-googlemaps-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6403,6 +6435,15 @@ target "linksys-mock" {
   context    = "../docker/linksys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "littlephpgallery-mock" {
+  name       = "littlephpgallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/littlephpgallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/littlephpgallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8872,6 +8913,15 @@ target "phprecipebook-mock" {
   context    = "../docker/phprecipebook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phprecipebook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpscheduleit-mock" {
+  name       = "phpscheduleit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpscheduleit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpscheduleit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

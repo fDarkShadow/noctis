@@ -12,6 +12,9 @@ Reproduces Pligg 1.1.0 (vuln) / 1.1.1 (patched) behaviour, from the release zips
     parameters starts one (Set-Cookie PHPSESSID). With role, id and userid numeric:
     UPDATE ... set member_role='<role>' ... then 302 to /group_story.php?id=<id>.
 The site may also live under /pligg.
+  * login.php (1.0.2 / 1.0.3, CVE-2009-4788): shows the login form (hidden processlogin and
+    return inputs); ?op=logout&return=<url> clears the cookie and redirects to <url>. 1.0.3
+    replaces a return that does not start with the site base by the base.
 
 PLIGG_MODE:
   vuln          — the injected SQL is "evaluated": the a*b=<c> boolean returns the
@@ -19,6 +22,9 @@ PLIGG_MODE:
   vuln_nostory  — vulnerable, but no readable story (only spam): the boolean never
                   shows a story, SLEEP still works (time-based fallback).
   patched       — 1.1.1: values escaped, payloads are plain strings.
+  redirect_vuln — 1.0.2 login.php: logout redirects to any return URL.
+  redirect_patched — 1.0.3 login.php: a foreign return URL becomes the site base.
+  redirect_noform  — not Pligg: any page redirects to the return parameter, no login form.
   tarpit        — not vulnerable; any request whose value contains "SLEEP(" is held
                   for the same 9 s (constant-delay WAF) — must stay clean.
 """
@@ -56,6 +62,16 @@ RSS = (
 STORY = (
     "<!DOCTYPE html><html><head><title>About | Pligg</title></head>"
     "<body><div id=\"content\"><h2>About Pligg</h2></div></body></html>"
+)
+
+
+LOGIN = (
+    "<!DOCTYPE html><html><head><title>Login | Pligg</title></head><body>"
+    '<form action="/login.php" method="post">'
+    '<input type="hidden" name="processlogin" value="1"/>'
+    '<input type="hidden" name="return" value=""/>'
+    '<input type="text" name="username"/><input type="password" name="password"/>'
+    "</form></body></html>"
 )
 
 
@@ -157,6 +173,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self._redirect("/group_story.php?id=%s" % gid, set_cookie)
             return self._send(200, "", headers=set_cookie)
 
+        if path == "/login.php" and MODE.startswith("redirect_"):
+            base = "/pligg/" if self.path.startswith("/pligg/") else "/"
+            ret = get.get("return", "")
+            if MODE == "redirect_noform":
+                return self._redirect(ret) if ret else self._send(404, "Not found", "text/plain")
+            if get.get("op") == "logout":
+                if MODE == "redirect_patched" and not ret.startswith(base):
+                    ret = base
+                return self._redirect(ret or "./", {"Set-Cookie": "PHPSESSID=; path=/"})
+            return self._send(200, LOGIN)
         if path in ("/", "/index.php"):
             return self._send(200, "<html><head><title>Pligg</title>"
                                    '<meta name="generator" content="Pligg"/></head>'
