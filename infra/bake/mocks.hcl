@@ -104,6 +104,7 @@ group "default" {
     "berta-cms-mock",
     "beward-mock",
     "beyondtrust-mock",
+    "bigforum-mock",
     "bigip-22986-mock",
     "bigip-46747-mock",
     "bigip-5902-mock",
@@ -723,6 +724,7 @@ group "default" {
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
+    "nodesforum-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -755,15 +757,21 @@ group "default" {
     "open-web-analytics-mock",
     "openbb-mock",
     "opencart-mock",
+    "opencatalogue-mock",
+    "opencimetiere-mock",
     "opendocman-mock",
     "openemr-0991-mock",
     "openemr-2115-mock",
     "openemr-mock",
     "openforum-mock",
+    "openmairie-openannuaire-mock",
+    "openmairie-opencominterne-mock",
+    "openmairie-openfoncier-mock",
     "openmairie-openplanning-mock",
     "openmeetings-mock",
     "openmrs-mock",
     "opennms-mock",
+    "openpresse-mock",
     "openpro-mock",
     "opensis-mock",
     "opensmtpd-mock",
@@ -869,6 +877,7 @@ group "default" {
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
     "phpmyspace-mock",
+    "phpmyvisites-mock",
     "phpnagios-mock",
     "phportfolio-mock",
     "phpraincheck-mock",
@@ -876,6 +885,7 @@ group "default" {
     "phpscheduleit-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
+    "phpthumb-mock",
     "phptraverse-mock",
     "phptroubleticket-mock",
     "phpunit-mock",
@@ -2194,6 +2204,15 @@ target "beyondtrust-mock" {
   context    = "../docker/beyondtrust-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beyondtrust-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bigforum-mock" {
+  name       = "bigforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigforum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7713,6 +7732,15 @@ target "nisd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nodesforum-mock" {
+  name       = "nodesforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nodesforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nodesforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nostromo-0751-mock" {
   name       = "nostromo-0751-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7999,6 +8027,24 @@ target "opencart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencatalogue-mock" {
+  name       = "opencatalogue-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencatalogue-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencatalogue-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencimetiere-mock" {
+  name       = "opencimetiere-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencimetiere-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencimetiere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opendocman-mock" {
   name       = "opendocman-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8044,6 +8090,33 @@ target "openforum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openmairie-openannuaire-mock" {
+  name       = "openmairie-openannuaire-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-openannuaire-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-openannuaire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmairie-opencominterne-mock" {
+  name       = "openmairie-opencominterne-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-opencominterne-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-opencominterne-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmairie-openfoncier-mock" {
+  name       = "openmairie-openfoncier-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmairie-openfoncier-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmairie-openfoncier-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openmairie-openplanning-mock" {
   name       = "openmairie-openplanning-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8077,6 +8150,15 @@ target "opennms-mock" {
   context    = "../docker/opennms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opennms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openpresse-mock" {
+  name       = "openpresse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openpresse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openpresse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9020,6 +9102,15 @@ target "phpmyspace-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyvisites-mock" {
+  name       = "phpmyvisites-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyvisites-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyvisites-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpnagios-mock" {
   name       = "phpnagios-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9080,6 +9171,15 @@ target "phpsurveyor-mock" {
   context    = "../docker/phpsurveyor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpsurveyor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpthumb-mock" {
+  name       = "phpthumb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpthumb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpthumb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

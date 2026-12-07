@@ -325,6 +325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bigforum-mock
+- bigforum/CVE-2010-0948
+
 ## bigip-22986-mock
 - bigip/CVE-2021-22986
 
@@ -2275,6 +2278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nisd-mock
 - solaris/CVE-1999-0008
 
+## nodesforum-mock
+- nodesforum/CVE-2010-1351
+
 ## nostromo-0751-mock
 - nostromo/CVE-2011-0751
 
@@ -2374,6 +2380,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-mock
 - opencart/CVE-2010-0956
 
+## opencatalogue-mock
+- openmairie-opencatalogue/CVE-2010-1999
+
+## opencimetiere-mock
+- opencimetiere/CVE-2010-1944
+
 ## opendocman-mock
 - opendocman/CVE-2009-3789
 - opendocman/CVE-2014-1945
@@ -2391,6 +2403,16 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openforum-mock
 - openforum/CVE-2008-7066
 
+## openmairie-openannuaire-mock
+- openmairie-openannuaire/CVE-2010-1920
+- openmairie-openannuaire/CVE-2010-1921
+
+## openmairie-opencominterne-mock
+- openmairie-opencominterne/CVE-2010-1936
+
+## openmairie-openfoncier-mock
+- openmairie-openfoncier/CVE-2010-1945
+
 ## openmairie-openplanning-mock
 - openmairie-openplanning/CVE-2010-1928
 - openmairie-openplanning/CVE-2010-1934
@@ -2403,6 +2425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opennms-mock
 - opennms/CVE-2015-0975
+
+## openpresse-mock
+- openmairie-openpresse/CVE-2010-1935
 
 ## openpro-mock
 - openpro/CVE-2008-7087
@@ -2729,6 +2754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyspace-mock
 - phpmyspace/CVE-2010-0377
 
+## phpmyvisites-mock
+- phpmyvisites/CVE-2009-4763
+
 ## phpnagios-mock
 - phpnagios/CVE-2009-4626
 
@@ -2749,6 +2777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpsurveyor-mock
 - phpsurveyor/CVE-2005-4586
+
+## phpthumb-mock
+- phpthumb/CVE-2010-1598
 
 ## phptraverse-mock
 - phptraverse/CVE-2009-4085
