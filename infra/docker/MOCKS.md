@@ -3507,6 +3507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinx-cms-mock
 - tinx-cms/CVE-2009-0825
 
+## tinybb-mock
+- tinybb/CVE-2011-0443
+
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
