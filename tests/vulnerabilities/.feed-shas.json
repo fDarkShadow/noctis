@@ -96,6 +96,7 @@
   "awstats-totals/CVE-2008-3922.yaml": "9ecac7fc33a058d55e7a2eca57f7e45459adc71fd54a4203f80039ec204c0b0d",
   "awstats/CVE-2017-1000501.yaml": "572bdc01df0ec4c88bf1349e776a3e8af229e3a50db8398e49e68fed9e0177d0",
   "awstats/CVE-2020-29600.yaml": "e74ecdf79d7012bac62f4d2bc370fb71723c8da0be3d7344a2f837fb77a0c21e",
+  "axdcms/CVE-2011-0506.yaml": "3b9bb8f3c61ca0cd8e723b8ed19f5bb86975a0e7e2d433fbdcdbc4150091d800",
   "axis-camera/axis-camera-srv-auth-bypass.yaml": "2f54310801df1227f4385703b97ad9e457acf285d18c63178282425a3e745be9",
   "axis2/CVE-2010-0219.yaml": "a75525813f22da5b542c4b9e3bd7126a43d0c2b7728deb2ba62488d89e6e6c7e",
   "babygekko/CVE-2012-5699.yaml": "f1b0282c86c0d751e771a5c66f19dffc5f10b3c55491302af53ad02c629d76c4",

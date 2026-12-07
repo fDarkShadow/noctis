@@ -91,6 +91,7 @@ group "default" {
     "awcm-mock",
     "awstats-mock",
     "awstats-totals-mock",
+    "axdcms-mock",
     "axis-camera-mock",
     "axis2-mock",
     "babygekko-mock",
@@ -2101,6 +2102,15 @@ target "awstats-totals-mock" {
   context    = "../docker/awstats-totals-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/awstats-totals-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axdcms-mock" {
+  name       = "axdcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axdcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axdcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
