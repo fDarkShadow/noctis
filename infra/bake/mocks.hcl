@@ -72,6 +72,7 @@ group "default" {
     "arsc-mock",
     "articlefr-mock",
     "artmedic-links-mock",
+    "asaancart-mock",
     "asp-inline-calendar-mock",
     "astium-mock",
     "astrospaces-mock",
@@ -1941,6 +1942,15 @@ target "artmedic-links-mock" {
   context    = "../docker/artmedic-links-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/artmedic-links-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asaancart-mock" {
+  name       = "asaancart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asaancart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asaancart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
