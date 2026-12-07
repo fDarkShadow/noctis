@@ -1915,5 +1915,7 @@
   "CVE-2012-0301": {"primary":[],"secondary":[]},
   "CVE-2012-0302": {"primary":[],"secondary":[]},
   "CVE-2012-0303": {"primary":[],"secondary":[]},
-  "CVE-2012-0516": {"primary":[],"secondary":[]}
+  "CVE-2012-0516": {"primary":[],"secondary":[]},
+  "CVE-2013-0142": {"primary":[],"secondary":[]},
+  "CVE-2013-0144": {"primary":[],"secondary":[]}
 }

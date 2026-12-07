@@ -30,7 +30,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - acidcat-cms/acidcat-cms-install-database-exposure
 
 ## acora-cms-mock
-- acora-cms/cm3-acora-cms-multiple-vulnerabilities
+- acora-cms/CVE-2013-4722
+- acora-cms/CVE-2013-4723
+- acora-cms/CVE-2013-4728
 
 ## acti-camera-mock
 - acti/CVE-2017-3184
@@ -855,6 +857,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
 
+## dlink-dir100-mock
+- dlink-routers/CVE-2013-7052
+
 ## dlink-dir3040-mock
 - dlink-dir3040/CVE-2021-21816
 
@@ -1405,6 +1410,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## grandstream-telnet-mock
 - grandstream/CVE-2013-3542
+
+## graphite-mock
+- graphite/CVE-2013-5093
 
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
@@ -2277,6 +2285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-wnr1000-mock
 - netgear-wnr1000/CVE-2013-3316
 
+## netiq-access-manager-mock
+- netiq-access-manager/CVE-2014-5216
+
 ## netiq-pum-mock
 - netiq-pum/CVE-2012-5932
 
@@ -2479,6 +2490,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmeetings/CVE-2016-3089
 
 ## openmrs-mock
+- openmrs/CVE-2014-8071
 - openmrs/CVE-2018-19276
 
 ## opennms-mock
@@ -2988,6 +3000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-qts-mock
 - qnap-qts/CVE-2017-6361
 - qnap-qts/CVE-2023-47218
+
+## qnap-viostor-0142-mock
+- qnap-viostor/CVE-2013-0142
 
 ## quantum-mock
 - quantum/quantum-scalar-lfi

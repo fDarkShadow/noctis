@@ -276,6 +276,7 @@ group "default" {
     "dlink-dap2020-mock",
     "dlink-dcs-1599-mock",
     "dlink-dcs-mock",
+    "dlink-dir100-mock",
     "dlink-dir3040-mock",
     "dlink-dir823g-mock",
     "dlink-dir825-mock",
@@ -444,6 +445,7 @@ group "default" {
     "grafana-26148-mock",
     "grafana-mock",
     "grandstream-telnet-mock",
+    "graphite-mock",
     "gravityboardx-mock",
     "greenbone-gsad-mock",
     "greenbone-omp-mock",
@@ -723,6 +725,7 @@ group "default" {
     "netgear-wnap320-1555-mock",
     "netgear-wndap350-mock",
     "netgear-wnr1000-mock",
+    "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
     "netpet-cms-mock",
@@ -951,6 +954,7 @@ group "default" {
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
+    "qnap-viostor-0142-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
     "quicksilver-forums-mock",
@@ -3785,6 +3789,15 @@ target "dlink-dcs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dir100-mock" {
+  name       = "dlink-dir100-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir100-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir100-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dir3040-mock" {
   name       = "dlink-dir3040-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5282,6 +5295,15 @@ target "grandstream-telnet-mock" {
   context    = "../docker/grandstream-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grandstream-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "graphite-mock" {
+  name       = "graphite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/graphite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/graphite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7763,6 +7785,15 @@ target "netgear-wnr1000-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netiq-access-manager-mock" {
+  name       = "netiq-access-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netiq-access-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netiq-access-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netiq-pum-mock" {
   name       = "netiq-pum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9792,6 +9823,15 @@ target "qnap-qts-mock" {
   context    = "../docker/qnap-qts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qnap-qts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qnap-viostor-0142-mock" {
+  name       = "qnap-viostor-0142-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-viostor-0142-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-viostor-0142-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,56 +1,43 @@
 #!/usr/bin/env python3
-# Mock for cm3 Acora CMS (DDSN Interactive) multiple vulnerabilities
-# (CVE-2013-4722 login XSS, CVE-2013-4723 track.aspx open redirect,
-# CVE-2013-4728 track.aspx installation path disclosure).
-#
-# No source or release of Acora CMS is reachable; the mock follows the public
-# CVE records and the page title the reference check expects
-# ("Welcome to the Acora CMS web-based administration", ">Acora CMS").
-#
-# ACORA_MODE
-#   vuln      : username printed unescaped, track.aspx redirects to any l URL,
-#               l=.. raises a "Could not find a part of the path" error.
-#   patched   : username HTML-escaped, redirect only to site-relative targets,
-#               generic error for l=.. (no path).
-#   reflector : the branded login page plus every .asp/.aspx path echoing its
-#               parameters unescaped and redirecting any l URL — generic
-#               reflector, must be rejected by the feed's absent-page controls.
-# ACORA_DIR  install folder, default "" (web root); e.g. /AcoraCMS, /cms.
+"""Acora CMS admin login mock — reflected XSS (CVE-2013-4722).
+
+Environment:
+  ACORA_MODE   vuln | patched (default)
+                 vuln:    username is echoed raw into the page
+                 patched: username is HTML-escaped
+  ACORA_DIR    install path ("" = web root, or "/AcoraCMS")
+  ACORA_PAGE   default | reflector
+                 reflector: not Acora CMS — a generic page that echoes the
+                 query value raw (no Acora banner); every .aspx page also
+                 redirects any l=http... URL (generic redirector)
+
+track.aspx (CVE-2013-4723 open redirect, CVE-2013-4728 path disclosure; the
+CVE records give no source, the error wording is reconstructed):
+  vuln:    l=http... -> 302 to that URL; l=.. -> 500 "Could not find a part of
+           the path 'C:\\Inetpub\\wwwroot\\cm3\\tracking\\..'"
+  patched: only site-relative redirects; l=.. -> 400 without a path
+"""
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qsl, urlsplit
-
+from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("ACORA_MODE", "patched")
-DIR = os.environ.get("ACORA_DIR", "")
+DIR = os.environ.get("ACORA_DIR", "").rstrip("/")
+PAGE = os.environ.get("ACORA_PAGE", "default")
 
-LOGIN = """<html>
-<head><title>Acora CMS - Login</title></head>
-<body>
-<div id="hdr">Welcome to the Acora CMS web-based administration</div>
-<div id="msg">Login for user "{username}"</div>
-<form method="post" action="default.asp"><input name="user"><input type="password" name="pw"></form>
-<a href="http://www.acora.com">Acora CMS</a>
-</body>
-</html>
-"""
 
-NOT_FOUND = "<html><head><title>404 Not Found</title></head><body><h1>Not Found</h1></body></html>"
-
-PATH_ERROR = (
-    "<html><head><title>Server Error</title></head><body><h2>Server Error in '/' Application.</h2>"
-    "<b>Description:</b> An unhandled exception occurred.<br>"
-    "<b>Exception Details:</b> System.IO.DirectoryNotFoundException: "
-    "Could not find a part of the path 'C:\\Inetpub\\wwwroot\\cm3\\tracking\\..'.</body></html>"
-)
+def login_page(user):
+    val = user if MODE == "vuln" else html.escape(user, quote=True)
+    return ('<html><head><title>Acora CMS</title></head><body>'
+            '<div class="hdr">Welcome to the Acora CMS web-based administration</div>'
+            '<div class="msg">Login failed for %s</div>'
+            '<form method="post"><input name="username"><input type="password" name="password"></form>'
+            '<p>&copy; cm3 Acora CMS</p></body></html>' % val)
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "Microsoft-IIS/7.5"
-    sys_version = ""
-
     def log_message(self, *args):
         pass
 
@@ -65,49 +52,46 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def do_GET(self):
-        parts = urlsplit(self.path)
-        path = parts.path
-        params = dict(parse_qsl(parts.query, keep_blank_values=True))
-        lower = path.lower()
-
-        if path == DIR + "/Admin/login/default.asp":
-            user = params.get("username", "")
-            if MODE != "patched":
-                self._send(200, LOGIN.format(username=user))
-            else:
-                self._send(200, LOGIN.format(username=html.escape(user)))
-            return
-
-        if MODE != "reflector" and lower == DIR.lower() + "/track.aspx":
-            target = params.get("l", "")
-            if MODE == "patched":
-                if ".." in target:
-                    self._send(400, "<html><body>Bad request</body></html>")
-                elif target.startswith("/") and not target.startswith("//"):
-                    self._send(302, "", extra={"Location": target})
-                else:
-                    self._send(200, "<html><body>tracked</body></html>")
-                return
-            if ".." in target:
-                self._send(500, PATH_ERROR)
-            elif target.startswith("http"):
-                self._send(302, "", extra={"Location": target})
+    def _track(self, link):
+        if MODE == "vuln":
+            if ".." in link:
+                self._send(500, "<html><body><h2>Server Error in '/' Application.</h2>"
+                           "System.IO.DirectoryNotFoundException: Could not find a part of the path "
+                           "'C:\\Inetpub\\wwwroot\\cm3\\tracking\\..'.</body></html>")
+            elif link.startswith("http"):
+                self._send(302, "", extra={"Location": link})
             else:
                 self._send(200, "<html><body>tracked</body></html>")
-            return
+        elif ".." in link:
+            self._send(400, "<html><body>Bad request</body></html>")
+        elif link.startswith("/") and not link.startswith("//"):
+            self._send(302, "", extra={"Location": link})
+        else:
+            self._send(200, "<html><body>tracked</body></html>")
 
-        if MODE == "reflector" and (lower.endswith(".asp") or lower.endswith(".aspx")):
-            target = params.get("l", "")
-            if target.startswith("http"):
-                self._send(302, "", extra={"Location": target})
+    def do_GET(self):
+        u = urlsplit(self.path)
+        q = parse_qs(u.query)
+        user = q.get("username", [""])[0]
+        link = q.get("l", [""])[0]
+        if PAGE == "reflector" and u.path.lower().endswith(".aspx"):
+            if link.startswith("http"):
+                self._send(302, "", extra={"Location": link})
             else:
-                self._send(200, "<html><body>" + " ".join(params.values()) + "</body></html>")
+                self._send(200, "<html><body>%s</body></html>" % link)
             return
+        if PAGE != "reflector" and u.path.lower() == DIR.lower() + "/track.aspx":
+            self._track(link)
+            return
+        if u.path == DIR + "/Admin/login/default.asp":
+            if PAGE == "reflector":
+                self._send(200, "<html><head><title>Echo</title></head><body>%s</body></html>" % user)
+            else:
+                self._send(200, login_page(user))
+        else:
+            self._send(404, "<html><body><h1>Not Found</h1></body></html>")
 
-        self._send(404, NOT_FOUND)
-
-    def do_HEAD(self):
+    def do_POST(self):
         self.do_GET()
 
 
