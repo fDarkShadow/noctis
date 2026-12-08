@@ -4098,6 +4098,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yap-blog-mock
 - yap-blog/CVE-2008-1370
+- yap-blog/CVE-2009-1038
 
 ## yapig-mock
 - yapig/yapig-multiple-flaws
