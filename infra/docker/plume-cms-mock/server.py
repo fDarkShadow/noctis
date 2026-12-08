@@ -127,32 +127,32 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, PASSWD + class_fatal)
             return
         if MODE != "vuln":
-            # 1.8: dompdf no longer comes from the request.
+            # register_globals off: manager_path no longer comes from the request.
             self._send(200, "")
             return
-        dompdf = ""
+        manager_path = ""
         for k, v in parse_qsl(parts.query, keep_blank_values=True):
             if k == "_PX_config[manager_path]":
-                dompdf = v
-        if dompdf:
-            dompdf += "/conf/config.php"  # appended by prepend.php
-            if "\0" in dompdf:
-                dompdf = dompdf.split("\0", 1)[0]  # PHP < 5.3.4 C-string truncation
-        if dompdf.lower().startswith(("http://", "https://")):
+                manager_path = v
+        if manager_path:
+            manager_path += "/conf/config.php"  # appended by prepend.php
+            if "\0" in manager_path:
+                manager_path = manager_path.split("\0", 1)[0]  # PHP < 5.3.4 C-string truncation
+        if manager_path.lower().startswith(("http://", "https://")):
             if not URL_INCLUDE:
-                self._send(200, url_refused(dompdf))
+                self._send(200, url_refused(manager_path))
                 return
             try:
-                with urllib.request.urlopen(dompdf, timeout=5) as r:
+                with urllib.request.urlopen(manager_path, timeout=5) as r:
                     body = r.read().decode("utf-8", "replace")
             except Exception:
-                self._send(200, include_fail(dompdf))
+                self._send(200, include_fail(manager_path))
                 return
             self._send(200, body + class_fatal)
             return
-        content = lookup(dompdf) if dompdf else None
+        content = lookup(manager_path) if manager_path else None
         if content is None:
-            self._send(200, include_fail(dompdf))
+            self._send(200, include_fail(manager_path))
         else:
             self._send(200, content + class_fatal)
 
