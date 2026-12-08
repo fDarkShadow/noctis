@@ -2763,6 +2763,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php-quick-arcade/php-quick-arcade-sqli-xss
 
 ## php-version-mock
+- php/CVE-2004-0594
 - php/php-mail-function-injection
 
 ## phpaacms-mock
@@ -3600,6 +3601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tikiwiki-4602-mock
 - tikiwiki/CVE-2006-4602
+
+## timthumb-mock
+- wordpress/CVE-2014-4663
 
 ## tinx-cms-mock
 - tinx-cms/CVE-2009-0825
