@@ -1,0 +1,310 @@
+# Zeroboard <= 4.1pl4 remote file inclusion and check_user_id.php XSS — CVE-2004-1419, CVE-2004-2738
+#
+# Zeroboard 4.1 (nzeo.com, Korean PHP bulletin board) up to 4.1pl4 (Dec 2004
+# advisory, bugtraq/full-disclosure):
+#   - include/write.php includes $dir."/write.php" with no check on dir
+#     (CVE-2004-1419; the advisory names _zb_path of outlogin.php as the second
+#     sink, but outlogin.php calls file_exists() on the path first, which a URL
+#     never passes, so the feed proves the write.php sink only). 4.1pl5 added
+#     the eregi(":\/\/") reset: see zeroboard-4-1pl5-multiple-vulnerabilities.
+#   - check_user_id.php prints the user_id parameter without HTML-encoding it
+#     (CVE-2004-2738).
+#
+# Detection, per usual board folder (/bbs, /zboard, /zeroboard, /board, the web root):
+#   1. XSS (QoD 75): check_user_id.php?user_id=<script>MARK</script> (MARK random)
+#      answers 200, names Zeroboard, and returns the tag unencoded. A control GET of
+#      an absent random page with the same parameter must NOT echo it (a catch-all
+#      that reflects every URL is not reported).
+#   2. Remote file inclusion:
+#      - in-band (QoD 75): include/write.php?dir=http://127.0.0.1:1/<random> gets a
+#        PHP include warning naming that URL followed by "/write.php", the suffix the
+#        page appends: the URL went into include(). Port 1 on the target's own
+#        loopback is refused at once; no third party is contacted.
+#      - OOB (QoD 97, only when OOB is enabled): dir=<callback URL>? ; a fetch of the
+#        URL is the remote inclusion (also when PHP errors are hidden). The callback
+#        serves no PHP code. Sent only in a folder where an absent random page answers
+#        404, so a catch-all site or a link-fetching middlebox is not reported.
+#
+# Improvements over the source NASL: it only tests the XSS, on /bbs and the CGI dirs,
+# after a zboard.php?id=cgi_about page check (a board named cgi_about must exist, so
+# most installs are skipped) and without a control. The feed tries the usual folders
+# directly, rejects reflect-everything sites, and also proves CVE-2004-1419 (remote
+# inclusion), which the NASL only names.
+#
+# CVSS: NVD has v2 only — CVE-2004-1419 6.8, CVE-2004-2738 4.3.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/zeroboard_flaws.nasl (GPL-2.0-only).
+uid: a6e84152-4a5f-4da0-ab96-70378a46e2c0
+name: "Zeroboard <= 4.1pl4 write.php Remote File Inclusion and check_user_id.php XSS (CVE-2004-1419, CVE-2004-2738)"
+description: |
+  Tests Zeroboard 4.1pl4 and earlier for two unauthenticated flaws.
+  Cross-site scripting (CVE-2004-2738): check_user_id.php prints the user_id
+  parameter without HTML-encoding it. The feed sends a harmless script tag with
+  a random marker; the finding needs the tag back verbatim in a page that names
+  Zeroboard, while the same parameter on an absent page must not be echoed, so a
+  site that reflects every URL is not reported.
+  Remote file inclusion (CVE-2004-1419): include/write.php includes the dir
+  parameter followed by /write.php with no check. The feed sets dir to a URL on
+  port 1 of the server's own loopback address, which is refused at once; a PHP
+  include warning in the reply naming that URL followed by /write.php confirms
+  that the value went into include(). When OOB is enabled, dir is also set to
+  the scanner's callback URL, and a fetch of that URL confirms the remote
+  inclusion even when PHP errors are hidden; the callback serves no code. The
+  usual board folders (/bbs, /zboard, /zeroboard, /board, the web root) are
+  tried. Nothing is written to the target.
+cves: [CVE-2004-1419, CVE-2004-2738]
+cvss: 6.8
+severity: medium
+category: rce
+confidence_base: 0.30
+tags: [zeroboard, php, rfi, remote-file-inclusion, xss, reflected, intrusive, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2004-1419"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2004-2738"
+  - "http://marc.info/?l=bugtraq&m=110391024404947&w=2"
+  # OpenVAS/Greenbone NASL pre2008/zeroboard_flaws.nasl (GPL-2.0-only)
+
+steps:
+  - id: build-probe
+    action: script
+    code: |
+      let m = "noctis" + rand_str(12);
+      #{ marker: m, url: "http://127.0.0.1:1/" + m }
+    store_as: probe
+
+  - id: init-xss-found
+    action: set_var
+    var_name: xss_found
+    var_value: false
+
+  - id: init-xss-proof
+    action: set_var
+    var_name: xss_proof
+    var_value: ""
+
+  - id: init-rfi-found
+    action: set_var
+    var_name: rfi_found
+    var_value: false
+
+  - id: init-rfi-proof
+    action: set_var
+    var_name: rfi_proof
+    var_value: ""
+
+  - id: init-oob-sent
+    action: set_var
+    var_name: oob_sent
+    var_value: false
+
+  - id: init-oob-hit
+    action: set_var
+    var_name: oob_hit
+    var_value: false
+
+  # ── Loop group: every following step up to the OOB wait runs once per board
+  # folder. Each pass resets the values it reads.
+  - id: init-xss-r
+    action: set_var
+    var_name: xss_r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/bbs", "/zboard", "/zeroboard", "/board", ""]
+
+  - id: init-xss-c
+    action: set_var
+    var_name: xss_c
+    var_value: {status: 0, body: ""}
+
+  - id: init-wr-r
+    action: set_var
+    var_name: wr_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-s404-r
+    action: set_var
+    var_name: s404_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-xss-hit
+    action: set_var
+    var_name: xss_hit
+    var_value: false
+
+  - id: init-rfi-hit
+    action: set_var
+    var_name: rfi_hit
+    var_value: ""
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/check_user_id.php?user_id=%3Cscript%3E{{probe.marker}}%3C/script%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "xss_found == false"
+    store_as: xss_r
+
+  # Control: an absent page given the same parameter must not echo it.
+  - id: xss-control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{probe.marker}}.php?user_id=%3Cscript%3E{{probe.marker}}%3C/script%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "xss_found == false && xss_r.status == 200"
+    store_as: xss_c
+
+  - id: xss-check
+    action: script
+    code: |
+      let tag = "<script>" + probe.marker + "</script>";
+      let b = if type_of(xss_r.body) == "string" { xss_r.body } else { "" };
+      let c = if type_of(xss_c.body) == "string" { xss_c.body } else { "" };
+      xss_r.status == 200 && b.contains(tag) && ereg("(?i)zeroboard", b) && !c.contains(tag)
+    condition: "xss_found == false"
+    store_as: xss_hit
+
+  - id: xss-proof
+    action: script
+    code: 'dir + "/check_user_id.php?user_id=<script>" + probe.marker + "</script>"'
+    condition: "xss_hit"
+    store_as: xss_proof
+
+  - id: xss-found
+    action: set_var
+    var_name: xss_found
+    var_value: true
+    condition: "xss_hit"
+
+  # ── Remote file inclusion, in-band: the warning must name the URL WITH the
+  # suffix the page appends, which the request never carries ───────────────────
+  - id: rfi-write
+    action: http_request
+    method: GET
+    path: "{{dir}}/include/write.php?dir={{probe.url}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "rfi_found == false"
+    store_as: wr_r
+
+  - id: rfi-check
+    action: script
+    code: |
+      let hit = "";
+      let b = if type_of(wr_r.body) == "string" { wr_r.body } else { "" };
+      let f = probe.url + "/write.php";
+      let found = b.contains("Failed opening '" + f + "'");
+      for w in ["include(", "main(", "include_once(", "require("] {
+        if b.contains(w + f + ")") { found = true; }
+      }
+      if found { hit = dir + "/include/write.php -> include(" + f + ")"; }
+      hit
+    condition: "rfi_found == false"
+    store_as: rfi_hit
+
+  - id: rfi-proof
+    action: script
+    code: "rfi_hit"
+    condition: 'rfi_found == false && rfi_hit != ""'
+    store_as: rfi_proof
+
+  - id: rfi-found
+    action: set_var
+    var_name: rfi_found
+    var_value: true
+    condition: 'rfi_hit != ""'
+
+  # ── OOB: callback URL followed by "?", so the appended /write.php lands in
+  # the query string — only in a folder where an absent random page answers 404
+  # and write.php answered 200 (a catch-all site or a link-fetching middlebox
+  # would otherwise fetch the URL and look like an inclusion) ────────────────
+  - id: soft404-control
+    action: http_request
+    method: GET
+    path: "{{dir}}/include/{{probe.marker}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "oob_enabled && wr_r.status == 200"
+    store_as: s404_r
+
+  - id: oob-write
+    action: http_request
+    method: GET
+    path: "{{dir}}/include/write.php?dir={{oob_url}}%3F"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "oob_enabled && s404_r.status == 404 && wr_r.status == 200"
+
+  - id: oob-sent
+    action: set_var
+    var_name: oob_sent
+    var_value: true
+    condition: "oob_enabled && s404_r.status == 404 && wr_r.status == 200"
+
+  # ── Findings (no stop: both flaws are reported) ─────────────────────────────
+  - id: oob-wait
+    action: wait_oob
+    oob_timeout_secs: 20
+    condition: "oob_enabled && oob_sent"
+    on_success:
+      finding:
+        title: "Zeroboard include/write.php dir Remote File Inclusion (CVE-2004-1419)"
+        description: "An unauthenticated request to include/write.php with the dir parameter set to the noctis callback URL made the server fetch that URL: the page includes dir followed by /write.php without any check, so an attacker can make Zeroboard fetch and run PHP code from a server they control."
+        remediation: "Upgrade Zeroboard to 4.1pl6 or later (4.1pl9 is the last release; the product is no longer maintained, consider replacing it), or add the vendor check that resets dir when it contains \"://\" or \"..\". Disable register_globals and set allow_url_fopen and allow_url_include to Off."
+        cves: [CVE-2004-1419]
+        cvss: 6.8
+        severity: medium
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "OOB HTTP callback received after GET <dir>/include/write.php?dir=<OOB URL>? (remote file inclusion)"
+      set_vars:
+        oob_hit: true
+
+  - id: report-rfi-warning
+    action: match
+    source: rfi_proof
+    pattern: "include\\(http://127\\.0\\.0\\.1:1/noctis[0-9a-z]+/write\\.php\\)$"
+    condition: 'rfi_proof != "" && oob_hit == false'
+    on_match:
+      finding:
+        title: "Zeroboard include/write.php dir Remote File Inclusion (CVE-2004-1419)"
+        description: "An unauthenticated request with the dir parameter set to a URL returned a PHP include warning naming that URL followed by /write.php, the file name the page appends: the page passes dir to include() without any check. Where URL includes are allowed (allow_url_fopen On, and allow_url_include On on PHP 5.2 and later), an attacker can make Zeroboard fetch and run PHP code from a server they control; otherwise the same parameter still includes local files. The fetch itself was not observed (OOB disabled or no callback)."
+        remediation: "Upgrade Zeroboard to 4.1pl6 or later (4.1pl9 is the last release; the product is no longer maintained, consider replacing it), or add the vendor check that resets dir when it contains \"://\" or \"..\". Disable register_globals and set allow_url_fopen and allow_url_include to Off."
+        cves: [CVE-2004-1419]
+        cvss: 6.8
+        severity: medium
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "PHP include warning for the injected URL: {{rfi_proof}}"
+
+  - id: report-xss
+    action: match
+    source: xss_proof
+    pattern: "/check_user_id\\.php\\?user_id=<script>noctis[0-9a-z]+</script>$"
+    condition: 'xss_proof != ""'
+    on_match:
+      finding:
+        title: "Zeroboard check_user_id.php user_id reflected cross-site scripting (CVE-2004-2738)"
+        description: "The user_id parameter of check_user_id.php was returned inside the page with its <script> tag unencoded, so an attacker can run script in the browser of a user who follows a crafted link and act with that user's session. An absent page given the same parameter did not echo it."
+        remediation: "Upgrade Zeroboard to 4.1pl5 or later (4.1pl9 is the last release; the product is no longer maintained, consider replacing it), or HTML-encode user_id before printing it."
+        cves: [CVE-2004-2738]
+        cvss: 4.3
+        severity: medium
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{xss_proof}} came back with the script tag unencoded"
