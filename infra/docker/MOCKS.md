@@ -2233,6 +2233,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## myevent-mock
 - myevent/CVE-2006-1890
 
+## mymsg-mock
+- mymsg/CVE-2009-3528
+
 ## myre-mock
 - myre/CVE-2011-3393
 
