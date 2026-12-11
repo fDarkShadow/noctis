@@ -887,6 +887,7 @@ group "default" {
     "netscaler-saml-mock",
     "netsweeper-mock",
     "nette-mock",
+    "netwave-mock",
     "netwin-webnews-mock",
     "newscoop-1935-mock",
     "nextjs-mock",
@@ -9498,6 +9499,15 @@ target "nette-mock" {
   context    = "../docker/nette-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nette-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netwave-mock" {
+  name       = "netwave-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netwave-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netwave-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
