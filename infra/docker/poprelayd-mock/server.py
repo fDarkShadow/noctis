@@ -8,7 +8,7 @@ vuln:     Sendmail 8.x, external RCPT denied ("Relaying denied. Please check you
 patched:  same server, the forged text is just a sender — relaying stays denied.
 open:     relays for everybody from the start — must stay clean (generic open
           relay, not this flaw).
-always:   denies the first two connections, then relays for any client whatever it
+always:   denies the first four connections (source, baseline, control, decoy forge), then relays for any client whatever it
           sent (time/greylisting style flip) — must stay clean (control).
 Only the envelope dialogue is modelled; DATA is refused.
 """
@@ -47,13 +47,17 @@ def handle(conn, peer):
                 if m and MODE == "vuln":
                     with lock:
                         allowed.add(m.group(1))
+                        # Behind container NAT the client address seen here can
+                        # differ from the one it forged; TEST-NET-1 stays a decoy.
+                        if not m.group(1).startswith("192.0.2."):
+                            allowed.add(peer)
                 conn.sendall(b"250 2.1.0 Sender ok\r\n")
             elif up.startswith("RCPT TO"):
                 with lock:
                     ok = (
                         MODE == "open"
                         or (MODE == "vuln" and peer in allowed)
-                        or (MODE == "always" and idx >= 3)
+                        or (MODE == "always" and idx >= 5)
                     )
                 conn.sendall(b"250 2.1.5 Recipient ok\r\n" if ok else DENY)
             elif up.startswith("QUIT"):
