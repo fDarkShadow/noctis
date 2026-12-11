@@ -1,0 +1,9 @@
+- name: "wordpress-multi-vuln-jul09 — wordpress"
+  hosts: wordpress_multi_vuln_jul09
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-multi-vuln-jul09"
+    expected_cves: ["CVE-2009-2334", "CVE-2009-2335", "CVE-2009-2336", "CVE-2009-2431", "CVE-2009-2432"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-multi-vuln-jul09.yaml"
+  roles:
+    - common_docker

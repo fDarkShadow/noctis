@@ -1,0 +1,131 @@
+# vWebServer 1.2 / SHTTPD 1.38 script source disclosure via a trailing encoded space
+# (CVE-2001-1248, CVE-2007-3407).
+#
+# Both servers pick the script handler from the file extension; a path that ends with
+# "%20" no longer matches it, so the file is returned as a download or as plain text.
+#
+# Credit: request and markers from Greenbone's pre2008/asp_php_source_space_http_active.nasl
+# (GPL-2.0-only). NVD publishes only v2 scores for both CVEs, so no v3 cvss is set.
+#
+# Detection (QoD 75, response analysis — read-only GETs, sent verbatim over a raw socket
+# because an HTTP client may normalise the path):
+#   1. GET <script>%20 must answer 200 with an ASP/PHP source marker: Content-Type
+#      application/octet-stream, a body starting with "<%" and containing "%>", or a body
+#      starting with "<?php" and containing "?>".
+#   2. Control: GET <script> (no suffix) must NOT show a marker, so a server that returns
+#      the same text for every URL, or stores the script as a download, is not reported.
+# Better than the NASL: the control request, and several well-known script names are tried
+# without a crawler (/index.php, /default.asp, /index.asp, /home.asp, /main.asp).
+uid: 525936d1-7f90-422a-b477-b593d4972f52
+name: "ASP/PHP script source disclosure via trailing encoded space (CVE-2001-1248, CVE-2007-3407)"
+description: |
+  Requests well-known script names (/index.php, /default.asp, /index.asp, /home.asp and
+  /main.asp) followed by an encoded space (%20) over a raw socket, and reports the server
+  when the reply is a 200 carrying the unprocessed script: Content-Type
+  application/octet-stream, a body that starts with "<%" and contains "%>" (ASP), or a body
+  that starts with "<?php" and contains "?>" (PHP). A control request for the same script
+  without the suffix must not return the same markers, which rules out servers that answer
+  every URL alike or never execute scripts. Both requests are read-only GETs and nothing is
+  changed on the target.
+category: file-read
+cves: [CVE-2001-1248, CVE-2007-3407]
+severity: medium
+confidence_base: 0.30
+tags: [source-disclosure, asp, php, vwebserver, shttpd]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2001-1248"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2007-3407"
+  - "OpenVAS/Greenbone NASL pre2008/asp_php_source_space_http_active.nasl (GPL-2.0-only)"
+
+steps:
+  - id: init-found
+    action: set_var
+    var_name: found
+    var_value: false
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: f
+      over: ["/index.php", "/default.asp", "/index.asp", "/home.asp", "/main.asp"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-kind
+    action: set_var
+    var_name: kind
+    var_value: ""
+
+  - id: init-ckind
+    action: set_var
+    var_name: ckind
+    var_value: ""
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{f}}%20 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: "found == false"
+    store_as: probe
+
+  # kind: "octet", "asp" or "php" when a 200 reply carries script source, else ""
+  - id: probe-kind
+    action: script
+    store_as: kind
+    code: |
+      let b = if type_of(probe.banner) == "string" { probe.banner } else { "" };
+      let k = "";
+      if ereg("\\AHTTP/1\\.[01] 200", b) {
+        if ereg("(?im)^content-type\\s*:\\s*application/octet-stream", b) { k = "octet"; }
+        else if ereg("\\r\\n\\r\\n\\s*<%", b) && stridx(b, "%>") >= 0 { k = "asp"; }
+        else if ereg("\\r\\n\\r\\n\\s*<\\?php", b) && stridx(b, "?>") >= 0 { k = "php"; }
+      }
+      k
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{f}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'found == false && kind != ""'
+    store_as: ctl
+
+  - id: control-kind
+    action: script
+    store_as: ckind
+    code: |
+      let b = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let k = "";
+      if ereg("(?im)^content-type\\s*:\\s*application/octet-stream", b) { k = "octet"; }
+      else if ereg("\\r\\n\\r\\n\\s*<%", b) && stridx(b, "%>") >= 0 { k = "asp"; }
+      else if ereg("\\r\\n\\r\\n\\s*<\\?php", b) && stridx(b, "?>") >= 0 { k = "php"; }
+      k
+
+  - id: report
+    action: match
+    source: kind
+    pattern: ".+"
+    condition: 'found == false && kind != "" && ctl.connected == true && ckind == ""'
+    on_match:
+      finding:
+        title: "Web server discloses ASP/PHP script source code"
+        description: "GET {{f}}%20 returned the unprocessed script ({{kind}} source marker in a 200 response), while the same script requested without the encoded space did not."
+        remediation: "Upgrade to a release that no longer mishandles trailing characters in the request path, or serve scripts from a different web server."
+        qod: 75
+        confidence_delta: 0.45
+        evidence: "GET {{f}}%20 answered 200 with script source ({{kind}}); control GET {{f}} did not"
+
+  - id: mark-found
+    action: set_var
+    var_name: found
+    var_value: true
+    condition: 'kind != "" && ctl.connected == true && ckind == ""'

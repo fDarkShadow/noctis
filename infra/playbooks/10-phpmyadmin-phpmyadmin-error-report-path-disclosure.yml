@@ -1,0 +1,10 @@
+---
+- name: "CVE-2016-5097 / CVE-2016-5098 — phpMyAdmin error_report.lib.php path disclosure"
+  hosts: phpmyadmin_error_report
+  gather_facts: false
+  vars:
+    cve_id: "phpmyadmin-error-report-path-disclosure"
+    expected_cves: ["CVE-2016-5097", "CVE-2016-5098"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpmyadmin/phpmyadmin-error-report-path-disclosure.yaml"
+  roles:
+    - common_docker

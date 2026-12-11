@@ -39,8 +39,34 @@ Its `require_once($GLOBALS['BACK_PATH'] . 'template.php')` (CVE-2011-4614):
   patched   fixed releases: the path is built from PATH_site, nothing is included
   blanket   a tarpit that prints /etc/passwd on every request (must stay clean)
   honeypot  fake /etc/passwd for any BACK_PATH ENDING in etc/passwd (must stay clean)
+TYPO3_VERSION (env, independent of the others) — the backend login page of TYPO3 4.0-4.2 prints
+the copyright notice "TYPO3 CMS ver. <version>" (t3lib_BEfunc::TYPO3_copyRightNotice()), served
+under TYPO3_VERSION_DIR (default "") + "/typo3/index.php". Unset (default): the notice is absent.
+  4.2.0  an affected release (CVE-2008-2717 / CVE-2008-2718); 4.2.1 / 4.1.7 / 4.0.9: fixed
+TYPO3_VERSION_NOTICE=generator-only prints only the <meta generator> "TYPO3 4.2 CMS" (no exact
+version: must stay clean).
+TYPO3_REDIRECT (env, independent of the others) — typo3/tce_file.php?redirect=<url> (CVE-2010-3661),
+served under "/typo3/tce_file.php". Needs a backend session: a backend login (POST /typo3/index.php,
+login_status=login, username=admin, userident=<TYPO3_ADMIN_PASSWORD>) answers 302 with the
+be_typo_user session cookie; without that cookie tce_file.php sends the visitor to the login page.
+  none     (default) no such script: 404
+  vuln     TYPO3 <= 4.4.0 (4.1.13, 4.2.12, 4.3.3): a logged-in request is answered 302 with
+           Location = the redirect parameter, whatever the host
+  patched  fixed releases: only a local redirect URL is followed, an external one goes to
+           the backend start page
+  blanket  redirects to the parameter for every request, session or not (must stay clean)
+TYPO3_JUMPURL (env, independent of the others) — the front end's jumpUrl handler
+(tslib_fe::jumpurl, CVE-2009-0815), served under TYPO3_JUMPURL_DIR (default "") + "/" and "/index.php".
+GET ?jumpurl=<file>&juSecure=1&locationData=<x> with a wrong/absent juHash:
+  none     (default) no such handler: 404
+  vuln     TYPO3 < 4.2.6: the error message prints the calculated juHash; a request carrying it reads
+           the file (only typo3conf/localconf.php exists, a missing one is "not a valid file")
+  patched  fixed releases: the error message no longer carries the hash
+  blanket  leaks the juHash like vuln, but prints localconf.php for every request carrying a juHash,
+           even for an absent file (must stay clean: the control catches it)
 TYPO3_LFI_OS: linux (default) | windows (only windows/win.ini) | windows-bootini (only boot.ini)
 """
+import hashlib
 import html
 import os
 import posixpath
@@ -54,6 +80,10 @@ MODE = os.environ.get("TYPO3_MODE", "patched")
 PHPCHECK = os.environ.get("TYPO3_PHPCHECK", "none")
 PHPCHECK_PATH = os.environ.get("TYPO3_PHPCHECK_DIR", "") + "/misc/phpcheck/index.php"
 
+VERSION = os.environ.get("TYPO3_VERSION", "")
+VERSION_DIR = os.environ.get("TYPO3_VERSION_DIR", "")
+VERSION_NOTICE = os.environ.get("TYPO3_VERSION_NOTICE", "full")
+
 LFI = os.environ.get("TYPO3_LFI", "none")
 LFI_OS = os.environ.get("TYPO3_LFI_OS", "linux")
 LFI_DIR = os.environ.get("TYPO3_LFI_DIR", "")
@@ -65,6 +95,19 @@ LFI_PASSWD = ("root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/b
               "www-data:x:33:33:www-data:/var/www:/bin/sh\nnobody:x:65534:65534:nobody:/nonexistent:/bin/sh\n")
 LFI_WIN_INI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n[files]\r\n"
 LFI_BOOT_INI = "[boot loader]\r\ntimeout=30\r\ndefault=multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS\r\n"
+JUMPURL = os.environ.get("TYPO3_JUMPURL", "none")
+JUMPURL_DIR = os.environ.get("TYPO3_JUMPURL_DIR", "")
+JUMPURL_KEY = "noctis-mock-encryption-key"
+# Benign canned typo3conf/localconf.php (no real secret).
+LOCALCONF = ("<?php\n$TYPO3_CONF_VARS['SYS']['sitename'] = 'New TYPO3 site';\n"
+             "$typo_db_extTableDef_script = 'extTables.php';\n$typo_db_username = 'typo3user';\n"
+             "$typo_db_password = 'noctis-mock-not-a-secret';\n$typo_db_host = 'localhost';\n"
+             "$typo_db = 'typo3db';\n?>\n")
+REDIRECT = os.environ.get("TYPO3_REDIRECT", "none")
+REDIRECT_PATH = "/typo3/tce_file.php"
+ADMIN_USER = "admin"
+ADMIN_PASSWORD = os.environ.get("TYPO3_ADMIN_PASSWORD", "t3-admin-pw")
+ADMIN_SESSION = "be_typo_user=a7c3d1e5f9b2486c0d3e7f1a5b9c2d4e"
 LFI_FILES = {"windows": {"c:/windows/win.ini": LFI_WIN_INI},
              "windows-bootini": {"c:/boot.ini": LFI_BOOT_INI}}.get(LFI_OS, {"/etc/passwd": LFI_PASSWD})
 
@@ -165,8 +208,44 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _page(self, error=False):
-        return LOGIN_PAGE.format(
+    def _redirect(self, location, cookie=None):
+        self.send_response(302)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Expires", "0")
+        self.send_header("Cache-Control", "no-cache, must-revalidate")
+        self.send_header("Pragma", "no-cache")
+        if cookie:
+            self.send_header("Set-Cookie", cookie + "; path=/; HttpOnly")
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _tce_file(self):
+        """typo3/tce_file.php: the redirect parameter is sent back as Location (CVE-2010-3661)."""
+        target = ""
+        for k, v in parse_qsl(urlsplit(self.path).query, keep_blank_values=True):
+            if k == "redirect":
+                target = v
+        cookies = self.headers.get("Cookie") or ""
+        logged_in = ADMIN_SESSION in cookies
+        if REDIRECT == "blanket":
+            self._redirect(target)
+        elif not logged_in:
+            self._redirect("index.php?redirect_url=tce_file.php")
+        elif REDIRECT == "vuln":
+            self._redirect(target)
+        else:
+            local = target.startswith("/") and not target.startswith("//")
+            self._redirect(target if local else "backend.php")
+
+    def _page(self, error=False, notice=True):
+        page = LOGIN_PAGE
+        if VERSION and notice and VERSION_NOTICE == "full":
+            page = page.replace("</form>", "</form>\n<div id=\"t3-copyright\"><a href=\"http://typo3.com/\" "
+                                "target=\"_blank\"><img src=\"gfx/loginlogo_transp.gif\" alt=\"TYPO3 logo\" />"
+                                "TYPO3 CMS ver. " + VERSION + "</a>. Copyright &copy; 1998-2008 Kasper Sk&aring;rh&oslash;j. "
+                                "Extensions are copyright of their respective owners.</div>")
+        return page.format(
             error=' class="error"' if error else "",
             challenge="5b1e1e8e2bb1c3a3c0d4c0bd9c0f8e21",
         )
@@ -204,6 +283,26 @@ class Handler(BaseHTTPRequestHandler):
                 + PHPINFO.replace("{sfn}", sfn).replace("{qs}", q))
         self._send(200, body)
 
+    def _jumpurl(self):
+        """tslib_fe::jumpurl() with juSecure=1: the error message leaks the juHash (CVE-2009-0815)."""
+        q = dict(parse_qsl(urlsplit(self.path).query, keep_blank_values=True))
+        jumpurl, location, ju_hash = q.get("jumpurl", ""), q.get("locationData", ""), q.get("juHash", "")
+        if not jumpurl or q.get("juSecure") != "1":
+            self._send(200, "<html><body>Home</body></html>")
+            return
+        calc = hashlib.md5((jumpurl + "" + location + JUMPURL_KEY).encode()).hexdigest()[:10]
+        if JUMPURL == "blanket" and ju_hash:
+            self._send(200, LOCALCONF, "text/plain")
+        elif ju_hash != calc:
+            if JUMPURL in ("vuln", "blanket"):
+                self._send(200, "jumpurl Secure: Calculated juHash, %s, did not match submitted juHash, %s" % (calc, ju_hash))
+            else:
+                self._send(200, "jumpurl Secure: Calculated juHash did not match submitted juHash.")
+        elif JUMPURL == "vuln" and jumpurl == "typo3conf/localconf.php":
+            self._send(200, LOCALCONF, "text/plain")
+        else:
+            self._send(200, 'jumpurl Secure: "%s" was not a valid file!' % html.escape(jumpurl))
+
     def _lfi(self):
         back_path = ""
         for k, v in parse_qsl(urlsplit(self.path).query, keep_blank_values=True):
@@ -226,12 +325,18 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, content)
 
     def do_GET(self):
-        if LFI != "none" and self._route() == LFI_PATH:
+        if REDIRECT != "none" and self._route() == REDIRECT_PATH:
+            self._tce_file()
+        elif JUMPURL != "none" and self._route() in (JUMPURL_DIR + "/", JUMPURL_DIR + "/index.php"):
+            self._jumpurl()
+        elif LFI != "none" and self._route() == LFI_PATH:
             self._lfi()
         elif PHPCHECK != "none" and self._route() == PHPCHECK_PATH:
             self._phpcheck()
-        elif self._route() in ("/typo3/index.php", "/typo3/"):
+        elif VERSION and self._route() in (VERSION_DIR + "/typo3/index.php", VERSION_DIR + "/typo3/"):
             self._send(200, self._page())
+        elif self._route() in ("/typo3/index.php", "/typo3/"):
+            self._send(200, self._page(notice=False))  # install elsewhere: no notice here
         else:
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
 
@@ -245,6 +350,12 @@ class Handler(BaseHTTPRequestHandler):
         get = lambda k: (form.get(k) or [""])[0]
         login = get("login_status") == "login"
         username, command_li = get("username"), get("commandLI")
+        if (REDIRECT != "none" and login and username == ADMIN_USER
+                and get("userident") == ADMIN_PASSWORD):
+            host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+            if (urlparse(self.headers.get("Referer") or "").hostname or "") == host:
+                self._redirect("backend.php", ADMIN_SESSION)
+                return
         # t3lib_userauth::checkAuthentication(): a login with uname + uident is
         # aborted when the Referer host differs from the request host
         # (TYPO3_CONF_VARS[SYS][doNotCheckReferer] = 0 by default).

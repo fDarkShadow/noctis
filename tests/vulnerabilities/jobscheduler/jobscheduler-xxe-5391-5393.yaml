@@ -1,0 +1,129 @@
+# SOS JobScheduler < 1.6.4246 / 1.7.x < 1.7.4241 — XML external entity (CVE-2014-5392)
+# plus the JOC issues tracked in the same advisory (CVE-2014-5391 XSS, CVE-2014-5393 traversal).
+#
+# The JobScheduler web GUI lives under <dir>/operations_gui/ and its C++ engine
+# answers XML commands on <dir>/engine-cpp/. Vulnerable builds resolve external
+# entities in the posted XML: a SYSTEM entity naming a file that does not exist
+# makes the engine answer with the operating system's "file not found" error,
+# which proves the parser tried to open the file.
+#
+# Flow: GET <dir>/operations_gui/ must carry the ">JobScheduler<" title; then
+# POST <dir>/engine-cpp/ with a DOCTYPE declaring an entity that points at a
+# random, non-existent file:/// path and referencing it. The finding needs the
+# file-not-found error text (Windows or POSIX wording) and no "DOCTYPE is
+# disallowed" refusal. Nothing existing is read and nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT `2014/gb_jobscheduler_mult_vuln_oct14.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.804773, GPL-2.0-only). Differences: the NASL only
+# recognises the Windows message; the POSIX "No such file or directory" wording
+# is accepted too (Linux installs), and the entity file name is random per run.
+#
+# CVSS: NVD carries only v2 scores for these CVEs (CVE-2014-5392: 5.8); kept as the issue states.
+uid: 7c0f4a52-9d1e-4c3b-8e6a-2b5d91f0a417
+name: "SOS JobScheduler XML external entity resolution in engine-cpp (CVE-2014-5391, CVE-2014-5392, CVE-2014-5393)"
+description: |
+  SOS JobScheduler before 1.6.4246 (and 1.7.x before 1.7.4241) parses the XML
+  commands posted to its C++ engine endpoint without disabling external
+  entities, so a remote attacker can make the engine open arbitrary files
+  and read files or directories. The same releases also ship an Operations
+  Center with a cross-site scripting issue and a directory traversal.
+
+  The check looks for the JobScheduler web GUI under /operations_gui/ (also
+  /jobscheduler, /job-scheduler and /scheduler), then posts an XML command
+  whose DOCTYPE declares an entity pointing at a random file:/// path that
+  does not exist and references it. It reports a finding when the engine
+  answers with the operating system's file-not-found error (Windows
+  "The system cannot find the file specified" or POSIX "No such file or
+  directory") and does not refuse the DOCTYPE. The probe only names a file
+  that does not exist; no real file is read or changed.
+cves: [CVE-2014-5391, CVE-2014-5392, CVE-2014-5393]
+cvss: 5.8
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [jobscheduler, sos-berlin, xxe, xml, file-read, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-5391"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-5392"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-5393"
+
+steps:
+  - id: mint-token
+    action: script
+    code: 'rand_str(10)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: {ok: false, dir: "", error: ""}
+
+  # Per location: this step and every following one
+  - id: init-gui
+    action: set_var
+    var_name: gui
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over:
+        - ""
+        - "/jobscheduler"
+        - "/job-scheduler"
+        - "/scheduler"
+
+  - id: init-xml
+    action: set_var
+    var_name: xml
+    var_value: {status: 0, body: ""}
+
+  - id: gui
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/operations_gui/"
+    condition: "hit.ok == false"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: gui
+
+  - id: xxe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/engine-cpp/"
+    condition: "hit.ok == false && gui.status == 200 && type_of(gui.body) == \"string\" && stridx(gui.body, \">JobScheduler<\") >= 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      X-Requested-With: "XMLHttpRequest"
+      Content-Type: "text/xml"
+    body: "<!DOCTYPE foo [<!ELEMENT foo ANY ><!ENTITY xxe SYSTEM \"file:///{{tok}}\" >]><commands><show_state subsystems=\"job folder\" what=\"folders no_subfolders \" path=\"/sos/update\" max_task_history=\"0\"/>&xxe;</commands>"
+    store_as: xml
+
+  - id: judge
+    action: script
+    condition: "hit.ok == false && xml.status > 0 && type_of(xml.body) == \"string\" && ereg(\"(cannot find the file specified|No such file or directory)\", xml.body) && stridx(xml.body, \"DOCTYPE is disallowed\") < 0"
+    code: |
+      let m = eregmatch("(The system cannot find the file specified|No such file or directory)", xml.body);
+      #{ ok: true, dir: dir, error: if m.len() > 1 { m[1] } else { "" } }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit.error
+    pattern: "(?s)^.*$"
+    condition: "hit.ok == true"
+    on_match:
+      finding:
+        title: "SOS JobScheduler resolves external XML entities (CVE-2014-5392)"
+        description: "The JobScheduler engine endpoint accepted an XML document declaring an external entity that points at a non-existent file and answered with the operating system's file-not-found error, so it resolves external entities. A remote attacker can use this to read arbitrary files and directories. The same releases also carry an Operations Center XSS (CVE-2014-5391) and directory traversal (CVE-2014-5393)."
+        remediation: "Upgrade SOS JobScheduler to 1.6.4246 / 1.7.4241 or later, and do not expose the JobScheduler web interface and engine port to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST {{hit.dir}}/engine-cpp/ with an external entity file:///{{tok}} answered: {{hit.error}}"
+      stop: true

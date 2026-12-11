@@ -12,6 +12,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("DOLIBARR_MODE", "patched") == "vuln"
+# DOLIBARR_ECHO=1: request-echo honeypot (every request answered 200 with the request echoed back)
+ECHO = os.environ.get("DOLIBARR_ECHO") == "1"
 
 CSS = "/* Default styles for Dolibarr eldy theme */\nbody { font-family: arial, tahoma, verdana, helvetica; }\n"
 
@@ -34,6 +36,12 @@ def sql_error_page(lang):
     )
 
 
+def echo_page(h):
+    """Request-echo honeypot: HTTP 200 with the raw request line and headers."""
+    txt = h.requestline + "\n" + "".join("%s: %s\n" % kv for kv in h.headers.items())
+    return "<html><body><pre>" + txt + "</pre>\n" + unquote(txt) + "</body></html>"
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args): pass
 
@@ -46,6 +54,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if ECHO:
+            return self._send(200, echo_page(self), "text/html; charset=UTF-8")
         parts = urlsplit(self.path)
         if parts.path in ("/theme/eldy/style.css.php", "/dolibarr/theme/eldy/style.css.php"):
             lang = parse_qs(parts.query).get("lang", ["en_US"])[0]

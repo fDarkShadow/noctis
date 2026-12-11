@@ -32,10 +32,27 @@ CVE-2012-0297 / CVE-2012-0299 (access-log poisoning via /spywall/releasenotes.ph
            output, i.e. runs the poisoned log as PHP.
   patched  relfile holding ".." is rejected (403); nothing is logged or included.
 
+CVE-2012-0298 (releasenotes.php `relfile` traversal to /etc/passwd):
+  vuln          serves the canned passwd when the traversal resolves to it.
+  lfi_honeypot  serves the passwd content whatever `relfile` holds (FP trap).
+  patched       relfile holding ".." is rejected (403).
+
+CVE-2012-2977 (POST /spywall/temppassword.php, unauthenticated password-change flow):
+  vuln          answers a USERNAME + mismatched password pair with the temporary-password
+                page text; nothing is stored.
+  lfi_honeypot  answers every POST under /spywall/ with that text (FP trap).
+  other modes   302 to the login page.
+
+CVE-2013-5013 (/spywall/blacklist.php, reflected XSS in operand[]):
+  vuln     prints the operand[] value verbatim inside a single-quoted attribute,
+           so a `'><script>..</script>` payload breaks out unencoded.
+  other    every other mode HTML-encodes the value (fixed 5.2 behaviour).
+
 Only the commands/statements the noctis feeds send are emulated (echo with
 $((a+b)) or "X".(A+B), sleep N, wget/curl to the OOB URL); nothing is passed to
 a real shell or interpreter.
 """
+import html
 import os
 import re
 import time
@@ -49,6 +66,8 @@ MODE = os.environ.get("SWG_MODE", "patched")
 PATH = "/spywall/pbcontrol.php"
 LANG_PATH = "/spywall/languageTest.php"
 RELNOTES_PATH = "/spywall/releasenotes.php"
+BLACKLIST_PATH = "/spywall/blacklist.php"
+TEMPPW_PATH = "/spywall/temppassword.php"
 
 # In-memory stand-in for the server's access log: every request that falls
 # through to the final 404 branch is appended here, undecoded, exactly as a
@@ -129,6 +148,9 @@ class Handler(BaseHTTPRequestHandler):
         if parts.path == RELNOTES_PATH:
             self._release_notes(parts)
             return
+        if parts.path == BLACKLIST_PATH:
+            self._blacklist(parts)
+            return
         if parts.path != PATH:
             # Unmatched request: record it into the access log, exactly like a
             # real server logs every request whatever its outcome, then reply
@@ -188,17 +210,39 @@ class Handler(BaseHTTPRequestHandler):
                    "No such file or directory in <b>/var/www/html/spywall/languageTest.php</b> "
                    "on line <b>12</b><br />\n" % target.replace("<", ""))
 
+    def _blacklist(self, parts):
+        operand = ""
+        for kv in parts.query.split("&"):
+            k, _, v = kv.partition("=")
+            if unquote(k) == "operand[]":
+                operand = unquote(v)
+        shown = operand if MODE == "vuln" else html.escape(operand, quote=True)
+        self._send(200, "<html><head><title>Symantec Web Gateway - Blacklist</title></head><body>"
+                   "<form method='get' action='/spywall/blacklist.php'>"
+                   "<input type='hidden' name='variable[]' value=''>"
+                   "<input type='hidden' name='operator[]' value=''>"
+                   "<input type='text' name='operand[]' value='%s'>"
+                   "</form></body></html>" % shown)
+
     def _release_notes(self, parts):
         params = {}
         for kv in parts.query.split("&"):
             k, _, v = kv.partition("=")
             params[unquote(k)] = unquote(v)
         relfile = params.get("relfile", "")
+        if MODE == "lfi_honeypot":
+            # FP trap for CVE-2012-0298: passwd content whatever relfile holds.
+            self._send(200, PASSWD, "text/plain")
+            return
         if MODE == "patched":
             if ".." in relfile:
                 self._send(403, "Access denied.", "text/plain")
                 return
             self._send(200, "<html><body><h1>Release Notes</h1></body></html>")
+            return
+        # CVE-2012-0298: an unfiltered traversal to /etc/passwd is read as-is.
+        if MODE == "vuln" and ".." in relfile and os.path.normpath("/var/www/html/spywall/" + relfile) == "/etc/passwd":
+            self._send(200, PASSWD, "text/plain")
             return
         if ".." not in relfile or not relfile.rstrip("/").endswith("access_log"):
             self._send(200, "<br />\n<b>Warning</b>: include(%s): failed to open stream: "
@@ -219,7 +263,31 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, "<html><body>" + "\n".join(out) + "</body></html>")
 
     def do_POST(self):
+        parts = urlsplit(self.path)
+        length = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(length).decode("latin-1") if length else ""
+        if parts.path == TEMPPW_PATH or (MODE == "lfi_honeypot" and parts.path.startswith("/spywall/")):
+            self._temp_password(parts, body)
+            return
         self.do_GET()
+
+    def _temp_password(self, parts, body):
+        """CVE-2012-2977: unauthenticated temporary-password flow."""
+        from urllib.parse import parse_qs
+        q = {k: v[0] for k, v in parse_qs(body).items()}
+        page = ("<html><body>You have logged in using a temporary password. "
+                "Please select a new one.<br>Password doesn't match the retyped password"
+                "</body></html>")
+        if MODE == "lfi_honeypot":  # FP trap: every POST under /spywall/ gets the text
+            self._send(200, page)
+            return
+        if MODE == "vuln" and q.get("USERNAME") and q.get("password") != q.get("password2"):
+            self._send(200, page)
+            return
+        self.send_response(302)
+        self.send_header("Location", "/spywall/login.php")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,10 @@
+---
+- name: "directory-listing — directory listing enabled"
+  hosts: directory_listing
+  gather_facts: false
+  vars:
+    cve_id: "directory-listing"
+    expected_cves: [CVE-1999-0569, CVE-2023-37599, CVE-2024-1076]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/directory-listing.yaml"
+  roles:
+    - common_docker
