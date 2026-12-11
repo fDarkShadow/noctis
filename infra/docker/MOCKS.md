@@ -3773,6 +3773,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sielco-winlog-mock
 - sielco-winlog/winlog-runtime-multiple-vulns
 
+## siemens-ip-camera-mock
+- siemens-ip-camera/CVE-2016-9155
+
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
 
