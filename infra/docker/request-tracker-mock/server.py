@@ -5,6 +5,7 @@ RT_VERSION  — version announced (default 3.8.8 in vuln mode, 3.8.10 in patched
 RT_DIR      — serve the application under a sub-directory (e.g. /rt)
 RT_REST     — "0": no REST root (404), only the login page footer carries the version
 RT_LAYOUT   — "rt" (default): RT login page with the Best Practical credit
+              "softrest": RT login page, but the REST root answers 200 with a generic page
               "decoy": generic page that mentions "RT 3.8.8" without the credit
 """
 import os
@@ -35,6 +36,8 @@ class Handler(BaseHTTPRequestHandler):
         if BASE and not (path == BASE or path.startswith(BASE + "/")):
             return self._send(404, "Not found")
         rel = path[len(BASE):] or "/"
+        if rel == "/REST/1.0/" and LAYOUT == "softrest":
+            return self._send(200, "<html><body>Welcome</body></html>")
         if rel == "/REST/1.0/" and REST and LAYOUT == "rt":
             return self._send(200, "RT/%s 200 Ok\n\n" % VERSION, "text/plain")
         if rel == "/":
