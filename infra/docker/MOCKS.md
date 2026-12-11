@@ -3696,6 +3696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-17530-mock
 - struts/CVE-2020-17530
 
+## struts-1772-mock
+- struts/s2-006-error-page
+
 ## struts-1870-mock
 - struts/CVE-2010-1870
 
