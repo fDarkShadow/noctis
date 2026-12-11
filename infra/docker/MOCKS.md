@@ -1055,6 +1055,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotnetnuke-mock
 - dotnetnuke/CVE-2017-9822
 
+## dotproject-3729-mock
+- dotproject/CVE-2011-3729
+
 ## dragonfly-mock
 - dragonfly/CVE-2021-33564
 

@@ -340,6 +340,7 @@ group "default" {
     "dotcms-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-mock",
+    "dotproject-3729-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
     "drobo-droboaccess-mock",
@@ -4490,6 +4491,15 @@ target "dotnetnuke-mock" {
   context    = "../docker/dotnetnuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dotnetnuke-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dotproject-3729-mock" {
+  name       = "dotproject-3729-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotproject-3729-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotproject-3729-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
