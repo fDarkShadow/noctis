@@ -298,6 +298,7 @@ group "default" {
     "dd-wrt-mock",
     "deepofix-mock",
     "delegate-mock",
+    "dell-equallogic-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
     "desknow-mock",
@@ -4187,6 +4188,15 @@ target "delegate-mock" {
   context    = "../docker/delegate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/delegate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-equallogic-mock" {
+  name       = "dell-equallogic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-equallogic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-equallogic-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
