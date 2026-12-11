@@ -1,0 +1,108 @@
+# Open-Xchange Server — TestServlet reflected cross-site scripting (March 2013 advisory)
+#
+# The /servlet/TestServlet page of Open-Xchange Server 6.20.x / 6.22.x prints its
+# query parameters into the response without HTML-encoding them.
+#
+# Detection (per candidate base path: web root, /ox6):
+#   0. The Open-Xchange login page (/ox6/index.html or /ox.html) must name the product.
+#   1. QoD 75 — /servlet/TestServlet?foo=<script>MARK</script> (MARK random per run)
+#      comes back with the tag unencoded.
+#   2. No finding when the tag is encoded (&lt;script&gt;) or dropped.
+#
+# Read-only: one GET with a random inert marker, nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT `2013/gb_open_xchange_server_mult_vuln.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.803182, GPL-2.0-only). Differences over the NASL: the
+# install is fingerprinted from its own pages instead of relying on prior app
+# detection, and a random marker replaces the fixed alert(document.cookie) payload.
+# CVSS: NVD carries only CVSS v2 scores for these CVEs, so cvss is omitted.
+uid: 6c379a3a-213b-413d-810c-4d7f5385c050
+name: "Open-Xchange Server TestServlet reflected cross-site scripting (CVE-2013-1646, CVE-2013-1647, CVE-2013-1648, CVE-2013-1650, CVE-2013-1651)"
+description: |
+  Open-Xchange Server prior to 6.20.7-rev14, 6.22.0-rev13 and 6.22.1-rev14 prints
+  the query parameters of /servlet/TestServlet back into the page without
+  HTML-encoding them, so an attacker can run script in the browser of any user
+  who opens a crafted link (cross-site scripting).
+
+  This check first identifies Open-Xchange from its login page (under the web root
+  or /ox6), then requests /servlet/TestServlet with a harmless script tag carrying
+  a random marker. The finding is reported when the tag comes back verbatim,
+  unencoded. Nothing is written to the target.
+cves: [CVE-2013-1646, CVE-2013-1647, CVE-2013-1648, CVE-2013-1650, CVE-2013-1651]
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [open-xchange, groupware, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2013-1646"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2013-1647"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2013-1648"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2013-1650"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2013-1651"
+
+steps:
+  - id: init-login
+    action: set_var
+    var_name: lg
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/ox6/index.html", "/ox.html", "/ox6/login.html"]
+      var: lpath
+
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: ""}
+
+  - id: login-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{lpath}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: lg
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(lg.body) == "string" { lg.body } else { "" };
+      #{ ok: lg.status == 200 && ereg("Open-Xchange", b), mk: "NCT" + rand_hex(6) }
+    store_as: g
+
+  - id: reflect
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/servlet/TestServlet?foo=%3Cscript%3E{{g.mk}}%3C/script%3E"
+    condition: "g.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: prb
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(prb.body) == "string" { prb.body } else { "" };
+      #{ hit: g.ok && prb.status == 200 && b.contains("<script>" + g.mk + "</script>") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Open-Xchange Server TestServlet reflected cross-site scripting"
+        description: "The /servlet/TestServlet page returned its foo parameter inside the response with the <script> tag unencoded, so an attacker can run script in the browser of a user who follows a crafted link and act with that user's session."
+        remediation: "Update Open-Xchange Server to 6.20.7-rev14, 6.22.0-rev13, 6.22.1-rev14 or later."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "/servlet/TestServlet?foo=<script>{{g.mk}}</script> came back with the script tag unencoded (login page {{lpath}})"
+      stop: true
