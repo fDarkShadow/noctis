@@ -1047,6 +1047,7 @@ group "default" {
     "phpwiki-mock",
     "phpx-mock",
     "phux-download-manager-mock",
+    "pineapp-mock",
     "pirelli-age-mb-telnet-mock",
     "pivotx-mock",
     "piwigo-2014-9115-mock",
@@ -10860,6 +10861,15 @@ target "phux-download-manager-mock" {
   context    = "../docker/phux-download-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phux-download-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pineapp-mock" {
+  name       = "pineapp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pineapp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pineapp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
