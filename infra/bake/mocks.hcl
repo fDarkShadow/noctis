@@ -1182,6 +1182,7 @@ group "default" {
     "snmpxdmid-mock",
     "snort-report-mock",
     "snowfox-cms-mock",
+    "sockso-mock",
     "softbb-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
@@ -12039,6 +12040,15 @@ target "snowfox-cms-mock" {
   context    = "../docker/snowfox-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snowfox-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sockso-mock" {
+  name       = "sockso-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sockso-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sockso-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
