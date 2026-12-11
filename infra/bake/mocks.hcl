@@ -22,6 +22,7 @@ group "default" {
     "acute-control-panel-mock",
     "adaptcms-mock",
     "admentor-mock",
+    "admidio-mock",
     "admin-news-tools-mock",
     "adminsystems-cms-mock",
     "adobe-aem-mock",
@@ -1587,6 +1588,15 @@ target "admentor-mock" {
   context    = "../docker/admentor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/admentor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "admidio-mock" {
+  name       = "admidio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/admidio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/admidio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
