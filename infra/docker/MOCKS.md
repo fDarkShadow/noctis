@@ -2491,6 +2491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-ssrs-mock
 - microsoft-ssrs/CVE-2020-0618
 
+## miele-pst10-mock
+- miele-pg8528/CVE-2017-7240
+
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
