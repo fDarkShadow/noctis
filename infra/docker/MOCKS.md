@@ -4284,6 +4284,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## turnkeyforms-classifieds-mock
 - turnkeyforms-classifieds/CVE-2008-6302
 
+## tutos-mock
+- tutos/CVE-2008-0149
+
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 

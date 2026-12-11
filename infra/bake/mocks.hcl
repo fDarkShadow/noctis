@@ -1362,6 +1362,7 @@ group "default" {
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
     "turnkeyforms-classifieds-mock",
+    "tutos-mock",
     "tvt-dvr-mock",
     "twiki-mock",
     "twonky-mock",
@@ -13709,6 +13710,15 @@ target "turnkeyforms-classifieds-mock" {
   context    = "../docker/turnkeyforms-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/turnkeyforms-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tutos-mock" {
+  name       = "tutos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tutos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tutos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
