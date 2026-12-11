@@ -152,6 +152,7 @@ group "default" {
     "brother-debut-mock",
     "brother-mock",
     "browsercrm-mock",
+    "bscw-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "bugbear-mock",
@@ -2885,6 +2886,15 @@ target "browsercrm-mock" {
   context    = "../docker/browsercrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/browsercrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bscw-mock" {
+  name       = "bscw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bscw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bscw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
