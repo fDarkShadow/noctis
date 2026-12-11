@@ -343,6 +343,7 @@ group "default" {
     "e-xoopport-mock",
     "e107-mock",
     "ea-gbook-mock",
+    "easy-file-sharing-mock",
     "easycafe-mock",
     "eclime-mock",
     "edimax-router-mock",
@@ -4468,6 +4469,15 @@ target "ea-gbook-mock" {
   context    = "../docker/ea-gbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ea-gbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easy-file-sharing-mock" {
+  name       = "easy-file-sharing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easy-file-sharing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easy-file-sharing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
