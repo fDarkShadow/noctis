@@ -179,6 +179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alt-n-webadmin-mock
 - alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
 
+## amcrest-3948-mock
+- amcrest/CVE-2019-3948
+
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
@@ -1026,8 +1029,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir3040-mock
 - dlink-dir3040/CVE-2021-21816
 
+## dlink-dir816-17507-mock
+- dlink-dir8xx/CVE-2019-17507
+
 ## dlink-dir823g-mock
 - dlink-dir8xx/CVE-2023-26613
+
+## dlink-dir825-9126-mock
+- dlink-dir8xx/CVE-2019-9126
 
 ## dlink-dir825-mock
 - dlink-dir8xx/CVE-2019-9123
@@ -1050,6 +1059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dsl-15655-mock
 - dlink-dsl/CVE-2019-15655
+
+## dlink-dsl-15656-mock
+- dlink-dsl/CVE-2019-15656
 
 ## dlink-dsr-mock
 - dlink-dsr/CVE-2013-5945
@@ -2239,6 +2251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## libupnp-mock
 - libupnp/CVE-2016-6255
+
+## liebert-intellislot-mock
+- liebert-intellislot/CVE-2018-12922
 
 ## liferay-mock
 - liferay/CVE-2020-7961
@@ -4558,6 +4573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wanem-mock
 - wanem/CVE-2012-10041
 
+## wanscam-mock
+- wanscam/CVE-2017-11510
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
@@ -4912,6 +4930,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yapig-mock
 - yapig/yapig-multiple-flaws
+
+## yawcam-mock
+- yawcam/CVE-2017-17662
 
 ## yaws-4181-mock
 - yaws/CVE-2010-4181
