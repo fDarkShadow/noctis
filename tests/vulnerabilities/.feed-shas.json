@@ -1357,7 +1357,7 @@
   "terramaster/terramaster-tos-makecvs-rce.yaml": "0163115dd1e4ef03c848e5bdc77b0ab2313762761166a86275886978b0ac8aa9",
   "terramaster/terramaster-tos-nasips-info-disclosure.yaml": "05dbffdc9ab4a59392856dae8f49cc5e25e3ff5a8271227e8f43e980dc345560",
   "textor-listrec/CVE-2001-0997.yaml": "9fc941149afb984482e27332ee50d1ec9f409d9c9322c8f292a8f295902c249c",
-  "tftgallery/CVE-2009-3912.yaml": "f1856fb9268c8b88747dfe0d9cf1cd397eda2fdc0aec69b2979b42eeb7c28896",
+  "tftgallery/CVE-2009-3912.yaml": "5a5452d3f678c7f0187b1ae9c0902e78dad992920efa475d8d4b0048e9c3605f",
   "thinkphp/CVE-2018-20062.yaml": "523648449a0761f54e46157cb5f26a60eb4e695cf550caa9974c44cd98284789",
   "thttpd/CVE-2000-0900.yaml": "00402135656e1548335366d5f2e3e7ff93938a25a98cd7ae02336e1f8e7adee9",
   "tiger-dms/CVE-2009-1503.yaml": "055b2d174c293d6864859eefdfb58851d36433c31b39a53e52f40a0e7167fbab",
