@@ -1398,6 +1398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## forgerock-openam-mock
 - forgerock-openam/CVE-2021-35464
 
+## fork-cms-1207-mock
+- fork-cms/CVE-2012-1207
+
 ## forticlientems-21643-mock
 - forticlientems/CVE-2026-21643
 
