@@ -12,6 +12,8 @@ FINGER_MODE:
   cfingerd - cfingerd 1.2.2 (CVE-1999-0259): the "search.<pattern>" query lists
              every matching account; a pattern matching nothing gets "No matches"
   cffixed  - cfingerd without the search listing: "search.**" is an unknown user
+  rootinfo - GNU finger style lookup (CVE-1999-0612): a known login ("root", "admin")
+             gets its account record, any other name is "no such user"
   cfdump   - answers every query with a "Username" account table (the random
              search pattern control must rule it out)
 """
@@ -64,6 +66,14 @@ def reply_for(q):
         return (b"Login name: " + q + b"\t\t\tIn real life: ???\r\n")
     return b"finger: " + q + b": no such user.\r\n"  # fixed
 
+def lookup_reply(q):
+    """rootinfo mode: per-user account record, unknown logins are rejected."""
+    if q == b"root":
+        return INFO.split(b"Login: admin")[0]
+    if q == b"admin":
+        return b"Login: admin      Name: admin\r\n" + INFO.split(b"Login: admin      Name: admin\r\n")[1]
+    return b"finger: " + q + b": no such user.\r\n"
+
 def handle(c):
     f = c.makefile("rb")
     try:
@@ -71,6 +81,8 @@ def handle(c):
         q = f.readline().strip()  # query line
         if VULN:
             c.sendall(INFO)
+        elif MODE == "rootinfo":
+            c.sendall(lookup_reply(q))
         elif MODE in ("cfingerd", "cffixed", "cfdump"):
             c.sendall(cf_reply(q))
         elif MODE in ("unused0", "fixed", "dumpall"):

@@ -1100,6 +1100,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drupal-3704-mock
 - drupal/CVE-2014-3704
 
+## drupal-3730-mock
+- drupal/CVE-2011-3730
+
 ## drupal-6340-mock
 - drupal/CVE-2019-6340
 
@@ -1280,6 +1283,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exposed-paths-mock
 - general/exposed-paths
 
+## eyeos-3737-mock
+- eyeos/CVE-2011-3737
+
 ## eyeos-mock
 - eyeos/CVE-2006-0636
 
@@ -1304,11 +1310,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ezpublish-mock
 - ezpublish/CVE-2003-0310
 
+## f-secure-policy-manager-1102-mock
+- f-secure-policy-manager/CVE-2011-1102
+
 ## f3site-mock
 - f3site/CVE-2009-4435
 
 ## family-connections-mock
 - family-connections/CVE-2011-5130
+
+## feng-office-mock
+- feng-office/CVE-2011-3738
 
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
@@ -1346,6 +1358,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## finger-mock
 - general/CVE-1999-0197
 - general/CVE-1999-0259
+- general/CVE-1999-0612
 - general/finger-exposed
 
 ## fishcart-mock

@@ -355,6 +355,7 @@ group "default" {
     "drobo-nasd-mock",
     "drupal-0899-mock",
     "drupal-3704-mock",
+    "drupal-3730-mock",
     "drupal-6340-mock",
     "drupal-7600-mock",
     "drupal-sqli-mock",
@@ -412,6 +413,7 @@ group "default" {
     "exponent-cms-5879-mock",
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
+    "eyeos-3737-mock",
     "eyeos-mock",
     "eyesofnetwork-1000060-mock",
     "eyesofnetwork-8657-mock",
@@ -420,8 +422,10 @@ group "default" {
     "ez-blog-mock",
     "ezcontents-mock",
     "ezpublish-mock",
+    "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "family-connections-mock",
+    "feng-office-mock",
     "file-read-honeypot-mock",
     "finger-mock",
     "fishcart-mock",
@@ -4642,6 +4646,15 @@ target "drupal-3704-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "drupal-3730-mock" {
+  name       = "drupal-3730-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drupal-3730-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drupal-3730-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "drupal-6340-mock" {
   name       = "drupal-6340-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5151,6 +5164,15 @@ target "exposed-paths-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "eyeos-3737-mock" {
+  name       = "eyeos-3737-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eyeos-3737-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eyeos-3737-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eyeos-mock" {
   name       = "eyeos-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5223,6 +5245,15 @@ target "ezpublish-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "f-secure-policy-manager-1102-mock" {
+  name       = "f-secure-policy-manager-1102-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f-secure-policy-manager-1102-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f-secure-policy-manager-1102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "f3site-mock" {
   name       = "f3site-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5238,6 +5269,15 @@ target "family-connections-mock" {
   context    = "../docker/family-connections-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/family-connections-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "feng-office-mock" {
+  name       = "feng-office-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feng-office-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feng-office-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
