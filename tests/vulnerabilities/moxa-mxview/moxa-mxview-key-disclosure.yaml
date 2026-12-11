@@ -88,7 +88,7 @@ steps:
     code: |
       let out = #{ leaked: false, kind: "" };
       let pem = "-----BEGIN (?:RSA |EC |ENCRYPTED )?PRIVATE KEY-----[A-Za-z0-9+/=:,\\s-]{40,}-----END (?:RSA |EC |ENCRYPTED )?PRIVATE KEY-----";
-      if keyresp.status == 200 && ereg(pem, keyresp.body) && !ereg("PRIVATE KEY", witness.body) {
+      if keyresp.status == 200 && witness.status > 0 && ereg(pem, keyresp.body) && !ereg("PRIVATE KEY", witness.body) {
         out.leaked = true;
         out.kind = if ereg("BEGIN RSA PRIVATE KEY", keyresp.body) { "RSA" } else { "PKCS#8" };
       }
