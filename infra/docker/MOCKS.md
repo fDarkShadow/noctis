@@ -27,6 +27,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - acc-tigris/CVE-1999-0383
 
 ## accellion-fta-mock
+- accellion-fta/CVE-2015-2856
 - accellion-fta/CVE-2015-2857
 
 ## acidcat-cms-mock
