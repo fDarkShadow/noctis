@@ -1337,6 +1337,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dragonfly/CVE-2021-33564
 - grafana/CVE-2021-43798
 - icingaweb2/CVE-2022-24716
+- joomla/CVE-2010-1340
 - joomla/CVE-2010-1602
 - kodi/CVE-2017-5982
 - manageengine/CVE-2011-2757
@@ -1979,6 +1980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633
+
+## joomla-jresearch-mock
+- joomla/CVE-2010-1340
 
 ## joomla-maianmedia-mock
 - joomla/CVE-2010-4739
