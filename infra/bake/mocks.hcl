@@ -510,6 +510,7 @@ group "default" {
     "gallery-mock",
     "gallo-mock",
     "ganglia-3448-mock",
+    "gate-one-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
     "gemitel-mock",
@@ -6175,6 +6176,15 @@ target "ganglia-3448-mock" {
   context    = "../docker/ganglia-3448-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ganglia-3448-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gate-one-mock" {
+  name       = "gate-one-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gate-one-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gate-one-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
