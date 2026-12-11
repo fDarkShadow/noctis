@@ -324,6 +324,7 @@ group "default" {
     "discuz-mock",
     "distcc-mock",
     "diy-cms-mock",
+    "dlink-dap1320-mock",
     "dlink-dap2020-mock",
     "dlink-dcs-1599-mock",
     "dlink-dcs-9234-mock",
@@ -4487,6 +4488,15 @@ target "diy-cms-mock" {
   context    = "../docker/diy-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/diy-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dap1320-mock" {
+  name       = "dlink-dap1320-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dap1320-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dap1320-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
