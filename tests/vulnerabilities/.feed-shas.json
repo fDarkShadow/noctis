@@ -238,6 +238,7 @@
   "cisco-smart-install/smart-install-protocol-misuse.yaml": "19a03c0091c6b9803ca91d054940df2751ac18830e02e8e676ffc16b3f267eaa",
   "cisco-ucs/cisco-ucs-manager-shellshock.yaml": "ea2074d4a6f4e6ffce05443e5b0488d9c6deeac1f91a40a1b94632c886c99161",
   "cisco-unity-express/CVE-2013-1114.yaml": "5540d7385ee092e1fdb0631459831c463ae3df026b7a93b4e2f46221f77e04cb",
+  "cisco-vpn3000/CVE-2002-1094.yaml": "537f8d2f5b654b037bfe043545cb273dbeed28c960098e8c1f324cab49163438",
   "cisco-vsm/CVE-2013-3429.yaml": "79a9774104b953ed227b3c5bbbae535eab40ae49ddb61e640ff2126328112500",
   "cisco-wsma/CVE-2023-20198.yaml": "37d4c5adf4df511712e3d40bfec8e5b3f3458172f87c3ee38e97ef18aa9d3391",
   "citrix-nfuse/CVE-2002-0504.yaml": "c729fe5086ec4027e9b35c2f59a7dcef4ac9c019192e7a25db6021818ec772dc",
