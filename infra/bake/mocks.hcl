@@ -1062,6 +1062,7 @@ group "default" {
     "sielco-winlog-mock",
     "siemens-scalance-mock",
     "siestta-mock",
+    "silverstripe-5062-mock",
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
@@ -10849,6 +10850,15 @@ target "siestta-mock" {
   context    = "../docker/siestta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siestta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silverstripe-5062-mock" {
+  name       = "silverstripe-5062-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silverstripe-5062-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silverstripe-5062-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
