@@ -4,8 +4,8 @@
 # decodes the path twice, so "..%252f" (an encoded "..%2f") climbs out of the
 # static content directory into the webapp.
 #
-# Vuln mode:    reads WEB-INF content under the app mounted at "/" and at
-#               /struts2-showcase through /struts/..%252f..%252f..%252fWEB-INF...
+# Vuln mode:    reads WEB-INF content of the app mounted at STRUTS_6505_APP
+#               (default /struts2-showcase, "" = ROOT) through /struts/..%252f..%252f..%252fWEB-INF...
 #               (web.xml, a directory listing of WEB-INF).
 # Patched mode: the traversal is rejected (404).
 # STRUTS_6505_MODE=listing: like vuln but web.xml is hidden (only the WEB-INF listing is
