@@ -3865,6 +3865,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thttpd-mock
 - thttpd/CVE-2000-0900
+- thttpd/thttpd-mini-httpd-log-escape-injection
 
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503

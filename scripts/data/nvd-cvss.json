@@ -1957,5 +1957,7 @@
   "CVE-2009-4496": {"primary":[],"secondary":[]},
   "CVE-2010-1587": {"primary":[],"secondary":[]},
   "CVE-2010-1587": {"primary":[],"secondary":[]},
-  "CVE-2010-0665": {"primary":[],"secondary":[]}
+  "CVE-2010-0665": {"primary":[],"secondary":[]},
+  "CVE-2009-4490": {"primary":[],"secondary":[]},
+  "CVE-2009-4491": {"primary":[],"secondary":[9.8]}
 }

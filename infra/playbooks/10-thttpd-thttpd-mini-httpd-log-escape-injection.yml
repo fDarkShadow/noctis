@@ -1,0 +1,10 @@
+---
+- name: "CVE-2009-4490 / CVE-2009-4491 — thttpd / mini_httpd terminal escape sequence in logs"
+  hosts: thttpd_mini_httpd_log_escape_injection
+  gather_facts: false
+  vars:
+    cve_id: "thttpd-mini-httpd-log-escape-injection"
+    expected_cves: ["CVE-2009-4490", "CVE-2009-4491"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/thttpd/thttpd-mini-httpd-log-escape-injection.yaml"
+  roles:
+    - common_docker
