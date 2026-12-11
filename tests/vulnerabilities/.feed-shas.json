@@ -397,6 +397,7 @@
   "dragonfly/CVE-2021-33564.yaml": "2f7f4ca7b345a5d80bcc1183bbc89d8ddeb9b8c8558f7d87bc9f41a8f366d0ad",
   "draytek/CVE-2020-8515.yaml": "9df1f1ad36bb3222cfcc24f44f31d47537fae97b58e9d21e391e3667f1dbe858",
   "drobo/CVE-2018-14699.yaml": "6aa8a48523981a2e023a7f68ce734026172c794753795277e38c46c39c695aa5",
+  "drobo/CVE-2018-14703.yaml": "3af38309d4602c580023fa105ab6313cef3aa5d2401524ec1c8a0e83133fe809",
   "drobo/drobo-nasd-unauthenticated-command.yaml": "36288ebba90b8f5027e70a45c0b958fce6edd304064e6e77a9f115b9a731ede2",
   "drobo/drobopix-demo-rce.yaml": "cc68c7d4df617da48f0da922eb68819fc6b2c1fdea3438c5be396666b21d1680",
   "drupal/CVE-2011-0899.yaml": "72e06e65a9be3b6c73877d837c58c85bac8c069ef0c77fa28ba03bba2592af4c",
