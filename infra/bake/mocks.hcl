@@ -1043,6 +1043,7 @@ group "default" {
     "opmanager-7868-mock",
     "opmanager-mock",
     "oracle-9ias-0562-mock",
+    "oracle-9ias-0565-mock",
     "oracle-9ias-dms-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
@@ -11006,6 +11007,15 @@ target "oracle-9ias-0562-mock" {
   context    = "../docker/oracle-9ias-0562-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-9ias-0562-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-0565-mock" {
+  name       = "oracle-9ias-0565-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-0565-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-0565-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

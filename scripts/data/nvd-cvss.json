@@ -1,5 +1,6 @@
 {
   "CVE-2000-0922": {"primary":[],"secondary":[]},
+  "CVE-2002-0565": {"primary":[],"secondary":[]},
   "CVE-2016-8346": {"primary":[7.5],"secondary":[]},
   "CVE-2011-5208": {"primary":[],"secondary":[]},
   "CVE-2009-4493": {"primary":[],"secondary":[]},
