@@ -4069,6 +4069,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sysaid-mock
 - sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
+- sysaid/CVE-2015-2997
 
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
