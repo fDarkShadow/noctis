@@ -58,6 +58,7 @@ group "default" {
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-mock",
+    "amcrest-3948-mock",
     "amcrest-mock",
     "an-image-gallery-mock",
     "analogx-simpleserver-mock",
@@ -2105,6 +2106,15 @@ target "alt-n-webadmin-mock" {
   context    = "../docker/alt-n-webadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alt-n-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amcrest-3948-mock" {
+  name       = "amcrest-3948-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amcrest-3948-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amcrest-3948-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
