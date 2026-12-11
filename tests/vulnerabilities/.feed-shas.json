@@ -1190,6 +1190,7 @@
   "phpmyadmin/CVE-2012-5159.yaml": "47a5432902cdf45fa6832bf6d149d5af42e1158c0d080a5c8ee45acf6a51b1ec",
   "phpmyadmin/CVE-2015-8669.yaml": "2e19b12fc20e219023a8a4c6db2750617feb063baed5e5ae8550cf624a35fcb9",
   "phpmyadmin/CVE-2016-2038.yaml": "ef2a5bc0c7209751cab934cc9a8c7738ed07dcca19867f8d2e1954d1d8638957",
+  "phpmyadmin/CVE-2016-2044.yaml": "73163645da829aa236b301b42a9c4cf3fcfbec79aee82a8b5fef670dd83cbf82",
   "phpmyadmin/phpmyadmin-error-report-path-disclosure.yaml": "73e818e8b397596c2ca9313cba34bcf1222e41a77a6bb81e6ff56265045bdcb4",
   "phpmyagenda/CVE-2006-2009.yaml": "7040d4f8c9271cc13e5d20238f5988a37543820efa201410417bce366c150699",
   "phpmydirectory/CVE-2012-5288.yaml": "ec23713906ee19157c7ef6f50b33dd0d84ff4a78a70e460734c609d20e15f02c",
