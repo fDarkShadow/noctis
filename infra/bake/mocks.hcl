@@ -1320,6 +1320,7 @@ group "default" {
     "setseed-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
+    "sglmerchant-mock",
     "shareaza-mock",
     "shellshock-mock",
     "shopplus-mock",
@@ -13492,6 +13493,15 @@ target "sgallery-mock" {
   context    = "../docker/sgallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sglmerchant-mock" {
+  name       = "sglmerchant-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sglmerchant-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sglmerchant-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
