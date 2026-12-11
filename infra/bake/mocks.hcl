@@ -503,6 +503,7 @@ group "default" {
     "icewarp-webmail-mock",
     "icingaweb2-mock",
     "idealbb-mock",
+    "ignition-mock",
     "igss-dataserver-mock",
     "imap-mock",
     "impresspages-mock",
@@ -5856,6 +5857,15 @@ target "idealbb-mock" {
   context    = "../docker/idealbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/idealbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ignition-mock" {
+  name       = "ignition-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ignition-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ignition-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

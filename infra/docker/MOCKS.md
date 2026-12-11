@@ -1598,6 +1598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idealbb/CVE-2004-2208
 - idealbb/CVE-2004-2209
 
+## ignition-mock
+- inductive-automation-ignition/ignition-multiple-vulnerabilities
+
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
