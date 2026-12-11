@@ -2484,6 +2484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ntpsec-mock
 - ntpsec/CVE-2014-9295
 
+## nuked-klan-mock
+- nuked-klan/CVE-2003-1238
+
 ## nullam-blog-mock
 - nullam-blog/CVE-2009-3664
 - nullam-blog/CVE-2009-3665
