@@ -4241,6 +4241,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## typo3-mock
 - typo3/CVE-2005-4875
 - typo3/CVE-2008-2717-2718
+- typo3/CVE-2009-0815
 - typo3/CVE-2010-3661
 - typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
