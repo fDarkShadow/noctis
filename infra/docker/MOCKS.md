@@ -332,6 +332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axdcms-mock
 - axdcms/CVE-2011-0506
 
+## axigen-3459-mock
+- axigen/CVE-2010-3459
+
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
 
