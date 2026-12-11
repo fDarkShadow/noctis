@@ -922,6 +922,7 @@
   "ofbiz/CVE-2024-38856.yaml": "44b47f3a603970fd7d78230e39a46b1aa9af2a6a9ce3a4e25a7b76948ffe7600",
   "ofbiz/CVE-2024-45195.yaml": "01f6f0adebb6b184d087d0535f7febbc67fd21260c429cdce106d4ac3273af82",
   "oim/CVE-2025-61757.yaml": "20fe6a250586c966efbdf1a5eae4f200ff3c10719718ab6985df1dc0366afcda",
+  "oneorzero/CVE-2009-0886.yaml": "84ceaa4233e67449282646eaf1301d8ebe1f281e6133dbe7617ad3d38bbfdd52",
   "oneorzero/CVE-2011-4215.yaml": "d3e1392310d47b45255cb762ef0a6b863f92723b20f49992fce666f21acceeea",
   "online-grades/CVE-2009-2037.yaml": "1c75d2aa3436de018d2e0aff361a1a62d2a390064211c2703024687442c73e56",
   "op5-monitor/op5-monitor-license-welcome-rce.yaml": "6acc378def4ce21353f9f0889e9e34c669de9d4f4b1a39fa8606e48a9094b4a3",
