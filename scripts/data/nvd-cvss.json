@@ -1974,5 +1974,6 @@
   "CVE-2009-4490": {"primary":[],"secondary":[]},
   "CVE-2009-4491": {"primary":[],"secondary":[]},
   "CVE-2009-0815": {"primary":[],"secondary":[]},
-  "CVE-2009-0816": {"primary":[],"secondary":[]}
+  "CVE-2009-0816": {"primary":[],"secondary":[]},
+  "CVE-2016-2044": {"primary":[5.3],"secondary":[]}
 }
