@@ -297,6 +297,7 @@ group "default" {
     "desknow-mock",
     "devana-mock",
     "devoybb-mock",
+    "dewes-mock",
     "digital-scribe-mock",
     "direct-news-mock",
     "directory-manager-mock",
@@ -4157,6 +4158,15 @@ target "devoybb-mock" {
   context    = "../docker/devoybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/devoybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dewes-mock" {
+  name       = "dewes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dewes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dewes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
