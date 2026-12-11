@@ -2,7 +2,7 @@
 """Hosting Controller directory-browsing ASP mock (CVE-2002-0466).
 
 HOSTING_CONTROLLER_MODE:
-  vuln       /statsbrowse.asp (and the other pages under /admin) list the requested directory
+  vuln       the five pages under /admin/ list the requested directory
   patched    pages absent: 404
   reflector  honeypot: every path answers 200 with the same page that mentions AUTOEXEC.BAT / win.ini,
              so the absent-directory control must suppress the finding
