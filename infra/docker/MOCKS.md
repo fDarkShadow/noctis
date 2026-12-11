@@ -3040,8 +3040,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
 
+## novell-netbasic-1417-mock
+- novell-netware/CVE-2002-1417
+
 ## novell-netware-1210-mock
 - novell-netware/CVE-2000-1210
+
+## novell-netware-1580-mock
+- novell-netware/CVE-2001-1580
 
 ## novell-netware-perl-mock
 - novell-netware/CVE-2002-1436
@@ -3266,6 +3272,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-9ias-0565-mock
 - oracle-9ias/CVE-2002-0565
+
+## oracle-9ias-dms-mock
+- oracle-9ias/CVE-2002-0563
 
 ## oracle-9ias-plsql-mock
 - oracle-9ias/mod-plsql-no-dad-xss

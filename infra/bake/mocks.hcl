@@ -970,7 +970,9 @@ group "default" {
     "novell-groupwise-1195-mock",
     "novell-groupwise-1458-mock",
     "novell-groupwise-mock",
+    "novell-netbasic-1417-mock",
     "novell-netware-1210-mock",
+    "novell-netware-1580-mock",
     "novell-netware-perl-mock",
     "novell-web-server-nds-mock",
     "novell-zam-mock",
@@ -1041,6 +1043,7 @@ group "default" {
     "opmanager-mock",
     "oracle-9ias-0562-mock",
     "oracle-9ias-0565-mock",
+    "oracle-9ias-dms-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
     "oracle-9ias-soap-mock",
@@ -10349,12 +10352,30 @@ target "novell-groupwise-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "novell-netbasic-1417-mock" {
+  name       = "novell-netbasic-1417-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-netbasic-1417-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-netbasic-1417-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novell-netware-1210-mock" {
   name       = "novell-netware-1210-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/novell-netware-1210-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-netware-1210-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-netware-1580-mock" {
+  name       = "novell-netware-1580-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-netware-1580-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-netware-1580-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10983,6 +11004,15 @@ target "oracle-9ias-0565-mock" {
   context    = "../docker/oracle-9ias-0565-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-9ias-0565-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-dms-mock" {
+  name       = "oracle-9ias-dms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-dms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-dms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
