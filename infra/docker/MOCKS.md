@@ -3007,6 +3007,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nisd-mock
 - solaris/CVE-1999-0008
 
+## niteserver-ftp-mock
+- niteserver-ftp/CVE-2003-1349
+
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
@@ -3257,6 +3260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opmanager-mock
 - manageengine/CVE-2015-7765
+
+## oracle-9ias-0562-mock
+- oracle-9ias/CVE-2002-0562
 
 ## oracle-9ias-plsql-mock
 - oracle-9ias/mod-plsql-no-dad-xss

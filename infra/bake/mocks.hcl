@@ -959,6 +959,7 @@ group "default" {
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
+    "niteserver-ftp-mock",
     "nodesforum-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
@@ -1038,6 +1039,7 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "oracle-9ias-0562-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
     "oracle-9ias-soap-mock",
@@ -10248,6 +10250,15 @@ target "nisd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "niteserver-ftp-mock" {
+  name       = "niteserver-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/niteserver-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/niteserver-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nodesforum-mock" {
   name       = "nodesforum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10954,6 +10965,15 @@ target "opmanager-mock" {
   context    = "../docker/opmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-0562-mock" {
+  name       = "oracle-9ias-0562-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-0562-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-0562-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
