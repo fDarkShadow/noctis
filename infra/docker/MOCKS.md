@@ -962,6 +962,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## directory-php-mock
 - directory-php/CVE-2002-0434
 
+## dirphp-mock
+- dirphp/CVE-2014-5115
+
 ## discloser-mock
 - discloser/CVE-2009-4719
 
