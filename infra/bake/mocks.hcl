@@ -540,6 +540,7 @@ group "default" {
     "hp-sim-mock",
     "hp-sitescope-mock",
     "hpux-ftpd-mock",
+    "hserver-mock",
     "httpdx-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -6316,6 +6317,15 @@ target "hpux-ftpd-mock" {
   context    = "../docker/hpux-ftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hpux-ftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hserver-mock" {
+  name       = "hserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
