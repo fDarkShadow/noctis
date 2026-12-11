@@ -324,6 +324,7 @@ group "default" {
     "dm-filemanager-mock",
     "dmanager-mock",
     "dnalims-mock",
+    "dnet-live-stats-mock",
     "dns-mock",
     "docebo-mock",
     "docker-api-mock",
@@ -354,6 +355,7 @@ group "default" {
     "ea-gbook-mock",
     "easy-file-sharing-mock",
     "easycafe-mock",
+    "ecava-integraxor-mock",
     "eclime-mock",
     "edimax-router-mock",
     "efront-1003-mock",
@@ -483,6 +485,7 @@ group "default" {
     "greenbone-gsad-mock",
     "greenbone-omp-mock",
     "gscripts-dns-tools-mock",
+    "habari-mock",
     "hadoop-yarn-mock",
     "hassan-shopping-cart-mock",
     "hastymail-4542-mock",
@@ -498,6 +501,7 @@ group "default" {
     "horde-0932-mock",
     "horde-3077-mock",
     "horde-backdoor-0209-mock",
+    "horde-imp-0463-mock",
     "horde-imp-mock",
     "horde-mock",
     "horizon-qcms-mock",
@@ -511,6 +515,7 @@ group "default" {
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
+    "hp-sim-mock",
     "hp-sitescope-mock",
     "hpux-ftpd-mock",
     "httpdx-mock",
@@ -561,6 +566,7 @@ group "default" {
     "ivanti-sentry-mock",
     "ivanti-vtm-mock",
     "izon-telnet-mock",
+    "jag-mock",
     "java-rmi-mock",
     "jaws-mock",
     "jaxcms-mock",
@@ -739,6 +745,7 @@ group "default" {
     "modx-mock",
     "moinmoin-mock",
     "mongodb-mock",
+    "mongoose-4535-mock",
     "monkey-httpd-mock",
     "monster-top-list-mock",
     "moodle-mock",
@@ -4329,6 +4336,15 @@ target "dnalims-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dnet-live-stats-mock" {
+  name       = "dnet-live-stats-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnet-live-stats-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnet-live-stats-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dns-mock" {
   name       = "dns-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4592,6 +4608,15 @@ target "easycafe-mock" {
   context    = "../docker/easycafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easycafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ecava-integraxor-mock" {
+  name       = "ecava-integraxor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ecava-integraxor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ecava-integraxor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5748,6 +5773,15 @@ target "gscripts-dns-tools-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "habari-mock" {
+  name       = "habari-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/habari-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/habari-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hadoop-yarn-mock" {
   name       = "hadoop-yarn-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5882,6 +5916,15 @@ target "horde-backdoor-0209-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "horde-imp-0463-mock" {
+  name       = "horde-imp-0463-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-imp-0463-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-imp-0463-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "horde-imp-mock" {
   name       = "horde-imp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5994,6 +6037,15 @@ target "hp-saniq-hydra-mock" {
   context    = "../docker/hp-saniq-hydra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-saniq-hydra-mock:${variant}"]
+}
+
+target "hp-sim-mock" {
+  name       = "hp-sim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-sim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-sim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hp-sitescope-mock" {
@@ -6437,6 +6489,15 @@ target "izon-telnet-mock" {
   context    = "../docker/izon-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/izon-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jag-mock" {
+  name       = "jag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jag-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8024,6 +8085,15 @@ target "mongodb-mock" {
   context    = "../docker/mongodb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-mock:${variant}"]
+}
+
+target "mongoose-4535-mock" {
+  name       = "mongoose-4535-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongoose-4535-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongoose-4535-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "monkey-httpd-mock" {

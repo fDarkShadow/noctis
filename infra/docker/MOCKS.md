@@ -1006,6 +1006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
 
+## dnet-live-stats-mock
+- dnet-live-stats/CVE-2010-4858
+
 ## dns-mock
 - general/dns-open-resolver
 
@@ -1099,6 +1102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easycafe-mock
 - easycafe/CVE-2025-34119
+
+## ecava-integraxor-mock
+- ecava-integraxor/CVE-2010-4598
 
 ## eclime-mock
 - eclime/CVE-2010-4851
@@ -1532,6 +1538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
+## habari-mock
+- habari/habari-mult-vuln-2010
+
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
 
@@ -1578,6 +1587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-backdoor-0209-mock
 - horde/horde-source-package-backdoor
 
+## horde-imp-0463-mock
+- horde/CVE-2010-0463
+
 ## horde-imp-mock
 - horde/CVE-2002-0181
 
@@ -1618,6 +1630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-saniq-hydra-mock
 - hp-saniq/CVE-2012-2986
+
+## hp-sim-mock
+- hp-sim/CVE-2010-3286
 
 ## hp-sitescope-mock
 - hp-sitescope/sitescope-soap-loadfilecontent-file-read
@@ -1776,6 +1791,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## izon-telnet-mock
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
+
+## jag-mock
+- jag/CVE-2010-0665
 
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
@@ -2322,6 +2340,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mongodb-mock
 - general/mongodb-unauth
+
+## mongoose-4535-mock
+- mongoose/CVE-2009-4535
 
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
