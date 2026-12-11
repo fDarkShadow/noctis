@@ -63,6 +63,7 @@ group "default" {
     "amcrest-3948-mock",
     "amcrest-mock",
     "an-image-gallery-mock",
+    "anaconda-mock",
     "analogx-simpleserver-mock",
     "anima-gallery-mock",
     "anodyne-simm-mock",
@@ -2199,6 +2200,15 @@ target "an-image-gallery-mock" {
   context    = "../docker/an-image-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/an-image-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "anaconda-mock" {
+  name       = "anaconda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anaconda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anaconda-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

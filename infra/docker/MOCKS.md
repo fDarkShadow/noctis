@@ -194,6 +194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## an-image-gallery-mock
 - an-image-gallery/CVE-2009-3366
 
+## anaconda-mock
+- anaconda/CVE-2000-0975
+
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
