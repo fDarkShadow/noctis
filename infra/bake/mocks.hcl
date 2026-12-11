@@ -850,6 +850,7 @@ group "default" {
     "moxa-nport-mock",
     "mozilla-nss-sslv2-mock",
     "mqtt-mock",
+    "mrtg-mock",
     "ms4w-mock",
     "mssql-mock",
     "multiple-dvr-10676-mock",
@@ -9213,6 +9214,15 @@ target "mqtt-mock" {
   context    = "../docker/mqtt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mqtt-mock:${variant}"]
+}
+
+target "mrtg-mock" {
+  name       = "mrtg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mrtg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mrtg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ms4w-mock" {
