@@ -416,6 +416,7 @@ group "default" {
     "frontaccounting-mock",
     "ftp-mock",
     "ftpd-glob-mock",
+    "ftpxq-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "gallery-mock",
@@ -5056,6 +5057,15 @@ target "ftpd-glob-mock" {
   context    = "../docker/ftpd-glob-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftpd-glob-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ftpxq-mock" {
+  name       = "ftpxq-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftpxq-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftpxq-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

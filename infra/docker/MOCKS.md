@@ -1326,6 +1326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftpd-glob-mock
 - wu-ftpd/ftpd-glob-heap-corruption
 
+## ftpxq-mock
+- ftpxq/CVE-2006-5569
+
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
 
