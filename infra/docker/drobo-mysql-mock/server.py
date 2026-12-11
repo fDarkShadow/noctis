@@ -5,7 +5,7 @@
 # Modes (DROBOMYSQL_MODE env):
 #   vuln    - endpoint answers 200 JSON with the root password (hex string)
 #   patched - endpoint requires authentication (401, no secret)
-#   soft404 - patched, every other path answers 200 HTML echoing the path
+#   soft404 - patched, every path (including the endpoint) answers 200 HTML echoing the path
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit
@@ -30,7 +30,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == "/mysql/api/droboapp/data":
-            if MODE == "vuln":
+            if MODE == "soft404":
+                self._send(200, "<html><body>Page %s not found</body></html>" % path, "text/html")
+            elif MODE == "vuln":
                 self._send(200, '{"status":"ok","data":{"username":"root","password":"5f4dcc3b5aa765d61d8327deb882cf99","port":3306}}',
                            "application/json")
             else:
