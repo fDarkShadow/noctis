@@ -2579,6 +2579,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-xsql-mock
 - oracle-9ias/CVE-2002-1631
 
+## oracle-ats-mock
+- oracle-ats/oracle-ats-auth-bypass-upload
+
 ## oracle-ebs-mock
 - oracle-ebs/CVE-2017-3549
 
