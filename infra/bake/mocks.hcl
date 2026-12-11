@@ -741,6 +741,7 @@ group "default" {
     "mysql-mock",
     "n8n-mock",
     "nagios-xi-mock",
+    "nakid-cms-mock",
     "nakivo-mock",
     "narcissus-mock",
     "natterchat-mock",
@@ -7999,6 +8000,15 @@ target "nagios-xi-mock" {
   context    = "../docker/nagios-xi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nagios-xi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nakid-cms-mock" {
+  name       = "nakid-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nakid-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nakid-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
