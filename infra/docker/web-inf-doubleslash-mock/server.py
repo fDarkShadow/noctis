@@ -6,7 +6,7 @@ WEBINF_DBL_MODE:
   vuln_lower   only //web-inf/web.xml serves it (case-insensitive file system)
   plain        /WEB-INF/web.xml is served as well (plain exposure, not this bypass)
   ctrl_reset   like vuln, but the absent-file control gets its connection closed
-  blanket      every URL containing "WEB-INF/web.xml" (any case) gets the descriptor
+  blanket      every URL except the plain /WEB-INF/web.xml containing "WEB-INF/web.xml" (any case) gets the descriptor
   patched      WEB-INF protected: 404 whose error page quotes a web.xml example
 """
 import os
@@ -71,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if raw in SERVED.get(MODE, []):
             self._send(200, WEB_XML, "application/xml")
-        elif MODE == "blanket" and "web-inf/web.xml" in raw.lower():
+        elif MODE == "blanket" and raw != "/WEB-INF/web.xml" and "web-inf/web.xml" in raw.lower():
             self._send(200, WEB_XML, "application/xml")
         elif raw == "/":
             self._send(200, "<html><body>It works</body></html>", "text/html")
