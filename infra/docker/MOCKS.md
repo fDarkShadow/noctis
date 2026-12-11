@@ -502,6 +502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
+## boa-0920-mock
+- boa/CVE-2000-0920
+
 ## boa-4496-mock
 - boa/CVE-2009-4496
 
@@ -1475,6 +1478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exposed-paths-mock
 - general/exposed-paths
 
+## extropia-webstore-mock
+- extropia-webstore/CVE-2000-1005
+
 ## eyeos-3737-mock
 - eyeos/CVE-2011-3737
 
@@ -1881,6 +1887,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - horizon-qcms/CVE-2013-7138
 - horizon-qcms/CVE-2013-7139
 
+## hosting-controller-mock
+- hosting-controller/CVE-2002-0466
+
 ## hotex-billing-manager-mock
 - hotex-billing-manager/CVE-2015-2781
 
@@ -1926,6 +1935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hserver-mock
 - hserver/CVE-2012-5100
+
+## htdig-mock
+- htdig/CVE-2000-1191
 
 ## httpdx-mock
 - httpdx/CVE-2009-3711
@@ -2036,6 +2048,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## invohost-mock
 - invohost/CVE-2010-1336
+
+## ion-p-mock
+- ion-p/CVE-2002-1559
 
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
@@ -2264,6 +2279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
 
+## jrun-1510-mock
+- jrun/CVE-2001-1510
+
 ## jrun-1544-mock
 - jrun/CVE-2001-1544
 
@@ -2290,6 +2308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kaltura-mock
 - kaltura/CVE-2016-15044
+
+## kayako-mock
+- kayako/CVE-2004-1412
 
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
@@ -2635,11 +2656,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-0736-mock
 - microsoft-iis/CVE-1999-0736
 
+## microsoft-iis-0739-mock
+- microsoft-iis/CVE-1999-0739
+
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
 
 ## microsoft-iis-1535-mock
 - microsoft-iis/CVE-2009-1535
+
+## microsoft-iis-1717-mock
+- microsoft-iis/CVE-2002-1717
 
 ## microsoft-iis-7269-mock
 - microsoft-iis/CVE-2017-7269
@@ -2970,6 +2997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
+
+## novell-groupwise-0341-mock
+- novell-groupwise/CVE-2002-0341
 
 ## novell-groupwise-0410-mock
 - novell-groupwise/CVE-2012-0410
@@ -3649,6 +3679,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - plesk/CVE-2013-4878
 
 ## pligg-mock
+- pligg/CVE-2009-4786
 - pligg/CVE-2009-4788
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
@@ -4589,6 +4620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
 
+## ultraseek-mock
+- ultraseek/CVE-2004-0050
+
 ## unifi-mock
 - unifi/CVE-2026-34910
 
@@ -4764,6 +4798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
+
+## web-shopper-mock
+- web-shopper/CVE-2000-0922
 
 ## webalbum-mock
 - webalbum/CVE-2006-1480

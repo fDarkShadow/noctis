@@ -1,4 +1,5 @@
 {
+  "CVE-2000-0922": {"primary":[],"secondary":[]},
   "CVE-2016-8346": {"primary":[7.5],"secondary":[]},
   "CVE-2011-5208": {"primary":[],"secondary":[]},
   "CVE-2009-4493": {"primary":[],"secondary":[]},
@@ -555,6 +556,7 @@
   "CVE-2009-4747": {"primary":[],"secondary":[]},
   "CVE-2009-4769": {"primary":[],"secondary":[]},
   "CVE-2009-4770": {"primary":[],"secondary":[]},
+  "CVE-2009-4786": {"primary":[],"secondary":[]},
   "CVE-2009-4788": {"primary":[],"secondary":[]},
   "CVE-2009-4794": {"primary":[],"secondary":[]},
   "CVE-2009-4796": {"primary":[],"secondary":[]},
