@@ -1108,6 +1108,7 @@ group "default" {
     "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
+    "rockmongo-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
     "rstatd-mock",
@@ -11394,6 +11395,15 @@ target "risearch-mock" {
   context    = "../docker/risearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/risearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rockmongo-mock" {
+  name       = "rockmongo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rockmongo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rockmongo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
