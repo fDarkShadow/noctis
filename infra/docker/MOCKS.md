@@ -2320,6 +2320,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongodb-mock
 - general/mongodb-unauth
 
+## mongoose-4535-mock
+- mongoose/CVE-2009-4535
+
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
 

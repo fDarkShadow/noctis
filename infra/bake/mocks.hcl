@@ -738,6 +738,7 @@ group "default" {
     "modx-mock",
     "moinmoin-mock",
     "mongodb-mock",
+    "mongoose-4535-mock",
     "monkey-httpd-mock",
     "monster-top-list-mock",
     "moodle-mock",
@@ -8013,6 +8014,15 @@ target "mongodb-mock" {
   context    = "../docker/mongodb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-mock:${variant}"]
+}
+
+target "mongoose-4535-mock" {
+  name       = "mongoose-4535-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongoose-4535-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongoose-4535-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "monkey-httpd-mock" {
