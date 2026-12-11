@@ -37,6 +37,12 @@ CVE-2012-0298 (releasenotes.php `relfile` traversal to /etc/passwd):
   lfi_honeypot  serves the passwd content whatever `relfile` holds (FP trap).
   patched       relfile holding ".." is rejected (403).
 
+CVE-2012-2977 (POST /spywall/temppassword.php, unauthenticated password-change flow):
+  vuln          answers a USERNAME + mismatched password pair with the temporary-password
+                page text; nothing is stored.
+  lfi_honeypot  answers every POST under /spywall/ with that text (FP trap).
+  other modes   302 to the login page.
+
 CVE-2013-5013 (/spywall/blacklist.php, reflected XSS in operand[]):
   vuln     prints the operand[] value verbatim inside a single-quoted attribute,
            so a `'><script>..</script>` payload breaks out unencoded.
@@ -61,6 +67,7 @@ PATH = "/spywall/pbcontrol.php"
 LANG_PATH = "/spywall/languageTest.php"
 RELNOTES_PATH = "/spywall/releasenotes.php"
 BLACKLIST_PATH = "/spywall/blacklist.php"
+TEMPPW_PATH = "/spywall/temppassword.php"
 
 # In-memory stand-in for the server's access log: every request that falls
 # through to the final 404 branch is appended here, undecoded, exactly as a
@@ -256,7 +263,31 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, "<html><body>" + "\n".join(out) + "</body></html>")
 
     def do_POST(self):
+        parts = urlsplit(self.path)
+        length = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(length).decode("latin-1") if length else ""
+        if parts.path == TEMPPW_PATH or (MODE == "lfi_honeypot" and parts.path.startswith("/spywall/")):
+            self._temp_password(parts, body)
+            return
         self.do_GET()
+
+    def _temp_password(self, parts, body):
+        """CVE-2012-2977: unauthenticated temporary-password flow."""
+        from urllib.parse import parse_qs
+        q = {k: v[0] for k, v in parse_qs(body).items()}
+        page = ("<html><body>You have logged in using a temporary password. "
+                "Please select a new one.<br>Password doesn't match the retyped password"
+                "</body></html>")
+        if MODE == "lfi_honeypot":  # FP trap: every POST under /spywall/ gets the text
+            self._send(200, page)
+            return
+        if MODE == "vuln" and q.get("USERNAME") and q.get("password") != q.get("password2"):
+            self._send(200, page)
+            return
+        self.send_response(302)
+        self.send_header("Location", "/spywall/login.php")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
 
 if __name__ == "__main__":

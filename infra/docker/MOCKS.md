@@ -263,6 +263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asp-inline-calendar-mock
 - asp-inline-calendar/CVE-2005-1481
 
+## aspen-mock
+- aspen/CVE-2013-2619
+
 ## aspupload-mock
 - aspupload/CVE-2001-0938
 
@@ -356,6 +359,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## backupbuddy-mock
 - backupbuddy/CVE-2013-2741
+
+## backwpup-5208-mock
+- wordpress/CVE-2011-5208
 
 ## backwpup-mock
 - wordpress/CVE-2011-4342
@@ -477,6 +483,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugzilla-mock
 - bugzilla/CVE-2010-2756
 - bugzilla/CVE-2012-4747
+- bugzilla/CVE-2013-0785
 
 ## burden-mock
 - burden/CVE-2013-7137
@@ -903,6 +910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
+## deepofix-mock
+- deepofix/CVE-2013-6796
+
 ## delegate-mock
 - delegate/CVE-2005-0861
 
@@ -921,6 +931,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
+
+## dewes-mock
+- twilight-cms/CVE-2013-4900
 
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
@@ -1737,6 +1750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibill-pm-mock
 - ibill/CVE-2001-0839
 
+## ibm-clearquest-mock
+- ibm-clearquest/CVE-2012-0744
+
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
 
@@ -2552,6 +2568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netdecision-1464-mock
 - netdecision/CVE-2012-1464
 
+## netdecision-mock
+- netdecision/CVE-2012-1466
+
 ## netdynamics-mock
 - netdynamics/CVE-2001-0922
 
@@ -2718,6 +2737,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ocean12-membership-mock
 - ocean12-membership-manager/CVE-2008-6371
+
+## ocportal-mock
+- ocportal/CVE-2012-1471
 
 ## ocs-inventory-mock
 - ocs-inventory/CVE-2009-2166
@@ -3177,6 +3199,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyadmin-3646-mock
 - phpmyadmin/CVE-2011-3646
+
+## phpmyadmin-4219-mock
+- phpmyadmin/CVE-2012-4219
 
 ## phpmyadmin-4481-mock
 - phpmyadmin/CVE-2010-4481
@@ -3723,6 +3748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snowfox-cms-mock
 - snowfox-cms/CVE-2014-9343
 
+## sockso-mock
+- sockso/CVE-2012-10061
+
 ## softbb-mock
 - softbb/CVE-2014-9560
 - softbb/CVE-2014-9561
@@ -3772,6 +3800,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## spark-mock
 - general/spark-master-exposed
+
+## specview-mock
+- specview/CVE-2012-5972
 
 ## sphider-mock
 - sphider/CVE-2014-5082
@@ -3898,6 +3929,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
+## sybase-easerver-mock
+- sybase-easerver/CVE-2011-2474
+
 ## symantec-epm-mock
 - symantec-sepm/CVE-2013-5014
 
@@ -3912,6 +3946,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - symantec-web-gateway/CVE-2012-0298
 - symantec-web-gateway/CVE-2012-2953
 - symantec-web-gateway/CVE-2012-2957
+- symantec-web-gateway/CVE-2012-2977
 - symantec-web-gateway/CVE-2013-5013
 
 ## synology-6955-mock
@@ -4047,6 +4082,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tinyweb/CVE-2003-1510
 
 ## tomatocart-mock
+- tomatocart/CVE-2012-5907
 - tomatocart/CVE-2014-3830
 
 ## tomcat-0682-mock

@@ -37,6 +37,17 @@ class Handler(BaseHTTPRequestHandler):
                                 "</body></html>" % shown)
             else:
                 self._send(200, "<html><body>Info</body></html>")
+        elif u.path == "/json.php":
+            q = parse_qs(u.query, keep_blank_values=True)
+            mod = q.get("module", [""])[0].split("\x00")[0]
+            if q.get("action", [""])[0] == "3" and mod.startswith("../") and mod.endswith("/etc/passwd"):
+                # vulnerable include: only the real file resolves; absent paths print nothing
+                if VULN_MODE and "noctis-absent" not in mod:
+                    self._send(200, "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n")
+                else:
+                    self._send(200, "{}")
+            else:
+                self._send(200, "{}")
         else:
             self._send(404, "<html><body>404 Not Found</body></html>")
 

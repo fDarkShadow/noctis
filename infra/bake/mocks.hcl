@@ -85,6 +85,7 @@ group "default" {
     "artmedic-links-mock",
     "asaancart-mock",
     "asp-inline-calendar-mock",
+    "aspen-mock",
     "aspupload-mock",
     "asterisk-2536-mock",
     "astium-mock",
@@ -113,6 +114,7 @@ group "default" {
     "axis2-mock",
     "babygekko-mock",
     "backupbuddy-mock",
+    "backwpup-5208-mock",
     "backwpup-mock",
     "baconmap-mock",
     "bacula-web-mock",
@@ -290,12 +292,14 @@ group "default" {
     "db2-monitoring-console-mock",
     "dbman-mock",
     "dd-wrt-mock",
+    "deepofix-mock",
     "delegate-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
     "desknow-mock",
     "devana-mock",
     "devoybb-mock",
+    "dewes-mock",
     "digital-scribe-mock",
     "direct-news-mock",
     "directory-manager-mock",
@@ -548,6 +552,7 @@ group "default" {
     "humax-hg100r-mock",
     "iball-baton-mock",
     "ibill-pm-mock",
+    "ibm-clearquest-mock",
     "ibm-director-mock",
     "ibm-gcm-mock",
     "ibm-symphony-mock",
@@ -810,6 +815,7 @@ group "default" {
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
     "netdecision-1464-mock",
+    "netdecision-mock",
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-prosafe-mock",
@@ -864,6 +870,7 @@ group "default" {
     "nuuo-nvrmini2-mock",
     "obm-mock",
     "ocean12-membership-mock",
+    "ocportal-mock",
     "ocs-inventory-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
@@ -1010,6 +1017,7 @@ group "default" {
     "phpmoadmin-mock",
     "phpmyadmin-2505-mock",
     "phpmyadmin-3646-mock",
+    "phpmyadmin-4219-mock",
     "phpmyadmin-4481-mock",
     "phpmyadmin-5159-mock",
     "phpmyadmin-mock",
@@ -1182,6 +1190,7 @@ group "default" {
     "snmpxdmid-mock",
     "snort-report-mock",
     "snowfox-cms-mock",
+    "sockso-mock",
     "softbb-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
@@ -1198,6 +1207,7 @@ group "default" {
     "sophos-web-appliance-mock",
     "spamass-milter-mock",
     "spark-mock",
+    "specview-mock",
     "sphider-mock",
     "spip-4557-mock",
     "spip-mock",
@@ -1239,6 +1249,7 @@ group "default" {
     "sunsolve-cd-mock",
     "superset-mock",
     "suse-sdbsearch-mock",
+    "sybase-easerver-mock",
     "symantec-epm-mock",
     "symantec-message-filter-mock",
     "symantec-sepm-mock",
@@ -2255,6 +2266,15 @@ target "asp-inline-calendar-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aspen-mock" {
+  name       = "aspen-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aspen-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aspen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aspupload-mock" {
   name       = "aspupload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2503,6 +2523,15 @@ target "backupbuddy-mock" {
   context    = "../docker/backupbuddy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/backupbuddy-mock:${variant}"]
+}
+
+target "backwpup-5208-mock" {
+  name       = "backwpup-5208-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/backwpup-5208-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/backwpup-5208-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "backwpup-mock" {
@@ -4091,6 +4120,15 @@ target "dd-wrt-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "deepofix-mock" {
+  name       = "deepofix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deepofix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deepofix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "delegate-mock" {
   name       = "delegate-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4142,6 +4180,15 @@ target "devoybb-mock" {
   context    = "../docker/devoybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/devoybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dewes-mock" {
+  name       = "dewes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dewes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dewes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6394,6 +6441,15 @@ target "ibill-pm-mock" {
   context    = "../docker/ibill-pm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibill-pm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-clearquest-mock" {
+  name       = "ibm-clearquest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-clearquest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-clearquest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8727,6 +8783,15 @@ target "netdecision-1464-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netdecision-mock" {
+  name       = "netdecision-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netdecision-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netdecision-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netdynamics-mock" {
   name       = "netdynamics-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9204,6 +9269,15 @@ target "ocean12-membership-mock" {
   context    = "../docker/ocean12-membership-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ocean12-membership-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ocportal-mock" {
+  name       = "ocportal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ocportal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ocportal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10513,6 +10587,15 @@ target "phpmyadmin-3646-mock" {
   context    = "../docker/phpmyadmin-3646-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyadmin-3646-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyadmin-4219-mock" {
+  name       = "phpmyadmin-4219-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-4219-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-4219-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12042,6 +12125,15 @@ target "snowfox-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sockso-mock" {
+  name       = "sockso-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sockso-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sockso-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "softbb-mock" {
   name       = "softbb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12183,6 +12275,15 @@ target "spark-mock" {
   context    = "../docker/spark-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spark-mock:${variant}"]
+}
+
+target "specview-mock" {
+  name       = "specview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/specview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/specview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sphider-mock" {
@@ -12547,6 +12648,15 @@ target "suse-sdbsearch-mock" {
   context    = "../docker/suse-sdbsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suse-sdbsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sybase-easerver-mock" {
+  name       = "sybase-easerver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sybase-easerver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sybase-easerver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
