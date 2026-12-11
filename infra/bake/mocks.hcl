@@ -388,6 +388,7 @@ group "default" {
     "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
+    "enigma2-mock",
     "episodex-guestbook-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
@@ -4951,6 +4952,15 @@ target "energine-mock" {
   context    = "../docker/energine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/energine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "enigma2-mock" {
+  name       = "enigma2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enigma2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enigma2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

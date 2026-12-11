@@ -415,6 +415,7 @@
   "emo-realty-manager/CVE-2010-5006.yaml": "7e25dae70c588238d253185bff12f316accaf9bb6030307eeb7ccd25ed4196b9",
   "emule/CVE-2004-1892.yaml": "fb579f843fa996bf44c068c207cae589fd4fad0b7a021a1b0eae3b59a5b649de",
   "energine/CVE-2010-4185.yaml": "009bac4597b1b3aef852573e2872155b6f6ce9b7426ecf92208b33fe4accd191",
+  "enigma2/CVE-2012-1024.yaml": "489621e506a3a95a341659cf02cdbb806ffd056bc06d7ccdeb689e88fe084891",
   "episodex-guestbook/CVE-2005-1685.yaml": "d7e4483716a70df15eb2f0f4e4af7c37d7dc0843a9b83736aac4419a815514c4",
   "erlang-otp-ssh/CVE-2025-32433.yaml": "c4a451444b086cdb5e4a266f15cbab5ada57b95ef308eab87d0bf42b95b0e819",
   "esesix-thintune/CVE-2004-2048.yaml": "c4d0129da6fabd918961f3189ca3ca6165a2705da869076b9a680d8c83b751bb",
