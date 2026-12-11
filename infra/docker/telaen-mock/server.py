@@ -4,7 +4,7 @@
 Telaen <= 1.3.0: index.php shows the login form ("Powered by Telaen"); redir.php?<url>
 answers 200 with a page that links to <url> (">url</a>") instead of keeping the visitor
 on the site. Later versions refuse a foreign URL (no link in the page).
-The site may live at the root or under /telaen.
+The site may live at the root, /telaen or /webmail.
 
 TELAEN_MODE:
   vuln    — redir.php echoes any URL as a link.
@@ -19,7 +19,7 @@ from urllib.parse import unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("TELAEN_MODE", "patched")
-BASES = ("", "/telaen")
+BASES = ("", "/telaen", "/webmail")
 
 
 class Handler(BaseHTTPRequestHandler):
