@@ -152,6 +152,7 @@ group "default" {
     "brother-debut-mock",
     "brother-mock",
     "browsercrm-mock",
+    "bscw-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "bugbear-mock",
@@ -1149,6 +1150,7 @@ group "default" {
     "santafox-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
+    "saprouter-7093-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -1210,6 +1212,7 @@ group "default" {
     "snmpxdmid-mock",
     "snort-report-mock",
     "snowfox-cms-mock",
+    "soappy-3242-mock",
     "sockso-mock",
     "softbb-mock",
     "solarwinds-fsm-mock",
@@ -1379,6 +1382,7 @@ group "default" {
     "viralator-mock",
     "visual-synapse-mock",
     "vivotek-mock",
+    "vmturbo-3806-mock",
     "vmturbo-mock",
     "vmware-3733-mock",
     "vnc-mock",
@@ -2885,6 +2889,15 @@ target "browsercrm-mock" {
   context    = "../docker/browsercrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/browsercrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bscw-mock" {
+  name       = "bscw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bscw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bscw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11785,6 +11798,14 @@ target "sap-solman-6207-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "saprouter-7093-mock" {
+  name       = "saprouter-7093-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/saprouter-7093-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/saprouter-7093-mock:${variant}"]
+}
+
 target "schneider-quantum-ftp-mock" {
   name       = "schneider-quantum-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12323,6 +12344,15 @@ target "snowfox-cms-mock" {
   context    = "../docker/snowfox-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snowfox-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "soappy-3242-mock" {
+  name       = "soappy-3242-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/soappy-3242-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/soappy-3242-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13833,6 +13863,15 @@ target "vivotek-mock" {
   context    = "../docker/vivotek-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vivotek-mock:${variant}"]
+}
+
+target "vmturbo-3806-mock" {
+  name       = "vmturbo-3806-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmturbo-3806-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmturbo-3806-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vmturbo-mock" {

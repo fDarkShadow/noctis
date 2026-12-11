@@ -477,6 +477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## browsercrm-mock
 - browsercrm/CVE-2011-5214
 
+## bscw-mock
+- bscw/CVE-2014-2301
+
 ## buffalo-20090-mock
 - buffalo/CVE-2021-20090
 
@@ -1406,6 +1409,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php-fi/mlog-mylog-file-read
 - php-nuke/CVE-2001-0320
 - servu/CVE-2024-28995
+- soappy/CVE-2014-3242
 - sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
 - vigorconnect/CVE-2021-20123
@@ -3619,6 +3623,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
 
+## saprouter-7093-mock
+- sap-router/CVE-2013-7093
+
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
 
@@ -3808,6 +3815,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snowfox-cms-mock
 - snowfox-cms/CVE-2014-9343
+
+## soappy-3242-mock
+- soappy/CVE-2014-3242
 
 ## sockso-mock
 - sockso/CVE-2012-10061
@@ -4340,6 +4350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vivotek-mock
 - vivotek/CVE-2013-1594
+
+## vmturbo-3806-mock
+- vmturbo/CVE-2014-3806
 
 ## vmturbo-mock
 - vmturbo/CVE-2014-5073
