@@ -1,0 +1,213 @@
+# WordPress < 2.8.1 multiple vulnerabilities (Jul 2009) — CVE-2009-2334, -2335, -2336, -2431, -2432
+#
+# WordPress 2.8.1 fixed several flaws reported together in July 2009: plugin
+# configuration pages reachable by low-privileged users (CVE-2009-2334/2335),
+# a WordPress MU variant (CVE-2009-2336), and full-path disclosure through a
+# direct request to a core PHP file (CVE-2009-2431/2432). Only the path
+# disclosure can be proven without credentials, so the feed has two parts:
+#   1. wp-settings.php is requested directly. It needs the ABSPATH constant,
+#      defined by wp-config.php, so an install with display_errors on prints
+#      "ABSPATHwp-includes/..." (PHP < 8) or `Undefined constant "ABSPATH"`
+#      (PHP >= 8) together with the absolute file path — QoD 75, any version
+#      (the source NVT reports exactly this reply). Nothing is changed.
+#   2. The WordPress version (home-page generator tag, RSS generator, readme.html)
+#      is compared with 2.8.1 — QoD 70. This part goes beyond the source NVT,
+#      which reports nothing on a site that hides PHP errors, and is the only
+#      way to flag the authenticated plugin-page flaws without a login.
+#
+# Source: OpenVAS/Greenbone NVT 2009/gb_wordpress_mult_vuln_jul09.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.800657, GPL-2.0-only); the WordPress MU twin
+# 2009/gb_wordpressmu_mult_vuln_jul09.nasl covers the same CVEs.
+uid: 5995adbf-223b-4959-a72c-641481ada1e6
+name: "WordPress < 2.8.1 multiple vulnerabilities (Jul 2009)"
+description: |
+  WordPress releases before 2.8.1 contain several vulnerabilities fixed together:
+  plugin administration pages reachable by lower-privileged accounts, and a full
+  server path disclosure when a core PHP file such as wp-settings.php is requested
+  directly.
+
+  On the web root and the usual install paths (/wordpress, /blog, /wp) the check
+  requests wp-settings.php and reports the PHP error output that quotes the
+  undefined ABSPATH constant and the absolute path of the file, then reads the
+  WordPress version from the generator meta tag of the home page, the generator
+  tag of the RSS feed or readme.html and reports a release older than 2.8.1.
+  No credentials are used and nothing is modified on the target.
+cves: [CVE-2009-2334, CVE-2009-2335, CVE-2009-2336, CVE-2009-2431, CVE-2009-2432]
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, path-disclosure, version-check, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-2334"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-2335"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-2336"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-2431"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-2432"
+  - "https://wordpress.org/news/2009/07/wordpress-2-8-1/"
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-ver-hit
+    action: set_var
+    var_name: ver_hit
+    var_value: ""
+
+  # ── Per candidate install path (loop group) ───────────────────────────────
+  - id: init-settings
+    action: set_var
+    var_name: settings
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/blog", "/wp"]
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+
+  - id: init-feed
+    action: set_var
+    var_name: feed
+    var_value: {status: 0, body: ""}
+
+  - id: init-readme
+    action: set_var
+    var_name: readme
+    var_value: {status: 0, body: ""}
+
+  - id: init-ver
+    action: set_var
+    var_name: wpver
+    var_value: ""
+
+  - id: fetch-settings
+    action: http_request
+    method: GET
+    path: "{{dir}}/wp-settings.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && ver_hit == ""'
+    store_as: settings
+
+  # PHP error text quoting the undefined ABSPATH constant, with the file path.
+  - id: path-proof
+    action: script
+    condition: 'hit == "" && ver_hit == ""'
+    code: |
+      let b = if type_of(settings.body) == "string" { settings.body } else { "" };
+      let php5 = b.contains("ABSPATHwp-include") && b.contains("include_path");
+      let php8 = ereg("Undefined constant (\"|&quot;)ABSPATH", b);
+      let m = eregmatch("in (?:<b>)?(/[^ <\\n]*wp-settings\\.php)", b);
+      if (php5 || php8) && type_of(m) == "array" && m.len() > 1 {
+        (if dir == "" { "/" } else { dir }) + " discloses " + m[1]
+      } else { "" }
+    store_as: hit
+
+  - id: fetch-home
+    action: http_request
+    method: GET
+    path: "{{dir}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && ver_hit == ""'
+    store_as: home
+
+  - id: ver-home
+    action: script
+    condition: 'hit == "" && ver_hit == ""'
+    code: |
+      let b = if type_of(home.body) == "string" { home.body } else { "" };
+      let m = eregmatch("(?i)<meta[^>]*name=[\"']generator[\"'][^>]*content=[\"']WordPress ([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)", b);
+      if type_of(m) == "array" && m.len() > 1 { m[1] + " (home page generator tag)" } else { "" }
+    store_as: wpver
+
+  - id: fetch-feed
+    action: http_request
+    method: GET
+    path: "{{dir}}/?feed=rss2"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && ver_hit == "" && wpver == ""'
+    store_as: feed
+
+  - id: ver-feed
+    action: script
+    condition: 'hit == "" && ver_hit == "" && wpver == ""'
+    code: |
+      let b = if type_of(feed.body) == "string" { feed.body } else { "" };
+      let m = eregmatch("<generator>https?://wordpress\\.org/\\?v=([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)", b);
+      if type_of(m) == "array" && m.len() > 1 { m[1] + " (RSS feed generator tag)" } else { "" }
+    store_as: wpver
+
+  - id: fetch-readme
+    action: http_request
+    method: GET
+    path: "{{dir}}/readme.html"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && ver_hit == "" && wpver == ""'
+    store_as: readme
+
+  - id: ver-readme
+    action: script
+    condition: 'hit == "" && ver_hit == "" && wpver == ""'
+    code: |
+      let b = if type_of(readme.body) == "string" { readme.body } else { "" };
+      let m = eregmatch("(?is)<title>WordPress[^<]*ReadMe</title>.*?<h1[^>]*>.*?Version ([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)", b);
+      if readme.status == 200 && type_of(m) == "array" && m.len() > 1 { m[1] + " (readme.html)" } else { "" }
+    store_as: wpver
+
+  # version < 2.8.1 (a suffix such as "2.8.1a" keeps its numeric part).
+  - id: check-version
+    action: script
+    condition: 'hit == "" && ver_hit == "" && wpver != ""'
+    code: |
+      let m = eregmatch("^([0-9]+)\\.([0-9]+)(?:\\.([0-9]+))?", wpver);
+      let c = if type_of(m[3]) == "string" && m[3] != "" { int(m[3]) } else { 0 };
+      let n = int(m[1]) * 10000 + int(m[2]) * 100 + c;
+      if n < 20801 {
+        (if dir == "" { "/" } else { dir }) + " runs WordPress " + wpver
+      } else { "" }
+    store_as: ver_hit
+
+  # ── Findings ──────────────────────────────────────────────────────────────
+  - id: report-path
+    action: match
+    source: hit
+    pattern: "discloses"
+    on_match:
+      finding:
+        title: "WordPress path disclosure through a direct request to wp-settings.php (CVE-2009-2431)"
+        description: "Requesting wp-settings.php directly returns the PHP error output of an uninitialised WordPress core file: the undefined ABSPATH constant and the absolute filesystem path of the installation. The same release family (before 2.8.1) also exposes plugin administration pages to lower-privileged accounts. The path leak is a PHP configuration effect (display_errors on) and helps an attacker plan further attacks."
+        remediation: "Upgrade WordPress to the current release, set display_errors=Off in production and block direct access to wp-settings.php and wp-includes/ at the web server."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{hit}}"
+      stop: true
+
+  - id: report-version
+    action: match
+    source: ver_hit
+    pattern: "WordPress"
+    on_match:
+      finding:
+        title: "WordPress before 2.8.1 multiple vulnerabilities (CVE-2009-2334, CVE-2009-2335, CVE-2009-2336, CVE-2009-2431, CVE-2009-2432)"
+        description: "The site runs a WordPress release older than 2.8.1. These releases let lower-privileged users reach plugin administration pages, and disclose the server path through direct requests to core PHP files (WordPress MU is affected too). Detected from the version only; no exploit request was sent."
+        remediation: "Upgrade WordPress to the current release (2.8.1 fixed these issues; 2.8.x has many other known vulnerabilities)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{ver_hit}}"
+      stop: true
