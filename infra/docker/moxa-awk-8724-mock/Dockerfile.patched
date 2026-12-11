@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV MOXA_AWK_MODE=patched
+EXPOSE 5801
+CMD ["python3", "/app/server.py"]

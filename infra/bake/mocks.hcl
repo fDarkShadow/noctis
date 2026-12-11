@@ -71,6 +71,7 @@ group "default" {
     "apache-httpd-0061-mock",
     "apache-httpd-0661-mock",
     "apache-httpd-3368-mock",
+    "apache-httpd-9798-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-tika-mock",
@@ -700,6 +701,7 @@ group "default" {
     "leaguemanager-mock",
     "lexmark-mock",
     "lexmark-mve-mock",
+    "lexmark-snf-13771-mock",
     "libupnp-mock",
     "liferay-mock",
     "lightneasy-mock",
@@ -791,6 +793,7 @@ group "default" {
     "microsoft-iis-w3who-mock",
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
+    "miele-pst10-mock",
     "mikrotik-winbox-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
@@ -814,6 +817,7 @@ group "default" {
     "moodle-mock",
     "movabletype-mock",
     "moveit-mock",
+    "moxa-awk-8724-mock",
     "moxa-awk-8725-mock",
     "moxa-edr-mock",
     "moxa-nport-mock",
@@ -1050,6 +1054,7 @@ group "default" {
     "phplive-mock",
     "phpmailer-10033-mock",
     "phpmoadmin-mock",
+    "phpmyadmin-2038-mock",
     "phpmyadmin-2505-mock",
     "phpmyadmin-3646-mock",
     "phpmyadmin-4219-mock",
@@ -1200,6 +1205,7 @@ group "default" {
     "shellshock-mock",
     "shopplus-mock",
     "sielco-winlog-mock",
+    "siemens-ip-camera-mock",
     "siemens-scalance-mock",
     "siestta-mock",
     "silverstripe-5062-mock",
@@ -1331,6 +1337,7 @@ group "default" {
     "thinkphp-20062-mock",
     "thttpd-4490-mock",
     "thttpd-mock",
+    "tiandy-ipcam-mock",
     "tiger-dms-mock",
     "tikiwiki-0911-mock",
     "tikiwiki-34111-mock",
@@ -2193,6 +2200,15 @@ target "apache-httpd-3368-mock" {
   context    = "../docker/apache-httpd-3368-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-3368-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-9798-mock" {
+  name       = "apache-httpd-9798-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-9798-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-9798-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7814,6 +7830,15 @@ target "lexmark-mve-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lexmark-snf-13771-mock" {
+  name       = "lexmark-snf-13771-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lexmark-snf-13771-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lexmark-snf-13771-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "libupnp-mock" {
   name       = "libupnp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8628,6 +8653,15 @@ target "microsoft-ssrs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "miele-pst10-mock" {
+  name       = "miele-pst10-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miele-pst10-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miele-pst10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mikrotik-winbox-mock" {
   name       = "mikrotik-winbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8830,6 +8864,15 @@ target "moveit-mock" {
   context    = "../docker/moveit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moveit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-awk-8724-mock" {
+  name       = "moxa-awk-8724-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-awk-8724-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-awk-8724-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10939,6 +10982,15 @@ target "phpmoadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyadmin-2038-mock" {
+  name       = "phpmyadmin-2038-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-2038-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-2038-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyadmin-2505-mock" {
   name       = "phpmyadmin-2505-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12271,6 +12323,15 @@ target "sielco-winlog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siemens-ip-camera-mock" {
+  name       = "siemens-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "siemens-scalance-mock" {
   name       = "siemens-scalance-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13435,6 +13496,14 @@ target "thttpd-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thttpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tiandy-ipcam-mock" {
+  name       = "tiandy-ipcam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tiandy-ipcam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tiandy-ipcam-mock:${variant}"]
 }
 
 target "tiger-dms-mock" {

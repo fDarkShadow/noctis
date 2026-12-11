@@ -218,6 +218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-3368-mock
 - apache-httpd/CVE-2011-3368
 
+## apache-httpd-9798-mock
+- apache-httpd/CVE-2017-9798
+
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
@@ -2213,6 +2216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lexmark-mve-mock
 - lexmark-mve/CVE-2014-8741
 
+## lexmark-snf-13771-mock
+- lexmark-snf/CVE-2017-13771
+
 ## libupnp-mock
 - libupnp/CVE-2016-6255
 
@@ -2488,6 +2494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-ssrs-mock
 - microsoft-ssrs/CVE-2020-0618
 
+## miele-pst10-mock
+- miele-pg8528/CVE-2017-7240
+
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
@@ -2560,6 +2569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moveit-mock
 - moveit/CVE-2023-34362
+
+## moxa-awk-8724-mock
+- moxa-awk/CVE-2016-8724
 
 ## moxa-awk-8725-mock
 - moxa-awk/CVE-2016-8725
@@ -3301,6 +3313,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmoadmin-mock
 - phpmoadmin/CVE-2015-2208
 
+## phpmyadmin-2038-mock
+- phpmyadmin/CVE-2016-2038
+
 ## phpmyadmin-2505-mock
 - phpmyadmin/CVE-2011-2505
 
@@ -3776,6 +3791,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sielco-winlog-mock
 - sielco-winlog/winlog-runtime-multiple-vulns
 
+## siemens-ip-camera-mock
+- siemens-ip-camera/CVE-2016-9155
+
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
 
@@ -4189,6 +4207,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thttpd-mock
 - thttpd/CVE-2000-0900
+
+## tiandy-ipcam-mock
+- tiandy-ipcam/CVE-2017-15236
 
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
