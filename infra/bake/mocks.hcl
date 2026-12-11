@@ -152,6 +152,7 @@ group "default" {
     "bugzilla-mock",
     "burden-mock",
     "butterfly-organizer-mock",
+    "ca-arcserve-d2d-3011-mock",
     "ca-license-mock",
     "cacti-mock",
     "cactushop-mock",
@@ -2811,6 +2812,15 @@ target "butterfly-organizer-mock" {
   context    = "../docker/butterfly-organizer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/butterfly-organizer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ca-arcserve-d2d-3011-mock" {
+  name       = "ca-arcserve-d2d-3011-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ca-arcserve-d2d-3011-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ca-arcserve-d2d-3011-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
