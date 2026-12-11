@@ -1397,6 +1397,7 @@ group "default" {
     "wordpress-0235-mock",
     "wordpress-2334-mock",
     "wordpress-2762-mock",
+    "wordpress-3818-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
     "wordpress-nospampti-mock",
@@ -13945,6 +13946,15 @@ target "wordpress-2762-mock" {
   context    = "../docker/wordpress-2762-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2762-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-3818-mock" {
+  name       = "wordpress-3818-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-3818-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-3818-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
