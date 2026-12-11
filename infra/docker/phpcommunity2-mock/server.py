@@ -12,7 +12,7 @@ injection stays inside the LIKE string and the result list is empty.
 PHPCOM2_MODE=reflect (TN) echoes the raw search term in the page without evaluating it.
 Added for CVE-2009-4885 / CVE-2009-4886 (existing search endpoint untouched):
   templates/1/login.php?msg=<v>  vuln: msg printed raw; patched: HTML-escaped;
-                                 reflect: raw query string echoed (percent-encoded form)
+                                 reflect: raw and decoded query string echoed
   module/admin/files/show_file.php?file= / show_source.php?path=
                                  vuln: a path with ".." whose target resolves to a
                                  file in the fake root is read (only /etc/passwd exists);
