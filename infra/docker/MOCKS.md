@@ -916,6 +916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## delegate-mock
 - delegate/CVE-2005-0861
 
+## dell-equallogic-mock
+- dell-equallogic/CVE-2013-3304
+
 ## deluxebb-mock
 - deluxebb/CVE-2005-2989
 - deluxebb/CVE-2009-1033
