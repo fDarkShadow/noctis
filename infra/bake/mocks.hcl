@@ -645,6 +645,7 @@ group "default" {
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
+    "interactive-story-mock",
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
     "interspire-iem-mock",
@@ -7477,6 +7478,15 @@ target "intelbras-wrn-mock" {
   context    = "../docker/intelbras-wrn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-wrn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interactive-story-mock" {
+  name       = "interactive-story-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interactive-story-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interactive-story-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
