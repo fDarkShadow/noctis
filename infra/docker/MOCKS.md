@@ -2808,6 +2808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
 
+## orion-4493-mock
+- orion/CVE-2009-4493
+
 ## ortro-mock
 - ortro/CVE-2009-4519
 
@@ -3507,6 +3510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simplehrm-mock
 - simplehrm/CVE-2013-2498
 
+## simpnews-mock
+- simpnews/CVE-2010-2858
+
 ## sinecms-mock
 - sinecms/CVE-2008-7163
 
@@ -4091,11 +4097,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viralator-mock
 - viralator/CVE-2001-0849
 
+## visual-synapse-mock
+- visual-synapse/CVE-2010-3743
+
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
 ## vmturbo-mock
 - vmturbo/CVE-2014-5073
+
+## vmware-3733-mock
+- vmware/CVE-2009-3733
 
 ## vnc-mock
 - general/vnc-no-auth
@@ -4286,6 +4298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 
+## wordpress-register-plus-4402-mock
+- wordpress/CVE-2010-4402
+
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
 
@@ -4451,6 +4466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yaws-4181-mock
 - yaws/CVE-2010-4181
+
+## yaws-4495-mock
+- yaws/CVE-2009-4495
 
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
