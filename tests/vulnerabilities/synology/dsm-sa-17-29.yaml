@@ -1,0 +1,79 @@
+# Synology DiskStation Manager (DSM) 5.2 / 6.0 / 6.1 — Synology-SA-17:29
+# (CVE-2017-9553 / CVE-2017-9554) forget_passwd.cgi account information disclosure
+#
+# /webman/forget_passwd.cgi answers an anonymous request with a JSON status
+# that depends on whether the named account exists: {"msg" : 1|2, "info" :
+# "<details>"} for a real user, a generic {"msg" : 3} otherwise. An
+# unauthenticated caller can therefore enumerate accounts and read their details.
+#
+# Detection (read-only): GET /webman/forget_passwd.cgi?user=admin, 200 with msg 1/2
+# plus an "info" value. Improvement over the source check: a second request for a
+# random, non-existent user must NOT give the same answer, otherwise the page is
+# a decoy/echo that answers anything.
+#
+# Ported from OpenVAS/Greenbone NASL 2018/synology/gb_dsm_SA_17_29.nasl (GPL-2.0-only).
+uid: 8b73c607-c075-420c-a92b-04cd7189fdc6
+name: "Synology DSM forget_passwd.cgi account information disclosure (Synology-SA-17:29)"
+description: |
+  Synology DiskStation Manager 5.2, 6.0 and 6.1 answer unauthenticated requests
+  to /webman/forget_passwd.cgi with a JSON status that reveals whether a user
+  exists and returns account details in the "info" field. The probe requests
+  the admin account and confirms a msg 1/2 reply carrying an info value, then
+  requests a random unknown account to verify the page does not answer every
+  name the same way.
+cves: [CVE-2017-9553, CVE-2017-9554]
+cvss: 5.3
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [synology, dsm, diskstation, nas, info-disclosure, user-enumeration]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2017-9553"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2017-9554"
+  - "https://www.synology.com/security/advisory/Synology_SA_17_29"
+  - "OpenVAS/Greenbone NASL 2018/synology/gb_dsm_SA_17_29.nasl (GPL-2.0-only)"
+
+steps:
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/webman/forget_passwd.cgi?user=admin"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: gate
+    action: script
+    condition: "resp.status == 200"
+    code: |
+      let b = resp.body;
+      (ereg("\"msg\"\\s*:\\s*[12]\\b", b) && ereg("\"info\"\\s*:\\s*\"", b))
+    store_as: leak
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/webman/forget_passwd.cgi?user=noctis{{oob_token}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "leak"
+    store_as: ctl
+
+  - id: confirm
+    action: match
+    source: resp.body
+    pattern: "\"msg\"\\s*:\\s*[12]\\b"
+    condition: "leak && ctl.status == 200 && !ereg(\"\\\"msg\\\"\\\\s*:\\\\s*[12]\\\\b\", ctl.body)"
+    on_match:
+      finding:
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "forget_passwd.cgi?user=admin: {{resp.body}} (unknown user answered differently)"
+      stop: true
