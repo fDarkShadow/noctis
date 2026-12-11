@@ -4780,6 +4780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webjump-mock
 - webjump/CVE-2009-4892
 
+## weblogic-0682-mock
+- weblogic/CVE-2000-0682
+
 ## weblogic-10271-mock
 - weblogic/CVE-2017-10271
 
