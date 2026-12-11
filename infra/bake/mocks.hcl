@@ -72,6 +72,7 @@ group "default" {
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
     "apache-httpd-0061-mock",
+    "apache-httpd-0505-mock",
     "apache-httpd-0661-mock",
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
@@ -2271,6 +2272,15 @@ target "apache-httpd-0061-mock" {
   context    = "../docker/apache-httpd-0061-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-0061-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-0505-mock" {
+  name       = "apache-httpd-0505-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-0505-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-0505-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

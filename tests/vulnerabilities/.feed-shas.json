@@ -78,6 +78,7 @@
   "apache-httpd/CVE-2021-40438.yaml": "329e2455f58c34493fdfa054e11c553b69db03d1f53a22e095cde152de3f8c44",
   "apache-httpd/CVE-2021-41773.yaml": "f90c900da69ce7ed02eff6e2c6e9ef08f940413c1aa369a8c6495e37b7a0fc3b",
   "apache-httpd/CVE-2021-42013.yaml": "27a4fba72bfb313a34d4ef0ffbc19f9428fd75d1f35e94e7efd0a6fa7523eefe",
+  "apache-httpd/apache-win32-multiple-slashes.yaml": "a21313c8cae4cdf5d1888face41c76edf94b767ba2420714c28d1f16e2193740",
   "apache-tika/CVE-2015-3271.yaml": "e07f42d266d3554805056d6eb56776a56e27b807f8e38733d07fd21ff4d13ce7",
   "apache-tiles/CVE-2009-1275.yaml": "4f15574bd41d5c6e2e023166012e9406b9b0f97cb8109d001b4886ff11e1c47e",
   "aphpkb/CVE-2011-1546.yaml": "1182ee8f9ee0c23b6523e41e224fd57bc748e8b5de85d73ec0bac27164755fc4",
