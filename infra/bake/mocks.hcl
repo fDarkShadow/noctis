@@ -1321,6 +1321,7 @@ group "default" {
     "setseed-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
+    "sgdynamo-mock",
     "sglmerchant-mock",
     "shareaza-mock",
     "shellshock-mock",
@@ -13506,6 +13507,15 @@ target "sgallery-mock" {
   context    = "../docker/sgallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sgdynamo-mock" {
+  name       = "sgdynamo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sgdynamo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sgdynamo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -4147,6 +4147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sgallery-mock
 - sgallery/CVE-2005-0377
 
+## sgdynamo-mock
+- sgdynamo/CVE-2002-0375
+
 ## sglmerchant-mock
 - sglmerchant/CVE-2001-1019
 
