@@ -912,6 +912,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dagger-mock
 - dagger/CVE-2008-6635
 
+## dahua-13130-mock
+- dahua/CVE-2024-13130
+
 ## dahua-2017-mock
 - dahua/dahua-config-disclosure-pass-the-hash
 
