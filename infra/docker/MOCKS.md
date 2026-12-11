@@ -854,6 +854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
 
+## datatrack-mock
+- datatrack/CVE-2010-2043
+
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
 

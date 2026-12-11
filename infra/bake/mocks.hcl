@@ -274,6 +274,7 @@ group "default" {
     "dasan-gpon-10562-mock",
     "dasblog-mock",
     "datalife-1412-mock",
+    "datatrack-mock",
     "datum-psm-mock",
     "db2-monitoring-console-mock",
     "dbman-mock",
@@ -3868,6 +3869,15 @@ target "datalife-1412-mock" {
   context    = "../docker/datalife-1412-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/datalife-1412-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "datatrack-mock" {
+  name       = "datatrack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/datatrack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/datatrack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
