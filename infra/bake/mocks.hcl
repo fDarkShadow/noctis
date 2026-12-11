@@ -801,6 +801,7 @@ group "default" {
     "navis-webaccess-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
+    "netdecision-mock",
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-prosafe-mock",
@@ -8633,6 +8634,15 @@ target "netatalk-mock" {
   context    = "../docker/netatalk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netatalk-mock:${variant}"]
+}
+
+target "netdecision-mock" {
+  name       = "netdecision-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netdecision-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netdecision-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netdynamics-mock" {
