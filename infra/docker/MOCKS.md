@@ -4474,6 +4474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yapig-mock
 - yapig/yapig-multiple-flaws
 
+## yaws-4181-mock
+- yaws/CVE-2010-4181
+
 ## yaws-4495-mock
 - yaws/CVE-2009-4495
 
