@@ -1374,6 +1374,7 @@ group "default" {
     "viralator-mock",
     "visual-synapse-mock",
     "vivotek-mock",
+    "vmturbo-3806-mock",
     "vmturbo-mock",
     "vmware-3733-mock",
     "vnc-mock",
@@ -13783,6 +13784,15 @@ target "vivotek-mock" {
   context    = "../docker/vivotek-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vivotek-mock:${variant}"]
+}
+
+target "vmturbo-3806-mock" {
+  name       = "vmturbo-3806-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmturbo-3806-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmturbo-3806-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vmturbo-mock" {
