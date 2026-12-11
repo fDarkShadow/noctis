@@ -892,6 +892,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-web-listener-mock",
     "orange-livebox-mock",
+    "orion-4493-mock",
     "ortro-mock",
     "osclass-mock",
     "oscmax-mock",
@@ -1175,6 +1176,7 @@ group "default" {
     "struts-11776-mock",
     "struts-12611-mock",
     "struts-17530-mock",
+    "struts-1772-mock",
     "struts-1870-mock",
     "struts-1965-mock",
     "struts-1966-mock",
@@ -1304,6 +1306,7 @@ group "default" {
     "visual-synapse-mock",
     "vivotek-mock",
     "vmturbo-mock",
+    "vmware-3733-mock",
     "vnc-mock",
     "vsftpd-mock",
     "vtiger-crm-2269-mock",
@@ -1419,6 +1422,7 @@ group "default" {
     "yabb-mock",
     "yap-blog-mock",
     "yapig-mock",
+    "yaws-4495-mock",
     "yealink-mock",
     "yii2-mock",
     "yusasp-asset-manager-mock",
@@ -9408,6 +9412,15 @@ target "orange-livebox-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "orion-4493-mock" {
+  name       = "orion-4493-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orion-4493-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orion-4493-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ortro-mock" {
   name       = "ortro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11925,6 +11938,15 @@ target "struts-17530-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "struts-1772-mock" {
+  name       = "struts-1772-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/struts-1772-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/struts-1772-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "struts-1870-mock" {
   name       = "struts-1870-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13077,6 +13099,15 @@ target "vmturbo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vmware-3733-mock" {
+  name       = "vmware-3733-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-3733-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-3733-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vnc-mock" {
   name       = "vnc-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14105,6 +14136,15 @@ target "yapig-mock" {
   context    = "../docker/yapig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yapig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yaws-4495-mock" {
+  name       = "yaws-4495-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yaws-4495-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yaws-4495-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

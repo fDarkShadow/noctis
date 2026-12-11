@@ -2808,6 +2808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
 
+## orion-4493-mock
+- orion/CVE-2009-4493
+
 ## ortro-mock
 - ortro/CVE-2009-4519
 
@@ -3699,6 +3702,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-17530-mock
 - struts/CVE-2020-17530
 
+## struts-1772-mock
+- struts/s2-006-error-page
+
 ## struts-1870-mock
 - struts/CVE-2010-1870
 
@@ -4106,6 +4112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmturbo-mock
 - vmturbo/CVE-2014-5073
 
+## vmware-3733-mock
+- vmware/CVE-2009-3733
+
 ## vnc-mock
 - general/vnc-no-auth
 
@@ -4460,6 +4469,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yapig-mock
 - yapig/yapig-multiple-flaws
+
+## yaws-4495-mock
+- yaws/CVE-2009-4495
 
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
