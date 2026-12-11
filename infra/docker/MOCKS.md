@@ -263,6 +263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asp-inline-calendar-mock
 - asp-inline-calendar/CVE-2005-1481
 
+## aspen-mock
+- aspen/CVE-2013-2619
+
 ## aspupload-mock
 - aspupload/CVE-2001-0938
 
