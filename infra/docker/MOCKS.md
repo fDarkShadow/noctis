@@ -585,6 +585,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ata-mock
 - cisco-ata/CVE-2013-1111
 
+## cisco-collaboration-server-mock
+- cisco-collaboration-server/CVE-2010-0642
+
 ## cisco-ddr2200-mock
 - cisco-ddr2200/cisco-ddr2200-multiple-vulnerabilities
 

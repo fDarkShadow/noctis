@@ -185,6 +185,7 @@ group "default" {
     "cis-manager-mock",
     "cisco-asa-mock",
     "cisco-ata-mock",
+    "cisco-collaboration-server-mock",
     "cisco-ddr2200-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
@@ -3137,6 +3138,15 @@ target "cisco-ata-mock" {
   context    = "../docker/cisco-ata-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ata-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-collaboration-server-mock" {
+  name       = "cisco-collaboration-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-collaboration-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-collaboration-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
