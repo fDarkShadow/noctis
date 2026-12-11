@@ -57,6 +57,7 @@ group "default" {
     "alstrasoft-askme-mock",
     "alt-n-webadmin-mock",
     "amcrest-mock",
+    "an-image-gallery-mock",
     "analogx-simpleserver-mock",
     "anodyne-simm-mock",
     "answerbook2-mock",
@@ -1916,6 +1917,15 @@ target "amcrest-mock" {
   context    = "../docker/amcrest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amcrest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "an-image-gallery-mock" {
+  name       = "an-image-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/an-image-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/an-image-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

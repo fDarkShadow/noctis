@@ -175,6 +175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
+## an-image-gallery-mock
+- an-image-gallery/CVE-2009-3366
+
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
