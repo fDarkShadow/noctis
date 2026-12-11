@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Mock for CVE-2008-6551 — e-Vision CMS 2.0.0 Beta modules/plain/adminpart/addplain.php
+# Mock for CVE-2008-6551 — e-Vision CMS 2.0.2 modules/plain/adminpart/addplain.php
 # module file include (reconstructed from the advisory: the module parameter
 # is concatenated into a require of <module>.php with
 # no check, so "../" sequences plus a %00 (PHP < 5.3.4) cut the suffix off and
@@ -19,7 +19,7 @@
 #   windows         : only c:/windows/win.ini exists.
 #   windows-bootini : only c:/boot.ini exists — the feed's boot.ini fallback.
 # EVISION_DIR
-#   path of the shop folder, default "/evision"; every other path answers 404.
+#   path of the CMS folder, default "/evision"; every other path answers 404.
 import os
 import posixpath
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -134,12 +134,11 @@ class Handler(BaseHTTPRequestHandler):
             # Fixed: module is looked up in a whitelist, nothing is included.
             self._send(200, "")
             return
-        hdr = {}
         content = lookup(module)
         if content is None:
-            self._send(200, warning(module), extra=hdr)
+            self._send(200, warning(module))
         else:
-            self._send(200, content, extra=hdr)
+            self._send(200, content)
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
