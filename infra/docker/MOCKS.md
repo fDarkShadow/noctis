@@ -4369,6 +4369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## status2k-mock
 - status2k/status2k-multiple-vulnerabilities
 
+## stronghold-mock
+- stronghold/CVE-2001-0868
+
 ## struts-0094-mock
 - struts/CVE-2014-0094
 
