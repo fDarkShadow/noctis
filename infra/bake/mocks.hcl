@@ -786,6 +786,7 @@ group "default" {
     "nuuo-nvrmini2-11523-mock",
     "nuuo-nvrmini2-5674-mock",
     "nuuo-nvrmini2-mock",
+    "obm-mock",
     "ocean12-membership-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
@@ -8375,6 +8376,15 @@ target "nuuo-nvrmini2-mock" {
   context    = "../docker/nuuo-nvrmini2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nuuo-nvrmini2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "obm-mock" {
+  name       = "obm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/obm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/obm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
