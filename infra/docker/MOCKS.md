@@ -3818,6 +3818,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
 
+## tftgallery-mock
+- tftgallery/CVE-2009-3912
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
@@ -4217,6 +4220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-0235-mock
 - wordpress/CVE-2013-0235
 
+## wordpress-2334-mock
+- wordpress/wordpress-multi-vuln-jul09
+
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762
 
@@ -4352,6 +4358,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
 
+## xerver-mock
+- xerver/CVE-2009-3561
+
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
 
@@ -4413,6 +4422,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
+- zen-cart/CVE-2009-4321
 
 ## zen-time-tracking-mock
 - zen-time-tracking/CVE-2010-1053

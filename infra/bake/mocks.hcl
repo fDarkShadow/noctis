@@ -1211,6 +1211,7 @@ group "default" {
     "terramaster-9328-mock",
     "terramaster-mock",
     "textor-listrec-mock",
+    "tftgallery-mock",
     "thinkphp-20062-mock",
     "thttpd-mock",
     "tiger-dms-mock",
@@ -1340,6 +1341,7 @@ group "default" {
     "wing-ftp-mock",
     "woltlab-info-db-mock",
     "wordpress-0235-mock",
+    "wordpress-2334-mock",
     "wordpress-2762-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
@@ -1384,6 +1386,7 @@ group "default" {
     "xceedium-xsuite-mock",
     "xclassified-mock",
     "xerox-docushare-mock",
+    "xerver-mock",
     "xhp-cms-mock",
     "xiongmai-dvr-mock",
     "xm-events-diary-mock",
@@ -12220,6 +12223,15 @@ target "textor-listrec-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tftgallery-mock" {
+  name       = "tftgallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tftgallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tftgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thinkphp-20062-mock" {
   name       = "thinkphp-20062-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13374,6 +13386,15 @@ target "wordpress-0235-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2334-mock" {
+  name       = "wordpress-2334-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2334-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2334-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2762-mock" {
   name       = "wordpress-2762-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13766,6 +13787,15 @@ target "xerox-docushare-mock" {
   context    = "../docker/xerox-docushare-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xerox-docushare-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xerver-mock" {
+  name       = "xerver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xerver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xerver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
