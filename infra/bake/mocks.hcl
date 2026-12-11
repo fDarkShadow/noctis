@@ -798,6 +798,7 @@ group "default" {
     "op5-monitor-mock",
     "open-ftpd-mock",
     "open-web-analytics-mock",
+    "open-xchange-mock",
     "openbb-mock",
     "opencart-mock",
     "opencatalogue-mock",
@@ -8486,6 +8487,15 @@ target "open-web-analytics-mock" {
   context    = "../docker/open-web-analytics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-web-analytics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-xchange-mock" {
+  name       = "open-xchange-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-xchange-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-xchange-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

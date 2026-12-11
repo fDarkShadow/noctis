@@ -2514,6 +2514,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
 
+## open-xchange-mock
+- open-xchange/open-xchange-testservlet-xss
+
 ## openbb-mock
 - openbb/openbb-read-sqli-member-xss
 
