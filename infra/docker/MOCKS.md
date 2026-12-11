@@ -11,6 +11,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 11in1-mock
 - 11in1/CVE-2012-0996
 
+## 3com-nbx-1977-mock
+- 3com-nbx/CVE-2004-1977
+
 ## 4images-mock
 - 4images/CVE-2006-0899
 
