@@ -1213,6 +1213,7 @@ group "default" {
     "vcms-mock",
     "vdg-security-sense-mock",
     "veeam-mock",
+    "verax-nms-1350-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
     "vicidial-4468-mock",
@@ -12164,6 +12165,15 @@ target "veeam-mock" {
   context    = "../docker/veeam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/veeam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "verax-nms-1350-mock" {
+  name       = "verax-nms-1350-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/verax-nms-1350-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/verax-nms-1350-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
