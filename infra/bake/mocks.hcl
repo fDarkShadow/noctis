@@ -68,6 +68,7 @@ group "default" {
     "apache-cve-2021-42013",
     "apache-httpd-0061-mock",
     "apache-httpd-0661-mock",
+    "apache-httpd-3368-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-tiles-mock",
@@ -148,6 +149,7 @@ group "default" {
     "buffalo-linkstation-mock",
     "bugbear-mock",
     "bugtracker-net-mock",
+    "bugzilla-mock",
     "burden-mock",
     "butterfly-organizer-mock",
     "ca-license-mock",
@@ -211,6 +213,7 @@ group "default" {
     "cobalt-raq-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
+    "cogent-datahub-mock",
     "cohu-camera-mock",
     "coldcalendar-mock",
     "coldfusion-15961-mock",
@@ -2058,6 +2061,15 @@ target "apache-httpd-0661-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apache-httpd-3368-mock" {
+  name       = "apache-httpd-3368-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-3368-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-3368-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apache-mod-proxy-mock" {
   name       = "apache-mod-proxy-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2774,6 +2786,15 @@ target "bugtracker-net-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bugzilla-mock" {
+  name       = "bugzilla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugzilla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugzilla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "burden-mock" {
   name       = "burden-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3335,6 +3356,15 @@ target "codethat-shoppingcart-mock" {
   context    = "../docker/codethat-shoppingcart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codethat-shoppingcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cogent-datahub-mock" {
+  name       = "cogent-datahub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cogent-datahub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cogent-datahub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

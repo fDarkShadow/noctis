@@ -208,6 +208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-0661-mock
 - apache-httpd/CVE-2002-0661
 
+## apache-httpd-3368-mock
+- apache-httpd/CVE-2011-3368
+
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
@@ -465,6 +468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - bugtracker-net/CVE-2010-3188
 - bugtracker-net/CVE-2010-3266-3267
 
+## bugzilla-mock
+- bugzilla/CVE-2010-2756
+
 ## burden-mock
 - burden/CVE-2013-7137
 
@@ -664,6 +670,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
+
+## cogent-datahub-mock
+- cogent-datahub/CVE-2011-3500
 
 ## cohu-camera-mock
 - cohu/CVE-2017-8860
@@ -1315,6 +1324,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## finger-mock
 - general/CVE-1999-0197
+- general/CVE-1999-0259
 - general/finger-exposed
 
 ## fishcart-mock
