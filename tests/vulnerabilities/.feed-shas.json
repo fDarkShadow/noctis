@@ -1270,6 +1270,7 @@
   "sugarcrm/CVE-2025-25034.yaml": "4b9ece4fe8dd33ac7bed229c12d81b0e77e7f8d6e7a96dfb5b91b18f43c71f32",
   "sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion.yaml": "10106816ababbccc459902773534c077654645070aeb211991854942c598cc8e",
   "sunftp/CVE-2000-0856.yaml": "e6fba0d2744bb98d4f297e9979e13c150a3f1f5b1f330df65ba0110f9ae458b1",
+  "sunftp/CVE-2001-0283.yaml": "41ada46c3e1767352ff0b405f5f2aeb1ecac4ae7c92bccdac48de33992d4c9c9",
   "sunny-webbox/CVE-2015-3964.yaml": "4fcb7a03c84583cb1c082c5b11725d8c6724a7f2d1a279820fedcc8aa5556304",
   "superset/CVE-2023-27524.yaml": "2146c366142317ff94dea03aafd64aaac750e2b66214e7432479b1cbab63bc2e",
   "support-incident-tracker/CVE-2011-5073.yaml": "2262da27fc4f3ac47ff6883d7b786a82dce051da550080382d9db8adf87c967c",
