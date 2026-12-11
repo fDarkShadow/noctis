@@ -1750,6 +1750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibill-pm-mock
 - ibill/CVE-2001-0839
 
+## ibm-clearquest-mock
+- ibm-clearquest/CVE-2012-0744
+
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
 
