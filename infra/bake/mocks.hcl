@@ -476,6 +476,7 @@ group "default" {
     "exponent-cms-5879-mock",
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
+    "extent-rbs-mock",
     "extropia-webstore-mock",
     "eyeos-3737-mock",
     "eyeos-mock",
@@ -5962,6 +5963,15 @@ target "exposed-paths-mock" {
   context    = "../docker/exposed-paths-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exposed-paths-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "extent-rbs-mock" {
+  name       = "extent-rbs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/extent-rbs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/extent-rbs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
