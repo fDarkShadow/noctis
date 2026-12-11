@@ -160,6 +160,7 @@ group "default" {
     "bloggeruniverse-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
+    "boa-0920-mock",
     "boa-4496-mock",
     "boa-camera-mock",
     "bofra-mock",
@@ -3089,6 +3090,15 @@ target "bluekeep-mock" {
   context    = "../docker/bluekeep-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluekeep-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "boa-0920-mock" {
+  name       = "boa-0920-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/boa-0920-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/boa-0920-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

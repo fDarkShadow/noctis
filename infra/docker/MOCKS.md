@@ -502,6 +502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
+## boa-0920-mock
+- boa/CVE-2000-0920
+
 ## boa-4496-mock
 - boa/CVE-2009-4496
 
