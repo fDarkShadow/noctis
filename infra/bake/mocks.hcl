@@ -795,6 +795,7 @@ group "default" {
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
     "machform-mock",
+    "macos-ds-store-mock",
     "macosx-finder-mock",
     "magento-mock",
     "magicinfo-mock",
@@ -8790,6 +8791,15 @@ target "machform-mock" {
   context    = "../docker/machform-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/machform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "macos-ds-store-mock" {
+  name       = "macos-ds-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/macos-ds-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/macos-ds-store-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
