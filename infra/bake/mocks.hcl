@@ -1147,6 +1147,7 @@ group "default" {
     "pulse-cms-mock",
     "pulse-secure-mock",
     "pwsphp-mock",
+    "pydio-mock",
     "pyftpd-mock",
     "qlik-sense-mock",
     "qnap-photostation-7195-mock",
@@ -11841,6 +11842,15 @@ target "pwsphp-mock" {
   context    = "../docker/pwsphp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pwsphp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pydio-mock" {
+  name       = "pydio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pydio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pydio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
