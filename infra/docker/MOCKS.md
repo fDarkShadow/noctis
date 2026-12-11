@@ -1007,6 +1007,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## db2-monitoring-console-mock
 - db2-monitoring-console/CVE-2008-7130
 
+## db4web-mock
+- db4web/CVE-2002-1483
+
 ## dbman-mock
 - dbman/CVE-2000-0381
 
@@ -1513,6 +1516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## family-connections-mock
 - family-connections/CVE-2011-5130
+
+## faqmanager-mock
+- faqmanager/CVE-2002-2033
 
 ## feng-office-mock
 - feng-office/CVE-2011-3738
@@ -2441,6 +2447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## logrover-mock
 - logrover/CVE-2009-3532
+
+## lotus-domino-1567-mock
+- lotus-domino/CVE-2001-1567
 
 ## lotus-domino-3154-mock
 - lotus-domino/domino-domcfg-exposure

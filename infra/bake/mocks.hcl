@@ -323,6 +323,7 @@ group "default" {
     "datatrack-mock",
     "datum-psm-mock",
     "db2-monitoring-console-mock",
+    "db4web-mock",
     "dbman-mock",
     "dcshop-mock",
     "dd-wrt-mock",
@@ -488,6 +489,7 @@ group "default" {
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "family-connections-mock",
+    "faqmanager-mock",
     "feng-office-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
@@ -775,6 +777,7 @@ group "default" {
     "log4shell-45046-mock",
     "log4shell-mock",
     "logrover-mock",
+    "lotus-domino-1567-mock",
     "lotus-domino-3154-mock",
     "lotus-domino-mock",
     "lotuscms-mock",
@@ -4548,6 +4551,15 @@ target "db2-monitoring-console-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "db4web-mock" {
+  name       = "db4web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db4web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db4web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dbman-mock" {
   name       = "dbman-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6023,6 +6035,15 @@ target "family-connections-mock" {
   context    = "../docker/family-connections-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/family-connections-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "faqmanager-mock" {
+  name       = "faqmanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/faqmanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/faqmanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8578,6 +8599,15 @@ target "logrover-mock" {
   context    = "../docker/logrover-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logrover-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lotus-domino-1567-mock" {
+  name       = "lotus-domino-1567-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotus-domino-1567-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotus-domino-1567-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
