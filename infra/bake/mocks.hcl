@@ -46,6 +46,7 @@ group "default" {
     "alcatel-speedtouch-mock",
     "alchemy-eye-mock",
     "alefmentor-mock",
+    "alienform-mock",
     "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
     "alienvault-ossim-mock",
@@ -79,6 +80,7 @@ group "default" {
     "artmedic-links-mock",
     "asaancart-mock",
     "asp-inline-calendar-mock",
+    "aspupload-mock",
     "astium-mock",
     "astrospaces-mock",
     "asus-mock",
@@ -209,6 +211,7 @@ group "default" {
     "coldfusion-mock",
     "coldusergroup-mock",
     "collabtive-mock",
+    "coloradoftp-mock",
     "comersus-0301-mock",
     "comersus-0681-mock",
     "comicshout-mock",
@@ -1231,6 +1234,7 @@ group "default" {
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
+    "viewcvs-mock",
     "viewvc-mock",
     "vigorconnect-mock",
     "viralator-mock",
@@ -1333,6 +1337,7 @@ group "default" {
     "xclassified-mock",
     "xerox-docushare-mock",
     "xhp-cms-mock",
+    "xiongmai-dvr-mock",
     "xm-events-diary-mock",
     "xoda-mock",
     "xoops-celepar-mock",
@@ -1778,6 +1783,15 @@ target "alefmentor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "alienform-mock" {
+  name       = "alienform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienform-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "alienvault-ossim-5967-mock" {
   name       = "alienvault-ossim-5967-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2069,6 +2083,15 @@ target "asp-inline-calendar-mock" {
   context    = "../docker/asp-inline-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asp-inline-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aspupload-mock" {
+  name       = "aspupload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aspupload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aspupload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3234,6 +3257,15 @@ target "collabtive-mock" {
   context    = "../docker/collabtive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/collabtive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coloradoftp-mock" {
+  name       = "coloradoftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coloradoftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coloradoftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12344,6 +12376,15 @@ target "vicon-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "viewcvs-mock" {
+  name       = "viewcvs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viewcvs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viewcvs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "viewvc-mock" {
   name       = "viewvc-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13254,6 +13295,15 @@ target "xhp-cms-mock" {
   context    = "../docker/xhp-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xhp-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xiongmai-dvr-mock" {
+  name       = "xiongmai-dvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xiongmai-dvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xiongmai-dvr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

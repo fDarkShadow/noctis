@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Mock for ASUS routers: GT-AC2900 appGet.cgi authentication bypass
 # (CVE-2021-32030), AiCloud /smb/ file read (CVE-2013-4937, see below) and
-# RT-G32 start_apply.htm next_page reflection (CVE-2015-2676).
+# RT-G32 start_apply.htm next_page reflection (CVE-2015-2676) and
+# RT-N10E /qis/QIS_finish.htm disclosure (CVE-2013-3610).
 #
 # The privileged admin handler (get_cfg_clientlist) is gated on a valid
 # session. On a VULNERABLE router, the asus_token comparison mishandles a token
@@ -17,19 +18,6 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("ASUS_MODE", "patched") == "vuln"
-# RT-N10E (CVE-2013-3610): ASUS_QIS_CATCHALL=1 serves the quick-setup page for
-# every /qis/ path (a front end that answers anything) to exercise the control.
-QIS_CATCHALL = os.environ.get("ASUS_QIS_CATCHALL", "") == "1"
-
-# RT-N10E qis/QIS_finish.htm: the quick-setup summary page. Vulnerable
-# firmware (< 2.0.0.25) serves it without a login.
-QIS_FINISH = (
-    "<html><head><title>ASUS Wireless Router RT-N10E - Quick Setup</title></head>"
-    "<body><table><tr id=\"account_item\"><td>admin</td></tr>"
-    "<tr id=\"password_item\"><td>MockPassw0rd</td></tr>"
-    "<tr id=\"wanip_item\"><td>0.0.0.0</td></tr></table>"
-    "<style>#wanip_item{color:#000}</style></body></html>"
-)
 
 # Genuine authenticated appGet.cgi client-list response the privileged handler
 # emits. Detection keys on get_cfg_clientlist / alias / model_name (real
@@ -100,6 +88,27 @@ class Handler(BaseHTTPRequestHandler):
                 "</script></head><body onload='redirect()'></body></html>",
                 ct="text/html",
             )
+        elif self.path.startswith("/qis/"):
+            # RT-N10E Quick Internet Setup page (CVE-2013-3610): served
+            # without login on vulnerable firmware, behind Basic auth otherwise.
+            if VULN_MODE and self.path == "/qis/QIS_finish.htm":
+                self._send(
+                    200,
+                    "<html><head><title>ASUS Wireless Router RT-N10E - QIS</title></head>"
+                    "<body><form><input name='account_item'><input name='password_item'>"
+                    "<span id='wanip_item'></span></form></body></html>",
+                    ct="text/html",
+                )
+            elif VULN_MODE:
+                self._send(404, "<html><body>404 Not Found</body></html>", ct="text/html")
+            else:
+                body = b"<html><body>401 Unauthorized</body></html>"
+                self.send_response(401)
+                self.send_header("WWW-Authenticate", 'Basic realm="RT-N10E"')
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
         elif self.path.startswith("/smb/"):
             # AiCloud WebDAV tree (CVE-2013-4937).
             if VULN_MODE and self.path == "/smb/tmp/etc/passwd":
@@ -112,18 +121,6 @@ class Handler(BaseHTTPRequestHandler):
                 body = b"<html><body>401 Unauthorized</body></html>"
                 self.send_response(401)
                 self.send_header("WWW-Authenticate", 'Basic realm="AiCloud"')
-                self.send_header("Content-Type", "text/html")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-        elif self.path.startswith("/qis/"):
-            if VULN_MODE and (self.path == "/qis/QIS_finish.htm" or QIS_CATCHALL):
-                self._send(200, QIS_FINISH, ct="text/html")
-            else:
-                # Fixed firmware: the router asks for the admin login.
-                body = b"<html><body>401 Unauthorized</body></html>"
-                self.send_response(401)
-                self.send_header("WWW-Authenticate", 'Basic realm="RT-N10E"')
                 self.send_header("Content-Type", "text/html")
                 self.send_header("Content-Length", str(len(body)))
                 self.end_headers()

@@ -142,6 +142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alefmentor-mock
 - alefmentor/CVE-2009-4256
 
+## alienform-mock
+- alienform/CVE-2002-0934
+
 ## alienvault-ossim-5967-mock
 - alienvault-ossim/CVE-2013-5967
 
@@ -244,6 +247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asp-inline-calendar-mock
 - asp-inline-calendar/CVE-2005-1481
+
+## aspupload-mock
+- aspupload/CVE-2001-0938
 
 ## astium-mock
 - astium/CVE-2013-10043
@@ -657,6 +663,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## collabtive-mock
 - collabtive/CVE-2010-5284
+
+## coloradoftp-mock
+- coloradoftp/CVE-2025-34110
 
 ## comersus-0301-mock
 - comersus/CVE-2005-0301
@@ -2677,6 +2686,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## osticket-mock
 - osticket/CVE-2004-0613
+- osticket/CVE-2004-0614
 
 ## otrs-3894-mock
 - otrs/CVE-2005-3894
@@ -3560,6 +3570,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sunftp-mock
 - sunftp/CVE-2000-0856
+- sunftp/CVE-2001-0283
 
 ## sunny-webbox-mock
 - sunny-webbox/CVE-2015-3964
@@ -3879,6 +3890,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicon-mock
 - vicon/CVE-2018-14019
 
+## viewcvs-mock
+- viewcvs/CVE-2002-0771
+
 ## viewvc-mock
 - viewvc/viewvc-per-root-authz-bypass
 
@@ -4190,6 +4204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
+
+## xiongmai-dvr-mock
+- xiongmai-dvr/CVE-2016-1000245
 
 ## xm-events-diary-mock
 - xm-events-diary/CVE-2008-5925
