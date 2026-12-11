@@ -3310,6 +3310,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-4481-mock
 - phpmyadmin/CVE-2010-4481
 
+## phpmyadmin-5097-mock
+- phpmyadmin/phpmyadmin-error-report-path-disclosure
+
 ## phpmyadmin-5159-mock
 - phpmyadmin/CVE-2012-5159
 
