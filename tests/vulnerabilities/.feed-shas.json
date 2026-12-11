@@ -589,6 +589,7 @@
   "hp-printers/CVE-2017-2741.yaml": "d7ec0a8076e265f202400f6fc3eff648b70127c20fd2f53257abd94c90ba1eb9",
   "hp-saniq/CVE-2012-2986.yaml": "c0b0143684a38d8c01a4d1dbe2b28a730d045b606e89f6b5d37a6e8bf36d8fbc",
   "hp-saniq/CVE-2012-4361.yaml": "6fc2f3c685c4e711f316a85b720fedb367e9d821bff32d61d45c2d27d46551de",
+  "hp-sim/CVE-2010-3286.yaml": "42c830de03bb91213f3559c8b899196360218f6c79d275af29fa41bf890f3cc0",
   "hp-sitescope/sitescope-soap-loadfilecontent-file-read.yaml": "a464fd1a37221ebf919ae4ee84fb36527c19697df00d5050ea558d202f29d872",
   "hp-ux/CVE-2001-0248.yaml": "1e7d9348fbe0d24edef440c95c51a29c8812f0fd214f7ca93d7d659486b1191f",
   "httpdx/CVE-2009-3711.yaml": "1e7d42ba943ff63ab91c2af3a0620a70ed5324835088ef72fcff5935a73ad6a2",

@@ -511,6 +511,7 @@ group "default" {
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
     "hp-saniq-hydra-mock",
+    "hp-sim-mock",
     "hp-sitescope-mock",
     "hpux-ftpd-mock",
     "httpdx-mock",
@@ -5994,6 +5995,15 @@ target "hp-saniq-hydra-mock" {
   context    = "../docker/hp-saniq-hydra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-saniq-hydra-mock:${variant}"]
+}
+
+target "hp-sim-mock" {
+  name       = "hp-sim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-sim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-sim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "hp-sitescope-mock" {
