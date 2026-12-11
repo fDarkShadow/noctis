@@ -6,7 +6,7 @@
 #   1. GET /main/web/status/ — a Jetty-served gateway answers 302 and issues a JSESSIONID.
 #   2. GET /main/web/status/;jsessionid=<id>?0 — the status page carries the
 #      "Ignition Gateway" / "Ignition by Inductive Automation" markers and the version.
-# Improvement over the NASL: it only matches the single version 7.7.2; the title says
+# Improvement over the NASL (which only matched the single version 7.7.2): the title says
 # "< 7.7.4" and 7.7.4 is the fix, so every earlier release is reported (numeric compare).
 # tcp_connect is used so the raw Set-Cookie header is readable (resp.banner).
 uid: 7747be92-fc47-4fe8-9b46-4bb17543a910
