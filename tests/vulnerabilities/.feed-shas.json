@@ -1746,6 +1746,7 @@
   "yap-blog/CVE-2008-1370.yaml": "fd2044567e62cb7f4ff615237b2088e4446412ef24d2e7d46f07a9ea66c4a7e9",
   "yap-blog/CVE-2009-1038.yaml": "484b76e55029bac6b710915c2d279ce16e3ef0494c537f7b66e5c8d46c382925",
   "yapig/yapig-multiple-flaws.yaml": "2d3eaafd0cc74bc1444a3dcac84242d23619b5139c347d3a5a723b7c6e02d090",
+  "yawcam/CVE-2017-17662.yaml": "b04f29875d088ef632e47663a8f7d5e11d1ef8705f3f08f4bde77aaecd562e3e",
   "yaws/CVE-2009-4495.yaml": "65ca8f35b275ab8313a938b305462dd66b90507da5818ae4ff1f01ff7ca7f4eb",
   "yaws/CVE-2010-4181.yaml": "bd23cc700260d4cf613bfb4c7a4448be61a6d521ca1d1031a372e85dd7e5574c",
   "yealink/yealink-sip-t38g-default-credentials.yaml": "d025cc5c299e1dba39bf8487f85ebc606b28875dfeee572cef27159a82d151a2",
