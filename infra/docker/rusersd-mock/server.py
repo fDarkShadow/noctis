@@ -7,6 +7,7 @@
 RUSERSD_MODE:
   vuln       rpcbind maps 100002 v2 udp -> 32772; rusersd lists two logged-in users.
   empty      same, but nobody is logged in (empty array).
+  padded     same as vuln, each string padded to its maximum width (8/8/16).
   nohost     same as vuln, but the entries carry an empty remote host (local ttys).
   patched    service disabled: GETPORT(100002) -> 0; 32772 answers PROG_UNAVAIL.
   mismatch   32772 serves 100002 under v3 only (PROG_MISMATCH for v2); no v2 mapping.
@@ -29,7 +30,9 @@ def u32(n):
 
 def xstr(s, width):
     b = s.encode()
-    return u32(len(b)) + b + b"\0" * (width - len(b))
+    if MODE == "padded":  # each string padded to its maximum width
+        return u32(len(b)) + b + b"\0" * (width - len(b))
+    return u32(len(b)) + b + b"\0" * ((4 - len(b) % 4) % 4)  # plain XDR
 
 
 def accepted(xid, stat, body=b""):
@@ -40,7 +43,7 @@ def users():
     if MODE == "empty":
         return []
     host = "" if MODE == "nohost" else "ws01.lab"
-    return [("ttyp0", "alice", host, 1700000000, 12), ("ttyp1", "root", host, 1700000100, 0)]
+    return [("tty1", "alice", host, 1700000000, 12), ("pts/0", "root", host, 1700000100, 0)]
 
 
 def allnames():
@@ -67,13 +70,13 @@ def dispatch(msg, role):
             return accepted(xid, 0)
         if prog == 100000 and vers == 2 and proc == 3:
             q_prog, q_vers, q_prot, _ = struct.unpack(">4I", args[:16])
-            if q_prog == PROG and q_vers == 2 and q_prot == 17 and MODE in ("vuln", "empty", "nohost"):
+            if q_prog == PROG and q_vers == 2 and q_prot == 17 and MODE in ("vuln", "empty", "nohost", "padded"):
                 return accepted(xid, 0, u32(RUSERSD_PORT))
             return accepted(xid, 0, u32(0))
         return accepted(xid, 1)
     if prog == PROG and MODE == "mismatch":
         return accepted(xid, 2, u32(3) + u32(3))
-    if prog == PROG and MODE in ("vuln", "empty", "nohost"):
+    if prog == PROG and MODE in ("vuln", "empty", "nohost", "padded"):
         if vers != 2:
             return accepted(xid, 2, u32(2) + u32(2))
         if proc == 0:
