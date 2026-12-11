@@ -422,6 +422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
+## boa-4496-mock
+- boa/CVE-2009-4496
+
 ## boa-camera-mock
 - boa/CVE-2017-9833
 
