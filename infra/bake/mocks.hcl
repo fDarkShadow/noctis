@@ -114,6 +114,7 @@ group "default" {
     "axis2-mock",
     "babygekko-mock",
     "backupbuddy-mock",
+    "backwpup-5208-mock",
     "backwpup-mock",
     "baconmap-mock",
     "bacula-web-mock",
@@ -2520,6 +2521,15 @@ target "backupbuddy-mock" {
   context    = "../docker/backupbuddy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/backupbuddy-mock:${variant}"]
+}
+
+target "backwpup-5208-mock" {
+  name       = "backwpup-5208-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/backwpup-5208-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/backwpup-5208-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "backwpup-mock" {
