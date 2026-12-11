@@ -1,0 +1,84 @@
+# Oracle Hospitality OPERA 5 — exposed Operajserv ProcessInfo / FileReceiver servlets
+# (CVE-2016-5563, CVE-2016-5564, CVE-2016-5565)
+#
+# The OPERA application server exposes its Operajserv web archive servlets without
+# authentication: ProcessInfo (command injection through the pid parameter),
+# FileReceiver (arbitrary file write) and related servlets. The exploit chain
+# writes files and runs commands on the server, so this feed does not run it.
+#
+# Detection, non-intrusive (QoD 70):
+#   1. GET /Operajserv/webarchive/ProcessInfo?pid=0 — an exposed servlet answers with
+#      its XML error envelope ("</STATUS><ERROR>java.lang.Exception") and names the
+#      file operaias/default.env of the installation directory.
+#   2. No finding when the servlet is absent or not reachable anonymously.
+#
+# Read-only: a single GET with pid=0, nothing is written and no command is run.
+#
+# Ported from OpenVAS/Greenbone NVT `2016/gb_oracle_opera_mult_vuln.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.106483, GPL-2.0-only). Differences: the NASL then
+# writes default.env through FileReceiver and injects a whoami command to confirm;
+# this feed stops after the harmless servlet fingerprint.
+# CVSS: 6.5 as in the issue; NVD v3 base scores of the three CVEs were not checked.
+uid: 7902f974-19cc-4d03-a76f-aca38a82d42f
+name: "Oracle OPERA exposed Operajserv ProcessInfo servlet (CVE-2016-5563, CVE-2016-5564, CVE-2016-5565)"
+description: |
+  Oracle Hospitality OPERA 5 serves its Operajserv web archive servlets
+  (ProcessInfo, FileReceiver) without authentication. Reachable that way they
+  allow arbitrary file upload and operating system command injection on the
+  server.
+
+  This check requests /Operajserv/webarchive/ProcessInfo?pid=0 and reports a
+  finding when the answer is the servlet's XML error envelope that names the
+  operaias/default.env file of the installation. Only one harmless GET is sent;
+  no file is written and no command is run.
+cves: [CVE-2016-5563, CVE-2016-5564, CVE-2016-5565]
+cvss: 6.5
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [oracle, opera, hospitality, java]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-5563"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-5564"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-5565"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: pi
+    var_value: {status: 0, body: ""}
+
+  - id: processinfo
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/Operajserv/webarchive/ProcessInfo?pid=0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: pi
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(pi.body) == "string" { pi.body } else { "" };
+      #{ hit: pi.status == 200 && b.contains("</STATUS><ERROR>java.lang.Exception") && ereg("operaias[/\\\\]default\\.env", b) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Oracle OPERA Operajserv ProcessInfo servlet exposed (CVE-2016-5563, CVE-2016-5564, CVE-2016-5565)"
+        description: "/Operajserv/webarchive/ProcessInfo answered an anonymous request with the OPERA servlet error envelope that names operaias/default.env. These servlets allow unauthenticated file upload (FileReceiver) and command injection (ProcessInfo pid parameter)."
+        remediation: "Apply the Oracle Critical Patch Update that fixes CVE-2016-5563, CVE-2016-5564 and CVE-2016-5565 and do not expose the OPERA application server to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /Operajserv/webarchive/ProcessInfo?pid=0 returned the servlet error envelope naming operaias/default.env"
+      stop: true

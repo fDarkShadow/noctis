@@ -825,6 +825,7 @@ group "default" {
     "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
+    "oracle-opera-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
     "oracle-web-listener-mock",
@@ -8705,6 +8706,15 @@ target "oracle-oam-mock" {
   context    = "../docker/oracle-oam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-oam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-opera-mock" {
+  name       = "oracle-opera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-opera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-opera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
