@@ -6,8 +6,8 @@ translation-override query; a quote in it breaks the SQL and Dolibarr prints the
 failing request inside its database error block (HTTP 200).
 Patched: `lang` is sanitised, the stylesheet is served normally.
 """
-import os, ssl, threading
-from urllib.parse import urlsplit, parse_qs
+import html, os, ssl, threading
+from urllib.parse import urlsplit, parse_qs, unquote
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -53,6 +53,14 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, sql_error_page(lang), "text/html; charset=UTF-8")
             else:
                 self._send(200, CSS, "text/css; charset=UTF-8")
+        elif parts.path.startswith(("/index.php/", "/dolibarr/index.php/")):
+            # CVE-2011-4814: PATH_INFO is echoed into the login form action
+            # (vuln: raw, patched: HTML-escaped). Added branch, no existing endpoint touched.
+            pi = unquote(parts.path.split("index.php", 1)[1])
+            shown = pi if VULN_MODE else html.escape(pi)
+            self._send(200, "<html><head><title>Login @ 3.1.0RC</title></head><body>"
+                       "<form action=\"/index.php" + shown + "\" method=\"post\">Dolibarr</form></body></html>",
+                       "text/html; charset=UTF-8")
         elif parts.path in ("/", "/index.php"):
             self._send(200, "<html><head><title>Login @ 4.0.4</title></head><body>Dolibarr</body></html>",
                        "text/html; charset=UTF-8")

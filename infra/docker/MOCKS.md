@@ -962,6 +962,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dokuwiki/CVE-2009-1960
 
 ## dolibarr-mock
+- dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
 
 ## dotcms-mock
