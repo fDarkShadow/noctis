@@ -85,6 +85,7 @@ steps:
         && stridx(probe.body, "AaaPassword createdtime") >= 0
         && stridx(probe.body, "password_id") >= 0
         && stridx(probe.body, "salt") >= 0
+        && ctl.status > 0
         && stridx(ctl.body, "AaaPassword createdtime") < 0;
       #{ ok: ok, label: if ok { "table-dump-returned" } else { "none" } }
     store_as: v
