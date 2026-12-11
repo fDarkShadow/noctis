@@ -148,6 +148,7 @@ group "default" {
     "buffalo-linkstation-mock",
     "bugbear-mock",
     "bugtracker-net-mock",
+    "bugzilla-mock",
     "burden-mock",
     "butterfly-organizer-mock",
     "ca-license-mock",
@@ -2770,6 +2771,15 @@ target "bugtracker-net-mock" {
   context    = "../docker/bugtracker-net-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bugtracker-net-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bugzilla-mock" {
+  name       = "bugzilla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugzilla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugzilla-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
