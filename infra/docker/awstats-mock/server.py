@@ -11,6 +11,8 @@
 #      warnings naming the file + "Setup ('<file>' file, ...) may be wrong.").
 # v78: 7.8 — the fallback is gone: "Couldn't open config file" for any path.
 # blanket: reflector that answers every path with syntax warnings naming it.
+# CVE-2006-3682: v65 — AWStats <= 6.5, the missing-config error also lists the
+#      directories searched ("after searching in path ..."). Clean hosts use v78.
 # AWSTATS_OS=windows serves win.ini (shown as C:\windows\win.ini) instead of
 # /etc/passwd; AWSTATS_DIR moves awstats.pl (e.g. /awstats instead of /cgi-bin).
 import os, re, ssl, threading
@@ -23,7 +25,7 @@ VULN_MODE = MODE == "vuln"
 SCRIPT_PATHS = ("/cgi-bin/awstats.pl",)
 
 # ── CVE-2020-29600 modes ──
-NEW_MODES = ("v77", "v78", "blanket")
+NEW_MODES = ("v77", "v78", "blanket", "v65")
 OS_WINDOWS = os.environ.get("AWSTATS_OS", "linux") == "windows"
 EXTRA_DIR = os.environ.get("AWSTATS_DIR", "")
 NEW_SCRIPT_PATHS = (EXTRA_DIR + "/awstats.pl",) if EXTRA_DIR else SCRIPT_PATHS
@@ -52,6 +54,16 @@ def _rel2abs_open(cfg):
     if cfg.startswith("/") and re.sub(r"/+", "/", cfg) == "/etc/passwd":
         return "/etc/passwd", PASSWD
     return None
+
+
+def _v65_reply(cfg):
+    searched = "C:\\awstats\\wwwroot\\cgi-bin" if OS_WINDOWS else "/etc/awstats,/usr/local/etc/awstats,/etc"
+    out = (
+        f'Error: Couldn\'t open config file "awstats.{cfg}.conf" nor "awstats.conf" '
+        f'after searching in path "{searched}": No such file or directory<br />\n'
+        "Check config file, permissions and AWStats documentation (in 'docs' directory).\n"
+    )
+    return _page(out).replace("{v}", "6.5 (build 1.857)").replace("{c}", cfg)
 
 
 def _page(inner):
@@ -114,6 +126,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, _parsed_reply("7.7 (build 20180105)", cfg, PASSWD))
             else:
                 self._send(200, _not_found_reply("7.7 (build 20180105)", cfg))
+            return
+        if MODE == "v65":
+            self._send(200, _v65_reply(cfg))
             return
         version = "7.7 (build 20180105)" if MODE == "v77" else "7.8 (build 20200416)"
         opened = _rel2abs_open(cfg) if MODE == "v77" else None
