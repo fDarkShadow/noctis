@@ -959,6 +959,7 @@ group "default" {
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
+    "niteserver-ftp-mock",
     "nodesforum-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
@@ -967,12 +968,16 @@ group "default" {
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
     "novell-groupwise-1195-mock",
+    "novell-groupwise-1458-mock",
     "novell-groupwise-mock",
+    "novell-netbasic-1417-mock",
     "novell-netware-1210-mock",
+    "novell-netware-1580-mock",
     "novell-netware-perl-mock",
     "novell-web-server-nds-mock",
     "novell-zam-mock",
     "novell-zenworks-mock",
+    "novonyx-default-files-mock",
     "nph-publish-mock",
     "ntopng-mock",
     "ntp-mock",
@@ -1036,7 +1041,9 @@ group "default" {
     "opmanager-7864-mock",
     "opmanager-7868-mock",
     "opmanager-mock",
+    "oracle-9ias-0562-mock",
     "oracle-9ias-1217-mock",
+    "oracle-9ias-dms-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
     "oracle-9ias-soap-mock",
@@ -10246,6 +10253,15 @@ target "nisd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "niteserver-ftp-mock" {
+  name       = "niteserver-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/niteserver-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/niteserver-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nodesforum-mock" {
   name       = "nodesforum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10318,6 +10334,15 @@ target "novell-groupwise-1195-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "novell-groupwise-1458-mock" {
+  name       = "novell-groupwise-1458-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-groupwise-1458-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-groupwise-1458-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novell-groupwise-mock" {
   name       = "novell-groupwise-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10327,12 +10352,30 @@ target "novell-groupwise-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "novell-netbasic-1417-mock" {
+  name       = "novell-netbasic-1417-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-netbasic-1417-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-netbasic-1417-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novell-netware-1210-mock" {
   name       = "novell-netware-1210-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/novell-netware-1210-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-netware-1210-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-netware-1580-mock" {
+  name       = "novell-netware-1580-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-netware-1580-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-netware-1580-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10369,6 +10412,15 @@ target "novell-zenworks-mock" {
   context    = "../docker/novell-zenworks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-zenworks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novonyx-default-files-mock" {
+  name       = "novonyx-default-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novonyx-default-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novonyx-default-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10937,12 +10989,30 @@ target "opmanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-9ias-0562-mock" {
+  name       = "oracle-9ias-0562-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-0562-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-0562-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-9ias-1217-mock" {
   name       = "oracle-9ias-1217-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/oracle-9ias-1217-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-9ias-1217-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-dms-mock" {
+  name       = "oracle-9ias-dms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-dms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-dms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
