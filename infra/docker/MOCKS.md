@@ -1015,6 +1015,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dap1320-mock
 - dlink-dap/CVE-2019-17505
 
+## dlink-dap1522-mock
+- dlink-dap/CVE-2020-15896
+
 ## dlink-dap2020-mock
 - dlink-dap/CVE-2021-27250
 
@@ -1900,6 +1903,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
+## ike-aggressive-mock
+- ike/CVE-2002-1623
+
 ## imap-mock
 - general/imap-cleartext-auth
 
@@ -2031,6 +2037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
+
+## jenkins-1000068-mock
+- jenkins/CVE-2018-1000068
 
 ## jenkins-1000861-mock
 - jenkins/CVE-2018-1000861
@@ -3698,6 +3707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-1686
 
+## resin-0281-mock
+- resin/CVE-2004-0281
+
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
@@ -4613,6 +4625,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-inf-disclosure-mock
 - generic-http/web-inf-descriptor-disclosure
+- generic-http/web-inf-dotslash-disclosure
 
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
@@ -4748,6 +4761,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
+
+## wordpress-7241-mock
+- wordpress/CVE-2020-7241
 
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801

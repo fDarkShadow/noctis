@@ -326,6 +326,7 @@ group "default" {
     "distcc-mock",
     "diy-cms-mock",
     "dlink-dap1320-mock",
+    "dlink-dap1522-mock",
     "dlink-dap2020-mock",
     "dlink-dcs-1599-mock",
     "dlink-dcs-9234-mock",
@@ -600,6 +601,7 @@ group "default" {
     "idealbb-mock",
     "ignition-mock",
     "igss-dataserver-mock",
+    "ike-aggressive-mock",
     "imap-mock",
     "impresspages-mock",
     "includer-mock",
@@ -642,6 +644,7 @@ group "default" {
     "jboss-mock",
     "jboss-on-3737-mock",
     "jenkins-0792-mock",
+    "jenkins-1000068-mock",
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
     "jenkins-cli-mock",
@@ -1175,6 +1178,7 @@ group "default" {
     "refbase-mock",
     "regresshion-mock",
     "request-tracker-mock",
+    "resin-0281-mock",
     "reviewpost-mock",
     "rezervi-mock",
     "rips-scanner-mock",
@@ -1512,6 +1516,7 @@ group "default" {
     "wordpress-2640-mock",
     "wordpress-2762-mock",
     "wordpress-3818-mock",
+    "wordpress-7241-mock",
     "wordpress-8801-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
@@ -4526,6 +4531,15 @@ target "dlink-dap1320-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dap1522-mock" {
+  name       = "dlink-dap1522-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dap1522-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dap1522-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dap2020-mock" {
   name       = "dlink-dap2020-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6976,6 +6990,14 @@ target "igss-dataserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ike-aggressive-mock" {
+  name       = "ike-aggressive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ike-aggressive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ike-aggressive-mock:${variant}"]
+}
+
 target "imap-mock" {
   name       = "imap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7343,6 +7365,15 @@ target "jenkins-0792-mock" {
   context    = "../docker/jenkins-0792-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-0792-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-1000068-mock" {
+  name       = "jenkins-1000068-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-1000068-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-1000068-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12098,6 +12129,15 @@ target "request-tracker-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "resin-0281-mock" {
+  name       = "resin-0281-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-0281-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-0281-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "reviewpost-mock" {
   name       = "reviewpost-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15101,6 +15141,15 @@ target "wordpress-3818-mock" {
   context    = "../docker/wordpress-3818-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-3818-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-7241-mock" {
+  name       = "wordpress-7241-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-7241-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-7241-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
