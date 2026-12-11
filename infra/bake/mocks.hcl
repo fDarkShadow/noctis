@@ -336,6 +336,7 @@ group "default" {
     "drupal-7600-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
+    "e-vision-cms-mock",
     "e-xoopport-mock",
     "e107-mock",
     "ea-gbook-mock",
@@ -4389,6 +4390,15 @@ target "ds3-authserver-mock" {
   context    = "../docker/ds3-authserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ds3-authserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "e-vision-cms-mock" {
+  name       = "e-vision-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/e-vision-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/e-vision-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
