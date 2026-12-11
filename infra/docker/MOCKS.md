@@ -2891,6 +2891,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
 
+## oscss-mock
+- oscss/CVE-2011-4713
+
 ## osticket-14396-mock
 - osticket/CVE-2017-14396
 
