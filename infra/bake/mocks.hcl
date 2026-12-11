@@ -290,6 +290,7 @@ group "default" {
     "db2-monitoring-console-mock",
     "dbman-mock",
     "dd-wrt-mock",
+    "deepofix-mock",
     "delegate-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
@@ -4090,6 +4091,15 @@ target "dd-wrt-mock" {
   context    = "../docker/dd-wrt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dd-wrt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "deepofix-mock" {
+  name       = "deepofix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/deepofix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/deepofix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
