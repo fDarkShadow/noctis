@@ -1241,6 +1241,7 @@ group "default" {
     "quicksilver-forums-mock",
     "quixplorer-mock",
     "rabbitmq-9494-mock",
+    "raidenftpd-mock",
     "rails-mock",
     "raritan-poweriq-mock",
     "rconfig-mock",
@@ -12779,6 +12780,15 @@ target "rabbitmq-9494-mock" {
   context    = "../docker/rabbitmq-9494-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rabbitmq-9494-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raidenftpd-mock" {
+  name       = "raidenftpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raidenftpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raidenftpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
