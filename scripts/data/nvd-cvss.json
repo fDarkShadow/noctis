@@ -1084,6 +1084,7 @@
   "CVE-2014-8741": {"primary":[9.8],"secondary":[]},
   "CVE-2014-8799": {"primary":[],"secondary":[]},
   "CVE-2014-8877": {"primary":[],"secondary":[]},
+  "CVE-2014-8871": {"primary":[7.5],"secondary":[]},
   "CVE-2014-9095": {"primary":[],"secondary":[]},
   "CVE-2014-9115": {"primary":[],"secondary":[]},
   "CVE-2014-9119": {"primary":[],"secondary":[]},

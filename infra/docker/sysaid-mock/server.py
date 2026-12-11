@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """SysAid Help Desk mock — CVE-2015-2996 (getGfiUpgradeFile path traversal)
+CVE-2015-2997 (getAgentLogFile error page quotes the accountId path in vuln mode)
 and CVE-2015-2995 (unauthenticated POST to /rdslogs accepted in vuln mode, 401 when patched).
 
 SYSAID_MODE=vuln     getGfiUpgradeFile joins the `fileName` parameter onto its
@@ -107,6 +108,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parts = urlsplit(self.path)
+        # CVE-2015-2997: getAgentLogFile builds a path from accountId; vuln mode
+        # reports the failing path (traversal included) in its error page
+        if parts.path == CONTEXT + "/getAgentLogFile":
+            length = int(self.headers.get("Content-Length") or 0)
+            if length:
+                self.rfile.read(length)
+            account = parse_qs(parts.query).get("accountId", [""])[0]
+            if VULN_MODE:
+                self._send(500, "<html><body><h1>Internal Error No#1</h1>"
+                                "<p>java.io.FileNotFoundException: /opt/sysaid/logs/agents/"
+                                + account + "/log.txt (No such file or directory)</p></body></html>")
+            else:
+                self._send(500, "<html><body><h1>Internal Error No#1</h1></body></html>")
+            return
         # CVE-2015-2995: rdslogs servlet writes the POST body without authentication
         if parts.path == CONTEXT + "/rdslogs":
             length = int(self.headers.get("Content-Length") or 0)
