@@ -88,6 +88,7 @@ group "default" {
     "athena-web-registration-mock",
     "atlassian-crowd-11580-mock",
     "atlassian-crowd-2926-mock",
+    "atlassian-crowd-3925-mock",
     "atomcms-mock",
     "atutor-mock",
     "audistat-mock",
@@ -2154,6 +2155,15 @@ target "atlassian-crowd-2926-mock" {
   context    = "../docker/atlassian-crowd-2926-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atlassian-crowd-2926-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atlassian-crowd-3925-mock" {
+  name       = "atlassian-crowd-3925-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atlassian-crowd-3925-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atlassian-crowd-3925-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
