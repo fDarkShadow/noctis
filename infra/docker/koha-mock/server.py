@@ -16,6 +16,12 @@ Modes (KOHA_MODE):
   patched  Koha >= 3.14.3: pdfViewer.pl is gone, Apache answers 404.
   blanket  honeypot: returns the fake passwd for ANY tmpFileName containing
            "passwd", even an absent file (control FP trap).
+
+CVE-2011-4715 (Koha 3.4 < 3.4.7 / 3.6 < 3.6.1, OPAC): /cgi-bin/koha/opac-main.pl
+builds a template path from the KohaOpacLanguage cookie, so "../" in the cookie
+includes any file. In vuln and blanket mode the OPAC page carries the canned
+file named by the cookie (traversal prefix and trailing %00 stripped); patched
+serves the plain OPAC page.
 """
 import os
 import posixpath
@@ -60,6 +66,26 @@ NOT_FOUND = ("<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>
              "<p>The requested URL was not found on this server.</p>\n</body></html>\n")
 
 
+OPAC_HEAD = ("<!DOCTYPE html>\n<html lang=\"en\"><head><title>Koha online catalog</title></head>\n"
+             "<body id=\"opac-main\">\n<div id=\"opac-main\"><h1>Welcome to the Koha catalogue</h1></div>\n")
+OPAC_TAIL = "</body></html>\n"
+
+
+def opac_main(cookie):
+    lang = ""
+    for part in cookie.split(";"):
+        k, _, v = part.strip().partition("=")
+        if k == "KohaOpacLanguage":
+            lang = v
+    if MODE == "blanket":
+        inc = FAKE_PASSWD if "passwd" in lang else ""
+    elif MODE == "vuln" and lang.endswith("%00"):
+        inc = FAKE_FILES.get(posixpath.normpath("/" + lang[:-3]), "")
+    else:
+        inc = ""
+    return OPAC_HEAD + inc + OPAC_TAIL
+
+
 def pdf_viewer(name):
     if MODE == "blanket":
         return PDF_HEAD + (FAKE_PASSWD if "passwd" in name else "") + PDF_TAIL
@@ -87,6 +113,9 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         if parts.path in ("/", "/cgi-bin/koha/mainpage.pl"):
             self._send(200, MAINPAGE)
+            return
+        if parts.path == "/cgi-bin/koha/opac-main.pl":
+            self._send(200, opac_main(self.headers.get("Cookie", "")))
             return
         if parts.path == "/cgi-bin/koha/tools/pdfViewer.pl" and MODE in ("vuln", "blanket"):
             q = {k: v[0] for k, v in parse_qs(parts.query, keep_blank_values=True).items()}

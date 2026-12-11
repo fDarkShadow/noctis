@@ -1055,6 +1055,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
 
+## dolphin-mock
+- dolphin/CVE-2011-3728
+
 ## dotclear-3781-mock
 - dotclear/CVE-2014-3781
 
@@ -1072,6 +1075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dotproject-3729-mock
 - dotproject/CVE-2011-3729
+
+## douran-portal-mock
+- douran-portal/CVE-2011-1569
 
 ## dragonfly-mock
 - dragonfly/CVE-2021-33564
@@ -1094,6 +1100,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drupal-3704-mock
 - drupal/CVE-2014-3704
 
+## drupal-3730-mock
+- drupal/CVE-2011-3730
+
 ## drupal-6340-mock
 - drupal/CVE-2019-6340
 
@@ -1111,6 +1120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## e-xoopport-mock
 - e-xoopport/CVE-2010-3467
+
+## e107-3731-mock
+- e107/CVE-2011-3731
 
 ## e107-mock
 - e107/CVE-2005-3521
@@ -1247,6 +1259,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exhibit-engine-mock
 - exhibit-engine/CVE-2006-7184
 
+## exophpdesk-mock
+- exophpdesk/CVE-2011-3736
+
 ## expedition-5910-mock
 - expedition/CVE-2024-5910
 
@@ -1267,6 +1282,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exposed-paths-mock
 - general/exposed-paths
+
+## eyeos-3737-mock
+- eyeos/CVE-2011-3737
 
 ## eyeos-mock
 - eyeos/CVE-2006-0636
@@ -1295,11 +1313,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## f-secure-gatekeeper-0453-mock
 - f-secure-gatekeeper/CVE-2011-0453
 
+## f-secure-policy-manager-1102-mock
+- f-secure-policy-manager/CVE-2011-1102
+
 ## f3site-mock
 - f3site/CVE-2009-4435
 
 ## family-connections-mock
 - family-connections/CVE-2011-5130
+
+## feng-office-mock
+- feng-office/CVE-2011-3738
 
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
@@ -1316,6 +1340,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dragonfly/CVE-2021-33564
 - grafana/CVE-2021-43798
 - icingaweb2/CVE-2022-24716
+- joomla/CVE-2010-1340
 - joomla/CVE-2010-1602
 - kodi/CVE-2017-5982
 - manageengine/CVE-2011-2757
@@ -1337,6 +1362,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## finger-mock
 - general/CVE-1999-0197
 - general/CVE-1999-0259
+- general/CVE-1999-0612
 - general/finger-exposed
 
 ## fishcart-mock
@@ -1426,6 +1452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492
+
+## freeway-3739-mock
+- freeway/CVE-2011-3739
 
 ## freewebshop-mock
 - freewebshop/CVE-2009-2338
@@ -1955,6 +1984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633
 
+## joomla-jresearch-mock
+- joomla/CVE-2010-1340
+
 ## joomla-maianmedia-mock
 - joomla/CVE-2010-4739
 
@@ -2025,6 +2057,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kodi/CVE-2017-5982
 
 ## koha-mock
+- koha/CVE-2011-4715
 - koha/CVE-2014-1922
 
 ## kolibri-mock
@@ -2373,6 +2406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moinmoin-mock
 - moinmoin/CVE-2012-6082
 
+## mojolicious-mock
+- mojolicious/CVE-2011-1589
+
 ## mongodb-mock
 - general/mongodb-unauth
 
@@ -2534,6 +2570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netrisk-mock
 - netrisk/CVE-2008-7155
+
+## netsaro-mock
+- netsaro/CVE-2011-3694
 
 ## netscaler-19781-mock
 - netscaler/CVE-2019-19781
@@ -2858,6 +2897,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
 
+## oscss-mock
+- oscss/CVE-2011-4713
+
 ## osticket-14396-mock
 - osticket/CVE-2017-14396
 
@@ -2942,6 +2984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pentaho-43939-mock
 - pentaho/CVE-2022-43939
+
+## pentaho-5099-mock
+- pentaho/CVE-2009-5099
 
 ## pentaho-mock
 - pentaho/CVE-2022-43769
