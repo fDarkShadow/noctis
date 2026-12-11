@@ -10,7 +10,7 @@
 #             request must keep the feed from reporting it.
 import os
 from html import escape
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote_plus, urlsplit
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
@@ -45,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", "0") or 0)
         raw = self.rfile.read(n).decode("latin-1")
         if MODE == "echo":
-            self._send(200, "<html><body>%s</body></html>" % raw)
+            self._send(200, "<html><body>%s</body></html>" % unquote_plus(raw))
             return
         if urlsplit(self.path).path != LOGIN:
             self._send(404, "<html><body>404 Not Found</body></html>")
