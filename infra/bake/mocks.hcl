@@ -68,6 +68,7 @@ group "default" {
     "apache-cve-2021-42013",
     "apache-httpd-0061-mock",
     "apache-httpd-0661-mock",
+    "apache-httpd-3368-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-tiles-mock",
@@ -85,6 +86,7 @@ group "default" {
     "asaancart-mock",
     "asp-inline-calendar-mock",
     "aspupload-mock",
+    "asterisk-2536-mock",
     "astium-mock",
     "astrospaces-mock",
     "asus-mock",
@@ -147,6 +149,7 @@ group "default" {
     "buffalo-linkstation-mock",
     "bugbear-mock",
     "bugtracker-net-mock",
+    "bugzilla-mock",
     "burden-mock",
     "butterfly-organizer-mock",
     "ca-license-mock",
@@ -698,6 +701,7 @@ group "default" {
     "manageengine-eventlog-6037-mock",
     "manageengine-mock",
     "manageengine-netflow-mock",
+    "manageengine-sdp-2757-mock",
     "manageengine-sdp-fosagent-mock",
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
@@ -1422,6 +1426,7 @@ group "default" {
     "yabb-mock",
     "yap-blog-mock",
     "yapig-mock",
+    "yaws-4181-mock",
     "yaws-4495-mock",
     "yealink-mock",
     "yii2-mock",
@@ -2055,6 +2060,15 @@ target "apache-httpd-0661-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apache-httpd-3368-mock" {
+  name       = "apache-httpd-3368-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-3368-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-3368-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apache-mod-proxy-mock" {
   name       = "apache-mod-proxy-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2205,6 +2219,14 @@ target "aspupload-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aspupload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asterisk-2536-mock" {
+  name       = "asterisk-2536-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asterisk-2536-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asterisk-2536-mock:${variant}"]
 }
 
 target "astium-mock" {
@@ -2760,6 +2782,15 @@ target "bugtracker-net-mock" {
   context    = "../docker/bugtracker-net-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bugtracker-net-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bugzilla-mock" {
+  name       = "bugzilla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugzilla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugzilla-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7680,6 +7711,15 @@ target "manageengine-netflow-mock" {
   context    = "../docker/manageengine-netflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-netflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-sdp-2757-mock" {
+  name       = "manageengine-sdp-2757-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-sdp-2757-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-sdp-2757-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14136,6 +14176,15 @@ target "yapig-mock" {
   context    = "../docker/yapig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yapig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yaws-4181-mock" {
+  name       = "yaws-4181-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yaws-4181-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yaws-4181-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

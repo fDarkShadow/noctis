@@ -208,6 +208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-0661-mock
 - apache-httpd/CVE-2002-0661
 
+## apache-httpd-3368-mock
+- apache-httpd/CVE-2011-3368
+
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
@@ -262,6 +265,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aspupload-mock
 - aspupload/CVE-2001-0938
+
+## asterisk-2536-mock
+- asterisk/CVE-2011-2536
 
 ## astium-mock
 - astium/CVE-2013-10043
@@ -461,6 +467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugtracker-net-mock
 - bugtracker-net/CVE-2010-3188
 - bugtracker-net/CVE-2010-3266-3267
+
+## bugzilla-mock
+- bugzilla/CVE-2010-2756
 
 ## burden-mock
 - burden/CVE-2013-7137
@@ -1291,6 +1300,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - icingaweb2/CVE-2022-24716
 - joomla/CVE-2010-1602
 - kodi/CVE-2017-5982
+- manageengine/CVE-2011-2757
 - manageengine/netflow-analyzer-file-download
 - manageengine/servicedesk-plus-fosagent-file-download
 - merak-webmail/CVE-2015-1503
@@ -1308,6 +1318,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## finger-mock
 - general/CVE-1999-0197
+- general/CVE-1999-0259
 - general/finger-exposed
 
 ## fishcart-mock
@@ -2199,6 +2210,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-netflow-mock
 - manageengine/netflow-analyzer-file-download
+
+## manageengine-sdp-2757-mock
+- manageengine/CVE-2011-2757
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
@@ -4469,6 +4483,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yapig-mock
 - yapig/yapig-multiple-flaws
+
+## yaws-4181-mock
+- yaws/CVE-2010-4181
 
 ## yaws-4495-mock
 - yaws/CVE-2009-4495
