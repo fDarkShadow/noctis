@@ -775,6 +775,7 @@ group "default" {
     "nakivo-mock",
     "narcissus-mock",
     "natterchat-mock",
+    "navicopa-mock",
     "navis-webaccess-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
@@ -8351,6 +8352,15 @@ target "natterchat-mock" {
   context    = "../docker/natterchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/natterchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "navicopa-mock" {
+  name       = "navicopa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/navicopa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/navicopa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

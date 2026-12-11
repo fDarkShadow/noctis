@@ -2441,6 +2441,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - natterchat/CVE-2008-7047
 - natterchat/CVE-2008-7049
 
+## navicopa-mock
+- navicopa/CVE-2009-4529
+
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
 
