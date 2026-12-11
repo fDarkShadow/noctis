@@ -4244,6 +4244,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## terramaster-15568-mock
 - terramaster/CVE-2020-15568
 
+## terramaster-18385-mock
+- terramaster/CVE-2019-18385
+
 ## terramaster-35665-mock
 - terramaster/terramaster-tos-makecvs-rce
 

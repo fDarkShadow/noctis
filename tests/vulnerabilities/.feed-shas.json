@@ -1509,6 +1509,7 @@
   "telestar/CVE-2019-13474.yaml": "95326d3c66e6d8fb7801214b7dfc0dcb8bfa05fb97117810d7ddfc0da09bc4be",
   "tematres/tematres-xss-sqli.yaml": "7355658614a07fc671fc21ff63a69d942519e10d8b978ec88c9aef83a4fa57d1",
   "terramaster/CVE-2017-9328.yaml": "38975b74bed0cbb31e233789af4708398203231a5f8c4f16fbb563316617a151",
+  "terramaster/CVE-2019-18385.yaml": "7158bacea32a303241b139985ac61c0f7fb8320f7a90bdd0fe5ee5ad3aacb87d",
   "terramaster/CVE-2020-15568.yaml": "816f4f70f8748b234b783ee73a9aa084490eb3a89becc72a77ef8ff65cfa5123",
   "terramaster/terramaster-tos-logtable-rce.yaml": "e97e38fb756ef8389e52deba4b17575803b32a688dbcfc222385db8ee5c5ce44",
   "terramaster/terramaster-tos-makecvs-rce.yaml": "0163115dd1e4ef03c848e5bdc77b0ab2313762761166a86275886978b0ac8aa9",
