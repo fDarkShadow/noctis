@@ -1221,6 +1221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drupal-3730-mock
 - drupal/CVE-2011-3730
 
+## drupal-45440-mock
+- drupal/CVE-2024-45440
+
 ## drupal-6340-mock
 - drupal/CVE-2019-6340
 
