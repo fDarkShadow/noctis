@@ -9,6 +9,9 @@ SYSAID_MODE=vuln     getGfiUpgradeFile joins the `fileName` parameter onto its
 SYSAID_MODE=patched  (15.2+) any fileName that leaves the upgrade directory is
                      rejected.
 
+CVE-2014-9436: getRdsLogFile?fileName=//etc/passwd returns the file in vuln mode
+(with the JSESSIONID issued by Login.jsp), 404 when patched.
+
 SYSAID_OS=linux (default) serves /etc/passwd, under the default /sysaid context.
 SYSAID_OS=windows    serves C:\\Windows\\win.ini, with SysAid deployed at the
                      web root (no /sysaid prefix) — exercises the second loop
@@ -24,6 +27,8 @@ from mocklib import serve  # provided by noctis/py-mock-base
 VULN_MODE = os.environ.get("SYSAID_MODE", "patched") == "vuln"
 WINDOWS = os.environ.get("SYSAID_OS", "linux") == "windows"
 CONTEXT = "" if WINDOWS else "/sysaid"
+
+SESSION = "A1B2C3D4E5F60718293A4B5C6D7E8F90"
 
 # Upgrade directory the servlet reads from (7 levels deep, as on a default install).
 UPGRADE_DIR = "/opt/sysaid/tomcat/webapps/sysaid/WEB-INF/upgrade"
@@ -43,12 +48,14 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def _send(self, code, body, ct="text/html; charset=UTF-8"):
+    def _send(self, code, body, ct="text/html; charset=UTF-8", cookie=None):
         if isinstance(body, str):
             body = body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
         self.end_headers()
         self.wfile.write(body)
 
@@ -77,7 +84,23 @@ class Handler(BaseHTTPRequestHandler):
                     self._file(WIN_INI, "win.ini")
                     return
             self._send(404, "<html><body>File not found</body></html>")
-        elif parts.path in ("/", CONTEXT + "/", CONTEXT + "/Login.jsp"):
+        elif parts.path == CONTEXT + "/getRdsLogFile":
+            # CVE-2014-9436: arbitrary file read, needs the session cookie of Login.jsp
+            name = parse_qs(parts.query).get("fileName", [""])[0]
+            cookie = self.headers.get("Cookie") or ""
+            if VULN_MODE and "JSESSIONID=" + SESSION in cookie:
+                if not WINDOWS and name == "//etc/passwd":
+                    self._file(PASSWD, "passwd")
+                    return
+                if WINDOWS and name.lower() == "//windows/win.ini":
+                    self._file(WIN_INI, "win.ini")
+                    return
+            self._send(404, "<html><body>File not found</body></html>")
+        elif parts.path == CONTEXT + "/Login.jsp":
+            self._send(200, "<html><head><title>SysAid Help Desk Software</title></head>"
+                            "<body>SysAid Login</body></html>",
+                       cookie="JSESSIONID=" + SESSION + "; Path=/; HttpOnly")
+        elif parts.path in ("/", CONTEXT + "/"):
             self._send(200, "<html><head><title>SysAid Help Desk Software</title></head>"
                             "<body>SysAid Login</body></html>")
         else:

@@ -978,6 +978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## direct-news-mock
 - direct-news/CVE-2010-1342
 
+## directory-listing-mock
+- general/directory-listing
+
 ## directory-manager-mock
 - directory-manager/CVE-2001-1020
 
@@ -2210,6 +2213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lexmark-mve-mock
 - lexmark-mve/CVE-2014-8741
 
+## libupnp-mock
+- libupnp/CVE-2016-6255
+
 ## liferay-mock
 - liferay/CVE-2020-7961
 
@@ -3139,6 +3145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pentaho-5099-mock
 - pentaho/CVE-2009-5099
 
+## pentaho-6940-mock
+- pentaho/CVE-2015-6940
+
 ## pentaho-mock
 - pentaho/CVE-2022-43769
 
@@ -3304,8 +3313,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-4481-mock
 - phpmyadmin/CVE-2010-4481
 
+## phpmyadmin-5097-mock
+- phpmyadmin/phpmyadmin-error-report-path-disclosure
+
 ## phpmyadmin-5159-mock
 - phpmyadmin/CVE-2012-5159
+
+## phpmyadmin-8669-mock
+- phpmyadmin/CVE-2015-8669
 
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
@@ -3761,6 +3776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sielco-winlog-mock
 - sielco-winlog/winlog-runtime-multiple-vulns
 
+## siemens-ip-camera-mock
+- siemens-ip-camera/CVE-2016-9155
+
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
 
@@ -4079,6 +4097,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - syntax-desktop/CVE-2009-0448
 
 ## sysaid-mock
+- sysaid/CVE-2014-9436
 - sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
 - sysaid/CVE-2015-2997
@@ -4201,6 +4220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
+## tls-sweet32-mock
+- general/tls-sweet32-ciphers
+
 ## tomatocart-mock
 - tomatocart/CVE-2012-5907
 - tomatocart/CVE-2014-3830
@@ -4274,6 +4296,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## turnkeyforms-classifieds-mock
 - turnkeyforms-classifieds/CVE-2008-6302
+
+## tutos-mock
+- tutos/CVE-2008-0149
 
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
