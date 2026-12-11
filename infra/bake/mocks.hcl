@@ -1124,6 +1124,7 @@ group "default" {
     "php-microcms-mock",
     "php-nuke-1481-mock",
     "php-nuke-2001-1032-mock",
+    "php-nuke-2032-mock",
     "php-nuke-mock",
     "php-quick-arcade-mock",
     "php-version-mock",
@@ -11732,6 +11733,15 @@ target "php-nuke-2001-1032-mock" {
   context    = "../docker/php-nuke-2001-1032-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-nuke-2001-1032-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-nuke-2032-mock" {
+  name       = "php-nuke-2032-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-nuke-2032-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-nuke-2032-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
