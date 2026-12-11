@@ -1334,6 +1334,7 @@ group "default" {
     "tinx-cms-mock",
     "tinybb-mock",
     "tinyweb-mock",
+    "tls-sweet32-mock",
     "tomatocart-mock",
     "tomcat-0682-mock",
     "tomcat-12615-mock",
@@ -13453,6 +13454,15 @@ target "tinyweb-mock" {
   context    = "../docker/tinyweb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinyweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tls-sweet32-mock" {
+  name       = "tls-sweet32-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tls-sweet32-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tls-sweet32-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

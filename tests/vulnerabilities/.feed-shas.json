@@ -569,6 +569,7 @@
   "general/ssh-default-credentials.yaml": "6a72bc7cbd49c535ec5638a3f520c4de5af2062f5e939477396286daa6205f92",
   "general/ssh-weak-auth.yaml": "f04c2510dbc0de632984da21b86e43549231a08582b8c406b04b66d7bf2bdb2d",
   "general/telnet-exposed.yaml": "bc0722293482944dbaa0128a165f4e725338e05eac09202a2c480f44e56f1667",
+  "general/tls-sweet32-ciphers.yaml": "8583b32e94bb4e37dd103c93e53b3e053f339e2d7d77f4b66629433c9341e0e6",
   "general/tls-weak-config.yaml": "dfa11e9c0d426fd1f859699625127c354527f627116273dddd69755a607f9de4",
   "general/vnc-no-auth.yaml": "56d2c6d3cf62dfe6f071543c9e2dc424a0e66e9a87405aaf43b144683659eed9",
   "general/x11-open.yaml": "90e434a5326a58456da73cad8962f4d6a95b682900e53529022c6ef206fd4fd1",
