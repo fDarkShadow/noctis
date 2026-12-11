@@ -2405,6 +2405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## limbo-cms-mock
 - limbo-cms/CVE-2005-4317
 
+## limewire-mock
+- limewire/limewire-gnutella-res-file-access
+
 ## limny-mock
 - limny/CVE-2011-5210
 
