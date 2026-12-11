@@ -548,6 +548,7 @@ group "default" {
     "humax-hg100r-mock",
     "iball-baton-mock",
     "ibill-pm-mock",
+    "ibm-clearquest-mock",
     "ibm-director-mock",
     "ibm-gcm-mock",
     "ibm-symphony-mock",
@@ -6398,6 +6399,15 @@ target "ibill-pm-mock" {
   context    = "../docker/ibill-pm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibill-pm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-clearquest-mock" {
+  name       = "ibm-clearquest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-clearquest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-clearquest-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
