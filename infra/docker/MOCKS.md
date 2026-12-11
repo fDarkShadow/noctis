@@ -3819,6 +3819,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rtwebalbum-mock
 - rtwebalbum/CVE-2009-1910
 
+## ruby-cgi-mock
+- ruby-cgi/CVE-2004-0983
+
 ## ruby-webrick-mock
 - ruby-webrick/CVE-2009-4492
 
