@@ -693,6 +693,7 @@ group "default" {
     "minibb-mock",
     "minio-mock",
     "minishare-mock",
+    "miniweb-mock",
     "mirth-connect-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -7533,6 +7534,15 @@ target "minishare-mock" {
   context    = "../docker/minishare-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minishare-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "miniweb-mock" {
+  name       = "miniweb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniweb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniweb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
