@@ -26,7 +26,7 @@ MODE = os.environ.get("MYEASYBACKUP_MODE", "patched")
 OS = os.environ.get("MYEASYBACKUP_OS", "linux")
 DIR = os.environ.get("MYEASYBACKUP_DIR", "")
 SCRIPT = DIR + "/wp-content/plugins/myeasybackup/meb_download.php"
-BACKUPS = "/var/www/html/wp-content/plugins/myeasybackup/backups"  # 6 levels deep
+BACKUPS = "/var/www/html/wp-content/plugins/myeasybackup/backups"  # 7 levels deep
 
 PASSWD = (
     "root:x:0:0:root:/root:/bin/bash\n"
