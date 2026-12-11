@@ -1293,6 +1293,7 @@ group "default" {
     "viewvc-mock",
     "vigorconnect-mock",
     "viralator-mock",
+    "visual-synapse-mock",
     "vivotek-mock",
     "vmturbo-mock",
     "vnc-mock",
@@ -12966,6 +12967,15 @@ target "viralator-mock" {
   context    = "../docker/viralator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/viralator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "visual-synapse-mock" {
+  name       = "visual-synapse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/visual-synapse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/visual-synapse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
