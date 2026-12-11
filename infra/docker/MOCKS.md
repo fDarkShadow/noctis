@@ -416,6 +416,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bugtracker-net-mock
 - bugtracker-net/CVE-2010-3188
+- bugtracker-net/CVE-2010-3266-3267
 
 ## burden-mock
 - burden/CVE-2013-7137
