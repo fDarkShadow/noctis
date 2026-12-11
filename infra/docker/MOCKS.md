@@ -2142,6 +2142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mantisbt-3335-mock
 - mantisbt/CVE-2005-3335
 
+## mantisbt-4350-mock
+- mantisbt/upgrade-unattended-db-type
+
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
 
