@@ -136,6 +136,7 @@ group "default" {
     "bloggeruniverse-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
+    "boa-4496-mock",
     "boa-camera-mock",
     "bofra-mock",
     "bonita-mock",
@@ -565,6 +566,7 @@ group "default" {
     "ivanti-sentry-mock",
     "ivanti-vtm-mock",
     "izon-telnet-mock",
+    "jag-mock",
     "java-rmi-mock",
     "jaws-mock",
     "jaxcms-mock",
@@ -656,6 +658,7 @@ group "default" {
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-mock",
+    "litespeed-2333-mock",
     "littlephpgallery-mock",
     "livelycart-mock",
     "livewire-mock",
@@ -2646,6 +2649,15 @@ target "bluekeep-mock" {
   context    = "../docker/bluekeep-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluekeep-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "boa-4496-mock" {
+  name       = "boa-4496-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/boa-4496-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/boa-4496-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6482,6 +6494,15 @@ target "izon-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jag-mock" {
+  name       = "jag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jag-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "java-rmi-mock" {
   name       = "java-rmi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7289,6 +7310,15 @@ target "linksys-mock" {
   context    = "../docker/linksys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "litespeed-2333-mock" {
+  name       = "litespeed-2333-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/litespeed-2333-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/litespeed-2333-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

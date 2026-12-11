@@ -428,6 +428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
+## boa-4496-mock
+- boa/CVE-2009-4496
+
 ## boa-camera-mock
 - boa/CVE-2017-9833
 
@@ -1789,6 +1792,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
 
+## jag-mock
+- jag/CVE-2010-0665
+
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
@@ -2071,6 +2077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linksys-mock
 - linksys/CVE-2013-5122
+
+## litespeed-2333-mock
+- litespeed/CVE-2010-2333
 
 ## littlephpgallery-mock
 - littlephpgallery/CVE-2010-4406
