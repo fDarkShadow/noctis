@@ -3888,6 +3888,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
 
+## qwikiwiki-mock
+- qwikiwiki/CVE-2005-0283
+
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
 

@@ -1240,6 +1240,7 @@ group "default" {
     "quickshare-mock",
     "quicksilver-forums-mock",
     "quixplorer-mock",
+    "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
     "rails-mock",
@@ -12771,6 +12772,15 @@ target "quixplorer-mock" {
   context    = "../docker/quixplorer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quixplorer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qwikiwiki-mock" {
+  name       = "qwikiwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qwikiwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qwikiwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
