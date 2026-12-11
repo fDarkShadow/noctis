@@ -847,6 +847,7 @@ group "default" {
     "microsoft-iis-0739-mock",
     "microsoft-iis-0884-mock",
     "microsoft-iis-1535-mock",
+    "microsoft-iis-1717-mock",
     "microsoft-iis-7269-mock",
     "microsoft-iis-htr-mock",
     "microsoft-iis-w3who-mock",
@@ -953,6 +954,7 @@ group "default" {
     "nostromo-16278-mock",
     "notftp-mock",
     "novell-file-reporter-mock",
+    "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
     "novell-groupwise-1195-mock",
     "novell-groupwise-mock",
@@ -1466,6 +1468,7 @@ group "default" {
     "typo3-mock",
     "uaepd-mock",
     "uebimiau-mock",
+    "ultraseek-mock",
     "unifi-mock",
     "unitrends-bpserverd-mock",
     "unraid-mock",
@@ -9236,6 +9239,15 @@ target "microsoft-iis-1535-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-iis-1717-mock" {
+  name       = "microsoft-iis-1717-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-1717-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-1717-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-iis-7269-mock" {
   name       = "microsoft-iis-7269-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10174,6 +10186,15 @@ target "novell-file-reporter-mock" {
   context    = "../docker/novell-file-reporter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-file-reporter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-groupwise-0341-mock" {
+  name       = "novell-groupwise-0341-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-groupwise-0341-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-groupwise-0341-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14752,6 +14773,15 @@ target "uebimiau-mock" {
   context    = "../docker/uebimiau-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uebimiau-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ultraseek-mock" {
+  name       = "ultraseek-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultraseek-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultraseek-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

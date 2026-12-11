@@ -1,53 +1,47 @@
 #!/usr/bin/env python3
-# Mock for CVE-2001-1510 — Allaire/Macromedia JRun 3.0/3.1 on IIS: GET <dir>/%3f.jsp
-# returns the directory listing (MPSB01-13).
-#
-# JRUN1510_MODE
-#   vuln    : <dir>/%3f.jsp (dir = "", /images, /html) answers a 200 "Index of /" listing.
-#   patched : %3f.jsp answers 404.
-#   blanket : every request answers a listing — the feed's control request must keep
-#             it from being reported.
-#   errpage : %3f.jsp answers a 404 page that quotes "Index of /" — status check must reject.
-# JRUN1510_DIR
-#   root (default) : the listing is served for /%3f.jsp.
-#   images         : only /images/%3f.jsp (the feed's second directory).
+"""Mock for Allaire/Macromedia JRun directory browsing (CVE-2001-1510, MPSB01-13).
+
+Vuln (JRUN1510_MODE=vuln): "<dir>/%3f.jsp" under "", /images and /html answers 200 with a
+  "Directory Listing For" page; everything else (plain paths, absent directories) is 404.
+Patched: every path answers 404.
+Catchall: every path answers 200 with a directory listing (a listing server) — the feed's
+  control requests must suppress it.
+Plain: the plain directory URLs are listed as well as the %3f.jsp ones (listing enabled
+  by configuration, not the JRun defect) — the plain-directory control must suppress it.
+"""
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-
 from mocklib import serve
 
 MODE = os.environ.get("JRUN1510_MODE", "patched")
-LDIR = os.environ.get("JRUN1510_DIR", "root")
-
-LISTING = "<html><head><title>Index of /</title></head><body><h1>Index of /</h1><pre>web.config\ndefault.htm\n</pre></body></html>"
+DIRS = ("", "/images", "/html")
+LISTING = (
+    "<html><head><title>Directory Listing For /</title></head><body>"
+    "<h1>Directory Listing For /</h1><ul><li>WEB-INF</li><li>index.html</li></ul></body></html>"
+)
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "JRun Web Server"
-    sys_version = ""
-
     def log_message(self, *args):
         pass
 
-    def _send(self, code, body):
+    def _send(self, code, body, ct="text/html"):
         body = body.encode()
         self.send_response(code)
-        self.send_header("Content-Type", "text/html")
+        self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self):
-        path = self.path.split("?")[0]
-        if MODE == "blanket":
+        path = self.path
+        if MODE == "catchall":
             return self._send(200, LISTING)
-        if path.endswith("/%3f.jsp"):
-            d = path[: -len("/%3f.jsp")]
-            if MODE == "vuln" and d in ("", "/images", "/html") and (LDIR == "root" or d == "/images"):
-                return self._send(200, LISTING)
-            if MODE == "errpage":
-                return self._send(404, "<html><body>404: no Index of /%3f.jsp</body></html>")
-        self._send(404, "<html><body><h1>404 File Not Found</h1></body></html>")
+        if MODE == "plain" and path.rstrip("/") in DIRS:
+            return self._send(200, LISTING)
+        if MODE in ("vuln", "plain") and path.endswith("/%3f.jsp") and path[: -len("/%3f.jsp")] in DIRS:
+            return self._send(200, LISTING)
+        self._send(404, "<h1>Not Found</h1>")
 
     do_POST = do_GET
 

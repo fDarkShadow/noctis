@@ -2659,6 +2659,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-1535-mock
 - microsoft-iis/CVE-2009-1535
 
+## microsoft-iis-1717-mock
+- microsoft-iis/CVE-2002-1717
+
 ## microsoft-iis-7269-mock
 - microsoft-iis/CVE-2017-7269
 
@@ -2988,6 +2991,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
+
+## novell-groupwise-0341-mock
+- novell-groupwise/CVE-2002-0341
 
 ## novell-groupwise-0410-mock
 - novell-groupwise/CVE-2012-0410
@@ -3667,6 +3673,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - plesk/CVE-2013-4878
 
 ## pligg-mock
+- pligg/CVE-2009-4786
 - pligg/CVE-2009-4788
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
@@ -4606,6 +4613,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
+
+## ultraseek-mock
+- ultraseek/CVE-2004-0050
 
 ## unifi-mock
 - unifi/CVE-2026-34910
