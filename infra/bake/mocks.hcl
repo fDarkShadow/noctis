@@ -310,6 +310,7 @@ group "default" {
     "devana-mock",
     "devoybb-mock",
     "dewes-mock",
+    "didiwiki-mock",
     "digital-scribe-mock",
     "direct-news-mock",
     "directory-manager-mock",
@@ -4319,6 +4320,15 @@ target "dewes-mock" {
   context    = "../docker/dewes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dewes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "didiwiki-mock" {
+  name       = "didiwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/didiwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/didiwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

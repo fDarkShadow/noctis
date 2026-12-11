@@ -966,6 +966,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dewes-mock
 - twilight-cms/CVE-2013-4900
 
+## didiwiki-mock
+- didiwiki/CVE-2013-7448
+
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
 
