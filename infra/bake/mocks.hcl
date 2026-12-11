@@ -131,6 +131,7 @@ group "default" {
     "bigip-mock",
     "bigtree-4879-mock",
     "bisonftp-mock",
+    "bitweaver-5192-mock",
     "bitweaver-mock",
     "bizdb-mock",
     "blackboard-newsboard-mock",
@@ -2650,6 +2651,15 @@ target "bisonftp-mock" {
   context    = "../docker/bisonftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bisonftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bitweaver-5192-mock" {
+  name       = "bitweaver-5192-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitweaver-5192-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitweaver-5192-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
