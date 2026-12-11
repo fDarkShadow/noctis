@@ -1096,6 +1096,7 @@
   "CVE-2014-9222": {"primary":[],"secondary":[]},
   "CVE-2014-9347": {"primary":[],"secondary":[]},
   "CVE-2014-9373": {"primary":[],"secondary":[]},
+  "CVE-2014-9436": {"primary":[],"secondary":[]},
   "CVE-2014-9440": {"primary":[],"secondary":[]},
   "CVE-2014-9452": {"primary":[],"secondary":[]},
   "CVE-2014-9612": {"primary":[9.8],"secondary":[]},
