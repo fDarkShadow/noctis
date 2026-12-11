@@ -3052,6 +3052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-zenworks-mock
 - novell-zenworks/CVE-2015-0779
 
+## novonyx-default-files-mock
+- novell-netware/CVE-2002-1634
+
 ## nph-publish-mock
 - nph-publish/CVE-1999-1177
 
