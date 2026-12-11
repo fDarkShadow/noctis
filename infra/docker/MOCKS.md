@@ -4578,6 +4578,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
+## theserver-mock
+- theserver/CVE-2002-2389
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
