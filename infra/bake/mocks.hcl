@@ -709,6 +709,7 @@ group "default" {
     "koobi-cms-mock",
     "koschtit-mock",
     "kubernetes-mock",
+    "kyocera-1026-mock",
     "land-down-under-mock",
     "langflow-mock",
     "lantronix-mock",
@@ -7944,6 +7945,15 @@ target "kubernetes-mock" {
   context    = "../docker/kubernetes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kubernetes-mock:${variant}"]
+}
+
+target "kyocera-1026-mock" {
+  name       = "kyocera-1026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kyocera-1026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kyocera-1026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "land-down-under-mock" {
