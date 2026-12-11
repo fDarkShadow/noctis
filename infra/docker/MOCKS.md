@@ -4592,6 +4592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
 
+## ultraseek-mock
+- ultraseek/CVE-2004-0050
+
 ## unifi-mock
 - unifi/CVE-2026-34910
 
