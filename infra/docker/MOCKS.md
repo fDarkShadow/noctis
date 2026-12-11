@@ -2532,6 +2532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opensmtpd-mock
 - opensmtpd/CVE-2020-7247
 
+## openssl-ccs-mock
+- openssl/CVE-2014-0224
+
 ## openssl-heartbleed-mock
 - openssl/CVE-2014-0160
 

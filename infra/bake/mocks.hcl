@@ -803,6 +803,7 @@ group "default" {
     "openpro-mock",
     "opensis-mock",
     "opensmtpd-mock",
+    "openssl-ccs-mock",
     "openssl-heartbleed-mock",
     "opensso-mock",
     "openurgence-vaccin-mock",
@@ -8498,6 +8499,15 @@ target "opensmtpd-mock" {
   context    = "../docker/opensmtpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opensmtpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openssl-ccs-mock" {
+  name       = "openssl-ccs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openssl-ccs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openssl-ccs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
