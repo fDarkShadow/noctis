@@ -826,6 +826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
 
+## dasblog-mock
+- dasblog/CVE-2014-7292
+
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
 

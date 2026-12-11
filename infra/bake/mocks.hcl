@@ -265,6 +265,7 @@ group "default" {
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
+    "dasblog-mock",
     "datalife-1412-mock",
     "datum-psm-mock",
     "db2-monitoring-console-mock",
@@ -3748,6 +3749,15 @@ target "dasan-gpon-10562-mock" {
   context    = "../docker/dasan-gpon-10562-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dasan-gpon-10562-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dasblog-mock" {
+  name       = "dasblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dasblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dasblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
