@@ -825,6 +825,7 @@ group "default" {
     "mantisbt-mock",
     "matt-wright-guestbook-mock",
     "maygion-mock",
+    "mcafee-mycio-mock",
     "mcshoutbox-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
@@ -9046,6 +9047,15 @@ target "maygion-mock" {
   context    = "../docker/maygion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/maygion-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mcafee-mycio-mock" {
+  name       = "mcafee-mycio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcafee-mycio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcafee-mycio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
