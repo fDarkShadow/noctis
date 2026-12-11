@@ -480,6 +480,7 @@ group "default" {
     "freewebshop-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
+    "froxlor-mock",
     "ftp-mock",
     "ftpd-glob-mock",
     "ftpxq-mock",
@@ -5826,6 +5827,15 @@ target "frontaccounting-mock" {
   context    = "../docker/frontaccounting-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/frontaccounting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "froxlor-mock" {
+  name       = "froxlor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/froxlor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/froxlor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

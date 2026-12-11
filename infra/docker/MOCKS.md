@@ -1526,6 +1526,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## frontaccounting-mock
 - frontaccounting/frontaccounting-login-sqli
 
+## froxlor-mock
+- froxlor/CVE-2015-5959
+
 ## ftp-mock
 - general/CVE-1999-0527
 - general/ftp-anonymous
