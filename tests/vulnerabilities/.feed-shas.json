@@ -346,6 +346,7 @@
   "dlink-routers/CVE-2013-7052.yaml": "15b64ccc5a41466bbd87aeaaece51e565a4ef5b571d2fd67a5c26ff9d0886b6e",
   "dlink-routers/CVE-2014-100005.yaml": "c4efa5a47489778bcf663a8700f05ceaf9caa08833f4546eb5d6d516d85004b2",
   "dlink-routers/CVE-2016-20017.yaml": "202055fce116418d9d30c82eb99da3f6d1361e1fe614d3208e6d085f47fb0f8b",
+  "dlink-routers/CVE-2017-12943.yaml": "4214c8e8de0db44227e9f81ffb1a39b93dc416f19945e70d7dfbf9fce946bdf2",
   "dlink-routers/CVE-2018-10822.yaml": "4ad696430b1a01e52c2ce4185a41c8a86de7ec80ac18610e155ea0dc48ddac8e",
   "dlink-routers/CVE-2019-16920.yaml": "e157ef2d3229245cd97e6436c770b9ccb5ca1f10ecc9e575c2068893687968af",
   "dlink-routers/CVE-2019-17506.yaml": "1c967ea74926bb403654fd569de4bf8a6a62f865dca9032a76280decf758f65f",
