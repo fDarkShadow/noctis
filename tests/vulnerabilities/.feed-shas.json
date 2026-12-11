@@ -1343,6 +1343,7 @@
   "shellshock/CVE-2014-6271.yaml": "c3e43962cfa6262e4d16a0a1008470dd431f20c9d80d2f1ce560e4a5e58cc7d2",
   "shopplus/CVE-2001-0992.yaml": "7c64dae305c41627ecf1ed05a154cb1378ed80d381eb103d111f6bb48f717072",
   "sielco-winlog/winlog-runtime-multiple-vulns.yaml": "8c6eb92c2ee00da4b5cb0f6afe3525bfbe62f0a620f7c0064e11518c6ac7441e",
+  "siemens-ip-camera/CVE-2016-9155.yaml": "c4bf5c9316582080adc22b0eafea089df7a468591bd7f594dea67fe37d54a026",
   "siemens-scalance/CVE-2013-5709.yaml": "1b43836566f080bc31535e2c32ac5c7242c68d90f0705199aef3ca81d3f1d6b2",
   "siestta/CVE-2010-1710.yaml": "38230eb04047b9e25ae40228497c36734f20b998128208f3f802d2aa0f06d3b2",
   "silverstripe/CVE-2015-5063.yaml": "a9c097308208a620f7f89e140126f081eae6db558b4ccf0277bd241164300121",
