@@ -2213,6 +2213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lexmark-mve-mock
 - lexmark-mve/CVE-2014-8741
 
+## lexmark-snf-13771-mock
+- lexmark-snf/CVE-2017-13771
+
 ## libupnp-mock
 - libupnp/CVE-2016-6255
 
@@ -2487,6 +2490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-ssrs-mock
 - microsoft-ssrs/CVE-2020-0618
+
+## miele-pst10-mock
+- miele-pg8528/CVE-2017-7240
 
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
@@ -3297,6 +3303,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmoadmin-mock
 - phpmoadmin/CVE-2015-2208
+
+## phpmyadmin-2038-mock
+- phpmyadmin/CVE-2016-2038
 
 ## phpmyadmin-2044-mock
 - phpmyadmin/CVE-2016-2044
@@ -4192,6 +4201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thttpd-mock
 - thttpd/CVE-2000-0900
+
+## tiandy-ipcam-mock
+- tiandy-ipcam/CVE-2017-15236
 
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
