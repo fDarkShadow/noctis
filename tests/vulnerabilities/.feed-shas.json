@@ -144,6 +144,7 @@
   "bluekeep/CVE-2019-0708.yaml": "a190e91f6c1bfd73c9083fb518315c2b77048890d7cd6fe8a2ac94fc64894291",
   "boa/CVE-2017-9833.yaml": "31613b8d7b3c2706c0afab678a513eb07f8c78a028ebf2021515bcd1adb1c0b8",
   "bofra/CVE-2004-1050.yaml": "a80be7f29da050aff11abe16fe7a50a5a0bc9440258b35e7bae8a60da80708d5",
+  "bonita/CVE-2015-3897.yaml": "d8ac6558d51bb99247a74ff3a384ea5505c8ad9f5017f5df9dcdbfa73d16b431",
   "brother/CVE-2017-7588.yaml": "202df1eadc5c0b34e4a69b397e0593d7eeb0c4b28dadc6a224c04c2b4ab98bd4",
   "brother/debut-httpd-dos.yaml": "73b6f9914d11845d8957ead8cf25ea26b8dac5c0bd6be545db103cfdb7c5ef46",
   "browsercrm/CVE-2011-5214.yaml": "bb42e2a551a53788c19c7ac91492f25f71e9c3d52bbf105153953e642ca212c7",
