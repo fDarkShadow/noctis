@@ -244,6 +244,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkeia-ava-mock
 - arkeia/CVE-2014-2846
 
+## arris-docsis-snmp-mock
+- arris/CVE-2014-4863
+
 ## arris-muhttpd-mock
 - arris/CVE-2022-31793
 
@@ -418,6 +421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bisonftp-mock
 - bisonftp/CVE-2015-7602
+
+## bitdefender-mock
+- bitdefender/CVE-2014-5350
 
 ## bitweaver-5086-mock
 - bitweaver/CVE-2010-5086
@@ -753,6 +759,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
+
+## concrete5-mock
+- concrete5/CVE-2014-5107
 
 ## confluence-26084-mock
 - confluence/CVE-2021-26084
@@ -1776,6 +1785,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
+
+## ibm-wcm-6735-mock
+- ibm-wcm/CVE-2013-6735
 
 ## iboutique-mock
 - iboutique/CVE-2010-5020

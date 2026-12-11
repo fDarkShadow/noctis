@@ -79,6 +79,7 @@ group "default" {
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
+    "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
     "articlefr-mock",
@@ -133,6 +134,7 @@ group "default" {
     "bigip-mock",
     "bigtree-4879-mock",
     "bisonftp-mock",
+    "bitdefender-mock",
     "bitweaver-5086-mock",
     "bitweaver-5192-mock",
     "bitweaver-mock",
@@ -240,6 +242,7 @@ group "default" {
     "community-cms-mock",
     "commvault-mock",
     "compaq-wbem-mock",
+    "concrete5-mock",
     "confluence-26084-mock",
     "confluence-3396-mock",
     "confluence-8398-mock",
@@ -561,6 +564,7 @@ group "default" {
     "ibm-director-mock",
     "ibm-gcm-mock",
     "ibm-symphony-mock",
+    "ibm-wcm-6735-mock",
     "iboutique-mock",
     "ibproarcade-mock",
     "icewarp-webmail-mock",
@@ -2226,6 +2230,14 @@ target "arkeia-ava-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "arris-docsis-snmp-mock" {
+  name       = "arris-docsis-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arris-docsis-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arris-docsis-snmp-mock:${variant}"]
+}
+
 target "arris-muhttpd-mock" {
   name       = "arris-muhttpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2706,6 +2718,15 @@ target "bisonftp-mock" {
   context    = "../docker/bisonftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bisonftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bitdefender-mock" {
+  name       = "bitdefender-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitdefender-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitdefender-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3666,6 +3687,15 @@ target "compaq-wbem-mock" {
   context    = "../docker/compaq-wbem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-wbem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "concrete5-mock" {
+  name       = "concrete5-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/concrete5-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/concrete5-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6536,6 +6566,15 @@ target "ibm-symphony-mock" {
   context    = "../docker/ibm-symphony-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-symphony-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-wcm-6735-mock" {
+  name       = "ibm-wcm-6735-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-wcm-6735-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-wcm-6735-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
