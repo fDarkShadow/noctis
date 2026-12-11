@@ -79,6 +79,7 @@ group "default" {
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
+    "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
     "articlefr-mock",
@@ -2226,6 +2227,14 @@ target "arkeia-ava-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arkeia-ava-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arris-docsis-snmp-mock" {
+  name       = "arris-docsis-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arris-docsis-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arris-docsis-snmp-mock:${variant}"]
 }
 
 target "arris-muhttpd-mock" {

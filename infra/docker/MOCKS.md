@@ -244,6 +244,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkeia-ava-mock
 - arkeia/CVE-2014-2846
 
+## arris-docsis-snmp-mock
+- arris/CVE-2014-4863
+
 ## arris-muhttpd-mock
 - arris/CVE-2022-31793
 
