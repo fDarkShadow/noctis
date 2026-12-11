@@ -644,6 +644,7 @@ group "default" {
     "jboss-mock",
     "jboss-on-3737-mock",
     "jenkins-0792-mock",
+    "jenkins-1000068-mock",
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
     "jenkins-cli-mock",
@@ -710,6 +711,7 @@ group "default" {
     "kubernetes-mock",
     "land-down-under-mock",
     "langflow-mock",
+    "lanproxy-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
     "laravel-mock",
@@ -1179,6 +1181,7 @@ group "default" {
     "request-tracker-mock",
     "resin-0281-mock",
     "resin-0399-mock",
+    "resin-2440-mock",
     "reviewpost-mock",
     "rezervi-mock",
     "rips-scanner-mock",
@@ -7367,6 +7370,15 @@ target "jenkins-0792-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jenkins-1000068-mock" {
+  name       = "jenkins-1000068-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-1000068-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-1000068-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jenkins-1000861-mock" {
   name       = "jenkins-1000861-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7952,6 +7964,15 @@ target "langflow-mock" {
   context    = "../docker/langflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/langflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lanproxy-mock" {
+  name       = "lanproxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lanproxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lanproxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12134,6 +12155,15 @@ target "resin-0399-mock" {
   context    = "../docker/resin-0399-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/resin-0399-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "resin-2440-mock" {
+  name       = "resin-2440-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-2440-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-2440-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -2038,6 +2038,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
 
+## jenkins-1000068-mock
+- jenkins/CVE-2018-1000068
+
 ## jenkins-1000861-mock
 - jenkins/CVE-2018-1000861
 
@@ -2242,6 +2245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## langflow-mock
 - langflow/CVE-2025-3248
+
+## lanproxy-mock
+- lanproxy/CVE-2021-3019
 
 ## lantronix-mock
 - lantronix/CVE-2018-12925
@@ -3709,6 +3715,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## resin-0399-mock
 - resin/CVE-2001-0399
+
+## resin-2440-mock
+- resin/CVE-2007-2440
 
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
