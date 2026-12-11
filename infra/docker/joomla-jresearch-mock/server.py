@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mock for CVE-2010-1340 — Joomla! J!Research component (com_jresearch 1.2.2)
 'controller' local file inclusion. Ported alongside the NVT
-2011/gb_joomla_jresearch_mult_vuln.nasl (GPL-2.0-only).
+2011/gb_joomla_com_jresearch_lfi_vuln.nasl (GPL-2.0-only).
 
 The vulnerable component does, in components/com_jresearch/jresearch.php:
 
@@ -50,7 +50,7 @@ HEAD = (
     "<title>Home</title></head><body>\n"
 )
 FOOT = "<div id=\"footer\">Powered by Joomla!</div></body></html>\n"
-COMMENTS = "<div class=\"jresearch\"><h3>Comments</h3><p>No publications yet.</p></div>\n"
+COMMENTS = "<div class=\"jresearch\"><h3>Publications</h3><p>No publications yet.</p></div>\n"
 
 
 class Handler(BaseHTTPRequestHandler):
