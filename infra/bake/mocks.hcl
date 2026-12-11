@@ -1167,6 +1167,7 @@ group "default" {
     "telestar-airmusic-mock",
     "telestar-radio-mock",
     "telnet-mock",
+    "tematres-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
     "terramaster-35665-mock",
@@ -11778,6 +11779,15 @@ target "telnet-mock" {
   context    = "../docker/telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telnet-mock:${variant}"]
+}
+
+target "tematres-mock" {
+  name       = "tematres-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tematres-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tematres-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "terramaster-13329-mock" {
