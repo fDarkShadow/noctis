@@ -2695,6 +2695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ocean12-membership-mock
 - ocean12-membership-manager/CVE-2008-6371
 
+## ocportal-mock
+- ocportal/CVE-2012-1471
+
 ## ocs-inventory-mock
 - ocs-inventory/CVE-2009-2166
 
