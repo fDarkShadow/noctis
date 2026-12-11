@@ -197,6 +197,7 @@ group "default" {
     "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
+    "clicknet-cms-mock",
     "clipbucket-2102-mock",
     "clipbucket-mock",
     "cms-faethon-mock",
@@ -3170,6 +3171,15 @@ target "cleo-mock" {
   context    = "../docker/cleo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cleo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clicknet-cms-mock" {
+  name       = "clicknet-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clicknet-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clicknet-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
