@@ -341,6 +341,7 @@ group "default" {
     "dotcms-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-mock",
+    "douran-portal-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
     "drobo-droboaccess-mock",
@@ -4500,6 +4501,15 @@ target "dotnetnuke-mock" {
   context    = "../docker/dotnetnuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dotnetnuke-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "douran-portal-mock" {
+  name       = "douran-portal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/douran-portal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/douran-portal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
