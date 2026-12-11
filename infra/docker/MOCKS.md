@@ -2788,6 +2788,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nette-mock
 - nette/CVE-2020-15227
 
+## netwave-mock
+- netwave/CVE-2018-11653
+
 ## netwin-webnews-mock
 - netwin-webnews/CVE-2002-0290
 
