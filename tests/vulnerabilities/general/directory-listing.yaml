@@ -1,0 +1,114 @@
+# Directory listing / indexing enabled on a web server.
+# Ported in spirit from OpenVAS 2015/sw_directory_listing.nasl (GPL-2.0-only); the
+# probe is the same GET <dir>/ and the same listing markers, run over a fixed list of
+# common directories instead of directories found by an earlier crawl.
+#
+# A directory is reported only when the reply is a 200 whose body is an auto-generated
+# index page (Apache/nginx/lighttpd "Index of /x", Python/Node "Directory listing for /x",
+# IIS "[To Parent Directory]", Jetty "Directory: /x") — never on the request path
+# merely being echoed. A random absent directory is fetched first: when it answers 200
+# with a listing marker too (catch-all / echo server), nothing is reported.
+uid: 9a1c7e52-3b84-4d0f-a6e9-0c5d7f2b8e14
+name: "Directory listing enabled"
+description: >-
+  Requests the web root and a list of common directories (/icons/, /images/, /img/,
+  /uploads/, /files/, /backup/, /backups/, /css/, /js/, /static/, /assets/, /docs/,
+  /pub/, /logs/, /tmp/) and reports each one whose 200 reply is an automatically
+  generated directory index: an "Index of /path" or "Directory listing for /path"
+  heading, an IIS "[To Parent Directory]" link, or a Jetty "Directory: /path" title
+  and heading. A random absent directory is requested first, and a directory is
+  skipped when that control also answers with a listing marker, so catch-all servers
+  and pages that echo the requested path report nothing. The listing may be intended
+  for some directories, so the finding asks for a manual review.
+category: exposure
+cves: [CVE-1999-0569, CVE-2023-37599, CVE-2024-1076]
+cvss: 6.5  # NVD secondary (CNA) score of CVE-2024-1076; CVE-2023-37599 is 7.5
+severity: medium
+confidence_base: 0.50
+tags: [http, exposure, directory-listing, recon]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: control-name
+    action: script
+    store_as: ctl
+    code: |
+      "noctis-" + rand_hex(8)
+
+  - id: init-control
+    action: set_var
+    var_name: control
+    var_value: {status: 0, body: ""}
+
+  - id: control-probe
+    action: http_request
+    method: GET
+    path: "/{{ctl}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: control
+
+  - id: init-probe
+    action: set_var
+    var_name: dir_response
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - {dir: "/"}
+        - {dir: "/icons/"}
+        - {dir: "/images/"}
+        - {dir: "/img/"}
+        - {dir: "/uploads/"}
+        - {dir: "/files/"}
+        - {dir: "/backup/"}
+        - {dir: "/backups/"}
+        - {dir: "/css/"}
+        - {dir: "/js/"}
+        - {dir: "/static/"}
+        - {dir: "/assets/"}
+        - {dir: "/docs/"}
+        - {dir: "/pub/"}
+        - {dir: "/logs/"}
+        - {dir: "/tmp/"}
+
+  - id: probe-dir
+    action: http_request
+    method: GET
+    path: "{{item.dir}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: dir_response
+
+  # hit: this directory answers with a generated index AND the random control does not.
+  - id: check-dir
+    action: script
+    store_as: hit
+    code: |
+      let listing = "(?i)(>(Directory listing|Index) (for|of) /[^<]*<|<TITLE>Directory: /[^<]*</TITLE>[\\s\\S]*<H1[^>]*>Directory: /|>\\[To Parent Directory\\]<)";
+      let body = if type_of(dir_response.body) == "string" { dir_response.body } else { "" };
+      let cbody = if type_of(control.body) == "string" { control.body } else { "" };
+      let seen = dir_response.status == 200 && ereg(listing, body);
+      let catch_all = control.status == 200 && ereg(listing, cbody);
+      seen && !catch_all
+
+  - id: report
+    action: match
+    source: item.dir
+    pattern: ".+"
+    condition: "hit == true"
+    on_match:
+      finding:
+        title: "Directory listing enabled: {{item.dir}}"
+        description: "GET {{item.dir}} returns an automatically generated directory index, so the names of the files in that directory are visible to anyone. Review manually whether the listing is intended."
+        remediation: "Disable directory indexing (Apache: Options -Indexes; nginx: autoindex off; IIS: disable Directory Browsing) or add an index document to the directory."
+        severity: medium
+        confidence_delta: 0.20
+        qod: 70
+        evidence: "GET {{item.dir}} → 200 with a directory index page; random control /{{ctl}}/ → {{control.status}} without one"

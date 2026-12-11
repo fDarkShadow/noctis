@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Also serves CVE-2020-5733/5732 (Data Exchange export/import reachable without login).
 # Mock for CVE-2018-19276 (OpenMRS REST Web Services XStream deserialization, pre-auth).
 #
 # Emulates OpenMRS under the /openmrs Tomcat context (OPENMRS_CONTEXT, "" = root
@@ -136,9 +137,25 @@ class Handler(BaseHTTPRequestHandler):
                         "<script>var returnUrl = '" + ret + "';</script>"
                         "OpenMRS Platform</body></html>", "text/html")
 
+    def _login_redirect(self):
+        body = b""
+        self.send_response(302)
+        self.send_header("Location", CONTEXT + "/login.htm")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         if urllib.parse.urlsplit(self.path).path == CONTEXT + "/coreapps/mergeVisits.page":
             self._merge_visits()
+        elif urllib.parse.urlsplit(self.path).path == CONTEXT + "/module/dataexchange/import.form":
+            # CVE-2020-5732: vulnerable serves the import form without login.
+            if VULN_MODE:
+                self._send(200, "<html><head><title>Data Exchange - Import</title></head><body>"
+                                "<form method=\"post\" enctype=\"multipart/form-data\">"
+                                "<input type=\"file\" name=\"file\"/></form></body></html>", "text/html")
+            else:
+                self._login_redirect()
         elif REST_RE.match(self.path):
             self._send(401, UNAUTH_ERROR)
         elif self.path.rstrip("/") == CONTEXT or self.path.startswith(CONTEXT + "/login"):
@@ -151,6 +168,13 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0) or 0)
         body = self.rfile.read(length) if length else b""
         ct = (self.headers.get("Content-Type", "") or "").lower()
+        if urllib.parse.urlsplit(self.path).path == CONTEXT + "/module/dataexchange/export.form":
+            # CVE-2020-5733: vulnerable exports concept data without login.
+            if VULN_MODE:
+                self._send(201, '{"concept":[{"concept_id":1,"concept_datatype_id":4,"retired":0}]}')
+            else:
+                self._login_redirect()
+            return
         if not REST_RE.match(self.path):
             self._send(404, "<html><body>HTTP Status 404 - Not Found</body></html>", "text/html")
             return
