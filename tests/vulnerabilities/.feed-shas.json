@@ -1118,6 +1118,7 @@
   "phptraverse/CVE-2009-4085.yaml": "3ca5167bc76025d0f591e7eafc4c52a22a23e0bf6093d228ac633820e8aed65e",
   "phptroubleticket/CVE-2010-1089.yaml": "cb99be2254b9cd469ae10574a383684f52bff7076e90971a275dc41a1e0914bc",
   "phpunit/CVE-2017-9841.yaml": "a4d8b5f8bda28b06b747104b703ac45076f077b1c524b5f4445dea6efbacede7",
+  "phpunity-newsmanager/CVE-2010-0799.yaml": "240eed23de83a338b6c9e9d920047d8835c785a83e6b0e34987d60facfa3b32b",
   "phpwebgallery/CVE-2008-4591.yaml": "c2ac137b7189bd3b0b5695c83a2d997107efd1ddad8817fa6b807379439b74e3",
   "phpwebgallery/CVE-2008-4702.yaml": "716146a35b9e683289fb1a72551d006fe8f24c5ef100700ba491bef1657cc6ef",
   "phpwebthings/CVE-2006-6042.yaml": "faaac77e5524c3be31b8717af38d9d5bf3e74942183797d5e10b59982fc90b76",

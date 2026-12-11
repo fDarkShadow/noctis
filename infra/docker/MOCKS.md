@@ -3122,6 +3122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpunit-mock
 - phpunit/CVE-2017-9841
 
+## phpunity-newsmanager-mock
+- phpunity-newsmanager/CVE-2010-0799
+
 ## phpwebgallery-mock
 - phpwebgallery/CVE-2008-4591
 - phpwebgallery/CVE-2008-4702
