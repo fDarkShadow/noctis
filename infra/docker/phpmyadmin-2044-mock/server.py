@@ -43,7 +43,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if MODE == "static":
-            self._send(200, "<html><body>Docs: <b>Fatal error</b>:  see the manual page for "
+            self._send(200, "<html><body>Docs: <b>Fatal error</b>:  Class not found in "
                             "libraries/sql-parser/autoload.php</body></html>")
         elif path == DIR + "/libraries/sql-parser/autoload.php":
             self._send(200, ERROR if MODE == "vuln" else "")
