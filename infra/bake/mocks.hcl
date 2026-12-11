@@ -497,6 +497,7 @@ group "default" {
     "ibm-symphony-mock",
     "iboutique-mock",
     "ibproarcade-mock",
+    "icewarp-webmail-mock",
     "icingaweb2-mock",
     "idealbb-mock",
     "igss-dataserver-mock",
@@ -5792,6 +5793,15 @@ target "ibproarcade-mock" {
   context    = "../docker/ibproarcade-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibproarcade-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icewarp-webmail-mock" {
+  name       = "icewarp-webmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icewarp-webmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icewarp-webmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
