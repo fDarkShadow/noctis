@@ -1001,6 +1001,7 @@ group "default" {
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
+    "pentaho-6940-mock",
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
@@ -10493,6 +10494,15 @@ target "pentaho-5099-mock" {
   context    = "../docker/pentaho-5099-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pentaho-5099-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pentaho-6940-mock" {
+  name       = "pentaho-6940-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pentaho-6940-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pentaho-6940-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
