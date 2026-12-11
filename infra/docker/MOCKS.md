@@ -2034,6 +2034,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - kodi/CVE-2017-5982
 
 ## koha-mock
+- koha/CVE-2011-4715
 - koha/CVE-2014-1922
 
 ## kolibri-mock
