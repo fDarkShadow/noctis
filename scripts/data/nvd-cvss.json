@@ -490,6 +490,8 @@
   "CVE-2011-0506": {"primary":[],"secondary":[]},
   "CVE-2010-0983": {"primary":[],"secondary":[]},
   "CVE-2009-2557": {"primary":[],"secondary":[]},
+  "CVE-2004-0302": {"primary":[],"secondary":[]},
+  "CVE-2004-0303": {"primary":[],"secondary":[]},
   "CVE-2009-2618": {"primary":[],"secondary":[]},
   "CVE-2009-2762": {"primary":[],"secondary":[]},
   "CVE-2009-2765": {"primary":[],"secondary":[]},

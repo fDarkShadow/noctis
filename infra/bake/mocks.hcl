@@ -1073,6 +1073,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
+    "owls-mock",
     "owncloud-2269-mock",
     "owncloud-5606-mock",
     "owncloud-graphapi-mock",
@@ -11275,6 +11276,15 @@ target "outreach-project-tool-mock" {
   context    = "../docker/outreach-project-tool-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/outreach-project-tool-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "owls-mock" {
+  name       = "owls-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owls-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owls-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
