@@ -793,6 +793,7 @@
   "leaguemanager/CVE-2013-1852.yaml": "7295d1ba2357b21e7f7e2f272e7e623e229b984ed2d66261208e03d5068ce586",
   "lexmark-mve/CVE-2014-8741.yaml": "9d95ddf9e166aedcfe4f7c8045da2224cb9ec38f6c5f2a6295adaf429f1f48a7",
   "lexmark/CVE-2021-44736.yaml": "e1f3783046f517ca5800a2623048cbc9ec439b04a2db9b3c95ed14225e213a93",
+  "libupnp/CVE-2016-6255.yaml": "5d9953df45ff532a97cefeff2e8f1abbe4f23b28defa4df371d08a399f029528",
   "liferay/CVE-2020-7961.yaml": "a1b963d159f2b056725eb7ffdfec02af5bafc1f5261d11b33e3f816471c09a59",
   "lightneasy/lightneasy-login-sqli.yaml": "793829c5e5f9f95f7f22ce532fd670e155b02c84a6b3c82b891a52a8fa0bc6ee",
   "lightopencms/CVE-2009-2223.yaml": "b07f44485cd8cd3a16a7df1ce403c31a67a3cb976bc4c130f830e5c71243eb90",

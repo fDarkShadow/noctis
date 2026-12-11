@@ -697,6 +697,7 @@ group "default" {
     "leaguemanager-mock",
     "lexmark-mock",
     "lexmark-mve-mock",
+    "libupnp-mock",
     "liferay-mock",
     "lightneasy-mock",
     "lightopencms-mock",
@@ -7771,6 +7772,15 @@ target "lexmark-mve-mock" {
   context    = "../docker/lexmark-mve-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lexmark-mve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "libupnp-mock" {
+  name       = "libupnp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/libupnp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/libupnp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
