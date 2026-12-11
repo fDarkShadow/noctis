@@ -1416,6 +1416,7 @@ group "default" {
     "wp-cm-download-manager-mock",
     "wp-contus-video-gallery-mock",
     "wp-cp-multiview-calendar-mock",
+    "wp-custom-pages-mock",
     "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
     "wp-forum-server-1047-mock",
@@ -14122,6 +14123,15 @@ target "wp-cp-multiview-calendar-mock" {
   context    = "../docker/wp-cp-multiview-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cp-multiview-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-custom-pages-mock" {
+  name       = "wp-custom-pages-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-custom-pages-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-custom-pages-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
