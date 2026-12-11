@@ -416,6 +416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bitweaver-5086-mock
 - bitweaver/CVE-2010-5086
 
+## bitweaver-5192-mock
+- bitweaver/CVE-2012-5192
+
 ## bitweaver-mock
 - bitweaver/bitweaver-boards-rss-traversal-write
 

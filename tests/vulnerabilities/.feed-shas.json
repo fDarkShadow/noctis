@@ -144,6 +144,7 @@
   "bigtree/CVE-2013-4879.yaml": "5cac9a8e128c7ccfb282dd97361ff19447e3d177e8f43c0d97e15687a9c253f3",
   "bisonftp/CVE-2015-7602.yaml": "2d11c489d090a533cdc2240db66319fa187b701a827188010b099f31e912d7fc",
   "bitweaver/CVE-2010-5086.yaml": "2bc22a34cdc967d6a82a68ba3f6ffbb912e2b399636f39726e982325fa387f49",
+  "bitweaver/CVE-2012-5192.yaml": "f11677809e9da209f246131e23561bf24721781cfabec43d358f16623878885a",
   "bitweaver/bitweaver-boards-rss-traversal-write.yaml": "4824b8b32ed647314794a6461adc04644d24558fef248ed4f6db9c858fee9eca",
   "bizdb/CVE-2000-0287.yaml": "e993407865b771fd99e502560b55b5c0cdc5ef5f95afd0da91dbe0886cefebaa",
   "blackboard-newsboard/CVE-2004-1582.yaml": "8e806a868880ccaa50bea90380bc34bb69ee2929f37dad469eb5439f64c3862c",
