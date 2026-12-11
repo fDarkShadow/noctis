@@ -99,6 +99,7 @@
   "asaancart/asaancart-smarty-ajax.yaml": "a19f822647a2325d463b562ba7cfb31c6a13d9328796c31c1e1cc5d50acab2dd",
   "asp-inline-calendar/CVE-2005-1481.yaml": "31b075b5f018124598b75c24253e4facced7bbd0a8295c7da3d505423b291264",
   "aspen/CVE-2013-2619.yaml": "83d79ea3489e00b864283d9de9d6da884cd65ebcceb452ba1edace1bda87e78c",
+  "aspjar-guestbook/CVE-2005-0423.yaml": "4b407178b5b57c82acab48c52886ca4ea0dba502ebe5f2adb72b6c4aa3d6abef",
   "aspupload/CVE-2001-0938.yaml": "8a6b8a6c39b1ffc0db1811c8afd11196bb4c9f7e848803493127323be447b887",
   "asterisk/CVE-2011-2536.yaml": "b2ab5bf0834b1bb3b72a1bfab231ae463d6fc42c8080ed07ab75411d72f85f77",
   "astium/CVE-2013-10043.yaml": "0e4b45f6aaba63c675705623d9a17f3dcd5976dcdd7e52c2eb6597aa004fc077",
