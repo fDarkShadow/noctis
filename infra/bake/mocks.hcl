@@ -1578,6 +1578,7 @@ group "default" {
     "zookeeper-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
+    "zte-zxdsl-16953-mock",
     "zte-zxdsl-mock",
     "zte-zxhn-mock",
     "zte-zxv10-4019-mock",
@@ -15657,6 +15658,15 @@ target "zte-f460-f660-mock" {
   context    = "../docker/zte-f460-f660-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zte-f460-f660-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zte-zxdsl-16953-mock" {
+  name       = "zte-zxdsl-16953-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zte-zxdsl-16953-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zte-zxdsl-16953-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
