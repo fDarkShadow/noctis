@@ -2576,6 +2576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-awk-8725-mock
 - moxa-awk/CVE-2016-8725
 
+## moxa-awk-mock
+- moxa-awk/CVE-2016-8722
+
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
 
@@ -3315,6 +3318,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyadmin-2038-mock
 - phpmyadmin/CVE-2016-2038
+
+## phpmyadmin-2044-mock
+- phpmyadmin/CVE-2016-2044
 
 ## phpmyadmin-2505-mock
 - phpmyadmin/CVE-2011-2505
