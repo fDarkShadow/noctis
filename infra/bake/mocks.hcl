@@ -732,6 +732,7 @@ group "default" {
     "jv2-folder-gallery-mock",
     "kace-mock",
     "kaltura-mock",
+    "kayako-mock",
     "kentico-10068-mock",
     "kentico-mock",
     "kibana-mock",
@@ -8209,6 +8210,15 @@ target "kaltura-mock" {
   context    = "../docker/kaltura-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kaltura-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kayako-mock" {
+  name       = "kayako-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kayako-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kayako-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
