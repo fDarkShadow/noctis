@@ -1453,6 +1453,7 @@ group "default" {
     "wp-contus-video-gallery-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-custom-pages-mock",
+    "wp-download-shortcode-mock",
     "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
     "wp-forum-server-1047-mock",
@@ -14492,6 +14493,15 @@ target "wp-custom-pages-mock" {
   context    = "../docker/wp-custom-pages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-custom-pages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-download-shortcode-mock" {
+  name       = "wp-download-shortcode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-download-shortcode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-download-shortcode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
