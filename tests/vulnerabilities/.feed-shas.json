@@ -930,6 +930,7 @@
   "mantisbt/upgrade-unattended-db-type.yaml": "3553597ddb40ef06829ebaa81ca3d11afb7930f80335a098a464301a07525adb",
   "matt-wright-guestbook/CVE-1999-1053.yaml": "80b3179d911778e8459724c36b429ec52db88041470dea4f27151b92465647db",
   "maygion/CVE-2013-1604.yaml": "217c50927eda627743c52607f1f46fe9c8e30710c97034ac9177a5dcbbcfc488",
+  "mcafee-mycio/CVE-2001-1144.yaml": "18166898a43e6ac9dbe2365a46857ceb6cf38b2e0d8e10d52f7aca79001945f9",
   "mcshoutbox/mcshoutbox-multiple-vulns.yaml": "ad9ca164acef9b68f53134e65e39cb7f09ec2fcacbaa46f8975e46aaffce5337",
   "mdpro/CVE-2009-2618.yaml": "98895d0a49608ec1467a33e770b5375f2ea7e40a44a0a269bfebc18ef85b1887",
   "measuresoft-scadapro/scadapro-service-multiple-vulns.yaml": "59688fbaa4ace422b50c2f947e30c11e35d1612a08a106c37f348e3cb4fc0579",
