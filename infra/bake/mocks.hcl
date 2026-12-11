@@ -324,6 +324,7 @@ group "default" {
     "datum-psm-mock",
     "db2-monitoring-console-mock",
     "dbman-mock",
+    "dcshop-mock",
     "dd-wrt-mock",
     "deepofix-mock",
     "delegate-mock",
@@ -4552,6 +4553,15 @@ target "dbman-mock" {
   context    = "../docker/dbman-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dbman-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dcshop-mock" {
+  name       = "dcshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dcshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dcshop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

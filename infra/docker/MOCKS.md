@@ -1010,6 +1010,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dbman-mock
 - dbman/CVE-2000-0381
 
+## dcshop-mock
+- dcshop/CVE-2001-0821
+
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
