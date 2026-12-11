@@ -4,6 +4,7 @@
 RCBLOG_MODE:
   vuln      /blog/index.php?post=<path> reads the file, ../ allowed
   patched   post confined to the posts dir (default): "<post> not found."
+  RCBLOG_DIR  install dir (default /blog; "" serves the web root)
   catchall  every post value prints a password-line div (honeypot)
 """
 import os
@@ -12,6 +13,7 @@ from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("RCBLOG_MODE", "patched")
+BASE = os.environ.get("RCBLOG_DIR", "/blog")  # install dir; "" = web root
 FOOT = '<div class="foot">powered by <a href="http://www.fluffington.com/">RCBlog</a> 1.03</div>'
 HASH = "5f4dcc3b5aa765d61d8327deb882cf99\t098f6bcd4621d373cade4e832627b4f6"
 
@@ -37,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlsplit(self.path)
-        if u.path not in ("/blog/index.php", "/blog/"):
+        if u.path not in (BASE + "/index.php", BASE + "/"):
             return self._send(404, "<h1>Not Found</h1>")
         q = parse_qs(u.query).get("post", [None])[0]
         if q is None:

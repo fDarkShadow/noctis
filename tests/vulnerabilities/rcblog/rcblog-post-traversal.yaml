@@ -59,6 +59,11 @@ steps:
       var: dir
       over: ["", "/rcblog", "/blog"]
 
+  - id: init-gate
+    action: set_var
+    var_name: is_rcblog
+    var_value: false
+
   - id: init-ctl
     action: set_var
     var_name: ctl
