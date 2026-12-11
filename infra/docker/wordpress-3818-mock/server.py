@@ -8,7 +8,7 @@
 #
 # WORDPRESS_MODE
 #   vuln    : the error is shown.
-#   patched : errors hidden / errors hidden — empty 200.
+#   patched : errors hidden — empty 200.
 #   static  : every path echoes the error text inside a body that does NOT
 #             name wp-admin/includes/user.php in the "in <b>..</b>" fragment.
 # WORDPRESS_DIR
