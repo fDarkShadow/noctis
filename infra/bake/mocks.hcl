@@ -1211,6 +1211,7 @@ group "default" {
     "rstatd-mock",
     "rsync-mock",
     "rtwebalbum-mock",
+    "ruby-cgi-mock",
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
     "rusersd-mock",
@@ -12446,6 +12447,15 @@ target "rtwebalbum-mock" {
   context    = "../docker/rtwebalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rtwebalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ruby-cgi-mock" {
+  name       = "ruby-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruby-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruby-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
