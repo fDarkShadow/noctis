@@ -124,10 +124,10 @@ described in the [REST API guide](https://noctis-scanner.dev/usage.html).
 
 ## What it detects
 
-**<!-- feed-stats:feeds -->1635<!-- /feed-stats --> vulnerability tests** in
-<!-- feed-stats:products -->1030<!-- /feed-stats --> product directories:
-<!-- feed-stats:cve_feeds -->1588<!-- /feed-stats --> CVE detections covering
-**<!-- feed-stats:cves -->2225<!-- /feed-stats --> distinct CVEs**, plus
+**<!-- feed-stats:feeds -->1671<!-- /feed-stats --> vulnerability tests** in
+<!-- feed-stats:products -->1050<!-- /feed-stats --> product directories:
+<!-- feed-stats:cve_feeds -->1624<!-- /feed-stats --> CVE detections covering
+**<!-- feed-stats:cves -->2266<!-- /feed-stats --> distinct CVEs**, plus
 <!-- feed-stats:nocve_feeds -->47<!-- /feed-stats --> misconfiguration and exposure checks.
 
 They cover headline CVEs (Apache, Confluence, F5 BIG-IP, Fortinet, Ivanti, Citrix, VMware,

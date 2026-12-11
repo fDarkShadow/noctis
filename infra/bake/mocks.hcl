@@ -1084,6 +1084,7 @@ group "default" {
     "risearch-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
+    "rstatd-mock",
     "rsync-mock",
     "rtwebalbum-mock",
     "ruby-webrick-mock",
@@ -11142,6 +11143,15 @@ target "roundcube-mock" {
   context    = "../docker/roundcube-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roundcube-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rstatd-mock" {
+  name       = "rstatd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rstatd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rstatd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
