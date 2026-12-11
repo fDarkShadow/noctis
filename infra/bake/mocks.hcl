@@ -488,6 +488,7 @@ group "default" {
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "family-connections-mock",
+    "faqmanager-mock",
     "feng-office-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
@@ -6023,6 +6024,15 @@ target "family-connections-mock" {
   context    = "../docker/family-connections-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/family-connections-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "faqmanager-mock" {
+  name       = "faqmanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/faqmanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/faqmanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
