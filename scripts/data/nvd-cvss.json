@@ -1954,5 +1954,7 @@
   "CVE-2013-3060": {"primary":[],"secondary":[]},
   "CVE-2000-0381": {"primary":[],"secondary":[]},
   "CVE-2009-0753": {"primary":[],"secondary":[]},
-  "CVE-2010-1587": {"primary":[],"secondary":[]}
+  "CVE-2010-1587": {"primary":[],"secondary":[]},
+  "CVE-2009-4490": {"primary":[],"secondary":[]},
+  "CVE-2009-4491": {"primary":[],"secondary":[]}
 }

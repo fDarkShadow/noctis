@@ -1221,6 +1221,7 @@ group "default" {
     "textor-listrec-mock",
     "tftgallery-mock",
     "thinkphp-20062-mock",
+    "thttpd-4490-mock",
     "thttpd-mock",
     "tiger-dms-mock",
     "tikiwiki-0911-mock",
@@ -12319,6 +12320,15 @@ target "thinkphp-20062-mock" {
   context    = "../docker/thinkphp-20062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thinkphp-20062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thttpd-4490-mock" {
+  name       = "thttpd-4490-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thttpd-4490-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thttpd-4490-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
