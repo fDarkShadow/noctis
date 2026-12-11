@@ -1342,6 +1342,7 @@
   "scrutinizer/CVE-2012-3951.yaml": "29086681b35bd1ae93fe977da84b8c7d93ef8e45c2d413210f20bd8c8af5ed44",
   "scrutinizer/scrutinizer-uploader-file-upload.yaml": "5323b0b01af14859b63abf6e20eacc3819d5f5f135ff1a486437d719fe74aeee",
   "seagate-blackarmor/seagate-blackarmor-backupmgt-rce.yaml": "0cd3f0b5f169d361eec5f9c82aad3641ae5bf7bac75b710b120098e032b1a895",
+  "seagate-personal-cloud/CVE-2017-18263.yaml": "41798b916d1ca070bc4e917b27544616d6824c8b3bd319ea2ecbb20ebe53693f",
   "seagull/CVE-2010-3212.yaml": "2ccd8ae2479cecdd0854d0d8365dc37c6fdb3dca6d5821260c4a44dd1e522bcb",
   "searchblox/CVE-2013-3597.yaml": "c723cbde7ee27972afd3383fbdd57a174997306cc489b48d3a4b2bc6556e4d79",
   "segue-cms/CVE-2006-5497.yaml": "b04c8813374768b27c7f261f7a8aac52f040a2aa4160eb402c67f70c4c51eefd",

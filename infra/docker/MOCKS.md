@@ -3765,6 +3765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagate-blackarmor-mock
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
 
+## seagate-personal-cloud-18263-mock
+- seagate-personal-cloud/CVE-2017-18263
+
 ## seagull-mock
 - seagull/CVE-2010-3212
 
