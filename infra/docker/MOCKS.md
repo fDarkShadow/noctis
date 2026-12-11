@@ -1260,6 +1260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elearning-server-mock
 - elearning-server/CVE-2012-2923
 
+## electro-industries-12921-mock
+- electro-industries/CVE-2018-12921
+
 ## elfinder-26960-mock
 - elfinder/CVE-2022-26960
 
