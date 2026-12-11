@@ -317,6 +317,7 @@ group "default" {
     "datatrack-mock",
     "datum-psm-mock",
     "db2-monitoring-console-mock",
+    "db4web-mock",
     "dbman-mock",
     "dd-wrt-mock",
     "deepofix-mock",
@@ -4480,6 +4481,15 @@ target "db2-monitoring-console-mock" {
   context    = "../docker/db2-monitoring-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/db2-monitoring-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "db4web-mock" {
+  name       = "db4web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/db4web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/db4web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
