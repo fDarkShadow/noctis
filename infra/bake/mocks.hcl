@@ -240,6 +240,7 @@ group "default" {
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmsqlite-mock",
+    "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
     "codesys-mock",
@@ -3794,6 +3795,15 @@ target "cmsqlite-mock" {
   context    = "../docker/cmsqlite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cmsqlite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cobalt-qube-webmail-mock" {
+  name       = "cobalt-qube-webmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cobalt-qube-webmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cobalt-qube-webmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
