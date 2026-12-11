@@ -3670,6 +3670,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rconfig-mock
 - rconfig/CVE-2019-16662
 - rconfig/CVE-2020-10220
+- rconfig/CVE-2020-9425
 
 ## rconfig-sqli-mock
 - rconfig/rconfig-search-sqli
