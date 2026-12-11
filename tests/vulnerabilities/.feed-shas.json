@@ -378,6 +378,7 @@
   "elasticsearch/CVE-2014-3120.yaml": "bd2be0e5ed4e34fd77951a06903bda6aefd8674170568825ed8237b13e10641b",
   "elasticsearch/CVE-2015-1427.yaml": "fe3d4ba0b134087788c13c66d6c80ecb69e1c5295377454ea9e4e35170d3ac47",
   "elearning-server/CVE-2012-2923.yaml": "5fbcc31daff4206013fd476d1046f77cd807de68106a63a5b56da95e28ce5a8a",
+  "elfinder/CVE-2022-26960.yaml": "d45d8ae99ba3f2ee87bedf76226e8f104a783c898d316ee5f3b0be2f4949a09d",
   "elite-bulletin-board/CVE-2012-5874.yaml": "5e571fbebb45dfe693866385eb73d304cf7441d92ba59c13df2d8c612d40067e",
   "elitecms/CVE-2008-4046.yaml": "3c6565d9130bf632ca719acbf1be0637a0228e1157e8473aff7816171193684b",
   "elog/elog-config-file-disclosure.yaml": "cd30c62399da14945923a4b3328512b4dbdc270902e351a5cd4b5facc637d401",
