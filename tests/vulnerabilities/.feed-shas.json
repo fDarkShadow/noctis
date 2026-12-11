@@ -251,6 +251,7 @@
   "cisco-vsm/CVE-2013-3429.yaml": "79a9774104b953ed227b3c5bbbae535eab40ae49ddb61e640ff2126328112500",
   "cisco-wsma/CVE-2023-20198.yaml": "37d4c5adf4df511712e3d40bfec8e5b3f3458172f87c3ee38e97ef18aa9d3391",
   "citrix-nfuse/CVE-2002-0504.yaml": "c729fe5086ec4027e9b35c2f59a7dcef4ac9c019192e7a25db6021818ec772dc",
+  "citrusdb/CVE-2005-0229.yaml": "e6d3d9ae826f703c4372508c6a7aebab681b0683c3345f6121c9e239fabd7da6",
   "civicrm/CVE-2013-5957.yaml": "c142bb0a4555acf9f62790ff1cb07cde0d438e12c57b1acedd0b8a725577f717",
   "clanlite/clanlite-calendrier-xss-profil-sqli.yaml": "31ab05f8ab8b841e1d1a2c39138c45f7b4d94938f3046fde1f9a2f821db5c412",
   "clearsite/CVE-2009-3306.yaml": "d4f5f2be0279fdef10151896715c1cc6fb6da1e8cbf7df94dccd43fd640850fb",
