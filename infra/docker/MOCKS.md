@@ -226,6 +226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
+## apache-tika-mock
+- apache-tika/CVE-2015-3271
+
 ## apache-tiles-mock
 - apache-tiles/CVE-2009-1275
 
@@ -2207,6 +2210,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lexmark-mve-mock
 - lexmark-mve/CVE-2014-8741
 
+## libupnp-mock
+- libupnp/CVE-2016-6255
+
 ## liferay-mock
 - liferay/CVE-2020-7961
 
@@ -3304,6 +3310,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-5159-mock
 - phpmyadmin/CVE-2012-5159
 
+## phpmyadmin-8669-mock
+- phpmyadmin/CVE-2015-8669
+
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
 
@@ -4198,6 +4207,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
+## tls-sweet32-mock
+- general/tls-sweet32-ciphers
+
 ## tomatocart-mock
 - tomatocart/CVE-2012-5907
 - tomatocart/CVE-2014-3830
@@ -4649,6 +4661,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-duplicator-17207-mock
 - wordpress/CVE-2018-17207
+
+## wp-easycart-4942-mock
+- wordpress/CVE-2014-4942
 
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213

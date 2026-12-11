@@ -73,6 +73,7 @@ group "default" {
     "apache-httpd-3368-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
+    "apache-tika-mock",
     "apache-tiles-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
@@ -698,6 +699,7 @@ group "default" {
     "leaguemanager-mock",
     "lexmark-mock",
     "lexmark-mve-mock",
+    "libupnp-mock",
     "liferay-mock",
     "lightneasy-mock",
     "lightopencms-mock",
@@ -1051,6 +1053,7 @@ group "default" {
     "phpmyadmin-4481-mock",
     "phpmyadmin-5097-mock",
     "phpmyadmin-5159-mock",
+    "phpmyadmin-8669-mock",
     "phpmyadmin-mock",
     "phpmyagenda-mock",
     "phpmydirectory-mock",
@@ -1334,6 +1337,7 @@ group "default" {
     "tinx-cms-mock",
     "tinybb-mock",
     "tinyweb-mock",
+    "tls-sweet32-mock",
     "tomatocart-mock",
     "tomcat-0682-mock",
     "tomcat-12615-mock",
@@ -1479,6 +1483,7 @@ group "default" {
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
     "wp-duplicator-17207-mock",
+    "wp-easycart-4942-mock",
     "wp-file-manager-25213-mock",
     "wp-forum-server-1047-mock",
     "wp-gde-mock",
@@ -2202,6 +2207,15 @@ target "apache-modssl-mock" {
   context    = "../docker/apache-modssl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-modssl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-tika-mock" {
+  name       = "apache-tika-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-tika-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-tika-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7787,6 +7801,15 @@ target "lexmark-mve-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "libupnp-mock" {
+  name       = "libupnp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/libupnp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/libupnp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "liferay-mock" {
   name       = "liferay-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10939,6 +10962,15 @@ target "phpmyadmin-5159-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyadmin-8669-mock" {
+  name       = "phpmyadmin-8669-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-8669-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-8669-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyadmin-mock" {
   name       = "phpmyadmin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13455,6 +13487,15 @@ target "tinyweb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tls-sweet32-mock" {
+  name       = "tls-sweet32-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tls-sweet32-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tls-sweet32-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tomatocart-mock" {
   name       = "tomatocart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14750,6 +14791,15 @@ target "wp-duplicator-17207-mock" {
   context    = "../docker/wp-duplicator-17207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-duplicator-17207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-easycart-4942-mock" {
+  name       = "wp-easycart-4942-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-easycart-4942-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-easycart-4942-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
