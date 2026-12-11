@@ -423,6 +423,7 @@ group "default" {
     "ezpublish-mock",
     "f3site-mock",
     "family-connections-mock",
+    "feng-office-mock",
     "file-read-honeypot-mock",
     "finger-mock",
     "fishcart-mock",
@@ -5247,6 +5248,15 @@ target "family-connections-mock" {
   context    = "../docker/family-connections-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/family-connections-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "feng-office-mock" {
+  name       = "feng-office-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feng-office-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feng-office-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
