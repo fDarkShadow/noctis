@@ -9,6 +9,11 @@ FINGER_MODE:
   fixed    - a finger daemon without the bug: "0" is an unknown login
   dumpall  - answers every query with the same account list (no CVE-1999-0197:
              the random-login control must rule it out)
+  cfingerd - cfingerd 1.2.2 (CVE-1999-0259): the "search.<pattern>" query lists
+             every matching account; a pattern matching nothing gets "No matches"
+  cffixed  - cfingerd without the search listing: "search.**" is an unknown user
+  cfdump   - answers every query with a "Username" account table (the random
+             search pattern control must rule it out)
 """
 import os, socket, threading
 MODE = os.environ.get("FINGER_MODE", "patched")
@@ -34,6 +39,19 @@ UNUSED = (b"Login       Name               TTY         Idle    When    Where\r\n
           b"noaccess No Access User                     < .  .  .  . >\r\n"
           b"guest    Guest account                      < .  .  .  . >\r\n")
 
+CFLIST = (b"Finger search results:\r\n"
+          b"Username    Name                 Shell\r\n"
+          b"root        root                 /bin/bash\r\n"
+          b"daemon      daemon               /usr/sbin/nologin\r\n"
+          b"admin       Administrator        /bin/bash\r\n")
+
+def cf_reply(q):
+    if MODE == "cfdump":
+        return CFLIST
+    if MODE == "cfingerd" and q.startswith(b"search."):
+        return CFLIST if q[7:] in (b"**", b"*") else b"No matches found.\r\n"
+    return b"finger: " + q + b": no such user.\r\n"
+
 def reply_for(q):
     """Reply of the CVE-1999-0197 modes to query line q (bytes, CRLF stripped)."""
     if MODE == "dumpall":
@@ -53,6 +71,8 @@ def handle(c):
         q = f.readline().strip()  # query line
         if VULN:
             c.sendall(INFO)
+        elif MODE in ("cfingerd", "cffixed", "cfdump"):
+            c.sendall(cf_reply(q))
         elif MODE in ("unused0", "fixed", "dumpall"):
             c.sendall(reply_for(q))
         # patched: finger disabled -> send nothing
