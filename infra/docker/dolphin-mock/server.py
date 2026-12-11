@@ -5,7 +5,7 @@
 #
 # DOLPHIN_MODE
 #   vuln    : the script prints the require_once fatal error (200); other URLs 404.
-#   patched : the script answers 403 / empty page, no error text.
+#   patched : the script answers an empty 200 page, no error text.
 #   blanket : prints the same error text for EVERY URL — the random-name control must
 #             keep it from being reported.
 # DOLPHIN_DIR
@@ -22,7 +22,7 @@ SCRIPT = DIR + "/xmlrpc/BxDolXMLRPCProfileView.php"
 ROOT = "/var/www/html" + DIR
 
 
-def error(path):
+def error():
     return (
         "<br />\n<b>Fatal error</b>:  require_once() [<a href='function.require'>"
         "function.require</a>]: Failed opening required '%s/xmlrpc/inc/header.inc.php' "
@@ -47,9 +47,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if MODE == "blanket":
-            self._send(200, error(path))
+            self._send(200, error())
         elif path == SCRIPT and MODE == "vuln":
-            self._send(200, error(path))
+            self._send(200, error())
         elif path == SCRIPT:
             self._send(200, "")
         else:
