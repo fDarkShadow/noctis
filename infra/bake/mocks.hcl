@@ -1172,6 +1172,7 @@ group "default" {
     "torrentvolve-mock",
     "totalcalendar-mock",
     "totaljs-mock",
+    "tp-link-3949-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
     "trac-mock",
@@ -11788,6 +11789,15 @@ target "totaljs-mock" {
   context    = "../docker/totaljs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/totaljs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tp-link-3949-mock" {
+  name       = "tp-link-3949-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tp-link-3949-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tp-link-3949-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
