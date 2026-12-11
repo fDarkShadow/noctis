@@ -971,6 +971,7 @@ group "default" {
     "php-quick-arcade-mock",
     "php-version-mock",
     "phpaacms-mock",
+    "phpalbum-mock",
     "phpbazar-mock",
     "phpcdb-mock",
     "phpcms-mock",
@@ -10134,6 +10135,15 @@ target "phpaacms-mock" {
   context    = "../docker/phpaacms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpaacms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpalbum-mock" {
+  name       = "phpalbum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpalbum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpalbum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
