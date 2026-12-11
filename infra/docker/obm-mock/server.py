@@ -19,7 +19,7 @@ BASE = os.environ.get("OBM_BASE", "")
 LOGIN = (
     "<html><head><title>OBM 2.4.0-rc13 - Login</title></head>"
     "<body><form action=\"obm.php\" method=\"post\">Login <input name=\"login\"></form>"
-    "<a href=\"http://www.obm.org\">OBM.org</a></body></html>"
+    "</body></html>"
 )
 PHPINFO = (
     "<html><head><title>phpinfo()</title></head><body>"
