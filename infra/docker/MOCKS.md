@@ -1156,6 +1156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
 
+## exchange-0420-mock
+- exchange/CVE-2005-0420
+
 ## exchange-34473-mock
 - exchange/CVE-2021-34473
 
