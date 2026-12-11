@@ -4346,6 +4346,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - twiki/CVE-2012-6329
 - twiki/CVE-2014-7236
 
+## twonky-7171-mock
+- twonky/CVE-2018-7171
+
 ## twonky-mock
 - twonky/CVE-2025-13315
 

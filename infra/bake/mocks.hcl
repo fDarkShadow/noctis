@@ -1382,6 +1382,7 @@ group "default" {
     "tutos-mock",
     "tvt-dvr-mock",
     "twiki-mock",
+    "twonky-7171-mock",
     "twonky-mock",
     "typo3-mock",
     "uaepd-mock",
@@ -13907,6 +13908,15 @@ target "twiki-mock" {
   context    = "../docker/twiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twonky-7171-mock" {
+  name       = "twonky-7171-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twonky-7171-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twonky-7171-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
