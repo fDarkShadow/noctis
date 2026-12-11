@@ -416,6 +416,7 @@ group "default" {
     "ez-blog-mock",
     "ezcontents-mock",
     "ezpublish-mock",
+    "f-secure-gatekeeper-0453-mock",
     "f3site-mock",
     "family-connections-mock",
     "file-read-honeypot-mock",
@@ -5178,6 +5179,15 @@ target "ezpublish-mock" {
   context    = "../docker/ezpublish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezpublish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f-secure-gatekeeper-0453-mock" {
+  name       = "f-secure-gatekeeper-0453-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f-secure-gatekeeper-0453-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f-secure-gatekeeper-0453-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
