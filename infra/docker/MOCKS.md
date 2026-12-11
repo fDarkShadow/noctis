@@ -2653,6 +2653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-1535-mock
 - microsoft-iis/CVE-2009-1535
 
+## microsoft-iis-1717-mock
+- microsoft-iis/CVE-2002-1717
+
 ## microsoft-iis-7269-mock
 - microsoft-iis/CVE-2017-7269
 
