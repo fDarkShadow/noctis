@@ -4,6 +4,8 @@
 SNMP_MODE=vuln:    sysDescr names "VENDOR: TEKNOTEL" and the vendor object
                    1.3.6.1.4.1.4491.2.4.1.1.6.1.2.0 returns the admin password.
 SNMP_MODE=patched: same sysDescr, but the password object returns an empty string.
+SNMP_MODE=allvalues: TEKNOTEL sysDescr and a printable string for EVERY other OID
+                   (the feed's control OID must suppress it).
 SNMP_MODE=other:   another vendor's sysDescr; the password OID would still answer
                    (the feed's vendor gate must keep it from being reported).
 
@@ -77,6 +79,8 @@ def value_for(oid):
         return b"VENDOR: TEKNOTEL; HW_REV: 1.0; SW_REV: 2.3.4"
     if oid == PW_OID:
         return b"" if MODE == "patched" else PASSWORD
+    if MODE == "allvalues":
+        return b"anything"
     return None
 
 
