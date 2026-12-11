@@ -1478,6 +1478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exposed-paths-mock
 - general/exposed-paths
 
+## extent-rbs-mock
+- extent-rbs/CVE-2000-1036
+
 ## extropia-webstore-mock
 - extropia-webstore/CVE-2000-1005
 
@@ -3285,6 +3288,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-dms-mock
 - oracle-9ias/CVE-2002-0563
 
+## oracle-9ias-owa-0560-mock
+- oracle-9ias/CVE-2002-0560
+
 ## oracle-9ias-plsql-mock
 - oracle-9ias/mod-plsql-no-dad-xss
 
@@ -3777,6 +3783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pop3-mock
 - general/pop3-cleartext-auth
 
+## poprelayd-mock
+- sendmail/CVE-2001-1075
+
 ## poptop-pptpd-mock
 - poptop/CVE-2003-0213
 
@@ -3910,6 +3919,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
+## rcblog-mock
+- rcblog/rcblog-post-traversal
+
 ## rconfig-mock
 - rconfig/CVE-2019-16662
 - rconfig/CVE-2020-10220
@@ -4009,6 +4021,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - saltstack/CVE-2020-16846
 
 ## sambar-mock
+- sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
 
 ## sami-http-mock
@@ -4041,6 +4054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
+
+## savant-mock
+- savant/CVE-2000-0521
 
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
@@ -4105,6 +4121,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## servletexec-mock
 - servletexec/CVE-2000-1024
 - servletexec/CVE-2002-0892
+- servletexec/CVE-2002-0893
 
 ## servu-28318-mock
 - servu/CVE-2026-28318

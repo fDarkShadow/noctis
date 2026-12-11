@@ -476,6 +476,7 @@ group "default" {
     "exponent-cms-5879-mock",
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
+    "extent-rbs-mock",
     "extropia-webstore-mock",
     "eyeos-3737-mock",
     "eyeos-mock",
@@ -1047,6 +1048,7 @@ group "default" {
     "oracle-9ias-0565-mock",
     "oracle-9ias-1217-mock",
     "oracle-9ias-dms-mock",
+    "oracle-9ias-owa-0560-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
     "oracle-9ias-soap-mock",
@@ -1205,6 +1207,7 @@ group "default" {
     "poll-it-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
+    "poprelayd-mock",
     "poptop-pptpd-mock",
     "portainer-mock",
     "posh-mock",
@@ -1247,6 +1250,7 @@ group "default" {
     "raidenftpd-mock",
     "rails-mock",
     "raritan-poweriq-mock",
+    "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
@@ -1288,6 +1292,7 @@ group "default" {
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "saprouter-7093-mock",
+    "savant-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -5959,6 +5964,15 @@ target "exposed-paths-mock" {
   context    = "../docker/exposed-paths-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exposed-paths-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "extent-rbs-mock" {
+  name       = "extent-rbs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/extent-rbs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/extent-rbs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11055,6 +11069,15 @@ target "oracle-9ias-dms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-9ias-owa-0560-mock" {
+  name       = "oracle-9ias-owa-0560-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-owa-0560-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-owa-0560-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-9ias-plsql-mock" {
   name       = "oracle-9ias-plsql-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12470,6 +12493,15 @@ target "pop3-mock" {
   tags       = ["noctis/pop3-mock:${variant}"]
 }
 
+target "poprelayd-mock" {
+  name       = "poprelayd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/poprelayd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/poprelayd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "poptop-pptpd-mock" {
   name       = "poptop-pptpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12840,6 +12872,15 @@ target "raritan-poweriq-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rcblog-mock" {
+  name       = "rcblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rcblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rcblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rconfig-mock" {
   name       = "rconfig-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13202,6 +13243,15 @@ target "saprouter-7093-mock" {
   context    = "../docker/saprouter-7093-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/saprouter-7093-mock:${variant}"]
+}
+
+target "savant-mock" {
+  name       = "savant-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/savant-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/savant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "schneider-quantum-ftp-mock" {

@@ -338,6 +338,7 @@ pub async fn run_tcp_open(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
                 banner,
                 banner_hex,
                 local_port: conn.local_port(),
+                local_ip: conn.local_ip(),
                 duration_ms: start.elapsed().as_millis() as u64,
             };
             tracing::debug!(step = %step.id, host = %ctx.target_host, port, tls = use_tls, %handle, local_port = result.local_port, "tcp_open");
@@ -355,6 +356,7 @@ pub async fn run_tcp_open(step: &Step, def: &TestDef, ctx: &mut Context) -> Resu
                     banner: None,
                     banner_hex: None,
                     local_port: 0,
+                    local_ip: None,
                     duration_ms: start.elapsed().as_millis() as u64,
                 };
                 ctx.set(key.clone(), to_json(&result, step, def)?);

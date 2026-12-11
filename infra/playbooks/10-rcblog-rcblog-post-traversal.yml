@@ -1,0 +1,9 @@
+- name: "rcblog-post-traversal — RCBlog post parameter directory traversal"
+  hosts: rcblog_post_traversal
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2006-0370"
+    expected_cves: ["CVE-2006-0370", "CVE-2006-0371"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/rcblog/rcblog-post-traversal.yaml"
+  roles:
+    - common_docker

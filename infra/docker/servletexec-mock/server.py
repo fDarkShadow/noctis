@@ -26,6 +26,12 @@ CVE-2002-0892 (JSP10Servlet physical path disclosure) modes:
                       blocked: 404)
   patched_pathdisc_catchall — every request answers with that error text (the
                       random-servlet control must stop the check)
+
+CVE-2002-0893 (ServletExec 4.1 ISAPI JSP10Servlet file read):
+  jsp10_vuln     — /servlet/com.newatlanta.servletexec.JSP10Servlet/..%5c..%5cglobal.asa
+                   returns the global.asa source; any other file 404
+  jsp10_catchall — returns the global.asa text for every file (control must stop it)
+  patched        — JSP10Servlet traversal refused (404)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -46,6 +52,12 @@ PATH_ERR = (
     "<h3>com.newatlanta.servletexec.JSP10Servlet</h3>\n"
     "<p>Error. The file was not found. (filename = C:\\Inetpub\\wwwroot\\%s)</p>\n"
     "</body></html>\n"
+)
+GLOBAL_ASA = (
+    '<OBJECT RUNAT=Server SCOPE=Application ID=Counter PROGID="MSWC.Counters">\n'
+    "</OBJECT>\n"
+    "<SCRIPT LANGUAGE=VBScript RUNAT=Server>\n"
+    "Sub Application_OnStart\nEnd Sub\n</SCRIPT>\n"
 )
 NOT_FOUND = "<html><body><h1>404 Not Found</h1>Servlet not found</body></html>"
 
@@ -68,6 +80,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        if path.startswith("/servlet/com.newatlanta.servletexec.JSP10Servlet/"):
+            tail = path.rsplit("/", 1)[-1].lower()
+            if MODE == "jsp10_catchall" or (MODE == "jsp10_vuln" and tail.endswith("global.asa")):
+                self._send(200, GLOBAL_ASA, "text/plain")
+            else:
+                self._send(404, NOT_FOUND)
+            return
         jsp10 = "/servlet/com.newatlanta.servletexec.JSP10Servlet"
         if MODE == "patched_pathdisc_catchall":
             self._send(200, PATH_ERR % "x.jsp")
