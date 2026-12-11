@@ -1255,6 +1255,7 @@
   "symantec-web-gateway/CVE-2012-0297.yaml": "85c2d9739b4301a08e8b17adf4e8e90c5fa3d4b80a34d5b74341dbab168caea7",
   "symantec-web-gateway/CVE-2012-2953.yaml": "c5c1ae5447da1f0fc115ad33a219bd69fe6444d340c4d5f7ef48fa20501400f9",
   "symantec-web-gateway/CVE-2012-2957.yaml": "3ebf48aa5b4793ab1f43df6a7c68269017d54c89146d9914e02c0c90dfb46514",
+  "symantec-web-gateway/CVE-2013-5013.yaml": "eb62481b41f1060908e8cda72f46b221c25ddf21f03b318ea3a9204da5230774",
   "synology/CVE-2013-6955.yaml": "821b8aaf426a1f6276752caa39c63535fde6b0337c505e8c5de2b59061c6b4cb",
   "synology/CVE-2024-50630.yaml": "8b6cf8ad5e1ce8b5b1c68a3f07e4899e979e604434a66498fef129ce3bc196cd",
   "synology/beestation-sa-24-23.yaml": "6394d4b1a239132160616d5741bbd06841a1e7953ff9365a6841e5359f5fe32a",
