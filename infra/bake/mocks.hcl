@@ -818,6 +818,7 @@ group "default" {
     "nuuo-nvrmini2-mock",
     "obm-mock",
     "ocean12-membership-mock",
+    "ocs-inventory-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
     "ofbiz-mock",
@@ -8711,6 +8712,15 @@ target "ocean12-membership-mock" {
   context    = "../docker/ocean12-membership-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ocean12-membership-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ocs-inventory-mock" {
+  name       = "ocs-inventory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ocs-inventory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ocs-inventory-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
