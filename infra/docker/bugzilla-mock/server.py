@@ -14,6 +14,8 @@ BUGZILLA_MODE
   patched : every group name is rejected (user is not in the group).
   (CVE-2012-4747) vuln serves the Perl source of /extensions/create.pl, patched
   answers 403 for the extensions directory; blanket answers every path alike.
+  (CVE-2013-0785) /show_bug.cgi reflects the id parameter raw (vuln) or escaped
+  (patched) in its error page.
   blanket : a catch-all page that says "Bug List" for every request (honeypot).
 BUGZILLA_DIR
   Install prefix ("" or "/bugzilla").
@@ -84,6 +86,19 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(404, "Not found")
             else:
                 self._send(403, "Forbidden")
+            return
+        if u.path == DIR + "/show_bug.cgi":
+            # CVE-2013-0785: vuln reflects id raw in the invalid-format error page,
+            # patched HTML-escapes it.
+            bug_id = (parse_qs(u.query).get("id") or [""])[0]
+            shown = bug_id if MODE == "vuln" else escape(bug_id)
+            self._send(
+                200,
+                "<!DOCTYPE html><html><head><title>Bugzilla &ndash; Error</title></head><body>"
+                "<div id=\"error_msg\" class=\"throw_error\">"
+                "Bugzilla could not find a bug with ID <a href=\"show_bug.cgi?id=" + shown
+                + "\">" + shown + "</a> in the requested format.</div></body></html>",
+            )
             return
         if u.path == DIR + "/buglist.cgi":
             q = parse_qs(u.query)
