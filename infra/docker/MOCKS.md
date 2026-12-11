@@ -2549,6 +2549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netdecision-1464-mock
 - netdecision/CVE-2012-1464
 
+## netdecision-mock
+- netdecision/CVE-2012-1466
+
 ## netdynamics-mock
 - netdynamics/CVE-2001-0922
 
