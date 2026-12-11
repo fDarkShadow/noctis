@@ -4126,6 +4126,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servletexec-mock
 - servletexec/CVE-2000-1024
+- servletexec/CVE-2002-0892
 - servletexec/CVE-2002-0893
 
 ## servu-28318-mock
