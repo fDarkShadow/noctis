@@ -323,6 +323,7 @@ group "default" {
     "dm-filemanager-mock",
     "dmanager-mock",
     "dnalims-mock",
+    "dnet-live-stats-mock",
     "dns-mock",
     "docebo-mock",
     "docker-api-mock",
@@ -4316,6 +4317,15 @@ target "dnalims-mock" {
   context    = "../docker/dnalims-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dnalims-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dnet-live-stats-mock" {
+  name       = "dnet-live-stats-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dnet-live-stats-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dnet-live-stats-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

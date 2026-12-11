@@ -1003,6 +1003,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
 
+## dnet-live-stats-mock
+- dnet-live-stats/CVE-2010-4858
+
 ## dns-mock
 - general/dns-open-resolver
 
