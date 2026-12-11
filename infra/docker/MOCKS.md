@@ -218,6 +218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-3368-mock
 - apache-httpd/CVE-2011-3368
 
+## apache-httpd-9798-mock
+- apache-httpd/CVE-2017-9798
+
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
@@ -1403,6 +1406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## feng-office-mock
 - feng-office/CVE-2011-3738
 
+## fiberhome-15647-mock
+- fiberhome-routers/CVE-2017-15647
+
 ## file-read-honeypot-mock
 - apache-httpd/CVE-2021-41773
 - apache-httpd/CVE-2021-42013
@@ -2567,11 +2573,23 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moveit-mock
 - moveit/CVE-2023-34362
 
+## moxa-awk-8724-mock
+- moxa-awk/CVE-2016-8724
+
+## moxa-awk-8725-mock
+- moxa-awk/CVE-2016-8725
+
+## moxa-awk-mock
+- moxa-awk/CVE-2016-8722
+
 ## moxa-edr-810-mock
 - moxa-edr/CVE-2016-8346
 
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
+
+## moxa-mxview-mock
+- moxa-mxview/moxa-mxview-key-disclosure
 
 ## moxa-nport-mock
 - moxa-nport/CVE-2016-9361
@@ -3306,6 +3324,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmoadmin-mock
 - phpmoadmin/CVE-2015-2208
+
+## phpmyadmin-2038-mock
+- phpmyadmin/CVE-2016-2038
+
+## phpmyadmin-2042-mock
+- phpmyadmin/CVE-2016-2042
+
+## phpmyadmin-2044-mock
+- phpmyadmin/CVE-2016-2044
 
 ## phpmyadmin-2505-mock
 - phpmyadmin/CVE-2011-2505
@@ -4199,6 +4226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thttpd-mock
 - thttpd/CVE-2000-0900
 
+## tiandy-ipcam-mock
+- tiandy-ipcam/CVE-2017-15236
+
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
 
@@ -4284,6 +4314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trac-mock
 - trac/CVE-2005-3980
+
+## trane-tracer-0870-mock
+- trane-tracer/CVE-2016-0870
 
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
@@ -4922,6 +4955,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ziproxy/CVE-2010-1513
 
 ## zoneminder-mock
+- zoneminder/CVE-2016-10140
 - zoneminder/CVE-2017-5595
 
 ## zookeeper-mock
@@ -4932,6 +4966,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zte-f460-f660-mock
 - zte-f460-f660/CVE-2014-2321
+
+## zte-zxdsl-16953-mock
+- zte-zxdsl/CVE-2017-16953
 
 ## zte-zxdsl-mock
 - zte-zxdsl/CVE-2014-9183
