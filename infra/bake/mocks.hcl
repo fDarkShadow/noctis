@@ -1578,6 +1578,7 @@ group "default" {
     "zte-f460-f660-mock",
     "zte-zxdsl-mock",
     "zte-zxhn-mock",
+    "zte-zxr10-telnet-mock",
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
     "zyxel-28770-mock",
@@ -15654,6 +15655,15 @@ target "zte-zxhn-mock" {
   context    = "../docker/zte-zxhn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zte-zxhn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zte-zxr10-telnet-mock" {
+  name       = "zte-zxr10-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zte-zxr10-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zte-zxr10-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
