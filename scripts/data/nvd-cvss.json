@@ -1930,5 +1930,11 @@
   "CVE-2004-1202": {"primary":[],"secondary":[]},
   "CVE-2011-1686": {"primary":[],"secondary":[]},
   "CVE-2011-1689": {"primary":[],"secondary":[]},
-  "CVE-2011-1584": {"primary":[],"secondary":[]}
+  "CVE-2011-1584": {"primary":[],"secondary":[]},
+  "CVE-2015-0976": {"primary":[],"secondary":[]},
+  "CVE-2015-0991": {"primary":[],"secondary":[]},
+  "CVE-2015-0992": {"primary":[],"secondary":[]},
+  "CVE-2015-0993": {"primary":[],"secondary":[]},
+  "CVE-2015-0994": {"primary":[],"secondary":[]},
+  "CVE-2015-0995": {"primary":[],"secondary":[]}
 }

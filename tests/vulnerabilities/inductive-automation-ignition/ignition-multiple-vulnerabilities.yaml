@@ -1,0 +1,93 @@
+# Inductive Automation Ignition < 7.7.4 multiple vulnerabilities (CVE-2015-0976, CVE-2015-0991..0995)
+# Detection ported from OpenVAS/Greenbone NASL 2015/gb_inductive_automation_ignition_mult_vuln.nasl (GPL-2.0-only).
+#
+# The advisory covers several distinct flaws (none has a benign, side-effect-free
+# trigger), so this is a version check (QoD 70) taken from the gateway's own status page:
+#   1. GET /main/web/status/ — a Jetty-served gateway answers 302 and issues a JSESSIONID.
+#   2. GET /main/web/status/;jsessionid=<id>?0 — the status page carries the
+#      "Ignition Gateway" / "Ignition by Inductive Automation" markers and the version.
+# Improvement over the NASL: it only matches the single version 7.7.2; the title says
+# "< 7.7.4" and 7.7.4 is the fix, so every earlier release is reported (numeric compare).
+# tcp_connect is used so the raw Set-Cookie header is readable (resp.banner).
+uid: 7747be92-fc47-4fe8-9b46-4bb17543a910
+name: "Inductive Automation Ignition < 7.7.4 Multiple Vulnerabilities"
+description: |
+  Inductive Automation Ignition gateways before 7.7.4 are affected by several
+  vulnerabilities (CVE-2015-0976, CVE-2015-0991 to CVE-2015-0995). The check requests the
+  gateway status page (/main/web/status/), follows the session redirect with the issued
+  JSESSIONID, confirms the "Ignition Gateway" / "Ignition by Inductive Automation" markers
+  and reads the gateway version. It reports a finding when that version is lower than
+  7.7.4. This is a version-based detection; no exploit is sent.
+cves: [CVE-2015-0976, CVE-2015-0991, CVE-2015-0992, CVE-2015-0993, CVE-2015-0994, CVE-2015-0995]
+cvss: 6.4   # NVD v2 only (no v3.x score published)
+severity: medium
+confidence_base: 0.20
+category: exposure
+tags: [ignition, inductive-automation, scada, ics, version-check]
+services: [http, https]
+ports: [8088]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2015-0976"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2015-0991"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2015-0995"
+  - "OpenVAS/Greenbone NASL 2015/gb_inductive_automation_ignition_mult_vuln.nasl (GPL-2.0-only)"
+steps:
+  - id: status-redirect
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /main/web/status/ HTTP/1.0\r\nHost: {{target_host}}\r\nAccept: */*\r\n\r\n"
+    store_as: r1
+
+  - id: session-id
+    action: script
+    condition: "r1.connected == true"
+    store_as: sid
+    code: |
+      let sid = "";
+      if type_of(r1.banner) == "string"
+         && (ereg("(?i)Server:[ \\t]*Jetty", r1.banner) || ereg("^HTTP/1\\.[01] 302", r1.banner)) {
+        let m = eregmatch("JSESSIONID=([0-9a-zA-Z]+);", r1.banner);
+        if m.len() > 1 { sid = m[1]; }
+      }
+      sid
+
+  - id: status-page
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "sid != \"\""
+    send: "GET /main/web/status/;jsessionid={{sid}}?0 HTTP/1.0\r\nHost: {{target_host}}\r\nAccept: */*\r\n\r\n"
+    store_as: r2
+
+  # Parse "X.Y.Z" from the gateway detail cell and compare it numerically to 7.7.4.
+  - id: version
+    action: script
+    condition: "sid != \"\""
+    store_as: ign
+    code: |
+      let out = #{ ok: false, vuln: false, version: "" };
+      if type_of(r2.banner) == "string"
+         && ereg(">Ignition Gateway<", r2.banner)
+         && ereg(">Ignition by Inductive Automation", r2.banner) {
+        let m = eregmatch("(?s)>Ignition Gateway.{0,400}?detail[^0-9]{1,6}([0-9]+)\\.([0-9]+)\\.([0-9]+)", r2.banner);
+        if m.len() > 3 {
+          let a = int(m[1]); let b = int(m[2]); let c = int(m[3]);
+          out.ok = true;
+          out.version = m[1] + "." + m[2] + "." + m[3];
+          out.vuln = a < 7 || (a == 7 && (b < 7 || (b == 7 && c < 4)));
+        }
+      }
+      out
+
+  - id: report
+    action: match
+    condition: "ign.ok == true && ign.vuln == true"
+    source: ign.version
+    pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    on_match:
+      finding:
+        confidence_delta: 0.50
+        qod: 70
+        evidence: "Ignition Gateway version {{ign.version}} reported on /main/web/status/ (fixed in 7.7.4)"
+      stop: true

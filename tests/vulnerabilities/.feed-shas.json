@@ -586,6 +586,7 @@
   "igss/igss-dataserver-multiple-vulns.yaml": "a9a8fea6d6fda4b9e01393b4e7165f71bbe377d7bb1f6cba0c6b7a22fd57d827",
   "impresspages/CVE-2011-4932.yaml": "99f0d78ae69ca4e13795258a57fc74cf05468e2d1883fc6ec934ebe961befc14",
   "includer/CVE-2005-0689.yaml": "9132d003b5d5e722dd1347a476faa34a447f4684ef895d8a4996555896aac526",
+  "inductive-automation-ignition/ignition-multiple-vulnerabilities.yaml": "cd5f7c518b1df21ffb1fd5ecb244c5532ff8ce021ae2d68b889e0923bb7704e6",
   "infoblox-netmri/CVE-2014-3418.yaml": "e1b6a51c1b2dcbf1a4ea5762ded0ab50a5aa22129dc75f47b9ee58a8e2318afa",
   "infusionsoft-gravityforms/CVE-2014-6446.yaml": "095f833324343344f8eb182f0d2fa110a33a7b56903ba9e4b09bf51bbd3c3f0a",
   "ingress-nginx/CVE-2025-1974.yaml": "a7095c8247a310b598f44deed95b824957048f2fa91ca11206372ee4a2aae15d",
