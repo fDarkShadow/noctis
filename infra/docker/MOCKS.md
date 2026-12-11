@@ -3787,9 +3787,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
 
-## vicidial-4467-mock
-- vicidial/CVE-2013-4467
-
 ## vicidial-mock
 - vicidial/CVE-2025-34099
 
