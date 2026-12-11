@@ -4561,6 +4561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wanem-mock
 - wanem/CVE-2012-10041
 
+## wanscam-mock
+- wanscam/CVE-2017-11510
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
