@@ -3156,6 +3156,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - regresshion/CVE-2024-6387
 
 ## request-tracker-mock
+- request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-1686
 
 ## reviewpost-mock
