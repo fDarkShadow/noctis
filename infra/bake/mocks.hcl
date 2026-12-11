@@ -739,6 +739,7 @@ group "default" {
     "mymsg-mock",
     "myre-mock",
     "mysql-mock",
+    "mysqldumper-mock",
     "n8n-mock",
     "nagios-xi-mock",
     "nakivo-mock",
@@ -7983,6 +7984,15 @@ target "mysql-mock" {
   context    = "../docker/mysql-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mysql-mock:${variant}"]
+}
+
+target "mysqldumper-mock" {
+  name       = "mysqldumper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mysqldumper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mysqldumper-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "n8n-mock" {
