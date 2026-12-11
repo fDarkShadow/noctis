@@ -1381,6 +1381,7 @@ group "default" {
     "trac-mock",
     "trane-tracer-0870-mock",
     "trend-micro-officescan-mock",
+    "trendnet-7034-mock",
     "tribisur-mock",
     "trombinoscope-mock",
     "trustport-webfilter-mock",
@@ -13905,6 +13906,15 @@ target "trend-micro-officescan-mock" {
   context    = "../docker/trend-micro-officescan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trendnet-7034-mock" {
+  name       = "trendnet-7034-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-7034-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-7034-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
