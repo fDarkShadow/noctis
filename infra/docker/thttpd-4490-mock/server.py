@@ -2,7 +2,7 @@
 # Mock for CVE-2009-4490 / CVE-2009-4491 — thttpd / mini_httpd Server banner.
 # The bug (escape sequences written to the log) has no server-side reply, so
 # the mock only serves a page with the configured Server header.
-# TH4490_SERVER: Server header value (default "thttpd/2.25b 29dec2003")
+# TH4490_SERVER: Server header value (default "thttpd/2.26 05mar2012"; the vuln image sets 2.25b)
 # TH4490_BODY:   page body (default a decoy that quotes a vulnerable banner,
 #   proving the feed reads only the header block)
 import os

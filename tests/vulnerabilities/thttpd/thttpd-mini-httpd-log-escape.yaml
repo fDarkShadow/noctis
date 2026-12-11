@@ -25,7 +25,7 @@
 uid: 10a9df2f-f467-4d37-a4ce-db62a35377b0
 name: "thttpd <= 2.25b / mini_httpd <= 1.19 Terminal Escape Sequence in Logs (CVE-2009-4490, CVE-2009-4491)"
 description: |
-  Tests Acme thttpd and mini_httpd for the log injection of terminal escape
+  Tests thttpd and mini_httpd for the log injection of terminal escape
   sequences. Both servers write request data to their log file without
   removing control characters, so an attacker can plant escape sequences that a
   terminal emulator interprets when an administrator views the log (thttpd

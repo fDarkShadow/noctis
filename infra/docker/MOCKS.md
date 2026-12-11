@@ -428,6 +428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
+## boa-4496-mock
+- boa/CVE-2009-4496
+
 ## boa-camera-mock
 - boa/CVE-2017-9833
 
@@ -1789,6 +1792,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
 
+## jag-mock
+- jag/CVE-2010-0665
+
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
@@ -2071,6 +2077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linksys-mock
 - linksys/CVE-2013-5122
+
+## litespeed-2333-mock
+- litespeed/CVE-2010-2333
 
 ## littlephpgallery-mock
 - littlephpgallery/CVE-2010-4406
@@ -2431,6 +2440,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## natterchat-mock
 - natterchat/CVE-2008-7047
 - natterchat/CVE-2008-7049
+
+## navicopa-mock
+- navicopa/CVE-2009-4529
 
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
@@ -3046,6 +3058,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-2505-mock
 - phpmyadmin/CVE-2011-2505
 
+## phpmyadmin-4481-mock
+- phpmyadmin/CVE-2010-4481
+
 ## phpmyadmin-5159-mock
 - phpmyadmin/CVE-2012-5159
 
@@ -3106,6 +3121,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpunit-mock
 - phpunit/CVE-2017-9841
+
+## phpunity-newsmanager-mock
+- phpunity-newsmanager/CVE-2010-0799
 
 ## phpwebgallery-mock
 - phpwebgallery/CVE-2008-4591
@@ -3229,6 +3247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
+## pyftpd-mock
+- pyftpd/CVE-2010-2073
+
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
@@ -3256,6 +3277,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
+
+## quickshare-mock
+- quickshare/CVE-2010-3488
 
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
@@ -3482,6 +3506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simplehrm-mock
 - simplehrm/CVE-2013-2498
+
+## simpnews-mock
+- simpnews/CVE-2010-2858
 
 ## sinecms-mock
 - sinecms/CVE-2008-7163
@@ -4070,6 +4097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viralator-mock
 - viralator/CVE-2001-0849
 
+## visual-synapse-mock
+- visual-synapse/CVE-2010-3743
+
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
@@ -4264,6 +4294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
+
+## wordpress-register-plus-4402-mock
+- wordpress/CVE-2010-4402
 
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
