@@ -3883,6 +3883,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
+## sybase-easerver-mock
+- sybase-easerver/CVE-2011-2474
+
 ## symantec-epm-mock
 - symantec-sepm/CVE-2013-5014
 
