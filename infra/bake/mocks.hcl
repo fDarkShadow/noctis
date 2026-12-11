@@ -1030,6 +1030,7 @@ group "default" {
     "particle-wiki-mock",
     "passwiki-mock",
     "password-protect-mock",
+    "path-disclosure-mock",
     "payara-mock",
     "pbboard-mock",
     "pccs-mysqladm-mock",
@@ -10817,6 +10818,15 @@ target "password-protect-mock" {
   context    = "../docker/password-protect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/password-protect-mock:${variant}"]
+}
+
+target "path-disclosure-mock" {
+  name       = "path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "payara-mock" {
