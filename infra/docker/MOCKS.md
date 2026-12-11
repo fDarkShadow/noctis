@@ -4622,6 +4622,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
 
+## xibo-mock
+- xibo/CVE-2013-5979
+
 ## xiongmai-dvr-mock
 - xiongmai-dvr/CVE-2016-1000245
 

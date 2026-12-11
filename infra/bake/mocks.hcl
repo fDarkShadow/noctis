@@ -1471,6 +1471,7 @@ group "default" {
     "xerox-docushare-mock",
     "xerver-mock",
     "xhp-cms-mock",
+    "xibo-mock",
     "xiongmai-dvr-mock",
     "xm-events-diary-mock",
     "xoda-mock",
@@ -14638,6 +14639,15 @@ target "xhp-cms-mock" {
   context    = "../docker/xhp-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xhp-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xibo-mock" {
+  name       = "xibo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xibo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xibo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
