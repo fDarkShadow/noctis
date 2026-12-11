@@ -6,6 +6,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("CUTENEWS_MODE", "patched") == "vuln"
+# show_archives.php template traversal (CVE-2005-3507): vuln | patched | blanket
+TRAV_MODE = os.environ.get("CUTENEWS_TRAV_MODE", "patched")
+FILES = {
+    "etc/passwd": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\n",
+    "windows/win.ini": "; for 16-bit app support\n[fonts]\n[extensions]\n",
+}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -34,6 +40,25 @@ class Handler(BaseHTTPRequestHandler):
                                 "<p>No comments for news id %s</p></body></html>" % shown)
             else:
                 self._send(200, "<html><body>News list</body></html>")
+        elif u.path == "/show_archives.php":
+            tpl = parse_qs(u.query).get("template", [""])[0]
+            if TRAV_MODE == "blanket":
+                self._send(200, FILES["etc/passwd"], "text/plain")
+                return
+            if TRAV_MODE == "vuln":
+                tpl = tpl.split("\0")[0]  # PHP < 5.3.4 NUL truncation of the .tpl suffix
+                parts = []
+                for seg in tpl.split("/"):
+                    if seg == "..":
+                        if parts:
+                            parts.pop()
+                    elif seg not in ("", "."):
+                        parts.append(seg)
+                body = FILES.get("/".join(parts))
+                if body is not None:
+                    self._send(200, "<html><body><pre>%s</pre></body></html>" % body)
+                    return
+            self._send(200, "<html><body>No archives found</body></html>")
         else:
             self._send(404, "<html><body>404 Not Found</body></html>")
 
