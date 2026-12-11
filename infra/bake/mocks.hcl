@@ -736,6 +736,7 @@ group "default" {
     "measuresoft-scadapro-mock",
     "mediahouse-statistics-server-mock",
     "mediawiki-2244-mock",
+    "mediawiki-4302-mock",
     "mediawiki-9276-mock",
     "memcached-mock",
     "memcached-tcp-mock",
@@ -8073,6 +8074,15 @@ target "mediawiki-2244-mock" {
   context    = "../docker/mediawiki-2244-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediawiki-2244-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mediawiki-4302-mock" {
+  name       = "mediawiki-4302-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediawiki-4302-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediawiki-4302-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

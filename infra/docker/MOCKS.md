@@ -2320,6 +2320,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mediawiki-2244-mock
 - mediawiki/CVE-2014-2244
 
+## mediawiki-4302-mock
+- mediawiki/CVE-2013-4302
+
 ## mediawiki-9276-mock
 - mediawiki/CVE-2014-9276
 
