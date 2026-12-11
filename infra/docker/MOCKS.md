@@ -1015,6 +1015,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dap1320-mock
 - dlink-dap/CVE-2019-17505
 
+## dlink-dap1522-mock
+- dlink-dap/CVE-2020-15896
+
 ## dlink-dap2020-mock
 - dlink-dap/CVE-2021-27250
 
@@ -1032,6 +1035,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir3040-mock
 - dlink-dir3040/CVE-2021-21816
+
+## dlink-dir816-15894-mock
+- dlink-dir8xx/CVE-2020-15894
 
 ## dlink-dir816-17507-mock
 - dlink-dir8xx/CVE-2019-17507
@@ -1060,6 +1066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dns320-25506-mock
 - dlink-dns320/CVE-2020-25506
+
+## dlink-dsl-15655-mock
+- dlink-dsl/CVE-2019-15655
 
 ## dlink-dsl-15656-mock
 - dlink-dsl/CVE-2019-15656
@@ -1893,6 +1902,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
+
+## ike-aggressive-mock
+- ike/CVE-2002-1623
 
 ## imap-mock
 - general/imap-cleartext-auth
@@ -3602,6 +3614,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
+## pydio-mock
+- pydio/CVE-2019-10046
+
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
 
@@ -3661,6 +3676,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rconfig-mock
 - rconfig/CVE-2019-16662
 - rconfig/CVE-2020-10220
+- rconfig/CVE-2020-9425
 
 ## rconfig-sqli-mock
 - rconfig/rconfig-search-sqli
@@ -3687,6 +3703,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-1686
+
+## resin-0281-mock
+- resin/CVE-2004-0281
 
 ## resin-2440-mock
 - resin/CVE-2007-2440
@@ -4606,6 +4625,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-inf-disclosure-mock
 - generic-http/web-inf-descriptor-disclosure
+- generic-http/web-inf-dotslash-disclosure
 
 ## webalbum-mock
 - webalbum/CVE-2006-1480
@@ -4738,6 +4758,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
+
+## wordpress-7241-mock
+- wordpress/CVE-2020-7241
 
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801

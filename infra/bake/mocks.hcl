@@ -326,12 +326,14 @@ group "default" {
     "distcc-mock",
     "diy-cms-mock",
     "dlink-dap1320-mock",
+    "dlink-dap1522-mock",
     "dlink-dap2020-mock",
     "dlink-dcs-1599-mock",
     "dlink-dcs-9234-mock",
     "dlink-dcs-mock",
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
+    "dlink-dir816-15894-mock",
     "dlink-dir816-17507-mock",
     "dlink-dir823g-mock",
     "dlink-dir825-9126-mock",
@@ -341,6 +343,7 @@ group "default" {
     "dlink-dir8xx-mock",
     "dlink-dns320-16057-mock",
     "dlink-dns320-25506-mock",
+    "dlink-dsl-15655-mock",
     "dlink-dsl-15656-mock",
     "dlink-dsr-mock",
     "dlink-dwr-mock",
@@ -598,6 +601,7 @@ group "default" {
     "idealbb-mock",
     "ignition-mock",
     "igss-dataserver-mock",
+    "ike-aggressive-mock",
     "imap-mock",
     "impresspages-mock",
     "includer-mock",
@@ -1147,6 +1151,7 @@ group "default" {
     "pulse-cms-mock",
     "pulse-secure-mock",
     "pwsphp-mock",
+    "pydio-mock",
     "pyftpd-mock",
     "qlik-sense-mock",
     "qnap-photostation-7195-mock",
@@ -1172,6 +1177,7 @@ group "default" {
     "refbase-mock",
     "regresshion-mock",
     "request-tracker-mock",
+    "resin-0281-mock",
     "resin-2440-mock",
     "reviewpost-mock",
     "rezervi-mock",
@@ -1509,6 +1515,7 @@ group "default" {
     "wordpress-2640-mock",
     "wordpress-2762-mock",
     "wordpress-3818-mock",
+    "wordpress-7241-mock",
     "wordpress-8801-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
@@ -4523,6 +4530,15 @@ target "dlink-dap1320-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dap1522-mock" {
+  name       = "dlink-dap1522-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dap1522-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dap1522-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dap2020-mock" {
   name       = "dlink-dap2020-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4574,6 +4590,15 @@ target "dlink-dir3040-mock" {
   context    = "../docker/dlink-dir3040-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir3040-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir816-15894-mock" {
+  name       = "dlink-dir816-15894-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir816-15894-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir816-15894-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4655,6 +4680,15 @@ target "dlink-dns320-25506-mock" {
   context    = "../docker/dlink-dns320-25506-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dns320-25506-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dsl-15655-mock" {
+  name       = "dlink-dsl-15655-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsl-15655-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsl-15655-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6953,6 +6987,14 @@ target "igss-dataserver-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/igss-dataserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ike-aggressive-mock" {
+  name       = "ike-aggressive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ike-aggressive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ike-aggressive-mock:${variant}"]
 }
 
 target "imap-mock" {
@@ -11845,6 +11887,15 @@ target "pwsphp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pydio-mock" {
+  name       = "pydio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pydio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pydio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pyftpd-mock" {
   name       = "pyftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12065,6 +12116,15 @@ target "request-tracker-mock" {
   context    = "../docker/request-tracker-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/request-tracker-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "resin-0281-mock" {
+  name       = "resin-0281-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-0281-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-0281-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15071,6 +15131,15 @@ target "wordpress-3818-mock" {
   context    = "../docker/wordpress-3818-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-3818-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-7241-mock" {
+  name       = "wordpress-7241-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-7241-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-7241-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
