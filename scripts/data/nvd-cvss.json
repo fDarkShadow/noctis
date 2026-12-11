@@ -1933,5 +1933,6 @@
   "CVE-2011-1584": {"primary":[],"secondary":[]},
   "CVE-2012-6092": {"primary":[],"secondary":[]},
   "CVE-2012-6551": {"primary":[],"secondary":[]},
-  "CVE-2013-3060": {"primary":[],"secondary":[]}
+  "CVE-2013-3060": {"primary":[],"secondary":[]},
+  "CVE-2025-25034": {"primary":[],"secondary":[]}
 }
