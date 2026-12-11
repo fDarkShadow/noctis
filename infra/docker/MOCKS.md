@@ -2247,6 +2247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
 
+## modx-mock
+- modx/CVE-2006-5730
+
 ## moinmoin-mock
 - moinmoin/CVE-2012-6082
 
