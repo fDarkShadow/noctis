@@ -1428,7 +1428,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php-nuke/CVE-2001-0320
 - servu/CVE-2024-28995
 - soappy/CVE-2014-3242
-- sysaid/CVE-2014-9436
 - sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
 - vigorconnect/CVE-2021-20123
