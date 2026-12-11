@@ -66,7 +66,7 @@ elif OS == "windows-bootini":
 else:
     FILES = {"/etc/passwd": PASSWD}
 # The one shipped backup file the application lists.
-LANGS = {(ROOT + "/backup.sql").lower(): "-- MyBackup dump\n"}
+BACKUPS = {(ROOT + "/backup.sql").lower(): "-- MyBackup dump\n"}
 
 PAGE_ERR = "<html><body>File not found.</body></html>\n"
 
@@ -79,8 +79,8 @@ def lookup(filename):
         key = "c:" + posixpath.normpath("/" + p.lower()[2:].lstrip("/"))
     else:
         key = posixpath.normpath("/" + p.lstrip("/"))
-    if key.lower() in LANGS:
-        return LANGS[key.lower()]
+    if key.lower() in BACKUPS:
+        return BACKUPS[key.lower()]
     return FILES.get(key)
 
 
@@ -102,24 +102,24 @@ class Handler(BaseHTTPRequestHandler):
         if parts.path != SCRIPT:
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
             return
-        lang = ""
+        fname = ""
         for k, v in parse_qsl(parts.query, keep_blank_values=True):
             if k == "filename":
-                lang = v
+                fname = v
         if MODE == "blanket":
             self._send(200, PASSWD, "application/octet-stream")
             return
         if MODE == "honeypot":
-            if lang.split("\0")[0].endswith("etc/passwd"):
+            if fname.split("\0")[0].endswith("etc/passwd"):
                 self._send(200, PASSWD, "application/octet-stream")
             else:
                 self._send(200, PAGE_ERR)
             return
         content = None
-        if lang != "":
+        if fname != "":
             if MODE == "patched":
-                lang = posixpath.basename(lang.replace("\\", "/"))
-            filename = ROOT + "/" + lang
+                fname = posixpath.basename(fname.replace("\\", "/"))
+            filename = ROOT + "/" + fname
             if "\0" in filename:
                 # PHP < 5.3.4: the C string ends at the NUL byte.
                 filename = filename.split("\0")[0] if MODE == "vuln" else None
