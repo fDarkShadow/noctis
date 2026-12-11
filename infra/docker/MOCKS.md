@@ -2497,6 +2497,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
 
+## myeasybackup-mock
+- wordpress/CVE-2012-0898
+
 ## myevent-mock
 - myevent/CVE-2006-1890
 

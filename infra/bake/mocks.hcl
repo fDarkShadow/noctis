@@ -793,6 +793,7 @@ group "default" {
     "mybb-6936-mock",
     "mybb-mock",
     "mybloggie-mock",
+    "myeasybackup-mock",
     "myevent-mock",
     "mymsg-mock",
     "myre-mock",
@@ -8573,6 +8574,15 @@ target "mybloggie-mock" {
   context    = "../docker/mybloggie-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybloggie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myeasybackup-mock" {
+  name       = "myeasybackup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myeasybackup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myeasybackup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
