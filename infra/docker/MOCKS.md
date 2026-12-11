@@ -4597,6 +4597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
+## thttpd-2628-mock
+- thttpd/CVE-2004-2628
+
 ## thttpd-4490-mock
 - thttpd/thttpd-mini-httpd-log-escape
 
