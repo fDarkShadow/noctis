@@ -1475,6 +1475,7 @@ group "default" {
     "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
+    "web-inf-doubleslash-mock",
     "webalbum-mock",
     "webalizer-mock",
     "webapp-mock",
@@ -14774,6 +14775,15 @@ target "web-inf-disclosure-mock" {
   context    = "../docker/web-inf-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-inf-doubleslash-mock" {
+  name       = "web-inf-doubleslash-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-inf-doubleslash-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
