@@ -1213,6 +1213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## energine-mock
 - energine/CVE-2010-4185
 
+## enigma2-mock
+- enigma2/CVE-2012-1024
+
 ## episodex-guestbook-mock
 - episodex-guestbook/CVE-2005-1685
 
