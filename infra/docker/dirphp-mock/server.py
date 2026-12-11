@@ -62,7 +62,7 @@ class Handler(BaseHTTPRequestHandler):
                 phpfile = v
         page = PAGE_PLAIN if NOPAGE else PAGE
         if MODE == "blanket":
-            self._send(200, PASSWD)
+            self._send(200, page + PASSWD)
         elif MODE == "honeypot" and phpfile is not None and phpfile.endswith("etc/passwd"):
             self._send(200, PASSWD)
         elif MODE in ("vuln", "honeypot") and phpfile is not None:
