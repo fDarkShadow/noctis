@@ -21,6 +21,7 @@ group "default" {
     "adaptcms-mock",
     "admentor-mock",
     "admin-news-tools-mock",
+    "adminsystems-cms-mock",
     "adobe-aem-mock",
     "adpeeps-mock",
     "advanced-guestbook-mock",
@@ -1526,6 +1527,15 @@ target "admin-news-tools-mock" {
   context    = "../docker/admin-news-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/admin-news-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adminsystems-cms-mock" {
+  name       = "adminsystems-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adminsystems-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adminsystems-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
