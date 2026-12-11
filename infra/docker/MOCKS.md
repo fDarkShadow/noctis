@@ -496,6 +496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bonita-mock
 - bonita/CVE-2015-3897
 
+## bookreview-mock
+- bookreview/CVE-2005-1782
+
 ## brother-debut-mock
 - brother/debut-httpd-dos
 
