@@ -1035,6 +1035,7 @@ group "default" {
     "quantum-mock",
     "quest-kace-11138-mock",
     "quick-polls-mock",
+    "quickshare-mock",
     "quicksilver-forums-mock",
     "quixplorer-mock",
     "rails-mock",
@@ -10665,6 +10666,15 @@ target "quick-polls-mock" {
   context    = "../docker/quick-polls-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quick-polls-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quickshare-mock" {
+  name       = "quickshare-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quickshare-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quickshare-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
