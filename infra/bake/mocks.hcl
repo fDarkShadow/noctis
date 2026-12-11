@@ -1140,6 +1140,7 @@ group "default" {
     "phpgenealogie-mock",
     "phpgroupware-mock",
     "phpip-management-mock",
+    "phpix-mock",
     "phpkick-mock",
     "phpldapadmin-4075-mock",
     "phpldapadmin-4427-mock",
@@ -11876,6 +11877,15 @@ target "phpip-management-mock" {
   context    = "../docker/phpip-management-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpip-management-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpix-mock" {
+  name       = "phpix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
