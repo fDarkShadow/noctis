@@ -11,7 +11,8 @@
 #               the index page; a name appended to the slashes gives 404.
 #   patched   : Apache/1.3.24 (Win32); slash runs are collapsed and served as "/".
 #   rootlist  : like vuln, but "/" already lists the directory (no index page).
-#   catchall  : a server that lists the root for every path whatsoever — the
+#   catchall  : serves the index page on "/" but a listing for every other
+#               path, absent names included — the
 #               absent-name control must suppress it.
 #   status    : slash runs of the vulnerable length answer 404 with a listing-
 #               looking body — only a 200 listing is a finding.
@@ -58,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
         # http.server collapses leading "//" in self.path: use the request line.
         parts = self.requestline.split(" ")
         raw = parts[1] if len(parts) > 1 else "/"
-        if MODE == "catchall":
+        if MODE == "catchall" and raw != "/":
             return self._send(200, LISTING)
         if raw == "/":
             return self._send(200, LISTING if MODE == "rootlist" else INDEX)

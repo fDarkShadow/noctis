@@ -72,7 +72,7 @@ steps:
   - id: root-listing
     action: match
     source: root_r.banner
-    pattern: "(?is)<(title|h1)>[ \\t]*Index of /"
+    pattern: "(?is)<(title|h1)>[ \\t]*Index of /[ \\t]*<"
     condition: "root_r.connected == true"
     on_match:
       set_vars:
@@ -210,7 +210,7 @@ steps:
   - id: slash-listing
     action: match
     source: slash_r.banner
-    pattern: "(?is)^HTTP/1\\.[01] 200\\b.*<(title|h1)>[ \\t]*Index of /"
+    pattern: "(?is)^HTTP/1\\.[01] 200\\b.*<(title|h1)>[ \\t]*Index of /[ \\t]*<"
     condition: "root_r.connected == true && root_list == false && slash_r.connected == true"
     on_match:
       set_vars:
@@ -228,7 +228,7 @@ steps:
   - id: control-listing
     action: match
     source: ctrl_r.banner
-    pattern: "(?is)<(title|h1)>[ \\t]*Index of /"
+    pattern: "(?is)<(title|h1)>[ \\t]*Index of /[ \\t]*<"
     condition: "slash_hit == true && ctrl_r.connected == true"
     on_match:
       set_vars:
@@ -237,7 +237,7 @@ steps:
   - id: report
     action: match
     source: slash_r.banner
-    pattern: "(?is)<(title|h1)>[ \\t]*Index of /"
+    pattern: "(?is)<(title|h1)>[ \\t]*Index of /[ \\t]*<"
     condition: 'slash_hit == true && ctrl_r.connected == true && ctrl_hit == false'
     on_match:
       finding:
