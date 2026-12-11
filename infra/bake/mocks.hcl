@@ -1416,6 +1416,7 @@ group "default" {
     "woltlab-info-db-mock",
     "wordpress-0235-mock",
     "wordpress-2334-mock",
+    "wordpress-2640-mock",
     "wordpress-2762-mock",
     "wordpress-3818-mock",
     "wordpress-dirtrav-mock",
@@ -14139,6 +14140,15 @@ target "wordpress-2334-mock" {
   context    = "../docker/wordpress-2334-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2334-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2640-mock" {
+  name       = "wordpress-2640-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2640-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2640-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
