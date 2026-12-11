@@ -2213,6 +2213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lexmark-mve-mock
 - lexmark-mve/CVE-2014-8741
 
+## lexmark-snf-13771-mock
+- lexmark-snf/CVE-2017-13771
+
 ## libupnp-mock
 - libupnp/CVE-2016-6255
 
