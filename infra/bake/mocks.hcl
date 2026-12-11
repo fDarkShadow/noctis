@@ -778,6 +778,7 @@ group "default" {
     "mqtt-mock",
     "ms4w-mock",
     "mssql-mock",
+    "muster-mock",
     "mybackup-mock",
     "mybb-4569-mock",
     "mybb-5277-mock",
@@ -8415,6 +8416,15 @@ target "mssql-mock" {
   context    = "../docker/mssql-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mssql-mock:${variant}"]
+}
+
+target "muster-mock" {
+  name       = "muster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/muster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/muster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mybackup-mock" {
