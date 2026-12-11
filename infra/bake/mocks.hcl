@@ -902,6 +902,7 @@ group "default" {
     "myevent-mock",
     "mymsg-mock",
     "myre-mock",
+    "myserver-2516-mock",
     "mysql-mock",
     "mysqldumper-mock",
     "n8n-mock",
@@ -9726,6 +9727,15 @@ target "myre-mock" {
   context    = "../docker/myre-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myre-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myserver-2516-mock" {
+  name       = "myserver-2516-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myserver-2516-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myserver-2516-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
