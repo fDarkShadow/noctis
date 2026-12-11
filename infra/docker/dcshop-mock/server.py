@@ -8,6 +8,7 @@ DCSHOP_MODE:
                 (program under /dcshop/dcshop.cgi)
   program_only  the CGI exists but its data files answer 404 (protected) -> clean
   patched       nothing installed: 404
+  reflector_txt honeypot: every path answers 200 text/plain -> the absent-file control suppresses it
   reflector     honeypot: every path answers 200 with an HTML page -> clean
 """
 import os
@@ -31,7 +32,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         uri = self.path.split("?", 1)[0]
-        if MODE == "reflector":
+        if MODE == "reflector_txt":
+            self._send(200, "ok:ok\n")
+        elif MODE == "reflector":
             self._send(200, "<html><body>Welcome</body></html>", "text/html")
         elif MODE in ("vuln", "program_only") and uri == "/cgi-bin/dcshop.pl":
             self._send(200, "<html><body>DCShop</body></html>", "text/html")
