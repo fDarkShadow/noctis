@@ -946,7 +946,7 @@
   "microsoft-iis/CVE-2001-0333.yaml": "2cc27b0a47f9937d0ca85751418320e33ec0e9302633e3b02109ed418bb4832e",
   "microsoft-iis/CVE-2001-0500.yaml": "73b2533d77785730893c2baa6135a4df0fec959b0113f9e51d8fbc8de1189348",
   "microsoft-iis/CVE-2002-0148.yaml": "7dc1691714a5e893d05d6945b78b3edfc7a1b18635b36c3a177019ca4ff707ed",
-  "microsoft-iis/CVE-2002-1717.yaml": "0fdbf0f88d8d2fe5348e2ab33e70b5f7e266e12123f9cd866b54729f72e2a83d",
+  "microsoft-iis/CVE-2002-1717.yaml": "1879c4898f7e548760e00aaa8d4eda79803ce997cf09452323643d3104065e64",
   "microsoft-iis/CVE-2009-1535.yaml": "d0e35b8b4316b21684e569fd9f71daae7fac50cba6dae22dab46c8f9afae8f61",
   "microsoft-iis/CVE-2017-7269.yaml": "3cdfb06e436110d41531ab089fe80354fb23c6c13cff7cec4a0e9fe0e4c18b0b",
   "microsoft-iis/iis-htr-source-fragment-disclosure.yaml": "11fb694988e155ae3ff25f9e58b062332adbc61db43b1ed57b762fd20420ba05",
