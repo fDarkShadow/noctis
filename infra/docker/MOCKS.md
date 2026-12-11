@@ -1310,6 +1310,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ezpublish-mock
 - ezpublish/CVE-2003-0310
 
+## f-secure-gatekeeper-0453-mock
+- f-secure-gatekeeper/CVE-2011-0453
+
 ## f-secure-policy-manager-1102-mock
 - f-secure-policy-manager/CVE-2011-1102
 
@@ -2451,6 +2454,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
 
+## muster-mock
+- muster/CVE-2011-4714
+
 ## mybackup-mock
 - mybackup/CVE-2009-4978
 
@@ -3245,6 +3251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## planex-mock
 - planex/CVE-2017-12574
 
+## plantvisor-mock
+- plantvisor/CVE-2011-3487
+
 ## playsms-mock
 - playsms/CVE-2004-2263
 
@@ -3314,6 +3323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## prometheus-mock
 - general/prometheus-exposed
+
+## promotic-mock
+- promotic/CVE-2011-4518
 
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
@@ -3432,6 +3444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - roundcube/CVE-2023-43770
 - roundcube/CVE-2025-49113
 
+## rstatd-mock
+- rstatd/CVE-1999-0624
+
 ## rsync-mock
 - general/rsync-anonymous-list
 
@@ -3443,6 +3458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ruckus-unleashed-mock
 - ruckus-unleashed/CVE-2019-19843
+
+## rusersd-mock
+- nfs-utils/CVE-1999-0626
 
 ## safenet-sas-owa-mock
 - safenet-sas/CVE-2014-5359

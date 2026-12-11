@@ -422,6 +422,7 @@ group "default" {
     "ez-blog-mock",
     "ezcontents-mock",
     "ezpublish-mock",
+    "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "family-connections-mock",
@@ -778,6 +779,7 @@ group "default" {
     "mqtt-mock",
     "ms4w-mock",
     "mssql-mock",
+    "muster-mock",
     "mybackup-mock",
     "mybb-4569-mock",
     "mybb-5277-mock",
@@ -1031,6 +1033,7 @@ group "default" {
     "piwigo-mock",
     "pixie-cms-mock",
     "planex-mock",
+    "plantvisor-mock",
     "playsms-mock",
     "plesk-4878-mock",
     "pligg-mock",
@@ -1053,6 +1056,7 @@ group "default" {
     "projectbutler-mock",
     "projectsend-mock",
     "prometheus-mock",
+    "promotic-mock",
     "proquiz-mock",
     "ptzoptics-mock",
     "pulse-cms-mock",
@@ -1088,10 +1092,12 @@ group "default" {
     "risearch-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
+    "rstatd-mock",
     "rsync-mock",
     "rtwebalbum-mock",
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
+    "rusersd-mock",
     "safenet-sas-owa-mock",
     "sahana-mock",
     "saltstack-16846-mock",
@@ -5252,6 +5258,15 @@ target "ezpublish-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "f-secure-gatekeeper-0453-mock" {
+  name       = "f-secure-gatekeeper-0453-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f-secure-gatekeeper-0453-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f-secure-gatekeeper-0453-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "f-secure-policy-manager-1102-mock" {
   name       = "f-secure-policy-manager-1102-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8422,6 +8437,15 @@ target "mssql-mock" {
   tags       = ["noctis/mssql-mock:${variant}"]
 }
 
+target "muster-mock" {
+  name       = "muster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/muster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/muster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybackup-mock" {
   name       = "mybackup-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10684,6 +10708,15 @@ target "planex-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "plantvisor-mock" {
+  name       = "plantvisor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plantvisor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plantvisor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "playsms-mock" {
   name       = "playsms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10872,6 +10905,15 @@ target "prometheus-mock" {
   context    = "../docker/prometheus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prometheus-mock:${variant}"]
+}
+
+target "promotic-mock" {
+  name       = "promotic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/promotic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/promotic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "proquiz-mock" {
@@ -11186,6 +11228,15 @@ target "roundcube-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rstatd-mock" {
+  name       = "rstatd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rstatd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rstatd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rsync-mock" {
   name       = "rsync-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11218,6 +11269,15 @@ target "ruckus-unleashed-mock" {
   context    = "../docker/ruckus-unleashed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruckus-unleashed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rusersd-mock" {
+  name       = "rusersd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rusersd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rusersd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
