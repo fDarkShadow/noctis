@@ -1281,6 +1281,7 @@
   "santafox/CVE-2010-3463.yaml": "6168128533500252f825904b81f37e2659c91d2f0de3ce5f7226a3ca5d99a603",
   "sap-netweaver/CVE-2025-31324.yaml": "b7419f08de11de0330a4d5fc6e47fdd6113a8795b964f2226513ead5d7b2fa62",
   "sap-netweaver/webdynpro-unauth-user-disclosure.yaml": "2eeb5c30af475deed7a9546e1e64701feef44895ad2b9e439875d4864d9d148f",
+  "sap-router/CVE-2013-7093.yaml": "118eb46ce19a9aae558f7c8669a594a6787939efd4fc779ca5ae6c890c003a94",
   "sap-solman/CVE-2020-6207.yaml": "30130b51683bc75ad1153ac01a14297c80e2437db44310758cc324230847cf9d",
   "schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials.yaml": "879bcf891ffc02fb69dc62d9c7b08ff409dad0cf0fe36a354b918ec39140b672",
   "screenconnect/CVE-2024-1709.yaml": "2b3629a0a159442b7615d585dd24c6f46d0ad241756c93026812cdcd5eab0137",

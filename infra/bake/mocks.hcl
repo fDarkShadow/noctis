@@ -1141,6 +1141,7 @@ group "default" {
     "santafox-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
+    "saprouter-7093-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -11705,6 +11706,14 @@ target "sap-solman-6207-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sap-solman-6207-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "saprouter-7093-mock" {
+  name       = "saprouter-7093-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/saprouter-7093-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/saprouter-7093-mock:${variant}"]
 }
 
 target "schneider-quantum-ftp-mock" {
