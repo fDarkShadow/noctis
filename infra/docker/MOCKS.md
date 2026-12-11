@@ -1893,6 +1893,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
+## ike-aggressive-mock
+- ike/CVE-2002-1623
+
 ## imap-mock
 - general/imap-cleartext-auth
 
