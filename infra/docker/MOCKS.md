@@ -1479,6 +1479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
 
+## horde-0932-mock
+- horde/CVE-2009-0932
+
 ## horde-3077-mock
 - horde/CVE-2010-3077
 
