@@ -1064,6 +1064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dns320-25506-mock
 - dlink-dns320/CVE-2020-25506
 
+## dlink-dsl-15655-mock
+- dlink-dsl/CVE-2019-15655
+
 ## dlink-dsl-15656-mock
 - dlink-dsl/CVE-2019-15656
 
