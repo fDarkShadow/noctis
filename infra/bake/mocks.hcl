@@ -670,6 +670,7 @@ group "default" {
     "izon-telnet-mock",
     "jag-mock",
     "java-rmi-mock",
+    "jaws-2179-mock",
     "jaws-mock",
     "jaxcms-mock",
     "jboss-7501-mock",
@@ -732,6 +733,7 @@ group "default" {
     "jv2-folder-gallery-mock",
     "kace-mock",
     "kaltura-mock",
+    "kayako-mock",
     "kentico-10068-mock",
     "kentico-mock",
     "kibana-mock",
@@ -764,6 +766,7 @@ group "default" {
     "lighttpd-mock",
     "lil-http-server-mock",
     "limbo-cms-mock",
+    "limewire-mock",
     "limny-mock",
     "linear-emerge-7256-mock",
     "linknat-vos-mock",
@@ -822,6 +825,7 @@ group "default" {
     "mantisbt-mock",
     "matt-wright-guestbook-mock",
     "maygion-mock",
+    "mcafee-mycio-mock",
     "mcshoutbox-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
@@ -841,6 +845,7 @@ group "default" {
     "microfocus-obr-22502-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
+    "microsoft-iis-0246-mock",
     "microsoft-iis-0333-mock",
     "microsoft-iis-0500-mock",
     "microsoft-iis-0736-mock",
@@ -891,6 +896,7 @@ group "default" {
     "mssql-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-mock",
+    "music-daemon-mock",
     "muster-mock",
     "mybackup-mock",
     "mybb-4569-mock",
@@ -903,6 +909,7 @@ group "default" {
     "mymsg-mock",
     "myre-mock",
     "myserver-2516-mock",
+    "myserver-mock",
     "mysql-mock",
     "mysqldumper-mock",
     "n8n-mock",
@@ -7660,6 +7667,15 @@ target "java-rmi-mock" {
   tags       = ["noctis/java-rmi-mock:${variant}"]
 }
 
+target "jaws-2179-mock" {
+  name       = "jaws-2179-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaws-2179-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaws-2179-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jaws-mock" {
   name       = "jaws-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8213,6 +8229,15 @@ target "kaltura-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kayako-mock" {
+  name       = "kayako-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kayako-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kayako-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kentico-10068-mock" {
   name       = "kentico-10068-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8495,6 +8520,15 @@ target "limbo-cms-mock" {
   context    = "../docker/limbo-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/limbo-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "limewire-mock" {
+  name       = "limewire-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/limewire-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/limewire-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9018,6 +9052,15 @@ target "maygion-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mcafee-mycio-mock" {
+  name       = "mcafee-mycio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mcafee-mycio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mcafee-mycio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mcshoutbox-mock" {
   name       = "mcshoutbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9183,6 +9226,15 @@ target "microsoft-iis-0148-mock" {
   context    = "../docker/microsoft-iis-0148-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-0148-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-iis-0246-mock" {
+  name       = "microsoft-iis-0246-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0246-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0246-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9631,6 +9683,15 @@ target "multiple-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "music-daemon-mock" {
+  name       = "music-daemon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/music-daemon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/music-daemon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "muster-mock" {
   name       = "muster-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9736,6 +9797,15 @@ target "myserver-2516-mock" {
   context    = "../docker/myserver-2516-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myserver-2516-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myserver-mock" {
+  name       = "myserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

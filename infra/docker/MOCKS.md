@@ -2116,6 +2116,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
+## jaws-2179-mock
+- jaws/CVE-2005-2179
+
 ## jaws-mock
 - jaws/CVE-2009-0645
 
@@ -2309,6 +2312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kaltura-mock
 - kaltura/CVE-2016-15044
 
+## kayako-mock
+- kayako/CVE-2004-1412
+
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
 
@@ -2407,6 +2413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## limbo-cms-mock
 - limbo-cms/CVE-2005-4317
+
+## limewire-mock
+- limewire/limewire-gnutella-res-file-access
 
 ## limny-mock
 - limny/CVE-2011-5210
@@ -2584,6 +2593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## maygion-mock
 - maygion/CVE-2013-1604
 
+## mcafee-mycio-mock
+- mcafee-mycio/CVE-2001-1144
+
 ## mcshoutbox-mock
 - mcshoutbox/mcshoutbox-multiple-vulns
 
@@ -2640,6 +2652,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-iis-0148-mock
 - microsoft-iis/CVE-2002-0148
+
+## microsoft-iis-0246-mock
+- microsoft-iis/CVE-2000-0246
 
 ## microsoft-iis-0333-mock
 - microsoft-iis/CVE-2001-0333
@@ -2797,6 +2812,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## multiple-dvr-mock
 - multiple-dvr/CVE-2013-1391
 
+## music-daemon-mock
+- music-daemon/CVE-2004-1740
+
 ## muster-mock
 - muster/CVE-2011-4714
 
@@ -2832,6 +2850,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## myserver-2516-mock
 - myserver/CVE-2004-2516
+
+## myserver-mock
+- myserver/myserver-dirlist-xss
 
 ## mysql-mock
 - mysql/CVE-2012-2122

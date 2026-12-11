@@ -1,0 +1,10 @@
+---
+- name: "myserver-dirlist-xss — myserver"
+  hosts: myserver_dirlist_xss
+  gather_facts: false
+  vars:
+    cve_id: "myserver-dirlist-xss"
+    expected_cves: ["CVE-2005-1658", "CVE-2005-1659"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/myserver/myserver-dirlist-xss.yaml"
+  roles:
+    - common_docker
