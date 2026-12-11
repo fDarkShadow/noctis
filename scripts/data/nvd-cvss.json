@@ -1982,5 +1982,6 @@
   "CVE-2024-1076": {"primary":[],"secondary":[6.5]},
   "CVE-2016-2044": {"primary":[5.3],"secondary":[]},
   "CVE-2018-7668": {"primary":[7.5],"secondary":[]},
-  "CVE-2019-17505": {"primary":[7.5],"secondary":[]}
+  "CVE-2019-17505": {"primary":[7.5],"secondary":[]},
+  "CVE-2024-2340": {"primary":[],"secondary":[5.3]}
 }
