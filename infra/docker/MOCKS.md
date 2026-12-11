@@ -2213,6 +2213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
 
+## moinmoin-mock
+- moinmoin/CVE-2012-6082
+
 ## mongodb-mock
 - general/mongodb-unauth
 
@@ -3768,6 +3771,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## twiki-mock
 - twiki/CVE-2012-6329
+- twiki/CVE-2014-7236
 
 ## twonky-mock
 - twonky/CVE-2025-13315
@@ -3840,6 +3844,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## veeam-mock
 - veeam/CVE-2024-40711
+
+## verax-nms-1350-mock
+- verax-nms/CVE-2013-1350
 
 ## verizon-fios-mock
 - verizon-fios/fios-g1100-password-salt-disclosure
@@ -4027,6 +4034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
 
+## wordpress-0235-mock
+- wordpress/CVE-2013-0235
+
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762
 
@@ -4044,6 +4054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
+
+## wordpress-stageshow-mock
+- wordpress/CVE-2015-5461
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363

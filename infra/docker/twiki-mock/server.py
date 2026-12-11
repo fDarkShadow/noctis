@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""TWiki mock — %MAKETEXT{}% command execution (CVE-2012-6329).
+"""TWiki mock — %MAKETEXT{}% command execution (CVE-2012-6329) and debugenableplugins
+Perl code injection on view/Main/WebHome (CVE-2014-7236).
 
 TWIKI_MODE:
   vuln        MAKETEXT is evaluated by Locale::Maketext; the command's stdout reaches the
@@ -65,8 +66,30 @@ class Handler(BaseHTTPRequestHandler):
         if path == BASE + "/edit/Sandbox/NoctisProbe":
             self._send(200, EDIT_FORM % (BASE, CRYPT),
                        extra={"Set-Cookie": "TWIKISID=%s; path=/" % SID})
+        elif path == BASE + "/view/Main/WebHome":
+            self._debugenableplugins()
         else:
             self._send(404, "Not found")
+
+    def _debugenableplugins(self):
+        """CVE-2014-7236: the debugenableplugins value is evaled as Perl (TWiki < 6.0.1)."""
+        query = unquote(self.path.partition("?")[2])
+        page = "<html><head><title>Main.WebHome - TWiki</title></head><body>Welcome</body></html>"
+        m = re.search(r'debugenableplugins=\w+;(?:print\(".*?"\);)?print\(system\("(.*)"\)\);exit', query, re.S)
+        if MODE.startswith("vuln") and m:
+            cmd = m.group(1)
+            expr = re.search(r"NOCTIS\$\(\((\d+)-(\d+)\)\)", cmd)
+            out = ("NOCTIS%d\n" % (int(expr.group(1)) - int(expr.group(2)))) if expr else ""
+            u = re.search(r"(?:wget|curl)[^|)]*?(http://[^\s|)]+)", cmd)
+            if u:
+                try:
+                    urllib.request.urlopen(u.group(1), timeout=10)
+                except Exception:
+                    pass
+            if MODE == "vuln" and out:
+                # the script printed its own Content-Type header, then the command output
+                return self._send(200, out + "0", ct="text/html")
+        self._send(200, page)
 
     def do_POST(self):
         n = int(self.headers.get("Content-Length") or 0)
