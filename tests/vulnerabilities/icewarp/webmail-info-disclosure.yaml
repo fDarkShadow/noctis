@@ -76,7 +76,6 @@ steps:
     action: set_var
     var_name: page
     var_value: {status: 0, body: null}
-    condition: "true"
     loop:
       over: ["/webmail", ""]
       var: base

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Mock for IceWarp WebMail < 10.3.3 phpinfo() disclosure (CVE-2011-3580).
-#   vuln    : GET /webmail/server/ (also /server/ is NOT served, like a /webmail install)
-#             returns a phpinfo() page.
+#   vuln    : GET /webmail/server/ returns a phpinfo() page (a /webmail install);
+#             /server/ at the web root is not served.
 #   patched : same banner, /webmail/server/ answers 404.
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -15,6 +15,9 @@ PHPINFO = (b"<!DOCTYPE html><html><head><title>phpinfo()</title></head><body>"
 
 
 class Handler(BaseHTTPRequestHandler):
+    server_version = "IceWarp/10.3.2"
+    sys_version = ""
+
     def log_message(self, *args):
         pass
 
@@ -22,7 +25,6 @@ class Handler(BaseHTTPRequestHandler):
         if isinstance(body, str):
             body = body.encode()
         self.send_response(code)
-        self.send_header("Server", "IceWarp/10.3.2")
         self.send_header("Content-Type", ct)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
