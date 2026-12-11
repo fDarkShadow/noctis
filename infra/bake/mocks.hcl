@@ -892,6 +892,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-web-listener-mock",
     "orange-livebox-mock",
+    "orion-4493-mock",
     "ortro-mock",
     "osclass-mock",
     "oscmax-mock",
@@ -9399,6 +9400,15 @@ target "orange-livebox-mock" {
   context    = "../docker/orange-livebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orange-livebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orion-4493-mock" {
+  name       = "orion-4493-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orion-4493-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orion-4493-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

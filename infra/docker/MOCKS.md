@@ -2808,6 +2808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
 
+## orion-4493-mock
+- orion/CVE-2009-4493
+
 ## ortro-mock
 - ortro/CVE-2009-4519
 
