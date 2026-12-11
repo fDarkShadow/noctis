@@ -787,6 +787,7 @@ group "default" {
     "nph-publish-mock",
     "ntp-mock",
     "ntpsec-mock",
+    "nuked-klan-mock",
     "nullam-blog-mock",
     "nuuo-1338-mock",
     "nuuo-14933-mock",
@@ -8400,6 +8401,15 @@ target "ntpsec-mock" {
   context    = "../docker/ntpsec-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ntpsec-mock:${variant}"]
+}
+
+target "nuked-klan-mock" {
+  name       = "nuked-klan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuked-klan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuked-klan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "nullam-blog-mock" {
