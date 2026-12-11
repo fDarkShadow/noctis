@@ -503,6 +503,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "google-doc-embedder-4915-mock",
     "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
@@ -6003,6 +6004,15 @@ target "goanywhere-mock" {
   context    = "../docker/goanywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goanywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "google-doc-embedder-4915-mock" {
+  name       = "google-doc-embedder-4915-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/google-doc-embedder-4915-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/google-doc-embedder-4915-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
