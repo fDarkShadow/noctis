@@ -406,6 +406,7 @@ group "default" {
     "elasticsearch-3120-mock",
     "elasticsearch-mock",
     "elearning-server-mock",
+    "electro-industries-12921-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
     "elitecms-mock",
@@ -5209,6 +5210,15 @@ target "elearning-server-mock" {
   context    = "../docker/elearning-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elearning-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "electro-industries-12921-mock" {
+  name       = "electro-industries-12921-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/electro-industries-12921-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/electro-industries-12921-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
