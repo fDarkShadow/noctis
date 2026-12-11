@@ -3507,6 +3507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
+## php-ping-mock
+- php-ping/CVE-2006-0475
+
 ## php-quick-arcade-mock
 - php-quick-arcade/php-quick-arcade-sqli-xss
 
