@@ -2243,6 +2243,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kubernetes-mock
 - general/kubernetes-anonymous
 
+## kyocera-1026-mock
+- kyocera/CVE-2022-1026
+
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
 
