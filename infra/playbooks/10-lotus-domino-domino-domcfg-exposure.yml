@@ -1,0 +1,10 @@
+---
+- name: "domino-domcfg-exposure — Lotus Domino Web Server Configuration database readable anonymously"
+  hosts: domino_domcfg
+  gather_facts: false
+  vars:
+    cve_id: "domino-domcfg-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lotus-domino/domino-domcfg-exposure.yaml"
+  roles:
+    - common_docker

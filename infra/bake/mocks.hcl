@@ -641,6 +641,7 @@ group "default" {
     "log4shell-45046-mock",
     "log4shell-mock",
     "logrover-mock",
+    "lotus-domino-3154-mock",
     "lotus-domino-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
@@ -7090,6 +7091,15 @@ target "logrover-mock" {
   context    = "../docker/logrover-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logrover-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lotus-domino-3154-mock" {
+  name       = "lotus-domino-3154-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotus-domino-3154-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotus-domino-3154-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

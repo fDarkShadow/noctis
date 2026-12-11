@@ -2026,6 +2026,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logrover-mock
 - logrover/CVE-2009-3532
 
+## lotus-domino-3154-mock
+- lotus-domino/domino-domcfg-exposure
+
 ## lotus-domino-mock
 - lotus-domino/domino-default-databases
 
