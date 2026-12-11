@@ -3882,6 +3882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
 
+## raidenftpd-mock
+- raidenftpd/CVE-2005-1480
+
 ## rails-mock
 - rails/CVE-2013-0156
 - rails/CVE-2019-5418
