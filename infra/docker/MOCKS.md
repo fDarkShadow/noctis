@@ -369,6 +369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## ba-systems-mock
+- ba-systems/CVE-2017-17974
+
 ## babygekko-mock
 - babygekko/CVE-2012-5699
 - babygekko/CVE-2012-5700
@@ -1260,6 +1263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elearning-server-mock
 - elearning-server/CVE-2012-2923
 
+## electro-industries-12921-mock
+- electro-industries/CVE-2018-12921
+
 ## elfinder-26960-mock
 - elfinder/CVE-2022-26960
 
@@ -1465,6 +1471,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
+
+## flir-brickstream-mock
+- flir-brickstream/CVE-2018-3813
 
 ## fonality-trixbox-mock
 - fonality-trixbox/CVE-2014-5110
@@ -1689,6 +1698,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
+
+## ha-bridge-mock
+- ha-bridge/CVE-2018-12923
 
 ## habari-mock
 - habari/habari-mult-vuln-2010
@@ -2313,6 +2325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
 
+## lutron-quantum-7276-mock
+- lutron/CVE-2018-7276
+
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
 
@@ -2576,11 +2591,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-awk-8724-mock
 - moxa-awk/CVE-2016-8724
 
+## moxa-awk-8725-mock
+- moxa-awk/CVE-2016-8725
+
 ## moxa-awk-mock
 - moxa-awk/CVE-2016-8722
 
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
+
+## moxa-mxview-mock
+- moxa-mxview/moxa-mxview-key-disclosure
 
 ## moxa-nport-mock
 - moxa-nport/CVE-2016-9361
@@ -2668,6 +2689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
+
+## nec-aterm-mock
+- nec-aterm/CVE-2017-12575
 
 ## nessus-mock
 - nessus/CVE-2014-4980
@@ -3318,6 +3342,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyadmin-2038-mock
 - phpmyadmin/CVE-2016-2038
+
+## phpmyadmin-2042-mock
+- phpmyadmin/CVE-2016-2042
 
 ## phpmyadmin-2044-mock
 - phpmyadmin/CVE-2016-2044
@@ -4303,6 +4330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trac-mock
 - trac/CVE-2005-3980
 
+## trane-tracer-0870-mock
+- trane-tracer/CVE-2016-0870
+
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
 
@@ -4940,6 +4970,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ziproxy/CVE-2010-1513
 
 ## zoneminder-mock
+- zoneminder/CVE-2016-10140
 - zoneminder/CVE-2017-5595
 
 ## zookeeper-mock
@@ -4950,6 +4981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zte-f460-f660-mock
 - zte-f460-f660/CVE-2014-2321
+
+## zte-zxdsl-16953-mock
+- zte-zxdsl/CVE-2017-16953
 
 ## zte-zxdsl-mock
 - zte-zxdsl/CVE-2014-9183
