@@ -70,6 +70,16 @@ class Handler(socketserver.StreamRequestHandler):
             self._reply(200, "OK", RENDERED)
         else:
             self._reply(400, "Bad Request", "Bad request")
+        self._drain()
+
+    def _drain(self):
+        # read the extra CRLFs still in flight so closing does not reset the connection
+        try:
+            self.request.settimeout(0.3)
+            while self.request.recv(4096):
+                pass
+        except (OSError, ValueError):
+            pass
 
 
 if __name__ == "__main__":
