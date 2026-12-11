@@ -295,6 +295,7 @@
   "dasan-gpon/CVE-2018-10562.yaml": "c57babd17bdb8f6ced8181573ce03e419e27c8c8dd1cfbb8902a72d4307994b5",
   "dasblog/CVE-2014-7292.yaml": "e8d54e91dfe62e695b333145099784c488bd7f7d45f6f57680a76923ed117e57",
   "datalife-engine/CVE-2013-1412.yaml": "2e57240ece696f6802d26b3e3e62298d2979ea59eccd4afe285d7c5d171ebf64",
+  "datatrack/CVE-2010-2043.yaml": "3175d7b1e9e894194f197880aaf7658800c1a71dc98f8886e8324bbe1cc5de9e",
   "datum-psm/datum-psm-default-credentials.yaml": "5af4eb498ebb4626f5d03970d78ca1877977eefba749ee4a70fe34e9a2749865",
   "db2-monitoring-console/CVE-2008-7130.yaml": "1322c58a4e86ec4cbe8b8b3a0914ee641a9f6706741534adfe7e03782e4da15b",
   "dbman/CVE-2000-0381.yaml": "7e78c36d5218caddc6bf00e0d6c764115b4dbba06bbe2522e6d58a35268532c7",
