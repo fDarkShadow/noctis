@@ -1280,6 +1280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exposed-paths-mock
 - general/exposed-paths
 
+## eyeos-3737-mock
+- eyeos/CVE-2011-3737
+
 ## eyeos-mock
 - eyeos/CVE-2006-0636
 
