@@ -967,6 +967,7 @@ group "default" {
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
     "novell-groupwise-1195-mock",
+    "novell-groupwise-1458-mock",
     "novell-groupwise-mock",
     "novell-netware-1210-mock",
     "novell-netware-perl-mock",
@@ -10314,6 +10315,15 @@ target "novell-groupwise-1195-mock" {
   context    = "../docker/novell-groupwise-1195-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-groupwise-1195-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-groupwise-1458-mock" {
+  name       = "novell-groupwise-1458-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-groupwise-1458-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-groupwise-1458-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
