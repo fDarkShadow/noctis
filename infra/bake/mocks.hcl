@@ -63,6 +63,7 @@ group "default" {
     "amcrest-3948-mock",
     "amcrest-mock",
     "an-image-gallery-mock",
+    "anaconda-mock",
     "analogx-simpleserver-mock",
     "anima-gallery-mock",
     "anodyne-simm-mock",
@@ -73,6 +74,7 @@ group "default" {
     "apache-cve-2021-42013",
     "apache-httpd-0061-mock",
     "apache-httpd-0661-mock",
+    "apache-httpd-1013-mock",
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
@@ -95,6 +97,7 @@ group "default" {
     "asaancart-mock",
     "asp-inline-calendar-mock",
     "aspen-mock",
+    "aspjar-guestbook-mock",
     "aspupload-mock",
     "asterisk-2536-mock",
     "astium-mock",
@@ -159,6 +162,7 @@ group "default" {
     "boa-camera-mock",
     "bofra-mock",
     "bonita-mock",
+    "bookreview-mock",
     "brother-debut-mock",
     "brother-mock",
     "browsercrm-mock",
@@ -820,6 +824,7 @@ group "default" {
     "microsoft-iis-0148-mock",
     "microsoft-iis-0333-mock",
     "microsoft-iis-0500-mock",
+    "microsoft-iis-0736-mock",
     "microsoft-iis-0884-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-7269-mock",
@@ -1211,6 +1216,7 @@ group "default" {
     "rstatd-mock",
     "rsync-mock",
     "rtwebalbum-mock",
+    "ruby-cgi-mock",
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
     "rusersd-mock",
@@ -1409,6 +1415,7 @@ group "default" {
     "tomcat-0682-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
+    "tomcat-2006-mock",
     "tomcat-6816-mock",
     "tomcat-admin-mock",
     "tomcat-ajp-mock",
@@ -1482,6 +1489,7 @@ group "default" {
     "vtiger-crm-4867-mock",
     "vtiger-crm-mock",
     "vtls-virtua-mock",
+    "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-mock",
     "wago-758-mock",
@@ -2201,6 +2209,15 @@ target "an-image-gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "anaconda-mock" {
+  name       = "anaconda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anaconda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anaconda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "analogx-simpleserver-mock" {
   name       = "analogx-simpleserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2286,6 +2303,15 @@ target "apache-httpd-0661-mock" {
   context    = "../docker/apache-httpd-0661-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-0661-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-1013-mock" {
+  name       = "apache-httpd-1013-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-1013-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-1013-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2482,6 +2508,15 @@ target "aspen-mock" {
   context    = "../docker/aspen-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aspen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aspjar-guestbook-mock" {
+  name       = "aspjar-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aspjar-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aspjar-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3055,6 +3090,15 @@ target "bonita-mock" {
   context    = "../docker/bonita-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bonita-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bookreview-mock" {
+  name       = "bookreview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bookreview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bookreview-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8963,6 +9007,15 @@ target "microsoft-iis-0500-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-iis-0736-mock" {
+  name       = "microsoft-iis-0736-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0736-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0736-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-iis-0884-mock" {
   name       = "microsoft-iis-0884-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12449,6 +12502,15 @@ target "rtwebalbum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ruby-cgi-mock" {
+  name       = "ruby-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruby-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruby-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ruby-webrick-mock" {
   name       = "ruby-webrick-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14212,6 +14274,15 @@ target "tomcat-12617-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tomcat-2006-mock" {
+  name       = "tomcat-2006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-2006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-2006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tomcat-6816-mock" {
   name       = "tomcat-6816-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14860,6 +14931,15 @@ target "vtls-virtua-mock" {
   context    = "../docker/vtls-virtua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtls-virtua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vwebserver-mock" {
+  name       = "vwebserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vwebserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vwebserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

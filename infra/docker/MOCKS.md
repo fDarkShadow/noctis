@@ -194,6 +194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## an-image-gallery-mock
 - an-image-gallery/CVE-2009-3366
 
+## anaconda-mock
+- anaconda/CVE-2000-0975
+
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
@@ -223,6 +226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-httpd-0661-mock
 - apache-httpd/CVE-2002-0661
+
+## apache-httpd-1013-mock
+- apache-httpd/CVE-2001-1013
 
 ## apache-httpd-25073-mock
 - apache-httpd/CVE-2020-25073
@@ -293,6 +299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aspen-mock
 - aspen/CVE-2013-2619
+
+## aspjar-guestbook-mock
+- aspjar-guestbook/CVE-2005-0423
 
 ## aspupload-mock
 - aspupload/CVE-2001-0938
@@ -498,6 +507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bonita-mock
 - bonita/CVE-2015-3897
+
+## bookreview-mock
+- bookreview/CVE-2005-1782
 
 ## brother-debut-mock
 - brother/debut-httpd-dos
@@ -2576,6 +2588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-0500-mock
 - microsoft-iis/CVE-2001-0500
 
+## microsoft-iis-0736-mock
+- microsoft-iis/CVE-1999-0736
+
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
 
@@ -3807,6 +3822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rtwebalbum-mock
 - rtwebalbum/CVE-2009-1910
 
+## ruby-cgi-mock
+- ruby-cgi/CVE-2004-0983
+
 ## ruby-webrick-mock
 - ruby-webrick/CVE-2009-4492
 
@@ -4427,6 +4445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-12617-mock
 - tomcat/CVE-2017-12617
 
+## tomcat-2006-mock
+- tomcat/CVE-2002-2006
+
 ## tomcat-6816-mock
 - tomcat/CVE-2016-6816
 
@@ -4655,6 +4676,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vtls-virtua-mock
 - vtls-virtua/CVE-2014-2081
+
+## vwebserver-mock
+- vwebserver/asp-php-source-space-disclosure
 
 ## vxworks-wdb-mock
 - vxworks/CVE-2010-2965
