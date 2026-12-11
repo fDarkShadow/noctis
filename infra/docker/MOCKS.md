@@ -2550,6 +2550,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openx-mock
 - openx/CVE-2013-4211
+- openx/CVE-2014-2230
 
 ## opmanager-7864-mock
 - manageengine/CVE-2014-7864
