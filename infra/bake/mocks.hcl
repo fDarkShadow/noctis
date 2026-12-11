@@ -1200,6 +1200,7 @@ group "default" {
     "sophos-web-appliance-mock",
     "spamass-milter-mock",
     "spark-mock",
+    "specview-mock",
     "sphider-mock",
     "spip-4557-mock",
     "spip-mock",
@@ -12204,6 +12205,15 @@ target "spark-mock" {
   context    = "../docker/spark-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spark-mock:${variant}"]
+}
+
+target "specview-mock" {
+  name       = "specview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/specview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/specview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "sphider-mock" {
