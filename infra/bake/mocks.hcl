@@ -463,6 +463,7 @@ group "default" {
     "flashlight-mock",
     "flatchat-mock",
     "flexwatch-mock",
+    "flir-brickstream-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
@@ -5720,6 +5721,15 @@ target "flexwatch-mock" {
   context    = "../docker/flexwatch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flexwatch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flir-brickstream-mock" {
+  name       = "flir-brickstream-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flir-brickstream-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flir-brickstream-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
