@@ -76,7 +76,7 @@ steps:
     store_as: home
 
   # Footer: <a title="Moodle 1.9.3 (Build: 20081217)" href="http://moodle.org/"> (1.6/1.7: title="moodle 1.7.2 (2006101002)")
-  # → "X.Y.Z" when the release is vulnerable, "ok:X.Y.Z" when not, "" when absent.
+  # → "X.Y.Z at <dir>/" when the release is vulnerable, "" when not or absent.
   - id: read-release
     action: script
     condition: 'ver == ""'
