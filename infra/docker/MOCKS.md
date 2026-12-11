@@ -3815,6 +3815,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
 
+## tftgallery-mock
+- tftgallery/CVE-2009-3912
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
