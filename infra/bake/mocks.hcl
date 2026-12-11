@@ -71,6 +71,7 @@ group "default" {
     "apache-httpd-0061-mock",
     "apache-httpd-0661-mock",
     "apache-httpd-3368-mock",
+    "apache-httpd-9798-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-tika-mock",
@@ -2190,6 +2191,15 @@ target "apache-httpd-3368-mock" {
   context    = "../docker/apache-httpd-3368-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-3368-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-9798-mock" {
+  name       = "apache-httpd-9798-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-9798-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-9798-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
