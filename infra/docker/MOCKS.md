@@ -3586,6 +3586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pwsphp-mock
 - pwsphp/CVE-2005-1508
 
+## pydio-mock
+- pydio/CVE-2019-10046
+
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
 
