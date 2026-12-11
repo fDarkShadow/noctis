@@ -2633,6 +2633,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netis-backdoor-mock
 - netis/CVE-2025-34117
 
+## netmaster-cable-modem-mock
+- netmaster-cable-modem/CVE-2014-4862
+
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
 
