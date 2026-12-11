@@ -11,6 +11,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 11in1-mock
 - 11in1/CVE-2012-0996
 
+## 3com-nbx-1977-mock
+- 3com-nbx/CVE-2004-1977
+
 ## 4images-mock
 - 4images/CVE-2006-0899
 
@@ -220,6 +223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-httpd-0661-mock
 - apache-httpd/CVE-2002-0661
+
+## apache-httpd-25073-mock
+- apache-httpd/CVE-2020-25073
 
 ## apache-httpd-3368-mock
 - apache-httpd/CVE-2011-3368
@@ -651,6 +657,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
 
+## cisco-pix-pfm-mock
+- cisco-pix-pfm/CVE-1999-0158
+
 ## cisco-prime-1291-mock
 - cisco-prime-infrastructure/CVE-2016-1291
 
@@ -672,6 +681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-unity-express-mock
 - cisco-unity-express/CVE-2013-1114
+
+## cisco-vpn3000-mock
+- cisco-vpn3000/CVE-2002-1094
 
 ## cisco-vsm-mock
 - cisco-vsm/CVE-2013-3429
@@ -1220,6 +1232,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## drupal-3730-mock
 - drupal/CVE-2011-3730
+
+## drupal-45440-mock
+- drupal/CVE-2024-45440
 
 ## drupal-6340-mock
 - drupal/CVE-2019-6340
@@ -2196,6 +2211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
 
+## jrun-1544-mock
+- jrun/CVE-2001-1544
+
 ## jrun-mock
 - jrun/jrun-sample-files
 
@@ -2679,6 +2697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mqtt-mock
 - general/mqtt-anonymous
 
+## mrtg-mock
+- mrtg/CVE-2002-0232
+
 ## ms4w-mock
 - ms4w/CVE-2012-2950
 
@@ -2975,6 +2996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oim-mock
 - oim/CVE-2025-61757
 
+## omnipro-httpd-mock
+- omnipro-httpd/CVE-2001-0778
+
 ## oneorzero-0886-mock
 - oneorzero/CVE-2009-0886
 
@@ -3244,6 +3268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## password-protect-mock
 - password-protect/CVE-2004-1647
+
+## path-disclosure-mock
+- general/404-path-disclosure
 
 ## payara-mock
 - payara/CVE-2021-41381
