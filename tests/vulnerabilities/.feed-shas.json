@@ -320,6 +320,7 @@
   "dahua/CVE-2019-9680.yaml": "a0650134c41348c59eb7f359b89675fca8e4d112fe487b43929e1c6761f04510",
   "dahua/CVE-2021-33044.yaml": "50f4371664520cd17220b1d6453eee40f5cf4416a789f0897732b2fefafd0170",
   "dahua/CVE-2021-33045.yaml": "2c2eda30184301f8670c794fa5716e6577db1dc0f673749887915963120a4c5f",
+  "dahua/CVE-2024-13130.yaml": "f25b436638fb2fae3929db32ae9fa6a2d5ff8287f06a7c789a51df846f2d5b0e",
   "dahua/dahua-config-disclosure-pass-the-hash.yaml": "dd9c5f2bf75dc86008de7b546bed2b6c62270560b746e1301d0116c0ef9cb402",
   "darwin-streaming-server/darwin-parse-xml-cgi.yaml": "fcb6ab90ac30e1a5e084068fd2d7079c121564feee548e77c210afe256421af2",
   "dasan-gpon/CVE-2018-10562.yaml": "c57babd17bdb8f6ced8181573ce03e419e27c8c8dd1cfbb8902a72d4307994b5",

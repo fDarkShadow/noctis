@@ -293,6 +293,7 @@ group "default" {
     "cyberstrong-eshop-mock",
     "cyclope-mock",
     "dagger-mock",
+    "dahua-13130-mock",
     "dahua-2017-mock",
     "dahua-33045-mock",
     "dahua-9680-mock",
@@ -4242,6 +4243,15 @@ target "dagger-mock" {
   context    = "../docker/dagger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dagger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dahua-13130-mock" {
+  name       = "dahua-13130-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-13130-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-13130-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
