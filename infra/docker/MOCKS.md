@@ -4445,6 +4445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## superset-mock
 - superset/CVE-2023-27524
 
+## surgeldap-mock
+- surgeldap/CVE-2004-2253
+
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
