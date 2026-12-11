@@ -3652,6 +3652,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teampass-mock
 - teampass/CVE-2014-3772
 
+## telaen-mock
+- telaen/CVE-2013-2621
+
 ## telepark-wiki-mock
 - telepark-wiki/CVE-2009-4088
 
