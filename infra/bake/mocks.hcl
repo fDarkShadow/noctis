@@ -210,6 +210,7 @@ group "default" {
     "cobalt-raq-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
+    "cogent-datahub-mock",
     "cohu-camera-mock",
     "coldcalendar-mock",
     "coldfusion-15961-mock",
@@ -3322,6 +3323,15 @@ target "codethat-shoppingcart-mock" {
   context    = "../docker/codethat-shoppingcart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codethat-shoppingcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cogent-datahub-mock" {
+  name       = "cogent-datahub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cogent-datahub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cogent-datahub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
