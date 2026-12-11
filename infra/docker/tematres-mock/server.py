@@ -13,6 +13,8 @@ produces the XPath error; any other odd quote gives a plain syntax error.
 Modes (TT_MODE):
   vuln     all flaws; no magic quotes.
   patched  values escaped and HTML-encoded.
+  echo     request-echo honeypot: every request answered 200 with the raw
+           request line and headers echoed back.
   reflect  honeypot: echoes every value raw, fake XPath error quoting the
            payload text, evaluates nothing.
 TT_DIR (default "") is the install directory, e.g. "/tematres".
@@ -21,7 +23,7 @@ import html
 import os
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 from mocklib import serve  # provided by noctis/py-mock-base
 
@@ -73,6 +75,9 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, PAGE.format(content=out))
 
     def _route(self, method):
+        if MODE == "echo":
+            txt = self.requestline + "\n" + "".join("%s: %s\n" % kv for kv in self.headers.items())
+            return self._send(200, "<html><body><pre>" + txt + "</pre>\n" + unquote(txt) + "</body></html>")
         split = urlsplit(self.path)
         path = split.path
         if BASE and not path.startswith(BASE + "/"):
