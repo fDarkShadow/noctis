@@ -1303,6 +1303,7 @@ group "default" {
     "visual-synapse-mock",
     "vivotek-mock",
     "vmturbo-mock",
+    "vmware-3733-mock",
     "vnc-mock",
     "vsftpd-mock",
     "vtiger-crm-2269-mock",
@@ -13064,6 +13065,15 @@ target "vmturbo-mock" {
   context    = "../docker/vmturbo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmturbo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmware-3733-mock" {
+  name       = "vmware-3733-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-3733-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-3733-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

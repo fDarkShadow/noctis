@@ -4103,6 +4103,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vmturbo-mock
 - vmturbo/CVE-2014-5073
 
+## vmware-3733-mock
+- vmware/CVE-2009-3733
+
 ## vnc-mock
 - general/vnc-no-auth
 
