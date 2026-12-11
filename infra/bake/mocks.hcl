@@ -304,6 +304,7 @@ group "default" {
     "direct-news-mock",
     "directory-manager-mock",
     "directory-php-mock",
+    "dirphp-mock",
     "discloser-mock",
     "discuz-mock",
     "distcc-mock",
@@ -4230,6 +4231,15 @@ target "directory-php-mock" {
   context    = "../docker/directory-php-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/directory-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dirphp-mock" {
+  name       = "dirphp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dirphp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dirphp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
