@@ -723,6 +723,7 @@ group "default" {
     "minishare-mock",
     "miniweb-mock",
     "mirth-connect-mock",
+    "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
     "modx-mock",
@@ -7858,6 +7859,15 @@ target "mirth-connect-mock" {
   context    = "../docker/mirth-connect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mirth-connect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mldonkey-mock" {
+  name       = "mldonkey-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mldonkey-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mldonkey-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
