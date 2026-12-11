@@ -691,6 +691,7 @@ group "default" {
     "joomla-youtube-gallery-mock",
     "joomla-zimbcomment-mock",
     "jquery-file-upload-mock",
+    "jrun-1544-mock",
     "jrun-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
@@ -7794,6 +7795,15 @@ target "jquery-file-upload-mock" {
   context    = "../docker/jquery-file-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jquery-file-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jrun-1544-mock" {
+  name       = "jrun-1544-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jrun-1544-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jrun-1544-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
