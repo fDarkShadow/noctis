@@ -114,6 +114,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airlive-mock
 - airlive/airlive-cgi-command-injection
 
+## ajaxplorer-10013-mock
+- ajaxplorer/CVE-2010-10013
+
 ## ajaxplorer-mock
 - ajaxplorer/CVE-2013-6226
 - ajaxplorer/CVE-2013-6227
