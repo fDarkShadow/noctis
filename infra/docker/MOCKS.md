@@ -2237,6 +2237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## libupnp-mock
 - libupnp/CVE-2016-6255
 
+## liebert-intellislot-mock
+- liebert-intellislot/CVE-2018-12922
+
 ## liferay-mock
 - liferay/CVE-2020-7961
 

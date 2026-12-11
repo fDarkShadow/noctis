@@ -708,6 +708,7 @@ group "default" {
     "lexmark-mve-mock",
     "lexmark-snf-13771-mock",
     "libupnp-mock",
+    "liebert-intellislot-mock",
     "liferay-mock",
     "lightneasy-mock",
     "lightopencms-mock",
@@ -7914,6 +7915,15 @@ target "libupnp-mock" {
   context    = "../docker/libupnp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/libupnp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liebert-intellislot-mock" {
+  name       = "liebert-intellislot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liebert-intellislot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liebert-intellislot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
