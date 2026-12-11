@@ -315,6 +315,7 @@ group "default" {
     "dmanager-mock",
     "dnalims-mock",
     "dns-mock",
+    "docebo-mock",
     "docker-api-mock",
     "docusafe-mock",
     "dokeos-3363-mock",
@@ -4208,6 +4209,15 @@ target "dns-mock" {
   context    = "../docker/dns-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dns-mock:${variant}"]
+}
+
+target "docebo-mock" {
+  name       = "docebo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docebo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docebo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "docker-api-mock" {

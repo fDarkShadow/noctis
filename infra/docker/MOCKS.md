@@ -978,6 +978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dns-mock
 - general/dns-open-resolver
 
+## docebo-mock
+- docebo/CVE-2006-2576
+
 ## docker-api-mock
 - general/docker-api-exposed
 
