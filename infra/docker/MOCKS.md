@@ -3565,6 +3565,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## symantec-web-gateway-mock
 - symantec-web-gateway/CVE-2012-0297
+- symantec-web-gateway/CVE-2012-0298
 - symantec-web-gateway/CVE-2012-2953
 - symantec-web-gateway/CVE-2012-2957
 - symantec-web-gateway/CVE-2013-5013
