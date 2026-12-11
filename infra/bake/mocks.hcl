@@ -562,6 +562,7 @@ group "default" {
     "ibm-director-mock",
     "ibm-gcm-mock",
     "ibm-symphony-mock",
+    "ibm-wcm-6735-mock",
     "iboutique-mock",
     "ibproarcade-mock",
     "icewarp-webmail-mock",
@@ -6545,6 +6546,15 @@ target "ibm-symphony-mock" {
   context    = "../docker/ibm-symphony-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-symphony-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-wcm-6735-mock" {
+  name       = "ibm-wcm-6735-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-wcm-6735-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-wcm-6735-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
