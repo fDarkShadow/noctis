@@ -1525,6 +1525,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hpux-ftpd-mock
 - hp-ux/CVE-2001-0248
 
+## hserver-mock
+- hserver/CVE-2012-5100
+
 ## httpdx-mock
 - httpdx/CVE-2009-3711
 - httpdx/CVE-2009-4769
