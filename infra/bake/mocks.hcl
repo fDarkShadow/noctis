@@ -380,6 +380,7 @@ group "default" {
     "ecava-integraxor-mock",
     "eclime-mock",
     "edimax-router-mock",
+    "edutrac-mock",
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-mock",
@@ -506,6 +507,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "google-doc-embedder-4915-mock",
     "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
@@ -795,6 +797,7 @@ group "default" {
     "mqtt-mock",
     "ms4w-mock",
     "mssql-mock",
+    "multiple-dvr-mock",
     "muster-mock",
     "mybackup-mock",
     "mybb-4569-mock",
@@ -802,6 +805,7 @@ group "default" {
     "mybb-6936-mock",
     "mybb-mock",
     "mybloggie-mock",
+    "myeasybackup-mock",
     "myevent-mock",
     "mymsg-mock",
     "myre-mock",
@@ -1122,6 +1126,7 @@ group "default" {
     "ruckus-unleashed-mock",
     "rusersd-mock",
     "safenet-sas-owa-mock",
+    "safenet-sentinel-mock",
     "sahana-mock",
     "saltstack-16846-mock",
     "sambar-mock",
@@ -1229,6 +1234,7 @@ group "default" {
     "ssh-terrapin-mock",
     "statd-mock",
     "status2k-mock",
+    "struts-0094-mock",
     "struts-0838-mock",
     "struts-11776-mock",
     "struts-12611-mock",
@@ -1423,6 +1429,7 @@ group "default" {
     "woltlab-info-db-mock",
     "wordpress-0235-mock",
     "wordpress-2334-mock",
+    "wordpress-2640-mock",
     "wordpress-2762-mock",
     "wordpress-3818-mock",
     "wordpress-dirtrav-mock",
@@ -4914,6 +4921,15 @@ target "edimax-router-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "edutrac-mock" {
+  name       = "edutrac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edutrac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edutrac-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "efront-1003-mock" {
   name       = "efront-1003-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6038,6 +6054,15 @@ target "goanywhere-mock" {
   context    = "../docker/goanywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goanywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "google-doc-embedder-4915-mock" {
+  name       = "google-doc-embedder-4915-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/google-doc-embedder-4915-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/google-doc-embedder-4915-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8612,6 +8637,15 @@ target "mssql-mock" {
   tags       = ["noctis/mssql-mock:${variant}"]
 }
 
+target "multiple-dvr-mock" {
+  name       = "multiple-dvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multiple-dvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multiple-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "muster-mock" {
   name       = "muster-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8672,6 +8706,15 @@ target "mybloggie-mock" {
   context    = "../docker/mybloggie-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybloggie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myeasybackup-mock" {
+  name       = "myeasybackup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myeasybackup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myeasybackup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11528,6 +11571,15 @@ target "safenet-sas-owa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "safenet-sentinel-mock" {
+  name       = "safenet-sentinel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/safenet-sentinel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/safenet-sentinel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sahana-mock" {
   name       = "sahana-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12476,6 +12528,15 @@ target "status2k-mock" {
   context    = "../docker/status2k-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/status2k-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "struts-0094-mock" {
+  name       = "struts-0094-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/struts-0094-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/struts-0094-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14210,6 +14271,15 @@ target "wordpress-2334-mock" {
   context    = "../docker/wordpress-2334-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-2334-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-2640-mock" {
+  name       = "wordpress-2640-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2640-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2640-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

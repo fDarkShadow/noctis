@@ -1181,6 +1181,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edimax-router-mock
 - edimax/CVE-2004-1791
 
+## edutrac-mock
+- edutrac/CVE-2013-7097
+
 ## efront-1003-mock
 - efront/CVE-2010-1003
 
@@ -1605,6 +1608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
+
+## google-doc-embedder-4915-mock
+- wordpress/CVE-2012-4915
 
 ## gosmart-mock
 - gosmart/CVE-2004-1588
@@ -2504,6 +2510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
 
+## multiple-dvr-mock
+- multiple-dvr/CVE-2013-1391
+
 ## muster-mock
 - muster/CVE-2011-4714
 
@@ -2524,6 +2533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
+
+## myeasybackup-mock
+- wordpress/CVE-2012-0898
 
 ## myevent-mock
 - myevent/CVE-2006-1890
@@ -3536,6 +3548,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## safenet-sas-owa-mock
 - safenet-sas/CVE-2014-5359
 
+## safenet-sentinel-mock
+- safenet-sentinel/CVE-2007-6483
+
 ## sahana-mock
 - sahana/CVE-2009-3625
 
@@ -3867,6 +3882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## status2k-mock
 - status2k/status2k-multiple-vulnerabilities
+
+## struts-0094-mock
+- struts/CVE-2014-0094
 
 ## struts-0838-mock
 - struts/CVE-2012-0838
@@ -4474,6 +4492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-2334-mock
 - wordpress/wordpress-multi-vuln-jul09
+
+## wordpress-2640-mock
+- wordpress/CVE-2013-2640
 
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762
