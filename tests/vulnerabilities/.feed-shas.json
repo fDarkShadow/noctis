@@ -948,7 +948,6 @@
   "netiq-access-manager/CVE-2014-5216.yaml": "c07800702bf7ba0fc3319bc9f974b4b611a34c032efe249027e52c4fb86e5aa3",
   "netiq-pum/CVE-2012-5932.yaml": "10eca79464146e4999c967eb3039f75b8bf77c6e11edf5ed8f73f74707be6678",
   "netis/CVE-2025-34117.yaml": "03d5a07b022d569e001a58c3875d470df49aaf40d7c595ae522ac8b57da9db41",
-  "netmaster-cable-modem/CVE-2014-4862.yaml": "4d479ef4e7e2d988aff08ff574a7fedbfbdaab31a97241bf7c75c1eec91fdee2",
   "netpet-cms/CVE-2009-4723.yaml": "455774ec7c814e0afc43e1732222179faf120edf2f6a2aa9716c53d6db427e89",
   "netref/CVE-2005-1222.yaml": "4d166ec0dacb15b862c41d8756c13d380e7e0c7d812554053839663ae3f4b99e",
   "netrisk/CVE-2008-7155.yaml": "88f5472b3c26a863baeab10a0dcf9bc98e71441c490b268b355bd4641a71be4e",

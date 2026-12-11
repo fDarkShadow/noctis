@@ -843,7 +843,6 @@ group "default" {
     "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
-    "netmaster-cable-modem-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -9052,14 +9051,6 @@ target "netis-backdoor-mock" {
   context    = "../docker/netis-backdoor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netis-backdoor-mock:${variant}"]
-}
-
-target "netmaster-cable-modem-mock" {
-  name       = "netmaster-cable-modem-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/netmaster-cable-modem-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/netmaster-cable-modem-mock:${variant}"]
 }
 
 target "netpet-cms-mock" {
