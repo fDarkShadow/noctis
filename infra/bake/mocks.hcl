@@ -848,6 +848,7 @@ group "default" {
     "natterchat-mock",
     "navicopa-mock",
     "navis-webaccess-mock",
+    "nec-aterm-mock",
     "nessus-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
@@ -9141,6 +9142,15 @@ target "navis-webaccess-mock" {
   context    = "../docker/navis-webaccess-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/navis-webaccess-mock:${variant}"]
+}
+
+target "nec-aterm-mock" {
+  name       = "nec-aterm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nec-aterm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nec-aterm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "nessus-mock" {
