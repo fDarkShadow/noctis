@@ -350,6 +350,7 @@ group "default" {
     "ea-gbook-mock",
     "easy-file-sharing-mock",
     "easycafe-mock",
+    "ecava-integraxor-mock",
     "eclime-mock",
     "edimax-router-mock",
     "efront-1003-mock",
@@ -4549,6 +4550,15 @@ target "easycafe-mock" {
   context    = "../docker/easycafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easycafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ecava-integraxor-mock" {
+  name       = "ecava-integraxor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ecava-integraxor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ecava-integraxor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
