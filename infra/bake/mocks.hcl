@@ -593,6 +593,7 @@ group "default" {
     "invision-power-board-mock",
     "invohost-mock",
     "ipmi-mock",
+    "ipmi-v15-mock",
     "irokez-cms-mock",
     "iscripts-autohoster-mock",
     "ispworker-mock",
@@ -6838,6 +6839,14 @@ target "ipmi-mock" {
   context    = "../docker/ipmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipmi-mock:${variant}"]
+}
+
+target "ipmi-v15-mock" {
+  name       = "ipmi-v15-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipmi-v15-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipmi-v15-mock:${variant}"]
 }
 
 target "irokez-cms-mock" {
