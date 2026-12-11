@@ -3657,6 +3657,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telnet-mock
 - general/telnet-exposed
 
+## tematres-mock
+- tematres/tematres-xss-sqli
+
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
 
