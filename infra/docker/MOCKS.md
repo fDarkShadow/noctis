@@ -670,6 +670,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-unity-express-mock
 - cisco-unity-express/CVE-2013-1114
 
+## cisco-vpn3000-mock
+- cisco-vpn3000/CVE-2002-1094
+
 ## cisco-vsm-mock
 - cisco-vsm/CVE-2013-3429
 

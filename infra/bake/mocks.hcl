@@ -212,6 +212,7 @@ group "default" {
     "cisco-smart-install-mock",
     "cisco-ucs-mock",
     "cisco-unity-express-mock",
+    "cisco-vpn3000-mock",
     "cisco-vsm-mock",
     "cisco-wsma-mock",
     "citrix-nfuse-mock",
@@ -3514,6 +3515,15 @@ target "cisco-unity-express-mock" {
   context    = "../docker/cisco-unity-express-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-unity-express-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-vpn3000-mock" {
+  name       = "cisco-vpn3000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-vpn3000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-vpn3000-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
