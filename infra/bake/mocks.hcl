@@ -844,6 +844,7 @@ group "default" {
     "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
+    "netmaster-modem-snmp-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -9060,6 +9061,14 @@ target "netis-backdoor-mock" {
   context    = "../docker/netis-backdoor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netis-backdoor-mock:${variant}"]
+}
+
+target "netmaster-modem-snmp-mock" {
+  name       = "netmaster-modem-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netmaster-modem-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netmaster-modem-snmp-mock:${variant}"]
 }
 
 target "netpet-cms-mock" {
