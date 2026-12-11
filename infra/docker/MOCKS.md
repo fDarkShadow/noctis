@@ -3706,6 +3706,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totaljs-mock
 - totaljs/CVE-2019-8903
 
+## tp-link-3949-mock
+- tp-link/CVE-2018-3949
+
 ## tp-link-mock
 - tp-link/CVE-2015-3035
 
