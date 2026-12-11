@@ -2595,6 +2595,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openmrs-mock
 - openmrs/CVE-2014-8071
 - openmrs/CVE-2018-19276
+- openmrs/CVE-2020-5733
 
 ## opennms-mock
 - opennms/CVE-2015-0975
