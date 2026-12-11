@@ -919,6 +919,7 @@
   "movabletype/CVE-2013-0209.yaml": "7f97a11408640cbfcf48cbc99f83eadfd3c1669c0042992700527fba0b080a39",
   "movabletype/CVE-2021-20837.yaml": "556db52b3c02dcbd8dad14109438405ce39b7fc3b39f024f88235255514760cd",
   "moveit/CVE-2023-34362.yaml": "6b21211beb7e11fa5b673dbc2c83a913ae1484d1a95f8c5f3ca05e8ca98ff3f0",
+  "moxa-awk/CVE-2016-8724.yaml": "5f99df29e6f38d4c47db97734a7562d1c7bc5bbc33a652d75edb0f13bef7243a",
   "moxa-edr/moxa-edr-g903-unauth-status-disclosure.yaml": "b7a01883d23c34bfb9db521e75036b82bd8cc477b88eefec32d9df35701a0438",
   "moxa-nport/CVE-2016-9361.yaml": "c6aa41dd518e99a945a6b1dbe24495d392170b196ce808b067a3b97c0fec077a",
   "mozilla-nss/CVE-2004-0826.yaml": "822fff1c619a019e6e8499189064a917745992ea786552a86cd7c3b8f9b3d93b",

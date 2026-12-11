@@ -2567,6 +2567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moveit-mock
 - moveit/CVE-2023-34362
 
+## moxa-awk-8724-mock
+- moxa-awk/CVE-2016-8724
+
 ## moxa-edr-mock
 - moxa-edr/moxa-edr-g903-unauth-status-disclosure
 
