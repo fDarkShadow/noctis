@@ -1086,6 +1086,7 @@
   "novell-groupwise/CVE-2014-0600.yaml": "107dcc91877a109caaa2026c2f90a002f087ad40ba6167fac1191a1dc32e8869",
   "novell-netware/CVE-1999-1020.yaml": "1e4fd98f811d9a1c3fc2d01aaf31b6608fc3977c9f37772a4d5070a9f401096d",
   "novell-netware/CVE-2000-1210.yaml": "0cbba7c8556bdd306d4304d23fb963785bec07b25d16346d244997f8fbb970dc",
+  "novell-netware/CVE-2001-1580.yaml": "5ddbcf5329beafcef13051052169aa38925ea71c73fe63e12b2edb7c95e49b64",
   "novell-netware/CVE-2002-1417.yaml": "bdaf3e44d762de6309dce9b1ae9859d160dd9b509f24c12fa6d94df762d381cb",
   "novell-netware/CVE-2002-1436.yaml": "3e8635fe56d016beabdb3d7cf7c623705fb658b6010fdfbc89578e8d5c8df272",
   "novell-netware/CVE-2002-1634.yaml": "76d8702a09a81754ee3f659910e6fb2caad75d8334bfe58a91a3773b586af5de",
