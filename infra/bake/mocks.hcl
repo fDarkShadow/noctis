@@ -510,6 +510,7 @@ group "default" {
     "gallery-mock",
     "gallo-mock",
     "ganglia-3448-mock",
+    "gate-one-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
     "gemitel-mock",
@@ -709,6 +710,7 @@ group "default" {
     "koobi-cms-mock",
     "koschtit-mock",
     "kubernetes-mock",
+    "kyocera-1026-mock",
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
@@ -921,6 +923,7 @@ group "default" {
     "novell-zam-mock",
     "novell-zenworks-mock",
     "nph-publish-mock",
+    "ntopng-mock",
     "ntp-mock",
     "ntpsec-mock",
     "nucom-mock",
@@ -1180,6 +1183,7 @@ group "default" {
     "regresshion-mock",
     "request-tracker-mock",
     "resin-0281-mock",
+    "resin-0399-mock",
     "resin-2440-mock",
     "reviewpost-mock",
     "rezervi-mock",
@@ -1474,6 +1478,7 @@ group "default" {
     "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
+    "web-inf-doubleslash-mock",
     "webalbum-mock",
     "webalizer-mock",
     "webapp-mock",
@@ -1512,6 +1517,7 @@ group "default" {
     "wincc-mock",
     "wing-ftp-mock",
     "woltlab-info-db-mock",
+    "woocommerce-blocks-mock",
     "wordpress-0235-mock",
     "wordpress-2334-mock",
     "wordpress-2640-mock",
@@ -6179,6 +6185,15 @@ target "ganglia-3448-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gate-one-mock" {
+  name       = "gate-one-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gate-one-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gate-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gcards-mock" {
   name       = "gcards-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7947,6 +7962,15 @@ target "kubernetes-mock" {
   context    = "../docker/kubernetes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kubernetes-mock:${variant}"]
+}
+
+target "kyocera-1026-mock" {
+  name       = "kyocera-1026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kyocera-1026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kyocera-1026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "land-down-under-mock" {
@@ -9834,6 +9858,15 @@ target "nph-publish-mock" {
   context    = "../docker/nph-publish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nph-publish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ntopng-mock" {
+  name       = "ntopng-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ntopng-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ntopng-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12146,6 +12179,15 @@ target "resin-0281-mock" {
   context    = "../docker/resin-0281-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/resin-0281-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "resin-0399-mock" {
+  name       = "resin-0399-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-0399-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-0399-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14768,6 +14810,15 @@ target "web-inf-disclosure-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "web-inf-doubleslash-mock" {
+  name       = "web-inf-doubleslash-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-inf-doubleslash-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webalbum-mock" {
   name       = "webalbum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15107,6 +15158,15 @@ target "woltlab-info-db-mock" {
   context    = "../docker/woltlab-info-db-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woltlab-info-db-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woocommerce-blocks-mock" {
+  name       = "woocommerce-blocks-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woocommerce-blocks-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woocommerce-blocks-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

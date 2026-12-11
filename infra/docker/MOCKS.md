@@ -1620,6 +1620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
 
+## gate-one-mock
+- gate-one/CVE-2020-35736
+
 ## gcards-mock
 - gcards/CVE-2006-1346
 
@@ -2239,6 +2242,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kubernetes-mock
 - general/kubernetes-anonymous
+
+## kyocera-1026-mock
+- kyocera/CVE-2022-1026
 
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
@@ -2890,6 +2896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nph-publish-mock
 - nph-publish/CVE-1999-1177
+
+## ntopng-mock
+- ntopng/CVE-2021-28073
 
 ## ntp-mock
 - general/ntp-monlist
@@ -3712,6 +3721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## resin-0281-mock
 - resin/CVE-2004-0281
+
+## resin-0399-mock
+- resin/CVE-2001-0399
 
 ## resin-2440-mock
 - resin/CVE-2007-2440
@@ -4633,6 +4645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - generic-http/web-inf-descriptor-disclosure
 - generic-http/web-inf-dotslash-disclosure
 
+## web-inf-doubleslash-mock
+- generic-http/web-inf-doubleslash-disclosure
+
 ## webalbum-mock
 - webalbum/CVE-2006-1480
 
@@ -4749,6 +4764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
+
+## woocommerce-blocks-mock
+- wordpress/CVE-2021-32789
 
 ## wordpress-0235-mock
 - wordpress/CVE-2013-0235
