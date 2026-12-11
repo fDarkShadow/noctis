@@ -1026,6 +1026,7 @@ group "default" {
     "piwigo-mock",
     "pixie-cms-mock",
     "planex-mock",
+    "plantvisor-mock",
     "playsms-mock",
     "plesk-4878-mock",
     "pligg-mock",
@@ -10630,6 +10631,15 @@ target "planex-mock" {
   context    = "../docker/planex-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/planex-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plantvisor-mock" {
+  name       = "plantvisor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plantvisor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plantvisor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
