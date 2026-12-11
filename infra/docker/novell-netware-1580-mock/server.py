@@ -6,7 +6,7 @@ VIEWCODE_MODE:
   patched   sample page removed: 404 (default)
   catchall  every URL answers 200 with a page quoting the request path in lower case
   upper     every URL answers 200 with a page quoting the request path upper-cased
-  error     viewcode answers 500 with an error page quoting the file name upper-cased
+  error     viewcode answers 500 quoting AUTOEXEC.NCF for that file, 404 for others
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -45,7 +45,11 @@ class Handler(BaseHTTPRequestHandler):
         elif MODE == "upper":
             self._send(200, "<HTML><BODY>NOT FOUND: %s</BODY></HTML>" % path.upper())
         elif MODE == "error" and path.startswith(PREFIX):
-            self._send(500, "<HTML><BODY>ERROR reading %s</BODY></HTML>" % path.rsplit("/", 1)[-1].upper())
+            name = path.rsplit("/", 1)[-1]
+            if name.lower() == "autoexec.ncf":
+                self._send(500, "<HTML><BODY>ERROR reading AUTOEXEC.NCF</BODY></HTML>")
+            else:
+                self._send(404, "<HTML><BODY>not found</BODY></HTML>")
         elif MODE == "vuln" and path.startswith(PREFIX):
             if path.rsplit("/", 1)[-1].lower() == "autoexec.ncf" and "../../../../../system/" in path:
                 self._send(200, AUTOEXEC)
