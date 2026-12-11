@@ -276,6 +276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atlassian-crowd-2926-mock
 - atlassian-crowd/CVE-2012-2926
 
+## atlassian-crowd-3925-mock
+- atlassian-crowd/CVE-2013-3925
+
 ## atomcms-mock
 - atomcms/CVE-2014-4852
 
@@ -990,6 +993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolibarr-mock
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
+
+## dotclear-3781-mock
+- dotclear/CVE-2014-3781
 
 ## dotclear-mock
 - dotclear/CVE-2011-1584
@@ -2487,6 +2493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
 
+## obm-mock
+- obm/CVE-2011-5144
+
 ## ocean12-membership-mock
 - ocean12-membership-manager/CVE-2008-6371
 
@@ -2516,6 +2525,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
+
+## open-xchange-mock
+- open-xchange/open-xchange-testservlet-xss
 
 ## openbb-mock
 - openbb/openbb-read-sqli-member-xss
@@ -3122,6 +3134,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quest-kace-11138-mock
 - kace/CVE-2018-11138
 
+## quick-polls-mock
+- quick-polls/CVE-2011-1099
+
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
 
@@ -3670,6 +3685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telnet-mock
 - general/telnet-exposed
+
+## tematres-mock
+- tematres/tematres-xss-sqli
 
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
