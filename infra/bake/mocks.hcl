@@ -239,6 +239,7 @@ group "default" {
     "cogent-datahub-mock",
     "cohu-camera-mock",
     "coldcalendar-mock",
+    "coldfusion-1469-mock",
     "coldfusion-15961-mock",
     "coldfusion-26360-mock",
     "coldfusion-2861-mock",
@@ -3770,6 +3771,15 @@ target "coldcalendar-mock" {
   context    = "../docker/coldcalendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldcalendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldfusion-1469-mock" {
+  name       = "coldfusion-1469-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-1469-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-1469-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
