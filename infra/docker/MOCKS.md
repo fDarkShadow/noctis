@@ -3051,6 +3051,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-viostor-0142-mock
 - qnap-viostor/CVE-2013-0142
 
+## qnap-viostor-0143-mock
+- qnap-viostor/CVE-2013-0143
+
 ## quantum-mock
 - quantum/quantum-scalar-lfi
 
@@ -3732,6 +3735,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## typo3-mock
 - typo3/CVE-2005-4875
+- typo3/CVE-2008-2717-2718
 - typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
 
@@ -3803,6 +3807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
+
+## vicidial-4468-mock
+- vicidial/CVE-2013-4468
 
 ## vicidial-mock
 - vicidial/CVE-2025-34099

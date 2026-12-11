@@ -969,6 +969,7 @@ group "default" {
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
     "qnap-viostor-0142-mock",
+    "qnap-viostor-0143-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
     "quicksilver-forums-mock",
@@ -1208,6 +1209,7 @@ group "default" {
     "veeam-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
+    "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
     "viewvc-mock",
@@ -9985,6 +9987,15 @@ target "qnap-viostor-0142-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qnap-viostor-0143-mock" {
+  name       = "qnap-viostor-0143-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-viostor-0143-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-viostor-0143-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quantum-mock" {
   name       = "quantum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12110,6 +12121,15 @@ target "versa-concerto-mock" {
   context    = "../docker/versa-concerto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/versa-concerto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vicidial-4468-mock" {
+  name       = "vicidial-4468-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vicidial-4468-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vicidial-4468-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
