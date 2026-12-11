@@ -3260,6 +3260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## password-protect-mock
 - password-protect/CVE-2004-1647
 
+## path-disclosure-mock
+- general/404-path-disclosure
+
 ## payara-mock
 - payara/CVE-2021-41381
 
