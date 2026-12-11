@@ -1375,6 +1375,7 @@ group "default" {
     "spark-mock",
     "specview-mock",
     "sphider-mock",
+    "sphpblog-mock",
     "spip-4557-mock",
     "spip-mock",
     "splunk-mock",
@@ -13979,6 +13980,15 @@ target "sphider-mock" {
   context    = "../docker/sphider-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sphider-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sphpblog-mock" {
+  name       = "sphpblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sphpblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sphpblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
