@@ -822,6 +822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## db2-monitoring-console-mock
 - db2-monitoring-console/CVE-2008-7130
 
+## dbman-mock
+- dbman/CVE-2000-0381
+
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
