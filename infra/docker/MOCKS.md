@@ -184,6 +184,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
+## anima-gallery-mock
+- anima-gallery/CVE-2015-4415
+
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
