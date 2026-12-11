@@ -85,6 +85,7 @@ group "default" {
     "asaancart-mock",
     "asp-inline-calendar-mock",
     "aspupload-mock",
+    "asterisk-2536-mock",
     "astium-mock",
     "astrospaces-mock",
     "asus-mock",
@@ -2200,6 +2201,14 @@ target "aspupload-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aspupload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asterisk-2536-mock" {
+  name       = "asterisk-2536-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asterisk-2536-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asterisk-2536-mock:${variant}"]
 }
 
 target "astium-mock" {
