@@ -160,6 +160,7 @@ group "default" {
     "boa-camera-mock",
     "bofra-mock",
     "bonita-mock",
+    "bookreview-mock",
     "brother-debut-mock",
     "brother-mock",
     "browsercrm-mock",
@@ -3067,6 +3068,15 @@ target "bonita-mock" {
   context    = "../docker/bonita-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bonita-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bookreview-mock" {
+  name       = "bookreview-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bookreview-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bookreview-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
