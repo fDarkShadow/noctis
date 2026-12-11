@@ -660,6 +660,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## collabtive-mock
 - collabtive/CVE-2010-5284
 
+## coloradoftp-mock
+- coloradoftp/CVE-2025-34110
+
 ## comersus-0301-mock
 - comersus/CVE-2005-0301
 
