@@ -640,6 +640,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 
+## checkpoint-securemote-mock
+- checkpoint/CVE-2001-1303
+
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
 
@@ -2680,6 +2683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
 
+## microsoft-iis-0986-mock
+- microsoft-iis/CVE-2001-0986
+
 ## microsoft-iis-1535-mock
 - microsoft-iis/CVE-2009-1535
 
@@ -3287,6 +3293,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-9ias-dms-mock
 - oracle-9ias/CVE-2002-0563
+
+## oracle-9ias-owa-0560-mock
+- oracle-9ias/CVE-2002-0560
 
 ## oracle-9ias-plsql-mock
 - oracle-9ias/mod-plsql-no-dad-xss
@@ -4117,6 +4126,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servletexec-mock
 - servletexec/CVE-2000-1024
+- servletexec/CVE-2002-0892
 - servletexec/CVE-2002-0893
 
 ## servu-28318-mock
@@ -4136,6 +4146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sgallery-mock
 - sgallery/CVE-2005-0377
+
+## sglmerchant-mock
+- sglmerchant/CVE-2001-1019
 
 ## shareaza-mock
 - shareaza/CVE-2008-7164
@@ -4344,6 +4357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sql-ledger-mock
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
+
+## sqlqhit-mock
+- sqlqhit/CVE-2001-0986
 
 ## squid-cachemgr-mock
 - squid/CVE-1999-0710

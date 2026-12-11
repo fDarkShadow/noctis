@@ -203,6 +203,7 @@ group "default" {
     "cgiwebupdate-mock",
     "chamilo-mock",
     "checkpoint-mock",
+    "checkpoint-securemote-mock",
     "cherokee-3902-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
@@ -854,6 +855,7 @@ group "default" {
     "microsoft-iis-0736-mock",
     "microsoft-iis-0739-mock",
     "microsoft-iis-0884-mock",
+    "microsoft-iis-0986-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-1717-mock",
     "microsoft-iis-7269-mock",
@@ -1048,6 +1050,7 @@ group "default" {
     "oracle-9ias-0565-mock",
     "oracle-9ias-1217-mock",
     "oracle-9ias-dms-mock",
+    "oracle-9ias-owa-0560-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
     "oracle-9ias-soap-mock",
@@ -1318,6 +1321,7 @@ group "default" {
     "setseed-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
+    "sglmerchant-mock",
     "shareaza-mock",
     "shellshock-mock",
     "shopplus-mock",
@@ -1385,6 +1389,7 @@ group "default" {
     "spring-data-1273-mock",
     "spring4shell-mock",
     "sql-ledger-mock",
+    "sqlqhit-mock",
     "squid-cachemgr-mock",
     "squirrelmail-3090-mock",
     "ssh-mock",
@@ -3519,6 +3524,14 @@ target "checkpoint-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-securemote-mock" {
+  name       = "checkpoint-securemote-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-securemote-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-securemote-mock:${variant}"]
 }
 
 target "cherokee-3902-mock" {
@@ -9338,6 +9351,15 @@ target "microsoft-iis-0884-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-iis-0986-mock" {
+  name       = "microsoft-iis-0986-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0986-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0986-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-iis-1535-mock" {
   name       = "microsoft-iis-1535-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11066,6 +11088,15 @@ target "oracle-9ias-dms-mock" {
   context    = "../docker/oracle-9ias-dms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-9ias-dms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-owa-0560-mock" {
+  name       = "oracle-9ias-owa-0560-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-owa-0560-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-owa-0560-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13477,6 +13508,15 @@ target "sgallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sglmerchant-mock" {
+  name       = "sglmerchant-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sglmerchant-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sglmerchant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "shareaza-mock" {
   name       = "shareaza-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14070,6 +14110,15 @@ target "sql-ledger-mock" {
   context    = "../docker/sql-ledger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sql-ledger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sqlqhit-mock" {
+  name       = "sqlqhit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqlqhit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqlqhit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
