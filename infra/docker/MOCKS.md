@@ -2402,6 +2402,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moinmoin-mock
 - moinmoin/CVE-2012-6082
 
+## mojolicious-mock
+- mojolicious/CVE-2011-1589
+
 ## mongodb-mock
 - general/mongodb-unauth
 
