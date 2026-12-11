@@ -4631,6 +4631,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tomatocart/CVE-2012-5907
 - tomatocart/CVE-2014-3830
 
+## tomcat-0042-mock
+- tomcat/CVE-2003-0042
+
 ## tomcat-0682-mock
 - tomcat/CVE-2002-0682
 
