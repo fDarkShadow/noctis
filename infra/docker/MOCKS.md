@@ -3716,6 +3716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## resin-2440-mock
 - resin/CVE-2007-2440
 
+## resin-44138-mock
+- resin/CVE-2021-44138
+
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
