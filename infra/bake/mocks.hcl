@@ -203,6 +203,7 @@ group "default" {
     "cgiwebupdate-mock",
     "chamilo-mock",
     "checkpoint-mock",
+    "checkpoint-securemote-mock",
     "cherokee-3902-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
@@ -3519,6 +3520,14 @@ target "checkpoint-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-securemote-mock" {
+  name       = "checkpoint-securemote-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-securemote-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-securemote-mock:${variant}"]
 }
 
 target "cherokee-3902-mock" {
