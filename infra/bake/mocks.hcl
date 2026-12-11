@@ -1116,6 +1116,7 @@ group "default" {
     "quickshare-mock",
     "quicksilver-forums-mock",
     "quixplorer-mock",
+    "rabbitmq-9494-mock",
     "rails-mock",
     "raritan-poweriq-mock",
     "rconfig-mock",
@@ -11499,6 +11500,15 @@ target "quixplorer-mock" {
   context    = "../docker/quixplorer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quixplorer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rabbitmq-9494-mock" {
+  name       = "rabbitmq-9494-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitmq-9494-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitmq-9494-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
