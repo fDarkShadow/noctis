@@ -1620,6 +1620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
 
+## gate-one-mock
+- gate-one/CVE-2020-35736
+
 ## gcards-mock
 - gcards/CVE-2006-1346
 
@@ -2038,6 +2041,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jenkins-0792-mock
 - jenkins/CVE-2016-0792
 
+## jenkins-1000068-mock
+- jenkins/CVE-2018-1000068
+
 ## jenkins-1000861-mock
 - jenkins/CVE-2018-1000861
 
@@ -2242,6 +2248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## langflow-mock
 - langflow/CVE-2025-3248
+
+## lanproxy-mock
+- lanproxy/CVE-2021-3019
 
 ## lantronix-mock
 - lantronix/CVE-2018-12925
@@ -3707,6 +3716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## resin-0281-mock
 - resin/CVE-2004-0281
 
+## resin-2440-mock
+- resin/CVE-2007-2440
+
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
@@ -4624,6 +4636,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - generic-http/web-inf-descriptor-disclosure
 - generic-http/web-inf-dotslash-disclosure
 - generic-http/web-inf-slashdotdot-disclosure
+
+## web-inf-doubleslash-mock
+- generic-http/web-inf-doubleslash-disclosure
 
 ## webalbum-mock
 - webalbum/CVE-2006-1480

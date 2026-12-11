@@ -510,6 +510,7 @@ group "default" {
     "gallery-mock",
     "gallo-mock",
     "ganglia-3448-mock",
+    "gate-one-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
     "gemitel-mock",
@@ -644,6 +645,7 @@ group "default" {
     "jboss-mock",
     "jboss-on-3737-mock",
     "jenkins-0792-mock",
+    "jenkins-1000068-mock",
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
     "jenkins-cli-mock",
@@ -710,6 +712,7 @@ group "default" {
     "kubernetes-mock",
     "land-down-under-mock",
     "langflow-mock",
+    "lanproxy-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
     "laravel-mock",
@@ -1178,6 +1181,7 @@ group "default" {
     "regresshion-mock",
     "request-tracker-mock",
     "resin-0281-mock",
+    "resin-2440-mock",
     "reviewpost-mock",
     "rezervi-mock",
     "rips-scanner-mock",
@@ -1471,6 +1475,7 @@ group "default" {
     "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
+    "web-inf-doubleslash-mock",
     "webalbum-mock",
     "webalizer-mock",
     "webapp-mock",
@@ -6175,6 +6180,15 @@ target "ganglia-3448-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gate-one-mock" {
+  name       = "gate-one-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gate-one-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gate-one-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gcards-mock" {
   name       = "gcards-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7366,6 +7380,15 @@ target "jenkins-0792-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jenkins-1000068-mock" {
+  name       = "jenkins-1000068-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-1000068-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-1000068-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jenkins-1000861-mock" {
   name       = "jenkins-1000861-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7951,6 +7974,15 @@ target "langflow-mock" {
   context    = "../docker/langflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/langflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lanproxy-mock" {
+  name       = "lanproxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lanproxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lanproxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12127,6 +12159,15 @@ target "resin-0281-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "resin-2440-mock" {
+  name       = "resin-2440-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-2440-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-2440-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "reviewpost-mock" {
   name       = "reviewpost-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14734,6 +14775,15 @@ target "web-inf-disclosure-mock" {
   context    = "../docker/web-inf-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-inf-doubleslash-mock" {
+  name       = "web-inf-doubleslash-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-inf-doubleslash-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
