@@ -1379,6 +1379,7 @@ group "default" {
     "xceedium-xsuite-mock",
     "xclassified-mock",
     "xerox-docushare-mock",
+    "xerver-mock",
     "xhp-cms-mock",
     "xiongmai-dvr-mock",
     "xm-events-diary-mock",
@@ -13716,6 +13717,15 @@ target "xerox-docushare-mock" {
   context    = "../docker/xerox-docushare-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xerox-docushare-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xerver-mock" {
+  name       = "xerver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xerver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xerver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
