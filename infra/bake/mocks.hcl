@@ -855,6 +855,7 @@ group "default" {
     "microsoft-iis-0736-mock",
     "microsoft-iis-0739-mock",
     "microsoft-iis-0884-mock",
+    "microsoft-iis-0986-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-1717-mock",
     "microsoft-iis-7269-mock",
@@ -1378,6 +1379,7 @@ group "default" {
     "spark-mock",
     "specview-mock",
     "sphider-mock",
+    "sphpblog-mock",
     "spip-4557-mock",
     "spip-mock",
     "splunk-mock",
@@ -1387,6 +1389,7 @@ group "default" {
     "spring-data-1273-mock",
     "spring4shell-mock",
     "sql-ledger-mock",
+    "sqlqhit-mock",
     "squid-cachemgr-mock",
     "squirrelmail-3090-mock",
     "ssh-mock",
@@ -9349,6 +9352,15 @@ target "microsoft-iis-0884-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-iis-0986-mock" {
+  name       = "microsoft-iis-0986-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0986-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0986-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-iis-1535-mock" {
   name       = "microsoft-iis-1535-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14012,6 +14024,15 @@ target "sphider-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sphpblog-mock" {
+  name       = "sphpblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sphpblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sphpblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spip-4557-mock" {
   name       = "spip-4557-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14090,6 +14111,15 @@ target "sql-ledger-mock" {
   context    = "../docker/sql-ledger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sql-ledger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sqlqhit-mock" {
+  name       = "sqlqhit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqlqhit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqlqhit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -2683,6 +2683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
 
+## microsoft-iis-0986-mock
+- microsoft-iis/CVE-2001-0986
+
 ## microsoft-iis-1535-mock
 - microsoft-iis/CVE-2009-1535
 
@@ -4123,6 +4126,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servletexec-mock
 - servletexec/CVE-2000-1024
+- servletexec/CVE-2002-0892
 - servletexec/CVE-2002-0893
 
 ## servu-28318-mock
@@ -4323,6 +4327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sphider-mock
 - sphider/CVE-2014-5082
 
+## sphpblog-mock
+- sphpblog/CVE-2005-0214
+
 ## spip-4557-mock
 - spip/CVE-2013-4557
 
@@ -4350,6 +4357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sql-ledger-mock
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
+
+## sqlqhit-mock
+- sqlqhit/CVE-2001-0986
 
 ## squid-cachemgr-mock
 - squid/CVE-1999-0710

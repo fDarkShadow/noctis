@@ -18,6 +18,15 @@ Modes (SERVLETEXEC_MODE):
   patched_pkg500   — invoker that answers 500 "class not found" for every
                   com.unify.* class (the same-package control must stop it)
 
+CVE-2002-0892 (JSP10Servlet physical path disclosure) modes:
+  vuln_pathdisc     — JSP10Servlet and any missing *.jsp answer with the
+                      "Error. The file was not found. (filename = <web root path>)"
+                      page (ServletExec ISAPI filter on IIS)
+  vuln_pathdisc_jsp — only a missing *.jsp discloses (JSP10Servlet invocation is
+                      blocked: 404)
+  patched_pathdisc_catchall — every request answers with that error text (the
+                      random-servlet control must stop the check)
+
 CVE-2002-0893 (ServletExec 4.1 ISAPI JSP10Servlet file read):
   jsp10_vuln     — /servlet/com.newatlanta.servletexec.JSP10Servlet/..%5c..%5cglobal.asa
                    returns the global.asa source; any other file 404
@@ -37,6 +46,12 @@ UPLOAD_FORM = (
     "File to Upload: <input type=file size=35 name=File1><br>\n"
     "<input type=submit name=\"Upload Files\" value=\"Upload Files\">\n"
     "</form></body></html>\n"
+)
+PATH_ERR = (
+    "<html><head><title>ServletExec Error</title></head><body>\n"
+    "<h3>com.newatlanta.servletexec.JSP10Servlet</h3>\n"
+    "<p>Error. The file was not found. (filename = C:\\Inetpub\\wwwroot\\%s)</p>\n"
+    "</body></html>\n"
 )
 GLOBAL_ASA = (
     '<OBJECT RUNAT=Server SCOPE=Application ID=Counter PROGID="MSWC.Counters">\n'
@@ -72,7 +87,14 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self._send(404, NOT_FOUND)
             return
-        if MODE == "vuln" and path == "/servlet/com.unify.servletexec.UploadServlet":
+        jsp10 = "/servlet/com.newatlanta.servletexec.JSP10Servlet"
+        if MODE == "patched_pathdisc_catchall":
+            self._send(200, PATH_ERR % "x.jsp")
+        elif MODE == "vuln_pathdisc" and path == jsp10:
+            self._send(200, PATH_ERR % "")
+        elif MODE in ("vuln_pathdisc", "vuln_pathdisc_jsp") and path.endswith(".jsp"):
+            self._send(500, PATH_ERR % path.lstrip("/").replace("/", "\\"))
+        elif MODE == "vuln" and path == "/servlet/com.unify.servletexec.UploadServlet":
             self._send(200, UPLOAD_FORM)
         elif MODE == "vuln_ewave" and path == "/servlet/com.unify.ewave.servletexec.UploadServlet":
             self._send(400, "<html><body>HTTP method GET is not supported by this URL</body></html>")
