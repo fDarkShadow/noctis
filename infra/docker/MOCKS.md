@@ -1040,6 +1040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
 
+## dolphin-mock
+- dolphin/CVE-2011-3728
+
 ## dotclear-3781-mock
 - dotclear/CVE-2014-3781
 
