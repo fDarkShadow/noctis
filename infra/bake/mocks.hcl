@@ -1353,6 +1353,7 @@ group "default" {
     "tematres-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
+    "terramaster-18385-mock",
     "terramaster-35665-mock",
     "terramaster-9328-mock",
     "terramaster-mock",
@@ -13671,6 +13672,15 @@ target "terramaster-15568-mock" {
   context    = "../docker/terramaster-15568-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/terramaster-15568-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "terramaster-18385-mock" {
+  name       = "terramaster-18385-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/terramaster-18385-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/terramaster-18385-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
