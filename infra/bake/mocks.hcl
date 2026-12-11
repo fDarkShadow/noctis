@@ -600,6 +600,7 @@ group "default" {
     "idealbb-mock",
     "ignition-mock",
     "igss-dataserver-mock",
+    "ike-aggressive-mock",
     "imap-mock",
     "impresspages-mock",
     "includer-mock",
@@ -6974,6 +6975,14 @@ target "igss-dataserver-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/igss-dataserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ike-aggressive-mock" {
+  name       = "ike-aggressive-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ike-aggressive-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ike-aggressive-mock:${variant}"]
 }
 
 target "imap-mock" {
