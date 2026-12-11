@@ -948,6 +948,7 @@ group "default" {
     "ofbiz-45195-mock",
     "ofbiz-mock",
     "oim-mock",
+    "omnipro-httpd-mock",
     "oneorzero-0886-mock",
     "oneorzero-mock",
     "online-grades-mock",
@@ -10087,6 +10088,15 @@ target "oim-mock" {
   context    = "../docker/oim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "omnipro-httpd-mock" {
+  name       = "omnipro-httpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omnipro-httpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omnipro-httpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
