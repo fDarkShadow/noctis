@@ -1060,6 +1060,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ea-gbook-mock
 - ea-gbook/CVE-2009-5095
 
+## easy-file-sharing-mock
+- easy-file-sharing/CVE-2006-5714
+
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
