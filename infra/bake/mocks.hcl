@@ -477,6 +477,7 @@ group "default" {
     "hp-jetdirect-telnet-mock",
     "hp-laserjet-pro-mock",
     "hp-mpa-mock",
+    "hp-ovpi-2410-mock",
     "hp-ovpi-mock",
     "hp-printer-pjl-mock",
     "hp-saniq-4361-mock",
@@ -5607,6 +5608,15 @@ target "hp-mpa-mock" {
   context    = "../docker/hp-mpa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-mpa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-ovpi-2410-mock" {
+  name       = "hp-ovpi-2410-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-ovpi-2410-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-ovpi-2410-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
