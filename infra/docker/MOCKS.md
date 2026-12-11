@@ -4088,6 +4088,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - syntax-desktop/CVE-2009-0448
 
 ## sysaid-mock
+- sysaid/CVE-2014-9436
 - sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
 - sysaid/CVE-2015-2997
