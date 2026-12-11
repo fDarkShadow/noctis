@@ -3533,6 +3533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## safenet-sas-owa-mock
 - safenet-sas/CVE-2014-5359
 
+## safenet-sentinel-mock
+- safenet-sentinel/CVE-2007-6483
+
 ## sahana-mock
 - sahana/CVE-2009-3625
 
