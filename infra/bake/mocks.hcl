@@ -1121,6 +1121,7 @@ group "default" {
     "ruckus-unleashed-mock",
     "rusersd-mock",
     "safenet-sas-owa-mock",
+    "safenet-sentinel-mock",
     "sahana-mock",
     "saltstack-16846-mock",
     "sambar-mock",
@@ -11515,6 +11516,15 @@ target "safenet-sas-owa-mock" {
   context    = "../docker/safenet-sas-owa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/safenet-sas-owa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "safenet-sentinel-mock" {
+  name       = "safenet-sentinel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/safenet-sentinel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/safenet-sentinel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
