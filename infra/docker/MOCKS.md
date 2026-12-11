@@ -4094,6 +4094,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viralator-mock
 - viralator/CVE-2001-0849
 
+## visual-synapse-mock
+- visual-synapse/CVE-2010-3743
+
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
