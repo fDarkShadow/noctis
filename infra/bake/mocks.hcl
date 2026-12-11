@@ -818,6 +818,7 @@ group "default" {
     "movabletype-mock",
     "moveit-mock",
     "moxa-awk-8724-mock",
+    "moxa-awk-mock",
     "moxa-edr-mock",
     "moxa-nport-mock",
     "mozilla-nss-sslv2-mock",
@@ -1055,6 +1056,7 @@ group "default" {
     "phpmoadmin-mock",
     "phpmyadmin-2038-mock",
     "phpmyadmin-2042-mock",
+    "phpmyadmin-2044-mock",
     "phpmyadmin-2505-mock",
     "phpmyadmin-3646-mock",
     "phpmyadmin-4219-mock",
@@ -8876,6 +8878,15 @@ target "moxa-awk-8724-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moxa-awk-mock" {
+  name       = "moxa-awk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-awk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-awk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moxa-edr-mock" {
   name       = "moxa-edr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10988,6 +10999,15 @@ target "phpmyadmin-2042-mock" {
   context    = "../docker/phpmyadmin-2042-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyadmin-2042-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyadmin-2044-mock" {
+  name       = "phpmyadmin-2044-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-2044-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-2044-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
