@@ -1271,6 +1271,7 @@ group "default" {
     "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
+    "webalbum-mock",
     "webalizer-mock",
     "webapp-mock",
     "webcalendar-1495-mock",
@@ -12716,6 +12717,15 @@ target "web-inf-disclosure-mock" {
   context    = "../docker/web-inf-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webalbum-mock" {
+  name       = "webalbum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webalbum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webalbum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
