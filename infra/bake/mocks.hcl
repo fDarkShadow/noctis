@@ -452,6 +452,7 @@ group "default" {
     "f3site-mock",
     "family-connections-mock",
     "feng-office-mock",
+    "fiberhome-15647-mock",
     "file-read-honeypot-mock",
     "finger-mock",
     "fishcart-mock",
@@ -5608,6 +5609,15 @@ target "feng-office-mock" {
   context    = "../docker/feng-office-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/feng-office-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fiberhome-15647-mock" {
+  name       = "fiberhome-15647-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fiberhome-15647-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fiberhome-15647-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
