@@ -1,0 +1,108 @@
+# Moxa MXview 2.8 and earlier — the web server publishes the TLS private key
+# at /certs/mxview.key (CVE-2017-7455 and the related MXview advisories
+# CVE-2017-7456 / CVE-2018-7506, Moxa MXview < 2.9).
+#
+# Port credit: OpenVAS/Greenbone NASL 2017/gb_moxa_mxview_2_8_private_key_disclosure.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.140245, GPL-2.0-only). Same request: GET
+# /certs/mxview.key, finding when the body holds a PEM "PRIVATE KEY" block.
+#
+# Real exploitation, read-only: one GET. The key itself is never copied into the
+# finding (the match step copies its `source`, so it matches a fixed placeholder).
+#
+# Better than the NASL:
+#   - it needs no prior MXview CPE detection;
+#   - the body must hold a complete, well-formed PEM block (BEGIN, base64 body,
+#     END), not just the two marker strings, and RSA/EC key headers count too;
+#   - a witness request for a random sibling file under /certs/ must NOT return a
+#     key — a server that answers every path with the same page (honeypot,
+#     catch-all) is not reported;
+#   - the status must be 200.
+# CVSS: NVD v3.x 7.5 for all three CVEs.
+uid: 708e22cf-5b1d-46ff-90d6-8a543f0454a9
+name: "Moxa MXview private key disclosure (/certs/mxview.key)"
+description: >-
+  Sends an unauthenticated GET for /certs/mxview.key. Moxa MXview 2.8 and
+  earlier serve the private key of the product's TLS certificate from this
+  path. The finding is raised when the reply (HTTP 200) holds a complete PEM
+  private key block (BEGIN ... PRIVATE KEY, base64 data, END ... PRIVATE KEY)
+  and a second request for a random file name in the same directory does not
+  return a key, so a server that answers every path with the same content is
+  not reported. The key is not copied into the finding. The test only reads a
+  file and changes nothing on the server. MXview 2.9 and later no longer serve
+  the key.
+category: exposure
+cves: [CVE-2017-7455, CVE-2017-7456, CVE-2018-7506]
+cvss: 7.5
+severity: high
+confidence_base: 0.30
+tags: [moxa, mxview, ics, private-key, information-disclosure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2017-7455"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2017-7456"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2018-7506"
+  - "OpenVAS/Greenbone NASL 2017/gb_moxa_mxview_2_8_private_key_disclosure.nasl (GPL-2.0-only)"
+
+steps:
+  # Pre-init what the scripts read: a failed request stores nothing, and an
+  # undefined variable would abort the test.
+  - id: init-key
+    action: set_var
+    var_name: keyresp
+    var_value: {status: 0, body: ""}
+
+  - id: init-witness
+    action: set_var
+    var_name: witness
+    var_value: {status: 0, body: ""}
+
+  - id: witness-path
+    action: script
+    store_as: wp
+    code: |
+      #{ path: "/certs/noctis-" + rand_hex(8) + ".key" }
+
+  - id: fetch-key
+    action: http_request
+    method: GET
+    path: "/certs/mxview.key"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: keyresp
+
+  - id: fetch-witness
+    action: http_request
+    method: GET
+    path: "{{wp.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 10
+    store_as: witness
+
+  - id: judge
+    action: script
+    store_as: leak
+    code: |
+      let out = #{ leaked: false, kind: "" };
+      let pem = "-----BEGIN (?:RSA |EC |ENCRYPTED )?PRIVATE KEY-----[A-Za-z0-9+/=:,\\s-]{40,}-----END (?:RSA |EC |ENCRYPTED )?PRIVATE KEY-----";
+      if keyresp.status == 200 && witness.status > 0 && ereg(pem, keyresp.body) && !ereg("PRIVATE KEY", witness.body) {
+        out.leaked = true;
+        out.kind = if ereg("BEGIN RSA PRIVATE KEY", keyresp.body) { "RSA" } else { "PKCS#8" };
+      }
+      out
+
+  - id: confirm
+    action: match
+    source: "GET /certs/mxview.key reply: <private key withheld>"
+    pattern: "reply"
+    condition: "leak.leaked == true"
+    on_match:
+      stop: true
+      finding:
+        confidence_delta: 0.40
+        qod: 75
+        evidence: "GET /certs/mxview.key on {{target_host}}:{{port}} returned a complete PEM private key block ({{leak.kind}}, content withheld) without authentication, while a random sibling file under /certs/ did not."
+        remediation: "Upgrade Moxa MXview to 2.9 or later, then replace the TLS certificate and private key that were exposed (treat them as compromised) and restrict access to the MXview web interface."
