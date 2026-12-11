@@ -390,6 +390,7 @@ group "default" {
     "drupal-0899-mock",
     "drupal-3704-mock",
     "drupal-3730-mock",
+    "drupal-45440-mock",
     "drupal-6340-mock",
     "drupal-7600-mock",
     "drupal-sqli-mock",
@@ -5106,6 +5107,15 @@ target "drupal-3730-mock" {
   context    = "../docker/drupal-3730-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/drupal-3730-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "drupal-45440-mock" {
+  name       = "drupal-45440-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drupal-45440-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drupal-45440-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
