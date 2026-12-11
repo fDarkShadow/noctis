@@ -41,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
                 loc = "/var/www/html/" + name
             self._send(404, "<html><body><h1>Not Found</h1><p>The requested file %s could not be found.</p></body></html>" % loc)
         elif MODE == "echo":
-            self._send(200, "<pre>%s\nURL: http://%s%s\nPath: %s</pre>" % (self.requestline, host, path, path))
+            self._send(200, "<pre>%s\nURL: http://%s%s\nURL: http://www.example.com%s\nURL: http://app.corp.local%s\nPath: %s</pre>" % (self.requestline, host, path, path, path, path))
         else:
             self._send(404, "<html><body><h1>Not Found</h1><p>The requested URL was not found.</p></body></html>")
 
