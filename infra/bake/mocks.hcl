@@ -709,6 +709,7 @@ group "default" {
     "kubernetes-mock",
     "land-down-under-mock",
     "langflow-mock",
+    "lanproxy-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
     "laravel-mock",
@@ -7940,6 +7941,15 @@ target "langflow-mock" {
   context    = "../docker/langflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/langflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lanproxy-mock" {
+  name       = "lanproxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lanproxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lanproxy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
