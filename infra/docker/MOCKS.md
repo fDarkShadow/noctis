@@ -419,6 +419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bisonftp-mock
 - bisonftp/CVE-2015-7602
 
+## bitdefender-mock
+- bitdefender/CVE-2014-5350
+
 ## bitweaver-5086-mock
 - bitweaver/CVE-2010-5086
 
