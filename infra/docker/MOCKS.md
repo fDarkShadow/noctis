@@ -2502,6 +2502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## machform-mock
 - machform/CVE-2018-6410
 
+## macos-ds-store-mock
+- macos-x/macos-finder-ds-store-exposure
+
 ## macosx-finder-mock
 - macos-x/CVE-2001-1446
 
@@ -2851,6 +2854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mymsg-mock
 - mymsg/CVE-2009-3528
 
+## myphpnuke-mock
+- myphpnuke/CVE-2002-1913
+
 ## myre-mock
 - myre/CVE-2011-3393
 
@@ -3007,6 +3013,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nisd-mock
 - solaris/CVE-1999-0008
 
+## niteserver-ftp-mock
+- niteserver-ftp/CVE-2003-1349
+
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
@@ -3037,8 +3046,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
 
+## novell-netbasic-1417-mock
+- novell-netware/CVE-2002-1417
+
 ## novell-netware-1210-mock
 - novell-netware/CVE-2000-1210
+
+## novell-netware-1580-mock
+- novell-netware/CVE-2001-1580
 
 ## novell-netware-perl-mock
 - novell-netware/CVE-2002-1436
@@ -3051,6 +3066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novell-zenworks-mock
 - novell-zenworks/CVE-2015-0779
+
+## novonyx-default-files-mock
+- novell-netware/CVE-2002-1634
 
 ## nph-publish-mock
 - nph-publish/CVE-1999-1177
@@ -3255,6 +3273,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opmanager-mock
 - manageengine/CVE-2015-7765
 
+## oracle-9ias-0562-mock
+- oracle-9ias/CVE-2002-0562
+
+## oracle-9ias-0565-mock
+- oracle-9ias/CVE-2002-0565
+
+## oracle-9ias-1217-mock
+- oracle-9ias/CVE-2001-1217
+
+## oracle-9ias-dms-mock
+- oracle-9ias/CVE-2002-0563
+
 ## oracle-9ias-owa-0560-mock
 - oracle-9ias/CVE-2002-0560
 
@@ -3318,6 +3348,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscmax-mock
 - oscmax/CVE-2012-1664
 
+## oscommerce-2021-mock
+- oscommerce/CVE-2004-2021
+
 ## oscommerce-4543-mock
 - oscommerce/CVE-2011-4543
 
@@ -3342,6 +3375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
+
+## owls-mock
+- owls/CVE-2004-0302
 
 ## owncloud-2269-mock
 - owncloud/CVE-2012-2269
@@ -3492,11 +3528,20 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-2001-1032-mock
 - php-nuke/CVE-2001-1032
 
+## php-nuke-2032-mock
+- php-nuke/CVE-2002-2032
+
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
+## php-ping-mock
+- php-ping/CVE-2006-0475
+
 ## php-quick-arcade-mock
 - php-quick-arcade/php-quick-arcade-sqli-xss
+
+## php-rocket-addin-mock
+- php-rocket-addin/CVE-2001-1204
 
 ## php-version-mock
 - php/CVE-2004-0594
@@ -3543,6 +3588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
+
+## phpix-mock
+- phpix/CVE-2000-0919
 
 ## phpkick-mock
 - phpkick/CVE-2010-3029
@@ -3746,6 +3794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## postgres-mock
 - general/postgres-trust-auth
 
+## powerportal-mock
+- powerportal/CVE-2004-0662
+
 ## powerup-html-mock
 - powerup-html/CVE-2001-1138
 
@@ -3846,8 +3897,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
 
+## qwikiwiki-mock
+- qwikiwiki/CVE-2005-0283
+
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
+
+## raidenftpd-mock
+- raidenftpd/CVE-2005-1480
 
 ## rails-mock
 - rails/CVE-2013-0156
