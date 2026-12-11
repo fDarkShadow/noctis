@@ -3,9 +3,9 @@
 #
 # VTIGER_MODE
 #   vuln     : module_name is joined to the modules folder without sanitising (a NUL byte ends the value);
-#              present files are returned raw, absent ones give an empty 200 page.
-#   patched  : "../" in module_name is stripped (the shop page is shown, no file content).
-#   blanket  : prints /etc/passwd for every content.php request.
+#              present files are returned raw, absent ones give the CRM page.
+#   patched  : "../" in module_name is stripped (the CRM page is always shown, no file content).
+#   blanket  : prints /etc/passwd for every sortfieldsjson.php request.
 #   honeypot : prints /etc/passwd for any module_name containing "etc/passwd" or "win.ini".
 # VTIGER_OS
 #   linux (default) : /etc/passwd exists.   windows : only /windows/win.ini exists.
@@ -63,7 +63,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, SHOP)
             return
         path = posixpath.normpath(APPROOT + "/modules/" + val.split("\0")[0])
-        self._send(200, FILES.get(path, SHOP) if path in FILES else SHOP)
+        self._send(200, FILES.get(path, SHOP))
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
