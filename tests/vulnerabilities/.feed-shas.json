@@ -929,6 +929,7 @@
   "moxa-awk/CVE-2016-8722.yaml": "3553798a2f6dbe8c68e5c5c3f89dcb24f55de3d93baf97649c7dd6db8cd0dab5",
   "moxa-awk/CVE-2016-8724.yaml": "5f99df29e6f38d4c47db97734a7562d1c7bc5bbc33a652d75edb0f13bef7243a",
   "moxa-awk/CVE-2016-8725.yaml": "8d45c1a799804c7df26b64ebb30b861158b86e33943af94f65a5b885a2b830f0",
+  "moxa-edr/CVE-2016-8346.yaml": "d4c8009d979e597e4172bf1823547c685d5ddae6e9ecb88e3114478cebd618c1",
   "moxa-edr/moxa-edr-g903-unauth-status-disclosure.yaml": "b7a01883d23c34bfb9db521e75036b82bd8cc477b88eefec32d9df35701a0438",
   "moxa-mxview/moxa-mxview-key-disclosure.yaml": "49f0c9bb31eab6c61f97a1c58e124c22ec5774a3930bbe90214257370ece7b48",
   "moxa-nport/CVE-2016-9361.yaml": "c6aa41dd518e99a945a6b1dbe24495d392170b196ce808b067a3b97c0fec077a",

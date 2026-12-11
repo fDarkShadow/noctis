@@ -1,4 +1,5 @@
 {
+  "CVE-2016-8346": {"primary":[7.5],"secondary":[]},
   "CVE-2011-5208": {"primary":[],"secondary":[]},
   "CVE-2009-4493": {"primary":[],"secondary":[]},
   "CVE-2008-6551": {"primary":[],"secondary":[]},
