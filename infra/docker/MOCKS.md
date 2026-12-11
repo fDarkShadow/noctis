@@ -3913,6 +3913,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
+## rcblog-mock
+- rcblog/rcblog-post-traversal
+
 ## rconfig-mock
 - rconfig/CVE-2019-16662
 - rconfig/CVE-2020-10220

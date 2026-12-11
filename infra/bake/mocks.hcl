@@ -1248,6 +1248,7 @@ group "default" {
     "raidenftpd-mock",
     "rails-mock",
     "raritan-poweriq-mock",
+    "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
@@ -12847,6 +12848,15 @@ target "raritan-poweriq-mock" {
   context    = "../docker/raritan-poweriq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raritan-poweriq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rcblog-mock" {
+  name       = "rcblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rcblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rcblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
