@@ -3045,6 +3045,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qnap-viostor-0142-mock
 - qnap-viostor/CVE-2013-0142
 
+## qnap-viostor-0143-mock
+- qnap-viostor/CVE-2013-0143
+
 ## quantum-mock
 - quantum/quantum-scalar-lfi
 
