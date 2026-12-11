@@ -16,6 +16,7 @@ group "default" {
     "activdesk-mock",
     "activemq-0684-mock",
     "activemq-3088-mock",
+    "activemq-6092-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
     "acute-control-panel-mock",
@@ -698,9 +699,11 @@ group "default" {
     "minibb-mock",
     "minio-mock",
     "minishare-mock",
+    "miniweb-mock",
     "mirth-connect-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
+    "moinmoin-mock",
     "mongodb-mock",
     "monkey-httpd-mock",
     "monster-top-list-mock",
@@ -1217,6 +1220,7 @@ group "default" {
     "vcms-mock",
     "vdg-security-sense-mock",
     "veeam-mock",
+    "verax-nms-1350-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
     "vicidial-4468-mock",
@@ -1278,6 +1282,7 @@ group "default" {
     "wincc-mock",
     "wing-ftp-mock",
     "woltlab-info-db-mock",
+    "wordpress-0235-mock",
     "wordpress-2762-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
@@ -1495,6 +1500,15 @@ target "activemq-3088-mock" {
   context    = "../docker/activemq-3088-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-3088-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activemq-6092-mock" {
+  name       = "activemq-6092-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-6092-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-6092-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7587,6 +7601,15 @@ target "minishare-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "miniweb-mock" {
+  name       = "miniweb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miniweb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miniweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mirth-connect-mock" {
   name       = "mirth-connect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7611,6 +7634,15 @@ target "mobileiron-mock" {
   context    = "../docker/mobileiron-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mobileiron-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moinmoin-mock" {
+  name       = "moinmoin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moinmoin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moinmoin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12207,6 +12239,15 @@ target "veeam-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "verax-nms-1350-mock" {
+  name       = "verax-nms-1350-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/verax-nms-1350-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/verax-nms-1350-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "verizon-fios-mock" {
   name       = "verizon-fios-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12749,6 +12790,15 @@ target "woltlab-info-db-mock" {
   context    = "../docker/woltlab-info-db-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/woltlab-info-db-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-0235-mock" {
+  name       = "wordpress-0235-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-0235-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-0235-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

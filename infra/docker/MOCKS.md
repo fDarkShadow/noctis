@@ -49,6 +49,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-3088-mock
 - activemq/CVE-2016-3088
 
+## activemq-6092-mock
+- activemq/CVE-2012-6092
+
 ## activemq-jolokia-mock
 - activemq/CVE-2026-34197
 
@@ -2198,6 +2201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## minishare-mock
 - minishare/CVE-2004-2271
 
+## miniweb-mock
+- miniweb/CVE-2013-10047
+
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 
@@ -2206,6 +2212,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
+
+## moinmoin-mock
+- moinmoin/CVE-2012-6082
 
 ## mongodb-mock
 - general/mongodb-unauth
@@ -2219,6 +2228,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-mock
 - moodle/CVE-2009-4297
 - moodle/moodle-1-4-2-multiple-vulnerabilities
+- moodle/moodle-1-9-4-multiple-vulnerabilities
 - moodle/moodle-1-9-9-xss-csrf
 
 ## movabletype-mock
@@ -3561,6 +3571,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## symantec-web-gateway-mock
 - symantec-web-gateway/CVE-2012-0297
+- symantec-web-gateway/CVE-2012-0298
 - symantec-web-gateway/CVE-2012-2953
 - symantec-web-gateway/CVE-2012-2957
 - symantec-web-gateway/CVE-2013-5013
@@ -3760,6 +3771,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## twiki-mock
 - twiki/CVE-2012-6329
+- twiki/CVE-2014-7236
 
 ## twonky-mock
 - twonky/CVE-2025-13315
@@ -3832,6 +3844,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## veeam-mock
 - veeam/CVE-2024-40711
+
+## verax-nms-1350-mock
+- verax-nms/CVE-2013-1350
 
 ## verizon-fios-mock
 - verizon-fios/fios-g1100-password-salt-disclosure
@@ -4018,6 +4033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
+
+## wordpress-0235-mock
+- wordpress/CVE-2013-0235
 
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762

@@ -1936,5 +1936,8 @@
   "CVE-2015-0992": {"primary":[],"secondary":[]},
   "CVE-2015-0993": {"primary":[],"secondary":[]},
   "CVE-2015-0994": {"primary":[],"secondary":[]},
-  "CVE-2015-0995": {"primary":[],"secondary":[]}
+  "CVE-2015-0995": {"primary":[],"secondary":[]},
+  "CVE-2012-6092": {"primary":[],"secondary":[]},
+  "CVE-2012-6551": {"primary":[],"secondary":[]},
+  "CVE-2013-3060": {"primary":[],"secondary":[]}
 }
