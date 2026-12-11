@@ -2592,6 +2592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openbb-mock
 - openbb/openbb-read-sqli-member-xss
 
+## opencart-1621-mock
+- opencart/CVE-2009-1621
+
 ## opencart-mock
 - opencart/CVE-2010-0956
 
