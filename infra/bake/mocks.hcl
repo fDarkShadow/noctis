@@ -1344,6 +1344,7 @@ group "default" {
     "terramaster-35665-mock",
     "terramaster-9328-mock",
     "terramaster-mock",
+    "testlink-7668-mock",
     "textor-listrec-mock",
     "tftgallery-mock",
     "thinkphp-20062-mock",
@@ -13572,6 +13573,15 @@ target "terramaster-mock" {
   context    = "../docker/terramaster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/terramaster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "testlink-7668-mock" {
+  name       = "testlink-7668-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/testlink-7668-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/testlink-7668-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
