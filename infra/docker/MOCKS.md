@@ -3349,6 +3349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
 
+## owls-mock
+- owls/CVE-2004-0302
+
 ## owncloud-2269-mock
 - owncloud/CVE-2012-2269
 
