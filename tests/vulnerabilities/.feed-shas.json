@@ -1171,6 +1171,7 @@
   "qnap-viostor/CVE-2013-0143.yaml": "5395388c5ce4a2ce1ab3f1677de6137072d9da95148ac5666a4fe0322f643502",
   "quantum/quantum-scalar-lfi.yaml": "66281baf26254ec5ba95d7a4aeeb5d945a38ea999b55e04eeffd7d8288cc7744",
   "quick-polls/CVE-2011-1099.yaml": "ff707bc1e0f7db01ec6d77bcfa3223eb0f14c7a99521df907161e8d994d8a9da",
+  "quickshare/CVE-2010-3488.yaml": "2feef48f5496e451d2cb4d8cae65253870a0981e9db2a9211310f70f91062775",
   "quicksilver-forums/CVE-2008-7064.yaml": "95562de5b64c594b40ef374a93ec1ce64c4793c0f678d779f78a53f1b93cbe0b",
   "quixplorer/CVE-2009-1911.yaml": "de8d872581d8e06c6cd120c7d2aca58cb5b9064a55487c5546d74feff8e99667",
   "quixplorer/CVE-2011-5005.yaml": "be1ca637f76a9ff8e8c8920978a91571da20a2b73a5ecda85598d49e8a19cc0b",
