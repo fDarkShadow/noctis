@@ -6,7 +6,8 @@ RESIN_MODE:
   vuln_lower  only /.jsp/web-inf/web.xml serves it (case-insensitive FS shape)
   plain       /WEB-INF/web.xml is served directly (webapp dir published): the
               bypass is not what leaks it, so no finding
-  blanket     any URL containing "web-inf/web.xml" (any case) gets the descriptor:
+  blanket     any URL containing ".jsp/" and "web-inf/web.xml" (any case) gets the
+              descriptor, plain /WEB-INF/web.xml stays 404:
               the absent-file control must suppress the finding
   patched     WEB-INF protected: 404 whose error page quotes XML
 """
@@ -60,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
         elif MODE == "plain":
             hit = path in ("/WEB-INF/web.xml", "/.jsp/WEB-INF/web.xml")
         elif MODE == "blanket":
-            hit = "web-inf/web.xml" in path.lower()
+            hit = ".jsp/" in path.lower() and "web-inf/web.xml" in path.lower()
         if hit:
             self._send(200, WEB_XML, "application/xml")
         else:
