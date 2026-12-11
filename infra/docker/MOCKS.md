@@ -67,6 +67,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## admin-news-tools-mock
 - admin-news-tools/CVE-2009-2557
 
+## adminsystems-cms-mock
+- adminsystems-cms/CVE-2015-1603
+
 ## adobe-aem-mock
 - adobe-aem/CVE-2016-0956
 
