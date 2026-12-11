@@ -314,6 +314,7 @@ group "default" {
     "didiwiki-mock",
     "digital-scribe-mock",
     "direct-news-mock",
+    "directory-listing-mock",
     "directory-manager-mock",
     "directory-php-mock",
     "dirphp-mock",
@@ -1000,6 +1001,7 @@ group "default" {
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
+    "pentaho-6940-mock",
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
@@ -1052,7 +1054,9 @@ group "default" {
     "phpmyadmin-3646-mock",
     "phpmyadmin-4219-mock",
     "phpmyadmin-4481-mock",
+    "phpmyadmin-5097-mock",
     "phpmyadmin-5159-mock",
+    "phpmyadmin-8669-mock",
     "phpmyadmin-mock",
     "phpmyagenda-mock",
     "phpmydirectory-mock",
@@ -1196,6 +1200,7 @@ group "default" {
     "shellshock-mock",
     "shopplus-mock",
     "sielco-winlog-mock",
+    "siemens-ip-camera-mock",
     "siemens-scalance-mock",
     "siestta-mock",
     "silverstripe-5062-mock",
@@ -1361,6 +1366,7 @@ group "default" {
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
     "turnkeyforms-classifieds-mock",
+    "tutos-mock",
     "tvt-dvr-mock",
     "twiki-mock",
     "twonky-mock",
@@ -4364,6 +4370,15 @@ target "direct-news-mock" {
   context    = "../docker/direct-news-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/direct-news-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "directory-listing-mock" {
+  name       = "directory-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/directory-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/directory-listing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10486,6 +10501,15 @@ target "pentaho-5099-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pentaho-6940-mock" {
+  name       = "pentaho-6940-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pentaho-6940-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pentaho-6940-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pentaho-mock" {
   name       = "pentaho-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10952,12 +10976,30 @@ target "phpmyadmin-4481-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyadmin-5097-mock" {
+  name       = "phpmyadmin-5097-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-5097-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-5097-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyadmin-5159-mock" {
   name       = "phpmyadmin-5159-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/phpmyadmin-5159-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyadmin-5159-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyadmin-8669-mock" {
+  name       = "phpmyadmin-8669-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-8669-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-8669-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12227,6 +12269,15 @@ target "sielco-winlog-mock" {
   context    = "../docker/sielco-winlog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sielco-winlog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-ip-camera-mock" {
+  name       = "siemens-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-ip-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13699,6 +13750,15 @@ target "turnkeyforms-classifieds-mock" {
   context    = "../docker/turnkeyforms-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/turnkeyforms-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tutos-mock" {
+  name       = "tutos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tutos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tutos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
