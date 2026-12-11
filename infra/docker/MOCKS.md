@@ -46,6 +46,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-0684-mock
 - activemq/CVE-2010-0684
 
+## activemq-1587-mock
+- activemq/CVE-2010-1587
+
 ## activemq-3088-mock
 - activemq/CVE-2016-3088
 
@@ -331,6 +334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## axdcms-mock
 - axdcms/CVE-2011-0506
+
+## axigen-3459-mock
+- axigen/CVE-2010-3459
 
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
@@ -856,6 +862,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## datalife-1412-mock
 - datalife-engine/CVE-2013-1412
+
+## datatrack-mock
+- datatrack/CVE-2010-2043
 
 ## datum-psm-mock
 - datum-psm/datum-psm-default-credentials
@@ -2848,6 +2857,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## particle-wiki-mock
 - particle-wiki/CVE-2006-2861
 
+## passwiki-mock
+- passwiki/CVE-2008-6423
+
 ## password-protect-mock
 - password-protect/CVE-2004-1647
 
@@ -3815,6 +3827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
 
+## tftgallery-mock
+- tftgallery/CVE-2009-3912
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
@@ -3940,6 +3955,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
+
+## uebimiau-mock
+- uebimiau/CVE-2009-3199
 
 ## unifi-mock
 - unifi/CVE-2026-34910
@@ -4211,6 +4229,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-0235-mock
 - wordpress/CVE-2013-0235
 
+## wordpress-2334-mock
+- wordpress/wordpress-multi-vuln-jul09
+
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762
 
@@ -4346,6 +4367,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
 
+## xerver-mock
+- xerver/CVE-2009-3561
+
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
 
@@ -4407,6 +4431,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
+- zen-cart/CVE-2009-4321
 
 ## zen-time-tracking-mock
 - zen-time-tracking/CVE-2010-1053
@@ -4432,6 +4457,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
+
+## zervit-mock
+- zervit/CVE-2009-1353
 
 ## zeus-mock
 - zeus/CVE-2010-0359
