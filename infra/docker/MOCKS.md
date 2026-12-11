@@ -3325,6 +3325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## prometheus-mock
 - general/prometheus-exposed
 
+## promotic-mock
+- promotic/CVE-2011-4518
+
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
 
@@ -3441,6 +3444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## roundcube-mock
 - roundcube/CVE-2023-43770
 - roundcube/CVE-2025-49113
+
+## rstatd-mock
+- rstatd/CVE-1999-0624
 
 ## rsync-mock
 - general/rsync-anonymous-list

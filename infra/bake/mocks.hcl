@@ -1056,6 +1056,7 @@ group "default" {
     "projectbutler-mock",
     "projectsend-mock",
     "prometheus-mock",
+    "promotic-mock",
     "proquiz-mock",
     "ptzoptics-mock",
     "pulse-cms-mock",
@@ -1091,6 +1092,7 @@ group "default" {
     "risearch-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
+    "rstatd-mock",
     "rsync-mock",
     "rtwebalbum-mock",
     "ruby-webrick-mock",
@@ -10904,6 +10906,15 @@ target "prometheus-mock" {
   tags       = ["noctis/prometheus-mock:${variant}"]
 }
 
+target "promotic-mock" {
+  name       = "promotic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/promotic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/promotic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "proquiz-mock" {
   name       = "proquiz-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11213,6 +11224,15 @@ target "roundcube-mock" {
   context    = "../docker/roundcube-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roundcube-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rstatd-mock" {
+  name       = "rstatd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rstatd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rstatd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
