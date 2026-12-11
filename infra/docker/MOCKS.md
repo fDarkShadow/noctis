@@ -1291,6 +1291,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - icingaweb2/CVE-2022-24716
 - joomla/CVE-2010-1602
 - kodi/CVE-2017-5982
+- manageengine/CVE-2011-2757
 - manageengine/netflow-analyzer-file-download
 - manageengine/servicedesk-plus-fosagent-file-download
 - merak-webmail/CVE-2015-1503
@@ -2199,6 +2200,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-netflow-mock
 - manageengine/netflow-analyzer-file-download
+
+## manageengine-sdp-2757-mock
+- manageengine/CVE-2011-2757
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download

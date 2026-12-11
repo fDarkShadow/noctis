@@ -698,6 +698,7 @@ group "default" {
     "manageengine-eventlog-6037-mock",
     "manageengine-mock",
     "manageengine-netflow-mock",
+    "manageengine-sdp-2757-mock",
     "manageengine-sdp-fosagent-mock",
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
@@ -7679,6 +7680,15 @@ target "manageengine-netflow-mock" {
   context    = "../docker/manageengine-netflow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-netflow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-sdp-2757-mock" {
+  name       = "manageengine-sdp-2757-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-sdp-2757-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-sdp-2757-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
