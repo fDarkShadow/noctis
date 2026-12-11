@@ -564,6 +564,7 @@ group "default" {
     "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
+    "jobscheduler-mock",
     "jojo-cms-mock",
     "joomla-1453-mock",
     "joomla-4865-mock",
@@ -6416,6 +6417,15 @@ target "jobhut-mock" {
   context    = "../docker/jobhut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jobhut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jobscheduler-mock" {
+  name       = "jobscheduler-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jobscheduler-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jobscheduler-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
