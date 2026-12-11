@@ -1128,6 +1128,7 @@ group "default" {
     "php-nuke-2001-1032-mock",
     "php-nuke-2032-mock",
     "php-nuke-mock",
+    "php-ping-mock",
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
     "php-version-mock",
@@ -11776,6 +11777,15 @@ target "php-nuke-mock" {
   context    = "../docker/php-nuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-nuke-mock:${variant}"]
+}
+
+target "php-ping-mock" {
+  name       = "php-ping-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-ping-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-ping-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "php-quick-arcade-mock" {
