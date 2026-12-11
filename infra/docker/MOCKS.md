@@ -907,6 +907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
+## deepofix-mock
+- deepofix/CVE-2013-6796
+
 ## delegate-mock
 - delegate/CVE-2005-0861
 
