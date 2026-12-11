@@ -736,7 +736,7 @@
   "intel-amt/CVE-2017-5689.yaml": "b67c71e89a1240aa760776c5a5fd0985103a9fd1c9683fa8ef3dd2e928c46897",
   "intelbras/CVE-2017-14942.yaml": "d9fac6e1d539d14ee0897a45cf50fce6ba916b0b2079eb45b8123c1c15bc79fa",
   "intelbras/CVE-2018-11094.yaml": "0c10ab38431d10c0b84485a5c512c35f50b82c98bdae5707cc944e22273846b8",
-  "interactive-story/CVE-2001-0804.yaml": "52b3437f8a4cc815cfb14fa13c1a3ea9ca3ac2c0e275c9da89227976f69781a1",
+  "interactive-story/CVE-2001-0804.yaml": "60c8bfe4ee36bcdc68749aed0c9d9ed02d4e1f40fa376103b62608a8bc03ce69",
   "interscan-viruswall/CVE-2001-0432.yaml": "820d8482d9bf2c30c49835834f2045263ad093868cccff2556bdf96d3138e371",
   "interscan-viruswall/CVE-2001-0958.yaml": "75c203d0b4ebd828cb1c3aae61d495b5a62ae21ee6797252dc6e46c7c6e8c0af",
   "interspire-iem/CVE-2017-14322.yaml": "2ca8c8c8e5f1138d0954d09b8824e398e0b4e338c55d29ec0e6eaaca797986f6",
