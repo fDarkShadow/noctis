@@ -52,7 +52,7 @@ steps:
     condition: "resp.status == 200"
     code: |
       let b = resp.body;
-      (ereg("\"msg\"\\s*:\\s*[12]\\b", b) && ereg("\"info\"\\s*:\\s*\"", b))
+      (ereg("\"msg\"\\s*:\\s*[12]\\b", b) && ereg("\"info\"\\s*:\\s*\"[^\"]", b))
     store_as: leak
 
   - id: control
@@ -70,10 +70,10 @@ steps:
     action: match
     source: resp.body
     pattern: "\"msg\"\\s*:\\s*[12]\\b"
-    condition: "leak && ctl.status == 200 && !ereg(\"\\\"msg\\\"\\\\s*:\\\\s*[12]\\\\b\", ctl.body)"
+    condition: "leak && ctl.status == 200 && ereg(\"\\\"msg\\\"\\\\s*:\\\\s*3\\\\b\", ctl.body)"
     on_match:
       finding:
         confidence_delta: 0.40
         qod: 70
-        evidence: "forget_passwd.cgi?user=admin: {{resp.body}} (unknown user answered differently)"
+        evidence: "forget_passwd.cgi?user=admin: {{resp.body}} (unknown user answered msg 3)"
       stop: true
