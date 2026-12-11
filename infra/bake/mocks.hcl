@@ -192,6 +192,7 @@ group "default" {
     "centreon-mock",
     "centrestack-mock",
     "cgiemail-mock",
+    "cgiwebupdate-mock",
     "chamilo-mock",
     "checkpoint-mock",
     "cherokee-3902-mock",
@@ -3352,6 +3353,15 @@ target "cgiemail-mock" {
   context    = "../docker/cgiemail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cgiemail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgiwebupdate-mock" {
+  name       = "cgiwebupdate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgiwebupdate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgiwebupdate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
