@@ -818,6 +818,7 @@ group "default" {
     "movabletype-mock",
     "moveit-mock",
     "moxa-awk-8724-mock",
+    "moxa-awk-mock",
     "moxa-edr-mock",
     "moxa-nport-mock",
     "mozilla-nss-sslv2-mock",
@@ -8872,6 +8873,15 @@ target "moxa-awk-8724-mock" {
   context    = "../docker/moxa-awk-8724-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-awk-8724-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-awk-mock" {
+  name       = "moxa-awk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-awk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-awk-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
