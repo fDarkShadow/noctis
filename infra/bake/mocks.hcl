@@ -1463,6 +1463,7 @@ group "default" {
     "testlink-7668-mock",
     "textor-listrec-mock",
     "tftgallery-mock",
+    "theserver-mock",
     "thinkphp-20062-mock",
     "thttpd-2628-mock",
     "thttpd-4490-mock",
@@ -14773,6 +14774,15 @@ target "tftgallery-mock" {
   context    = "../docker/tftgallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tftgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "theserver-mock" {
+  name       = "theserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/theserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/theserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
