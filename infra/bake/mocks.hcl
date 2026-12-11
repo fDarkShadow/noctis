@@ -533,6 +533,7 @@ group "default" {
     "greenbone-gsad-mock",
     "greenbone-omp-mock",
     "gscripts-dns-tools-mock",
+    "ha-bridge-mock",
     "habari-mock",
     "hadoop-yarn-mock",
     "hassan-shopping-cart-mock",
@@ -6342,6 +6343,15 @@ target "gscripts-dns-tools-mock" {
   context    = "../docker/gscripts-dns-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gscripts-dns-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ha-bridge-mock" {
+  name       = "ha-bridge-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ha-bridge-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ha-bridge-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

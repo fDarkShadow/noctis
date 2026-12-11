@@ -1690,6 +1690,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
+## ha-bridge-mock
+- ha-bridge/CVE-2018-12923
+
 ## habari-mock
 - habari/habari-mult-vuln-2010
 
