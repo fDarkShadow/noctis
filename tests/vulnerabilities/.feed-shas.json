@@ -88,6 +88,7 @@
   "asustor/asustor-adm-snmp-password-disclosure.yaml": "dd2772d793f062de53032347f89d2206742e55813bb66bf0f3e98ddc03b0cde1",
   "athena-web-registration/CVE-2004-1782.yaml": "953e544348e2883d5721b7d89797a9267493ac32461e7149307a46446e33c324",
   "atlassian-bamboo/CVE-2016-5229.yaml": "3f8ede6290f723b821b3431cd260fcad7f7aa0deb649a6eccc9cb0fd4da2097c",
+  "atlassian-crowd/CVE-2012-2926.yaml": "55efc1a3b68a7c6d7f49c225fafc8eec7bf58d15d096a5fd9e54858a62dce027",
   "atlassian-crowd/CVE-2019-11580.yaml": "acf90ec8eb1270c57afa7f8f645db781bec15667e411ce11063b385d9b4a6722",
   "atomcms/CVE-2014-4852.yaml": "de75f776f9880aa1d0f8a3b4486f7c0ab386528d0c87613629e07eaf8d92e460",
   "atutor/CVE-2005-2954.yaml": "22450ab4588a7f625afce254c8de3bf90391a88f6a25b2fdc996545b8b19bcce",
