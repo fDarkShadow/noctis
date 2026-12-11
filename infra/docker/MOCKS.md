@@ -1017,6 +1017,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-routers-10822-mock
 - dlink-routers/CVE-2018-10822
 
+## dlink-routers-12943-mock
+- dlink-routers/CVE-2017-12943
+
 ## dlink-routers-16920-mock
 - dlink-routers/CVE-2019-16920
 
@@ -1749,6 +1752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibill-pm-mock
 - ibill/CVE-2001-0839
+
+## ibm-clearquest-mock
+- ibm-clearquest/CVE-2012-0744
 
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
@@ -3486,6 +3492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## risearch-mock
 - risearch/CVE-2004-2061
+
+## rockmongo-mock
+- rockmongo/CVE-2013-5108
 
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
