@@ -557,6 +557,7 @@ group "default" {
     "hikvision-36260-mock",
     "hikvision-7921-mock",
     "hisilicon-encoder-mock",
+    "hisilicon-telnet-mock",
     "home-assistant-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
@@ -6601,6 +6602,15 @@ target "hisilicon-encoder-mock" {
   context    = "../docker/hisilicon-encoder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hisilicon-encoder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hisilicon-telnet-mock" {
+  name       = "hisilicon-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hisilicon-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hisilicon-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

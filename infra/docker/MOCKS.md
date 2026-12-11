@@ -1764,6 +1764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hisilicon-encoder-mock
 - hisilicon-encoder/CVE-2020-24219
 
+## hisilicon-telnet-mock
+- hisilicon-encoder/CVE-2020-24218
+
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
 
