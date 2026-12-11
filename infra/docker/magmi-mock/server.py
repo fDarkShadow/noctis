@@ -5,7 +5,7 @@
 #   vuln    : the "file" parameter is resolved relative to the plugin directory
 #             without removing "../", and the file content is returned.
 #   patched : the parameter is reduced to its basename and looked up in the
-#             plugin directory, so traversal answers 404-style "not found".
+#             plugin directory, so traversal answers 200 with "No configuration for <name>".
 #   blanket : prints /etc/passwd on every request (the feed's absent-file control
 #             must keep it from being reported).
 # MAGMI_OS: linux (default) | windows (only windows/win.ini exists)
