@@ -1082,6 +1082,7 @@ group "default" {
     "rtwebalbum-mock",
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
+    "rusersd-mock",
     "safenet-sas-owa-mock",
     "sahana-mock",
     "saltstack-16846-mock",
@@ -11117,6 +11118,15 @@ target "ruckus-unleashed-mock" {
   context    = "../docker/ruckus-unleashed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruckus-unleashed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rusersd-mock" {
+  name       = "rusersd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rusersd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rusersd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
