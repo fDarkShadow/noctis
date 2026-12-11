@@ -436,6 +436,7 @@ group "default" {
     "flexwatch-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
+    "fork-cms-1207-mock",
     "forticlientems-21643-mock",
     "forticlientems-mock",
     "fortigate-mock",
@@ -5381,6 +5382,15 @@ target "forgerock-openam-mock" {
   context    = "../docker/forgerock-openam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/forgerock-openam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fork-cms-1207-mock" {
+  name       = "fork-cms-1207-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fork-cms-1207-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fork-cms-1207-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
