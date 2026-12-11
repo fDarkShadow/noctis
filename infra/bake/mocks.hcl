@@ -192,6 +192,7 @@ group "default" {
     "chipmunk-pwngame-mock",
     "chyrp-mock",
     "cis-manager-mock",
+    "cisco-asa-3398-mock",
     "cisco-asa-mock",
     "cisco-ata-mock",
     "cisco-collaboration-server-mock",
@@ -3251,6 +3252,15 @@ target "cis-manager-mock" {
   context    = "../docker/cis-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cis-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-asa-3398-mock" {
+  name       = "cisco-asa-3398-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-asa-3398-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-asa-3398-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
