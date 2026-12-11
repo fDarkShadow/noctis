@@ -4,7 +4,7 @@
 vuln           — /WEB-INF../web.xml and /web-inf../web.xml return the deployment descriptor.
 patched        — every WEB-INF request answers 404.
 catch_all (container_env) — any path returns a descriptor (honeypot) → must stay clean.
-plain_exposure (container_env) — /WEB-INF/web.xml itself is served → must stay clean.
+plain_exposure (container_env) — /WEB-INF/web.xml and the '..' variants are served → must stay clean.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -39,7 +39,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path
         if MODE == "catch_all":
             self._send(200, WEBXML, "application/xml")
-        elif MODE == "plain_exposure" and path == "/WEB-INF/web.xml":
+        elif MODE == "plain_exposure" and path in (
+                "/WEB-INF/web.xml", "/WEB-INF../web.xml", "/web-inf../web.xml"):
             self._send(200, WEBXML, "application/xml")
         elif MODE == "vuln" and path in ("/WEB-INF../web.xml", "/web-inf../web.xml"):
             self._send(200, WEBXML, "application/xml")
