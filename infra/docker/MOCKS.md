@@ -2289,6 +2289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
+## magmi-mock
+- magmi/CVE-2015-2067
+
 ## magnolia-4621-mock
 - magnolia/CVE-2013-4621
 
