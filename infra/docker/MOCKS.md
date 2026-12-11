@@ -4189,6 +4189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
+## tls-sweet32-mock
+- general/tls-sweet32-ciphers
+
 ## tomatocart-mock
 - tomatocart/CVE-2012-5907
 - tomatocart/CVE-2014-3830
