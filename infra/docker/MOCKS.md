@@ -2502,6 +2502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## machform-mock
 - machform/CVE-2018-6410
 
+## macos-ds-store-mock
+- macos-x/macos-finder-ds-store-exposure
+
 ## macosx-finder-mock
 - macos-x/CVE-2001-1446
 
