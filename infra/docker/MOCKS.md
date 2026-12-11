@@ -1855,6 +1855,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
 
+## jrun-mock
+- jrun/jrun-sample-files
+
 ## juniper-junos-mock
 - juniper-junos/CVE-2023-36845
 
