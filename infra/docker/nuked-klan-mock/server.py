@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 import os
 from html import escape
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, unquote
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("NUKED_KLAN_MODE", "patched") == "vuln"
+# NUKED_KLAN_ECHO=1: request-echo honeypot (every request answered 200 with the request echoed back)
+ECHO = os.environ.get("NUKED_KLAN_ECHO") == "1"
+
+
+def echo_page(h):
+    """Request-echo honeypot: HTTP 200 with the raw request line and headers."""
+    txt = h.requestline + "\n" + "".join("%s: %s\n" % kv for kv in h.headers.items())
+    return "<html><body><pre>" + txt + "</pre>\n" + unquote(txt) + "</body></html>"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -21,6 +29,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if ECHO:
+            return self._send(200, echo_page(self))
         u = urlsplit(self.path)
         if u.path in ("/", "/index.php"):
             q = parse_qs(u.query)

@@ -15,7 +15,9 @@
 #      computed by the database and appears nowhere in the request, so a page
 #      that only echoes the URL cannot produce it. If nothing came back, the
 #      same payload goes into the id_correo_electronico field of login.php.
-#   3. XSS: letra carries <noctis<random>> and the page must return it raw.
+#   3. XSS: letra carries <noctis<random>> and the page must return it raw. The
+#      request also sends a header with a random control value; a server that
+#      echoes the whole request returns it too and is not reported.
 #
 # Limits: the SQL proof needs the application to print MySQL errors; with
 # error display off the check stays quiet (no blind probe is sent). The 1.031
@@ -62,7 +64,7 @@ references:
 steps:
   - id: mint
     action: script
-    code: '#{ a: rand_int(100000, 999999), b: rand_int(100000, 999999), tok: rand_hex(8) }'
+    code: '#{ a: rand_int(100000, 999999), b: rand_int(100000, 999999), tok: rand_hex(8), ctl: "CTL" + rand_hex(10) }'
     store_as: m
 
   - id: mint-product
@@ -163,13 +165,15 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 15
+    headers:
+      X-Noctis-Ctl: "{{m.ctl}}"
     condition: 'is_tt == true'
     store_as: xs_r
 
   - id: verdict-xss
     action: script
     code: |
-      if is_tt == true && type_of(xs_r.body) == "string" && stridx(xs_r.body, "<noctis" + m.tok + ">") >= 0 { "<noctis" + m.tok + ">" } else { "" }
+      if is_tt == true && type_of(xs_r.body) == "string" && stridx(xs_r.body, "<noctis" + m.tok + ">") >= 0 && stridx(xs_r.body, m.ctl) < 0 { "<noctis" + m.tok + ">" } else { "" }
     store_as: xss
 
   - id: report-xss
