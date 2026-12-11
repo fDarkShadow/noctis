@@ -928,6 +928,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## delegate-mock
 - delegate/CVE-2005-0861
 
+## dell-equallogic-mock
+- dell-equallogic/CVE-2013-3304
+
 ## deluxebb-mock
 - deluxebb/CVE-2005-2989
 - deluxebb/CVE-2009-1033
@@ -958,6 +961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## directory-php-mock
 - directory-php/CVE-2002-0434
+
+## dirphp-mock
+- dirphp/CVE-2014-5115
 
 ## discloser-mock
 - discloser/CVE-2009-4719
@@ -2308,6 +2314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-5337-mock
 - manageengine/manageengine-desktop-central-dbqueryexecutor
+
+## manageengine-5377-mock
+- manageengine/CVE-2014-5377
 
 ## manageengine-7390-mock
 - manageengine/desktop-central-agentlogupload-file-upload

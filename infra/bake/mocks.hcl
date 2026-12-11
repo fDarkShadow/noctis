@@ -298,6 +298,7 @@ group "default" {
     "dd-wrt-mock",
     "deepofix-mock",
     "delegate-mock",
+    "dell-equallogic-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
     "desknow-mock",
@@ -308,6 +309,7 @@ group "default" {
     "direct-news-mock",
     "directory-manager-mock",
     "directory-php-mock",
+    "dirphp-mock",
     "discloser-mock",
     "discuz-mock",
     "distcc-mock",
@@ -732,6 +734,7 @@ group "default" {
     "manageengine-44515-mock",
     "manageengine-5005-mock",
     "manageengine-5337-mock",
+    "manageengine-5377-mock",
     "manageengine-7390-mock",
     "manageengine-8249-mock",
     "manageengine-applications-manager-mock",
@@ -4192,6 +4195,15 @@ target "delegate-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-equallogic-mock" {
+  name       = "dell-equallogic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-equallogic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-equallogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "deluxebb-mock" {
   name       = "deluxebb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4279,6 +4291,15 @@ target "directory-php-mock" {
   context    = "../docker/directory-php-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/directory-php-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dirphp-mock" {
+  name       = "dirphp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dirphp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dirphp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8062,6 +8083,15 @@ target "manageengine-5337-mock" {
   context    = "../docker/manageengine-5337-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-5337-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-5377-mock" {
+  name       = "manageengine-5377-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-5377-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-5377-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
