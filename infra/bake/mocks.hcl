@@ -1058,6 +1058,7 @@ group "default" {
     "phpmailer-10033-mock",
     "phpmoadmin-mock",
     "phpmyadmin-2038-mock",
+    "phpmyadmin-2042-mock",
     "phpmyadmin-2044-mock",
     "phpmyadmin-2505-mock",
     "phpmyadmin-3646-mock",
@@ -11021,6 +11022,15 @@ target "phpmyadmin-2038-mock" {
   context    = "../docker/phpmyadmin-2038-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyadmin-2038-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyadmin-2042-mock" {
+  name       = "phpmyadmin-2042-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-2042-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-2042-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
