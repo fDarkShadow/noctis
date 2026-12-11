@@ -13,10 +13,10 @@
 # Detection (real, benign exploitation):
 #   1. Build a per-run token and two operands. The upload body is a JSP that prints
 #      NOCTIS<a+b>END (the source holds "a+b", never the sum) and then deletes its own
-#      file, so nothing is left on the target.
+#      file, so nothing is left on the target when the JSP runs (in the QoD 75 case the inert file stays).
 #   2. POST it to the bypass path with a raw TCP request (an HTTP client would
 #      normalise the `../` away), once with each of the two directory spellings
-#      (Windows backslashes / forward slashes) of the exploded war.
+#      (forward slashes, then Windows backslashes) of the exploded war.
 #   3. GET /olt/pages/noctis<tok>.jsp. NOCTIS<a+b>END in the reply proves the upload went
 #      through unauthenticated AND that the JSP ran (QoD 97).
 #   4. Fallback (QoD 75): the file is served back, but as text (the JSP source with the
@@ -131,19 +131,33 @@ steps:
     on_match:
       stop: true
       finding:
+        title: "Oracle Application Testing Suite OLT unauthenticated file upload and JSP execution"
+        description: "The Load Testing for Web Apps upload servlet is reachable without logging in through /olt/Login.do/../../olt/UploadFileUpload.do; an uploaded JSP in the pages directory was run by the server."
+        remediation: "Apply the Oracle Critical Patch Update of January 2016 for Oracle Application Testing Suite, and restrict network access to the OLT web interface."
         confidence_delta: 0.65
         qod: 97
         evidence: "Unauthenticated upload + JSP execution confirmed: POST /olt/Login.do/../../olt/UploadFileUpload.do stored noctis{{m.tok}}.jsp, and GET /olt/pages/noctis{{m.tok}}.jsp returned NOCTIS{{sum}}END ({{m.a}}+{{m.b}} computed by the server; the file deleted itself)"
+
+  - id: stored-verify
+    action: script
+    code: |
+      let b = page.body;
+      if type_of(b) != "string" { false }
+      else { page.status == 200 && stridx(b, "<%= " + m.a + "+" + m.b + " %>") >= 0 }
+    store_as: stored_hit
 
   # Fallback: the upload landed and is served back, but not executed.
   - id: stored-match
     action: match
     source: page.body
     pattern: "NOCTIS<%= [0-9]+\\+[0-9]+ %>END"
-    condition: "page.status == 200"
+    condition: "stored_hit == true"
     on_match:
       stop: true
       finding:
+        title: "Oracle Application Testing Suite OLT accepts unauthenticated file uploads"
+        description: "The Load Testing for Web Apps upload servlet is reachable without logging in through /olt/Login.do/../../olt/UploadFileUpload.do and stores an attacker-supplied file in the web application's pages directory."
+        remediation: "Apply the Oracle Critical Patch Update of January 2016 for Oracle Application Testing Suite, and restrict network access to the OLT web interface."
         confidence_delta: 0.45
         qod: 75
         evidence: "POST /olt/Login.do/../../olt/UploadFileUpload.do (no login) stored noctis{{m.tok}}.jsp, which GET /olt/pages/noctis{{m.tok}}.jsp returns as text (the server did not run the JSP)"
