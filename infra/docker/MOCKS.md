@@ -4120,6 +4120,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xclassified-mock
 - xclassified/CVE-2014-4741
 
+## xerox-docushare-mock
+- xerox-docushare/CVE-2014-3138
+
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
 
