@@ -19,7 +19,7 @@ def handle(c):
             chunk = c.recv(n - len(data))
             if not chunk: return
             data += chunk
-        if not data.startswith(b"ROUTER_ADM"): return
+        if data != b"ROUTER_ADM\0'\x02\0\0": return
         if VULN:
             c.sendall(frame(b"SAProuter 39.3 patch 4\n") + frame(b"connections: 2\n") + struct.pack(">I", 0))
         else:
