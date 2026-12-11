@@ -1019,6 +1019,7 @@
   "mybloggie/CVE-2005-1500.yaml": "c594d8370e6baecebcea98ed67f9ee08e624b60fd5824f6d2c968da42dddfc15",
   "myevent/CVE-2006-1890.yaml": "c8c2b8160a66f5a48a4535b722317c0ecab9fffbd3b1d3d926ab358a4c596271",
   "mymsg/CVE-2009-3528.yaml": "d6433654c66ad5373091135f747c7ccce1729555bcc422df2a7947f5b1c1ccb6",
+  "myphpnuke/CVE-2002-1913.yaml": "ac97cabe76274548e6a7784d5d2cac2f4548b4c3e848d8c3de869a78170df60c",
   "myre/CVE-2011-3393.yaml": "55ad7f2ffca62fc5613241e7ecda1c2ed7a6e39c6fe6bfbe776b07e525c9e011",
   "myserver/CVE-2004-2516.yaml": "e9206b4956a08661711b36567afdc64281b29b636fb021f1ea6a760c9397db7b",
   "myserver/myserver-dirlist-xss.yaml": "ccfed1970d5f6f8aa8b226ce7c57983315a147a87ef208236fbf69513389e85b",

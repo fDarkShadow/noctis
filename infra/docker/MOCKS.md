@@ -2854,6 +2854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mymsg-mock
 - mymsg/CVE-2009-3528
 
+## myphpnuke-mock
+- myphpnuke/CVE-2002-1913
+
 ## myre-mock
 - myre/CVE-2011-3393
 
