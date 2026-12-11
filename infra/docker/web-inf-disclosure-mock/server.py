@@ -14,6 +14,10 @@ WEBINF_MODE:
   blanket        any URL containing "WEB-INF/web.xml" gets the descriptor
                  (honeypot-style responder: the absent-file control must
                  suppress the finding)
+  vuln_dotslash  only /./WEB-INF/web.xml is served (CVE-2001-0179, JRun 3.0)
+  vuln_lower     only /web-inf/web.xml is served (case-insensitive file system)
+  blanket_dot    any URL under /./WEB-INF/ gets the descriptor (honeypot-style
+                 responder: the absent-file control must suppress the finding)
   patched        WEB-INF is protected: 404 whose error page quotes a web.xml
                  example (an error page carrying XML must not match)
 """
@@ -69,6 +73,8 @@ SERVED = {
     "vuln_webadmin": ("/WebAdmin/WEB-INF/web.xml", WEB_XML),
     "vuln_root": ("/WEB-INF/web.xml", WEB_XML_ROOT),
     "ctrl_reset": ("/WEB-INF/web.xml", WEB_XML_ROOT),
+    "vuln_dotslash": ("/./WEB-INF/web.xml", WEB_XML),
+    "vuln_lower": ("/web-inf/web.xml", WEB_XML),
 }
 
 
@@ -93,6 +99,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE in SERVED and path == SERVED[MODE][0]:
             self._send(200, SERVED[MODE][1], "application/xml")
         elif MODE == "blanket" and "WEB-INF/web.xml" in path:
+            self._send(200, WEB_XML, "application/xml")
+        elif MODE == "blanket_dot" and path.startswith("/./WEB-INF/"):
             self._send(200, WEB_XML, "application/xml")
         elif path == "/":
             self._send(200, "<html><body>It works</body></html>", "text/html")
