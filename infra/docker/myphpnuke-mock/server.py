@@ -6,7 +6,7 @@
 #
 # MPN_MODE
 #   vuln    : raw read of the named file, as above.
-#   patched : phptonuke.php refuses any filnavn outside its own directory.
+#   patched : phptonuke.php rejects every filnavn.
 #   blanket : tarpit printing /etc/passwd for every phptonuke.php request.
 #   honeypot: fake /etc/passwd for any filnavn ENDING in etc/passwd.
 # MPN_OS   linux (default) | windows (only c:/windows/win.ini exists)
