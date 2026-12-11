@@ -1401,6 +1401,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## glassfish-0807-mock
 - glassfish/CVE-2011-0807
+- glassfish/CVE-2011-1511
 
 ## glassfish-mock
 - glassfish/CVE-2017-1000028
