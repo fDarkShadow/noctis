@@ -258,6 +258,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - astrospaces/CVE-2008-4642
 
 ## asus-mock
+- asus/CVE-2013-3610
 - asus/CVE-2013-4937
 - asus/CVE-2015-2676
 - asus/CVE-2021-32030
@@ -274,6 +275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## atlassian-crowd-2926-mock
 - atlassian-crowd/CVE-2012-2926
+
+## atlassian-crowd-3925-mock
+- atlassian-crowd/CVE-2013-3925
 
 ## atomcms-mock
 - atomcms/CVE-2014-4852
@@ -2486,6 +2490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
 
+## obm-mock
+- obm/CVE-2011-5144
+
 ## ocean12-membership-mock
 - ocean12-membership-manager/CVE-2008-6371
 
@@ -2593,6 +2600,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openssl/CVE-2014-0160
 
 ## opensso-mock
+- opensso/CVE-2010-0894
 - opensso/CVE-2010-4444
 
 ## openurgence-vaccin-mock
@@ -3120,6 +3128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quest-kace-11138-mock
 - kace/CVE-2018-11138
 
+## quick-polls-mock
+- quick-polls/CVE-2011-1099
+
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
 
@@ -3163,6 +3174,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - regresshion/CVE-2024-6387
 
 ## request-tracker-mock
+- request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-1686
 
 ## reviewpost-mock
