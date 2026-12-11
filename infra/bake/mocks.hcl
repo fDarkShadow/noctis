@@ -37,6 +37,7 @@ group "default" {
     "airflow-13927-mock",
     "airlink101-skyipcam-mock",
     "airlive-mock",
+    "ajaxplorer-10013-mock",
     "ajaxplorer-mock",
     "ajaxportal-2262-mock",
     "ajaxportal-mock",
@@ -1721,6 +1722,15 @@ target "airlive-mock" {
   context    = "../docker/airlive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airlive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ajaxplorer-10013-mock" {
+  name       = "ajaxplorer-10013-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ajaxplorer-10013-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ajaxplorer-10013-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
