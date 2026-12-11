@@ -33,7 +33,7 @@ know what is the same, what is different, and where Nuclei is still the better c
 | **Out-of-band** | built-in callback server, started with `--oob` | interactsh |
 | **Check tests** | almost every feed is run end to end against a vulnerable and a patched mock | validated by the template community |
 | **Language** | Rust | Go |
-| **Catalogue** | <!-- feed-stats:feeds -->1470<!-- /feed-stats --> feeds, <!-- feed-stats:cves -->2004<!-- /feed-stats --> CVEs | thousands of community templates |
+| **Catalogue** | <!-- feed-stats:feeds -->1517<!-- /feed-stats --> feeds, <!-- feed-stats:cves -->2065<!-- /feed-stats --> CVEs | thousands of community templates |
 
 ### A graded finding instead of a hit
 

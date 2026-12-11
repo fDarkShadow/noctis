@@ -7,6 +7,7 @@ group "default" {
     "4images-mock",
     "a-blog-mock",
     "a4desk-event-calendar-mock",
+    "aardvark-topsites-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acidcat-cms-mock",
@@ -1403,6 +1404,15 @@ target "a4desk-event-calendar-mock" {
   context    = "../docker/a4desk-event-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/a4desk-event-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aardvark-topsites-mock" {
+  name       = "aardvark-topsites-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aardvark-topsites-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aardvark-topsites-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
