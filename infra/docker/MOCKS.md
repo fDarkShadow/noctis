@@ -4756,6 +4756,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
 
+## web-shopper-mock
+- web-shopper/CVE-2000-0922
+
 ## webalbum-mock
 - webalbum/CVE-2006-1480
 
