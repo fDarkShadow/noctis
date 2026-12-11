@@ -55,8 +55,17 @@ be_typo_user session cookie; without that cookie tce_file.php sends the visitor 
   patched  fixed releases: only a local redirect URL is followed, an external one goes to
            the backend start page
   blanket  redirects to the parameter for every request, session or not (must stay clean)
+TYPO3_JUMPURL (env, independent of the others) — the front end's jumpUrl handler
+(tslib_fe::jumpurl, CVE-2009-0815), served under TYPO3_JUMPURL_DIR (default "") + "/" and "/index.php".
+GET ?jumpurl=<file>&juSecure=1&locationData=<x> with a wrong/absent juHash:
+  none     (default) no such handler: 404
+  vuln     TYPO3 < 4.2.6: the error message prints the calculated juHash; a request carrying it reads
+           the file (only typo3conf/localconf.php exists, a missing one is "not a valid file")
+  patched  fixed releases: the error message no longer carries the hash
+  blanket  a tarpit that prints localconf.php for every request carrying a juHash (must stay clean)
 TYPO3_LFI_OS: linux (default) | windows (only windows/win.ini) | windows-bootini (only boot.ini)
 """
+import hashlib
 import html
 import os
 import posixpath
@@ -85,6 +94,14 @@ LFI_PASSWD = ("root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/b
               "www-data:x:33:33:www-data:/var/www:/bin/sh\nnobody:x:65534:65534:nobody:/nonexistent:/bin/sh\n")
 LFI_WIN_INI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n[files]\r\n"
 LFI_BOOT_INI = "[boot loader]\r\ntimeout=30\r\ndefault=multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS\r\n"
+JUMPURL = os.environ.get("TYPO3_JUMPURL", "none")
+JUMPURL_DIR = os.environ.get("TYPO3_JUMPURL_DIR", "")
+JUMPURL_KEY = "noctis-mock-encryption-key"
+# Benign canned typo3conf/localconf.php (no real secret).
+LOCALCONF = ("<?php\n$TYPO3_CONF_VARS['SYS']['sitename'] = 'New TYPO3 site';\n"
+             "$typo_db_extTableDef_script = 'extTables.php';\n$typo_db_username = 'typo3user';\n"
+             "$typo_db_password = 'noctis-mock-not-a-secret';\n$typo_db_host = 'localhost';\n"
+             "$typo_db = 'typo3db';\n?>\n")
 REDIRECT = os.environ.get("TYPO3_REDIRECT", "none")
 REDIRECT_PATH = "/typo3/tce_file.php"
 ADMIN_USER = "admin"
@@ -265,6 +282,26 @@ class Handler(BaseHTTPRequestHandler):
                 + PHPINFO.replace("{sfn}", sfn).replace("{qs}", q))
         self._send(200, body)
 
+    def _jumpurl(self):
+        """tslib_fe::jumpurl() with juSecure=1: the error message leaks the juHash (CVE-2009-0815)."""
+        q = dict(parse_qsl(urlsplit(self.path).query, keep_blank_values=True))
+        jumpurl, location, ju_hash = q.get("jumpurl", ""), q.get("locationData", ""), q.get("juHash", "")
+        if not jumpurl or q.get("juSecure") != "1":
+            self._send(200, "<html><body>Home</body></html>")
+            return
+        calc = hashlib.md5((jumpurl + "" + location + JUMPURL_KEY).encode()).hexdigest()[:10]
+        if JUMPURL == "blanket" and ju_hash:
+            self._send(200, LOCALCONF, "text/plain")
+        elif ju_hash != calc:
+            if JUMPURL == "vuln":
+                self._send(200, "jumpurl Secure: Calculated juHash, %s, did not match submitted juHash, %s" % (calc, ju_hash))
+            else:
+                self._send(200, "jumpurl Secure: Calculated juHash did not match submitted juHash.")
+        elif JUMPURL == "vuln" and jumpurl == "typo3conf/localconf.php":
+            self._send(200, LOCALCONF, "text/plain")
+        else:
+            self._send(200, 'jumpurl Secure: "%s" was not a valid file!' % html.escape(jumpurl))
+
     def _lfi(self):
         back_path = ""
         for k, v in parse_qsl(urlsplit(self.path).query, keep_blank_values=True):
@@ -289,6 +326,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if REDIRECT != "none" and self._route() == REDIRECT_PATH:
             self._tce_file()
+        elif JUMPURL != "none" and self._route() in (JUMPURL_DIR + "/", JUMPURL_DIR + "/index.php"):
+            self._jumpurl()
         elif LFI != "none" and self._route() == LFI_PATH:
             self._lfi()
         elif PHPCHECK != "none" and self._route() == PHPCHECK_PATH:
