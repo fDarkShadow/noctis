@@ -5,6 +5,7 @@
   "a4desk-event-calendar/CVE-2008-6104.yaml": "a428fe2366048874f4dc1ecb43d3e87717a8db77521ffedc0c5830449ff1469c",
   "aardvark-topsites/CVE-2006-2149.yaml": "6e5886eb811875e852ea60040802d407d091779c8573c35a9609fb692a2fa277",
   "acc-tigris/CVE-1999-0383.yaml": "49524113e9d8b819a539dd142395a0e7fd34439cc5546b7f20e0cf5c03f4a9ce",
+  "accellion-fta/CVE-2015-2856.yaml": "26c3171d87d813f3ff540efc15eef7ff4e2992c22b1029bf73b7cca5a4c98dde",
   "accellion-fta/CVE-2015-2857.yaml": "287e00a453b64cf51980aadd65724588ff2996d939b68bb7bfdaaf773a0cdc4e",
   "acidcat-cms/acidcat-cms-install-database-exposure.yaml": "d993af7a8aa10bc955eff25c01e96946859b1f13e31823e48ff407f6c21a7a9a",
   "acora-cms/CVE-2013-4722.yaml": "4424ca4ff18adb61dc879059d378934ade08cf5740e412f4a39621c4c9149c29",
