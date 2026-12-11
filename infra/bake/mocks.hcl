@@ -95,6 +95,7 @@ group "default" {
     "asaancart-mock",
     "asp-inline-calendar-mock",
     "aspen-mock",
+    "aspjar-guestbook-mock",
     "aspupload-mock",
     "asterisk-2536-mock",
     "astium-mock",
@@ -2479,6 +2480,15 @@ target "aspen-mock" {
   context    = "../docker/aspen-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aspen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aspjar-guestbook-mock" {
+  name       = "aspjar-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aspjar-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aspjar-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

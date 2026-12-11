@@ -294,6 +294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aspen-mock
 - aspen/CVE-2013-2619
 
+## aspjar-guestbook-mock
+- aspjar-guestbook/CVE-2005-0423
+
 ## aspupload-mock
 - aspupload/CVE-2001-0938
 
