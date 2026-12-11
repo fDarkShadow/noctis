@@ -413,6 +413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bisonftp-mock
 - bisonftp/CVE-2015-7602
 
+## bitweaver-5086-mock
+- bitweaver/CVE-2010-5086
+
 ## bitweaver-mock
 - bitweaver/bitweaver-boards-rss-traversal-write
 
@@ -581,6 +584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ata-mock
 - cisco-ata/CVE-2013-1111
+
+## cisco-collaboration-server-mock
+- cisco-collaboration-server/CVE-2010-0642
 
 ## cisco-ddr2200-mock
 - cisco-ddr2200/cisco-ddr2200-multiple-vulnerabilities
@@ -1207,6 +1213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## energine-mock
 - energine/CVE-2010-4185
 
+## enigma2-mock
+- enigma2/CVE-2012-1024
+
 ## episodex-guestbook-mock
 - episodex-guestbook/CVE-2005-1685
 
@@ -1388,6 +1397,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## forgerock-openam-mock
 - forgerock-openam/CVE-2021-35464
+
+## fork-cms-1207-mock
+- fork-cms/CVE-2012-1207
 
 ## forticlientems-21643-mock
 - forticlientems/CVE-2026-21643
@@ -1698,6 +1710,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hpux-ftpd-mock
 - hp-ux/CVE-2001-0248
+
+## hserver-mock
+- hserver/CVE-2012-5100
 
 ## httpdx-mock
 - httpdx/CVE-2009-3711
@@ -2524,6 +2539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netatalk-mock
 - netatalk/CVE-2018-1160
+
+## netdecision-1464-mock
+- netdecision/CVE-2012-1464
 
 ## netdecision-mock
 - netdecision/CVE-2012-1466
@@ -4447,6 +4465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
+
+## wp-custom-pages-mock
+- wordpress/CVE-2011-1669
 
 ## wp-duplicator-17207-mock
 - wordpress/CVE-2018-17207

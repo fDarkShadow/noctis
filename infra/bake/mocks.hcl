@@ -131,6 +131,7 @@ group "default" {
     "bigip-mock",
     "bigtree-4879-mock",
     "bisonftp-mock",
+    "bitweaver-5086-mock",
     "bitweaver-mock",
     "bizdb-mock",
     "blackboard-newsboard-mock",
@@ -184,6 +185,7 @@ group "default" {
     "cis-manager-mock",
     "cisco-asa-mock",
     "cisco-ata-mock",
+    "cisco-collaboration-server-mock",
     "cisco-ddr2200-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
@@ -388,6 +390,7 @@ group "default" {
     "emo-realty-manager-mock",
     "emule-mock",
     "energine-mock",
+    "enigma2-mock",
     "episodex-guestbook-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
@@ -436,6 +439,7 @@ group "default" {
     "flexwatch-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
+    "fork-cms-1207-mock",
     "forticlientems-21643-mock",
     "forticlientems-mock",
     "fortigate-mock",
@@ -536,6 +540,7 @@ group "default" {
     "hp-sim-mock",
     "hp-sitescope-mock",
     "hpux-ftpd-mock",
+    "hserver-mock",
     "httpdx-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -801,6 +806,7 @@ group "default" {
     "navis-webaccess-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
+    "netdecision-1464-mock",
     "netdecision-mock",
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
@@ -1414,6 +1420,7 @@ group "default" {
     "wp-cm-download-manager-mock",
     "wp-contus-video-gallery-mock",
     "wp-cp-multiview-calendar-mock",
+    "wp-custom-pages-mock",
     "wp-duplicator-17207-mock",
     "wp-file-manager-25213-mock",
     "wp-forum-server-1047-mock",
@@ -2656,6 +2663,15 @@ target "bisonftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bitweaver-5086-mock" {
+  name       = "bitweaver-5086-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bitweaver-5086-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bitweaver-5086-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bitweaver-mock" {
   name       = "bitweaver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3128,6 +3144,15 @@ target "cisco-ata-mock" {
   context    = "../docker/cisco-ata-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-ata-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-collaboration-server-mock" {
+  name       = "cisco-collaboration-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-collaboration-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-collaboration-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4959,6 +4984,15 @@ target "energine-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "enigma2-mock" {
+  name       = "enigma2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/enigma2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/enigma2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "episodex-guestbook-mock" {
   name       = "episodex-guestbook-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5384,6 +5418,15 @@ target "forgerock-openam-mock" {
   context    = "../docker/forgerock-openam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/forgerock-openam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fork-cms-1207-mock" {
+  name       = "fork-cms-1207-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fork-cms-1207-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fork-cms-1207-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6276,6 +6319,15 @@ target "hpux-ftpd-mock" {
   context    = "../docker/hpux-ftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hpux-ftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hserver-mock" {
+  name       = "hserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8634,6 +8686,15 @@ target "netatalk-mock" {
   context    = "../docker/netatalk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netatalk-mock:${variant}"]
+}
+
+target "netdecision-1464-mock" {
+  name       = "netdecision-1464-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netdecision-1464-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netdecision-1464-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netdecision-mock" {
@@ -14102,6 +14163,15 @@ target "wp-cp-multiview-calendar-mock" {
   context    = "../docker/wp-cp-multiview-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cp-multiview-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-custom-pages-mock" {
+  name       = "wp-custom-pages-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-custom-pages-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-custom-pages-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
