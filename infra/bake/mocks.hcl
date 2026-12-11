@@ -1202,6 +1202,7 @@ group "default" {
     "terramaster-9328-mock",
     "terramaster-mock",
     "textor-listrec-mock",
+    "tftgallery-mock",
     "thinkphp-20062-mock",
     "thttpd-mock",
     "tiger-dms-mock",
@@ -12126,6 +12127,15 @@ target "textor-listrec-mock" {
   context    = "../docker/textor-listrec-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/textor-listrec-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tftgallery-mock" {
+  name       = "tftgallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tftgallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tftgallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
