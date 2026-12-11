@@ -1513,6 +1513,7 @@ group "default" {
     "webgrind-mock",
     "webid-mock",
     "webjump-mock",
+    "weblogic-0682-mock",
     "weblogic-10271-mock",
     "weblogic-14750-mock",
     "weblogic-21371-mock",
@@ -15144,6 +15145,15 @@ target "webjump-mock" {
   context    = "../docker/webjump-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webjump-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weblogic-0682-mock" {
+  name       = "weblogic-0682-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-0682-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-0682-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
