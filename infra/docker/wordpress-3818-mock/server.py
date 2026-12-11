@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # Mock for CVE-2011-3818 — WordPress 2.9.2 / 3.0.4 wp-admin/includes/user.php path disclosure.
 #
-# PHP (display_errors=On, html_errors) prints, for the template stub that
-# calls define() with one argument:
-#   <br />\n<b>Warning</b>:  define() expects at least 2 parameters, 1 given in
+# PHP (display_errors=On, html_errors) prints, for the include file that
+# calls add_action() before WordPress is loaded:
+#   <br />\n<b>Fatal error</b>:  Call to undefined function  add_action() in
 #   <b>/var/www/wordpress/wp-admin/includes/user.php</b> on line <b>N</b><br />
 #
 # WORDPRESS_MODE
