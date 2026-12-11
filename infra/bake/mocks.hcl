@@ -969,6 +969,7 @@ group "default" {
     "novell-web-server-nds-mock",
     "novell-zam-mock",
     "novell-zenworks-mock",
+    "novonyx-default-files-mock",
     "nph-publish-mock",
     "ntopng-mock",
     "ntp-mock",
@@ -10328,6 +10329,15 @@ target "novell-zenworks-mock" {
   context    = "../docker/novell-zenworks-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-zenworks-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novonyx-default-files-mock" {
+  name       = "novonyx-default-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novonyx-default-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novonyx-default-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
