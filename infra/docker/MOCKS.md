@@ -2854,6 +2854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## myre-mock
 - myre/CVE-2011-3393
 
+## myserver-2516-mock
+- myserver/CVE-2004-2516
+
 ## myserver-mock
 - myserver/myserver-dirlist-xss
 
@@ -3004,6 +3007,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nisd-mock
 - solaris/CVE-1999-0008
 
+## niteserver-ftp-mock
+- niteserver-ftp/CVE-2003-1349
+
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
@@ -3028,6 +3034,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-groupwise-1195-mock
 - novell-groupwise/CVE-2001-1195
 
+## novell-groupwise-1458-mock
+- novell-groupwise/CVE-2001-1458
+
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
 
@@ -3045,6 +3054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novell-zenworks-mock
 - novell-zenworks/CVE-2015-0779
+
+## novonyx-default-files-mock
+- novell-netware/CVE-2002-1634
 
 ## nph-publish-mock
 - nph-publish/CVE-1999-1177
@@ -3248,6 +3260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opmanager-mock
 - manageengine/CVE-2015-7765
+
+## oracle-9ias-0562-mock
+- oracle-9ias/CVE-2002-0562
 
 ## oracle-9ias-0565-mock
 - oracle-9ias/CVE-2002-0565
