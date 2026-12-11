@@ -1295,6 +1295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ezpublish-mock
 - ezpublish/CVE-2003-0310
 
+## f-secure-policy-manager-1102-mock
+- f-secure-policy-manager/CVE-2011-1102
+
 ## f3site-mock
 - f3site/CVE-2009-4435
 
