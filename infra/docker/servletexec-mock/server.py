@@ -17,6 +17,12 @@ Modes (SERVLETEXEC_MODE):
                   NASL's random-servlet control must stop the check)
   patched_pkg500   — invoker that answers 500 "class not found" for every
                   com.unify.* class (the same-package control must stop it)
+
+CVE-2002-0893 (ServletExec 4.1 ISAPI JSP10Servlet file read):
+  jsp10_vuln     — /servlet/com.newatlanta.servletexec.JSP10Servlet/..%5c..%5cglobal.asa
+                   returns the global.asa source; any other file 404
+  jsp10_catchall — returns the global.asa text for every file (control must stop it)
+  patched        — JSP10Servlet traversal refused (404)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -31,6 +37,12 @@ UPLOAD_FORM = (
     "File to Upload: <input type=file size=35 name=File1><br>\n"
     "<input type=submit name=\"Upload Files\" value=\"Upload Files\">\n"
     "</form></body></html>\n"
+)
+GLOBAL_ASA = (
+    '<OBJECT RUNAT=Server SCOPE=Application ID=Counter PROGID="MSWC.Counters">\n'
+    "</OBJECT>\n"
+    "<SCRIPT LANGUAGE=VBScript RUNAT=Server>\n"
+    "Sub Application_OnStart\nEnd Sub\n</SCRIPT>\n"
 )
 NOT_FOUND = "<html><body><h1>404 Not Found</h1>Servlet not found</body></html>"
 
@@ -53,6 +65,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        if path.startswith("/servlet/com.newatlanta.servletexec.JSP10Servlet/"):
+            tail = path.rsplit("/", 1)[-1].lower()
+            if MODE == "jsp10_catchall" or (MODE == "jsp10_vuln" and tail.endswith("global.asa")):
+                self._send(200, GLOBAL_ASA, "text/plain")
+            else:
+                self._send(404, NOT_FOUND)
+            return
         if MODE == "vuln" and path == "/servlet/com.unify.servletexec.UploadServlet":
             self._send(200, UPLOAD_FORM)
         elif MODE == "vuln_ewave" and path == "/servlet/com.unify.ewave.servletexec.UploadServlet":

@@ -640,6 +640,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 
+## checkpoint-securemote-mock
+- checkpoint/CVE-2001-1303
+
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
 
@@ -1477,6 +1480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exposed-paths-mock
 - general/exposed-paths
+
+## extent-rbs-mock
+- extent-rbs/CVE-2000-1036
 
 ## extropia-webstore-mock
 - extropia-webstore/CVE-2000-1005
@@ -3285,6 +3291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-dms-mock
 - oracle-9ias/CVE-2002-0563
 
+## oracle-9ias-owa-0560-mock
+- oracle-9ias/CVE-2002-0560
+
 ## oracle-9ias-plsql-mock
 - oracle-9ias/mod-plsql-no-dad-xss
 
@@ -3913,6 +3922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
+## rcblog-mock
+- rcblog/rcblog-post-traversal
+
 ## rconfig-mock
 - rconfig/CVE-2019-16662
 - rconfig/CVE-2020-10220
@@ -4012,6 +4024,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - saltstack/CVE-2020-16846
 
 ## sambar-mock
+- sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
 
 ## sami-http-mock
@@ -4044,6 +4057,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
+
+## savant-mock
+- savant/CVE-2000-0521
 
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
@@ -4107,6 +4123,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servletexec-mock
 - servletexec/CVE-2000-1024
+- servletexec/CVE-2002-0893
 
 ## servu-28318-mock
 - servu/CVE-2026-28318
@@ -4128,6 +4145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sgdynamo-mock
 - sgdynamo/CVE-2002-0375
+
+## sglmerchant-mock
+- sglmerchant/CVE-2001-1019
 
 ## shareaza-mock
 - shareaza/CVE-2008-7164
@@ -4306,6 +4326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sphider-mock
 - sphider/CVE-2014-5082
 
+## sphpblog-mock
+- sphpblog/CVE-2005-0214
+
 ## spip-4557-mock
 - spip/CVE-2013-4557
 
@@ -4333,6 +4356,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sql-ledger-mock
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
+
+## sqlqhit-mock
+- sqlqhit/CVE-2001-0986
 
 ## squid-cachemgr-mock
 - squid/CVE-1999-0710

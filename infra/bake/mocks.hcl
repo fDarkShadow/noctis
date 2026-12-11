@@ -203,6 +203,7 @@ group "default" {
     "cgiwebupdate-mock",
     "chamilo-mock",
     "checkpoint-mock",
+    "checkpoint-securemote-mock",
     "cherokee-3902-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
@@ -476,6 +477,7 @@ group "default" {
     "exponent-cms-5879-mock",
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
+    "extent-rbs-mock",
     "extropia-webstore-mock",
     "eyeos-3737-mock",
     "eyeos-mock",
@@ -1047,6 +1049,7 @@ group "default" {
     "oracle-9ias-0565-mock",
     "oracle-9ias-1217-mock",
     "oracle-9ias-dms-mock",
+    "oracle-9ias-owa-0560-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
     "oracle-9ias-soap-mock",
@@ -1248,6 +1251,7 @@ group "default" {
     "raidenftpd-mock",
     "rails-mock",
     "raritan-poweriq-mock",
+    "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
@@ -1289,6 +1293,7 @@ group "default" {
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "saprouter-7093-mock",
+    "savant-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -1316,6 +1321,7 @@ group "default" {
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
     "sgdynamo-mock",
+    "sglmerchant-mock",
     "shareaza-mock",
     "shellshock-mock",
     "shopplus-mock",
@@ -1373,6 +1379,7 @@ group "default" {
     "spark-mock",
     "specview-mock",
     "sphider-mock",
+    "sphpblog-mock",
     "spip-4557-mock",
     "spip-mock",
     "splunk-mock",
@@ -1382,6 +1389,7 @@ group "default" {
     "spring-data-1273-mock",
     "spring4shell-mock",
     "sql-ledger-mock",
+    "sqlqhit-mock",
     "squid-cachemgr-mock",
     "squirrelmail-3090-mock",
     "ssh-mock",
@@ -3516,6 +3524,14 @@ target "checkpoint-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/checkpoint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "checkpoint-securemote-mock" {
+  name       = "checkpoint-securemote-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/checkpoint-securemote-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/checkpoint-securemote-mock:${variant}"]
 }
 
 target "cherokee-3902-mock" {
@@ -5961,6 +5977,15 @@ target "exposed-paths-mock" {
   context    = "../docker/exposed-paths-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exposed-paths-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "extent-rbs-mock" {
+  name       = "extent-rbs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/extent-rbs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/extent-rbs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11057,6 +11082,15 @@ target "oracle-9ias-dms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-9ias-owa-0560-mock" {
+  name       = "oracle-9ias-owa-0560-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-owa-0560-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-owa-0560-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-9ias-plsql-mock" {
   name       = "oracle-9ias-plsql-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12851,6 +12885,15 @@ target "raritan-poweriq-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rcblog-mock" {
+  name       = "rcblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rcblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rcblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rconfig-mock" {
   name       = "rconfig-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13215,6 +13258,15 @@ target "saprouter-7093-mock" {
   tags       = ["noctis/saprouter-7093-mock:${variant}"]
 }
 
+target "savant-mock" {
+  name       = "savant-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/savant-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/savant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "schneider-quantum-ftp-mock" {
   name       = "schneider-quantum-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13453,6 +13505,15 @@ target "sgdynamo-mock" {
   context    = "../docker/sgdynamo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sgdynamo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sglmerchant-mock" {
+  name       = "sglmerchant-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sglmerchant-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sglmerchant-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13962,6 +14023,15 @@ target "sphider-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sphpblog-mock" {
+  name       = "sphpblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sphpblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sphpblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "spip-4557-mock" {
   name       = "spip-4557-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14040,6 +14110,15 @@ target "sql-ledger-mock" {
   context    = "../docker/sql-ledger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sql-ledger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sqlqhit-mock" {
+  name       = "sqlqhit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqlqhit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqlqhit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
