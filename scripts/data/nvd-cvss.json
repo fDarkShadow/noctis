@@ -1097,6 +1097,7 @@
   "CVE-2014-9222": {"primary":[],"secondary":[]},
   "CVE-2014-9347": {"primary":[],"secondary":[]},
   "CVE-2014-9373": {"primary":[],"secondary":[]},
+  "CVE-2014-9436": {"primary":[],"secondary":[]},
   "CVE-2014-9440": {"primary":[],"secondary":[]},
   "CVE-2014-9452": {"primary":[],"secondary":[]},
   "CVE-2014-9612": {"primary":[9.8],"secondary":[]},
@@ -1974,5 +1975,8 @@
   "CVE-2009-4490": {"primary":[],"secondary":[]},
   "CVE-2009-4491": {"primary":[],"secondary":[]},
   "CVE-2009-0815": {"primary":[],"secondary":[]},
-  "CVE-2009-0816": {"primary":[],"secondary":[]}
+  "CVE-2009-0816": {"primary":[],"secondary":[]},
+  "CVE-1999-0569": {"primary":[],"secondary":[]},
+  "CVE-2023-37599": {"primary":[7.5],"secondary":[]},
+  "CVE-2024-1076": {"primary":[],"secondary":[6.5]}
 }
