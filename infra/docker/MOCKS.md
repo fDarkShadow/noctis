@@ -1789,6 +1789,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
 
+## jag-mock
+- jag/CVE-2010-0665
+
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce

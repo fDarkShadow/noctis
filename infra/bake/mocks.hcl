@@ -565,6 +565,7 @@ group "default" {
     "ivanti-sentry-mock",
     "ivanti-vtm-mock",
     "izon-telnet-mock",
+    "jag-mock",
     "java-rmi-mock",
     "jaws-mock",
     "jaxcms-mock",
@@ -6478,6 +6479,15 @@ target "izon-telnet-mock" {
   context    = "../docker/izon-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/izon-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jag-mock" {
+  name       = "jag-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jag-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jag-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
