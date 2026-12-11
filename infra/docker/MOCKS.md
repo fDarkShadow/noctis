@@ -2198,6 +2198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## minishare-mock
 - minishare/CVE-2004-2271
 
+## miniweb-mock
+- miniweb/CVE-2013-10047
+
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 
@@ -2206,6 +2209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
+
+## moinmoin-mock
+- moinmoin/CVE-2012-6082
 
 ## mongodb-mock
 - general/mongodb-unauth
@@ -3562,6 +3568,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## symantec-web-gateway-mock
 - symantec-web-gateway/CVE-2012-0297
+- symantec-web-gateway/CVE-2012-0298
 - symantec-web-gateway/CVE-2012-2953
 - symantec-web-gateway/CVE-2012-2957
 - symantec-web-gateway/CVE-2013-5013
