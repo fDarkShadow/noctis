@@ -651,6 +651,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
 
+## cisco-pix-pfm-mock
+- cisco-pix-pfm/CVE-1999-0158
+
 ## cisco-prime-1291-mock
 - cisco-prime-infrastructure/CVE-2016-1291
 
