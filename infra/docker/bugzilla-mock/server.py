@@ -12,6 +12,8 @@ also require the searcher to be a member of the group, so every group name
 BUGZILLA_MODE
   vuln    : "admin" runs the search (Bug List), any other group is rejected.
   patched : every group name is rejected (user is not in the group).
+  (CVE-2012-4747) vuln serves the Perl source of /extensions/create.pl, patched
+  answers 403 for the extensions directory; blanket answers every path alike.
   blanket : a catch-all page that says "Bug List" for every request (honeypot).
 BUGZILLA_DIR
   Install prefix ("" or "/bugzilla").
@@ -30,6 +32,22 @@ LIST_PAGE = (
     "<!DOCTYPE html><html><head><title>Bug List</title></head><body>"
     "<h1>Bug List</h1><p>Zarro Boogs found.</p></body></html>"
 )
+
+
+CREATE_PL = """#!/usr/bin/perl -w
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0.
+
+use strict;
+use lib qw(. lib);
+
+use Bugzilla;
+use Bugzilla::Constants;
+use File::Basename;
+
+my $base_dir = bz_locations()->{'extensionsdir'};
+print "Creating extension skeleton in $base_dir\n";
+"""
 
 
 def error_page(group):
@@ -58,6 +76,14 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         if MODE == "blanket":
             self._send(200, LIST_PAGE)
+            return
+        if u.path.startswith(DIR + "/extensions/"):
+            if MODE == "vuln" and u.path == DIR + "/extensions/create.pl":
+                self._send(200, CREATE_PL, "text/plain")
+            elif MODE == "vuln":
+                self._send(404, "Not found")
+            else:
+                self._send(403, "Forbidden")
             return
         if u.path == DIR + "/buglist.cgi":
             q = parse_qs(u.query)

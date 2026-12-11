@@ -470,6 +470,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bugzilla-mock
 - bugzilla/CVE-2010-2756
+- bugzilla/CVE-2012-4747
 
 ## burden-mock
 - burden/CVE-2013-7137
