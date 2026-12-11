@@ -1303,6 +1303,7 @@
   "raritan-poweriq/CVE-2014-9095.yaml": "8cfce3adade27c066a530b243e36f3f4ae430106a77331ecc9b01f2b211ba410",
   "rconfig/CVE-2019-16662.yaml": "a71d523271ffbf9e48a249f028d6b99693da8b92d179d60a6ca93e08fd65ef35",
   "rconfig/CVE-2020-10220.yaml": "c589bc6d5230351cff2d2a08cb82de1066b7fde83f28a6b1037c8b08045d165a",
+  "rconfig/CVE-2020-9425.yaml": "e4e86bbbb99641b548c1e8d6a557fa207d3fc8cbe5bc374d3636f70296c06eaf",
   "rconfig/rconfig-search-sqli.yaml": "629c84c6a5ea565887e79c7a5aaccd7cdee5253620eca64069d8dc6e3f83855b",
   "realty-web-base/CVE-2009-1658.yaml": "09cfc49e5ae63787a0be8c996322a0d917dda05bda84e8ccb288b1e14d61bd74",
   "redaxscript/CVE-2011-5313.yaml": "664279ec42e61d2b7b2c69556e0c6b3e461f1521b6c0c66cdfe705c2160003bd",
