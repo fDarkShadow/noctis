@@ -19,6 +19,7 @@ YAP_MODE:
               server's own path is used), nothing attacker-chosen is included.
   reflect     another application echoing the raw parameter, even inside a
               fake "include(...)" text, on every page; never includes it.
+YAP_SQLI: see below (CVE-2009-1038, comments.php image_id).
 YAP_DIR: install folder (default /blog; "" = web root).
 """
 import hashlib
@@ -36,6 +37,11 @@ YAP_DIR = os.environ.get("YAP_DIR", "/blog").rstrip("/")
 SCRIPT_PATH = YAP_DIR + "/index.php"
 SCRIPT = "/var/www/html" + SCRIPT_PATH
 SUFFIX = ".php"
+# CVE-2009-1038 (comments.php image_id SQLi). Off unless YAP_SQLI is set:
+#   vuln     odd number of quotes in image_id -> French DB error (query broken)
+#   generic  any quote in image_id -> the same error (not injectable)
+#   patched  image_id is cast to a number, no error
+YAP_SQLI = os.environ.get("YAP_SQLI", "")
 
 SNIPPET = re.compile(r"<\?php echo md5\((\d+)\*(\d+)\);exit;\?>")
 
@@ -124,6 +130,20 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "reflect":
             self._send(200, "<html><body>Unknown page %s<br>include(%s) skipped</body></html>"
                        % (html.escape(self.path), html.escape(root)))
+            return
+
+        if YAP_SQLI and parsed.path == YAP_DIR + "/comments.php":
+            iid = q.get("image_id", [""])[0]
+            err = (YAP_SQLI == "vuln" and iid.count("'") % 2 == 1) or (YAP_SQLI == "generic" and "'" in iid)
+            if err:
+                self._send(200, "<html><body>erreur dans la requ&ecirc;te SQL : You have an error in your SQL syntax</body></html>")
+            else:
+                self._send(200, "<html><body>Commentaires de l'image</body></html>")
+            return
+
+        if YAP_SQLI and parsed.path == SCRIPT_PATH and root == "":
+            self._send(200, "<html><head><link rel='stylesheet' href='%s/themes/default/style.css'></head>"
+                       "<body><a href='%s/rss.php'>RSS</a></body></html>" % (YAP_DIR, YAP_DIR))
             return
 
         if parsed.path != SCRIPT_PATH:
