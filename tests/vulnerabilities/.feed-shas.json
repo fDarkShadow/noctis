@@ -1463,6 +1463,7 @@
   "viralator/CVE-2001-0849.yaml": "94b9f92289adb9cf478d3be5bbf4a677aed30b679ada289a009590382cab982b",
   "vivotek/CVE-2013-1594.yaml": "bda09d473bf4b3ef8f04968dd0e3c46188b2e2f867dc5dfa9b0bf45d04296ccd",
   "vmturbo/CVE-2014-5073.yaml": "811c3f45ffb62ce966e48c8b2dc52ff115aa59b229a75bc43c7189eb68146105",
+  "vmware/CVE-2009-3733.yaml": "e4fac5b2f0f534ecb46638cf8abaefe64f8eb2b2a659a18d547ccc8e7f8a4df4",
   "vsftpd/CVE-2011-2523.yaml": "33e799c9cd10043d87d56143739efd0f5b6a8debdbd8f3a794e61cca91e68c80",
   "vtiger-crm/CVE-2005-3822.yaml": "1ed057bde0c5073b485c70acb0284dad1f557d0dff31d873a0365a9224ecd683",
   "vtiger-crm/CVE-2010-3910.yaml": "474da875de39454cb99c2da906de9e079e50b5d75fa188983d4d8e599b1531e6",
