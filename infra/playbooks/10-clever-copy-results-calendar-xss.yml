@@ -3,8 +3,8 @@
   hosts: all
   gather_facts: false
   vars:
-    cve_id: "CVE-2005-2324"
+    cve_id: "CVE-2005-2324, CVE-2005-2326"
     expected_cves: ["CVE-2005-2324", "CVE-2005-2326"]
-    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/clever-copy/CVE-2005-2324.yaml"
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/clever-copy/results-calendar-xss.yaml"
   roles:
     - common_docker
