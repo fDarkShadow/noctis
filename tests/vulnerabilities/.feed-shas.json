@@ -890,6 +890,7 @@
   "log4shell/CVE-2021-44228.yaml": "6b2102898e5fd7b2bfa37399f9c8d5b1e1985a342b2a59d8426c42bbbca41224",
   "log4shell/CVE-2021-45046.yaml": "05d1edc2a6f5810328b02921977e9fab03e7cd940415e2cea857597f8b25583c",
   "logrover/CVE-2009-3532.yaml": "2a70903b5b7cc5061318a0f88cdf9939315899595ceec20a6bd157fe0aebb084",
+  "lotus-domino/CVE-2001-0009.yaml": "0cf5329f7552f81284c7e13aaea48bc1f1d090b689717fa916e00032927df9cb",
   "lotus-domino/CVE-2001-1567.yaml": "5da3ec07bf2b01ec655b39bd0ff155cca0411afe5b25734f36d62b6ef981f315",
   "lotus-domino/domino-default-databases.yaml": "3cecf98fe3012c6a81248d43f90cc1da5d1f8b5573034c709fa3598a59bb9354",
   "lotus-domino/domino-domcfg-exposure.yaml": "ad99a1090c55458f2c325ff01dfc9dabe637ef98838d504efe9dcfb6fb0966b0",
