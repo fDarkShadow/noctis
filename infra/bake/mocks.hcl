@@ -226,6 +226,7 @@ group "default" {
     "cobalt-raq-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
+    "codoforum-mock",
     "cogent-datahub-mock",
     "cohu-camera-mock",
     "coldcalendar-mock",
@@ -3558,6 +3559,15 @@ target "codethat-shoppingcart-mock" {
   context    = "../docker/codethat-shoppingcart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codethat-shoppingcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codoforum-mock" {
+  name       = "codoforum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codoforum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codoforum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
