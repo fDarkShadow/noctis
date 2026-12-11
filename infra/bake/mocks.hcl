@@ -894,6 +894,7 @@ group "default" {
     "mssql-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-mock",
+    "music-daemon-mock",
     "muster-mock",
     "mybackup-mock",
     "mybb-4569-mock",
@@ -9658,6 +9659,15 @@ target "multiple-dvr-mock" {
   context    = "../docker/multiple-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multiple-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "music-daemon-mock" {
+  name       = "music-daemon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/music-daemon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/music-daemon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

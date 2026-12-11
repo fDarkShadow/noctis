@@ -2806,6 +2806,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## multiple-dvr-mock
 - multiple-dvr/CVE-2013-1391
 
+## music-daemon-mock
+- music-daemon/CVE-2004-1740
+
 ## muster-mock
 - muster/CVE-2011-4714
 
