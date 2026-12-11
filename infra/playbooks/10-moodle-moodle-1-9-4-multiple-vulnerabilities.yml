@@ -1,0 +1,10 @@
+---
+- name: "moodle-1-9-4-multiple-vulnerabilities — moodle"
+  hosts: moodle_1_9_4_multi
+  gather_facts: false
+  vars:
+    cve_id: "moodle-1-9-4-multiple-vulnerabilities"
+    expected_cves: ["CVE-2009-0499", "CVE-2009-0500", "CVE-2009-0501", "CVE-2009-0502"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moodle/moodle-1-9-4-multiple-vulnerabilities.yaml"
+  roles:
+    - common_docker

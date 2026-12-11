@@ -1,0 +1,10 @@
+---
+- name: "ignition-multiple-vulnerabilities — Inductive Automation Ignition < 7.7.4"
+  hosts: ignition_mult_vuln
+  gather_facts: false
+  vars:
+    cve_id: "ignition-multiple-vulnerabilities"
+    expected_cves: ["CVE-2015-0976", "CVE-2015-0991", "CVE-2015-0992", "CVE-2015-0993", "CVE-2015-0994", "CVE-2015-0995"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/inductive-automation-ignition/ignition-multiple-vulnerabilities.yaml"
+  roles:
+    - common_docker

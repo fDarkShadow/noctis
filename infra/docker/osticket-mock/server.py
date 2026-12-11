@@ -16,7 +16,9 @@
 #                  file comes back as plain text (and stays).
 #   patched      : osTicket STS 1.2.7 (FileTypes patch): the ticket is opened, but an
 #                  attachment whose extension is not allowed (.php) is refused and
-#                  never stored.
+#                  never stored. It also enforces the form's 1 MiB attachment limit
+#                  on the server (CVE-2004-0614): a larger one is refused and never
+#                  stored. The vulnerable modes store attachments of any size.
 import os
 import re
 import secrets
@@ -29,6 +31,7 @@ EXEC_PHP = MODE == "vuln"
 VERSION = "1.2.7" if MODE == "patched" else "1.2.5"
 
 BASE = "/osticket/"
+MAX_FILE_SIZE = 1048576
 ALLOWED_EXT = (".txt", ".pdf", ".doc", ".gif", ".jpg", ".png", ".zip")
 
 HEADER = (
@@ -135,7 +138,9 @@ class Handler(BaseHTTPRequestHandler):
         note = ""
         if upload and upload[0]:
             name, data = upload
-            if STORES_PHP or name.lower().endswith(ALLOWED_EXT):
+            if not STORES_PHP and len(data) > MAX_FILE_SIZE:
+                note = "<p class=\"error\">Attachment rejected: file too large</p>\n"
+            elif STORES_PHP or name.lower().endswith(ALLOWED_EXT):
                 STORE[BASE + "attachments/%s_%s" % (ticket, name)] = data
             else:
                 note = "<p class=\"error\">Attachment rejected: file type not allowed</p>\n"

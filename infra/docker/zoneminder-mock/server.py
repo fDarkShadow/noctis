@@ -10,6 +10,8 @@
 #   patched : the file view only serves paths that stay below the events dir.
 #   blanket : answers every file view with /etc/passwd (tarpit) — the feed's
 #             absent-file control must keep it from being reported.
+#   (CVE-2016-10140) vuln additionally serves an Apache-style index of /zm/events/;
+#   echo    : answers every path under /zm and / with an "Index of <path>" page.
 #   auth    : vulnerable code but authentication is on — anonymous requests get
 #             the login page.
 import os
@@ -44,6 +46,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlsplit(self.path)
+        if MODE == "echo":
+            return self._send(200, "<html><head><title>Index of %s</title></head></html>" % u.path)
+        if u.path == "/zm/events/":
+            if MODE == "vuln":
+                return self._send(
+                    200,
+                    "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\">\n"
+                    "<html><head><title>Index of /zm/events</title></head><body>\n"
+                    "<h1>Index of /zm/events</h1>\n<ul><li><a href=\"1/\">1/</a></li></ul></body></html>",
+                )
+            return self._send(404, "Not found")
         if u.path != "/zm/index.php":
             return self._send(404, "Not found")
         q = parse_qs(u.query)

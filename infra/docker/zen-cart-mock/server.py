@@ -27,6 +27,12 @@ Modes (ZENCART_MODE):
   reflect  honeypot: a page echoing the posted query_string and a fixed
            "1 statements processed." line, without running anything.
 ZENCART_DIR (default "") is the install directory, e.g. "/zencart".
+
+extras/curltest.php (CVE-2009-4321): the vulnerable script runs curl_exec() on
+the "url" parameter and prints the result, so file:///etc/passwd is returned.
+Served in every mode except "patched" (404, script removed). ZENCART_CURL
+picks the host: "linux" (default), "windows" (win.ini / boot.ini only) or
+"blanket" (honeypot: passwd text for any url, even a missing file).
 """
 import os
 import re
@@ -38,6 +44,12 @@ from mocklib import serve  # provided by noctis/py-mock-base
 MODE = os.environ.get("ZENCART_MODE", "patched")
 BASE = os.environ.get("ZENCART_DIR", "").rstrip("/")
 ADMIN = BASE + "/admin/"
+CURL_HOST = os.environ.get("ZENCART_CURL", "linux")
+CURL_FILES = {
+    "linux": {"etc/passwd": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n"},
+    "windows": {"windows/win.ini": "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[files]\r\n",
+                "boot.ini": "[boot loader]\r\ntimeout=30\r\n"},
+}
 
 HEAD = """<!doctype html public "-//W3C//DTD HTML 4.01 Transitional//EN">
 <html dir="ltr" lang="en">
@@ -118,6 +130,18 @@ class Handler(BaseHTTPRequestHandler):
     def _route(self, method):
         url = urlsplit(self.path)
         path, query = url.path, dict(parse_qsl(url.query, keep_blank_values=True))
+        if path == BASE + "/extras/curltest.php" and MODE != "patched":
+            target = query.get("url", "")
+            if not target.startswith("file:///"):
+                return self._send(200, HEAD + "<p>curl test: no url given</p>" + FOOT)
+            name = target[len("file:///"):].lower()
+            if CURL_HOST == "blanket":
+                content = CURL_FILES["linux"]["etc/passwd"]
+            else:
+                content = CURL_FILES.get(CURL_HOST, {}).get(name)
+            if content is None:
+                return self._send(200, HEAD + "<p>curl error: couldn't open file</p>" + FOOT)
+            return self._send(200, HEAD + "<pre>" + content + "</pre>" + FOOT)
         if not path.startswith(ADMIN):
             if path in (BASE + "/", BASE + "/index.php"):
                 return self._send(200, HEAD + "<p>Welcome to the store.</p>" + FOOT)

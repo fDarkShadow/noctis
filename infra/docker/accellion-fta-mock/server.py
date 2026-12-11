@@ -14,13 +14,21 @@
 #              fetched verbatim (URL scanner): quote removal is not applied,
 #              so the OOB token is not rebuilt.
 #
+#
+# CVE-2015-2856 (GET /courier/intermediate_login.html and /intermediate_login.html):
+# template() in function.inc appends the `statecode` cookie to a template path
+# and reads that file, so `../` plus a trailing NUL byte reads any file the web
+# user can read. vuln serves the canned /etc/passwd; patched answers the
+# "Missing session ID" page of FTA_9_11_210; blanket prints the passwd on every
+# login-page request; honeypot serves it for any statecode ending in etc/passwd.
+#
 # No subprocess / os.system / exec / eval / file I/O.
 import os
 import re
 import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("FTA_MODE", "patched")
@@ -31,6 +39,46 @@ def _fetch(url):
         urllib.request.urlopen(url, timeout=5).read()
     except Exception:
         pass
+
+
+PASSWD = (
+    "root:x:0:0:root:/root:/bin/bash\n"
+    "daemon:x:1:1:daemon:/usr/sbin:/bin/sh\n"
+    "apache:x:48:48:Apache:/var/www:/sbin/nologin\n"
+)
+LOGIN_PATHS = ("/courier/intermediate_login.html", "/intermediate_login.html")
+LOGIN_PAGE = "<html><head><title>Accellion</title></head><body>Please log in. Accellion, Inc</body></html>"
+MISSING_SESSION = "<html><body>Error: Missing session ID<br>Accellion, Inc</body></html>"
+# Directories of the simulated appliance file system (template dir is the deepest).
+DIRS = {"home", "seos", "courier", "templates", "etc"}
+
+
+def read_template(statecode):
+    """Simulated template(): open(<template dir>/<statecode>) with the NUL cut."""
+    path = statecode.split("\0")[0]
+    stack = ["home", "seos", "courier", "templates"]
+    for part in path.split("/"):
+        if part in ("", "."):
+            continue
+        if part == "..":
+            if stack:
+                stack.pop()
+            continue
+        if stack and stack[-1] == "etc" and part == "passwd":
+            stack.append(part)
+        elif part in DIRS and (not stack or stack[-1] != "passwd"):
+            stack.append(part)
+        else:
+            return None  # missing component
+    return PASSWD if stack == ["etc", "passwd"] else None
+
+
+def statecode_of(cookie):
+    for item in (cookie or "").split(";"):
+        k, _, v = item.strip().partition("=")
+        if k == "statecode":
+            return unquote(v)
+    return None
 
 
 def shell(token):
@@ -54,16 +102,34 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def _send(self, code, body, ct="application/json"):
+    def _send(self, code, body, ct="application/json", extra=None):
         body = body.encode()
         self.send_response(code)
         self.send_header("Content-Type", ct)
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self):
-        self._send(404, "Not found", "text/plain")
+        path = urlsplit(self.path).path
+        if path not in LOGIN_PATHS:
+            self._send(404, "Not found", "text/plain")
+            return
+        hdr = {"Expires": "Mon, 26 Jul 1997 05:00:00 GMT"}
+        sc = statecode_of(self.headers.get("Cookie"))
+        if MODE == "blanket":
+            self._send(200, PASSWD, "text/html", hdr)
+        elif MODE == "honeypot" and sc is not None and sc.split("\0")[0].endswith("etc/passwd"):
+            self._send(200, PASSWD, "text/html", hdr)
+        elif MODE == "patched":
+            self._send(200, MISSING_SESSION, "text/html", hdr)
+        elif MODE in ("vuln", "slow", "reflect") and sc is not None:
+            content = read_template(sc)
+            self._send(200, content if content is not None else "", "text/html", hdr)
+        else:
+            self._send(200, LOGIN_PAGE, "text/html", hdr)
 
     def do_POST(self):
         if self.path != "/tws/getStatus":

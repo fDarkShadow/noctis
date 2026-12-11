@@ -1,0 +1,10 @@
+---
+- name: "tls-sweet32-ciphers — HTTPS accepts 3DES cipher suites (SWEET32)"
+  hosts: tls_sweet32_ciphers
+  gather_facts: false
+  vars:
+    cve_id: "tls-sweet32-ciphers"
+    expected_cves: ["CVE-2016-2183", "CVE-2016-6329", "CVE-2020-12872"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/tls-sweet32-ciphers.yaml"
+  roles:
+    - common_docker
