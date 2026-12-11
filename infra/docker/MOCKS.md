@@ -1422,6 +1422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
 
+## exchange-0660-mock
+- exchange/CVE-2001-0660
+
 ## exchange-34473-mock
 - exchange/CVE-2021-34473
 

@@ -458,6 +458,7 @@ group "default" {
     "etouch-samepage-mock",
     "event-horizon-mock",
     "exchange-0420-mock",
+    "exchange-0660-mock",
     "exchange-34473-mock",
     "exchange-mock",
     "exchange-xexch50-mock",
@@ -5748,6 +5749,15 @@ target "exchange-0420-mock" {
   context    = "../docker/exchange-0420-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exchange-0420-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exchange-0660-mock" {
+  name       = "exchange-0660-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exchange-0660-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exchange-0660-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
