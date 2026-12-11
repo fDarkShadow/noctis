@@ -1,0 +1,10 @@
+---
+- name: "CVE-2000-0505 / CVE-2001-0729 — Apache HTTP Server for Win32 multiple slashes directory listing"
+  hosts: apache_win32_multiple_slashes
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2000-0505"
+    expected_cves: ["CVE-2000-0505", "CVE-2001-0729"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/apache-httpd/apache-win32-multiple-slashes.yaml"
+  roles:
+    - common_docker

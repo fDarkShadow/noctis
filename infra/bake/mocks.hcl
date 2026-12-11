@@ -73,7 +73,9 @@ group "default" {
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
     "apache-httpd-0061-mock",
+    "apache-httpd-0505-mock",
     "apache-httpd-0661-mock",
+    "apache-httpd-0731-mock",
     "apache-httpd-1013-mock",
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
@@ -134,6 +136,7 @@ group "default" {
     "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
+    "basilix-mock",
     "bblog-mock",
     "belkin-mock",
     "berta-cms-mock",
@@ -196,6 +199,7 @@ group "default" {
     "centreon-mock",
     "centrestack-mock",
     "cgiemail-mock",
+    "cgiwebupdate-mock",
     "chamilo-mock",
     "checkpoint-mock",
     "cherokee-3902-mock",
@@ -224,17 +228,20 @@ group "default" {
     "cisco-vsm-mock",
     "cisco-wsma-mock",
     "citrix-nfuse-mock",
+    "citrusdb-mock",
     "civicrm-mock",
     "clanlite-mock",
     "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
+    "clever-copy-mock",
     "clicknet-cms-mock",
     "clipbucket-2102-mock",
     "clipbucket-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmsqlite-mock",
+    "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
     "codesys-mock",
@@ -243,6 +250,7 @@ group "default" {
     "cogent-datahub-mock",
     "cohu-camera-mock",
     "coldcalendar-mock",
+    "coldfusion-0538-mock",
     "coldfusion-1469-mock",
     "coldfusion-15961-mock",
     "coldfusion-26360-mock",
@@ -1215,6 +1223,7 @@ group "default" {
     "rstatd-mock",
     "rsync-mock",
     "rtwebalbum-mock",
+    "ruby-cgi-mock",
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
     "rusersd-mock",
@@ -2296,12 +2305,30 @@ target "apache-httpd-0061-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apache-httpd-0505-mock" {
+  name       = "apache-httpd-0505-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-0505-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-0505-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "apache-httpd-0661-mock" {
   name       = "apache-httpd-0661-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/apache-httpd-0661-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-0661-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-0731-mock" {
+  name       = "apache-httpd-0731-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-0731-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-0731-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2838,6 +2865,15 @@ target "barracuda-mock" {
   context    = "../docker/barracuda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "basilix-mock" {
+  name       = "basilix-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/basilix-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/basilix-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3397,6 +3433,15 @@ target "cgiemail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cgiwebupdate-mock" {
+  name       = "cgiwebupdate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgiwebupdate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgiwebupdate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "chamilo-mock" {
   name       = "chamilo-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3647,6 +3692,15 @@ target "citrix-nfuse-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "citrusdb-mock" {
+  name       = "citrusdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrusdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrusdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "civicrm-mock" {
   name       = "civicrm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3689,6 +3743,15 @@ target "cleo-mock" {
   context    = "../docker/cleo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cleo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clever-copy-mock" {
+  name       = "clever-copy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clever-copy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clever-copy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3743,6 +3806,15 @@ target "cmsqlite-mock" {
   context    = "../docker/cmsqlite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cmsqlite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cobalt-qube-webmail-mock" {
+  name       = "cobalt-qube-webmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cobalt-qube-webmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cobalt-qube-webmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3815,6 +3887,15 @@ target "coldcalendar-mock" {
   context    = "../docker/coldcalendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldcalendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldfusion-0538-mock" {
+  name       = "coldfusion-0538-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-0538-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-0538-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12489,6 +12570,15 @@ target "rtwebalbum-mock" {
   context    = "../docker/rtwebalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rtwebalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ruby-cgi-mock" {
+  name       = "ruby-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruby-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruby-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

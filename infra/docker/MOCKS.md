@@ -224,8 +224,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-0061-mock
 - apache-httpd/CVE-2002-0061
 
+## apache-httpd-0505-mock
+- apache-httpd/apache-win32-multiple-slashes
+
 ## apache-httpd-0661-mock
 - apache-httpd/CVE-2002-0661
+
+## apache-httpd-0731-mock
+- apache-httpd/CVE-2001-0731
 
 ## apache-httpd-1013-mock
 - apache-httpd/CVE-2001-1013
@@ -424,6 +430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## barracuda-mock
 - barracuda/CVE-2010-20109
 
+## basilix-mock
+- basilix/CVE-2001-1045
+
 ## bblog-mock
 - bblog/CVE-2004-1570
 
@@ -619,6 +628,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cgiemail-mock
 - cgiemail/CVE-2002-1652
 
+## cgiwebupdate-mock
+- cgiwebupdate/CVE-2001-1150
+
 ## chamilo-mock
 - chamilo/CVE-2023-34960
 
@@ -706,6 +718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrix-nfuse-mock
 - citrix-nfuse/CVE-2002-0504
 
+## citrusdb-mock
+- citrusdb/CVE-2005-0229
+
 ## civicrm-mock
 - civicrm/CVE-2013-5957
 
@@ -720,6 +735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cleo-mock
 - cleo/CVE-2024-50623
+
+## clever-copy-mock
+- clever-copy/results-calendar-xss
 
 ## clicknet-cms-mock
 - clicknet-cms/CVE-2009-2325
@@ -740,6 +758,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cmsqlite-mock
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
+
+## cobalt-qube-webmail-mock
+- cobalt-qube/CVE-2001-1408
 
 ## cobalt-raq-cgiwrap-mock
 - cobalt-raq/cgiwrap-cross-site-access
@@ -764,6 +785,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## coldcalendar-mock
 - coldcalendar/CVE-2010-4910
+
+## coldfusion-0538-mock
+- coldfusion/CVE-2000-0538
 
 ## coldfusion-1469-mock
 - coldfusion/CVE-2003-1469
@@ -910,6 +934,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ctek-skyrouter/CVE-2011-5010
 
 ## cubecart-mock
+- cubecart/CVE-2005-0442
 - cubecart/CVE-2010-4903
 
 ## cucm-3315-mock
@@ -3818,6 +3843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rtwebalbum-mock
 - rtwebalbum/CVE-2009-1910
+
+## ruby-cgi-mock
+- ruby-cgi/CVE-2004-0983
 
 ## ruby-webrick-mock
 - ruby-webrick/CVE-2009-4492
