@@ -1322,6 +1322,7 @@ group "default" {
     "symantec-sepm-mock",
     "symantec-web-gateway-mock",
     "synology-6955-mock",
+    "synology-9553-mock",
     "synology-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
@@ -13385,6 +13386,15 @@ target "synology-6955-mock" {
   context    = "../docker/synology-6955-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synology-6955-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "synology-9553-mock" {
+  name       = "synology-9553-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-9553-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-9553-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
