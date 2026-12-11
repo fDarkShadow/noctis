@@ -23,6 +23,9 @@ Modes (UPB_MODE):
                echo is not XSS).
   patched      1.9.7: id must name an existing forum, postorder is a
                whitelist (DESC/ASC), no warning.
+UPB_USERS (db/users.dat, CVE-2005-2005 / CVE-2005-2030): open (default for vuln*: the
+  file is served), none (default for patched*: 404), blocked (403 on db/*),
+  echo (catch-all: every db/ path answers with member-looking records).
 UPB_DIR (default /upb): install directory ("" = web root).
 """
 import html
@@ -37,6 +40,8 @@ BASE = os.environ.get("UPB_DIR", "/upb").rstrip("/")
 VERSION = "1.9.6" if MODE.startswith("vuln") else "1.9.7"
 VULN_ERRORS = MODE in ("vuln", "vuln_strict")
 FORUMS = {"1": "General Discussion", "2": "Support"}
+USERS_DAT = ("admin<~>5f4dcc3b5aa765d61d8327deb882cf99<~>3<~>admin@example.test<~>1<~>1<~><~><~><~><~><~><~><~>2005-06-01<~>1\n"
+             "alice<~>e10adc3949ba59abbe56e057f20f883e<~>1<~>alice@example.test<~>1<~>1<~><~><~><~><~><~><~><~>2005-06-02<~>2\n")
 DOCROOT = "/var/www/html" + BASE
 
 HEAD = ("<html><head><title>UPB Forums</title></head><body>"
@@ -71,6 +76,17 @@ class Handler(BaseHTTPRequestHandler):
             rows = "".join(f"<tr><td><a href=\"viewforum.php?id={k}\">{v}</a></td></tr>"
                            for k, v in FORUMS.items())
             self._send(200, HEAD + rows + FOOTER)
+            return
+        if url.path.startswith(BASE + "/db/"):
+            users = os.environ.get("UPB_USERS", "open" if MODE.startswith("vuln") else "none")
+            if users == "echo":  # catch-all server: same record-looking body for any file
+                self._send(200, USERS_DAT)
+            elif users == "blocked":
+                self._send(403, "<html><body><h1>Forbidden</h1></body></html>")
+            elif users == "open" and url.path == BASE + "/db/users.dat":
+                self._send(200, USERS_DAT, "text/plain")
+            else:
+                self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
         if url.path != BASE + "/viewforum.php":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")

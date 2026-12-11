@@ -1,0 +1,198 @@
+# Ultimate PHP Board (UPB) 1.x — world-readable flat-file user database
+# db/users.dat — CVE-2005-2005 / CVE-2005-2030
+#
+# UPB stores every member (name, password hash, e-mail, registration date, id)
+# in db/users.dat, a flat file inside the web root that the default install
+# leaves downloadable. Each record is one line of '<~>' separated fields that
+# ends with the registration date and the numeric member id.
+#
+# Detection, per candidate install dir (web root, /upb, /forum, /forums, /board):
+#   QoD 75 — GET <dir>/db/users.dat answers 200 with at least one line shaped
+#            like a UPB record (name<~>hash<~>...<~>YYYY-MM-DD<~>id), AND a
+#            control GET of a random absent file in the same db/ directory does
+#            not carry such a record (so a catch-all / echo server that returns
+#            the same body for every path is not reported).
+#   QoD 70 — the index.php footer reads "Powered by UPB Version : <= 1.9.6" and
+#            no install dir served users.dat (db/ blocked): version fallback.
+#
+# Better than the source NASL: the NASL has no control request (any server that
+# answers the pattern on users.dat is reported), only probes the web root and
+# the crawler's directories, and reports the version footer even when the data
+# file is clearly blocked. Here the control and the five dirs are explicit, the
+# secrets in the evidence are never echoed (only the record count), and the
+# version fallback is skipped for a dir whose db/users.dat answered with an
+# access control status (401/403) since that is the mitigation.
+#
+# Source: OpenVAS/Greenbone NVT pre2008/upb_weak_pass.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.19497, GPL-2.0-only).
+uid: 80bccbf2-2e07-4bf0-a746-c0b0fc0a6a36
+name: "Ultimate PHP Board db/users.dat user database disclosure (CVE-2005-2005, CVE-2005-2030)"
+description: |
+  Ultimate PHP Board (UPB) keeps its member list, including the password hashes
+  and e-mail addresses, in the flat file db/users.dat inside the web root, and
+  versions up to 1.9.6 leave that file readable by anyone.
+
+  This check requests db/users.dat under the web root, /upb, /forum, /forums and
+  /board. It reports the board when the reply is a 200 holding at least one line
+  in the UPB member record format (fields separated by <~>, ending with a
+  registration date and a numeric member id). A random absent file of the same
+  db/ directory is requested first and must not return such a record, so catch-all
+  and echo servers report nothing. When no users.dat was served, a UPB footer
+  announcing version 1.9.6 or older is reported at a lower confidence, unless the
+  file answered 401 or 403. The request is a read-only GET and the evidence
+  never contains the hashes.
+cves: [CVE-2005-2005, CVE-2005-2030]
+cvss: 5.0  # NVD publishes only a CVSS v2 base score (5.0) for both CVEs
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [upb, ultimate-php-board, information-disclosure, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2005-2005"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2005-2030"
+  # OpenVAS/Greenbone NASL pre2008/upb_weak_pass.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen-control
+    action: script
+    code: |
+      "noctis-" + rand_hex(8) + ".dat"
+    store_as: ctl_name
+
+  - id: init-found
+    action: set_var
+    var_name: found
+    var_value: ""
+
+  - id: init-fallback
+    action: set_var
+    var_name: fallback
+    var_value: ""
+
+  # ── Per candidate install dir (loop group) ────────────────────────────────
+  - id: init-users
+    action: set_var
+    var_name: users
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/upb", "/forum", "/forums", "/board"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-landing
+    action: set_var
+    var_name: landing
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-users
+    action: http_request
+    method: GET
+    path: "{{dir}}/db/users.dat"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'found == ""'
+    store_as: users
+
+  - id: fetch-control
+    action: http_request
+    method: GET
+    path: "{{dir}}/db/{{ctl_name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'found == "" && users.status == 200'
+    store_as: ctl
+
+  # Count UPB member records (name<~>hash<~>...<~>YYYY-MM-DD<~>id) in the reply.
+  - id: check-users
+    action: script
+    condition: 'found == ""'
+    code: |
+      let body = if type_of(users.body) == "string" { users.body } else { "" };
+      let cbody = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let re = "(?m)^[^\\r\\n<]{1,64}<~>[^\\r\\n]{0,200}<~>20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]<~>[0-9]+\\s*$";
+      if users.status == 200 && ereg(re, body) && !ereg(re, cbody) {
+        if dir == "" { "/" } else { dir }
+      } else { "" }
+    store_as: found
+
+  - id: fetch-landing
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'found == "" && fallback == ""'
+    store_as: landing
+
+  - id: keep-version
+    action: script
+    condition: 'found == "" && fallback == ""'
+    code: |
+      let body = if type_of(landing.body) == "string" { landing.body } else { "" };
+      let m = eregmatch("Powered by UPB Version\\s*:[^\\n0-9]{0,80}(0\\.[0-9][0-9.]*|1\\.[0-8](?:\\.[0-9]+)*|1\\.9(?:\\.[1-6])?)(?:[^0-9.]|$)", body, true);
+      if landing.status == 200 && m.len() > 1 && !(users.status == 401 || users.status == 403) {
+        (if dir == "" { "/" } else { dir }) + " (version " + m[1] + ")"
+      } else { "" }
+    store_as: fallback_dir
+
+  - id: set-fallback
+    action: script
+    condition: 'found == "" && fallback == ""'
+    code: |
+      fallback_dir
+    store_as: fallback
+
+  # ── Findings (run once, after every dir was tried) ────────────────────────
+  - id: report-once
+    action: set_var
+    var_name: reported
+    var_value: true
+    loop:
+      var: pass
+      over: ["once"]
+
+  - id: report-users
+    action: match
+    source: found
+    pattern: "^/"
+    on_match:
+      finding:
+        title: "Ultimate PHP Board db/users.dat user database disclosure (CVE-2005-2005, CVE-2005-2030)"
+        description: "The UPB flat-file user database db/users.dat is served to anonymous visitors. It holds every member's name, password hash and e-mail address, so the hashes can be cracked offline and the member list harvested."
+        remediation: "Upgrade Ultimate PHP Board to 1.9.7 or later, or replace it, and deny web access to the db/ directory (move it outside the web root or add a deny rule). Treat every member password as compromised."
+        cves: [CVE-2005-2005, CVE-2005-2030]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "install dir {{found}}: db/users.dat answered 200 with UPB member records while a random absent file in db/ did not"
+      stop: true
+
+  - id: report-version
+    action: match
+    source: fallback
+    pattern: "^/"
+    condition: 'found == ""'
+    on_match:
+      finding:
+        title: "Ultimate PHP Board version with readable db/users.dat (CVE-2005-2005, CVE-2005-2030)"
+        description: "The board footer announces Ultimate PHP Board 1.9.6 or older, which leaves the db/users.dat user database readable by anyone. The file itself was not served to this scan (nothing answered under the probed paths), so the finding rests on the announced version."
+        remediation: "Upgrade Ultimate PHP Board to 1.9.7 or later, or replace it, and deny web access to the db/ directory."
+        cves: [CVE-2005-2005, CVE-2005-2030]
+        cvss: 5.0
+        severity: medium
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "install dir {{fallback}}: footer reports an affected UPB version"
