@@ -2060,6 +2060,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotus-domino-mock
 - lotus-domino/domino-default-databases
 
+## lotuscms-mock
+- lotuscms/CVE-2011-0518
+
 ## lucee-mock
 - lucee/CVE-2021-21307
 

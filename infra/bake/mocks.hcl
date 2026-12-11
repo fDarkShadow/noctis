@@ -652,6 +652,7 @@ group "default" {
     "logrover-mock",
     "lotus-domino-3154-mock",
     "lotus-domino-mock",
+    "lotuscms-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
     "lutron-telnet-mock",
@@ -7215,6 +7216,15 @@ target "lotus-domino-mock" {
   context    = "../docker/lotus-domino-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotus-domino-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lotuscms-mock" {
+  name       = "lotuscms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotuscms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotuscms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
