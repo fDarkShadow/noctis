@@ -3295,6 +3295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quest-kace-11138-mock
 - kace/CVE-2018-11138
 
+## quest-kace-4046-mock
+- kace/CVE-2011-4046
+
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 

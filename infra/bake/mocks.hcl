@@ -1047,6 +1047,7 @@ group "default" {
     "qnap-viostor-0143-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
+    "quest-kace-4046-mock",
     "quick-polls-mock",
     "quickshare-mock",
     "quicksilver-forums-mock",
@@ -10794,6 +10795,15 @@ target "quest-kace-11138-mock" {
   context    = "../docker/quest-kace-11138-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quest-kace-11138-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quest-kace-4046-mock" {
+  name       = "quest-kace-4046-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quest-kace-4046-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quest-kace-4046-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
