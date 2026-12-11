@@ -2827,6 +2827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## myre-mock
 - myre/CVE-2011-3393
 
+## myserver-mock
+- myserver/myserver-dirlist-xss
+
 ## mysql-mock
 - mysql/CVE-2012-2122
 - mysql/CVE-2017-3599
