@@ -3,7 +3,7 @@
 #
 # MRTG_MODE
 #   vuln    : mrtg.cgi?cfg=<path with ../> shows the first line of that file.
-#   patched : mrtg.cgi rejects a cfg with "..".
+#   patched : mrtg.cgi never opens the requested file (generic error page).
 #   blanket : tarpit printing the passwd first line for every request.
 # MRTG_OS  linux (default) : /etc/passwd.  windows : windows/win.ini.  winnt : boot.ini.
 # MRTG_BASE  CGI location of the script (default /cgi-bin).
