@@ -1291,6 +1291,7 @@ group "default" {
     "webcalendar-1495-mock",
     "webcalendar-viewentry-mock",
     "webdiscount-eshop-mock",
+    "webedition-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
     "webid-mock",
@@ -12911,6 +12912,15 @@ target "webdiscount-eshop-mock" {
   context    = "../docker/webdiscount-eshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webdiscount-eshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webedition-mock" {
+  name       = "webedition-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webedition-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webedition-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
