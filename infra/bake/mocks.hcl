@@ -1253,6 +1253,7 @@ group "default" {
     "vmturbo-mock",
     "vnc-mock",
     "vsftpd-mock",
+    "vtiger-crm-2269-mock",
     "vtiger-crm-3822-mock",
     "vtiger-crm-3910-mock",
     "vtiger-crm-mock",
@@ -12553,6 +12554,15 @@ target "vsftpd-mock" {
   context    = "../docker/vsftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vsftpd-mock:${variant}"]
+}
+
+target "vtiger-crm-2269-mock" {
+  name       = "vtiger-crm-2269-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-crm-2269-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-crm-2269-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vtiger-crm-3822-mock" {
