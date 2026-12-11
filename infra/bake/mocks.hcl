@@ -479,6 +479,7 @@ group "default" {
     "greenbone-gsad-mock",
     "greenbone-omp-mock",
     "gscripts-dns-tools-mock",
+    "habari-mock",
     "hadoop-yarn-mock",
     "hassan-shopping-cart-mock",
     "hastymail-4542-mock",
@@ -5703,6 +5704,15 @@ target "gscripts-dns-tools-mock" {
   context    = "../docker/gscripts-dns-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gscripts-dns-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "habari-mock" {
+  name       = "habari-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/habari-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/habari-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
