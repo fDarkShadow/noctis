@@ -4,7 +4,7 @@
 NEC_ATERM_MODE:
   vuln             — POST /aterm_httpif.cgi/negotiate answers the interface list
   patched          — the negotiate request is rejected (403)
-  patched_catchall — a non-Aterm server answering the key=value text to every path
+  patched_catchall — looks like the router on /aterm_httpif.cgi but answers the key=value text to every POST path
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -22,7 +22,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-    def _send(self, code, body, ct="text/html", server=True):
+    def _send(self, code, body, ct="text/html"):
         if isinstance(body, str):
             body = body.encode()
         self.send_response(code)
@@ -32,12 +32,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def version_string(self):
-        return "Aterm(HT)" if MODE != "patched_catchall" else "generic"
+        return "Aterm(HT)"
 
     def do_GET(self):
-        if MODE == "patched_catchall":
-            self._send(200, NEG, "text/plain")
-        elif self.path.split("?", 1)[0] == "/aterm_httpif.cgi":
+        if self.path.split("?", 1)[0] == "/aterm_httpif.cgi":
             self._send(200, PAGE)
         else:
             self._send(404, "Not found")
