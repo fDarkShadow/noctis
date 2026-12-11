@@ -63,6 +63,7 @@ group "default" {
     "amcrest-3948-mock",
     "amcrest-mock",
     "an-image-gallery-mock",
+    "anaconda-mock",
     "analogx-simpleserver-mock",
     "anima-gallery-mock",
     "anodyne-simm-mock",
@@ -74,6 +75,7 @@ group "default" {
     "apache-httpd-0061-mock",
     "apache-httpd-0661-mock",
     "apache-httpd-0731-mock",
+    "apache-httpd-1013-mock",
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
@@ -209,6 +211,7 @@ group "default" {
     "cisco-hyperflex-1498-mock",
     "cisco-ios-ftp-mock",
     "cisco-ise-mock",
+    "cisco-pix-pfm-mock",
     "cisco-prime-1291-mock",
     "cisco-prime-infrastructure-mock",
     "cisco-prime-lms-mock",
@@ -239,6 +242,7 @@ group "default" {
     "cogent-datahub-mock",
     "cohu-camera-mock",
     "coldcalendar-mock",
+    "coldfusion-1469-mock",
     "coldfusion-15961-mock",
     "coldfusion-26360-mock",
     "coldfusion-2861-mock",
@@ -818,6 +822,7 @@ group "default" {
     "microsoft-iis-0148-mock",
     "microsoft-iis-0333-mock",
     "microsoft-iis-0500-mock",
+    "microsoft-iis-0736-mock",
     "microsoft-iis-0884-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-7269-mock",
@@ -858,6 +863,7 @@ group "default" {
     "moxa-nport-mock",
     "mozilla-nss-sslv2-mock",
     "mqtt-mock",
+    "mrtg-mock",
     "ms4w-mock",
     "mssql-mock",
     "multiple-dvr-10676-mock",
@@ -953,6 +959,7 @@ group "default" {
     "ofbiz-45195-mock",
     "ofbiz-mock",
     "oim-mock",
+    "omnipro-httpd-mock",
     "oneorzero-0886-mock",
     "oneorzero-mock",
     "online-grades-mock",
@@ -1039,6 +1046,7 @@ group "default" {
     "particle-wiki-mock",
     "passwiki-mock",
     "password-protect-mock",
+    "path-disclosure-mock",
     "payara-mock",
     "pbboard-mock",
     "pccs-mysqladm-mock",
@@ -1404,6 +1412,7 @@ group "default" {
     "tomcat-0682-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
+    "tomcat-2006-mock",
     "tomcat-6816-mock",
     "tomcat-admin-mock",
     "tomcat-ajp-mock",
@@ -2196,6 +2205,15 @@ target "an-image-gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "anaconda-mock" {
+  name       = "anaconda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/anaconda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/anaconda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "analogx-simpleserver-mock" {
   name       = "analogx-simpleserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2290,6 +2308,15 @@ target "apache-httpd-0731-mock" {
   context    = "../docker/apache-httpd-0731-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-0731-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-1013-mock" {
+  name       = "apache-httpd-1013-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-1013-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-1013-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3501,6 +3528,15 @@ target "cisco-ise-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-pix-pfm-mock" {
+  name       = "cisco-pix-pfm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-pix-pfm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-pix-pfm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-prime-1291-mock" {
   name       = "cisco-prime-1291-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3767,6 +3803,15 @@ target "coldcalendar-mock" {
   context    = "../docker/coldcalendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldcalendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldfusion-1469-mock" {
+  name       = "coldfusion-1469-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-1469-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-1469-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8940,6 +8985,15 @@ target "microsoft-iis-0500-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-iis-0736-mock" {
+  name       = "microsoft-iis-0736-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0736-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0736-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-iis-0884-mock" {
   name       = "microsoft-iis-0884-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9294,6 +9348,15 @@ target "mqtt-mock" {
   context    = "../docker/mqtt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mqtt-mock:${variant}"]
+}
+
+target "mrtg-mock" {
+  name       = "mrtg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mrtg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mrtg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ms4w-mock" {
@@ -10140,6 +10203,15 @@ target "oim-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "omnipro-httpd-mock" {
+  name       = "omnipro-httpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omnipro-httpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omnipro-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oneorzero-0886-mock" {
   name       = "oneorzero-0886-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10909,6 +10981,15 @@ target "password-protect-mock" {
   context    = "../docker/password-protect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/password-protect-mock:${variant}"]
+}
+
+target "path-disclosure-mock" {
+  name       = "path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "payara-mock" {
@@ -14159,6 +14240,15 @@ target "tomcat-12617-mock" {
   context    = "../docker/tomcat-12617-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-12617-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-2006-mock" {
+  name       = "tomcat-2006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-2006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-2006-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

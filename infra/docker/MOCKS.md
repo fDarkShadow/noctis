@@ -194,6 +194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## an-image-gallery-mock
 - an-image-gallery/CVE-2009-3366
 
+## anaconda-mock
+- anaconda/CVE-2000-0975
+
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
@@ -226,6 +229,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-httpd-0731-mock
 - apache-httpd/CVE-2001-0731
+
+## apache-httpd-1013-mock
+- apache-httpd/CVE-2001-1013
 
 ## apache-httpd-25073-mock
 - apache-httpd/CVE-2020-25073
@@ -660,6 +666,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ise-mock
 - cisco-ise/CVE-2025-20281
 
+## cisco-pix-pfm-mock
+- cisco-pix-pfm/CVE-1999-0158
+
 ## cisco-prime-1291-mock
 - cisco-prime-infrastructure/CVE-2016-1291
 
@@ -752,6 +761,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## coldcalendar-mock
 - coldcalendar/CVE-2010-4910
+
+## coldfusion-1469-mock
+- coldfusion/CVE-2003-1469
 
 ## coldfusion-15961-mock
 - coldfusion/CVE-2018-15961
@@ -2570,6 +2582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-0500-mock
 - microsoft-iis/CVE-2001-0500
 
+## microsoft-iis-0736-mock
+- microsoft-iis/CVE-1999-0736
+
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
 
@@ -2693,6 +2708,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mqtt-mock
 - general/mqtt-anonymous
+
+## mrtg-mock
+- mrtg/CVE-2002-0232
 
 ## ms4w-mock
 - ms4w/CVE-2012-2950
@@ -2990,6 +3008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oim-mock
 - oim/CVE-2025-61757
 
+## omnipro-httpd-mock
+- omnipro-httpd/CVE-2001-0778
+
 ## oneorzero-0886-mock
 - oneorzero/CVE-2009-0886
 
@@ -3259,6 +3280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## password-protect-mock
 - password-protect/CVE-2004-1647
+
+## path-disclosure-mock
+- general/404-path-disclosure
 
 ## payara-mock
 - payara/CVE-2021-41381
@@ -4411,6 +4435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-12617-mock
 - tomcat/CVE-2017-12617
+
+## tomcat-2006-mock
+- tomcat/CVE-2002-2006
 
 ## tomcat-6816-mock
 - tomcat/CVE-2016-6816
