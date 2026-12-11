@@ -310,6 +310,7 @@ group "default" {
     "diy-cms-mock",
     "dlink-dap2020-mock",
     "dlink-dcs-1599-mock",
+    "dlink-dcs-9234-mock",
     "dlink-dcs-mock",
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
@@ -327,6 +328,7 @@ group "default" {
     "dlink-routers-100005-mock",
     "dlink-routers-10048-mock",
     "dlink-routers-10822-mock",
+    "dlink-routers-12943-mock",
     "dlink-routers-16920-mock",
     "dlink-routers-17506-mock",
     "dlink-routers-20017-mock",
@@ -553,6 +555,7 @@ group "default" {
     "humax-hg100r-mock",
     "iball-baton-mock",
     "ibill-pm-mock",
+    "ibm-clearquest-mock",
     "ibm-director-mock",
     "ibm-gcm-mock",
     "ibm-symphony-mock",
@@ -741,6 +744,7 @@ group "default" {
     "measuresoft-scadapro-mock",
     "mediahouse-statistics-server-mock",
     "mediawiki-2244-mock",
+    "mediawiki-4302-mock",
     "mediawiki-9276-mock",
     "memcached-mock",
     "memcached-tcp-mock",
@@ -1107,6 +1111,7 @@ group "default" {
     "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
+    "rockmongo-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
     "rstatd-mock",
@@ -1467,6 +1472,7 @@ group "default" {
     "xerox-docushare-mock",
     "xerver-mock",
     "xhp-cms-mock",
+    "xibo-mock",
     "xiongmai-dvr-mock",
     "xm-events-diary-mock",
     "xoda-mock",
@@ -4281,6 +4287,15 @@ target "dlink-dcs-1599-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dcs-9234-mock" {
+  name       = "dlink-dcs-9234-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dcs-9234-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dcs-9234-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dcs-mock" {
   name       = "dlink-dcs-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4431,6 +4446,15 @@ target "dlink-routers-10822-mock" {
   context    = "../docker/dlink-routers-10822-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-routers-10822-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-routers-12943-mock" {
+  name       = "dlink-routers-12943-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-routers-12943-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-routers-12943-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6452,6 +6476,15 @@ target "ibill-pm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-clearquest-mock" {
+  name       = "ibm-clearquest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-clearquest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-clearquest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ibm-director-mock" {
   name       = "ibm-director-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8124,6 +8157,15 @@ target "mediawiki-2244-mock" {
   context    = "../docker/mediawiki-2244-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediawiki-2244-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mediawiki-4302-mock" {
+  name       = "mediawiki-4302-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediawiki-4302-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediawiki-4302-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11387,6 +11429,15 @@ target "risearch-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rockmongo-mock" {
+  name       = "rockmongo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rockmongo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rockmongo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "roundcube-12641-mock" {
   name       = "roundcube-12641-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14598,6 +14649,15 @@ target "xhp-cms-mock" {
   context    = "../docker/xhp-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xhp-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xibo-mock" {
+  name       = "xibo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xibo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xibo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
