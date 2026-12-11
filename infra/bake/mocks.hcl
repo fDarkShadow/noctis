@@ -58,6 +58,7 @@ group "default" {
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-mock",
+    "amcrest-3948-mock",
     "amcrest-mock",
     "an-image-gallery-mock",
     "analogx-simpleserver-mock",
@@ -331,6 +332,7 @@ group "default" {
     "dlink-dcs-mock",
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
+    "dlink-dir816-17507-mock",
     "dlink-dir823g-mock",
     "dlink-dir825-mock",
     "dlink-dir850l-telnet-mock",
@@ -709,6 +711,7 @@ group "default" {
     "lexmark-mve-mock",
     "lexmark-snf-13771-mock",
     "libupnp-mock",
+    "liebert-intellislot-mock",
     "liferay-mock",
     "lightneasy-mock",
     "lightopencms-mock",
@@ -1323,6 +1326,7 @@ group "default" {
     "symantec-sepm-mock",
     "symantec-web-gateway-mock",
     "synology-6955-mock",
+    "synology-9553-mock",
     "synology-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
@@ -1350,6 +1354,7 @@ group "default" {
     "terramaster-35665-mock",
     "terramaster-9328-mock",
     "terramaster-mock",
+    "testlink-7668-mock",
     "textor-listrec-mock",
     "tftgallery-mock",
     "thinkphp-20062-mock",
@@ -1386,6 +1391,7 @@ group "default" {
     "trac-mock",
     "trane-tracer-0870-mock",
     "trend-micro-officescan-mock",
+    "trendnet-7034-mock",
     "tribisur-mock",
     "trombinoscope-mock",
     "trustport-webfilter-mock",
@@ -1447,6 +1453,7 @@ group "default" {
     "wago-758-mock",
     "wago-telnet-mock",
     "wanem-mock",
+    "wanscam-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -1562,6 +1569,7 @@ group "default" {
     "yabb-mock",
     "yap-blog-mock",
     "yapig-mock",
+    "yawcam-mock",
     "yaws-4181-mock",
     "yaws-4495-mock",
     "yealink-mock",
@@ -2107,6 +2115,15 @@ target "alt-n-webadmin-mock" {
   context    = "../docker/alt-n-webadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alt-n-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amcrest-3948-mock" {
+  name       = "amcrest-3948-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amcrest-3948-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amcrest-3948-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4551,6 +4568,15 @@ target "dlink-dir3040-mock" {
   context    = "../docker/dlink-dir3040-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir3040-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir816-17507-mock" {
+  name       = "dlink-dir816-17507-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir816-17507-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir816-17507-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7921,6 +7947,15 @@ target "libupnp-mock" {
   context    = "../docker/libupnp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/libupnp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liebert-intellislot-mock" {
+  name       = "liebert-intellislot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liebert-intellislot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liebert-intellislot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13396,6 +13431,15 @@ target "synology-6955-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "synology-9553-mock" {
+  name       = "synology-9553-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-9553-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-9553-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "synology-mock" {
   name       = "synology-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13634,6 +13678,15 @@ target "terramaster-mock" {
   context    = "../docker/terramaster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/terramaster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "testlink-7668-mock" {
+  name       = "testlink-7668-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/testlink-7668-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/testlink-7668-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13957,6 +14010,15 @@ target "trend-micro-officescan-mock" {
   context    = "../docker/trend-micro-officescan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trendnet-7034-mock" {
+  name       = "trendnet-7034-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-7034-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-7034-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14499,6 +14561,15 @@ target "wanem-mock" {
   context    = "../docker/wanem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wanem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wanscam-mock" {
+  name       = "wanscam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wanscam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wanscam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15533,6 +15604,15 @@ target "yapig-mock" {
   context    = "../docker/yapig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yapig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yawcam-mock" {
+  name       = "yawcam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yawcam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yawcam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

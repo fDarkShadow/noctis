@@ -179,6 +179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alt-n-webadmin-mock
 - alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
 
+## amcrest-3948-mock
+- amcrest/CVE-2019-3948
+
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
@@ -1028,6 +1031,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir3040-mock
 - dlink-dir3040/CVE-2021-21816
+
+## dlink-dir816-17507-mock
+- dlink-dir8xx/CVE-2019-17507
 
 ## dlink-dir823g-mock
 - dlink-dir8xx/CVE-2023-26613
@@ -2239,6 +2245,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## libupnp-mock
 - libupnp/CVE-2016-6255
+
+## liebert-intellislot-mock
+- liebert-intellislot/CVE-2018-12922
 
 ## liferay-mock
 - liferay/CVE-2020-7961
@@ -4158,6 +4167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## synology-6955-mock
 - synology/CVE-2013-6955
 
+## synology-9553-mock
+- synology/dsm-sa-17-29
+
 ## synology-mock
 - synology/CVE-2024-50630
 - synology/beestation-sa-24-23
@@ -4246,6 +4258,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## terramaster-mock
 - terramaster/terramaster-tos-nasips-info-disclosure
+
+## testlink-7668-mock
+- testlink/CVE-2018-7668
 
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
@@ -4356,6 +4371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
+
+## trendnet-7034-mock
+- trendnet/CVE-2018-7034
 
 ## tribisur-mock
 - tribisur/CVE-2010-0958
@@ -4548,6 +4566,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wanem-mock
 - wanem/CVE-2012-10041
+
+## wanscam-mock
+- wanscam/CVE-2017-11510
 
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
@@ -4903,6 +4924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yapig-mock
 - yapig/yapig-multiple-flaws
+
+## yawcam-mock
+- yawcam/CVE-2017-17662
 
 ## yaws-4181-mock
 - yaws/CVE-2010-4181
