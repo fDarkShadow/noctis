@@ -62,7 +62,8 @@ GET ?jumpurl=<file>&juSecure=1&locationData=<x> with a wrong/absent juHash:
   vuln     TYPO3 < 4.2.6: the error message prints the calculated juHash; a request carrying it reads
            the file (only typo3conf/localconf.php exists, a missing one is "not a valid file")
   patched  fixed releases: the error message no longer carries the hash
-  blanket  a tarpit that prints localconf.php for every request carrying a juHash (must stay clean)
+  blanket  leaks the juHash like vuln, but prints localconf.php for every request carrying a juHash,
+           even for an absent file (must stay clean: the control catches it)
 TYPO3_LFI_OS: linux (default) | windows (only windows/win.ini) | windows-bootini (only boot.ini)
 """
 import hashlib
@@ -293,7 +294,7 @@ class Handler(BaseHTTPRequestHandler):
         if JUMPURL == "blanket" and ju_hash:
             self._send(200, LOCALCONF, "text/plain")
         elif ju_hash != calc:
-            if JUMPURL == "vuln":
+            if JUMPURL in ("vuln", "blanket"):
                 self._send(200, "jumpurl Secure: Calculated juHash, %s, did not match submitted juHash, %s" % (calc, ju_hash))
             else:
                 self._send(200, "jumpurl Secure: Calculated juHash did not match submitted juHash.")
