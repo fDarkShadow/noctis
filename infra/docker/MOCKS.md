@@ -4187,6 +4187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xhp-cms-mock
 - xhp-cms/CVE-2006-1371
 
+## xiongmai-dvr-mock
+- xiongmai-dvr/CVE-2016-1000245
+
 ## xm-events-diary-mock
 - xm-events-diary/CVE-2008-5925
 - xm-events-diary/xm-events-diary-cat-sqli

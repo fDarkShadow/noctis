@@ -1494,6 +1494,7 @@
   "xclassified/CVE-2014-4741.yaml": "cd9f445dcf02a2990c4b4a7ab6b1f219c06a2ca74706d65a28db08c73d908e73",
   "xerox-docushare/CVE-2014-3138.yaml": "48e1159fb8d24024247d641dd496bfe7b08e8bddc0c64ae0a428fabbce0c2239",
   "xhp-cms/CVE-2006-1371.yaml": "4b547c26d8c2e45aac9e18ed98c4446d98a718c64249c29cdfc2036462a71385",
+  "xiongmai-dvr/CVE-2016-1000245.yaml": "0159138cb042cf40254b4b2bbe7265cb248060a5e5af940d8876ae78ebd2c57d",
   "xm-events-diary/CVE-2008-5925.yaml": "eae14c02fd9334eeeaef1f3055d808687339e626a7370709530799dac0827ff1",
   "xm-events-diary/xm-events-diary-cat-sqli.yaml": "15f86a8abd763daf8180d6e1cc43df2a8761f6170592a9f5b8ddb5d494681ccd",
   "xoda/CVE-2012-10045.yaml": "cf2a2ee8c90a4d4336b7608fca5163d4e484420912c383a5a962e0982a04ad25",
