@@ -1407,6 +1407,7 @@ group "default" {
     "zerocms-mock",
     "zeroshell-12725-mock",
     "zeroshell-mock",
+    "zervit-mock",
     "zeus-mock",
     "zeuscart-mock",
     "zeuscms-mock",
@@ -13969,6 +13970,15 @@ target "zeroshell-mock" {
   context    = "../docker/zeroshell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeroshell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zervit-mock" {
+  name       = "zervit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zervit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zervit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

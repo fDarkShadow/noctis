@@ -4427,6 +4427,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
 
+## zervit-mock
+- zervit/CVE-2009-1353
+
 ## zeus-mock
 - zeus/CVE-2010-0359
 
