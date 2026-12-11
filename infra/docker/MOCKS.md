@@ -1455,6 +1455,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gnew-mock
 - gnew/gnew-2013-1-traversal-xss
 
+## goahead-1603-mock
+- goahead/CVE-2002-1603
+
 ## goahead-9707-mock
 - goahead/CVE-2014-9707
 
