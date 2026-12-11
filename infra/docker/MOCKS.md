@@ -2694,6 +2694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mqtt-mock
 - general/mqtt-anonymous
 
+## mrtg-mock
+- mrtg/CVE-2002-0232
+
 ## ms4w-mock
 - ms4w/CVE-2012-2950
 
