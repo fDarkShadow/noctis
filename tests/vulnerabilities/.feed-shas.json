@@ -675,7 +675,7 @@
   "invision-power-board/CVE-2004-1785.yaml": "8ea55e594187ba9f7b4fdbcbd14ea17a95f907d2a463db8c6e15e32ffbe88f39",
   "invision-power-board/CVE-2012-5692.yaml": "eb77b68ac26510aabc17004ac13308b3edf60df9597222c234922a3fbde1a96e",
   "invohost/CVE-2010-1336.yaml": "d7289f4b6ab5e22d7b918ee3702ddb3812efc574e921ecf32ac4689d09e3016f",
-  "ipmi/CVE-2014-8272.yaml": "c20b6d9d3500ec22b79cc7191d372f307a6b35532b6a521dadbfb64a2a3a9458",
+  "ipmi/CVE-2014-8272.yaml": "c8f539652b9269c72e0027688816fc2283917fed30027729fb82ceb1472e5b35",
   "ipmi/ipmi-cipher-zero-auth-bypass.yaml": "31a2de732f5be1ee8e39f49448183a969f56f0586590ac505e5186f85010bee1",
   "ipmi/ipmi-default-credentials.yaml": "073098f9254e4e0edae05d77d43e02c52dc6951a47e5a20c28fd3f050c4fcbce",
   "irokez-cms/CVE-2009-4982.yaml": "625c070f14c3fc9893fe4c377bb810e5047f1c27a2700202785cdaf01c563602",
