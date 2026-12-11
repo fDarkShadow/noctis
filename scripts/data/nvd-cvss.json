@@ -1638,6 +1638,7 @@
   "CVE-2021-45842": {"primary":[7.5],"secondary":[]},
   "CVE-2022-0543": {"primary":[10.0],"secondary":[10.0]},
   "CVE-2022-1119": {"primary":[7.5],"secondary":[7.5]},
+  "CVE-2022-26960": {"primary":[9.1],"secondary":[]},
   "CVE-2022-1388": {"primary":[],"secondary":[9.8]},
   "CVE-2022-21371": {"primary":[],"secondary":[7.5]},
   "CVE-2022-22947": {"primary":[10.0],"secondary":[10.0]},

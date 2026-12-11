@@ -354,6 +354,7 @@ group "default" {
     "elasticsearch-3120-mock",
     "elasticsearch-mock",
     "elearning-server-mock",
+    "elfinder-26960-mock",
     "elite-bulletin-board-mock",
     "elitecms-mock",
     "elog-mock",
@@ -4557,6 +4558,15 @@ target "elearning-server-mock" {
   context    = "../docker/elearning-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elearning-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elfinder-26960-mock" {
+  name       = "elfinder-26960-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elfinder-26960-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elfinder-26960-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
