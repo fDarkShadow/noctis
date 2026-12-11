@@ -4231,6 +4231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vtiger-crm-3910-mock
 - vtiger-crm/CVE-2010-3910
 
+## vtiger-crm-4867-mock
+- vtiger-crm/CVE-2012-4867
+
 ## vtiger-crm-mock
 - vtiger-crm/CVE-2013-3215
 
@@ -4393,6 +4396,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-2762-mock
 - wordpress/CVE-2009-2762
 
+## wordpress-3818-mock
+- wordpress/CVE-2011-3818
+
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
 
@@ -4503,6 +4509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
+
+## wsn-software-directory-3820-mock
+- wsn-software-directory/CVE-2011-3820
 
 ## wso2-29464-mock
 - wso2/CVE-2022-29464

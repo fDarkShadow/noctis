@@ -1344,6 +1344,7 @@ group "default" {
     "vtiger-crm-2269-mock",
     "vtiger-crm-3822-mock",
     "vtiger-crm-3910-mock",
+    "vtiger-crm-4867-mock",
     "vtiger-crm-mock",
     "vtls-virtua-mock",
     "vxworks-wdb-mock",
@@ -1397,6 +1398,7 @@ group "default" {
     "wordpress-0235-mock",
     "wordpress-2334-mock",
     "wordpress-2762-mock",
+    "wordpress-3818-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
     "wordpress-nospampti-mock",
@@ -1433,6 +1435,7 @@ group "default" {
     "wp-wpml-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
+    "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
     "wwwboard-mock",
     "wwwcount-mock",
@@ -13472,6 +13475,15 @@ target "vtiger-crm-3910-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vtiger-crm-4867-mock" {
+  name       = "vtiger-crm-4867-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-crm-4867-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-crm-4867-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vtiger-crm-mock" {
   name       = "vtiger-crm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13948,6 +13960,15 @@ target "wordpress-2762-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-3818-mock" {
+  name       = "wordpress-3818-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-3818-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-3818-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-dirtrav-mock" {
   name       = "wordpress-dirtrav-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14269,6 +14290,15 @@ target "wpstorecart-3576-mock" {
   context    = "../docker/wpstorecart-3576-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpstorecart-3576-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wsn-software-directory-3820-mock" {
+  name       = "wsn-software-directory-3820-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wsn-software-directory-3820-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wsn-software-directory-3820-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
