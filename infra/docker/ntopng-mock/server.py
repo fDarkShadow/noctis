@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """ntopng mock — Lua auth bypass by path-length truncation (CVE-2021-28073).
 
+NTOPNG_PREFIX: server-side path prefix length (default 40; odd values exercise the single-byte pad)
 NTOPNG_MODE:
   vuln      "/lua/<anything>X.lua.css" is a static-file URL (served without login)
             but the path is first copied to a 255-byte buffer behind a 40-byte
@@ -17,7 +18,7 @@ from urllib.parse import unquote
 from mocklib import serve
 
 MODE = os.environ.get("NTOPNG_MODE", "patched")
-PREFIX = 40          # server-side path prefix length (document root + "/scripts/lua/")
+PREFIX = int(os.environ.get("NTOPNG_PREFIX", "40"))           # server-side path prefix length (document root + "/scripts/lua/")
 BUFFER = 254         # usable bytes of the 255-byte copy
 
 FIND_PREFS = ('{"rc":0,"rc_str":"OK","rsp":{"results":[{"name":"Preferences",'
@@ -53,8 +54,8 @@ class Handler(BaseHTTPRequestHandler):
             rest = unquote(self.path[len("/lua/"):])
             copied = ("A" * PREFIX + rest)[:BUFFER]
             name = copied[PREFIX:]
-            while name.startswith("./"):
-                name = name[2:]
+            while name[:2] == "./" or name[:1] == "/":
+                name = name[2:] if name[:2] == "./" else name[1:]
             if name in SCRIPTS and len(copied) == BUFFER and rest.endswith(".css"):
                 return self._send(200, SCRIPTS[name], "application/json")
             return self._send(404, "Not found")
