@@ -1191,6 +1191,7 @@ group "default" {
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
+    "seagate-personal-cloud-18263-mock",
     "seagull-mock",
     "searchblox-3597-mock",
     "segue-cms-mock",
@@ -12209,6 +12210,15 @@ target "seagate-blackarmor-mock" {
   context    = "../docker/seagate-blackarmor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-blackarmor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seagate-personal-cloud-18263-mock" {
+  name       = "seagate-personal-cloud-18263-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-personal-cloud-18263-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-personal-cloud-18263-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
