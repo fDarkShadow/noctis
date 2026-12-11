@@ -1429,6 +1429,7 @@
   "safenet-sentinel/CVE-2007-6483.yaml": "4303d67c922df7d900a9f38a9dba82b661ef48e30a1a13fe715f53dea7dba1a2",
   "sahana/CVE-2009-3625.yaml": "c442771152e87e4f9730fdd9d8f2dba8c862cca1b03ac2ef915e2d474e3c5d38",
   "saltstack/CVE-2020-16846.yaml": "9012b8aa9091578953ef840a01e302d8b53b5f56f86fe68be566b35fbefc618d",
+  "sambar/CVE-2001-1010.yaml": "97b612f6e8386ec89b8c9d74c2f18938c0c634a15e9c621ff407145ab68593dd",
   "sambar/CVE-2003-1284.yaml": "89e7e744bbc3e48416b5bdf17fb9c9e6cc77301e24e5006aafb53d0275540c6b",
   "sami-http/CVE-2004-0292.yaml": "4e0100f483b6894ed6e2be793b726e938c51732e5c72e9505723b3a8f1f4548c",
   "samsung-dvr/web-viewer-cookie-auth-bypass.yaml": "9baba2ddde42c04d7b7c17060a3b483296bc7e051ca9382b85409661eb0f02ac",
