@@ -2502,6 +2502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## machform-mock
 - machform/CVE-2018-6410
 
+## macos-ds-store-mock
+- macos-x/macos-finder-ds-store-exposure
+
 ## macosx-finder-mock
 - macos-x/CVE-2001-1446
 
@@ -3270,6 +3273,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-0562-mock
 - oracle-9ias/CVE-2002-0562
 
+## oracle-9ias-0565-mock
+- oracle-9ias/CVE-2002-0565
+
+## oracle-9ias-dms-mock
+- oracle-9ias/CVE-2002-0563
+
 ## oracle-9ias-plsql-mock
 - oracle-9ias/mod-plsql-no-dad-xss
 
@@ -3330,6 +3339,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscmax-mock
 - oscmax/CVE-2012-1664
 
+## oscommerce-2021-mock
+- oscommerce/CVE-2004-2021
+
 ## oscommerce-4543-mock
 - oscommerce/CVE-2011-4543
 
@@ -3354,6 +3366,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
+
+## owls-mock
+- owls/CVE-2004-0302
 
 ## owncloud-2269-mock
 - owncloud/CVE-2012-2269
@@ -3504,6 +3519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-2001-1032-mock
 - php-nuke/CVE-2001-1032
 
+## php-nuke-2032-mock
+- php-nuke/CVE-2002-2032
+
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
@@ -3558,6 +3576,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpip-management-mock
 - phpip-management/CVE-2008-0538
+
+## phpix-mock
+- phpix/CVE-2000-0919
 
 ## phpkick-mock
 - phpkick/CVE-2010-3029
