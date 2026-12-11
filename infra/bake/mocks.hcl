@@ -314,6 +314,7 @@ group "default" {
     "didiwiki-mock",
     "digital-scribe-mock",
     "direct-news-mock",
+    "directory-listing-mock",
     "directory-manager-mock",
     "directory-php-mock",
     "dirphp-mock",
@@ -4364,6 +4365,15 @@ target "direct-news-mock" {
   context    = "../docker/direct-news-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/direct-news-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "directory-listing-mock" {
+  name       = "directory-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/directory-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/directory-listing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
