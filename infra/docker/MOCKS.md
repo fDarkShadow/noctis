@@ -2142,6 +2142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mediahouse-statistics-server-mock
 - mediahouse-statistics-server/CVE-2000-0776
 
+## mediawiki-2244-mock
+- mediawiki/CVE-2014-2244
+
 ## memcached-mock
 - general/memcached-udp-exposed
 
