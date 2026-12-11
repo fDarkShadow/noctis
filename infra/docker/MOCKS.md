@@ -2037,6 +2037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intelbras-wrn-mock
 - intelbras/CVE-2017-14942
 
+## interactive-story-mock
+- interactive-story/CVE-2001-0804
+
 ## interscan-emanager-mock
 - interscan-viruswall/CVE-2001-0958
 
@@ -2682,9 +2685,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
-
-## microsoft-iis-0986-mock
-- microsoft-iis/CVE-2001-0986
 
 ## microsoft-iis-1535-mock
 - microsoft-iis/CVE-2009-1535
@@ -4126,6 +4126,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## servletexec-mock
 - servletexec/CVE-2000-1024
+- servletexec/CVE-2002-0892
 - servletexec/CVE-2002-0893
 
 ## servu-28318-mock
@@ -4145,6 +4146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sgallery-mock
 - sgallery/CVE-2005-0377
+
+## sgdynamo-mock
+- sgdynamo/CVE-2002-0375
 
 ## sglmerchant-mock
 - sglmerchant/CVE-2001-1019
@@ -4380,6 +4384,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## status2k-mock
 - status2k/status2k-multiple-vulnerabilities
+
+## stronghold-mock
+- stronghold/CVE-2001-0868
 
 ## struts-0094-mock
 - struts/CVE-2014-0094
@@ -5274,6 +5281,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - yapig/yapig-multiple-flaws
 
 ## yawcam-mock
+- yawcam/CVE-2005-1230
 - yawcam/CVE-2017-17662
 
 ## yaws-4181-mock

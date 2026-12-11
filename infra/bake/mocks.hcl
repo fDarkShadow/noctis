@@ -645,6 +645,7 @@ group "default" {
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
+    "interactive-story-mock",
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
     "interspire-iem-mock",
@@ -855,7 +856,6 @@ group "default" {
     "microsoft-iis-0736-mock",
     "microsoft-iis-0739-mock",
     "microsoft-iis-0884-mock",
-    "microsoft-iis-0986-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-1717-mock",
     "microsoft-iis-7269-mock",
@@ -1321,6 +1321,7 @@ group "default" {
     "setseed-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
+    "sgdynamo-mock",
     "sglmerchant-mock",
     "shareaza-mock",
     "shellshock-mock",
@@ -1397,6 +1398,7 @@ group "default" {
     "ssh-terrapin-mock",
     "statd-mock",
     "status2k-mock",
+    "stronghold-mock",
     "struts-0094-mock",
     "struts-0838-mock",
     "struts-11776-mock",
@@ -7481,6 +7483,15 @@ target "intelbras-wrn-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "interactive-story-mock" {
+  name       = "interactive-story-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interactive-story-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interactive-story-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "interscan-emanager-mock" {
   name       = "interscan-emanager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9349,15 +9360,6 @@ target "microsoft-iis-0884-mock" {
   context    = "../docker/microsoft-iis-0884-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-0884-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "microsoft-iis-0986-mock" {
-  name       = "microsoft-iis-0986-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/microsoft-iis-0986-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/microsoft-iis-0986-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13509,6 +13511,15 @@ target "sgallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sgdynamo-mock" {
+  name       = "sgdynamo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sgdynamo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sgdynamo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sglmerchant-mock" {
   name       = "sglmerchant-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14181,6 +14192,15 @@ target "status2k-mock" {
   context    = "../docker/status2k-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/status2k-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "stronghold-mock" {
+  name       = "stronghold-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stronghold-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stronghold-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
