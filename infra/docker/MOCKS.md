@@ -2964,6 +2964,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pentaho-43939-mock
 - pentaho/CVE-2022-43939
 
+## pentaho-5099-mock
+- pentaho/CVE-2009-5099
+
 ## pentaho-mock
 - pentaho/CVE-2022-43769
 

@@ -943,6 +943,7 @@ group "default" {
     "pdg-shopping-cart-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
+    "pentaho-5099-mock",
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
@@ -9883,6 +9884,15 @@ target "pentaho-43939-mock" {
   context    = "../docker/pentaho-43939-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pentaho-43939-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pentaho-5099-mock" {
+  name       = "pentaho-5099-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pentaho-5099-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pentaho-5099-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
