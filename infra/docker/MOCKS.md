@@ -1881,6 +1881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - horizon-qcms/CVE-2013-7138
 - horizon-qcms/CVE-2013-7139
 
+## hosting-controller-mock
+- hosting-controller/CVE-2002-0466
+
 ## hotex-billing-manager-mock
 - hotex-billing-manager/CVE-2015-2781
 

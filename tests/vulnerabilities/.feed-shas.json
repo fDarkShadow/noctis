@@ -682,6 +682,7 @@
   "horde/horde-source-package-backdoor.yaml": "4a06378b45df97556f51f82ab93ec1cdc611a78c9a157d539f0ebb5aa457cb0d",
   "horizon-qcms/CVE-2013-7138.yaml": "110c56e53dd939a75eaeb85c7ddab7c4ed1b6325916056e81a8203a0e6f46e37",
   "horizon-qcms/CVE-2013-7139.yaml": "3ed3faebde301ecea7e763789f538ec350169d996c0eab36aea20c13310f69e7",
+  "hosting-controller/CVE-2002-0466.yaml": "062541b9fced96ddc4fb13b675ec6cd8325fab20d295c610c29fb443e67207d0",
   "hotex-billing-manager/CVE-2015-2781.yaml": "6f1e8aeb63981c89870cd314ff47b7ec0c878d5a99b16c73c8d1a0c6c5e68d73",
   "hp-data-protector/CVE-2016-2004.yaml": "49f3e59cf3226798283c8d4e8c920d9e93b742dbcaf25d7c9e1ad8fe14268a77",
   "hp-data-protector/hp-data-protector-exec-bar-rce.yaml": "d185905289471256125db51f11b8f95d1d43c86bd0b88cbe9da99c409821caf4",
