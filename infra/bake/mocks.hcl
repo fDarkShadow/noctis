@@ -959,6 +959,7 @@ group "default" {
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
+    "niteserver-ftp-mock",
     "nodesforum-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
@@ -10246,6 +10247,15 @@ target "nisd-mock" {
   context    = "../docker/nisd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nisd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "niteserver-ftp-mock" {
+  name       = "niteserver-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/niteserver-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/niteserver-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
