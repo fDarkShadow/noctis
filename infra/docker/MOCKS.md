@@ -49,6 +49,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-3088-mock
 - activemq/CVE-2016-3088
 
+## activemq-6092-mock
+- activemq/CVE-2012-6092
+
 ## activemq-jolokia-mock
 - activemq/CVE-2026-34197
 

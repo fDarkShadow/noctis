@@ -16,6 +16,7 @@ group "default" {
     "activdesk-mock",
     "activemq-0684-mock",
     "activemq-3088-mock",
+    "activemq-6092-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
     "acute-control-panel-mock",
@@ -1488,6 +1489,15 @@ target "activemq-3088-mock" {
   context    = "../docker/activemq-3088-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-3088-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activemq-6092-mock" {
+  name       = "activemq-6092-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-6092-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-6092-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
