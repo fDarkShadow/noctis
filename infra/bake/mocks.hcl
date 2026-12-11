@@ -816,6 +816,7 @@ group "default" {
     "moodle-mock",
     "movabletype-mock",
     "moveit-mock",
+    "moxa-edr-810-mock",
     "moxa-edr-mock",
     "moxa-nport-mock",
     "mozilla-nss-sslv2-mock",
@@ -8850,6 +8851,15 @@ target "moveit-mock" {
   context    = "../docker/moveit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moveit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moxa-edr-810-mock" {
+  name       = "moxa-edr-810-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-edr-810-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-edr-810-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
