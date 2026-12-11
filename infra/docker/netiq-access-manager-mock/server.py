@@ -4,14 +4,17 @@
 #
 # Vuln mode: the parameter is reflected into the page unescaped.
 # Patched mode: the parameter is HTML-encoded (&lt;...&gt;).
-# Other paths return 404 in both modes.
+# echo mode: any path answers 200 and prints the raw and URL-decoded request line
+# (a blanket reflector; the control request exposes it).
+# Other paths return 404 in vuln/patched mode.
 import html
 import os
 from urllib.parse import parse_qs, urlsplit
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-VULN_MODE = os.environ.get("NAM_MODE", "patched") == "vuln"
+MODE = os.environ.get("NAM_MODE", "patched")
+VULN_MODE = MODE == "vuln"
 
 PAGE = (
     "<html><head><title>NetIQ Access Manager</title></head><body>"
@@ -34,6 +37,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlsplit(self.path)
+        if MODE == "echo":
+            from urllib.parse import unquote
+            return self._send(200, "<pre>%s\n%s</pre>" % (self.path, unquote(self.path)))
         if u.path == "/nidp/jsp/x509err.jsp":
             val = parse_qs(u.query).get("error", [""])[0]
             if not VULN_MODE:

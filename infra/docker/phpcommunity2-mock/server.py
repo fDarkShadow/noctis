@@ -17,6 +17,7 @@ Added for CVE-2009-4885 / CVE-2009-4886 (existing search endpoint untouched):
                                  vuln: a path with ".." whose target resolves to a
                                  file in the fake root is read (only /etc/passwd exists);
                                  patched: 403; reflect: passwd returned for every request
+PHPCOM2_MODE=echo (TN for 4885): every path answers 200 with the raw and decoded request line.
 PHPCOM2_DIR (e.g. /phpcom) serves the application under a sub-directory.
 """
 import os
@@ -121,6 +122,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urllib.parse.urlsplit(self.path)
         q = urllib.parse.parse_qs(u.query, keep_blank_values=True)
+        if MODE == "echo":
+            # blanket reflector for CVE-2009-4885's control request: raw + decoded request line
+            return self._send(200, "<pre>%s\n%s</pre>" % (self.path, urllib.parse.unquote(self.path)))
         if u.path == BASE + "/templates/1/login.php":
             return self._login(q, u.query)
         if u.path in (BASE + "/module/admin/files/show_file.php", BASE + "/module/admin/files/show_source.php"):

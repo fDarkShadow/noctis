@@ -1,0 +1,13 @@
+---
+- name: "CVE-2014-5391/5392/5393 — SOS JobScheduler XXE"
+  hosts: jobscheduler_xxe_5391_5393
+  gather_facts: false
+  vars:
+    cve_id: "jobscheduler-xxe-5391-5393"
+    expected_cves:
+      - CVE-2014-5391
+      - CVE-2014-5392
+      - CVE-2014-5393
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jobscheduler/jobscheduler-xxe-5391-5393.yaml"
+  roles:
+    - common_docker
