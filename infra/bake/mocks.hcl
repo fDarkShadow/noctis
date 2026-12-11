@@ -380,6 +380,7 @@ group "default" {
     "dnalims-mock",
     "dnet-live-stats-mock",
     "dns-mock",
+    "doc-browsable-mock",
     "docebo-mock",
     "docker-api-mock",
     "docusafe-mock",
@@ -5049,6 +5050,15 @@ target "dns-mock" {
   context    = "../docker/dns-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dns-mock:${variant}"]
+}
+
+target "doc-browsable-mock" {
+  name       = "doc-browsable-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/doc-browsable-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/doc-browsable-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "docebo-mock" {
