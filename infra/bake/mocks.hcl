@@ -469,6 +469,7 @@ group "default" {
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
     "honeywell-xlweb-ftp-mock",
+    "horde-0932-mock",
     "horde-3077-mock",
     "horde-backdoor-0209-mock",
     "horde-imp-mock",
@@ -5541,6 +5542,15 @@ target "honeywell-xlweb-ftp-mock" {
   context    = "../docker/honeywell-xlweb-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/honeywell-xlweb-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horde-0932-mock" {
+  name       = "horde-0932-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-0932-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-0932-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
