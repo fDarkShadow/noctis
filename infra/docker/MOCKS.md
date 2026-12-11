@@ -2049,6 +2049,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## invohost-mock
 - invohost/CVE-2010-1336
 
+## ion-p-mock
+- ion-p/CVE-2002-1559
+
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
@@ -2275,6 +2278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
+
+## jrun-1510-mock
+- jrun/CVE-2001-1510
 
 ## jrun-1544-mock
 - jrun/CVE-2001-1544
@@ -2989,6 +2995,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
 
+## novell-groupwise-0341-mock
+- novell-groupwise/CVE-2002-0341
+
 ## novell-groupwise-0410-mock
 - novell-groupwise/CVE-2012-0410
 
@@ -3667,6 +3676,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - plesk/CVE-2013-4878
 
 ## pligg-mock
+- pligg/CVE-2009-4786
 - pligg/CVE-2009-4788
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013

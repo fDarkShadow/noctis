@@ -649,6 +649,7 @@ group "default" {
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invohost-mock",
+    "ion-p-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
     "irokez-cms-mock",
@@ -721,6 +722,7 @@ group "default" {
     "joomla-youtube-gallery-mock",
     "joomla-zimbcomment-mock",
     "jquery-file-upload-mock",
+    "jrun-1510-mock",
     "jrun-1544-mock",
     "jrun-mock",
     "juniper-junos-mock",
@@ -953,6 +955,7 @@ group "default" {
     "nostromo-16278-mock",
     "notftp-mock",
     "novell-file-reporter-mock",
+    "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
     "novell-groupwise-1195-mock",
     "novell-groupwise-mock",
@@ -7474,6 +7477,15 @@ target "invohost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ion-p-mock" {
+  name       = "ion-p-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ion-p-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ion-p-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ipmi-mock" {
   name       = "ipmi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8110,6 +8122,15 @@ target "jquery-file-upload-mock" {
   context    = "../docker/jquery-file-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jquery-file-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jrun-1510-mock" {
+  name       = "jrun-1510-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jrun-1510-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jrun-1510-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10175,6 +10196,15 @@ target "novell-file-reporter-mock" {
   context    = "../docker/novell-file-reporter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-file-reporter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-groupwise-0341-mock" {
+  name       = "novell-groupwise-0341-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-groupwise-0341-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-groupwise-0341-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
