@@ -717,6 +717,7 @@ group "default" {
     "mirth-connect-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
+    "modx-mock",
     "moinmoin-mock",
     "mongodb-mock",
     "monkey-httpd-mock",
@@ -7790,6 +7791,15 @@ target "mobileiron-mock" {
   context    = "../docker/mobileiron-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mobileiron-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "modx-mock" {
+  name       = "modx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
