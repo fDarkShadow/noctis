@@ -670,6 +670,7 @@ group "default" {
     "izon-telnet-mock",
     "jag-mock",
     "java-rmi-mock",
+    "jaws-2179-mock",
     "jaws-mock",
     "jaxcms-mock",
     "jboss-7501-mock",
@@ -7658,6 +7659,15 @@ target "java-rmi-mock" {
   context    = "../docker/java-rmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/java-rmi-mock:${variant}"]
+}
+
+target "jaws-2179-mock" {
+  name       = "jaws-2179-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaws-2179-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaws-2179-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jaws-mock" {
