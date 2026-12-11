@@ -3288,6 +3288,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 
+## sambar-mock
+- sambar/CVE-2003-1284
+
 ## sami-http-mock
 - sami-http/CVE-2004-0292
 
