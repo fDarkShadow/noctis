@@ -14,7 +14,7 @@ from mocklib import serve
 
 MODE = os.environ.get("D2D_MODE", "patched")
 RECORD = '//OK[7,6,5,4,3,2,1,["com.ca.arcflash.webservice.data.D2DHost","user","password","hostName","uuid"]],0,5]'
-ROOT_D2D = "<html><head><title>CA ARCserve D2D</title></head><body><h1>>CA ARCserve D2D</h1></body></html>"
+ROOT_D2D = "<html><head><title>CA ARCserve D2D</title></head><body><h1>CA ARCserve D2D</h1></body></html>"
 ROOT_OTHER = "<html><head><title>Generic server</title></head><body>It works</body></html>"
 
 
