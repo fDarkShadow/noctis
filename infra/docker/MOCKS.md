@@ -1436,6 +1436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freeswitch-mock
 - freeswitch/CVE-2019-19492
 
+## freeway-3739-mock
+- freeway/CVE-2011-3739
+
 ## freewebshop-mock
 - freewebshop/CVE-2009-2338
 

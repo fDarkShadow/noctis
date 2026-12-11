@@ -452,6 +452,7 @@ group "default" {
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
     "freeswitch-mock",
+    "freeway-3739-mock",
     "freewebshop-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
@@ -5504,6 +5505,15 @@ target "freeswitch-mock" {
   context    = "../docker/freeswitch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freeswitch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freeway-3739-mock" {
+  name       = "freeway-3739-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freeway-3739-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freeway-3739-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
