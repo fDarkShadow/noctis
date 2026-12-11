@@ -39,6 +39,12 @@ Its `require_once($GLOBALS['BACK_PATH'] . 'template.php')` (CVE-2011-4614):
   patched   fixed releases: the path is built from PATH_site, nothing is included
   blanket   a tarpit that prints /etc/passwd on every request (must stay clean)
   honeypot  fake /etc/passwd for any BACK_PATH ENDING in etc/passwd (must stay clean)
+TYPO3_VERSION (env, independent of the others) — the backend login page of TYPO3 4.0-4.2 prints
+the copyright notice "TYPO3 CMS ver. <version>" (t3lib_BEfunc::TYPO3_copyRightNotice()), served
+under TYPO3_VERSION_DIR (default "") + "/typo3/index.php". Unset (default): the notice is absent.
+  4.2.0  an affected release (CVE-2008-2717 / CVE-2008-2718); 4.2.1 / 4.1.7 / 4.0.9: fixed
+TYPO3_VERSION_NOTICE=generator-only prints only the <meta generator> "TYPO3 4.2 CMS" (no exact
+version: must stay clean).
 TYPO3_LFI_OS: linux (default) | windows (only windows/win.ini) | windows-bootini (only boot.ini)
 """
 import html
@@ -53,6 +59,10 @@ from mocklib import serve
 MODE = os.environ.get("TYPO3_MODE", "patched")
 PHPCHECK = os.environ.get("TYPO3_PHPCHECK", "none")
 PHPCHECK_PATH = os.environ.get("TYPO3_PHPCHECK_DIR", "") + "/misc/phpcheck/index.php"
+
+VERSION = os.environ.get("TYPO3_VERSION", "")
+VERSION_DIR = os.environ.get("TYPO3_VERSION_DIR", "")
+VERSION_NOTICE = os.environ.get("TYPO3_VERSION_NOTICE", "full")
 
 LFI = os.environ.get("TYPO3_LFI", "none")
 LFI_OS = os.environ.get("TYPO3_LFI_OS", "linux")
@@ -165,8 +175,14 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _page(self, error=False):
-        return LOGIN_PAGE.format(
+    def _page(self, error=False, notice=True):
+        page = LOGIN_PAGE
+        if VERSION and notice and VERSION_NOTICE == "full":
+            page = page.replace("</form>", "</form>\n<div id=\"t3-copyright\"><a href=\"http://typo3.com/\" "
+                                "target=\"_blank\"><img src=\"gfx/loginlogo_transp.gif\" alt=\"TYPO3 logo\" />"
+                                "TYPO3 CMS ver. " + VERSION + "</a>. Copyright &copy; 1998-2008 Kasper Sk&aring;rh&oslash;j. "
+                                "Extensions are copyright of their respective owners.</div>")
+        return page.format(
             error=' class="error"' if error else "",
             challenge="5b1e1e8e2bb1c3a3c0d4c0bd9c0f8e21",
         )
@@ -230,8 +246,10 @@ class Handler(BaseHTTPRequestHandler):
             self._lfi()
         elif PHPCHECK != "none" and self._route() == PHPCHECK_PATH:
             self._phpcheck()
-        elif self._route() in ("/typo3/index.php", "/typo3/"):
+        elif VERSION and self._route() in (VERSION_DIR + "/typo3/index.php", VERSION_DIR + "/typo3/"):
             self._send(200, self._page())
+        elif self._route() in ("/typo3/index.php", "/typo3/"):
+            self._send(200, self._page(notice=False))  # install elsewhere: no notice here
         else:
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
 
