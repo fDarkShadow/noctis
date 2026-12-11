@@ -3702,6 +3702,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snowfox-cms-mock
 - snowfox-cms/CVE-2014-9343
 
+## sockso-mock
+- sockso/CVE-2012-10061
+
 ## softbb-mock
 - softbb/CVE-2014-9560
 - softbb/CVE-2014-9561
