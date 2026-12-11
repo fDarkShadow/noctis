@@ -221,6 +221,7 @@ group "default" {
     "cisco-vsm-mock",
     "cisco-wsma-mock",
     "citrix-nfuse-mock",
+    "citrusdb-mock",
     "civicrm-mock",
     "clanlite-mock",
     "clearsite-mock",
@@ -3612,6 +3613,15 @@ target "citrix-nfuse-mock" {
   context    = "../docker/citrix-nfuse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/citrix-nfuse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "citrusdb-mock" {
+  name       = "citrusdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrusdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrusdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

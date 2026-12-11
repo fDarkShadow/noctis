@@ -697,6 +697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## citrix-nfuse-mock
 - citrix-nfuse/CVE-2002-0504
 
+## citrusdb-mock
+- citrusdb/CVE-2005-0229
+
 ## civicrm-mock
 - civicrm/CVE-2013-5957
 
