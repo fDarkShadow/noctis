@@ -786,6 +786,7 @@ group "default" {
     "mikrotik-winbox-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
+    "mini-httpd-mock",
     "minibb-5673-mock",
     "minibb-mock",
     "minio-mock",
@@ -8560,6 +8561,15 @@ target "milw0rm-clone-mock" {
   context    = "../docker/milw0rm-clone-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/milw0rm-clone-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mini-httpd-mock" {
+  name       = "mini-httpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mini-httpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mini-httpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
