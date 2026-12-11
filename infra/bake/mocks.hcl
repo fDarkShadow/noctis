@@ -766,6 +766,7 @@ group "default" {
     "lighttpd-mock",
     "lil-http-server-mock",
     "limbo-cms-mock",
+    "limewire-mock",
     "limny-mock",
     "linear-emerge-7256-mock",
     "linknat-vos-mock",
@@ -8514,6 +8515,15 @@ target "limbo-cms-mock" {
   context    = "../docker/limbo-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/limbo-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "limewire-mock" {
+  name       = "limewire-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/limewire-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/limewire-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
