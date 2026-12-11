@@ -2479,6 +2479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
 
+## multiple-dvr-mock
+- multiple-dvr/CVE-2013-1391
+
 ## muster-mock
 - muster/CVE-2011-4714
 
