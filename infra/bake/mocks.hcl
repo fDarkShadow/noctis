@@ -1249,6 +1249,7 @@ group "default" {
     "twonky-mock",
     "typo3-mock",
     "uaepd-mock",
+    "uebimiau-mock",
     "unifi-mock",
     "unitrends-bpserverd-mock",
     "unraid-mock",
@@ -12556,6 +12557,15 @@ target "uaepd-mock" {
   context    = "../docker/uaepd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uaepd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uebimiau-mock" {
+  name       = "uebimiau-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uebimiau-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uebimiau-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
