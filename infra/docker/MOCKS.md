@@ -27,6 +27,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - acc-tigris/CVE-1999-0383
 
 ## accellion-fta-mock
+- accellion-fta/CVE-2015-2856
 - accellion-fta/CVE-2015-2857
 
 ## acidcat-cms-mock
@@ -1893,6 +1894,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
 
+## ipmi-v15-mock
+- ipmi/CVE-2014-8272
+
 ## irokez-cms-mock
 - irokez-cms/CVE-2009-4982
 
@@ -2304,6 +2308,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
+## magmi-mock
+- magmi/CVE-2015-2067
+
 ## magnolia-4621-mock
 - magnolia/CVE-2013-4621
 
@@ -2477,6 +2484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## milw0rm-clone-mock
 - milw0rm-clone/CVE-2015-4137
+
+## mini-httpd-mock
+- mini-httpd/CVE-2015-1548
 
 ## minibb-5673-mock
 - minibb/CVE-2006-5673
@@ -2878,6 +2888,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openemr-2115-mock
 - openemr/CVE-2012-2115
+
+## openemr-4453-mock
+- openemr/CVE-2015-4453
 
 ## openemr-mock
 - openemr/CVE-2018-1000020
@@ -3523,6 +3536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
 
+## rabbitmq-9494-mock
+- rabbitmq/CVE-2014-9494
+
 ## rails-mock
 - rails/CVE-2013-0156
 - rails/CVE-2019-5418
@@ -4056,6 +4072,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sysaid-mock
 - sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
+- sysaid/CVE-2015-2997
 
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
@@ -4501,6 +4518,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webnms-mock
 - webnms/CVE-2016-6601
+
+## websense-triton-mock
+- websense-triton/CVE-2015-2748
 
 ## webshop-hun-mock
 - webshop-hun/CVE-2015-2244
