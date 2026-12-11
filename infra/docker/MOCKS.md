@@ -2236,6 +2236,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## myevent-mock
 - myevent/CVE-2006-1890
 
+## mymsg-mock
+- mymsg/CVE-2009-3528
+
 ## myre-mock
 - myre/CVE-2011-3393
 
@@ -2766,6 +2769,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php-quick-arcade/php-quick-arcade-sqli-xss
 
 ## php-version-mock
+- php/CVE-2004-0594
 - php/php-mail-function-injection
 
 ## phpaacms-mock
@@ -2777,6 +2781,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
+
+## phpcms-mock
+- phpcms/CVE-2004-1202
 
 ## phpcommunity2-mock
 - phpcommunity2/CVE-2009-4884
@@ -3010,6 +3017,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pulse-secure-mock
 - pulse-secure/CVE-2019-11510
+
+## pwsphp-mock
+- pwsphp/CVE-2005-1508
 
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
@@ -3406,6 +3416,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## squid-cachemgr-mock
 - squid/CVE-1999-0710
+
+## squirrelmail-3090-mock
+- squirrelmail/squirrelmail-read-body-xss
 
 ## ssh-mock
 - general/ssh-default-credentials
@@ -4143,6 +4156,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - novell-zenworks-mobile/CVE-2013-1082
 
 ## zeroboard-mock
+- zeroboard/zeroboard-4-1pl4-rfi-xss
 - zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities
 
 ## zerocms-mock

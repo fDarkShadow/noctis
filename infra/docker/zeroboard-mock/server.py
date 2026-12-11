@@ -32,6 +32,12 @@
 #   fetchall: a catch-all site (200 on every path) behind a middlebox that
 #             fetches every URL seen in a query string — the feed's soft-404
 #             gate must keep it from being reported as a remote inclusion.
+# ZB_PL4       off (default) | on — a 4.1pl4 or earlier build (vuln mode): include/write.php
+#              also accepts a URL in dir (no "://" check) and check_user_id.php prints
+#              the user_id parameter unencoded (CVE-2004-1419, CVE-2004-2738). The
+#              pl5 sinks above keep their checks.
+# reflect mode: every page under ZB_DIR echoes user_id unencoded (an XSS-looking
+#              catch-all that is not Zeroboard-specific).
 # ZB_OS        linux (default) | windows (win.ini only) | windows-bootini (boot.ini only)
 # ZB_DIR       board folder, default "/bbs"; every other path answers 404.
 # ZB_SINKS     comma list of the vulnerable sinks in vuln mode, default all:
@@ -39,6 +45,7 @@
 # ZB_ERRORS    on (default) | off — display_errors Off: no PHP warning text.
 # ZB_URL_FOPEN on (default) | off — allow_url_fopen Off: URL includes fail
 #              with PHP's "URL file-access is disabled" warning, nothing fetched.
+import html
 import os
 import posixpath
 import urllib.request
@@ -53,6 +60,7 @@ DIR = os.environ.get("ZB_DIR", "/bbs")
 SINKS = set(os.environ.get("ZB_SINKS", "head,outlogin,write,category,vote").split(","))
 ERRORS = os.environ.get("ZB_ERRORS", "on") == "on"
 URL_FOPEN = os.environ.get("ZB_URL_FOPEN", "on") == "on"
+PL4 = os.environ.get("ZB_PL4", "off") == "on"
 
 if OS.startswith("windows"):
     APP_DIR = "c:/apm_setup/htdocs" + DIR
@@ -209,6 +217,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
             return
         rel = path[len(DIR):]
+        if MODE == "reflect":
+            self._send(200, PAGE_HEAD + "<p>ZEROBOARD.COM " + q.get("user_id", "") + "</p>" + PAGE_TAIL)
+            return
         if MODE == "blanket":
             self._send(200, PAGE_HEAD + PASSWD + PAGE_TAIL)
             return
@@ -239,7 +250,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, "")  # _zb_lib_included not defined: return
                 return
             d = q.get("dir", "")
-            if "://" in d:
+            if "://" in d and not PL4:
                 d = "."
             out = include(d + "/write.php", rel, 16, APP_DIR + "/include")
             self._send(200, out)
@@ -259,6 +270,11 @@ class Handler(BaseHTTPRequestHandler):
                 d = "./"
             out = include(d + "/value.php3", rel, 1, APP_DIR + "/skin/zero_vote")
             self._send(200, out + "<table border=0><tr><td>Login</td></tr></table>\n")
+        elif rel == "/check_user_id.php":
+            uid = q.get("user_id", "")
+            if not (MODE == "vuln" and PL4):
+                uid = html.escape(uid)
+            self._send(200, PAGE_HEAD + "<!-- ZEROBOARD.COM -->\n<script>var id_ok = 0;</script>\n<p>" + uid + "</p>" + PAGE_TAIL)
         elif rel in ("/", "/zboard.php"):
             self._send(200, PAGE_HEAD + "<table><tr><td>board</td></tr></table>" + PAGE_TAIL)
         else:

@@ -710,6 +710,7 @@ group "default" {
     "mybb-mock",
     "mybloggie-mock",
     "myevent-mock",
+    "mymsg-mock",
     "myre-mock",
     "mysql-mock",
     "n8n-mock",
@@ -884,6 +885,7 @@ group "default" {
     "phpaacms-mock",
     "phpbazar-mock",
     "phpcdb-mock",
+    "phpcms-mock",
     "phpcommunity2-mock",
     "phpdatingclub-mock",
     "phpdirectorysource-mock",
@@ -957,6 +959,7 @@ group "default" {
     "ptzoptics-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
+    "pwsphp-mock",
     "qlik-sense-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
@@ -1082,6 +1085,7 @@ group "default" {
     "spring4shell-mock",
     "sql-ledger-mock",
     "squid-cachemgr-mock",
+    "squirrelmail-3090-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
     "statd-mock",
@@ -7667,6 +7671,15 @@ target "myevent-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mymsg-mock" {
+  name       = "mymsg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mymsg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mymsg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "myre-mock" {
   name       = "myre-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9219,6 +9232,15 @@ target "phpcdb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpcms-mock" {
+  name       = "phpcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpcommunity2-mock" {
   name       = "phpcommunity2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9864,6 +9886,15 @@ target "pulse-secure-mock" {
   context    = "../docker/pulse-secure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pulse-secure-mock:${variant}"]
+}
+
+target "pwsphp-mock" {
+  name       = "pwsphp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pwsphp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pwsphp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "qlik-sense-mock" {
@@ -10975,6 +11006,15 @@ target "squid-cachemgr-mock" {
   context    = "../docker/squid-cachemgr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/squid-cachemgr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "squirrelmail-3090-mock" {
+  name       = "squirrelmail-3090-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/squirrelmail-3090-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/squirrelmail-3090-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

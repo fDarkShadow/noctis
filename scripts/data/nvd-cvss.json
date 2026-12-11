@@ -1,4 +1,5 @@
 {
+  "CVE-2009-3528": {"primary":[],"secondary":[]},
   "CVE-2003-0310": {"primary":[],"secondary":[]},
   "CVE-2009-4978": {"primary":[],"secondary":[]},
   "CVE-2010-2350": {"primary":[],"secondary":[]},
@@ -184,6 +185,8 @@
   "CVE-2004-0413": {"primary":[],"secondary":[]},
   "CVE-2004-0613": {"primary":[],"secondary":[]},
   "CVE-2004-0624": {"primary":[],"secondary":[]},
+  "CVE-2004-0594": {"primary":[],"secondary":[]},
+  "CVE-2004-0595": {"primary":[],"secondary":[]},
   "CVE-2004-0665": {"primary":[],"secondary":[]},
   "CVE-2004-0681": {"primary":[],"secondary":[]},
   "CVE-2004-0696": {"primary":[],"secondary":[]},
@@ -1921,5 +1924,6 @@
   "CVE-2012-0303": {"primary":[],"secondary":[]},
   "CVE-2012-0516": {"primary":[],"secondary":[]},
   "CVE-2013-0142": {"primary":[],"secondary":[]},
-  "CVE-2013-0144": {"primary":[],"secondary":[]}
+  "CVE-2013-0144": {"primary":[],"secondary":[]},
+  "CVE-2004-1202": {"primary":[],"secondary":[]}
 }
