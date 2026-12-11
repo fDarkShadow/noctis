@@ -918,6 +918,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dahua-33045-mock
 - dahua/CVE-2021-33045
 
+## dahua-9680-mock
+- dahua/CVE-2019-9680
+
 ## dahua-mock
 - dahua/CVE-2021-33044
 
