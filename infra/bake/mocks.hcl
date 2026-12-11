@@ -1284,6 +1284,7 @@ group "default" {
     "wordpress-nospampti-mock",
     "wordpress-pma-mod-mock",
     "wordpress-setup-config-mock",
+    "wordpress-stageshow-mock",
     "wordpress-wpss-mock",
     "workspace-one-mock",
     "wowbb-mock",
@@ -12803,6 +12804,15 @@ target "wordpress-setup-config-mock" {
   context    = "../docker/wordpress-setup-config-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-setup-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-stageshow-mock" {
+  name       = "wordpress-stageshow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-stageshow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-stageshow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
