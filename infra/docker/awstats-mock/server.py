@@ -13,6 +13,9 @@
 # blanket: reflector that answers every path with syntax warnings naming it.
 # CVE-2006-3682: v65 — AWStats <= 6.5, the missing-config error also lists the
 #      directories searched ("after searching in path ..."). Clean hosts use v78.
+# CVE-2020-35176 modes: p78 — AWStats <= 7.8 also searches /etc, so a bare
+#      `config=passwd` opens /etc/passwd as the config file; p79 — 7.9 dropped /etc
+#      from the search list; pblanket — reflector naming /etc/<config> for any value.
 # AWSTATS_OS=windows serves win.ini (shown as C:\windows\win.ini) instead of
 # /etc/passwd; AWSTATS_DIR moves awstats.pl (e.g. /awstats instead of /cgi-bin).
 import os, re, ssl, threading
@@ -25,7 +28,7 @@ VULN_MODE = MODE == "vuln"
 SCRIPT_PATHS = ("/cgi-bin/awstats.pl",)
 
 # ── CVE-2020-29600 modes ──
-NEW_MODES = ("v77", "v78", "blanket", "v65")
+NEW_MODES = ("v77", "v78", "blanket", "v65", "p78", "p79", "pblanket")
 OS_WINDOWS = os.environ.get("AWSTATS_OS", "linux") == "windows"
 EXTRA_DIR = os.environ.get("AWSTATS_DIR", "")
 NEW_SCRIPT_PATHS = (EXTRA_DIR + "/awstats.pl",) if EXTRA_DIR else SCRIPT_PATHS
@@ -129,6 +132,16 @@ class Handler(BaseHTTPRequestHandler):
             return
         if MODE == "v65":
             self._send(200, _v65_reply(cfg))
+            return
+        if MODE == "pblanket":
+            self._send(200, _parsed_reply("7.8 (build 20200416)", "/etc/" + cfg, PASSWD))
+            return
+        if MODE in ("p78", "p79"):
+            version = "7.8 (build 20200416)" if MODE == "p78" else "7.9 (build 20220423)"
+            if MODE == "p78" and cfg == "passwd":
+                self._send(200, _parsed_reply(version, "/etc/passwd", PASSWD))
+            else:
+                self._send(200, _not_found_reply(version, cfg))
             return
         version = "7.7 (build 20180105)" if MODE == "v77" else "7.8 (build 20200416)"
         opened = _rel2abs_open(cfg) if MODE == "v77" else None
