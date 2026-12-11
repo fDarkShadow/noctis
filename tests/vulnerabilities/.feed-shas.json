@@ -57,6 +57,7 @@
   "allegro-rompager/CVE-2014-9222.yaml": "eed618c18063d4304568dfa63f4106e4222d5e618f17ab91869cd16633c4ed49",
   "alstrasoft-askme/CVE-2008-2902.yaml": "a5bb8d07f83f9c7aa49eec6448331c9408ea45482feefc2fc44fc3d6a6f6fb77",
   "alt-n-webadmin/webadmin-dll-multiple-vulnerabilities.yaml": "db88f7ff4b1b0c3efaac2a69a9f729df3f6a2a5866350c0d3bd42236b4315a61",
+  "amcrest/CVE-2019-3948.yaml": "a33832806b3d52120e211944df2e78094aa97ce138b3e7ecb5712e78805a051b",
   "amcrest/amcrest-sha1account1-credential-disclosure.yaml": "f1a65aa55af1854db87ca723ef15ea8a69e362e33e3186636181f5f9d10da0d6",
   "an-image-gallery/CVE-2009-3366.yaml": "dc7737f8613b0352c2d0997f4a445842a4bc10c40d17733181c85e394a0175d3",
   "analogx-simpleserver/CVE-2001-1586.yaml": "e4a9717eb3c12cf9d2dde186d95f52c59f87bdb1cb048044d5395e51d5f1f640",
