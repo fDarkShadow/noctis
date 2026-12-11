@@ -1,0 +1,103 @@
+# ManageEngine EventLog Analyzer 7 – 9.9 build 9002 — unauthenticated database
+# table disclosure through the agentHandler servlet (CVE-2014-6038, CVE-2014-6039).
+#
+# Ported from OpenVAS/Greenbone NVT
+#   2014/gb_managed_engine_eventlog_analyzer_11_14.nasl
+#   (OID 1.3.6.1.4.1.25623.1.0.105111, GPL-2.0-only)
+#
+# The servlet /agentHandler?mode=getTableData&table=<name> dumps any table of the
+# product database to an unauthenticated caller. AaaPassword holds the user
+# password hashes and salts; its dump starts with the column header line
+# "AaaPassword createdtime ... password_id ... salt ...".
+#
+# Detection (QoD 75, response analysis, non-destructive read):
+#   1. GET the AaaPassword table dump and require the table header plus the
+#      password_id / salt columns.
+#   2. Control: GET the same servlet with a random absent table name. A server
+#      that reflects the request or answers every query with the same text
+#      would repeat the AaaPassword header there too; the control must not.
+#   The leaked hashes/salts are never copied into the finding — the verdict is
+#   computed from the reply and the finding carries a fixed text.
+#
+# CVSS: NVD v3.1 7.5 (CVE-2014-6038).
+uid: 2e6f3091-0d06-4c84-adad-17f79a2cb01a
+name: "ManageEngine EventLog Analyzer agentHandler Unauthenticated Database Table Disclosure (CVE-2014-6038, CVE-2014-6039)"
+description: |
+  Detects ManageEngine EventLog Analyzer builds (7 up to 9.9 build 9002) whose
+  agentHandler servlet returns the content of database tables to an
+  unauthenticated caller. The test requests the AaaPassword table, which holds
+  the product's account password hashes and salts, and reports the target when
+  the reply is the table dump (the AaaPassword header with its password_id and
+  salt columns). A second request for a random, non-existent table name must
+  not return that header, so servers that echo the request or return the same
+  text for every query are not reported. The password data itself is not stored
+  in the finding.
+cves: [CVE-2014-6038, CVE-2014-6039]
+cvss: 7.5
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [manageengine, eventlog-analyzer, zoho, information-disclosure, database]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-6038"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-6039"
+  - "https://seclists.org/fulldisclosure/2014/Aug/86"
+
+steps:
+  - id: init
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: dump
+    action: http_request
+    method: GET
+    path: "/agentHandler?mode=getTableData&table=AaaPassword"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control-name
+    action: script
+    code: '"NoctisNoTable" + rand_hex(6)'
+    store_as: absent
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/agentHandler?mode=getTableData&table={{absent}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  # Verdict only; the dump (password hashes/salts) is never copied anywhere.
+  - id: verdict
+    action: script
+    code: |
+      let ok = probe.status == 200
+        && stridx(probe.body, "AaaPassword createdtime") >= 0
+        && stridx(probe.body, "password_id") >= 0
+        && stridx(probe.body, "salt") >= 0
+        && ctl.status > 0
+        && stridx(ctl.body, "AaaPassword createdtime") < 0;
+      #{ ok: ok, label: if ok { "table-dump-returned" } else { "none" } }
+    store_as: v
+
+  - id: confirm
+    action: match
+    source: v.label
+    pattern: "^table-dump-returned$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Unauthenticated GET /agentHandler?mode=getTableData&table=AaaPassword returned the AaaPassword table dump (password_id / salt columns present; content withheld); a request for the random absent table {{absent}} did not"
+      stop: true

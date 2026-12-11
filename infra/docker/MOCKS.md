@@ -2330,6 +2330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-eventlog-6037-mock
 - manageengine/CVE-2014-6037
 
+## manageengine-eventlog-6038-mock
+- manageengine/eventlog-analyzer-agenthandler-table-disclosure
+
 ## manageengine-mock
 - manageengine/CVE-2022-47966
 
