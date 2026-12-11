@@ -1426,6 +1426,7 @@ group "default" {
     "wp-wpml-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
+    "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
     "wwwboard-mock",
     "wwwcount-mock",
@@ -14199,6 +14200,15 @@ target "wpstorecart-3576-mock" {
   context    = "../docker/wpstorecart-3576-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpstorecart-3576-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wsn-software-directory-3820-mock" {
+  name       = "wsn-software-directory-3820-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wsn-software-directory-3820-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wsn-software-directory-3820-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

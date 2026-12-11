@@ -4483,6 +4483,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
 
+## wsn-software-directory-3820-mock
+- wsn-software-directory/CVE-2011-3820
+
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
 

@@ -1600,6 +1600,7 @@
   "wp-forum-server/CVE-2011-1047.yaml": "b48265a18116fa1f203b3f6456b57babf9670b3f3164efea3338f9ccfac06203",
   "wp-symposium/CVE-2015-6522.yaml": "1d1aa6bc7989a499856e060b611813a5e07752717c1733d1b567a855d9e78293",
   "wpquiz/CVE-2010-3608.yaml": "e9f2367d8b442d318bc1faf1165ee8eb1eb7d539c2d09abbd982c0d3909f67a7",
+  "wsn-software-directory/CVE-2011-3820.yaml": "1cceceb04ee8cc790134c42899f9c9f8fb20220c88e63d78c27e6ee3bacb6521",
   "wso2/CVE-2022-29464.yaml": "bdfc1aeb8a8725660b37919c72cee76cac5177712a6a401039da4b5a49c59883",
   "wu-ftpd/ftpd-glob-heap-corruption.yaml": "80c978bf5ccea3de0a48d4d2c75043dd57ad9eabed9cc41439973308b7c341dc",
   "wwwboard/CVE-1999-0953.yaml": "8a452084aecf69012f5df030c3c88038a869372a7d51a5b0b845a4d97fb7ad45",
