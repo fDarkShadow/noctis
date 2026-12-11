@@ -160,6 +160,7 @@ group "default" {
     "bloggeruniverse-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
+    "boa-0920-mock",
     "boa-4496-mock",
     "boa-camera-mock",
     "bofra-mock",
@@ -475,6 +476,7 @@ group "default" {
     "exponent-cms-5879-mock",
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
+    "extropia-webstore-mock",
     "eyeos-3737-mock",
     "eyeos-mock",
     "eyesofnetwork-1000060-mock",
@@ -595,6 +597,7 @@ group "default" {
     "horde-imp-mock",
     "horde-mock",
     "horizon-qcms-mock",
+    "hosting-controller-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
     "hp-jetdirect-snmp-mock",
@@ -610,6 +613,7 @@ group "default" {
     "hp-sitescope-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
+    "htdig-mock",
     "httpdx-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -838,6 +842,7 @@ group "default" {
     "microsoft-iis-0333-mock",
     "microsoft-iis-0500-mock",
     "microsoft-iis-0736-mock",
+    "microsoft-iis-0739-mock",
     "microsoft-iis-0884-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-7269-mock",
@@ -1517,6 +1522,7 @@ group "default" {
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
     "web-inf-doubleslash-mock",
+    "web-shopper-mock",
     "webalbum-mock",
     "webalizer-mock",
     "webapp-mock",
@@ -3087,6 +3093,15 @@ target "bluekeep-mock" {
   context    = "../docker/bluekeep-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluekeep-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "boa-0920-mock" {
+  name       = "boa-0920-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/boa-0920-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/boa-0920-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5912,6 +5927,15 @@ target "exposed-paths-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "extropia-webstore-mock" {
+  name       = "extropia-webstore-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/extropia-webstore-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/extropia-webstore-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eyeos-3737-mock" {
   name       = "eyeos-3737-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6986,6 +7010,15 @@ target "horizon-qcms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hosting-controller-mock" {
+  name       = "hosting-controller-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hosting-controller-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hosting-controller-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hotex-billing-manager-mock" {
   name       = "hotex-billing-manager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7115,6 +7148,15 @@ target "hserver-mock" {
   context    = "../docker/hserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "htdig-mock" {
+  name       = "htdig-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/htdig-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/htdig-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9145,6 +9187,15 @@ target "microsoft-iis-0736-mock" {
   context    = "../docker/microsoft-iis-0736-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-0736-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-iis-0739-mock" {
+  name       = "microsoft-iis-0739-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0739-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0739-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15197,6 +15248,15 @@ target "web-inf-doubleslash-mock" {
   context    = "../docker/web-inf-doubleslash-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-shopper-mock" {
+  name       = "web-shopper-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-shopper-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-shopper-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

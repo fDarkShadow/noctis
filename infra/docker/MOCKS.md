@@ -502,6 +502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
+## boa-0920-mock
+- boa/CVE-2000-0920
+
 ## boa-4496-mock
 - boa/CVE-2009-4496
 
@@ -1475,6 +1478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exposed-paths-mock
 - general/exposed-paths
 
+## extropia-webstore-mock
+- extropia-webstore/CVE-2000-1005
+
 ## eyeos-3737-mock
 - eyeos/CVE-2011-3737
 
@@ -1881,6 +1887,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - horizon-qcms/CVE-2013-7138
 - horizon-qcms/CVE-2013-7139
 
+## hosting-controller-mock
+- hosting-controller/CVE-2002-0466
+
 ## hotex-billing-manager-mock
 - hotex-billing-manager/CVE-2015-2781
 
@@ -1926,6 +1935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hserver-mock
 - hserver/CVE-2012-5100
+
+## htdig-mock
+- htdig/CVE-2000-1191
 
 ## httpdx-mock
 - httpdx/CVE-2009-3711
@@ -2631,6 +2643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-iis-0736-mock
 - microsoft-iis/CVE-1999-0736
+
+## microsoft-iis-0739-mock
+- microsoft-iis/CVE-1999-0739
 
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
@@ -4764,6 +4779,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
+
+## web-shopper-mock
+- web-shopper/CVE-2000-0922
 
 ## webalbum-mock
 - webalbum/CVE-2006-1480
