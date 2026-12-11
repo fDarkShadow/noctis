@@ -1106,6 +1106,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simplehelp-mock",
     "simplehrm-mock",
+    "simpnews-mock",
     "sinecms-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
@@ -11297,6 +11298,15 @@ target "simplehrm-mock" {
   context    = "../docker/simplehrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simplehrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simpnews-mock" {
+  name       = "simpnews-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simpnews-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simpnews-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
