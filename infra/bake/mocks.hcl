@@ -1113,6 +1113,7 @@ group "default" {
     "polyfill-cdn-mock",
     "pop3-mock",
     "poptop-pptpd-mock",
+    "portainer-mock",
     "posh-mock",
     "postgres-mock",
     "powerup-html-mock",
@@ -11519,6 +11520,15 @@ target "poptop-pptpd-mock" {
   context    = "../docker/poptop-pptpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/poptop-pptpd-mock:${variant}"]
+}
+
+target "portainer-mock" {
+  name       = "portainer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/portainer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/portainer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "posh-mock" {
