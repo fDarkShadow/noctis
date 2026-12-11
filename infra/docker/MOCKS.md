@@ -1011,6 +1011,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## diy-cms-mock
 - diy-cms/CVE-2010-3206
 
+## dlink-dap1320-mock
+- dlink-dap/CVE-2019-17505
+
 ## dlink-dap2020-mock
 - dlink-dap/CVE-2021-27250
 
