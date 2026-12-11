@@ -161,6 +161,7 @@ group "default" {
     "cassandra-mock",
     "cauposhop-mock",
     "cctiddly-mock",
+    "celerbb-mock",
     "centreon-mock",
     "centrestack-mock",
     "cgiemail-mock",
@@ -2836,6 +2837,15 @@ target "cctiddly-mock" {
   context    = "../docker/cctiddly-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cctiddly-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "celerbb-mock" {
+  name       = "celerbb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/celerbb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/celerbb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

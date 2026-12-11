@@ -508,6 +508,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cctiddly-mock
 - cctiddly/CVE-2008-5949
 
+## celerbb-mock
+- celerbb/CVE-2009-0711
+
 ## centreon-mock
 - centreon/CVE-2014-3828
 - centreon/CVE-2015-1560
