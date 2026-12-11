@@ -1176,6 +1176,7 @@ group "default" {
     "struts-11776-mock",
     "struts-12611-mock",
     "struts-17530-mock",
+    "struts-1772-mock",
     "struts-1870-mock",
     "struts-1965-mock",
     "struts-1966-mock",
@@ -11933,6 +11934,15 @@ target "struts-17530-mock" {
   context    = "../docker/struts-17530-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/struts-17530-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "struts-1772-mock" {
+  name       = "struts-1772-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/struts-1772-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/struts-1772-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
