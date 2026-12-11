@@ -363,6 +363,7 @@
   "CVE-2017-18365": {"primary":[9.8],"secondary":[]},
   "CVE-2019-17373": {"primary":[9.8],"secondary":[]},
   "CVE-2025-34111": {"primary":[9.8],"secondary":[]},
+  "CVE-2025-34113": {"primary":[],"secondary":[]},
   "CVE-2006-4905": {"primary":[],"secondary":[]},
   "CVE-2006-5497": {"primary":[],"secondary":[]},
   "CVE-2006-6042": {"primary":[],"secondary":[]},
@@ -1939,5 +1940,6 @@
   "CVE-2015-0995": {"primary":[],"secondary":[]},
   "CVE-2012-6092": {"primary":[],"secondary":[]},
   "CVE-2012-6551": {"primary":[],"secondary":[]},
-  "CVE-2013-3060": {"primary":[],"secondary":[]}
+  "CVE-2013-3060": {"primary":[],"secondary":[]},
+  "CVE-2000-0381": {"primary":[],"secondary":[]}
 }

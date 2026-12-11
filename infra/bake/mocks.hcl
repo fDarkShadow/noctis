@@ -265,6 +265,7 @@ group "default" {
     "datalife-1412-mock",
     "datum-psm-mock",
     "db2-monitoring-console-mock",
+    "dbman-mock",
     "dd-wrt-mock",
     "delegate-mock",
     "deluxebb-mock",
@@ -586,6 +587,7 @@ group "default" {
     "joomla-youtube-gallery-mock",
     "joomla-zimbcomment-mock",
     "jquery-file-upload-mock",
+    "jrun-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "jupyter-mock",
@@ -1169,6 +1171,7 @@ group "default" {
     "tiger-dms-mock",
     "tikiwiki-0911-mock",
     "tikiwiki-34111-mock",
+    "tikiwiki-34113-mock",
     "tikiwiki-4602-mock",
     "timthumb-mock",
     "tinx-cms-mock",
@@ -3732,6 +3735,15 @@ target "db2-monitoring-console-mock" {
   context    = "../docker/db2-monitoring-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/db2-monitoring-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dbman-mock" {
+  name       = "dbman-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dbman-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dbman-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6595,6 +6607,15 @@ target "jquery-file-upload-mock" {
   context    = "../docker/jquery-file-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jquery-file-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jrun-mock" {
+  name       = "jrun-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jrun-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jrun-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11783,6 +11804,15 @@ target "tikiwiki-34111-mock" {
   context    = "../docker/tikiwiki-34111-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-34111-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tikiwiki-34113-mock" {
+  name       = "tikiwiki-34113-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-34113-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-34113-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

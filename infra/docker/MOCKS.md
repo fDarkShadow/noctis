@@ -825,6 +825,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## db2-monitoring-console-mock
 - db2-monitoring-console/CVE-2008-7130
 
+## dbman-mock
+- dbman/CVE-2000-0381
+
 ## dd-wrt-mock
 - dd-wrt/CVE-2009-2765
 
@@ -1857,6 +1860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
+
+## jrun-mock
+- jrun/jrun-sample-files
 
 ## juniper-junos-mock
 - juniper-junos/CVE-2023-36845
@@ -3683,6 +3689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tikiwiki-34111-mock
 - tikiwiki/CVE-2025-34111
+
+## tikiwiki-34113-mock
+- tikiwiki/CVE-2025-34113
 
 ## tikiwiki-4602-mock
 - tikiwiki/CVE-2006-4602
