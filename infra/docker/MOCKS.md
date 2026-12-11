@@ -413,6 +413,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bisonftp-mock
 - bisonftp/CVE-2015-7602
 
+## bitweaver-5086-mock
+- bitweaver/CVE-2010-5086
+
 ## bitweaver-5192-mock
 - bitweaver/CVE-2012-5192
 
@@ -473,6 +476,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bugzilla-mock
 - bugzilla/CVE-2010-2756
+- bugzilla/CVE-2012-4747
 
 ## burden-mock
 - burden/CVE-2013-7137
@@ -583,6 +587,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-ata-mock
 - cisco-ata/CVE-2013-1111
+
+## cisco-collaboration-server-mock
+- cisco-collaboration-server/CVE-2010-0642
 
 ## cisco-ddr2200-mock
 - cisco-ddr2200/cisco-ddr2200-multiple-vulnerabilities
@@ -4234,6 +4241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vtiger-crm-3910-mock
 - vtiger-crm/CVE-2010-3910
 
+## vtiger-crm-4867-mock
+- vtiger-crm/CVE-2012-4867
+
 ## vtiger-crm-mock
 - vtiger-crm/CVE-2013-3215
 
@@ -4552,6 +4562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoda-mock
 - xoda/CVE-2012-10045
+
+## xoops-3822-mock
+- xoops/CVE-2011-3822
 
 ## xoops-celepar-mock
 - xoops/CVE-2009-4698
