@@ -3257,6 +3257,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
+## quickshare-mock
+- quickshare/CVE-2010-3488
+
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
 
