@@ -1206,6 +1206,7 @@ group "default" {
     "portainer-mock",
     "posh-mock",
     "postgres-mock",
+    "powerportal-mock",
     "powerup-html-mock",
     "ppim-mock",
     "pragyan-cms-mock",
@@ -12469,6 +12470,15 @@ target "postgres-mock" {
   context    = "../docker/postgres-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgres-mock:${variant}"]
+}
+
+target "powerportal-mock" {
+  name       = "powerportal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/powerportal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/powerportal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "powerup-html-mock" {
