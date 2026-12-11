@@ -5,7 +5,7 @@
 #
 # BONITA_MODE
 #   vuln     : traversal reads the file named by location.
-#   patched  : themeResource rejects any ".." in theme (404).
+#   patched  : themeResource answers 404 for every request.
 #   blanket  : prints a passwd file for every request — the control must keep it clean.
 # BONITA_DIR   deployment folder, default "/bonita" ("" = web root); other paths answer 404.
 # BONITA_OS    "linux" (default) or "windows" — which file set the host exposes.
