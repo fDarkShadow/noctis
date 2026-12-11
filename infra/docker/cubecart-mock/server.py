@@ -9,7 +9,12 @@ CUBECART_MODE:
   patched  searchStr escaped — never an error.
   other    not CubeCart: any quote prints a bare MySQL error without the statement.
   any      echoes the CubeCart error for ANY quote, even a balanced pair (must stay clean).
+
+CVE-2005-0442 (index.php language XSS) reuses these modes on /upload/index.php and
+/index.php: vuln reflects `language` raw, patched HTML-escapes it, other serves a
+static page, any reflects every query value raw (an echo server — must stay clean).
 """
+import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qs
@@ -17,7 +22,7 @@ from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("CUBECART_MODE", "patched")
-DIRS = ("", "/store", "/cubecart", "/shop", "/cart")
+DIRS = ("", "/store", "/cubecart", "/shop", "/cart", "/upload")
 ERR = ("You have an error in your SQL syntax; check the manual that corresponds to your "
        "MySQL server version for the right syntax to use near '%s' at line 1")
 STMT = "<br />&gt; SELECT id FROM CubeCart_search WHERE searchstr='%s' AND type='cat'"
@@ -40,6 +45,16 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         if not any(u.path == d + "/index.php" for d in DIRS):
             return self._send(404, "Not found")
+        qs = parse_qs(u.query, keep_blank_values=True)
+        lang = qs.get("language", [None])[0]
+        if lang is not None and "searchStr" not in qs:
+            if MODE == "vuln":
+                return self._send(200, "<html><body>Language: %s</body></html>" % lang)
+            if MODE == "patched":
+                return self._send(200, "<html><body>Language: %s</body></html>" % html.escape(lang))
+        if MODE == "any" and qs and "searchStr" not in qs:
+            vals = " ".join(v for vs in qs.values() for v in vs)
+            return self._send(200, "<html><body>%s</body></html>" % vals)
         s = parse_qs(u.query, keep_blank_values=True).get("searchStr", [""])[0]
         odd = s.count("'") % 2 == 1
         if MODE == "vuln" and odd:
