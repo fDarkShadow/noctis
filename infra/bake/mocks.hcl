@@ -264,6 +264,7 @@ group "default" {
     "datalife-1412-mock",
     "datum-psm-mock",
     "db2-monitoring-console-mock",
+    "dbman-mock",
     "dd-wrt-mock",
     "delegate-mock",
     "deluxebb-mock",
@@ -3716,6 +3717,15 @@ target "db2-monitoring-console-mock" {
   context    = "../docker/db2-monitoring-console-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/db2-monitoring-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dbman-mock" {
+  name       = "dbman-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dbman-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dbman-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
