@@ -1410,6 +1410,7 @@ group "default" {
     "yabb-mock",
     "yap-blog-mock",
     "yapig-mock",
+    "yaws-4495-mock",
     "yealink-mock",
     "yii2-mock",
     "yusasp-asset-manager-mock",
@@ -14015,6 +14016,15 @@ target "yapig-mock" {
   context    = "../docker/yapig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yapig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yaws-4495-mock" {
+  name       = "yaws-4495-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yaws-4495-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yaws-4495-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
