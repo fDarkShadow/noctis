@@ -3357,6 +3357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siestta-mock
 - siestta/CVE-2010-1710
 
+## silverstripe-5062-mock
+- silverstripe/CVE-2015-5063
+
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 
