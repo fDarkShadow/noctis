@@ -1034,6 +1034,7 @@ group "default" {
     "safenet-sas-owa-mock",
     "sahana-mock",
     "saltstack-16846-mock",
+    "sambar-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
     "samsung-printer-snmp-mock",
@@ -10618,6 +10619,15 @@ target "saltstack-16846-mock" {
   context    = "../docker/saltstack-16846-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/saltstack-16846-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sambar-mock" {
+  name       = "sambar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sambar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sambar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
