@@ -68,6 +68,7 @@ group "default" {
     "apache-cve-2021-42013",
     "apache-httpd-0061-mock",
     "apache-httpd-0661-mock",
+    "apache-httpd-3368-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-tiles-mock",
@@ -148,8 +149,10 @@ group "default" {
     "buffalo-linkstation-mock",
     "bugbear-mock",
     "bugtracker-net-mock",
+    "bugzilla-mock",
     "burden-mock",
     "butterfly-organizer-mock",
+    "ca-arcserve-d2d-3011-mock",
     "ca-license-mock",
     "cacti-mock",
     "cactushop-mock",
@@ -211,6 +214,7 @@ group "default" {
     "cobalt-raq-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
+    "cogent-datahub-mock",
     "cohu-camera-mock",
     "coldcalendar-mock",
     "coldfusion-15961-mock",
@@ -1045,6 +1049,7 @@ group "default" {
     "qnap-viostor-0143-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
+    "quest-kace-4046-mock",
     "quick-polls-mock",
     "quickshare-mock",
     "quicksilver-forums-mock",
@@ -1235,6 +1240,7 @@ group "default" {
     "textor-listrec-mock",
     "tftgallery-mock",
     "thinkphp-20062-mock",
+    "thttpd-4490-mock",
     "thttpd-mock",
     "tiger-dms-mock",
     "tikiwiki-0911-mock",
@@ -1424,6 +1430,7 @@ group "default" {
     "yabb-mock",
     "yap-blog-mock",
     "yapig-mock",
+    "yaws-4181-mock",
     "yaws-4495-mock",
     "yealink-mock",
     "yii2-mock",
@@ -2054,6 +2061,15 @@ target "apache-httpd-0661-mock" {
   context    = "../docker/apache-httpd-0661-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-0661-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-3368-mock" {
+  name       = "apache-httpd-3368-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-3368-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-3368-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -2773,6 +2789,15 @@ target "bugtracker-net-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bugzilla-mock" {
+  name       = "bugzilla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugzilla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugzilla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "burden-mock" {
   name       = "burden-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2788,6 +2813,15 @@ target "butterfly-organizer-mock" {
   context    = "../docker/butterfly-organizer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/butterfly-organizer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ca-arcserve-d2d-3011-mock" {
+  name       = "ca-arcserve-d2d-3011-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ca-arcserve-d2d-3011-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ca-arcserve-d2d-3011-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3334,6 +3368,15 @@ target "codethat-shoppingcart-mock" {
   context    = "../docker/codethat-shoppingcart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codethat-shoppingcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cogent-datahub-mock" {
+  name       = "cogent-datahub-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cogent-datahub-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cogent-datahub-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10775,6 +10818,15 @@ target "quest-kace-11138-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quest-kace-4046-mock" {
+  name       = "quest-kace-4046-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quest-kace-4046-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quest-kace-4046-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quick-polls-mock" {
   name       = "quick-polls-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12462,6 +12514,15 @@ target "thinkphp-20062-mock" {
   context    = "../docker/thinkphp-20062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thinkphp-20062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thttpd-4490-mock" {
+  name       = "thttpd-4490-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thttpd-4490-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thttpd-4490-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14155,6 +14216,15 @@ target "yapig-mock" {
   context    = "../docker/yapig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yapig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yaws-4181-mock" {
+  name       = "yaws-4181-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yaws-4181-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yaws-4181-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
