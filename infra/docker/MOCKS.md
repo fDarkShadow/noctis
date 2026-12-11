@@ -4021,6 +4021,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 
+## webedition-mock
+- webedition/CVE-2009-1222
+
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
 
