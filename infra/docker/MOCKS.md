@@ -5256,6 +5256,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - yapig/yapig-multiple-flaws
 
 ## yawcam-mock
+- yawcam/CVE-2005-1230
 - yawcam/CVE-2017-17662
 
 ## yaws-4181-mock

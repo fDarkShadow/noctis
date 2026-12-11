@@ -7,6 +7,9 @@
 #              any other target → 404.
 #   patched  : every traversal path → 404.
 #   blanket  : returns the hosts file for every request — the control must keep it clean.
+#   bs-vuln  : CVE-2005-1230 — "..\\" traversal; windows\\win.ini returns the file, /local.html the Yawcam
+#              page; any other path → 404.
+#   bs-blanket : /local.html page, win.ini text for every other request (the control must stay clean).
 #   honeypot : returns the hosts file for any path ENDING in "hosts." — the control (absent
 #              folder, same ending) must keep it clean.
 import os
@@ -23,6 +26,10 @@ HOSTS = (
     "# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.\r\n"
     "127.0.0.1       localhost\r\n"
 )
+
+LOCAL_HTML = "<html><head><title>Yawcam</title></head><body>Yawcam</body></html>"
+WININI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n"
+BS_TRAVERSAL = re.compile(r"^/(?:\.\.\\)+windows\\win\.ini$", re.I)
 
 TRAVERSAL = re.compile(r"^/(?:\.\\\./)+windows/system32/drivers/etc/hosts\.$", re.I)
 
@@ -42,7 +49,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path
-        if MODE == "blanket":
+        if MODE in ("bs-vuln", "bs-blanket"):
+            if path == "/local.html":
+                self._send(200, LOCAL_HTML, "text/html")
+            elif MODE == "bs-blanket" or BS_TRAVERSAL.match(path):
+                self._send(200, WININI)
+            else:
+                self._send(404, "<html><body>Not found</body></html>", "text/html")
+        elif MODE == "patched" and path == "/local.html":
+            self._send(200, LOCAL_HTML, "text/html")
+        elif MODE == "blanket":
             self._send(200, HOSTS)
         elif MODE == "honeypot" and path.endswith("hosts."):
             self._send(200, HOSTS)
