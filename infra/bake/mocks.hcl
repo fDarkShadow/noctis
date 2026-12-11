@@ -294,6 +294,7 @@ group "default" {
     "dagger-mock",
     "dahua-2017-mock",
     "dahua-33045-mock",
+    "dahua-9680-mock",
     "dahua-mock",
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
@@ -4249,6 +4250,15 @@ target "dahua-33045-mock" {
   context    = "../docker/dahua-33045-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-33045-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dahua-9680-mock" {
+  name       = "dahua-9680-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-9680-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-9680-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
