@@ -211,6 +211,7 @@
   "cis-manager/CVE-2014-2847.yaml": "483f9d27c95cf43057e2049941ff2e9fbe44410ea6b4294696ecc3fd3ba31f9a",
   "cis-manager/CVE-2014-3749.yaml": "603c5dd30510935da0d4a41bd38f99157153604d29d37e32e818eac08d8801bc",
   "cisco-asa/CVE-2014-2120.yaml": "fd732564cbcc4202fc5fc141f198cee577b5b7835888792e47c5a242a75704ef",
+  "cisco-asa/CVE-2014-3398.yaml": "a56a5cb27e3a15d322018be5822307e7d8e9e831cd537bd835ab0bf16053dcc7",
   "cisco-asa/CVE-2018-0296.yaml": "b80341ff4fdfd0e8f3076b8ecc84d477fdd6d1745fc90bf964ac059c58ce6199",
   "cisco-ata/CVE-2013-1111.yaml": "0ca4820d05f361ea633fa1b745b7e20db1a076bb895531ac3a28c3706011a92e",
   "cisco-collaboration-server/CVE-2010-0642.yaml": "058fbee4ffcc44ee46bb0bfcf823a1fe9be2ce49875ee23c510f34b2673888cd",

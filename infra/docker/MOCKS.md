@@ -600,6 +600,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cis-manager/CVE-2014-2847
 - cis-manager/CVE-2014-3749
 
+## cisco-asa-3398-mock
+- cisco-asa/CVE-2014-3398
+
 ## cisco-asa-mock
 - cisco-asa/CVE-2014-2120
 - cisco-asa/CVE-2018-0296
