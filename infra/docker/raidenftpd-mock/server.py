@@ -61,7 +61,7 @@ def session(conn):
                         conn.sendall(("220 site urlget %s\r\n" % url).encode())
                     elif ".." in path and MODE != "vuln":
                         conn.sendall(b"550 Permission denied.\r\n")
-                    elif MODE == "vuln" and path.lstrip("./") in FILES:
+                    elif MODE == "vuln" and path.startswith("..") and path.lstrip("./") in FILES:
                         conn.sendall(("220 site urlget %s\r\n" % url).encode())
                     else:
                         conn.sendall(b"550 Cannot fetch URL.\r\n")
