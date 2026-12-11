@@ -234,6 +234,7 @@ group "default" {
     "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
+    "clever-copy-mock",
     "clicknet-cms-mock",
     "clipbucket-2102-mock",
     "clipbucket-mock",
@@ -3741,6 +3742,15 @@ target "cleo-mock" {
   context    = "../docker/cleo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cleo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clever-copy-mock" {
+  name       = "clever-copy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clever-copy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clever-copy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

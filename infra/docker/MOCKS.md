@@ -736,6 +736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cleo-mock
 - cleo/CVE-2024-50623
 
+## clever-copy-mock
+- clever-copy/results-calendar-xss
+
 ## clicknet-cms-mock
 - clicknet-cms/CVE-2009-2325
 
