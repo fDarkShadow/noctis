@@ -2575,6 +2575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ocean12-membership-mock
 - ocean12-membership-manager/CVE-2008-6371
 
+## ocs-inventory-mock
+- ocs-inventory/CVE-2009-2166
+
 ## ofbiz-32113-mock
 - ofbiz/CVE-2024-32113
 
@@ -2610,6 +2613,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openbb-mock
 - openbb/openbb-read-sqli-member-xss
+
+## opencart-1621-mock
+- opencart/CVE-2009-1621
 
 ## opencart-mock
 - opencart/CVE-2010-0956
@@ -2838,6 +2844,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## particle-wiki-mock
 - particle-wiki/CVE-2006-2861
+
+## passwiki-mock
+- passwiki/CVE-2008-6423
 
 ## password-protect-mock
 - password-protect/CVE-2004-1647
@@ -3931,6 +3940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
+
+## uebimiau-mock
+- uebimiau/CVE-2009-3199
 
 ## unifi-mock
 - unifi/CVE-2026-34910

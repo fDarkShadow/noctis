@@ -818,6 +818,7 @@ group "default" {
     "nuuo-nvrmini2-mock",
     "obm-mock",
     "ocean12-membership-mock",
+    "ocs-inventory-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
     "ofbiz-mock",
@@ -830,6 +831,7 @@ group "default" {
     "open-web-analytics-mock",
     "open-xchange-mock",
     "openbb-mock",
+    "opencart-1621-mock",
     "opencart-mock",
     "opencatalogue-mock",
     "opencimetiere-mock",
@@ -902,6 +904,7 @@ group "default" {
     "papercut-27350-mock",
     "papercut-mock",
     "particle-wiki-mock",
+    "passwiki-mock",
     "password-protect-mock",
     "payara-mock",
     "pbboard-mock",
@@ -1247,6 +1250,7 @@ group "default" {
     "twonky-mock",
     "typo3-mock",
     "uaepd-mock",
+    "uebimiau-mock",
     "unifi-mock",
     "unitrends-bpserverd-mock",
     "unraid-mock",
@@ -8714,6 +8718,15 @@ target "ocean12-membership-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ocs-inventory-mock" {
+  name       = "ocs-inventory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ocs-inventory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ocs-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ofbiz-32113-mock" {
   name       = "ofbiz-32113-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8819,6 +8832,15 @@ target "openbb-mock" {
   context    = "../docker/openbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencart-1621-mock" {
+  name       = "opencart-1621-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-1621-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-1621-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9465,6 +9487,15 @@ target "particle-wiki-mock" {
   context    = "../docker/particle-wiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/particle-wiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "passwiki-mock" {
+  name       = "passwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/passwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/passwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12537,6 +12568,15 @@ target "uaepd-mock" {
   context    = "../docker/uaepd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uaepd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uebimiau-mock" {
+  name       = "uebimiau-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uebimiau-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uebimiau-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
