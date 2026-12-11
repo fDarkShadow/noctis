@@ -2484,6 +2484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
 
+## obm-mock
+- obm/CVE-2011-5144
+
 ## ocean12-membership-mock
 - ocean12-membership-manager/CVE-2008-6371
 
