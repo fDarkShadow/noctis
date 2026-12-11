@@ -590,6 +590,7 @@ group "default" {
     "horde-imp-mock",
     "horde-mock",
     "horizon-qcms-mock",
+    "hosting-controller-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
     "hp-jetdirect-snmp-mock",
@@ -6931,6 +6932,15 @@ target "horizon-qcms-mock" {
   context    = "../docker/horizon-qcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horizon-qcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hosting-controller-mock" {
+  name       = "hosting-controller-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hosting-controller-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hosting-controller-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
