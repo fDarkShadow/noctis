@@ -477,6 +477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 
+## ca-arcserve-d2d-3011-mock
+- ca-arcserve-d2d/CVE-2011-3011
+
 ## ca-license-mock
 - ca-license/CVE-2005-0581
 
@@ -1045,9 +1048,15 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-1960-mock
 - dokuwiki/CVE-2009-1960
 
+## dokuwiki-3727-mock
+- dokuwiki/CVE-2011-3727
+
 ## dolibarr-mock
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
+
+## dolphin-mock
+- dolphin/CVE-2011-3728
 
 ## dotclear-3781-mock
 - dotclear/CVE-2014-3781
@@ -1064,6 +1073,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotnetnuke-mock
 - dotnetnuke/CVE-2017-9822
 
+## dotproject-3729-mock
+- dotproject/CVE-2011-3729
+
 ## dragonfly-mock
 - dragonfly/CVE-2021-33564
 
@@ -1078,6 +1090,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## drobo-nasd-mock
 - drobo/drobo-nasd-unauthenticated-command
+
+## drupal-0899-mock
+- drupal/CVE-2011-0899
 
 ## drupal-3704-mock
 - drupal/CVE-2014-3704
@@ -1102,6 +1117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## e-xoopport-mock
 - e-xoopport/CVE-2010-3467
+
+## e107-3731-mock
+- e107/CVE-2011-3731
 
 ## e107-mock
 - e107/CVE-2005-3521
@@ -3298,6 +3316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quest-kace-11138-mock
 - kace/CVE-2018-11138
 
+## quest-kace-4046-mock
+- kace/CVE-2011-4046
+
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
@@ -3900,6 +3921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
+
+## thttpd-4490-mock
+- thttpd/thttpd-mini-httpd-log-escape
 
 ## thttpd-mock
 - thttpd/CVE-2000-0900

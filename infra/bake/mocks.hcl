@@ -152,6 +152,7 @@ group "default" {
     "bugzilla-mock",
     "burden-mock",
     "butterfly-organizer-mock",
+    "ca-arcserve-d2d-3011-mock",
     "ca-license-mock",
     "cacti-mock",
     "cactushop-mock",
@@ -337,17 +338,21 @@ group "default" {
     "dokeos-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
+    "dokuwiki-3727-mock",
     "dolibarr-mock",
+    "dolphin-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
     "dotcms-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-mock",
+    "dotproject-3729-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
     "drobo-droboaccess-mock",
     "drobo-drobopix-mock",
     "drobo-nasd-mock",
+    "drupal-0899-mock",
     "drupal-3704-mock",
     "drupal-3730-mock",
     "drupal-6340-mock",
@@ -356,6 +361,7 @@ group "default" {
     "ds3-authserver-mock",
     "e-vision-cms-mock",
     "e-xoopport-mock",
+    "e107-3731-mock",
     "e107-mock",
     "ea-gbook-mock",
     "easy-file-sharing-mock",
@@ -1048,6 +1054,7 @@ group "default" {
     "qnap-viostor-0143-mock",
     "quantum-mock",
     "quest-kace-11138-mock",
+    "quest-kace-4046-mock",
     "quick-polls-mock",
     "quickshare-mock",
     "quicksilver-forums-mock",
@@ -1238,6 +1245,7 @@ group "default" {
     "textor-listrec-mock",
     "tftgallery-mock",
     "thinkphp-20062-mock",
+    "thttpd-4490-mock",
     "thttpd-mock",
     "tiger-dms-mock",
     "tikiwiki-0911-mock",
@@ -2810,6 +2818,15 @@ target "butterfly-organizer-mock" {
   context    = "../docker/butterfly-organizer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/butterfly-organizer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ca-arcserve-d2d-3011-mock" {
+  name       = "ca-arcserve-d2d-3011-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ca-arcserve-d2d-3011-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ca-arcserve-d2d-3011-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4470,12 +4487,30 @@ target "dokuwiki-1960-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dokuwiki-3727-mock" {
+  name       = "dokuwiki-3727-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokuwiki-3727-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokuwiki-3727-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dolibarr-mock" {
   name       = "dolibarr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/dolibarr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolphin-mock" {
+  name       = "dolphin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4524,6 +4559,15 @@ target "dotnetnuke-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dotproject-3729-mock" {
+  name       = "dotproject-3729-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotproject-3729-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotproject-3729-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dragonfly-mock" {
   name       = "dragonfly-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4566,6 +4610,15 @@ target "drobo-nasd-mock" {
   context    = "../docker/drobo-nasd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/drobo-nasd-mock:${variant}"]
+}
+
+target "drupal-0899-mock" {
+  name       = "drupal-0899-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drupal-0899-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drupal-0899-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "drupal-3704-mock" {
@@ -4636,6 +4689,15 @@ target "e-xoopport-mock" {
   context    = "../docker/e-xoopport-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/e-xoopport-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "e107-3731-mock" {
+  name       = "e107-3731-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/e107-3731-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/e107-3731-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10806,6 +10868,15 @@ target "quest-kace-11138-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quest-kace-4046-mock" {
+  name       = "quest-kace-4046-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quest-kace-4046-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quest-kace-4046-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quick-polls-mock" {
   name       = "quick-polls-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12493,6 +12564,15 @@ target "thinkphp-20062-mock" {
   context    = "../docker/thinkphp-20062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thinkphp-20062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thttpd-4490-mock" {
+  name       = "thttpd-4490-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thttpd-4490-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thttpd-4490-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
