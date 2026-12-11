@@ -2313,6 +2313,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lucent-vitalsuite-mock
 - lucent-vitalsuite/CVE-2002-0236
 
+## lutron-quantum-7276-mock
+- lutron/CVE-2018-7276
+
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
 

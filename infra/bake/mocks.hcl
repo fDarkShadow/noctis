@@ -733,6 +733,7 @@ group "default" {
     "lotuscms-mock",
     "lucee-mock",
     "lucent-vitalsuite-mock",
+    "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
     "machform-mock",
     "macosx-finder-mock",
@@ -8120,6 +8121,15 @@ target "lucent-vitalsuite-mock" {
   context    = "../docker/lucent-vitalsuite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lucent-vitalsuite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lutron-quantum-7276-mock" {
+  name       = "lutron-quantum-7276-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lutron-quantum-7276-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lutron-quantum-7276-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
