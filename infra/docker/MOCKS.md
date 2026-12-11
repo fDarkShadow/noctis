@@ -476,6 +476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## browsercrm-mock
 - browsercrm/CVE-2011-5214
 
+## bscw-mock
+- bscw/CVE-2014-2301
+
 ## buffalo-20090-mock
 - buffalo/CVE-2021-20090
 
@@ -1405,6 +1408,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php-fi/mlog-mylog-file-read
 - php-nuke/CVE-2001-0320
 - servu/CVE-2024-28995
+- soappy/CVE-2014-3242
 - sysaid/CVE-2015-2995
 - sysaid/CVE-2015-2996
 - vigorconnect/CVE-2021-20123
@@ -2315,6 +2319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-5337-mock
 - manageengine/manageengine-desktop-central-dbqueryexecutor
 
+## manageengine-5377-mock
+- manageengine/CVE-2014-5377
+
 ## manageengine-7390-mock
 - manageengine/desktop-central-agentlogupload-file-upload
 
@@ -2326,6 +2333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-eventlog-6037-mock
 - manageengine/CVE-2014-6037
+
+## manageengine-eventlog-6038-mock
+- manageengine/eventlog-analyzer-agenthandler-table-disclosure
 
 ## manageengine-mock
 - manageengine/CVE-2022-47966
@@ -2598,6 +2608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## navis-webaccess-mock
 - navis-webaccess/CVE-2016-5817
 
+## nessus-mock
+- nessus/CVE-2014-4980
+
 ## netartmedia-websiteadmin-mock
 - netartmedia-websiteadmin/CVE-2010-3688
 
@@ -2650,6 +2663,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netis-backdoor-mock
 - netis/CVE-2025-34117
+
+## netmaster-modem-snmp-mock
+- netmaster-cable-modem/CVE-2014-4862
 
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
@@ -3606,6 +3622,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sap-solman-6207-mock
 - sap-solman/CVE-2020-6207
 
+## saprouter-7093-mock
+- sap-router/CVE-2013-7093
+
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
 
@@ -3795,6 +3814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snowfox-cms-mock
 - snowfox-cms/CVE-2014-9343
+
+## soappy-3242-mock
+- soappy/CVE-2014-3242
 
 ## sockso-mock
 - sockso/CVE-2012-10061
@@ -4219,6 +4241,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## typo3-mock
 - typo3/CVE-2005-4875
 - typo3/CVE-2008-2717-2718
+- typo3/CVE-2009-0815
 - typo3/CVE-2010-3661
 - typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
@@ -4327,6 +4350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vivotek-mock
 - vivotek/CVE-2013-1594
+
+## vmturbo-3806-mock
+- vmturbo/CVE-2014-3806
 
 ## vmturbo-mock
 - vmturbo/CVE-2014-5073
@@ -4588,6 +4614,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
+
+## wp-mobile-pack-5337-mock
+- wordpress/CVE-2014-5337
 
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
