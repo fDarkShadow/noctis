@@ -416,6 +416,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bugtracker-net-mock
 - bugtracker-net/CVE-2010-3188
+- bugtracker-net/CVE-2010-3266-3267
 
 ## burden-mock
 - burden/CVE-2013-7137
@@ -962,7 +963,11 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dokuwiki/CVE-2009-1960
 
 ## dolibarr-mock
+- dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
+
+## dotclear-mock
+- dotclear/CVE-2011-1584
 
 ## dotcms-mock
 - dotcms/CVE-2016-8902
@@ -1671,6 +1676,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
+## jaws-mock
+- jaws/CVE-2009-0645
+
 ## jaxcms-mock
 - jaxcms/CVE-2010-1043
 
@@ -2215,6 +2223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
 
+## mybackup-mock
+- mybackup/CVE-2009-4978
+
 ## mybb-4569-mock
 - mybb/CVE-2011-4569
 
@@ -2232,6 +2243,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## myevent-mock
 - myevent/CVE-2006-1890
+
+## mymsg-mock
+- mymsg/CVE-2009-3528
 
 ## myre-mock
 - myre/CVE-2011-3393
@@ -2943,6 +2957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pligg/CVE-2009-4788
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
+
+## plume-cms-mock
+- plume-cms/CVE-2006-0725
 
 ## pmwiki-mock
 - pmwiki/CVE-2011-4453
@@ -4114,6 +4131,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yap-blog-mock
 - yap-blog/CVE-2008-1370
+- yap-blog/CVE-2009-1038
 
 ## yapig-mock
 - yapig/yapig-multiple-flaws
@@ -4153,6 +4171,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - novell-zenworks-mobile/CVE-2013-1082
 
 ## zeroboard-mock
+- zeroboard/zeroboard-4-1pl4-rfi-xss
 - zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities
 
 ## zerocms-mock

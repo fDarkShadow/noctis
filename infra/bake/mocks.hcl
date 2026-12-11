@@ -311,6 +311,7 @@ group "default" {
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
     "dolibarr-mock",
+    "dotclear-mock",
     "dotcms-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-mock",
@@ -527,6 +528,7 @@ group "default" {
     "ivanti-vtm-mock",
     "izon-telnet-mock",
     "java-rmi-mock",
+    "jaws-mock",
     "jaxcms-mock",
     "jboss-7501-mock",
     "jboss-invoker-mock",
@@ -703,12 +705,14 @@ group "default" {
     "mqtt-mock",
     "ms4w-mock",
     "mssql-mock",
+    "mybackup-mock",
     "mybb-4569-mock",
     "mybb-5277-mock",
     "mybb-6936-mock",
     "mybb-mock",
     "mybloggie-mock",
     "myevent-mock",
+    "mymsg-mock",
     "myre-mock",
     "mysql-mock",
     "n8n-mock",
@@ -935,6 +939,7 @@ group "default" {
     "playsms-mock",
     "plesk-4878-mock",
     "pligg-mock",
+    "plume-cms-mock",
     "pmwiki-mock",
     "poll-it-mock",
     "polyfill-cdn-mock",
@@ -4118,6 +4123,15 @@ target "dolibarr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dotclear-mock" {
+  name       = "dotclear-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotclear-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotclear-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dotcms-mock" {
   name       = "dotcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6041,6 +6055,15 @@ target "java-rmi-mock" {
   tags       = ["noctis/java-rmi-mock:${variant}"]
 }
 
+target "jaws-mock" {
+  name       = "jaws-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaws-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaws-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jaxcms-mock" {
   name       = "jaxcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7607,6 +7630,15 @@ target "mssql-mock" {
   tags       = ["noctis/mssql-mock:${variant}"]
 }
 
+target "mybackup-mock" {
+  name       = "mybackup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybackup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybackup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybb-4569-mock" {
   name       = "mybb-4569-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7658,6 +7690,15 @@ target "myevent-mock" {
   context    = "../docker/myevent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myevent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mymsg-mock" {
+  name       = "mymsg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mymsg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mymsg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9677,6 +9718,15 @@ target "pligg-mock" {
   context    = "../docker/pligg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pligg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plume-cms-mock" {
+  name       = "plume-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plume-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plume-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
