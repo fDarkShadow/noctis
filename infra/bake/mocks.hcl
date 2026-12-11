@@ -919,6 +919,7 @@ group "default" {
     "novell-zam-mock",
     "novell-zenworks-mock",
     "nph-publish-mock",
+    "ntopng-mock",
     "ntp-mock",
     "ntpsec-mock",
     "nucom-mock",
@@ -9811,6 +9812,15 @@ target "nph-publish-mock" {
   context    = "../docker/nph-publish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nph-publish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ntopng-mock" {
+  name       = "ntopng-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ntopng-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ntopng-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

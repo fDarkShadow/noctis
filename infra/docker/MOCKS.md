@@ -2885,6 +2885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nph-publish-mock
 - nph-publish/CVE-1999-1177
 
+## ntopng-mock
+- ntopng/CVE-2021-28073
+
 ## ntp-mock
 - general/ntp-monlist
 
