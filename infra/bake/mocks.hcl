@@ -7,6 +7,7 @@ group "default" {
     "4images-mock",
     "a-blog-mock",
     "a4desk-event-calendar-mock",
+    "aardvark-topsites-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acidcat-cms-mock",
@@ -416,6 +417,7 @@ group "default" {
     "frontaccounting-mock",
     "ftp-mock",
     "ftpd-glob-mock",
+    "ftpxq-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "gallery-mock",
@@ -1403,6 +1405,15 @@ target "a4desk-event-calendar-mock" {
   context    = "../docker/a4desk-event-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/a4desk-event-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aardvark-topsites-mock" {
+  name       = "aardvark-topsites-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aardvark-topsites-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aardvark-topsites-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5062,6 +5073,15 @@ target "ftpd-glob-mock" {
   context    = "../docker/ftpd-glob-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftpd-glob-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ftpxq-mock" {
+  name       = "ftpxq-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftpxq-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftpxq-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

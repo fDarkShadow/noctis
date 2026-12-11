@@ -20,6 +20,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## a4desk-event-calendar-mock
 - a4desk-event-calendar/CVE-2008-6104
 
+## aardvark-topsites-mock
+- aardvark-topsites/CVE-2006-2149
+
 ## acc-tigris-telnet-mock
 - acc-tigris/CVE-1999-0383
 
@@ -1325,6 +1328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftpd-glob-mock
 - wu-ftpd/ftpd-glob-heap-corruption
+
+## ftpxq-mock
+- ftpxq/CVE-2006-5569
 
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
@@ -3735,6 +3741,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## typo3-mock
 - typo3/CVE-2005-4875
+- typo3/CVE-2008-2717-2718
 - typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
 
