@@ -836,6 +836,7 @@ group "default" {
     "microfocus-obr-22502-mock",
     "microsoft-httpsys-1635-mock",
     "microsoft-iis-0148-mock",
+    "microsoft-iis-0246-mock",
     "microsoft-iis-0333-mock",
     "microsoft-iis-0500-mock",
     "microsoft-iis-0736-mock",
@@ -9127,6 +9128,15 @@ target "microsoft-iis-0148-mock" {
   context    = "../docker/microsoft-iis-0148-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-0148-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-iis-0246-mock" {
+  name       = "microsoft-iis-0246-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0246-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0246-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
