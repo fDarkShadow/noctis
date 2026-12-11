@@ -3324,6 +3324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## prometheus-mock
 - general/prometheus-exposed
 
+## promotic-mock
+- promotic/CVE-2011-4518
+
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
 

@@ -1056,6 +1056,7 @@ group "default" {
     "projectbutler-mock",
     "projectsend-mock",
     "prometheus-mock",
+    "promotic-mock",
     "proquiz-mock",
     "ptzoptics-mock",
     "pulse-cms-mock",
@@ -10902,6 +10903,15 @@ target "prometheus-mock" {
   context    = "../docker/prometheus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prometheus-mock:${variant}"]
+}
+
+target "promotic-mock" {
+  name       = "promotic-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/promotic-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/promotic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "proquiz-mock" {

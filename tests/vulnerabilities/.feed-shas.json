@@ -1191,6 +1191,7 @@
   "progea-movicon/CVE-2011-2963.yaml": "22b27a86415d9478f606f60fb7c0d878aa8c5e52292af6cc3045f81c569ccabb",
   "projectbutler/CVE-2009-2791.yaml": "fe8c1cd820dfe89b74cc5aa46810ea3dd6a8999c15968aeb25ae30b524e23e78",
   "projectsend/CVE-2024-11680.yaml": "f99832b0ae8c2462b64e9959b1c3c1261d7fa9310c9b88e52705fefced4721f5",
+  "promotic/CVE-2011-4518.yaml": "54c014839ae8cf7da382dd7b307dc729f06f6e00dfec3be05b7c1d30c248c99b",
   "proquiz/proquiz-admin-login-sqli.yaml": "853aaa3adb984c210d61758a3b204dd50b822a19dfc0e7314034825bd903b90c",
   "ptzoptics/CVE-2024-8956.yaml": "1a9c3bee44c1042d5ce429ee5f9250b9f43dcfbac413d1288e6719cd679d6f2c",
   "pulse-cms/CVE-2010-4330.yaml": "deac786f67aae90aee6b1ba42b84e98627bf7befee6510931edafe8bd9423292",
