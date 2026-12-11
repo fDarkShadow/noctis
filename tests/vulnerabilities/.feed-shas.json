@@ -1620,6 +1620,7 @@
   "xoops/CVE-2009-4698.yaml": "8281af27ae241d09d33c3c0d444179896db5f160124ad37f1813ca17dc805c8c",
   "xoops/CVE-2009-4713.yaml": "c86cb8ec1db68dc37156d1a247f1e03ef191b206c4356d1ed557cfcfff902a4a",
   "xoops/CVE-2009-4714.yaml": "a6fec4e81c1826714fdc03de2fcb41cc486db00fb0c688ac0b01d89da0593471",
+  "xoops/CVE-2011-3822.yaml": "07a0df809a44d1885d9c1192a94fa19cc981c078d81fd1fb8748b5ce3b6dcf5a",
   "xoops/CVE-2014-3935.yaml": "68d89da0cb71a1d868c2e5fd3f9c0e5a8354fbe5e515d2abf8bc0b3679d17bb3",
   "xwiki/CVE-2025-24893.yaml": "a65f40bcf2b7f2411b0bbe6c14abfedcfc907ff93ab98926d30f64d45cb4c24d",
   "xzeres-442sr/CVE-2015-0985.yaml": "57ea8ceb0435703d10bfcb00b523be8d4b6501a7da77bf68aedcefdcaf376dd6",
