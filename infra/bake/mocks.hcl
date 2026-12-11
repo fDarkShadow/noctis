@@ -117,6 +117,7 @@ group "default" {
     "axigen-3459-mock",
     "axis-camera-mock",
     "axis2-mock",
+    "ba-systems-mock",
     "babygekko-mock",
     "backupbuddy-mock",
     "backwpup-5208-mock",
@@ -2619,6 +2620,15 @@ target "axis2-mock" {
   context    = "../docker/axis2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ba-systems-mock" {
+  name       = "ba-systems-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ba-systems-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ba-systems-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

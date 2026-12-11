@@ -369,6 +369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## ba-systems-mock
+- ba-systems/CVE-2017-17974
+
 ## babygekko-mock
 - babygekko/CVE-2012-5699
 - babygekko/CVE-2012-5700
