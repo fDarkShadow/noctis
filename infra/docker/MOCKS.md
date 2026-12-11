@@ -4231,6 +4231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vtiger-crm-3910-mock
 - vtiger-crm/CVE-2010-3910
 
+## vtiger-crm-4867-mock
+- vtiger-crm/CVE-2012-4867
+
 ## vtiger-crm-mock
 - vtiger-crm/CVE-2013-3215
 
