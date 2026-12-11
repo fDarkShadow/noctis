@@ -795,6 +795,7 @@ group "default" {
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
     "machform-mock",
+    "macos-ds-store-mock",
     "macosx-finder-mock",
     "magento-mock",
     "magicinfo-mock",
@@ -1042,6 +1043,7 @@ group "default" {
     "opmanager-7868-mock",
     "opmanager-mock",
     "oracle-9ias-0562-mock",
+    "oracle-9ias-0565-mock",
     "oracle-9ias-1217-mock",
     "oracle-9ias-dms-mock",
     "oracle-9ias-plsql-mock",
@@ -1064,6 +1066,7 @@ group "default" {
     "ortro-mock",
     "osclass-mock",
     "oscmax-mock",
+    "oscommerce-2021-mock",
     "oscommerce-4543-mock",
     "oscommerce-mock",
     "oscss-mock",
@@ -1072,6 +1075,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
+    "owls-mock",
     "owncloud-2269-mock",
     "owncloud-5606-mock",
     "owncloud-graphapi-mock",
@@ -8793,6 +8797,15 @@ target "machform-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "macos-ds-store-mock" {
+  name       = "macos-ds-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/macos-ds-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/macos-ds-store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "macosx-finder-mock" {
   name       = "macosx-finder-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10998,6 +11011,15 @@ target "oracle-9ias-0562-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-9ias-0565-mock" {
+  name       = "oracle-9ias-0565-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-0565-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-0565-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-9ias-1217-mock" {
   name       = "oracle-9ias-1217-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11196,6 +11218,15 @@ target "oscmax-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oscommerce-2021-mock" {
+  name       = "oscommerce-2021-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-2021-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-2021-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oscommerce-4543-mock" {
   name       = "oscommerce-4543-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11265,6 +11296,15 @@ target "outreach-project-tool-mock" {
   context    = "../docker/outreach-project-tool-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/outreach-project-tool-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "owls-mock" {
+  name       = "owls-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owls-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owls-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
