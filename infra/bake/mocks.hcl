@@ -985,6 +985,7 @@ group "default" {
     "phptraverse-mock",
     "phptroubleticket-mock",
     "phpunit-mock",
+    "phpunity-newsmanager-mock",
     "phpwebgallery-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
@@ -10222,6 +10223,15 @@ target "phpunit-mock" {
   context    = "../docker/phpunit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpunit-mock:${variant}"]
+}
+
+target "phpunity-newsmanager-mock" {
+  name       = "phpunity-newsmanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpunity-newsmanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpunity-newsmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "phpwebgallery-mock" {
