@@ -359,6 +359,7 @@ resp.connected     bool
 resp.banner        string | null   ← greeting text, when read_banner is true
 resp.banner_hex    string | null   ← greeting bytes as hex
 resp.local_port    int             ← source port used (< 1024 when reserved_source_port got one)
+resp.local_ip      string | null   ← source IP the target sees (for protocols that embed the client address)
 
 # tcp_starttls  (store_as)
 resp.upgraded         bool            ← the handshake completed on the handle

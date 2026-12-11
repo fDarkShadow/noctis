@@ -3777,6 +3777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pop3-mock
 - general/pop3-cleartext-auth
 
+## poprelayd-mock
+- sendmail/CVE-2001-1075
+
 ## poptop-pptpd-mock
 - poptop/CVE-2003-0213
 
