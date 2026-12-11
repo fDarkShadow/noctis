@@ -163,6 +163,7 @@
   "bugtracker-net/CVE-2010-3188.yaml": "f37af97466ea28192a98cba4750e7c58e7fa38318c39a9d236c5ad4514319f65",
   "bugtracker-net/CVE-2010-3266-3267.yaml": "dd6ac82782d1e5061727e8bbab20413e20d0f701a84ebb63af3a04021b7fc89b",
   "bugzilla/CVE-2010-2756.yaml": "1a1da1bda5ae5bae4befd13189af20dbabe66d2636c4e02ec5da6a0d14541119",
+  "bugzilla/CVE-2012-4747.yaml": "bdd1aae38ca37ccb046f2e919afb6285c9fd4f2d183cb1f9dab16c910ffb8dd2",
   "burden/CVE-2013-7137.yaml": "caea4276c7d36e5f24586ddfc0731e7fed8e0fefa8f6aa28abd89ef8b23454b3",
   "butterfly-organizer/CVE-2008-6328.yaml": "d7c710ff5de27adf6d67392203af44e18fc6cee1e3c590997f41070660ed4752",
   "ca-arcserve-d2d/CVE-2011-3011.yaml": "8db84f5f78e3614cd6cdece126f71e3cd83505d6271994ca0635d271727599d7",
