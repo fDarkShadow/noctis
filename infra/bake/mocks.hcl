@@ -1423,6 +1423,7 @@ group "default" {
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "superset-mock",
+    "surgeldap-mock",
     "suse-sdbsearch-mock",
     "sybase-easerver-mock",
     "symantec-epm-mock",
@@ -14415,6 +14416,15 @@ target "superset-mock" {
   context    = "../docker/superset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/superset-mock:${variant}"]
+}
+
+target "surgeldap-mock" {
+  name       = "surgeldap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgeldap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgeldap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "suse-sdbsearch-mock" {
