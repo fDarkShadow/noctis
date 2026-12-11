@@ -972,6 +972,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## direct-news-mock
 - direct-news/CVE-2010-1342
 
+## directory-listing-mock
+- general/directory-listing
+
 ## directory-manager-mock
 - directory-manager/CVE-2001-1020
 
