@@ -1,0 +1,123 @@
+# thttpd / mini_httpd terminal escape sequences in the access log — CVE-2009-4490, CVE-2009-4491
+#
+# thttpd <= 2.25b and mini_httpd <= 1.19 write the request line and the
+# User-Agent into their log file without removing control characters, so a
+# request carrying terminal escape sequences injects them into the log: when
+# an administrator reads the log in a terminal emulator, the sequences are
+# interpreted and can run commands on the administrator's side.
+#
+# Detection: version check only (QoD 70), on purpose. The only way to trigger
+# the bug is to write escape sequences into the server log, which would taint
+# the log an administrator reads; the exploit is also client-side (it fires in
+# the administrator's terminal), so there is no benign server reply that proves
+# it. The feed reads the Server: header of one plain GET / HTTP/1.0 request and
+# compares its version with the last vulnerable releases.
+#
+# Improvements over the source NASL: raw tcp_connect and only the header block
+# is searched (a page body quoting a banner is ignored); the thttpd version
+# letter (2.25b) is compared properly (2.25 < 2.25a < 2.25b < 2.26) instead of
+# as a string; the numbers are compared as numbers (2.5 vs 2.25, 1.9 vs 1.19).
+#
+# CVSS: the CVEs have no NVD v3 score; v2 base score 5.0 used.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/minihttpd_and_thttpd_webserver_37714.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.100447, GPL-2.0-only).
+uid: 10a9df2f-f467-4d37-a4ce-db62a35377b0
+name: "thttpd <= 2.25b / mini_httpd <= 1.19 Terminal Escape Sequence in Logs (CVE-2009-4490, CVE-2009-4491)"
+description: |
+  Tests thttpd and mini_httpd for the log injection of terminal escape
+  sequences. Both servers write request data to their log file without
+  removing control characters, so an attacker can plant escape sequences that a
+  terminal emulator interprets when an administrator views the log (thttpd
+  2.25b and earlier, mini_httpd 1.19 and earlier).
+
+  The test sends one plain GET / HTTP/1.0 request (over TLS on HTTPS services),
+  reads the Server: response header and reports the host when it advertises
+  thttpd 2.25b or older, or mini_httpd 1.19 or older. Later versions and other
+  servers are not reported. This is a version check on purpose: the bug only
+  shows in the administrator's terminal, and proving it would mean writing
+  escape sequences into the server log, so no exploit is ever sent.
+cves: [CVE-2009-4490, CVE-2009-4491]
+cvss: 5.0
+severity: medium
+category: rce
+confidence_base: 0.30
+tags: [thttpd, mini_httpd, acme, log-injection, terminal-escape, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-4490"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-4491"
+  - "https://www.securityfocus.com/bid/37714"
+  # OpenVAS/Greenbone NASL 2010/minihttpd_and_thttpd_webserver_37714.nasl (GPL-2.0-only)
+
+steps:
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: resp
+
+  # Every Server: header of the header block; thttpd/mini_httpd version compared
+  # part by part with the last vulnerable release.
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      let out = #{ vulnerable: false, product: "", version: "", server: "" };
+      if type_of(resp.banner) == "string" {
+        let head = resp.banner;
+        let cut = stridx(head, "\r\n\r\n");
+        if cut < 0 { cut = stridx(head, "\n\n"); }
+        if cut >= 0 { head = substr(head, 0, cut); }
+        for raw in split(head, "\n") {
+          if out.vulnerable { break; }
+          let line = eregmatch("^server:[ \\t]*([^\\r]*)", raw, true);
+          if line.len() < 2 { continue; }
+          let t = eregmatch("^thttpd/([0-9]{1,4})\\.([0-9]{1,4})([a-z]?)", line[1], true);
+          if t.len() >= 4 {
+            let maj = int(t[1]);
+            let min = int(t[2]);
+            let letter = if t[3] == "" { 0 } else { ord(t[3]) };
+            // vulnerable: <= 2.25b
+            let vuln = maj < 2 || (maj == 2 && (min < 25 || (min == 25 && letter <= ord("b"))));
+            if vuln {
+              out.vulnerable = true;
+              out.product = "thttpd";
+              out.version = t[1] + "." + t[2] + t[3];
+              out.server = line[1];
+            }
+            continue;
+          }
+          let m = eregmatch("^mini_httpd/([0-9]{1,4})\\.([0-9]{1,4})", line[1], true);
+          if m.len() >= 3 {
+            let maj = int(m[1]);
+            let min = int(m[2]);
+            // vulnerable: <= 1.19
+            if maj < 1 || (maj == 1 && min <= 19) {
+              out.vulnerable = true;
+              out.product = "mini_httpd";
+              out.version = m[1] + "." + m[2];
+              out.server = line[1];
+            }
+          }
+        }
+      }
+      out
+
+  - id: vulnerable_version
+    action: match
+    condition: "ver.vulnerable == true"
+    source: ver.version
+    pattern: "^[0-9]"
+    on_match:
+      stop: true
+      finding:
+        title: "thttpd / mini_httpd Terminal Escape Sequence in Logs (CVE-2009-4490, CVE-2009-4491)"
+        description: "The Server header advertises a thttpd release up to 2.25b or a mini_httpd release up to 1.19, which write request data to their log without removing terminal escape sequences. Escape sequences planted in a request run in the terminal of an administrator who views the log."
+        remediation: "Upgrade thttpd to a release later than 2.25b and mini_httpd to a release later than 1.19, or filter control characters out of the logs before viewing them in a terminal."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "Server header '{{ver.server}}': {{ver.product}} {{ver.version}} is within the vulnerable range (log injection; not triggered, it would taint the server log)."

@@ -208,6 +208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-0661-mock
 - apache-httpd/CVE-2002-0661
 
+## apache-httpd-3368-mock
+- apache-httpd/CVE-2011-3368
+
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
@@ -474,6 +477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 
+## ca-arcserve-d2d-3011-mock
+- ca-arcserve-d2d/CVE-2011-3011
+
 ## ca-license-mock
 - ca-license/CVE-2005-0581
 
@@ -667,6 +673,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
+
+## cogent-datahub-mock
+- cogent-datahub/CVE-2011-3500
 
 ## cohu-camera-mock
 - cohu/CVE-2017-8860
@@ -1039,6 +1048,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-1960-mock
 - dokuwiki/CVE-2009-1960
 
+## dokuwiki-3727-mock
+- dokuwiki/CVE-2011-3727
+
 ## dolibarr-mock
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
@@ -1057,6 +1069,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dotnetnuke-mock
 - dotnetnuke/CVE-2017-9822
+
+## dotproject-3729-mock
+- dotproject/CVE-2011-3729
 
 ## douran-portal-mock
 - douran-portal/CVE-2011-1569
@@ -1318,6 +1333,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## finger-mock
 - general/CVE-1999-0197
+- general/CVE-1999-0259
 - general/finger-exposed
 
 ## fishcart-mock
@@ -3291,6 +3307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quest-kace-11138-mock
 - kace/CVE-2018-11138
 
+## quest-kace-4046-mock
+- kace/CVE-2011-4046
+
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
@@ -3893,6 +3912,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
+
+## thttpd-4490-mock
+- thttpd/thttpd-mini-httpd-log-escape
 
 ## thttpd-mock
 - thttpd/CVE-2000-0900
