@@ -422,6 +422,7 @@ group "default" {
     "ez-blog-mock",
     "ezcontents-mock",
     "ezpublish-mock",
+    "f-secure-policy-manager-1102-mock",
     "f3site-mock",
     "family-connections-mock",
     "feng-office-mock",
@@ -5240,6 +5241,15 @@ target "ezpublish-mock" {
   context    = "../docker/ezpublish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezpublish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "f-secure-policy-manager-1102-mock" {
+  name       = "f-secure-policy-manager-1102-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/f-secure-policy-manager-1102-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/f-secure-policy-manager-1102-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
