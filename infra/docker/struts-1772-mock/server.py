@@ -43,6 +43,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if MODE in ("vuln", "vuln_devmode") and path.startswith(BASE + "/") and path.endswith(".action"):
             name = path[len(BASE) + 1:-len(".action")]
+            if "/" in name:  # a ROOT deployment has no sub-directories
+                self._send(404, "<html><body><h1>HTTP Status 404</h1></body></html>")
+                return
             shown = name if MODE == "vuln" else esc(name)
             self._send(404, (
                 "<html><head><title>Struts Problem Report</title></head><body>"
