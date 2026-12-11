@@ -3478,6 +3478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## risearch-mock
 - risearch/CVE-2004-2061
 
+## rockmongo-mock
+- rockmongo/CVE-2013-5108
+
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
 
