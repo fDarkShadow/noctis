@@ -504,6 +504,7 @@
   "exponent-cms/CVE-2013-3295.yaml": "562f33e774b98ee9f3d893d2db7bf01b3bbf3d62ee970f90cb0d2d218cdd0ca8",
   "exponent-cms/CVE-2016-9284.yaml": "d95952adb3cb9bada5be2621a3aa58b8310ae4c10bc72a81428fb86a0bd2b49f",
   "exponent-cms/CVE-2017-5879.yaml": "0a4bcab51204ddc9dce0e940f74de66c1e725f4d3f7f1b0ff31e90dffba94eef",
+  "extent-rbs/CVE-2000-1036.yaml": "6a143164c250db15b57a740677f78febdd22371d68e8d6232e3d160a99a79e17",
   "extropia-webstore/CVE-2000-1005.yaml": "1163183ee223da496f0b4fd748a5b0475b50b99f92a6d8d35ae3c6534c3e578b",
   "eyeos/CVE-2006-0636.yaml": "101ae1da5a27646be200802e1093cb294f71c7ac1341fa2bd857360706795380",
   "eyeos/CVE-2011-3737.yaml": "7f10b70d9ff1fc88e6048a0fd63f954ef53b8773fc55f8f1d52655cf1763010b",
