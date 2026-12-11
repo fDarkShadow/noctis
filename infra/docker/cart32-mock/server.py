@@ -4,7 +4,7 @@
 <CART32_DIR>/cart32.exe/GetLatestBuilds?cart32=<v> and the same under c32web.exe
 (CART32_DIR defaults to /cgi-bin).
 CART32_MODE=vuln: the cart32 value is printed in the page as sent (URL-decoded, unescaped).
-patched: the value is HTML-escaped. reflect: the raw (percent-encoded) query string is
+patched: the value is HTML-escaped. reflect: the raw (percent-encoded) and decoded query string is
 echoed instead, as a page that prints the request line would. Anything else: 404.
 """
 import html
@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "vuln":
             shown = val
         elif MODE == "reflect":
-            shown = u.query
+            shown = u.query + " " + urllib.parse.unquote(u.query)
         else:
             shown = html.escape(val)
         self._send(200, "<html><body><h1>Cart32 latest builds</h1><p>No build found for: %s</p></body></html>" % shown)

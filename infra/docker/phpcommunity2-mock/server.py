@@ -96,7 +96,7 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "vuln":
             shown = msg
         elif MODE == "reflect":
-            shown = raw
+            shown = raw + " " + urllib.parse.unquote(raw)
         else:
             shown = msg.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         self._send(200, "<html><title>phpCommunity 2</title><body><form>Login</form><p>%s</p></body></html>" % shown)

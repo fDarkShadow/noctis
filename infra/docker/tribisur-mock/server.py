@@ -5,6 +5,7 @@ TRIBISUR_MODE:
   vuln          hayoo include reads /etc/passwd (QoD 75).
   vuln_version  traversal blocked, scripts.php shows //v2.1 (QoD 70).
   patched       traversal blocked, scripts.php shows //v2.2 (clean).
+  honeypot      every request returns passwd text (blanket responder; control request catches it; clean).
   decoy         no TRIBISUR name, //v2.1 marker, no include (product gate; clean).
 """
 import os
@@ -32,6 +33,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, _, query = self.path.partition("?")
+        if MODE == "honeypot":
+            return self._send(200, "<html><body>" + PASSWD + "</body></html>")
         for d in DIRS:
             if path == d + "/modules/hayoo/index.php":
                 if MODE == "vuln" and "../" in query and "etc/passwd" in query:
