@@ -1778,6 +1778,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## humax-hg100r-mock
 - humax/humax-hg100r-gatewaysettings-download
 
+## hybris-mock
+- hybris/CVE-2014-8871
+
 ## iball-baton-mock
 - iball/iball-baton-password-cgi-auth-bypass
 

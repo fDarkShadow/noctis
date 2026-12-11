@@ -561,6 +561,7 @@ group "default" {
     "hugegraph-mock",
     "hughes-modem-mock",
     "humax-hg100r-mock",
+    "hybris-mock",
     "iball-baton-mock",
     "ibill-pm-mock",
     "ibm-clearquest-mock",
@@ -6549,6 +6550,15 @@ target "humax-hg100r-mock" {
   context    = "../docker/humax-hg100r-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/humax-hg100r-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hybris-mock" {
+  name       = "hybris-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hybris-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hybris-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
