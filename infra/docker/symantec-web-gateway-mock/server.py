@@ -32,6 +32,11 @@ CVE-2012-0297 / CVE-2012-0299 (access-log poisoning via /spywall/releasenotes.ph
            output, i.e. runs the poisoned log as PHP.
   patched  relfile holding ".." is rejected (403); nothing is logged or included.
 
+CVE-2012-0298 (releasenotes.php `relfile` traversal to /etc/passwd):
+  vuln          serves the canned passwd when the traversal resolves to it.
+  lfi_honeypot  serves the passwd content whatever `relfile` holds (FP trap).
+  patched       relfile holding ".." is rejected (403).
+
 CVE-2013-5013 (/spywall/blacklist.php, reflected XSS in operand[]):
   vuln     prints the operand[] value verbatim inside a single-quoted attribute,
            so a `'><script>..</script>` payload breaks out unencoded.
@@ -218,11 +223,19 @@ class Handler(BaseHTTPRequestHandler):
             k, _, v = kv.partition("=")
             params[unquote(k)] = unquote(v)
         relfile = params.get("relfile", "")
+        if MODE == "lfi_honeypot":
+            # FP trap for CVE-2012-0298: passwd content whatever relfile holds.
+            self._send(200, PASSWD, "text/plain")
+            return
         if MODE == "patched":
             if ".." in relfile:
                 self._send(403, "Access denied.", "text/plain")
                 return
             self._send(200, "<html><body><h1>Release Notes</h1></body></html>")
+            return
+        # CVE-2012-0298: an unfiltered traversal to /etc/passwd is read as-is.
+        if MODE == "vuln" and ".." in relfile and os.path.normpath("/var/www/html/spywall/" + relfile) == "/etc/passwd":
+            self._send(200, PASSWD, "text/plain")
             return
         if ".." not in relfile or not relfile.rstrip("/").endswith("access_log"):
             self._send(200, "<br />\n<b>Warning</b>: include(%s): failed to open stream: "
