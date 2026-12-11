@@ -757,6 +757,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
 
+## concrete5-mock
+- concrete5/CVE-2014-5107
+
 ## confluence-26084-mock
 - confluence/CVE-2021-26084
 
