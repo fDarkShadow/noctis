@@ -431,6 +431,7 @@
   "exponent-cms/CVE-2016-9284.yaml": "d95952adb3cb9bada5be2621a3aa58b8310ae4c10bc72a81428fb86a0bd2b49f",
   "exponent-cms/CVE-2017-5879.yaml": "0a4bcab51204ddc9dce0e940f74de66c1e725f4d3f7f1b0ff31e90dffba94eef",
   "eyeos/CVE-2006-0636.yaml": "101ae1da5a27646be200802e1093cb294f71c7ac1341fa2bd857360706795380",
+  "eyeos/CVE-2011-3737.yaml": "7b5144c82be7977d0e4aa2b2566165fd7e9dc3933a96dd7a7f27aec32675aa9c",
   "eyesofnetwork/CVE-2017-1000060.yaml": "d07c6b61ddc3f37dbc101fedf1704da9b40e123935479cb74fb6934e45500966",
   "eyesofnetwork/CVE-2020-8656.yaml": "9ad7cefb7b86a566fc59ab54a1158e7019a51aa7d54141f4e61ef96d7b502ee2",
   "eyesofnetwork/CVE-2020-8657.yaml": "3f628e62cbc5cbfc4a32f991a6c08ae75ee8bd02a3fcfd061f5bd28513757c75",
