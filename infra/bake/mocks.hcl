@@ -1369,6 +1369,7 @@ group "default" {
     "tp-link-mock",
     "tp-link-wr841n-mock",
     "trac-mock",
+    "trane-tracer-0870-mock",
     "trend-micro-officescan-mock",
     "tribisur-mock",
     "trombinoscope-mock",
@@ -13785,6 +13786,15 @@ target "trac-mock" {
   context    = "../docker/trac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trac-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trane-tracer-0870-mock" {
+  name       = "trane-tracer-0870-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trane-tracer-0870-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trane-tracer-0870-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -4306,6 +4306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trac-mock
 - trac/CVE-2005-3980
 
+## trane-tracer-0870-mock
+- trane-tracer/CVE-2016-0870
+
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
 
