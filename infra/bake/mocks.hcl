@@ -759,6 +759,7 @@ group "default" {
     "mobileiron-mock",
     "modx-mock",
     "moinmoin-mock",
+    "mojolicious-mock",
     "mongodb-mock",
     "mongoose-4535-mock",
     "monkey-httpd-mock",
@@ -8240,6 +8241,15 @@ target "moinmoin-mock" {
   context    = "../docker/moinmoin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moinmoin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mojolicious-mock" {
+  name       = "mojolicious-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mojolicious-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mojolicious-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
