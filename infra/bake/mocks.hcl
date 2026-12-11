@@ -785,6 +785,7 @@ group "default" {
     "log4shell-45046-mock",
     "log4shell-mock",
     "logrover-mock",
+    "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3154-mock",
     "lotus-domino-mock",
@@ -875,6 +876,7 @@ group "default" {
     "modx-mock",
     "moinmoin-mock",
     "mojolicious-mock",
+    "mondosearch-mock",
     "mongodb-mock",
     "mongoose-4535-mock",
     "monkey-httpd-mock",
@@ -908,6 +910,7 @@ group "default" {
     "myevent-mock",
     "mymsg-mock",
     "myre-mock",
+    "myserver-2516-mock",
     "myserver-mock",
     "mysql-mock",
     "mysqldumper-mock",
@@ -966,6 +969,7 @@ group "default" {
     "novell-groupwise-1195-mock",
     "novell-groupwise-mock",
     "novell-netbasic-1417-mock",
+    "novell-netware-1210-mock",
     "novell-netware-perl-mock",
     "novell-web-server-nds-mock",
     "novell-zam-mock",
@@ -8692,6 +8696,15 @@ target "logrover-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lotus-domino-0009-mock" {
+  name       = "lotus-domino-0009-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotus-domino-0009-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotus-domino-0009-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lotus-domino-1567-mock" {
   name       = "lotus-domino-1567-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9498,6 +9511,15 @@ target "mojolicious-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mondosearch-mock" {
+  name       = "mondosearch-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mondosearch-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mondosearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mongodb-mock" {
   name       = "mongodb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9788,6 +9810,15 @@ target "myre-mock" {
   context    = "../docker/myre-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myre-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myserver-2516-mock" {
+  name       = "myserver-2516-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myserver-2516-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myserver-2516-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10302,6 +10333,15 @@ target "novell-netbasic-1417-mock" {
   context    = "../docker/novell-netbasic-1417-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-netbasic-1417-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-netware-1210-mock" {
+  name       = "novell-netware-1210-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-netware-1210-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-netware-1210-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

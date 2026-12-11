@@ -2472,6 +2472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logrover-mock
 - logrover/CVE-2009-3532
 
+## lotus-domino-0009-mock
+- lotus-domino/CVE-2001-0009
+
 ## lotus-domino-1567-mock
 - lotus-domino/CVE-2001-1567
 
@@ -2743,6 +2746,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mojolicious-mock
 - mojolicious/CVE-2011-1589
 
+## mondosearch-mock
+- mondosearch/CVE-2002-1528
+
 ## mongodb-mock
 - general/mongodb-unauth
 
@@ -2847,6 +2853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## myre-mock
 - myre/CVE-2011-3393
+
+## myserver-2516-mock
+- myserver/CVE-2004-2516
 
 ## myserver-mock
 - myserver/myserver-dirlist-xss
@@ -3027,6 +3036,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novell-netbasic-1417-mock
 - novell-netware/CVE-2002-1417
+
+## novell-netware-1210-mock
+- novell-netware/CVE-2000-1210
 
 ## novell-netware-perl-mock
 - novell-netware/CVE-2002-1436
