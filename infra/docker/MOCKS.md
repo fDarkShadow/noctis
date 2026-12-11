@@ -703,6 +703,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
 
+## codoforum-mock
+- codoforum/CVE-2014-9261
+
 ## cogent-datahub-mock
 - cogent-datahub/CVE-2011-3500
 
