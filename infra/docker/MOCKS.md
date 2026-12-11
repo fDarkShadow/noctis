@@ -765,6 +765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldcalendar-mock
 - coldcalendar/CVE-2010-4910
 
+## coldfusion-0538-mock
+- coldfusion/CVE-2000-0538
+
 ## coldfusion-1469-mock
 - coldfusion/CVE-2003-1469
 
