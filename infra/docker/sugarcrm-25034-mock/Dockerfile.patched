@@ -1,3 +1,0 @@
-FROM noctis/py-mock-base:latest
-COPY server.py /app/server.py
-ENV SUGAR_VERSION=6.5.24
