@@ -1198,6 +1198,7 @@ group "default" {
     "poll-it-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
+    "poprelayd-mock",
     "poptop-pptpd-mock",
     "portainer-mock",
     "posh-mock",
@@ -12395,6 +12396,15 @@ target "pop3-mock" {
   context    = "../docker/pop3-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pop3-mock:${variant}"]
+}
+
+target "poprelayd-mock" {
+  name       = "poprelayd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/poprelayd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/poprelayd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "poptop-pptpd-mock" {
