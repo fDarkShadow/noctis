@@ -4671,6 +4671,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vtls-virtua-mock
 - vtls-virtua/CVE-2014-2081
 
+## vwebserver-mock
+- vwebserver/asp-php-source-space-disclosure
+
 ## vxworks-wdb-mock
 - vxworks/CVE-2010-2965
 

@@ -1487,6 +1487,7 @@ group "default" {
     "vtiger-crm-4867-mock",
     "vtiger-crm-mock",
     "vtls-virtua-mock",
+    "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-mock",
     "wago-758-mock",
@@ -14910,6 +14911,15 @@ target "vtls-virtua-mock" {
   context    = "../docker/vtls-virtua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtls-virtua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vwebserver-mock" {
+  name       = "vwebserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vwebserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vwebserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
