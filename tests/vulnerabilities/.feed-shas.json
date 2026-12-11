@@ -358,6 +358,7 @@
   "dlink-dir8xx/CVE-2019-17507.yaml": "f20cd5718f6889fa8ca80590e8cacd872a5d7de567116a5f9cf632d4ae1e20ac",
   "dlink-dir8xx/CVE-2019-9123.yaml": "bd56b1658d0ccdfc294875f046e8e14c8229c4ced32d6ba6fe1bd073cc7db23b",
   "dlink-dir8xx/CVE-2019-9126.yaml": "6b8b8b4db46d39f3806d4e6e2adb71d248a0e5ae9d4a0f27c865696e28135ddd",
+  "dlink-dir8xx/CVE-2020-15894.yaml": "2fb23c21dfbe9e7cb153d8e63a65658d6afc5fd259cf7228f8655249f06e2b6b",
   "dlink-dir8xx/CVE-2023-26613.yaml": "8d8e8f71e24215ae33737c46e97b95c58bd5f30568df14d7eebcce99cc3165de",
   "dlink-dns320/CVE-2019-16057.yaml": "5f31bf335a5d2199cbb244b08001637abe700c982d4014b81574688b66dbd468",
   "dlink-dns320/CVE-2020-25506.yaml": "aa5bb6cb067aa3630ddecd53e35c566e87a009cabc6c3377dfab5b908bc8946c",
