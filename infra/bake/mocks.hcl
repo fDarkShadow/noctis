@@ -4,6 +4,7 @@
 group "default" {
   targets = [
     "11in1-mock",
+    "3com-nbx-1977-mock",
     "4images-mock",
     "a-blog-mock",
     "a4desk-event-calendar-mock",
@@ -1651,6 +1652,15 @@ target "11in1-mock" {
   context    = "../docker/11in1-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/11in1-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "3com-nbx-1977-mock" {
+  name       = "3com-nbx-1977-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/3com-nbx-1977-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/3com-nbx-1977-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
