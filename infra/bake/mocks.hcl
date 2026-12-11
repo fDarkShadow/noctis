@@ -543,6 +543,7 @@ group "default" {
     "ipmi-mock",
     "irokez-cms-mock",
     "iscripts-autohoster-mock",
+    "ispworker-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
     "ivanti-epm-mock",
@@ -6263,6 +6264,15 @@ target "iscripts-autohoster-mock" {
   context    = "../docker/iscripts-autohoster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iscripts-autohoster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ispworker-mock" {
+  name       = "ispworker-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ispworker-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ispworker-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

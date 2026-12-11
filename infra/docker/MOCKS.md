@@ -1721,6 +1721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iscripts-autohoster-mock
 - iscripts-autohoster/CVE-2013-7190
 
+## ispworker-mock
+- ispworker/CVE-2007-5813
+
 ## ivanti-csa-44529-mock
 - ivanti-csa/CVE-2021-44529
 
