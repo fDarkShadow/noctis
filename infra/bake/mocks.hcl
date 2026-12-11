@@ -658,6 +658,7 @@ group "default" {
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-mock",
+    "litespeed-2333-mock",
     "littlephpgallery-mock",
     "livelycart-mock",
     "livewire-mock",
@@ -7308,6 +7309,15 @@ target "linksys-mock" {
   context    = "../docker/linksys-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "litespeed-2333-mock" {
+  name       = "litespeed-2333-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/litespeed-2333-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/litespeed-2333-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
