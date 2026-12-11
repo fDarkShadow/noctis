@@ -1471,6 +1471,7 @@ group "default" {
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
     "wp-duplicator-17207-mock",
+    "wp-easycart-4942-mock",
     "wp-file-manager-25213-mock",
     "wp-forum-server-1047-mock",
     "wp-gde-mock",
@@ -14670,6 +14671,15 @@ target "wp-duplicator-17207-mock" {
   context    = "../docker/wp-duplicator-17207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-duplicator-17207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-easycart-4942-mock" {
+  name       = "wp-easycart-4942-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-easycart-4942-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-easycart-4942-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
