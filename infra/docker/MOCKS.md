@@ -276,6 +276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atlassian-crowd-2926-mock
 - atlassian-crowd/CVE-2012-2926
 
+## atlassian-crowd-3925-mock
+- atlassian-crowd/CVE-2013-3925
+
 ## atomcms-mock
 - atomcms/CVE-2014-4852
 
