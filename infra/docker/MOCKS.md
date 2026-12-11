@@ -473,6 +473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## browsercrm-mock
 - browsercrm/CVE-2011-5214
 
+## bscw-mock
+- bscw/CVE-2014-2301
+
 ## buffalo-20090-mock
 - buffalo/CVE-2021-20090
 
