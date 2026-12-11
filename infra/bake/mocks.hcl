@@ -791,6 +791,7 @@ group "default" {
     "microsoft-iis-w3who-mock",
     "microsoft-omi-38647-mock",
     "microsoft-ssrs-mock",
+    "miele-pst10-mock",
     "mikrotik-winbox-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
@@ -8623,6 +8624,15 @@ target "microsoft-ssrs-mock" {
   context    = "../docker/microsoft-ssrs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-ssrs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "miele-pst10-mock" {
+  name       = "miele-pst10-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/miele-pst10-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/miele-pst10-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
