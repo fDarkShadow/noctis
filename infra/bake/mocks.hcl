@@ -904,6 +904,7 @@ group "default" {
     "papercut-27350-mock",
     "papercut-mock",
     "particle-wiki-mock",
+    "passwiki-mock",
     "password-protect-mock",
     "payara-mock",
     "pbboard-mock",
@@ -9485,6 +9486,15 @@ target "particle-wiki-mock" {
   context    = "../docker/particle-wiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/particle-wiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "passwiki-mock" {
+  name       = "passwiki-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/passwiki-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/passwiki-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

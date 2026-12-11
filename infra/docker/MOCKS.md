@@ -2845,6 +2845,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## particle-wiki-mock
 - particle-wiki/CVE-2006-2861
 
+## passwiki-mock
+- passwiki/CVE-2008-6423
+
 ## password-protect-mock
 - password-protect/CVE-2004-1647
 
