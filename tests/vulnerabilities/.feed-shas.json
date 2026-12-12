@@ -173,6 +173,7 @@
   "bizdb/CVE-2000-0287.yaml": "e993407865b771fd99e502560b55b5c0cdc5ef5f95afd0da91dbe0886cefebaa",
   "blackboard-newsboard/CVE-2004-1582.yaml": "8e806a868880ccaa50bea90380bc34bb69ee2929f37dad469eb5439f64c3862c",
   "blackjumbodog/CVE-2004-1439.yaml": "986bdf0c431234bfa4985c9da598affe00c4dd14d1f63c0bc2cc77a2324cd420",
+  "blob-blog/CVE-2009-3594.yaml": "dedda656f2d3ce18768a2dc44fca36b6bd31b2c7e5bb2c4427c382b88e95fa1b",
   "blogengine/CVE-2013-6953.yaml": "4e6c82acd9a5c12480eb91b466aa627599292c1b6e2517ba038c1f15b62a737d",
   "bloggeruniverse/CVE-2009-5090.yaml": "061777c57254fd75c5103c21786ef1a5b127c065c1e57c83e3910595ba6e696b",
   "bluedragon/CVE-2014-5370.yaml": "1668d0813edd80b7c76bdae1efda0e096a456f40c146af49a4d7742c33f613b0",
