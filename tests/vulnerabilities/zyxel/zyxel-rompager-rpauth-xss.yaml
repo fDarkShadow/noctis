@@ -1,0 +1,126 @@
+# ZyXEL ADSL routers (RomPager web server, e.g. P660RT2 EE) — /Forms/rpAuth_1 reflected XSS (no CVE)
+#
+# The RomPager based administration interface of several ZyXEL ADSL routers prints the query string of a failed
+# /Forms/rpAuth_1 request into its "Message" error page without encoding, so a script tag in the query comes back
+# verbatim.
+#
+# Detection (QoD 75):
+#   1. GET / must answer with a "Server: RomPager" header.
+#   2. GET /Forms/rpAuth_1?=%3Cscript%3Enoctis-<token>%3C/script%3E (an empty parameter name, as in the source
+#      plugin, with a random token) must show the script tag verbatim and the "> Message <" error marker.
+#   3. Witness: the same query on a path that does not exist must NOT come back, so a server that echoes the
+#      query on every path is not reported.
+# Read-only: nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_zyxel_router_multiple_vuln.nasl. Improvement over the NASL: a random
+# token replaces the fixed onload payload and a witness request rules out echoing servers.
+uid: 8b3d6f1e-2a47-4c95-b0e8-71d5a9c32e64
+name: "ZyXEL ADSL router RomPager rpAuth_1 reflected XSS"
+description: |
+  /Forms/rpAuth_1 of the RomPager web interface found on ZyXEL ADSL routers prints the request query string in
+  its error page without HTML encoding, which allows reflected cross-site scripting against administrators who
+  follow a crafted link.
+
+  The check first requests the home page and continues only when the Server header names RomPager. It then
+  requests /Forms/rpAuth_1 with a script tag around a random token in the query and reports the vulnerability
+  when the response contains the tag unescaped together with the "> Message <" error marker. A second request
+  puts the same markup on a path that does not exist; a server that reflects it as well is simply echoing the
+  query and is not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [zyxel, rompager, router, adsl, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/exploits/33518"
+  # OpenVAS/Greenbone NASL 2014/gb_zyxel_router_multiple_vuln.nasl
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(5);
+      let m = "=%3Cscript%3Enoctis-" + t + "%3C/script%3E";
+      #{ tok: t, qs: m, tag: "<script>noctis-" + t + "</script>" }
+    store_as: q
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe_resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-wit
+    action: set_var
+    var_name: wit_resp
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: gate
+    action: script
+    code: |
+      let s = "";
+      if type_of(home.headers) == "map" && home.headers.contains("server") { s = home.headers["server"]; }
+      #{ ok: stridx(s, "RomPager") >= 0 }
+    store_as: gate
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/Forms/rpAuth_1?{{q.qs}}"
+    condition: "gate.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe_resp
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/noctis-{{q.tok}}?{{q.qs}}"
+    condition: 'gate.ok && type_of(probe_resp.body) == "string" && stridx(probe_resp.body, q.tag) >= 0 && stridx(probe_resp.body, "> Message <") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit_resp
+
+  - id: check
+    action: script
+    code: |
+      let l = if type_of(probe_resp.body) == "string" { probe_resp.body } else { "" };
+      let w = if type_of(wit_resp.body) == "string" { wit_resp.body } else { "" };
+      #{ ok: gate.ok && wit_resp.status > 0 && stridx(l, "> Message <") >= 0 && stridx(l, q.tag) >= 0 && stridx(w, q.tag) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "ZyXEL ADSL router RomPager rpAuth_1 reflected XSS"
+        description: "The query string of /Forms/rpAuth_1 came back in the router's error page as an unescaped script tag, while the same markup on a nonexistent path did not: the value is inserted into the HTML without encoding, so an attacker can run script in an administrator's browser by luring them to a crafted link."
+        remediation: "Update the router firmware to a release that encodes the request in its error pages, and keep the administration interface off untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "/Forms/rpAuth_1 with a script tag in the query reflected the tag unescaped; the same markup on a nonexistent path was not reflected"
+      stop: true
