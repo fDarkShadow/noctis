@@ -178,6 +178,7 @@ group "default" {
     "bitweaver-5192-mock",
     "bitweaver-mock",
     "bizdb-mock",
+    "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
     "blob-blog-mock",
@@ -3739,6 +3740,15 @@ target "bizdb-mock" {
   context    = "../docker/bizdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bizdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blackboard-lc3000-mock" {
+  name       = "blackboard-lc3000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackboard-lc3000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackboard-lc3000-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

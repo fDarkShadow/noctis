@@ -561,6 +561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bizdb-mock
 - bizdb/CVE-2000-0287
 
+## blackboard-lc3000-mock
+- blackboard-lc3000/default-telnet-password
+
 ## blackboard-newsboard-mock
 - blackboard-newsboard/CVE-2004-1582
 
