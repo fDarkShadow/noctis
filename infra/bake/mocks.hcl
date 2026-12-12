@@ -1601,6 +1601,7 @@ group "default" {
     "sgx-sp-3926-mock",
     "shareaza-mock",
     "sharepoint-0817-mock",
+    "sharp-mx-m850-mock",
     "shellshock-mock",
     "shopplus-mock",
     "sielco-winlog-mock",
@@ -16466,6 +16467,15 @@ target "sharepoint-0817-mock" {
   context    = "../docker/sharepoint-0817-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sharepoint-0817-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sharp-mx-m850-mock" {
+  name       = "sharp-mx-m850-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sharp-mx-m850-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sharp-mx-m850-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

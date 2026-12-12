@@ -5006,6 +5006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sharepoint-0817-mock
 - sharepoint/CVE-2010-0817
 
+## sharp-mx-m850-mock
+- sharp-mx/mx-m850-default-password
+
 ## shellshock-mock
 - shellshock/CVE-2014-6271
 
