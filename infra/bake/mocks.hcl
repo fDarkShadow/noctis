@@ -260,6 +260,7 @@ group "default" {
     "cisco-vpn3000-mock",
     "cisco-vsm-mock",
     "cisco-wsma-mock",
+    "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
     "citrusdb-mock",
     "civicrm-mock",
@@ -660,6 +661,7 @@ group "default" {
     "grandstream-telnet-mock",
     "graphite-mock",
     "gravityboardx-mock",
+    "greenbone-gos-25047-mock",
     "greenbone-gsad-mock",
     "greenbone-omp-mock",
     "gscripts-dns-tools-mock",
@@ -758,6 +760,7 @@ group "default" {
     "invohost-mock",
     "ion-p-mock",
     "ioserver-4680-mock",
+    "ipb-1578-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
     "irokez-cms-mock",
@@ -1911,6 +1914,7 @@ group "default" {
     "wordpress-3818-mock",
     "wordpress-4527-mock",
     "wordpress-4747-mock",
+    "wordpress-5151-mock",
     "wordpress-7241-mock",
     "wordpress-8584-mock",
     "wordpress-8801-mock",
@@ -4390,6 +4394,15 @@ target "cisco-wsma-mock" {
   context    = "../docker/cisco-wsma-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-wsma-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "citrix-nfuse-1157-mock" {
+  name       = "citrix-nfuse-1157-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-nfuse-1157-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-nfuse-1157-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7978,6 +7991,15 @@ target "gravityboardx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "greenbone-gos-25047-mock" {
+  name       = "greenbone-gos-25047-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenbone-gos-25047-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenbone-gos-25047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "greenbone-gsad-mock" {
   name       = "greenbone-gsad-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8850,6 +8872,15 @@ target "ioserver-4680-mock" {
   context    = "../docker/ioserver-4680-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ioserver-4680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ipb-1578-mock" {
+  name       = "ipb-1578-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipb-1578-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipb-1578-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19149,6 +19180,15 @@ target "wordpress-4747-mock" {
   context    = "../docker/wordpress-4747-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-4747-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-5151-mock" {
+  name       = "wordpress-5151-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-5151-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-5151-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

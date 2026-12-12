@@ -819,6 +819,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
 
+## citrix-nfuse-1157-mock
+- citrix-nfuse/CVE-2003-1157
+
 ## citrix-nfuse-mock
 - citrix-nfuse/CVE-2002-0504
 
@@ -2082,6 +2085,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
 
+## greenbone-gos-25047-mock
+- greenbone-gos/CVE-2019-25047
+
 ## greenbone-gsad-mock
 - greenbone/CVE-2018-25016
 
@@ -2383,6 +2389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
+
+## ipb-1578-mock
+- invision-power-board/CVE-2004-1578
 
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
@@ -5975,6 +5984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-4747-mock
 - wordpress/CVE-2010-4747
+
+## wordpress-5151-mock
+- wordpress/CVE-2015-5151
 
 ## wordpress-7241-mock
 - wordpress/CVE-2020-7241
