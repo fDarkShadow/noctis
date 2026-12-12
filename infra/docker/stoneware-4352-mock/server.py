@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         if parts.path == "/":
             self._send(200, "<html><head><title>Stoneware webNetwork</title></head>"
-                            "<body><h1>>Stoneware</h1></body></html>")
+                            "<body><h1>Stoneware</h1></body></html>")
         elif parts.path == "/community/calendar.jsp":
             ct = parse_qs(parts.query).get("calendarType", [""])[0]
             if MODE != "vuln":
