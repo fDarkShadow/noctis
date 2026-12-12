@@ -1464,6 +1464,7 @@ group "default" {
     "promotic-mock",
     "proquiz-mock",
     "psnews-1665-mock",
+    "psychostats-1417-mock",
     "ptzoptics-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
@@ -15194,6 +15195,15 @@ target "psnews-1665-mock" {
   context    = "../docker/psnews-1665-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/psnews-1665-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "psychostats-1417-mock" {
+  name       = "psychostats-1417-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/psychostats-1417-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/psychostats-1417-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
