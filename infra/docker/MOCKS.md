@@ -819,6 +819,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipbucket-2102-mock
 - clipbucket/CVE-2015-2102
 
+## clipbucket-4187-mock
+- clipbucket/CVE-2014-4187
+
 ## clipbucket-mock
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns

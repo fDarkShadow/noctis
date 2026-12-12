@@ -287,6 +287,7 @@
   "clever-copy/results-calendar-xss.yaml": "1fc742a83a9892432b4842654bd544e2bd44e90270ffc33259fced3c7978d8c2",
   "clicknet-cms/CVE-2009-2325.yaml": "3738d19a6d86f2294b6e710f8a2529d3a196f389c325f7b2edf898c49799f07d",
   "clipbucket/CVE-2012-5849.yaml": "0e5db1507a1de8a71ec2fdee31ec1f3d3a35818b78311dd8370f1f04a58b9c3b",
+  "clipbucket/CVE-2014-4187.yaml": "3ccfbc0e8ebc7f7405dc0611754f382bf68d2a00f502f3bc3da4d01caa421cba",
   "clipbucket/CVE-2015-2102.yaml": "6c3b34543fcd4435a3a00868bf0781bacbb1281a2c76092486549280cf4cb214",
   "clipbucket/clipbucket-multiple-vulns.yaml": "e1259490ba80ff5a07eba2942c8675a1ffcc094d9cab18b971d3b6aeef9096b6",
   "cms-faethon/CVE-2009-5094.yaml": "3415716c5ee0b2765c349166e5c97337b60e9a19a538ec795c86bb35548b1f4b",
