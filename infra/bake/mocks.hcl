@@ -1870,6 +1870,7 @@ group "default" {
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
+    "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-custom-pages-mock",
@@ -18683,6 +18684,15 @@ target "wp-cm-download-manager-mock" {
   context    = "../docker/wp-cm-download-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cm-download-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-contactme-4518-mock" {
+  name       = "wp-contactme-4518-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-contactme-4518-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-contactme-4518-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

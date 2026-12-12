@@ -5855,6 +5855,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-cm-download-manager-mock
 - wordpress/CVE-2014-8877
 
+## wp-contactme-4518-mock
+- wordpress/CVE-2014-4518
+
 ## wp-contus-video-gallery-mock
 - wordpress/CVE-2015-2065
 
