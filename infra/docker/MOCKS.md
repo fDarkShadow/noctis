@@ -3392,6 +3392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owls-mock
 - owls/CVE-2004-0302
 
+## owncloud-0201-mock
+- owncloud/CVE-2013-0201
+
 ## owncloud-2269-mock
 - owncloud/CVE-2012-2269
 
