@@ -6,8 +6,8 @@
 #
 # Detection (QoD 97):
 #   1. Connect and read the greeting: it must hold the "bsh %" prompt.
-#   2. Send the statement  print("NOCTIS" + (a*b));  (two random numbers). The reply must
-#      contain NOCTIS<a*b>: the product never appears in what we send, so only an interpreter
+#   2. Send the statement  print("NOCTIS" + (a+b));  (two random numbers). The reply must
+#      contain NOCTIS<a+b>: the sum never appears in what we send, so only an interpreter
 #      that evaluated the statement can print it. Nothing runs on the host and nothing is written.
 #
 # Ported from OpenVAS/Greenbone NVT 2018/patniemeyer/gb_beanshell_rce_telnet.nasl
@@ -22,8 +22,8 @@ description: |
   reach the port can run code as the Java process.
 
   This check connects to the port (default 1337), requires the "bsh %" prompt, sends a print
-  statement that outputs the product of two random numbers and reports the vulnerability when the
-  product is returned, which only an evaluating interpreter can produce. No operating system command
+  statement that outputs the sum of two random numbers and reports the vulnerability when the
+  sum is returned, which only an evaluating interpreter can produce. No operating system command
   is run.
 cves: []
 severity: critical
@@ -42,9 +42,9 @@ steps:
   - id: gen
     action: script
     code: |
-      let a = rand_int(10000, 99999);
-      let b = rand_int(10000, 99999);
-      #{ cmd: "print(\"NOCTIS\" + (" + a + "*" + b + "));\n", marker: "NOCTIS" + (a * b) }
+      let a = rand_int(100000, 999999);
+      let b = rand_int(100000, 999999);
+      #{ cmd: "print(\"NOCTIS\" + (" + a + "+" + b + "));\n", marker: "NOCTIS" + (a + b) }
     store_as: q
 
   - id: init-conn
@@ -95,5 +95,5 @@ steps:
         remediation: "Do not run BeanShell in remote server mode on a reachable interface; bind it to localhost or remove it, and firewall the port."
         confidence_delta: 0.65
         qod: 97
-        evidence: "Port {{port}}: after the bsh % prompt, print(\"NOCTIS\" + (a*b)) returned {{q.marker}}"
+        evidence: "Port {{port}}: after the bsh % prompt, print(\"NOCTIS\" + (a+b)) returned {{q.marker}}"
       stop: true
