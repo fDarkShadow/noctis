@@ -660,6 +660,7 @@ group "default" {
     "ganglia-0275-mock",
     "ganglia-3448-mock",
     "ganglia-6395-mock",
+    "garrettcom-getsysteminformation-mock",
     "gate-one-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
@@ -8141,6 +8142,15 @@ target "ganglia-6395-mock" {
   context    = "../docker/ganglia-6395-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ganglia-6395-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "garrettcom-getsysteminformation-mock" {
+  name       = "garrettcom-getsysteminformation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/garrettcom-getsysteminformation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/garrettcom-getsysteminformation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
