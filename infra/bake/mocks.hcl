@@ -1201,6 +1201,7 @@ group "default" {
     "photopost-mock",
     "php-address-book-mock",
     "php-bible-search-mock",
+    "php-booking-calendar-5045-mock",
     "php-calendar-mock",
     "php-cgi-1823-mock",
     "php-cgi-2029-mock",
@@ -12607,6 +12608,15 @@ target "php-bible-search-mock" {
   context    = "../docker/php-bible-search-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-bible-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-booking-calendar-5045-mock" {
+  name       = "php-booking-calendar-5045-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-booking-calendar-5045-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-booking-calendar-5045-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
