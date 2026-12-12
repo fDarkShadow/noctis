@@ -600,6 +600,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
+## breach-3587-mock
+- general/CVE-2013-3587
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
@@ -1183,6 +1186,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dbman-mock
 - dbman/CVE-2000-0381
+
+## dcp-portal-2511-mock
+- dcp-portal/CVE-2004-2511
 
 ## dcshop-mock
 - dcshop/CVE-2001-0821
@@ -2081,6 +2087,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## google-doc-embedder-4915-mock
 - wordpress/CVE-2012-4915
 
+## goollery-2246-mock
+- goollery/CVE-2004-2246
+
 ## gosmart-mock
 - gosmart/CVE-2004-1588
 - gosmart/CVE-2004-1589
@@ -2109,8 +2118,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greenbone-omp-mock
 - greenbone/CVE-2013-6765
 
+## greymatter-2816-mock
+- greymatter/CVE-2005-2816
+
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
+
+## guppy-2853-mock
+- guppy/CVE-2005-2853
 
 ## ha-bridge-mock
 - ha-bridge/CVE-2018-12923
@@ -2169,6 +2184,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## horde-0932-mock
 - horde/CVE-2009-0932
+
+## horde-2741-mock
+- horde/CVE-2004-2741
 
 ## horde-3077-mock
 - horde/CVE-2010-3077
@@ -2487,6 +2505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
+## jaws-1800-mock
+- jaws/CVE-2005-1800
+
 ## jaws-2179-mock
 - jaws/CVE-2005-2179
 
@@ -2692,6 +2713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jrun-mock
 - jrun/jrun-sample-files
 
+## jshop-2084-mock
+- jshop/CVE-2004-2084
+
 ## juniper-junos-mock
 - juniper-junos/CVE-2023-36845
 
@@ -2857,6 +2881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-17411-mock
 - linksys/CVE-2017-17411
 
+## linksys-camera-2508-mock
+- linksys/CVE-2004-2508
+
 ## linksys-mock
 - linksys/CVE-2013-5122
 
@@ -2918,6 +2945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotus-domino-1567-mock
 - lotus-domino/CVE-2001-1567
 
+## lotus-domino-3015-mock
+- lotus-domino/CVE-2005-3015
+
 ## lotus-domino-3154-mock
 - lotus-domino/domino-domcfg-exposure
 
@@ -2978,6 +3008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
+
+## mambo-1203-mock
+- mambo-site-server/CVE-2003-1203
 
 ## mambo-site-server-1825-mock
 - mambo-site-server/CVE-2004-1825
@@ -3092,6 +3125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mediawiki-2698-mock
 - mediawiki/CVE-2012-2698
+
+## mediawiki-2933-mock
+- mediawiki/CVE-2015-2933
 
 ## mediawiki-4302-mock
 - mediawiki/CVE-2013-4302
@@ -3256,11 +3292,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
 
+## moniwiki-1632-mock
+- moniwiki/CVE-2004-1632
+
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
 
 ## monster-top-list-mock
 - monster-top-list/CVE-2006-1781
+
+## moodle-1711-mock
+- moodle/CVE-2004-1711
 
 ## moodle-mock
 - moodle/CVE-2009-4297
@@ -3327,6 +3369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## muster-mock
 - muster/CVE-2011-4714
+
+## mvnforum-1183-mock
+- mvnforum/CVE-2005-1183
 
 ## mybackup-mock
 - mybackup/CVE-2009-4978
@@ -3519,6 +3564,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netwin-webnews-mock
 - netwin-webnews/CVE-2002-0290
+
+## network-query-tool-1964-mock
+- network-query-tool/CVE-2004-1964
 
 ## newscoop-1935-mock
 - newscoop/CVE-2012-1935
@@ -3808,6 +3856,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openvas-administrator-mock
 - greenbone/CVE-2013-6766
 
+## openwebmail-0445-mock
+- openwebmail/CVE-2005-0445
+
 ## openwebmail-mock
 - openwebmail/CVE-2004-2284
 
@@ -3904,6 +3955,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscmax-mock
 - oscmax/CVE-2012-1664
+
+## oscommerce-1219-mock
+- oscommerce/CVE-2003-1219
 
 ## oscommerce-2021-mock
 - oscommerce/CVE-2004-2021
@@ -4496,6 +4550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
 
+## psnews-1665-mock
+- psnews/CVE-2004-1665
+
 ## ptzoptics-mock
 - ptzoptics/CVE-2024-8956
 
@@ -4565,6 +4622,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
+
+## rails-3224-mock
+- rails/CVE-2015-3224
 
 ## rails-mock
 - rails/CVE-2013-0156
@@ -5487,6 +5547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
+
+## topic-calendar-0872-mock
+- phpbb-topic-calendar/CVE-2005-0872
 
 ## torrenttrader-mock
 - torrenttrader/CVE-2009-2157
