@@ -38,7 +38,7 @@ impl HttpVersion {
     pub fn parse(s: Option<&str>) -> Result<Self> {
         match s.map(str::trim) {
             None | Some("1.1") => Ok(Self::Http11),
-            Some("2") | Some("2.0") => Ok(Self::Http2),
+            Some("2") => Ok(Self::Http2),
             Some(other) => Err(NoctisError::StepError {
                 test: String::new(),
                 step: String::new(),
@@ -92,6 +92,10 @@ impl HttpCheck {
             // ALPN `h2` only over TLS, prior knowledge over cleartext: the
             // exchange is HTTP/2 or it fails, never a silent HTTP/1.1 fallback.
             builder = builder.http2_prior_knowledge();
+        } else {
+            // The `http2` feature would otherwise advertise ALPN h2 on every
+            // https step; a default step stays HTTP/1.1 as before.
+            builder = builder.http1_only();
         }
         let client = builder.build().map_err(NoctisError::Http)?;
 
@@ -575,6 +579,8 @@ mod tests {
         );
         assert_eq!(HttpVersion::parse(Some("2")).unwrap(), HttpVersion::Http2);
         assert!(HttpVersion::parse(Some("3")).is_err());
+        assert!(HttpVersion::parse(Some("2.0")).is_err());
+        assert!(HttpVersion::parse(Some("h2")).is_err());
     }
 
     #[tokio::test]
