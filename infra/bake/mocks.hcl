@@ -286,6 +286,7 @@ group "default" {
     "cmscout-mock",
     "cmsimple-2392-mock",
     "cmsms-0334-mock",
+    "cmsms-2784-mock",
     "cmsqlite-mock",
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
@@ -4694,6 +4695,15 @@ target "cmsms-0334-mock" {
   context    = "../docker/cmsms-0334-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cmsms-0334-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cmsms-2784-mock" {
+  name       = "cmsms-2784-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmsms-2784-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmsms-2784-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
