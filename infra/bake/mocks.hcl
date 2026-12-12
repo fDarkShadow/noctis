@@ -1869,6 +1869,7 @@ group "default" {
     "wordpress-nospampti-mock",
     "wordpress-pma-mod-mock",
     "wordpress-register-plus-4402-mock",
+    "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
     "wordpress-themes-xss-mock",
@@ -18702,6 +18703,15 @@ target "wordpress-register-plus-4402-mock" {
   context    = "../docker/wordpress-register-plus-4402-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-register-plus-4402-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-sagepay-4549-mock" {
+  name       = "wordpress-sagepay-4549-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-sagepay-4549-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-sagepay-4549-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
