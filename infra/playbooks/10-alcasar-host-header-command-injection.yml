@@ -1,0 +1,10 @@
+---
+- name: "ALCASAR index.php Host header command injection"
+  hosts: alcasar_host_header
+  gather_facts: false
+  vars:
+    cve_id: "host-header-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alcasar/host-header-command-injection.yaml"
+  roles:
+    - common_docker
