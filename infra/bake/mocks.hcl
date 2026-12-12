@@ -1374,6 +1374,7 @@ group "default" {
     "siestta-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
+    "simple-search-mock",
     "simplehelp-mock",
     "simplehrm-mock",
     "simpnews-mock",
@@ -14046,6 +14047,15 @@ target "simple-ads-manager-mock" {
   context    = "../docker/simple-ads-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-ads-manager-mock:${variant}"]
+}
+
+target "simple-search-mock" {
+  name       = "simple-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "simplehelp-mock" {
