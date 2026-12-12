@@ -185,6 +185,7 @@ group "default" {
     "boltwire-2651-mock",
     "bonita-mock",
     "bookreview-mock",
+    "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
     "brotli-decoder-mock",
@@ -853,6 +854,7 @@ group "default" {
     "kloxo-mock",
     "kodak-insite-1427-mock",
     "kodi-mock",
+    "koha-9446-mock",
     "koha-mock",
     "kolibri-mock",
     "konica-ftp-utility-mock",
@@ -1009,6 +1011,7 @@ group "default" {
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
+    "modx-8992-mock",
     "modx-mock",
     "moinmoin-mock",
     "mojolicious-mock",
@@ -1476,6 +1479,7 @@ group "default" {
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "saprouter-7093-mock",
+    "saurus-cms-1562-mock",
     "savant-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
@@ -1531,6 +1535,7 @@ group "default" {
     "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
+    "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
     "siteminder-mock",
@@ -3673,6 +3678,15 @@ target "bookreview-mock" {
   context    = "../docker/bookreview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bookreview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brother-1056-mock" {
+  name       = "brother-1056-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brother-1056-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brother-1056-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9651,6 +9665,15 @@ target "kodi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "koha-9446-mock" {
+  name       = "koha-9446-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koha-9446-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koha-9446-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "koha-mock" {
   name       = "koha-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11043,6 +11066,15 @@ target "mobileiron-mock" {
   context    = "../docker/mobileiron-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mobileiron-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "modx-8992-mock" {
+  name       = "modx-8992-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modx-8992-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modx-8992-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15215,6 +15247,15 @@ target "saprouter-7093-mock" {
   tags       = ["noctis/saprouter-7093-mock:${variant}"]
 }
 
+target "saurus-cms-1562-mock" {
+  name       = "saurus-cms-1562-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/saurus-cms-1562-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/saurus-cms-1562-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "savant-mock" {
   name       = "savant-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15703,6 +15744,15 @@ target "site2nite-boat-classifieds-mock" {
   context    = "../docker/site2nite-boat-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/site2nite-boat-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitecore-100004-mock" {
+  name       = "sitecore-100004-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitecore-100004-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitecore-100004-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

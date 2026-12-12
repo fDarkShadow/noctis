@@ -582,6 +582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
+## brother-1056-mock
+- brother/CVE-2015-1056
+
 ## brother-debut-mock
 - brother/debut-httpd-dos
 
@@ -2680,6 +2683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kodi-mock
 - kodi/CVE-2017-5982
 
+## koha-9446-mock
+- koha/CVE-2014-9446
+
 ## koha-mock
 - koha/CVE-2011-4715
 - koha/CVE-2014-1922
@@ -3152,6 +3158,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
+
+## modx-8992-mock
+- modx/CVE-2014-8992
 
 ## modx-mock
 - modx/CVE-2006-5730
@@ -4622,6 +4631,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
 
+## saurus-cms-1562-mock
+- saurus-cms/CVE-2015-1562
+
 ## savant-mock
 - savant/CVE-2000-0521
 
@@ -4792,6 +4804,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## site2nite-boat-classifieds-mock
 - site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli
+
+## sitecore-100004-mock
+- sitecore/CVE-2014-100004
 
 ## sitecore-mock
 - sitecore/CVE-2021-42237
