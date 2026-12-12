@@ -919,6 +919,7 @@ group "default" {
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
     "kibana-mock",
+    "kilerrat-mock",
     "kimai-mock",
     "kiwix-1032-mock",
     "kloxo-mock",
@@ -10443,6 +10444,14 @@ target "kibana-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kibana-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kilerrat-mock" {
+  name       = "kilerrat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kilerrat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kilerrat-mock:${variant}"]
 }
 
 target "kimai-mock" {
