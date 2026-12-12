@@ -340,6 +340,7 @@ group "default" {
     "devana-mock",
     "devoybb-mock",
     "dewes-mock",
+    "dhcart-mock",
     "didiwiki-mock",
     "digital-scribe-mock",
     "direct-news-mock",
@@ -4778,6 +4779,15 @@ target "dewes-mock" {
   context    = "../docker/dewes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dewes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dhcart-mock" {
+  name       = "dhcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dhcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dhcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
