@@ -3411,6 +3411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
+## nordex-nc2-5408-mock
+- nordex-nc2/CVE-2014-5408
+
 ## nostromo-0751-mock
 - nostromo/CVE-2011-0751
 
@@ -4889,6 +4892,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-mock
 - spip/CVE-2006-0517
 
+## splunk-5198-mock
+- splunk/CVE-2014-5198
+
 ## splunk-mock
 - splunk/splunk-multiple-vuln
 
@@ -5412,6 +5418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
 
+## usvn-4719-mock
+- user-friendly-svn/CVE-2014-4719
+
 ## v-webmail-mock
 - v-webmail/v-webmail-config-rfi
 
@@ -5833,6 +5842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
+
+## wp-anyfont-4515-mock
+- wordpress/CVE-2014-4515
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117

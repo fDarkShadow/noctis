@@ -1091,6 +1091,7 @@ group "default" {
     "nisd-mock",
     "niteserver-ftp-mock",
     "nodesforum-mock",
+    "nordex-nc2-5408-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -1561,6 +1562,7 @@ group "default" {
     "sphpblog-mock",
     "spip-4557-mock",
     "spip-mock",
+    "splunk-5198-mock",
     "splunk-mock",
     "splunk-pg-mock",
     "spring-cloud-function-mock",
@@ -1726,6 +1728,7 @@ group "default" {
     "unraid-mock",
     "unrealircd-mock",
     "upb-mock",
+    "usvn-4719-mock",
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
@@ -1863,6 +1866,7 @@ group "default" {
     "wowbb-mock",
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
+    "wp-anyfont-4515-mock",
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
@@ -11718,6 +11722,15 @@ target "nodesforum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nordex-nc2-5408-mock" {
+  name       = "nordex-nc2-5408-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nordex-nc2-5408-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nordex-nc2-5408-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nostromo-0751-mock" {
   name       = "nostromo-0751-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15917,6 +15930,15 @@ target "spip-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "splunk-5198-mock" {
+  name       = "splunk-5198-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/splunk-5198-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/splunk-5198-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "splunk-mock" {
   name       = "splunk-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17393,6 +17415,15 @@ target "upb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "usvn-4719-mock" {
+  name       = "usvn-4719-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/usvn-4719-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/usvn-4719-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "v-webmail-mock" {
   name       = "v-webmail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18617,6 +18648,15 @@ target "wp-all-in-one-event-calendar-1835-mock" {
   context    = "../docker/wp-all-in-one-event-calendar-1835-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-all-in-one-event-calendar-1835-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-anyfont-4515-mock" {
+  name       = "wp-anyfont-4515-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-anyfont-4515-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-anyfont-4515-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
