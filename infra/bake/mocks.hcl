@@ -1149,6 +1149,7 @@ group "default" {
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
+    "netsaro-3692-mock",
     "netsaro-mock",
     "netscaler-19781-mock",
     "netscaler-5777-mock",
@@ -12411,6 +12412,15 @@ target "netrisk-mock" {
   context    = "../docker/netrisk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netrisk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netsaro-3692-mock" {
+  name       = "netsaro-3692-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netsaro-3692-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netsaro-3692-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
