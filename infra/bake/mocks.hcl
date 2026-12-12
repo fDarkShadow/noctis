@@ -645,6 +645,7 @@ group "default" {
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
+    "interactive-story-mock",
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
     "interspire-iem-mock",
@@ -855,7 +856,6 @@ group "default" {
     "microsoft-iis-0736-mock",
     "microsoft-iis-0739-mock",
     "microsoft-iis-0884-mock",
-    "microsoft-iis-0986-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-1717-mock",
     "microsoft-iis-7269-mock",
@@ -1321,6 +1321,7 @@ group "default" {
     "setseed-mock",
     "sfs-ez-hotscripts-mock",
     "sgallery-mock",
+    "sgdynamo-mock",
     "sglmerchant-mock",
     "shareaza-mock",
     "shellshock-mock",
@@ -1396,6 +1397,7 @@ group "default" {
     "ssh-terrapin-mock",
     "statd-mock",
     "status2k-mock",
+    "stronghold-mock",
     "struts-0094-mock",
     "struts-0838-mock",
     "struts-11776-mock",
@@ -1421,6 +1423,7 @@ group "default" {
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "superset-mock",
+    "surgeldap-mock",
     "suse-sdbsearch-mock",
     "sybase-easerver-mock",
     "symantec-epm-mock",
@@ -1460,7 +1463,9 @@ group "default" {
     "testlink-7668-mock",
     "textor-listrec-mock",
     "tftgallery-mock",
+    "theserver-mock",
     "thinkphp-20062-mock",
+    "thttpd-2628-mock",
     "thttpd-4490-mock",
     "thttpd-mock",
     "tiandy-ipcam-mock",
@@ -1480,6 +1485,7 @@ group "default" {
     "tomcat-12615-mock",
     "tomcat-12617-mock",
     "tomcat-2006-mock",
+    "tomcat-2007-mock",
     "tomcat-6816-mock",
     "tomcat-admin-mock",
     "tomcat-ajp-mock",
@@ -7481,6 +7487,15 @@ target "intelbras-wrn-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "interactive-story-mock" {
+  name       = "interactive-story-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interactive-story-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interactive-story-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "interscan-emanager-mock" {
   name       = "interscan-emanager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9349,15 +9364,6 @@ target "microsoft-iis-0884-mock" {
   context    = "../docker/microsoft-iis-0884-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-0884-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
-}
-
-target "microsoft-iis-0986-mock" {
-  name       = "microsoft-iis-0986-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/microsoft-iis-0986-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/microsoft-iis-0986-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13509,6 +13515,15 @@ target "sgallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sgdynamo-mock" {
+  name       = "sgdynamo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sgdynamo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sgdynamo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sglmerchant-mock" {
   name       = "sglmerchant-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14175,6 +14190,15 @@ target "status2k-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "stronghold-mock" {
+  name       = "stronghold-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stronghold-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stronghold-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "struts-0094-mock" {
   name       = "struts-0094-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14396,6 +14420,15 @@ target "superset-mock" {
   context    = "../docker/superset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/superset-mock:${variant}"]
+}
+
+target "surgeldap-mock" {
+  name       = "surgeldap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgeldap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgeldap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "suse-sdbsearch-mock" {
@@ -14746,12 +14779,30 @@ target "tftgallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "theserver-mock" {
+  name       = "theserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/theserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/theserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thinkphp-20062-mock" {
   name       = "thinkphp-20062-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/thinkphp-20062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thinkphp-20062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thttpd-2628-mock" {
+  name       = "thttpd-2628-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thttpd-2628-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thttpd-2628-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14922,6 +14973,15 @@ target "tomcat-2006-mock" {
   context    = "../docker/tomcat-2006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-2006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-2007-mock" {
+  name       = "tomcat-2007-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-2007-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-2007-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

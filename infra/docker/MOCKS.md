@@ -2037,6 +2037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intelbras-wrn-mock
 - intelbras/CVE-2017-14942
 
+## interactive-story-mock
+- interactive-story/CVE-2001-0804
+
 ## interscan-emanager-mock
 - interscan-viruswall/CVE-2001-0958
 
@@ -2682,9 +2685,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
-
-## microsoft-iis-0986-mock
-- microsoft-iis/CVE-2001-0986
 
 ## microsoft-iis-1535-mock
 - microsoft-iis/CVE-2009-1535
@@ -4147,6 +4147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sgallery-mock
 - sgallery/CVE-2005-0377
 
+## sgdynamo-mock
+- sgdynamo/CVE-2002-0375
+
 ## sglmerchant-mock
 - sglmerchant/CVE-2001-1019
 
@@ -4379,6 +4382,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## status2k-mock
 - status2k/status2k-multiple-vulnerabilities
 
+## stronghold-mock
+- stronghold/CVE-2001-0868
+
 ## struts-0094-mock
 - struts/CVE-2014-0094
 
@@ -4454,6 +4460,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## superset-mock
 - superset/CVE-2023-27524
+
+## surgeldap-mock
+- surgeldap/CVE-2004-2253
 
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
@@ -4585,8 +4594,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
+## theserver-mock
+- theserver/CVE-2002-2389
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
+
+## thttpd-2628-mock
+- thttpd/CVE-2004-2628
 
 ## thttpd-4490-mock
 - thttpd/thttpd-mini-httpd-log-escape
@@ -4645,6 +4660,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-2006-mock
 - tomcat/CVE-2002-2006
+
+## tomcat-2007-mock
+- tomcat/CVE-2002-2007
 
 ## tomcat-6816-mock
 - tomcat/CVE-2016-6816
@@ -5275,6 +5293,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - yapig/yapig-multiple-flaws
 
 ## yawcam-mock
+- yawcam/CVE-2005-1230
 - yawcam/CVE-2017-17662
 
 ## yaws-4181-mock

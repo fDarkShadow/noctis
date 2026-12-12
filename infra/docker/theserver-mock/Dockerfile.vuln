@@ -1,3 +1,3 @@
 FROM noctis/py-mock-base:latest
 COPY server.py /app/server.py
-ENV IIS_MODE=patched
+ENV THESERVER_MODE=vuln
