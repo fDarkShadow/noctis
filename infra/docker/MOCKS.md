@@ -1419,6 +1419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
+## dreambox-4714-mock
+- dreambox/CVE-2015-4714
+
 ## drobo-droboaccess-mock
 - drobo/CVE-2018-14699
 

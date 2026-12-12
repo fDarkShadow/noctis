@@ -457,6 +457,7 @@ group "default" {
     "douran-portal-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
+    "dreambox-4714-mock",
     "drobo-droboaccess-mock",
     "drobo-drobopix-mock",
     "drobo-mysql-mock",
@@ -6096,6 +6097,15 @@ target "draytek-8515-mock" {
   context    = "../docker/draytek-8515-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/draytek-8515-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dreambox-4714-mock" {
+  name       = "dreambox-4714-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dreambox-4714-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dreambox-4714-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
