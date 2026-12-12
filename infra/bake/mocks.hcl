@@ -648,6 +648,7 @@ group "default" {
     "hp-saniq-hydra-mock",
     "hp-sim-mock",
     "hp-sitescope-mock",
+    "hp-smh-4111-mock",
     "hp-smh-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
@@ -7609,6 +7610,15 @@ target "hp-sitescope-mock" {
   context    = "../docker/hp-sitescope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-sitescope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-smh-4111-mock" {
+  name       = "hp-smh-4111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-smh-4111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-smh-4111-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
