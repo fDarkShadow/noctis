@@ -220,6 +220,7 @@ group "default" {
     "burden-mock",
     "busybox-telnet-mock",
     "butterfly-organizer-mock",
+    "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
     "ca-license-mock",
     "cacti-mock",
@@ -4253,6 +4254,15 @@ target "butterfly-organizer-mock" {
   context    = "../docker/butterfly-organizer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/butterfly-organizer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "c2s-dvr-mock" {
+  name       = "c2s-dvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/c2s-dvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/c2s-dvr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -691,6 +691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 
+## c2s-dvr-mock
+- c2s-dvr/c2s-dvr-credentials-disclosure
+
 ## ca-arcserve-d2d-3011-mock
 - ca-arcserve-d2d/CVE-2011-3011
 
