@@ -177,6 +177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
 
+## allegro-rompager-6786-mock
+- allegro-rompager/CVE-2013-6786
+
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
 
@@ -3692,6 +3695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - osticket/CVE-2004-0613
 - osticket/CVE-2004-0614
 
+## otrs-2524-mock
+- otrs/CVE-2007-2524
+
 ## otrs-3894-mock
 - otrs/CVE-2005-3894
 
@@ -4836,6 +4842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sths-mock
 - sths/CVE-2012-1217
 
+## stoneware-4352-mock
+- stoneware/CVE-2012-4352
+
 ## stronghold-mock
 - stronghold/CVE-2001-0868
 
@@ -5199,6 +5208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trac-mock
 - trac/CVE-2005-3980
+
+## traffic-analyzer-3526-mock
+- wordpress/CVE-2013-3526
 
 ## trane-tracer-0870-mock
 - trane-tracer/CVE-2016-0870
@@ -5984,6 +5996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zeuscms-mock
 - zeuscms/CVE-2010-0680
 - zeuscms/CVE-2010-0681
+
+## zikula-6168-mock
+- zikula/CVE-2013-6168
 
 ## zikula-mock
 - zikula/CVE-2016-9835

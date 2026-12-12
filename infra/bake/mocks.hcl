@@ -57,6 +57,7 @@ group "default" {
     "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
     "alienvault-ossim-mock",
+    "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
@@ -1179,6 +1180,7 @@ group "default" {
     "oscss-mock",
     "osticket-14396-mock",
     "osticket-mock",
+    "otrs-2524-mock",
     "otrs-3894-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
@@ -1543,6 +1545,7 @@ group "default" {
     "statd-mock",
     "status2k-mock",
     "sths-mock",
+    "stoneware-4352-mock",
     "stronghold-mock",
     "struts-0094-mock",
     "struts-0838-mock",
@@ -1659,6 +1662,7 @@ group "default" {
     "tp-link-mock",
     "tp-link-wr841n-mock",
     "trac-mock",
+    "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
@@ -1910,6 +1914,7 @@ group "default" {
     "zeus-mock",
     "zeuscart-mock",
     "zeuscms-mock",
+    "zikula-6168-mock",
     "zikula-mock",
     "zimbra-7091-mock",
     "zimbra-9621-mock",
@@ -2426,6 +2431,15 @@ target "alienvault-ossim-mock" {
   context    = "../docker/alienvault-ossim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alienvault-ossim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allegro-rompager-6786-mock" {
+  name       = "allegro-rompager-6786-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allegro-rompager-6786-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allegro-rompager-6786-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12460,6 +12474,15 @@ target "osticket-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "otrs-2524-mock" {
+  name       = "otrs-2524-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/otrs-2524-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/otrs-2524-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "otrs-3894-mock" {
   name       = "otrs-3894-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15705,6 +15728,15 @@ target "sths-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "stoneware-4352-mock" {
+  name       = "stoneware-4352-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stoneware-4352-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stoneware-4352-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "stronghold-mock" {
   name       = "stronghold-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16740,6 +16772,15 @@ target "trac-mock" {
   context    = "../docker/trac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trac-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "traffic-analyzer-3526-mock" {
+  name       = "traffic-analyzer-3526-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/traffic-analyzer-3526-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/traffic-analyzer-3526-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18991,6 +19032,15 @@ target "zeuscms-mock" {
   context    = "../docker/zeuscms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeuscms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zikula-6168-mock" {
+  name       = "zikula-6168-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zikula-6168-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zikula-6168-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
