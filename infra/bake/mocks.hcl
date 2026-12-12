@@ -988,6 +988,7 @@ group "default" {
     "log4shell-mock",
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
+    "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
     "lotus-domino-0009-mock",
@@ -11074,6 +11075,15 @@ target "loganalyzer-3790-mock" {
   context    = "../docker/loganalyzer-3790-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/loganalyzer-3790-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logrhythm-netmon-mock" {
+  name       = "logrhythm-netmon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logrhythm-netmon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logrhythm-netmon-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

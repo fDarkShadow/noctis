@@ -3092,6 +3092,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loganalyzer-3790-mock
 - loganalyzer/CVE-2012-3790
 
+## logrhythm-netmon-mock
+- logrhythm/logrhythm-netmon-forged-token-auth-bypass
+
 ## logrover-mock
 - logrover/CVE-2009-3532
 
