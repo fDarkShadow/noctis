@@ -2838,6 +2838,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mojolicious-mock
 - mojolicious/CVE-2011-1589
 
+## mollify-mock
+- mollify/CVE-2010-3462
+
 ## mondosearch-mock
 - mondosearch/CVE-2002-1528
 

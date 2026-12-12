@@ -905,6 +905,7 @@ group "default" {
     "modx-mock",
     "moinmoin-mock",
     "mojolicious-mock",
+    "mollify-mock",
     "mondosearch-mock",
     "mongodb-mock",
     "mongoose-4535-mock",
@@ -9856,6 +9857,15 @@ target "mojolicious-mock" {
   context    = "../docker/mojolicious-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mojolicious-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mollify-mock" {
+  name       = "mollify-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mollify-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mollify-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
