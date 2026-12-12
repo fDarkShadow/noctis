@@ -30,7 +30,6 @@ description: |
   MIME attachment that begins with the zip signature. The request only reads; the archive is not
   stored or reproduced anywhere, and nothing is written on the target.
 cves: []
-cvss: 10.0
 severity: critical
 category: rce
 confidence_base: 0.30
