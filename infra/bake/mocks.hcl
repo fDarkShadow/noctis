@@ -1124,6 +1124,7 @@ group "default" {
     "mongodb-mock",
     "mongodb-rest-mock",
     "mongoose-4535-mock",
+    "monit-default-creds-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
     "monkey-httpd-mock",
@@ -1530,6 +1531,7 @@ group "default" {
     "plantvisor-mock",
     "playsms-mock",
     "plesk-4878-mock",
+    "plesk-sitebuilder-4155-mock",
     "pligg-mock",
     "plume-cms-mock",
     "pmwiki-4748-mock",
@@ -1868,6 +1870,7 @@ group "default" {
     "terramaster-35665-mock",
     "terramaster-9328-mock",
     "terramaster-mock",
+    "terramaster-upload-mock",
     "testlink-7668-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
@@ -2021,6 +2024,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
+    "web-remote-viewer-mock",
     "web-shopper-mock",
     "webalbum-mock",
     "webalizer-mock",
@@ -2057,6 +2061,7 @@ group "default" {
     "websvn-5221-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
+    "wepresent-wipg-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
@@ -12308,6 +12313,15 @@ target "mongoose-4535-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "monit-default-creds-mock" {
+  name       = "monit-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monit-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monit-default-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "monitorix-httpd-mock" {
   name       = "monitorix-httpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15943,6 +15957,15 @@ target "plesk-4878-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "plesk-sitebuilder-4155-mock" {
+  name       = "plesk-sitebuilder-4155-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-sitebuilder-4155-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-sitebuilder-4155-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pligg-mock" {
   name       = "pligg-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18952,6 +18975,15 @@ target "terramaster-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "terramaster-upload-mock" {
+  name       = "terramaster-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/terramaster-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/terramaster-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "testlink-7668-mock" {
   name       = "testlink-7668-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20321,6 +20353,15 @@ target "web-inf-doubleslash-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "web-remote-viewer-mock" {
+  name       = "web-remote-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-remote-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-remote-viewer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "web-shopper-mock" {
   name       = "web-shopper-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20642,6 +20683,15 @@ target "webtrees-100006-mock" {
   context    = "../docker/webtrees-100006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtrees-100006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wepresent-wipg-mock" {
+  name       = "wepresent-wipg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wepresent-wipg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wepresent-wipg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,10 @@
+---
+- name: "terramaster-include-upload-rce — TerraMaster TOS include/upload.php unauthenticated file upload"
+  hosts: terramaster_include_upload_rce
+  gather_facts: false
+  vars:
+    cve_id: "terramaster-include-upload-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/terramaster/terramaster-include-upload-rce.yaml"
+  roles:
+    - common_docker

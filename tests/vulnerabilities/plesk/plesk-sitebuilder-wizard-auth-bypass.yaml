@@ -1,0 +1,70 @@
+# Parallels Plesk Sitebuilder 4.5 — site wizard reachable without authentication (no CVE)
+#
+# /Wizard/Default.aspx of Parallels Plesk Sitebuilder 4.5 serves the site editing wizard to anyone, without a
+# session, which lets an unauthenticated user design, publish and change sites of other users.
+#
+# Detection (QoD 70, read-only): GET /Wizard/Default.aspx answers 200 with the wizard page - a "Copyright ...
+# Parallels" notice and the wizard's own menu entries (>Design, >Pages, >Publish and >Apply changes?). A login page
+# or redirect lacks them. Nothing is changed on the target.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_parallels_plesk_sitebuilder_mult_vuln.nasl.
+uid: 9e3a7d15-c4b2-4f86-a1d0-5f82b3e6c479
+name: "Parallels Plesk Sitebuilder wizard accessible without authentication"
+description: |
+  The site editing wizard of Parallels Plesk Sitebuilder 4.5 at /Wizard/Default.aspx is served without any
+  authentication, so an unauthenticated user can reach the design, pages and publish functions.
+
+  The check requests /Wizard/Default.aspx and reports it when the reply is a 200 page carrying the Parallels
+  copyright notice together with the wizard menu entries Design, Pages, Publish and "Apply changes?". A login page
+  or an error page does not contain them. The request only reads the page.
+cves: []
+severity: critical
+category: auth-bypass
+confidence_base: 0.30
+tags: [plesk, sitebuilder, parallels, aspx, auth-bypass, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/exploits/41659"
+  # OpenVAS/Greenbone NASL 2017/gb_parallels_plesk_sitebuilder_mult_vuln.nasl
+
+steps:
+  - id: init-wiz
+    action: set_var
+    var_name: wiz
+    var_value: {status: 0, body: ""}
+
+  - id: wiz
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/Wizard/Default.aspx"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wiz
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(wiz.body) == "string" { wiz.body } else { "" };
+      #{ ok: wiz.status == 200 && ereg("Copyright.*Parallels", b)
+            && stridx(b, ">Design") >= 0 && stridx(b, ">Pages") >= 0
+            && stridx(b, ">Publish") >= 0 && stridx(b, ">Apply changes?") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Parallels Plesk Sitebuilder wizard accessible without authentication"
+        description: "/Wizard/Default.aspx returned the Plesk Sitebuilder site wizard (Parallels copyright and the Design, Pages, Publish menu entries) to a request without any session, so the wizard is reachable without authentication."
+        remediation: "Apply the vendor update for Parallels Plesk Sitebuilder, or restrict access to the Sitebuilder wizard to authenticated administrators."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /Wizard/Default.aspx answered 200 with the Parallels copyright notice and the wizard menu entries Design, Pages, Publish and Apply changes?"
+      stop: true

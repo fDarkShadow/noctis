@@ -3502,6 +3502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
 
+## monit-default-creds-mock
+- monit/monit-default-credentials
+
 ## monitorix-httpd-mock
 - monitorix/monitorix-httpd-path-command-execution
 
@@ -4765,6 +4768,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
 
+## plesk-sitebuilder-4155-mock
+- plesk/plesk-sitebuilder-wizard-auth-bypass
+
 ## pligg-mock
 - pligg/CVE-2009-4786
 - pligg/CVE-2009-4788
@@ -5833,6 +5839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## terramaster-mock
 - terramaster/terramaster-tos-nasips-info-disclosure
 
+## terramaster-upload-mock
+- terramaster/terramaster-include-upload-rce
+
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
 
@@ -6311,6 +6320,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
 
+## web-remote-viewer-mock
+- web-remote-viewer/default-credentials
+
 ## web-shopper-mock
 - web-shopper/CVE-2000-0922
 
@@ -6420,6 +6432,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webtrees-100006-mock
 - webtrees/CVE-2014-100006
+
+## wepresent-wipg-mock
+- wepresent-wipg/wepresent-wipg-login-cgi-file-read
 
 ## whatsupgold-2531-mock
 - whatsupgold/CVE-2006-2531
