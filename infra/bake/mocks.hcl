@@ -185,6 +185,7 @@ group "default" {
     "boltwire-2651-mock",
     "bonita-mock",
     "bookreview-mock",
+    "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
     "brotli-decoder-mock",
@@ -3675,6 +3676,15 @@ target "bookreview-mock" {
   context    = "../docker/bookreview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bookreview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brother-1056-mock" {
+  name       = "brother-1056-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brother-1056-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brother-1056-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
