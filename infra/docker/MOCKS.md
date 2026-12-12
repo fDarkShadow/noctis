@@ -5392,6 +5392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ziproxy-mock
 - ziproxy/CVE-2010-1513
 
+## zml-cgi-mock
+- zml-cgi/CVE-2001-1209
+
 ## zoneminder-mock
 - zoneminder/CVE-2016-10140
 - zoneminder/CVE-2017-5595
