@@ -656,6 +656,7 @@ group "default" {
     "grandstream-telnet-mock",
     "graphite-mock",
     "gravityboardx-mock",
+    "greenbone-gos-25047-mock",
     "greenbone-gsad-mock",
     "greenbone-omp-mock",
     "gscripts-dns-tools-mock",
@@ -7932,6 +7933,15 @@ target "gravityboardx-mock" {
   context    = "../docker/gravityboardx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gravityboardx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greenbone-gos-25047-mock" {
+  name       = "greenbone-gos-25047-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenbone-gos-25047-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenbone-gos-25047-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
