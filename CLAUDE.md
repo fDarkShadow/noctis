@@ -444,7 +444,11 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   `md5_hex` / `sha1_hex` (digest of the raw bytes a hex string decodes to), `rc4_hex(key_hex, data_hex, skip)`
   (RC4 with the first `skip` keystream bytes discarded — one stream over several packets) and
   `rsa_public_le_hex(msg_hex, exp_hex, mod_hex)` (raw RSA m^e mod n, little-endian operands/result padded to
-  the modulus) — RDP Standard Security, see `tests/vulnerabilities/bluekeep/CVE-2019-0708.yaml`
+  the modulus) — RDP Standard Security, see `tests/vulnerabilities/bluekeep/CVE-2019-0708.yaml`.
+  Hand-driven TLS 1.2 (static-RSA suites, over `tcp_open`/`tcp_send`): `aes128_cbc_encrypt_hex(key_hex, iv_hex, data_hex)`
+  (AES-128-CBC, no padding added — the feed pads, data a multiple of 16 bytes),
+  `rsa_pkcs1_encrypt_hex(msg_hex, exp_hex, mod_hex)` (RSA PKCS#1 v1.5 encryption, big-endian, random padding —
+  the ClientKeyExchange) and `tls12_prf_hex(secret_hex, label, seed_hex, len)` (RFC 5246 P_SHA256, hex out)
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
   `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`, and `unixtime()` (current epoch seconds)
 

@@ -148,6 +148,102 @@ fn rsa_public_le_hex(msg_hex: &str, exp_hex: &str, mod_hex: &str) -> String {
     }
 }
 
+/// `aes128_cbc_encrypt_hex(key_hex, iv_hex, data_hex)` — AES-128-CBC over raw
+/// bytes with NO padding added: `data` must be a multiple of 16 bytes, so a TLS
+/// record builder pads (MAC-then-pad) itself. Returns the ciphertext as hex;
+/// a key/IV that is not 16 bytes, a data length that is not a non-empty multiple
+/// of 16 (or over 64 KiB) or malformed hex yields "".
+fn aes128_cbc_encrypt_hex(key_hex: &str, iv_hex: &str, data_hex: &str) -> String {
+    use openssl::symm::{Cipher, Crypter, Mode};
+    let (Some(key), Some(iv), Some(data)) = (
+        decode_hex_strict(key_hex),
+        decode_hex_strict(iv_hex),
+        decode_hex_strict(data_hex),
+    ) else {
+        return String::new();
+    };
+    if key.len() != 16
+        || iv.len() != 16
+        || data.is_empty()
+        || data.len() % 16 != 0
+        || data.len() > 65536
+    {
+        return String::new();
+    }
+    let run = || -> Result<Vec<u8>, openssl::error::ErrorStack> {
+        let cipher = Cipher::aes_128_cbc();
+        let mut c = Crypter::new(cipher, Mode::Encrypt, &key, Some(&iv))?;
+        c.pad(false);
+        let mut out = vec![0u8; data.len() + cipher.block_size()];
+        let mut n = c.update(&data, &mut out)?;
+        n += c.finalize(&mut out[n..])?;
+        out.truncate(n);
+        Ok(out)
+    };
+    run().map(|o| to_hex(&o)).unwrap_or_default()
+}
+
+/// `rsa_pkcs1_encrypt_hex(msg_hex, exp_hex, mod_hex)` — RSA public-key
+/// ENCRYPTION with PKCS#1 v1.5 (type 2, random non-zero padding), every operand
+/// and the result big-endian hex, the result as long as the modulus. This is the
+/// TLS `ClientKeyExchange` of a static-RSA cipher suite (the 48-byte premaster
+/// secret encrypted under the server certificate's key). A message too long for
+/// the modulus, a modulus over 8192 bits or malformed hex yields "".
+fn rsa_pkcs1_encrypt_hex(msg_hex: &str, exp_hex: &str, mod_hex: &str) -> String {
+    use openssl::bn::BigNum;
+    use openssl::rsa::{Padding, Rsa};
+    let (Some(m), Some(e), Some(n)) = (
+        decode_hex_strict(msg_hex),
+        decode_hex_strict(exp_hex),
+        decode_hex_strict(mod_hex),
+    ) else {
+        return String::new();
+    };
+    if n.is_empty() || n.len() > 1024 || e.is_empty() || e.len() > 64 {
+        return String::new();
+    }
+    let run = || -> Result<Vec<u8>, openssl::error::ErrorStack> {
+        let rsa = Rsa::from_public_components(BigNum::from_slice(&n)?, BigNum::from_slice(&e)?)?;
+        let mut out = vec![0u8; rsa.size() as usize];
+        let len = rsa.public_encrypt(&m, &mut out, Padding::PKCS1)?;
+        out.truncate(len);
+        Ok(out)
+    };
+    run().map(|o| to_hex(&o)).unwrap_or_default()
+}
+
+/// `tls12_prf_hex(secret_hex, label, seed_hex, len)` — the TLS 1.2 PRF
+/// (RFC 5246 §5, P_SHA256) producing `len` bytes as hex: `label` is the ASCII
+/// label ("master secret", "key expansion", "client finished"), `seed_hex` the
+/// concatenated seed bytes. Malformed hex or a `len` outside 1..=1024 yields "".
+fn tls12_prf_hex(secret_hex: &str, label: &str, seed_hex: &str, len: i64) -> String {
+    let (Some(secret), Some(seed)) = (decode_hex_strict(secret_hex), decode_hex_strict(seed_hex))
+    else {
+        return String::new();
+    };
+    if !(1..=1024).contains(&len) {
+        return String::new();
+    }
+    let mut label_seed = label.as_bytes().to_vec();
+    label_seed.extend_from_slice(&seed);
+    let mac = |data: &[u8]| -> Vec<u8> {
+        // HMAC accepts a key of any length.
+        let mut m = Hmac::<Sha256>::new_from_slice(&secret).expect("hmac key");
+        m.update(data);
+        m.finalize().into_bytes().to_vec()
+    };
+    let mut out = Vec::new();
+    let mut a = mac(&label_seed);
+    while out.len() < len as usize {
+        let mut block = a.clone();
+        block.extend_from_slice(&label_seed);
+        out.extend_from_slice(&mac(&block));
+        a = mac(&a);
+    }
+    out.truncate(len as usize);
+    to_hex(&out)
+}
+
 /// Register the crypto/encoding builtins onto `engine`.
 pub fn register(engine: &mut Engine) {
     engine.register_fn("md5", |s: &str| digest_hex::<md5::Md5>(s));
@@ -160,6 +256,9 @@ pub fn register(engine: &mut Engine) {
     engine.register_fn("sha1_hex", raw_digest_hex::<sha1::Sha1>);
     engine.register_fn("rc4_hex", rc4_hex);
     engine.register_fn("rsa_public_le_hex", rsa_public_le_hex);
+    engine.register_fn("aes128_cbc_encrypt_hex", aes128_cbc_encrypt_hex);
+    engine.register_fn("rsa_pkcs1_encrypt_hex", rsa_pkcs1_encrypt_hex);
+    engine.register_fn("tls12_prf_hex", tls12_prf_hex);
 
     engine.register_fn("base64_encode", |s: &str| STANDARD.encode(s.as_bytes()));
     // Lossy: invalid base64 or non-UTF8 output yields "" (feeds test the result).
@@ -295,6 +394,83 @@ mod tests {
             "d41d8cd98f00b204e9800998ecf8427e"
         );
         assert_eq!(eval_str(r#"sha1_hex("0")"#), "");
+    }
+
+    #[test]
+    fn aes128_cbc_known_vector_and_bounds() {
+        // NIST SP 800-38A F.2.1, first block.
+        let k = "2b7e151628aed2a6abf7158809cf4f3c";
+        let iv = "000102030405060708090a0b0c0d0e0f";
+        assert_eq!(
+            eval_str(&format!(
+                r#"aes128_cbc_encrypt_hex("{k}", "{iv}", "6bc1bee22e409f96e93d7e117393172a")"#
+            )),
+            "7649abac8119b246cee98e9b12e9197d"
+        );
+        // Second block chains on the first ciphertext (F.2.1 block 2).
+        assert_eq!(
+            eval_str(&format!(
+                r#"aes128_cbc_encrypt_hex("{k}", "{iv}", "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e51")"#
+            )),
+            "7649abac8119b246cee98e9b12e9197d5086cb9b507219ee95db113a917678b2"
+        );
+        assert_eq!(
+            eval_str(&format!(r#"aes128_cbc_encrypt_hex("{k}", "{iv}", "6bc1")"#)),
+            ""
+        );
+        assert_eq!(
+            eval_str(&format!(
+                r#"aes128_cbc_encrypt_hex("2b7e", "{iv}", "{iv}")"#
+            )),
+            ""
+        );
+        assert_eq!(
+            eval_str(&format!(r#"aes128_cbc_encrypt_hex("{k}", "{iv}", "zz")"#)),
+            ""
+        );
+    }
+
+    #[test]
+    fn tls12_prf_known_vector() {
+        // Widely used TLS 1.2 PRF (SHA-256) test vector.
+        assert_eq!(
+            eval_str(
+                r#"tls12_prf_hex("9bbe436ba940f017b17652849a71db35", "test label", "a0ba9f936cda311827a6f796ffd5198c", 100)"#
+            ),
+            "e3f229ba727be17b8d122620557cd453c2aab21d07c3d495329b52d4e61edb5a6b301791e90d35c9c9a46b4e14baf9af0fa022f7077def17abfd3797c0564bab4fbc91666e9def9b97fce34f796789baa48082d122ee42c5a72e5a5110fff70187347b66"
+        );
+        assert_eq!(eval_str(r#"tls12_prf_hex("00", "x", "00", 0)"#), "");
+        assert_eq!(eval_str(r#"tls12_prf_hex("zz", "x", "00", 8)"#), "");
+    }
+
+    #[test]
+    fn rsa_pkcs1_encrypt_roundtrip() {
+        use openssl::rsa::{Padding, Rsa};
+        let key = Rsa::generate(1024).unwrap();
+        let n = to_hex(&key.n().to_vec());
+        let e = to_hex(&key.e().to_vec());
+        let msg = "0303aabbccddeeff";
+        let ct = eval_str(&format!(r#"rsa_pkcs1_encrypt_hex("{msg}", "{e}", "{n}")"#));
+        assert_eq!(ct.len(), 256, "ciphertext is modulus-sized");
+        let ct_bytes = decode_hex_strict(&ct).unwrap();
+        let mut out = vec![0u8; key.size() as usize];
+        let len = key
+            .private_decrypt(&ct_bytes, &mut out, Padding::PKCS1)
+            .unwrap();
+        assert_eq!(to_hex(&out[..len]), msg);
+        // Random padding: two encryptions differ.
+        let ct2 = eval_str(&format!(r#"rsa_pkcs1_encrypt_hex("{msg}", "{e}", "{n}")"#));
+        assert_ne!(ct, ct2);
+        // Too long for the modulus, and malformed hex.
+        let long = "00".repeat(200);
+        assert_eq!(
+            eval_str(&format!(r#"rsa_pkcs1_encrypt_hex("{long}", "{e}", "{n}")"#)),
+            ""
+        );
+        assert_eq!(
+            eval_str(&format!(r#"rsa_pkcs1_encrypt_hex("zz", "{e}", "{n}")"#)),
+            ""
+        );
     }
 
     #[test]
