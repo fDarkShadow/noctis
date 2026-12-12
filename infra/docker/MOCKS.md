@@ -303,7 +303,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arris/CVE-2022-31793
 
 ## arsc-mock
+- arsc/CVE-2011-2180
 - arsc/CVE-2011-2181
+- arsc/CVE-2011-2470
 
 ## articlefr-mock
 - articlefr/CVE-2014-5097
