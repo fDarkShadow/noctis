@@ -1622,6 +1622,7 @@ group "default" {
     "weblogic-4852-mock",
     "weblogic-mock",
     "webmaid-mock",
+    "webmedia-explorer-mock",
     "webmin-mock",
     "webnms-mock",
     "websense-triton-mock",
@@ -16232,6 +16233,15 @@ target "webmaid-mock" {
   context    = "../docker/webmaid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webmaid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webmedia-explorer-mock" {
+  name       = "webmedia-explorer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webmedia-explorer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webmedia-explorer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5096,6 +5096,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webmaid-mock
 - webmaid/CVE-2010-1266
 
+## webmedia-explorer-mock
+- webmedia-explorer/CVE-2009-2107
+
 ## webmin-mock
 - webmin/CVE-2002-0756
 - webmin/CVE-2019-15107
