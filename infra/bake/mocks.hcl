@@ -422,6 +422,7 @@ group "default" {
     "dotclear-3781-mock",
     "dotclear-mock",
     "dotcms-mock",
+    "dotnetnuke-4514-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-mock",
     "dotproject-3729-mock",
@@ -5582,6 +5583,15 @@ target "dotcms-mock" {
   context    = "../docker/dotcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dotcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dotnetnuke-4514-mock" {
+  name       = "dotnetnuke-4514-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotnetnuke-4514-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotnetnuke-4514-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
