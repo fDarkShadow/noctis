@@ -1110,6 +1110,7 @@ group "default" {
     "nfs-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
+    "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
     "nostromo-0751-mock",
@@ -1654,6 +1655,7 @@ group "default" {
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
+    "synology-4656-mock",
     "synology-6955-mock",
     "synology-9553-mock",
     "synology-mock",
@@ -1795,6 +1797,7 @@ group "default" {
     "vigorconnect-mock",
     "viralator-mock",
     "visual-synapse-mock",
+    "visualware-2043-mock",
     "vivotek-mock",
     "vlc-9743-mock",
     "vmturbo-3806-mock",
@@ -1858,6 +1861,7 @@ group "default" {
     "webshop-hun-mock",
     "websphere-mock",
     "webspirs-mock",
+    "websvn-1236-mock",
     "websvn-5221-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
@@ -1988,6 +1992,7 @@ group "default" {
     "x3cms-5255-mock",
     "xampp-2586-mock",
     "xampp-webdav-mock",
+    "xcart-5455-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
     "xedus-mock",
@@ -11966,6 +11971,15 @@ target "niteserver-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nodebb-9286-mock" {
+  name       = "nodebb-9286-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nodebb-9286-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nodebb-9286-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nodesforum-mock" {
   name       = "nodesforum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16826,6 +16840,15 @@ target "symantec-web-security-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "synology-4656-mock" {
+  name       = "synology-4656-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-4656-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-4656-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "synology-6955-mock" {
   name       = "synology-6955-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18089,6 +18112,15 @@ target "visual-synapse-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "visualware-2043-mock" {
+  name       = "visualware-2043-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/visualware-2043-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/visualware-2043-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vivotek-mock" {
   name       = "vivotek-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18649,6 +18681,15 @@ target "webspirs-mock" {
   context    = "../docker/webspirs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webspirs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "websvn-1236-mock" {
+  name       = "websvn-1236-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websvn-1236-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websvn-1236-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19818,6 +19859,15 @@ target "xampp-webdav-mock" {
   context    = "../docker/xampp-webdav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-webdav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xcart-5455-mock" {
+  name       = "xcart-5455-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xcart-5455-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xcart-5455-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

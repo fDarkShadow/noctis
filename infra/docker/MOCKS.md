@@ -3468,6 +3468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## niteserver-ftp-mock
 - niteserver-ftp/CVE-2003-1349
 
+## nodebb-9286-mock
+- nodebb/CVE-2015-9286
+
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
@@ -5175,6 +5178,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-web-security-mock
 - symantec-web-security/CVE-2007-0563
 
+## synology-4656-mock
+- synology/CVE-2015-4656
+
 ## synology-6955-mock
 - synology/CVE-2013-6955
 
@@ -5621,6 +5627,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## visual-synapse-mock
 - visual-synapse/CVE-2010-3743
 
+## visualware-2043-mock
+- visualware-myconnection/CVE-2015-2043
+
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
@@ -5813,6 +5822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webspirs-mock
 - webspirs/CVE-2001-0211
+
+## websvn-1236-mock
+- websvn/CVE-2016-1236
 
 ## websvn-5221-mock
 - websvn/CVE-2011-5221
@@ -6208,6 +6220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xampp-webdav-mock
 - xampp/CVE-2012-10062
+
+## xcart-5455-mock
+- x-cart/CVE-2015-5455
 
 ## xceedium-xsuite-mock
 - xceedium-xsuite/CVE-2015-4666
