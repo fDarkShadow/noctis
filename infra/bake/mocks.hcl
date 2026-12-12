@@ -1749,6 +1749,7 @@ group "default" {
     "tomcat-invoker-mock",
     "tomcat-jk-mock",
     "tomcat-put-mock",
+    "topic-calendar-0872-mock",
     "torrenttrader-mock",
     "torrentvolve-mock",
     "totalcalendar-mock",
@@ -17704,6 +17705,15 @@ target "tomcat-put-mock" {
   context    = "../docker/tomcat-put-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-put-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "topic-calendar-0872-mock" {
+  name       = "topic-calendar-0872-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/topic-calendar-0872-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/topic-calendar-0872-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
