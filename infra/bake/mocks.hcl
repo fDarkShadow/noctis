@@ -1129,6 +1129,7 @@ group "default" {
     "mssql-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-mock",
+    "multiple-dvr-webgui-mock",
     "music-daemon-mock",
     "muster-mock",
     "mvnforum-1183-mock",
@@ -12309,6 +12310,15 @@ target "multiple-dvr-mock" {
   context    = "../docker/multiple-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multiple-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "multiple-dvr-webgui-mock" {
+  name       = "multiple-dvr-webgui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multiple-dvr-webgui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multiple-dvr-webgui-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1247,6 +1247,7 @@
   "mssql/mssql-default-credentials.yaml": "3b29369e8516fa9715d7b390d9caadff3678a5be96082e3f5f2a734f2199b9d3",
   "multiple-dvr/CVE-2013-1391.yaml": "3ecabaf0be7ce62d0e8fe8e6fe8a9966be41ebc5d9b09c37a619dec4b91c5dba",
   "multiple-dvr/CVE-2018-10676.yaml": "44d35d672367b0c8a443797e24d8740976f29627cc43cce57fd440bfd6747c6b",
+  "multiple-dvr/multiple-dvr-webgui-shell-auth-bypass.yaml": "dc8e19c3df0f80c936d5e10e2dbf3f6ac3eff95cd0087f573072f9f72c52c4f7",
   "music-daemon/CVE-2004-1740.yaml": "a022eef90b5b6b754c036bfc63cefab78104f3ab3b7c06a707d1a33cd11826b3",
   "muster/CVE-2011-4714.yaml": "8c41ad730b4f2445ecfc4d8514d600923654963e45864cfafba75b53312e7b62",
   "mvnforum/CVE-2005-1183.yaml": "3803ad81fba2422b4dde3dc23c3c18e83c5e48ce52c28cc6a4dbc3fb5dc5e78a",
