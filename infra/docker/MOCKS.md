@@ -3280,6 +3280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## monster-top-list-mock
 - monster-top-list/CVE-2006-1781
 
+## moodle-1711-mock
+- moodle/CVE-2004-1711
+
 ## moodle-mock
 - moodle/CVE-2009-4297
 - moodle/moodle-1-4-2-multiple-vulnerabilities
