@@ -959,6 +959,7 @@ group "default" {
     "navis-webaccess-mock",
     "nec-aterm-mock",
     "nessus-mock",
+    "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
     "netautor-mock",
@@ -10343,6 +10344,15 @@ target "nessus-mock" {
   context    = "../docker/nessus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nessus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netart-car-portal-mock" {
+  name       = "netart-car-portal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netart-car-portal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netart-car-portal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
