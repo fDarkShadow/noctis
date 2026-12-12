@@ -2418,6 +2418,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## irokez-cms-mock
 - irokez-cms/CVE-2009-4982
 
+## isc-bind-3143-mock
+- isc-bind/CVE-2017-3143
+
 ## iscripts-autohoster-mock
 - iscripts-autohoster/CVE-2013-7190
 
