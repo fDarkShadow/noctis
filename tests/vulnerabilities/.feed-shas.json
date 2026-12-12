@@ -1598,6 +1598,7 @@
   "pivotx/pivotx-file-upload-session-fixation.yaml": "ecb327e60d501b5ebb42660d3326585268ec6efb3add904f3d6fda40a7cd04b3",
   "piwigo/CVE-2013-1469.yaml": "c46d6d1e36159becc8a15ad4b86bc3860edeee8da651aa99e1da737b885ce33c",
   "piwigo/CVE-2014-9115.yaml": "317a8492a392a26336b6d9ec95e8065e1eb456831dc36371fb07d4b03cbfef62",
+  "piwik/piwik-loader-backdoor.yaml": "5b6793cc08c0839b49357183eecf12b015b2a401399d2e762d16248cf1ee3d0f",
   "pixie-cms/CVE-2009-1066.yaml": "6d8672298e496b7327f681975149d155fa5c8867d1e02431a5d6bd99933a1798",
   "pixie-cms/CVE-2009-1067.yaml": "9a1785ff24543fdf6b7f012335ed46805fed33221af866f0ea6ca4c46569aab0",
   "planex/CVE-2017-12574.yaml": "3963221b3ad50320a9a0d2be035caf7edfe3f86af8587245c1db2871c7ca40d0",
