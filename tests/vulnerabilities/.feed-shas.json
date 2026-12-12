@@ -263,6 +263,7 @@
   "centreon/CVE-2014-3828.yaml": "2f5443c276034d64beb71f85a9fc9097de166dc0f7fe87e5402fb765e29a9041",
   "centreon/CVE-2015-1560.yaml": "8bb0471346fad6dd26234fcf94800770ecb65f9effe9efd84193f7171447ce8b",
   "centrestack/CVE-2025-30406.yaml": "bfbeb6f067451f42b318c2ae24ab92dd2a7a0a86272c6e35489726d954c1bfc6",
+  "ceragon/ceragon-fibeair-auth-bypass.yaml": "3b870462101079c7361c5135137b72c0675f9da79c7b2e1f0d81ef3cbde4efee",
   "cgi-irc/CVE-2011-0050.yaml": "8f7dd755207344588c742783a1b42b7641add0f9fabf2976d6aee3c4ca6076bc",
   "cgiemail/CVE-2002-1652.yaml": "eadee64bd77120d93d585a6952a9f348c6b828f3732e5cb36d14042ac93c0e3b",
   "cgimail/CVE-2000-0726.yaml": "0b8db30fc940ee21950b5ab6672bdde26219e34280f8c039ed2b824c5fda0c09",
