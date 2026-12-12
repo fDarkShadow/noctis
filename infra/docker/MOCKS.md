@@ -6872,6 +6872,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zyxel-30525-mock
 - zyxel/CVE-2022-30525
 
+## zyxel-4093-mock
+- zyxel/zyxel-rompager-rpauth-xss
+
 ## zyxel-4473-mock
 - zyxel/zyxel-nas-favicon-auth-bypass
 
