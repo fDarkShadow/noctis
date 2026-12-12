@@ -2181,6 +2181,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## htdig-mock
 - htdig/CVE-2000-1191
 
+## html5-video-player-4534-mock
+- wordpress/CVE-2014-4534
+
 ## httpdx-mock
 - httpdx/CVE-2009-3711
 - httpdx/CVE-2009-4769

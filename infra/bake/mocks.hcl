@@ -692,6 +692,7 @@ group "default" {
     "hpux-ftpd-mock",
     "hserver-mock",
     "htdig-mock",
+    "html5-video-player-4534-mock",
     "httpdx-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -8165,6 +8166,15 @@ target "htdig-mock" {
   context    = "../docker/htdig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/htdig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "html5-video-player-4534-mock" {
+  name       = "html5-video-player-4534-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/html5-video-player-4534-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
