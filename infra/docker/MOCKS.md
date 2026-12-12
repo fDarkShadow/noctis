@@ -5618,6 +5618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-adrotate-mock
 - wordpress/CVE-2014-1854
 
+## wp-all-in-one-event-calendar-1835-mock
+- wordpress/CVE-2012-1835
+
 ## wp-cforms-3977-mock
 - wordpress/CVE-2010-3977
 
