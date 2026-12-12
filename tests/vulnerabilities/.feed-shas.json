@@ -1732,6 +1732,7 @@
   "symantec-message-filter/CVE-2012-0300.yaml": "e9354675211ceaf39351af73fe135c2bcd71c7d688da89dd2eaf68d126ec4cbc",
   "symantec-sepm/CVE-2013-5014.yaml": "2b044eb43bdd5a8618d23814622e8c8ee9fcb245945515e3611370ca81f39b76",
   "symantec-sepm/CVE-2014-3437.yaml": "25be51315b8c0326d65f617ff13c317e3abb028a3c0191f925c2ab1dc17fa164",
+  "symantec-web-gateway/CVE-2012-0296.yaml": "9b357687354ac667c098e129db2f34ad684382bddc2d8bb170841cfee1e124c3",
   "symantec-web-gateway/CVE-2012-0297.yaml": "85c2d9739b4301a08e8b17adf4e8e90c5fa3d4b80a34d5b74341dbab168caea7",
   "symantec-web-gateway/CVE-2012-0298.yaml": "2f8c256097d749e645b1d5604734e7af97b6fa92b96af5e613f2561712f8b3f9",
   "symantec-web-gateway/CVE-2012-2953.yaml": "c5c1ae5447da1f0fc115ad33a219bd69fe6444d340c4d5f7ef48fa20501400f9",
