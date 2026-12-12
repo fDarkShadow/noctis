@@ -1204,6 +1204,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
+    "owa-1456-mock",
     "owls-mock",
     "owncloud-0201-mock",
     "owncloud-2269-mock",
@@ -12713,6 +12714,15 @@ target "outreach-project-tool-mock" {
   context    = "../docker/outreach-project-tool-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/outreach-project-tool-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "owa-1456-mock" {
+  name       = "owa-1456-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owa-1456-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owa-1456-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
