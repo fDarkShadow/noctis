@@ -16,7 +16,7 @@
 #
 # Ported from OpenVAS/Greenbone NVT 2012/gb_eaton_network_shutdown_module_54161.nasl. Differences: the NASL
 # runs commands whose output is matched against fixed patterns (id / ls); this feed prints a computed value
-# instead, the module's default HTTPS port 4679 is probed even when it is not recognised as http, and the NSMID
+# instead, the module's default port 4679 is also targeted (it must be identified as http or https), and the NSMID
 # cookie is checked on the home page with a normal request.
 uid: ff854770-fcdc-4142-9073-c2fdf33b7d85
 name: "Eaton Network Shutdown Module view_list.php PHP code execution"
