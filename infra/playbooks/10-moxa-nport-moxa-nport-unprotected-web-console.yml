@@ -1,0 +1,10 @@
+---
+- name: "moxa-nport-unprotected-web-console — Moxa NPort web console without password"
+  hosts: moxa_nport_noauth
+  gather_facts: false
+  vars:
+    cve_id: "moxa-nport-unprotected-web-console"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moxa-nport/moxa-nport-unprotected-web-console.yaml"
+  roles:
+    - common_docker
