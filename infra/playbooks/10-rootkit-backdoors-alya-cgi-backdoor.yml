@@ -1,0 +1,10 @@
+---
+- name: "alya.cgi backdoor"
+  hosts: alya
+  gather_facts: false
+  vars:
+    cve_id: "alya-cgi-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/rootkit-backdoors/alya-cgi-backdoor.yaml"
+  roles:
+    - common_docker
