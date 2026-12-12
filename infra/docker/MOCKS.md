@@ -2496,6 +2496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
 
+## jaws-1800-mock
+- jaws/CVE-2005-1800
+
 ## jaws-2179-mock
 - jaws/CVE-2005-2179
 

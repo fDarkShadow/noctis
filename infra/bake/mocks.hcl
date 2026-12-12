@@ -794,6 +794,7 @@ group "default" {
     "jamwiki-1983-mock",
     "jamwiki-5054-mock",
     "java-rmi-mock",
+    "jaws-1800-mock",
     "jaws-2179-mock",
     "jaws-mock",
     "jaxcms-mock",
@@ -9188,6 +9189,15 @@ target "java-rmi-mock" {
   context    = "../docker/java-rmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/java-rmi-mock:${variant}"]
+}
+
+target "jaws-1800-mock" {
+  name       = "jaws-1800-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaws-1800-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaws-1800-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jaws-2179-mock" {
