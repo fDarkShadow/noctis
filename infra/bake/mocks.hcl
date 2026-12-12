@@ -1271,6 +1271,7 @@ group "default" {
     "opensmtpd-mock",
     "openssl-ccs-mock",
     "openssl-heartbleed-mock",
+    "openssl-padding-oracle-mock",
     "opensso-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
@@ -13546,6 +13547,15 @@ target "openssl-heartbleed-mock" {
   context    = "../docker/openssl-heartbleed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openssl-heartbleed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openssl-padding-oracle-mock" {
+  name       = "openssl-padding-oracle-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openssl-padding-oracle-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openssl-padding-oracle-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
