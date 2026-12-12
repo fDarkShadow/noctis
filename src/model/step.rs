@@ -41,6 +41,10 @@ pub struct Step {
     pub follow_redirects: Option<bool>,
     #[serde(default)]
     pub tls_insecure: bool,
+    /// `"1.1"` (default) or `"2"`. `"2"` speaks HTTP/2 only: ALPN `h2` over TLS,
+    /// prior knowledge over cleartext. `http_request` only.
+    #[serde(default)]
+    pub http_version: Option<String>,
 
     // ── TCP / SSH ─────────────────────────────────────────────────────────
     // String pour permettre les templates : port: "{{port}}"
