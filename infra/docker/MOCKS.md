@@ -4330,6 +4330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pfile-mock
 - pfile/CVE-2012-1211
 
+## pfsense-default-credentials-mock
+- pfsense/default-admin-credentials
+
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 

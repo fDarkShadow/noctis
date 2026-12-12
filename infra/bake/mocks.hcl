@@ -1390,6 +1390,7 @@ group "default" {
     "peoplesoft-mock",
     "peplink-balance-mock",
     "pfile-mock",
+    "pfsense-default-credentials-mock",
     "pgpmail-mock",
     "phorum-4561-mock",
     "photopost-mock",
@@ -14654,6 +14655,15 @@ target "pfile-mock" {
   context    = "../docker/pfile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pfsense-default-credentials-mock" {
+  name       = "pfsense-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pfsense-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pfsense-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
