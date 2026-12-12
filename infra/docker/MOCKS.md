@@ -3913,6 +3913,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plume-cms-mock
 - plume-cms/CVE-2006-0725
 
+## pmwiki-4748-mock
+- pmwiki/CVE-2010-4748
+
 ## pmwiki-mock
 - pmwiki/CVE-2011-4453
 

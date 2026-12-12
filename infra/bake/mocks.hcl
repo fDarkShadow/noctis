@@ -1248,6 +1248,7 @@ group "default" {
     "plesk-4878-mock",
     "pligg-mock",
     "plume-cms-mock",
+    "pmwiki-4748-mock",
     "pmwiki-mock",
     "poll-it-mock",
     "polyfill-cdn-mock",
@@ -12935,6 +12936,15 @@ target "plume-cms-mock" {
   context    = "../docker/plume-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plume-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pmwiki-4748-mock" {
+  name       = "pmwiki-4748-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pmwiki-4748-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pmwiki-4748-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
