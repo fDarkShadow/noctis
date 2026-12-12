@@ -3704,6 +3704,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owncloud-5606-mock
 - owncloud/CVE-2012-5606
 
+## owncloud-5666-mock
+- owncloud/CVE-2012-5666
+
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
