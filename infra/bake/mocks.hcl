@@ -114,6 +114,7 @@ group "default" {
     "asterisk-2536-mock",
     "astium-mock",
     "astrospaces-mock",
+    "asus-1437-mock",
     "asus-mock",
     "asustor-mock",
     "athena-web-registration-mock",
@@ -334,6 +335,7 @@ group "default" {
     "cucm-3315-mock",
     "cucm-mock",
     "cups-1748-mock",
+    "cups-2856-mock",
     "cups-mock",
     "cutenews-mock",
     "cwmail-mock",
@@ -462,6 +464,7 @@ group "default" {
     "ds3-authserver-mock",
     "e-vision-cms-mock",
     "e-xoopport-mock",
+    "e107-2750-mock",
     "e107-3731-mock",
     "e107-mock",
     "ea-gbook-mock",
@@ -2949,6 +2952,15 @@ target "astrospaces-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "asus-1437-mock" {
+  name       = "asus-1437-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asus-1437-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asus-1437-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "asus-mock" {
   name       = "asus-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4920,6 +4932,15 @@ target "cups-1748-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cups-2856-mock" {
+  name       = "cups-2856-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cups-2856-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cups-2856-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cups-mock" {
   name       = "cups-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6065,6 +6086,15 @@ target "e-xoopport-mock" {
   context    = "../docker/e-xoopport-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/e-xoopport-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "e107-2750-mock" {
+  name       = "e107-2750-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/e107-2750-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/e107-2750-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
