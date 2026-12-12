@@ -4735,6 +4735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - roundcube/CVE-2023-43770
 - roundcube/CVE-2025-49113
 
+## rsa-authentication-agent-1118-mock
+- rsa-authentication-agent/CVE-2005-1118
+
 ## rstatd-mock
 - rstatd/CVE-1999-0624
 
