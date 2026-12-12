@@ -506,6 +506,7 @@ group "default" {
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
+    "formmail-mock",
     "forticlientems-21643-mock",
     "forticlientems-mock",
     "fortigate-mock",
@@ -6253,6 +6254,15 @@ target "fork-cms-1207-mock" {
   context    = "../docker/fork-cms-1207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fork-cms-1207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "formmail-mock" {
+  name       = "formmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/formmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/formmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
