@@ -1,0 +1,10 @@
+---
+- name: "mongodb-rest-ssjs-execution — MongoDB REST interface JavaScript execution"
+  hosts: mongodb_rest_ssjs_execution
+  gather_facts: false
+  vars:
+    cve_id: "mongodb-rest-ssjs-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mongodb/mongodb-rest-ssjs-execution.yaml"
+  roles:
+    - common_docker

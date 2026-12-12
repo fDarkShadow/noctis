@@ -1195,6 +1195,7 @@
   "mojolicious/CVE-2011-1589.yaml": "561ed7dd25ed720d05f72213ad26eea2dd994aad40e066c14a6e20b75a7919e0",
   "mollify/CVE-2010-3462.yaml": "85e6fc44905756067c2a8e501a81543819c77ce2eaa72e40b8a2749486beb6b9",
   "mondosearch/CVE-2002-1528.yaml": "aded454b62a5b5c6ae216ed20e3a90b359351d1ed1e8c121b1af8d83876a648a",
+  "mongodb/mongodb-rest-ssjs-execution.yaml": "766f93b1e6481fd779ab71a8f0279fead238244149de201cd7afc96b733ae6af",
   "mongoose/CVE-2009-4535.yaml": "97e24287016d2fda6044a0ab6bd8484768c20886204db5023a73b6af8c954b75",
   "monitorix/monitorix-httpd-path-command-execution.yaml": "cc695cc918802d8dcffd4ec34b006f48011477a6d0cc1b55306a8816caf92ca1",
   "moniwiki/CVE-2004-1632.yaml": "86e989ad45269cf028262bf771f3b3bed58183182c41fda854d14ec144783fa3",
