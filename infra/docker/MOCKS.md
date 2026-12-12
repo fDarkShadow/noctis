@@ -3638,6 +3638,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpdocumentor-mock
 - phpdocumentor/CVE-2005-4593
 
+## phpfaber-cms-mock
+- phpfaber-cms/CVE-2009-4382
+
 ## phpgenealogie-mock
 - phpgenealogie/CVE-2009-3541
 

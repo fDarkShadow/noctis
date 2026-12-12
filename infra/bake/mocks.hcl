@@ -1160,6 +1160,7 @@ group "default" {
     "phpdatingclub-mock",
     "phpdirectorysource-mock",
     "phpdocumentor-mock",
+    "phpfaber-cms-mock",
     "phpgenealogie-mock",
     "phpgroupware-mock",
     "phpip-management-mock",
@@ -12110,6 +12111,15 @@ target "phpdocumentor-mock" {
   context    = "../docker/phpdocumentor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpdocumentor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpfaber-cms-mock" {
+  name       = "phpfaber-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpfaber-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpfaber-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
