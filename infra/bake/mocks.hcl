@@ -1811,6 +1811,7 @@ group "default" {
     "vmturbo-3806-mock",
     "vmturbo-mock",
     "vmware-3733-mock",
+    "vmware-5331-mock",
     "vnc-mock",
     "vsftpd-mock",
     "vtiger-4670-mock",
@@ -18242,6 +18243,15 @@ target "vmware-3733-mock" {
   context    = "../docker/vmware-3733-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmware-3733-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmware-5331-mock" {
+  name       = "vmware-5331-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-5331-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-5331-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
