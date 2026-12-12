@@ -258,6 +258,7 @@ group "default" {
     "citrusdb-mock",
     "civicrm-mock",
     "clanlite-mock",
+    "clansphere-100010-mock",
     "claroline-mock",
     "clearsite-mock",
     "cleo-55956-mock",
@@ -4302,6 +4303,15 @@ target "clanlite-mock" {
   context    = "../docker/clanlite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clanlite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clansphere-100010-mock" {
+  name       = "clansphere-100010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clansphere-100010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clansphere-100010-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
