@@ -1,0 +1,10 @@
+---
+- name: "belkin-2307-unprotected-console — Belkin 2307 web console without password"
+  hosts: belkin_2307_noauth
+  gather_facts: false
+  vars:
+    cve_id: "belkin-2307-unprotected-console"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/belkin/belkin-2307-unprotected-console.yaml"
+  roles:
+    - common_docker
