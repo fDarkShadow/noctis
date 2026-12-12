@@ -1,0 +1,114 @@
+# Tiki Wiki CMS Groupware <= 8.0.RC1 — PATH_INFO reflected XSS (CVE-2011-4454, CVE-2011-4455)
+#
+# Several Tiki scripts (tiki-index.php, tiki-login_scr.php, tiki-pagehistory.php,
+# tiki-admin_system.php) write the URL, including PATH_INFO appended after the script name, into
+# an HTML attribute without encoding. A quote in the appended text closes the attribute and lets
+# an attacker add an event handler.
+#
+# Detection (QoD 75), per install base (web root, /tiki, /tikiwiki) and script:
+#   1. <script>/"%20onmouseover="noctis(<token>)" answers 200 and the page contains
+#      php/" onmouseover="noctis(<token>)" verbatim (a quote left unescaped).
+#   2. Gate: the page identifies itself as Tiki, and the same suffix appended to a script name that
+#      does not exist is NOT reflected, so servers that echo any request path are discarded.
+# Read-only: the suffix only adds a harmless attribute to the reply; nothing is stored.
+#
+# CVSS: NVD publishes only CVSS v2 base scores (4.3) for these CVEs.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_tikiwiki_url_xss_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.802374, GPL-2.0-only). Improvements over the NASL: a random token,
+# a Tiki gate and a missing-script control request, and several install bases instead of the
+# CPE-detected one.
+uid: babdc2c8-1884-41eb-95ef-018e61d71b40
+name: "Tiki Wiki CMS Groupware <= 8.0.RC1 PATH_INFO cross-site scripting (CVE-2011-4454, CVE-2011-4455)"
+description: |
+  Tiki Wiki CMS Groupware up to 8.0.RC1 writes the requested URL, including text appended after
+  the script name (PATH_INFO), into an HTML attribute of tiki-index.php, tiki-login_scr.php,
+  tiki-pagehistory.php and tiki-admin_system.php without encoding the quote character, which
+  allows reflected cross-site scripting through an injected event handler.
+
+  Under the usual install locations (the web root, /tiki and /tikiwiki) this check requests each of
+  those scripts with a quote, an onmouseover attribute and a random token appended to the path. It
+  reports the vulnerability when a Tiki page returns that text unescaped. The same suffix appended
+  to a script name that does not exist must not be reflected, so servers that simply echo the
+  request path are not reported. Nothing is stored on the target.
+cves: [CVE-2011-4454, CVE-2011-4455]
+cvss: 4.3  # NVD publishes only CVSS v2 base scores (4.3) for these CVEs
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [tikiwiki, php, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4454"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4455"
+  # OpenVAS/Greenbone NASL 2011/gb_tikiwiki_url_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(5);
+      #{ tok: t,
+         sfx: "/%22%20onmouseover=%22noctis(" + t + ")%22",
+         tag: "php/\" onmouseover=\"noctis(" + t + ")\"" }
+    store_as: q
+
+  - id: init-xss
+    action: set_var
+    var_name: xss_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["/tiki-index.php", "/tiki-login_scr.php", "/tiki-pagehistory.php", "/tiki-admin_system.php", "/tiki/tiki-index.php", "/tiki/tiki-login_scr.php", "/tiki/tiki-pagehistory.php", "/tiki/tiki-admin_system.php", "/tikiwiki/tiki-index.php", "/tikiwiki/tiki-login_scr.php", "/tikiwiki/tiki-pagehistory.php", "/tikiwiki/tiki-admin_system.php"]
+      var: tpage
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl_resp
+    var_value: {status: 0, body: null}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{tpage}}{{q.sfx}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss_resp
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{tpage}}x-noctis-{{q.tok}}.php{{q.sfx}}"
+    condition: 'xss_resp.status == 200 && type_of(xss_resp.body) == "string" && stridx(xss_resp.body, q.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl_resp
+
+  - id: check
+    action: script
+    code: |
+      let x = if type_of(xss_resp.body) == "string" { xss_resp.body } else { "" };
+      let c = if type_of(ctl_resp.body) == "string" { ctl_resp.body } else { "" };
+      #{ ok: xss_resp.status == 200 && ctl_resp.status != 0
+            && stridx(x, q.tag) >= 0 && stridx(x, "Tiki") >= 0 && stridx(c, q.tag) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Tiki Wiki PATH_INFO reflected XSS (CVE-2011-4454, CVE-2011-4455)"
+        description: "A Tiki Wiki page returned the text appended after the script name unescaped, quote included, inside an HTML attribute, while the same suffix after a script that does not exist was not reflected: the URL is inserted into the page without encoding, so an attacker can add an event handler and run script in a visitor's browser by luring them to a crafted link."
+        remediation: "Upgrade Tiki Wiki CMS Groupware to 8.1 or later."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{tpage}}/\" onmouseover=\"noctis(token)\" came back unescaped in a Tiki page; the same suffix after a missing script was not reflected"
+      stop: true
