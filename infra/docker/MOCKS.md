@@ -2989,6 +2989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lexmark-snf-13771-mock
 - lexmark-snf/CVE-2017-13771
 
+## lg-smart-ip-default-credentials-mock
+- lg-smart-ip/smart-ip-default-credentials
+
 ## libupnp-mock
 - libupnp/CVE-2016-6255
 
