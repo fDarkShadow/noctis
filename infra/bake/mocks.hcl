@@ -1048,6 +1048,7 @@ group "default" {
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
+    "modula-9003-mock",
     "modx-8992-mock",
     "modx-mock",
     "moinmoin-mock",
@@ -11490,6 +11491,15 @@ target "mobileiron-mock" {
   context    = "../docker/mobileiron-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mobileiron-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "modula-9003-mock" {
+  name       = "modula-9003-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modula-9003-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modula-9003-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
