@@ -1628,6 +1628,7 @@ group "default" {
     "sonicwall-sma-20038-mock",
     "sonicwall-sma-mock",
     "sonicwall-sma1000-mock",
+    "sonicwall-soho-1006-mock",
     "sonicwall-sonicos-3447-mock",
     "sonicwall-sra-mock",
     "sonicwall-sslvpn-mock",
@@ -16652,6 +16653,15 @@ target "sonicwall-sma1000-mock" {
   context    = "../docker/sonicwall-sma1000-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonicwall-sma1000-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonicwall-soho-1006-mock" {
+  name       = "sonicwall-soho-1006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-soho-1006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-soho-1006-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
