@@ -211,6 +211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
+## annuaire-0899-mock
+- annuaire/CVE-2012-0899
+
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
@@ -5228,6 +5231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
 
+## vtiger-4670-mock
+- vtiger-crm/CVE-2011-4670
+
 ## vtiger-crm-2269-mock
 - vtiger-crm/CVE-2014-2269
 
@@ -5391,6 +5397,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webspirs-mock
 - webspirs/CVE-2001-0211
 
+## websvn-5221-mock
+- websvn/CVE-2011-5221
+
 ## webtitan-mock
 - webtitan/CVE-2014-4306
 - webtitan/CVE-2014-4307
@@ -5536,6 +5545,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-easycart-4942-mock
 - wordpress/CVE-2014-4942
+
+## wp-feedlist-4637-mock
+- wordpress/CVE-2010-4637
 
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
