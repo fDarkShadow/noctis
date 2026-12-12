@@ -111,6 +111,14 @@ pub fn register(engine: &mut Engine) {
         let span = (max - min + 1) as u64;
         min + (next_rand() % span) as i64
     });
+    // Wall clock in seconds since the Unix epoch (NASL `unixtime()`), for protocols that carry
+    // a timestamp, such as DNS TSIG.
+    engine.register_fn("unixtime", || {
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_secs() as i64)
+            .unwrap_or(0)
+    });
     engine.register_fn("rand_str", |n: i64| {
         const ALPHA: &[u8] = b"abcdefghijklmnopqrstuvwxyz0123456789";
         let n = n.clamp(0, 4096) as usize;
@@ -165,6 +173,12 @@ mod tests {
         assert_eq!(e.eval::<i64>("u32be(p32be(123456))").unwrap(), 123456);
         assert_eq!(e.eval::<i64>("u32le(p32le(987654))").unwrap(), 987654);
         assert_eq!(e.eval::<i64>("u16be(p16be(4096))").unwrap(), 4096);
+    }
+
+    #[test]
+    fn unixtime_is_current() {
+        let t = eng().eval::<i64>("unixtime()").unwrap();
+        assert!(t > 1_700_000_000, "implausible clock: {t}");
     }
 
     #[test]
