@@ -1885,6 +1885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gallo-mock
 - gallo/CVE-2010-1737
 
+## ganglia-0275-mock
+- ganglia/CVE-2013-0275
+
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
 
