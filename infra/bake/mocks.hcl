@@ -1407,6 +1407,7 @@ group "default" {
     "sgallery-mock",
     "sgdynamo-mock",
     "sglmerchant-mock",
+    "sgx-sp-3926-mock",
     "shareaza-mock",
     "shellshock-mock",
     "shopplus-mock",
@@ -14404,6 +14405,15 @@ target "sglmerchant-mock" {
   context    = "../docker/sglmerchant-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sglmerchant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sgx-sp-3926-mock" {
+  name       = "sgx-sp-3926-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sgx-sp-3926-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sgx-sp-3926-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

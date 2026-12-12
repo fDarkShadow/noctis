@@ -4420,6 +4420,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sglmerchant-mock
 - sglmerchant/CVE-2001-1019
 
+## sgx-sp-3926-mock
+- sgx-sp/CVE-2010-3926
+
 ## shareaza-mock
 - shareaza/CVE-2008-7164
 
