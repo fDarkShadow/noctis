@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Mock for CVE-2010-4873 — WeBid 0.8.5 P1 active_auctions.php lan local file inclusion.
+# Mock for the WeBid 0.8.5 P1 active_auctions.php lan local file inclusion.
 #
 # active_auctions.php builds a language file path from the lan request parameter
 # (includes/messages.<lan>.inc.php) with no validation; the include is relative to the
