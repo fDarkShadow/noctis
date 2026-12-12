@@ -1732,6 +1732,7 @@ group "default" {
     "tangocms-mock",
     "tapestry-mock",
     "taskfreak-mock",
+    "tautulli-21031-mock",
     "tautulli-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
@@ -17611,6 +17612,15 @@ target "taskfreak-mock" {
   context    = "../docker/taskfreak-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/taskfreak-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tautulli-21031-mock" {
+  name       = "tautulli-21031-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tautulli-21031-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tautulli-21031-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

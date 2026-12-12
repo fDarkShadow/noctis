@@ -1919,6 +1919,7 @@
   "taskfreak/CVE-2010-1520.yaml": "c19b40e3b2467f1ccafa26f1c76f12ba13f98ec7babbac0133df381e2f014b71",
   "taskfreak/CVE-2010-1521.yaml": "288560ca14cddc01c1ea86d9a353692f18ce5cf1f1b63ee70d7f45f309a1bd7e",
   "taskfreak/CVE-2010-1583.yaml": "c322a2859e40093643a40d7384d3749087cfcc56c2dfcdb63fb87e09e180da00",
+  "tautulli/CVE-2018-21031.yaml": "28bdf3ac29767986ba06a4936bf2ec898760818c29c112b432d8993d67e6435d",
   "tautulli/tautulli-image-path-traversal.yaml": "45da9ad923c11df09e1a697db742e5bf382f5cc68a396f5752de446889f2a51a",
   "tbk-dvr/CVE-2018-9995.yaml": "60ccb66c3a1bfd7820db1c1633ce7b9bc17f53d3d4d2ae99d2788e1bdbef5990",
   "tbk-dvr/CVE-2024-3721.yaml": "74a83e302f2424b30aa2efd330bfafb1628e5a4e0dccc784e805cc2d396f218c",
