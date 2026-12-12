@@ -1412,6 +1412,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dnet-live-stats-mock
 - dnet-live-stats/CVE-2010-4858
 
+## dns-axfr-mock
+- general/CVE-1999-0532
+
 ## dns-mock
 - general/dns-open-resolver
 
