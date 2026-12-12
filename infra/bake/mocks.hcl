@@ -605,6 +605,7 @@ group "default" {
     "flatchat-mock",
     "flexwatch-mock",
     "flir-brickstream-mock",
+    "fog-server-sqli-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
@@ -7622,6 +7623,15 @@ target "flir-brickstream-mock" {
   context    = "../docker/flir-brickstream-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flir-brickstream-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fog-server-sqli-mock" {
+  name       = "fog-server-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fog-server-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fog-server-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
