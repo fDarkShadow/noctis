@@ -3526,6 +3526,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netwin-webnews-mock
 - netwin-webnews/CVE-2002-0290
 
+## network-query-tool-1964-mock
+- network-query-tool/CVE-2004-1964
+
 ## newscoop-1935-mock
 - newscoop/CVE-2012-1935
 
