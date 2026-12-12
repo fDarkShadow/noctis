@@ -393,6 +393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atomcms-mock
 - atomcms/CVE-2014-4852
 
+## atutor-2649-mock
+- atutor/CVE-2005-2649
+
 ## atutor-6528-mock
 - atutor/CVE-2012-6528
 
@@ -661,6 +664,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## canon-11692-mock
 - canon/CVE-2018-11692
+
+## canon-12111-mock
+- canon/CVE-2018-12111
 
 ## canon-4613-mock
 - canon/CVE-2013-4613
@@ -2846,6 +2852,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## log4shell-mock
 - log4shell/CVE-2021-44228
 
+## loganalyzer-19877-mock
+- loganalyzer/CVE-2018-19877
+
 ## loganalyzer-3790-mock
 - loganalyzer/CVE-2012-3790
 
@@ -3990,6 +3999,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## photopost-mock
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
+
+## php-17082-mock
+- php/CVE-2018-17082
 
 ## php-address-book-2903-mock
 - php-address-book/CVE-2012-2903

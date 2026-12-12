@@ -125,6 +125,7 @@ group "default" {
     "atlassian-crowd-2926-mock",
     "atlassian-crowd-3925-mock",
     "atomcms-mock",
+    "atutor-2649-mock",
     "atutor-6528-mock",
     "atutor-mock",
     "audistat-mock",
@@ -209,6 +210,7 @@ group "default" {
     "campsite-mock",
     "candid-mock",
     "canon-11692-mock",
+    "canon-12111-mock",
     "canon-4613-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
@@ -907,6 +909,7 @@ group "default" {
     "log1-cms-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
+    "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
     "logrover-mock",
     "lotus-domino-0009-mock",
@@ -1278,6 +1281,7 @@ group "default" {
     "pgpmail-mock",
     "phorum-4561-mock",
     "photopost-mock",
+    "php-17082-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
     "php-bible-search-mock",
@@ -3170,6 +3174,15 @@ target "atomcms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "atutor-2649-mock" {
+  name       = "atutor-2649-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-2649-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-2649-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "atutor-6528-mock" {
   name       = "atutor-6528-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3921,6 +3934,15 @@ target "canon-11692-mock" {
   context    = "../docker/canon-11692-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/canon-11692-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "canon-12111-mock" {
+  name       = "canon-12111-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/canon-12111-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/canon-12111-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10164,6 +10186,15 @@ target "log4shell-mock" {
   tags       = ["noctis/log4shell-mock:${variant}"]
 }
 
+target "loganalyzer-19877-mock" {
+  name       = "loganalyzer-19877-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loganalyzer-19877-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loganalyzer-19877-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "loganalyzer-3790-mock" {
   name       = "loganalyzer-3790-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13478,6 +13509,15 @@ target "photopost-mock" {
   context    = "../docker/photopost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/photopost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-17082-mock" {
+  name       = "php-17082-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-17082-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-17082-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
