@@ -1853,6 +1853,7 @@ group "default" {
     "wordpress-4747-mock",
     "wordpress-7241-mock",
     "wordpress-8801-mock",
+    "wordpress-alipay-4514-mock",
     "wordpress-avada-2340-mock",
     "wordpress-cron-22622-mock",
     "wordpress-dirtrav-mock",
@@ -18537,6 +18538,15 @@ target "wordpress-8801-mock" {
   context    = "../docker/wordpress-8801-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-8801-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-alipay-4514-mock" {
+  name       = "wordpress-alipay-4514-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-alipay-4514-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-alipay-4514-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
