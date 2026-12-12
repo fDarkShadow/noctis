@@ -50,6 +50,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activdesk-mock
 - activdesk/activdesk-search-xss
 
+## activehelper-livehelp-4513-mock
+- wordpress/CVE-2014-4513
+
 ## activemq-0684-mock
 - activemq/CVE-2010-0684
 
@@ -4309,6 +4312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
 
+## prestashop-1175-mock
+- prestashop/CVE-2015-1175
+
 ## prestashop-bamegamenu-mock
 - prestashop/prestashop-bamegamenu-rce
 
@@ -5338,6 +5344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
 
+## tribiq-2727-mock
+- tribiq/CVE-2011-2727
+
 ## tribisur-mock
 - tribisur/CVE-2010-0958
 
@@ -5887,6 +5896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
+
+## wp-gametabs-4531-mock
+- wordpress/CVE-2014-4531
 
 ## wp-gde-mock
 - wordpress/CVE-2014-9173
