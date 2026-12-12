@@ -6082,6 +6082,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## websense-triton-mock
 - websense-triton/CVE-2015-2748
 
+## webserver-4d-1521-mock
+- webserver-4d/CVE-2002-1521
+
 ## webshop-hun-mock
 - webshop-hun/CVE-2015-2244
 
