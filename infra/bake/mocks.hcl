@@ -2099,6 +2099,7 @@ group "default" {
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
     "zeroblog-mock",
+    "zeroboard-0495-mock",
     "zeroboard-mock",
     "zerocms-mock",
     "zeroshell-12725-mock",
@@ -20889,6 +20890,15 @@ target "zeroblog-mock" {
   context    = "../docker/zeroblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeroblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeroboard-0495-mock" {
+  name       = "zeroboard-0495-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeroboard-0495-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeroboard-0495-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

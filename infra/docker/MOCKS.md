@@ -6550,6 +6550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zeroblog-mock
 - zeroblog/CVE-2005-3264
 
+## zeroboard-0495-mock
+- zeroboard/CVE-2005-0495
+
 ## zeroboard-mock
 - zeroboard/zeroboard-4-1pl4-rfi-xss
 - zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities
