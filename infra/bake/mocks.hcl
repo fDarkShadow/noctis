@@ -1075,6 +1075,7 @@ group "default" {
     "mondosearch-mock",
     "mongodb-mock",
     "mongoose-4535-mock",
+    "monitorix-httpd-mock",
     "moniwiki-1632-mock",
     "monkey-httpd-mock",
     "monster-top-list-mock",
@@ -11768,6 +11769,15 @@ target "mongoose-4535-mock" {
   context    = "../docker/mongoose-4535-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongoose-4535-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "monitorix-httpd-mock" {
+  name       = "monitorix-httpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monitorix-httpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monitorix-httpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
