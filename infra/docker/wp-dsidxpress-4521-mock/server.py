@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         params = dict(parse_qsl(parts.query, keep_blank_values=True))
         if MODE == "echo":
-            self._send(200, "<html><body>=== dsIDXpress ===\n%s</body></html>" % " ".join(params.values()))
+            self._send(200, "<html><body>=== dsIDXpress ===\n<b>Warning</b>: %s</body></html>" % " ".join(params.values()))
         elif parts.path == PLUGIN + "/readme.txt":
             self._send(200, "=== dsIDXpress ===\nContributors: dsidx\nStable tag: 2.1.0\n")
         elif parts.path == PLUGIN + "/client-assist.php":
