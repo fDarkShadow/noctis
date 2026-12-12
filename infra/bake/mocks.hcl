@@ -1725,6 +1725,7 @@ group "default" {
     "teamcity-token-mock",
     "teampass-26980-mock",
     "teampass-mock",
+    "teekai-2055-mock",
     "telaen-mock",
     "telepark-wiki-mock",
     "telerik-report-mock",
@@ -17518,6 +17519,15 @@ target "teampass-mock" {
   context    = "../docker/teampass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teampass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "teekai-2055-mock" {
+  name       = "teekai-2055-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teekai-2055-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teekai-2055-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
