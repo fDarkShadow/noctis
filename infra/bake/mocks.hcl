@@ -1877,6 +1877,7 @@ group "default" {
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
     "wp-duplicator-17207-mock",
+    "wp-dzs-videogallery-9094-mock",
     "wp-easycart-4942-mock",
     "wp-feedlist-4637-mock",
     "wp-file-manager-25213-mock",
@@ -18748,6 +18749,15 @@ target "wp-duplicator-17207-mock" {
   context    = "../docker/wp-duplicator-17207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-duplicator-17207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-dzs-videogallery-9094-mock" {
+  name       = "wp-dzs-videogallery-9094-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-dzs-videogallery-9094-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-dzs-videogallery-9094-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
