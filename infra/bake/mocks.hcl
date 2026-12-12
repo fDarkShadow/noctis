@@ -1910,6 +1910,7 @@ group "default" {
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-anyfont-4515-mock",
+    "wp-aprils-100026-mock",
     "wp-bib2html-3870-mock",
     "wp-bradesco-5916-mock",
     "wp-catgrid-4117-mock",
@@ -19107,6 +19108,15 @@ target "wp-anyfont-4515-mock" {
   context    = "../docker/wp-anyfont-4515-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-anyfont-4515-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-aprils-100026-mock" {
+  name       = "wp-aprils-100026-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-aprils-100026-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-aprils-100026-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
