@@ -45,11 +45,6 @@ steps:
     var_name: ping
     var_value: {status: 0, body: ""}
 
-  - id: init-ping
-    action: set_var
-    var_name: ping
-    var_value: {status: 0, body: ""}
-
   - id: ping
     action: http_request
     method: POST
