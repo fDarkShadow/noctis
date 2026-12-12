@@ -4,7 +4,7 @@
 MEDIAWIKI2698_MODE:
   vuln     <dir>/index.php/Main_Page writes uselang raw into the body class attribute
   patched  uselang is HTML-encoded (single quote -> &#x27;)
-  echo     honeypot: every path prints every query value unencoded (no MediaWiki marker)
+  echo     honeypot: every path prints every query value unencoded, with a MediaWiki mention
 MEDIAWIKI2698_DIR: wiki folder, default "" (web root); other paths answer 404 (echo answers everywhere).
 """
 import html
@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         params = dict(parse_qsl(parts.query, keep_blank_values=True))
         if MODE == "echo":
-            self._send(200, "<html><body>%s</body></html>" % " ".join(params.values()))
+            self._send(200, "<html><body>MediaWiki %s</body></html>" % " ".join(params.values()))
             return
         if parts.path != DIR + "/index.php/Main_Page":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
