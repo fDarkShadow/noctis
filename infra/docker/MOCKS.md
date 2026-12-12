@@ -2330,6 +2330,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jag-mock
 - jag/CVE-2010-0665
 
+## jamon-6235-mock
+- jamon/CVE-2013-6235
+
 ## jamwiki-1983-mock
 - jamwiki/CVE-2012-1983
 
