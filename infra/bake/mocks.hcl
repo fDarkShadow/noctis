@@ -1632,6 +1632,7 @@ group "default" {
     "wordpress-7241-mock",
     "wordpress-8801-mock",
     "wordpress-avada-2340-mock",
+    "wordpress-cron-22622-mock",
     "wordpress-dirtrav-mock",
     "wordpress-ghost-mock",
     "wordpress-nospampti-mock",
@@ -16300,6 +16301,15 @@ target "wordpress-avada-2340-mock" {
   context    = "../docker/wordpress-avada-2340-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-avada-2340-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cron-22622-mock" {
+  name       = "wordpress-cron-22622-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cron-22622-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cron-22622-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1862,6 +1862,7 @@
   "wordpress/CVE-2020-25213.yaml": "1f4beb0342d5616e10a4f61747d9a0dce7baca57400e7cfd455289606473600b",
   "wordpress/CVE-2020-7241.yaml": "7df302a8a1cc9c93d0ea3ab7791c596b63838e4ad71f3a4c03ab58d81319ccdd",
   "wordpress/CVE-2021-32789.yaml": "271af11ad8fe64c06fc80cd9f23674a103dc0053b3880fc75dee1a57b69b40b8",
+  "wordpress/CVE-2023-22622.yaml": "0e2e9284bdb5d294e82c8fa04b56741017d840456153d4393f2ab5a2e8bc1f0a",
   "wordpress/CVE-2024-2340.yaml": "bb2642b9c9fe017268563ece1acb6a832e6efd053e7d80b02b54a55468a6b46e",
   "wordpress/wordpress-multi-vuln-jul09.yaml": "6f4baf2274c7d6da03438ebf702e496f84bb96bd60de4670b0dcc97e531f701a",
   "wordpress/wordpress-setup-config-xss.yaml": "74426697e934d35ce1e288d09674b2be5ee1862b79840e5121b3c5c50f9a03be",
