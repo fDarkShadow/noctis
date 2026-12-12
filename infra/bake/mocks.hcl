@@ -670,6 +670,7 @@ group "default" {
     "greenbone-gos-25047-mock",
     "greenbone-gsad-mock",
     "greenbone-omp-mock",
+    "greymatter-2816-mock",
     "gscripts-dns-tools-mock",
     "ha-bridge-mock",
     "habari-mock",
@@ -8078,6 +8079,15 @@ target "greenbone-omp-mock" {
   context    = "../docker/greenbone-omp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenbone-omp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greymatter-2816-mock" {
+  name       = "greymatter-2816-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greymatter-2816-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greymatter-2816-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
