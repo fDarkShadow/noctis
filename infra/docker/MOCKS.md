@@ -3398,6 +3398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-nport-mock
 - moxa-nport/CVE-2016-9361
 
+## moxa-nport-noauth-mock
+- moxa-nport/moxa-nport-unprotected-web-console
+
 ## mozilla-nss-sslv2-mock
 - mozilla-nss/CVE-2004-0826
 

@@ -1089,6 +1089,7 @@ group "default" {
     "moxa-edr-mock",
     "moxa-mxview-mock",
     "moxa-nport-mock",
+    "moxa-nport-noauth-mock",
     "mozilla-nss-sslv2-mock",
     "mozilo-mock",
     "mqtt-mock",
@@ -11890,6 +11891,15 @@ target "moxa-nport-mock" {
   context    = "../docker/moxa-nport-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moxa-nport-mock:${variant}"]
+}
+
+target "moxa-nport-noauth-mock" {
+  name       = "moxa-nport-noauth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moxa-nport-noauth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moxa-nport-noauth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mozilla-nss-sslv2-mock" {
