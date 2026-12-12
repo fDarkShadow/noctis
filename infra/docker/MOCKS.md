@@ -3932,6 +3932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-1902-mock
 - phpmyadmin/CVE-2012-1902
 
+## phpmyadmin-1941-mock
+- phpmyadmin/CVE-2011-1941
+
 ## phpmyadmin-2038-mock
 - phpmyadmin/CVE-2016-2038
 
