@@ -1669,6 +1669,7 @@ group "default" {
     "sharp-mx-m850-mock",
     "shellshock-mock",
     "shopplus-mock",
+    "sicunet-lfi-mock",
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
     "siemens-climatix-4174-mock",
@@ -17156,6 +17157,15 @@ target "shopplus-mock" {
   context    = "../docker/shopplus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shopplus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sicunet-lfi-mock" {
+  name       = "sicunet-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sicunet-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sicunet-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
