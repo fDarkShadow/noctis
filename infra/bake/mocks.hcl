@@ -378,6 +378,7 @@ group "default" {
     "db2-monitoring-console-mock",
     "db4web-mock",
     "dbman-mock",
+    "dcp-portal-2511-mock",
     "dcshop-mock",
     "dd-wrt-mock",
     "deepofix-mock",
@@ -5455,6 +5456,15 @@ target "dbman-mock" {
   context    = "../docker/dbman-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dbman-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dcp-portal-2511-mock" {
+  name       = "dcp-portal-2511-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dcp-portal-2511-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dcp-portal-2511-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
