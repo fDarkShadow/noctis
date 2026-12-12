@@ -1,11 +1,11 @@
 # FLIR Systems cameras — arbitrary file read through /api/xml?file=
 #
-# The web API of several FLIR Systems cameras (FC/PT/D series and others) serves any file of the device
+# The web API of several FLIR Systems cameras serves any file of the device
 # through the file parameter of /api/xml, without login, and the web server runs as root: even
 # /etc/shadow can be downloaded. No CVE is assigned to this check.
 #
 # Detection (QoD 75): GET /api/xml?file=/etc/shadow must return a root entry of the shadow file
-# (root:<hash>:<days>:). A control request for a random absent file name in /etc through the same API
+# (root:<hash>:<days>:<min>:<max>:). A control request for a random absent file name in /etc through the same API
 # must NOT return one, which rules out services that answer every request with a shadow file. The
 # evidence never contains the password hash.
 #
@@ -68,7 +68,7 @@ steps:
     method: GET
     port: "{{port}}"
     path: "/api/xml?file=/etc/{{q.ctl}}"
-    condition: 'shadow.status == 200 && type_of(shadow.body) == "string" && ereg("root:[^:\\r\\n]*:[0-9]*:", shadow.body)'
+    condition: 'shadow.status == 200 && type_of(shadow.body) == "string" && ereg("root:[^:\\r\\n]*:[0-9]*:[0-9]*:[0-9]*:[0-9]*:[0-9]*:", shadow.body)'
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 10
@@ -82,9 +82,9 @@ steps:
     store_as: res
     condition: "shadow.status == 200"
     code: |
-      let hit = type_of(shadow.body) == "string" && ereg("root:[^:\\r\\n]*:[0-9]*:", shadow.body);
+      let hit = type_of(shadow.body) == "string" && ereg("root:[^:\\r\\n]*:[0-9]*:[0-9]*:[0-9]*:[0-9]*:[0-9]*:", shadow.body);
       let cbody = if type_of(ctl.body) == "string" { ctl.body } else { "" };
-      #{ ok: hit && ctl.status > 0 && !ereg("root:[^:\\r\\n]*:[0-9]*:", cbody) }
+      #{ ok: hit && ctl.status > 0 && !ereg("root:[^:\\r\\n]*:[0-9]*:[0-9]*:[0-9]*:[0-9]*:[0-9]*:", cbody) }
 
   - id: report
     action: match
