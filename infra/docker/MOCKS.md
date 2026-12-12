@@ -1042,6 +1042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cups-1748-mock
 - cups/CVE-2010-1748
 
+## cups-2856-mock
+- cups/CVE-2014-2856
+
 ## cups-mock
 - cups/cups-webui-xss
 
