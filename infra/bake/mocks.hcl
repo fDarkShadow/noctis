@@ -1904,6 +1904,7 @@ group "default" {
     "wp-safe-search-4518-mock",
     "wp-shop-styling-mock",
     "wp-simple-ads-manager-mock",
+    "wp-social-invitations-4597-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
     "wp-survey-poll-mock",
@@ -18999,6 +19000,15 @@ target "wp-simple-ads-manager-mock" {
   context    = "../docker/wp-simple-ads-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-simple-ads-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-social-invitations-4597-mock" {
+  name       = "wp-social-invitations-4597-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-social-invitations-4597-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-social-invitations-4597-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
