@@ -226,6 +226,7 @@ group "default" {
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
     "cisco-ata-mock",
+    "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
     "cisco-ddr2200-mock",
     "cisco-hyperflex-1497-mock",
@@ -271,6 +272,7 @@ group "default" {
     "coldfusion-0538-mock",
     "coldfusion-1469-mock",
     "coldfusion-15961-mock",
+    "coldfusion-2041-mock",
     "coldfusion-26360-mock",
     "coldfusion-2861-mock",
     "coldfusion-3336-mock",
@@ -1502,6 +1504,7 @@ group "default" {
     "ssh-terrapin-mock",
     "statd-mock",
     "status2k-mock",
+    "sths-mock",
     "stronghold-mock",
     "struts-0094-mock",
     "struts-0838-mock",
@@ -3887,6 +3890,15 @@ target "cisco-ata-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-collaboration-server-0641-mock" {
+  name       = "cisco-collaboration-server-0641-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-collaboration-server-0641-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-collaboration-server-0641-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-collaboration-server-mock" {
   name       = "cisco-collaboration-server-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4288,6 +4300,15 @@ target "coldfusion-15961-mock" {
   context    = "../docker/coldfusion-15961-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldfusion-15961-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldfusion-2041-mock" {
+  name       = "coldfusion-2041-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-2041-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-2041-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15280,6 +15301,15 @@ target "status2k-mock" {
   context    = "../docker/status2k-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/status2k-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sths-mock" {
+  name       = "sths-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sths-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sths-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
