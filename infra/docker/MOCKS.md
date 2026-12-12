@@ -2611,6 +2611,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/jenkins-anonymous
 - jenkins/CVE-2017-1000353
 
+## jenkins-script-console-mock
+- jenkins/jenkins-script-console-exposed
+
 ## jetspeed-mock
 - jetspeed/CVE-2016-0712
 - jetspeed/CVE-2016-2171

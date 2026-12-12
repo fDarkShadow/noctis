@@ -831,6 +831,7 @@ group "default" {
     "jenkins-8103-mock",
     "jenkins-cli-mock",
     "jenkins-mock",
+    "jenkins-script-console-mock",
     "jetspeed-mock",
     "jetty-2080-mock",
     "jetty-28169-mock",
@@ -9609,6 +9610,15 @@ target "jenkins-mock" {
   context    = "../docker/jenkins-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-mock:${variant}"]
+}
+
+target "jenkins-script-console-mock" {
+  name       = "jenkins-script-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-script-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-script-console-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jetspeed-mock" {
