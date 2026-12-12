@@ -661,6 +661,7 @@ group "default" {
     "goanywhere-mock",
     "gollem-3447-mock",
     "google-doc-embedder-4915-mock",
+    "goollery-2246-mock",
     "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
@@ -8001,6 +8002,15 @@ target "google-doc-embedder-4915-mock" {
   context    = "../docker/google-doc-embedder-4915-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/google-doc-embedder-4915-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "goollery-2246-mock" {
+  name       = "goollery-2246-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goollery-2246-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goollery-2246-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
