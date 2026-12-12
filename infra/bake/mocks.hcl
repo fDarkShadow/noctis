@@ -1515,6 +1515,7 @@ group "default" {
     "sunsolve-cd-mock",
     "superset-mock",
     "surgeldap-mock",
+    "surgemail-3201-mock",
     "suse-sdbsearch-mock",
     "sybase-easerver-mock",
     "symantec-epm-mock",
@@ -15363,6 +15364,15 @@ target "surgeldap-mock" {
   context    = "../docker/surgeldap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/surgeldap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "surgemail-3201-mock" {
+  name       = "surgemail-3201-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgemail-3201-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgemail-3201-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
