@@ -360,6 +360,7 @@ group "default" {
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclope-mock",
+    "dada-mail-2595-mock",
     "dagger-mock",
     "dahua-13130-mock",
     "dahua-2017-mock",
@@ -5291,6 +5292,15 @@ target "cyclope-mock" {
   context    = "../docker/cyclope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyclope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dada-mail-2595-mock" {
+  name       = "dada-mail-2595-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dada-mail-2595-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dada-mail-2595-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
