@@ -80,6 +80,7 @@ group "default" {
     "apache-httpd-0661-mock",
     "apache-httpd-0731-mock",
     "apache-httpd-1013-mock",
+    "apache-httpd-1418-mock",
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
@@ -2508,6 +2509,15 @@ target "apache-httpd-1013-mock" {
   context    = "../docker/apache-httpd-1013-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-1013-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-httpd-1418-mock" {
+  name       = "apache-httpd-1418-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-1418-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-1418-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

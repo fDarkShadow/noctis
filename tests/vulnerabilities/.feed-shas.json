@@ -78,6 +78,7 @@
   "apache-httpd/CVE-2002-0061.yaml": "489d0ffc4d71bff0ae6769edb2265c62f1cbb738130ab32e142b004cd5a93f31",
   "apache-httpd/CVE-2002-0653.yaml": "0419b1ed6751439c0e3c71784adfaad7d054fc9f7574f80b175ceb695ce3b72d",
   "apache-httpd/CVE-2002-0661.yaml": "c6946839f433b9ebdfbbeb6fbe98ef301c86c8fb15c548c4e0c454cc0e507688",
+  "apache-httpd/CVE-2003-1418.yaml": "01ac8b2e94657e124ff628d701aa8522d2a4974f7989bfab1a1dd99c904a17ef",
   "apache-httpd/CVE-2004-0700.yaml": "42aafbd4302281edd3e3980a5cf1c1860d8789f4b6a17ff94a68df2a34a62ae8",
   "apache-httpd/CVE-2004-0940.yaml": "4119694264327e0b61f4d3954d39c9937ff7bee50a9ca3458ae7cb8a7833fe08",
   "apache-httpd/CVE-2011-3368.yaml": "b1c9cc498f10a7a0ac90c0c457e6443705abb9b3289716fe1597307bfa8487d3",
