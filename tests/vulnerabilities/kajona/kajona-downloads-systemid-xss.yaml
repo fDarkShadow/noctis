@@ -1,0 +1,115 @@
+# Kajona CMS index.php downloads 'systemid' parameter reflected cross-site scripting (CVE-2014-4742, CVE-2014-4743)
+#
+# Kajona CMS 4.4 and earlier prints the 'systemid' parameter of its downloads page (index.php?page=downloads) into the page without HTML-encoding it, so an attacker can run script in the browser of a user who follows a crafted link (cross-site scripting).
+#
+# Detection (per candidate install dir: web root, /kajona, /cmf, /framework):
+#   QoD 75 — GET /index.php?page=downloads&systemid="</script><script>void("MARK")</script>&action= with an inert random marker (MARK random per run)
+#   returns the tag unencoded, while the same query sent to a path that does not exist is not
+#   reflected (excludes echo servers). No finding when the tag is encoded, dropped, or the page is absent.
+#
+# Read-only: GET requests with a random inert marker, nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT `2014/gb_kajona_cms_mult_xss_vuln.nasl` (OID 1.3.6.1.4.1.25623.1.0.804824, GPL-2.0-only).
+# Difference: the NASL submits an alert() payload; this feed uses an inert random marker and a control request.
+# CVSS: NVD carries only a CVSS v2 score for CVE-2014-4742, CVE-2014-4743.
+uid: b986d8a8-c771-4cb2-9de0-ceac6aecd63d
+name: "Kajona CMS index.php downloads 'systemid' parameter reflected cross-site scripting (CVE-2014-4742, CVE-2014-4743)"
+description: |
+  Kajona CMS 4.4 and earlier prints the 'systemid' parameter of its downloads page (index.php?page=downloads) into the page without HTML-encoding it, so an attacker can run script in the browser of a user who follows a crafted link (cross-site scripting).
+
+  This check requests the page with a harmless script tag carrying a random marker in the
+  'systemid' parameter. The finding is reported when the tag comes back verbatim, unencoded,
+  and the same query sent to a non-existent page is not echoed back. Nothing is written to the target.
+cves: [CVE-2014-4742, CVE-2014-4743]
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [kajona, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-4742"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-4743"
+  # OpenVAS/Greenbone NASL 2014/gb_kajona_cms_mult_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/kajona", "/cmf", "/framework"]
+      var: cdir
+
+  - id: init-witness
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: init-fp
+    action: set_var
+    var_name: fp
+    var_value: {status: 0, body: ""}
+
+  - id: mark
+    action: script
+    code: |
+      #{ mk: "NCT" + rand_hex(6) }
+    store_as: g
+
+  - id: fingerprint
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cdir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: fp
+
+  - id: reflect
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cdir}}/index.php?page=downloads&systemid=\"</script><script>void(\"{{g.mk}}\")</script>&action="
+    condition: "fp.status == 200 && fp.body.contains(\"Kajona<\")"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: prb
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cdir}}/noctis-{{g.mk}}.php?page=downloads&systemid=\"</script><script>void(\"{{g.mk}}\")</script>&action="
+    condition: "prb.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(prb.body) == "string" { prb.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      let t = "</script><script>void(\"" + g.mk + "\")</script>";
+      #{ hit: prb.status == 200 && b.contains(t) && !w.contains(t) && b.contains(">Kajona<") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Kajona CMS index.php downloads 'systemid' parameter reflected cross-site scripting (CVE-2014-4742, CVE-2014-4743)"
+        description: "The systemid parameter was returned inside the page with its <script> tag unencoded, so an attacker can run script in the browser of a user who follows a crafted link."
+        remediation: "Upgrade Kajona CMS past 4.4 to a release that encodes the 'systemid' parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{cdir}}/index.php?page=downloads&systemid=\"</script><script>void(\"{{g.mk}}\")</script>&action= came back with the script tag unencoded"
+      stop: true

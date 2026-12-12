@@ -2608,6 +2608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kace-mock
 - kace/CVE-2025-32975
 
+## kajona-4742-mock
+- kajona/kajona-downloads-systemid-xss
+
 ## kaltura-mock
 - kaltura/CVE-2016-15044
 
