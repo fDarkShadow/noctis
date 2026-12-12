@@ -846,6 +846,7 @@ group "default" {
     "log1-cms-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
+    "loganalyzer-3790-mock",
     "logrover-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -9428,6 +9429,15 @@ target "log4shell-mock" {
   context    = "../docker/log4shell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/log4shell-mock:${variant}"]
+}
+
+target "loganalyzer-3790-mock" {
+  name       = "loganalyzer-3790-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loganalyzer-3790-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loganalyzer-3790-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "logrover-mock" {
