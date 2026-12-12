@@ -350,6 +350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asaancart-mock
 - asaancart/asaancart-smarty-ajax
 
+## asp-dev-xm-forum-1008-mock
+- asp-dev-xm-forum/CVE-2005-1008
+
 ## asp-inline-calendar-mock
 - asp-inline-calendar/CVE-2005-1481
 
