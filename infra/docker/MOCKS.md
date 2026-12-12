@@ -6360,6 +6360,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
 
+## wordpress-jsmultihotel-mock
+- wordpress/js-multihotel-delete-img-xss
+
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
 
