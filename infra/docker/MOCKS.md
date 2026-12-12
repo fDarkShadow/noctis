@@ -80,6 +80,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-mock
 - activemq/CVE-2023-46604
 
+## activemq-web-default-creds-mock
+- activemq/web-console-default-credentials
+
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
