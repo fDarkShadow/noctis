@@ -7,7 +7,7 @@ the division-by-zero error (HTTP 500) only when the condition is false, as an in
 DOTCMSH2_MODE:
   vuln     inode is concatenated into the SQL: a false condition raises (500), a true one answers normally
   patched  the value is bound as a parameter: every request answers the same
-  echo     honeypot: the reply depends on the query string for every path but the login page is not dotCMS
+  echo     honeypot: dotCMS login page, but /categoriesServlet prints the inode value (replies differ per request)
   other    like vuln but the login page lacks the dotCMS marker
 """
 import os
@@ -39,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
         qs = parse_qs(parts.query, keep_blank_values=True)
         inode = unquote(qs.get("inode", [""])[0])
         if parts.path == "/application/login/login.html":
-            marker = "" if MODE in ("other", "echo") else '<link href="/dotCMS/css/login.css">'
+            marker = "" if MODE == "other" else '<link href="/dotCMS/css/login.css">'
             self._send(200, "<html><head>%s</head><body>Login</body></html>" % marker)
             return
         if parts.path == "/categoriesServlet":
