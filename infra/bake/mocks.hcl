@@ -1744,6 +1744,7 @@ group "default" {
     "twiki-1838-mock",
     "twiki-3010-mock",
     "twiki-3841-mock",
+    "twiki-9325-mock",
     "twiki-9367-mock",
     "twiki-mock",
     "twonky-7171-mock",
@@ -1789,6 +1790,7 @@ group "default" {
     "viralator-mock",
     "visual-synapse-mock",
     "vivotek-mock",
+    "vlc-9743-mock",
     "vmturbo-3806-mock",
     "vmturbo-mock",
     "vmware-3733-mock",
@@ -1852,6 +1854,7 @@ group "default" {
     "webspirs-mock",
     "websvn-5221-mock",
     "webtitan-mock",
+    "webtrees-100006-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
@@ -17619,6 +17622,15 @@ target "twiki-3841-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "twiki-9325-mock" {
+  name       = "twiki-9325-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-9325-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-9325-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "twiki-9367-mock" {
   name       = "twiki-9367-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18018,6 +18030,15 @@ target "vivotek-mock" {
   context    = "../docker/vivotek-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vivotek-mock:${variant}"]
+}
+
+target "vlc-9743-mock" {
+  name       = "vlc-9743-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vlc-9743-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vlc-9743-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vmturbo-3806-mock" {
@@ -18581,6 +18602,15 @@ target "webtitan-mock" {
   context    = "../docker/webtitan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtitan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webtrees-100006-mock" {
+  name       = "webtrees-100006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webtrees-100006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webtrees-100006-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

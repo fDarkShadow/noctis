@@ -5455,6 +5455,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twiki-3841-mock
 - twiki/CVE-2010-3841
 
+## twiki-9325-mock
+- twiki/CVE-2014-9325
+
 ## twiki-9367-mock
 - twiki/CVE-2014-9367
 
@@ -5602,6 +5605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vivotek-mock
 - vivotek/CVE-2013-1594
+
+## vlc-9743-mock
+- vlc/CVE-2014-9743
 
 ## vmturbo-3806-mock
 - vmturbo/CVE-2014-3806
@@ -5796,6 +5802,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webtitan-mock
 - webtitan/CVE-2014-4306
 - webtitan/CVE-2014-4307
+
+## webtrees-100006-mock
+- webtrees/CVE-2014-100006
 
 ## whatsupgold-2531-mock
 - whatsupgold/CVE-2006-2531
