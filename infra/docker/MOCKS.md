@@ -4713,6 +4713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## status2k-mock
 - status2k/status2k-multiple-vulnerabilities
 
+## sths-mock
+- sths/CVE-2012-1217
+
 ## stronghold-mock
 - stronghold/CVE-2001-0868
 

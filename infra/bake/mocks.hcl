@@ -1502,6 +1502,7 @@ group "default" {
     "ssh-terrapin-mock",
     "statd-mock",
     "status2k-mock",
+    "sths-mock",
     "stronghold-mock",
     "struts-0094-mock",
     "struts-0838-mock",
@@ -15280,6 +15281,15 @@ target "status2k-mock" {
   context    = "../docker/status2k-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/status2k-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sths-mock" {
+  name       = "sths-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sths-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sths-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
