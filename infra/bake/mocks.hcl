@@ -728,6 +728,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "home-assistant-mock",
+    "home-assistant-nopw-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
     "honeywell-ipcam-mock",
@@ -953,6 +954,7 @@ group "default" {
     "lexmark-mock",
     "lexmark-mve-mock",
     "lexmark-snf-13771-mock",
+    "lg-smart-ip-default-credentials-mock",
     "libupnp-mock",
     "liebert-intellislot-mock",
     "liferay-mock",
@@ -991,6 +993,7 @@ group "default" {
     "log4shell-mock",
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
+    "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
     "lotus-domino-0009-mock",
@@ -1016,6 +1019,7 @@ group "default" {
     "mailgust-mock",
     "mailreader-mock",
     "majordomo2-mock",
+    "mako-server-examples-mock",
     "mambo-1203-mock",
     "mambo-site-server-1825-mock",
     "mambo-site-server-mock",
@@ -1096,6 +1100,7 @@ group "default" {
     "microsoft-ssrs-mock",
     "miele-pst10-mock",
     "mikrotik-winbox-mock",
+    "milesight-default-credentials-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
     "mini-httpd-mock",
@@ -1119,6 +1124,7 @@ group "default" {
     "mongodb-mock",
     "mongodb-rest-mock",
     "mongoose-4535-mock",
+    "monit-default-creds-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
     "monkey-httpd-mock",
@@ -1206,6 +1212,7 @@ group "default" {
     "netiq-access-manager-mock",
     "netiq-pum-mock",
     "netis-backdoor-mock",
+    "netis-noauth-mock",
     "netmaster-modem-snmp-mock",
     "netpet-cms-mock",
     "netref-mock",
@@ -1524,6 +1531,7 @@ group "default" {
     "plantvisor-mock",
     "playsms-mock",
     "plesk-4878-mock",
+    "plesk-sitebuilder-4155-mock",
     "pligg-mock",
     "plume-cms-mock",
     "pmwiki-4748-mock",
@@ -1590,6 +1598,7 @@ group "default" {
     "rconfig-sqli-mock",
     "realty-web-base-mock",
     "redaxscript-mock",
+    "reddoxx-traversal-mock",
     "redis-mock",
     "refbase-mock",
     "regresshion-mock",
@@ -1861,6 +1870,7 @@ group "default" {
     "terramaster-35665-mock",
     "terramaster-9328-mock",
     "terramaster-mock",
+    "terramaster-upload-mock",
     "testlink-7668-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
@@ -2007,12 +2017,14 @@ group "default" {
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
     "wd-mycloud-9951-mock",
+    "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
+    "web-remote-viewer-mock",
     "web-shopper-mock",
     "webalbum-mock",
     "webalizer-mock",
@@ -8769,6 +8781,15 @@ target "home-assistant-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "home-assistant-nopw-mock" {
+  name       = "home-assistant-nopw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-assistant-nopw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-assistant-nopw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "homematic-ccu-mock" {
   name       = "homematic-ccu-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10771,6 +10792,15 @@ target "lexmark-snf-13771-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lg-smart-ip-default-credentials-mock" {
+  name       = "lg-smart-ip-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lg-smart-ip-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lg-smart-ip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "libupnp-mock" {
   name       = "libupnp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11110,6 +11140,15 @@ target "loganalyzer-3790-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "logrhythm-netmon-mock" {
+  name       = "logrhythm-netmon-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logrhythm-netmon-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logrhythm-netmon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "logrover-mock" {
   name       = "logrover-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11332,6 +11371,15 @@ target "majordomo2-mock" {
   context    = "../docker/majordomo2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/majordomo2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mako-server-examples-mock" {
+  name       = "mako-server-examples-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mako-server-examples-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mako-server-examples-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12050,6 +12098,15 @@ target "mikrotik-winbox-mock" {
   tags       = ["noctis/mikrotik-winbox-mock:${variant}"]
 }
 
+target "milesight-default-credentials-mock" {
+  name       = "milesight-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/milesight-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/milesight-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "milesight-mock" {
   name       = "milesight-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12253,6 +12310,15 @@ target "mongoose-4535-mock" {
   context    = "../docker/mongoose-4535-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongoose-4535-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "monit-default-creds-mock" {
+  name       = "monit-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monit-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monit-default-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13029,6 +13095,15 @@ target "netis-backdoor-mock" {
   context    = "../docker/netis-backdoor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netis-backdoor-mock:${variant}"]
+}
+
+target "netis-noauth-mock" {
+  name       = "netis-noauth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netis-noauth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netis-noauth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netmaster-modem-snmp-mock" {
@@ -15882,6 +15957,15 @@ target "plesk-4878-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "plesk-sitebuilder-4155-mock" {
+  name       = "plesk-sitebuilder-4155-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-sitebuilder-4155-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-sitebuilder-4155-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pligg-mock" {
   name       = "pligg-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16463,6 +16547,15 @@ target "redaxscript-mock" {
   context    = "../docker/redaxscript-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redaxscript-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reddoxx-traversal-mock" {
+  name       = "reddoxx-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reddoxx-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reddoxx-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18882,6 +18975,15 @@ target "terramaster-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "terramaster-upload-mock" {
+  name       = "terramaster-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/terramaster-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/terramaster-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "testlink-7668-mock" {
   name       = "testlink-7668-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20188,6 +20290,15 @@ target "wd-mycloud-9951-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wd-mycloud-dsdkproxy-mock" {
+  name       = "wd-mycloud-dsdkproxy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-dsdkproxy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-dsdkproxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wd-mycloud-mock" {
   name       = "wd-mycloud-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20239,6 +20350,15 @@ target "web-inf-doubleslash-mock" {
   context    = "../docker/web-inf-doubleslash-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-remote-viewer-mock" {
+  name       = "web-remote-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-remote-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-remote-viewer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

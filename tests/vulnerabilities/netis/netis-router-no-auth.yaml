@@ -1,0 +1,114 @@
+# Netis routers — web interface reachable without authentication
+#
+# Netis (Netcore) routers serve their administration scripts without asking for a login:
+# /script/netcore.js and /config/config.js answer 200 without a WWW-Authenticate challenge.
+#
+# Detection (QoD 75):
+#   1. GET /script/netcore.js: 200, "var netcore" in the body, no WWW-Authenticate header.
+#   2. GET /config/config.js: 200, a `name: "management"` entry in the body.
+#   3. Control: a random absent /script/<random>.js must not answer 200 with the netcore marker,
+#      so a server that answers every path with the same content is not reported.
+# Read-only: three GET requests.
+#
+# No CVE is assigned; CVSS is left at the heuristic value of the issue.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/netis/gb_netis_router_no_auth_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the absent-path control.
+uid: ed78a79c-5894-445d-bf4f-367c3d58d281
+name: "Netis router web interface without authentication"
+description: |
+  Netis routers do not require authentication for their web interface by default. This check requests
+  /script/netcore.js and /config/config.js without credentials and reports the router when the first
+  answers 200 with the "var netcore" script and no authentication challenge, and the second lists the
+  "management" menu. A request for a random absent script must not return the same content, so a server
+  that answers every path alike is not reported.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [netis, netcore, router, exposure, no-auth]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL 2018/netis/gb_netis_router_no_auth_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-one
+    action: set_var
+    var_name: one
+    var_value: {status: 0, body: null, headers: {}}
+
+  - id: init-two
+    action: set_var
+    var_name: two
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_str(10) }
+
+  - id: probe-one
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/script/netcore.js"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: one
+
+  - id: probe-two
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/config/config.js"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'one.status == 200 && type_of(one.body) == "string" && stridx(one.body, "var netcore") >= 0'
+    store_as: two
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/script/{{rnd.name}}.js"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'two.status == 200'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b1 = if type_of(one.body) == "string" { one.body } else { "" };
+      let b2 = if type_of(two.body) == "string" { two.body } else { "" };
+      let bc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let auth = "www-authenticate" in one.headers;
+      let m2 = ereg("name\\s*:\\s*\"management\"", b2);
+      let ctl_clean = ctl.status > 0 && !(ctl.status == 200 && stridx(bc, "var netcore") >= 0);
+      #{ ok: one.status == 200 && stridx(b1, "var netcore") >= 0 && !auth && two.status == 200 && m2 && ctl_clean }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Netis router web interface without authentication"
+        description: "The router's administration scripts /script/netcore.js and /config/config.js were served without any credentials, while a request for a random absent script did not return the same content."
+        remediation: "Set an administrator password, install the latest firmware and do not expose the router's web interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /script/netcore.js returned the netcore script and GET /config/config.js the management menu without authentication; an absent script did not"

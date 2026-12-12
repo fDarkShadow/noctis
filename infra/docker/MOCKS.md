@@ -2287,6 +2287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
 
+## home-assistant-nopw-mock
+- home-assistant/no-password
+
 ## homematic-ccu-mock
 - homematic/homematic-ccu2-rega-script-rce
 
@@ -2986,6 +2989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lexmark-snf-13771-mock
 - lexmark-snf/CVE-2017-13771
 
+## lg-smart-ip-default-credentials-mock
+- lg-smart-ip/smart-ip-default-credentials
+
 ## libupnp-mock
 - libupnp/CVE-2016-6255
 
@@ -3101,6 +3107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loganalyzer-3790-mock
 - loganalyzer/CVE-2012-3790
 
+## logrhythm-netmon-mock
+- logrhythm/logrhythm-netmon-forged-token-auth-bypass
+
 ## logrover-mock
 - logrover/CVE-2009-3532
 
@@ -3176,6 +3185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
+
+## mako-server-examples-mock
+- mako-server/mako-examples-save-lsp-rce
 
 ## mambo-1203-mock
 - mambo-site-server/CVE-2003-1203
@@ -3418,6 +3430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
+## milesight-default-credentials-mock
+- milesight/default-credentials-admin-ms1234
+
 ## milesight-mock
 - milesight/CVE-2016-2359
 
@@ -3486,6 +3501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
+
+## monit-default-creds-mock
+- monit/monit-default-credentials
 
 ## monitorix-httpd-mock
 - monitorix/monitorix-httpd-path-command-execution
@@ -3759,6 +3777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netis-backdoor-mock
 - netis/CVE-2025-34117
+
+## netis-noauth-mock
+- netis/netis-router-no-auth
 
 ## netmaster-modem-snmp-mock
 - netmaster-cable-modem/CVE-2014-4862
@@ -4747,6 +4768,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
 
+## plesk-sitebuilder-4155-mock
+- plesk/plesk-sitebuilder-wizard-auth-bypass
+
 ## pligg-mock
 - pligg/CVE-2009-4786
 - pligg/CVE-2009-4788
@@ -4958,6 +4982,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - redaxscript/CVE-2011-5313
 - redaxscript/CVE-2011-5314
 - redaxscript/CVE-2015-1518
+
+## reddoxx-traversal-mock
+- reddoxx/reddoxx-download-file-read
 
 ## redis-mock
 - general/redis-unauthenticated
@@ -5812,6 +5839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## terramaster-mock
 - terramaster/terramaster-tos-nasips-info-disclosure
 
+## terramaster-upload-mock
+- terramaster/terramaster-include-upload-rce
+
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
 
@@ -6267,6 +6297,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mycloud-9951-mock
 - wd-mycloud/CVE-2019-9951
 
+## wd-mycloud-dsdkproxy-mock
+- wd-mycloud/wd-mycloud-dsdkproxy-cmd-injection
+
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
 
@@ -6286,6 +6319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
+
+## web-remote-viewer-mock
+- web-remote-viewer/default-credentials
 
 ## web-shopper-mock
 - web-shopper/CVE-2000-0922
