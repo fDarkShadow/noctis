@@ -1039,7 +1039,7 @@
   "logrover/CVE-2009-3532.yaml": "2a70903b5b7cc5061318a0f88cdf9939315899595ceec20a6bd157fe0aebb084",
   "lotus-domino/CVE-2001-0009.yaml": "0cf5329f7552f81284c7e13aaea48bc1f1d090b689717fa916e00032927df9cb",
   "lotus-domino/CVE-2001-1567.yaml": "5da3ec07bf2b01ec655b39bd0ff155cca0411afe5b25734f36d62b6ef981f315",
-  "lotus-domino/CVE-2005-3015.yaml": "f5032ebe935a81ea5c078f5b2f2f025b39c9704a0042fdd1de5a247ca9ab5571",
+  "lotus-domino/CVE-2005-3015.yaml": "85b73279ead8a3e5af7e1042a48f2f620010fd754c8018006fa5aa5284d25b18",
   "lotus-domino/domino-default-databases.yaml": "3cecf98fe3012c6a81248d43f90cc1da5d1f8b5573034c709fa3598a59bb9354",
   "lotus-domino/domino-domcfg-exposure.yaml": "ad99a1090c55458f2c325ff01dfc9dabe637ef98838d504efe9dcfb6fb0966b0",
   "lotuscms/CVE-2011-0518.yaml": "1c594bcef79b0decd1a401df59a13fa12cf0a37da4f571f1f46093fad46ad72e",
