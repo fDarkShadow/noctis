@@ -92,6 +92,7 @@ group "default" {
     "apisix-24112-mock",
     "apoll-mock",
     "apprain-mock",
+    "appweb-3008-mock",
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
@@ -2638,6 +2639,15 @@ target "apprain-mock" {
   context    = "../docker/apprain-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apprain-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "appweb-3008-mock" {
+  name       = "appweb-3008-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/appweb-3008-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/appweb-3008-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

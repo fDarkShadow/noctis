@@ -287,6 +287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
 
+## appweb-3008-mock
+- mbedthis-appweb/CVE-2007-3008
+
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 
