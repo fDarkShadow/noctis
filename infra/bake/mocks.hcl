@@ -1591,6 +1591,7 @@ group "default" {
     "struts-9791-mock",
     "struts-9805-mock",
     "struts-mock",
+    "subrion-9120-mock",
     "subversion-mock",
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
@@ -16167,6 +16168,15 @@ target "struts-mock" {
   context    = "../docker/struts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/struts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "subrion-9120-mock" {
+  name       = "subrion-9120-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/subrion-9120-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/subrion-9120-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
