@@ -4410,6 +4410,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siteminder-mock
 - siteminder/CVE-2011-4054
 
+## sitescope-1726-mock
+- hp-sitescope/CVE-2011-1726
+
 ## sitex-mock
 - sitex/CVE-2009-1846
 
