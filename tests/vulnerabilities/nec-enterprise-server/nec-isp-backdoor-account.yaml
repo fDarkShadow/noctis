@@ -7,7 +7,7 @@
 # Processor" in the greeting, send the user name and wait for "iSP password", send the password; the reply must
 # hold "Welcome to Integrated Service Processor" and "iSP FW version". Control: a second connection with the same
 # user name and a random password must NOT reach the welcome text (an accept-any console is not reported); a control
-# that could not run (no greeting or no password prompt) lowers the result to QoD 70. Read-only: nothing is sent
+# that could not run (no password prompt, or no reply to the wrong password) lowers the result to QoD 70. Read-only: nothing is sent
 # after the welcome text.
 #
 # Ported from OpenVAS/Greenbone NVT 2012/gb_nec_enterprise_server_53493.nasl (GPL-2.0-only).
@@ -23,7 +23,6 @@ description: |
   console's welcome text with its firmware version. A second login with a random password must not reach that
   text, so consoles that accept any password are not reported. Nothing is sent after the welcome text.
 cves: []
-cvss: 10.0
 severity: critical
 category: default-credentials
 confidence_base: 0.30
@@ -171,7 +170,8 @@ steps:
     action: script
     code: |
       let r = if type_of(cp.response) == "string" { cp.response } else { "" };
-      let ran = res.ok && type_of(cu.response) == "string" && ereg("iSP password", cu.response);
+      let ran = res.ok && type_of(cu.response) == "string" && ereg("iSP password", cu.response)
+        && type_of(cp.response) == "string" && strlen(r) > 0;
       let accepted = ereg("Welcome to Integrated Service Processor", r) || ereg("iSP FW version", r);
       #{ ctl: if !res.ok { "none" } else if ran && accepted { "accepted" } else if ran { "rejected" } else { "unrun" } }
     store_as: final
