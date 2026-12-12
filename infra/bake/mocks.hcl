@@ -1397,6 +1397,7 @@ group "default" {
     "smartermail-mock",
     "smarterstats-2153-mock",
     "smarterstats-mock",
+    "smartertrack-mock",
     "smb-mock",
     "smbghost-mock",
     "smbind-mock",
@@ -14260,6 +14261,15 @@ target "smarterstats-mock" {
   context    = "../docker/smarterstats-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smarterstats-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smartertrack-mock" {
+  name       = "smartertrack-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartertrack-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartertrack-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

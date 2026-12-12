@@ -4384,6 +4384,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smarterstats-mock
 - smarterstats/smarterstats-6-2-4100-multiple-vulns
 
+## smartertrack-mock
+- smartertrack/CVE-2009-4994
+
 ## smb-mock
 - general/smb-signing-not-required
 - general/smbv1-enabled
