@@ -1921,6 +1921,7 @@ group "default" {
     "wp-theme-tuner-mock",
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
+    "wp-videowhisper-4569-mock",
     "wp-webengage-4574-mock",
     "wp-wpml-mock",
     "wp-zingiri-6506-mock",
@@ -19161,6 +19162,15 @@ target "wp-videowhisper-1905-mock" {
   context    = "../docker/wp-videowhisper-1905-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-videowhisper-1905-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-videowhisper-4569-mock" {
+  name       = "wp-videowhisper-4569-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-videowhisper-4569-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-videowhisper-4569-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
