@@ -1912,6 +1912,7 @@ group "default" {
     "zeus-mock",
     "zeuscart-mock",
     "zeuscms-mock",
+    "zikula-6168-mock",
     "zikula-mock",
     "zimbra-7091-mock",
     "zimbra-9621-mock",
@@ -19011,6 +19012,15 @@ target "zeuscms-mock" {
   context    = "../docker/zeuscms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeuscms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zikula-6168-mock" {
+  name       = "zikula-6168-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zikula-6168-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zikula-6168-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
