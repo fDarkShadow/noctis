@@ -444,6 +444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## av-arcade-mock
 - av-arcade/CVE-2010-2933
 
+## avcon6-mock
+- avcon6/avcon6-login-action-ognl-rce
+
 ## avenger-news-system-mock
 - avenger-news-system/CVE-2002-0307
 

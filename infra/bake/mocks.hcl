@@ -141,6 +141,7 @@ group "default" {
     "audistat-mock",
     "authenex-asas-mock",
     "av-arcade-mock",
+    "avcon6-mock",
     "avenger-news-system-mock",
     "aviatrix-mock",
     "avirt-gateway-mock",
@@ -3542,6 +3543,15 @@ target "av-arcade-mock" {
   context    = "../docker/av-arcade-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/av-arcade-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avcon6-mock" {
+  name       = "avcon6-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avcon6-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avcon6-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
