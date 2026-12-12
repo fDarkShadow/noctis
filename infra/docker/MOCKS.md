@@ -5876,6 +5876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-cm-download-manager-mock
 - wordpress/CVE-2014-8877
 
+## wp-contactme-4518-mock
+- wordpress/CVE-2014-4518
+
 ## wp-contus-video-gallery-mock
 - wordpress/CVE-2015-2065
 
@@ -5891,8 +5894,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-download-shortcode-mock
 - wordpress/CVE-2014-5465
 
+## wp-dsidxpress-4521-mock
+- wp-dsidxpress/CVE-2014-4521
+
 ## wp-duplicator-17207-mock
 - wordpress/CVE-2018-17207
+
+## wp-dzs-videogallery-9094-mock
+- wordpress/CVE-2014-9094
 
 ## wp-easycart-4942-mock
 - wordpress/CVE-2014-4942
@@ -5980,6 +5989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-videowhisper-1905-mock
 - wordpress/CVE-2014-1905
+
+## wp-webengage-4574-mock
+- wordpress/CVE-2014-4574
 
 ## wp-wpml-mock
 - wordpress/CVE-2015-2315
