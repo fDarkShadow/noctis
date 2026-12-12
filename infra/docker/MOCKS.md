@@ -1617,6 +1617,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fork-cms-1207-mock
 - fork-cms/CVE-2012-1207
 
+## formmail-mock
+- formmail/CVE-2009-1776
+
 ## forticlientems-21643-mock
 - forticlientems/CVE-2026-21643
 
