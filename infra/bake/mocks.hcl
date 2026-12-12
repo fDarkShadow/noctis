@@ -452,6 +452,7 @@ group "default" {
     "dmanager-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
+    "dns-axfr-mock",
     "dns-mock",
     "doc-browsable-mock",
     "docebo-mock",
@@ -6182,6 +6183,14 @@ target "dnet-live-stats-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dnet-live-stats-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dns-axfr-mock" {
+  name       = "dns-axfr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dns-axfr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dns-axfr-mock:${variant}"]
 }
 
 target "dns-mock" {
