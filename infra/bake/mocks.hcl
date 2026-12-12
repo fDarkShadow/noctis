@@ -1448,6 +1448,7 @@ group "default" {
     "siestta-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
+    "simple-invoices-4932-mock",
     "simple-search-mock",
     "simplegroupware-1028-mock",
     "simplehelp-mock",
@@ -1514,6 +1515,7 @@ group "default" {
     "spring-data-1273-mock",
     "spring4shell-mock",
     "sql-ledger-mock",
+    "sqlitemanager-5105-mock",
     "sqlitemanager-mock",
     "sqlqhit-mock",
     "squid-cachemgr-mock",
@@ -14829,6 +14831,15 @@ target "simple-ads-manager-mock" {
   tags       = ["noctis/simple-ads-manager-mock:${variant}"]
 }
 
+target "simple-invoices-4932-mock" {
+  name       = "simple-invoices-4932-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-invoices-4932-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-invoices-4932-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simple-search-mock" {
   name       = "simple-search-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15415,6 +15426,15 @@ target "sql-ledger-mock" {
   context    = "../docker/sql-ledger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sql-ledger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sqlitemanager-5105-mock" {
+  name       = "sqlitemanager-5105-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqlitemanager-5105-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqlitemanager-5105-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

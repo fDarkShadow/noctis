@@ -4543,6 +4543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 
+## simple-invoices-4932-mock
+- simple-invoices/CVE-2012-4932
+
 ## simple-search-mock
 - simple-search/CVE-2009-4866
 
@@ -4748,6 +4751,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sql-ledger-mock
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
+
+## sqlitemanager-5105-mock
+- sqlitemanager/CVE-2012-5105
 
 ## sqlitemanager-mock
 - sqlitemanager/CVE-2009-4539
