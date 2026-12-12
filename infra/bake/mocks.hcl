@@ -758,6 +758,7 @@ group "default" {
     "interactive-story-mock",
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
+    "interspire-articlelive-0881-mock",
     "interspire-iem-mock",
     "interworx-2035-mock",
     "invision-power-board-1785-mock",
@@ -8860,6 +8861,15 @@ target "interscan-viruswall-mock" {
   context    = "../docker/interscan-viruswall-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interscan-viruswall-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interspire-articlelive-0881-mock" {
+  name       = "interspire-articlelive-0881-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interspire-articlelive-0881-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interspire-articlelive-0881-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
