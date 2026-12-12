@@ -5268,6 +5268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikiwebhelp-mock
 - wikiwebhelp/CVE-2010-4970
 
+## wikyblog-0754-mock
+- wikyblog/CVE-2010-0754
+
 ## wincc-mock
 - wincc/simatic-hmi-default-admin-password
 - wincc/simatic-wincc-input-validation

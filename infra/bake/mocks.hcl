@@ -1678,6 +1678,7 @@ group "default" {
     "wificam-mock",
     "wikidforum-mock",
     "wikiwebhelp-mock",
+    "wikyblog-0754-mock",
     "wincc-mock",
     "wing-ftp-mock",
     "woltlab-info-db-mock",
@@ -16775,6 +16776,15 @@ target "wikiwebhelp-mock" {
   context    = "../docker/wikiwebhelp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikiwebhelp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikyblog-0754-mock" {
+  name       = "wikyblog-0754-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikyblog-0754-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikyblog-0754-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
