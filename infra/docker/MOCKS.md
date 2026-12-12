@@ -3569,6 +3569,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-17373-mock
 - netgear-routers/CVE-2019-17373
 
+## netgear-gs110tp-mock
+- netgear-prosafe/netgear-gs110tp-default-password
+
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
 
