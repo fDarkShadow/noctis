@@ -4922,6 +4922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
+## raritan-poweriq-secret-token-mock
+- raritan-poweriq/raritan-poweriq-rails-secret-token
+
 ## rcblog-mock
 - rcblog/rcblog-post-traversal
 

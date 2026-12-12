@@ -1738,6 +1738,7 @@
   "rails/CVE-2015-3224.yaml": "ab6511c75072a634f973c522026d0df44b7223299edb8733f5ad79862a4213cc",
   "rails/CVE-2019-5418.yaml": "53689c5789a7f50830cc203ea7864f6a1e4fd4320e949cbcedf09930325907b8",
   "raritan-poweriq/CVE-2014-9095.yaml": "8cfce3adade27c066a530b243e36f3f4ae430106a77331ecc9b01f2b211ba410",
+  "raritan-poweriq/raritan-poweriq-rails-secret-token.yaml": "b941558bdf1cf9c5fb521be9346746c1a35340f92e352969da30d4ca26217337",
   "rcblog/rcblog-post-traversal.yaml": "b736ed03fd6fe1dec0a6bbe51759409d3d0b2b178639111bbf5e4de5771dd1c8",
   "rconfig/CVE-2019-16662.yaml": "a71d523271ffbf9e48a249f028d6b99693da8b92d179d60a6ca93e08fd65ef35",
   "rconfig/CVE-2020-10220.yaml": "c589bc6d5230351cff2d2a08cb82de1066b7fde83f28a6b1037c8b08045d165a",
