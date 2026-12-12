@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         path = unquote(parts.path)
         if MODE == "echo":
-            self._send(200, "<html><body>SMW semantic enterprise wiki%s</body></html>" % unquote(self.path))
+            self._send(200, "<html><body>SMW semantic enterprise wiki<script>var t = '%s';</script></body></html>" % unquote(self.path))
         elif path == GATE:
             self._send(200, "<html><body>SMW semantic enterprise wiki</body></html>")
         elif path == SCRIPT:
