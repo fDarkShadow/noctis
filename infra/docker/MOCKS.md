@@ -681,6 +681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chipmunk-pwngame-mock
 - chipmunk-pwngame/CVE-2010-4799
 
+## chyrp-2743-mock
+- chyrp/CVE-2011-2743
+
 ## chyrp-mock
 - chyrp/CVE-2011-2780
 
