@@ -1175,6 +1175,7 @@ group "default" {
     "openemr-2115-mock",
     "openemr-4453-mock",
     "openemr-mock",
+    "openfire-11688-mock",
     "openforum-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
@@ -12551,6 +12552,15 @@ target "openemr-mock" {
   context    = "../docker/openemr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openfire-11688-mock" {
+  name       = "openfire-11688-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openfire-11688-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openfire-11688-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
