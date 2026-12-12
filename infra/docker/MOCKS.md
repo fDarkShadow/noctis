@@ -2233,6 +2233,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## homeseer-hs2-mock
 - homeseer/CVE-2011-4836
 
+## honeywell-ipcam-mock
+- honeywell-ip-camera/check-cgi-lfi
+
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
 
