@@ -1,0 +1,10 @@
+---
+- name: "korgo-worm-backdoor — Korgo worm backdoor ports"
+  hosts: korgo_worm_backdoor
+  gather_facts: false
+  vars:
+    cve_id: "korgo-worm-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/korgo/korgo-worm-backdoor.yaml"
+  roles:
+    - common_docker

@@ -952,6 +952,7 @@ group "default" {
     "kolibri-mock",
     "konica-ftp-utility-mock",
     "koobi-cms-mock",
+    "korgo-worm-mock",
     "koschtit-mock",
     "kubernetes-mock",
     "kyocera-1026-mock",
@@ -10800,6 +10801,15 @@ target "koobi-cms-mock" {
   context    = "../docker/koobi-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koobi-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "korgo-worm-mock" {
+  name       = "korgo-worm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/korgo-worm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/korgo-worm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
