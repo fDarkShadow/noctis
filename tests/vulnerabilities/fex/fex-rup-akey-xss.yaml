@@ -1,0 +1,100 @@
+# F*EX (Frams' Fast File EXchange) rup akey parameter reflected cross-site scripting (CVE-2014-3875, CVE-2014-3876, CVE-2014-3877)
+#
+# F*EX (Frams' Fast File EXchange) before version 20140526 prints the 'akey' parameter of its /rup page into an HTML attribute without encoding the quote character, so an attacker can inject an event handler and run script in the browser of a user who follows a crafted link (cross-site scripting).
+#
+# Detection (per candidate install dir: web root):
+#   QoD 75 — GET /rup?akey=foo"%20onmouseover=void("MARK")%20bar=" with an inert random marker (MARK random per run)
+#   returns the tag unencoded, while the same query sent to a path that does not exist is not
+#   reflected (excludes echo servers). No finding when the tag is encoded, dropped, or the page is absent.
+#
+# Read-only: GET requests with a random inert marker, nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT `2014/gb_frams_fast_file_exchange_mult_vuln.nasl` (OID 1.3.6.1.4.1.25623.1.0.804664, GPL-2.0-only).
+# Difference: the NASL submits an alert() payload; this feed uses an inert random marker and a control request.
+# CVSS: NVD carries only a CVSS v2 score for CVE-2014-3875, CVE-2014-3876, CVE-2014-3877.
+uid: 556187c4-4e4b-4ec2-b3a8-db109c053281
+name: "F*EX (Frams' Fast File EXchange) rup akey parameter reflected cross-site scripting (CVE-2014-3875, CVE-2014-3876, CVE-2014-3877)"
+description: |
+  F*EX (Frams' Fast File EXchange) before version 20140526 prints the 'akey' parameter of its /rup page into an HTML attribute without encoding the quote character, so an attacker can inject an event handler and run script in the browser of a user who follows a crafted link (cross-site scripting).
+
+  This check requests the page with a harmless attribute-injection string carrying a random marker in the
+  'akey' parameter. The finding is reported when the injected string comes back verbatim with its quote unencoded (and the server identifies itself as fexsrv),
+  and the same query sent to a non-existent page is not echoed back. Nothing is written to the target.
+cves: [CVE-2014-3875, CVE-2014-3876, CVE-2014-3877]
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [fex, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-3875"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-3876"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-3877"
+  # OpenVAS/Greenbone NASL 2014/gb_frams_fast_file_exchange_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: ""}
+    loop:
+      over: [""]
+      var: cdir
+
+  - id: init-witness
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: mark
+    action: script
+    code: |
+      #{ mk: "NCT" + rand_hex(6) }
+    store_as: g
+
+  - id: reflect
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cdir}}/rup?akey=foo\"%20onmouseover=void(\"{{g.mk}}\")%20bar=\""
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: prb
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cdir}}/noctis-{{g.mk}}?akey=foo\"%20onmouseover=void(\"{{g.mk}}\")%20bar=\""
+    condition: "prb.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(prb.body) == "string" { prb.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      let t = "foo\" onmouseover=void(\"" + g.mk + "\") bar=\"";
+      #{ hit: prb.status == 200 && b.contains(t) && !w.contains(t) && b.contains("F*EX operation control<") && b.contains("F*EX redirect<") && ("server" in prb.headers) && prb.headers["server"].contains("fexsrv") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "F*EX (Frams' Fast File EXchange) rup akey parameter reflected cross-site scripting (CVE-2014-3875, CVE-2014-3876, CVE-2014-3877)"
+        description: "The akey parameter sent to /rup was returned inside the page with its double quote unencoded, so an attacker can inject an event handler attribute and run script in the browser of a user who follows a crafted link."
+        remediation: "Upgrade F*EX to version 20140526 or later."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{cdir}}/rup?akey=foo\"%20onmouseover=void(\"{{g.mk}}\")%20bar=\" came back with the quote unencoded"
+      stop: true
