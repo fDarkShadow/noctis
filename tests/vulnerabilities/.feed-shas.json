@@ -1920,6 +1920,7 @@
   "upb/CVE-2005-2004.yaml": "2d329324e9d4ac1972c871d0feaa294fb8bdb1ec2bda06a31db93a2670a45f31",
   "upb/upb-users-dat-disclosure.yaml": "441e6eb464a140e03d5595e8962fb5e518aade85923bdb92592ca51891ae1365",
   "upb/upb-viewforum-xss-path-disclosure.yaml": "3abf91c7b1a532b659503da7e4906e2355b0346f855bc5be93b051d3b98f05d3",
+  "user-friendly-svn/CVE-2014-4719.yaml": "278b4a450f1b688f48837cfbb2514afb23e7a99355dc44129d18ed8b0f632660",
   "v-webmail/v-webmail-config-rfi.yaml": "311536b3541af6e914670a99c3417a3c1cb4bdb944b7e9584c55797fef00316d",
   "vacron/CVE-2025-34043.yaml": "0e5177fe3963b0971cf3ddd1546a32050674e1c13a0ba7a9968e0fc1450f3760",
   "valarsoft-webmatic/CVE-2009-4379.yaml": "004cbeb9ff7c71324e14ee8b565db5adbdcd4e40685db8fa0c2b2edf853bc17f",
