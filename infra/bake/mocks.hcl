@@ -1362,6 +1362,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
     "oracle-web-listener-mock",
+    "orange-livebox-default-mock",
     "orange-livebox-mock",
     "orbis-cms-mock",
     "orientdb-default-creds-mock",
@@ -14455,6 +14456,15 @@ target "oracle-web-listener-mock" {
   context    = "../docker/oracle-web-listener-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-web-listener-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orange-livebox-default-mock" {
+  name       = "orange-livebox-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orange-livebox-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orange-livebox-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

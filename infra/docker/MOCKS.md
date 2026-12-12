@@ -4246,6 +4246,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
 
+## orange-livebox-default-mock
+- orange-livebox/orange-livebox-default-credentials
+
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
 
