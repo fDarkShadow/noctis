@@ -606,6 +606,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## breach-3587-mock
 - general/CVE-2013-3587
 
+## brekeke-pbx-mock
+- brekeke-pbx/CVE-2010-2114
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
@@ -729,6 +732,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cgiemail-mock
 - cgiemail/CVE-2002-1652
 
+## cgimail-mock
+- cgimail/CVE-2000-0726
+
 ## cgit-2117-mock
 - cgit/CVE-2013-2117
 
@@ -737,6 +743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chamilo-mock
 - chamilo/CVE-2023-34960
+
+## chargen-0639-mock
+- general/CVE-1999-0639
 
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
@@ -894,6 +903,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cmsms-0334-mock
 - cms-made-simple/CVE-2014-0334
+
+## cmsms-2784-mock
+- cms-made-simple/CVE-2016-2784
 
 ## cmsqlite-mock
 - cmsqlite/CVE-2010-2095
@@ -2268,6 +2280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-smh-mock
 - hp-smh/CVE-2010-3003
 
+## hp-web-jetadmin-1857-mock
+- hp-web-jetadmin/CVE-2004-1857
+
 ## hpux-ftpd-mock
 - hp-ux/CVE-2001-0248
 
@@ -2386,6 +2401,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
+
+## ingreslock-mock
+- ingreslock/ingreslock-backdoor
 
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
@@ -3208,6 +3226,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-0500-mock
 - microsoft-iis/CVE-2001-0500
 
+## microsoft-iis-0649-mock
+- microsoft-iis/CVE-2000-0649
+
 ## microsoft-iis-0736-mock
 - microsoft-iis/CVE-1999-0736
 
@@ -3285,6 +3306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
+
+## modula-9003-mock
+- wordpress/CVE-2020-9003
 
 ## modx-4883-mock
 - modx/CVE-2010-4883
@@ -3910,6 +3934,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-9ias-0565-mock
 - oracle-9ias/CVE-2002-0565
+
+## oracle-9ias-0568-mock
+- oracle-9ias/CVE-2002-0568
 
 ## oracle-9ias-1217-mock
 - oracle-9ias/CVE-2001-1217
@@ -4713,6 +4740,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2011-0009
 - request-tracker/CVE-2011-1685
 - request-tracker/CVE-2011-1686
+- request-tracker/CVE-2011-1687
 - request-tracker/CVE-2011-1688
 - request-tracker/CVE-2011-1690
 - request-tracker/rt-pre-3-8-9
@@ -4970,6 +4998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sierra-aleos-6479-mock
 - sierra-wireless-aleos/CVE-2015-6479
+
+## siestta-1711-mock
+- siestta/CVE-2010-1711
 
 ## siestta-mock
 - siestta/CVE-2010-1710
@@ -5417,6 +5448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - taskfreak/CVE-2010-1521
 - taskfreak/CVE-2010-1583
 
+## tautulli-21031-mock
+- tautulli/CVE-2018-21031
+
 ## tautulli-mock
 - tautulli/tautulli-image-path-traversal
 
@@ -5565,6 +5599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
+
+## tls-crime-mock
+- general/tls-crime
 
 ## tls-sweet32-mock
 - general/tls-sweet32-ciphers
