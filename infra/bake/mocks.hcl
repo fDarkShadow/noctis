@@ -1863,6 +1863,7 @@ group "default" {
     "wordpress-8801-mock",
     "wordpress-alipay-4514-mock",
     "wordpress-avada-2340-mock",
+    "wordpress-cf7integrations-6445-mock",
     "wordpress-cron-22622-mock",
     "wordpress-dirtrav-mock",
     "wordpress-fbpromotions-4528-mock",
@@ -18653,6 +18654,15 @@ target "wordpress-avada-2340-mock" {
   context    = "../docker/wordpress-avada-2340-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-avada-2340-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cf7integrations-6445-mock" {
+  name       = "wordpress-cf7integrations-6445-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cf7integrations-6445-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cf7integrations-6445-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
