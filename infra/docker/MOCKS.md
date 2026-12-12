@@ -813,6 +813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clanlite-mock
 - clanlite/clanlite-calendrier-profil
 
+## clansphere-100010-mock
+- clansphere/CVE-2014-100010
+
 ## claroline-mock
 - claroline/CVE-2009-1907
 
@@ -1529,6 +1532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elasticsearch-3120-mock
 - elasticsearch/CVE-2014-3120
 
+## elasticsearch-3337-mock
+- elasticsearch/CVE-2015-3337
+
 ## elasticsearch-mock
 - general/elasticsearch-unauth
 
@@ -2183,6 +2189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## htdig-mock
 - htdig/CVE-2000-1191
+
+## html5-video-player-4534-mock
+- wordpress/CVE-2014-4534
 
 ## httpdx-mock
 - httpdx/CVE-2009-3711
@@ -5822,6 +5831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
 
+## wordpress-fbpromotions-4528-mock
+- wordpress/CVE-2014-4528
+
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
 
@@ -5899,6 +5911,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-contus-video-gallery-mock
 - wordpress/CVE-2015-2065
+
+## wp-conversionninja-4017-mock
+- wordpress/CVE-2014-4017
 
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
