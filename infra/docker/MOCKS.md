@@ -3595,6 +3595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netrisk-mock
 - netrisk/CVE-2008-7155
 
+## netsaro-3692-mock
+- netsaro/CVE-2011-3692
+
 ## netsaro-mock
 - netsaro/CVE-2011-3694
 
