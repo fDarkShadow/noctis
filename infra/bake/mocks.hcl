@@ -1485,6 +1485,7 @@ group "default" {
     "pragyan-cms-mock",
     "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
+    "presto-pagemanager-mock",
     "primefaces-1000486-mock",
     "prochatrooms-mock",
     "proftpd-backdoor-mock",
@@ -15440,6 +15441,14 @@ target "prestashop-bamegamenu-mock" {
   context    = "../docker/prestashop-bamegamenu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prestashop-bamegamenu-mock:${variant}"]
+}
+
+target "presto-pagemanager-mock" {
+  name       = "presto-pagemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/presto-pagemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/presto-pagemanager-mock:${variant}"]
 }
 
 target "primefaces-1000486-mock" {

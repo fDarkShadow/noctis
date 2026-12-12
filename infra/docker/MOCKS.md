@@ -4632,6 +4632,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## prestashop-bamegamenu-mock
 - prestashop/prestashop-bamegamenu-rce
 
+## presto-pagemanager-mock
+- presto-pagemanager/presto-pagemanager-file-read
+
 ## primefaces-1000486-mock
 - primefaces/CVE-2017-1000486
 
