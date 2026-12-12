@@ -50,6 +50,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activdesk-mock
 - activdesk/activdesk-search-xss
 
+## activehelper-livehelp-4513-mock
+- wordpress/CVE-2014-4513
+
 ## activemq-0684-mock
 - activemq/CVE-2010-0684
 

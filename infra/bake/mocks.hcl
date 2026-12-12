@@ -16,6 +16,7 @@ group "default" {
     "acora-cms-mock",
     "acti-camera-mock",
     "activdesk-mock",
+    "activehelper-livehelp-4513-mock",
     "activemq-0684-mock",
     "activemq-1587-mock",
     "activemq-1830-mock",
@@ -2111,6 +2112,15 @@ target "activdesk-mock" {
   context    = "../docker/activdesk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activdesk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activehelper-livehelp-4513-mock" {
+  name       = "activehelper-livehelp-4513-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activehelper-livehelp-4513-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activehelper-livehelp-4513-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
