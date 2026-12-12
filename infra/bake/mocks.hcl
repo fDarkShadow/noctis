@@ -1577,6 +1577,7 @@ group "default" {
     "rails-3224-mock",
     "rails-mock",
     "raritan-poweriq-mock",
+    "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
@@ -16334,6 +16335,15 @@ target "raritan-poweriq-mock" {
   context    = "../docker/raritan-poweriq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raritan-poweriq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raritan-poweriq-secret-token-mock" {
+  name       = "raritan-poweriq-secret-token-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raritan-poweriq-secret-token-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raritan-poweriq-secret-token-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
