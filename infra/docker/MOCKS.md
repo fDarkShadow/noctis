@@ -2775,6 +2775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
 
+## mathopd-1050-mock
+- mathopd/CVE-2012-1050
+
 ## matt-wright-guestbook-mock
 - matt-wright-guestbook/CVE-1999-1053
 
@@ -4440,6 +4443,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shareaza-mock
 - shareaza/CVE-2008-7164
+
+## sharepoint-0817-mock
+- sharepoint/CVE-2010-0817
 
 ## shellshock-mock
 - shellshock/CVE-2014-6271
