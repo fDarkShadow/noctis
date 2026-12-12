@@ -819,6 +819,7 @@ group "default" {
     "lantronix-telnet-mock",
     "laravel-mock",
     "ldap-mock",
+    "lead-capture-0932-mock",
     "leaguemanager-mock",
     "lexmark-mock",
     "lexmark-mve-mock",
@@ -9194,6 +9195,15 @@ target "ldap-mock" {
   context    = "../docker/ldap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ldap-mock:${variant}"]
+}
+
+target "lead-capture-0932-mock" {
+  name       = "lead-capture-0932-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lead-capture-0932-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lead-capture-0932-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "leaguemanager-mock" {
