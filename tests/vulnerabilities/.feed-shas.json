@@ -1678,7 +1678,7 @@
   "superset/CVE-2023-27524.yaml": "2146c366142317ff94dea03aafd64aaac750e2b66214e7432479b1cbab63bc2e",
   "support-incident-tracker/CVE-2011-5073.yaml": "2262da27fc4f3ac47ff6883d7b786a82dce051da550080382d9db8adf87c967c",
   "surgeldap/CVE-2004-2253.yaml": "b46b6e6181ba59dcef87bb011ff9d59e1397fb75f9afffd7802e72f4b30a5970",
-  "surgemail/CVE-2010-3201.yaml": "e1026cc10776837a42a5ca484688c54e8bfba186e77f31a1090730f83e4d2423",
+  "surgemail/CVE-2010-3201.yaml": "30c7aa0580191ec177800d40c03f03b3dda3abaa4a690f17500a6fc2dc1eb4b6",
   "suse-sdb/CVE-2001-1130.yaml": "a8b578a7ebeee4143651d8b78ce73a30dc79c109bbff12ecdb326d63118c8ae3",
   "sybase-easerver/CVE-2011-2474.yaml": "1bf8fbe39600bba5fda59341e6f7707098bf20d2068222a6e4d4757f02e7b0f4",
   "symantec-message-filter/CVE-2012-0300.yaml": "e9354675211ceaf39351af73fe135c2bcd71c7d688da89dd2eaf68d126ec4cbc",
