@@ -813,6 +813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clanlite-mock
 - clanlite/clanlite-calendrier-profil
 
+## clansphere-100010-mock
+- clansphere/CVE-2014-100010
+
 ## claroline-mock
 - claroline/CVE-2009-1907
 
