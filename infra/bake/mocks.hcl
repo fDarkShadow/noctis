@@ -661,6 +661,7 @@ group "default" {
     "goanywhere-mock",
     "gollem-3447-mock",
     "google-doc-embedder-4915-mock",
+    "goollery-2246-mock",
     "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
@@ -1049,6 +1050,7 @@ group "default" {
     "mondosearch-mock",
     "mongodb-mock",
     "mongoose-4535-mock",
+    "moniwiki-1632-mock",
     "monkey-httpd-mock",
     "monster-top-list-mock",
     "moodle-1711-mock",
@@ -8012,6 +8014,15 @@ target "google-doc-embedder-4915-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "goollery-2246-mock" {
+  name       = "goollery-2246-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goollery-2246-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goollery-2246-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gosmart-mock" {
   name       = "gosmart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11471,6 +11482,15 @@ target "mongoose-4535-mock" {
   context    = "../docker/mongoose-4535-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongoose-4535-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moniwiki-1632-mock" {
+  name       = "moniwiki-1632-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moniwiki-1632-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moniwiki-1632-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
