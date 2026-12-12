@@ -1575,6 +1575,7 @@ group "default" {
     "pydio-mock",
     "pyftpd-mock",
     "qlik-sense-mock",
+    "qnap-cgi-heap-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
@@ -16347,6 +16348,15 @@ target "qlik-sense-mock" {
   context    = "../docker/qlik-sense-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qlik-sense-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qnap-cgi-heap-mock" {
+  name       = "qnap-cgi-heap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-cgi-heap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-cgi-heap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
