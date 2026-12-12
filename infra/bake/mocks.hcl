@@ -492,6 +492,7 @@ group "default" {
     "douran-portal-mock",
     "dragonfly-mock",
     "draytek-8515-mock",
+    "drb-mock",
     "dreambox-4714-mock",
     "drobo-droboaccess-mock",
     "drobo-drobopix-mock",
@@ -503,6 +504,7 @@ group "default" {
     "drupal-45440-mock",
     "drupal-6340-mock",
     "drupal-7600-mock",
+    "drupal-coder-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "e-vision-cms-mock",
@@ -605,6 +607,7 @@ group "default" {
     "flatchat-mock",
     "flexwatch-mock",
     "flir-brickstream-mock",
+    "fog-server-sqli-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
@@ -628,6 +631,7 @@ group "default" {
     "freenac-mock",
     "freenas-mock",
     "freepbx-mock",
+    "freepbx-music-upload-mock",
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
     "freeswitch-mock",
@@ -1164,7 +1168,9 @@ group "default" {
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
+    "netgear-gs108t-mock",
     "netgear-gs110tp-mock",
+    "netgear-n300-bypass-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
@@ -6612,6 +6618,14 @@ target "draytek-8515-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "drb-mock" {
+  name       = "drb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drb-mock:${variant}"]
+}
+
 target "dreambox-4714-mock" {
   name       = "dreambox-4714-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6707,6 +6721,15 @@ target "drupal-7600-mock" {
   context    = "../docker/drupal-7600-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/drupal-7600-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "drupal-coder-mock" {
+  name       = "drupal-coder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drupal-coder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drupal-coder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7623,6 +7646,15 @@ target "flir-brickstream-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fog-server-sqli-mock" {
+  name       = "fog-server-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fog-server-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fog-server-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fonality-trixbox-mock" {
   name       = "fonality-trixbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7826,6 +7858,15 @@ target "freepbx-mock" {
   context    = "../docker/freepbx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freepbx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freepbx-music-upload-mock" {
+  name       = "freepbx-music-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freepbx-music-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freepbx-music-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12613,12 +12654,30 @@ target "netgear-dgn2200-currentsetting-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netgear-gs108t-mock" {
+  name       = "netgear-gs108t-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-gs108t-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-gs108t-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netgear-gs110tp-mock" {
   name       = "netgear-gs110tp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/netgear-gs110tp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-gs110tp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-n300-bypass-mock" {
+  name       = "netgear-n300-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-n300-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-n300-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

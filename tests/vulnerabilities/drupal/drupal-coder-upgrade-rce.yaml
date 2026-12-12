@@ -1,0 +1,106 @@
+# Drupal Coder module — coder_upgrade.run.php reachable without authentication (SA-CONTRIB-2016-039).
+#
+# The Coder module (7.x-1.2.5 and earlier, 7.x-2.x before 7.x-2.6) ships
+# sites/all/modules/coder/coder_upgrade/scripts/coder_upgrade.run.php, a script that can be
+# requested directly, outside of Drupal's access control, and includes the PHP file named in its
+# `file` parameter: any visitor can have code executed. Run without parameters the script answers
+# with "file parameter is not set" / "No path to parameter file", which proves it is installed and
+# reachable.
+#
+# A benign proof of the code execution is not possible without already controlling a PHP file on
+# the server, so this feed is a QoD 70 reachability check: no file is passed and nothing is
+# executed. Witness: the same directory must answer a random absent script without those
+# messages, so a server that answers every URL alike is discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_drupal_coder_rce_07_16.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.105818, GPL-2.0-only). Improvement over the NASL: probes the web
+# root and /drupal without a prior application detection, and adds the absent-script witness.
+uid: 5058c120-b802-4329-8adc-7f8e49e33f09
+name: "Drupal Coder module coder_upgrade.run.php remote code execution (SA-CONTRIB-2016-039)"
+description: |
+  The Coder module for Drupal (7.x-1.2.5 and earlier, 7.x-2.x before 7.x-2.6) ships the script
+  coder_upgrade.run.php, which can be requested directly without authentication and includes the
+  PHP file given in its `file` parameter, allowing remote code execution.
+
+  The check requests the script, under the web root and /drupal, without any parameter and reports
+  it when the reply says "file parameter is not set" or "No path to parameter file", which only the
+  script produces. A second request to a random, absent script in the same directory must not
+  return those messages, otherwise the server is simply answering every URL alike and is not
+  reported. No file is included and nothing is executed on the target.
+cves: []
+category: rce
+severity: critical
+confidence_base: 0.30
+tags: [drupal, coder, module, rce, php, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.drupal.org/node/2765575"
+  # OpenVAS/Greenbone NASL 2016/gb_drupal_coder_rce_07_16.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+    store_as: q
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/drupal"]
+      var: ddir
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{ddir}}/sites/all/modules/coder/coder_upgrade/scripts/coder_upgrade.run.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{ddir}}/sites/all/modules/coder/coder_upgrade/scripts/{{q.tok}}.run.php"
+    condition: 'probe.status > 0 && (stridx(probe.body, "file parameter is not set") >= 0 || stridx(probe.body, "No path to parameter file") >= 0)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wit
+
+  - id: check
+    action: script
+    code: |
+      let p = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      let hit = (p.contains("file parameter is not set") || p.contains("No path to parameter file"));
+      let echo = (w.contains("file parameter is not set") || w.contains("No path to parameter file"));
+      #{ ok: probe.status > 0 && hit && wit.status > 0 && !echo }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Drupal Coder module coder_upgrade.run.php reachable without authentication (SA-CONTRIB-2016-039)"
+        description: "{{ddir}}/sites/all/modules/coder/coder_upgrade/scripts/coder_upgrade.run.php answered without authentication with its own parameter error message, while an absent script in the same directory did not. This script includes the PHP file given in its `file` parameter, so any visitor can execute code on the server."
+        remediation: "Update the Coder module to 7.x-1.2.6 / 7.x-2.6 or later, or remove it, and do not leave development modules on production sites."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{ddir}}/sites/all/modules/coder/coder_upgrade/scripts/coder_upgrade.run.php returned the script's parameter error; the absent-script witness did not"
+      stop: true

@@ -1524,6 +1524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
+## drb-mock
+- ruby-drb/drb-instance-eval-rce
+
 ## dreambox-4714-mock
 - dreambox/CVE-2015-4714
 
@@ -1556,6 +1559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## drupal-7600-mock
 - drupal/CVE-2018-7600
+
+## drupal-coder-mock
+- drupal/drupal-coder-upgrade-rce
 
 ## drupal-sqli-mock
 - drupal/CVE-2026-9082
@@ -1909,6 +1915,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-brickstream-mock
 - flir-brickstream/CVE-2018-3813
 
+## fog-server-sqli-mock
+- fog-server/fog-server-updates-sqli
+
 ## fonality-trixbox-mock
 - fonality-trixbox/CVE-2014-5110
 - fonality-trixbox/CVE-2014-5112
@@ -1980,6 +1989,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freepbx/CVE-2012-4870
 - freepbx/CVE-2014-1903
 - freepbx/CVE-2014-7235
+
+## freepbx-music-upload-mock
+- freepbx/freepbx-music-upload-rce
 
 ## freephpblogsoftware-mock
 - freephpblogsoftware/CVE-2010-1978
@@ -3631,8 +3643,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-currentsetting-mock
 - netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
 
+## netgear-gs108t-mock
+- netgear-prosafe/netgear-gs108t-default-password
+
 ## netgear-gs110tp-mock
 - netgear-prosafe/netgear-gs110tp-default-password
+
+## netgear-n300-bypass-mock
+- netgear-routers/n300-brs-auth-bypass
 
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
