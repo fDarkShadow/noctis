@@ -34,7 +34,6 @@ services: [telnet]
 author: noctis
 version: "1.0.0"
 references:
-  - "https://www.exploit-db.com/exploits/41472"
   # OpenVAS/Greenbone NASL 2017/gb_actiontec_c1000a_default_telnet_credentials.nasl (GPL-2.0-only)
 
 steps:
