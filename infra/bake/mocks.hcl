@@ -713,6 +713,7 @@ group "default" {
     "ivanti-vtm-mock",
     "izon-telnet-mock",
     "jag-mock",
+    "jamwiki-5054-mock",
     "java-rmi-mock",
     "jaws-2179-mock",
     "jaws-mock",
@@ -8192,6 +8193,15 @@ target "jag-mock" {
   context    = "../docker/jag-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jag-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jamwiki-5054-mock" {
+  name       = "jamwiki-5054-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jamwiki-5054-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jamwiki-5054-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
