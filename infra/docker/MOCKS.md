@@ -5210,6 +5210,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vtiger-crm-2269-mock
 - vtiger-crm/CVE-2014-2269
 
+## vtiger-crm-3247-mock
+- vtiger-crm/CVE-2009-3247
+
 ## vtiger-crm-3822-mock
 - vtiger-crm/CVE-2005-3822
 
