@@ -588,6 +588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brother-mock
 - brother/CVE-2017-7588
 
+## brotli-decoder-mock
+- node-brotli/CVE-2026-111497
+
 ## browsercrm-mock
 - browsercrm/CVE-2011-5214
 
