@@ -3081,6 +3081,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
 
+## mantisbt-12419-mock
+- mantisbt/CVE-2017-12419
+
 ## mantisbt-3070-mock
 - mantisbt/CVE-2010-3070
 
