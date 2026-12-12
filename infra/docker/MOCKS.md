@@ -150,6 +150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ajenti-4301-mock
 - ajenti/CVE-2014-4301
 
+## aker-6037-mock
+- aker/CVE-2013-6037
+
 ## alcatel-omnipcx-3010-mock
 - alcatel-omnipcx/CVE-2007-3010
 
@@ -179,6 +182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
+
+## allegro-rompager-6786-mock
+- allegro-rompager/CVE-2013-6786
 
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
@@ -355,6 +361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## astrospaces-mock
 - astrospaces/CVE-2008-4642
+
+## asus-1437-mock
+- asus/CVE-2015-1437
 
 ## asus-mock
 - asus/CVE-2013-3610
@@ -819,6 +828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipbucket-2102-mock
 - clipbucket/CVE-2015-2102
 
+## clipbucket-4187-mock
+- clipbucket/CVE-2014-4187
+
 ## clipbucket-mock
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
@@ -831,6 +843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cmscout-mock
 - cmscout/CVE-2010-2154
+
+## cmsms-0334-mock
+- cms-made-simple/CVE-2014-0334
 
 ## cmsqlite-mock
 - cmsqlite/CVE-2010-2095
@@ -1041,6 +1056,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cups-1748-mock
 - cups/CVE-2010-1748
+
+## cups-2856-mock
+- cups/CVE-2014-2856
 
 ## cups-mock
 - cups/cups-webui-xss
@@ -1430,6 +1448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## e-xoopport-mock
 - e-xoopport/CVE-2010-3467
+
+## e107-2750-mock
+- e107/CVE-2013-2750
 
 ## e107-3731-mock
 - e107/CVE-2011-3731
@@ -5472,6 +5493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
 
+## wd-mynet-5006-mock
+- wd-mynet/CVE-2013-5006
+
 ## web-inf-disclosure-mock
 - generic-http/web-inf-descriptor-disclosure
 - generic-http/web-inf-dotslash-disclosure
@@ -5633,6 +5657,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
 
+## wonderdesk-1788-mock
+- wonderdesk/CVE-2012-1788
+
 ## woocommerce-blocks-mock
 - wordpress/CVE-2021-32789
 
@@ -5717,6 +5744,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
 
+## wp-catgrid-4117-mock
+- wordpress/CVE-2013-4117
+
 ## wp-cforms-3977-mock
 - wordpress/CVE-2010-3977
 
@@ -5780,6 +5810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-platinum-seo-5918-mock
 - wordpress/CVE-2013-5918
 
+## wp-recommend-7276-mock
+- wordpress/CVE-2013-7276
+
 ## wp-rss-feed-reader-0740-mock
 - wordpress/CVE-2011-0740
 
@@ -5800,6 +5833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-survey-poll-mock
 - wordpress/CVE-2015-2090
+
+## wp-symposium-2695-mock
+- wp-symposium/CVE-2013-2695
 
 ## wp-symposium-3841-mock
 - wp-symposium/CVE-2011-3841
@@ -5845,6 +5881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## x11-mock
 - general/x11-open
+
+## x3cms-5255-mock
+- x3cms/CVE-2011-5255
 
 ## xampp-webdav-mock
 - xampp/CVE-2012-10062
