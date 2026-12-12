@@ -2031,6 +2031,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
+## image-hosting-dpi-mock
+- image-hosting-dpi/CVE-2009-4252
+
 ## imap-mock
 - general/imap-cleartext-auth
 

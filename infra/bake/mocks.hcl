@@ -642,6 +642,7 @@ group "default" {
     "ignition-mock",
     "igss-dataserver-mock",
     "ike-aggressive-mock",
+    "image-hosting-dpi-mock",
     "imap-mock",
     "impresspages-mock",
     "includer-mock",
@@ -7483,6 +7484,15 @@ target "ike-aggressive-mock" {
   context    = "../docker/ike-aggressive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
+}
+
+target "image-hosting-dpi-mock" {
+  name       = "image-hosting-dpi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/image-hosting-dpi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/image-hosting-dpi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "imap-mock" {
