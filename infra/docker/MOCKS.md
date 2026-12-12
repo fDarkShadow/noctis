@@ -329,6 +329,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkeia-ava-mock
 - arkeia/CVE-2014-2846
 
+## arris-2307-mock
+- arris/arris-2307-unprotected-console
+
 ## arris-docsis-snmp-mock
 - arris/CVE-2014-4863
 
@@ -512,6 +515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bblog-mock
 - bblog/CVE-2004-1570
+
+## belkin-2307-mock
+- belkin/belkin-2307-unprotected-console
 
 ## belkin-mock
 - belkin/CVE-2014-2962
@@ -823,6 +829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-prime-lms-mock
 - cisco-prime-lms/CVE-2012-6392
+
+## cisco-pvc-mock
+- cisco-pvc/cisco-pvc-config-disclosure
 
 ## cisco-rv-mock
 - cisco-rv/CVE-2019-1653
@@ -2290,6 +2299,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-sim/CVE-2010-3286
 
 ## hp-sitescope-mock
+- hp-sitescope/sitescope-soap-getsitescopeconfiguration
 - hp-sitescope/sitescope-soap-loadfilecontent-file-read
 
 ## hp-smh-4111-mock
@@ -2934,6 +2944,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linksys-mock
 - linksys/CVE-2013-5122
+
+## linksys-scfgmgr-mock
+- linksys/linksys-netgear-scfgmgr-backdoor
 
 ## linksys-wap610n-mock
 - linksys/linksys-wap610n-unauth-root-shell
@@ -4526,6 +4539,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
 
+## pineapp-4067-mock
+- pineapp/pineapp-livelog-command-injection
+
+## pineapp-ldapsyncnow-mock
+- pineapp/pineapp-ldapsyncnow-rce
+
 ## pineapp-mock
 - pineapp/CVE-2013-6827
 
@@ -5042,6 +5061,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shopplus-mock
 - shopplus/CVE-2001-0992
 
+## siedle-door-controller-mock
+- siedle/door-controller-default-credentials
+
 ## sielco-winlog-mock
 - sielco-winlog/winlog-runtime-multiple-vulns
 
@@ -5102,6 +5124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## site2nite-boat-classifieds-mock
 - site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli
+
+## sitecom-telnet-mock
+- sitecom/hard-coded-telnet-credentials
 
 ## sitecore-100004-mock
 - sitecore/CVE-2014-100004
@@ -5557,6 +5582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telerik-report-mock
 - telerik-report/CVE-2024-4358
 
+## teles-voip-default-credentials-mock
+- teles/teles-voip-default-credentials
+
 ## telestar-airmusic-mock
 - telestar/CVE-2019-13474
 
@@ -5956,6 +5984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vlc-9743-mock
 - vlc/CVE-2014-9743
+
+## vmax-web-viewer-mock
+- vmax-web-viewer/vmax-web-viewer-empty-admin-password
 
 ## vmturbo-3806-mock
 - vmturbo/CVE-2014-3806
@@ -6807,3 +6838,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-zynos-telnet-mock
 - zyxel/CVE-1999-0571
+
+## zyxel-zywall-default-mock
+- zyxel/zywall-default-password

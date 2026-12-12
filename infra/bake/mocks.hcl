@@ -106,6 +106,7 @@ group "default" {
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
+    "arris-2307-mock",
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
@@ -162,6 +163,7 @@ group "default" {
     "barracuda-mock",
     "basilix-mock",
     "bblog-mock",
+    "belkin-2307-mock",
     "belkin-mock",
     "berta-cms-mock",
     "beward-mock",
@@ -262,6 +264,7 @@ group "default" {
     "cisco-prime-1291-mock",
     "cisco-prime-infrastructure-mock",
     "cisco-prime-lms-mock",
+    "cisco-pvc-mock",
     "cisco-rv-mock",
     "cisco-smart-install-mock",
     "cisco-ucs-mock",
@@ -937,6 +940,7 @@ group "default" {
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
     "linksys-mock",
+    "linksys-scfgmgr-mock",
     "linksys-wap610n-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
@@ -1452,6 +1456,8 @@ group "default" {
     "phpx-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
+    "pineapp-4067-mock",
+    "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
     "pineapp-testli-mock",
     "pinnacle-1700-mock",
@@ -1613,6 +1619,7 @@ group "default" {
     "sharp-mx-m850-mock",
     "shellshock-mock",
     "shopplus-mock",
+    "siedle-door-controller-mock",
     "sielco-winlog-mock",
     "siemens-climatix-4174-mock",
     "siemens-ip-camera-mock",
@@ -1633,6 +1640,7 @@ group "default" {
     "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
+    "sitecom-telnet-mock",
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
@@ -1777,6 +1785,7 @@ group "default" {
     "telaen-mock",
     "telepark-wiki-mock",
     "telerik-report-mock",
+    "teles-voip-default-credentials-mock",
     "telestar-airmusic-mock",
     "telestar-radio-mock",
     "telnet-ftp-server-6240-mock",
@@ -1905,6 +1914,7 @@ group "default" {
     "visualware-2043-mock",
     "vivotek-mock",
     "vlc-9743-mock",
+    "vmax-web-viewer-mock",
     "vmturbo-3806-mock",
     "vmturbo-mock",
     "vmware-3733-mock",
@@ -2182,6 +2192,7 @@ group "default" {
     "zyxel-nas-29973-mock",
     "zyxel-pk5001z-telnet-mock",
     "zyxel-zynos-telnet-mock",
+    "zyxel-zywall-default-mock",
   ]
 }
 
@@ -3114,6 +3125,15 @@ target "arkeia-ava-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "arris-2307-mock" {
+  name       = "arris-2307-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arris-2307-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arris-2307-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "arris-docsis-snmp-mock" {
   name       = "arris-docsis-snmp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3612,6 +3632,15 @@ target "bblog-mock" {
   context    = "../docker/bblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "belkin-2307-mock" {
+  name       = "belkin-2307-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/belkin-2307-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/belkin-2307-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4507,6 +4536,15 @@ target "cisco-prime-lms-mock" {
   context    = "../docker/cisco-prime-lms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-prime-lms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-pvc-mock" {
+  name       = "cisco-pvc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-pvc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-pvc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10545,6 +10583,14 @@ target "linksys-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "linksys-scfgmgr-mock" {
+  name       = "linksys-scfgmgr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-scfgmgr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-scfgmgr-mock:${variant}"]
+}
+
 target "linksys-wap610n-mock" {
   name       = "linksys-wap610n-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15154,6 +15200,24 @@ target "pie-register-7377-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pineapp-4067-mock" {
+  name       = "pineapp-4067-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pineapp-4067-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pineapp-4067-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pineapp-ldapsyncnow-mock" {
+  name       = "pineapp-ldapsyncnow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pineapp-ldapsyncnow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pineapp-ldapsyncnow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pineapp-mock" {
   name       = "pineapp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16585,6 +16649,15 @@ target "shopplus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siedle-door-controller-mock" {
+  name       = "siedle-door-controller-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siedle-door-controller-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siedle-door-controller-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sielco-winlog-mock" {
   name       = "sielco-winlog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16761,6 +16834,15 @@ target "site2nite-boat-classifieds-mock" {
   context    = "../docker/site2nite-boat-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/site2nite-boat-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitecom-telnet-mock" {
+  name       = "sitecom-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitecom-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitecom-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18049,6 +18131,15 @@ target "telerik-report-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "teles-voip-default-credentials-mock" {
+  name       = "teles-voip-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teles-voip-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teles-voip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "telestar-airmusic-mock" {
   name       = "telestar-airmusic-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19192,6 +19283,15 @@ target "vlc-9743-mock" {
   context    = "../docker/vlc-9743-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vlc-9743-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmax-web-viewer-mock" {
+  name       = "vmax-web-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmax-web-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmax-web-viewer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21678,5 +21778,14 @@ target "zyxel-zynos-telnet-mock" {
   context    = "../docker/zyxel-zynos-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-zynos-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-zywall-default-mock" {
+  name       = "zyxel-zywall-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-zywall-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-zywall-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
