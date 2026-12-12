@@ -4,11 +4,12 @@
 TOMCAT_0781_MODE:
   vuln       /jsp-examples/cal/cal2.jsp echoes the "time" parameter unescaped
   patched    cal2.jsp echoes the value HTML-escaped (still contains the words test and attack)
+  echo       (TN) every request answers 200 and echoes the raw (decoded) request line
 """
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("TOMCAT_0781_MODE", "patched")
@@ -30,6 +31,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "echo":
+            # TN: answers every request 200 and echoes the raw (decoded) request line
+            return self._send(200, "<html><body><pre>%s</pre></body></html>" % unquote(self.path))
         u = urlsplit(self.path)
         if u.path != "/jsp-examples/cal/cal2.jsp":
             self._send(404, NOT_FOUND)

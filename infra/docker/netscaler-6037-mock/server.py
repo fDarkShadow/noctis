@@ -7,10 +7,11 @@
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, unquote
 from mocklib import serve
 
-VULN_MODE = os.environ.get("NETSCALER_MODE", "patched") == "vuln"
+MODE = os.environ.get("NETSCALER_MODE", "patched")
+VULN_MODE = MODE == "vuln"  # NETSCALER_MODE=echo (TN): echoes the raw request line
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -27,6 +28,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "echo":
+            # TN: answers every request 200 and echoes the raw (decoded) request line
+            return self._send(200, "<html><body><pre>%s</pre></body></html>" % unquote(self.path))
         u = urlsplit(self.path)
         if u.path == "/ws/generic_api_call.pl" and (parse_qs(u.query).get("function") or [""])[0] == "statns":
             standalone = (parse_qs(u.query).get("standalone") or [""])[0]
