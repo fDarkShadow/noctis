@@ -1261,6 +1261,7 @@ group "default" {
     "password-protect-mock",
     "path-disclosure-mock",
     "payara-mock",
+    "paypal-merchant-sdk-6099-mock",
     "pbboard-mock",
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
@@ -13321,6 +13322,15 @@ target "payara-mock" {
   context    = "../docker/payara-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/payara-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "paypal-merchant-sdk-6099-mock" {
+  name       = "paypal-merchant-sdk-6099-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/paypal-merchant-sdk-6099-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/paypal-merchant-sdk-6099-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

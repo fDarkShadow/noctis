@@ -3938,6 +3938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## payara-mock
 - payara/CVE-2021-41381
 
+## paypal-merchant-sdk-6099-mock
+- paypal-merchant-sdk/CVE-2017-6099
+
 ## pbboard-mock
 - pbboard/CVE-2014-9215
 
