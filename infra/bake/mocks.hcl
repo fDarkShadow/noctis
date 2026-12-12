@@ -574,6 +574,7 @@ group "default" {
     "forticlientems-21643-mock",
     "forticlientems-mock",
     "fortigate-mock",
+    "fortimail-8617-mock",
     "fortimanager-mock",
     "fortios-13379-mock",
     "fortios-40684-mock",
@@ -1141,6 +1142,7 @@ group "default" {
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
     "ofbiz-mock",
+    "offiria-2689-mock",
     "oim-mock",
     "omnipro-httpd-mock",
     "onecms-mock",
@@ -7149,6 +7151,15 @@ target "fortigate-mock" {
   tags       = ["noctis/fortigate-mock:${variant}"]
 }
 
+target "fortimail-8617-mock" {
+  name       = "fortimail-8617-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortimail-8617-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortimail-8617-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fortimanager-mock" {
   name       = "fortimanager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12205,6 +12216,15 @@ target "ofbiz-mock" {
   context    = "../docker/ofbiz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ofbiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "offiria-2689-mock" {
+  name       = "offiria-2689-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/offiria-2689-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/offiria-2689-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
