@@ -1779,6 +1779,7 @@ group "default" {
     "tinx-cms-mock",
     "tinybb-mock",
     "tinyweb-mock",
+    "tls-crime-mock",
     "tls-sweet32-mock",
     "tomatocart-mock",
     "tomcat-0042-mock",
@@ -18029,6 +18030,15 @@ target "tinyweb-mock" {
   context    = "../docker/tinyweb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinyweb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tls-crime-mock" {
+  name       = "tls-crime-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tls-crime-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tls-crime-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
