@@ -5,6 +5,7 @@ MULTICAL5953_MODE:
   vuln     editevent prints the raw calid inside a JavaScript string of the page
   patched  quotes, slashes and angle brackets of calid are escaped
   echo     honeypot without the component marker: every path prints the raw query string
+  echomark honeypot that also carries the ">Calendar" marker: every path prints it plus the raw query string
 MULTICAL5953_DIR: Joomla folder, default ""; other paths answer 404 (echo mode answers everywhere).
 """
 import os
@@ -33,6 +34,9 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         if MODE == "echo":
             self._send(200, "<html><body>%s</body></html>" % unquote(parts.query))
+            return
+        if MODE == "echomark":
+            self._send(200, "<html><body><h1>>Calendar</h1>%s</body></html>" % unquote(parts.query))
             return
         q = parse_qs(parts.query, keep_blank_values=True)
         if parts.path != DIR + "/index.php" or q.get("option") != ["com_multicalendar"] \
