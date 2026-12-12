@@ -968,6 +968,7 @@ group "default" {
     "mediawiki-2698-mock",
     "mediawiki-4302-mock",
     "mediawiki-9276-mock",
+    "mediawiki-9477-mock",
     "megapolis-8381-mock",
     "memcached-mock",
     "memcached-tcp-mock",
@@ -1587,6 +1588,7 @@ group "default" {
     "spip-4557-mock",
     "spip-mock",
     "splunk-5198-mock",
+    "splunk-8301-mock",
     "splunk-8380-mock",
     "splunk-mock",
     "splunk-pg-mock",
@@ -1743,6 +1745,8 @@ group "default" {
     "twiki-1838-mock",
     "twiki-3010-mock",
     "twiki-3841-mock",
+    "twiki-9325-mock",
+    "twiki-9367-mock",
     "twiki-mock",
     "twonky-7171-mock",
     "twonky-mock",
@@ -1787,6 +1791,7 @@ group "default" {
     "viralator-mock",
     "visual-synapse-mock",
     "vivotek-mock",
+    "vlc-9743-mock",
     "vmturbo-3806-mock",
     "vmturbo-mock",
     "vmware-3733-mock",
@@ -1850,6 +1855,7 @@ group "default" {
     "webspirs-mock",
     "websvn-5221-mock",
     "webtitan-mock",
+    "webtrees-100006-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
@@ -1920,6 +1926,7 @@ group "default" {
     "wp-dzs-videogallery-9094-mock",
     "wp-easycart-4942-mock",
     "wp-easypost-4524-mock",
+    "wp-fancybox-1494-mock",
     "wp-feedlist-4637-mock",
     "wp-file-manager-25213-mock",
     "wp-flash-album-gallery-4624-mock",
@@ -10686,6 +10693,15 @@ target "mediawiki-9276-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mediawiki-9477-mock" {
+  name       = "mediawiki-9477-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediawiki-9477-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediawiki-9477-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "megapolis-8381-mock" {
   name       = "megapolis-8381-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16210,6 +16226,15 @@ target "splunk-5198-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "splunk-8301-mock" {
+  name       = "splunk-8301-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/splunk-8301-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/splunk-8301-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "splunk-8380-mock" {
   name       = "splunk-8380-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17606,6 +17631,24 @@ target "twiki-3841-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "twiki-9325-mock" {
+  name       = "twiki-9325-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-9325-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-9325-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twiki-9367-mock" {
+  name       = "twiki-9367-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-9367-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-9367-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "twiki-mock" {
   name       = "twiki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17996,6 +18039,15 @@ target "vivotek-mock" {
   context    = "../docker/vivotek-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vivotek-mock:${variant}"]
+}
+
+target "vlc-9743-mock" {
+  name       = "vlc-9743-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vlc-9743-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vlc-9743-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vmturbo-3806-mock" {
@@ -18559,6 +18611,15 @@ target "webtitan-mock" {
   context    = "../docker/webtitan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtitan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webtrees-100006-mock" {
+  name       = "webtrees-100006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webtrees-100006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webtrees-100006-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19189,6 +19250,15 @@ target "wp-easypost-4524-mock" {
   context    = "../docker/wp-easypost-4524-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-easypost-4524-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-fancybox-1494-mock" {
+  name       = "wp-fancybox-1494-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-fancybox-1494-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-fancybox-1494-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

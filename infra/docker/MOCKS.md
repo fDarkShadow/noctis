@@ -3030,6 +3030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mediawiki-9276-mock
 - mediawiki/CVE-2014-9276
 
+## mediawiki-9477-mock
+- mediawiki/CVE-2014-9477
+
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
 
@@ -4967,6 +4970,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
 
+## splunk-8301-mock
+- splunk/CVE-2014-8301
+
 ## splunk-8380-mock
 - splunk/CVE-2014-8380
 
@@ -5452,6 +5458,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twiki-3841-mock
 - twiki/CVE-2010-3841
 
+## twiki-9325-mock
+- twiki/CVE-2014-9325
+
+## twiki-9367-mock
+- twiki/CVE-2014-9367
+
 ## twiki-mock
 - twiki/CVE-2012-6329
 - twiki/CVE-2014-7236
@@ -5596,6 +5608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vivotek-mock
 - vivotek/CVE-2013-1594
+
+## vlc-9743-mock
+- vlc/CVE-2014-9743
 
 ## vmturbo-3806-mock
 - vmturbo/CVE-2014-3806
@@ -5790,6 +5805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webtitan-mock
 - webtitan/CVE-2014-4306
 - webtitan/CVE-2014-4307
+
+## webtrees-100006-mock
+- webtrees/CVE-2014-100006
 
 ## whatsupgold-2531-mock
 - whatsupgold/CVE-2006-2531
@@ -6004,6 +6022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-easypost-4524-mock
 - wordpress/CVE-2014-4524
+
+## wp-fancybox-1494-mock
+- wordpress/CVE-2015-1494
 
 ## wp-feedlist-4637-mock
 - wordpress/CVE-2010-4637
