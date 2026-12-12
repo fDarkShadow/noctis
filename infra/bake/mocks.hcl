@@ -1654,6 +1654,7 @@ group "default" {
     "sitex-mock",
     "skalinks-mock",
     "skybox-view-mock",
+    "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
     "smartermail-mock",
     "smarterstats-2153-mock",
@@ -16968,6 +16969,15 @@ target "skybox-view-mock" {
   context    = "../docker/skybox-view-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/skybox-view-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smart-php-poll-auth-bypass-mock" {
+  name       = "smart-php-poll-auth-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smart-php-poll-auth-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smart-php-poll-auth-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
