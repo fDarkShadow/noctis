@@ -1991,6 +1991,7 @@ group "default" {
     "x3cms-5255-mock",
     "xampp-2586-mock",
     "xampp-webdav-mock",
+    "xcart-5455-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
     "xedus-mock",
@@ -19848,6 +19849,15 @@ target "xampp-webdav-mock" {
   context    = "../docker/xampp-webdav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-webdav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xcart-5455-mock" {
+  name       = "xcart-5455-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xcart-5455-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xcart-5455-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

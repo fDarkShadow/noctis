@@ -6218,6 +6218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xampp-webdav-mock
 - xampp/CVE-2012-10062
 
+## xcart-5455-mock
+- x-cart/CVE-2015-5455
+
 ## xceedium-xsuite-mock
 - xceedium-xsuite/CVE-2015-4666
 
