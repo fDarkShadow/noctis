@@ -1,0 +1,10 @@
+---
+- name: "freepbx-recordings-unauth-ajax-rce — FreePBX System Recordings AJAX commands without authentication"
+  hosts: freepbx_recordings_unauth_ajax_rce
+  gather_facts: false
+  vars:
+    cve_id: "freepbx-recordings-unauth-ajax-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/freepbx/freepbx-recordings-unauth-ajax-rce.yaml"
+  roles:
+    - common_docker
