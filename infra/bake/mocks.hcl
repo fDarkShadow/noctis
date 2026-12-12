@@ -886,6 +886,7 @@ group "default" {
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
+    "lyris-5188-mock",
     "machform-mock",
     "macos-ds-store-mock",
     "macosx-finder-mock",
@@ -9856,6 +9857,15 @@ target "lutron-telnet-mock" {
   context    = "../docker/lutron-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lutron-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lyris-5188-mock" {
+  name       = "lyris-5188-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lyris-5188-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lyris-5188-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
