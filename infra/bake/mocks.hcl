@@ -1047,6 +1047,7 @@ group "default" {
     "mondosearch-mock",
     "mongodb-mock",
     "mongoose-4535-mock",
+    "moniwiki-1632-mock",
     "monkey-httpd-mock",
     "monster-top-list-mock",
     "moodle-mock",
@@ -11446,6 +11447,15 @@ target "mongoose-4535-mock" {
   context    = "../docker/mongoose-4535-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongoose-4535-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moniwiki-1632-mock" {
+  name       = "moniwiki-1632-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moniwiki-1632-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moniwiki-1632-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
