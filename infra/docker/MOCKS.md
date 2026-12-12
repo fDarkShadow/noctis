@@ -1849,6 +1849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fex-3875-mock
 - fex/fex-rup-akey-xss
 
+## fibaro-home-center-mock
+- fibaro/fibaro-home-center-command-injection
+
 ## fiberhome-15647-mock
 - fiberhome-routers/CVE-2017-15647
 
