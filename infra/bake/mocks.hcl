@@ -542,6 +542,7 @@ group "default" {
     "ftpxq-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
+    "gallarific-1326-mock",
     "gallery-mock",
     "gallo-mock",
     "ganglia-3448-mock",
@@ -6588,6 +6589,15 @@ target "fuzzylime-cms-mock" {
   context    = "../docker/fuzzylime-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fuzzylime-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gallarific-1326-mock" {
+  name       = "gallarific-1326-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gallarific-1326-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gallarific-1326-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
