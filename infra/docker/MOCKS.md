@@ -647,6 +647,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
 
+## chipmunk-board-mock
+- chipmunk-board/CVE-2005-3514
+
 ## chipmunk-guestbook-mock
 - chipmunk-guestbook/CVE-2008-6368
 

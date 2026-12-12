@@ -227,6 +227,7 @@
   "checkpoint/CVE-2001-1303.yaml": "b3642a9864b759b331c9655b09ad64ab145b1973ae86942cbbce3f7d34a79e4d",
   "checkpoint/CVE-2024-24919.yaml": "11e3c76781b3accb1db0ffe4777d922aac9dfaa0fcb03dffbef4a6683ad99c0f",
   "cherokee/CVE-2009-3902.yaml": "31d26bb28a252257c987ec895ea6ababcb9eac42e2faaee74d5aa6ece2e70bb7",
+  "chipmunk-board/CVE-2005-3514.yaml": "1d26873f32a4b4f8d55da210a6ce6d53019812bbf117b3e3609e2c89b891311e",
   "chipmunk-guestbook/CVE-2008-6368.yaml": "c98f9808a25af6d69fc9652f5d1ad0c955fc8835e653fd3b4273421f10d497cc",
   "chipmunk-pwngame/CVE-2010-4799.yaml": "a67e85807ca3cba05a289d2fc4723760f337ee20ac9dbf9f6693f59662ecbf85",
   "chyrp/CVE-2011-2780.yaml": "e38342560ab351c1781a85e9e3082533f07d681ec82b2b3e04d7602229d6883c",
