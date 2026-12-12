@@ -4,7 +4,7 @@
 BUGBEAR_WEB_MODE:
   vuln       /%NETHOOD%/ answers 200 with the "Microsoft Windows Network" view, other paths 404
   patched    404 everywhere
-  reflector  honeypot: every path answers 200 and echoes the request path
+  reflector  honeypot: every path answers 200 with the "Microsoft Windows Network" page (the control must suppress the finding)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -26,9 +26,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if MODE == "reflector":
-            self._send(200, "<html><body>You requested " + self.path + "</body></html>")
-        elif MODE == "vuln" and self.path == "/%NETHOOD%/":
+        if MODE == "reflector" or (MODE == "vuln" and self.path == "/%NETHOOD%/"):
             self._send(200, "<html><head><title>Microsoft Windows Network</title></head><body>Entire Network</body></html>")
         else:
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
