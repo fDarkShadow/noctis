@@ -776,6 +776,7 @@ group "default" {
     "libupnp-mock",
     "liebert-intellislot-mock",
     "liferay-mock",
+    "lightneasy-1937-mock",
     "lightneasy-mock",
     "lightopencms-mock",
     "lighttpd-mock",
@@ -1286,6 +1287,7 @@ group "default" {
     "resin-2440-mock",
     "resin-44138-mock",
     "reviewpost-mock",
+    "revsense-mock",
     "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
@@ -1384,6 +1386,7 @@ group "default" {
     "soappy-3242-mock",
     "sockso-mock",
     "softbb-mock",
+    "softbiz-classifieds-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
     "sollae-mock",
@@ -1494,6 +1497,7 @@ group "default" {
     "tiandy-ipcam-mock",
     "tiger-dms-mock",
     "tikiwiki-0911-mock",
+    "tikiwiki-1204-mock",
     "tikiwiki-34111-mock",
     "tikiwiki-34113-mock",
     "tikiwiki-4602-mock",
@@ -1549,6 +1553,7 @@ group "default" {
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
+    "vanilla-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
     "vbulletin-6129-mock",
@@ -8684,6 +8689,15 @@ target "liferay-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "lightneasy-1937-mock" {
+  name       = "lightneasy-1937-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lightneasy-1937-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lightneasy-1937-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lightneasy-mock" {
   name       = "lightneasy-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13237,6 +13251,15 @@ target "reviewpost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "revsense-mock" {
+  name       = "revsense-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/revsense-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/revsense-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rezervi-mock" {
   name       = "rezervi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14105,6 +14128,15 @@ target "softbb-mock" {
   context    = "../docker/softbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/softbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "softbiz-classifieds-mock" {
+  name       = "softbiz-classifieds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softbiz-classifieds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softbiz-classifieds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15089,6 +15121,15 @@ target "tikiwiki-0911-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tikiwiki-1204-mock" {
+  name       = "tikiwiki-1204-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-1204-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-1204-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tikiwiki-34111-mock" {
   name       = "tikiwiki-34111-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15580,6 +15621,15 @@ target "valarsoft-webmatic-mock" {
   context    = "../docker/valarsoft-webmatic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/valarsoft-webmatic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vanilla-mock" {
+  name       = "vanilla-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vanilla-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vanilla-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
