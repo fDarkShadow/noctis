@@ -139,6 +139,12 @@
           "default": false,
           "description": "Skip TLS certificate validation (self-signed certs in test targets). http_request only."
         },
+        "http_version": {
+          "type": "string",
+          "enum": ["1.1", "2"],
+          "default": "1.1",
+          "description": "http_request only. \"2\" speaks HTTP/2 only (ALPN h2 over TLS, prior knowledge over cleartext; the step fails if the server does not). The stored result carries resp.http_version (\"1.1\" or \"2\")."
+        },
         "send": {
           "type": "string",
           "description": "Raw bytes to send after connect. tcp_connect / udp_probe. Supports {{var}} templates."

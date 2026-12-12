@@ -151,6 +151,7 @@ mod tests {
             body: None,
             follow_redirects: None,
             tls_insecure: false,
+            http_version: None,
             port: None,
             send: None,
             send_hex: None,
