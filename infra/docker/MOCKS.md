@@ -2610,6 +2610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## livewire-mock
 - livewire/CVE-2025-54068
 
+## livezilla-4276-mock
+- livezilla/CVE-2010-4276
+
 ## livezilla-mock
 - livezilla/CVE-2013-7034
 
