@@ -2,7 +2,7 @@
 """WP Symposium invite.php u XSS mock (CVE-2013-2695).
 
 SYMPOSIUM_MODE: vuln (u printed unencoded) | patched (HTML-encoded) | echo (honeypot: every path
-prints every query value unencoded)
+prints the plugin name and every query value unencoded, so the witness request is what rejects it)
 SYMPOSIUM_BASE: WordPress base path, default "" (web root)
 """
 import html
@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         params = dict(parse_qsl(parts.query, keep_blank_values=True))
         if MODE == "echo":
-            self._send(200, "<html><body>%s</body></html>" % " ".join(params.values()))
+            self._send(200, "<html><body>=== WP Symposium ===\n%s</body></html>" % " ".join(params.values()))
         elif parts.path == PLUGIN + "/readme.txt":
             self._send(200, "=== WP Symposium ===\nContributors: wpsymposium\nStable tag: 13.02\n")
         elif parts.path == PLUGIN + "/invite.php":
