@@ -1442,6 +1442,7 @@ group "default" {
     "syntax-desktop-mock",
     "sysaid-mock",
     "taifajobs-mock",
+    "tangocms-mock",
     "tapestry-mock",
     "taskfreak-mock",
     "tautulli-mock",
@@ -14600,6 +14601,15 @@ target "taifajobs-mock" {
   context    = "../docker/taifajobs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/taifajobs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tangocms-mock" {
+  name       = "tangocms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tangocms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tangocms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
