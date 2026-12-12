@@ -291,6 +291,7 @@ group "default" {
     "confluence-setup-mock",
     "confluence-ssti-mock",
     "consul-mock",
+    "contao-4335-mock",
     "contec-smart-home-mock",
     "corehttp-mock",
     "cotonti-mock",
@@ -4405,6 +4406,15 @@ target "consul-mock" {
   context    = "../docker/consul-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/consul-mock:${variant}"]
+}
+
+target "contao-4335-mock" {
+  name       = "contao-4335-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/contao-4335-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/contao-4335-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "contec-smart-home-mock" {

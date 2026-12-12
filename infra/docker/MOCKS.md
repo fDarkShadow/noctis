@@ -915,6 +915,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## consul-mock
 - general/consul-no-acl
 
+## contao-4335-mock
+- contao/CVE-2011-4335
+
 ## contec-smart-home-mock
 - contec-smart-home/CVE-2018-9162
 
