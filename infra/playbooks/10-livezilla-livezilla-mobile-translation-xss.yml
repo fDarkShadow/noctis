@@ -1,0 +1,10 @@
+---
+- name: "livezilla-mobile-translation-xss — LiveZilla mobile translation editor g_language parameter reflected cross-site scripting (CVE-2013-6224, CVE-2013-7002)"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "livezilla-mobile-translation-xss"
+    expected_cves: ["CVE-2013-6224", "CVE-2013-7002"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/livezilla/livezilla-mobile-translation-xss.yaml"
+  roles:
+    - common_docker

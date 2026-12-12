@@ -361,6 +361,7 @@ group "default" {
     "deepofix-mock",
     "delegate-mock",
     "dell-equallogic-mock",
+    "dell-omsa-6272-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
     "desknow-mock",
@@ -389,6 +390,7 @@ group "default" {
     "dlink-dcs-mock",
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
+    "dlink-dir645-7389-mock",
     "dlink-dir816-15894-mock",
     "dlink-dir816-17507-mock",
     "dlink-dir823g-mock",
@@ -436,6 +438,7 @@ group "default" {
     "dotclear-mock",
     "dotcms-mock",
     "dotnetnuke-4514-mock",
+    "dotnetnuke-4649-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-mock",
     "dotproject-3729-mock",
@@ -478,6 +481,7 @@ group "default" {
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
     "elasticsearch-mock",
+    "elastix-6608-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
     "elfinder-26960-mock",
@@ -853,6 +857,7 @@ group "default" {
     "livelycart-mock",
     "livewire-mock",
     "livezilla-4276-mock",
+    "livezilla-6224-mock",
     "livezilla-mock",
     "lm-starmail-mock",
     "loadmaster-mock",
@@ -1226,6 +1231,7 @@ group "default" {
     "php-fusion-1803-mock",
     "php-fusion-3161-mock",
     "php-fusion-4889-mock",
+    "php-fusion-6043-mock",
     "php-fusion-mock",
     "php-inventory-mock",
     "php-microcms-3481-mock",
@@ -1333,6 +1339,7 @@ group "default" {
     "powerportal-mock",
     "powerup-html-mock",
     "ppim-mock",
+    "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "prestashop-bamegamenu-mock",
     "primefaces-1000486-mock",
@@ -1743,6 +1750,7 @@ group "default" {
     "webcalendar-1495-mock",
     "webcalendar-2247-mock",
     "webcalendar-viewentry-mock",
+    "webcollab-2652-mock",
     "webdiscount-eshop-mock",
     "webedition-mock",
     "webfileexplorer-mock",
@@ -1779,6 +1787,7 @@ group "default" {
     "wificam-mock",
     "wikidforum-mock",
     "wikiwebhelp-mock",
+    "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
     "wincc-mock",
     "wing-ftp-mock",
@@ -5139,6 +5148,15 @@ target "dell-equallogic-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-omsa-6272-mock" {
+  name       = "dell-omsa-6272-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-omsa-6272-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-omsa-6272-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "deluxebb-mock" {
   name       = "deluxebb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5388,6 +5406,15 @@ target "dlink-dir3040-mock" {
   context    = "../docker/dlink-dir3040-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir3040-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir645-7389-mock" {
+  name       = "dlink-dir645-7389-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir645-7389-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir645-7389-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5812,6 +5839,15 @@ target "dotnetnuke-4514-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dotnetnuke-4649-mock" {
+  name       = "dotnetnuke-4649-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotnetnuke-4649-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotnetnuke-4649-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dotnetnuke-5117-mock" {
   name       = "dotnetnuke-5117-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6185,6 +6221,15 @@ target "elasticsearch-mock" {
   context    = "../docker/elasticsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elasticsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elastix-6608-mock" {
+  name       = "elastix-6608-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elastix-6608-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elastix-6608-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9533,6 +9578,15 @@ target "livezilla-4276-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "livezilla-6224-mock" {
+  name       = "livezilla-6224-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/livezilla-6224-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/livezilla-6224-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "livezilla-mock" {
   name       = "livezilla-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12867,6 +12921,15 @@ target "php-fusion-4889-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-fusion-6043-mock" {
+  name       = "php-fusion-6043-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-fusion-6043-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-fusion-6043-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-fusion-mock" {
   name       = "php-fusion-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13822,6 +13885,15 @@ target "ppim-mock" {
   context    = "../docker/ppim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ppim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pragmamx-2452-mock" {
+  name       = "pragmamx-2452-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pragmamx-2452-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pragmamx-2452-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17480,6 +17552,15 @@ target "webcalendar-viewentry-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webcollab-2652-mock" {
+  name       = "webcollab-2652-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webcollab-2652-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webcollab-2652-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webdiscount-eshop-mock" {
   name       = "webdiscount-eshop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17801,6 +17882,15 @@ target "wikiwebhelp-mock" {
   context    = "../docker/wikiwebhelp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikiwebhelp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikkawiki-5586-mock" {
+  name       = "wikkawiki-5586-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikkawiki-5586-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikkawiki-5586-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

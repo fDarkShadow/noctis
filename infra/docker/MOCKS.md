@@ -1127,6 +1127,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-equallogic-mock
 - dell-equallogic/CVE-2013-3304
 
+## dell-omsa-6272-mock
+- dell-omsa/CVE-2012-6272
+
 ## deluxebb-mock
 - deluxebb/CVE-2005-2989
 - deluxebb/CVE-2009-1033
@@ -1212,6 +1215,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir3040-mock
 - dlink-dir3040/CVE-2021-21816
+
+## dlink-dir645-7389-mock
+- dlink-routers/CVE-2013-7389
 
 ## dlink-dir816-15894-mock
 - dlink-dir8xx/CVE-2020-15894
@@ -1356,6 +1362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotnetnuke-4514-mock
 - dotnetnuke/CVE-2010-4514
 
+## dotnetnuke-4649-mock
+- dotnetnuke/CVE-2013-4649
+
 ## dotnetnuke-5117-mock
 - dotnetnuke/CVE-2013-5117
 
@@ -1489,6 +1498,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## elasticsearch-mock
 - general/elasticsearch-unauth
+
+## elastix-6608-mock
+- elastix/CVE-2012-6608
 
 ## elearning-server-mock
 - elearning-server/CVE-2012-2923
@@ -2683,6 +2695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## livezilla-4276-mock
 - livezilla/CVE-2010-4276
 
+## livezilla-6224-mock
+- livezilla/livezilla-mobile-translation-xss
+
 ## livezilla-mock
 - livezilla/CVE-2013-7034
 
@@ -3835,6 +3850,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-fusion-4889-mock
 - php-fusion/CVE-2009-4889
 
+## php-fusion-6043-mock
+- php-fusion/CVE-2012-6043
+
 ## php-fusion-mock
 - php-fusion/CVE-2020-24949
 
@@ -4173,6 +4191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ppim-mock
 - ppim/CVE-2008-4425
+
+## pragmamx-2452-mock
+- pragmamx/CVE-2012-2452
 
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
@@ -5468,6 +5489,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webcalendar-viewentry-mock
 - webcalendar/view-entry-id-sqli
 
+## webcollab-2652-mock
+- webcollab/CVE-2013-2652
+
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 
@@ -5577,6 +5601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wikiwebhelp-mock
 - wikiwebhelp/CVE-2010-4970
+
+## wikkawiki-5586-mock
+- wikkawiki/CVE-2013-5586
 
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
