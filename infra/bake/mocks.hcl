@@ -1406,6 +1406,7 @@ group "default" {
     "selena-sol-guestbook-mock",
     "sendcard-mock",
     "sendmail-mock",
+    "sentinel-6534-mock",
     "seo-panel-4331-mock",
     "seowonintech-mock",
     "seportal-mock",
@@ -14434,6 +14435,15 @@ target "sendmail-mock" {
   context    = "../docker/sendmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sendmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sentinel-6534-mock" {
+  name       = "sentinel-6534-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sentinel-6534-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sentinel-6534-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
