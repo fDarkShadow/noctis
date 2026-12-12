@@ -1055,6 +1055,7 @@
   "mdpro/CVE-2009-2618.yaml": "98895d0a49608ec1467a33e770b5375f2ea7e40a44a0a269bfebc18ef85b1887",
   "measuresoft-scadapro/scadapro-service-multiple-vulns.yaml": "59688fbaa4ace422b50c2f947e30c11e35d1612a08a106c37f348e3cb4fc0579",
   "mediahouse-statistics-server/CVE-2000-0776.yaml": "9a2765f0f01d7391e714363ebde8a20c81ae0af566cde656e78947772f6aa573",
+  "mediatrix/CVE-2014-1612.yaml": "e6bc4e1fc875137f0e0556372655e92d3a61228d15332cdd88c19fb0f4e88b1b",
   "mediawiki/CVE-2011-1765.yaml": "e6efcb1138b301151db3c16ca1e659d588c79e96b1f724271ea59bc9d543f96a",
   "mediawiki/CVE-2012-2698.yaml": "d047ebf531cd13a46a063772c24de238487b550beda10b9043a7cf98c4919265",
   "mediawiki/CVE-2013-4302.yaml": "963e5ccce3c71661d776196c0384ee2df0e611e118b2bd0459cae6dd403afbfc",
