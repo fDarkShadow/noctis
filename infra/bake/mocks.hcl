@@ -1575,6 +1575,7 @@ group "default" {
     "tikiwiki-1204-mock",
     "tikiwiki-34111-mock",
     "tikiwiki-34113-mock",
+    "tikiwiki-4454-mock",
     "tikiwiki-4551-mock",
     "tikiwiki-4602-mock",
     "timthumb-mock",
@@ -15909,6 +15910,15 @@ target "tikiwiki-34113-mock" {
   context    = "../docker/tikiwiki-34113-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-34113-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tikiwiki-4454-mock" {
+  name       = "tikiwiki-4454-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-4454-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-4454-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

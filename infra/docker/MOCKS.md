@@ -4946,6 +4946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tikiwiki-34113-mock
 - tikiwiki/CVE-2025-34113
 
+## tikiwiki-4454-mock
+- tikiwiki/tiki-url-xss
+
 ## tikiwiki-4551-mock
 - tikiwiki/CVE-2011-4551
 
