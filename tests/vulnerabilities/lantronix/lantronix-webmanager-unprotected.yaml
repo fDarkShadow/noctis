@@ -1,0 +1,107 @@
+# Lantronix device web manager — configuration pages reachable with an empty password
+#
+# The web manager of Lantronix device servers protects /secure/ with HTTP Basic authentication, but accepts
+# any user name with an empty password: GET /secure/menu.htm with "root:" returns the configuration home page.
+#
+# Detection (QoD 75):
+#   1. GET /secure/welcome.htm without credentials must answer 401 (the area is meant to be protected).
+#   2. Baseline: GET /secure/menu.htm without credentials must answer 401 too, so a server that serves the
+#      page to everyone is discarded.
+#   3. GET /secure/menu.htm with Authorization: Basic cm9vdDo= (root, empty password) must answer 200 and show
+#      the Device Server Home Page with its configuration links and the Apply Settings / Apply Defaults buttons.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_lantronix_unprotected_web.nasl (GPL-2.0-only).
+# Improvement over the NASL: unauthenticated baseline request on the page that is fetched with credentials.
+uid: 8651dbe7-0e56-4893-b61b-31b783961c07
+name: "Lantronix device web manager accessible with an empty password"
+description: |
+  The web manager of a Lantronix device server accepts a login with any user name and an empty password,
+  which gives anyone who can reach it access to the device configuration pages.
+
+  This check confirms that /secure/welcome.htm and /secure/menu.htm answer 401 without credentials, then
+  requests /secure/menu.htm with HTTP Basic credentials for user root with an empty password. The issue is
+  reported when the page is served (200) and shows the "Device Server Home Page" with its configuration
+  links and the "Apply Settings" and "Apply Defaults" buttons. Only pages are read; no setting is changed.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [lantronix, device-server, unauthenticated, web-manager]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2017/gb_lantronix_unprotected_web.nasl (GPL-2.0-only)
+  - "https://www.lantronix.com/"
+
+steps:
+  - id: init-welcome
+    action: set_var
+    var_name: welcome
+    var_value: {status: 0, body: ""}
+
+  - id: init-anon
+    action: set_var
+    var_name: anon
+    var_value: {status: 0, body: ""}
+
+  - id: init-menu
+    action: set_var
+    var_name: menu
+    var_value: {status: 0, body: ""}
+
+  - id: welcome-page
+    action: http_request
+    method: GET
+    path: /secure/welcome.htm
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: welcome
+
+  - id: anon-menu
+    action: http_request
+    method: GET
+    path: /secure/menu.htm
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "welcome.status == 401"
+    store_as: anon
+
+  - id: menu-empty-password
+    action: http_request
+    method: GET
+    path: /secure/menu.htm
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    headers:
+      Authorization: "Basic cm9vdDo="
+    condition: "welcome.status == 401 && anon.status == 401"
+    store_as: menu
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = menu.body;
+      #{ ok: welcome.status == 401 && anon.status == 401 && menu.status == 200 && type_of(b) == "string"
+          && stridx(b, "Device Server Home Page") >= 0 && stridx(b, "Configure IP address and hostname") >= 0
+          && stridx(b, "Configure global server settings") >= 0 && stridx(b, "Apply Settings") >= 0
+          && stridx(b, "Apply Defaults") >= 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Lantronix device web manager accessible with an empty password"
+        description: "The Lantronix device web manager served its configuration home page to a request with HTTP Basic credentials for user root and an empty password, while the same page answered 401 without credentials: anyone who can reach it can read and change the device configuration."
+        remediation: "Set an administrator password on the Lantronix device and restrict access to the web manager to a trusted network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /secure/menu.htm answered 401 without credentials and 200 with Basic root: (empty password), showing the Device Server Home Page with Apply Settings and Apply Defaults"
+      stop: true

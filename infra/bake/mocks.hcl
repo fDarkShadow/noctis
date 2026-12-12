@@ -934,6 +934,7 @@ group "default" {
     "lanproxy-mock",
     "lantronix-mock",
     "lantronix-telnet-mock",
+    "lantronix-webmanager-noauth-mock",
     "laravel-mock",
     "ldap-mock",
     "lead-capture-0932-mock",
@@ -10568,6 +10569,15 @@ target "lantronix-telnet-mock" {
   context    = "../docker/lantronix-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lantronix-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lantronix-webmanager-noauth-mock" {
+  name       = "lantronix-webmanager-noauth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lantronix-webmanager-noauth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lantronix-webmanager-noauth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
