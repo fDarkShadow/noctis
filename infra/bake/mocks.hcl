@@ -876,6 +876,7 @@ group "default" {
     "majordomo2-mock",
     "mambo-site-server-mock",
     "manageengine-10189-mock",
+    "manageengine-1049-mock",
     "manageengine-37415-mock",
     "manageengine-40539-mock",
     "manageengine-44077-mock",
@@ -9708,6 +9709,15 @@ target "manageengine-10189-mock" {
   context    = "../docker/manageengine-10189-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-10189-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-1049-mock" {
+  name       = "manageengine-1049-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-1049-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-1049-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
