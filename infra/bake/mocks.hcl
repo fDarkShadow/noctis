@@ -146,6 +146,7 @@ group "default" {
     "axis-camera-8256-mock",
     "axis-camera-mock",
     "axis2-mock",
+    "aztek-forum-2725-mock",
     "ba-systems-mock",
     "babygekko-mock",
     "backupbuddy-mock",
@@ -3373,6 +3374,15 @@ target "axis2-mock" {
   context    = "../docker/axis2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aztek-forum-2725-mock" {
+  name       = "aztek-forum-2725-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aztek-forum-2725-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aztek-forum-2725-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
