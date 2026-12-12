@@ -1695,6 +1695,7 @@
   "sollae/CVE-2018-12924.yaml": "b5ddda66d15c13b35e1342025f64030a380e080b6c8b7ca6da87a9a50307822f",
   "sonicwall-aventail/CVE-2011-5262.yaml": "9dbb25e37e96ddc1a3cd8a589766e2884ed0798b7f1dbc1a0970cce0419015aa",
   "sonicwall-gms/CVE-2011-5169.yaml": "1fab4f34681e6f5fee85042e824daff189002b79a17e23c468d884263036778b",
+  "sonicwall-gms/CVE-2014-0332.yaml": "b0962c56d29aed29ce67c2ced90831f391ee37390313404d9c91cb7c02023d11",
   "sonicwall-gms/gms-appliance-auth-bypass-upload.yaml": "b73528d16a9c308a78223e45f2e0bca81ea43dde3af38cda8134a9153b91ae45",
   "sonicwall-sma/CVE-2021-20038.yaml": "e35157a7376cbd7cad5925734d3f6bbeaf8567e230594763495b0cbd1815ae24",
   "sonicwall-sma/CVE-2024-38475.yaml": "d0097eea4b675e951a6895bc1bcf89ccb7ec5e64a68c891bd6878e623fc01551",
