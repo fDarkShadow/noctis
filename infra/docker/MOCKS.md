@@ -4959,6 +4959,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sierra-aleos-6479-mock
 - sierra-wireless-aleos/CVE-2015-6479
 
+## siestta-1711-mock
+- siestta/CVE-2010-1711
+
 ## siestta-mock
 - siestta/CVE-2010-1710
 
