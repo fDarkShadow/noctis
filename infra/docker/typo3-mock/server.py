@@ -64,6 +64,13 @@ GET ?jumpurl=<file>&juSecure=1&locationData=<x> with a wrong/absent juHash:
   patched  fixed releases: the error message no longer carries the hash
   blanket  leaks the juHash like vuln, but prints localconf.php for every request carrying a juHash,
            even for an absent file (must stay clean: the control catches it)
+TYPO3_FE_REDIRECT (env, independent of the others) — frontend login box open redirect (CVE-2010-3669),
+served under TYPO3_FE_REDIRECT_DIR (default ""): "/typo3/?L=OUT&redirect_url=<url>" and
+"/?logintype=logout&redirect_url=<url>". Everything else under the dir answers 404.
+  none     (default) not served
+  vuln     TYPO3 < 4.2.13 / 4.3.4 / 4.4.1: 302 with Location = the redirect_url parameter, whatever the host
+  patched  fixed releases: only a local redirect URL is followed, an external one goes to the start page
+  blanket  redirects to redirect_url on every path (a redirect-everything proxy: must stay clean)
 TYPO3_LFI_OS: linux (default) | windows (only windows/win.ini) | windows-bootini (only boot.ini)
 """
 import hashlib
@@ -83,6 +90,9 @@ PHPCHECK_PATH = os.environ.get("TYPO3_PHPCHECK_DIR", "") + "/misc/phpcheck/index
 VERSION = os.environ.get("TYPO3_VERSION", "")
 VERSION_DIR = os.environ.get("TYPO3_VERSION_DIR", "")
 VERSION_NOTICE = os.environ.get("TYPO3_VERSION_NOTICE", "full")
+
+FE_REDIRECT = os.environ.get("TYPO3_FE_REDIRECT", "none")
+FE_REDIRECT_DIR = os.environ.get("TYPO3_FE_REDIRECT_DIR", "")
 
 LFI = os.environ.get("TYPO3_LFI", "none")
 LFI_OS = os.environ.get("TYPO3_LFI_OS", "linux")
@@ -238,6 +248,26 @@ class Handler(BaseHTTPRequestHandler):
             local = target.startswith("/") and not target.startswith("//")
             self._redirect(target if local else "backend.php")
 
+    def _fe_redirect(self):
+        """Frontend login box: redirect_url is followed on logout (CVE-2010-3669)."""
+        q = dict(parse_qsl(urlsplit(self.path).query, keep_blank_values=True))
+        target = q.get("redirect_url", "")
+        route = self._route()
+        hit = bool(target) and ((route in (FE_REDIRECT_DIR + "/typo3/", FE_REDIRECT_DIR + "/typo3/index.php")
+                                 and q.get("L") == "OUT")
+                                or (route in (FE_REDIRECT_DIR + "/", FE_REDIRECT_DIR + "/index.php")
+                                    and q.get("logintype") == "logout"))
+        if FE_REDIRECT == "blanket" and target:
+            self._redirect(target)
+        elif not hit:
+            return False
+        elif FE_REDIRECT == "vuln":
+            self._redirect(target)
+        else:
+            local = target.startswith("/") and not target.startswith("//")
+            self._redirect(target if local else FE_REDIRECT_DIR + "/")
+        return True
+
     def _page(self, error=False, notice=True):
         page = LOGIN_PAGE
         if VERSION and notice and VERSION_NOTICE == "full":
@@ -325,7 +355,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, content)
 
     def do_GET(self):
-        if REDIRECT != "none" and self._route() == REDIRECT_PATH:
+        if FE_REDIRECT != "none" and "redirect_url=" in self.path and self._fe_redirect():
+            pass
+        elif REDIRECT != "none" and self._route() == REDIRECT_PATH:
             self._tce_file()
         elif JUMPURL != "none" and self._route() in (JUMPURL_DIR + "/", JUMPURL_DIR + "/index.php"):
             self._jumpurl()
@@ -335,7 +367,8 @@ class Handler(BaseHTTPRequestHandler):
             self._phpcheck()
         elif VERSION and self._route() in (VERSION_DIR + "/typo3/index.php", VERSION_DIR + "/typo3/"):
             self._send(200, self._page())
-        elif self._route() in ("/typo3/index.php", "/typo3/"):
+        elif self._route() in ("/typo3/index.php", "/typo3/") or (
+                FE_REDIRECT != "none" and self._route() in (FE_REDIRECT_DIR + "/typo3/index.php",)):
             self._send(200, self._page(notice=False))  # install elsewhere: no notice here
         else:
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")

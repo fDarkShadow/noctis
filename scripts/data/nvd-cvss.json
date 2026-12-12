@@ -675,6 +675,7 @@
   "CVE-2010-3484": {"primary":[],"secondary":[]},
   "CVE-2010-3485": {"primary":[],"secondary":[]},
   "CVE-2010-3608": {"primary":[],"secondary":[]},
+  "CVE-2010-3669": {"primary":[5.4],"secondary":[]},
   "CVE-2010-3688": {"primary":[],"secondary":[]},
   "CVE-2010-3910": {"primary":[],"secondary":[]},
   "CVE-2010-4094": {"primary":[],"secondary":[]},
