@@ -4826,6 +4826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## portainer-mock
 - portainer/CVE-2018-19367
 
+## portainer-noauth-mock
+- portainer/portainer-ui-no-auth
+
 ## posh-mock
 - posh/CVE-2014-2211
 - posh/CVE-2014-2213

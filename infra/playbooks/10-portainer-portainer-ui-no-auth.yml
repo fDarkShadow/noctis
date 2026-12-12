@@ -1,0 +1,10 @@
+---
+- name: "portainer-ui-no-auth — Portainer UI authentication disabled"
+  hosts: portainer_no_auth
+  gather_facts: false
+  vars:
+    cve_id: "portainer-ui-no-auth"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/portainer/portainer-ui-no-auth.yaml"
+  roles:
+    - common_docker
