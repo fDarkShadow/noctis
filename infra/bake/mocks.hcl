@@ -498,6 +498,7 @@ group "default" {
     "expedition-5910-mock",
     "expedition-mock",
     "expedition-sqli-mock",
+    "expinion-mms-mock",
     "exponent-cms-3295-mock",
     "exponent-cms-5879-mock",
     "exponent-cms-9284-mock",
@@ -6274,6 +6275,15 @@ target "expedition-sqli-mock" {
   context    = "../docker/expedition-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expedition-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "expinion-mms-mock" {
+  name       = "expinion-mms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/expinion-mms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/expinion-mms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
