@@ -1524,6 +1524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
+## drb-mock
+- ruby-drb/drb-instance-eval-rce
+
 ## dreambox-4714-mock
 - dreambox/CVE-2015-4714
 
