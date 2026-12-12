@@ -5113,6 +5113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## site2nite-boat-classifieds-mock
 - site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli
 
+## sitecom-telnet-mock
+- sitecom/hard-coded-telnet-credentials
+
 ## sitecore-100004-mock
 - sitecore/CVE-2014-100004
 

@@ -1636,6 +1636,7 @@ group "default" {
     "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
+    "sitecom-telnet-mock",
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
@@ -16793,6 +16794,15 @@ target "site2nite-boat-classifieds-mock" {
   context    = "../docker/site2nite-boat-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/site2nite-boat-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitecom-telnet-mock" {
+  name       = "sitecom-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitecom-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitecom-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
