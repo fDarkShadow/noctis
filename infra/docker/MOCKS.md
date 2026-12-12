@@ -5362,6 +5362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-adrotate-mock
 - wordpress/CVE-2014-1854
 
+## wp-cforms-3977-mock
+- wordpress/CVE-2010-3977
+
 ## wp-cm-download-manager-mock
 - wordpress/CVE-2014-8877
 

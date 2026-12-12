@@ -1708,6 +1708,7 @@ group "default" {
     "workspace-one-mock",
     "wowbb-mock",
     "wp-adrotate-mock",
+    "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
     "wp-contus-video-gallery-mock",
     "wp-cp-multiview-calendar-mock",
@@ -17051,6 +17052,15 @@ target "wp-adrotate-mock" {
   context    = "../docker/wp-adrotate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-adrotate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-cforms-3977-mock" {
+  name       = "wp-cforms-3977-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cforms-3977-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cforms-3977-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
