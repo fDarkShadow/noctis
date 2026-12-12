@@ -24,7 +24,7 @@ cves: []
 severity: critical
 category: exposure
 confidence_base: 0.30
-tags: [arris, 2307, gateway, no-password, console]
+tags: [arris, "2307", gateway, no-password, console]
 services: [http, https]
 author: noctis
 version: "1.0.0"
