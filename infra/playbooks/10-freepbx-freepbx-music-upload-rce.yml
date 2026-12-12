@@ -1,0 +1,10 @@
+---
+- name: "freepbx-music-upload-rce — FreePBX music module upload file name command injection"
+  hosts: freepbx_music_upload
+  gather_facts: false
+  vars:
+    cve_id: "freepbx-music-upload-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/freepbx/freepbx-music-upload-rce.yaml"
+  roles:
+    - common_docker

@@ -629,6 +629,7 @@ group "default" {
     "freenac-mock",
     "freenas-mock",
     "freepbx-mock",
+    "freepbx-music-upload-mock",
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
     "freeswitch-mock",
@@ -1165,7 +1166,9 @@ group "default" {
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
+    "netgear-gs108t-mock",
     "netgear-gs110tp-mock",
+    "netgear-n300-bypass-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
@@ -2053,6 +2056,7 @@ group "default" {
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-pma-mod-mock",
+    "wordpress-rb-agency-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
@@ -7837,6 +7841,15 @@ target "freepbx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freepbx-music-upload-mock" {
+  name       = "freepbx-music-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freepbx-music-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freepbx-music-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freephpblogsoftware-mock" {
   name       = "freephpblogsoftware-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12621,12 +12634,30 @@ target "netgear-dgn2200-currentsetting-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netgear-gs108t-mock" {
+  name       = "netgear-gs108t-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-gs108t-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-gs108t-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netgear-gs110tp-mock" {
   name       = "netgear-gs110tp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/netgear-gs110tp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-gs110tp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-n300-bypass-mock" {
+  name       = "netgear-n300-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-n300-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-n300-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20555,6 +20586,15 @@ target "wordpress-pma-mod-mock" {
   context    = "../docker/wordpress-pma-mod-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pma-mod-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-rb-agency-mock" {
+  name       = "wordpress-rb-agency-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-rb-agency-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-rb-agency-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

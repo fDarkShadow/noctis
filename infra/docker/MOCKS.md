@@ -1984,6 +1984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - freepbx/CVE-2014-1903
 - freepbx/CVE-2014-7235
 
+## freepbx-music-upload-mock
+- freepbx/freepbx-music-upload-rce
+
 ## freephpblogsoftware-mock
 - freephpblogsoftware/CVE-2010-1978
 
@@ -3634,8 +3637,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-currentsetting-mock
 - netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
 
+## netgear-gs108t-mock
+- netgear-prosafe/netgear-gs108t-default-password
+
 ## netgear-gs110tp-mock
 - netgear-prosafe/netgear-gs110tp-default-password
+
+## netgear-n300-bypass-mock
+- netgear-routers/n300-brs-auth-bypass
 
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
@@ -6408,6 +6417,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
+
+## wordpress-rb-agency-mock
+- wordpress/wp-rb-agency-forcedownload-file-read
 
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402
