@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mock for CVE-2010-1497 — dl_stats 2.0 download.php id SQL injection.
+"""Mock for CVE-2010-1498 — dl_stats 2.0 download.php id SQL injection.
 
 download.php runs   select ... from files where id=$id   (unquoted, 5 columns, column 5 printed).
 DLSTATS_MODE:
