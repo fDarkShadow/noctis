@@ -5984,6 +5984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-videowhisper-1905-mock
 - wordpress/CVE-2014-1905
 
+## wp-webengage-4574-mock
+- wordpress/CVE-2014-4574
+
 ## wp-wpml-mock
 - wordpress/CVE-2015-2315
 
