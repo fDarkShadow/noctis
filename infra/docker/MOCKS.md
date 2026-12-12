@@ -2966,6 +2966,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-snapshot-cgi-mock
 - linksys/linksys-snapshot-cgi-config-disclosure
 
+## linksys-tmunblock-mock
+- linksys/linksys-tmunblock-ttcp-rce
+
 ## linksys-wap610n-mock
 - linksys/linksys-wap610n-unauth-root-shell
 

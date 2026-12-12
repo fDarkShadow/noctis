@@ -947,6 +947,7 @@ group "default" {
     "linksys-mock",
     "linksys-scfgmgr-mock",
     "linksys-snapshot-cgi-mock",
+    "linksys-tmunblock-mock",
     "linksys-wap610n-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
@@ -10656,6 +10657,15 @@ target "linksys-snapshot-cgi-mock" {
   context    = "../docker/linksys-snapshot-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-snapshot-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-tmunblock-mock" {
+  name       = "linksys-tmunblock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-tmunblock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-tmunblock-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
