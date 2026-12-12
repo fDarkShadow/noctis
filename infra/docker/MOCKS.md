@@ -213,6 +213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alt-n-webadmin-mock
 - alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
 
+## alya-cgi-backdoor-mock
+- rootkit-backdoors/alya-cgi-backdoor
+
 ## amcrest-12984-mock
 - amcrest/CVE-2024-12984
 
@@ -4837,6 +4840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## portainer-mock
 - portainer/CVE-2018-19367
+
+## portainer-noauth-mock
+- portainer/portainer-ui-no-auth
 
 ## posh-mock
 - posh/CVE-2014-2211

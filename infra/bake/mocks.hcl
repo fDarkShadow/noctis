@@ -69,6 +69,7 @@ group "default" {
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-mock",
+    "alya-cgi-backdoor-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-mock",
@@ -1553,6 +1554,7 @@ group "default" {
     "poprelayd-mock",
     "poptop-pptpd-mock",
     "portainer-mock",
+    "portainer-noauth-mock",
     "posh-mock",
     "postgres-mock",
     "postgresql-trust-mock",
@@ -2895,6 +2897,15 @@ target "alt-n-webadmin-mock" {
   context    = "../docker/alt-n-webadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alt-n-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alya-cgi-backdoor-mock" {
+  name       = "alya-cgi-backdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alya-cgi-backdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alya-cgi-backdoor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16167,6 +16178,15 @@ target "portainer-mock" {
   context    = "../docker/portainer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/portainer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "portainer-noauth-mock" {
+  name       = "portainer-noauth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/portainer-noauth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/portainer-noauth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

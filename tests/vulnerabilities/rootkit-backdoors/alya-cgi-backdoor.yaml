@@ -1,0 +1,87 @@
+# alya.cgi — CGI backdoor shipped with several rootkits (no CVE)
+#
+# alya.cgi is a CGI backdoor that rootkit kits drop into the web server's CGI directory. Its presence means
+# the host has been compromised.
+#
+# Detection (exposure, QoD 70, read-only: a plain GET, no parameter is sent): /cgi-bin/alya.cgi (and the same
+# name in /scripts/, /cgi/ and the web root) must answer 200. Control: another random .cgi name in the same
+# directory must NOT answer 200, so a server that answers 200 to every CGI name is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/alya.nasl (OID 1.3.6.1.4.1.25623.1.0.11118, GPL-2.0-only).
+uid: 312c0072-5f6c-493f-a240-4a954f93ad20
+name: "alya.cgi backdoor present"
+description: |
+  Looks for alya.cgi, a CGI backdoor distributed with several rootkits, in the usual CGI directories of the
+  web server (/cgi-bin/, /scripts/, /cgi/ and the web root). The feed requests the file and reports it when
+  the server answers 200, while a random CGI name requested from the same directory is not answered 200, so a
+  server that answers every request with 200 is not reported. The request is a plain GET without parameters.
+  The presence of the file means the host has been compromised.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [backdoor, rootkit, cgi, compromise]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: '#{ rnd: "noctis" + rand_hex(6) + ".cgi" }'
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/cgi-bin", "/scripts", "/cgi", ""]
+      var: dir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/alya.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/{{g.rnd}}"
+    port: "{{port}}"
+    condition: "probe.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      #{ ok: probe.status == 200 && ctrl.status != 0 && ctrl.status != 200 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "alya.cgi backdoor present on the web server"
+        description: "The web server answered a request for alya.cgi, a CGI backdoor dropped by several rootkits, while another random CGI name in the same directory was not answered 200. The file means the host has probably been compromised."
+        remediation: "Treat the host as compromised: isolate it, remove the file and reinstall the system from a trusted source."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/alya.cgi answered HTTP {{probe.status}}; a random CGI name in the same directory answered HTTP {{ctrl.status}}"
+      stop: true
