@@ -1555,6 +1555,7 @@
   "sendmail/CVE-1999-0145.yaml": "e70ad8df757f64e97fcc644f412a21eecab8c2dad5c3fe72acd3069ab02d7971",
   "sendmail/CVE-2001-1075.yaml": "d78c146efdefc4e5e7cbdf973b319303c9a8a93f38aa62790d51908050121cc1",
   "sendmail/sendmail-mail-relay.yaml": "b2ef4ceb1c6f1281647aabdc23e9d7f0994ab95e49e4a7518e70acf2c14c794a",
+  "seo-panel/CVE-2010-4331.yaml": "fd52fe6e861d8b896b8cf50918ba3a3ae0260bd96ee666d72954a74c903e0a70",
   "seowonintech/CVE-2013-7179.yaml": "a68fec0e7c6edac9e3588960c78682bd4e5bdab2fa3e45486f24aaac162b4b38",
   "seportal/CVE-2008-5191.yaml": "5147e73d314741a4a30ab138f04498905aa810c5840593999b941c4ee42180fe",
   "serendipity/CVE-2010-1916.yaml": "e8fae81eccdc21bc06b8264956e5b10b72da1c5ff020b093b58008c7c2addcb4",
