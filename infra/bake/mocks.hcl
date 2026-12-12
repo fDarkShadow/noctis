@@ -725,6 +725,7 @@ group "default" {
     "ibproarcade-mock",
     "icewarp-webmail-mock",
     "icinga-2179-mock",
+    "icingaweb2-24368-mock",
     "icingaweb2-mock",
     "idealbb-mock",
     "ignition-mock",
@@ -8548,6 +8549,15 @@ target "icinga-2179-mock" {
   context    = "../docker/icinga-2179-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icinga-2179-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icingaweb2-24368-mock" {
+  name       = "icingaweb2-24368-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icingaweb2-24368-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icingaweb2-24368-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
