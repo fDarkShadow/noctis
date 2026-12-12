@@ -5812,6 +5812,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
 
+## trendnet-tv-ip-ptcmd-mock
+- trendnet/tv-ip-ptcmd-rce
+
 ## tribiq-2727-mock
 - tribiq/CVE-2011-2727
 
