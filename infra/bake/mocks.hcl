@@ -1240,6 +1240,7 @@ group "default" {
     "phpip-management-mock",
     "phpix-mock",
     "phpkick-mock",
+    "phpldapadmin-0834-mock",
     "phpldapadmin-4074-mock",
     "phpldapadmin-4075-mock",
     "phpldapadmin-4427-mock",
@@ -12960,6 +12961,15 @@ target "phpkick-mock" {
   context    = "../docker/phpkick-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpkick-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpldapadmin-0834-mock" {
+  name       = "phpldapadmin-0834-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpldapadmin-0834-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpldapadmin-0834-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1390,6 +1390,7 @@
   "phpldapadmin/CVE-2009-4427.yaml": "07a8169bf8de7534a8d49de98b819c16fcb6a7b96597edb11c281b2f91e7fd35",
   "phpldapadmin/CVE-2011-4074.yaml": "f4c22af7b784a7a10af00122216318ab2f8e6193d1797a364d0f5145249c9031",
   "phpldapadmin/CVE-2011-4075.yaml": "92d2811cad483f615f53d7618b1cc2b18ce195e90ba9716ab16d11a9edddc626",
+  "phpldapadmin/CVE-2012-0834.yaml": "3dc612bd6c4327eb9b732dc8093c2ad74d55c0954d36e503a7029f22598931b3",
   "phpldapadmin/phpldapadmin-welcome-custom-page-inclusion.yaml": "52ac9a4689ecbb86a9c7fe82c330bdacc37893ec8bdf654d7a79c8c9a6942336",
   "phplinkadmin/CVE-2009-1024.yaml": "add15852ac48b81970e91e1418dcc40cc79d2441eb1592478ff910d7ca55befa",
   "phplistpro/CVE-2006-1749.yaml": "2f75508f0557683ddd7e65363bc7943a5fcc6004e165d14549c9b6e5879a9c97",
