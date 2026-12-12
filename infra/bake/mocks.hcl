@@ -1603,6 +1603,7 @@ group "default" {
     "websense-triton-mock",
     "webshop-hun-mock",
     "websphere-mock",
+    "webspirs-mock",
     "webtitan-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
@@ -16031,6 +16032,15 @@ target "websphere-mock" {
   context    = "../docker/websphere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/websphere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webspirs-mock" {
+  name       = "webspirs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webspirs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webspirs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
