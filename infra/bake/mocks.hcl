@@ -612,6 +612,7 @@ group "default" {
     "habari-mock",
     "hadoop-yarn-mock",
     "hassan-shopping-cart-mock",
+    "hastymail-4541-mock",
     "hastymail-4542-mock",
     "helpcenterlive-mock",
     "hfs-mock",
@@ -7285,6 +7286,15 @@ target "hassan-shopping-cart-mock" {
   context    = "../docker/hassan-shopping-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hassan-shopping-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hastymail-4541-mock" {
+  name       = "hastymail-4541-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hastymail-4541-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hastymail-4541-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
