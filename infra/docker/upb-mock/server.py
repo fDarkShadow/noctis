@@ -23,6 +23,12 @@ Modes (UPB_MODE):
                echo is not XSS).
   patched      1.9.7: id must name an existing forum, postorder is a
                whitelist (DESC/ASC), no warning.
+  vuln_add     1.0 (CVE-2002-2276): a direct request to add.php (no forum
+               or topic parameters) makes the page print PHP warnings that
+               name the script's physical path.
+  vuln_add_quiet 1.0 with display_errors off: add.php prints no warning.
+  other_app    not UPB: add.php prints a PHP warning naming its path but
+               no page carries the UPB footer (gate TN).
 UPB_DIR (default /upb): install directory ("" = web root).
 """
 import html
@@ -34,7 +40,8 @@ from mocklib import serve
 
 MODE = os.environ.get("UPB_MODE", "patched")
 BASE = os.environ.get("UPB_DIR", "/upb").rstrip("/")
-VERSION = "1.9.6" if MODE.startswith("vuln") else "1.9.7"
+VERSION = ("1.0" if MODE.startswith("vuln_add") else
+           "1.9.6" if MODE.startswith("vuln") else "1.9.7")
 VULN_ERRORS = MODE in ("vuln", "vuln_strict")
 FORUMS = {"1": "General Discussion", "2": "Support"}
 DOCROOT = "/var/www/html" + BASE
@@ -46,8 +53,8 @@ FOOTER = ("</table><br><center><font size=\"1\" face=\"Verdana\">"
           "</font></center></body></html>\n")
 
 
-def warn(fn, msg, line):
-    return (f"<br />\n<b>Warning</b>:  {fn}{msg} in <b>{DOCROOT}/textdb.inc.php</b>"
+def warn(fn, msg, line, script="textdb.inc.php"):
+    return (f"<br />\n<b>Warning</b>:  {fn}{msg} in <b>{DOCROOT}/{script}</b>"
             f" on line <b>{line}</b><br />\n")
 
 
@@ -67,10 +74,26 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urllib.parse.urlsplit(self.path)
         qs = urllib.parse.parse_qs(url.query, keep_blank_values=True)
+        if MODE == "other_app":
+            # Some other PHP application in the same directory: no UPB footer.
+            page = "<html><body><h1>Shop</h1>"
+            if url.path == BASE + "/add.php":
+                page += warn("Undefined variable: cart", "", 12, "add.php")
+            self._send(200, page + "</body></html>")
+            return
         if url.path in (BASE + "/", BASE + "/index.php"):
             rows = "".join(f"<tr><td><a href=\"viewforum.php?id={k}\">{v}</a></td></tr>"
                            for k, v in FORUMS.items())
             self._send(200, HEAD + rows + FOOTER)
+            return
+        if url.path == BASE + "/add.php":
+            if MODE == "vuln_add":
+                body = HEAD + warn("Cannot modify header information - headers already sent", "", 41, "add.php")
+                self._send(200, body + "<tr><td>Missing forum.</td></tr>" + FOOTER)
+            elif MODE == "vuln_add_quiet":
+                self._send(200, HEAD + "<tr><td>Missing forum.</td></tr>" + FOOTER)
+            else:
+                self._send(200, HEAD + "<tr><td>You must be logged in.</td></tr>" + FOOTER)
             return
         if url.path != BASE + "/viewforum.php":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
