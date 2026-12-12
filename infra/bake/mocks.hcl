@@ -2045,6 +2045,7 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
     "wp-instasqueeze-9176-mock",
+    "wp-is-human-mock",
     "wp-keyword-strategy-4537-mock",
     "wp-mailpoet-4725-mock",
     "wp-mobile-pack-5337-mock",
@@ -20436,6 +20437,15 @@ target "wp-instasqueeze-9176-mock" {
   context    = "../docker/wp-instasqueeze-9176-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-instasqueeze-9176-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-is-human-mock" {
+  name       = "wp-is-human-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-is-human-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-is-human-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
