@@ -6,11 +6,15 @@ IMGGAL_MODE:
   windows   same, but the root listing is a Windows one (WINDOWS, Program Files, ...).
   patched   navigation.php confines path to the gallery (lists the images only).
   decoy     traversable navigation.php but main.php does not name the product (gate; clean).
+  xss       main.php writes ?show= into the page unescaped (CVE-2009-3367, reflected XSS).
+  xssfixed  main.php HTML-escapes ?show= (clean).
+  xssecho   main.php echoes the whole query string, whatever the parameter (generic reflector; clean).
   blanket   canned root listing for every request, main.php names the product (the absent-
             directory control must expose it; clean).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from html import escape
 from urllib.parse import unquote
 
 from mocklib import serve
@@ -48,7 +52,13 @@ class Handler(BaseHTTPRequestHandler):
         for d in DIRS:
             if path == d + "/main.php":
                 title = "Other Gallery" if MODE == "decoy" else "An Image Gallery"
-                return self._send(200, "<html><head><title>%s</title></head><body>%s</body></html>" % (title, title))
+                extra = ""
+                if MODE in ("xss", "xssfixed"):
+                    shown = unquote(query.partition("show=")[2]) if query.startswith("show=") else ""
+                    extra = shown if MODE == "xss" else escape(shown)
+                elif MODE == "xssecho":
+                    extra = unquote(query)
+                return self._send(200, "<html><head><title>%s</title></head><body>%s<div>%s</div></body></html>" % (title, title, extra))
             if path == d + "/navigation.php":
                 p = unquote(query.partition("path=")[2])
                 if MODE in ("vuln", "windows", "decoy") and p.startswith("../../"):
