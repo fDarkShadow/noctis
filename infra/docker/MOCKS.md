@@ -1936,6 +1936,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-3077-mock
 - horde/CVE-2010-3077
 
+## horde-4182-mock
+- horde/CVE-2008-4182
+
 ## horde-backdoor-0209-mock
 - horde/horde-source-package-backdoor
 

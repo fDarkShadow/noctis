@@ -612,6 +612,7 @@ group "default" {
     "honeywell-xlweb-ftp-mock",
     "horde-0932-mock",
     "horde-3077-mock",
+    "horde-4182-mock",
     "horde-backdoor-0209-mock",
     "horde-imp-0463-mock",
     "horde-imp-mock",
@@ -7241,6 +7242,15 @@ target "horde-3077-mock" {
   context    = "../docker/horde-3077-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horde-3077-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horde-4182-mock" {
+  name       = "horde-4182-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-4182-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-4182-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
