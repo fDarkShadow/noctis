@@ -1654,6 +1654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## faqmanager-mock
 - faqmanager/CVE-2002-2033
 
+## feng-office-5744-mock
+- feng-office/CVE-2013-5744
+
 ## feng-office-mock
 - feng-office/CVE-2011-3738
 
@@ -4903,6 +4906,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-sepm-mock
 - symantec-sepm/CVE-2014-3437
 
+## symantec-web-gateway-0296-mock
+- symantec-web-gateway/CVE-2012-0296
+
 ## symantec-web-gateway-mock
 - symantec-web-gateway/CVE-2012-0297
 - symantec-web-gateway/CVE-2012-0298
@@ -5752,6 +5758,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-wpml-mock
 - wordpress/CVE-2015-2315
+
+## wp-zingiri-6506-mock
+- wordpress/CVE-2012-6506
 
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608

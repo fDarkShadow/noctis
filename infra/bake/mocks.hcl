@@ -532,6 +532,7 @@ group "default" {
     "f3site-mock",
     "family-connections-mock",
     "faqmanager-mock",
+    "feng-office-5744-mock",
     "feng-office-mock",
     "fex-0869-mock",
     "fiberhome-15647-mock",
@@ -1565,6 +1566,7 @@ group "default" {
     "symantec-epm-mock",
     "symantec-message-filter-mock",
     "symantec-sepm-mock",
+    "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
     "synology-6955-mock",
@@ -1836,6 +1838,7 @@ group "default" {
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
     "wp-wpml-mock",
+    "wp-zingiri-6506-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
     "wsn-software-directory-3820-mock",
@@ -6660,6 +6663,15 @@ target "faqmanager-mock" {
   context    = "../docker/faqmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/faqmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "feng-office-5744-mock" {
+  name       = "feng-office-5744-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feng-office-5744-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feng-office-5744-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15880,6 +15892,15 @@ target "symantec-sepm-mock" {
   tags       = ["noctis/symantec-sepm-mock:${variant}"]
 }
 
+target "symantec-web-gateway-0296-mock" {
+  name       = "symantec-web-gateway-0296-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-web-gateway-0296-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-web-gateway-0296-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "symantec-web-gateway-mock" {
   name       = "symantec-web-gateway-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18306,6 +18327,15 @@ target "wp-wpml-mock" {
   context    = "../docker/wp-wpml-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-wpml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-zingiri-6506-mock" {
+  name       = "wp-zingiri-6506-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-zingiri-6506-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-zingiri-6506-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
