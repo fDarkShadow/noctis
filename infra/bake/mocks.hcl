@@ -112,6 +112,7 @@ group "default" {
     "articlefr-mock",
     "artmedic-links-mock",
     "asaancart-mock",
+    "asp-dev-xm-forum-1008-mock",
     "asp-inline-calendar-mock",
     "aspen-mock",
     "aspjar-guestbook-mock",
@@ -3067,6 +3068,15 @@ target "asaancart-mock" {
   context    = "../docker/asaancart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asaancart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asp-dev-xm-forum-1008-mock" {
+  name       = "asp-dev-xm-forum-1008-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asp-dev-xm-forum-1008-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asp-dev-xm-forum-1008-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
