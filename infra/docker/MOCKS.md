@@ -2752,6 +2752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## livezilla-6224-mock
 - livezilla/livezilla-mobile-translation-xss
 
+## livezilla-7033-mock
+- livezilla/CVE-2013-7033
+
 ## livezilla-mock
 - livezilla/CVE-2013-7034
 

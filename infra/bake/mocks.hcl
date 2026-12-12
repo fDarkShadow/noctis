@@ -876,6 +876,7 @@ group "default" {
     "livewire-mock",
     "livezilla-4276-mock",
     "livezilla-6224-mock",
+    "livezilla-7033-mock",
     "livezilla-mock",
     "lm-starmail-mock",
     "loadmaster-mock",
@@ -9777,6 +9778,15 @@ target "livezilla-6224-mock" {
   context    = "../docker/livezilla-6224-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/livezilla-6224-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "livezilla-7033-mock" {
+  name       = "livezilla-7033-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/livezilla-7033-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/livezilla-7033-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
