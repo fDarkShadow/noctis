@@ -1561,6 +1561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
+## eaton-nsm-54161-mock
+- eaton-network-shutdown-module/eaton-nsm-view-list-code-execution
+
 ## ecava-integraxor-mock
 - ecava-integraxor/CVE-2010-4598
 
