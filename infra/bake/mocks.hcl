@@ -1634,6 +1634,7 @@ group "default" {
     "semantic-mediawiki-1212-mock",
     "sendcard-mock",
     "sendmail-mock",
+    "sennet-datalogger-mock",
     "sentinel-6534-mock",
     "seo-panel-4331-mock",
     "seowonintech-mock",
@@ -16834,6 +16835,15 @@ target "sendmail-mock" {
   context    = "../docker/sendmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sendmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sennet-datalogger-mock" {
+  name       = "sennet-datalogger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sennet-datalogger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sennet-datalogger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
