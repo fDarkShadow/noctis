@@ -5065,6 +5065,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
+## twiki-3010-mock
+- twiki/CVE-2011-3010
+
 ## twiki-3841-mock
 - twiki/CVE-2010-3841
 
