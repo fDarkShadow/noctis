@@ -652,6 +652,22 @@ def check_http_tls_insecure(paths: list[str]) -> list[str]:
     return errors
 
 
+def check_mock_entrypoint() -> list[str]:
+    """A Python mock whose server.py imports `serve` from mocklib must call it,
+    or its container exits at once and no inventory host can be tested (#6768)."""
+    errors = []
+    pattern = os.path.join(REPO_ROOT, "infra", "docker", "*", "server.py")
+    for path in sorted(glob.glob(pattern)):
+        with open(path) as f:
+            src = f.read()
+        if re.search(r"^\s*from\s+mocklib\s+import\b.*\bserve\b", src, re.M) and not re.search(r"\bserve\(", src):
+            errors.append(
+                f"{os.path.relpath(path, REPO_ROOT)}: imports `serve` from mocklib but never calls it — "
+                f"the mock exits at once; add `if __name__ == \"__main__\": serve(Handler, HTTPServer)`"
+            )
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -685,6 +701,7 @@ def main() -> int:
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))
+    errors.extend(check_mock_entrypoint())
     errors.extend(check_duplicate_keys(feed_paths() + common_paths() + infra_yaml_paths()))
 
     if errors:
@@ -693,7 +710,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, Python mocks start their server.")
     return 0
 
 
