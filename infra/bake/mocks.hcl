@@ -361,6 +361,7 @@ group "default" {
     "deepofix-mock",
     "delegate-mock",
     "dell-equallogic-mock",
+    "dell-omsa-6272-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
     "desknow-mock",
@@ -5135,6 +5136,15 @@ target "dell-equallogic-mock" {
   context    = "../docker/dell-equallogic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-equallogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-omsa-6272-mock" {
+  name       = "dell-omsa-6272-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-omsa-6272-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-omsa-6272-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
