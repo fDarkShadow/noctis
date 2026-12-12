@@ -3881,6 +3881,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
+## page-layout-builder-1000141-mock
+- wordpress/CVE-2016-1000141
+
 ## pagekit-mock
 - pagekit/CVE-2014-8070
 

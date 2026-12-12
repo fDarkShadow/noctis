@@ -1242,6 +1242,7 @@ group "default" {
     "owncloud-5606-mock",
     "owncloud-5666-mock",
     "owncloud-graphapi-mock",
+    "page-layout-builder-1000141-mock",
     "pagekit-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -13139,6 +13140,15 @@ target "owncloud-graphapi-mock" {
   context    = "../docker/owncloud-graphapi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/owncloud-graphapi-mock:${variant}"]
+}
+
+target "page-layout-builder-1000141-mock" {
+  name       = "page-layout-builder-1000141-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/page-layout-builder-1000141-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/page-layout-builder-1000141-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pagekit-mock" {
