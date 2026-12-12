@@ -2262,6 +2262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-smh-mock
 - hp-smh/CVE-2010-3003
 
+## hp-web-jetadmin-1857-mock
+- hp-web-jetadmin/CVE-2004-1857
+
 ## hpux-ftpd-mock
 - hp-ux/CVE-2001-0248
 
