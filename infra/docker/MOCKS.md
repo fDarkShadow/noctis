@@ -6433,6 +6433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xoda-mock
 - xoda/CVE-2012-10045
 
+## xoops-2756-mock
+- xoops/CVE-2004-2756
+
 ## xoops-3822-mock
 - xoops/CVE-2011-3822
 
