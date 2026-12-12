@@ -582,6 +582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
+## brother-1056-mock
+- brother/CVE-2015-1056
+
 ## brother-debut-mock
 - brother/debut-httpd-dos
 
