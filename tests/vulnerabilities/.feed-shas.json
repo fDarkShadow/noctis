@@ -193,6 +193,7 @@
   "bitweaver/CVE-2012-5192.yaml": "f11677809e9da209f246131e23561bf24721781cfabec43d358f16623878885a",
   "bitweaver/bitweaver-boards-rss-traversal-write.yaml": "4824b8b32ed647314794a6461adc04644d24558fef248ed4f6db9c858fee9eca",
   "bizdb/CVE-2000-0287.yaml": "e993407865b771fd99e502560b55b5c0cdc5ef5f95afd0da91dbe0886cefebaa",
+  "blackboard-lc3000/default-telnet-password.yaml": "17ef883f96e030a0f82cc79bca4ee3da30320a1d8533a1b6036f2f27ae6837b0",
   "blackboard-newsboard/CVE-2004-1582.yaml": "8e806a868880ccaa50bea90380bc34bb69ee2929f37dad469eb5439f64c3862c",
   "blackjumbodog/CVE-2004-1439.yaml": "986bdf0c431234bfa4985c9da598affe00c4dd14d1f63c0bc2cc77a2324cd420",
   "blob-blog/CVE-2009-3594.yaml": "dedda656f2d3ce18768a2dc44fca36b6bd31b2c7e5bb2c4427c382b88e95fa1b",
