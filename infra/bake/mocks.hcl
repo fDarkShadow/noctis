@@ -258,6 +258,7 @@ group "default" {
     "citrusdb-mock",
     "civicrm-mock",
     "clanlite-mock",
+    "clansphere-100010-mock",
     "claroline-mock",
     "clearsite-mock",
     "cleo-55956-mock",
@@ -1850,6 +1851,7 @@ group "default" {
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
     "wordpress-1409-mock",
+    "wordpress-2287-mock",
     "wordpress-2334-mock",
     "wordpress-2640-mock",
     "wordpress-2762-mock",
@@ -1869,6 +1871,7 @@ group "default" {
     "wordpress-nospampti-mock",
     "wordpress-pma-mod-mock",
     "wordpress-register-plus-4402-mock",
+    "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
     "wordpress-themes-xss-mock",
@@ -4303,6 +4306,15 @@ target "clanlite-mock" {
   context    = "../docker/clanlite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clanlite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clansphere-100010-mock" {
+  name       = "clansphere-100010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clansphere-100010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clansphere-100010-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18534,6 +18546,15 @@ target "wordpress-1409-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2287-mock" {
+  name       = "wordpress-2287-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2287-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2287-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2334-mock" {
   name       = "wordpress-2334-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18702,6 +18723,15 @@ target "wordpress-register-plus-4402-mock" {
   context    = "../docker/wordpress-register-plus-4402-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-register-plus-4402-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-sagepay-4549-mock" {
+  name       = "wordpress-sagepay-4549-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-sagepay-4549-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-sagepay-4549-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

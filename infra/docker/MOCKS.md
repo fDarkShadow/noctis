@@ -813,6 +813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clanlite-mock
 - clanlite/clanlite-calendrier-profil
 
+## clansphere-100010-mock
+- clansphere/CVE-2014-100010
+
 ## claroline-mock
 - claroline/CVE-2009-1907
 
@@ -5792,6 +5795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-1409-mock
 - wordpress/CVE-2013-1409
 
+## wordpress-2287-mock
+- wordpress/CVE-2013-2287
+
 ## wordpress-2334-mock
 - wordpress/wordpress-multi-vuln-jul09
 
@@ -5848,6 +5854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402
+
+## wordpress-sagepay-4549-mock
+- wordpress/CVE-2014-4549
 
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
