@@ -506,6 +506,7 @@ group "default" {
     "ea-gbook-mock",
     "easy-file-sharing-mock",
     "easycafe-mock",
+    "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "eclime-mock",
     "eclipse-help-4647-mock",
@@ -6689,6 +6690,15 @@ target "easycafe-mock" {
   context    = "../docker/easycafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easycafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eaton-nsm-54161-mock" {
+  name       = "eaton-nsm-54161-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eaton-nsm-54161-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eaton-nsm-54161-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
