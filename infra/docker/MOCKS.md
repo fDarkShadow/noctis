@@ -444,6 +444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axigen-3459-mock
 - axigen/CVE-2010-3459
 
+## axis-camera-8256-mock
+- axis-camera/CVE-2015-8256
+
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
 
@@ -4272,6 +4275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
 
+## pie-register-7377-mock
+- wordpress/CVE-2015-7377
+
 ## pineapp-mock
 - pineapp/CVE-2013-6827
 
@@ -4939,6 +4945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-viewpoint-5169-mock
 - sonicwall-gms/CVE-2011-5169
 
+## sophos-utm-2046-mock
+- sophos-utm/CVE-2016-2046
+
 ## sophos-utm-25223-mock
 - sophos-utm/CVE-2020-25223
 
@@ -4972,6 +4981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## splunk-8301-mock
 - splunk/CVE-2014-8301
+
+## splunk-8380-mock
+- splunk/CVE-2014-8380
 
 ## splunk-mock
 - splunk/splunk-multiple-vuln
@@ -5830,6 +5842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wiccle-web-builder-mock
 - wiccle-web-builder/CVE-2010-3208
 
+## wideimage-5519-mock
+- wideimage/CVE-2015-5519
+
 ## wificam-mock
 - wificam/CVE-2017-8225
 
@@ -5975,6 +5990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515
 
+## wp-aprils-100026-mock
+- wordpress/CVE-2014-100026
+
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
 
@@ -6049,6 +6067,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-html5-mp3-9177-mock
 - wordpress/CVE-2014-9177
+
+## wp-instasqueeze-9176-mock
+- wordpress/CVE-2014-9176
 
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
