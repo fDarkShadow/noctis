@@ -6397,6 +6397,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webtrees-100006-mock
 - webtrees/CVE-2014-100006
 
+## wepresent-wipg-mock
+- wepresent-wipg/wepresent-wipg-login-cgi-file-read
+
 ## whatsupgold-2531-mock
 - whatsupgold/CVE-2006-2531
 
