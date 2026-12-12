@@ -503,6 +503,7 @@ group "default" {
     "drupal-45440-mock",
     "drupal-6340-mock",
     "drupal-7600-mock",
+    "drupal-coder-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "e-vision-cms-mock",
@@ -6710,6 +6711,15 @@ target "drupal-7600-mock" {
   context    = "../docker/drupal-7600-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/drupal-7600-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "drupal-coder-mock" {
+  name       = "drupal-coder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drupal-coder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drupal-coder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
