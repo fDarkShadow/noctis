@@ -1449,6 +1449,7 @@ group "default" {
     "refbase-mock",
     "regresshion-mock",
     "request-tracker-mock",
+    "reservo-5705-mock",
     "resin-0281-mock",
     "resin-0399-mock",
     "resin-2032-mock",
@@ -15002,6 +15003,15 @@ target "request-tracker-mock" {
   context    = "../docker/request-tracker-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/request-tracker-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reservo-5705-mock" {
+  name       = "reservo-5705-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reservo-5705-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reservo-5705-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
