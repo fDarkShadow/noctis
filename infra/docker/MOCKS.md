@@ -1422,6 +1422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
+## dreambox-4714-mock
+- dreambox/CVE-2015-4714
+
 ## drobo-droboaccess-mock
 - drobo/CVE-2018-14699
 
@@ -2521,6 +2524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-5956-mock
 - joomla/CVE-2013-5956
+
+## joomla-6939-mock
+- joomla/CVE-2015-6939
 
 ## joomla-artforms-mock
 - joomla/CVE-2010-2846
