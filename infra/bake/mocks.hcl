@@ -1761,6 +1761,7 @@ group "default" {
     "syntax-desktop-mock",
     "sysaid-mock",
     "taifajobs-mock",
+    "tandberg-telnet-mock",
     "tangocms-mock",
     "tapestry-mock",
     "taskfreak-mock",
@@ -17906,6 +17907,15 @@ target "taifajobs-mock" {
   context    = "../docker/taifajobs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/taifajobs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tandberg-telnet-mock" {
+  name       = "tandberg-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tandberg-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tandberg-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
