@@ -4744,6 +4744,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
 
+## raidsonic-nas-mock
+- raidsonic-ib-nas/raidsonic-nas-timehandler-rce
+
 ## rails-3224-mock
 - rails/CVE-2015-3224
 
