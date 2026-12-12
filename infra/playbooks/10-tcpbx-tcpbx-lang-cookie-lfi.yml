@@ -1,0 +1,10 @@
+---
+- name: "tcpbx-lang-cookie-lfi — tcPbX tcpbx_lang cookie LFI"
+  hosts: tcpbx_lang
+  gather_facts: false
+  vars:
+    cve_id: "tcpbx-lang-cookie-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tcpbx/tcpbx-lang-cookie-lfi.yaml"
+  roles:
+    - common_docker

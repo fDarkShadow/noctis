@@ -1803,6 +1803,7 @@ group "default" {
     "tautulli-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
+    "tcpbx-lang-mock",
     "tcpdb-mock",
     "tcwphpalbum-mock",
     "tdiary-mock",
@@ -18327,6 +18328,15 @@ target "tcexam-mock" {
   context    = "../docker/tcexam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tcexam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tcpbx-lang-mock" {
+  name       = "tcpbx-lang-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tcpbx-lang-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tcpbx-lang-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
