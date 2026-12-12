@@ -33,7 +33,7 @@ tags: [actiontec, c1000a, centurylink, modem, iot, telnet, default-credentials, 
 services: [telnet]
 author: noctis
 version: "1.0.0"
-references:
+# references: none public
   # OpenVAS/Greenbone NASL 2017/gb_actiontec_c1000a_default_telnet_credentials.nasl (GPL-2.0-only)
 
 steps:
