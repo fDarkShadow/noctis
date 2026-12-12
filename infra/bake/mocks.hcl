@@ -311,6 +311,7 @@ group "default" {
     "cubecart-mock",
     "cucm-3315-mock",
     "cucm-mock",
+    "cups-1748-mock",
     "cups-mock",
     "cutenews-mock",
     "cwmail-mock",
@@ -4541,6 +4542,15 @@ target "cucm-mock" {
   context    = "../docker/cucm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cucm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cups-1748-mock" {
+  name       = "cups-1748-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cups-1748-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cups-1748-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

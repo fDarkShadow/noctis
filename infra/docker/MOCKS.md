@@ -974,6 +974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cucm-mock
 - cucm/CVE-2026-20230
 
+## cups-1748-mock
+- cups/CVE-2010-1748
+
 ## cups-mock
 - cups/cups-webui-xss
 
