@@ -1744,6 +1744,7 @@ group "default" {
     "twiki-1838-mock",
     "twiki-3010-mock",
     "twiki-3841-mock",
+    "twiki-9325-mock",
     "twiki-9367-mock",
     "twiki-mock",
     "twonky-7171-mock",
@@ -17617,6 +17618,15 @@ target "twiki-3841-mock" {
   context    = "../docker/twiki-3841-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twiki-3841-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twiki-9325-mock" {
+  name       = "twiki-9325-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-9325-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-9325-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
