@@ -5524,6 +5524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
 
+## tandberg-telnet-mock
+- tandberg/default-telnet-password
+
 ## tangocms-mock
 - tangocms/CVE-2009-0862
 
