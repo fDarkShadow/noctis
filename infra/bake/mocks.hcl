@@ -1166,6 +1166,7 @@ group "default" {
     "nakid-cms-mock",
     "nakivo-mock",
     "narcissus-mock",
+    "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
     "navicopa-mock",
     "navis-webaccess-mock",
@@ -12654,6 +12655,15 @@ target "narcissus-mock" {
   context    = "../docker/narcissus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/narcissus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nasdeluxe-ndl2400r-mock" {
+  name       = "nasdeluxe-ndl2400r-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nasdeluxe-ndl2400r-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nasdeluxe-ndl2400r-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
