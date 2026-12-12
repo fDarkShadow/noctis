@@ -5579,6 +5579,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teampass-mock
 - teampass/CVE-2014-3772
 
+## techboard-syac-mock
+- techboard-syac/backdoor-7339
+
 ## teekai-2055-mock
 - teekai-tracking-online/CVE-2002-2055
 
