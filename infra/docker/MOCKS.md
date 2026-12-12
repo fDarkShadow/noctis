@@ -3886,6 +3886,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openssl/CVE-2014-0160
 
 ## opensso-mock
+- opensso/CVE-2009-2712
 - opensso/CVE-2009-2713
 - opensso/CVE-2010-0894
 - opensso/CVE-2010-4444
