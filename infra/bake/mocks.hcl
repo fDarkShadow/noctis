@@ -1496,6 +1496,7 @@ group "default" {
     "stronghold-mock",
     "struts-0094-mock",
     "struts-0838-mock",
+    "struts-1007-mock",
     "struts-11776-mock",
     "struts-12611-mock",
     "struts-17530-mock",
@@ -15214,6 +15215,15 @@ target "struts-0838-mock" {
   context    = "../docker/struts-0838-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/struts-0838-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "struts-1007-mock" {
+  name       = "struts-1007-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/struts-1007-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/struts-1007-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
