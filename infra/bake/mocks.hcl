@@ -2022,6 +2022,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
+    "web-remote-viewer-mock",
     "web-shopper-mock",
     "webalbum-mock",
     "webalizer-mock",
@@ -20329,6 +20330,15 @@ target "web-inf-doubleslash-mock" {
   context    = "../docker/web-inf-doubleslash-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-remote-viewer-mock" {
+  name       = "web-remote-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-remote-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-remote-viewer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
