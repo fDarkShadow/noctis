@@ -446,7 +446,7 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   `rsa_public_le_hex(msg_hex, exp_hex, mod_hex)` (raw RSA m^e mod n, little-endian operands/result padded to
   the modulus) — RDP Standard Security, see `tests/vulnerabilities/bluekeep/CVE-2019-0708.yaml`
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
-  `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`
+  `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`, and `unixtime()` (current epoch seconds)
 
 ## Test infrastructure (infra/)
 

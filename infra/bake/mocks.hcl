@@ -760,6 +760,7 @@ group "default" {
     "ipmi-mock",
     "ipmi-v15-mock",
     "irokez-cms-mock",
+    "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
     "ispworker-mock",
     "ivanti-csa-44529-mock",
@@ -8867,6 +8868,14 @@ target "irokez-cms-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/irokez-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "isc-bind-3143-mock" {
+  name       = "isc-bind-3143-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/isc-bind-3143-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/isc-bind-3143-mock:${variant}"]
 }
 
 target "iscripts-autohoster-mock" {
