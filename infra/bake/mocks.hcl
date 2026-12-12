@@ -1652,6 +1652,7 @@ group "default" {
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
+    "synology-4656-mock",
     "synology-6955-mock",
     "synology-9553-mock",
     "synology-mock",
@@ -16800,6 +16801,15 @@ target "symantec-web-security-mock" {
   context    = "../docker/symantec-web-security-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-web-security-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "synology-4656-mock" {
+  name       = "synology-4656-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-4656-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-4656-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
