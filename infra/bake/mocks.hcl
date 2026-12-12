@@ -1447,6 +1447,7 @@ group "default" {
     "prometheus-mock",
     "promotic-mock",
     "proquiz-mock",
+    "psnews-1665-mock",
     "ptzoptics-mock",
     "pulse-cms-mock",
     "pulse-secure-mock",
@@ -15022,6 +15023,15 @@ target "proquiz-mock" {
   context    = "../docker/proquiz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/proquiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "psnews-1665-mock" {
+  name       = "psnews-1665-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/psnews-1665-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/psnews-1665-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
