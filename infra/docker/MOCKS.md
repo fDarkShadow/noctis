@@ -6185,6 +6185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wwwcount-mock
 - wwwcount/CVE-1999-0021
 
+## x-cart-1178-mock
+- x-cart/CVE-2015-1178
+
 ## x-news-mock
 - x-news/CVE-2002-1656
 

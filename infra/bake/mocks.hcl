@@ -1980,6 +1980,7 @@ group "default" {
     "wso2-29464-mock",
     "wwwboard-mock",
     "wwwcount-mock",
+    "x-cart-1178-mock",
     "x-news-mock",
     "x11-mock",
     "x3cms-5255-mock",
@@ -19744,6 +19745,15 @@ target "wwwcount-mock" {
   context    = "../docker/wwwcount-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wwwcount-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "x-cart-1178-mock" {
+  name       = "x-cart-1178-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/x-cart-1178-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/x-cart-1178-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
