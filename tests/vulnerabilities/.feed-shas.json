@@ -1343,6 +1343,7 @@
   "photopost/CVE-2005-0273.yaml": "65db67350f17e4f90f6842e079ea85b777b8fa9cdbee71b185293f54e265fbb1",
   "photopost/CVE-2005-0274.yaml": "e1deaa0dd32274f7f463c2278492aba8cfa43611f76a57168eb77e1c10d827dc",
   "php-address-book/CVE-2009-2608.yaml": "61e2e6199fb65fd8d8f55489a0095195ae68eea27f90c7527753257b5ec907d7",
+  "php-address-book/CVE-2012-2903.yaml": "853fd3cb6622caa93093445658af9df262c4807fdc5c58bcc7b3bfce2532b9f8",
   "php-bible-search/CVE-2010-2616.yaml": "7180eea1bb2c919c1269933979d13618dd708cb79cd71d2377cc9a502bc4bd93",
   "php-bible-search/CVE-2010-2617.yaml": "fea110ff972f1224c25215c154e6a00f4b70a8279481229a6e4dc2f75e60738e",
   "php-calendar/CVE-2009-3702.yaml": "e6efc6a65babc4eaa7571a830646b8073fb6aad80a5ffb15921eba3b366fc672",
