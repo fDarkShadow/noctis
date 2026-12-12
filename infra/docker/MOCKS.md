@@ -782,6 +782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cms-made-simple-mock
 - cms-made-simple/CVE-2010-2797
 
+## cmscout-mock
+- cmscout/CVE-2010-2154
+
 ## cmsqlite-mock
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
@@ -949,6 +952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## crushftp-mock
 - crushftp/CVE-2024-4040
 
+## cruxcms-2717-mock
+- cruxcms/CVE-2010-2717
+
 ## cslu-mock
 - cslu/CVE-2024-20439
 
@@ -970,6 +976,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cucm-mock
 - cucm/CVE-2026-20230
+
+## cups-1748-mock
+- cups/CVE-2010-1748
 
 ## cups-mock
 - cups/cups-webui-xss
@@ -1113,6 +1122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## diy-cms-mock
 - diy-cms/CVE-2010-3206
+
+## dl-stats-mock
+- dl-stats/CVE-2010-1497
 
 ## dlink-dap1320-mock
 - dlink-dap/CVE-2019-17505
@@ -1367,6 +1379,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edimax-router-mock
 - edimax/CVE-2004-1791
 
+## editeurscripts-mock
+- editeurscripts/CVE-2008-6868
+
 ## edutrac-mock
 - edutrac/CVE-2013-7097
 
@@ -1616,6 +1631,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fitnesse-mock
 - fitnesse/CVE-2014-1216
+
+## flashcard-mock
+- flashcard/CVE-2010-1872
 
 ## flashlight-mock
 - flashlight/CVE-2009-4204
@@ -5121,6 +5139,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webmaid-mock
 - webmaid/CVE-2010-1266
+
+## webmedia-explorer-mock
+- webmedia-explorer/CVE-2009-2107
 
 ## webmin-mock
 - webmin/CVE-2002-0756
