@@ -1,0 +1,10 @@
+---
+- name: "monitorix-httpd-path-command-execution — Monitorix HTTP server < 3.3.1 command execution"
+  hosts: monitorix_httpd_path_command_execution
+  gather_facts: false
+  vars:
+    cve_id: "monitorix-httpd-path-command-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/monitorix/monitorix-httpd-path-command-execution.yaml"
+  roles:
+    - common_docker
