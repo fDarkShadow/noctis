@@ -1,0 +1,207 @@
+# NEC Enterprise Server (Express5800/ES) Integrated Service Processor — backdoor account on the Telnet service (5001)
+#
+# The Integrated Service Processor (iSP) console of NEC Enterprise Server listens on TCP 5001 and accepts a built-in
+# account in every release: user "spfw" with password "nec". No CVE is assigned (BID 53493).
+#
+# Detection (QoD 75, intrusive: a login with a built-in account): connect to 5001 and look for "Integrated Service
+# Processor" in the greeting, send the user name and wait for "iSP password", send the password; the reply must
+# hold "Welcome to Integrated Service Processor" and "iSP FW version". Control: a second connection with the same
+# user name and a random password must NOT reach the welcome text (an accept-any console is not reported); a control
+# that could not run (no password prompt, or no reply to the wrong password) lowers the result to QoD 70. Read-only: nothing is sent
+# after the welcome text.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_nec_enterprise_server_53493.nasl (GPL-2.0-only).
+# Improvement over the NVT: random-password control and a late re-read of the greeting.
+uid: 791ced78-d4c1-4a74-b94e-adbf764396b0
+name: "NEC Enterprise Server iSP backdoor account (Telnet)"
+description: |
+  The Integrated Service Processor console of NEC Enterprise Server (TCP 5001) accepts a built-in account in all
+  versions, which gives anyone who reaches the port access to the service processor.
+
+  This check connects to port 5001, confirms the "Integrated Service Processor" greeting, sends the built-in user
+  name and its password after the "iSP password" prompt, and reports the vulnerability when the reply carries the
+  console's welcome text with its firmware version. A second login with a random password must not reach that
+  text, so consoles that accept any password are not reported. Nothing is sent after the welcome text.
+cves: []
+severity: critical
+category: default-credentials
+confidence_base: 0.30
+tags: [nec, enterprise-server, isp, telnet, backdoor, default-credentials, intrusive]
+services: [telnet]
+ports: [5001]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/53493"
+  # OpenVAS/Greenbone NASL 2012/gb_nec_enterprise_server_53493.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ wrong: "n" + rand_hex(6) }
+    store_as: q
+
+  - id: init-g
+    action: set_var
+    var_name: g
+    var_value: {connected: false, banner: ""}
+  - id: init-gl
+    action: set_var
+    var_name: gl
+    var_value: {responded: false, response: ""}
+  - id: init-u
+    action: set_var
+    var_name: u
+    var_value: {responded: false, response: ""}
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {responded: false, response: ""}
+  - id: init-cg
+    action: set_var
+    var_name: cg
+    var_value: {connected: false, banner: ""}
+  - id: init-cgl
+    action: set_var
+    var_name: cgl
+    var_value: {responded: false, response: ""}
+  - id: init-cu
+    action: set_var
+    var_name: cu
+    var_value: {responded: false, response: ""}
+  - id: init-cp
+    action: set_var
+    var_name: cp
+    var_value: {responded: false, response: ""}
+
+  # ── 1. Built-in account ────────────────────────────────────────────────
+  - id: open
+    action: tcp_open
+    handle: isp
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    store_as: g
+
+  - id: greet-late
+    action: tcp_send
+    handle: isp
+    condition: 'g.connected == true && (type_of(g.banner) != "string" || !ereg("Integrated Service Processor", g.banner))'
+    send_hex: "fffc18fffc20fffc23fffc27"
+    timeout_secs: 3
+    store_as: gl
+
+  - id: product
+    action: script
+    code: |
+      let t = "";
+      if type_of(g.banner) == "string" { t += g.banner; }
+      if type_of(gl.response) == "string" { t += "\n" + gl.response; }
+      #{ isp: ereg("Integrated Service Processor", t) }
+    store_as: prod
+
+  - id: send-user
+    action: tcp_send
+    handle: isp
+    condition: "prod.isp == true"
+    send: "spfw\n"
+    timeout_secs: 5
+    store_as: u
+
+  - id: send-pass
+    action: tcp_send
+    handle: isp
+    condition: 'prod.isp == true && type_of(u.response) == "string" && ereg("iSP password", u.response)'
+    send: "nec\n"
+    timeout_secs: 5
+    store_as: p
+
+  - id: close
+    action: tcp_close
+    handle: isp
+
+  - id: login
+    action: script
+    code: |
+      let r = if type_of(p.response) == "string" { p.response } else { "" };
+      #{ ok: prod.isp && ereg("Welcome to Integrated Service Processor", r) && ereg("iSP FW version", r) }
+    store_as: res
+
+  # ── 2. Control: same user, random password ─────────────────────────────
+  - id: copen
+    action: tcp_open
+    handle: ispc
+    port: "{{port}}"
+    condition: "res.ok"
+    read_banner: true
+    timeout_secs: 5
+    store_as: cg
+
+  - id: cgreet-late
+    action: tcp_send
+    handle: ispc
+    condition: 'res.ok && cg.connected == true && (type_of(cg.banner) != "string" || !ereg("Integrated Service Processor", cg.banner))'
+    send_hex: "fffc18fffc20fffc23fffc27"
+    timeout_secs: 3
+    store_as: cgl
+
+  - id: csend-user
+    action: tcp_send
+    handle: ispc
+    condition: "res.ok && cg.connected == true"
+    send: "spfw\n"
+    timeout_secs: 5
+    store_as: cu
+
+  - id: csend-pass
+    action: tcp_send
+    handle: ispc
+    condition: 'res.ok && cg.connected == true && type_of(cu.response) == "string" && ereg("iSP password", cu.response)'
+    send: "{{q.wrong}}\n"
+    timeout_secs: 5
+    store_as: cp
+
+  - id: cclose
+    action: tcp_close
+    handle: ispc
+
+  - id: verdict
+    action: script
+    code: |
+      let r = if type_of(cp.response) == "string" { cp.response } else { "" };
+      let ran = res.ok && type_of(cu.response) == "string" && ereg("iSP password", cu.response)
+        && type_of(cp.response) == "string" && strlen(r) > 0;
+      let accepted = ereg("Welcome to Integrated Service Processor", r) || ereg("iSP FW version", r);
+      #{ ctl: if !res.ok { "none" } else if ran && accepted { "accepted" } else if ran { "rejected" } else { "unrun" } }
+    store_as: final
+
+  - id: report
+    action: match
+    source: final.ctl
+    pattern: "^rejected$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "NEC Enterprise Server iSP backdoor account (Telnet)"
+        description: "The Integrated Service Processor console on this port accepted the built-in account spfw/nec and returned its welcome text with the firmware version, while the same user name with a random password was refused, so the console has a built-in backdoor account."
+        remediation: "Restrict TCP 5001 of the NEC Enterprise Server service processor to trusted management hosts and apply the vendor's guidance to remove or change the built-in account."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Login as spfw with the built-in password returned the Welcome to Integrated Service Processor text and the iSP FW version; a random password was refused"
+      stop: true
+
+  - id: report-uncontrolled
+    action: match
+    source: final.ctl
+    pattern: "^unrun$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "NEC Enterprise Server iSP backdoor account (Telnet)"
+        description: "The Integrated Service Processor console on this port accepted the built-in account spfw/nec and returned its welcome text with the firmware version. The random-password control could not run, so the result is reported with lower confidence."
+        remediation: "Restrict TCP 5001 of the NEC Enterprise Server service processor to trusted management hosts and apply the vendor's guidance to remove or change the built-in account."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Login as spfw with the built-in password returned the Welcome to Integrated Service Processor text and the iSP FW version; the control could not run"
+      stop: true

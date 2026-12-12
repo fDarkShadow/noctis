@@ -1129,6 +1129,7 @@ group "default" {
     "navicopa-mock",
     "navis-webaccess-mock",
     "nec-aterm-mock",
+    "nec-isp-mock",
     "nessus-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
@@ -12242,6 +12243,15 @@ target "nec-aterm-mock" {
   context    = "../docker/nec-aterm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nec-aterm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nec-isp-mock" {
+  name       = "nec-isp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nec-isp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nec-isp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

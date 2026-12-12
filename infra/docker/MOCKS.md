@@ -3524,6 +3524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
 
+## nec-isp-mock
+- nec-enterprise-server/nec-isp-backdoor-account
+
 ## nessus-mock
 - nessus/CVE-2014-4980
 
