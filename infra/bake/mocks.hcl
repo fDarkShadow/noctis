@@ -167,6 +167,7 @@ group "default" {
     "barracuda-mock",
     "basilix-mock",
     "bblog-mock",
+    "beanshell-http-mock",
     "belkin-2307-mock",
     "belkin-mock",
     "berta-cms-mock",
@@ -3758,6 +3759,15 @@ target "bblog-mock" {
   context    = "../docker/bblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beanshell-http-mock" {
+  name       = "beanshell-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beanshell-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beanshell-http-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

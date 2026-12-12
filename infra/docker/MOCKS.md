@@ -529,6 +529,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bblog-mock
 - bblog/CVE-2004-1570
 
+## beanshell-http-mock
+- beanshell/beanshell-remote-session-http
+
 ## belkin-2307-mock
 - belkin/belkin-2307-unprotected-console
 
