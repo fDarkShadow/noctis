@@ -1166,6 +1166,7 @@ group "default" {
     "netgear-routers-12847-mock",
     "netgear-routers-5649-mock",
     "netgear-routers-mock",
+    "netgear-soap-getinfo-mock",
     "netgear-wnap320-1555-mock",
     "netgear-wndap350-mock",
     "netgear-wnr1000-mock",
@@ -12618,6 +12619,15 @@ target "netgear-routers-mock" {
   context    = "../docker/netgear-routers-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-routers-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-soap-getinfo-mock" {
+  name       = "netgear-soap-getinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-soap-getinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-soap-getinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
