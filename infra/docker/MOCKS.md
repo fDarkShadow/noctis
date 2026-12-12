@@ -23,6 +23,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## a4desk-event-calendar-mock
 - a4desk-event-calendar/CVE-2008-6104
 
+## aardvark-topsites-4097-mock
+- aardvark-topsites/CVE-2010-4097
+
 ## aardvark-topsites-mock
 - aardvark-topsites/CVE-2006-2149
 
