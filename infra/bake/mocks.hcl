@@ -956,6 +956,7 @@ group "default" {
     "netsaro-mock",
     "netscaler-19781-mock",
     "netscaler-5777-mock",
+    "netscaler-6037-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
     "netsweeper-mock",
@@ -10264,6 +10265,15 @@ target "netscaler-5777-mock" {
   context    = "../docker/netscaler-5777-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscaler-5777-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netscaler-6037-mock" {
+  name       = "netscaler-6037-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscaler-6037-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscaler-6037-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
