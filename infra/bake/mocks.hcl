@@ -258,6 +258,7 @@ group "default" {
     "citrusdb-mock",
     "civicrm-mock",
     "clanlite-mock",
+    "clansphere-100010-mock",
     "claroline-mock",
     "clearsite-mock",
     "cleo-55956-mock",
@@ -491,6 +492,7 @@ group "default" {
     "ektron-mock",
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
+    "elasticsearch-3337-mock",
     "elasticsearch-mock",
     "elastix-6608-mock",
     "elearning-server-mock",
@@ -693,6 +695,7 @@ group "default" {
     "hpux-ftpd-mock",
     "hserver-mock",
     "htdig-mock",
+    "html5-video-player-4534-mock",
     "httpdx-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -1886,6 +1889,7 @@ group "default" {
     "wp-cm-download-manager-mock",
     "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
+    "wp-conversionninja-4017-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
@@ -4303,6 +4307,15 @@ target "clanlite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "clansphere-100010-mock" {
+  name       = "clansphere-100010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clansphere-100010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clansphere-100010-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "claroline-mock" {
   name       = "claroline-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6393,6 +6406,15 @@ target "elasticsearch-3120-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "elasticsearch-3337-mock" {
+  name       = "elasticsearch-3337-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elasticsearch-3337-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elasticsearch-3337-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "elasticsearch-mock" {
   name       = "elasticsearch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8196,6 +8218,15 @@ target "htdig-mock" {
   context    = "../docker/htdig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/htdig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "html5-video-player-4534-mock" {
+  name       = "html5-video-player-4534-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/html5-video-player-4534-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18852,6 +18883,15 @@ target "wp-contus-video-gallery-mock" {
   context    = "../docker/wp-contus-video-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-contus-video-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-conversionninja-4017-mock" {
+  name       = "wp-conversionninja-4017-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-conversionninja-4017-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-conversionninja-4017-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
