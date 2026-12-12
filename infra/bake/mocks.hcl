@@ -745,6 +745,7 @@ group "default" {
     "joomla-0005-mock",
     "joomla-1453-mock",
     "joomla-2710-mock",
+    "joomla-4718-mock",
     "joomla-4865-mock",
     "joomla-5148-mock",
     "joomla-artforms-mock",
@@ -8490,6 +8491,15 @@ target "joomla-2710-mock" {
   context    = "../docker/joomla-2710-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-2710-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-4718-mock" {
+  name       = "joomla-4718-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-4718-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-4718-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
