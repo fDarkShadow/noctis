@@ -5500,6 +5500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
 
+## topic-calendar-0872-mock
+- phpbb-topic-calendar/CVE-2005-0872
+
 ## torrenttrader-mock
 - torrenttrader/CVE-2009-2157
 
