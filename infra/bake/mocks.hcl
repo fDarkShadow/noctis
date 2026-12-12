@@ -1216,6 +1216,7 @@ group "default" {
     "network-query-tool-1964-mock",
     "newscoop-1935-mock",
     "nextjs-mock",
+    "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
@@ -13094,6 +13095,15 @@ target "nextjs-mock" {
   context    = "../docker/nextjs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextjs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nexxt-router-mock" {
+  name       = "nexxt-router-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nexxt-router-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nexxt-router-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
