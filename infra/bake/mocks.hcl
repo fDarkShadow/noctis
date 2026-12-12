@@ -441,6 +441,7 @@ group "default" {
     "dlink-dir850l-telnet-mock",
     "dlink-dir8xx-16190-mock",
     "dlink-dir8xx-mock",
+    "dlink-dns-login-mock",
     "dlink-dns320-16057-mock",
     "dlink-dns320-25506-mock",
     "dlink-dns320-sms-test-mock",
@@ -1275,6 +1276,7 @@ group "default" {
     "opensmtpd-mock",
     "openssl-ccs-mock",
     "openssl-heartbleed-mock",
+    "openssl-padding-oracle-mock",
     "opensso-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
@@ -6143,6 +6145,15 @@ target "dlink-dir8xx-mock" {
   context    = "../docker/dlink-dir8xx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir8xx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dns-login-mock" {
+  name       = "dlink-dns-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dns-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dns-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13592,6 +13603,15 @@ target "openssl-heartbleed-mock" {
   context    = "../docker/openssl-heartbleed-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openssl-heartbleed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openssl-padding-oracle-mock" {
+  name       = "openssl-padding-oracle-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openssl-padding-oracle-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openssl-padding-oracle-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
