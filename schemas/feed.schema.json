@@ -188,6 +188,13 @@
           "default": false,
           "description": "tcp_open only — connect from a reserved source port (512-1023), as BSD r-services (rsh/rlogin) require. Needs root or CAP_NET_BIND_SERVICE; otherwise falls back to an ephemeral port (read the result's local_port)."
         },
+        "window": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 64240,
+          "description": "tcp_syn only — TCP window advertised in the SYN (default 64240). The reply's TCP options are returned as options_hex."
+        },
         "username": {
           "type": "string",
           "description": "ssh_exec only — single credential username. Supports {{var}} templates."
