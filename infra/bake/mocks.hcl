@@ -1455,6 +1455,7 @@ group "default" {
     "phpx-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
+    "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
     "pinnacle-1700-mock",
@@ -15185,6 +15186,15 @@ target "pie-register-7377-mock" {
   context    = "../docker/pie-register-7377-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pie-register-7377-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pineapp-4067-mock" {
+  name       = "pineapp-4067-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pineapp-4067-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pineapp-4067-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
