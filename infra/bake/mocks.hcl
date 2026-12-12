@@ -68,6 +68,7 @@ group "default" {
     "anaconda-mock",
     "analogx-simpleserver-mock",
     "anima-gallery-mock",
+    "annuaire-0899-mock",
     "anodyne-simm-mock",
     "answerbook2-0548-mock",
     "answerbook2-mock",
@@ -1664,7 +1665,9 @@ group "default" {
     "vmware-3733-mock",
     "vnc-mock",
     "vsftpd-mock",
+    "vtiger-4670-mock",
     "vtiger-crm-2269-mock",
+    "vtiger-crm-3247-mock",
     "vtiger-crm-3822-mock",
     "vtiger-crm-3910-mock",
     "vtiger-crm-4867-mock",
@@ -1716,6 +1719,7 @@ group "default" {
     "webshop-hun-mock",
     "websphere-mock",
     "webspirs-mock",
+    "websvn-5221-mock",
     "webtitan-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
@@ -2452,6 +2456,15 @@ target "anima-gallery-mock" {
   context    = "../docker/anima-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anima-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "annuaire-0899-mock" {
+  name       = "annuaire-0899-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/annuaire-0899-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/annuaire-0899-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16709,12 +16722,30 @@ target "vsftpd-mock" {
   tags       = ["noctis/vsftpd-mock:${variant}"]
 }
 
+target "vtiger-4670-mock" {
+  name       = "vtiger-4670-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-4670-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-4670-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vtiger-crm-2269-mock" {
   name       = "vtiger-crm-2269-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/vtiger-crm-2269-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtiger-crm-2269-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vtiger-crm-3247-mock" {
+  name       = "vtiger-crm-3247-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-crm-3247-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-crm-3247-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17173,6 +17204,15 @@ target "webspirs-mock" {
   context    = "../docker/webspirs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webspirs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "websvn-5221-mock" {
+  name       = "websvn-5221-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websvn-5221-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websvn-5221-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
