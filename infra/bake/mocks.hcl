@@ -325,6 +325,7 @@ group "default" {
     "consul-mock",
     "contao-4335-mock",
     "contec-smart-home-mock",
+    "contenido-9433-mock",
     "coppermine-4693-mock",
     "corehttp-mock",
     "cotonti-mock",
@@ -5027,6 +5028,15 @@ target "contec-smart-home-mock" {
   context    = "../docker/contec-smart-home-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/contec-smart-home-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "contenido-9433-mock" {
+  name       = "contenido-9433-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/contenido-9433-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/contenido-9433-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
