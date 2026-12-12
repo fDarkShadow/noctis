@@ -4796,6 +4796,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## site2nite-boat-classifieds-mock
 - site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli
 
+## sitecore-100004-mock
+- sitecore/CVE-2014-100004
+
 ## sitecore-mock
 - sitecore/CVE-2021-42237
 

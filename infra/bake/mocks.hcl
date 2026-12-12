@@ -1532,6 +1532,7 @@ group "default" {
     "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
+    "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
     "siteminder-mock",
@@ -15713,6 +15714,15 @@ target "site2nite-boat-classifieds-mock" {
   context    = "../docker/site2nite-boat-classifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/site2nite-boat-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitecore-100004-mock" {
+  name       = "sitecore-100004-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitecore-100004-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitecore-100004-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
