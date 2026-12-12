@@ -243,6 +243,7 @@ group "default" {
     "celerbb-mock",
     "centreon-mock",
     "centrestack-mock",
+    "ceragon-fibeair-mock",
     "cgi-irc-0050-mock",
     "cgiemail-mock",
     "cgimail-mock",
@@ -4458,6 +4459,15 @@ target "centrestack-mock" {
   context    = "../docker/centrestack-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/centrestack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ceragon-fibeair-mock" {
+  name       = "ceragon-fibeair-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ceragon-fibeair-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ceragon-fibeair-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

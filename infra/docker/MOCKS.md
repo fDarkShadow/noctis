@@ -766,6 +766,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## centrestack-mock
 - centrestack/CVE-2025-30406
 
+## ceragon-fibeair-mock
+- ceragon/ceragon-fibeair-auth-bypass
+
 ## cgi-irc-0050-mock
 - cgi-irc/CVE-2011-0050
 
