@@ -1368,6 +1368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotclear-mock
 - dotclear/CVE-2011-1584
 
+## dotcms-3484-mock
+- dotcms/CVE-2013-3484
+
 ## dotcms-mock
 - dotcms/CVE-2016-8902
 
