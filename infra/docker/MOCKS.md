@@ -2350,6 +2350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-zimbcomment-mock
 - joomla/CVE-2010-1602
 
+## jpgraph-mock
+- jpgraph/CVE-2009-4422
+
 ## jquery-file-upload-mock
 - jquery-file-upload/CVE-2018-9206
 
