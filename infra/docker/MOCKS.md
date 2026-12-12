@@ -2083,6 +2083,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ganglia-6395-mock
 - ganglia/CVE-2013-6395
 
+## garrettcom-getsysteminformation-mock
+- garrettcom/garrettcom-getsysteminformation-auth-bypass
+
 ## gate-one-mock
 - gate-one/CVE-2020-35736
 
