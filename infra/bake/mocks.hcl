@@ -1609,6 +1609,7 @@ group "default" {
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
     "tvt-dvr-mock",
+    "twiki-3010-mock",
     "twiki-3841-mock",
     "twiki-mock",
     "twonky-7171-mock",
@@ -16207,6 +16208,15 @@ target "tvt-dvr-mock" {
   context    = "../docker/tvt-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tvt-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twiki-3010-mock" {
+  name       = "twiki-3010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-3010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-3010-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
