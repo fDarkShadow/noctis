@@ -1333,6 +1333,7 @@ group "default" {
     "oracle-web-listener-mock",
     "orange-livebox-mock",
     "orbis-cms-mock",
+    "orientdb-default-creds-mock",
     "orion-4493-mock",
     "ortro-mock",
     "osclass-mock",
@@ -14142,6 +14143,15 @@ target "orbis-cms-mock" {
   context    = "../docker/orbis-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orbis-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orientdb-default-creds-mock" {
+  name       = "orientdb-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orientdb-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orientdb-default-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
