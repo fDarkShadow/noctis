@@ -4768,6 +4768,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
+## polycom-hdx-telnet-mock
+- polycom/polycom-hdx-telnet-default-credentials
+
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 
@@ -4958,6 +4961,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - redaxscript/CVE-2011-5313
 - redaxscript/CVE-2011-5314
 - redaxscript/CVE-2015-1518
+
+## reddoxx-traversal-mock
+- reddoxx/reddoxx-download-file-read
 
 ## redis-mock
 - general/redis-unauthenticated
@@ -6448,6 +6454,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
+
+## wisegiga-nas-mock
+- wisegiga-nas/wisegiga-nas-default-guest-login
 
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli

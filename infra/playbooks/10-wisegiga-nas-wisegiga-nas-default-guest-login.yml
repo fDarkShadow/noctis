@@ -1,0 +1,10 @@
+---
+- name: "wisegiga-nas-default-guest-login — WiseGiga NAS default guest login"
+  hosts: wisegiga_nas_default_guest_login
+  gather_facts: false
+  vars:
+    cve_id: "wisegiga-nas-default-guest-login"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wisegiga-nas/wisegiga-nas-default-guest-login.yaml"
+  roles:
+    - common_docker

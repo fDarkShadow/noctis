@@ -1530,6 +1530,7 @@ group "default" {
     "pmwiki-4748-mock",
     "pmwiki-mock",
     "poll-it-mock",
+    "polycom-hdx-telnet-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
     "poprelayd-mock",
@@ -1590,6 +1591,7 @@ group "default" {
     "rconfig-sqli-mock",
     "realty-web-base-mock",
     "redaxscript-mock",
+    "reddoxx-traversal-mock",
     "redis-mock",
     "refbase-mock",
     "regresshion-mock",
@@ -2066,6 +2068,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "wisegiga-nas-mock",
     "woltlab-info-db-mock",
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
@@ -15934,6 +15937,15 @@ target "poll-it-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "polycom-hdx-telnet-mock" {
+  name       = "polycom-hdx-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/polycom-hdx-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/polycom-hdx-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "polyfill-cdn-mock" {
   name       = "polyfill-cdn-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16461,6 +16473,15 @@ target "redaxscript-mock" {
   context    = "../docker/redaxscript-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redaxscript-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reddoxx-traversal-mock" {
+  name       = "reddoxx-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reddoxx-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reddoxx-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20713,6 +20734,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wisegiga-nas-mock" {
+  name       = "wisegiga-nas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wisegiga-nas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wisegiga-nas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
