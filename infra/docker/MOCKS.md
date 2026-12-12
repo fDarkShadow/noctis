@@ -5475,6 +5475,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## unrealircd-mock
 - unrealircd/CVE-2010-2075
 
+## upb-2217-mock
+- upb/CVE-2015-2217
+
 ## upb-mock
 - upb/CVE-2002-2276
 - upb/CVE-2005-2004

@@ -1944,6 +1944,7 @@
   "unrealircd/CVE-2010-2075.yaml": "8a103920c21260bb14714b488ad3cefcf71f66bc709f0e39b58f29b47decae82",
   "upb/CVE-2002-2276.yaml": "ff3010fbcdac2a09888e3e482f5d8cdb3259ba883e4b2ea065ac1e683881d83d",
   "upb/CVE-2005-2004.yaml": "2d329324e9d4ac1972c871d0feaa294fb8bdb1ec2bda06a31db93a2670a45f31",
+  "upb/CVE-2015-2217.yaml": "b79fb5ef9c3d14e52c357f1f03f94f7fa2acb022bd76bd11e12a82f1cd084ee6",
   "upb/upb-users-dat-disclosure.yaml": "441e6eb464a140e03d5595e8962fb5e518aade85923bdb92592ca51891ae1365",
   "upb/upb-viewforum-xss-path-disclosure.yaml": "3abf91c7b1a532b659503da7e4906e2355b0346f855bc5be93b051d3b98f05d3",
   "user-friendly-svn/CVE-2014-4719.yaml": "278b4a450f1b688f48837cfbb2514afb23e7a99355dc44129d18ed8b0f632660",
