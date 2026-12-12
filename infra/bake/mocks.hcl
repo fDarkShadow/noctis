@@ -999,6 +999,7 @@ group "default" {
     "mediawiki-1765-mock",
     "mediawiki-2244-mock",
     "mediawiki-2698-mock",
+    "mediawiki-2933-mock",
     "mediawiki-4302-mock",
     "mediawiki-9276-mock",
     "mediawiki-9477-mock",
@@ -11033,6 +11034,15 @@ target "mediawiki-2698-mock" {
   context    = "../docker/mediawiki-2698-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediawiki-2698-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mediawiki-2933-mock" {
+  name       = "mediawiki-2933-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediawiki-2933-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediawiki-2933-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
