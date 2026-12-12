@@ -228,6 +228,7 @@
   "buffalo-linkstation/CVE-2025-26167.yaml": "360cd9898d3dce53512be91b5248d69d064d8743673ba094491966715e6f706f",
   "buffalo/CVE-2021-20090.yaml": "2f71171ba05e8f5020a960408a7aee530e55d8b587e6b7af35e8dd4196eb6b79",
   "bugbear/CVE-2001-0154.yaml": "bc9add0da1cf737c22fae651eac12d3fbef3021c3976a9e70c3d122f485066cb",
+  "bugbear/bugbear-b-backdoor.yaml": "4d21d01f11a12c9adf3319d0a311a2619e27cbb54d6949cfdd00cdd175ee3a79",
   "bugtracker-net/CVE-2010-3188.yaml": "f37af97466ea28192a98cba4750e7c58e7fa38318c39a9d236c5ad4514319f65",
   "bugtracker-net/CVE-2010-3266-3267.yaml": "dd6ac82782d1e5061727e8bbab20413e20d0f701a84ebb63af3a04021b7fc89b",
   "bugzilla/CVE-2010-2756.yaml": "1a1da1bda5ae5bae4befd13189af20dbabe66d2636c4e02ec5da6a0d14541119",
