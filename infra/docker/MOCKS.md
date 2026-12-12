@@ -444,6 +444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axigen-3459-mock
 - axigen/CVE-2010-3459
 
+## axis-camera-8256-mock
+- axis-camera/CVE-2015-8256
+
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
 
@@ -581,6 +584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bookreview-mock
 - bookreview/CVE-2005-1782
+
+## brother-1056-mock
+- brother/CVE-2015-1056
 
 ## brother-debut-mock
 - brother/debut-httpd-dos
@@ -2680,6 +2686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kodi-mock
 - kodi/CVE-2017-5982
 
+## koha-9446-mock
+- koha/CVE-2014-9446
+
 ## koha-mock
 - koha/CVE-2011-4715
 - koha/CVE-2014-1922
@@ -3024,6 +3033,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mediawiki-9276-mock
 - mediawiki/CVE-2014-9276
 
+## mediawiki-9477-mock
+- mediawiki/CVE-2014-9477
+
 ## mediawiki-version-mock
 - mediawiki/CVE-2014-9479
 - mediawiki/CVE-2014-9480
@@ -3153,6 +3165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
+
+## modx-8992-mock
+- modx/CVE-2014-8992
 
 ## modx-mock
 - modx/CVE-2006-5730
@@ -3873,6 +3888,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
+## page-layout-builder-1000141-mock
+- wordpress/CVE-2016-1000141
+
 ## pagekit-mock
 - pagekit/CVE-2014-8070
 
@@ -4264,6 +4282,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
 
+## pie-register-7377-mock
+- wordpress/CVE-2015-7377
+
 ## pineapp-mock
 - pineapp/CVE-2013-6827
 
@@ -4623,6 +4644,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
 
+## saurus-cms-1562-mock
+- saurus-cms/CVE-2015-1562
+
 ## savant-mock
 - savant/CVE-2000-0521
 
@@ -4742,6 +4766,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sielco-winlog-mock
 - sielco-winlog/winlog-runtime-multiple-vulns
 
+## siemens-climatix-4174-mock
+- siemens-climatix/CVE-2015-4174
+
 ## siemens-ip-camera-mock
 - siemens-ip-camera/CVE-2016-9155
 
@@ -4790,6 +4817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## site2nite-boat-classifieds-mock
 - site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli
+
+## sitecore-100004-mock
+- sitecore/CVE-2014-100004
 
 ## sitecore-mock
 - sitecore/CVE-2021-42237
@@ -4922,6 +4952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-viewpoint-5169-mock
 - sonicwall-gms/CVE-2011-5169
 
+## sophos-utm-2046-mock
+- sophos-utm/CVE-2016-2046
+
 ## sophos-utm-25223-mock
 - sophos-utm/CVE-2020-25223
 
@@ -4952,6 +4985,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
+
+## splunk-8301-mock
+- splunk/CVE-2014-8301
+
+## splunk-8380-mock
+- splunk/CVE-2014-8380
 
 ## splunk-mock
 - splunk/splunk-multiple-vuln
@@ -5435,6 +5474,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twiki-3841-mock
 - twiki/CVE-2010-3841
 
+## twiki-9325-mock
+- twiki/CVE-2014-9325
+
+## twiki-9367-mock
+- twiki/CVE-2014-9367
+
 ## twiki-mock
 - twiki/CVE-2012-6329
 - twiki/CVE-2014-7236
@@ -5475,6 +5520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## unrealircd-mock
 - unrealircd/CVE-2010-2075
+
+## upb-2217-mock
+- upb/CVE-2015-2217
 
 ## upb-mock
 - upb/CVE-2002-2276
@@ -5576,6 +5624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vivotek-mock
 - vivotek/CVE-2013-1594
+
+## vlc-9743-mock
+- vlc/CVE-2014-9743
 
 ## vmturbo-3806-mock
 - vmturbo/CVE-2014-3806
@@ -5771,6 +5822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webtitan/CVE-2014-4306
 - webtitan/CVE-2014-4307
 
+## webtrees-100006-mock
+- webtrees/CVE-2014-100006
+
 ## whatsupgold-2531-mock
 - whatsupgold/CVE-2006-2531
 
@@ -5794,6 +5848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wiccle-web-builder-mock
 - wiccle-web-builder/CVE-2010-3208
+
+## wideimage-5519-mock
+- wideimage/CVE-2015-5519
 
 ## wificam-mock
 - wificam/CVE-2017-8225
@@ -5889,6 +5946,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
 
+## wordpress-photocrati-100016-mock
+- wordpress/CVE-2014-100016
+
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 
@@ -5936,6 +5996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515
+
+## wp-aprils-100026-mock
+- wordpress/CVE-2014-100026
 
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
@@ -5985,6 +6048,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-easypost-4524-mock
 - wordpress/CVE-2014-4524
 
+## wp-fancybox-1494-mock
+- wordpress/CVE-2015-1494
+
 ## wp-feedlist-4637-mock
 - wordpress/CVE-2010-4637
 
@@ -6008,6 +6074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-html5-mp3-9177-mock
 - wordpress/CVE-2014-9177
+
+## wp-instasqueeze-9176-mock
+- wordpress/CVE-2014-9176
 
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
@@ -6078,6 +6147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
 
+## wp-titan-6444-mock
+- wordpress/CVE-2014-6444
+
 ## wp-userpro-16562-mock
 - wordpress/CVE-2017-16562
 
@@ -6119,6 +6191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wwwcount-mock
 - wwwcount/CVE-1999-0021
+
+## x-cart-1178-mock
+- x-cart/CVE-2015-1178
 
 ## x-news-mock
 - x-news/CVE-2002-1656
