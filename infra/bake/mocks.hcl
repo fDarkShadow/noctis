@@ -722,6 +722,7 @@ group "default" {
     "hp-sitescope-mock",
     "hp-smh-4111-mock",
     "hp-smh-mock",
+    "hp-web-jetadmin-1857-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
     "htdig-2010-mock",
@@ -8597,6 +8598,15 @@ target "hp-smh-mock" {
   context    = "../docker/hp-smh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-smh-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-web-jetadmin-1857-mock" {
+  name       = "hp-web-jetadmin-1857-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-web-jetadmin-1857-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-web-jetadmin-1857-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
