@@ -1111,6 +1111,7 @@ group "default" {
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
     "netautor-mock",
+    "netbilling-2732-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
     "netdynamics-mock",
@@ -12030,6 +12031,15 @@ target "netautor-mock" {
   context    = "../docker/netautor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netautor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netbilling-2732-mock" {
+  name       = "netbilling-2732-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netbilling-2732-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netbilling-2732-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
