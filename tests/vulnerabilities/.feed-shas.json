@@ -1485,6 +1485,7 @@
   "php/CVE-2018-17082.yaml": "7ce6458da83004d8721368c1336169b9e8850b029100eee2980c2445972e5039",
   "php/php-mail-function-injection.yaml": "3c8297b21438fb7a948178dc2a9829bef3e022784158b6ed27cdfa9cb13d7199",
   "phpaacms/phpaacms-id-sqli.yaml": "abf0358378ee975e1da5c1ddc7f3c945e0ed3d5588e0b548f7548df805af2f46",
+  "phpadsnew/CVE-2005-0791.yaml": "7d011a8f5f5cf13361b3d696c556253ccf9cbd6c709573c772f7564b1640efce",
   "phpalbum/phpalbum-cmd-phpinfo.yaml": "fd70e48a86b64881808b0c62a3fbdf1146d2cc4874c60a4364333c88a2a2c8a0",
   "phpbazar/CVE-2009-4221.yaml": "e76e8375df1be2acfd20ddfbd5fb5667301a5a6361f582edba9f3ad1c61d95d4",
   "phpbazar/CVE-2009-4222.yaml": "5e1bda6a34efff82471e6d6abeeab92edfb098c2b754c1b74a7a629c817c8a21",
