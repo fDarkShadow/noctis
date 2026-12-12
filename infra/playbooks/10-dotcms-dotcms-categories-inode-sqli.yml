@@ -1,0 +1,9 @@
+- name: "dotcms-categories-inode-sqli — dotcms"
+  hosts: dotcms_categories_inode_sqli
+  gather_facts: false
+  vars:
+    cve_id: "dotcms-categories-inode-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dotcms/dotcms-categories-inode-sqli.yaml"
+  roles:
+    - common_docker
