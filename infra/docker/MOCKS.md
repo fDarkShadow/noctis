@@ -648,6 +648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## burden-mock
 - burden/CVE-2013-7137
 
+## busybox-telnet-mock
+- busybox/unprotected-telnet-console
+
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 

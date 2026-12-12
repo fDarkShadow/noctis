@@ -206,6 +206,7 @@ group "default" {
     "bugtracker-net-mock",
     "bugzilla-mock",
     "burden-mock",
+    "busybox-telnet-mock",
     "butterfly-organizer-mock",
     "ca-arcserve-d2d-3011-mock",
     "ca-license-mock",
@@ -3981,6 +3982,15 @@ target "burden-mock" {
   context    = "../docker/burden-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/burden-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "busybox-telnet-mock" {
+  name       = "busybox-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/busybox-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/busybox-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
