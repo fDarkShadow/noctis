@@ -6059,6 +6059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-vwpresent-4570-mock
 - wordpress/CVE-2014-4570
 
+## wp-w3-total-cache-8724-mock
+- wordpress/CVE-2014-8724
+
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
 
