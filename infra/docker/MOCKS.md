@@ -2084,6 +2084,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## google-doc-embedder-4915-mock
 - wordpress/CVE-2012-4915
 
+## goollery-2246-mock
+- goollery/CVE-2004-2246
+
 ## gosmart-mock
 - gosmart/CVE-2004-1588
 - gosmart/CVE-2004-1589
@@ -3351,6 +3354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## muster-mock
 - muster/CVE-2011-4714
+
+## mvnforum-1183-mock
+- mvnforum/CVE-2005-1183
 
 ## mybackup-mock
 - mybackup/CVE-2009-4978
