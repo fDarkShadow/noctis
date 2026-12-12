@@ -8,6 +8,13 @@ DLSTATS_MODE:
   reflect  — (TN) page echoes the escaped request URL (UNION never evaluated; the literal
              expression appears, the computed value cannot).
 DLSTATS_DIR (default /dl_stats) is the install directory.
+
+CVE-2010-1497 (download_proc.php id reflected XSS) uses the same image:
+  vuln     — download_proc.php prints id unescaped.
+  patched  — download_proc.php prints id HTML-escaped.
+  echo     — (TN) every path prints the unescaped request query, like a reflector.
+  dropwit  — (TN) download_proc.php prints id unescaped, every other path drops the
+             connection without a reply (the feed's control request never answers).
 """
 import os
 import re
@@ -83,6 +90,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urllib.parse.urlsplit(self.path)
+        if MODE == "echo":
+            return self._send(200, "<html><body>Error for %s</body></html>" % urllib.parse.unquote(u.query))
+        if u.path == BASE + "/download_proc.php":
+            xid = urllib.parse.parse_qs(u.query, keep_blank_values=True).get("id", [""])[0]
+            shown = escape(xid) if MODE in ("patched", "reflect") else xid
+            return self._send(200, "<html><body><h3>dl_stats</h3>Download %s not found</body></html>" % shown)
+        if MODE == "dropwit":
+            self.close_connection = True
+            return
         if u.path != BASE + "/download.php":
             return self._send(404, "Not found")
         q = urllib.parse.parse_qs(u.query, keep_blank_values=True)
