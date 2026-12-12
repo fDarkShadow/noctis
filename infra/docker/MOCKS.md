@@ -5471,6 +5471,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-viewpoint-5169-mock
 - sonicwall-gms/CVE-2011-5169
 
+## sony-network-camera-default-credentials-mock
+- sony/network-camera-default-credentials
+
 ## sophos-utm-2046-mock
 - sophos-utm/CVE-2016-2046
 
