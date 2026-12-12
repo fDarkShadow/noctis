@@ -1961,6 +1961,7 @@ group "default" {
     "yaws-4495-mock",
     "yealink-mock",
     "yii2-mock",
+    "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
     "zabbix-4498-mock",
     "zabbix-mock",
@@ -19520,6 +19521,15 @@ target "yii2-mock" {
   context    = "../docker/yii2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yii2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "your-online-shop-6618-mock" {
+  name       = "your-online-shop-6618-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/your-online-shop-6618-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/your-online-shop-6618-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
