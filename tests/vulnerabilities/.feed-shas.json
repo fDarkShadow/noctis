@@ -1288,6 +1288,7 @@
   "netgear-routers/CVE-2017-5521.yaml": "8f03be0d7019fcbb845bcdf08e7211ef6aefa581dd5d55eadcfe859dd3d78ce5",
   "netgear-routers/CVE-2019-17373.yaml": "5d8197a205865f93d6f11c2a64b18802142c1b2cd87d5648c3eb21d8d074e0bd",
   "netgear-routers/CVE-2024-12847.yaml": "49a45966e56f895d8062a7e4e123cae86c82a699ec959e53cd7c5f364bf6ddb4",
+  "netgear-routers/n300-brs-auth-bypass.yaml": "238014f03b979faf0b502e54682df0a0b7bdc8dc3652078e3ef8fbfecbd3b808",
   "netgear-routers/soap-getinfo-password-disclosure.yaml": "6d142168ffb552d2bf02b6fbbed763728081cdcdaff5a50ec8b0d7fe4d3c3176",
   "netgear-wnap320/CVE-2016-1555.yaml": "d986c9f7642018677b4b503d426771953fd70cd199f4e95077d32bb486296d95",
   "netgear-wndap350/CVE-2024-6646.yaml": "3cdd469fd97550dfddaadd0cce5ba0aa81be4036504870c016e9689bdf37e620",

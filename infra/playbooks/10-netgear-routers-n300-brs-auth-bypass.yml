@@ -1,0 +1,10 @@
+---
+- name: "NETGEAR N300 authentication bypass"
+  hosts: ng_n300
+  gather_facts: false
+  vars:
+    cve_id: "n300-brs-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netgear-routers/n300-brs-auth-bypass.yaml"
+  roles:
+    - common_docker
