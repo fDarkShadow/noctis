@@ -1099,6 +1099,7 @@ group "default" {
     "microsoft-ssrs-mock",
     "miele-pst10-mock",
     "mikrotik-winbox-mock",
+    "milesight-default-credentials-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
     "mini-httpd-mock",
@@ -12079,6 +12080,15 @@ target "mikrotik-winbox-mock" {
   context    = "../docker/mikrotik-winbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mikrotik-winbox-mock:${variant}"]
+}
+
+target "milesight-default-credentials-mock" {
+  name       = "milesight-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/milesight-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/milesight-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "milesight-mock" {
