@@ -909,6 +909,7 @@ group "default" {
     "moxa-mxview-mock",
     "moxa-nport-mock",
     "mozilla-nss-sslv2-mock",
+    "mozilo-mock",
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
@@ -9869,6 +9870,15 @@ target "mozilla-nss-sslv2-mock" {
   context    = "../docker/mozilla-nss-sslv2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mozilla-nss-sslv2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mozilo-mock" {
+  name       = "mozilo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mozilo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mozilo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
