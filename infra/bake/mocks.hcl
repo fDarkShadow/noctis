@@ -1602,6 +1602,7 @@ group "default" {
     "vicidial-mock",
     "vicon-mock",
     "viewcvs-mock",
+    "viewvc-0736-mock",
     "viewvc-mock",
     "vigorconnect-mock",
     "viralator-mock",
@@ -16090,6 +16091,15 @@ target "viewcvs-mock" {
   context    = "../docker/viewcvs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/viewcvs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viewvc-0736-mock" {
+  name       = "viewvc-0736-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viewvc-0736-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viewvc-0736-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
