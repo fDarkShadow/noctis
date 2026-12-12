@@ -4950,6 +4950,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - generic-http/web-inf-dotslash-disclosure
 - generic-http/web-inf-slashdotdot-disclosure
 
+## web-inf-dot-mock
+- general/web-inf-dot-info-disclosure
+
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
 
@@ -5034,6 +5037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## websphere-mock
 - websphere/CVE-2015-7450
+
+## webspirs-mock
+- webspirs/CVE-2001-0211
 
 ## webtitan-mock
 - webtitan/CVE-2014-4306
@@ -5400,6 +5406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ziproxy-mock
 - ziproxy/CVE-2010-1513
+
+## zml-cgi-mock
+- zml-cgi/CVE-2001-1209
 
 ## zoneminder-mock
 - zoneminder/CVE-2016-10140

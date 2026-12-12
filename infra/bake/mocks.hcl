@@ -1576,6 +1576,7 @@ group "default" {
     "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
     "web-inf-disclosure-mock",
+    "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
     "web-shopper-mock",
     "webalbum-mock",
@@ -1604,6 +1605,7 @@ group "default" {
     "websense-triton-mock",
     "webshop-hun-mock",
     "websphere-mock",
+    "webspirs-mock",
     "webtitan-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
@@ -1721,6 +1723,7 @@ group "default" {
     "zimbra-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
+    "zml-cgi-mock",
     "zoneminder-mock",
     "zookeeper-mock",
     "zpanel-mock",
@@ -15792,6 +15795,15 @@ target "web-inf-disclosure-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "web-inf-dot-mock" {
+  name       = "web-inf-dot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-inf-dot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-inf-dot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "web-inf-doubleslash-mock" {
   name       = "web-inf-doubleslash-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16041,6 +16053,15 @@ target "websphere-mock" {
   context    = "../docker/websphere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/websphere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webspirs-mock" {
+  name       = "webspirs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webspirs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webspirs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17092,6 +17113,15 @@ target "ziproxy-mock" {
   context    = "../docker/ziproxy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ziproxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zml-cgi-mock" {
+  name       = "zml-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zml-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zml-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
