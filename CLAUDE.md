@@ -269,7 +269,14 @@ resp.body        string          ← response body as UTF-8
 resp.headers     map             ← response headers, keys lowercased
                                    e.g. resp.headers["x-powered-by"]
 resp.duration_ms u64             ← request sent → full body read (not just headers)
+resp.http_version string         ← "1.1" or "2" — protocol the reply came over
 ```
+
+`http_version: "2"` on the step forces HTTP/2 only: ALPN `h2` over TLS, prior knowledge
+over cleartext. The step fails (`on_failure`) when the server does not speak it, there is
+never a silent HTTP/1.1 fallback (the legacy OpenSSL retry is HTTP/1.1 only and is skipped).
+Default `"1.1"`. Header values go out verbatim (e.g. a raw `Range: bytes=0-,0-`); on h2
+names are lowercased on the wire.
 
 In `condition:` and `script` code, read a stored result with **dot notation**:
 `resp.status == 200`, `resp.headers["content-type"]`, `resp.body`. The engine does
