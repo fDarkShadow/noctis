@@ -1862,6 +1862,7 @@ group "default" {
     "wwwcount-mock",
     "x-news-mock",
     "x11-mock",
+    "x3cms-5255-mock",
     "xampp-webdav-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
@@ -18558,6 +18559,15 @@ target "x11-mock" {
   context    = "../docker/x11-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/x11-mock:${variant}"]
+}
+
+target "x3cms-5255-mock" {
+  name       = "x3cms-5255-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/x3cms-5255-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/x3cms-5255-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "xampp-webdav-mock" {
