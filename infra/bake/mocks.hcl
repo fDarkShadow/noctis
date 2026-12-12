@@ -1772,6 +1772,7 @@ group "default" {
     "wp-nmedia-conversation-3577-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
+    "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
     "wp-shop-styling-mock",
     "wp-simple-ads-manager-mock",
@@ -17676,6 +17677,15 @@ target "wp-photoracer-mock" {
   context    = "../docker/wp-photoracer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-photoracer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-rss-feed-reader-0740-mock" {
+  name       = "wp-rss-feed-reader-0740-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-rss-feed-reader-0740-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-rss-feed-reader-0740-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
