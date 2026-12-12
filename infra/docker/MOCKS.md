@@ -3743,6 +3743,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - phpwebgallery/CVE-2008-4591
 - phpwebgallery/CVE-2008-4702
 
+## phpweblog-mock
+- phpweblog/CVE-2005-0698
+
 ## phpwebthings-mock
 - phpwebthings/CVE-2006-6042
 - phpwebthings/forum-sqli

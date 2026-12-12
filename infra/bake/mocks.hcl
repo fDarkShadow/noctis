@@ -1195,6 +1195,7 @@ group "default" {
     "phpunit-mock",
     "phpunity-newsmanager-mock",
     "phpwebgallery-mock",
+    "phpweblog-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
     "phpx-mock",
@@ -12408,6 +12409,15 @@ target "phpwebgallery-mock" {
   context    = "../docker/phpwebgallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpwebgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpweblog-mock" {
+  name       = "phpweblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpweblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpweblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
