@@ -2117,6 +2117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
 
+## icinga-mock
+- icinga/CVE-2011-2179
+
 ## icingaweb2-mock
 - icingaweb2/CVE-2022-24716
 
