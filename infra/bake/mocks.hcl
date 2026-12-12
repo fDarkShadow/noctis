@@ -1134,6 +1134,7 @@ group "default" {
     "nette-mock",
     "netwave-mock",
     "netwin-webnews-mock",
+    "network-query-tool-1964-mock",
     "newscoop-1935-mock",
     "nextjs-mock",
     "nforum-mock",
@@ -12222,6 +12223,15 @@ target "netwin-webnews-mock" {
   context    = "../docker/netwin-webnews-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netwin-webnews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "network-query-tool-1964-mock" {
+  name       = "network-query-tool-1964-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/network-query-tool-1964-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/network-query-tool-1964-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
