@@ -5634,6 +5634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xoops-3822-mock
 - xoops/CVE-2011-3822
 
+## xoops-4565-mock
+- xoops/CVE-2011-4565
+
 ## xoops-celepar-mock
 - xoops/CVE-2009-4698
 - xoops/CVE-2009-4713

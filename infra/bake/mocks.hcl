@@ -1796,6 +1796,7 @@ group "default" {
     "xm-events-diary-mock",
     "xoda-mock",
     "xoops-3822-mock",
+    "xoops-4565-mock",
     "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
@@ -17883,6 +17884,15 @@ target "xoops-3822-mock" {
   context    = "../docker/xoops-3822-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-3822-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoops-4565-mock" {
+  name       = "xoops-4565-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoops-4565-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoops-4565-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
