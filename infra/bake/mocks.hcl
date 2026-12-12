@@ -984,6 +984,7 @@ group "default" {
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
     "logrover-mock",
+    "logsign-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -11020,6 +11021,15 @@ target "logrover-mock" {
   context    = "../docker/logrover-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logrover-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "logsign-mock" {
+  name       = "logsign-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logsign-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logsign-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

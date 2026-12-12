@@ -1097,6 +1097,7 @@
   "loganalyzer/CVE-2012-3790.yaml": "f4af67819eafea6b3e4056cd3b2db038bb5d3c82d039bdf983cdca5897f08643",
   "loganalyzer/CVE-2018-19877.yaml": "8a1ef99ef263e0d6b1144ff94bb67cb8c202077d009917ba82d062fcf29c540a",
   "logrover/CVE-2009-3532.yaml": "2a70903b5b7cc5061318a0f88cdf9939315899595ceec20a6bd157fe0aebb084",
+  "logsign/logsign-log-browser-command-injection.yaml": "88696b06452d093cec8e1325d2055f9110223a031d65d1bf61901a5d03cea074",
   "lotus-domino/CVE-2001-0009.yaml": "0cf5329f7552f81284c7e13aaea48bc1f1d090b689717fa916e00032927df9cb",
   "lotus-domino/CVE-2001-1567.yaml": "5da3ec07bf2b01ec655b39bd0ff155cca0411afe5b25734f36d62b6ef981f315",
   "lotus-domino/CVE-2005-3015.yaml": "85b73279ead8a3e5af7e1042a48f2f620010fd754c8018006fa5aa5284d25b18",

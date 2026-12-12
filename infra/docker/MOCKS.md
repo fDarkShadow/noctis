@@ -3080,6 +3080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logrover-mock
 - logrover/CVE-2009-3532
 
+## logsign-mock
+- logsign/logsign-log-browser-command-injection
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
