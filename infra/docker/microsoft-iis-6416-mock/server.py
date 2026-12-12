@@ -104,8 +104,10 @@ def serve_h2(sock):
                                 conn.max_outbound_frame_size)
                         if n <= 0:
                             sock.sendall(conn.data_to_send())
-                            for e2 in conn.receive_data(sock.recv(65535)):
-                                pass
+                            more = sock.recv(65535)
+                            if not more:
+                                return
+                            conn.receive_data(more)
                             continue
                         conn.send_data(ev.stream_id, body[sent:sent + n])
                         sent += n

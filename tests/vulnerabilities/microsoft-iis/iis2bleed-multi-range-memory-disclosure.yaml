@@ -65,6 +65,11 @@ steps:
     var_name: ctl
     var_value: {status: 0, headers: {}, body: ""}
 
+  - id: init-ev
+    action: set_var
+    var_name: ev
+    var_value: ""
+
   # Priming request: a plain HTTP/2 GET of a stock static file.
   - id: prime
     action: http_request
@@ -149,7 +154,7 @@ steps:
       finding:
         title: "Microsoft IIS HTTP.sys multi-range memory disclosure over HTTP/2 (IIS2Bleed, CVE-2026-145705)"
         description: "A stock static file asked over HTTP/2 with the header \"Range: bytes=0-,0-\" was answered with a 206 reply much larger than twice the file, while the same Range request for a missing path was not answered 206. HTTP.sys reads past the cached file and returns adjacent memory, which can include web.config and its machineKey, to an unauthenticated client (CVE-2026-145705)."
-        remediation: "Install the December 2026 Windows cumulative update that fixes HTTP.sys (separate from the .NET Framework update). Rotate the ASP.NET machineKey values of every site served by the host, since they may already have been read."
+        remediation: "Install the Microsoft security update for CVE-2026-145705 (HTTP.sys). Rotate the ASP.NET machineKey values of every site served by the host, since they may already have been read."
         confidence_delta: 0.45
         qod: 75
         evidence: "{{ev}}"
