@@ -949,6 +949,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## crushftp-mock
 - crushftp/CVE-2024-4040
 
+## cruxcms-2717-mock
+- cruxcms/CVE-2010-2717
+
 ## cslu-mock
 - cslu/CVE-2024-20439
 
