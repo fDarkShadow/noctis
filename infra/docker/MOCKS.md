@@ -5047,6 +5047,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viewcvs-mock
 - viewcvs/CVE-2002-0771
 
+## viewvc-0736-mock
+- viewvc/CVE-2010-0736
+
 ## viewvc-mock
 - viewvc/viewvc-per-root-authz-bypass
 
