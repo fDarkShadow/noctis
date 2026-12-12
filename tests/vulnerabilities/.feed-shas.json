@@ -737,7 +737,7 @@
   "idealbb/CVE-2004-2209.yaml": "206d45e5bf79e53ad2c892995857f9b684eaedcea08a9097ed8b635b8608bd1e",
   "igss/igss-dataserver-multiple-vulns.yaml": "a9a8fea6d6fda4b9e01393b4e7165f71bbe377d7bb1f6cba0c6b7a22fd57d827",
   "ike/CVE-2002-1623.yaml": "5d189aa7e61a7872aff89fa79864386deea5634be0aa6142e0e82eed44c68c8a",
-  "image-hosting-dpi/CVE-2009-4252.yaml": "dd55da4700abc245617347787d204914358da18f591a3f4d4028cc57d44080cb",
+  "image-hosting-dpi/CVE-2009-4252.yaml": "bd75011d8e178383a30f4fbeb0e22598a390988ca7072a10e2355ab9fb376991",
   "impresspages/CVE-2011-4932.yaml": "99f0d78ae69ca4e13795258a57fc74cf05468e2d1883fc6ec934ebe961befc14",
   "includer/CVE-2005-0689.yaml": "9132d003b5d5e722dd1347a476faa34a447f4684ef895d8a4996555896aac526",
   "inductive-automation-ignition/ignition-multiple-vulnerabilities.yaml": "5c24aa2255020d51be25567de32f3f0330899e6d3ee64d10df708442be60d49f",
