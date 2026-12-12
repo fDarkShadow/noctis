@@ -921,6 +921,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## contec-smart-home-mock
 - contec-smart-home/CVE-2018-9162
 
+## coppermine-4693-mock
+- coppermine/CVE-2010-4693
+
 ## corehttp-mock
 - corehttp/CVE-2009-3586
 
