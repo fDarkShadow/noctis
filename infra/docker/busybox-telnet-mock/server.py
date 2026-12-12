@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Unprotected BusyBox Telnet console (no login) on TCP 23.
 
-An embedded device whose Telnet service drops the client straight into a BusyBox shell. The mock speaks the
-same Telnet-style session: it proposes options (WILL ECHO, WILL SGA, DO TTYPE),
+An embedded device whose Telnet service drops the client straight into a BusyBox shell. The mock speaks a
+Telnet-style session: it proposes options (WILL ECHO, WILL SGA, DO TTYPE),
 shows a "# " prompt and runs a tiny subset of a POSIX shell: `cmd1;cmd2`,
 `echo` with $((a+b)) arithmetic expansion, and `id`.
 
@@ -11,7 +11,7 @@ BBTN_MODE
   wait     same shell, but nothing is printed until the client has answered
            the Telnet negotiation (IAC WONT/DONT ...).
   slow     same shell, no prompt on connect and every answer ~2 s late
-           (missed by the first reads, caught by the late read).
+           (caught by the command read).
   noarith  minimal shell without arithmetic expansion: `echo` prints its
            argument as is, `id` works -> QoD 75 (id output only).
   patched  a normal Telnet service that asks for a login and refuses everything.

@@ -25,7 +25,7 @@
 # Nothing is changed on the device: only `echo` and `id` run.
 # category: rce (OS command execution) + `intrusive` so scans can exclude it.
 uid: 97367090-b305-4d8d-b442-5c4407b3201a
-name: "Unprotected Telnet console gives a shell without login (BusyBox)"
+name: "Unprotected Telnet console gives a shell without login"
 description: |
   Checks Telnet services for a console that gives a command shell without any login, the typical
   state of an embedded BusyBox device with its Telnet service left unprotected. The check opens a
