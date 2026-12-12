@@ -1745,6 +1745,7 @@ group "default" {
     "wd-mycloud-17560-mock",
     "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
+    "wd-mynet-5006-mock",
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
@@ -17511,6 +17512,15 @@ target "wd-mycloud-mock" {
   context    = "../docker/wd-mycloud-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mynet-5006-mock" {
+  name       = "wd-mynet-5006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mynet-5006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mynet-5006-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
