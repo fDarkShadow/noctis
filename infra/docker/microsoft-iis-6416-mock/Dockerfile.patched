@@ -1,0 +1,4 @@
+FROM noctis/py-mock-base:latest
+RUN pip install --no-cache-dir h2==4.4.1
+COPY server.py /app/server.py
+ENV IIS_MODE=patched

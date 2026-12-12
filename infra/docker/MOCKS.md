@@ -3054,6 +3054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-1717-mock
 - microsoft-iis/CVE-2002-1717
 
+## microsoft-iis-6416-mock
+- microsoft-iis/iis2bleed-multi-range-memory-disclosure
+
 ## microsoft-iis-7269-mock
 - microsoft-iis/CVE-2017-7269
 
@@ -5792,6 +5795,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
 
+## wordpress-4527-mock
+- wordpress/CVE-2014-4527
+
 ## wordpress-4747-mock
 - wordpress/CVE-2010-4747
 
@@ -5815,6 +5821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
+
+## wordpress-garagesale-4532-mock
+- wordpress/CVE-2014-4532
 
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
@@ -5869,6 +5878,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
+
+## wp-bradesco-5916-mock
+- wordpress/CVE-2013-5916
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
@@ -5930,6 +5942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-html5-mp3-9177-mock
 - wordpress/CVE-2014-9177
 
+## wp-keyword-strategy-4537-mock
+- wp-keyword-strategy/CVE-2014-4537
+
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
 
@@ -5960,8 +5975,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-shop-styling-mock
 - wordpress/CVE-2013-0724
 
+## wp-sicaptcha-5190-mock
+- wordpress/CVE-2014-5190
+
 ## wp-simple-ads-manager-mock
 - wordpress/CVE-2015-2824
+
+## wp-social-login-4576-mock
+- wordpress/CVE-2014-4576
 
 ## wp-social-network-tabs-20555-mock
 - wordpress/CVE-2018-20555
