@@ -484,6 +484,7 @@
   "ecava-integraxor/CVE-2010-4598.yaml": "98f9edaeb89ab04b72ce1d1d857a7cab4a55fc6b9bb2fe58f98d03753f597552",
   "eclime/CVE-2010-4851.yaml": "38fef0de7974dcfdfc07317e4727a8f9eb1067f3b942846c71bbc9a1e563f400",
   "eclime/CVE-2010-4852.yaml": "9597cdc2617523c7b0f05054a1fa2cc3c0a1007956e9466270f3decc2574ecd8",
+  "eclipse-ide/CVE-2008-7271.yaml": "8b38fdb0828b0be56d334cb0c0b58c4ca7ef4088b54799c4f773c7712ae0fba0",
   "edimax/CVE-2004-1791.yaml": "8df5ba45dfdd75c01f1205f8b7b20b52c25b2502ae47d6c15a93392a2162bf08",
   "editeurscripts/CVE-2008-6868.yaml": "0b1e73cb5b8c76e5c0c1f4f589d7942644e8d37923fae2efab3223780b7faa5d",
   "edutrac/CVE-2013-7097.yaml": "ff8eedfb0f339802ae931706aa27e6f875765f08ac8fc26eaace998bc7cbb7fa",

@@ -451,6 +451,7 @@ group "default" {
     "easycafe-mock",
     "ecava-integraxor-mock",
     "eclime-mock",
+    "eclipse-help-7271-mock",
     "edimax-router-mock",
     "editeurscripts-mock",
     "edutrac-mock",
@@ -5842,6 +5843,15 @@ target "eclime-mock" {
   context    = "../docker/eclime-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eclime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eclipse-help-7271-mock" {
+  name       = "eclipse-help-7271-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eclipse-help-7271-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eclipse-help-7271-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
