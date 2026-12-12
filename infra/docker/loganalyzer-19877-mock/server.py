@@ -4,7 +4,7 @@
 LOGANALYZER19877_MODE:
   vuln     <dir>/login.php prints referer unencoded in a hidden login form field
   patched  referer is HTML-encoded
-  echo     honeypot: every path prints every query value unencoded, with a LogAnalyzer mention
+  echo     honeypot: every path prints every query parameter as an unencoded hidden field, with a LogAnalyzer mention
 LOGANALYZER19877_DIR: install folder, default "" (web root); other paths answer 404 (echo answers everywhere).
 """
 import html
@@ -34,7 +34,8 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         params = dict(parse_qsl(parts.query, keep_blank_values=True))
         if MODE == "echo":
-            self._send(200, "<html><body><h1>Adiscon LogAnalyzer</h1>%s</body></html>" % " ".join(params.values()))
+            fields = "".join('<input type="hidden" name="%s" value="%s">' % (k, v) for k, v in params.items())
+            self._send(200, "<html><body><h1>Adiscon LogAnalyzer</h1><form>%s</form></body></html>" % fields)
             return
         if parts.path != DIR + "/login.php":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
