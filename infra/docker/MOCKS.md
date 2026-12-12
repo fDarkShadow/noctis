@@ -2930,6 +2930,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotus-domino-1567-mock
 - lotus-domino/CVE-2001-1567
 
+## lotus-domino-3015-mock
+- lotus-domino/CVE-2005-3015
+
 ## lotus-domino-3154-mock
 - lotus-domino/domino-domcfg-exposure
 
