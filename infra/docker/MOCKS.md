@@ -4758,6 +4758,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pineapp-testli-mock
 - pineapp/pineapp-test-li-connection-rce
 
+## ping-asp-exposed-mock
+- ping-asp/ping-asp-exposed
+
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
 

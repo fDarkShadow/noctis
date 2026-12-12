@@ -1528,6 +1528,7 @@ group "default" {
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
     "pineapp-testli-mock",
+    "ping-asp-exposed-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
     "pivotx-0772-mock",
@@ -15944,6 +15945,15 @@ target "pineapp-testli-mock" {
   context    = "../docker/pineapp-testli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pineapp-testli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ping-asp-exposed-mock" {
+  name       = "ping-asp-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ping-asp-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ping-asp-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
