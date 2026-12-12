@@ -1,0 +1,9 @@
+- name: "geovision-ip-camera-psia-exposure — geovision"
+  hosts: geovision_ip_camera_psia_exposure
+  gather_facts: false
+  vars:
+    cve_id: "geovision-ip-camera-psia-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/geovision/geovision-ip-camera-psia-exposure.yaml"
+  roles:
+    - common_docker
