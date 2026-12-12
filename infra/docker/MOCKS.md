@@ -5566,6 +5566,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikiwebhelp-mock
 - wikiwebhelp/CVE-2010-4970
 
+## wikkawiki-5586-mock
+- wikkawiki/CVE-2013-5586
+
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
 
