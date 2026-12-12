@@ -1564,6 +1564,7 @@ group "default" {
     "symantec-epm-mock",
     "symantec-message-filter-mock",
     "symantec-sepm-mock",
+    "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
     "synology-6955-mock",
@@ -15869,6 +15870,15 @@ target "symantec-sepm-mock" {
   context    = "../docker/symantec-sepm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-sepm-mock:${variant}"]
+}
+
+target "symantec-web-gateway-0296-mock" {
+  name       = "symantec-web-gateway-0296-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-web-gateway-0296-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-web-gateway-0296-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "symantec-web-gateway-mock" {
