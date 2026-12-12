@@ -1521,6 +1521,7 @@ group "default" {
     "pmwiki-4748-mock",
     "pmwiki-mock",
     "poll-it-mock",
+    "polycom-hdx-telnet-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
     "poprelayd-mock",
@@ -15837,6 +15838,15 @@ target "poll-it-mock" {
   context    = "../docker/poll-it-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/poll-it-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "polycom-hdx-telnet-mock" {
+  name       = "polycom-hdx-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/polycom-hdx-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/polycom-hdx-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
