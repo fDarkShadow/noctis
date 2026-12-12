@@ -4860,6 +4860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seportal-mock
 - seportal/CVE-2008-5191
 
+## serendipity-2525-mock
+- serendipity/CVE-2004-2525
+
 ## serendipity-2762-mock
 - serendipity/CVE-2012-2762
 

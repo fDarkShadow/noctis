@@ -1554,6 +1554,7 @@ group "default" {
     "seo-panel-4331-mock",
     "seowonintech-mock",
     "seportal-mock",
+    "serendipity-2525-mock",
     "serendipity-2762-mock",
     "serendipity-mock",
     "servicenow-fileread-mock",
@@ -15997,6 +15998,15 @@ target "seportal-mock" {
   context    = "../docker/seportal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seportal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serendipity-2525-mock" {
+  name       = "serendipity-2525-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serendipity-2525-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serendipity-2525-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
