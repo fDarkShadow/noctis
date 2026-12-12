@@ -1864,6 +1864,7 @@ group "default" {
     "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-mock",
+    "wackowiki-2624-mock",
     "wago-758-mock",
     "wago-telnet-mock",
     "wampserver-mock",
@@ -18756,6 +18757,15 @@ target "w-agora-mock" {
   context    = "../docker/w-agora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/w-agora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wackowiki-2624-mock" {
+  name       = "wackowiki-2624-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wackowiki-2624-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wackowiki-2624-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
