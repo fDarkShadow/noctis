@@ -444,6 +444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axigen-3459-mock
 - axigen/CVE-2010-3459
 
+## axis-camera-8256-mock
+- axis-camera/CVE-2015-8256
+
 ## axis-camera-mock
 - axis-camera/axis-camera-srv-auth-bypass
 
@@ -4942,6 +4945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-viewpoint-5169-mock
 - sonicwall-gms/CVE-2011-5169
 
+## sophos-utm-2046-mock
+- sophos-utm/CVE-2016-2046
+
 ## sophos-utm-25223-mock
 - sophos-utm/CVE-2020-25223
 
@@ -4975,6 +4981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## splunk-8301-mock
 - splunk/CVE-2014-8301
+
+## splunk-8380-mock
+- splunk/CVE-2014-8380
 
 ## splunk-mock
 - splunk/splunk-multiple-vuln
@@ -5929,6 +5938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
+
+## wordpress-photocrati-100016-mock
+- wordpress/CVE-2014-100016
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469

@@ -140,6 +140,7 @@ group "default" {
     "awstats-totals-mock",
     "axdcms-mock",
     "axigen-3459-mock",
+    "axis-camera-8256-mock",
     "axis-camera-mock",
     "axis2-mock",
     "ba-systems-mock",
@@ -1579,6 +1580,7 @@ group "default" {
     "sonicwall-sra-mock",
     "sonicwall-sslvpn-mock",
     "sonicwall-viewpoint-5169-mock",
+    "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
     "spamass-milter-mock",
@@ -1590,6 +1592,7 @@ group "default" {
     "spip-mock",
     "splunk-5198-mock",
     "splunk-8301-mock",
+    "splunk-8380-mock",
     "splunk-mock",
     "splunk-pg-mock",
     "spring-cloud-function-mock",
@@ -1896,6 +1899,7 @@ group "default" {
     "wordpress-garagesale-4532-mock",
     "wordpress-ghost-mock",
     "wordpress-nospampti-mock",
+    "wordpress-photocrati-100016-mock",
     "wordpress-pma-mod-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-sagepay-4549-mock",
@@ -3286,6 +3290,15 @@ target "axigen-3459-mock" {
   context    = "../docker/axigen-3459-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axigen-3459-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axis-camera-8256-mock" {
+  name       = "axis-camera-8256-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis-camera-8256-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis-camera-8256-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16150,6 +16163,15 @@ target "sonicwall-viewpoint-5169-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sophos-utm-2046-mock" {
+  name       = "sophos-utm-2046-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-utm-2046-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-utm-2046-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sophos-utm-25223-mock" {
   name       = "sophos-utm-25223-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16245,6 +16267,15 @@ target "splunk-8301-mock" {
   context    = "../docker/splunk-8301-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/splunk-8301-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "splunk-8380-mock" {
+  name       = "splunk-8380-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/splunk-8380-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/splunk-8380-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18984,6 +19015,15 @@ target "wordpress-nospampti-mock" {
   context    = "../docker/wordpress-nospampti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-nospampti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-photocrati-100016-mock" {
+  name       = "wordpress-photocrati-100016-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-photocrati-100016-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-photocrati-100016-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
