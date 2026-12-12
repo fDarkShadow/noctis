@@ -513,6 +513,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bblog-mock
 - bblog/CVE-2004-1570
 
+## belkin-2307-mock
+- belkin/belkin-2307-unprotected-console
+
 ## belkin-mock
 - belkin/CVE-2014-2962
 

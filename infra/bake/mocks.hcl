@@ -162,6 +162,7 @@ group "default" {
     "barracuda-mock",
     "basilix-mock",
     "bblog-mock",
+    "belkin-2307-mock",
     "belkin-mock",
     "berta-cms-mock",
     "beward-mock",
@@ -3600,6 +3601,15 @@ target "bblog-mock" {
   context    = "../docker/bblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "belkin-2307-mock" {
+  name       = "belkin-2307-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/belkin-2307-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/belkin-2307-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
