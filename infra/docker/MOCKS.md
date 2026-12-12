@@ -4185,6 +4185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## orbis-cms-mock
 - orbis-cms/CVE-2010-2669
 
+## orientdb-default-creds-mock
+- orientdb/orientdb-default-credentials
+
 ## orion-4493-mock
 - orion/CVE-2009-4493
 
