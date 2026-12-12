@@ -2,7 +2,7 @@
 """NPM-V web interface mock (unauthenticated /userinfo and /userlistinfo, version <= 2.4.1).
 
 NPMV_MODE: vuln (user list and records served without login) | patched (login redirect on both) |
-blanket (honeypot: every request answers with a record that has a password field)
+blanket (honeypot: the user page is served, every other request answers with a record that has a password field)
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -31,10 +31,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parts = urlsplit(self.path)
-        if MODE == "blanket":
-            self._send(200, "admin?NOCTISsecret1?1?")
-        elif parts.path == "/user/user.html":
+        if parts.path == "/user/user.html":
             self._send(200, PAGE)
+        elif MODE == "blanket":
+            self._send(200, "admin?NOCTISsecret1?1?")
         elif parts.path in ("/userinfo", "/userlistinfo") and MODE == "vuln":
             if parts.path == "/userinfo":
                 self._send(200, "?".join(USERS) + "?")
