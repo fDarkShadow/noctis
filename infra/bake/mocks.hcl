@@ -1058,6 +1058,7 @@ group "default" {
     "monkey-httpd-mock",
     "monster-top-list-mock",
     "moodle-1711-mock",
+    "moodle-1978-mock",
     "moodle-mock",
     "movabletype-mock",
     "moveit-mock",
@@ -11562,6 +11563,15 @@ target "moodle-1711-mock" {
   context    = "../docker/moodle-1711-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moodle-1711-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moodle-1978-mock" {
+  name       = "moodle-1978-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-1978-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-1978-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
