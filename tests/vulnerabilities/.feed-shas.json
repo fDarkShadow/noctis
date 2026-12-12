@@ -1587,6 +1587,7 @@
   "sglmerchant/CVE-2001-1019.yaml": "9f98b756fedfb02a065ffd61afbcfd375053b8849cc1510381cc15810cc4189a",
   "sgx-sp/CVE-2010-3926.yaml": "f16b4eac1e6e6a7755de2acbe2e9229130e4ae232e430e2be8b51bab52dd8742",
   "shareaza/CVE-2008-7164.yaml": "00087c5cf41b76c985627b0a599ee24b69ac98a2e9730cc39c12c51ded4c7f66",
+  "sharepoint/CVE-2010-0817.yaml": "3c812c5b4ef19debad200182fb3eceffb34d6ade57b9241e9275cde6063ab085",
   "shellshock/CVE-2014-6271.yaml": "c3e43962cfa6262e4d16a0a1008470dd431f20c9d80d2f1ce560e4a5e58cc7d2",
   "shopplus/CVE-2001-0992.yaml": "7c64dae305c41627ecf1ed05a154cb1378ed80d381eb103d111f6bb48f717072",
   "sielco-winlog/winlog-runtime-multiple-vulns.yaml": "8c6eb92c2ee00da4b5cb0f6afe3525bfbe62f0a620f7c0064e11518c6ac7441e",
