@@ -1,0 +1,136 @@
+# Ceragon IP-10 / FibeAir — web management authentication bypass
+#
+# The Ceragon FibeAir IP-10 web management serves its administration pages (Users & Groups, with "Add
+# User") to any request carrying the static session cookie ALBATROSS=0-4-11, with no login.
+#
+# Detection (QoD 75):
+#   1. GET / is the management front page: "Web Management" and "./responder.fcgi".
+#   2. For each of the four documented responder.fcgi URLs, GET with the cookie ALBATROSS=0-4-11 must
+#      return 200 with "Add User" and "System up time".
+#   3. Control: the same URL without the cookie must NOT return "Add User", so servers that answer the
+#      page to everybody are not reported.
+# Read-only: GET requests only.
+#
+# No CVE is assigned.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_ceragon_fibeair_auth_bypass_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the no-cookie control.
+uid: 3a03a722-f69c-4196-9dd1-add9557f34dd
+name: "Ceragon IP-10 web management authentication bypass"
+description: |
+  The Ceragon FibeAir IP-10 web management accepts the fixed session cookie ALBATROSS=0-4-11 and serves
+  its administration pages, such as Users & Groups, without a login. The check reads the management front
+  page, then requests the documented responder.fcgi pages with that cookie and reports the device when one
+  shows the "Add User" form and the system uptime. The same request without the cookie must not return the
+  page, so a server that serves it to everybody is not reported.
+cves: []
+severity: critical
+category: auth-bypass
+confidence_base: 0.30
+tags: [ceragon, fibeair, ip-10, auth-bypass, cookie, http]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL 2016/gb_ceragon_fibeair_auth_bypass_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: null}
+
+  - id: init-found
+    action: set_var
+    var_name: found
+    var_value: false
+
+  - id: front
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: front
+
+  - id: front-check
+    action: script
+    code: |
+      let b = if type_of(front.body) == "string" { front.body } else { "" };
+      front.status == 200 && stridx(b, "Web Management") >= 0 && stridx(b, "./responder.fcgi") >= 0
+    store_as: gate
+
+  # ------------------------------------------- one iteration per documented page
+  - id: init-probe
+    action: set_var
+    loop:
+      over:
+        - "/responder.fcgi1?winid=106&winname=Users%20%26%20Groups&slot=1&mainslot=1"
+        - "/responder.fcgi1?winid=109&winname=Users%20%26%20Groups&slot=1&mainslot=1"
+        - "/responder.fcgi1?winid=103&winname=Users%20%26%20Groups&slot=1&mainslot=1"
+        - "/responder.fcgi0?winid=89&winname=Users%20%26%20Groups&slot=0"
+      var: u
+    var_name: probe
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{u}}"
+    headers:
+      Cookie: "ALBATROSS=0-4-11"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gate == true"
+    store_as: probe
+
+  - id: probe-check
+    action: script
+    condition: "gate == true"
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      probe.status == 200 && stridx(b, "Add User") >= 0 && stridx(b, "System up time") >= 0
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{u}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gate == true && hit == true"
+    store_as: ctl
+
+  - id: control-check
+    action: script
+    condition: "gate == true && hit == true"
+    code: |
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      ctl.status > 0 && stridx(c, "Add User") < 0
+    store_as: rejected
+
+  - id: report
+    action: match
+    source: probe.status
+    pattern: "^200$"
+    condition: "gate == true && hit == true && rejected == true"
+    on_match:
+      finding:
+        title: "Ceragon IP-10 web management authentication bypass"
+        description: "The management page {{u}} was returned with the Users & Groups form and the system uptime when the cookie ALBATROSS=0-4-11 was sent, while the same request without the cookie did not return it."
+        remediation: "Install a firmware update that removes the static session cookie and restrict the management interface to a trusted network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{u}} with the cookie ALBATROSS=0-4-11 returned 'Add User' and 'System up time'; the request without the cookie did not"
+      stop: true

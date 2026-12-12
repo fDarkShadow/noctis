@@ -213,6 +213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alt-n-webadmin-mock
 - alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
 
+## alya-cgi-backdoor-mock
+- rootkit-backdoors/alya-cgi-backdoor
+
 ## amcrest-12984-mock
 - amcrest/CVE-2024-12984
 
@@ -535,6 +538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beanshell-http-mock
 - beanshell/beanshell-remote-session-http
 
+## beanshell-server-mock
+- beanshell/beanshell-remote-server-rce
+
 ## beanshell-telnet-mock
 - beanshell/beanshell-remote-shell-telnet
 
@@ -759,6 +765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## centrestack-mock
 - centrestack/CVE-2025-30406
+
+## ceragon-fibeair-mock
+- ceragon/ceragon-fibeair-auth-bypass
 
 ## cgi-irc-0050-mock
 - cgi-irc/CVE-2011-0050
@@ -1376,6 +1385,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir816-17507-mock
 - dlink-dir8xx/CVE-2019-17507
 
+## dlink-dir816-4190-mock
+- dlink-dir8xx/dlink-dir816-systemcommand-injection
+
 ## dlink-dir823g-mock
 - dlink-dir8xx/CVE-2023-26613
 
@@ -1786,6 +1798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exhibit-engine-mock
 - exhibit-engine/CVE-2006-7184
+
+## exodus-spyware-mock
+- exodus/exodus-android-spyware
 
 ## exophpdesk-mock
 - exophpdesk/CVE-2011-3736
@@ -4249,6 +4264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
 
+## orange-livebox-default-mock
+- orange-livebox/orange-livebox-default-credentials
+
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
 
@@ -4758,6 +4776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pineapp-testli-mock
 - pineapp/pineapp-test-li-connection-rce
 
+## ping-asp-exposed-mock
+- ping-asp/ping-asp-exposed
+
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
 
@@ -4837,6 +4858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## portainer-mock
 - portainer/CVE-2018-19367
+
+## portainer-noauth-mock
+- portainer/portainer-ui-no-auth
 
 ## posh-mock
 - posh/CVE-2014-2211
@@ -6276,6 +6300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vnc-mock
 - general/vnc-no-auth
+
+## vpasswd-cgi-mock
+- vpasswd-cgi/vpasswd-cgi-exposed
 
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523

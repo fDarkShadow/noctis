@@ -1,0 +1,10 @@
+---
+- name: "beanshell-remote-server-rce — BeanShell remote server mode unauthenticated code execution"
+  hosts: beanshell_remote_server_rce
+  gather_facts: false
+  vars:
+    cve_id: "beanshell-remote-server-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/beanshell/beanshell-remote-server-rce.yaml"
+  roles:
+    - common_docker
