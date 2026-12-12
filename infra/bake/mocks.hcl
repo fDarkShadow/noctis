@@ -732,6 +732,7 @@ group "default" {
     "infoblox-netmri-mock",
     "infusionsoft-gravityforms-mock",
     "ingress-nginx-mock",
+    "instantforum-9468-mock",
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
@@ -8564,6 +8565,15 @@ target "ingress-nginx-mock" {
   context    = "../docker/ingress-nginx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ingress-nginx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "instantforum-9468-mock" {
+  name       = "instantforum-9468-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/instantforum-9468-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/instantforum-9468-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
