@@ -783,6 +783,7 @@ group "default" {
     "kibana-mock",
     "kimai-mock",
     "kloxo-mock",
+    "kodak-insite-1427-mock",
     "kodi-mock",
     "koha-mock",
     "kolibri-mock",
@@ -8814,6 +8815,15 @@ target "kloxo-mock" {
   context    = "../docker/kloxo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kloxo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kodak-insite-1427-mock" {
+  name       = "kodak-insite-1427-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kodak-insite-1427-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kodak-insite-1427-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
