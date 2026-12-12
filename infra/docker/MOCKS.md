@@ -2083,6 +2083,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ganglia-6395-mock
 - ganglia/CVE-2013-6395
 
+## garrettcom-getsysteminformation-mock
+- garrettcom/garrettcom-getsysteminformation-auth-bypass
+
 ## gate-one-mock
 - gate-one/CVE-2020-35736
 
@@ -4925,6 +4928,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
+## raritan-poweriq-secret-token-mock
+- raritan-poweriq/raritan-poweriq-rails-secret-token
+
 ## rcblog-mock
 - rcblog/rcblog-post-traversal
 
@@ -5136,6 +5142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sendmail/CVE-1999-0145
 - sendmail/sendmail-mail-relay
 
+## sennet-datalogger-mock
+- sennet/sennet-datalogger-unauth-root-shell
+
 ## sentinel-6534-mock
 - novell-sentinel/CVE-2012-6534
 
@@ -5212,6 +5221,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shopplus-mock
 - shopplus/CVE-2001-0992
+
+## sicunet-lfi-mock
+- sicunet-access-controller/sicunet-access-controller-file-read
 
 ## siedle-door-controller-mock
 - siedle/door-controller-default-credentials

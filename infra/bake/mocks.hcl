@@ -661,6 +661,7 @@ group "default" {
     "ganglia-0275-mock",
     "ganglia-3448-mock",
     "ganglia-6395-mock",
+    "garrettcom-getsysteminformation-mock",
     "gate-one-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
@@ -1580,6 +1581,7 @@ group "default" {
     "rails-3224-mock",
     "rails-mock",
     "raritan-poweriq-mock",
+    "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
     "rconfig-mock",
     "rconfig-sqli-mock",
@@ -1644,6 +1646,7 @@ group "default" {
     "semantic-mediawiki-1212-mock",
     "sendcard-mock",
     "sendmail-mock",
+    "sennet-datalogger-mock",
     "sentinel-6534-mock",
     "seo-panel-4331-mock",
     "seowonintech-mock",
@@ -1669,6 +1672,7 @@ group "default" {
     "sharp-mx-m850-mock",
     "shellshock-mock",
     "shopplus-mock",
+    "sicunet-lfi-mock",
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
     "siemens-climatix-4174-mock",
@@ -8157,6 +8161,15 @@ target "ganglia-6395-mock" {
   context    = "../docker/ganglia-6395-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ganglia-6395-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "garrettcom-getsysteminformation-mock" {
+  name       = "garrettcom-getsysteminformation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/garrettcom-getsysteminformation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/garrettcom-getsysteminformation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16367,6 +16380,15 @@ target "raritan-poweriq-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raritan-poweriq-secret-token-mock" {
+  name       = "raritan-poweriq-secret-token-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raritan-poweriq-secret-token-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raritan-poweriq-secret-token-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rcblog-mock" {
   name       = "rcblog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16937,6 +16959,15 @@ target "sendmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sennet-datalogger-mock" {
+  name       = "sennet-datalogger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sennet-datalogger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sennet-datalogger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sentinel-6534-mock" {
   name       = "sentinel-6534-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17156,6 +17187,15 @@ target "shopplus-mock" {
   context    = "../docker/shopplus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shopplus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sicunet-lfi-mock" {
+  name       = "sicunet-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sicunet-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sicunet-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
