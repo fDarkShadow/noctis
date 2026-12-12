@@ -2064,6 +2064,7 @@ group "default" {
     "xwiki-mock",
     "xzeres-442sr-mock",
     "yabb-mock",
+    "yacy-2651-mock",
     "yap-blog-mock",
     "yapig-mock",
     "yawcam-mock",
@@ -20557,6 +20558,15 @@ target "yabb-mock" {
   context    = "../docker/yabb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yabb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yacy-2651-mock" {
+  name       = "yacy-2651-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yacy-2651-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yacy-2651-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
