@@ -1,0 +1,10 @@
+---
+- name: "nexxt-router-cookie-auth-bypass — NEXXT router cookie authentication bypass"
+  hosts: nexxt_router
+  gather_facts: false
+  vars:
+    cve_id: "nexxt-router-cookie-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nexxt/nexxt-router-cookie-auth-bypass.yaml"
+  roles:
+    - common_docker

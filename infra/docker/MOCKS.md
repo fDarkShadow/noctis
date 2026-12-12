@@ -3775,6 +3775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nextjs-mock
 - nextjs/CVE-2025-29927
 
+## nexxt-router-mock
+- nexxt/nexxt-router-cookie-auth-bypass
+
 ## nforum-mock
 - nforum/CVE-2009-0882
 
