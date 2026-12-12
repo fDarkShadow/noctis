@@ -1,0 +1,9 @@
+- name: "pineapp-livelog-command-injection — pineapp"
+  hosts: pineapp_livelog_command_injection
+  gather_facts: false
+  vars:
+    cve_id: "pineapp-livelog-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pineapp/pineapp-livelog-command-injection.yaml"
+  roles:
+    - common_docker
