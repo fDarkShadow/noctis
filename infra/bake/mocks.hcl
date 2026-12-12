@@ -1620,6 +1620,7 @@ group "default" {
     "w-agora-mock",
     "wago-758-mock",
     "wago-telnet-mock",
+    "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
     "wd-mybooklive-mock",
@@ -16245,6 +16246,15 @@ target "wago-telnet-mock" {
   context    = "../docker/wago-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wago-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wampserver-mock" {
+  name       = "wampserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wampserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wampserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
