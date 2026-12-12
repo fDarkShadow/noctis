@@ -3016,6 +3016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netatalk-mock
 - netatalk/CVE-2018-1160
 
+## netautor-mock
+- netautor/CVE-2010-3489
+
 ## netdecision-1464-mock
 - netdecision/CVE-2012-1464
 
