@@ -4,9 +4,11 @@
 SITECORE100004_MODE:
   vuln     the login page prints xmlcontrol unencoded into the body tag
   patched  only a known control name is accepted; anything else is ignored
+  encoded  the value is HTML-encoded and shown as text (still contains the value, but no live tag)
   echo     honeypot: prints every query value unencoded
 SITECORE100004_DIR: install path, default ""; other paths answer 404.
 """
+import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qsl, urlsplit
@@ -39,7 +41,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, "<html><body>Login %s</body></html>" % " ".join(params.values()))
             return
         val = params.get("xmlcontrol", "")
-        if MODE != "vuln":
+        if MODE == "encoded":
+            self._send(200, "<html><head><title>Sitecore Login</title></head><body><p>Unknown control %s</p></body></html>" % html.escape(val))
+            return
+        if MODE == "patched":
             val = val if val in ("body", "login") else "body"
         self._send(200, "<html><head><title>Sitecore Login</title></head><%s><form>Login</form></body></html>" % (val or "body"))
 
