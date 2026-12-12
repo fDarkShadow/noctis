@@ -1019,6 +1019,7 @@ group "default" {
     "music-daemon-mock",
     "muster-mock",
     "mybackup-mock",
+    "mybb-1840-mock",
     "mybb-4522-mock",
     "mybb-4569-mock",
     "mybb-5277-mock",
@@ -11064,6 +11065,15 @@ target "mybackup-mock" {
   context    = "../docker/mybackup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybackup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-1840-mock" {
+  name       = "mybb-1840-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-1840-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-1840-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
