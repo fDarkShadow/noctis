@@ -1453,6 +1453,7 @@ group "default" {
     "simpleid-mock",
     "simpnews-mock",
     "sinecms-mock",
+    "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
@@ -14866,6 +14867,15 @@ target "sinecms-mock" {
   context    = "../docker/sinecms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sinecms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sit-2235-mock" {
+  name       = "sit-2235-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-2235-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-2235-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

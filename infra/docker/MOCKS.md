@@ -4559,6 +4559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sinecms-mock
 - sinecms/CVE-2008-7163
 
+## sit-2235-mock
+- support-incident-tracker/CVE-2012-2235
+
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
 
