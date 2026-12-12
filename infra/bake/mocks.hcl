@@ -1173,6 +1173,7 @@ group "default" {
     "oscss-mock",
     "osticket-14396-mock",
     "osticket-mock",
+    "otrs-2524-mock",
     "otrs-3894-mock",
     "otrs-faq-mock",
     "outreach-project-tool-mock",
@@ -12390,6 +12391,15 @@ target "osticket-mock" {
   context    = "../docker/osticket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/osticket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "otrs-2524-mock" {
+  name       = "otrs-2524-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/otrs-2524-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/otrs-2524-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
