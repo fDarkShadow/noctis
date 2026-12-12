@@ -1553,6 +1553,7 @@ group "default" {
     "poprelayd-mock",
     "poptop-pptpd-mock",
     "portainer-mock",
+    "portainer-noauth-mock",
     "posh-mock",
     "postgres-mock",
     "postgresql-trust-mock",
@@ -16167,6 +16168,15 @@ target "portainer-mock" {
   context    = "../docker/portainer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/portainer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "portainer-noauth-mock" {
+  name       = "portainer-noauth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/portainer-noauth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/portainer-noauth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
