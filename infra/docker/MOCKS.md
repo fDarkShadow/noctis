@@ -2998,6 +2998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nessus-mock
 - nessus/CVE-2014-4980
 
+## netart-car-portal-mock
+- netart-car-portal/CVE-2010-3418
+
 ## netartmedia-websiteadmin-mock
 - netartmedia-websiteadmin/CVE-2010-3688
 

@@ -1072,6 +1072,7 @@
   "navis-webaccess/CVE-2016-5817.yaml": "a89a8a0f229bbefcdc488d07debc77f1eb199285020f7a917a139baea6d981a4",
   "nec-aterm/CVE-2017-12575.yaml": "642d41440ec469eee2d8b06c432aa56fda4907d54f1f66ddccfe57867bf48ccf",
   "nessus/CVE-2014-4980.yaml": "d1ff0fae99b781f2d441c9906209a59fd5a89597f19e0678fae9c5aaaebd9fed",
+  "netart-car-portal/CVE-2010-3418.yaml": "e1810d46e4c6494a1d1bc878c3a430448f4e26f60dcdb1085b1b925152ded403",
   "netartmedia-websiteadmin/CVE-2010-3688.yaml": "c5477fe33b42efd108f2c01642e471a1130104d1f5298a6834a01a6b12056e15",
   "netatalk/CVE-2018-1160.yaml": "c1b19aafc4bf5a611e55d06d3c80b38c0dd01b31d42697f3d311b3ddadd5f1d6",
   "netdecision/CVE-2012-1464.yaml": "89129a21e0c2446aef080b4d305f51e974fdf221a594563d7b58bbd5eb487fc8",
