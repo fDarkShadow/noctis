@@ -1294,6 +1294,7 @@
   "phpdirectorysource/CVE-2009-4680.yaml": "632f725e42c0a75d5fa8f27813a375bbc2035ac34057668bbce30a30d2460ad0",
   "phpdirectorysource/CVE-2009-4681.yaml": "9c86c03a0201b32b92b1f44c6835a9c503d906d6fe4f4bdcaebef8a0e60847c5",
   "phpdocumentor/CVE-2005-4593.yaml": "dcb2a63667574c064686f150651f4b36c85f45ca13539364e0493e5ae972186a",
+  "phpfaber-cms/CVE-2009-4382.yaml": "b7ba24bf4ce499d8d05b576f26f80ebf999f6bc6cb076514aedd5a039961d836",
   "phpgenealogie/CVE-2009-3541.yaml": "69a152f514693c36bf6bd92c385e563f3759f472be2ebd8a0dea7fefbadfd3f2",
   "phpgroupware/CVE-2009-4414.yaml": "4165c9ef35ddc372701293211f983b182ccdf7146cb60bc90f81901adadea7dd",
   "phpgroupware/phpgroupware-sqli-lfi.yaml": "c44a1b7a69926eb8283c113008a9a993e9731498267fce9cceae6bee20aea1dd",
