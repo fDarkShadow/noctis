@@ -1525,6 +1525,7 @@ group "default" {
     "siemens-climatix-4174-mock",
     "siemens-ip-camera-mock",
     "siemens-scalance-mock",
+    "sierra-aleos-6479-mock",
     "siestta-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
@@ -15677,6 +15678,15 @@ target "siemens-scalance-mock" {
   context    = "../docker/siemens-scalance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-scalance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sierra-aleos-6479-mock" {
+  name       = "sierra-aleos-6479-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sierra-aleos-6479-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sierra-aleos-6479-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
