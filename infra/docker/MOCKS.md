@@ -4700,6 +4700,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2011-1686
 - request-tracker/CVE-2011-1688
 - request-tracker/CVE-2011-1690
+- request-tracker/rt-pre-3-8-9
 
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
