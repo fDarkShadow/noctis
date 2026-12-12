@@ -593,6 +593,7 @@ group "default" {
     "gnew-mock",
     "goahead-1603-mock",
     "goahead-16645-mock",
+    "goahead-53155-mock",
     "goahead-9707-mock",
     "goahead-mock",
     "goanywhere-0669-mock",
@@ -7115,6 +7116,15 @@ target "goahead-16645-mock" {
   context    = "../docker/goahead-16645-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goahead-16645-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "goahead-53155-mock" {
+  name       = "goahead-53155-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goahead-53155-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goahead-53155-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
