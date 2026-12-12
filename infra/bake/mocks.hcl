@@ -738,6 +738,7 @@ group "default" {
     "jobscheduler-mock",
     "jojo-cms-mock",
     "joomla-1453-mock",
+    "joomla-4718-mock",
     "joomla-4865-mock",
     "joomla-5148-mock",
     "joomla-artforms-mock",
@@ -8412,6 +8413,15 @@ target "joomla-1453-mock" {
   context    = "../docker/joomla-1453-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-1453-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-4718-mock" {
+  name       = "joomla-4718-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-4718-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-4718-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
