@@ -670,6 +670,7 @@ group "default" {
     "iboutique-mock",
     "ibproarcade-mock",
     "icewarp-webmail-mock",
+    "icinga-2179-mock",
     "icingaweb2-mock",
     "idealbb-mock",
     "ignition-mock",
@@ -738,6 +739,7 @@ group "default" {
     "jobscheduler-mock",
     "jojo-cms-mock",
     "joomla-1453-mock",
+    "joomla-2710-mock",
     "joomla-4865-mock",
     "joomla-5148-mock",
     "joomla-artforms-mock",
@@ -1350,6 +1352,7 @@ group "default" {
     "sahana-mock",
     "saltstack-16846-mock",
     "sambar-mock",
+    "sametime-1038-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
     "samsung-printer-snmp-mock",
@@ -7814,6 +7817,15 @@ target "icewarp-webmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icinga-2179-mock" {
+  name       = "icinga-2179-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icinga-2179-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icinga-2179-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icingaweb2-mock" {
   name       = "icingaweb2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8413,6 +8425,15 @@ target "joomla-1453-mock" {
   context    = "../docker/joomla-1453-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-1453-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-2710-mock" {
+  name       = "joomla-2710-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-2710-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-2710-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13876,6 +13897,15 @@ target "sambar-mock" {
   context    = "../docker/sambar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sambar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sametime-1038-mock" {
+  name       = "sametime-1038-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sametime-1038-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sametime-1038-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
