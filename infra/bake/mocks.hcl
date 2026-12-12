@@ -1100,6 +1100,7 @@ group "default" {
     "microsoft-ssrs-mock",
     "miele-pst10-mock",
     "mikrotik-winbox-mock",
+    "milesight-default-credentials-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
     "mini-httpd-mock",
@@ -1869,6 +1870,7 @@ group "default" {
     "terramaster-35665-mock",
     "terramaster-9328-mock",
     "terramaster-mock",
+    "terramaster-upload-mock",
     "testlink-7668-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
@@ -2023,6 +2025,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
+    "web-remote-viewer-mock",
     "web-shopper-mock",
     "webalbum-mock",
     "webalizer-mock",
@@ -12096,6 +12099,15 @@ target "mikrotik-winbox-mock" {
   tags       = ["noctis/mikrotik-winbox-mock:${variant}"]
 }
 
+target "milesight-default-credentials-mock" {
+  name       = "milesight-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/milesight-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/milesight-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "milesight-mock" {
   name       = "milesight-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18964,6 +18976,15 @@ target "terramaster-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "terramaster-upload-mock" {
+  name       = "terramaster-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/terramaster-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/terramaster-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "testlink-7668-mock" {
   name       = "testlink-7668-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20339,6 +20360,15 @@ target "web-inf-doubleslash-mock" {
   context    = "../docker/web-inf-doubleslash-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-remote-viewer-mock" {
+  name       = "web-remote-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-remote-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-remote-viewer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

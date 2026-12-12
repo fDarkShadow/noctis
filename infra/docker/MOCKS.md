@@ -255,6 +255,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-archiva-mock
 - apache-archiva/CVE-2011-1026
+- apache-archiva/CVE-2011-1077
 
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
@@ -3430,6 +3431,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
+## milesight-default-credentials-mock
+- milesight/default-credentials-admin-ms1234
+
 ## milesight-mock
 - milesight/CVE-2016-2359
 
@@ -5836,6 +5840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## terramaster-mock
 - terramaster/terramaster-tos-nasips-info-disclosure
 
+## terramaster-upload-mock
+- terramaster/terramaster-include-upload-rce
+
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
 
@@ -6316,6 +6323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
+
+## web-remote-viewer-mock
+- web-remote-viewer/default-credentials
 
 ## web-shopper-mock
 - web-shopper/CVE-2000-0922
