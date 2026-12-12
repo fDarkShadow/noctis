@@ -1116,6 +1116,7 @@ group "default" {
     "ocean12-membership-mock",
     "ocportal-mock",
     "ocs-inventory-mock",
+    "octavocms-4331-mock",
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
@@ -11918,6 +11919,15 @@ target "ocs-inventory-mock" {
   context    = "../docker/ocs-inventory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ocs-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "octavocms-4331-mock" {
+  name       = "octavocms-4331-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/octavocms-4331-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/octavocms-4331-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

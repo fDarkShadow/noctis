@@ -3489,6 +3489,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ocs-inventory-mock
 - ocs-inventory/CVE-2009-2166
 
+## octavocms-4331-mock
+- octavocms/CVE-2014-4331
+
 ## ofbiz-0432-mock
 - ofbiz/CVE-2010-0432
 
