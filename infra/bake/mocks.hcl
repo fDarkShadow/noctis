@@ -169,6 +169,7 @@ group "default" {
     "bblog-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
+    "beanshell-telnet-mock",
     "belkin-2307-mock",
     "belkin-mock",
     "berta-cms-mock",
@@ -276,6 +277,7 @@ group "default" {
     "cisco-ucm-pingexecute-mock",
     "cisco-ucs-mock",
     "cisco-unity-express-mock",
+    "cisco-vg248-telnet-mock",
     "cisco-vpn3000-mock",
     "cisco-vsm-mock",
     "cisco-wsma-mock",
@@ -660,6 +662,7 @@ group "default" {
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
+    "fxc-router-default-mock",
     "gallarific-1326-mock",
     "gallery-mock",
     "gallo-mock",
@@ -676,6 +679,7 @@ group "default" {
     "generic-http-dir-trav-mock",
     "genixcms-mock",
     "geoserver-mock",
+    "geovision-psia-4176-mock",
     "gestioip-mock",
     "getsimple-6621-mock",
     "gforge-mock",
@@ -711,6 +715,7 @@ group "default" {
     "greenbone-gos-25047-mock",
     "greenbone-gsa-creds-mock",
     "greenbone-gsad-mock",
+    "greenbone-gvm-creds-mock",
     "greenbone-omp-mock",
     "greymatter-2816-mock",
     "gscripts-dns-tools-mock",
@@ -749,6 +754,7 @@ group "default" {
     "hp-data-protector-mock",
     "hp-jetdirect-snmp-mock",
     "hp-jetdirect-telnet-mock",
+    "hp-laserjet-password-mock",
     "hp-laserjet-pro-mock",
     "hp-mpa-mock",
     "hp-ovpi-2410-mock",
@@ -796,6 +802,7 @@ group "default" {
     "ignition-mock",
     "igss-dataserver-mock",
     "ike-aggressive-mock",
+    "ilias-default-credentials-mock",
     "image-hosting-dpi-mock",
     "imap-mock",
     "impresspages-mock",
@@ -1548,6 +1555,7 @@ group "default" {
     "portainer-mock",
     "posh-mock",
     "postgres-mock",
+    "postgresql-trust-mock",
     "power-phlogger-mock",
     "powerportal-mock",
     "powerup-html-mock",
@@ -1604,6 +1612,7 @@ group "default" {
     "redaxscript-mock",
     "reddoxx-traversal-mock",
     "redis-mock",
+    "redis-wannamine-mock",
     "refbase-mock",
     "regresshion-mock",
     "request-tracker-mock",
@@ -3782,6 +3791,14 @@ target "beanshell-server-mock" {
   tags       = ["noctis/beanshell-server-mock:${variant}"]
 }
 
+target "beanshell-telnet-mock" {
+  name       = "beanshell-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beanshell-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beanshell-telnet-mock:${variant}"]
+}
+
 target "belkin-2307-mock" {
   name       = "belkin-2307-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4736,6 +4753,15 @@ target "cisco-unity-express-mock" {
   context    = "../docker/cisco-unity-express-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-unity-express-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-vg248-telnet-mock" {
+  name       = "cisco-vg248-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-vg248-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-vg248-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8180,6 +8206,15 @@ target "fuzzylime-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fxc-router-default-mock" {
+  name       = "fxc-router-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fxc-router-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fxc-router-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gallarific-1326-mock" {
   name       = "gallarific-1326-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8321,6 +8356,15 @@ target "geoserver-mock" {
   context    = "../docker/geoserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geoserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geovision-psia-4176-mock" {
+  name       = "geovision-psia-4176-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geovision-psia-4176-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geovision-psia-4176-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8634,6 +8678,15 @@ target "greenbone-gsad-mock" {
   context    = "../docker/greenbone-gsad-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenbone-gsad-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greenbone-gvm-creds-mock" {
+  name       = "greenbone-gvm-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenbone-gvm-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenbone-gvm-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8974,6 +9027,15 @@ target "hp-jetdirect-telnet-mock" {
   context    = "../docker/hp-jetdirect-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-jetdirect-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-laserjet-password-mock" {
+  name       = "hp-laserjet-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-laserjet-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-laserjet-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9395,6 +9457,15 @@ target "ike-aggressive-mock" {
   context    = "../docker/ike-aggressive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
+}
+
+target "ilias-default-credentials-mock" {
+  name       = "ilias-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilias-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilias-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "image-hosting-dpi-mock" {
@@ -16115,6 +16186,15 @@ target "postgres-mock" {
   tags       = ["noctis/postgres-mock:${variant}"]
 }
 
+target "postgresql-trust-mock" {
+  name       = "postgresql-trust-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-trust-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-trust-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "power-phlogger-mock" {
   name       = "power-phlogger-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16609,6 +16689,14 @@ target "redis-mock" {
   context    = "../docker/redis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redis-mock:${variant}"]
+}
+
+target "redis-wannamine-mock" {
+  name       = "redis-wannamine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redis-wannamine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redis-wannamine-mock:${variant}"]
 }
 
 target "refbase-mock" {
