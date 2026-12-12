@@ -213,6 +213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alt-n-webadmin-mock
 - alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
 
+## alya-cgi-backdoor-mock
+- rootkit-backdoors/alya-cgi-backdoor
+
 ## amcrest-12984-mock
 - amcrest/CVE-2024-12984
 
@@ -531,6 +534,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## beanshell-http-mock
 - beanshell/beanshell-remote-session-http
+
+## beanshell-server-mock
+- beanshell/beanshell-remote-server-rce
 
 ## beanshell-telnet-mock
 - beanshell/beanshell-remote-shell-telnet
@@ -2135,6 +2141,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
+## geovision-psia-4176-mock
+- geovision/geovision-ip-camera-psia-exposure
+
 ## gestioip-mock
 - gestioip/CVE-2013-10039
 
@@ -2241,6 +2250,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## greenbone-gsad-mock
 - greenbone/CVE-2018-25016
+
+## greenbone-gvm-creds-mock
+- greenbone/gvm-default-credentials
 
 ## greenbone-omp-mock
 - greenbone/CVE-2013-6765
@@ -4828,6 +4840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## portainer-mock
 - portainer/CVE-2018-19367
+
+## portainer-noauth-mock
+- portainer/portainer-ui-no-auth
 
 ## posh-mock
 - posh/CVE-2014-2211

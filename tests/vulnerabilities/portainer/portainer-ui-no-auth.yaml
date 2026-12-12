@@ -1,0 +1,92 @@
+# Portainer dashboard with authentication disabled
+#
+# Portainer started with --no-auth serves its whole management UI and API without any login. The status
+# endpoint advertises it: GET /api/status answers {"Authentication":false,"Version":"..."}.
+#
+# Detection (QoD 75): GET /api/status answers 200 with JSON carrying "Authentication": false and a
+# "Version" field. A control request for a random absent API path must not return the same fields, so
+# servers that answer every path alike are not reported.
+# Read-only: two GET requests.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/portainer/gb_portainer_no_auth_vuln.nasl (GPL-2.0-only).
+# Improvements over the NASL: requires the Version field and adds the absent-path control.
+uid: b21c6e67-325a-47e5-9e1d-7342486466b5
+name: "Portainer UI authentication disabled"
+description: |
+  Portainer can be started with authentication switched off, which gives anybody who reaches the
+  dashboard full control of the Docker environments it manages. The check requests /api/status and
+  reports the instance when the reply says "Authentication": false next to a Portainer "Version" field.
+  A request for a random absent API path must not return the same content, so a server that answers every
+  path alike is not reported.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [portainer, docker, no-auth, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL 2018/portainer/gb_portainer_no_auth_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-status
+    action: set_var
+    var_name: status
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_str(10) }
+
+  - id: status
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/api/status"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: status
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/api/{{rnd.name}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'status.status == 200'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(status.body) == "string" { status.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let noauth = ereg("\"Authentication\"\\s*:\\s*false", b) && ereg("\"Version\"\\s*:\\s*\"", b);
+      let ctl_noauth = ereg("\"Authentication\"\\s*:\\s*false", c);
+      #{ ok: status.status == 200 && noauth && ctl.status > 0 && !ctl_noauth }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Portainer UI authentication disabled"
+        description: "The Portainer status endpoint /api/status reports \"Authentication\": false: the dashboard and API need no login, and a request for an absent API path did not return the same content."
+        remediation: "Restart Portainer without the --no-auth flag, set an administrator password and do not expose the dashboard to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /api/status returned Authentication false with a Version field; an absent API path did not"
