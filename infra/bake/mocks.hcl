@@ -57,6 +57,7 @@ group "default" {
     "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
     "alienvault-ossim-mock",
+    "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
@@ -2423,6 +2424,15 @@ target "alienvault-ossim-mock" {
   context    = "../docker/alienvault-ossim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alienvault-ossim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "allegro-rompager-6786-mock" {
+  name       = "allegro-rompager-6786-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/allegro-rompager-6786-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/allegro-rompager-6786-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

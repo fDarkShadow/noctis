@@ -177,6 +177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
 
+## allegro-rompager-6786-mock
+- allegro-rompager/CVE-2013-6786
+
 ## allegro-rompager-mock
 - allegro-rompager/CVE-2014-9222
 
