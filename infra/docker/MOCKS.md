@@ -1216,6 +1216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir3040-mock
 - dlink-dir3040/CVE-2021-21816
 
+## dlink-dir645-7389-mock
+- dlink-routers/CVE-2013-7389
+
 ## dlink-dir816-15894-mock
 - dlink-dir8xx/CVE-2020-15894
 
@@ -1359,6 +1362,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotnetnuke-4514-mock
 - dotnetnuke/CVE-2010-4514
 
+## dotnetnuke-4649-mock
+- dotnetnuke/CVE-2013-4649
+
 ## dotnetnuke-5117-mock
 - dotnetnuke/CVE-2013-5117
 
@@ -1492,6 +1498,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## elasticsearch-mock
 - general/elasticsearch-unauth
+
+## elastix-6608-mock
+- elastix/CVE-2012-6608
 
 ## elearning-server-mock
 - elearning-server/CVE-2012-2923

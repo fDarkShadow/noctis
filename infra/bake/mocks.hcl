@@ -390,6 +390,7 @@ group "default" {
     "dlink-dcs-mock",
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
+    "dlink-dir645-7389-mock",
     "dlink-dir816-15894-mock",
     "dlink-dir816-17507-mock",
     "dlink-dir823g-mock",
@@ -437,6 +438,7 @@ group "default" {
     "dotclear-mock",
     "dotcms-mock",
     "dotnetnuke-4514-mock",
+    "dotnetnuke-4649-mock",
     "dotnetnuke-5117-mock",
     "dotnetnuke-mock",
     "dotproject-3729-mock",
@@ -479,6 +481,7 @@ group "default" {
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
     "elasticsearch-mock",
+    "elastix-6608-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
     "elfinder-26960-mock",
@@ -5401,6 +5404,15 @@ target "dlink-dir3040-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dir645-7389-mock" {
+  name       = "dlink-dir645-7389-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir645-7389-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir645-7389-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dir816-15894-mock" {
   name       = "dlink-dir816-15894-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5822,6 +5834,15 @@ target "dotnetnuke-4514-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dotnetnuke-4649-mock" {
+  name       = "dotnetnuke-4649-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotnetnuke-4649-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotnetnuke-4649-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dotnetnuke-5117-mock" {
   name       = "dotnetnuke-5117-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6195,6 +6216,15 @@ target "elasticsearch-mock" {
   context    = "../docker/elasticsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elasticsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elastix-6608-mock" {
+  name       = "elastix-6608-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elastix-6608-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elastix-6608-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
