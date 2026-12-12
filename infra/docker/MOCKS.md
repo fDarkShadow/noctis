@@ -2727,6 +2727,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-5005-mock
 - manageengine/desktop-central-statusupdate-mdmlogupload-file-upload
 
+## manageengine-5105-mock
+- manageengine/CVE-2011-5105
+
 ## manageengine-5337-mock
 - manageengine/manageengine-desktop-central-dbqueryexecutor
 
