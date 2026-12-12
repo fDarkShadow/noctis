@@ -1,0 +1,10 @@
+---
+- name: "alya-cgi-present — alya.cgi vulnerable CGI script installed"
+  hosts: alya_cgi_present
+  gather_facts: false
+  vars:
+    cve_id: "alya-cgi-present"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alya/alya-cgi-present.yaml"
+  roles:
+    - common_docker

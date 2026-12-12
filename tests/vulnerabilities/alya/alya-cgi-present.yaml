@@ -1,0 +1,95 @@
+# alya.cgi — vulnerable CGI script installed on the web server (no CVE)
+#
+# alya.cgi is a CGI script that lets a remote user read files and run commands on the web server. Its presence
+# in a CGI directory is a vulnerability in itself.
+#
+# Detection (QoD 70, category exposure): the script is requested in /cgi-bin/, /cgi/, /scripts/ and /; it counts as
+# installed when the reply is HTTP 200 and, for a random non-existent CGI name in the same directory, the server
+# answers with a different status (so servers that answer 200 for everything are not reported).
+# Read-only: GET requests without parameters.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/alya.nasl (GPL-2.0-only).
+# Improvement: explicit random-name control request per directory.
+uid: 992840f2-1a14-4b93-86ea-0bb72296fed0
+name: "alya.cgi vulnerable CGI script installed"
+description: |
+  The alya.cgi script is a vulnerable CGI that can be abused to read files and run commands on the web server. It
+  should not be installed on any server.
+
+  The test requests alya.cgi in the common CGI directories (/cgi-bin/, /cgi/, /scripts/ and the web root) and
+  reports the server when the script answers with HTTP 200 while a random non-existent CGI name in the same
+  directory does not. The requests carry no parameters and change nothing on the target.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [alya, cgi, legacy, backdoor]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(5) + ".cgi" }
+    store_as: g
+
+  - id: init-pr
+    action: set_var
+    var_name: pr
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - dir: /cgi-bin
+        - dir: /cgi
+        - dir: /scripts
+        - dir: ""
+
+  - id: init-cr
+    action: set_var
+    var_name: cr
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{item.dir}}/alya.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: pr
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{item.dir}}/{{g.rnd}}"
+    port: "{{port}}"
+    condition: "pr.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: cr
+
+  - id: check
+    action: script
+    store_as: hit
+    code: |
+      pr.status == 200 && cr.status > 0 && cr.status != 200
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit == true"
+    on_match:
+      finding:
+        title: "alya.cgi installed: {{item.dir}}/alya.cgi"
+        description: "alya.cgi answered HTTP 200 in this directory while a random non-existent CGI name in the same directory did not."
+        remediation: "Remove alya.cgi from the web server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item.dir}}/alya.cgi returned 200; control {{item.dir}}/{{g.rnd}} returned {{cr.status}}"
+      stop: true

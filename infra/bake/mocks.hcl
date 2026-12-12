@@ -69,6 +69,7 @@ group "default" {
     "allwebmenus-mock",
     "alstrasoft-askme-mock",
     "alt-n-webadmin-mock",
+    "alya-cgi-mock",
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-mock",
@@ -2889,6 +2890,15 @@ target "alt-n-webadmin-mock" {
   context    = "../docker/alt-n-webadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alt-n-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alya-cgi-mock" {
+  name       = "alya-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alya-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alya-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
