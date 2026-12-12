@@ -222,6 +222,7 @@
   "bugzilla/CVE-2012-4747.yaml": "bdd1aae38ca37ccb046f2e919afb6285c9fd4f2d183cb1f9dab16c910ffb8dd2",
   "bugzilla/CVE-2013-0785.yaml": "1aa145fff3e3d2b32ec80ab1852c64afad14858d1b5a44ba09865003a3f53ced",
   "burden/CVE-2013-7137.yaml": "caea4276c7d36e5f24586ddfc0731e7fed8e0fefa8f6aa28abd89ef8b23454b3",
+  "busybox/unprotected-telnet-console.yaml": "da9f92800b285440e95b9ea14e85ec31ec243006257da54a75aa2cb4328f3ac7",
   "butterfly-organizer/CVE-2008-6328.yaml": "d7c710ff5de27adf6d67392203af44e18fc6cee1e3c590997f41070660ed4752",
   "ca-arcserve-d2d/CVE-2011-3011.yaml": "8db84f5f78e3614cd6cdece126f71e3cd83505d6271994ca0635d271727599d7",
   "ca-license/CVE-2005-0581.yaml": "3df8fc00cbdb778d83c3455acc0693cf02f6f4ec241b96ee2e0f27d1829e9a02",
