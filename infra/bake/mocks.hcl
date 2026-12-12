@@ -259,6 +259,7 @@ group "default" {
     "clever-copy-mock",
     "clicknet-cms-mock",
     "clipbucket-2102-mock",
+    "clipbucket-4187-mock",
     "clipbucket-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
@@ -4233,6 +4234,15 @@ target "clipbucket-2102-mock" {
   context    = "../docker/clipbucket-2102-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-2102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clipbucket-4187-mock" {
+  name       = "clipbucket-4187-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipbucket-4187-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipbucket-4187-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
