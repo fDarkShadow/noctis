@@ -5185,6 +5185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webgrind-mock
 - webgrind/CVE-2018-12909
 
+## webid-4873-mock
+- webid/CVE-2010-4873
+
 ## webid-mock
 - webid/CVE-2014-5101
 
@@ -5341,6 +5344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
 
+## wordpress-twitter-feed-4825-mock
+- wordpress/CVE-2010-4825
+
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
 - wordpress/CVE-2014-8364
@@ -5355,6 +5361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-adrotate-mock
 - wordpress/CVE-2014-1854
+
+## wp-cforms-3977-mock
+- wordpress/CVE-2010-3977
 
 ## wp-cm-download-manager-mock
 - wordpress/CVE-2014-8877

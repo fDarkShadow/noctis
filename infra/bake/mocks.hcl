@@ -1651,6 +1651,7 @@ group "default" {
     "webedition-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
+    "webid-4873-mock",
     "webid-mock",
     "webjump-mock",
     "weblibs-mock",
@@ -1702,10 +1703,12 @@ group "default" {
     "wordpress-register-plus-4402-mock",
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
+    "wordpress-twitter-feed-4825-mock",
     "wordpress-wpss-mock",
     "workspace-one-mock",
     "wowbb-mock",
     "wp-adrotate-mock",
+    "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
     "wp-contus-video-gallery-mock",
     "wp-cp-multiview-calendar-mock",
@@ -16540,6 +16543,15 @@ target "webgrind-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webid-4873-mock" {
+  name       = "webid-4873-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webid-4873-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webid-4873-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webid-mock" {
   name       = "webid-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16999,6 +17011,15 @@ target "wordpress-stageshow-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-twitter-feed-4825-mock" {
+  name       = "wordpress-twitter-feed-4825-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-twitter-feed-4825-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-twitter-feed-4825-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-wpss-mock" {
   name       = "wordpress-wpss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17032,6 +17053,15 @@ target "wp-adrotate-mock" {
   context    = "../docker/wp-adrotate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-adrotate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-cforms-3977-mock" {
+  name       = "wp-cforms-3977-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-cforms-3977-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-cforms-3977-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
