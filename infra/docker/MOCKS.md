@@ -6228,6 +6228,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wincc/simatic-hmi-default-admin-password
 - wincc/simatic-wincc-input-validation
 
+## windows-ce-telnet-mock
+- windows-ce/windows-ce-unprotected-telnet
+
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
 

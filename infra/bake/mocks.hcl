@@ -1993,6 +1993,7 @@ group "default" {
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
     "wincc-mock",
+    "windows-ce-telnet-mock",
     "wing-ftp-mock",
     "woltlab-info-db-mock",
     "wonderdesk-1788-mock",
@@ -19986,6 +19987,14 @@ target "wincc-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wincc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "windows-ce-telnet-mock" {
+  name       = "windows-ce-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/windows-ce-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/windows-ce-telnet-mock:${variant}"]
 }
 
 target "wing-ftp-mock" {
