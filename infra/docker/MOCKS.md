@@ -5468,6 +5468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webcalendar-viewentry-mock
 - webcalendar/view-entry-id-sqli
 
+## webcollab-2652-mock
+- webcollab/CVE-2013-2652
+
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 
