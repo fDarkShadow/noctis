@@ -260,6 +260,7 @@ group "default" {
     "cisco-vpn3000-mock",
     "cisco-vsm-mock",
     "cisco-wsma-mock",
+    "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
     "citrusdb-mock",
     "civicrm-mock",
@@ -4386,6 +4387,15 @@ target "cisco-wsma-mock" {
   context    = "../docker/cisco-wsma-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-wsma-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "citrix-nfuse-1157-mock" {
+  name       = "citrix-nfuse-1157-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-nfuse-1157-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-nfuse-1157-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
