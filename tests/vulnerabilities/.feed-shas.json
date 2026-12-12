@@ -1127,6 +1127,7 @@
   "nostromo/CVE-2019-16278.yaml": "7c2b2f0c6b22a36cb5a89dae8f7ceba9b0f410f1017bdc55e52f884abd632bc9",
   "notftp/CVE-2009-1407.yaml": "19359c7f797a224b4f27216fbce3fcd6040dad1920fad46a907f213ae5427e87",
   "novell-file-reporter/nfragent-file-read.yaml": "a846bdad7cc426fba2d55fadd0dcfe385cf9d9adf40b6017181f68bfe30cbd8d",
+  "novell-groupwise/CVE-1999-1005.yaml": "44816ac353931469409216cd1b4caa91880276f6f28c94024e41a28f4bfea95a",
   "novell-groupwise/CVE-2001-1195.yaml": "d9605d3d50a7238fb7810bd3997dc70049d4afead67a74483b2817ad6fcc3783",
   "novell-groupwise/CVE-2001-1458.yaml": "921f52fd0bdadd57fc68e65936be0c80ddf0bd1da0251616ef125d3d26439451",
   "novell-groupwise/CVE-2002-0341.yaml": "c5489cf75ca2f14ab755f173eb37dea2656e71954852176817daed4aeeac0efe",
