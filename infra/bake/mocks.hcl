@@ -483,6 +483,7 @@ group "default" {
     "dokuwiki-3727-mock",
     "dolibarr-mock",
     "dolphin-mock",
+    "domoticz-mock",
     "dotclear-3781-mock",
     "dotclear-mock",
     "dotcms-3484-mock",
@@ -6567,6 +6568,15 @@ target "dolphin-mock" {
   context    = "../docker/dolphin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolphin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "domoticz-mock" {
+  name       = "domoticz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/domoticz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/domoticz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
