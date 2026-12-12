@@ -1654,6 +1654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exponent-cms-6635-mock
 - exponent-cms/CVE-2014-6635
 
+## exponent-cms-8690-mock
+- exponent-cms/CVE-2014-8690
+
 ## exponent-cms-9284-mock
 - exponent-cms/CVE-2016-9284
 
@@ -5298,6 +5301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-12617-mock
 - tomcat/CVE-2017-12617
 
+## tomcat-1355-mock
+- tomcat/CVE-2007-1355
+
 ## tomcat-2006-mock
 - tomcat/CVE-2002-2006
 
@@ -5831,6 +5837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
+## wordpress-cf7integrations-6445-mock
+- wordpress/CVE-2014-6445
+
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
 
@@ -6005,6 +6014,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-simple-ads-manager-mock
 - wordpress/CVE-2015-2824
 
+## wp-social-connect-4551-mock
+- wp-social-connect/CVE-2014-4551
+
 ## wp-social-invitations-4597-mock
 - wordpress/CVE-2014-4597
 
@@ -6040,6 +6052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-videowhisper-4569-mock
 - wordpress/CVE-2014-4569
+
+## wp-vwpresent-4570-mock
+- wordpress/CVE-2014-4570
 
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
