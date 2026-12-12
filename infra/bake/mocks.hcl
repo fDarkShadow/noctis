@@ -1454,6 +1454,7 @@ group "default" {
     "pivotx-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
+    "piwik-backdoor-mock",
     "pixie-cms-mock",
     "planex-mock",
     "plantvisor-mock",
@@ -15157,6 +15158,15 @@ target "piwigo-mock" {
   context    = "../docker/piwigo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/piwigo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "piwik-backdoor-mock" {
+  name       = "piwik-backdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/piwik-backdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/piwik-backdoor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
