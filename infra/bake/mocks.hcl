@@ -1368,6 +1368,7 @@ group "default" {
     "phpwiki-mock",
     "phpx-mock",
     "phux-download-manager-mock",
+    "pie-register-7377-mock",
     "pineapp-mock",
     "pirelli-age-mb-telnet-mock",
     "pivotx-0772-mock",
@@ -14260,6 +14261,15 @@ target "phux-download-manager-mock" {
   context    = "../docker/phux-download-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phux-download-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pie-register-7377-mock" {
+  name       = "pie-register-7377-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pie-register-7377-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pie-register-7377-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
