@@ -673,6 +673,7 @@ group "default" {
     "greenbone-omp-mock",
     "greymatter-2816-mock",
     "gscripts-dns-tools-mock",
+    "guppy-2853-mock",
     "ha-bridge-mock",
     "habari-mock",
     "hadoop-yarn-mock",
@@ -8116,6 +8117,15 @@ target "gscripts-dns-tools-mock" {
   context    = "../docker/gscripts-dns-tools-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gscripts-dns-tools-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "guppy-2853-mock" {
+  name       = "guppy-2853-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/guppy-2853-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/guppy-2853-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
