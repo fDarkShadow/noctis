@@ -388,6 +388,7 @@ group "default" {
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
+    "dasan-gpon-grant-cookie-mock",
     "dasblog-mock",
     "datalife-1412-mock",
     "datatrack-mock",
@@ -5684,6 +5685,15 @@ target "dasan-gpon-10562-mock" {
   context    = "../docker/dasan-gpon-10562-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dasan-gpon-10562-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dasan-gpon-grant-cookie-mock" {
+  name       = "dasan-gpon-grant-cookie-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dasan-gpon-grant-cookie-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dasan-gpon-grant-cookie-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

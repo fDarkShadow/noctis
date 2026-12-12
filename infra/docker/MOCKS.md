@@ -1208,6 +1208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
 
+## dasan-gpon-grant-cookie-mock
+- dasan-gpon/auth-bypass-grant-cookie
+
 ## dasblog-mock
 - dasblog/CVE-2014-7292
 
