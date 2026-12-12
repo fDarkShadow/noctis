@@ -1652,6 +1652,7 @@ group "default" {
     "terramaster-mock",
     "testlink-7668-mock",
     "textor-listrec-mock",
+    "textpattern-4737-mock",
     "tftgallery-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
@@ -16720,6 +16721,15 @@ target "textor-listrec-mock" {
   context    = "../docker/textor-listrec-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/textor-listrec-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "textpattern-4737-mock" {
+  name       = "textpattern-4737-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/textpattern-4737-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/textpattern-4737-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

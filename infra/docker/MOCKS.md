@@ -5177,6 +5177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
 
+## textpattern-4737-mock
+- textpattern/CVE-2014-4737
+
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
