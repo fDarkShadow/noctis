@@ -2052,6 +2052,7 @@ group "default" {
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-pma-mod-mock",
+    "wordpress-rb-agency-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
@@ -20545,6 +20546,15 @@ target "wordpress-pma-mod-mock" {
   context    = "../docker/wordpress-pma-mod-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-pma-mod-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-rb-agency-mock" {
+  name       = "wordpress-rb-agency-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-rb-agency-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-rb-agency-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
