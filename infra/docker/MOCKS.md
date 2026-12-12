@@ -1412,6 +1412,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dnet-live-stats-mock
 - dnet-live-stats/CVE-2010-4858
 
+## dns-axfr-mock
+- general/CVE-1999-0532
+
 ## dns-mock
 - general/dns-open-resolver
 
@@ -5351,6 +5354,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## subversion-mock
 - subversion/CVE-2004-0413
+- subversion/CVE-2004-1438
 
 ## sugarcrm-25034-mock
 - sugarcrm/CVE-2025-25034
@@ -6082,6 +6086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## websense-triton-mock
 - websense-triton/CVE-2015-2748
 
+## webserver-4d-1521-mock
+- webserver-4d/CVE-2002-1521
+
 ## webshop-hun-mock
 - webshop-hun/CVE-2015-2244
 
@@ -6467,6 +6474,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
+
+## wu-imapd-1782-mock
+- wu-imapd/CVE-2002-1782
 
 ## wwwboard-mock
 - wwwboard/CVE-1999-0953
