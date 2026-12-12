@@ -93,6 +93,7 @@ group "default" {
     "apache-httpd-9798-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
+    "apache-solr-8796-mock",
     "apache-tika-mock",
     "apache-tiles-mock",
     "aphpkb-mock",
@@ -2885,6 +2886,15 @@ target "apache-modssl-mock" {
   context    = "../docker/apache-modssl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-modssl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-solr-8796-mock" {
+  name       = "apache-solr-8796-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-solr-8796-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-solr-8796-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
