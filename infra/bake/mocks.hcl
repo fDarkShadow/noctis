@@ -1356,6 +1356,7 @@ group "default" {
     "phpdocumentor-mock",
     "phpfaber-cms-mock",
     "phpgenealogie-mock",
+    "phpgroupware-2574-mock",
     "phpgroupware-mock",
     "phpip-management-mock",
     "phpix-mock",
@@ -14225,6 +14226,15 @@ target "phpgenealogie-mock" {
   context    = "../docker/phpgenealogie-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpgenealogie-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpgroupware-2574-mock" {
+  name       = "phpgroupware-2574-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgroupware-2574-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgroupware-2574-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
