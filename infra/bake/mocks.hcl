@@ -1839,6 +1839,7 @@ group "default" {
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
+    "wordpress-1409-mock",
     "wordpress-2334-mock",
     "wordpress-2640-mock",
     "wordpress-2762-mock",
@@ -18402,6 +18403,15 @@ target "wordpress-0235-mock" {
   context    = "../docker/wordpress-0235-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-0235-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-1409-mock" {
+  name       = "wordpress-1409-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-1409-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-1409-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
