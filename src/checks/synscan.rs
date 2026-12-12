@@ -13,6 +13,7 @@ use std::time::{Duration, Instant};
 
 use pnet::packet::ip::IpNextHeaderProtocols;
 use pnet::packet::tcp::{self, MutableTcpPacket, TcpFlags, TcpPacket};
+use pnet::packet::Packet;
 use pnet::transport::TransportChannelType::Layer4;
 use pnet::transport::TransportProtocol::Ipv4;
 use pnet::transport::{tcp_packet_iter, transport_channel};
@@ -21,6 +22,7 @@ use serde::{Deserialize, Serialize};
 use crate::error::{NoctisError, Result};
 
 const TCP_HEADER_LEN: usize = 20;
+const DEFAULT_WINDOW: u16 = 64240;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SynResult {
@@ -29,6 +31,9 @@ pub struct SynResult {
     /// TCP flags of the reply, when one arrived (e.g. "SYN,ACK").
     pub flags: Option<String>,
     pub src_port: u16,
+    /// TCP options of the reply (bytes after the 20-byte header) as hex;
+    /// `None` when no reply arrived.
+    pub options_hex: Option<String>,
     pub duration_ms: u64,
 }
 
@@ -55,6 +60,7 @@ fn build_syn(
     dst_ip: Ipv4Addr,
     src_port: u16,
     dst_port: u16,
+    window: u16,
 ) -> Option<()> {
     let mut pkt = MutableTcpPacket::new(buf)?;
     pkt.set_source(src_port);
@@ -63,12 +69,23 @@ fn build_syn(
     pkt.set_acknowledgement(0);
     pkt.set_data_offset(5); // 5 * 4 = 20 bytes, no options
     pkt.set_flags(TcpFlags::SYN);
-    pkt.set_window(64240);
+    pkt.set_window(window);
     pkt.set_urgent_ptr(0);
     pkt.set_checksum(0);
     let checksum = tcp::ipv4_checksum(&pkt.to_immutable(), &src_ip, &dst_ip);
     pkt.set_checksum(checksum);
     Some(())
+}
+
+/// TCP options of `pkt` (header bytes past the fixed 20) as lowercase hex.
+fn options_hex(pkt: &TcpPacket) -> String {
+    let hdr = (pkt.get_data_offset() as usize * 4).min(pkt.packet().len());
+    pkt.packet()
+        .get(TCP_HEADER_LEN..hdr)
+        .unwrap_or(&[])
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 /// Classify a reply by its TCP flags.
@@ -100,7 +117,12 @@ fn flags_label(flags: u8) -> String {
 }
 
 /// Send a SYN and wait for the first matching reply, or time out (filtered).
-pub async fn syn_probe(host: &str, port: u16, timeout_secs: u64) -> Result<SynResult> {
+pub async fn syn_probe(
+    host: &str,
+    port: u16,
+    timeout_secs: u64,
+    window: Option<u16>,
+) -> Result<SynResult> {
     let start = Instant::now();
 
     // Resolve to an IPv4 address.
@@ -137,17 +159,28 @@ pub async fn syn_probe(host: &str, port: u16, timeout_secs: u64) -> Result<SynRe
                         state: state.into(),
                         flags: None,
                         src_port,
+                        options_hex: None,
                         duration_ms: start.elapsed().as_millis() as u64,
                     };
                 }
             };
 
         let mut buf = [0u8; TCP_HEADER_LEN];
-        if build_syn(&mut buf, src_ip, dst_ip, src_port, port).is_none() {
+        if build_syn(
+            &mut buf,
+            src_ip,
+            dst_ip,
+            src_port,
+            port,
+            window.unwrap_or(DEFAULT_WINDOW),
+        )
+        .is_none()
+        {
             return SynResult {
                 state: "error".into(),
                 flags: None,
                 src_port,
+                options_hex: None,
                 duration_ms: start.elapsed().as_millis() as u64,
             };
         }
@@ -157,6 +190,7 @@ pub async fn syn_probe(host: &str, port: u16, timeout_secs: u64) -> Result<SynRe
                 state: "error".into(),
                 flags: None,
                 src_port,
+                options_hex: None,
                 duration_ms: start.elapsed().as_millis() as u64,
             };
         }
@@ -178,6 +212,7 @@ pub async fn syn_probe(host: &str, port: u16, timeout_secs: u64) -> Result<SynRe
                             state: classify(flags).into(),
                             flags: Some(flags_label(flags)),
                             src_port,
+                            options_hex: Some(options_hex(&reply)),
                             duration_ms: start.elapsed().as_millis() as u64,
                         };
                     }
@@ -190,6 +225,7 @@ pub async fn syn_probe(host: &str, port: u16, timeout_secs: u64) -> Result<SynRe
             state: "filtered".into(),
             flags: None,
             src_port,
+            options_hex: None,
             duration_ms: start.elapsed().as_millis() as u64,
         }
     })
@@ -212,6 +248,7 @@ mod tests {
             Ipv4Addr::new(10, 0, 0, 2),
             40001,
             80,
+            1480,
         )
         .unwrap();
         let pkt = TcpPacket::new(&buf).unwrap();
@@ -219,7 +256,26 @@ mod tests {
         assert_eq!(pkt.get_destination(), 80);
         assert_eq!(pkt.get_flags() & TcpFlags::SYN, TcpFlags::SYN);
         assert_eq!(pkt.get_data_offset(), 5);
+        assert_eq!(pkt.get_window(), 1480);
         assert_ne!(pkt.get_checksum(), 0);
+    }
+
+    #[test]
+    fn extracts_reply_options() {
+        // 20-byte header with data offset 8 (12 bytes of options).
+        let mut raw = vec![0u8; 32];
+        raw[12] = 8 << 4;
+        raw[13] = 0x12; // SYN,ACK
+        raw[20..].copy_from_slice(&[2, 4, 5, 0xb4, 1, 1, 4, 2, 1, 3, 3, 5]);
+        let pkt = TcpPacket::new(&raw).unwrap();
+        assert_eq!(options_hex(&pkt), "020405b40101040201030305");
+    }
+
+    #[test]
+    fn no_options_yields_empty_hex() {
+        let mut raw = vec![0u8; 20];
+        raw[12] = 5 << 4;
+        assert_eq!(options_hex(&TcpPacket::new(&raw).unwrap()), "");
     }
 
     #[test]

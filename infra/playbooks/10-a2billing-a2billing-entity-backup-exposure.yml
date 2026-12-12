@@ -1,0 +1,10 @@
+---
+- name: "a2billing-entity-backup-exposure — A2Billing database backup script exposure"
+  hosts: a2billing_entity_backup
+  gather_facts: false
+  vars:
+    cve_id: "a2billing-entity-backup-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/a2billing/a2billing-entity-backup-exposure.yaml"
+  roles:
+    - common_docker

@@ -23,6 +23,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
+## a2billing-entity-backup-mock
+- a2billing/a2billing-entity-backup-exposure
+
 ## a4desk-event-calendar-mock
 - a4desk-event-calendar/CVE-2008-6104
 
@@ -1571,6 +1574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## drupal-coder-mock
 - drupal/drupal-coder-upgrade-rce
+
+## drupal-restws-4106-mock
+- drupal/drupal-restws-passthru-rce
 
 ## drupal-sqli-mock
 - drupal/CVE-2026-9082
@@ -3231,6 +3237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageupsnet-ftp-mock
 - manageupsnet/manageupsnet-ftp-default-credentials
 
+## manageupsnet-telnet-mock
+- manageupsnet/manageupsnet-telnet-default-credentials
+
 ## mantisbt-12419-mock
 - mantisbt/CVE-2017-12419
 
@@ -3871,6 +3880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nph-publish-mock
 - nph-publish/CVE-1999-1177
 
+## npm-v-userlistinfo-mock
+- npm-v/npm-v-userlistinfo-password-leak
+
 ## ntopng-default-creds-mock
 - ntopng/ntopng-default-admin-credentials
 
@@ -3984,6 +3996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opencart-mock
 - opencart/CVE-2010-0956
+
+## opencast-login-mock
+- opencast/opencast-default-credentials
 
 ## opencatalogue-mock
 - openmairie-opencatalogue/CVE-2010-1999
@@ -4173,6 +4188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## orbis-cms-mock
 - orbis-cms/CVE-2010-2669
 
+## orientdb-default-creds-mock
+- orientdb/orientdb-default-credentials
+
 ## orion-4493-mock
 - orion/CVE-2009-4493
 
@@ -4332,6 +4350,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pfile-mock
 - pfile/CVE-2012-1211
+
+## pfsense-default-credentials-mock
+- pfsense/default-admin-credentials
 
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
@@ -5368,6 +5389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-gms-mock
 - sonicwall-gms/gms-appliance-auth-bypass-upload
+
+## sonicwall-gms-xxe-mock
+- sonicwall-gms/sonicwall-gms-xmlrpc-xxe
 
 ## sonicwall-sma-20038-mock
 - sonicwall-sma/CVE-2021-20038

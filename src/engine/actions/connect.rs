@@ -525,7 +525,7 @@ pub async fn run_tcp_syn(step: &Step, def: &TestDef, ctx: &mut Context) -> Resul
             step: step.id.clone(),
         })?;
 
-    match synscan::syn_probe(&ctx.target_host, port, step.timeout_secs).await {
+    match synscan::syn_probe(&ctx.target_host, port, step.timeout_secs, step.window).await {
         Ok(r) => {
             tracing::debug!(
                 step = %step.id,

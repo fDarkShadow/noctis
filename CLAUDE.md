@@ -426,7 +426,9 @@ resp.cert_sans         [string]
 resp.state     string          ← "open" | "closed" | "filtered"
 resp.flags     string | null
 resp.src_port  int
+resp.options_hex string | null ← TCP options of the reply as hex (null when no reply), e.g. "020405b40101040201030305"
 ```
+`window: <u16>` on the step sets the SYN's TCP window (default 64240); the SYN carries no options.
 
 ### `sleep` — pause between steps
 `action: sleep` with `duration_ms: <n>` (async in the runner, capped at 60000). No stored result.
