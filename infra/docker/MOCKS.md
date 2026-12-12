@@ -5567,6 +5567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telerik-report-mock
 - telerik-report/CVE-2024-4358
 
+## teles-voip-default-credentials-mock
+- teles/teles-voip-default-credentials
+
 ## telestar-airmusic-mock
 - telestar/CVE-2019-13474
 
