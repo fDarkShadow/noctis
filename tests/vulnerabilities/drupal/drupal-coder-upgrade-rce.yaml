@@ -14,8 +14,7 @@
 #
 # Ported from OpenVAS/Greenbone NVT 2016/gb_drupal_coder_rce_07_16.nasl
 # (OID 1.3.6.1.4.1.25623.1.0.105818, GPL-2.0-only). Improvement over the NASL: probes the web
-# root and /drupal without a prior application detection, and adds the absent-script witness and
-# a 200/500 status requirement.
+# root and /drupal without a prior application detection, and adds the absent-script witness.
 uid: 5058c120-b802-4329-8adc-7f8e49e33f09
 name: "Drupal Coder module coder_upgrade.run.php remote code execution (SA-CONTRIB-2016-039)"
 description: |
