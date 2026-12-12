@@ -1419,6 +1419,7 @@ group "default" {
     "phux-download-manager-mock",
     "pie-register-7377-mock",
     "pineapp-mock",
+    "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
     "pivotx-0772-mock",
     "pivotx-0773-mock",
@@ -14793,6 +14794,15 @@ target "pineapp-mock" {
   context    = "../docker/pineapp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pineapp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pinnacle-1700-mock" {
+  name       = "pinnacle-1700-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pinnacle-1700-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pinnacle-1700-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
