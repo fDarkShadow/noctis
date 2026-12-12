@@ -939,6 +939,7 @@ group "default" {
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
     "linksys-mock",
+    "linksys-scfgmgr-mock",
     "linksys-wap610n-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
@@ -10563,6 +10564,14 @@ target "linksys-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-scfgmgr-mock" {
+  name       = "linksys-scfgmgr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-scfgmgr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-scfgmgr-mock:${variant}"]
 }
 
 target "linksys-wap610n-mock" {
