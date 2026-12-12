@@ -2057,6 +2057,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "wisegiga-nas-mock",
     "woltlab-info-db-mock",
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
@@ -20623,6 +20624,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wisegiga-nas-mock" {
+  name       = "wisegiga-nas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wisegiga-nas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wisegiga-nas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
