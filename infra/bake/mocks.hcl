@@ -130,6 +130,7 @@ group "default" {
     "asus-mock",
     "asustor-adm-auth-bypass-mock",
     "asustor-mock",
+    "atcom-pbx-auth-bypass-mock",
     "athena-web-registration-mock",
     "atlassian-crowd-11580-mock",
     "atlassian-crowd-2926-mock",
@@ -3451,6 +3452,15 @@ target "asustor-mock" {
   context    = "../docker/asustor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asustor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atcom-pbx-auth-bypass-mock" {
+  name       = "atcom-pbx-auth-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atcom-pbx-auth-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atcom-pbx-auth-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
