@@ -839,6 +839,7 @@ group "default" {
     "kace-mock",
     "kajona-4742-mock",
     "kaltura-mock",
+    "kaseya-vsa-2863-mock",
     "kayako-mock",
     "kentico-10068-mock",
     "kentico-mock",
@@ -9510,6 +9511,15 @@ target "kaltura-mock" {
   context    = "../docker/kaltura-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kaltura-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kaseya-vsa-2863-mock" {
+  name       = "kaseya-vsa-2863-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kaseya-vsa-2863-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kaseya-vsa-2863-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

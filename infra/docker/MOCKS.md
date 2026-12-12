@@ -2638,6 +2638,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kaltura-mock
 - kaltura/CVE-2016-15044
 
+## kaseya-vsa-2863-mock
+- kaseya-vsa/CVE-2015-2863
+
 ## kayako-mock
 - kayako/CVE-2004-1412
 
