@@ -1500,6 +1500,7 @@ group "default" {
     "tcexam-mock",
     "tcpdb-mock",
     "tcwphpalbum-mock",
+    "tdiary-mock",
     "teamcity-27199-mock",
     "teamcity-mock",
     "teamcity-token-mock",
@@ -15184,6 +15185,15 @@ target "tcwphpalbum-mock" {
   context    = "../docker/tcwphpalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tcwphpalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tdiary-mock" {
+  name       = "tdiary-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tdiary-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tdiary-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
