@@ -1414,6 +1414,7 @@ group "default" {
     "sglmerchant-mock",
     "sgx-sp-3926-mock",
     "shareaza-mock",
+    "sharepoint-0817-mock",
     "shellshock-mock",
     "shopplus-mock",
     "sielco-winlog-mock",
@@ -14488,6 +14489,15 @@ target "shareaza-mock" {
   context    = "../docker/shareaza-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shareaza-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sharepoint-0817-mock" {
+  name       = "sharepoint-0817-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sharepoint-0817-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sharepoint-0817-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
