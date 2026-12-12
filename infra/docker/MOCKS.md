@@ -606,6 +606,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## breach-3587-mock
 - general/CVE-2013-3587
 
+## brekeke-pbx-mock
+- brekeke-pbx/CVE-2010-2114
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 

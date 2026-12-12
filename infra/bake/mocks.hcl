@@ -193,6 +193,7 @@ group "default" {
     "bonita-mock",
     "bookreview-mock",
     "breach-3587-mock",
+    "brekeke-pbx-mock",
     "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
@@ -3854,6 +3855,15 @@ target "breach-3587-mock" {
   context    = "../docker/breach-3587-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/breach-3587-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brekeke-pbx-mock" {
+  name       = "brekeke-pbx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brekeke-pbx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brekeke-pbx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
