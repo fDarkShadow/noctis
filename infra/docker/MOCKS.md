@@ -1924,6 +1924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gestioip-mock
 - gestioip/CVE-2013-10039
 
+## getsimple-6621-mock
+- getsimple/CVE-2012-6621
+
 ## gforge-mock
 - gforge/CVE-2008-6189
 

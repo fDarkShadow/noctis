@@ -608,6 +608,7 @@ group "default" {
     "genixcms-mock",
     "geoserver-mock",
     "gestioip-mock",
+    "getsimple-6621-mock",
     "gforge-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
@@ -7381,6 +7382,15 @@ target "gestioip-mock" {
   context    = "../docker/gestioip-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gestioip-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "getsimple-6621-mock" {
+  name       = "getsimple-6621-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/getsimple-6621-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/getsimple-6621-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
