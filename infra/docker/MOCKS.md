@@ -2860,6 +2860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mozilla-nss-sslv2-mock
 - mozilla-nss/CVE-2004-0826
 
+## mozilo-mock
+- mozilo/CVE-2009-1367
+
 ## mqtt-mock
 - general/mqtt-anonymous
 
