@@ -2871,6 +2871,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kibana-mock
 - kibana/CVE-2019-7609
 
+## kilerrat-mock
+- kilerrat/kilerrat-trojan
+
 ## kimai-mock
 - kimai/CVE-2013-10033
 
