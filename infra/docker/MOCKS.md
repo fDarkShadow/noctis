@@ -2028,6 +2028,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
 
+## ham3d-4302-mock
+- ham3d-shop-engine/CVE-2014-4302
+
 ## hassan-shopping-cart-mock
 - hassan-shopping-cart/CVE-2001-0985
 
