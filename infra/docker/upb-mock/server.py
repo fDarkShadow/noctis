@@ -24,6 +24,12 @@ Modes (UPB_MODE):
   (login.php, CVE-2005-2004: vuln* modes write ref back raw, patched* encode it)
   patched      1.9.7: id must name an existing forum, postorder is a
                whitelist (DESC/ASC), no warning.
+  vuln_add     1.0 (CVE-2002-2276): a direct request to add.php (no forum
+               or topic parameters) makes the page print PHP warnings that
+               name the script's physical path.
+  vuln_add_quiet 1.0 with display_errors off: add.php prints no warning.
+  other_app    not UPB: add.php prints a PHP warning naming its path but
+               no page carries the UPB footer (gate TN).
 UPB_USERS (db/users.dat, CVE-2005-2005 / CVE-2005-2030): open (default for vuln*: the
   file is served), none (default for patched*: 404), blocked (403 on db/*),
   echo (catch-all: every db/ path answers with member-looking records).
@@ -38,7 +44,8 @@ from mocklib import serve
 
 MODE = os.environ.get("UPB_MODE", "patched")
 BASE = os.environ.get("UPB_DIR", "/upb").rstrip("/")
-VERSION = "1.9.6" if MODE.startswith("vuln") else "1.9.7"
+VERSION = ("1.0" if MODE.startswith("vuln_add") else
+           "1.9.6" if MODE.startswith("vuln") else "1.9.7")
 VULN_ERRORS = MODE in ("vuln", "vuln_strict")
 FORUMS = {"1": "General Discussion", "2": "Support"}
 USERS_DAT = ("admin<~>5f4dcc3b5aa765d61d8327deb882cf99<~>3<~>admin@example.test<~>1<~>1<~><~><~><~><~><~><~><~>2005-06-01<~>1\n"
@@ -52,8 +59,8 @@ FOOTER = ("</table><br><center><font size=\"1\" face=\"Verdana\">"
           "</font></center></body></html>\n")
 
 
-def warn(fn, msg, line):
-    return (f"<br />\n<b>Warning</b>:  {fn}{msg} in <b>{DOCROOT}/textdb.inc.php</b>"
+def warn(fn, msg, line, script="textdb.inc.php"):
+    return (f"<br />\n<b>Warning</b>:  {fn}{msg} in <b>{DOCROOT}/{script}</b>"
             f" on line <b>{line}</b><br />\n")
 
 
@@ -73,10 +80,26 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urllib.parse.urlsplit(self.path)
         qs = urllib.parse.parse_qs(url.query, keep_blank_values=True)
+        if MODE == "other_app":
+            # Some other PHP application in the same directory: no UPB footer.
+            page = "<html><body><h1>Shop</h1>"
+            if url.path == BASE + "/add.php":
+                page += warn("Undefined variable: cart", "", 12, "add.php")
+            self._send(200, page + "</body></html>")
+            return
         if url.path in (BASE + "/", BASE + "/index.php"):
             rows = "".join(f"<tr><td><a href=\"viewforum.php?id={k}\">{v}</a></td></tr>"
                            for k, v in FORUMS.items())
             self._send(200, HEAD + rows + FOOTER)
+            return
+        if url.path == BASE + "/add.php":
+            if MODE == "vuln_add":
+                body = HEAD + warn("Cannot modify header information - headers already sent", "", 41, "add.php")
+                self._send(200, body + "<tr><td>Missing forum.</td></tr>" + FOOTER)
+            elif MODE == "vuln_add_quiet":
+                self._send(200, HEAD + "<tr><td>Missing forum.</td></tr>" + FOOTER)
+            else:
+                self._send(200, HEAD + "<tr><td>You must be logged in.</td></tr>" + FOOTER)
             return
         if url.path == BASE + "/login.php":
             # CVE-2005-2004: login.php writes ref back into its hidden field
