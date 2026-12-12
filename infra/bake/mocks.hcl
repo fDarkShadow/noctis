@@ -1036,6 +1036,7 @@ group "default" {
     "ofbiz-mock",
     "oim-mock",
     "omnipro-httpd-mock",
+    "onecms-mock",
     "oneorzero-0886-mock",
     "oneorzero-mock",
     "online-grades-mock",
@@ -11024,6 +11025,15 @@ target "omnipro-httpd-mock" {
   context    = "../docker/omnipro-httpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/omnipro-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "onecms-mock" {
+  name       = "onecms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/onecms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/onecms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
