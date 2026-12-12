@@ -3775,6 +3775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
 
+## php-booking-calendar-5045-mock
+- php-booking-calendar/CVE-2011-5045
+
 ## php-calendar-mock
 - php-calendar/CVE-2009-3702
 
@@ -3810,6 +3813,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-inventory-mock
 - php-inventory/CVE-2009-4597
+
+## php-microcms-3481-mock
+- php-microcms/CVE-2010-3481
 
 ## php-microcms-mock
 - php-microcms/CVE-2010-3480
@@ -3919,6 +3925,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmoadmin-mock
 - phpmoadmin/CVE-2015-2208
+
+## phpmyadmin-1902-mock
+- phpmyadmin/CVE-2012-1902
 
 ## phpmyadmin-1941-mock
 - phpmyadmin/CVE-2011-1941

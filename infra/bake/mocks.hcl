@@ -1206,6 +1206,7 @@ group "default" {
     "php-address-book-2903-mock",
     "php-address-book-mock",
     "php-bible-search-mock",
+    "php-booking-calendar-5045-mock",
     "php-calendar-mock",
     "php-cgi-1823-mock",
     "php-cgi-2029-mock",
@@ -1218,6 +1219,7 @@ group "default" {
     "php-fusion-4889-mock",
     "php-fusion-mock",
     "php-inventory-mock",
+    "php-microcms-3481-mock",
     "php-microcms-mock",
     "php-nuke-1481-mock",
     "php-nuke-2001-1032-mock",
@@ -1252,6 +1254,7 @@ group "default" {
     "phplive-mock",
     "phpmailer-10033-mock",
     "phpmoadmin-mock",
+    "phpmyadmin-1902-mock",
     "phpmyadmin-1941-mock",
     "phpmyadmin-2038-mock",
     "phpmyadmin-2042-mock",
@@ -12663,6 +12666,15 @@ target "php-bible-search-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-booking-calendar-5045-mock" {
+  name       = "php-booking-calendar-5045-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-booking-calendar-5045-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-booking-calendar-5045-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-calendar-mock" {
   name       = "php-calendar-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12768,6 +12780,15 @@ target "php-inventory-mock" {
   context    = "../docker/php-inventory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-microcms-3481-mock" {
+  name       = "php-microcms-3481-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-microcms-3481-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-microcms-3481-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13073,6 +13094,15 @@ target "phpmoadmin-mock" {
   context    = "../docker/phpmoadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmoadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmyadmin-1902-mock" {
+  name       = "phpmyadmin-1902-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-1902-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-1902-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
