@@ -1883,6 +1883,7 @@ group "default" {
     "wp-file-manager-25213-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-forum-server-1047-mock",
+    "wp-gametabs-4531-mock",
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
@@ -18803,6 +18804,15 @@ target "wp-forum-server-1047-mock" {
   context    = "../docker/wp-forum-server-1047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-forum-server-1047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-gametabs-4531-mock" {
+  name       = "wp-gametabs-4531-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-gametabs-4531-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-gametabs-4531-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
