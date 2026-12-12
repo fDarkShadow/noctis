@@ -822,6 +822,7 @@ group "default" {
     "littlephpgallery-mock",
     "livelycart-mock",
     "livewire-mock",
+    "livezilla-4276-mock",
     "livezilla-mock",
     "lm-starmail-mock",
     "loadmaster-mock",
@@ -9160,6 +9161,15 @@ target "livewire-mock" {
   context    = "../docker/livewire-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/livewire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "livezilla-4276-mock" {
+  name       = "livezilla-4276-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/livezilla-4276-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/livezilla-4276-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
