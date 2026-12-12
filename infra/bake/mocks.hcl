@@ -1389,6 +1389,7 @@ group "default" {
     "phportfolio-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
+    "phproxy-2604-mock",
     "phpscheduleit-mock",
     "phpshop-mock",
     "phpsound-8954-mock",
@@ -14511,6 +14512,15 @@ target "phprecipebook-mock" {
   context    = "../docker/phprecipebook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phprecipebook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phproxy-2604-mock" {
+  name       = "phproxy-2604-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phproxy-2604-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phproxy-2604-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
