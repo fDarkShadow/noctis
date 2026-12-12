@@ -969,6 +969,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## couchdb-mock
 - general/couchdb-unauth
 
+## count-per-day-3434-mock
+- wordpress/CVE-2012-3434
+
 ## cp-creator-mock
 - cp-creator/CVE-2009-3330
 
@@ -1654,6 +1657,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## faqmanager-mock
 - faqmanager/CVE-2002-2033
 
+## feng-office-5744-mock
+- feng-office/CVE-2013-5744
+
 ## feng-office-mock
 - feng-office/CVE-2011-3738
 
@@ -1848,6 +1854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
+
+## ganglia-6395-mock
+- ganglia/CVE-2013-6395
 
 ## gate-one-mock
 - gate-one/CVE-2020-35736

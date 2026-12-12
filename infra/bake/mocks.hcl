@@ -309,6 +309,7 @@ group "default" {
     "coturn-mock",
     "couchdb-erlang-mock",
     "couchdb-mock",
+    "count-per-day-3434-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
     "craftcms-56145-mock",
@@ -532,6 +533,7 @@ group "default" {
     "f3site-mock",
     "family-connections-mock",
     "faqmanager-mock",
+    "feng-office-5744-mock",
     "feng-office-mock",
     "fex-0869-mock",
     "fiberhome-15647-mock",
@@ -583,6 +585,7 @@ group "default" {
     "gallery-mock",
     "gallo-mock",
     "ganglia-3448-mock",
+    "ganglia-6395-mock",
     "gate-one-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
@@ -4665,6 +4668,15 @@ target "couchdb-mock" {
   tags       = ["noctis/couchdb-mock:${variant}"]
 }
 
+target "count-per-day-3434-mock" {
+  name       = "count-per-day-3434-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/count-per-day-3434-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/count-per-day-3434-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cp-creator-mock" {
   name       = "cp-creator-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6665,6 +6677,15 @@ target "faqmanager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "feng-office-5744-mock" {
+  name       = "feng-office-5744-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feng-office-5744-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feng-office-5744-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "feng-office-mock" {
   name       = "feng-office-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7118,6 +7139,15 @@ target "ganglia-3448-mock" {
   context    = "../docker/ganglia-3448-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ganglia-3448-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ganglia-6395-mock" {
+  name       = "ganglia-6395-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ganglia-6395-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ganglia-6395-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
