@@ -5984,6 +5984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-simple-ads-manager-mock
 - wordpress/CVE-2015-2824
 
+## wp-social-invitations-4597-mock
+- wordpress/CVE-2014-4597
+
 ## wp-social-login-4576-mock
 - wordpress/CVE-2014-4576
 
@@ -6013,6 +6016,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-videowhisper-1905-mock
 - wordpress/CVE-2014-1905
+
+## wp-videowhisper-4569-mock
+- wordpress/CVE-2014-4569
 
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
