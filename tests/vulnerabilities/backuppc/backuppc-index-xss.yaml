@@ -1,0 +1,134 @@
+# BackupPC < 3.2.1 — index.cgi reflected XSS (CVE-2011-3361, CVE-2011-4923, CVE-2011-5081)
+#
+# The BackupPC web interface (index.cgi) prints request parameters (here the "share" parameter of
+# action=RestoreFile) into the page without encoding.
+#
+# Detection (QoD 75), per install directory (/backuppc, the web root, /cgi-bin/BackupPC, /BackupPC):
+#   1. A baseline GET <dir>/index.cgi answers 200 with a "<title>BackupPC" page and does not contain
+#      the marker.
+#   2. <dir>/index.cgi?action=RestoreFile&host=localhost&num=1&share=<script>noctis-<token></script>
+#      answers 200, is still a BackupPC page and contains the markup verbatim.
+#   3. Witness: the same markup in an unrelated parameter must NOT be reflected, so servers that
+#      echo any query value are discarded.
+# Read-only: the payload is a script tag around a random token; nothing is stored.
+#
+# CVSS: NVD publishes only CVSS v2 base scores (4.3) for these CVEs.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_backuppc_index_mult_xss_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.802516, GPL-2.0-only). Improvement over the NASL: a random token and an
+# echo-server witness request.
+uid: 3e2a31c1-f7c7-4aa5-8613-0fb0a6d79b8d
+name: "BackupPC < 3.2.1 index.cgi share parameter XSS (CVE-2011-3361, CVE-2011-4923, CVE-2011-5081)"
+description: |
+  The BackupPC web interface before 3.2.1 prints request parameters of index.cgi into the page
+  without HTML encoding, which allows reflected cross-site scripting against users of the backup
+  console.
+
+  Under the usual install locations (/backuppc, the web root, /cgi-bin/BackupPC and /BackupPC) this
+  check first requests index.cgi and requires a 200 page titled BackupPC. It then requests
+  index.cgi with action=RestoreFile and the share parameter set to a script tag around a random
+  token, and reports the vulnerability when the reply is still a BackupPC page and contains the tag
+  unescaped. A third request puts the same markup in an unrelated parameter; a server that reflects
+  it as well is simply echoing the query and is not reported. Nothing is stored on the target.
+cves: [CVE-2011-3361, CVE-2011-4923, CVE-2011-5081]
+cvss: 4.3  # NVD publishes only CVSS v2 base scores (4.3) for these CVEs
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [backuppc, perl, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-3361"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4923"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-5081"
+  # OpenVAS/Greenbone NASL 2012/gb_backuppc_index_mult_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(5);
+      let pl = "%3Cscript%3Enoctis-" + t + "%3C/script%3E";
+      #{ tok: t,
+         sc: "action=RestoreFile&host=localhost&num=1&share=" + pl,
+         wit: "action=RestoreFile&host=localhost&num=1&noshare=" + pl,
+         tag: "<script>noctis-" + t + "</script>" }
+    store_as: q
+
+  - id: init-base
+    action: set_var
+    var_name: base_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["/backuppc", "", "/cgi-bin/BackupPC", "/BackupPC"]
+      var: bdir
+
+  - id: init-xss
+    action: set_var
+    var_name: xss_resp
+    var_value: {status: 0, body: null}
+
+  - id: init-wit
+    action: set_var
+    var_name: wit_resp
+    var_value: {status: 0, body: null}
+
+  - id: baseline
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{bdir}}/index.cgi"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base_resp
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{bdir}}/index.cgi?{{q.sc}}"
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string" && stridx(base_resp.body, "<title>BackupPC") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss_resp
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{bdir}}/index.cgi?{{q.wit}}"
+    condition: 'xss_resp.status == 200 && type_of(xss_resp.body) == "string" && stridx(xss_resp.body, q.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit_resp
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(base_resp.body) == "string" { base_resp.body } else { "" };
+      let x = if type_of(xss_resp.body) == "string" { xss_resp.body } else { "" };
+      let w = if type_of(wit_resp.body) == "string" { wit_resp.body } else { "" };
+      #{ ok: base_resp.status == 200 && xss_resp.status == 200 && wit_resp.status != 0
+            && stridx(b, "<title>BackupPC") >= 0 && stridx(x, "<title>BackupPC") >= 0
+            && stridx(b, q.tag) < 0 && stridx(x, q.tag) >= 0 && stridx(w, q.tag) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "BackupPC index.cgi reflected XSS (CVE-2011-3361, CVE-2011-4923, CVE-2011-5081)"
+        description: "The share parameter of the BackupPC web interface's index.cgi came back in the page as an unescaped script tag, while the same markup in an unrelated parameter did not: the value is inserted into the HTML without encoding, so an attacker can run script in the browser of a backup administrator by luring them to a crafted link."
+        remediation: "Upgrade BackupPC to 3.2.1 or later."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{bdir}}/index.cgi?action=RestoreFile&share=<script>noctis-token</script> reflected the markup unescaped on a BackupPC page; the same markup in another parameter was not reflected"
+      stop: true
