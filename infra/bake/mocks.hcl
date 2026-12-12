@@ -1282,6 +1282,7 @@ group "default" {
     "resin-2440-mock",
     "resin-44138-mock",
     "reviewpost-mock",
+    "revsense-mock",
     "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
@@ -13194,6 +13195,15 @@ target "reviewpost-mock" {
   context    = "../docker/reviewpost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/reviewpost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "revsense-mock" {
+  name       = "revsense-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/revsense-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/revsense-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
