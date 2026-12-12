@@ -1589,6 +1589,7 @@ group "default" {
     "webgrind-mock",
     "webid-mock",
     "webjump-mock",
+    "weblibs-mock",
     "weblogic-0682-mock",
     "weblogic-10271-mock",
     "weblogic-14750-mock",
@@ -15904,6 +15905,15 @@ target "webjump-mock" {
   context    = "../docker/webjump-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webjump-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weblibs-mock" {
+  name       = "weblibs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblibs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblibs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
