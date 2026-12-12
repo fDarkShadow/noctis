@@ -1,0 +1,10 @@
+---
+- name: "vanderbilt-camera-chklogin-file-disclosure — Vanderbilt camera chklogin.cgi file disclosure"
+  hosts: vanderbilt_chklogin
+  gather_facts: false
+  vars:
+    cve_id: "vanderbilt-camera-chklogin-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vanderbilt/vanderbilt-camera-chklogin-file-disclosure.yaml"
+  roles:
+    - common_docker
