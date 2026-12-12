@@ -1905,6 +1905,7 @@ group "default" {
     "wordpress-3818-mock",
     "wordpress-4527-mock",
     "wordpress-4747-mock",
+    "wordpress-5151-mock",
     "wordpress-7241-mock",
     "wordpress-8584-mock",
     "wordpress-8801-mock",
@@ -19089,6 +19090,15 @@ target "wordpress-4747-mock" {
   context    = "../docker/wordpress-4747-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-4747-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-5151-mock" {
+  name       = "wordpress-5151-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-5151-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-5151-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
