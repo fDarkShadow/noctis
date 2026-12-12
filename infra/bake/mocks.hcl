@@ -531,6 +531,7 @@ group "default" {
     "f3site-mock",
     "family-connections-mock",
     "faqmanager-mock",
+    "feng-office-5744-mock",
     "feng-office-mock",
     "fex-0869-mock",
     "fiberhome-15647-mock",
@@ -6652,6 +6653,15 @@ target "faqmanager-mock" {
   context    = "../docker/faqmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/faqmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "feng-office-5744-mock" {
+  name       = "feng-office-5744-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/feng-office-5744-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/feng-office-5744-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
