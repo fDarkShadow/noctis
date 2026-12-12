@@ -2058,6 +2058,7 @@ group "default" {
     "xcart-5455-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
+    "xedus-1645-mock",
     "xedus-mock",
     "xerox-docushare-mock",
     "xerver-mock",
@@ -20517,6 +20518,15 @@ target "xclassified-mock" {
   context    = "../docker/xclassified-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xclassified-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xedus-1645-mock" {
+  name       = "xedus-1645-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xedus-1645-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xedus-1645-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
