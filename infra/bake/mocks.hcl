@@ -630,6 +630,7 @@ group "default" {
     "freebsd-telnetd-mock",
     "freenac-mock",
     "freenas-mock",
+    "freepbx-hotelwakeup-mock",
     "freepbx-mock",
     "freepbx-music-upload-mock",
     "freephpblogsoftware-mock",
@@ -7848,6 +7849,15 @@ target "freenas-mock" {
   context    = "../docker/freenas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freenas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freepbx-hotelwakeup-mock" {
+  name       = "freepbx-hotelwakeup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freepbx-hotelwakeup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freepbx-hotelwakeup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
