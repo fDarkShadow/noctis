@@ -261,6 +261,7 @@
   "citrusdb/CVE-2005-0229.yaml": "e6d3d9ae826f703c4372508c6a7aebab681b0683c3345f6121c9e239fabd7da6",
   "civicrm/CVE-2013-5957.yaml": "c142bb0a4555acf9f62790ff1cb07cde0d438e12c57b1acedd0b8a725577f717",
   "clanlite/clanlite-calendrier-xss-profil-sqli.yaml": "31ab05f8ab8b841e1d1a2c39138c45f7b4d94938f3046fde1f9a2f821db5c412",
+  "claroline/CVE-2009-1907.yaml": "c49ffb5670d3bf25c48ad6b51cebbe8f081c17d5dbbe564cbf83b576907304c2",
   "clearsite/CVE-2009-3306.yaml": "d4f5f2be0279fdef10151896715c1cc6fb6da1e8cbf7df94dccd43fd640850fb",
   "cleo/CVE-2024-50623.yaml": "f534bf46cb9f7a13eac41e22f8ad04a4ae0578f28c76f71a2a063e7e34291d35",
   "cleo/CVE-2024-55956.yaml": "b117989d25a7d2e887a99f0b832d787ed1076b65563bc930a68a9e71c7a0763c",
