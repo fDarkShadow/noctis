@@ -4180,6 +4180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ppim-mock
 - ppim/CVE-2008-4425
 
+## pragmamx-2452-mock
+- pragmamx/CVE-2012-2452
+
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
 
