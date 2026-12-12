@@ -4122,6 +4122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpshop-mock
 - phpshop/CVE-2009-4570
 
+## phpsound-8954-mock
+- phpsound/CVE-2014-8954
+
 ## phpsurveyor-2398-mock
 - phpsurveyor/CVE-2005-2398
 
