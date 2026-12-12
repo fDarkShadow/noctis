@@ -1677,6 +1677,7 @@ group "default" {
     "xampp-webdav-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
+    "xedus-mock",
     "xerox-docushare-mock",
     "xerver-mock",
     "xhp-cms-mock",
@@ -16699,6 +16700,15 @@ target "xclassified-mock" {
   context    = "../docker/xclassified-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xclassified-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xedus-mock" {
+  name       = "xedus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xedus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xedus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
