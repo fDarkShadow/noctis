@@ -1114,6 +1114,7 @@ group "default" {
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
     "netautor-mock",
+    "netbilling-2732-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
     "netdynamics-mock",
@@ -1871,6 +1872,7 @@ group "default" {
     "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-mock",
+    "wackowiki-2624-mock",
     "wago-758-mock",
     "wago-telnet-mock",
     "wampserver-mock",
@@ -12067,6 +12069,15 @@ target "netautor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netbilling-2732-mock" {
+  name       = "netbilling-2732-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netbilling-2732-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netbilling-2732-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netdecision-1464-mock" {
   name       = "netdecision-1464-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18826,6 +18837,15 @@ target "w-agora-mock" {
   context    = "../docker/w-agora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/w-agora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wackowiki-2624-mock" {
+  name       = "wackowiki-2624-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wackowiki-2624-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wackowiki-2624-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

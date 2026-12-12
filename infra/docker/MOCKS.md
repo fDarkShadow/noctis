@@ -3479,6 +3479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netautor-mock
 - netautor/CVE-2010-3489
 
+## netbilling-2732-mock
+- netbilling/CVE-2004-2732
+
 ## netdecision-1464-mock
 - netdecision/CVE-2012-1464
 
@@ -5850,6 +5853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## w-agora-mock
 - w-agora/CVE-2005-2648
 - w-agora/CVE-2010-4868
+
+## wackowiki-2624-mock
+- wackowiki/CVE-2004-2624
 
 ## wago-758-mock
 - wago/CVE-2012-3013
