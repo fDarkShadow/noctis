@@ -728,6 +728,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "home-assistant-mock",
+    "home-assistant-nopw-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
     "honeywell-ipcam-mock",
@@ -8767,6 +8768,15 @@ target "home-assistant-mock" {
   context    = "../docker/home-assistant-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/home-assistant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "home-assistant-nopw-mock" {
+  name       = "home-assistant-nopw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-assistant-nopw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-assistant-nopw-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
