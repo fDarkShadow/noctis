@@ -1186,6 +1186,7 @@ group "default" {
     "owncloud-0201-mock",
     "owncloud-2269-mock",
     "owncloud-5606-mock",
+    "owncloud-5666-mock",
     "owncloud-graphapi-mock",
     "pagekit-mock",
     "pandora-fms-mock",
@@ -12518,6 +12519,15 @@ target "owncloud-5606-mock" {
   context    = "../docker/owncloud-5606-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/owncloud-5606-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "owncloud-5666-mock" {
+  name       = "owncloud-5666-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owncloud-5666-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owncloud-5666-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
