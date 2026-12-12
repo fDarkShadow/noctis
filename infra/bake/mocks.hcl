@@ -1864,6 +1864,7 @@ group "default" {
     "whd-28987-mock",
     "whd-mock",
     "wiccle-web-builder-mock",
+    "wideimage-5519-mock",
     "wificam-mock",
     "wikidforum-mock",
     "wikiwebhelp-mock",
@@ -18694,6 +18695,15 @@ target "wiccle-web-builder-mock" {
   context    = "../docker/wiccle-web-builder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wiccle-web-builder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wideimage-5519-mock" {
+  name       = "wideimage-5519-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wideimage-5519-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wideimage-5519-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
