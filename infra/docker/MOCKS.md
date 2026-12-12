@@ -868,6 +868,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-unity-express-mock
 - cisco-unity-express/CVE-2013-1114
 
+## cisco-vg248-telnet-mock
+- cisco-vg248/vg248-telnet-no-password
+
 ## cisco-vpn3000-mock
 - cisco-vpn3000/CVE-2002-1094
 
@@ -2132,6 +2135,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
+## geovision-psia-4176-mock
+- geovision/geovision-ip-camera-psia-exposure
+
 ## gestioip-mock
 - gestioip/CVE-2013-10039
 
@@ -2238,6 +2244,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## greenbone-gsad-mock
 - greenbone/CVE-2018-25016
+
+## greenbone-gvm-creds-mock
+- greenbone/gvm-default-credentials
 
 ## greenbone-omp-mock
 - greenbone/CVE-2013-6765
@@ -2355,6 +2364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-jetdirect-telnet-mock
 - hp-printers/CVE-1999-1061
+
+## hp-laserjet-password-mock
+- hp-printers/laserjet-password-page-no-auth
 
 ## hp-laserjet-pro-mock
 - hp-printers/CVE-2013-4807
@@ -2502,6 +2514,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
+
+## ilias-default-credentials-mock
+- ilias/ilias-default-credentials
 
 ## image-hosting-dpi-mock
 - image-hosting-dpi/CVE-2009-4252
@@ -4825,7 +4840,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - posh/CVE-2014-2213
 - posh/CVE-2014-2214
 
-## postgres-mock
+## postgresql-trust-mock
 - general/postgres-trust-auth
 
 ## power-phlogger-mock
@@ -5007,6 +5022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - redis/CVE-2016-8339
 - redis/CVE-2022-0543
 
+## redis-wannamine-mock
+- redis/redis-wannamine-compromise
+
 ## refbase-mock
 - refbase/CVE-2015-6007
 
@@ -5166,6 +5184,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - scrutinizer/scrutinizer-uploader-file-upload
 
 ## seagate-blackarmor-mock
+- seagate-blackarmor/localjob-session-rce
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
 
 ## seagate-central-mock
