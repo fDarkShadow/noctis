@@ -1749,6 +1749,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fitnesse-mock
 - fitnesse/CVE-2014-1216
 
+## fiyo-cms-4032-mock
+- fiyo-cms/CVE-2014-4032
+
 ## flashcard-mock
 - flashcard/CVE-2010-1872
 
