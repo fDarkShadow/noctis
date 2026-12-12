@@ -418,6 +418,7 @@ group "default" {
     "dokeos-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
+    "dokuwiki-2129-mock",
     "dokuwiki-3727-mock",
     "dolibarr-mock",
     "dolphin-mock",
@@ -5594,6 +5595,15 @@ target "dokuwiki-1960-mock" {
   context    = "../docker/dokuwiki-1960-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokuwiki-1960-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dokuwiki-2129-mock" {
+  name       = "dokuwiki-2129-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokuwiki-2129-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokuwiki-2129-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
