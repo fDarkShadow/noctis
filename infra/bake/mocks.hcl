@@ -1877,6 +1877,7 @@ group "default" {
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
+    "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-custom-pages-mock",
@@ -1914,6 +1915,7 @@ group "default" {
     "wp-theme-tuner-mock",
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
+    "wp-webengage-4574-mock",
     "wp-wpml-mock",
     "wp-zingiri-6506-mock",
     "wpquiz-mock",
@@ -18760,6 +18762,15 @@ target "wp-cm-download-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-contactme-4518-mock" {
+  name       = "wp-contactme-4518-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-contactme-4518-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-contactme-4518-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-contus-video-gallery-mock" {
   name       = "wp-contus-video-gallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19090,6 +19101,15 @@ target "wp-videowhisper-1905-mock" {
   context    = "../docker/wp-videowhisper-1905-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-videowhisper-1905-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-webengage-4574-mock" {
+  name       = "wp-webengage-4574-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-webengage-4574-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-webengage-4574-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
