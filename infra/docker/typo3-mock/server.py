@@ -64,6 +64,13 @@ GET ?jumpurl=<file>&juSecure=1&locationData=<x> with a wrong/absent juHash:
   patched  fixed releases: the error message no longer carries the hash
   blanket  leaks the juHash like vuln, but prints localconf.php for every request carrying a juHash,
            even for an absent file (must stay clean: the control catches it)
+TYPO3_FELOGIN (env, independent of the others) — the front-end login box logout redirect
+(CVE-2010-3669, TYPO3-SA-2010-012), GET /typo3/?L=OUT&redirect_url=<url>:
+  none     (default) no such handling: the plain login page
+  vuln     TYPO3 < 4.2.13 / 4.3.4 / 4.4.1: 302 with Location = redirect_url, whatever the host
+  patched  fixed releases: an external redirect_url is ignored (login page, 200)
+  blanket  redirects to redirect_url for every request carrying it, with or without L=OUT
+           (must stay clean: the control request catches it)
 TYPO3_LFI_OS: linux (default) | windows (only windows/win.ini) | windows-bootini (only boot.ini)
 """
 import hashlib
@@ -105,6 +112,7 @@ LOCALCONF = ("<?php\n$TYPO3_CONF_VARS['SYS']['sitename'] = 'New TYPO3 site';\n"
              "$typo_db = 'typo3db';\n?>\n")
 REDIRECT = os.environ.get("TYPO3_REDIRECT", "none")
 REDIRECT_PATH = "/typo3/tce_file.php"
+FELOGIN = os.environ.get("TYPO3_FELOGIN", "none")
 ADMIN_USER = "admin"
 ADMIN_PASSWORD = os.environ.get("TYPO3_ADMIN_PASSWORD", "t3-admin-pw")
 ADMIN_SESSION = "be_typo_user=a7c3d1e5f9b2486c0d3e7f1a5b9c2d4e"
@@ -238,6 +246,15 @@ class Handler(BaseHTTPRequestHandler):
             local = target.startswith("/") and not target.startswith("//")
             self._redirect(target if local else "backend.php")
 
+    def _felogin(self):
+        """/typo3/?L=OUT&redirect_url=<url>: the logout redirect (CVE-2010-3669)."""
+        q = dict(parse_qsl(urlsplit(self.path).query, keep_blank_values=True))
+        target = q.get("redirect_url", "")
+        if target and (FELOGIN == "blanket" or (FELOGIN == "vuln" and q.get("L") == "OUT")):
+            self._redirect(target)
+        else:
+            self._send(200, self._page(notice=False))
+
     def _page(self, error=False, notice=True):
         page = LOGIN_PAGE
         if VERSION and notice and VERSION_NOTICE == "full":
@@ -325,7 +342,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, content)
 
     def do_GET(self):
-        if REDIRECT != "none" and self._route() == REDIRECT_PATH:
+        if FELOGIN != "none" and self._route() in ("/typo3/", "/typo3"):
+            self._felogin()
+        elif REDIRECT != "none" and self._route() == REDIRECT_PATH:
             self._tce_file()
         elif JUMPURL != "none" and self._route() in (JUMPURL_DIR + "/", JUMPURL_DIR + "/index.php"):
             self._jumpurl()
