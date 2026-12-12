@@ -4747,6 +4747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
 
+## plesk-sitebuilder-4155-mock
+- plesk/plesk-sitebuilder-wizard-auth-bypass
+
 ## pligg-mock
 - pligg/CVE-2009-4786
 - pligg/CVE-2009-4788
