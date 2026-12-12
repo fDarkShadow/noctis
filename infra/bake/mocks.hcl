@@ -689,6 +689,7 @@ group "default" {
     "graphite-mock",
     "gravityboardx-mock",
     "greenbone-gos-25047-mock",
+    "greenbone-gsa-creds-mock",
     "greenbone-gsad-mock",
     "greenbone-omp-mock",
     "greymatter-2816-mock",
@@ -8364,6 +8365,15 @@ target "greenbone-gos-25047-mock" {
   context    = "../docker/greenbone-gos-25047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenbone-gos-25047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greenbone-gsa-creds-mock" {
+  name       = "greenbone-gsa-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenbone-gsa-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenbone-gsa-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
