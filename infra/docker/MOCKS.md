@@ -2334,6 +2334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpdx/CVE-2009-4769
 - httpdx/CVE-2009-4770
 
+## hudson-groovy-console-mock
+- hudson/groovy-console-exposed
+
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
 
@@ -5169,6 +5172,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## skybox-view-mock
 - skybox-view/CVE-2014-2084
+
+## smart-php-poll-auth-bypass-mock
+- smart-php-poll/smart-php-poll-auth-bypass
 
 ## smartermail-52691-mock
 - smartermail/CVE-2025-52691
