@@ -4622,6 +4622,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saprouter-7093-mock
 - sap-router/CVE-2013-7093
 
+## saurus-cms-1562-mock
+- saurus-cms/CVE-2015-1562
+
 ## savant-mock
 - savant/CVE-2000-0521
 
