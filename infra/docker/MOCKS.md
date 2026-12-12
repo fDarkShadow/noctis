@@ -3501,6 +3501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## multiple-dvr-mock
 - multiple-dvr/CVE-2013-1391
 
+## multiple-dvr-webgui-mock
+- multiple-dvr/multiple-dvr-webgui-shell-auth-bypass
+
 ## music-daemon-mock
 - music-daemon/CVE-2004-1740
 

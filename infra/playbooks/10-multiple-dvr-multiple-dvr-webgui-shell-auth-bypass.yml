@@ -1,0 +1,10 @@
+---
+- name: "multiple-dvr-webgui-shell-auth-bypass — DVR WebGUI unauthenticated root shell and login bypass"
+  hosts: multiple_dvr_webgui_shell_auth_bypass
+  gather_facts: false
+  vars:
+    cve_id: "multiple-dvr-webgui-shell-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/multiple-dvr/multiple-dvr-webgui-shell-auth-bypass.yaml"
+  roles:
+    - common_docker
