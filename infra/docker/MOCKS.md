@@ -3030,6 +3030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mediawiki-9276-mock
 - mediawiki/CVE-2014-9276
 
+## mediawiki-9477-mock
+- mediawiki/CVE-2014-9477
+
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
 
