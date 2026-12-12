@@ -2954,6 +2954,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-scfgmgr-mock
 - linksys/linksys-netgear-scfgmgr-backdoor
 
+## linksys-snapshot-cgi-mock
+- linksys/linksys-snapshot-cgi-config-disclosure
+
 ## linksys-wap610n-mock
 - linksys/linksys-wap610n-unauth-root-shell
 
