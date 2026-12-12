@@ -3961,6 +3961,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
+- request-tracker/CVE-2011-1685
 - request-tracker/CVE-2011-1686
 
 ## resin-0281-mock
