@@ -532,6 +532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beanshell-http-mock
 - beanshell/beanshell-remote-session-http
 
+## beanshell-telnet-mock
+- beanshell/beanshell-remote-shell-telnet
+
 ## belkin-2307-mock
 - belkin/belkin-2307-unprotected-console
 
@@ -5178,6 +5181,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - scrutinizer/scrutinizer-uploader-file-upload
 
 ## seagate-blackarmor-mock
+- seagate-blackarmor/localjob-session-rce
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
 
 ## seagate-central-mock
