@@ -1606,6 +1606,7 @@ group "default" {
     "redaxscript-mock",
     "reddoxx-traversal-mock",
     "redis-mock",
+    "redis-wannamine-mock",
     "refbase-mock",
     "regresshion-mock",
     "request-tracker-mock",
@@ -16630,6 +16631,14 @@ target "redis-mock" {
   context    = "../docker/redis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redis-mock:${variant}"]
+}
+
+target "redis-wannamine-mock" {
+  name       = "redis-wannamine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redis-wannamine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redis-wannamine-mock:${variant}"]
 }
 
 target "refbase-mock" {
