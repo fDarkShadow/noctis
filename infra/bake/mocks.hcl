@@ -1723,6 +1723,7 @@ group "default" {
     "wp-nmedia-conversation-3577-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
+    "wp-safe-search-4518-mock",
     "wp-shop-styling-mock",
     "wp-simple-ads-manager-mock",
     "wp-social-network-tabs-20555-mock",
@@ -17184,6 +17185,15 @@ target "wp-photoracer-mock" {
   context    = "../docker/wp-photoracer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-photoracer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-safe-search-4518-mock" {
+  name       = "wp-safe-search-4518-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-safe-search-4518-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-safe-search-4518-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
