@@ -744,6 +744,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chamilo-mock
 - chamilo/CVE-2023-34960
 
+## chargen-0639-mock
+- general/CVE-1999-0639
+
 ## checkpoint-mock
 - checkpoint/CVE-2024-24919
 

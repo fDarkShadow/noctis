@@ -236,6 +236,7 @@ group "default" {
     "cgit-2117-mock",
     "cgiwebupdate-mock",
     "chamilo-mock",
+    "chargen-0639-mock",
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "cherokee-3902-mock",
@@ -4250,6 +4251,14 @@ target "chamilo-mock" {
   context    = "../docker/chamilo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chamilo-mock:${variant}"]
+}
+
+target "chargen-0639-mock" {
+  name       = "chargen-0639-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chargen-0639-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chargen-0639-mock:${variant}"]
 }
 
 target "checkpoint-mock" {
