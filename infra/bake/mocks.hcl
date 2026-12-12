@@ -1692,6 +1692,7 @@ group "default" {
     "tomcat-0781-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
+    "tomcat-1355-mock",
     "tomcat-2006-mock",
     "tomcat-2007-mock",
     "tomcat-6816-mock",
@@ -1863,6 +1864,7 @@ group "default" {
     "wordpress-8801-mock",
     "wordpress-alipay-4514-mock",
     "wordpress-avada-2340-mock",
+    "wordpress-cf7integrations-6445-mock",
     "wordpress-cron-22622-mock",
     "wordpress-dirtrav-mock",
     "wordpress-fbpromotions-4528-mock",
@@ -17125,6 +17127,15 @@ target "tomcat-12617-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tomcat-1355-mock" {
+  name       = "tomcat-1355-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-1355-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-1355-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tomcat-2006-mock" {
   name       = "tomcat-2006-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18654,6 +18665,15 @@ target "wordpress-avada-2340-mock" {
   context    = "../docker/wordpress-avada-2340-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-avada-2340-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cf7integrations-6445-mock" {
+  name       = "wordpress-cf7integrations-6445-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cf7integrations-6445-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cf7integrations-6445-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5298,6 +5298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-12617-mock
 - tomcat/CVE-2017-12617
 
+## tomcat-1355-mock
+- tomcat/CVE-2007-1355
+
 ## tomcat-2006-mock
 - tomcat/CVE-2002-2006
 
@@ -5830,6 +5833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
+
+## wordpress-cf7integrations-6445-mock
+- wordpress/CVE-2014-6445
 
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
