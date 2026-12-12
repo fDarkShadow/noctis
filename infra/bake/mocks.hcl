@@ -610,6 +610,7 @@ group "default" {
     "flatchat-mock",
     "flexwatch-mock",
     "flir-brickstream-mock",
+    "flir-camera-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
@@ -7680,6 +7681,15 @@ target "flir-brickstream-mock" {
   context    = "../docker/flir-brickstream-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flir-brickstream-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flir-camera-mock" {
+  name       = "flir-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flir-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flir-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
