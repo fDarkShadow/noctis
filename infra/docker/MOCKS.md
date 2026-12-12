@@ -3168,6 +3168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
 
+## mako-server-examples-mock
+- mako-server/mako-examples-save-lsp-rce
+
 ## mambo-1203-mock
 - mambo-site-server/CVE-2003-1203
 
