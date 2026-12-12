@@ -5440,6 +5440,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## twiki-3841-mock
 - twiki/CVE-2010-3841
 
+## twiki-9325-mock
+- twiki/CVE-2014-9325
+
 ## twiki-mock
 - twiki/CVE-2012-6329
 - twiki/CVE-2014-7236
