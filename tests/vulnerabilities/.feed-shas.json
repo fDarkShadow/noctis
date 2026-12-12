@@ -1145,7 +1145,7 @@
   "manageengine/manageengine-desktop-central-dbqueryexecutor.yaml": "3c4cbfd0209c2d470bef3a4f68c505b6db3db577555d0097bccae751166d84d9",
   "manageengine/netflow-analyzer-file-download.yaml": "a3ac51b80a4405456f4077e63efe7de22f90871dd06b3a5fffefed4c633cf4c9",
   "manageengine/servicedesk-plus-fosagent-file-download.yaml": "43467d70281a046e532dcb533a92926763007b0df793d5dbcfeeff8019583d84",
-  "manageupsnet/manageupsnet-telnet-default-credentials.yaml": "4ed070f14d341b8742f5350a3b55af88c0c385b7cdabfd3dc596dc8e8a01dc1d",
+  "manageupsnet/manageupsnet-telnet-default-credentials.yaml": "f261d76d08712f1eb0c31324e3ec7a0c12920f13c4061269d3401bb0d79a2315",
   "mantisbt/CVE-2005-3335.yaml": "008bf7409f5f2956353dece7f7fa92cb7c578884fdc88828131400f681a53203",
   "mantisbt/CVE-2010-3070.yaml": "baf95ca0b009de209c8fbc35f7bd630f88f55c36b752a51343dbeb47bad6667a",
   "mantisbt/CVE-2017-12419.yaml": "75c0575cd0251bbc99cfacf38ea934e6f029a3c1b186465e18fe33639626d98e",

@@ -9,7 +9,7 @@ MUPS_MODE
   patched    default password changed: admin:admin is refused ("Invalid Password").
   acceptall  a honeypot that accepts ANY password — the feed's control must suppress the finding.
 MUPS_HOSTNAME  greeting product name (default "ManageUPSnet"); another value fails the product gate.
-MUPS_SLOW_GREETING=1  the greeting arrives ~2.5 s after the connect.
+MUPS_SLOW_GREETING=1  the greeting arrives ~4 s after the connect.
 TELNET_PORT    listening port (default 23).
 """
 import os
@@ -55,7 +55,7 @@ def ok(user, password):
 def handle(conn):
     try:
         if SLOW:
-            time.sleep(2.5)
+            time.sleep(4)
         conn.sendall(("\r\n%s Telnet Interface\r\n\r\nUser Name :" % NAME).encode())
         while True:
             user = read_line(conn)
