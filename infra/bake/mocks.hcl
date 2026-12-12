@@ -1181,6 +1181,7 @@ group "default" {
     "peplink-balance-mock",
     "pfile-mock",
     "pgpmail-mock",
+    "phorum-4561-mock",
     "photopost-mock",
     "php-address-book-mock",
     "php-bible-search-mock",
@@ -12382,6 +12383,15 @@ target "pgpmail-mock" {
   context    = "../docker/pgpmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pgpmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phorum-4561-mock" {
+  name       = "phorum-4561-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phorum-4561-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phorum-4561-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
