@@ -1736,6 +1736,7 @@ group "default" {
     "telerik-report-mock",
     "telestar-airmusic-mock",
     "telestar-radio-mock",
+    "telnet-ftp-server-6240-mock",
     "telnet-mock",
     "tematres-mock",
     "tembria-3684-mock",
@@ -17625,6 +17626,15 @@ target "telestar-radio-mock" {
   context    = "../docker/telestar-radio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telestar-radio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telnet-ftp-server-6240-mock" {
+  name       = "telnet-ftp-server-6240-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telnet-ftp-server-6240-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telnet-ftp-server-6240-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

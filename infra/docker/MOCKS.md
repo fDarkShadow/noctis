@@ -5430,6 +5430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telestar-radio-mock
 - telestar/CVE-2019-13473
 
+## telnet-ftp-server-6240-mock
+- telnet-ftp-server/CVE-2006-6240
+
 ## telnet-mock
 - general/telnet-exposed
 
