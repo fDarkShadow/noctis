@@ -1492,6 +1492,7 @@ group "default" {
     "tomatocart-mock",
     "tomcat-0042-mock",
     "tomcat-0682-mock",
+    "tomcat-0781-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
     "tomcat-2006-mock",
@@ -15053,6 +15054,15 @@ target "tomcat-0682-mock" {
   context    = "../docker/tomcat-0682-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-0682-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-0781-mock" {
+  name       = "tomcat-0781-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-0781-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-0781-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
