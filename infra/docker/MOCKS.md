@@ -5290,6 +5290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sgx-sp-3926-mock
 - sgx-sp/CVE-2010-3926
 
+## shade-well-known-mock
+- shade-troldesh/shade-troldesh-well-known-ioc
+
 ## shareaza-mock
 - shareaza/CVE-2008-7164
 

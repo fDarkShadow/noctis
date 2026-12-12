@@ -1695,6 +1695,7 @@ group "default" {
     "sgdynamo-mock",
     "sglmerchant-mock",
     "sgx-sp-3926-mock",
+    "shade-well-known-mock",
     "shareaza-mock",
     "sharepoint-0817-mock",
     "sharp-mx-m850-mock",
@@ -17429,6 +17430,15 @@ target "sgx-sp-3926-mock" {
   context    = "../docker/sgx-sp-3926-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sgx-sp-3926-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shade-well-known-mock" {
+  name       = "shade-well-known-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shade-well-known-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shade-well-known-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
