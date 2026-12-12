@@ -2331,6 +2331,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpdx/CVE-2009-4769
 - httpdx/CVE-2009-4770
 
+## hudson-groovy-console-mock
+- hudson/groovy-console-exposed
+
 ## hugegraph-mock
 - hugegraph/CVE-2024-27348
 

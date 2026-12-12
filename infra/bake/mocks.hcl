@@ -741,6 +741,7 @@ group "default" {
     "htdig-mock",
     "html5-video-player-4534-mock",
     "httpdx-mock",
+    "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
     "humax-hg100r-mock",
@@ -8810,6 +8811,15 @@ target "httpdx-mock" {
   context    = "../docker/httpdx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/httpdx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hudson-groovy-console-mock" {
+  name       = "hudson-groovy-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hudson-groovy-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hudson-groovy-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
