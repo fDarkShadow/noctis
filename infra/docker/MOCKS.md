@@ -828,6 +828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## civicrm-mock
 - civicrm/CVE-2013-5957
 
+## cjoverkill-2193-mock
+- cjoverkill/CVE-2004-2193
+
 ## clanlite-mock
 - clanlite/clanlite-calendrier-profil
 
