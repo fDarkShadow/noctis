@@ -4725,6 +4725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpsurveyor-mock
 - phpsurveyor/CVE-2005-4586
 
+## phptax-mock
+- phptax/phptax-drawimage-command-execution
+
 ## phpthumb-mock
 - phpthumb/CVE-2010-1598
 

@@ -1518,6 +1518,7 @@ group "default" {
     "phpsound-8954-mock",
     "phpsurveyor-2398-mock",
     "phpsurveyor-mock",
+    "phptax-mock",
     "phpthumb-mock",
     "phptraverse-mock",
     "phptroubleticket-mock",
@@ -15863,6 +15864,15 @@ target "phpsurveyor-mock" {
   context    = "../docker/phpsurveyor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpsurveyor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phptax-mock" {
+  name       = "phptax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phptax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phptax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
