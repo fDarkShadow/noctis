@@ -2007,5 +2007,7 @@
   "CVE-2002-1861": {"primary":[],"secondary":[]},
   "CVE-2016-0793": {"primary":[7.5],"secondary":[]},
   "CVE-2003-0042": {"primary":[],"secondary":[]},
-  "CVE-2003-0043": {"primary":[],"secondary":[]}
+  "CVE-2003-0043": {"primary":[],"secondary":[]},
+  "CVE-2007-0563": {"primary":[],"secondary":[]},
+  "CVE-2007-0564": {"primary":[],"secondary":[]}
 }
