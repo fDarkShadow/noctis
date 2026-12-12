@@ -855,6 +855,7 @@ group "default" {
     "microsoft-iis-0500-mock",
     "microsoft-iis-0736-mock",
     "microsoft-iis-0739-mock",
+    "microsoft-iis-0778-mock",
     "microsoft-iis-0884-mock",
     "microsoft-iis-1535-mock",
     "microsoft-iis-1717-mock",
@@ -1340,6 +1341,7 @@ group "default" {
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
     "siteengine-mock",
+    "siteminder-mock",
     "sitex-mock",
     "skalinks-mock",
     "skybox-view-mock",
@@ -1480,10 +1482,12 @@ group "default" {
     "tinyweb-mock",
     "tls-sweet32-mock",
     "tomatocart-mock",
+    "tomcat-0042-mock",
     "tomcat-0682-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
     "tomcat-2006-mock",
+    "tomcat-2007-mock",
     "tomcat-6816-mock",
     "tomcat-admin-mock",
     "tomcat-ajp-mock",
@@ -9357,6 +9361,15 @@ target "microsoft-iis-0739-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-iis-0778-mock" {
+  name       = "microsoft-iis-0778-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0778-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0778-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-iis-0884-mock" {
   name       = "microsoft-iis-0884-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13683,6 +13696,15 @@ target "siteengine-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siteminder-mock" {
+  name       = "siteminder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siteminder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siteminder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sitex-mock" {
   name       = "sitex-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14930,6 +14952,15 @@ target "tomatocart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tomcat-0042-mock" {
+  name       = "tomcat-0042-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-0042-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-0042-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tomcat-0682-mock" {
   name       = "tomcat-0682-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14963,6 +14994,15 @@ target "tomcat-2006-mock" {
   context    = "../docker/tomcat-2006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-2006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-2007-mock" {
+  name       = "tomcat-2007-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-2007-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-2007-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

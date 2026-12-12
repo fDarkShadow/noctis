@@ -923,7 +923,7 @@
   "CVE-2013-4096": {"primary":[],"secondary":[]},
   "CVE-2013-4097": {"primary":[],"secondary":[]},
   "CVE-2013-4098": {"primary":[],"secondary":[]},
-"CVE-2013-4613": {"primary":[],"secondary":[]},
+  "CVE-2013-4613": {"primary":[],"secondary":[]},
   "CVE-2013-4614": {"primary":[],"secondary":[]},
   "CVE-2013-4621": {"primary":[9.8],"secondary":[]},
   "CVE-2013-4775": {"primary":[],"secondary":[]},
@@ -1945,7 +1945,6 @@
   "CVE-2010-2153": {"primary":[],"secondary":[]},
   "CVE-2010-1926": {"primary":[],"secondary":[]},
   "CVE-2010-1927": {"primary":[],"secondary":[]},
-  "CVE-2010-0948": {"primary":[],"secondary":[]},
   "CVE-2010-1928": {"primary":[],"secondary":[]},
   "CVE-2010-1934": {"primary":[],"secondary":[]},
   "CVE-2010-1946": {"primary":[],"secondary":[]},
@@ -1958,7 +1957,6 @@
   "CVE-2012-0301": {"primary":[],"secondary":[]},
   "CVE-2012-0302": {"primary":[],"secondary":[]},
   "CVE-2012-0303": {"primary":[],"secondary":[]},
-  "CVE-2012-0516": {"primary":[],"secondary":[]},
   "CVE-2013-0142": {"primary":[],"secondary":[]},
   "CVE-2013-0144": {"primary":[],"secondary":[]},
   "CVE-2004-1202": {"primary":[],"secondary":[]},
@@ -1978,7 +1976,6 @@
   "CVE-2000-0381": {"primary":[],"secondary":[]},
   "CVE-2009-0753": {"primary":[],"secondary":[]},
   "CVE-2009-4496": {"primary":[],"secondary":[]},
-  "CVE-2010-1587": {"primary":[],"secondary":[]},
   "CVE-2010-1587": {"primary":[],"secondary":[]},
   "CVE-2010-0665": {"primary":[],"secondary":[]},
   "CVE-2015-1830": {"primary":[],"secondary":[]},
@@ -2004,5 +2001,7 @@
   "CVE-2002-1859": {"primary":[],"secondary":[]},
   "CVE-2002-1860": {"primary":[],"secondary":[]},
   "CVE-2002-1861": {"primary":[],"secondary":[]},
-  "CVE-2016-0793": {"primary":[7.5],"secondary":[]}
+  "CVE-2016-0793": {"primary":[7.5],"secondary":[]},
+  "CVE-2003-0042": {"primary":[],"secondary":[]},
+  "CVE-2003-0043": {"primary":[],"secondary":[]}
 }
