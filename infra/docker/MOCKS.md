@@ -5867,6 +5867,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
 
+## wp-bradesco-5916-mock
+- wordpress/CVE-2013-5916
+
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
 
