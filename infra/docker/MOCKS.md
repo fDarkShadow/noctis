@@ -3040,6 +3040,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mysqldumper-mock
 - mysqldumper/CVE-2012-4253
 
+## n-13-news-0642-mock
+- n-13-news/CVE-2011-0642
+
 ## n8n-mock
 - n8n/CVE-2025-68613
 
