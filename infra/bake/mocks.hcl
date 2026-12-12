@@ -1470,6 +1470,7 @@ group "default" {
     "subversion-mock",
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
+    "sun-portal-4187-mock",
     "sunftp-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
@@ -14908,6 +14909,15 @@ target "sugarcrm-mock" {
   context    = "../docker/sugarcrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sugarcrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sun-portal-4187-mock" {
+  name       = "sun-portal-4187-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sun-portal-4187-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sun-portal-4187-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

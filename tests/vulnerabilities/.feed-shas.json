@@ -1639,6 +1639,7 @@
   "subversion/CVE-2004-0413.yaml": "b73bae8f61496f68cc27e10024bf5836affb5b4dbfd515ec551f1176a90839c4",
   "sugarcrm/CVE-2025-25034.yaml": "4b9ece4fe8dd33ac7bed229c12d81b0e77e7f8d6e7a96dfb5b91b18f43c71f32",
   "sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion.yaml": "10106816ababbccc459902773534c077654645070aeb211991854942c598cc8e",
+  "sun-portal-server/CVE-2009-4187.yaml": "a8801377e0e107e5e67eed84af6d1e03a3cf55b597ad20efaca88e53de56f688",
   "sunftp/CVE-2000-0856.yaml": "e6fba0d2744bb98d4f297e9979e13c150a3f1f5b1f330df65ba0110f9ae458b1",
   "sunftp/CVE-2001-0283.yaml": "41ada46c3e1767352ff0b405f5f2aeb1ecac4ae7c92bccdac48de33992d4c9c9",
   "sunny-webbox/CVE-2015-3964.yaml": "4fcb7a03c84583cb1c082c5b11725d8c6724a7f2d1a279820fedcc8aa5556304",
