@@ -4,7 +4,7 @@
 MYBB_MODE:
   vuln     <dir>/member.php?action=login copies url into the hidden redirect field unchanged
   patched  a javascript: url is replaced by the default redirect
-  echo     honeypot: every path prints the URL-decoded query string
+  echo     catch-all: every path renders the login form with the url parameter in the hidden field
 MYBB_DIR: install folder, default "/mybb"; other paths answer 404 (echo answers everywhere).
 """
 import html
@@ -32,10 +32,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parts = urlsplit(self.path)
-        if MODE == "echo":
-            self._send(200, "<html><body>%s</body></html>" % unquote(parts.query))
-            return
         q = parse_qs(parts.query)
+        if MODE == "echo":
+            url = unquote(q.get("url", [""])[0])
+            self._send(200, '<input type="hidden" name="url" value="%s" />' % html.escape(url))
+            return
         if parts.path != DIR + "/member.php" or q.get("action", [""])[0] != "login":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
