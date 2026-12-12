@@ -1065,6 +1065,7 @@
   "mediawiki/CVE-2013-4302.yaml": "963e5ccce3c71661d776196c0384ee2df0e611e118b2bd0459cae6dd403afbfc",
   "mediawiki/CVE-2014-2244.yaml": "658d5403f61a3dbcd1daa4f037c5692b67556ca3cdc198f4fc84b24ac6cd71a1",
   "mediawiki/CVE-2014-9276.yaml": "31b8ac842e05d7f66634cd505d3e08043c0b87cafedcd26f4b7b73ea18c963e6",
+  "megapolis-portal/CVE-2014-8381.yaml": "97b80f81db253150cc045edc058b866aba7d8c224256a2cc904e22dae47c5e88",
   "merak-webmail/CVE-2004-1719.yaml": "84084944408493d201312fd8e7d461a6994c0a3db17fdadd29262e6debf31a81",
   "merak-webmail/CVE-2005-4556.yaml": "4286cc316cd940204bb5d90b46136cb37775114afd1d12c7ac30db202e39d097",
   "merak-webmail/CVE-2015-1503.yaml": "d0c2deffe70b0aded845592d6f30eea3c7e0cd1f7562ec1bb5b68559e7ebb6a8",

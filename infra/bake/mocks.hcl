@@ -947,6 +947,7 @@ group "default" {
     "mediawiki-2698-mock",
     "mediawiki-4302-mock",
     "mediawiki-9276-mock",
+    "megapolis-8381-mock",
     "memcached-mock",
     "memcached-tcp-mock",
     "merak-webmail-1503-mock",
@@ -10420,6 +10421,15 @@ target "mediawiki-9276-mock" {
   context    = "../docker/mediawiki-9276-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediawiki-9276-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "megapolis-8381-mock" {
+  name       = "megapolis-8381-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/megapolis-8381-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/megapolis-8381-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
