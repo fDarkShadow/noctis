@@ -1700,6 +1700,7 @@ group "default" {
     "wordpress-register-plus-4402-mock",
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
+    "wordpress-twitter-feed-4825-mock",
     "wordpress-wpss-mock",
     "workspace-one-mock",
     "wowbb-mock",
@@ -16975,6 +16976,15 @@ target "wordpress-stageshow-mock" {
   context    = "../docker/wordpress-stageshow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-stageshow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-twitter-feed-4825-mock" {
+  name       = "wordpress-twitter-feed-4825-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-twitter-feed-4825-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-twitter-feed-4825-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
