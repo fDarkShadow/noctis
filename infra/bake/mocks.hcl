@@ -186,6 +186,7 @@ group "default" {
     "bookreview-mock",
     "brother-debut-mock",
     "brother-mock",
+    "brotli-decoder-mock",
     "browsercrm-mock",
     "bscw-mock",
     "buffalo-20090-mock",
@@ -3627,6 +3628,15 @@ target "brother-mock" {
   context    = "../docker/brother-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brother-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brotli-decoder-mock" {
+  name       = "brotli-decoder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brotli-decoder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brotli-decoder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
