@@ -5166,6 +5166,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - scrutinizer/scrutinizer-uploader-file-upload
 
 ## seagate-blackarmor-mock
+- seagate-blackarmor/localjob-session-rce
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
 
 ## seagate-central-mock
