@@ -704,6 +704,7 @@ group "default" {
     "hp-smh-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
+    "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
     "httpdx-mock",
@@ -8363,6 +8364,15 @@ target "hserver-mock" {
   context    = "../docker/hserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "htdig-2010-mock" {
+  name       = "htdig-2010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/htdig-2010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/htdig-2010-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
