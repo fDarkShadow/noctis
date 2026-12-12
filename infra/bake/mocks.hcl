@@ -882,6 +882,7 @@ group "default" {
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
     "mantisbt-mock",
+    "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "maygion-mock",
     "mcafee-mycio-mock",
@@ -9735,6 +9736,15 @@ target "mantisbt-mock" {
   context    = "../docker/mantisbt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mantisbt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mathopd-1050-mock" {
+  name       = "mathopd-1050-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mathopd-1050-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mathopd-1050-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
