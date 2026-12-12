@@ -1760,6 +1760,7 @@ group "default" {
     "wp-duplicator-17207-mock",
     "wp-easycart-4942-mock",
     "wp-file-manager-25213-mock",
+    "wp-flash-album-gallery-4624-mock",
     "wp-forum-server-1047-mock",
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
@@ -17565,6 +17566,15 @@ target "wp-file-manager-25213-mock" {
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-flash-album-gallery-4624-mock" {
+  name       = "wp-flash-album-gallery-4624-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-flash-album-gallery-4624-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-flash-album-gallery-4624-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
