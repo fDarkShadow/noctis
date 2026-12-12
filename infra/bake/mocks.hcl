@@ -4,6 +4,7 @@
 group "default" {
   targets = [
     "11in1-mock",
+    "12planet-chat-0678-mock",
     "3com-nbx-1977-mock",
     "4images-mock",
     "a-blog-mock",
@@ -720,6 +721,7 @@ group "default" {
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
     "ibm-symphony-mock",
+    "ibm-tem-6113-mock",
     "ibm-wcm-0714-mock",
     "ibm-wcm-6735-mock",
     "iboutique-mock",
@@ -2092,6 +2094,15 @@ target "11in1-mock" {
   context    = "../docker/11in1-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/11in1-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "12planet-chat-0678-mock" {
+  name       = "12planet-chat-0678-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/12planet-chat-0678-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/12planet-chat-0678-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8505,6 +8516,15 @@ target "ibm-symphony-mock" {
   context    = "../docker/ibm-symphony-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-symphony-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-tem-6113-mock" {
+  name       = "ibm-tem-6113-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-tem-6113-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-tem-6113-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
