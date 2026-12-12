@@ -1700,6 +1700,7 @@ group "default" {
     "trac-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
+    "transform-fs-2577-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "tribisur-mock",
@@ -17155,6 +17156,15 @@ target "trane-tracer-0870-mock" {
   context    = "../docker/trane-tracer-0870-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trane-tracer-0870-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "transform-fs-2577-mock" {
+  name       = "transform-fs-2577-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/transform-fs-2577-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/transform-fs-2577-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1887,6 +1887,7 @@
   "tp-link/CVE-2018-3949.yaml": "5b63fae7ec2461803b3366de89419fcd05e86b1bb200e3b1cee60acefcccfe1d",
   "trac/CVE-2005-3980.yaml": "b0dde8a320af8a03e0f3cb0cfaec092931c02ec4a007de87e47d7046bf007569",
   "trane-tracer/CVE-2016-0870.yaml": "7e5106a340e01eb5b1182cca02bed5ad51a4c821c7e6e2c5bbf4bb4ce699f801",
+  "transform-foundation-server/CVE-2014-2577.yaml": "69b81843d752bc94f871b292f38b5b53b5032102872f9a726a80fd8ffaddc8d1",
   "trend-micro-officescan/CVE-2017-14085.yaml": "a0d3563778133c439f205f272c6f212d25f36c2db48964101150f331f7d51b46",
   "trendnet/CVE-2018-7034.yaml": "875cbd5c271b5b136fb8e2839979bd7fa36b9d4b126608b0f3779c9c83039c88",
   "tribisur/CVE-2010-0958.yaml": "87392f5c2058dfc34c46f4da40b31a1a013a3f9a1cb7bdabb906ee15c4b0b5d6",
