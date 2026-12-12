@@ -5814,6 +5814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webspirs-mock
 - webspirs/CVE-2001-0211
 
+## websvn-1236-mock
+- websvn/CVE-2016-1236
+
 ## websvn-5221-mock
 - websvn/CVE-2011-5221
 

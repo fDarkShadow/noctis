@@ -1858,6 +1858,7 @@ group "default" {
     "webshop-hun-mock",
     "websphere-mock",
     "webspirs-mock",
+    "websvn-1236-mock",
     "websvn-5221-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
@@ -18649,6 +18650,15 @@ target "webspirs-mock" {
   context    = "../docker/webspirs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webspirs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "websvn-1236-mock" {
+  name       = "websvn-1236-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websvn-1236-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websvn-1236-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
