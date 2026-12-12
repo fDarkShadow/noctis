@@ -271,6 +271,7 @@ group "default" {
     "coldfusion-0538-mock",
     "coldfusion-1469-mock",
     "coldfusion-15961-mock",
+    "coldfusion-2041-mock",
     "coldfusion-26360-mock",
     "coldfusion-2861-mock",
     "coldfusion-3336-mock",
@@ -4287,6 +4288,15 @@ target "coldfusion-15961-mock" {
   context    = "../docker/coldfusion-15961-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldfusion-15961-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coldfusion-2041-mock" {
+  name       = "coldfusion-2041-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-2041-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-2041-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
