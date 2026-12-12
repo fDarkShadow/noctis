@@ -509,6 +509,7 @@ group "default" {
     "finger-mock",
     "fishcart-mock",
     "fitnesse-mock",
+    "flashcard-mock",
     "flashlight-mock",
     "flatchat-mock",
     "flexwatch-mock",
@@ -6312,6 +6313,15 @@ target "fitnesse-mock" {
   context    = "../docker/fitnesse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fitnesse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flashcard-mock" {
+  name       = "flashcard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flashcard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flashcard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
