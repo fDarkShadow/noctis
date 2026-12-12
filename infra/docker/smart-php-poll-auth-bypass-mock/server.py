@@ -31,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.split("?")[0] == "/admin.php":
-            return self._send(200, MENU if MODE == "echo" else LOGIN)
+            return self._send(200, (LOGIN + MENU) if MODE == "echo" else LOGIN)
         self._send(404, "<html><body>Not found</body></html>")
 
     def do_POST(self):
