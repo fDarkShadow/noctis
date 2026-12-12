@@ -205,6 +205,7 @@ group "default" {
     "celerbb-mock",
     "centreon-mock",
     "centrestack-mock",
+    "cgi-irc-0050-mock",
     "cgiemail-mock",
     "cgiwebupdate-mock",
     "chamilo-mock",
@@ -3631,6 +3632,15 @@ target "centrestack-mock" {
   context    = "../docker/centrestack-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/centrestack-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgi-irc-0050-mock" {
+  name       = "cgi-irc-0050-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgi-irc-0050-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgi-irc-0050-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
