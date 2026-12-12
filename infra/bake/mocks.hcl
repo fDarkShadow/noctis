@@ -1588,6 +1588,7 @@ group "default" {
     "spip-4557-mock",
     "spip-mock",
     "splunk-5198-mock",
+    "splunk-8301-mock",
     "splunk-mock",
     "splunk-pg-mock",
     "spring-cloud-function-mock",
@@ -16217,6 +16218,15 @@ target "splunk-5198-mock" {
   context    = "../docker/splunk-5198-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/splunk-5198-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "splunk-8301-mock" {
+  name       = "splunk-8301-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/splunk-8301-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/splunk-8301-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

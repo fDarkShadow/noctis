@@ -4970,6 +4970,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
 
+## splunk-8301-mock
+- splunk/CVE-2014-8301
+
 ## splunk-mock
 - splunk/splunk-multiple-vuln
 
