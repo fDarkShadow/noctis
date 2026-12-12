@@ -440,6 +440,7 @@ group "default" {
     "dlink-dir823g-mock",
     "dlink-dir825-9126-mock",
     "dlink-dir825-mock",
+    "dlink-dir850l-hedwig-mock",
     "dlink-dir850l-telnet-mock",
     "dlink-dir8xx-16190-mock",
     "dlink-dir8xx-mock",
@@ -610,6 +611,7 @@ group "default" {
     "flatchat-mock",
     "flexwatch-mock",
     "flir-brickstream-mock",
+    "flir-camera-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
@@ -636,6 +638,7 @@ group "default" {
     "freepbx-hotelwakeup-mock",
     "freepbx-mock",
     "freepbx-music-upload-mock",
+    "freepbx-recordings-mock",
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
     "freeswitch-mock",
@@ -917,6 +920,7 @@ group "default" {
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
     "kibana-mock",
+    "kilerrat-mock",
     "kimai-mock",
     "kiwix-1032-mock",
     "kloxo-mock",
@@ -982,6 +986,7 @@ group "default" {
     "loganalyzer-19877-mock",
     "loganalyzer-3790-mock",
     "logrover-mock",
+    "logsign-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -1028,6 +1033,7 @@ group "default" {
     "manageengine-netflow-mock",
     "manageengine-sdp-2757-mock",
     "manageengine-sdp-fosagent-mock",
+    "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mantisbt-12419-mock",
     "mantisbt-3070-mock",
@@ -1177,6 +1183,7 @@ group "default" {
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
+    "netgear-gs108e-mock",
     "netgear-gs108t-mock",
     "netgear-gs110tp-mock",
     "netgear-n300-bypass-mock",
@@ -1210,6 +1217,7 @@ group "default" {
     "network-query-tool-1964-mock",
     "newscoop-1935-mock",
     "nextjs-mock",
+    "nexxt-router-mock",
     "nforum-mock",
     "nfs-mock",
     "nisd-mock",
@@ -1236,6 +1244,7 @@ group "default" {
     "novell-zenworks-mock",
     "novonyx-default-files-mock",
     "nph-publish-mock",
+    "ntopng-default-creds-mock",
     "ntopng-mock",
     "ntp-mock",
     "ntpsec-mock",
@@ -6164,6 +6173,15 @@ target "dlink-dir825-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dir850l-hedwig-mock" {
+  name       = "dlink-dir850l-hedwig-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir850l-hedwig-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir850l-hedwig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dir850l-telnet-mock" {
   name       = "dlink-dir850l-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7684,6 +7702,15 @@ target "flir-brickstream-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "flir-camera-mock" {
+  name       = "flir-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flir-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flir-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fog-server-sqli-mock" {
   name       = "fog-server-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7914,6 +7941,15 @@ target "freepbx-music-upload-mock" {
   context    = "../docker/freepbx-music-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freepbx-music-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freepbx-recordings-mock" {
+  name       = "freepbx-recordings-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freepbx-recordings-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freepbx-recordings-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10423,6 +10459,14 @@ target "kibana-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kilerrat-mock" {
+  name       = "kilerrat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kilerrat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kilerrat-mock:${variant}"]
+}
+
 target "kimai-mock" {
   name       = "kimai-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11002,6 +11046,15 @@ target "logrover-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "logsign-mock" {
+  name       = "logsign-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/logsign-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/logsign-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "lotus-domino-0009-mock" {
   name       = "lotus-domino-0009-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11414,6 +11467,14 @@ target "manageengine-sdp-fosagent-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-sdp-fosagent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageupsnet-ftp-mock" {
+  name       = "manageupsnet-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageupsnet-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageupsnet-ftp-mock:${variant}"]
 }
 
 target "manageupsnet-telnet-mock" {
@@ -12746,6 +12807,15 @@ target "netgear-dgn2200-currentsetting-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netgear-gs108e-mock" {
+  name       = "netgear-gs108e-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-gs108e-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-gs108e-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netgear-gs108t-mock" {
   name       = "netgear-gs108t-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13038,6 +13108,15 @@ target "nextjs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nexxt-router-mock" {
+  name       = "nexxt-router-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nexxt-router-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nexxt-router-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nforum-mock" {
   name       = "nforum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13269,6 +13348,15 @@ target "nph-publish-mock" {
   context    = "../docker/nph-publish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nph-publish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ntopng-default-creds-mock" {
+  name       = "ntopng-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ntopng-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ntopng-default-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

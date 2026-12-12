@@ -1366,6 +1366,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir825-mock
 - dlink-dir8xx/CVE-2019-9123
 
+## dlink-dir850l-hedwig-mock
+- dlink-dir8xx/dlink-dir850l-hedwig-account-disclosure
+
 ## dlink-dir850l-telnet-mock
 - dlink-dir8xx/CVE-2017-14421
 
@@ -1924,6 +1927,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-brickstream-mock
 - flir-brickstream/CVE-2018-3813
 
+## flir-camera-mock
+- flir-cameras/api-xml-file-read
+
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
 
@@ -2004,6 +2010,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freepbx-music-upload-mock
 - freepbx/freepbx-music-upload-rce
+
+## freepbx-recordings-mock
+- freepbx/freepbx-recordings-unauth-ajax-rce
 
 ## freephpblogsoftware-mock
 - freephpblogsoftware/CVE-2010-1978
@@ -2875,6 +2884,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kibana-mock
 - kibana/CVE-2019-7609
 
+## kilerrat-mock
+- kilerrat/kilerrat-trojan
+
 ## kimai-mock
 - kimai/CVE-2013-10033
 
@@ -3074,6 +3086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logrover-mock
 - logrover/CVE-2009-3532
 
+## logsign-mock
+- logsign/logsign-log-browser-command-injection
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
@@ -3212,6 +3227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
+
+## manageupsnet-ftp-mock
+- manageupsnet/manageupsnet-ftp-default-credentials
 
 ## manageupsnet-telnet-mock
 - manageupsnet/manageupsnet-telnet-default-credentials
@@ -3671,6 +3689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-currentsetting-mock
 - netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
 
+## netgear-gs108e-mock
+- netgear-prosafe/netgear-gs108e-default-password
+
 ## netgear-gs108t-mock
 - netgear-prosafe/netgear-gs108t-default-password
 
@@ -3772,6 +3793,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nextjs-mock
 - nextjs/CVE-2025-29927
 
+## nexxt-router-mock
+- nexxt/nexxt-router-cookie-auth-bypass
+
 ## nforum-mock
 - nforum/CVE-2009-0882
 
@@ -3849,6 +3873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nph-publish-mock
 - nph-publish/CVE-1999-1177
+
+## ntopng-default-creds-mock
+- ntopng/ntopng-default-admin-credentials
 
 ## ntopng-mock
 - ntopng/CVE-2021-28073
