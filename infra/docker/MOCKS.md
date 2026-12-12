@@ -1237,6 +1237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dcs-9234-mock
 - dlink-dcs/CVE-2014-9234
 
+## dlink-dcs-9517-mock
+- dlink-dcs/CVE-2014-9517
+
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
 
@@ -1418,6 +1421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
+
+## dreambox-4714-mock
+- dreambox/CVE-2015-4714
 
 ## drobo-droboaccess-mock
 - drobo/CVE-2018-14699
@@ -1816,6 +1822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fortigate-mock
 - fortios/CVE-2024-55591
+
+## fortimail-8617-mock
+- fortimail/CVE-2014-8617
 
 ## fortimanager-mock
 - fortimanager/CVE-2024-47575
@@ -2650,6 +2659,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kimai-mock
 - kimai/CVE-2013-10033
 
+## kiwix-1032-mock
+- kiwix/CVE-2015-1032
+
 ## kloxo-mock
 - kloxo/CVE-2014-125124
 
@@ -2927,6 +2939,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-applications-manager-mock
 - manageengine/CVE-2012-1062
+
+## manageengine-eventlog-5103-mock
+- manageengine/CVE-2014-5103
 
 ## manageengine-eventlog-6037-mock
 - manageengine/CVE-2014-6037
@@ -3560,6 +3575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
+
+## offiria-2689-mock
+- offiria/CVE-2014-2689
 
 ## oim-mock
 - oim/CVE-2025-61757
@@ -5301,6 +5319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-12617-mock
 - tomcat/CVE-2017-12617
 
+## tomcat-1355-mock
+- tomcat/CVE-2007-1355
+
 ## tomcat-2006-mock
 - tomcat/CVE-2002-2006
 
@@ -6053,6 +6074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-vwpresent-4570-mock
 - wordpress/CVE-2014-4570
 
+## wp-w3-total-cache-8724-mock
+- wordpress/CVE-2014-8724
+
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
 
@@ -6088,6 +6112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## x3cms-5255-mock
 - x3cms/CVE-2011-5255
+
+## xampp-2586-mock
+- xampp/CVE-2013-2586
 
 ## xampp-webdav-mock
 - xampp/CVE-2012-10062
