@@ -955,6 +955,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cruxcms-2717-mock
 - cruxcms/CVE-2010-2717
 
+## cruxpa-mock
+- cruxpa/CVE-2010-2718
+
 ## cslu-mock
 - cslu/CVE-2024-20439
 
