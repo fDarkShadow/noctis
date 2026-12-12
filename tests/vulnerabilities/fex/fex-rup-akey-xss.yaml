@@ -11,7 +11,7 @@
 #
 # Ported from OpenVAS/Greenbone NVT `2014/gb_frams_fast_file_exchange_mult_vuln.nasl` (OID 1.3.6.1.4.1.25623.1.0.804664, GPL-2.0-only).
 # Difference: the NASL submits an alert() payload; this feed uses an inert random marker and a control request.
-# CVSS: NVD carries only a CVSS v2 score for CVE-2014-3875, CVE-2014-3876, CVE-2014-3877.
+# CVSS: NVD v3.1 base score 6.1 for CVE-2014-3875 (no v3 score for CVE-2014-3876 and CVE-2014-3877).
 uid: 556187c4-4e4b-4ec2-b3a8-db109c053281
 name: "F*EX (Frams' Fast File EXchange) rup akey parameter reflected cross-site scripting (CVE-2014-3875, CVE-2014-3876, CVE-2014-3877)"
 description: |
@@ -21,6 +21,7 @@ description: |
   'akey' parameter. The finding is reported when the injected string comes back verbatim with its quote unencoded (and the server identifies itself as fexsrv),
   and the same query sent to a non-existent page is not echoed back. Nothing is written to the target.
 cves: [CVE-2014-3875, CVE-2014-3876, CVE-2014-3877]
+cvss: 6.1
 severity: medium
 category: xss
 confidence_base: 0.30
