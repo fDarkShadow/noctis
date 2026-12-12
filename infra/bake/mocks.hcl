@@ -853,6 +853,7 @@ group "default" {
     "jrun-1510-mock",
     "jrun-1544-mock",
     "jrun-mock",
+    "jshop-2084-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "jupyter-mock",
@@ -9703,6 +9704,15 @@ target "jrun-mock" {
   context    = "../docker/jrun-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jrun-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jshop-2084-mock" {
+  name       = "jshop-2084-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jshop-2084-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jshop-2084-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

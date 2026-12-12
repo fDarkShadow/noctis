@@ -2680,6 +2680,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jrun-mock
 - jrun/jrun-sample-files
 
+## jshop-2084-mock
+- jshop/CVE-2004-2084
+
 ## juniper-junos-mock
 - juniper-junos/CVE-2023-36845
 
