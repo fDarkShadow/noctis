@@ -5494,6 +5494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
+## sybase-easerver-61358-mock
+- sybase-easerver/sybase-easerver-xxe-file-read
+
 ## sybase-easerver-mock
 - sybase-easerver/CVE-2011-2474
 

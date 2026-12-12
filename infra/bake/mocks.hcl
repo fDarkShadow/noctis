@@ -1760,6 +1760,7 @@ group "default" {
     "surgeldap-mock",
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
+    "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
     "symantec-epm-mock",
     "symantec-message-filter-mock",
@@ -17919,6 +17920,15 @@ target "suse-sdbsearch-mock" {
   context    = "../docker/suse-sdbsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suse-sdbsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sybase-easerver-61358-mock" {
+  name       = "sybase-easerver-61358-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sybase-easerver-61358-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sybase-easerver-61358-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
