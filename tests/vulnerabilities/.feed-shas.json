@@ -739,6 +739,7 @@
   "gscripts-dns-tools/gscripts-dns-tools-dig-rce.yaml": "97c59b9746f5be53d9e48d95ba6a7a2803be4cb5874a39e7c5c2f4f28ca2e693",
   "ha-bridge/CVE-2018-12923.yaml": "3f727cd109977e9cf10cbad76f1bda589e9dd5df369c90bccc3d1c65a0bfc3bb",
   "habari/habari-mult-vuln-2010.yaml": "9e6d356cd9e3d416a45c6ccc55f40ba3ef8727c788383d83951df79a7ef7dfe5",
+  "ham3d-shop-engine/CVE-2014-4302.yaml": "e7ae2f51be556bcb3e26288be6c673a587b8690fd7fac5743e4da2c901c5a88e",
   "hassan-shopping-cart/CVE-2001-0985.yaml": "436da7acc960d9e9e2f5f25793e02abc978d67fb7fd52588deadbab97acd099d",
   "hastymail/CVE-2011-4541.yaml": "e99ff1b0ef74f387db7ddd36b5ee00754cd1647a883b062f3728f9a1c316ff1d",
   "hastymail/CVE-2011-4542.yaml": "ac8ce021eba08280933fd6f907d9fa7675d0f9da570ff3c63c38ccb4a0c6fdf8",
