@@ -5108,6 +5108,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-sma1000-mock
 - sonicwall-sma1000/CVE-2025-23006
 
+## sonicwall-soho-1006-mock
+- sonicwall-soho/CVE-2005-1006
+
 ## sonicwall-sonicos-3447-mock
 - sonicwall-sonicos/CVE-2015-3447
 
@@ -5729,6 +5732,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-16759-mock
 - vbulletin/CVE-2019-16759
 
+## vbulletin-1824-mock
+- vbulletin/CVE-2004-1824
+
 ## vbulletin-6129-mock
 - vbulletin/CVE-2013-6129
 
@@ -5895,6 +5901,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-mynet-5006-mock
 - wd-mynet/CVE-2013-5006
+
+## web-file-browser-4831-mock
+- web-file-browser/CVE-2011-4831
 
 ## web-inf-disclosure-mock
 - generic-http/web-inf-descriptor-disclosure
@@ -6436,6 +6445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xoda-mock
 - xoda/CVE-2012-10045
 
+## xoops-2756-mock
+- xoops/CVE-2004-2756
+
 ## xoops-3822-mock
 - xoops/CVE-2011-3822
 
@@ -6467,6 +6479,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yabb-mock
 - yabb/yabb-1-gold-imsend-xss
+
+## yacy-2651-mock
+- yacy/CVE-2004-2651
 
 ## yap-blog-mock
 - yap-blog/CVE-2008-1370

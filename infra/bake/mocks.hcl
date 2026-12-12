@@ -1634,6 +1634,7 @@ group "default" {
     "sonicwall-sma-20038-mock",
     "sonicwall-sma-mock",
     "sonicwall-sma1000-mock",
+    "sonicwall-soho-1006-mock",
     "sonicwall-sonicos-3447-mock",
     "sonicwall-sra-mock",
     "sonicwall-sslvpn-mock",
@@ -1831,6 +1832,7 @@ group "default" {
     "vanilla-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
+    "vbulletin-1824-mock",
     "vbulletin-6129-mock",
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
@@ -1886,6 +1888,7 @@ group "default" {
     "wd-mycloud-9951-mock",
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
+    "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
@@ -2063,6 +2066,7 @@ group "default" {
     "xiongmai-dvr-mock",
     "xm-events-diary-mock",
     "xoda-mock",
+    "xoops-2756-mock",
     "xoops-3822-mock",
     "xoops-4565-mock",
     "xoops-celepar-mock",
@@ -2073,6 +2077,7 @@ group "default" {
     "xwiki-mock",
     "xzeres-442sr-mock",
     "yabb-mock",
+    "yacy-2651-mock",
     "yap-blog-mock",
     "yapig-mock",
     "yawcam-mock",
@@ -16716,6 +16721,15 @@ target "sonicwall-sma1000-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sonicwall-soho-1006-mock" {
+  name       = "sonicwall-soho-1006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonicwall-soho-1006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonicwall-soho-1006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sonicwall-sonicos-3447-mock" {
   name       = "sonicwall-sonicos-3447-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18479,6 +18493,15 @@ target "vbulletin-16759-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vbulletin-1824-mock" {
+  name       = "vbulletin-1824-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-1824-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-1824-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vbulletin-6129-mock" {
   name       = "vbulletin-6129-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18965,6 +18988,15 @@ target "wd-mynet-5006-mock" {
   context    = "../docker/wd-mynet-5006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mynet-5006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-file-browser-4831-mock" {
+  name       = "web-file-browser-4831-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-file-browser-4831-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-file-browser-4831-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20560,6 +20592,15 @@ target "xoda-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "xoops-2756-mock" {
+  name       = "xoops-2756-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoops-2756-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoops-2756-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "xoops-3822-mock" {
   name       = "xoops-3822-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20647,6 +20688,15 @@ target "yabb-mock" {
   context    = "../docker/yabb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yabb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yacy-2651-mock" {
+  name       = "yacy-2651-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yacy-2651-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yacy-2651-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
