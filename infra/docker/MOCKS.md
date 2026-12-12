@@ -5591,6 +5591,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-photoracer-mock
 - wordpress/CVE-2009-2122
 
+## wp-rss-feed-reader-0740-mock
+- wordpress/CVE-2011-0740
+
 ## wp-safe-search-4518-mock
 - wordpress/CVE-2010-4518
 
