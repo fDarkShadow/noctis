@@ -1515,6 +1515,7 @@ group "default" {
     "spring-data-1273-mock",
     "spring4shell-mock",
     "sql-ledger-mock",
+    "sqlitemanager-5105-mock",
     "sqlitemanager-mock",
     "sqlqhit-mock",
     "squid-cachemgr-mock",
@@ -15424,6 +15425,15 @@ target "sql-ledger-mock" {
   context    = "../docker/sql-ledger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sql-ledger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sqlitemanager-5105-mock" {
+  name       = "sqlitemanager-5105-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqlitemanager-5105-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqlitemanager-5105-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
