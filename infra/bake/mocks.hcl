@@ -1491,6 +1491,7 @@ group "default" {
     "tiandy-ipcam-mock",
     "tiger-dms-mock",
     "tikiwiki-0911-mock",
+    "tikiwiki-1204-mock",
     "tikiwiki-34111-mock",
     "tikiwiki-34113-mock",
     "tikiwiki-4602-mock",
@@ -15056,6 +15057,15 @@ target "tikiwiki-0911-mock" {
   context    = "../docker/tikiwiki-0911-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-0911-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tikiwiki-1204-mock" {
+  name       = "tikiwiki-1204-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-1204-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-1204-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
