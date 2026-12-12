@@ -4,13 +4,13 @@
 ICINGA_MODE:
   vuln     <dir>/cgi-bin/config.cgi?type=command prints the expand parameter raw
   patched  expand is HTML-encoded
-  echo     honeypot: every path prints the raw query string
+  echo     honeypot: every path prints the URL-decoded query string
 ICINGA_DIR: install folder, default "/icinga"; other paths answer 404 (echo answers everywhere).
 """
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from mocklib import serve
 
@@ -33,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parts = urlsplit(self.path)
         if MODE == "echo":
-            self._send(200, "<html><body>%s</body></html>" % parts.query)
+            self._send(200, "<html><body>%s</body></html>" % unquote(parts.query))
             return
         if parts.path != DIR + "/cgi-bin/config.cgi":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
