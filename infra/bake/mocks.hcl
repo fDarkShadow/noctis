@@ -2008,6 +2008,7 @@ group "default" {
     "vmware-3733-mock",
     "vmware-5331-mock",
     "vnc-mock",
+    "vpasswd-cgi-mock",
     "vsftpd-mock",
     "vtiger-4670-mock",
     "vtiger-crm-2269-mock",
@@ -20222,6 +20223,15 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "vpasswd-cgi-mock" {
+  name       = "vpasswd-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vpasswd-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vpasswd-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vsftpd-mock" {
