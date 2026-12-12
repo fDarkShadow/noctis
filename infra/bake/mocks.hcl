@@ -865,6 +865,7 @@ group "default" {
     "magicinfo-mock",
     "magmi-mock",
     "magnolia-4621-mock",
+    "mailenable-0389-mock",
     "mailgust-mock",
     "mailreader-mock",
     "majordomo2-mock",
@@ -9600,6 +9601,15 @@ target "magnolia-4621-mock" {
   context    = "../docker/magnolia-4621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magnolia-4621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailenable-0389-mock" {
+  name       = "mailenable-0389-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailenable-0389-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailenable-0389-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

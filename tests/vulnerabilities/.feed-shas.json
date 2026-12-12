@@ -980,6 +980,7 @@
   "magicinfo/CVE-2024-7399.yaml": "4cffc625157ea0ea3bfca147c0ade4205549bde4a0f0524567d8d8c3245c990d",
   "magmi/CVE-2015-2067.yaml": "7fda16dc6f433da5f751eed0d89f11ea2df62feedeb915c8ec3d655de645cb04",
   "magnolia/CVE-2013-4621.yaml": "57681f4407c2b62f0c76b7f28d1d7d575615abd37820e982a5cb570467ba8928",
+  "mailenable/CVE-2012-0389.yaml": "09945c1ed1a872d80525b4717d875f1bec22bfc10a0cc1be3d89c1a5404a812f",
   "mailgust/CVE-2005-3063.yaml": "ba2630ec3da8f1d3fc841f776cba54f257300c0c159afc16ce1dd2db5a21aa7a",
   "mailreader/mailreader-configlanguage-traversal.yaml": "bd8e8a00c50410352acd0eb00ecd2bfc89ca871acf0845e4dd01c6ef1656ce36",
   "majordomo2/majordomo2-help-traversal.yaml": "3a8eec609f054b075ddd96d8e833dc444f2e9c4b67a7cb8fc056a37e41555ba5",
