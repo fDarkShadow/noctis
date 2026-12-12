@@ -106,6 +106,7 @@ group "default" {
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
+    "arris-2307-mock",
     "arris-docsis-snmp-mock",
     "arris-muhttpd-mock",
     "arsc-mock",
@@ -178,6 +179,7 @@ group "default" {
     "bitweaver-5192-mock",
     "bitweaver-mock",
     "bizdb-mock",
+    "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
     "blob-blog-mock",
@@ -261,6 +263,7 @@ group "default" {
     "cisco-prime-1291-mock",
     "cisco-prime-infrastructure-mock",
     "cisco-prime-lms-mock",
+    "cisco-pvc-mock",
     "cisco-rv-mock",
     "cisco-smart-install-mock",
     "cisco-ucs-mock",
@@ -1452,6 +1455,7 @@ group "default" {
     "phux-download-manager-mock",
     "pie-register-7377-mock",
     "pineapp-4067-mock",
+    "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
@@ -1521,6 +1525,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
+    "raidsonic-nas-mock",
     "rails-3224-mock",
     "rails-mock",
     "raritan-poweriq-mock",
@@ -3112,6 +3117,15 @@ target "arkeia-ava-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "arris-2307-mock" {
+  name       = "arris-2307-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arris-2307-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arris-2307-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "arris-docsis-snmp-mock" {
   name       = "arris-docsis-snmp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3753,6 +3767,15 @@ target "bizdb-mock" {
   context    = "../docker/bizdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bizdb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blackboard-lc3000-mock" {
+  name       = "blackboard-lc3000-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackboard-lc3000-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackboard-lc3000-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4496,6 +4519,15 @@ target "cisco-prime-lms-mock" {
   context    = "../docker/cisco-prime-lms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-prime-lms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-pvc-mock" {
+  name       = "cisco-pvc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-pvc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-pvc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15152,6 +15184,15 @@ target "pineapp-4067-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pineapp-ldapsyncnow-mock" {
+  name       = "pineapp-ldapsyncnow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pineapp-ldapsyncnow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pineapp-ldapsyncnow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pineapp-mock" {
   name       = "pineapp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15760,6 +15801,15 @@ target "raidenftpd-mock" {
   context    = "../docker/raidenftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raidenftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raidsonic-nas-mock" {
+  name       = "raidsonic-nas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raidsonic-nas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raidsonic-nas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

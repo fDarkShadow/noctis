@@ -329,6 +329,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arkeia-ava-mock
 - arkeia/CVE-2014-2846
 
+## arris-2307-mock
+- arris/arris-2307-unprotected-console
+
 ## arris-docsis-snmp-mock
 - arris/CVE-2014-4863
 
@@ -560,6 +563,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bizdb-mock
 - bizdb/CVE-2000-0287
+
+## blackboard-lc3000-mock
+- blackboard-lc3000/default-telnet-password
 
 ## blackboard-newsboard-mock
 - blackboard-newsboard/CVE-2004-1582
@@ -820,6 +826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-prime-lms-mock
 - cisco-prime-lms/CVE-2012-6392
+
+## cisco-pvc-mock
+- cisco-pvc/cisco-pvc-config-disclosure
 
 ## cisco-rv-mock
 - cisco-rv/CVE-2019-1653
@@ -4526,6 +4535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pineapp-4067-mock
 - pineapp/pineapp-livelog-command-injection
 
+## pineapp-ldapsyncnow-mock
+- pineapp/pineapp-ldapsyncnow-rce
+
 ## pineapp-mock
 - pineapp/CVE-2013-6827
 
@@ -4743,6 +4755,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
+
+## raidsonic-nas-mock
+- raidsonic-ib-nas/raidsonic-nas-timehandler-rce
 
 ## rails-3224-mock
 - rails/CVE-2015-3224

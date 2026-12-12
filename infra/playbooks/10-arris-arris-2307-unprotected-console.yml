@@ -1,0 +1,10 @@
+---
+- name: "arris-2307-unprotected-console — ARRIS 2307 console without password"
+  hosts: arris_2307
+  gather_facts: false
+  vars:
+    cve_id: "arris-2307-unprotected-console"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/arris/arris-2307-unprotected-console.yaml"
+  roles:
+    - common_docker
