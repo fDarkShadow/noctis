@@ -4992,6 +4992,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - redis/CVE-2016-8339
 - redis/CVE-2022-0543
 
+## redis-wannamine-mock
+- redis/redis-wannamine-compromise
+
 ## refbase-mock
 - refbase/CVE-2015-6007
 
