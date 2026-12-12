@@ -262,6 +262,7 @@ group "default" {
     "cisco-prime-1291-mock",
     "cisco-prime-infrastructure-mock",
     "cisco-prime-lms-mock",
+    "cisco-pvc-mock",
     "cisco-rv-mock",
     "cisco-smart-install-mock",
     "cisco-ucs-mock",
@@ -4507,6 +4508,15 @@ target "cisco-prime-lms-mock" {
   context    = "../docker/cisco-prime-lms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-prime-lms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-pvc-mock" {
+  name       = "cisco-pvc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-pvc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-pvc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
