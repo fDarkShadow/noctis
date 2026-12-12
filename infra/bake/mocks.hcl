@@ -62,6 +62,7 @@ group "default" {
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-mock",
+    "an-guestbook-mock",
     "an-image-gallery-mock",
     "anaconda-mock",
     "analogx-simpleserver-mock",
@@ -2287,6 +2288,15 @@ target "amcrest-mock" {
   context    = "../docker/amcrest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amcrest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "an-guestbook-mock" {
+  name       = "an-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/an-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/an-guestbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
