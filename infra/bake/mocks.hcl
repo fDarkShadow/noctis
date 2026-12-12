@@ -122,6 +122,7 @@ group "default" {
     "aviatrix-mock",
     "avirt-gateway-mock",
     "avtech-dvr-mock",
+    "awcm-1668-mock",
     "awcm-mock",
     "awstats-mock",
     "awstats-totals-mock",
@@ -2885,6 +2886,15 @@ target "avtech-dvr-mock" {
   context    = "../docker/avtech-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avtech-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awcm-1668-mock" {
+  name       = "awcm-1668-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awcm-1668-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awcm-1668-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
