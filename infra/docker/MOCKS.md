@@ -1075,6 +1075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dewes-mock
 - twilight-cms/CVE-2013-4900
 
+## dhcart-mock
+- dhcart/CVE-2008-6297
+
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
 
