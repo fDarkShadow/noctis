@@ -4,6 +4,7 @@
   "3com-nbx/CVE-2004-1977.yaml": "2f16be91a67dafb4e514becf4f5aac1453cd0d6fd5ef0529b50c1330acf234c3",
   "4images/CVE-2006-0899.yaml": "8bc32858681bfc2e7ab4e43bdbcf930ec968a03c5fce7afbaf16331a15296110",
   "a-blog/CVE-2010-4917.yaml": "5745b6ac52ff2c1d30c7374afe715f9bf7a91d4089ab29da52ddbcdfd08f77fd",
+  "a2billing/a2billing-entity-backup-exposure.yaml": "a9d5171218500f03105804781421ff220b6fe87664e65363f2d748e44ac1cb13",
   "a4desk-event-calendar/CVE-2008-6104.yaml": "a428fe2366048874f4dc1ecb43d3e87717a8db77521ffedc0c5830449ff1469c",
   "aardvark-topsites/CVE-2006-2149.yaml": "6e5886eb811875e852ea60040802d407d091779c8573c35a9609fb692a2fa277",
   "aardvark-topsites/CVE-2010-4097.yaml": "5223ec041d0fae892b8ef6ed780cf8fe10defbf3d337c1f97b6333d810b344bf",

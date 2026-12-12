@@ -23,6 +23,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
+## a2billing-entity-backup-mock
+- a2billing/a2billing-entity-backup-exposure
+
 ## a4desk-event-calendar-mock
 - a4desk-event-calendar/CVE-2008-6104
 
