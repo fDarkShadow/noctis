@@ -845,6 +845,7 @@ group "default" {
     "kentico-mock",
     "kibana-mock",
     "kimai-mock",
+    "kiwix-1032-mock",
     "kloxo-mock",
     "kodak-insite-1427-mock",
     "kodi-mock",
@@ -9566,6 +9567,15 @@ target "kimai-mock" {
   context    = "../docker/kimai-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kimai-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kiwix-1032-mock" {
+  name       = "kiwix-1032-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kiwix-1032-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kiwix-1032-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

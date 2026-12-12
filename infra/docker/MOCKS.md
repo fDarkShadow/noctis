@@ -2656,6 +2656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kimai-mock
 - kimai/CVE-2013-10033
 
+## kiwix-1032-mock
+- kiwix/CVE-2015-1032
+
 ## kloxo-mock
 - kloxo/CVE-2014-125124
 
