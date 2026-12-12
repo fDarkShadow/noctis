@@ -36,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parts = urlsplit(self.path)
         if MODE == "echo":
-            self._send(200, "<html><body>" + unquote_plus(self.path) + "</body></html>")
+            self._send(200, "<html><head><title>PHPTAX echo</title></head><body>" + unquote_plus(self.path) + "</body></html>")
             return
         if not parts.path.startswith(DIR + "/") and parts.path != DIR:
             self._send(404, "<html><body><h1>404 Not Found</h1></body></html>")
