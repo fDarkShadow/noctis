@@ -615,6 +615,7 @@ group "default" {
     "hastymail-4541-mock",
     "hastymail-4542-mock",
     "helpcenterlive-mock",
+    "hesk-5287-mock",
     "hfs-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
@@ -7313,6 +7314,15 @@ target "helpcenterlive-mock" {
   context    = "../docker/helpcenterlive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/helpcenterlive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hesk-5287-mock" {
+  name       = "hesk-5287-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hesk-5287-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hesk-5287-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
