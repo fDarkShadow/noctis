@@ -1915,6 +1915,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-brickstream-mock
 - flir-brickstream/CVE-2018-3813
 
+## flir-camera-mock
+- flir-cameras/api-xml-file-read
+
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
 
