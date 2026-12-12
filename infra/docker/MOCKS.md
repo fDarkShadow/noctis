@@ -3430,6 +3430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mikrotik-winbox-mock
 - mikrotik/CVE-2018-14847
 
+## milesight-default-credentials-mock
+- milesight/default-credentials-admin-ms1234
+
 ## milesight-mock
 - milesight/CVE-2016-2359
 
