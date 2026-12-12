@@ -13,7 +13,7 @@
 #
 # Ported from OpenVAS/Greenbone NVT 2017/gb_a2billing_rce.nasl (GPL-2.0-only).
 uid: 4adc7379-e793-4fe7-bdaa-ad27e47300a9
-name: "A2Billing database backup script exposure"
+name: "A2Billing installation with database backup script (fingerprint)"
 description: |
   Detects an A2Billing installation, whose A2B_entity_backup.php script can be made to write a database dump into the
   web root (all versions are affected), by requesting the script without parameters and recognising its
@@ -24,7 +24,7 @@ description: |
   in the same folder must not produce that reply, so catch-all servers are not reported. Nothing is written to the
   target.
 cves: []
-severity: high
+severity: medium
 category: exposure
 confidence_base: 0.30
 tags: [a2billing, voip, billing, backup, database-dump]
@@ -88,8 +88,8 @@ steps:
     pattern: "^A2BILLINGBACKUP$"
     on_match:
       finding:
-        title: "A2Billing database backup script exposure"
-        description: "A2Billing's A2B_entity_backup.php answered with its access-denied reply, so the product is installed with the backup script that can write a database dump into the web root (all versions). The dump itself was not triggered."
+        title: "A2Billing installation with database backup script (fingerprint)"
+        description: "A2Billing's A2B_entity_backup.php answered with its access-denied reply, so A2Billing is installed with the backup script that, according to the public advisory, can be made to write a database dump into the web root. Versions are not checked and the dump itself was not triggered."
         remediation: "Restrict the A2Billing admin folder to trusted networks, remove A2B_entity_backup.php if backups are not needed, delete any *.sql files from the web root and update to a release that fixes the access check."
         confidence_delta: 0.40
         qod: 70
