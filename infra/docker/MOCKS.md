@@ -5924,6 +5924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-easycart-4942-mock
 - wordpress/CVE-2014-4942
 
+## wp-easypost-4524-mock
+- wordpress/CVE-2014-4524
+
 ## wp-feedlist-4637-mock
 - wordpress/CVE-2010-4637
 
