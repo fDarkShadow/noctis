@@ -4235,6 +4235,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
 
+## sametime-1038-mock
+- ibm-lotus-sametime/CVE-2011-1038
+
 ## sami-http-mock
 - sami-http/CVE-2004-0292
 

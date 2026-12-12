@@ -1349,6 +1349,7 @@ group "default" {
     "sahana-mock",
     "saltstack-16846-mock",
     "sambar-mock",
+    "sametime-1038-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
     "samsung-printer-snmp-mock",
@@ -13866,6 +13867,15 @@ target "sambar-mock" {
   context    = "../docker/sambar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sambar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sametime-1038-mock" {
+  name       = "sametime-1038-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sametime-1038-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sametime-1038-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
