@@ -1,0 +1,10 @@
+---
+- name: "beanshell-remote-session-http — BeanShell remote session console"
+  hosts: beanshell_remote_session_http
+  gather_facts: false
+  vars:
+    cve_id: "beanshell-remote-session-http"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/beanshell/beanshell-remote-session-http.yaml"
+  roles:
+    - common_docker
