@@ -1415,6 +1415,7 @@
   "phux-download-manager/CVE-2012-0980.yaml": "1a00e1bd0444c0ec3442608f1d1c9aa49768e131a4b8f87e866281b335ec5df0",
   "pineapp/CVE-2013-6827.yaml": "8fe93659f1e21268a47983d6c4a3d282b2fb524013a5b0aa87e327c75737f7a9",
   "pirelli/pirelli-age-mb-default-credentials.yaml": "bf764ef9442bd0841904662f46c0368d90df9536b1021a0c15ee8c9d16dbb403",
+  "pivotx/CVE-2011-0773.yaml": "16d93d8baf1169c66317df9d6179124f30d1ce87c8782f26b6ab6c0468997450",
   "pivotx/CVE-2015-5456.yaml": "f58174da6e4ee13be3a3b22a1b7a6caa760d418d3521eaf5a7d5e2ce8c2ce8c3",
   "pivotx/pivotx-file-upload-session-fixation.yaml": "ecb327e60d501b5ebb42660d3326585268ec6efb3add904f3d6fda40a7cd04b3",
   "piwigo/CVE-2013-1469.yaml": "c46d6d1e36159becc8a15ad4b86bc3860edeee8da651aa99e1da737b885ce33c",
