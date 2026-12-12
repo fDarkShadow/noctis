@@ -147,6 +147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ajaxportal-mock
 - ajaxportal/CVE-2009-1509
 
+## ajenti-4301-mock
+- ajenti/CVE-2014-4301
+
 ## aker-6037-mock
 - aker/CVE-2013-6037
 
