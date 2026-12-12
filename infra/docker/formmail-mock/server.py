@@ -11,11 +11,12 @@ FORMMAIL_MODE
   vuln_norecipient  1.92, but @recipients rejects every recipient (version-only).
   patched           1.93: javascript: links are dropped.
   other             an unrelated script at the same path (no FormMail text).
+  echo              (TN) every request answers 200 and echoes the raw (decoded) request line.
 """
 import os
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, unquote
 
 from mocklib import serve  # provided by noctis/py-mock-base
 
@@ -39,6 +40,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "echo":
+            # TN: answers every request 200 and echoes the raw (decoded) request line
+            return self._send(200, "<html><body><pre>%s</pre></body></html>" % unquote(self.requestline))
         u = urlsplit(self.path)
         if u.path != "/cgi-bin/formmail.pl":
             self._send(404, "Not found")

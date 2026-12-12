@@ -2,7 +2,7 @@
 """TikiWiki mock — reflected XSS in the path information of four pages (CVE-2009-1204).
 
 Environment:
-  TIKI_MODE   vuln | patched (path information HTML-encoded)
+  TIKI_MODE   vuln | patched (path information HTML-encoded) | echo (TN: echoes the raw request line)
   TIKI_DIR    install path ("" = web root by default)
 """
 import html
@@ -31,6 +31,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "echo":
+            # TN: answers every request 200 and echoes the raw (decoded) request line
+            return self._send(200, "<html><body><pre>%s</pre></body></html>" % unquote(self.path))
         path = unquote(urlsplit(self.path).path)
         for page in PAGES:
             base = DIR + "/" + page
