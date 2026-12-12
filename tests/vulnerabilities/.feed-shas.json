@@ -804,6 +804,7 @@
   "home-assistant/CVE-2023-27482.yaml": "06296c3be7a01329915ff11a0d2ba9e83456d88d157cf8af88ece69974a22ecc",
   "homematic/homematic-ccu2-rega-script-rce.yaml": "5750a2dc545a9c1c59abaed3d04848fdca0cbb17c996a90f47156a54d2f543be",
   "homeseer/CVE-2011-4836.yaml": "2638435aaf35c40cf2ae7ad170d420943158629f09951fee33f3d5755055c6dc",
+  "honeywell-ip-camera/check-cgi-lfi.yaml": "f771679df1801bcd744c0b0578d567270f8dd224642d0e72248e32e338d3a0c5",
   "honeywell-xlweb/CVE-2015-0984.yaml": "06a87e8f25c4fbaa4bb28fe475b0b0461e99a884d787e03e198044d3d6535e44",
   "horde/CVE-2002-0181.yaml": "ab91a9689ccc1f7a0a78cb3f911dda949b30ab0dfe21bde08e0bb73fcd8547a6",
   "horde/CVE-2004-2741.yaml": "c1d44099681914b28714c6dffa512b227c81217c6457cef4d3cbd99904909373",
@@ -2336,6 +2337,7 @@
   "wordpress/js-multihotel-delete-img-xss.yaml": "49df3e36fb419d264fecf833a604a13646ed78fedd6784d6e19754e105fb1600",
   "wordpress/wordpress-multi-vuln-jul09.yaml": "6f4baf2274c7d6da03438ebf702e496f84bb96bd60de4670b0dcc97e531f701a",
   "wordpress/wordpress-setup-config-xss.yaml": "74426697e934d35ce1e288d09674b2be5ee1862b79840e5121b3c5c50f9a03be",
+  "wordpress/wp-rb-agency-forcedownload-file-read.yaml": "af1d109fd8cd56caafe29874b122f1eec82d3708215780899532797147fda92c",
   "wordpress/wp-themes-search-xss.yaml": "c2377e1b771dc972b36a9b82b8a3e2d9d5f8f2d7c86a724f66aecc310fa9cda5",
   "workspace-one/CVE-2022-22954.yaml": "9def87c975e691d3fb464e155bac131933f075e24ba26017cd75eb1456777920",
   "wowbb/CVE-2004-2180.yaml": "6b534932229a55026123d827faf04ef7a4e7cbc72a159ecd8894095217c023bb",
@@ -2448,5 +2450,6 @@
   "zyxel/CVE-2024-29973.yaml": "cea642e606beee02e7b6f1c4c9efdf9105b6834a2fba886fe90b03e842e8e16d",
   "zyxel/zywall-default-password.yaml": "0540f0597bb1e86c4060143ef1022aeb8ab547aa640005e41c7b4863bf690db2",
   "zyxel/zyxel-export-log-file-read.yaml": "4c7d8f649e45fb98117f4e2deb9a2be607c7d40a52bd8934c6f00f60ddefd6bf",
-  "zyxel/zyxel-nas-favicon-auth-bypass.yaml": "19181ac9231a0dd94e26bc05e7b8289025926736c3158b4d9c484b0148309ae9"
+  "zyxel/zyxel-nas-favicon-auth-bypass.yaml": "19181ac9231a0dd94e26bc05e7b8289025926736c3158b4d9c484b0148309ae9",
+  "zyxel/zyxel-rompager-rpauth-xss.yaml": "70b02020c6f699f9695c1c4d9f1b920792503b13e16c706a392f549f3a021cb3"
 }

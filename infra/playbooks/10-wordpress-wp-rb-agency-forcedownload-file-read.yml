@@ -1,0 +1,10 @@
+---
+- name: "wp-rb-agency-forcedownload-file-read — WordPress RB Agency plugin arbitrary file read"
+  hosts: wp_rb_agency_forcedownload_file_read
+  gather_facts: false
+  vars:
+    cve_id: "wp-rb-agency-forcedownload-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-rb-agency-forcedownload-file-read.yaml"
+  roles:
+    - common_docker

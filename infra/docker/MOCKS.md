@@ -2242,6 +2242,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## homeseer-hs2-mock
 - homeseer/CVE-2011-4836
 
+## honeywell-ipcam-mock
+- honeywell-ip-camera/check-cgi-lfi
+
 ## honeywell-xlweb-ftp-mock
 - honeywell-xlweb/CVE-2015-0984
 
@@ -6406,6 +6409,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 
+## wordpress-rb-agency-mock
+- wordpress/wp-rb-agency-forcedownload-file-read
+
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402
 
@@ -6899,6 +6905,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-30525-mock
 - zyxel/CVE-2022-30525
+
+## zyxel-4093-mock
+- zyxel/zyxel-rompager-rpauth-xss
 
 ## zyxel-4473-mock
 - zyxel/zyxel-nas-favicon-auth-bypass

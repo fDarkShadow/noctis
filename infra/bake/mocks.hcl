@@ -713,6 +713,7 @@ group "default" {
     "home-assistant-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
+    "honeywell-ipcam-mock",
     "honeywell-xlweb-ftp-mock",
     "horde-0932-mock",
     "horde-2741-mock",
@@ -2052,6 +2053,7 @@ group "default" {
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-pma-mod-mock",
+    "wordpress-rb-agency-mock",
     "wordpress-register-plus-4402-mock",
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
@@ -2212,6 +2214,7 @@ group "default" {
     "zte-zxv10-mock",
     "zyxel-28770-mock",
     "zyxel-30525-mock",
+    "zyxel-4093-mock",
     "zyxel-4473-mock",
     "zyxel-9054-mock",
     "zyxel-nas-29973-mock",
@@ -8584,6 +8587,15 @@ target "homeseer-hs2-mock" {
   context    = "../docker/homeseer-hs2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/homeseer-hs2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "honeywell-ipcam-mock" {
+  name       = "honeywell-ipcam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/honeywell-ipcam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/honeywell-ipcam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20547,6 +20559,15 @@ target "wordpress-pma-mod-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-rb-agency-mock" {
+  name       = "wordpress-rb-agency-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-rb-agency-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-rb-agency-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-register-plus-4402-mock" {
   name       = "wordpress-register-plus-4402-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21980,6 +22001,15 @@ target "zyxel-30525-mock" {
   context    = "../docker/zyxel-30525-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-30525-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-4093-mock" {
+  name       = "zyxel-4093-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-4093-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-4093-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
