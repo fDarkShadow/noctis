@@ -1551,6 +1551,7 @@ group "default" {
     "portainer-mock",
     "posh-mock",
     "postgres-mock",
+    "postgresql-trust-mock",
     "power-phlogger-mock",
     "powerportal-mock",
     "powerup-html-mock",
@@ -16145,6 +16146,15 @@ target "postgres-mock" {
   context    = "../docker/postgres-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgres-mock:${variant}"]
+}
+
+target "postgresql-trust-mock" {
+  name       = "postgresql-trust-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-trust-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-trust-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "power-phlogger-mock" {

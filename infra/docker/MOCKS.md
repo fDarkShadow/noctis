@@ -4831,7 +4831,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - posh/CVE-2014-2213
 - posh/CVE-2014-2214
 
-## postgres-mock
+## postgresql-trust-mock
 - general/postgres-trust-auth
 
 ## power-phlogger-mock
