@@ -1727,6 +1727,7 @@ group "default" {
     "unraid-mock",
     "unrealircd-mock",
     "upb-mock",
+    "usvn-4719-mock",
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
@@ -17400,6 +17401,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "usvn-4719-mock" {
+  name       = "usvn-4719-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/usvn-4719-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/usvn-4719-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5415,6 +5415,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
 
+## usvn-4719-mock
+- user-friendly-svn/CVE-2014-4719
+
 ## v-webmail-mock
 - v-webmail/v-webmail-config-rfi
 
