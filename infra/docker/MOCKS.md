@@ -3696,6 +3696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
+## phorum-4561-mock
+- phorum/CVE-2011-4561
+
 ## photopost-mock
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
@@ -5287,7 +5290,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webgrind/CVE-2018-12909
 
 ## webid-4873-mock
-- webid/CVE-2010-4873
+- webid/webid-active-auctions-lfi
 
 ## webid-mock
 - webid/CVE-2014-5101
