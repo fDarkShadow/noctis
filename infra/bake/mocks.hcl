@@ -1340,6 +1340,7 @@ group "default" {
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
     "siteengine-mock",
+    "siteminder-mock",
     "sitex-mock",
     "skalinks-mock",
     "skybox-view-mock",
@@ -13680,6 +13681,15 @@ target "siteengine-mock" {
   context    = "../docker/siteengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siteengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siteminder-mock" {
+  name       = "siteminder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siteminder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siteminder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
