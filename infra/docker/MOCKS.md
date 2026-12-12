@@ -1211,6 +1211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-equallogic-mock
 - dell-equallogic/CVE-2013-3304
 
+## dell-laser-mfp-15748-mock
+- dell-laser-mfp/CVE-2018-15748
+
 ## dell-omsa-6272-mock
 - dell-omsa/CVE-2012-6272
 

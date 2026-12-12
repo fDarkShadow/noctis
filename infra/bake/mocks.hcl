@@ -389,6 +389,7 @@ group "default" {
     "deepofix-mock",
     "delegate-mock",
     "dell-equallogic-mock",
+    "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
     "deluxebb-mock",
     "deonix-web-templates-mock",
@@ -5610,6 +5611,15 @@ target "dell-equallogic-mock" {
   context    = "../docker/dell-equallogic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-equallogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-laser-mfp-15748-mock" {
+  name       = "dell-laser-mfp-15748-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-laser-mfp-15748-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-laser-mfp-15748-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
