@@ -278,8 +278,8 @@ steps:
     pattern: "^true$"
     on_match:
       finding:
-        title: "Unauthenticated root shell on port {{port}} (SenNet DataLogger / Multitask Meter, TCP 5000)"
-        description: "The service on port {{port}} ran a `system` command line sent by the scanner without any login: the shell printed {{mk.marker}}, the result of an arithmetic expansion of two random numbers that never appears in the request. On a SenNet Optimal / Solar DataLogger or Multitask Meter this is the unauthenticated command service on TCP 5000; on another device it is an equally critical password-less OS shell."
+        title: "Unauthenticated command shell on port {{port}} (SenNet DataLogger / Multitask Meter, TCP 5000)"
+        description: "The service on port {{port}} ran a command line sent by the scanner without any login: the shell printed {{mk.marker}}, the result of an arithmetic expansion of two random numbers that never appears in the request. On a SenNet Optimal / Solar DataLogger or Multitask Meter this is the unauthenticated command service on TCP 5000; on another device it is an equally critical password-less OS shell."
         remediation: "Block TCP port 5000 from untrusted networks and install a firmware that removes the unauthenticated command service."
         confidence_delta: 0.75
         qod: 97
@@ -293,7 +293,7 @@ steps:
     condition: "proof_ok == false"
     on_match:
       finding:
-        title: "Unauthenticated root shell on port {{port}} (SenNet DataLogger / Multitask Meter, TCP 5000)"
+        title: "Unauthenticated command shell on port {{port}} (SenNet DataLogger / Multitask Meter, TCP 5000)"
         description: "The service on port {{port}} ran the `id` command sent by the scanner without any login and returned uid=0 gid=0 (the arithmetic proof was not evaluated by this shell). On a SenNet Optimal / Solar DataLogger or Multitask Meter this is the unauthenticated command service on TCP 5000; on another device it is an equally critical password-less OS shell."
         remediation: "Block TCP port 5000 from untrusted networks and install a firmware that removes the unauthenticated command service."
         confidence_delta: 0.55
