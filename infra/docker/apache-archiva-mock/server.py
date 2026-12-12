@@ -6,9 +6,13 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 VULN_MODE = os.environ.get("ARCHIVA_MODE", "patched") == "vuln"
+# Footer version shown on every page (CVE-2011-1077 version check); an empty value drops the footer.
+ARCHIVA_VERSION = os.environ.get("ARCHIVA_VERSION", "1.3.4")
 
 # Archiva home page (index.action) names the product in the title, both modes.
-HOME = "<html><head><title>Apache Archiva :: Welcome</title></head><body><h1>Apache Archiva</h1></body></html>"
+FOOTER = ('<div id="footer"><a target="_blank" href="http://archiva.apache.org/">Apache Archiva %s</a></div>' % ARCHIVA_VERSION
+          if ARCHIVA_VERSION else "")
+HOME = "<html><head><title>Apache Archiva :: Welcome</title></head><body><h1>Apache Archiva</h1>%s</body></html>" % FOOTER
 
 
 class Handler(BaseHTTPRequestHandler):
