@@ -1234,6 +1234,7 @@ group "default" {
     "novell-zenworks-mock",
     "novonyx-default-files-mock",
     "nph-publish-mock",
+    "ntopng-default-creds-mock",
     "ntopng-mock",
     "ntp-mock",
     "ntpsec-mock",
@@ -13248,6 +13249,15 @@ target "nph-publish-mock" {
   context    = "../docker/nph-publish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nph-publish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ntopng-default-creds-mock" {
+  name       = "ntopng-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ntopng-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ntopng-default-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
