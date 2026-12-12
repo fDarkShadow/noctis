@@ -6005,6 +6005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-simple-ads-manager-mock
 - wordpress/CVE-2015-2824
 
+## wp-social-connect-4551-mock
+- wp-social-connect/CVE-2014-4551
+
 ## wp-social-invitations-4597-mock
 - wordpress/CVE-2014-4597
 
