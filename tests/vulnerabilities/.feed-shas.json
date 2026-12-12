@@ -185,6 +185,7 @@
   "basilix/CVE-2001-1045.yaml": "fdebcf9d18e74c2a6225ed0e24c3514b3a87d0b4040178cf5dc1b20d6db736e3",
   "bblog/CVE-2004-1570.yaml": "7381ad91291e14f8095f1261907d0c5180f368afbf0ca2576f8c2c539eef62a5",
   "beanshell/beanshell-remote-session-http.yaml": "5bf2fd655dd083bfd34d2da3401831c9c9d8fd6b22f975ffcfa3add64e9e7116",
+  "beanshell/beanshell-remote-shell-telnet.yaml": "822170496b2c1da04d201bca954a2fa4f60fb028014f05d228df364e27d30ceb",
   "belkin/CVE-2014-2962.yaml": "942e2fa972b53ad8b81c5357c743b7b8608ddea2cb703fc192f7c27dbfa615b8",
   "belkin/belkin-2307-unprotected-console.yaml": "2214b082912e21ba8a9cd11463434220376c50e4a22ad3a3659e6258e6502af5",
   "berta-cms/CVE-2015-2780.yaml": "69b2d092481e90a6f53bd0ec4b431e6315df1311df726da8aea9bde9658aaedf",
