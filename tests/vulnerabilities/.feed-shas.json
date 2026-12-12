@@ -1285,6 +1285,7 @@
   "netdynamics/CVE-2001-0922.yaml": "6610bccd42196aea5acd52e81cb34c1037415e9d5bbb1b293d8cdafec2480714",
   "netgear-dgn2200/netgear-dgn2200-currentsetting-exposure.yaml": "6279002411a2f8dd73ff51bfb0fb92822ac4efde3530a3145973ff2d42b3bb78",
   "netgear-prosafe/CVE-2013-4775.yaml": "0e11123b45df9cdde8e9bf910e4d910b44041ee8e3a038d78c4a3c017aa57264",
+  "netgear-prosafe/netgear-gs108t-default-password.yaml": "73c4e7abae36c96325019d14c48d7184c5783ebd06ce07a0ed05407e980996b0",
   "netgear-prosafe/netgear-gs110tp-default-password.yaml": "7fbefe78d79d331c48dccf487aa4d1c098d4214a93ed721b53ee5b4754cfdcbf",
   "netgear-readynas/netgear-readynas-cmd-injection.yaml": "a9d13aa655ddff8123d43e72ac392d37b9c188dbccfb9087d4e5c612cff8a49a",
   "netgear-routers/CVE-2016-10174.yaml": "9de4c9e71b75c38f7287cb0089d0477f82d8a6e9e0747a4db82cf17921d4ace2",
