@@ -97,6 +97,10 @@ pub struct Step {
     /// socket falls back to an ephemeral port (see `local_port` in the result).
     #[serde(default)]
     pub reserved_source_port: Option<bool>,
+    /// `tcp_syn`: TCP window advertised in the SYN (default 64240). Some stacks
+    /// shape their SYN-ACK options after the window of the SYN they answer.
+    #[serde(default)]
+    pub window: Option<u16>,
 
     /// `sleep` action: how long to pause, in milliseconds (capped in the runner).
     /// Lets a feed wait between steps (e.g. a write-then-read propagation gap).
