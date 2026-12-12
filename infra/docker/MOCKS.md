@@ -2626,6 +2626,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## limewire-mock
 - limewire/limewire-gnutella-res-file-access
 
+## limny-5343-mock
+- limny/CVE-2012-5343
+
 ## limny-mock
 - limny/CVE-2011-5210
 
@@ -4556,6 +4559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sinecms-mock
 - sinecms/CVE-2008-7163
 
+## sit-2235-mock
+- support-incident-tracker/CVE-2012-2235
+
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
 
@@ -5275,6 +5281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
+
+## vertrigoserv-5102-mock
+- vertrigoserv/CVE-2012-5102
 
 ## vicidial-4468-mock
 - vicidial/CVE-2013-4468

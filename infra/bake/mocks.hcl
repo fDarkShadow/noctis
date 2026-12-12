@@ -834,6 +834,7 @@ group "default" {
     "lil-http-server-mock",
     "limbo-cms-mock",
     "limewire-mock",
+    "limny-5343-mock",
     "limny-mock",
     "linear-emerge-7256-mock",
     "linknat-vos-mock",
@@ -1452,6 +1453,7 @@ group "default" {
     "simpleid-mock",
     "simpnews-mock",
     "sinecms-mock",
+    "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
@@ -1680,6 +1682,7 @@ group "default" {
     "verax-nms-1350-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
+    "vertrigoserv-5102-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
@@ -9342,6 +9345,15 @@ target "limewire-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "limny-5343-mock" {
+  name       = "limny-5343-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/limny-5343-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/limny-5343-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "limny-mock" {
   name       = "limny-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14860,6 +14872,15 @@ target "sinecms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sit-2235-mock" {
+  name       = "sit-2235-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-2235-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-2235-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sit-mock" {
   name       = "sit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16893,6 +16914,15 @@ target "versa-concerto-mock" {
   context    = "../docker/versa-concerto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/versa-concerto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vertrigoserv-5102-mock" {
+  name       = "vertrigoserv-5102-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vertrigoserv-5102-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
