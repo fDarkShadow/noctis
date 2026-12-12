@@ -1906,6 +1906,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-brickstream-mock
 - flir-brickstream/CVE-2018-3813
 
+## fog-server-sqli-mock
+- fog-server/fog-server-updates-sqli
+
 ## fonality-trixbox-mock
 - fonality-trixbox/CVE-2014-5110
 - fonality-trixbox/CVE-2014-5112
