@@ -1530,6 +1530,7 @@ group "default" {
     "plantvisor-mock",
     "playsms-mock",
     "plesk-4878-mock",
+    "plesk-sitebuilder-4155-mock",
     "pligg-mock",
     "plume-cms-mock",
     "pmwiki-4748-mock",
@@ -15941,6 +15942,15 @@ target "plesk-4878-mock" {
   context    = "../docker/plesk-4878-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plesk-4878-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plesk-sitebuilder-4155-mock" {
+  name       = "plesk-sitebuilder-4155-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-sitebuilder-4155-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-sitebuilder-4155-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
