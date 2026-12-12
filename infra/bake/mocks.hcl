@@ -1034,6 +1034,7 @@ group "default" {
     "manageengine-sdp-2757-mock",
     "manageengine-sdp-fosagent-mock",
     "manageupsnet-ftp-mock",
+    "manageupsnet-telnet-mock",
     "mantisbt-12419-mock",
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
@@ -11476,6 +11477,15 @@ target "manageupsnet-ftp-mock" {
   context    = "../docker/manageupsnet-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageupsnet-ftp-mock:${variant}"]
+}
+
+target "manageupsnet-telnet-mock" {
+  name       = "manageupsnet-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageupsnet-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageupsnet-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mantisbt-12419-mock" {

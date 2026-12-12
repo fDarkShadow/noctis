@@ -3231,6 +3231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageupsnet-ftp-mock
 - manageupsnet/manageupsnet-ftp-default-credentials
 
+## manageupsnet-telnet-mock
+- manageupsnet/manageupsnet-telnet-default-credentials
+
 ## mantisbt-12419-mock
 - mantisbt/CVE-2017-12419
 
