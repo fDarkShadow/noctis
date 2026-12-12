@@ -5807,6 +5807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-7241-mock
 - wordpress/CVE-2020-7241
 
+## wordpress-8584-mock
+- wordpress/CVE-2014-8584
+
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801
 
@@ -5821,6 +5824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
+
+## wordpress-fbpromotions-4528-mock
+- wordpress/CVE-2014-4528
 
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
@@ -5896,6 +5902,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-contus-video-gallery-mock
 - wordpress/CVE-2015-2065
+
+## wp-conversionninja-4017-mock
+- wordpress/CVE-2014-4017
 
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
@@ -5981,6 +5990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-simple-ads-manager-mock
 - wordpress/CVE-2015-2824
 
+## wp-social-invitations-4597-mock
+- wordpress/CVE-2014-4597
+
 ## wp-social-login-4576-mock
 - wordpress/CVE-2014-4576
 
@@ -6010,6 +6022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-videowhisper-1905-mock
 - wordpress/CVE-2014-1905
+
+## wp-videowhisper-4569-mock
+- wordpress/CVE-2014-4569
 
 ## wp-webengage-4574-mock
 - wordpress/CVE-2014-4574
@@ -6135,6 +6150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yii2-mock
 - yii2/CVE-2024-58136
+
+## your-online-shop-6618-mock
+- your-online-shop/CVE-2014-6618
 
 ## yusasp-asset-manager-mock
 - yusasp-asset-manager/CVE-2005-1668
