@@ -287,6 +287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
 
+## appweb-3008-mock
+- mbedthis-appweb/CVE-2007-3008
+
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 
@@ -1551,6 +1554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expedition-sqli-mock
 - expedition/CVE-2024-9465
 
+## expinion-mms-mock
+- expinion-mms/CVE-2010-4896
+
 ## exponent-cms-3295-mock
 - exponent-cms/CVE-2013-3295
 
@@ -2098,6 +2104,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-http-1360-mock
 - ibm-http-server/CVE-2011-1360
 
+## ibm-sametime-1106-mock
+- ibm-sametime/CVE-2011-1106
+
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
 
@@ -2335,6 +2344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
 
+## joomla-0005-mock
+- joomla/CVE-2011-0005
+
 ## joomla-1453-mock
 - joomla/CVE-2013-1453
 
@@ -2478,6 +2490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kloxo-mock
 - kloxo/CVE-2014-125124
 
+## kodak-insite-1427-mock
+- kodak-insite/CVE-2011-1427
+
 ## kodi-mock
 - kodi/CVE-2017-5982
 
@@ -2597,6 +2612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## livewire-mock
 - livewire/CVE-2025-54068
+
+## livezilla-4276-mock
+- livezilla/CVE-2010-4276
 
 ## livezilla-mock
 - livezilla/CVE-2013-7034
@@ -2767,6 +2785,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mediahouse-statistics-server-mock
 - mediahouse-statistics-server/CVE-2000-0776
+
+## mediawiki-1765-mock
+- mediawiki/CVE-2011-1765
 
 ## mediawiki-2244-mock
 - mediawiki/CVE-2014-2244
@@ -2993,6 +3014,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybackup-mock
 - mybackup/CVE-2009-4978
 
+## mybb-4522-mock
+- mybb/CVE-2010-4522
+
 ## mybb-4569-mock
 - mybb/CVE-2011-4569
 
@@ -3037,8 +3061,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mysqldumper-mock
 - mysqldumper/CVE-2012-4253
 
+## n-13-news-0642-mock
+- n-13-news/CVE-2011-0642
+
 ## n8n-mock
 - n8n/CVE-2025-68613
+
+## nagios-1523-mock
+- nagios/CVE-2011-1523
 
 ## nagios-xi-mock
 - nagios-xi/CVE-2013-6875
