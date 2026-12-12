@@ -3793,6 +3793,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-inventory-mock
 - php-inventory/CVE-2009-4597
 
+## php-microcms-3481-mock
+- php-microcms/CVE-2010-3481
+
 ## php-microcms-mock
 - php-microcms/CVE-2010-3480
 
