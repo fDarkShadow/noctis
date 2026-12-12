@@ -398,6 +398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asus/CVE-2015-2676
 - asus/CVE-2021-32030
 
+## asustor-adm-auth-bypass-mock
+- asustor/asustor-adm-auth-bypass
+
 ## asustor-mock
 - asustor/CVE-2018-11509
 - asustor/asustor-adm-snmp-password-disclosure
@@ -1497,6 +1500,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-mock
 - dolphin/CVE-2011-3728
 
+## domoticz-mock
+- domoticz/no-password
+
 ## dotclear-3781-mock
 - dotclear/CVE-2014-3781
 
@@ -1505,6 +1511,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dotcms-3484-mock
 - dotcms/CVE-2013-3484
+
+## dotcms-h2-4135-mock
+- dotcms/dotcms-categories-inode-sqli
 
 ## dotcms-mock
 - dotcms/CVE-2016-8902
@@ -2082,6 +2091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ganglia-6395-mock
 - ganglia/CVE-2013-6395
+
+## garrettcom-getsysteminformation-mock
+- garrettcom/garrettcom-getsysteminformation-auth-bypass
 
 ## gate-one-mock
 - gate-one/CVE-2020-35736
@@ -3646,6 +3658,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## narcissus-mock
 - narcissus/CVE-2012-10033
 
+## nasdeluxe-ndl2400r-mock
+- nasdeluxe/nasdeluxe-ndl2400r-rce
+
 ## natterchat-mock
 - natterchat/CVE-2008-7047
 - natterchat/CVE-2008-7049
@@ -4750,6 +4765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
+## polycom-hdx-telnet-mock
+- polycom/polycom-hdx-telnet-default-credentials
+
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 
@@ -4918,6 +4936,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
+
+## raritan-poweriq-secret-token-mock
+- raritan-poweriq/raritan-poweriq-rails-secret-token
 
 ## rcblog-mock
 - rcblog/rcblog-post-traversal
@@ -5130,6 +5151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sendmail/CVE-1999-0145
 - sendmail/sendmail-mail-relay
 
+## sennet-datalogger-mock
+- sennet/sennet-datalogger-unauth-root-shell
+
 ## sentinel-6534-mock
 - novell-sentinel/CVE-2012-6534
 
@@ -5206,6 +5230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shopplus-mock
 - shopplus/CVE-2001-0992
+
+## sicunet-lfi-mock
+- sicunet-access-controller/sicunet-access-controller-file-read
 
 ## siedle-door-controller-mock
 - siedle/door-controller-default-credentials
