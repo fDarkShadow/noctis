@@ -187,6 +187,7 @@ group "default" {
     "bookreview-mock",
     "brother-debut-mock",
     "brother-mock",
+    "brotli-decoder-mock",
     "browsercrm-mock",
     "bscw-mock",
     "buffalo-20090-mock",
@@ -1844,6 +1845,7 @@ group "default" {
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
+    "wordpress-1409-mock",
     "wordpress-2334-mock",
     "wordpress-2640-mock",
     "wordpress-2762-mock",
@@ -1851,6 +1853,7 @@ group "default" {
     "wordpress-4747-mock",
     "wordpress-7241-mock",
     "wordpress-8801-mock",
+    "wordpress-alipay-4514-mock",
     "wordpress-avada-2340-mock",
     "wordpress-cron-22622-mock",
     "wordpress-dirtrav-mock",
@@ -1870,6 +1873,7 @@ group "default" {
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-anyfont-4515-mock",
+    "wp-bib2html-3870-mock",
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
@@ -3645,6 +3649,15 @@ target "brother-mock" {
   context    = "../docker/brother-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brother-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brotli-decoder-mock" {
+  name       = "brotli-decoder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brotli-decoder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brotli-decoder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18457,6 +18470,15 @@ target "wordpress-0235-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-1409-mock" {
+  name       = "wordpress-1409-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-1409-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-1409-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2334-mock" {
   name       = "wordpress-2334-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18517,6 +18539,15 @@ target "wordpress-8801-mock" {
   context    = "../docker/wordpress-8801-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-8801-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-alipay-4514-mock" {
+  name       = "wordpress-alipay-4514-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-alipay-4514-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-alipay-4514-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18688,6 +18719,15 @@ target "wp-anyfont-4515-mock" {
   context    = "../docker/wp-anyfont-4515-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-anyfont-4515-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-bib2html-3870-mock" {
+  name       = "wp-bib2html-3870-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-bib2html-3870-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-bib2html-3870-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

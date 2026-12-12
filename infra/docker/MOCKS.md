@@ -588,6 +588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brother-mock
 - brother/CVE-2017-7588
 
+## brotli-decoder-mock
+- node-brotli/CVE-2026-111497
+
 ## browsercrm-mock
 - browsercrm/CVE-2011-5214
 
@@ -5774,6 +5777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-0235-mock
 - wordpress/CVE-2013-0235
 
+## wordpress-1409-mock
+- wordpress/CVE-2013-1409
+
 ## wordpress-2334-mock
 - wordpress/wordpress-multi-vuln-jul09
 
@@ -5794,6 +5800,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801
+
+## wordpress-alipay-4514-mock
+- wordpress/CVE-2014-4514
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
@@ -5854,6 +5863,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515
+
+## wp-bib2html-3870-mock
+- wordpress/CVE-2014-3870
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
