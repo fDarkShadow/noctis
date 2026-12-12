@@ -176,6 +176,7 @@ group "default" {
     "boa-4496-mock",
     "boa-camera-mock",
     "bofra-mock",
+    "boltwire-2651-mock",
     "bonita-mock",
     "bookreview-mock",
     "brother-debut-mock",
@@ -3458,6 +3459,15 @@ target "bofra-mock" {
   context    = "../docker/bofra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bofra-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "boltwire-2651-mock" {
+  name       = "boltwire-2651-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/boltwire-2651-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/boltwire-2651-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
