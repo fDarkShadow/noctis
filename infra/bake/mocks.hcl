@@ -1452,6 +1452,7 @@ group "default" {
     "phpx-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
+    "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
@@ -15150,6 +15151,15 @@ target "pie-register-7377-mock" {
   context    = "../docker/pie-register-7377-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pie-register-7377-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pineapp-ldapsyncnow-mock" {
+  name       = "pineapp-ldapsyncnow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pineapp-ldapsyncnow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pineapp-ldapsyncnow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
