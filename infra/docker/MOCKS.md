@@ -4217,6 +4217,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpgenealogie-mock
 - phpgenealogie/CVE-2009-3541
 
+## phpgroupware-2574-mock
+- phpgroupware/CVE-2004-2574
+
 ## phpgroupware-mock
 - phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
