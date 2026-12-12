@@ -1847,6 +1847,7 @@ group "default" {
     "webspirs-mock",
     "websvn-5221-mock",
     "webtitan-mock",
+    "webtrees-100006-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
     "whatsupgold-mock",
@@ -18529,6 +18530,15 @@ target "webtitan-mock" {
   context    = "../docker/webtitan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtitan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webtrees-100006-mock" {
+  name       = "webtrees-100006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webtrees-100006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webtrees-100006-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
