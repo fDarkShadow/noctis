@@ -659,6 +659,7 @@ group "default" {
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
+    "fxc-router-default-mock",
     "gallarific-1326-mock",
     "gallery-mock",
     "gallo-mock",
@@ -1114,6 +1115,7 @@ group "default" {
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
+    "mobotix-webcam-mock",
     "modula-9003-mock",
     "modx-4883-mock",
     "modx-8992-mock",
@@ -1574,6 +1576,7 @@ group "default" {
     "pydio-mock",
     "pyftpd-mock",
     "qlik-sense-mock",
+    "qnap-cgi-heap-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
@@ -1640,6 +1643,7 @@ group "default" {
     "samsung-syncthru-mock",
     "sangoma-nsc-mock",
     "santafox-mock",
+    "sanyo-camera-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "saprouter-7093-mock",
@@ -1754,6 +1758,7 @@ group "default" {
     "sonicwall-sra-mock",
     "sonicwall-sslvpn-mock",
     "sonicwall-viewpoint-5169-mock",
+    "sony-network-camera-default-credentials-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
@@ -1925,6 +1930,7 @@ group "default" {
     "transform-fs-2577-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
+    "trendnet-camera-default-mock",
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
@@ -2018,6 +2024,7 @@ group "default" {
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
     "wd-mycloud-9951-mock",
+    "wd-mycloud-dropbox-4163-mock",
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
@@ -2275,6 +2282,7 @@ group "default" {
     "zyxel-4473-mock",
     "zyxel-9054-mock",
     "zyxel-nas-29973-mock",
+    "zyxel-nbg6716-mock",
     "zyxel-nsa310-ftp-mock",
     "zyxel-pk5001z-telnet-mock",
     "zyxel-zynos-telnet-mock",
@@ -8164,6 +8172,15 @@ target "fuzzylime-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fxc-router-default-mock" {
+  name       = "fxc-router-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fxc-router-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fxc-router-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gallarific-1326-mock" {
   name       = "gallarific-1326-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12222,6 +12239,15 @@ target "mobileiron-mock" {
   context    = "../docker/mobileiron-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mobileiron-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mobotix-webcam-mock" {
+  name       = "mobotix-webcam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mobotix-webcam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mobotix-webcam-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16335,6 +16361,15 @@ target "qlik-sense-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qnap-cgi-heap-mock" {
+  name       = "qnap-cgi-heap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-cgi-heap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-cgi-heap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qnap-photostation-7195-mock" {
   name       = "qnap-photostation-7195-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16922,6 +16957,15 @@ target "santafox-mock" {
   context    = "../docker/santafox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/santafox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sanyo-camera-mock" {
+  name       = "sanyo-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sanyo-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sanyo-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17938,6 +17982,15 @@ target "sonicwall-viewpoint-5169-mock" {
   context    = "../docker/sonicwall-viewpoint-5169-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonicwall-viewpoint-5169-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sony-network-camera-default-credentials-mock" {
+  name       = "sony-network-camera-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sony-network-camera-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sony-network-camera-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19470,6 +19523,15 @@ target "trendnet-7034-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trendnet-camera-default-mock" {
+  name       = "trendnet-camera-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-camera-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-camera-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trendnet-tv-ip-ptcmd-mock" {
   name       = "trendnet-tv-ip-ptcmd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20297,6 +20359,15 @@ target "wd-mycloud-9951-mock" {
   context    = "../docker/wd-mycloud-9951-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-9951-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mycloud-dropbox-4163-mock" {
+  name       = "wd-mycloud-dropbox-4163-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-dropbox-4163-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-dropbox-4163-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22605,6 +22676,15 @@ target "zyxel-nas-29973-mock" {
   context    = "../docker/zyxel-nas-29973-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-nas-29973-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-nbg6716-mock" {
+  name       = "zyxel-nbg6716-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-nbg6716-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-nbg6716-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -255,6 +255,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-archiva-mock
 - apache-archiva/CVE-2011-1026
+- apache-archiva/CVE-2011-1077
 
 ## apache-cve-2021-41773
 - apache-httpd/CVE-2021-41773
@@ -2077,6 +2078,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuzzylime-cms/CVE-2008-5291
 - fuzzylime-cms/CVE-2009-2176
 
+## fxc-router-default-mock
+- fxc/fxc-router-default-credentials
+
 ## gallarific-1326-mock
 - gallarific/CVE-2008-1326
 
@@ -3471,6 +3475,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
+
+## mobotix-webcam-mock
+- mobotix/mobotix-webcam-default-credentials
 
 ## modula-9003-mock
 - wordpress/CVE-2020-9003
@@ -4902,6 +4909,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
+## qnap-cgi-heap-mock
+- qnap-qts/qnap-cgi-heap-overflow-nas-201701-06
+
 ## qnap-photostation-7195-mock
 - qnap-qts/CVE-2019-7195
 
@@ -5119,6 +5129,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## santafox-mock
 - santafox/CVE-2010-3463
+
+## sanyo-camera-mock
+- sanyo/default-credentials
 
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
@@ -5473,6 +5486,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sonicwall-viewpoint-5169-mock
 - sonicwall-gms/CVE-2011-5169
+
+## sony-network-camera-default-credentials-mock
+- sony/network-camera-default-credentials
 
 ## sophos-utm-2046-mock
 - sophos-utm/CVE-2016-2046
@@ -6006,6 +6022,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
 
+## trendnet-camera-default-mock
+- trendnet/trendnet-camera-default-credentials
+
 ## trendnet-tv-ip-ptcmd-mock
 - trendnet/tv-ip-ptcmd-rce
 
@@ -6299,6 +6318,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-mycloud-9951-mock
 - wd-mycloud/CVE-2019-9951
+
+## wd-mycloud-dropbox-4163-mock
+- wd-mycloud/wd-mycloud-dropbox-rce
 
 ## wd-mycloud-dsdkproxy-mock
 - wd-mycloud/wd-mycloud-dsdkproxy-cmd-injection
@@ -7089,6 +7111,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-nas-29973-mock
 - zyxel/CVE-2024-29973
+
+## zyxel-nbg6716-mock
+- zyxel/zyxel-nbg6716-ozkerz-command-injection
 
 ## zyxel-nsa310-ftp-mock
 - zyxel/zyxel-nsa310-ftp-pass-injection
