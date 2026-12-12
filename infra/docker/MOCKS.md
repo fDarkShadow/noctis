@@ -3470,6 +3470,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
 
+## mobotix-webcam-mock
+- mobotix/mobotix-webcam-default-credentials
+
 ## modula-9003-mock
 - wordpress/CVE-2020-9003
 
