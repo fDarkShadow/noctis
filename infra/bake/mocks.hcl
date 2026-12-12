@@ -1655,6 +1655,7 @@ group "default" {
     "tp-link-mock",
     "tp-link-wr841n-mock",
     "trac-mock",
+    "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
@@ -16696,6 +16697,15 @@ target "trac-mock" {
   context    = "../docker/trac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trac-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "traffic-analyzer-3526-mock" {
+  name       = "traffic-analyzer-3526-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/traffic-analyzer-3526-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/traffic-analyzer-3526-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
