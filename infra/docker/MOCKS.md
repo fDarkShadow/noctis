@@ -3024,6 +3024,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mediawiki-9276-mock
 - mediawiki/CVE-2014-9276
 
+## mediawiki-version-mock
+- mediawiki/CVE-2014-9479
+- mediawiki/CVE-2014-9480
+
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
 
