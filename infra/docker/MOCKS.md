@@ -1264,6 +1264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotproject-3729-mock
 - dotproject/CVE-2011-3729
 
+## dotproject-3886-mock
+- dotproject/CVE-2008-3886
+
 ## douran-portal-mock
 - douran-portal/CVE-2011-1569
 
