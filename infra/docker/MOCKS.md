@@ -1575,6 +1575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drupal-coder-mock
 - drupal/drupal-coder-upgrade-rce
 
+## drupal-restws-4106-mock
+- drupal/drupal-restws-passthru-rce
+
 ## drupal-sqli-mock
 - drupal/CVE-2026-9082
 
@@ -3643,6 +3646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## narcissus-mock
 - narcissus/CVE-2012-10033
 
+## nasdeluxe-ndl2400r-mock
+- nasdeluxe/nasdeluxe-ndl2400r-rce
+
 ## natterchat-mock
 - natterchat/CVE-2008-7047
 - natterchat/CVE-2008-7049
@@ -3994,6 +4000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-mock
 - opencart/CVE-2010-0956
 
+## opencast-login-mock
+- opencast/opencast-default-credentials
+
 ## opencatalogue-mock
 - openmairie-opencatalogue/CVE-2010-1999
 
@@ -4181,6 +4190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## orbis-cms-mock
 - orbis-cms/CVE-2010-2669
+
+## orientdb-default-creds-mock
+- orientdb/orientdb-default-credentials
 
 ## orion-4493-mock
 - orion/CVE-2009-4493
@@ -4995,6 +5007,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## roundcube-mock
 - roundcube/CVE-2023-43770
 - roundcube/CVE-2025-49113
+
+## rpi-cam-control-mock
+- rpi-cam-control/rpi-cam-control-preview-file-read
 
 ## rsa-authentication-agent-1118-mock
 - rsa-authentication-agent/CVE-2005-1118

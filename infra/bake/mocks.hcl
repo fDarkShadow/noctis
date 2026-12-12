@@ -509,6 +509,7 @@ group "default" {
     "drupal-6340-mock",
     "drupal-7600-mock",
     "drupal-coder-mock",
+    "drupal-restws-4106-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "e-vision-cms-mock",
@@ -1168,6 +1169,7 @@ group "default" {
     "nakid-cms-mock",
     "nakivo-mock",
     "narcissus-mock",
+    "nasdeluxe-ndl2400r-mock",
     "natterchat-mock",
     "navicopa-mock",
     "navis-webaccess-mock",
@@ -1283,6 +1285,7 @@ group "default" {
     "openbb-mock",
     "opencart-1621-mock",
     "opencart-mock",
+    "opencast-login-mock",
     "opencatalogue-mock",
     "opencimetiere-mock",
     "opendocman-mock",
@@ -1341,6 +1344,7 @@ group "default" {
     "oracle-web-listener-mock",
     "orange-livebox-mock",
     "orbis-cms-mock",
+    "orientdb-default-creds-mock",
     "orion-4493-mock",
     "ortro-mock",
     "osclass-mock",
@@ -1599,6 +1603,7 @@ group "default" {
     "rockmongo-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
+    "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
     "rstatd-mock",
     "rsync-mock",
@@ -6791,6 +6796,15 @@ target "drupal-coder-mock" {
   context    = "../docker/drupal-coder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/drupal-coder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "drupal-restws-4106-mock" {
+  name       = "drupal-restws-4106-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/drupal-restws-4106-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/drupal-restws-4106-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12679,6 +12693,15 @@ target "narcissus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nasdeluxe-ndl2400r-mock" {
+  name       = "nasdeluxe-ndl2400r-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nasdeluxe-ndl2400r-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nasdeluxe-ndl2400r-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "natterchat-mock" {
   name       = "natterchat-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13705,6 +13728,15 @@ target "opencart-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencast-login-mock" {
+  name       = "opencast-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencast-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencast-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opencatalogue-mock" {
   name       = "opencatalogue-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14224,6 +14256,15 @@ target "orbis-cms-mock" {
   context    = "../docker/orbis-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orbis-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orientdb-default-creds-mock" {
+  name       = "orientdb-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orientdb-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orientdb-default-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16528,6 +16569,15 @@ target "roundcube-mock" {
   context    = "../docker/roundcube-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roundcube-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rpi-cam-control-mock" {
+  name       = "rpi-cam-control-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rpi-cam-control-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rpi-cam-control-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
