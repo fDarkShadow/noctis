@@ -2126,6 +2126,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
+## geovision-psia-4176-mock
+- geovision/geovision-ip-camera-psia-exposure
+
 ## gestioip-mock
 - gestioip/CVE-2013-10039
 
