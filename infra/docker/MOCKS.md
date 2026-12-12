@@ -250,6 +250,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-modssl-mock
 - apache-httpd/CVE-2001-1379
+- apache-httpd/CVE-2002-0653
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
