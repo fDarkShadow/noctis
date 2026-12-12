@@ -1,0 +1,10 @@
+---
+- name: "sonicwall-gms-xmlrpc-xxe — SonicWALL GMS / Analyzer / UMA XML-RPC XML external entity file read"
+  hosts: sonicwall_gms_xmlrpc_xxe
+  gather_facts: false
+  vars:
+    cve_id: "sonicwall-gms-xmlrpc-xxe"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sonicwall-gms/sonicwall-gms-xmlrpc-xxe.yaml"
+  roles:
+    - common_docker

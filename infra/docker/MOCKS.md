@@ -5369,6 +5369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-gms-mock
 - sonicwall-gms/gms-appliance-auth-bypass-upload
 
+## sonicwall-gms-xxe-mock
+- sonicwall-gms/sonicwall-gms-xmlrpc-xxe
+
 ## sonicwall-sma-20038-mock
 - sonicwall-sma/CVE-2021-20038
 
