@@ -1150,6 +1150,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - diy-cms/CVE-2010-3206
 
 ## dl-stats-mock
+- dl-stats/CVE-2010-1497
 - dl-stats/CVE-2010-1498
 
 ## dlguard-5115-mock
