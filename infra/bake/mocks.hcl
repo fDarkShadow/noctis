@@ -1140,6 +1140,7 @@ group "default" {
     "netdecision-mock",
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
+    "netgear-gs110tp-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
@@ -12342,6 +12343,15 @@ target "netgear-dgn2200-17373-mock" {
   context    = "../docker/netgear-dgn2200-17373-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-dgn2200-17373-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-gs110tp-mock" {
+  name       = "netgear-gs110tp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-gs110tp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-gs110tp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
