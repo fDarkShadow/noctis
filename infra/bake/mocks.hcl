@@ -728,6 +728,7 @@ group "default" {
     "guppy-2853-mock",
     "ha-bridge-mock",
     "habari-mock",
+    "hacker-defender-mock",
     "hadoop-yarn-mock",
     "ham3d-4302-mock",
     "hassan-shopping-cart-mock",
@@ -8809,6 +8810,14 @@ target "habari-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/habari-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hacker-defender-mock" {
+  name       = "hacker-defender-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hacker-defender-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hacker-defender-mock:${variant}"]
 }
 
 target "hadoop-yarn-mock" {

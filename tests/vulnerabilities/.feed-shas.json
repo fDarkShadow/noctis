@@ -820,6 +820,7 @@
   "guppy/CVE-2005-2853.yaml": "0050a3d89517d17d6c595b5e7ce6eed84829d28a66ee40e467a4f05698e7321a",
   "ha-bridge/CVE-2018-12923.yaml": "3f727cd109977e9cf10cbad76f1bda589e9dd5df369c90bccc3d1c65a0bfc3bb",
   "habari/habari-mult-vuln-2010.yaml": "9e6d356cd9e3d416a45c6ccc55f40ba3ef8727c788383d83951df79a7ef7dfe5",
+  "hacker-defender/hacker-defender-backdoor.yaml": "222712c972b012d72de498ab67ad915b3d23733e28a9b46c803f50fffed07f0e",
   "ham3d-shop-engine/CVE-2014-4302.yaml": "e7ae2f51be556bcb3e26288be6c673a587b8690fd7fac5743e4da2c901c5a88e",
   "hassan-shopping-cart/CVE-2001-0985.yaml": "436da7acc960d9e9e2f5f25793e02abc978d67fb7fd52588deadbab97acd099d",
   "hastymail/CVE-2011-4541.yaml": "e99ff1b0ef74f387db7ddd36b5ee00754cd1647a883b062f3728f9a1c316ff1d",
