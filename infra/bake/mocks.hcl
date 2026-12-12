@@ -698,6 +698,7 @@ group "default" {
     "ibm-gcm-mock",
     "ibm-http-1360-mock",
     "ibm-sametime-1106-mock",
+    "ibm-sametime-4747-mock",
     "ibm-symphony-mock",
     "ibm-wcm-0714-mock",
     "ibm-wcm-6735-mock",
@@ -8188,6 +8189,15 @@ target "ibm-sametime-1106-mock" {
   context    = "../docker/ibm-sametime-1106-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-sametime-1106-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-sametime-4747-mock" {
+  name       = "ibm-sametime-4747-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-sametime-4747-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-sametime-4747-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
