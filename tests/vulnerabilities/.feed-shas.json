@@ -62,6 +62,7 @@
   "amcrest/CVE-2019-3948.yaml": "a33832806b3d52120e211944df2e78094aa97ce138b3e7ecb5712e78805a051b",
   "amcrest/CVE-2024-12984.yaml": "5deee4ff7fb3bac16fcc741013a38e035233ac5cae52c564a565d8915bdcd7dc",
   "amcrest/amcrest-sha1account1-credential-disclosure.yaml": "f1a65aa55af1854db87ca723ef15ea8a69e362e33e3186636181f5f9d10da0d6",
+  "an-guestbook/CVE-2009-2224.yaml": "4b262734239704971012d8dfd6bbbca91cbfae72059a38699a8ef43e4f2addb7",
   "an-image-gallery/CVE-2009-3366.yaml": "dc7737f8613b0352c2d0997f4a445842a4bc10c40d17733181c85e394a0175d3",
   "anaconda/CVE-2000-0975.yaml": "99260f2f2e8392727d654123cc994b51c8c15eda58775a1d3716393b99c6f7af",
   "analogx-simpleserver/CVE-2001-1586.yaml": "e4a9717eb3c12cf9d2dde186d95f52c59f87bdb1cb048044d5395e51d5f1f640",
