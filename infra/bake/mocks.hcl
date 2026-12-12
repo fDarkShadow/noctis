@@ -92,6 +92,7 @@ group "default" {
     "apisix-24112-mock",
     "apoll-mock",
     "apprain-mock",
+    "appweb-3008-mock",
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
@@ -740,6 +741,7 @@ group "default" {
     "jobhut-mock",
     "jobscheduler-mock",
     "jojo-cms-mock",
+    "joomla-0005-mock",
     "joomla-1453-mock",
     "joomla-2710-mock",
     "joomla-4865-mock",
@@ -787,6 +789,7 @@ group "default" {
     "kibana-mock",
     "kimai-mock",
     "kloxo-mock",
+    "kodak-insite-1427-mock",
     "kodi-mock",
     "koha-mock",
     "kolibri-mock",
@@ -2642,6 +2645,15 @@ target "apprain-mock" {
   context    = "../docker/apprain-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apprain-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "appweb-3008-mock" {
+  name       = "appweb-3008-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/appweb-3008-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/appweb-3008-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8439,6 +8451,15 @@ target "jojo-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-0005-mock" {
+  name       = "joomla-0005-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-0005-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-0005-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-1453-mock" {
   name       = "joomla-1453-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8855,6 +8876,15 @@ target "kloxo-mock" {
   context    = "../docker/kloxo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kloxo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kodak-insite-1427-mock" {
+  name       = "kodak-insite-1427-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kodak-insite-1427-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kodak-insite-1427-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
