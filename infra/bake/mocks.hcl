@@ -637,6 +637,7 @@ group "default" {
     "freepbx-hotelwakeup-mock",
     "freepbx-mock",
     "freepbx-music-upload-mock",
+    "freepbx-recordings-mock",
     "freephpblogsoftware-mock",
     "freeswitch-19911-mock",
     "freeswitch-mock",
@@ -7924,6 +7925,15 @@ target "freepbx-music-upload-mock" {
   context    = "../docker/freepbx-music-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freepbx-music-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freepbx-recordings-mock" {
+  name       = "freepbx-recordings-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freepbx-recordings-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freepbx-recordings-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
