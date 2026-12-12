@@ -700,6 +700,7 @@ group "default" {
     "invision-power-board-mock",
     "invohost-mock",
     "ion-p-mock",
+    "ioserver-4680-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
     "irokez-cms-mock",
@@ -8123,6 +8124,15 @@ target "ion-p-mock" {
   context    = "../docker/ion-p-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ion-p-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ioserver-4680-mock" {
+  name       = "ioserver-4680-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ioserver-4680-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ioserver-4680-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
