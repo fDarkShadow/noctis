@@ -5603,6 +5603,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vivotek-mock
 - vivotek/CVE-2013-1594
 
+## vlc-9743-mock
+- vlc/CVE-2014-9743
+
 ## vmturbo-3806-mock
 - vmturbo/CVE-2014-3806
 

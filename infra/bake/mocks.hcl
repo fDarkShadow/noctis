@@ -1789,6 +1789,7 @@ group "default" {
     "viralator-mock",
     "visual-synapse-mock",
     "vivotek-mock",
+    "vlc-9743-mock",
     "vmturbo-3806-mock",
     "vmturbo-mock",
     "vmware-3733-mock",
@@ -18018,6 +18019,15 @@ target "vivotek-mock" {
   context    = "../docker/vivotek-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vivotek-mock:${variant}"]
+}
+
+target "vlc-9743-mock" {
+  name       = "vlc-9743-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vlc-9743-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vlc-9743-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vmturbo-3806-mock" {
