@@ -1,0 +1,85 @@
+# NETGEAR DGN2200 N300 — unauthenticated /currentsetting.htm disclosure (firmware 1.0.0.36-7.0.37, no CVE)
+#
+# The web server of the NETGEAR DGN2200 N300 wireless router (default port 8080, HTTP Basic realm "NETGEAR DGN...")
+# serves /currentsetting.htm without authentication; the page lists the firmware version, region, model and the
+# internet connection status.
+#
+# Detection (QoD 70, exposure): the router must identify itself with an HTTP Basic realm starting 'NETGEAR DGN' on
+# GET / (a 401 challenge), and GET /currentsetting.htm must then answer 200 with "Firmware" plus one of RegionTag,
+# Region, Model, InternetConnectionStatus or ParentalControlSupported. Read-only.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_netgear_dgn2200_n300_mult_vuln.nasl (GPL-2.0-only).
+uid: f6cf6c7c-af7a-4d5b-931a-f21be4eacb7f
+name: "NETGEAR DGN2200 currentsetting.htm information disclosure"
+description: |
+  The web interface of NETGEAR DGN2200 N300 routers answers requests for /currentsetting.htm without authentication
+  and discloses the firmware version, region, model and internet connection status.
+
+  The test requests the landing page and requires the HTTP Basic realm of a NETGEAR DGN router, then requests
+  /currentsetting.htm and reports the exposure when the page lists the firmware together with typical router
+  settings. Both requests only read.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [netgear, dgn2200, router, information-disclosure]
+services: [http, https]
+ports: [8080]
+author: noctis
+version: "1.0.0"
+# References: OpenVAS/Greenbone NASL 2014/gb_netgear_dgn2200_n300_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, headers: {}}
+
+  - id: root
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: init-cs
+    action: set_var
+    var_name: cs
+    var_value: {status: 0, body: ""}
+
+  - id: currentsetting
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/currentsetting.htm"
+    condition: 'root.status > 0 && type_of(root.headers["www-authenticate"]) == "string" && stridx(root.headers["www-authenticate"], "Basic realm=\"NETGEAR DGN") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cs
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(cs.body) == "string" { cs.body } else { "" };
+      let h = if type_of(root.headers["www-authenticate"]) == "string" { root.headers["www-authenticate"] } else { "" };
+      if cs.status == 200 && stridx(h, "NETGEAR DGN") >= 0 && stridx(b, "Firmware") >= 0
+         && (stridx(b, "RegionTag") >= 0 || stridx(b, "Region") >= 0 || stridx(b, "Model") >= 0
+             || stridx(b, "InternetConnectionStatus") >= 0 || stridx(b, "ParentalControlSupported") >= 0) { "NETGEARDGNEXPOSED" } else { "none" }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v
+    pattern: "^NETGEARDGNEXPOSED$"
+    on_match:
+      finding:
+        title: "NETGEAR DGN2200 currentsetting.htm information disclosure"
+        description: "The NETGEAR DGN router answered /currentsetting.htm without authentication and listed its firmware version and settings, which helps an attacker pick matching exploits."
+        remediation: "Upgrade the router firmware, restrict the web interface to the local network and never expose it to the internet."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /currentsetting.htm returned 200 with the firmware and router settings without credentials"
