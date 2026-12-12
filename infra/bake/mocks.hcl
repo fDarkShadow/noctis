@@ -1245,6 +1245,7 @@ group "default" {
     "novell-zenworks-mock",
     "novonyx-default-files-mock",
     "nph-publish-mock",
+    "npm-v-userlistinfo-mock",
     "ntopng-default-creds-mock",
     "ntopng-mock",
     "ntp-mock",
@@ -13360,6 +13361,15 @@ target "nph-publish-mock" {
   context    = "../docker/nph-publish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nph-publish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "npm-v-userlistinfo-mock" {
+  name       = "npm-v-userlistinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/npm-v-userlistinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/npm-v-userlistinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
