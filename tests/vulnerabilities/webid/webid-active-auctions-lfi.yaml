@@ -1,4 +1,4 @@
-# WeBid 0.8.5 P1 — active_auctions.php lan parameter local file inclusion (CVE-2010-4873)
+# WeBid 0.8.5 P1 — active_auctions.php lan parameter local file inclusion
 #
 # WeBid builds the path of a language file from the lan request parameter of
 # active_auctions.php without validating it, so "../" sequences leave the language
@@ -25,14 +25,13 @@
 #   - The account name (unless "root"), password field and gecos of the uid-0 line are
 #     redacted before they reach the finding.
 #
-# CVSS: NVD has only a CVSS v2 score (4.3) for CVE-2010-4873 (no v3.x), so no cvss field.
-# The same advisory also lists CVE-2010-4874 / CVE-2010-4875 (XSS in confirm.php); only
-# the file inclusion is tested.
+# No CVE: the advisory (BID 44765) lists this file inclusion next to the confirm.php id XSS,
+# and NVD assigned CVE-2010-4873 to the XSS only, so this feed carries cves: [].
 #
 # Ported from OpenVAS/Greenbone NVT `2010/gb_webid_44765.nasl`
 # (OID 1.3.6.1.4.1.25623.1.0.100903, GPL-2.0-only).
 uid: b288e131-7092-40aa-b3e6-403621cefac2
-name: "WeBid active_auctions.php lan Local File Inclusion (CVE-2010-4873)"
+name: "WeBid active_auctions.php lan Local File Inclusion"
 description: |
   Tests WeBid 0.8.5 P1 and earlier for the unauthenticated local file inclusion in
   active_auctions.php, which builds a language file path from the lan parameter
@@ -46,7 +45,7 @@ description: |
   so a server that serves the same content on every request is not reported. Only
   world-readable system files are read. The account name (unless root), password field
   and gecos of the uid-0 line are redacted from the evidence.
-cves: [CVE-2010-4873]
+cves: []
 severity: medium
 category: file-read
 confidence_base: 0.30
@@ -55,7 +54,7 @@ services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
-  - "https://nvd.nist.gov/vuln/detail/CVE-2010-4873"
+  - "https://www.securityfocus.com/bid/44765"
   # OpenVAS/Greenbone NASL 2010/gb_webid_44765.nasl (GPL-2.0-only)
 
 steps:
@@ -221,7 +220,7 @@ steps:
     condition: "ctrl_r.status != 0 && ctrl_r.status == passwd_r.status && ctrl_hit == false"
     on_match:
       finding:
-        title: "WeBid active_auctions.php lan Local File Inclusion (CVE-2010-4873)"
+        title: "WeBid active_auctions.php lan Local File Inclusion"
         description: "An unauthenticated request to WeBid's active_auctions.php with the lan parameter set to a ../ sequence ending in etc/passwd and a NUL byte returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw includes any other file the web server user can read, such as the site configuration file holding the database password."
         remediation: "Upgrade WeBid to a release newer than 0.8.5 P1 and run PHP 5.3.4 or later, which no longer cuts paths at a NUL byte."
         confidence_delta: 0.55
@@ -236,7 +235,7 @@ steps:
     condition: "ctrl_r.status != 0 && ctrl_r.status == passwd_r.status && ctrl_hit == false"
     on_match:
       finding:
-        title: "WeBid active_auctions.php lan Local File Inclusion (CVE-2010-4873)"
+        title: "WeBid active_auctions.php lan Local File Inclusion"
         description: "An unauthenticated request to WeBid's active_auctions.php with the lan parameter set to a ../ sequence ending in a Windows system file and a NUL byte returned that file's content, while the same request for an absent file did not. The same flaw includes any other file the web server user can read, such as the site configuration file holding the database password."
         remediation: "Upgrade WeBid to a release newer than 0.8.5 P1 and run PHP 5.3.4 or later, which no longer cuts paths at a NUL byte."
         confidence_delta: 0.55
