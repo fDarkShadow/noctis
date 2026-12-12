@@ -4360,6 +4360,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phprecipebook-mock
 - phprecipebook/CVE-2009-4883
 
+## phproxy-2604-mock
+- phproxy/CVE-2004-2604
+
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
 
