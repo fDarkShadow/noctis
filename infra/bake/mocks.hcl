@@ -663,6 +663,7 @@ group "default" {
     "ibm-clearquest-mock",
     "ibm-director-mock",
     "ibm-gcm-mock",
+    "ibm-http-1360-mock",
     "ibm-symphony-mock",
     "ibm-wcm-0714-mock",
     "ibm-wcm-6735-mock",
@@ -7746,6 +7747,15 @@ target "ibm-gcm-mock" {
   context    = "../docker/ibm-gcm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-gcm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-http-1360-mock" {
+  name       = "ibm-http-1360-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-http-1360-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-http-1360-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
