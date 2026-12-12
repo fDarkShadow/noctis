@@ -275,6 +275,7 @@ group "default" {
     "cisco-ucm-pingexecute-mock",
     "cisco-ucs-mock",
     "cisco-unity-express-mock",
+    "cisco-vg248-telnet-mock",
     "cisco-vpn3000-mock",
     "cisco-vsm-mock",
     "cisco-wsma-mock",
@@ -4731,6 +4732,15 @@ target "cisco-unity-express-mock" {
   context    = "../docker/cisco-unity-express-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-unity-express-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-vg248-telnet-mock" {
+  name       = "cisco-vg248-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-vg248-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-vg248-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
