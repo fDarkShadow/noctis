@@ -957,6 +957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cutenews/CVE-2004-0660
 - cutenews/CVE-2005-3507
 
+## cwmail-mock
+- cwmail/CVE-2002-0273
+
 ## cwp-44877-mock
 - cwp/CVE-2022-44877
 

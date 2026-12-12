@@ -333,6 +333,7 @@
   "cups/cups-webui-xss.yaml": "6cb4cbc2c7e680d8d1bf7a93be9802037b741b36af4966b40521cdf2cc4ddd97",
   "cutenews/CVE-2004-0660.yaml": "9b7ae4c50b03ef64921a1ffaac6420defe6af1a40ffc563afe61c229e961d48d",
   "cutenews/CVE-2005-3507.yaml": "19ba7b18198c7a95e2d542ada4e290f07d4c99dddcd6906a97def483f136d81f",
+  "cwmail/CVE-2002-0273.yaml": "dfe61dcb9b5d47f3f9ad75385a358ccbe3aaba4dce51bf9549aab17e17985dec",
   "cwp/CVE-2022-44877.yaml": "9667bddfb50242c960361c5f5fe7f139c76bcc2a6dfc69ee0fcd2231bdafc9f8",
   "cwp/CVE-2025-48703.yaml": "81b480615e12af9596a799fb36880df1bbbd241f1111f924aa118424d89b000b",
   "cyberpanel/CVE-2024-51567.yaml": "ed3d141f24f66437d47acde448d729ea9eb34dce03fb4d4c3e041905a10712e1",
