@@ -206,6 +206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
+## answerbook2-0548-mock
+- solaris/CVE-2005-0548
+
 ## answerbook2-mock
 - solaris/CVE-1999-1417
 

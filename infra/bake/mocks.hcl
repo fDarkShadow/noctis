@@ -67,6 +67,7 @@ group "default" {
     "analogx-simpleserver-mock",
     "anima-gallery-mock",
     "anodyne-simm-mock",
+    "answerbook2-0548-mock",
     "answerbook2-mock",
     "anti-web-mock",
     "apache-archiva-mock",
@@ -2331,6 +2332,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "answerbook2-0548-mock" {
+  name       = "answerbook2-0548-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/answerbook2-0548-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/answerbook2-0548-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
