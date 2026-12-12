@@ -213,7 +213,7 @@ steps:
       finding:
         title: "WordPress RB Agency plugin forcedownload.php arbitrary file read"
         description: "An unauthenticated request to wp-content/plugins/rb-agency/ext/forcedownload.php with a ../ path to etc/passwd returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw reads any other file the web server user can read, such as wp-config.php with its database credentials."
-        remediation: "Remove the Download Shortcode plugin (0.2.3 and earlier are affected, no fixed release is known) or block access to wp-content/plugins/rb-agency/ext/forcedownload.php."
+        remediation: "Update or remove the RB Agency plugin (2.4.7 is affected), or block access to wp-content/plugins/rb-agency/ext/forcedownload.php."
         confidence_delta: 0.55
         qod: 75
         evidence: "{{dir}}/wp-content/plugins/rb-agency/ext/forcedownload.php?file=../../../../../../../../../../../../../../../etc/passwd returned /etc/passwd; control for an absent file returned no file content ({{lin_proof}})"
@@ -228,7 +228,7 @@ steps:
       finding:
         title: "WordPress RB Agency plugin forcedownload.php arbitrary file read"
         description: "An unauthenticated request to wp-content/plugins/rb-agency/ext/forcedownload.php with a ../ path to a Windows system file returned that file's content, while the same request for an absent file did not. The same flaw reads any other file the web server user can read, such as wp-config.php with its database credentials."
-        remediation: "Remove the Download Shortcode plugin (0.2.3 and earlier are affected, no fixed release is known) or block access to wp-content/plugins/rb-agency/ext/forcedownload.php."
+        remediation: "Update or remove the RB Agency plugin (2.4.7 is affected), or block access to wp-content/plugins/rb-agency/ext/forcedownload.php."
         confidence_delta: 0.55
         qod: 75
         evidence: "{{dir}}/wp-content/plugins/rb-agency/ext/forcedownload.php?file=../../../../../../../../../../../../../../../{{win_file}} returned the content of {{win_file}}; control for an absent file returned no file content"
