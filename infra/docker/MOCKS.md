@@ -4525,6 +4525,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 
+## simple-invoices-4932-mock
+- simple-invoices/CVE-2012-4932
+
 ## simple-search-mock
 - simple-search/CVE-2009-4866
 
