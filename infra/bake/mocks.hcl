@@ -601,6 +601,7 @@ group "default" {
     "gcards-mock",
     "ge-cimplicity-mock",
     "geccbblite-mock",
+    "geeklog-1470-mock",
     "gemitel-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
@@ -7315,6 +7316,15 @@ target "geccbblite-mock" {
   context    = "../docker/geccbblite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geccbblite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geeklog-1470-mock" {
+  name       = "geeklog-1470-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geeklog-1470-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geeklog-1470-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
