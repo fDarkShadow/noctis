@@ -1119,6 +1119,7 @@ group "default" {
     "mongodb-mock",
     "mongodb-rest-mock",
     "mongoose-4535-mock",
+    "monit-default-creds-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
     "monkey-httpd-mock",
@@ -12253,6 +12254,15 @@ target "mongoose-4535-mock" {
   context    = "../docker/mongoose-4535-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongoose-4535-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "monit-default-creds-mock" {
+  name       = "monit-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monit-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monit-default-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

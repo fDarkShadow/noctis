@@ -3487,6 +3487,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
 
+## monit-default-creds-mock
+- monit/monit-default-credentials
+
 ## monitorix-httpd-mock
 - monitorix/monitorix-httpd-path-command-execution
 
