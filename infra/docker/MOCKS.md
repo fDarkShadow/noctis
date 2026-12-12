@@ -670,6 +670,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffalo-linkstation-mock
 - buffalo-linkstation/CVE-2025-26167
 
+## bugbear-b-1080-mock
+- bugbear/bugbear-b-backdoor
+
 ## bugbear-b-web-mock
 - bugbear/bugbear-b-web-backdoor
 
@@ -3776,6 +3779,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgear-dgn2200-currentsetting-mock
 - netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
+
+## netgear-dgnd3700-mock
+- netgear-dgnd3700/netgear-dgnd3700-password-recovery
 
 ## netgear-gs108e-mock
 - netgear-prosafe/netgear-gs108e-default-password
