@@ -1248,6 +1248,7 @@ group "default" {
     "plesk-4878-mock",
     "pligg-mock",
     "plume-cms-mock",
+    "pmwiki-4748-mock",
     "pmwiki-mock",
     "poll-it-mock",
     "polyfill-cdn-mock",
@@ -1469,6 +1470,7 @@ group "default" {
     "subversion-mock",
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
+    "sun-portal-4187-mock",
     "sunftp-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
@@ -12939,6 +12941,15 @@ target "plume-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pmwiki-4748-mock" {
+  name       = "pmwiki-4748-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pmwiki-4748-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pmwiki-4748-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pmwiki-mock" {
   name       = "pmwiki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14899,6 +14910,15 @@ target "sugarcrm-mock" {
   context    = "../docker/sugarcrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sugarcrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sun-portal-4187-mock" {
+  name       = "sun-portal-4187-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sun-portal-4187-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sun-portal-4187-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
