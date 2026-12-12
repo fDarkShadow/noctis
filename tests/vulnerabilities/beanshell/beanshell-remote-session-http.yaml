@@ -1,0 +1,95 @@
+# BeanShell remote server mode — exposed HTTP session console
+#
+# BeanShell started in remote server mode serves a "BeanShell Remote Session" console over HTTP. Anyone who
+# reaches it can submit scripts that run as the Java process.
+#
+# Detection (read-only): GET / and match the console's title or heading. A witness request for a random
+# absent path must not return the same marker, so a responder that echoes one page for every URL is not
+# reported (fail-closed: no witness reply, no finding). The console is not used to run a script.
+# QoD 70 (response analysis, no execution).
+#
+# Source: OpenVAS/Greenbone NVT 2018/patniemeyer/gb_beanshell_rce_http.nasl (GPL-2.0-only).
+uid: 8e35eb79-d3cb-46e9-a403-de8b0be7f427
+name: "BeanShell remote session console exposed over HTTP"
+description: |
+  A BeanShell interpreter in remote server mode exposes its session console over HTTP. The console lets
+  any client that can reach it run scripts as the user of the Java process, which is remote code execution.
+
+  The test requests the root page and reports the finding when it answers 200 with the "BeanShell Remote
+  Session" title or heading. A witness request for a random absent path must not return that marker, so a
+  server that answers every URL with the same page is not reported. No script is submitted to the console.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [beanshell, java, remote-console, rce, unauthenticated]
+services: [http, https]
+ports: [1234]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://github.com/beanshell/beanshell"
+  # OpenVAS/Greenbone NASL 2018/patniemeyer/gb_beanshell_rce_http.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-witness
+    action: set_var
+    var_name: wit_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-witness-hit
+    action: set_var
+    var_name: wit_hit
+    var_value: false
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root_r
+
+  - id: console
+    action: match
+    source: root_r.body
+    pattern: "<title>BeanShell Remote Session</title>|<h2>BeanShell Remote Session</h2>"
+    condition: "root_r.status == 200"
+    store_as: console_m
+
+  - id: witness
+    action: http_request
+    method: GET
+    path: "/noctis-absent-{{oob_token}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "root_r.status == 200 && console_m.matched"
+    store_as: wit_r
+
+  - id: witness-content
+    action: match
+    source: wit_r.body
+    pattern: "BeanShell Remote Session"
+    condition: "wit_r.status != 0"
+    on_match:
+      set_vars:
+        wit_hit: true
+
+  - id: report
+    action: match
+    source: root_r.body
+    pattern: "BeanShell Remote Session"
+    condition: "root_r.status == 200 && console_m.matched && wit_r.status != 0 && wit_hit == false"
+    on_match:
+      finding:
+        title: "BeanShell remote session console exposed over HTTP"
+        description: "The BeanShell Remote Session console answered on the root page. It lets any client that reaches it run scripts as the Java process; an absent path did not return the console."
+        remediation: "Do not start BeanShell in remote server mode on a reachable interface; if it is needed, bind it to localhost or put it behind authentication and a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the BeanShell Remote Session console page; a request for an absent path did not"
+      stop: true

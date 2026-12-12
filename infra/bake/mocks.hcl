@@ -167,6 +167,7 @@ group "default" {
     "barracuda-mock",
     "basilix-mock",
     "bblog-mock",
+    "beanshell-http-mock",
     "belkin-2307-mock",
     "belkin-mock",
     "berta-cms-mock",
@@ -1756,6 +1757,7 @@ group "default" {
     "sonicwall-sra-mock",
     "sonicwall-sslvpn-mock",
     "sonicwall-viewpoint-5169-mock",
+    "sony-network-camera-default-credentials-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
@@ -2021,6 +2023,7 @@ group "default" {
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
     "wd-mycloud-9951-mock",
+    "wd-mycloud-dropbox-4163-mock",
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
@@ -3758,6 +3761,15 @@ target "bblog-mock" {
   context    = "../docker/bblog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beanshell-http-mock" {
+  name       = "beanshell-http-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beanshell-http-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beanshell-http-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17963,6 +17975,15 @@ target "sonicwall-viewpoint-5169-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sony-network-camera-default-credentials-mock" {
+  name       = "sony-network-camera-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sony-network-camera-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sony-network-camera-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sophos-utm-2046-mock" {
   name       = "sophos-utm-2046-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20328,6 +20349,15 @@ target "wd-mycloud-9951-mock" {
   context    = "../docker/wd-mycloud-9951-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mycloud-9951-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-mycloud-dropbox-4163-mock" {
+  name       = "wd-mycloud-dropbox-4163-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-mycloud-dropbox-4163-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-mycloud-dropbox-4163-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

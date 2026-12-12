@@ -529,6 +529,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bblog-mock
 - bblog/CVE-2004-1570
 
+## beanshell-http-mock
+- beanshell/beanshell-remote-session-http
+
 ## belkin-2307-mock
 - belkin/belkin-2307-unprotected-console
 
@@ -5481,6 +5484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-viewpoint-5169-mock
 - sonicwall-gms/CVE-2011-5169
 
+## sony-network-camera-default-credentials-mock
+- sony/network-camera-default-credentials
+
 ## sophos-utm-2046-mock
 - sophos-utm/CVE-2016-2046
 
@@ -6309,6 +6315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wd-mycloud-9951-mock
 - wd-mycloud/CVE-2019-9951
+
+## wd-mycloud-dropbox-4163-mock
+- wd-mycloud/wd-mycloud-dropbox-rce
 
 ## wd-mycloud-dsdkproxy-mock
 - wd-mycloud/wd-mycloud-dsdkproxy-cmd-injection
