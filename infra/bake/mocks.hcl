@@ -1623,6 +1623,7 @@ group "default" {
     "redis-wannamine-mock",
     "refbase-mock",
     "regresshion-mock",
+    "remotenc-4202-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
     "resin-0281-mock",
@@ -16794,6 +16795,15 @@ target "regresshion-mock" {
   context    = "../docker/regresshion-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/regresshion-mock:${variant}"]
+}
+
+target "remotenc-4202-mock" {
+  name       = "remotenc-4202-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/remotenc-4202-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/remotenc-4202-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "request-tracker-mock" {
