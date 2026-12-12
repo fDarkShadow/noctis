@@ -908,6 +908,7 @@ group "default" {
     "linknat-vos-mock",
     "linkspheric-mock",
     "linksys-17411-mock",
+    "linksys-camera-2508-mock",
     "linksys-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
@@ -10194,6 +10195,15 @@ target "linksys-17411-mock" {
   context    = "../docker/linksys-17411-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-17411-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-camera-2508-mock" {
+  name       = "linksys-camera-2508-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-camera-2508-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-camera-2508-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
