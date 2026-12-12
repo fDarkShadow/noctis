@@ -51,6 +51,7 @@ group "default" {
     "ajaxportal-mock",
     "ajenti-4301-mock",
     "aker-6037-mock",
+    "alcasar-hostheader-mock",
     "alcatel-omnipcx-3010-mock",
     "alcatel-omniswitch-mock",
     "alcatel-omnivista-mock",
@@ -1152,6 +1153,7 @@ group "default" {
     "netdecision-mock",
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
+    "netgear-dgn2200-currentsetting-mock",
     "netgear-gs110tp-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
@@ -1461,6 +1463,7 @@ group "default" {
     "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
+    "pineapp-testli-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
     "pivotx-0772-mock",
@@ -1784,6 +1787,7 @@ group "default" {
     "teamcity-token-mock",
     "teampass-26980-mock",
     "teampass-mock",
+    "techboard-syac-mock",
     "teekai-2055-mock",
     "telaen-mock",
     "telepark-wiki-mock",
@@ -2002,6 +2006,7 @@ group "default" {
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
     "wincc-mock",
+    "windows-ce-telnet-mock",
     "wing-ftp-mock",
     "woltlab-info-db-mock",
     "wonderdesk-1788-mock",
@@ -2634,6 +2639,15 @@ target "aker-6037-mock" {
   context    = "../docker/aker-6037-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aker-6037-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alcasar-hostheader-mock" {
+  name       = "alcasar-hostheader-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alcasar-hostheader-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alcasar-hostheader-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12480,6 +12494,15 @@ target "netgear-dgn2200-17373-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netgear-dgn2200-currentsetting-mock" {
+  name       = "netgear-dgn2200-currentsetting-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-dgn2200-currentsetting-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-dgn2200-currentsetting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netgear-gs110tp-mock" {
   name       = "netgear-gs110tp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15245,6 +15268,15 @@ target "pineapp-mock" {
   context    = "../docker/pineapp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pineapp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pineapp-testli-mock" {
+  name       = "pineapp-testli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pineapp-testli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pineapp-testli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18125,6 +18157,14 @@ target "teampass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "techboard-syac-mock" {
+  name       = "techboard-syac-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/techboard-syac-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/techboard-syac-mock:${variant}"]
+}
+
 target "teekai-2055-mock" {
   name       = "teekai-2055-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20076,6 +20116,14 @@ target "wincc-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wincc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "windows-ce-telnet-mock" {
+  name       = "windows-ce-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/windows-ce-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/windows-ce-telnet-mock:${variant}"]
 }
 
 target "wing-ftp-mock" {

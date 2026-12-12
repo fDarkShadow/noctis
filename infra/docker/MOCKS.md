@@ -159,6 +159,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aker-6037-mock
 - aker/CVE-2013-6037
 
+## alcasar-hostheader-mock
+- alcasar/host-header-command-injection
+
 ## alcatel-omnipcx-3010-mock
 - alcatel-omnipcx/CVE-2007-3010
 
@@ -3594,6 +3597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-17373-mock
 - netgear-routers/CVE-2019-17373
 
+## netgear-dgn2200-currentsetting-mock
+- netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
+
 ## netgear-gs110tp-mock
 - netgear-prosafe/netgear-gs110tp-default-password
 
@@ -4553,6 +4559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pineapp-mock
 - pineapp/CVE-2013-6827
+
+## pineapp-testli-mock
+- pineapp/pineapp-test-li-connection-rce
 
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
@@ -5579,6 +5588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teampass-mock
 - teampass/CVE-2014-3772
 
+## techboard-syac-mock
+- techboard-syac/backdoor-7339
+
 ## teekai-2055-mock
 - teekai-tracking-online/CVE-2002-2055
 
@@ -6254,6 +6266,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wincc-mock
 - wincc/simatic-hmi-default-admin-password
 - wincc/simatic-wincc-input-validation
+
+## windows-ce-telnet-mock
+- windows-ce/windows-ce-unprotected-telnet
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
