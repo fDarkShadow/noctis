@@ -1854,6 +1854,7 @@ group "default" {
     "wordpress-4527-mock",
     "wordpress-4747-mock",
     "wordpress-7241-mock",
+    "wordpress-8584-mock",
     "wordpress-8801-mock",
     "wordpress-alipay-4514-mock",
     "wordpress-avada-2340-mock",
@@ -1962,6 +1963,7 @@ group "default" {
     "yaws-4495-mock",
     "yealink-mock",
     "yii2-mock",
+    "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
     "zabbix-4498-mock",
     "zabbix-mock",
@@ -18562,6 +18564,15 @@ target "wordpress-7241-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-8584-mock" {
+  name       = "wordpress-8584-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-8584-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-8584-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-8801-mock" {
   name       = "wordpress-8801-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19530,6 +19541,15 @@ target "yii2-mock" {
   context    = "../docker/yii2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yii2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "your-online-shop-6618-mock" {
+  name       = "your-online-shop-6618-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/your-online-shop-6618-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/your-online-shop-6618-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
