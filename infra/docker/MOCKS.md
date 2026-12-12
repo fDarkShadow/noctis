@@ -2553,6 +2553,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - iweb/CVE-2009-4053
 
 ## izon-telnet-mock
+- fingertec/fingertec-telnet-default-credentials
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
 
