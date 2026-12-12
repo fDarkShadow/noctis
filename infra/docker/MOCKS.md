@@ -732,6 +732,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cgiemail-mock
 - cgiemail/CVE-2002-1652
 
+## cgimail-mock
+- cgimail/CVE-2000-0726
+
 ## cgit-2117-mock
 - cgit/CVE-2013-2117
 
