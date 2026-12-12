@@ -95,6 +95,7 @@ group "default" {
     "apoll-mock",
     "apprain-mock",
     "appweb-3008-mock",
+    "arbor-peakflow-4685-mock",
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
@@ -2710,6 +2711,15 @@ target "appweb-3008-mock" {
   context    = "../docker/appweb-3008-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/appweb-3008-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arbor-peakflow-4685-mock" {
+  name       = "arbor-peakflow-4685-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arbor-peakflow-4685-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arbor-peakflow-4685-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
