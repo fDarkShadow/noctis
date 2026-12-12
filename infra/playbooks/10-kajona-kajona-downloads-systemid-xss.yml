@@ -1,0 +1,10 @@
+---
+- name: "kajona-downloads-systemid-xss — Kajona CMS index.php downloads 'systemid' parameter reflected cross-site scripting (CVE-2014-4742, CVE-2014-4743)"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "kajona-downloads-systemid-xss"
+    expected_cves: ["CVE-2014-4742", "CVE-2014-4743"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kajona/kajona-downloads-systemid-xss.yaml"
+  roles:
+    - common_docker
