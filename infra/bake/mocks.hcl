@@ -16,6 +16,7 @@ group "default" {
     "acora-cms-mock",
     "acti-camera-mock",
     "activdesk-mock",
+    "activehelper-livehelp-4513-mock",
     "activemq-0684-mock",
     "activemq-1587-mock",
     "activemq-1830-mock",
@@ -1378,6 +1379,7 @@ group "default" {
     "ppim-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
+    "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
     "primefaces-1000486-mock",
     "prochatrooms-mock",
@@ -1705,6 +1707,7 @@ group "default" {
     "transform-fs-2577-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
+    "tribiq-2727-mock",
     "tribisur-mock",
     "trombinoscope-mock",
     "truc-mock",
@@ -1881,6 +1884,7 @@ group "default" {
     "wp-file-manager-25213-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-forum-server-1047-mock",
+    "wp-gametabs-4531-mock",
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
@@ -2110,6 +2114,15 @@ target "activdesk-mock" {
   context    = "../docker/activdesk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activdesk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activehelper-livehelp-4513-mock" {
+  name       = "activehelper-livehelp-4513-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activehelper-livehelp-4513-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activehelper-livehelp-4513-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14293,6 +14306,15 @@ target "pragyan-cms-mock" {
   tags       = ["noctis/pragyan-cms-mock:${variant}"]
 }
 
+target "prestashop-1175-mock" {
+  name       = "prestashop-1175-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prestashop-1175-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prestashop-1175-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "prestashop-bamegamenu-mock" {
   name       = "prestashop-bamegamenu-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17209,6 +17231,15 @@ target "trendnet-7034-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tribiq-2727-mock" {
+  name       = "tribiq-2727-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tribiq-2727-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tribiq-2727-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tribisur-mock" {
   name       = "tribisur-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18783,6 +18814,15 @@ target "wp-forum-server-1047-mock" {
   context    = "../docker/wp-forum-server-1047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-forum-server-1047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-gametabs-4531-mock" {
+  name       = "wp-gametabs-4531-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-gametabs-4531-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-gametabs-4531-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
