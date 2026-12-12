@@ -2117,6 +2117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
 
+## icinga-2179-mock
+- icinga/CVE-2011-2179
+
 ## icingaweb2-mock
 - icingaweb2/CVE-2022-24716
 
@@ -2334,6 +2337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-1453-mock
 - joomla/CVE-2013-1453
+
+## joomla-2710-mock
+- joomla/CVE-2011-2710
 
 ## joomla-4865-mock
 - joomla/joomla-multiple-components-sqli

@@ -670,6 +670,7 @@ group "default" {
     "iboutique-mock",
     "ibproarcade-mock",
     "icewarp-webmail-mock",
+    "icinga-2179-mock",
     "icingaweb2-mock",
     "idealbb-mock",
     "ignition-mock",
@@ -739,6 +740,7 @@ group "default" {
     "jojo-cms-mock",
     "joomla-0005-mock",
     "joomla-1453-mock",
+    "joomla-2710-mock",
     "joomla-4865-mock",
     "joomla-5148-mock",
     "joomla-artforms-mock",
@@ -7815,6 +7817,15 @@ target "icewarp-webmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icinga-2179-mock" {
+  name       = "icinga-2179-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icinga-2179-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icinga-2179-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icingaweb2-mock" {
   name       = "icingaweb2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8423,6 +8434,15 @@ target "joomla-1453-mock" {
   context    = "../docker/joomla-1453-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-1453-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-2710-mock" {
+  name       = "joomla-2710-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-2710-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-2710-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
