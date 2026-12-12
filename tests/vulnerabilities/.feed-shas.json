@@ -1884,6 +1884,7 @@
   "verax-nms/CVE-2013-1350.yaml": "a7ac7c25601a905ddf7e5ab3e75280eed50009443efe307bca62035b1454a4a3",
   "verizon-fios/fios-g1100-password-salt-disclosure.yaml": "c44af9df14558a4828ff5d8a94d3bdb155d8c19eb10b5aa559e2490e71894da6",
   "versa-concerto/CVE-2025-34026.yaml": "a1025a7b7517062f0628fbdabe69324334f2708abe2f2293f628e460a1af20ac",
+  "vertrigoserv/CVE-2012-5102.yaml": "ca604ba3d6598e1169a9bc2f7adf0523ed0ac2f4bd92cfc5acaaa5b4d94c4740",
   "vicidial/CVE-2013-4468.yaml": "f5442e3f3446ee83e55b3ccc5b19c2ba9f4df66e7458affed67c34a5f171c50c",
   "vicidial/CVE-2025-34099.yaml": "465392439c58b8cc41318ea49baa0ca67331c2c171d3287c40c3fbc5f3cb10f3",
   "vicon/CVE-2018-14019.yaml": "a4d91ddfed41c40c83dd3e6a7948d2411acb3fdd4f4603e65c2826ead7e7f886",

@@ -1681,6 +1681,7 @@ group "default" {
     "verax-nms-1350-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
+    "vertrigoserv-5102-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
@@ -16903,6 +16904,15 @@ target "versa-concerto-mock" {
   context    = "../docker/versa-concerto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/versa-concerto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vertrigoserv-5102-mock" {
+  name       = "vertrigoserv-5102-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vertrigoserv-5102-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
