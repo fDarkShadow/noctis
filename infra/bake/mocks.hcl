@@ -852,6 +852,7 @@ group "default" {
     "log1-cms-mock",
     "log4shell-45046-mock",
     "log4shell-mock",
+    "loganalyzer-3790-mock",
     "logrover-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
@@ -869,6 +870,7 @@ group "default" {
     "magicinfo-mock",
     "magmi-mock",
     "magnolia-4621-mock",
+    "mailenable-0389-mock",
     "mailgust-mock",
     "mailreader-mock",
     "majordomo2-mock",
@@ -9492,6 +9494,15 @@ target "log4shell-mock" {
   tags       = ["noctis/log4shell-mock:${variant}"]
 }
 
+target "loganalyzer-3790-mock" {
+  name       = "loganalyzer-3790-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/loganalyzer-3790-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/loganalyzer-3790-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "logrover-mock" {
   name       = "logrover-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9642,6 +9653,15 @@ target "magnolia-4621-mock" {
   context    = "../docker/magnolia-4621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magnolia-4621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailenable-0389-mock" {
+  name       = "mailenable-0389-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailenable-0389-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailenable-0389-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

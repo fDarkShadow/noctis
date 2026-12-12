@@ -2681,6 +2681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## log4shell-mock
 - log4shell/CVE-2021-44228
 
+## loganalyzer-3790-mock
+- loganalyzer/CVE-2012-3790
+
 ## logrover-mock
 - logrover/CVE-2009-3532
 
@@ -2732,6 +2735,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## magnolia-4621-mock
 - magnolia/CVE-2013-4621
+
+## mailenable-0389-mock
+- mailenable/CVE-2012-0389
 
 ## mailgust-mock
 - mailgust/CVE-2005-3063
