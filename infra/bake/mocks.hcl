@@ -158,6 +158,7 @@ group "default" {
     "bizdb-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "blob-blog-mock",
     "blogengine-mock",
     "bloggeruniverse-mock",
     "bluedragon-5370-mock",
@@ -343,6 +344,7 @@ group "default" {
     "devana-mock",
     "devoybb-mock",
     "dewes-mock",
+    "dhcart-mock",
     "didiwiki-mock",
     "digital-scribe-mock",
     "direct-news-mock",
@@ -483,6 +485,7 @@ group "default" {
     "exponent-cms-5879-mock",
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
+    "expressionengine-mock",
     "extent-rbs-mock",
     "extropia-webstore-mock",
     "eyeos-3737-mock",
@@ -3156,6 +3159,15 @@ target "blackjumbodog-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "blob-blog-mock" {
+  name       = "blob-blog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blob-blog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blob-blog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "blogengine-mock" {
   name       = "blogengine-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4814,6 +4826,15 @@ target "dewes-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dhcart-mock" {
+  name       = "dhcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dhcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dhcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "didiwiki-mock" {
   name       = "didiwiki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6064,6 +6085,15 @@ target "exposed-paths-mock" {
   context    = "../docker/exposed-paths-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exposed-paths-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "expressionengine-mock" {
+  name       = "expressionengine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/expressionengine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/expressionengine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

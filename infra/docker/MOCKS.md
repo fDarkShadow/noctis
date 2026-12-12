@@ -499,6 +499,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
+## blob-blog-mock
+- blob-blog/CVE-2009-3594
+
 ## blogengine-mock
 - blogengine/CVE-2013-6953
 
@@ -1072,6 +1075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dewes-mock
 - twilight-cms/CVE-2013-4900
 
+## dhcart-mock
+- dhcart/CVE-2008-6297
+
 ## didiwiki-mock
 - didiwiki/CVE-2013-7448
 
@@ -1336,6 +1342,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - e107/CVE-2005-3521
 - e107/CVE-2008-4785
 - e107/CVE-2008-4786
+- e107/CVE-2009-3444
 - e107/CVE-2010-2099
 
 ## ea-gbook-mock
@@ -1502,6 +1509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## exposed-paths-mock
 - general/exposed-paths
+
+## expressionengine-mock
+- expressionengine/CVE-2009-1070
 
 ## extent-rbs-mock
 - extent-rbs/CVE-2000-1036
