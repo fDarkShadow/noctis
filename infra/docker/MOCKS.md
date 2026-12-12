@@ -5323,6 +5323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
 
+## tribiq-2727-mock
+- tribiq/CVE-2011-2727
+
 ## tribisur-mock
 - tribisur/CVE-2010-0958
 
