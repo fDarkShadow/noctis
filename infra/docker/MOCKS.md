@@ -1790,6 +1790,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exhibit-engine-mock
 - exhibit-engine/CVE-2006-7184
 
+## exodus-spyware-mock
+- exodus/exodus-android-spyware
+
 ## exophpdesk-mock
 - exophpdesk/CVE-2011-3736
 

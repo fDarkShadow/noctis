@@ -577,6 +577,7 @@ group "default" {
     "exchange-mock",
     "exchange-xexch50-mock",
     "exhibit-engine-mock",
+    "exodus-spyware-mock",
     "exophpdesk-mock",
     "expedition-5910-mock",
     "expedition-mock",
@@ -7443,6 +7444,15 @@ target "exhibit-engine-mock" {
   context    = "../docker/exhibit-engine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exhibit-engine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exodus-spyware-mock" {
+  name       = "exodus-spyware-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exodus-spyware-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exodus-spyware-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
