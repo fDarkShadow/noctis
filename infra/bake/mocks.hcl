@@ -1104,6 +1104,7 @@ group "default" {
     "oracle-sjs-3514-mock",
     "oracle-web-listener-mock",
     "orange-livebox-mock",
+    "orbis-cms-mock",
     "orion-4493-mock",
     "ortro-mock",
     "osclass-mock",
@@ -11643,6 +11644,15 @@ target "orange-livebox-mock" {
   context    = "../docker/orange-livebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orange-livebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orbis-cms-mock" {
+  name       = "orbis-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orbis-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orbis-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
