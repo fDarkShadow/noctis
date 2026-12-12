@@ -1378,6 +1378,7 @@ group "default" {
     "ppim-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
+    "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
     "primefaces-1000486-mock",
     "prochatrooms-mock",
@@ -14291,6 +14292,15 @@ target "pragyan-cms-mock" {
   context    = "../docker/pragyan-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pragyan-cms-mock:${variant}"]
+}
+
+target "prestashop-1175-mock" {
+  name       = "prestashop-1175-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prestashop-1175-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prestashop-1175-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "prestashop-bamegamenu-mock" {

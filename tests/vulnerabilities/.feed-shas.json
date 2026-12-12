@@ -1533,6 +1533,7 @@
   "ppim/CVE-2008-4425.yaml": "8b8ce1e5f74bb3b0109d5eba6148d6b52a4364cf51e439642a31f67c7ed7768c",
   "pragmamx/CVE-2012-2452.yaml": "30606b37ff8748c8a9d20bcf1cf1992de1e8320fb421afb7758d4b1f5dc352be",
   "pragyan-cms/CVE-2015-1471.yaml": "8b2dead2e624f7ce35f3d8ac671a13508d9ee5a22056d04d7a529db3c2f4e5d3",
+  "prestashop/CVE-2015-1175.yaml": "78cd7bf4ab77ef055bce4628e423d3107075e165f418ab734aba3a314a0c5d5c",
   "prestashop/prestashop-bamegamenu-rce.yaml": "65c0ffccc1428a8fc46a281ab9782c8a95ce7e0575bd996241f39ea9bda0d87c",
   "primefaces/CVE-2017-1000486.yaml": "7cf782d8ebac6ede828d59c373e99f666fb07958ff8025f8737c9087e0c77061",
   "prochatrooms/CVE-2008-6501.yaml": "625f93aad09c08cbe59ef6fa5c48af53d916dbdb131406eeeb4466b88f143e90",
