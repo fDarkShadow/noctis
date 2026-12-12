@@ -561,6 +561,7 @@ group "default" {
     "gate-one-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
+    "geccbblite-mock",
     "gemitel-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
@@ -6786,6 +6787,15 @@ target "ge-cimplicity-mock" {
   context    = "../docker/ge-cimplicity-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ge-cimplicity-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geccbblite-mock" {
+  name       = "geccbblite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geccbblite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geccbblite-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
