@@ -1165,6 +1165,7 @@ group "default" {
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
     "netgear-gs110tp-mock",
+    "netgear-n300-bypass-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
@@ -12618,6 +12619,15 @@ target "netgear-gs110tp-mock" {
   context    = "../docker/netgear-gs110tp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-gs110tp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-n300-bypass-mock" {
+  name       = "netgear-n300-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-n300-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-n300-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
