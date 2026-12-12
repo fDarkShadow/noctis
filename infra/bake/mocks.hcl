@@ -1548,6 +1548,7 @@ group "default" {
     "telestar-radio-mock",
     "telnet-mock",
     "tematres-mock",
+    "tembria-3684-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
     "terramaster-18385-mock",
@@ -15657,6 +15658,15 @@ target "tematres-mock" {
   context    = "../docker/tematres-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tematres-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tembria-3684-mock" {
+  name       = "tembria-3684-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tembria-3684-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tembria-3684-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

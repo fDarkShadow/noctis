@@ -4860,6 +4860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tematres-mock
 - tematres/tematres-xss-sqli
 
+## tembria-3684-mock
+- tembria/CVE-2011-3684
+
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
 
