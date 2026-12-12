@@ -791,6 +791,7 @@ group "default" {
     "ivanti-sentry-38035-mock",
     "ivanti-sentry-mock",
     "ivanti-vtm-mock",
+    "iweb-4053-mock",
     "izon-telnet-mock",
     "jag-mock",
     "jamon-6235-mock",
@@ -9181,6 +9182,15 @@ target "ivanti-vtm-mock" {
   context    = "../docker/ivanti-vtm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ivanti-vtm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iweb-4053-mock" {
+  name       = "iweb-4053-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iweb-4053-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iweb-4053-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

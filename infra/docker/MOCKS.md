@@ -2485,6 +2485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ivanti-vtm-mock
 - ivanti-vtm/CVE-2024-7593
 
+## iweb-4053-mock
+- iweb/CVE-2009-4053
+
 ## izon-telnet-mock
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
