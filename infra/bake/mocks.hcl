@@ -1664,6 +1664,7 @@ group "default" {
     "vmware-3733-mock",
     "vnc-mock",
     "vsftpd-mock",
+    "vtiger-4670-mock",
     "vtiger-crm-2269-mock",
     "vtiger-crm-3247-mock",
     "vtiger-crm-3822-mock",
@@ -16707,6 +16708,15 @@ target "vsftpd-mock" {
   context    = "../docker/vsftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vsftpd-mock:${variant}"]
+}
+
+target "vtiger-4670-mock" {
+  name       = "vtiger-4670-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-4670-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-4670-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vtiger-crm-2269-mock" {
