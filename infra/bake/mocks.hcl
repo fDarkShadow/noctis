@@ -1515,6 +1515,7 @@ group "default" {
     "rockmongo-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
+    "rsa-authentication-agent-1118-mock",
     "rstatd-mock",
     "rsync-mock",
     "rtwebalbum-mock",
@@ -15664,6 +15665,15 @@ target "roundcube-mock" {
   context    = "../docker/roundcube-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roundcube-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rsa-authentication-agent-1118-mock" {
+  name       = "rsa-authentication-agent-1118-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rsa-authentication-agent-1118-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rsa-authentication-agent-1118-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
