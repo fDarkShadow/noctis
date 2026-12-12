@@ -3994,6 +3994,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-mock
 - opencart/CVE-2010-0956
 
+## opencast-login-mock
+- opencast/opencast-default-credentials
+
 ## opencatalogue-mock
 - openmairie-opencatalogue/CVE-2010-1999
 
