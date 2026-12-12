@@ -80,6 +80,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-mock
 - activemq/CVE-2023-46604
 
+## activemq-web-default-creds-mock
+- activemq/web-console-default-credentials
+
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
@@ -1205,6 +1208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dasan-gpon-10562-mock
 - dasan-gpon/CVE-2018-10562
 
+## dasan-gpon-grant-cookie-mock
+- dasan-gpon/auth-bypass-grant-cookie
+
 ## dasblog-mock
 - dasblog/CVE-2014-7292
 
@@ -1359,6 +1365,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir825-mock
 - dlink-dir8xx/CVE-2019-9123
+
+## dlink-dir850l-hedwig-mock
+- dlink-dir8xx/dlink-dir850l-hedwig-account-disclosure
 
 ## dlink-dir850l-telnet-mock
 - dlink-dir8xx/CVE-2017-14421
@@ -1524,6 +1533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## draytek-8515-mock
 - draytek/CVE-2020-8515
 
+## drb-mock
+- ruby-drb/drb-instance-eval-rce
+
 ## dreambox-4714-mock
 - dreambox/CVE-2015-4714
 
@@ -1556,6 +1568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## drupal-7600-mock
 - drupal/CVE-2018-7600
+
+## drupal-coder-mock
+- drupal/drupal-coder-upgrade-rce
 
 ## drupal-restws-4106-mock
 - drupal/drupal-restws-passthru-rce
@@ -1843,6 +1858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fex-3875-mock
 - fex/fex-rup-akey-xss
 
+## fibaro-home-center-mock
+- fibaro/fibaro-home-center-command-injection
+
 ## fiberhome-15647-mock
 - fiberhome-routers/CVE-2017-15647
 
@@ -1912,6 +1930,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-brickstream-mock
 - flir-brickstream/CVE-2018-3813
 
+## flir-camera-mock
+- flir-cameras/api-xml-file-read
+
+## fog-server-sqli-mock
+- fog-server/fog-server-updates-sqli
+
 ## fonality-trixbox-mock
 - fonality-trixbox/CVE-2014-5110
 - fonality-trixbox/CVE-2014-5112
@@ -1979,6 +2003,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freenas-mock
 - freenas/CVE-2010-20059
 
+## freepbx-hotelwakeup-mock
+- freepbx/freepbx-hotelwakeup-savecall-rce
+
 ## freepbx-mock
 - freepbx/CVE-2012-4870
 - freepbx/CVE-2014-1903
@@ -1986,6 +2013,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freepbx-music-upload-mock
 - freepbx/freepbx-music-upload-rce
+
+## freepbx-recordings-mock
+- freepbx/freepbx-recordings-unauth-ajax-rce
 
 ## freephpblogsoftware-mock
 - freephpblogsoftware/CVE-2010-1978
@@ -2370,6 +2400,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hybris-mock
 - hybris/CVE-2014-8871
 
+## iball-baton-default-mock
+- iball/iball-baton-default-credentials
+
 ## iball-baton-mock
 - iball/iball-baton-password-cgi-auth-bypass
 
@@ -2577,6 +2610,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - iweb/CVE-2009-4053
 
 ## izon-telnet-mock
+- actiontec/actiontec-c1000a-telnet-backdoor
 - fingertec/fingertec-telnet-default-credentials
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
@@ -2847,8 +2881,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kentico-mock
 - kentico/CVE-2025-2747
 
+## kerio-control-dologin-xss-mock
+- kerio-control/kerio-control-dologin-hash-xss
+
 ## kibana-mock
 - kibana/CVE-2019-7609
+
+## kilerrat-mock
+- kilerrat/kilerrat-trojan
 
 ## kimai-mock
 - kimai/CVE-2013-10033
@@ -2905,6 +2945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lantronix-telnet-mock
 - lantronix/CVE-2018-14018
+
+## lantronix-webmanager-noauth-mock
+- lantronix/lantronix-webmanager-unprotected
 
 ## laravel-mock
 - laravel/CVE-2017-16894
@@ -3046,6 +3089,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## logrover-mock
 - logrover/CVE-2009-3532
 
+## logsign-mock
+- logsign/logsign-log-browser-command-injection
+
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
 
@@ -3184,6 +3230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
+
+## manageupsnet-ftp-mock
+- manageupsnet/manageupsnet-ftp-default-credentials
 
 ## mantisbt-12419-mock
 - mantisbt/CVE-2017-12419
@@ -3501,6 +3550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## multiple-dvr-mock
 - multiple-dvr/CVE-2013-1391
 
+## multiple-dvr-webgui-mock
+- multiple-dvr/multiple-dvr-webgui-shell-auth-bypass
+
 ## music-daemon-mock
 - music-daemon/CVE-2004-1740
 
@@ -3637,6 +3689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-currentsetting-mock
 - netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
 
+## netgear-gs108e-mock
+- netgear-prosafe/netgear-gs108e-default-password
+
 ## netgear-gs108t-mock
 - netgear-prosafe/netgear-gs108t-default-password
 
@@ -3738,6 +3793,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nextjs-mock
 - nextjs/CVE-2025-29927
 
+## nexxt-router-mock
+- nexxt/nexxt-router-cookie-auth-bypass
+
 ## nforum-mock
 - nforum/CVE-2009-0882
 
@@ -3815,6 +3873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nph-publish-mock
 - nph-publish/CVE-1999-1177
+
+## ntopng-default-creds-mock
+- ntopng/ntopng-default-admin-credentials
 
 ## ntopng-mock
 - ntopng/CVE-2021-28073
@@ -5618,6 +5679,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tcexam-mock
 - tcexam/CVE-2010-2153
 
+## tcpbx-lang-mock
+- tcpbx/tcpbx-lang-cookie-lfi
+
 ## tcpdb-mock
 - tcpdb/CVE-2009-1670
 
@@ -6875,6 +6939,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ziproxy-mock
 - ziproxy/CVE-2010-1513
 
+## zkbiosecurity-tomcat-manager-mock
+- zkteco-zkbiosecurity/zkbiosecurity-tomcat-manager-default-credentials
+
 ## zml-cgi-mock
 - zml-cgi/CVE-2001-1209
 
@@ -6926,6 +6993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-nas-29973-mock
 - zyxel/CVE-2024-29973
+
+## zyxel-nsa310-ftp-mock
+- zyxel/zyxel-nsa310-ftp-pass-injection
 
 ## zyxel-pk5001z-telnet-mock
 - zyxel/CVE-2016-10401

@@ -1,0 +1,10 @@
+---
+- name: "drb-instance-eval-rce — Distributed Ruby (DRb) instance_eval remote code execution"
+  hosts: ruby_drb_instance_eval_rce
+  gather_facts: false
+  vars:
+    cve_id: "drb-instance-eval-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ruby-drb/drb-instance-eval-rce.yaml"
+  roles:
+    - common_docker

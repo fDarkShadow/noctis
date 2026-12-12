@@ -1,0 +1,445 @@
+# Actiontec C1000A DSL modem (CenturyLink) — backup Telnet account admin:CenturyL1nk.
+#
+# The modem's Telnet console ("===Actiontec xDSL Router===", "Login:") accepts a hardcoded backup
+# account whose CLI offers `sh`, a BusyBox shell.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_actiontec_c1000a_default_telnet_credentials.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.112104, GPL-2.0-only): require "===Actiontec xDSL Router===" in the
+# Telnet greeting, log in as admin with the backup password, send `sh`.
+#
+# Deviations from the NASL (stronger detection):
+#   * Proof: after `sh`, the shell must evaluate `echo NOCTIS$((a+b))U$(id -u)Z` with two random
+#     integers and print the sum, which never appears in what we send (QoD 97), instead of
+#     matching the "BusyBox ... built-in shell" banner text.
+#   * Accept-any-password guard: a second login with a random password must be refused; when it
+#     also reaches the shell nothing is reported. An inconclusive control gives QoD 75.
+#   * Prompt-only fallback (QoD 75) and late re-reads for slow devices.
+#
+# Nothing is changed on the device: only `sh`, `echo` and `id -u` run.
+uid: 9b347083-354a-4fcb-b1f7-706d87cd5d86
+name: "Actiontec C1000A backup Telnet account"
+description: |
+  The Actiontec C1000A DSL modem has a hardcoded backup account (admin with the password
+  CenturyL1nk) on its Telnet console. The check requires the "===Actiontec xDSL Router===" greeting,
+  logs in with that account, opens the BusyBox shell with `sh`, and confirms the login when the shell
+  computes the sum of two random numbers sent in an `echo` command, and only when a random password
+  for the same user is refused. When the sum is not printed but a shell prompt came back, the login is
+  reported with a lower confidence.
+cves: []
+severity: critical
+category: default-credentials
+confidence_base: 0.30
+tags: [actiontec, c1000a, centurylink, modem, iot, telnet, default-credentials, backdoor, intrusive]
+services: [telnet]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL 2017/gb_actiontec_c1000a_default_telnet_credentials.nasl (GPL-2.0-only)
+
+steps:
+  # Random control password and the shell arithmetic proof.
+  - id: gen-proof
+    action: script
+    store_as: proof
+    code: |
+      let a = rand_int(100000, 999999);
+      let b = rand_int(100000, 999999);
+      #{ a: "" + a, b: "" + b, marker: "NOCTIS" + (a + b), ctl_pw: "noctis" + rand_str(14) }
+
+  # ------------------------------------------- one iteration per account
+  # The whole group below runs once per pair; a finding (stop: true) ends it.
+  - id: init-gate
+    action: set_var
+    loop:
+      over:
+        - {user: "admin", pass: "CenturyL1nk"}
+      var: acct
+    var_name: gate
+    var_value: false
+
+  - id: init-shell
+    action: set_var
+    var_name: shell
+    var_value: false
+
+  - id: init-proof-ok
+    action: set_var
+    var_name: proof_ok
+    var_value: false
+
+  - id: init-ctl-ok
+    action: set_var
+    var_name: ctl_ok
+    var_value: false
+
+  - id: init-ctl-rej
+    action: set_var
+    var_name: ctl_rej
+    var_value: false
+
+  - id: init-late
+    action: set_var
+    var_name: late
+    var_value: {response: ""}
+
+  - id: init-user-late
+    action: set_var
+    var_name: r_user_late
+    var_value: {response: ""}
+
+  - id: init-tail-late
+    action: set_var
+    var_name: r_tail_late
+    var_value: {response: ""}
+
+  - id: init-out
+    action: set_var
+    var_name: tn_out
+    var_value: ""
+
+  - id: init-ctl-late
+    action: set_var
+    var_name: c_late
+    var_value: {response: ""}
+
+  - id: init-ctl-out
+    action: set_var
+    var_name: ctl_out
+    var_value: ""
+
+  - id: open
+    action: tcp_open
+    handle: tn
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    store_as: conn
+
+  # No "login:" in the first read: wait and read again (a zero-byte write
+  # only triggers the read).
+  - id: late-banner-wait
+    action: sleep
+    condition: "conn.connected == true && (type_of(conn.banner) != \"string\" || strstr(tolower(conn.banner), \"login:\") == \"\")"
+    duration_ms: 2000
+
+  - id: late-banner
+    action: tcp_send
+    handle: tn
+    condition: "conn.connected == true && (type_of(conn.banner) != \"string\" || strstr(tolower(conn.banner), \"login:\") == \"\")"
+    send: ""
+    timeout_secs: 10
+    store_as: late
+
+  # Product gate: the modem's greeting carries "===Actiontec xDSL Router===" (as in the NASL)
+  # and a login prompt.
+  - id: gate-check
+    action: script
+    condition: "conn.connected == true"
+    store_as: gate
+    code: |
+      let g = "";
+      if type_of(conn.banner) == "string" { g += conn.banner; }
+      if type_of(late.response) == "string" { g += late.response; }
+      strstr(g, "===Actiontec xDSL Router===") != "" && strstr(tolower(g), "login:") != ""
+
+  - id: send-user
+    action: tcp_send
+    handle: tn
+    condition: "gate == true"
+    send: "{{acct.user}}\r\n"
+    timeout_secs: 10
+    store_as: r_user
+
+  # "Password:" not in the first read (slow device): wait and read again.
+  - id: late-password-wait
+    action: sleep
+    condition: "gate == true && (type_of(r_user.response) != \"string\" || strstr(tolower(r_user.response), \"password\") == \"\")"
+    duration_ms: 2000
+
+  - id: late-password
+    action: tcp_send
+    handle: tn
+    condition: "gate == true && (type_of(r_user.response) != \"string\" || strstr(tolower(r_user.response), \"password\") == \"\")"
+    send: ""
+    timeout_secs: 10
+    store_as: r_user_late
+
+  # Like the NASL, the password is only sent once "Password" was asked for.
+  - id: password-prompt
+    action: script
+    condition: "gate == true"
+    store_as: gate
+    code: |
+      let p = "";
+      if type_of(r_user.response) == "string" { p += r_user.response; }
+      if type_of(r_user_late.response) == "string" { p += r_user_late.response; }
+      strstr(tolower(p), "password") != ""
+
+  - id: send-pass
+    action: tcp_send
+    handle: tn
+    condition: "gate == true"
+    send: "{{acct.pass}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: r_pass
+
+  - id: send-sh
+    action: tcp_send
+    handle: tn
+    condition: "gate == true"
+    send: "sh\r\n"
+    timeout_secs: 10
+    store_as: r_sh
+
+  - id: send-echo
+    action: tcp_send
+    handle: tn
+    condition: "gate == true"
+    send: "echo NOCTIS$(({{proof.a}}+{{proof.b}}))U$(id -u)Z\r\n"
+    timeout_secs: 10
+    store_as: r_echo
+
+  - id: wait-output
+    action: sleep
+    condition: "gate == true"
+    duration_ms: 1000
+
+  # Zero-byte write: read whatever the shell printed after the last read.
+  - id: flush
+    action: tcp_send
+    handle: tn
+    condition: "gate == true"
+    send: ""
+    # Drain read: usually nothing is left, and a read waits up to
+    # timeout_secs for a first byte — keep it short.
+    timeout_secs: 3
+    store_as: r_tail
+
+  - id: collect
+    action: script
+    condition: "gate == true"
+    store_as: tn_out
+    code: |
+      let out = "";
+      for r in [r_pass, r_sh, r_echo, r_tail] {
+        if type_of(r.response) == "string" { out += r.response + "\n"; }
+      }
+      out
+
+  # Neither the sum nor a rejection yet (slow login): wait longer, read again.
+  - id: late-output-wait
+    action: sleep
+    condition: "gate == true && strstr(tn_out, proof.marker) == \"\" && strstr(tolower(tn_out), \"incorrect\") == \"\""
+    duration_ms: 2500
+
+  - id: late-output
+    action: tcp_send
+    handle: tn
+    condition: "gate == true && strstr(tn_out, proof.marker) == \"\" && strstr(tolower(tn_out), \"incorrect\") == \"\""
+    send: ""
+    timeout_secs: 10
+    store_as: r_tail_late
+
+  - id: collect-late
+    action: script
+    condition: "gate == true && type_of(r_tail_late.response) == \"string\""
+    store_as: tn_out
+    code: |
+      tn_out + r_tail_late.response
+
+  - id: close
+    action: tcp_close
+    handle: tn
+
+  - id: check-proof
+    action: script
+    condition: "gate == true"
+    store_as: proof_ok
+    code: |
+      strstr(tn_out, proof.marker) != ""
+
+  # Prompt-only evidence: a line ending in an ash "#" / "$" prompt, and no
+  # login failure or new login / password prompt after the password.
+  - id: check-shell
+    action: script
+    condition: "gate == true"
+    store_as: shell
+    code: |
+      let o = tolower(tn_out);
+      ereg("(?m)[#$]\\s*$", tn_out) && strstr(o, "incorrect") == "" && strstr(o, "login:") == "" && strstr(o, "password") == ""
+
+  # ---------------------------------- control: same user, random password
+  - id: ctl-open
+    action: tcp_open
+    handle: ctl
+    port: "{{port}}"
+    condition: "shell == true || proof_ok == true"
+    read_banner: true
+    timeout_secs: 10
+    store_as: ctl_conn
+
+  - id: ctl-late-wait
+    action: sleep
+    condition: "(shell == true || proof_ok == true) && ctl_conn.connected == true && (type_of(ctl_conn.banner) != \"string\" || strstr(tolower(ctl_conn.banner), \"login:\") == \"\")"
+    duration_ms: 2000
+
+  - id: ctl-late
+    action: tcp_send
+    handle: ctl
+    condition: "(shell == true || proof_ok == true) && ctl_conn.connected == true && (type_of(ctl_conn.banner) != \"string\" || strstr(tolower(ctl_conn.banner), \"login:\") == \"\")"
+    send: ""
+    timeout_secs: 10
+
+  - id: ctl-user
+    action: tcp_send
+    handle: ctl
+    condition: "shell == true || proof_ok == true"
+    send: "{{acct.user}}\r\n"
+    timeout_secs: 10
+    store_as: c_user
+
+  - id: ctl-pass
+    action: tcp_send
+    handle: ctl
+    condition: "shell == true || proof_ok == true"
+    send: "{{proof.ctl_pw}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: c_pass
+
+  - id: ctl-sh
+    action: tcp_send
+    handle: ctl
+    condition: "shell == true || proof_ok == true"
+    send: "sh\r\n"
+    timeout_secs: 10
+    store_as: c_sh
+
+  - id: ctl-echo
+    action: tcp_send
+    handle: ctl
+    condition: "shell == true || proof_ok == true"
+    send: "echo NOCTIS$(({{proof.a}}+{{proof.b}}))U$(id -u)Z\r\n"
+    timeout_secs: 10
+    store_as: c_echo
+
+  - id: ctl-wait-output
+    action: sleep
+    condition: "shell == true || proof_ok == true"
+    duration_ms: 1000
+
+  - id: ctl-flush
+    action: tcp_send
+    handle: ctl
+    condition: "shell == true || proof_ok == true"
+    send: ""
+    # Drain read: usually nothing is left, and a read waits up to
+    # timeout_secs for a first byte — keep it short.
+    timeout_secs: 3
+    store_as: c_tail
+
+  - id: ctl-collect
+    action: script
+    condition: "shell == true || proof_ok == true"
+    store_as: ctl_out
+    code: |
+      let out = "";
+      for r in [c_pass, c_sh, c_echo, c_tail] {
+        if type_of(r.response) == "string" { out += r.response + "\n"; }
+      }
+      out
+
+  # Neither a shell nor a rejection yet: login(1) answers a wrong password
+  # only after its failure delay (about 3 s). Wait and read again.
+  - id: ctl-late-output-wait
+    action: sleep
+    condition: "(shell == true || proof_ok == true) && strstr(ctl_out, proof.marker) == \"\" && strstr(tolower(ctl_out), \"incorrect\") == \"\" && strstr(tolower(ctl_out), \"login:\") == \"\""
+    duration_ms: 3000
+
+  - id: ctl-late-output
+    action: tcp_send
+    handle: ctl
+    condition: "(shell == true || proof_ok == true) && strstr(ctl_out, proof.marker) == \"\" && strstr(tolower(ctl_out), \"incorrect\") == \"\" && strstr(tolower(ctl_out), \"login:\") == \"\""
+    send: ""
+    timeout_secs: 10
+    store_as: c_late
+
+  - id: ctl-close
+    action: tcp_close
+    handle: ctl
+
+  - id: ctl-collect-late
+    action: script
+    condition: "(shell == true || proof_ok == true) && type_of(c_late.response) == \"string\""
+    store_as: ctl_out
+    code: |
+      ctl_out + c_late.response
+
+  # The random password reached a shell: honeypot / broken login, no finding.
+  # Same prompt test as check-shell, so a NOEVAL-style accept-any login that
+  # only shows a prompt is suppressed as well.
+  - id: ctl-check
+    action: script
+    condition: "shell == true || proof_ok == true"
+    store_as: ctl_ok
+    code: |
+      let o = tolower(ctl_out);
+      strstr(ctl_out, proof.marker) != "" || (ereg("(?m)[#$]\\s*$", ctl_out) && strstr(o, "incorrect") == "" && strstr(o, "login:") == "" && strstr(o, "password") == "")
+
+  # Fail-closed: the random password counts as rejected only when login said
+  # so ("Login incorrect", or a new "login:" prompt after the password).
+  - id: ctl-rejected
+    action: script
+    condition: "(shell == true || proof_ok == true) && ctl_ok == false"
+    store_as: ctl_rej
+    code: |
+      let o = tolower(ctl_out);
+      strstr(o, "incorrect") != "" || strstr(o, "login:") != ""
+
+  # ------------------------------------------------------------- findings
+  - id: finding-shell
+    action: match
+    source: tn_out
+    pattern: "NOCTIS[0-9]+"
+    condition: "proof_ok == true && ctl_rej == true"
+    on_match:
+      finding:
+        title: "Actiontec C1000A modem backup Telnet account {{acct.user}}:{{acct.pass}}"
+        description: "The Telnet console of the Actiontec C1000A modem logged in the account '{{acct.user}}' with its backup password '{{acct.pass}}', and its shell evaluated an arithmetic `echo` sent by the scanner, while a random password was rejected."
+        remediation: "Block Telnet (TCP/23) to the modem from untrusted networks, and install a firmware that removes the hardcoded backup account; replace devices for which no such firmware exists."
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "Telnet login {{acct.user}}:{{acct.pass}} accepted, shell printed {{proof.marker}} for `echo NOCTIS$(({{proof.a}}+{{proof.b}}))` (random password rejected). Output: {{tn_out}}"
+      stop: true
+
+  # The shell proof worked but the control login gave no clear answer
+  # (refused connection, connection limit, very slow login): still a login
+  # with a backup password, reported at a lower QoD.
+  - id: finding-shell-control-unknown
+    action: match
+    source: tn_out
+    pattern: "NOCTIS[0-9]+"
+    condition: "proof_ok == true && ctl_ok == false && ctl_rej == false"
+    on_match:
+      finding:
+        title: "Actiontec C1000A modem backup Telnet account {{acct.user}}:{{acct.pass}}"
+        description: "The Telnet console of the Actiontec C1000A modem logged in the account '{{acct.user}}' with its backup password '{{acct.pass}}' and its shell evaluated an arithmetic `echo` sent by the scanner. A second login with a random password gave no clear answer, so a login that accepts any password could not be ruled out."
+        remediation: "Block Telnet (TCP/23) to the modem from untrusted networks, and install a firmware that removes the hardcoded backup account; replace devices for which no such firmware exists."
+        confidence_delta: 0.50
+        qod: 75
+        evidence: "Telnet login {{acct.user}}:{{acct.pass}} accepted, shell printed {{proof.marker}} for `echo NOCTIS$(({{proof.a}}+{{proof.b}}))`; random-password control inconclusive. Output: {{tn_out}}"
+      stop: true
+
+  - id: finding-prompt
+    action: match
+    source: tn_out
+    pattern: "[#$]"
+    condition: "proof_ok == false && shell == true && ctl_rej == true"
+    on_match:
+      finding:
+        title: "Actiontec C1000A modem backup Telnet account {{acct.user}}:{{acct.pass}}"
+        description: "The Telnet console of the Actiontec C1000A modem logged in the account '{{acct.user}}' with its backup password '{{acct.pass}}' and showed a shell prompt, while a random password was rejected. The output of the arithmetic `echo` was not captured."
+        remediation: "Block Telnet (TCP/23) to the modem from untrusted networks, and install a firmware that removes the hardcoded backup account; replace devices for which no such firmware exists."
+        confidence_delta: 0.50
+        qod: 75
+        evidence: "Telnet login {{acct.user}}:{{acct.pass}} accepted, shell prompt shown (random password rejected): {{tn_out}}"
+      stop: true

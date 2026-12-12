@@ -1,0 +1,114 @@
+# NEXXT routers — authentication bypass through the admin:language cookie
+#
+# NEXXT routers (and other models sharing the same web server) treat a request carrying the cookie
+# "admin:language=en" as logged in: the administration pages such as /advance.asp are served without
+# any credentials.
+#
+# Detection (QoD 75):
+#   1. GET /login.asp is the router login page: "<title>LOGIN</title>" and a "<title>…Router…</title>".
+#   2. GET /advance.asp with the cookie admin:language=en returns the administration page, recognised by
+#      the marker Butterlate.setTextDomain("system_tool");.
+#   3. Control: the same GET without the cookie must NOT return the marker, so servers that serve the
+#      page to everybody are not reported (nothing is bypassed there).
+# Read-only: only two pages are requested.
+#
+# No CVE is assigned; CVSS is left unset.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_nexxt_authentication_bypass.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the no-cookie control request.
+uid: 4aa404c6-2b77-44b9-9e14-5e9496a9abcd
+name: "NEXXT router authentication bypass via admin:language cookie"
+description: |
+  NEXXT routers accept the cookie admin:language=en as proof of a logged-in session, so anyone can open
+  the administration pages without credentials.
+
+  This check reads the router login page (/login.asp), then requests /advance.asp with the cookie
+  admin:language=en and reports the router when the reply carries the administration page marker
+  Butterlate.setTextDomain("system_tool");. The same request without the cookie must not return it, so a
+  server that serves the page to everybody is not reported.
+cves: []
+severity: critical
+category: auth-bypass
+confidence_base: 0.30
+tags: [nexxt, router, auth-bypass, cookie]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2017/gb_nexxt_authentication_bypass.nasl (GPL-2.0-only)
+  - "https://www.exploit-db.com/exploits/42838"
+
+steps:
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, body: null}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: login
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/login.asp"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: login
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/advance.asp"
+    headers:
+      Cookie: "admin:language=en"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'login.status == 200 && type_of(login.body) == "string" && stridx(login.body, "<title>LOGIN</title>") >= 0'
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/advance.asp"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'probe.status == 200'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let m = "Butterlate.setTextDomain(\"system_tool\");";
+      let lb = if type_of(login.body) == "string" { login.body } else { "" };
+      let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let page = stridx(lb, "<title>LOGIN</title>") >= 0 && ereg("<title>[^<]*Router[^<]*</title>", lb);
+      #{ ok: login.status == 200 && page && probe.status == 200 && ctl.status > 0 && stridx(pb, m) >= 0 && stridx(cb, m) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "NEXXT router authentication bypass via admin:language cookie"
+        description: "/advance.asp returned the router administration page when the cookie admin:language=en was sent, while the same request without the cookie did not: anyone who can reach the router's web interface gets administrative access without credentials."
+        remediation: "Install a firmware update that fixes the cookie check, and do not expose the router's web interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /advance.asp with the cookie admin:language=en returned the administration page; the request without the cookie did not"
