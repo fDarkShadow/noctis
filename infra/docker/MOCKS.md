@@ -4529,6 +4529,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2011-1688
 - request-tracker/CVE-2011-1690
 
+## reservo-5705-mock
+- reservo/CVE-2018-5705
+
 ## resin-0281-mock
 - resin/CVE-2004-0281
 
