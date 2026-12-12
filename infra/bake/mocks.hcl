@@ -1705,6 +1705,7 @@ group "default" {
     "transform-fs-2577-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
+    "tribiq-2727-mock",
     "tribisur-mock",
     "trombinoscope-mock",
     "truc-mock",
@@ -17205,6 +17206,15 @@ target "trendnet-7034-mock" {
   context    = "../docker/trendnet-7034-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trendnet-7034-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tribiq-2727-mock" {
+  name       = "tribiq-2727-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tribiq-2727-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tribiq-2727-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
