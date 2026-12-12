@@ -1460,6 +1460,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
+    "rails-3224-mock",
     "rails-mock",
     "raritan-poweriq-mock",
     "rcblog-mock",
@@ -15128,6 +15129,15 @@ target "raidenftpd-mock" {
   context    = "../docker/raidenftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raidenftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rails-3224-mock" {
+  name       = "rails-3224-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rails-3224-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rails-3224-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

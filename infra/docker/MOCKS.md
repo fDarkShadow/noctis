@@ -4560,6 +4560,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
 
+## rails-3224-mock
+- rails/CVE-2015-3224
+
 ## rails-mock
 - rails/CVE-2013-0156
 - rails/CVE-2019-5418
