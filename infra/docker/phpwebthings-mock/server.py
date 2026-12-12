@@ -25,10 +25,15 @@ core/editor.php?editor_insert_bottom=X — CVE-2006-6042 (<= 1.5.2, register_glo
   vuln: /proc/version (or /windows/win.ini when PHPWT_OS=win; PHPWT_OS=none = open_basedir, warning only) prints the file; any other path gives the PHP
         "failed to open stream" warning; patched: the variable is ignored; reflect: echoes the raw value;
         blanket: (TN) prints the kernel line for every value (honeypot / catch-all).
+help.php?module=X — CVE-2009-2081 (<= 1.5.2): include("modules/".$module."/help.php") style LFI, the NUL byte cuts the suffix.
+  vuln: "../" is resolved from /var/www/phpwebthings/modules and the file read (/etc/passwd; /windows/win.ini when
+        PHPWT_OS=win); a path that does not exist gives the PHP "failed to open stream" warning;
+        patched: PHP >= 5.3.4, the NUL byte is rejected, nothing is read; blanket: (TN) prints passwd for every value.
 PHPWT_DIR (default /phpwebthings) is where forum.php is served ("/" = web root).
 """
 import html
 import os
+import posixpath
 import re
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -38,6 +43,7 @@ MODE = os.environ.get("PHPWT_MODE", "patched")
 BASE = os.environ.get("PHPWT_DIR", "/phpwebthings").rstrip("/")
 SCRIPT = BASE + "/forum.php"
 EDITOR = BASE + "/core/editor.php"
+HELP = BASE + "/help.php"
 WINDOWS = os.environ.get("PHPWT_OS", "") == "win"
 UNREADABLE = os.environ.get("PHPWT_OS", "") == "none"  # open_basedir: include() warns for every path
 KERNEL = "Linux version 5.15.0-91-generic (buildd@lcy02-amd64-045) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0) #101-Ubuntu SMP Tue Nov 14 13:30:08 UTC 2023"
@@ -176,8 +182,27 @@ class Handler(BaseHTTPRequestHandler):
         return ("<br />\n<b>Warning</b>:  main(" + val + "): failed to open stream: No such file or "
                 "directory in <b>/var/www/phpwebthings/core/editor.php</b> on line <b>57</b><br />")
 
+    def helpphp(self, val):
+        if val is None or MODE == "patched":
+            return "<h1>Help</h1><p>Select a module.</p>"
+        files = {"/etc/passwd": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\n"}
+        if WINDOWS:
+            files = {"/windows/win.ini": WININI}
+        if MODE == "blanket":
+            return "<pre>" + next(iter(files.values())) + "</pre>"
+        cut = val.split("\0", 1)[0]
+        real = posixpath.normpath("/var/www/phpwebthings/modules/" + cut)
+        if real in files:
+            return "<pre>" + files[real] + "</pre>"
+        return ("<br />\n<b>Warning</b>:  include(" + cut + "): failed to open stream: No such file or "
+                "directory in <b>/var/www/phpwebthings/help.php</b> on line <b>12</b><br />")
+
     def do_GET(self):
         path, _, query = self.path.partition("?")
+        if path == HELP:
+            params = dict(urllib.parse.parse_qsl(query, keep_blank_values=True))
+            self._send(200, page(self.helpphp(params.get("module"))))
+            return
         if path == EDITOR:
             params = dict(urllib.parse.parse_qsl(query, keep_blank_values=True))
             self._send(200, page(self.editor(params.get("editor_insert_bottom"))))
