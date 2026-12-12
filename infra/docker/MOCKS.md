@@ -3183,6 +3183,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ntpsec-mock
 - ntpsec/CVE-2014-9295
 
+## nubuilder-mock
+- nubuilder/CVE-2010-2849
+
 ## nucom-mock
 - nucom/CVE-2018-8755
 

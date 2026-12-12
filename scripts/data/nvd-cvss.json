@@ -2021,5 +2021,6 @@
   "CVE-2008-2037": {"primary":[],"secondary":[]},
   "CVE-2008-6876": {"primary":[],"secondary":[]},
   "CVE-2009-2581": {"primary":[],"secondary":[]},
-  "CVE-2010-3462": {"primary":[],"secondary":[]}
+  "CVE-2010-3462": {"primary":[],"secondary":[]},
+  "CVE-2010-2849": {"primary":[],"secondary":[]}
 }

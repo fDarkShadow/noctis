@@ -1016,6 +1016,7 @@ group "default" {
     "ntopng-mock",
     "ntp-mock",
     "ntpsec-mock",
+    "nubuilder-mock",
     "nucom-mock",
     "nuked-klan-mock",
     "nullam-blog-mock",
@@ -10844,6 +10845,15 @@ target "ntpsec-mock" {
   context    = "../docker/ntpsec-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ntpsec-mock:${variant}"]
+}
+
+target "nubuilder-mock" {
+  name       = "nubuilder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nubuilder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nubuilder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "nucom-mock" {
