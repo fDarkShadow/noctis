@@ -1482,6 +1482,7 @@ group "default" {
     "tinyweb-mock",
     "tls-sweet32-mock",
     "tomatocart-mock",
+    "tomcat-0042-mock",
     "tomcat-0682-mock",
     "tomcat-12615-mock",
     "tomcat-12617-mock",
@@ -14947,6 +14948,15 @@ target "tomatocart-mock" {
   context    = "../docker/tomatocart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomatocart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-0042-mock" {
+  name       = "tomcat-0042-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-0042-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-0042-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
