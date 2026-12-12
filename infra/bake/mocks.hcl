@@ -1221,6 +1221,7 @@ group "default" {
     "pragyan-cms-mock",
     "prestashop-bamegamenu-mock",
     "primefaces-1000486-mock",
+    "prochatrooms-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
     "progea-movicon-mock",
@@ -12626,6 +12627,15 @@ target "primefaces-1000486-mock" {
   context    = "../docker/primefaces-1000486-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/primefaces-1000486-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "prochatrooms-mock" {
+  name       = "prochatrooms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prochatrooms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prochatrooms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
