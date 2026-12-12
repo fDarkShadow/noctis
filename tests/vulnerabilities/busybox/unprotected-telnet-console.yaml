@@ -1,0 +1,301 @@
+# Unprotected BusyBox console on Telnet — shell without a login
+#
+# Embedded devices (routers, cameras, NAS boxes) sometimes ship BusyBox with a Telnet service that
+# drops the client straight into a shell: anyone who connects can run commands without logging in.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_BusyBox_unprotected_telnet.nasl (GPL-2.0-only):
+# connect to the Telnet port, answer the negotiation, send `id` and report a `uid=<n>...gid=<n>` reply.
+#
+# Detection:
+#   QoD 97 — the command line `echo NOCTIS$((a+b))Z;id` (two random numbers) makes the shell print
+#            NOCTIS<a+b>Z. The sum never appears in what we send, so an echo service or a login
+#            prompt cannot produce it.
+#   QoD 75 — the `id` output (uid=<n>...gid=<n>) for a minimal shell without arithmetic expansion.
+#
+# Better than the NASL (stated in the PR):
+#   - in-band arithmetic proof instead of only matching `id` output;
+#   - the NASL needs the "BusyBox" / "list of built-in commands" text in the greeting; a console that
+#     shows only a prompt is missed there, here the proof is the shell's own reply;
+#   - the Telnet options the device proposes are refused (WONT/DONT) before the command, so a shell
+#     that waits for the negotiation is still reached;
+#   - output that arrives after the first read (slow device) is read again;
+#   - a service that shows a login / password prompt, at once or after the options are answered, is
+#     not sent the command (no stray failed login on ordinary Telnet servers).
+#
+# Nothing is changed on the device: only `echo` and `id` run.
+# category: rce (OS command execution) + `intrusive` so scans can exclude it.
+uid: 97367090-b305-4d8d-b442-5c4407b3201a
+name: "Unprotected Telnet console gives a shell without login"
+description: |
+  Checks Telnet services for a console that gives a command shell without any login, the typical
+  state of an embedded BusyBox device with its Telnet service left unprotected. The check opens a
+  session, declines the Telnet options the device proposes and, when no login or password prompt
+  follows, sends one command line that echoes the sum of two random numbers and runs id. It reports
+  the console when the reply holds the computed sum, which never appears in the request (or, for a
+  minimal shell without arithmetic, the uid/gid output of id). Only echo and id run on the device.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.20
+tags: [busybox, telnet, embedded, unauthenticated, rce, intrusive]
+services: [telnet]
+author: noctis
+version: "1.0.0"
+
+steps:
+  # ---------------------------------------------------------------- set-up
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: false
+
+  - id: init-proof
+    action: set_var
+    var_name: proof_ok
+    var_value: false
+
+  - id: init-id
+    action: set_var
+    var_name: id_ok
+    var_value: false
+
+  - id: init-out
+    action: set_var
+    var_name: tn_out
+    var_value: ""
+
+  - id: init-cmd
+    action: set_var
+    var_name: r_cmd
+    var_value: {response: ""}
+
+  - id: init-tail
+    action: set_var
+    var_name: r_tail
+    var_value: {response: ""}
+
+  - id: init-neg
+    action: set_var
+    var_name: r_neg
+    var_value: {response: "", response_hex: ""}
+
+  - id: init-neg-late
+    action: set_var
+    var_name: r_neg_late
+    var_value: {response: "", response_hex: ""}
+
+  - id: init-late
+    action: set_var
+    var_name: r_late
+    var_value: {response: ""}
+
+  # The command line and the marker the shell must print for it.
+  - id: build-marker
+    action: script
+    store_as: mk
+    code: |
+      let a = rand_int(100000, 999999);
+      let b = rand_int(100000, 999999);
+      #{
+        cmd: "echo NOCTIS$((" + a + "+" + b + "))Z;id",
+        marker: "NOCTIS" + (a + b) + "Z"
+      }
+
+  # ----------------------------------------------------------- the session
+  - id: open
+    action: tcp_open
+    handle: tn
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    store_as: conn
+
+  # Refuse every option the server proposed (DO x -> WONT x, WILL x -> DONT x).
+  - id: refuse-1
+    action: script
+    condition: "conn.connected == true"
+    store_as: neg1
+    code: |
+      let h = if type_of(conn.banner_hex) == "string" { conn.banner_hex } else { "" };
+      let out = "";
+      let i = 0;
+      let n = strlen(h);
+      while i + 1 < n {
+        if substr(h, i, i + 1) == "ff" && i + 5 < n {
+          let c = substr(h, i + 2, i + 3);
+          let o = substr(h, i + 4, i + 5);
+          if c == "fd" { out += "fffc" + o; i += 6; continue; }
+          if c == "fb" { out += "fffe" + o; i += 6; continue; }
+          if c == "fc" || c == "fe" { i += 6; continue; }
+        }
+        i += 2;
+      }
+      #{ hex: out }
+
+  # A standard telnetd shows "login:" only once its options are answered:
+  # answer them first, on their own, and read what comes next.
+  - id: answer-1
+    action: tcp_send
+    handle: tn
+    condition: "conn.connected == true && neg1.hex != \"\""
+    send_hex: "{{neg1.hex}}"
+    timeout_secs: 5
+    store_as: r_neg
+
+  - id: answer-wait
+    action: sleep
+    condition: "conn.connected == true && neg1.hex != \"\""
+    duration_ms: 1000
+
+  - id: answer-late
+    action: tcp_send
+    handle: tn
+    condition: "conn.connected == true && neg1.hex != \"\""
+    send: ""
+    timeout_secs: 5
+    store_as: r_neg_late
+
+  # Skip services that ask for a login (no unauthenticated shell, and the
+  # command would only count as a failed login).
+  - id: gate-check
+    action: script
+    condition: "conn.connected == true"
+    store_as: gate
+    code: |
+      let g = "";
+      if type_of(conn.banner) == "string" { g += conn.banner + "\n"; }
+      for r in [r_neg, r_neg_late] {
+        if type_of(r.response) == "string" { g += r.response + "\n"; }
+      }
+      g = tolower(g);
+      strstr(g, "login:") == "" && strstr(g, "password") == "" && strstr(g, "username") == ""
+
+  # Refuse any further options (second negotiation round) and append the
+  # command line, in a single frame.
+  - id: build-frame
+    action: script
+    condition: "gate == true"
+    store_as: fr
+    code: |
+      let h = "";
+      for r in [r_neg, r_neg_late] {
+        if type_of(r.response_hex) == "string" { h += r.response_hex; }
+      }
+      let out = "";
+      let i = 0;
+      let n = strlen(h);
+      while i + 1 < n {
+        if substr(h, i, i + 1) == "ff" && i + 5 < n {
+          let c = substr(h, i + 2, i + 3);
+          let o = substr(h, i + 4, i + 5);
+          if c == "fd" { out += "fffc" + o; i += 6; continue; }
+          if c == "fb" { out += "fffe" + o; i += 6; continue; }
+          if c == "fc" || c == "fe" { i += 6; continue; }
+        }
+        i += 2;
+      }
+      #{ hex: out + hexstr(mk.cmd + "\n") }
+
+  - id: send-cmd
+    action: tcp_send
+    handle: tn
+    condition: "gate == true"
+    send_hex: "{{fr.hex}}"
+    timeout_secs: 10
+    store_as: r_cmd
+
+  # Slow shell: read again after a pause (a zero-byte write only triggers the
+  # read).
+  - id: wait-output
+    action: sleep
+    condition: "gate == true"
+    duration_ms: 1500
+
+  - id: flush
+    action: tcp_send
+    handle: tn
+    condition: "gate == true"
+    send: ""
+    timeout_secs: 5
+    store_as: r_tail
+
+  # Everything received after the command (each reply is trim_end'ed, so join
+  # them with a newline).
+  - id: collect
+    action: script
+    condition: "gate == true"
+    store_as: tn_out
+    code: |
+      let out = "";
+      for r in [r_cmd, r_tail] {
+        if type_of(r.response) == "string" { out += r.response + "\n"; }
+      }
+      out
+
+  # Neither the marker nor the `id` output yet: wait longer, read once more.
+  - id: late-wait
+    action: sleep
+    condition: "gate == true && strstr(tn_out, mk.marker) == \"\" && egrep(\"uid=[0-9]+\", tn_out) == \"\""
+    duration_ms: 2500
+
+  - id: late-read
+    action: tcp_send
+    handle: tn
+    condition: "gate == true && strstr(tn_out, mk.marker) == \"\" && egrep(\"uid=[0-9]+\", tn_out) == \"\""
+    send: ""
+    timeout_secs: 5
+    store_as: r_late
+
+  - id: close
+    action: tcp_close
+    handle: tn
+
+  - id: collect-late
+    action: script
+    condition: "gate == true && type_of(r_late.response) == \"string\""
+    store_as: tn_out
+    code: |
+      tn_out + r_late.response
+
+  - id: check-proof
+    action: script
+    condition: "gate == true"
+    store_as: proof_ok
+    code: |
+      strstr(tn_out, mk.marker) != ""
+
+  - id: check-id
+    action: script
+    condition: "gate == true"
+    store_as: id_ok
+    code: |
+      ereg("uid=[0-9]+.*gid=[0-9]+", tn_out)
+
+  # ---------------------------------------------------------------- findings
+  - id: finding-shell
+    action: match
+    source: proof_ok
+    pattern: "^true$"
+    on_match:
+      finding:
+        title: "Unprotected Telnet console: shell without login on port {{port}}"
+        description: "The Telnet service on port {{port}} ran an operating-system command line sent by the scanner without any login: the shell printed {{mk.marker}}, the result of an arithmetic expansion of two random numbers that never appears in the request. Anyone who can reach the port gets a command shell, typical of an embedded BusyBox device with an unprotected console."
+        remediation: "Disable the Telnet service or protect it with a login (or replace it with SSH), restrict the port to a management network, and change any credentials that were reachable from this shell."
+        confidence_delta: 0.75
+        qod: 97
+        evidence: "Port {{port}}: sent '{{mk.cmd}}' without logging in; the shell printed {{mk.marker}}. Output: {{tn_out}}"
+      stop: true
+
+  - id: finding-id
+    action: match
+    source: id_ok
+    pattern: "^true$"
+    condition: "proof_ok == false"
+    on_match:
+      finding:
+        title: "Unprotected Telnet console: shell without login on port {{port}}"
+        description: "The Telnet service on port {{port}} ran the id command sent by the scanner without any login and returned its uid/gid output (the arithmetic proof was not evaluated by this shell). Anyone who can reach the port gets a command shell, typical of an embedded BusyBox device with an unprotected console."
+        remediation: "Disable the Telnet service or protect it with a login (or replace it with SSH), restrict the port to a management network, and change any credentials that were reachable from this shell."
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "Port {{port}}: sent '{{mk.cmd}}' without logging in; id answered: {{tn_out}}"

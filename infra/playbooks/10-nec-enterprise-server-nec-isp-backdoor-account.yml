@@ -1,0 +1,10 @@
+---
+- name: "nec-isp-backdoor-account — NEC Enterprise Server iSP backdoor account (Telnet)"
+  hosts: nec_isp_backdoor_account
+  gather_facts: false
+  vars:
+    cve_id: "nec-isp-backdoor-account"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nec-enterprise-server/nec-isp-backdoor-account.yaml"
+  roles:
+    - common_docker

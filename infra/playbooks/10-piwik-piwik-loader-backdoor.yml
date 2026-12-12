@@ -1,0 +1,10 @@
+---
+- name: "piwik-loader-backdoor — Piwik backdoored release core/Loader.php command execution"
+  hosts: piwik_loader_backdoor
+  gather_facts: false
+  vars:
+    cve_id: "piwik-loader-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/piwik/piwik-loader-backdoor.yaml"
+  roles:
+    - common_docker

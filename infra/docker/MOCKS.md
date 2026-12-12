@@ -648,6 +648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## burden-mock
 - burden/CVE-2013-7137
 
+## busybox-telnet-mock
+- busybox/unprotected-telnet-console
+
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 
@@ -1308,6 +1311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dcs-9517-mock
 - dlink-dcs/CVE-2014-9517
+
+## dlink-dcs-getconfig-mock
+- dlink-dcs/dlink-dcs-getconfig-auth-bypass
 
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
@@ -3398,6 +3404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moxa-nport-mock
 - moxa-nport/CVE-2016-9361
 
+## moxa-nport-noauth-mock
+- moxa-nport/moxa-nport-unprotected-web-console
+
 ## mozilla-nss-sslv2-mock
 - mozilla-nss/CVE-2004-0826
 
@@ -3523,6 +3532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
+
+## nec-isp-mock
+- nec-enterprise-server/nec-isp-backdoor-account
 
 ## nessus-mock
 - nessus/CVE-2014-4980
@@ -4038,6 +4050,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-4543-mock
 - oscommerce/CVE-2011-4543
 
+## oscommerce-malware-mock
+- oscommerce/osc-injected-malware
+
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
 
@@ -4523,6 +4538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## piwigo-mock
 - piwigo/CVE-2013-1469
+
+## piwik-backdoor-mock
+- piwik/piwik-loader-backdoor
 
 ## pixie-cms-mock
 - pixie-cms/CVE-2009-1066
@@ -5875,6 +5893,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102
 
+## viart-shop-mock
+- viart-shop/sips-response-rce
+
 ## vicidial-4468-mock
 - vicidial/CVE-2013-4468
 
@@ -6379,6 +6400,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-instasqueeze-9176-mock
 - wordpress/CVE-2014-9176
+
+## wp-is-human-mock
+- wordpress/is-human-code-injection
 
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537

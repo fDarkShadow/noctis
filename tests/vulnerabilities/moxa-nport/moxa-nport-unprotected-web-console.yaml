@@ -1,0 +1,96 @@
+# Moxa NPort — web console reachable without a password
+#
+# The configuration pages of Moxa NPort serial device servers are protected by an optional password. When it
+# has not been set, /main.htm opens the full configuration console ("Basic Settings", model name and MAC
+# address) to anyone.
+#
+# Detection (QoD 75):
+#   1. GET /main.htm must answer 200 with "Basic Settings", "Model Name" and "MAC Address" in the page (the
+#      request and markers of the source plugin).
+#   2. Control: GET of a random, non-existent .htm page must NOT show "Basic Settings", so a server that
+#      returns the same page for every path is discarded.
+# Read-only: only GET requests are sent, nothing is changed.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_moxa_nport_unprotected_web_console.nasl (GPL-2.0-only).
+# Improvement over the NASL: random-path control request.
+uid: 91e3a5d7-c402-4b6f-8a1d-7f5b2e09c368
+name: "Moxa NPort web console not protected by a password"
+description: |
+  The web console of a Moxa NPort device server is reachable without any password, which gives anyone
+  who can reach it full access to the device configuration.
+
+  This check requests /main.htm and reports the issue when the reply is a successful page that shows the
+  configuration console ("Basic Settings", "Model Name" and "MAC Address"). A second request for a random
+  non-existent page must not show the console: a server that answers every path with the same content is
+  not reported. Only GET requests are sent and nothing is changed on the device.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [moxa, nport, serial-device-server, unauthenticated, web-console]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2013/gb_moxa_nport_unprotected_web_console.nasl (GPL-2.0-only)
+  - "https://www.moxa.com/en/products/industrial-edge-connectivity/serial-device-servers"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) }
+    store_as: q
+
+  - id: init-main
+    action: set_var
+    var_name: main
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: main
+    action: http_request
+    method: GET
+    path: "/main.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: main
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{q.ctl}}.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "main.status == 200"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let hit = main.status == 200 && stridx(main.body, "Basic Settings") >= 0
+        && stridx(main.body, "Model Name") >= 0 && stridx(main.body, "MAC Address") >= 0;
+      let ctl_ok = ctl.status > 0 && stridx(ctl.body, "Basic Settings") < 0;
+      #{ ok: hit && ctl_ok }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Moxa NPort web console not protected by a password"
+        description: "The /main.htm page of this Moxa NPort device returned its configuration console (Basic Settings, Model Name, MAC Address) without any authentication, while a request for a random non-existent page did not: anyone who can reach the web console can read and change the device configuration."
+        remediation: "Set an administrator password on the NPort web console and restrict access to the management interface."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /main.htm returned the Basic Settings console page with Model Name and MAC Address"
+      stop: true
