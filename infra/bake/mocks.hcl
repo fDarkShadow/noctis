@@ -748,6 +748,7 @@ group "default" {
     "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
     "joomla-zimbcomment-mock",
+    "jpgraph-mock",
     "jquery-file-upload-mock",
     "jrun-1510-mock",
     "jrun-1544-mock",
@@ -8456,6 +8457,15 @@ target "joomla-zimbcomment-mock" {
   context    = "../docker/joomla-zimbcomment-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-zimbcomment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jpgraph-mock" {
+  name       = "jpgraph-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jpgraph-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jpgraph-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
