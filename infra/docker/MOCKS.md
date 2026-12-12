@@ -3468,6 +3468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## niteserver-ftp-mock
 - niteserver-ftp/CVE-2003-1349
 
+## nodebb-9286-mock
+- nodebb/CVE-2015-9286
+
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 

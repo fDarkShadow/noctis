@@ -1110,6 +1110,7 @@ group "default" {
     "nfs-mock",
     "nisd-mock",
     "niteserver-ftp-mock",
+    "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
     "nostromo-0751-mock",
@@ -11964,6 +11965,15 @@ target "niteserver-ftp-mock" {
   context    = "../docker/niteserver-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/niteserver-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nodebb-9286-mock" {
+  name       = "nodebb-9286-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nodebb-9286-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nodebb-9286-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
