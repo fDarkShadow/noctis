@@ -759,6 +759,7 @@ group "default" {
     "ibm-wcm-6735-mock",
     "iboutique-mock",
     "ibproarcade-mock",
+    "icehrm-login-key-xss-mock",
     "icewarp-webmail-mock",
     "icinga-2179-mock",
     "icingaweb2-24368-mock",
@@ -940,6 +941,7 @@ group "default" {
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
     "linksys-mock",
+    "linksys-scfgmgr-mock",
     "linksys-wap610n-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
@@ -1080,6 +1082,7 @@ group "default" {
     "mollify-mock",
     "mondosearch-mock",
     "mongodb-mock",
+    "mongodb-rest-mock",
     "mongoose-4535-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
@@ -1765,6 +1768,7 @@ group "default" {
     "syntax-desktop-mock",
     "sysaid-mock",
     "taifajobs-mock",
+    "tandberg-telnet-mock",
     "tangocms-mock",
     "tapestry-mock",
     "taskfreak-mock",
@@ -2191,6 +2195,7 @@ group "default" {
     "zyxel-nas-29973-mock",
     "zyxel-pk5001z-telnet-mock",
     "zyxel-zynos-telnet-mock",
+    "zyxel-zywall-default-mock",
   ]
 }
 
@@ -8971,6 +8976,15 @@ target "ibproarcade-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icehrm-login-key-xss-mock" {
+  name       = "icehrm-login-key-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icehrm-login-key-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icehrm-login-key-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icewarp-webmail-mock" {
   name       = "icewarp-webmail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10581,6 +10595,14 @@ target "linksys-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "linksys-scfgmgr-mock" {
+  name       = "linksys-scfgmgr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-scfgmgr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-scfgmgr-mock:${variant}"]
+}
+
 target "linksys-wap610n-mock" {
   name       = "linksys-wap610n-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11832,6 +11854,15 @@ target "mongodb-mock" {
   context    = "../docker/mongodb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-mock:${variant}"]
+}
+
+target "mongodb-rest-mock" {
+  name       = "mongodb-rest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-rest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-rest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mongoose-4535-mock" {
@@ -17951,6 +17982,15 @@ target "taifajobs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tandberg-telnet-mock" {
+  name       = "tandberg-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tandberg-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tandberg-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tangocms-mock" {
   name       = "tangocms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21768,5 +21808,14 @@ target "zyxel-zynos-telnet-mock" {
   context    = "../docker/zyxel-zynos-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-zynos-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-zywall-default-mock" {
+  name       = "zyxel-zywall-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-zywall-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-zywall-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }

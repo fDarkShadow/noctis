@@ -2386,6 +2386,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibproarcade-mock
 - ibproarcade/CVE-2004-1430
 
+## icehrm-login-key-xss-mock
+- icehrm/icehrm-login-key-xss
+
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
 
@@ -2945,6 +2948,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-mock
 - linksys/CVE-2013-5122
 
+## linksys-scfgmgr-mock
+- linksys/linksys-netgear-scfgmgr-backdoor
+
 ## linksys-wap610n-mock
 - linksys/linksys-wap610n-unauth-root-shell
 
@@ -3367,6 +3373,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mongodb-mock
 - general/mongodb-unauth
+
+## mongodb-rest-mock
+- mongodb/mongodb-rest-ssjs-execution
 
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
@@ -5518,6 +5527,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
 
+## tandberg-telnet-mock
+- tandberg/default-telnet-password
+
 ## tangocms-mock
 - tangocms/CVE-2009-0862
 
@@ -6835,3 +6847,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-zynos-telnet-mock
 - zyxel/CVE-1999-0571
+
+## zyxel-zywall-default-mock
+- zyxel/zywall-default-password
