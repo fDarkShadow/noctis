@@ -2754,6 +2754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-10189-mock
 - manageengine/CVE-2020-10189
 
+## manageengine-1049-mock
+- manageengine/CVE-2012-1049
+
 ## manageengine-37415-mock
 - manageengine/CVE-2021-37415
 
@@ -2846,6 +2849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mediawiki-2244-mock
 - mediawiki/CVE-2014-2244
+
+## mediawiki-2698-mock
+- mediawiki/CVE-2012-2698
 
 ## mediawiki-4302-mock
 - mediawiki/CVE-2013-4302
@@ -3759,6 +3765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
 
+## php-address-book-2903-mock
+- php-address-book/CVE-2012-2903
+
 ## php-address-book-mock
 - php-address-book/CVE-2009-2608
 
@@ -3880,6 +3889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpkick-mock
 - phpkick/CVE-2010-3029
+
+## phpldapadmin-0834-mock
+- phpldapadmin/CVE-2012-0834
 
 ## phpldapadmin-4074-mock
 - phpldapadmin/CVE-2011-4074
@@ -4429,6 +4441,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sendmail/CVE-1999-0095
 - sendmail/CVE-1999-0145
 - sendmail/sendmail-mail-relay
+
+## sentinel-6534-mock
+- novell-sentinel/CVE-2012-6534
 
 ## seo-panel-4331-mock
 - seo-panel/CVE-2010-4331

@@ -876,6 +876,7 @@ group "default" {
     "majordomo2-mock",
     "mambo-site-server-mock",
     "manageengine-10189-mock",
+    "manageengine-1049-mock",
     "manageengine-37415-mock",
     "manageengine-40539-mock",
     "manageengine-44077-mock",
@@ -907,6 +908,7 @@ group "default" {
     "mediahouse-statistics-server-mock",
     "mediawiki-1765-mock",
     "mediawiki-2244-mock",
+    "mediawiki-2698-mock",
     "mediawiki-4302-mock",
     "mediawiki-9276-mock",
     "memcached-mock",
@@ -1201,6 +1203,7 @@ group "default" {
     "pgpmail-mock",
     "phorum-4561-mock",
     "photopost-mock",
+    "php-address-book-2903-mock",
     "php-address-book-mock",
     "php-bible-search-mock",
     "php-calendar-mock",
@@ -1239,6 +1242,7 @@ group "default" {
     "phpip-management-mock",
     "phpix-mock",
     "phpkick-mock",
+    "phpldapadmin-0834-mock",
     "phpldapadmin-4074-mock",
     "phpldapadmin-4075-mock",
     "phpldapadmin-4427-mock",
@@ -1411,6 +1415,7 @@ group "default" {
     "selena-sol-guestbook-mock",
     "sendcard-mock",
     "sendmail-mock",
+    "sentinel-6534-mock",
     "seo-panel-4331-mock",
     "seowonintech-mock",
     "seportal-mock",
@@ -9710,6 +9715,15 @@ target "manageengine-10189-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-1049-mock" {
+  name       = "manageengine-1049-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-1049-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-1049-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageengine-37415-mock" {
   name       = "manageengine-37415-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9986,6 +10000,15 @@ target "mediawiki-2244-mock" {
   context    = "../docker/mediawiki-2244-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediawiki-2244-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mediawiki-2698-mock" {
+  name       = "mediawiki-2698-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediawiki-2698-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediawiki-2698-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12613,6 +12636,15 @@ target "photopost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-address-book-2903-mock" {
+  name       = "php-address-book-2903-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-address-book-2903-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-address-book-2903-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-address-book-mock" {
   name       = "php-address-book-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12951,6 +12983,15 @@ target "phpkick-mock" {
   context    = "../docker/phpkick-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpkick-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpldapadmin-0834-mock" {
+  name       = "phpldapadmin-0834-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpldapadmin-0834-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpldapadmin-0834-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14484,6 +14525,15 @@ target "sendmail-mock" {
   context    = "../docker/sendmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sendmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sentinel-6534-mock" {
+  name       = "sentinel-6534-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sentinel-6534-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sentinel-6534-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
