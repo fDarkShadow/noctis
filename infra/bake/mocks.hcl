@@ -1699,6 +1699,7 @@ group "default" {
     "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
+    "xrms-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
     "yabb-mock",
@@ -16909,6 +16910,15 @@ target "xoops-glossaire-mock" {
   context    = "../docker/xoops-glossaire-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-glossaire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xrms-mock" {
+  name       = "xrms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xrms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xrms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
