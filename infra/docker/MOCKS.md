@@ -1575,6 +1575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## drupal-coder-mock
 - drupal/drupal-coder-upgrade-rce
 
+## drupal-restws-4106-mock
+- drupal/drupal-restws-passthru-rce
+
 ## drupal-sqli-mock
 - drupal/CVE-2026-9082
 
