@@ -1996,5 +1996,13 @@
   "CVE-2019-17505": {"primary":[7.5],"secondary":[]},
   "CVE-2024-2340": {"primary":[],"secondary":[5.3]},
   "CVE-2000-0505": {"primary":[],"secondary":[]},
-  "CVE-2001-0729": {"primary":[],"secondary":[]}
+  "CVE-2001-0729": {"primary":[],"secondary":[]},
+  "CVE-2002-1855": {"primary":[],"secondary":[]},
+  "CVE-2002-1856": {"primary":[],"secondary":[]},
+  "CVE-2002-1857": {"primary":[],"secondary":[]},
+  "CVE-2002-1858": {"primary":[],"secondary":[]},
+  "CVE-2002-1859": {"primary":[],"secondary":[]},
+  "CVE-2002-1860": {"primary":[],"secondary":[]},
+  "CVE-2002-1861": {"primary":[],"secondary":[]},
+  "CVE-2016-0793": {"primary":[7.5],"secondary":[]}
 }

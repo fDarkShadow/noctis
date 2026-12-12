@@ -4931,6 +4931,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - generic-http/web-inf-dotslash-disclosure
 - generic-http/web-inf-slashdotdot-disclosure
 
+## web-inf-dot-mock
+- general/web-inf-dot-info-disclosure
+
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
 
