@@ -622,6 +622,7 @@
   "feng-office/CVE-2013-5744.yaml": "c10b12536de1d7f7c3b8aac95ccfe5bb66b309e15f13a9ee002035059717980a",
   "fex/CVE-2012-0869.yaml": "e714284aa42d9f84d7a0d1c12c7a1c91e0b99cadc61987b8ff45df32939ceebd",
   "fex/fex-rup-akey-xss.yaml": "ed0fc6863e6f3569797aee12002300a796ac7e768e3d4a4cd7e896530e8e3c90",
+  "fibaro/fibaro-home-center-command-injection.yaml": "11969928d866149e5cd339190ecb6e44f59ef96b77917ae3574127cf0fb7a1c5",
   "fiberhome-routers/CVE-2017-15647.yaml": "8bb018babab02e8a4b91dc087044d107a8d316d9f77dc95ec72e39d9632d3c31",
   "fingertec/fingertec-telnet-default-credentials.yaml": "d578b478db0c7d7fe18c227ce331fabb0bd5602f5d4eb5632dcb53287eabb00a",
   "fishcart/CVE-2005-1487.yaml": "f64301e8f136f030898303ecf978e450deb668909eff7e57a43a88064e249a1e",
