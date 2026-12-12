@@ -1,0 +1,129 @@
+# Windows CE Telnet service without authentication (no CVE)
+#
+# The Telnet service of Windows CE / Pocket PC devices can run without any login: the connection opens
+# straight on a "Pocket CMD" command shell. This is a design or configuration choice with no CVE.
+#
+# Detection (QoD 75, category exposure — the console is reachable without authentication):
+#   1. Open a Telnet connection, refuse the Telnet options the server proposes, and read the greeting:
+#      it must carry "Welcome to the Windows CE Telnet Service", "Pocket CMD" or a "\>" prompt.
+#   2. Send "help" and expect the command list ("The following commands are available:" and "DEL").
+#   3. Send "exit" and close.
+# Read-only: "help" only lists the shell commands; nothing is changed on the device.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_windows_ce_unprotected_telnet.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.103726, GPL-2.0-only).
+uid: afbd2634-c350-4671-8020-b40e2408bdb1
+name: "Windows CE Telnet service accessible without authentication"
+description: |
+  The Telnet service of this Windows CE device gives a command shell without asking for a user name or
+  password, so anybody who can reach it can run commands on the device.
+
+  The test opens a Telnet session, refuses the options the server proposes, checks that the greeting
+  is that of the Windows CE Telnet service (or its "Pocket CMD" shell), then sends the read-only command
+  help and reports the device when it answers with the shell's command list. The session is then closed.
+  Nothing is changed on the target.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [windows-ce, pocket-pc, telnet, unauthenticated, exposure]
+services: [telnet]
+ports: [23]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2013/gb_windows_ce_unprotected_telnet.nasl (GPL-2.0-only)
+
+steps:
+  - id: open
+    action: tcp_open
+    handle: tn
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    store_as: conn
+
+  # Refuse every option the server proposes (DO x -> WONT x, WILL x -> DONT x).
+  - id: refuse
+    action: script
+    code: |
+      let h = if type_of(conn.banner_hex) == "string" { conn.banner_hex } else { "" };
+      let out = "";
+      let i = 0;
+      let n = strlen(h);
+      while i + 1 < n {
+        if substr(h, i, i + 1) == "ff" && i + 5 < n {
+          let c = substr(h, i + 2, i + 3);
+          let o = substr(h, i + 4, i + 5);
+          if c == "fd" { out += "fffc" + o; i += 6; continue; }
+          if c == "fb" { out += "fffe" + o; i += 6; continue; }
+          if c == "fc" || c == "fe" || c == "ff" { i += 6; continue; }
+        }
+        i += 2;
+      }
+      #{ hex: out }
+    store_as: neg
+
+  - id: init-g
+    action: set_var
+    var_name: g
+    var_value: {response: ""}
+
+  - id: answer
+    action: tcp_send
+    condition: "conn.connected == true && neg.hex != \"\""
+    handle: tn
+    send_hex: "{{neg.hex}}"
+    timeout_secs: 3
+    store_as: g
+
+  - id: init-h
+    action: set_var
+    var_name: h
+    var_value: {response: ""}
+
+  - id: help
+    action: tcp_send
+    condition: "conn.connected == true"
+    handle: tn
+    send: "help\r\n"
+    timeout_secs: 5
+    store_as: h
+
+  - id: bye
+    action: tcp_send
+    condition: "conn.connected == true"
+    handle: tn
+    send: "exit\r\n"
+    timeout_secs: 1
+    store_as: bye
+
+  - id: close
+    action: tcp_close
+    handle: tn
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(conn.banner) == "string" { conn.banner } else { "" };
+      let a = if type_of(g.response) == "string" { g.response } else { "" };
+      let r = if type_of(h.response) == "string" { h.response } else { "" };
+      let greet = b + "\n" + a;
+      let g_ok = greet.contains("Welcome to the Windows CE Telnet Service") || greet.contains("Pocket CMD") || greet.contains("\\>");
+      let h_ok = r.contains("The following commands are available:") && r.contains("DEL");
+      #{ hit: g_ok && h_ok }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Windows CE Telnet service accessible without authentication"
+        description: "The Telnet service opened a Windows CE command shell without asking for credentials and answered the help command with its command list."
+        remediation: "Disable the Telnet service of the device or require authentication, and do not expose it to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "The Telnet service greeted as a Windows CE shell and answered help with its command list (no login was asked)"
+      stop: true

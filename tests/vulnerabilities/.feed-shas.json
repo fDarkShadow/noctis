@@ -2206,6 +2206,7 @@
   "wincc/CVE-2010-2772.yaml": "1418d09821fc4b8a8c5e619e25b2337e80fabf1745de173cb1c0dbca6a4591e1",
   "wincc/simatic-hmi-default-admin-password.yaml": "f4b75f2435437af50240b95758f752b817e949f0f3ed6b527c7ef8b0bad9c459",
   "wincc/simatic-wincc-input-validation.yaml": "a4c8178c22a2e95d9e21a66d61bb82e88eea984134fdb0d3ee259d4a73b86ef9",
+  "windows-ce/windows-ce-unprotected-telnet.yaml": "4b5d0e452d2c5035b1338cd793321f36ae83e456bb52b3a973a512b47b12cdb7",
   "wing-ftp/CVE-2015-4107.yaml": "42608cf2033297f31d7fade780b125692aa380aef59cca3e9de6b4e83dfe2177",
   "woltlab-burning-board/info-db-fileid-sqli.yaml": "f710bfa4ee6ce4446215115adb6df147d5e97c598fe6391fda0e9207416e7642",
   "wonderdesk/CVE-2012-1788.yaml": "0975318fe28fa3e568fc5472862ba128c8555923003a761a1ca9d4eae7405d9b",
