@@ -1349,6 +1349,7 @@ group "default" {
     "php-rocket-addin-mock",
     "php-version-mock",
     "phpaacms-mock",
+    "phpadsnew-0791-mock",
     "phpalbum-mock",
     "phpbazar-mock",
     "phpcdb-mock",
@@ -14169,6 +14170,15 @@ target "phpaacms-mock" {
   context    = "../docker/phpaacms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpaacms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpadsnew-0791-mock" {
+  name       = "phpadsnew-0791-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpadsnew-0791-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpadsnew-0791-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
