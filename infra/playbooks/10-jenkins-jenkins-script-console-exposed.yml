@@ -1,0 +1,10 @@
+---
+- name: "jenkins-script-console-exposed — Jenkins Script Console without authentication"
+  hosts: jenkins_script_console_exposed
+  gather_facts: false
+  vars:
+    cve_id: "jenkins-script-console-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jenkins/jenkins-script-console-exposed.yaml"
+  roles:
+    - common_docker
