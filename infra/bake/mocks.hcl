@@ -1647,6 +1647,7 @@ group "default" {
     "webedition-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
+    "webid-4873-mock",
     "webid-mock",
     "webjump-mock",
     "weblibs-mock",
@@ -16494,6 +16495,15 @@ target "webgrind-mock" {
   context    = "../docker/webgrind-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webgrind-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webid-4873-mock" {
+  name       = "webid-4873-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webid-4873-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webid-4873-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
