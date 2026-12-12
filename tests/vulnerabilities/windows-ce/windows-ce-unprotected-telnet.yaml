@@ -3,7 +3,7 @@
 # The Telnet service of Windows CE / Pocket PC devices can run without any login: the connection opens
 # straight on a "Pocket CMD" command shell. This is a design or configuration choice with no CVE.
 #
-# Detection (QoD 75, category default-credentials — the feed runs one read-only command on the console):
+# Detection (QoD 75, category exposure — the console is reachable without authentication):
 #   1. Open a Telnet connection, refuse the Telnet options the server proposes, and read the greeting:
 #      it must carry "Welcome to the Windows CE Telnet Service", "Pocket CMD" or a "\>" prompt.
 #   2. Send "help" and expect the command list ("The following commands are available:" and "DEL").
@@ -24,9 +24,9 @@ description: |
   Nothing is changed on the target.
 cves: []
 severity: critical
-category: default-credentials
+category: exposure
 confidence_base: 0.30
-tags: [windows-ce, pocket-pc, telnet, unauthenticated, intrusive]
+tags: [windows-ce, pocket-pc, telnet, unauthenticated, exposure]
 services: [telnet]
 ports: [23]
 author: noctis

@@ -4,7 +4,7 @@
 WINCE_MODE:
   vuln     no login: greeting + "\\>" prompt, `help` lists the commands (Telnet options proposed first)
   patched  asks for a login (login:/password) and never gives the shell
-  always   honeypot: answers every line with the command list text (greeting is not Windows CE)
+  always   honeypot: non-Windows-CE greeting that still answers `help` with the command list (must stay clean)
 """
 import os
 import socketserver
