@@ -2287,6 +2287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## home-assistant-mock
 - home-assistant/CVE-2023-27482
 
+## home-assistant-nopw-mock
+- home-assistant/no-password
+
 ## homematic-ccu-mock
 - homematic/homematic-ccu2-rega-script-rce
 
@@ -3176,6 +3179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
+
+## mako-server-examples-mock
+- mako-server/mako-examples-save-lsp-rce
 
 ## mambo-1203-mock
 - mambo-site-server/CVE-2003-1203
@@ -4961,6 +4967,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - redaxscript/CVE-2011-5313
 - redaxscript/CVE-2011-5314
 - redaxscript/CVE-2015-1518
+
+## reddoxx-traversal-mock
+- reddoxx/reddoxx-download-file-read
 
 ## redis-mock
 - general/redis-unauthenticated

@@ -728,6 +728,7 @@ group "default" {
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "home-assistant-mock",
+    "home-assistant-nopw-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
     "honeywell-ipcam-mock",
@@ -1016,6 +1017,7 @@ group "default" {
     "mailgust-mock",
     "mailreader-mock",
     "majordomo2-mock",
+    "mako-server-examples-mock",
     "mambo-1203-mock",
     "mambo-site-server-1825-mock",
     "mambo-site-server-mock",
@@ -1591,6 +1593,7 @@ group "default" {
     "rconfig-sqli-mock",
     "realty-web-base-mock",
     "redaxscript-mock",
+    "reddoxx-traversal-mock",
     "redis-mock",
     "refbase-mock",
     "regresshion-mock",
@@ -8769,6 +8772,15 @@ target "home-assistant-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "home-assistant-nopw-mock" {
+  name       = "home-assistant-nopw-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-assistant-nopw-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-assistant-nopw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "homematic-ccu-mock" {
   name       = "homematic-ccu-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11332,6 +11344,15 @@ target "majordomo2-mock" {
   context    = "../docker/majordomo2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/majordomo2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mako-server-examples-mock" {
+  name       = "mako-server-examples-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mako-server-examples-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mako-server-examples-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16472,6 +16493,15 @@ target "redaxscript-mock" {
   context    = "../docker/redaxscript-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redaxscript-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reddoxx-traversal-mock" {
+  name       = "reddoxx-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reddoxx-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reddoxx-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
