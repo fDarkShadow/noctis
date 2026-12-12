@@ -1951,6 +1951,7 @@ group "default" {
     "x-news-mock",
     "x11-mock",
     "x3cms-5255-mock",
+    "xampp-2586-mock",
     "xampp-webdav-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
@@ -19449,6 +19450,15 @@ target "x3cms-5255-mock" {
   context    = "../docker/x3cms-5255-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/x3cms-5255-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xampp-2586-mock" {
+  name       = "xampp-2586-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xampp-2586-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xampp-2586-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
