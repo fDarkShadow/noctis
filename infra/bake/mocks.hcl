@@ -1461,6 +1461,7 @@ group "default" {
     "pineapp-4067-mock",
     "pineapp-ldapsyncnow-mock",
     "pineapp-mock",
+    "pineapp-testli-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
     "pivotx-0772-mock",
@@ -15244,6 +15245,15 @@ target "pineapp-mock" {
   context    = "../docker/pineapp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pineapp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pineapp-testli-mock" {
+  name       = "pineapp-testli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pineapp-testli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pineapp-testli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

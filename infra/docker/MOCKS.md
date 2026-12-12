@@ -4554,6 +4554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pineapp-mock
 - pineapp/CVE-2013-6827
 
+## pineapp-testli-mock
+- pineapp/pineapp-test-li-connection-rce
+
 ## pinnacle-1700-mock
 - pinnacle-showcenter/CVE-2004-1700
 
