@@ -16,12 +16,12 @@ PLUGIN = DIR + "/wp-content/plugins/modula-best-grid-gallery/"
 
 README = """=== %s ===
 Contributors: wpseeds
-Tags: backup, database backup, mysql backup
+Tags: gallery, image gallery, grid
 Requires at least: 3.0
 Tested up to: 5.3
 Stable tag: %s
 
-Backup your WordPress database.
+Responsive image gallery for WordPress.
 
 == Changelog ==
 
