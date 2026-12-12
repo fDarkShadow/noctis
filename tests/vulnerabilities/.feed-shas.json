@@ -1874,7 +1874,7 @@
   "sgdynamo/CVE-2002-0375.yaml": "007f5c42d903e00a5f4410f148e1574f7188189df21d7f58348e811b77a08bf0",
   "sglmerchant/CVE-2001-1019.yaml": "9f98b756fedfb02a065ffd61afbcfd375053b8849cc1510381cc15810cc4189a",
   "sgx-sp/CVE-2010-3926.yaml": "f16b4eac1e6e6a7755de2acbe2e9229130e4ae232e430e2be8b51bab52dd8742",
-  "shade-troldesh/shade-troldesh-well-known-ioc.yaml": "5259c373dbaad792a6d92366f082dd0ea88dc22815dc02c8e8bef408f8d4b530",
+  "shade-troldesh/shade-troldesh-well-known-ioc.yaml": "89002553d4768313c7871efa03ef03f80e47b553fd3a4fbe6932c3125931d1ca",
   "shareaza/CVE-2008-7164.yaml": "00087c5cf41b76c985627b0a599ee24b69ac98a2e9730cc39c12c51ded4c7f66",
   "sharepoint/CVE-2010-0817.yaml": "3c812c5b4ef19debad200182fb3eceffb34d6ade57b9241e9275cde6063ab085",
   "sharp-mx/mx-m850-default-password.yaml": "6d81a6dbce7ec8c1c2688a623605e4f5fdc5cd51d7b393012a4a58fbd5f11c19",
