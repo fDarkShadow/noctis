@@ -9,6 +9,7 @@ PHPSHOP_MODE:
   vuln     — both values pasted raw (SQL quote not escaped, HTML not escaped).
   xss      — only order_print is vulnerable (flypage is patched).
   patched  — addslashes()'d query value and htmlspecialchars()'d output.
+  echo     — (TN) every request answers 200 and echoes the raw (decoded) request line.
   reflect  — (TN) flypage echoes the escaped request URL (the UNION is never evaluated, so the
              computed value cannot appear; the literal expression does); order_print escapes.
 PHPSHOP_DIR (e.g. /phpshop) serves the application under a sub-directory.
@@ -96,6 +97,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "echo":
+            # TN: answers every request 200 and echoes the raw (decoded) request line
+            return self._send(200, "<html><body><pre>%s</pre></body></html>" % urllib.parse.unquote(self.path))
         u = urllib.parse.urlsplit(self.path)
         if u.path not in (BASE + "/", BASE + "/index.php"):
             return self._send(404, "<h1>Not Found</h1>")

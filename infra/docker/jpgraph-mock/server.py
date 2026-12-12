@@ -5,7 +5,10 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlsplit, parse_qsl
 from mocklib import serve
 
-VULN_MODE = os.environ.get("JPGRAPH_MODE", "patched") == "vuln"
+MODE = os.environ.get("JPGRAPH_MODE", "patched")
+# dropwit: unescaped echo on the product page (like a reflector), connection dropped without a
+# reply for every other path, so the control request of a feed never gets an answer.
+VULN_MODE = MODE in ("vuln", "dropwit")
 DIR = os.environ.get("JPGRAPH_DIR", "/jpgraph/src/Examples")
 
 
@@ -28,6 +31,8 @@ class Handler(BaseHTTPRequestHandler):
             shown = "".join(k if VULN_MODE else escape(k) for k in keys)
             self._send(200, "<html><body><h3>Image map example</h3>"
                             "<form action=\"?%s\"></form></body></html>" % shown)
+        elif MODE == "dropwit":
+            self.close_connection = True
         else:
             self._send(404, "<html><body>404 Not Found</body></html>")
 

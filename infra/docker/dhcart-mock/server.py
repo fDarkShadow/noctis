@@ -2,13 +2,13 @@
 """DHCart mock — order.php reflected XSS (domain parameter).
 
 Environment:
-  DHCART_MODE   vuln | patched (domain HTML-encoded)
+  DHCART_MODE   vuln | patched (domain HTML-encoded) | echo (TN: echoes the raw request line)
   DHCART_DIR    install path ("" = web root by default)
 """
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, unquote
 from mocklib import serve
 
 MODE = os.environ.get("DHCART_MODE", "patched")
@@ -29,6 +29,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if MODE == "echo":
+            # TN: answers every request 200 and echoes the raw (decoded) request line
+            return self._send(200, "<html><body><pre>%s</pre></body></html>" % unquote(self.path))
         u = urlsplit(self.path)
         if u.path != DIR + "/order.php":
             return self._send(404, "Not found")

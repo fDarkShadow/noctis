@@ -287,6 +287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
 
+## appweb-3008-mock
+- mbedthis-appweb/CVE-2007-3008
+
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 
@@ -2098,6 +2101,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-http-1360-mock
 - ibm-http-server/CVE-2011-1360
 
+## ibm-sametime-1106-mock
+- ibm-sametime/CVE-2011-1106
+
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
 
@@ -2116,6 +2122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
+
+## icinga-2179-mock
+- icinga/CVE-2011-2179
 
 ## icingaweb2-mock
 - icingaweb2/CVE-2022-24716
@@ -2248,6 +2257,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jag-mock
 - jag/CVE-2010-0665
 
+## jamwiki-5054-mock
+- jamwiki/CVE-2010-5054
+
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
@@ -2329,8 +2341,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jojo-cms-mock
 - jojo-cms/CVE-2013-3082
 
+## joomla-0005-mock
+- joomla/CVE-2011-0005
+
 ## joomla-1453-mock
 - joomla/CVE-2013-1453
+
+## joomla-2710-mock
+- joomla/CVE-2011-2710
 
 ## joomla-4718-mock
 - joomla/CVE-2010-4718
@@ -2472,6 +2490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kloxo-mock
 - kloxo/CVE-2014-125124
 
+## kodak-insite-1427-mock
+- kodak-insite/CVE-2011-1427
+
 ## kodi-mock
 - kodi/CVE-2017-5982
 
@@ -2591,6 +2612,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## livewire-mock
 - livewire/CVE-2025-54068
+
+## livezilla-4276-mock
+- livezilla/CVE-2010-4276
 
 ## livezilla-mock
 - livezilla/CVE-2013-7034
@@ -2761,6 +2785,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mediahouse-statistics-server-mock
 - mediahouse-statistics-server/CVE-2000-0776
+
+## mediawiki-1765-mock
+- mediawiki/CVE-2011-1765
 
 ## mediawiki-2244-mock
 - mediawiki/CVE-2014-2244
@@ -4237,6 +4264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sambar-mock
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
+
+## sametime-1038-mock
+- ibm-lotus-sametime/CVE-2011-1038
 
 ## sami-http-mock
 - sami-http/CVE-2004-0292
