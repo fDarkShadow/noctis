@@ -1991,6 +1991,7 @@
   "wordpress/CVE-2024-2340.yaml": "bb2642b9c9fe017268563ece1acb6a832e6efd053e7d80b02b54a55468a6b46e",
   "wordpress/wordpress-multi-vuln-jul09.yaml": "6f4baf2274c7d6da03438ebf702e496f84bb96bd60de4670b0dcc97e531f701a",
   "wordpress/wordpress-setup-config-xss.yaml": "74426697e934d35ce1e288d09674b2be5ee1862b79840e5121b3c5c50f9a03be",
+  "wordpress/wp-themes-search-xss.yaml": "c2377e1b771dc972b36a9b82b8a3e2d9d5f8f2d7c86a724f66aecc310fa9cda5",
   "workspace-one/CVE-2022-22954.yaml": "9def87c975e691d3fb464e155bac131933f075e24ba26017cd75eb1456777920",
   "wowbb/CVE-2004-2180.yaml": "6b534932229a55026123d827faf04ef7a4e7cbc72a159ecd8894095217c023bb",
   "wowbb/CVE-2004-2181.yaml": "155b3039641414eb3936899a64828a11f9acea989ae7690e739e51c91084dbe5",
