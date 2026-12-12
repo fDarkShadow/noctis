@@ -1671,6 +1671,7 @@
   "sqlitemanager/CVE-2009-4539.yaml": "8aee1a6b8b2a7482089ca70486989f33a900963e964a3a4c97388989da13c668",
   "sqlqhit/CVE-2001-0986.yaml": "323b3ba4dd006a7a42f23c0a8f6980a6e1f284b8746aafff9087267a272f85ce",
   "squid/CVE-1999-0710.yaml": "b9e3545d665ae5ddb3d75fcd0ddc74309cdfd07d94ed7113906468255c0224ee",
+  "squidclamav/CVE-2012-4667.yaml": "b1bba3217a5a58c0e3b5a7d467d9786c08420ac5f012714f96df0693b4ef92c5",
   "squirrelmail/squirrelmail-read-body-xss.yaml": "e3b224bc229e19bc4f92333b1303e13d8fbdb9dbdfc76d2a9585d7af63b19271",
   "ssh-terrapin/CVE-2023-48795.yaml": "faa31224942e8ef2530ef928bb230f8393a3fd2ca4a69d0ca0c5ee9568a7d3b0",
   "status2k/status2k-multiple-vulnerabilities.yaml": "982964abe1f51629980bebfe878d07b50385ea2d97fe60b78961122760690a56",

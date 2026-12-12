@@ -1493,6 +1493,7 @@ group "default" {
     "sqlitemanager-mock",
     "sqlqhit-mock",
     "squid-cachemgr-mock",
+    "squidclamav-4667-mock",
     "squirrelmail-3090-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
@@ -15197,6 +15198,15 @@ target "squid-cachemgr-mock" {
   context    = "../docker/squid-cachemgr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/squid-cachemgr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "squidclamav-4667-mock" {
+  name       = "squidclamav-4667-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/squidclamav-4667-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/squidclamav-4667-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

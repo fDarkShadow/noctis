@@ -4686,6 +4686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## squid-cachemgr-mock
 - squid/CVE-1999-0710
 
+## squidclamav-4667-mock
+- squidclamav/CVE-2012-4667
+
 ## squirrelmail-3090-mock
 - squirrelmail/squirrelmail-read-body-xss
 
