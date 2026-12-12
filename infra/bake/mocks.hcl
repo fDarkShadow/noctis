@@ -92,6 +92,7 @@ group "default" {
     "apisix-24112-mock",
     "apoll-mock",
     "apprain-mock",
+    "appweb-3008-mock",
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
@@ -740,6 +741,7 @@ group "default" {
     "jobhut-mock",
     "jobscheduler-mock",
     "jojo-cms-mock",
+    "joomla-0005-mock",
     "joomla-1453-mock",
     "joomla-2710-mock",
     "joomla-4865-mock",
@@ -827,6 +829,7 @@ group "default" {
     "littlephpgallery-mock",
     "livelycart-mock",
     "livewire-mock",
+    "livezilla-4276-mock",
     "livezilla-mock",
     "lm-starmail-mock",
     "loadmaster-mock",
@@ -883,6 +886,7 @@ group "default" {
     "mdpro-mock",
     "measuresoft-scadapro-mock",
     "mediahouse-statistics-server-mock",
+    "mediawiki-1765-mock",
     "mediawiki-2244-mock",
     "mediawiki-4302-mock",
     "mediawiki-9276-mock",
@@ -2642,6 +2646,15 @@ target "apprain-mock" {
   context    = "../docker/apprain-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apprain-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "appweb-3008-mock" {
+  name       = "appweb-3008-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/appweb-3008-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/appweb-3008-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8439,6 +8452,15 @@ target "jojo-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-0005-mock" {
+  name       = "joomla-0005-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-0005-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-0005-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-1453-mock" {
   name       = "joomla-1453-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9214,6 +9236,15 @@ target "livewire-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "livezilla-4276-mock" {
+  name       = "livezilla-4276-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/livezilla-4276-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/livezilla-4276-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "livezilla-mock" {
   name       = "livezilla-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9714,6 +9745,15 @@ target "mediahouse-statistics-server-mock" {
   context    = "../docker/mediahouse-statistics-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediahouse-statistics-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mediawiki-1765-mock" {
+  name       = "mediawiki-1765-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediawiki-1765-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediawiki-1765-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
