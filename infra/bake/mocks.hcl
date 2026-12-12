@@ -1383,6 +1383,7 @@ group "default" {
     "simple-search-mock",
     "simplehelp-mock",
     "simplehrm-mock",
+    "simpleid-mock",
     "simpnews-mock",
     "sinecms-mock",
     "sit-mock",
@@ -14136,6 +14137,15 @@ target "simplehrm-mock" {
   context    = "../docker/simplehrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simplehrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simpleid-mock" {
+  name       = "simpleid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simpleid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simpleid-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

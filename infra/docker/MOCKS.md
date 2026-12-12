@@ -4342,6 +4342,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simplehrm-mock
 - simplehrm/CVE-2013-2498
 
+## simpleid-mock
+- simpleid/CVE-2009-4972
+
 ## simpnews-mock
 - simpnews/CVE-2010-2858
 
