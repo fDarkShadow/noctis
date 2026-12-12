@@ -476,6 +476,7 @@ group "default" {
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
     "elasticsearch-mock",
+    "elastix-6608-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
     "elfinder-26960-mock",
@@ -6160,6 +6161,15 @@ target "elasticsearch-mock" {
   context    = "../docker/elasticsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elasticsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elastix-6608-mock" {
+  name       = "elastix-6608-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elastix-6608-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elastix-6608-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
