@@ -4,7 +4,7 @@
 WPSEO5918_MODE:
   vuln     /?s= is decoded (C-style hex escapes) and printed unencoded in the page title
   patched  the decoded term is HTML-encoded
-  echo     honeypot: every path prints every query value unencoded
+  echo     honeypot: every path prints every decoded query value unencoded (the witness must suppress it)
 WPSEO5918_DIR: install path, default ""; other paths answer 404.
 """
 import html
@@ -42,7 +42,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
         if MODE == "echo":
-            self._send(200, "<html><body>%s</body></html>" % " ".join(params.values()))
+            self._send(200, "<html><body>%s</body></html>" % " ".join(stripcslashes(v) for v in params.values()))
             return
         term = stripcslashes(params.get("s", ""))
         if MODE != "vuln":
