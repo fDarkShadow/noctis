@@ -3983,6 +3983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
 
+## pivotx-0772-mock
+- pivotx/CVE-2011-0772
+
 ## pivotx-mock
 - pivotx/CVE-2015-5456
 - pivotx/pivotx-file-upload-session-fixation
