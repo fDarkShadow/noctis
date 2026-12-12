@@ -555,6 +555,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bofra-mock
 - bofra/CVE-2004-1050
 
+## boltwire-2651-mock
+- boltwire/CVE-2013-2651
+
 ## bonita-mock
 - bonita/CVE-2015-3897
 
@@ -3935,6 +3938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-1902-mock
 - phpmyadmin/CVE-2012-1902
 
+## phpmyadmin-1941-mock
+- phpmyadmin/CVE-2011-1941
+
 ## phpmyadmin-2038-mock
 - phpmyadmin/CVE-2016-2038
 
@@ -4543,8 +4549,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 
+## simple-invoices-4932-mock
+- simple-invoices/CVE-2012-4932
+
 ## simple-search-mock
 - simple-search/CVE-2009-4866
+
+## simplegroupware-1028-mock
+- simplegroupware/CVE-2012-1028
 
 ## simplehelp-mock
 - simplehelp/CVE-2024-57727
@@ -4561,6 +4573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sinecms-mock
 - sinecms/CVE-2008-7163
+
+## sit-2235-mock
+- support-incident-tracker/CVE-2012-2235
 
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
@@ -4742,6 +4757,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sql-ledger-mock
 - sql-ledger/CVE-2009-4402
 - sql-ledger/sql-ledger-2-8-24-multiple-vulnerabilities
+
+## sqlitemanager-5105-mock
+- sqlitemanager/CVE-2012-5105
 
 ## sqlitemanager-mock
 - sqlitemanager/CVE-2009-4539
@@ -5279,6 +5297,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
 
+## vertrigoserv-5102-mock
+- vertrigoserv/CVE-2012-5102
+
 ## vicidial-4468-mock
 - vicidial/CVE-2013-4468
 
@@ -5620,6 +5641,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-adrotate-mock
 - wordpress/CVE-2014-1854
+
+## wp-all-in-one-event-calendar-1835-mock
+- wordpress/CVE-2012-1835
 
 ## wp-cforms-3977-mock
 - wordpress/CVE-2010-3977

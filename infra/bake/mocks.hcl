@@ -176,6 +176,7 @@ group "default" {
     "boa-4496-mock",
     "boa-camera-mock",
     "bofra-mock",
+    "boltwire-2651-mock",
     "bonita-mock",
     "bookreview-mock",
     "brother-debut-mock",
@@ -1257,6 +1258,7 @@ group "default" {
     "phpmailer-10033-mock",
     "phpmoadmin-mock",
     "phpmyadmin-1902-mock",
+    "phpmyadmin-1941-mock",
     "phpmyadmin-2038-mock",
     "phpmyadmin-2042-mock",
     "phpmyadmin-2044-mock",
@@ -1448,12 +1450,15 @@ group "default" {
     "siestta-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
+    "simple-invoices-4932-mock",
     "simple-search-mock",
+    "simplegroupware-1028-mock",
     "simplehelp-mock",
     "simplehrm-mock",
     "simpleid-mock",
     "simpnews-mock",
     "sinecms-mock",
+    "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecore-mock",
@@ -1512,6 +1517,7 @@ group "default" {
     "spring-data-1273-mock",
     "spring4shell-mock",
     "sql-ledger-mock",
+    "sqlitemanager-5105-mock",
     "sqlitemanager-mock",
     "sqlqhit-mock",
     "squid-cachemgr-mock",
@@ -1681,6 +1687,7 @@ group "default" {
     "verax-nms-1350-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
+    "vertrigoserv-5102-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
@@ -1792,6 +1799,7 @@ group "default" {
     "workspace-one-mock",
     "wowbb-mock",
     "wp-adrotate-mock",
+    "wp-all-in-one-event-calendar-1835-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
     "wp-contus-video-gallery-mock",
@@ -3458,6 +3466,15 @@ target "bofra-mock" {
   context    = "../docker/bofra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bofra-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "boltwire-2651-mock" {
+  name       = "boltwire-2651-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/boltwire-2651-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/boltwire-2651-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13125,6 +13142,15 @@ target "phpmyadmin-1902-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyadmin-1941-mock" {
+  name       = "phpmyadmin-1941-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-1941-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-1941-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyadmin-2038-mock" {
   name       = "phpmyadmin-2038-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14825,12 +14851,30 @@ target "simple-ads-manager-mock" {
   tags       = ["noctis/simple-ads-manager-mock:${variant}"]
 }
 
+target "simple-invoices-4932-mock" {
+  name       = "simple-invoices-4932-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-invoices-4932-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-invoices-4932-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simple-search-mock" {
   name       = "simple-search-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/simple-search-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simplegroupware-1028-mock" {
+  name       = "simplegroupware-1028-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simplegroupware-1028-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simplegroupware-1028-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14876,6 +14920,15 @@ target "sinecms-mock" {
   context    = "../docker/sinecms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sinecms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sit-2235-mock" {
+  name       = "sit-2235-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-2235-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-2235-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15393,6 +15446,15 @@ target "sql-ledger-mock" {
   context    = "../docker/sql-ledger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sql-ledger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sqlitemanager-5105-mock" {
+  name       = "sqlitemanager-5105-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sqlitemanager-5105-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sqlitemanager-5105-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16906,6 +16968,15 @@ target "versa-concerto-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vertrigoserv-5102-mock" {
+  name       = "vertrigoserv-5102-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vertrigoserv-5102-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vicidial-4468-mock" {
   name       = "vicidial-4468-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17898,6 +17969,15 @@ target "wp-adrotate-mock" {
   context    = "../docker/wp-adrotate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-adrotate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-all-in-one-event-calendar-1835-mock" {
+  name       = "wp-all-in-one-event-calendar-1835-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-all-in-one-event-calendar-1835-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-all-in-one-event-calendar-1835-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
