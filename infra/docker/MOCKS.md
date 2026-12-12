@@ -3316,6 +3316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## modula-9003-mock
 - wordpress/CVE-2020-9003
 
+## modx-4883-mock
+- modx/CVE-2010-4883
+
 ## modx-8992-mock
 - modx/CVE-2014-8992
 
