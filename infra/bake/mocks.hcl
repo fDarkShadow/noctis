@@ -76,6 +76,7 @@ group "default" {
     "apache-archiva-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
+    "apache-httpd-0053-mock",
     "apache-httpd-0061-mock",
     "apache-httpd-0505-mock",
     "apache-httpd-0661-mock",
@@ -2536,6 +2537,15 @@ target "apache-cve-2021-42013" {
   context    = "../docker/apache-cve-2021-42013"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-cve-2021-42013:${variant}"]
+}
+
+target "apache-httpd-0053-mock" {
+  name       = "apache-httpd-0053-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-httpd-0053-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-httpd-0053-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "apache-httpd-0061-mock" {
