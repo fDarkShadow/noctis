@@ -5145,6 +5145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## specview-mock
 - specview/CVE-2012-5972
 
+## sphider-5211-mock
+- sphider/CVE-2008-5211
+
 ## sphider-mock
 - sphider/CVE-2014-5082
 

@@ -1646,6 +1646,7 @@ group "default" {
     "spamass-milter-mock",
     "spark-mock",
     "specview-mock",
+    "sphider-5211-mock",
     "sphider-mock",
     "sphpblog-mock",
     "spip-4557-mock",
@@ -16829,6 +16830,15 @@ target "specview-mock" {
   context    = "../docker/specview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/specview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sphider-5211-mock" {
+  name       = "sphider-5211-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sphider-5211-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sphider-5211-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
