@@ -3081,6 +3081,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
 
+## mantisbt-12419-mock
+- mantisbt/CVE-2017-12419
+
 ## mantisbt-3070-mock
 - mantisbt/CVE-2010-3070
 
@@ -3440,6 +3443,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nagios-1523-mock
 - nagios/CVE-2011-1523
+
+## nagios-2214-mock
+- nagios/CVE-2013-2214
 
 ## nagios-xi-mock
 - nagios-xi/CVE-2013-6875
@@ -4695,6 +4701,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2011-1687
 - request-tracker/CVE-2011-1688
 - request-tracker/CVE-2011-1690
+- request-tracker/rt-pre-3-8-9
 
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
@@ -5340,6 +5347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-message-filter-mock
 - symantec-message-filter/CVE-2012-0300
 
+## symantec-mg-5312-mock
+- symantec-messaging-gateway/CVE-2016-5312
+
 ## symantec-sepm-mock
 - symantec-sepm/CVE-2014-3437
 
@@ -5445,6 +5455,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## telestar-radio-mock
 - telestar/CVE-2019-13473
+
+## telnet-ftp-server-6240-mock
+- telnet-ftp-server/CVE-2006-6240
 
 ## telnet-mock
 - general/telnet-exposed

@@ -985,6 +985,7 @@ group "default" {
     "manageengine-netflow-mock",
     "manageengine-sdp-2757-mock",
     "manageengine-sdp-fosagent-mock",
+    "mantisbt-12419-mock",
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
@@ -1102,6 +1103,7 @@ group "default" {
     "n-13-news-0642-mock",
     "n8n-mock",
     "nagios-1523-mock",
+    "nagios-2214-mock",
     "nagios-xi-mock",
     "nakid-cms-mock",
     "nakivo-mock",
@@ -1710,6 +1712,7 @@ group "default" {
     "sybase-easerver-mock",
     "symantec-epm-mock",
     "symantec-message-filter-mock",
+    "symantec-mg-5312-mock",
     "symantec-sepm-mock",
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
@@ -1741,6 +1744,7 @@ group "default" {
     "telerik-report-mock",
     "telestar-airmusic-mock",
     "telestar-radio-mock",
+    "telnet-ftp-server-6240-mock",
     "telnet-mock",
     "tematres-mock",
     "tembria-3684-mock",
@@ -10933,6 +10937,15 @@ target "manageengine-sdp-fosagent-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mantisbt-12419-mock" {
+  name       = "mantisbt-12419-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mantisbt-12419-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mantisbt-12419-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mantisbt-3070-mock" {
   name       = "mantisbt-3070-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11974,6 +11987,15 @@ target "nagios-1523-mock" {
   context    = "../docker/nagios-1523-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nagios-1523-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nagios-2214-mock" {
+  name       = "nagios-2214-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-2214-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-2214-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17407,6 +17429,15 @@ target "symantec-message-filter-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "symantec-mg-5312-mock" {
+  name       = "symantec-mg-5312-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-mg-5312-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-mg-5312-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "symantec-sepm-mock" {
   name       = "symantec-sepm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17681,6 +17712,15 @@ target "telestar-radio-mock" {
   context    = "../docker/telestar-radio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telestar-radio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telnet-ftp-server-6240-mock" {
+  name       = "telnet-ftp-server-6240-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telnet-ftp-server-6240-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telnet-ftp-server-6240-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
