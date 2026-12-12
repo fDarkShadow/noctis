@@ -1,0 +1,70 @@
+# Bugbear.B web backdoor (HTTP file server on port 81)
+#
+# The Bugbear.B worm opens a small web server on TCP port 81 that exposes the infected Windows host's
+# file system; its network-neighbourhood view is served at /%NETHOOD%/ and contains the title
+# "Microsoft Windows Network".
+#
+# Detection (read-only, QoD 70): GET /%NETHOOD%/ (sent verbatim over a raw socket, the percent
+# signs must not be re-encoded) must answer 200 and contain "Microsoft Windows Network". Control: a
+# random sibling path must not contain that text, so a server that echoes every URL is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/bugbear_b.nasl (OID 1.3.6.1.4.1.25623.1.0.11707,
+# GPL-2.0-only). No CVE applies, so no cvss.
+uid: e2c53ca2-c190-4b0f-b843-e805bb4c980e
+name: "Bugbear.B worm web backdoor"
+description: |
+  Detects the web server that the Bugbear.B worm runs on TCP port 81 of an infected Windows host. The
+  feed requests /%NETHOOD%/ with a plain GET and reports the host when the reply is 200 and contains
+  "Microsoft Windows Network". A control request for a random path must not return that text, so a
+  server that reflects every request is not reported. Nothing is sent besides the GET request.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [backdoor, worm, bugbear, compromise]
+services: [http]
+ports: [81]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.openvas.org/"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {banner: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /%NETHOOD%/ HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 8
+    store_as: probe
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /noctis-{{oob_token}}/ HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 8
+    condition: 'type_of(probe.banner) == "string" && ereg("^HTTP/[0-9.]+ 200 ", probe.banner) && stridx(probe.banner, "Microsoft Windows Network") >= 0'
+    store_as: ctrl
+
+  - id: report
+    action: match
+    source: probe.banner
+    pattern: "(?s)^HTTP/[0-9.]+ 200 .*Microsoft Windows Network"
+    condition: 'type_of(probe.banner) == "string" && type_of(ctrl.banner) == "string" && ctrl.banner != "" && stridx(ctrl.banner, "Microsoft Windows Network") < 0'
+    on_match:
+      finding:
+        title: "Bugbear.B worm web backdoor on port {{port}}"
+        description: "GET /%NETHOOD%/ returned 200 with the 'Microsoft Windows Network' view that the Bugbear.B worm backdoor serves, and a control request for a random path did not. The host is very likely infected."
+        remediation: "Isolate the host, remove the worm with an up-to-date antivirus tool or reinstall the system, and change the passwords used on it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /%NETHOOD%/ answered 200 with 'Microsoft Windows Network' on port {{port}}"
