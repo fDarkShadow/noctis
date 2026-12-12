@@ -1866,6 +1866,7 @@ group "default" {
     "terramaster-35665-mock",
     "terramaster-9328-mock",
     "terramaster-mock",
+    "terramaster-upload-mock",
     "testlink-7668-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
@@ -18929,6 +18930,15 @@ target "terramaster-mock" {
   context    = "../docker/terramaster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/terramaster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "terramaster-upload-mock" {
+  name       = "terramaster-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/terramaster-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/terramaster-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

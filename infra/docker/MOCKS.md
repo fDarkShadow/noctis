@@ -5827,6 +5827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## terramaster-mock
 - terramaster/terramaster-tos-nasips-info-disclosure
 
+## terramaster-upload-mock
+- terramaster/terramaster-include-upload-rce
+
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
 
