@@ -2837,6 +2837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## macosx-finder-mock
 - macos-x/CVE-2001-1446
 
+## magento-2461-mock
+- magento/CVE-2011-2461
+
 ## magento-mock
 - magento/CVE-2019-7139
 - magento/CVE-2024-34102

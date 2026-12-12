@@ -904,6 +904,7 @@ group "default" {
     "machform-mock",
     "macos-ds-store-mock",
     "macosx-finder-mock",
+    "magento-2461-mock",
     "magento-mock",
     "magicinfo-mock",
     "magmi-mock",
@@ -10041,6 +10042,15 @@ target "macosx-finder-mock" {
   context    = "../docker/macosx-finder-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/macosx-finder-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magento-2461-mock" {
+  name       = "magento-2461-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magento-2461-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magento-2461-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
