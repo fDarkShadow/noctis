@@ -1752,6 +1752,7 @@ group "default" {
     "wordpress-stageshow-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-wpss-mock",
+    "wordpress-wptouch-4779-mock",
     "workspace-one-mock",
     "wowbb-mock",
     "wp-adrotate-mock",
@@ -17497,6 +17498,15 @@ target "wordpress-wpss-mock" {
   context    = "../docker/wordpress-wpss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wpss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wptouch-4779-mock" {
+  name       = "wordpress-wptouch-4779-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wptouch-4779-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wptouch-4779-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
