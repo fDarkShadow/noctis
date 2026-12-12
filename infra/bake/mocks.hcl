@@ -1283,6 +1283,7 @@ group "default" {
     "request-tracker-mock",
     "resin-0281-mock",
     "resin-0399-mock",
+    "resin-2032-mock",
     "resin-2440-mock",
     "resin-44138-mock",
     "reviewpost-mock",
@@ -13211,6 +13212,15 @@ target "resin-0399-mock" {
   context    = "../docker/resin-0399-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/resin-0399-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "resin-2032-mock" {
+  name       = "resin-2032-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-2032-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-2032-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
