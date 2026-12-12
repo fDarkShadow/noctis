@@ -1937,6 +1937,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hassan-shopping-cart-mock
 - hassan-shopping-cart/CVE-2001-0985
 
+## hastymail-4541-mock
+- hastymail/CVE-2011-4541
+
 ## hastymail-4542-mock
 - hastymail/CVE-2011-4542
 
