@@ -956,6 +956,7 @@ group "default" {
     "nessus-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
+    "netautor-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
     "netdynamics-mock",
@@ -10308,6 +10309,15 @@ target "netatalk-mock" {
   context    = "../docker/netatalk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netatalk-mock:${variant}"]
+}
+
+target "netautor-mock" {
+  name       = "netautor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netautor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netautor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netdecision-1464-mock" {
