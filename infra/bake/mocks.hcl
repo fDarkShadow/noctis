@@ -1850,6 +1850,7 @@ group "default" {
     "wordpress-2640-mock",
     "wordpress-2762-mock",
     "wordpress-3818-mock",
+    "wordpress-4527-mock",
     "wordpress-4747-mock",
     "wordpress-7241-mock",
     "wordpress-8801-mock",
@@ -1894,6 +1895,7 @@ group "default" {
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
+    "wp-keyword-strategy-4537-mock",
     "wp-mailpoet-4725-mock",
     "wp-mobile-pack-5337-mock",
     "wp-nmedia-conversation-3577-mock",
@@ -1906,6 +1908,7 @@ group "default" {
     "wp-shop-styling-mock",
     "wp-simple-ads-manager-mock",
     "wp-social-invitations-4597-mock",
+    "wp-social-login-4576-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
     "wp-survey-poll-mock",
@@ -18519,6 +18522,15 @@ target "wordpress-3818-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-4527-mock" {
+  name       = "wordpress-4527-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-4527-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-4527-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-4747-mock" {
   name       = "wordpress-4747-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18915,6 +18927,15 @@ target "wp-html5-mp3-9177-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-keyword-strategy-4537-mock" {
+  name       = "wp-keyword-strategy-4537-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-keyword-strategy-4537-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-keyword-strategy-4537-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-mailpoet-4725-mock" {
   name       = "wp-mailpoet-4725-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19020,6 +19041,15 @@ target "wp-social-invitations-4597-mock" {
   context    = "../docker/wp-social-invitations-4597-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-social-invitations-4597-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-social-login-4576-mock" {
+  name       = "wp-social-login-4576-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-social-login-4576-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-social-login-4576-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

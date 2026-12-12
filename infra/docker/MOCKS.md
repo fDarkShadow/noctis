@@ -5792,6 +5792,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
 
+## wordpress-4527-mock
+- wordpress/CVE-2014-4527
+
 ## wordpress-4747-mock
 - wordpress/CVE-2010-4747
 
@@ -5927,6 +5930,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-html5-mp3-9177-mock
 - wordpress/CVE-2014-9177
 
+## wp-keyword-strategy-4537-mock
+- wp-keyword-strategy/CVE-2014-4537
+
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
 
@@ -5962,6 +5968,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-social-invitations-4597-mock
 - wordpress/CVE-2014-4597
+
+## wp-social-login-4576-mock
+- wordpress/CVE-2014-4576
 
 ## wp-social-network-tabs-20555-mock
 - wordpress/CVE-2018-20555
