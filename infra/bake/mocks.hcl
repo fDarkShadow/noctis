@@ -525,6 +525,7 @@ group "default" {
     "expinion-mms-mock",
     "exponent-cms-3295-mock",
     "exponent-cms-5879-mock",
+    "exponent-cms-6635-mock",
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "expressionengine-mock",
@@ -6638,6 +6639,15 @@ target "exponent-cms-5879-mock" {
   context    = "../docker/exponent-cms-5879-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/exponent-cms-5879-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exponent-cms-6635-mock" {
+  name       = "exponent-cms-6635-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exponent-cms-6635-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exponent-cms-6635-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
