@@ -303,6 +303,7 @@ group "default" {
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
+    "cruxpa-mock",
     "cslu-mock",
     "csnews-mock",
     "csp-mysql-user-manager-mock",
@@ -4462,6 +4463,15 @@ target "crushftp-mock" {
   context    = "../docker/crushftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crushftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cruxpa-mock" {
+  name       = "cruxpa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cruxpa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cruxpa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
