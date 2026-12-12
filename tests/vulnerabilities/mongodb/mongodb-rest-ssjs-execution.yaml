@@ -1,0 +1,86 @@
+# MongoDB HTTP REST interface — server-side JavaScript execution through filter_eval
+#
+# The MongoDB 2.x HTTP interface (web admin on the data port + 1000, 28017 by default, with the REST
+# option enabled) passes the `filter_eval` parameter of /<db>/$cmd/ to the server's JavaScript
+# engine, so an unauthenticated client runs JavaScript inside mongod.
+#
+# Detection (QoD 75, benign proof): GET /admin/$cmd/?filter_eval=function(){ val=db.version();
+# return 'NOCTIS'+(A*B)+'_'+val; }&limit=1 with A and B random. The request carries only the
+# arithmetic, so the reply `"retval" : "NOCTIS<A*B>_<version>"` shows that the JavaScript ran (an
+# echoing server returns the expression, not the product). The source check appends a random
+# string to db.version() instead; the computed product makes the proof independent of the version
+# string shape. A reply of "REST is not enabled" ends the check (a web admin page without REST).
+#
+# Source: OpenVAS/Greenbone NVT 2014/gb_mongodb_ssjs_remote_code_execution.nasl (GPL-2.0-only).
+# No CVE is assigned to this behaviour (a documented feature of the 2.x REST interface).
+uid: 243b3d4a-e0da-48d5-8c8f-a4a61fa38560
+name: "MongoDB REST interface server-side JavaScript execution"
+description: |
+  The HTTP interface of MongoDB 2.x, when its REST option is enabled, evaluates the JavaScript given
+  in the filter_eval parameter of a database command URL, so anyone who can reach the interface (port
+  28017 by default) runs code inside the database server without authentication. The test requests
+  /admin/$cmd/ with a filter_eval function that returns a fixed word followed by the product of two
+  random numbers and the server version. The request contains only the multiplication, so the
+  finding is reported when the reply holds the computed product in the "retval" field, which shows
+  that the server executed the function. Nothing is written to the database.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [mongodb, rest, javascript, ssjs, rce, unauthenticated, intrusive]
+services: [http, https]
+ports: [28017]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://docs.mongodb.com/v2.4/core/security-interface/"
+  # OpenVAS/Greenbone NASL 2014/gb_mongodb_ssjs_remote_code_execution.nasl (GPL-2.0-only)
+
+steps:
+  - id: build
+    action: script
+    store_as: p
+    code: |
+      let a = rand_int(500, 999);
+      let b = rand_int(500, 999);
+      #{ a: "" + a, b: "" + b, marker: "NOCTIS" + (a * b) }
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: eval
+    action: http_request
+    method: GET
+    path: "/admin/$cmd/?filter_eval=function%28%29%20%7B%20val%3Ddb.version%28%29%3B%20return%20%27NOCTIS%27%2B%28{{p.a}}%2A{{p.b}}%29%2B%27_%27%2Bval%3B%20%7D&limit=1"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: probe
+
+  - id: verdict
+    action: script
+    store_as: res
+    condition: "probe.status > 0"
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let m = eregmatch("\"retval\"\\s*:\\s*\"" + p.marker + "_([0-9][0-9A-Za-z.+_-]{0,30})\"", b);
+      let ok = stridx(b, "REST is not enabled") < 0 && stridx(b, "total_rows") >= 0 && type_of(m) == "array" && m.len() > 1;
+      #{ ok: ok, version: if ok { m[1] } else { "" } }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "probe.status > 0"
+    on_match:
+      finding:
+        title: "MongoDB REST interface executes server-side JavaScript"
+        description: "The MongoDB HTTP interface evaluated the JavaScript function passed in filter_eval on /admin/$cmd/ and returned the product of two random numbers (never sent as a product) in its retval field; the server version reported by the function is {{res.version}}. Anyone who can reach the interface can run code in the database server."
+        remediation: "Disable the REST interface (remove the rest option) and the HTTP interface, run with --noscripting where scripting is not needed, and keep the 28017 port closed to untrusted networks. Upgrade to a supported MongoDB release."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /admin/$cmd/?filter_eval=function(){...return 'NOCTIS'+({{p.a}}*{{p.b}})...} returned retval {{p.marker}}_{{res.version}}"
+      stop: true
