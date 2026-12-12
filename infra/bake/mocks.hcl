@@ -547,6 +547,7 @@ group "default" {
     "finger-mock",
     "fishcart-mock",
     "fitnesse-mock",
+    "fiyo-cms-4032-mock",
     "flashcard-mock",
     "flashlight-mock",
     "flatchat-mock",
@@ -6825,6 +6826,15 @@ target "fitnesse-mock" {
   context    = "../docker/fitnesse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fitnesse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fiyo-cms-4032-mock" {
+  name       = "fiyo-cms-4032-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fiyo-cms-4032-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fiyo-cms-4032-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
