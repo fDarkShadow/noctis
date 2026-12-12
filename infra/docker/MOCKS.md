@@ -1512,6 +1512,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotcms-3484-mock
 - dotcms/CVE-2013-3484
 
+## dotcms-h2-4135-mock
+- dotcms/dotcms-categories-inode-sqli
+
 ## dotcms-mock
 - dotcms/CVE-2016-8902
 
