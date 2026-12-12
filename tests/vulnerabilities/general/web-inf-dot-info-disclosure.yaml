@@ -1,0 +1,114 @@
+# Ported from OpenVAS/Greenbone NVT pre2008/web-inf_dot_info_disclosure.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.11037, GPL-2.0-only). Same requests and the same two
+# line-anchored web.xml patterns (egrep, per line) as the NASL.
+#
+# Differences from the NASL (detection improvements):
+#  - requests go out verbatim over tcp_connect, so the trailing-dot segment reaches the
+#    server exactly as written (an HTTP client may normalise it);
+#  - more context directories (`/examples`, `/servlet`, `/webapp` besides `/` and
+#    `/h2console`) instead of relying on a crawler;
+#  - the evidence carries only the matched opening tag, never the descriptor body.
+uid: 933b0f7d-9561-4b94-a5a0-dc1385345067
+name: "'/WEB-INF./' Information Disclosure (servlet containers)"
+description: >-
+  Servlet containers must never serve /WEB-INF/ content. Several application servers
+  (Sybase EA Server, Orion, JRun, Pramati, Jo, HP App Server, Oracle OC4J, WildFly before
+  10.0.0.Final) strip or ignore a trailing dot on a path segment after the security check,
+  so GET /WEB-INF./web.xml (or /web-inf./web.xml) returns the deployment descriptor. The
+  feed reads web.xml through both spellings (read-only) in several context directories and
+  reports only when the plain /WEB-INF/web.xml is NOT already readable, so the leak is
+  attributable to the trailing-dot bypass. A finding needs the response to hold both a
+  `<web-app>`/`<servlet>` opening line and its closing tag.
+cves: [CVE-2002-1855, CVE-2002-1856, CVE-2002-1857, CVE-2002-1858, CVE-2002-1859, CVE-2002-1860, CVE-2002-1861, CVE-2016-0793]
+cvss: 7.5
+severity: high
+category: exposure
+confidence_base: 0.35
+tags: [information-disclosure, servlet, web-inf, wildfly, jrun, orion, pramati]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2002-1855"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-0793"
+  - "https://issues.jboss.org/browse/WFLY-5688"
+
+steps:
+  # One iteration per context directory: plain request + the two trailing-dot variants,
+  # then a verdict. Stored results are pre-initialised so a refused connection
+  # (store_as left unset) can't abort the script.
+  - id: init-plain
+    action: set_var
+    var_name: plain
+    var_value: {connected: false, banner: ""}
+    loop:
+      over: ["", "/h2console", "/examples", "/servlet", "/webapp"]
+      var: webinf_dir
+
+  - id: init-dot1
+    action: set_var
+    var_name: dot1
+    var_value: {connected: false, banner: ""}
+
+  - id: init-dot2
+    action: set_var
+    var_name: dot2
+    var_value: {connected: false, banner: ""}
+
+  - id: plain-webxml
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{webinf_dir}}/WEB-INF/web.xml HTTP/1.0\r\nHost: {{target_host}}\r\nUser-Agent: noctis\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: plain
+
+  - id: dot-upper
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{webinf_dir}}/WEB-INF./web.xml HTTP/1.0\r\nHost: {{target_host}}\r\nUser-Agent: noctis\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: dot1
+
+  - id: dot-lower
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{webinf_dir}}/web-inf./web.xml HTTP/1.0\r\nHost: {{target_host}}\r\nUser-Agent: noctis\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: dot2
+
+  - id: verdict
+    action: script
+    store_as: webinf
+    code: |
+      let base = "^\\s*<(web-app( .+|>$)|servlet(-mapping)?>$)";
+      let extra = "^\\s*</(web-app|servlet(-mapping)?)>$";
+      let res = #{ hit: false, url: "", tag: "" };
+      let p = if type_of(plain.banner) == "string" { plain.banner } else { "" };
+      // Plain /WEB-INF/web.xml already readable: a plain exposure, not this bypass.
+      if egrep(base, p) != "" && egrep(extra, p) != "" { return res; }
+      let tries = [
+        [dot1.banner, "/WEB-INF./web.xml"],
+        [dot2.banner, "/web-inf./web.xml"]
+      ];
+      for t in tries {
+        let b = if type_of(t[0]) == "string" { t[0] } else { "" };
+        let open = egrep(base, b);
+        if open != "" && egrep(extra, b) != "" {
+          res.hit = true;
+          res.url = webinf_dir + t[1];
+          res.tag = split(open, "\n")[0];
+          break;
+        }
+      }
+      res
+
+  - id: report
+    action: match
+    source: webinf.hit
+    pattern: "^true$"
+    on_match:
+      stop: true
+      finding:
+        confidence_delta: 0.35
+        qod: 75
+        evidence: "WEB-INF/web.xml served via trailing-dot segment {{scheme}}://{{target_host}}:{{port}}{{webinf.url}} (plain {{webinf_dir}}/WEB-INF/web.xml not readable) — descriptor opening tag: {{webinf.tag}}"

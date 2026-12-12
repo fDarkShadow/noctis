@@ -21,6 +21,7 @@ Modes (UPB_MODE):
                unknown id (sort links only rendered for an existing forum).
   patched_echo 1.9.7 that echoes postorder HTML-encoded (TN: an encoded
                echo is not XSS).
+  (login.php, CVE-2005-2004: vuln* modes write ref back raw, patched* encode it)
   patched      1.9.7: id must name an existing forum, postorder is a
                whitelist (DESC/ASC), no warning.
   vuln_add     1.0 (CVE-2002-2276): a direct request to add.php (no forum
@@ -29,6 +30,9 @@ Modes (UPB_MODE):
   vuln_add_quiet 1.0 with display_errors off: add.php prints no warning.
   other_app    not UPB: add.php prints a PHP warning naming its path but
                no page carries the UPB footer (gate TN).
+UPB_USERS (db/users.dat, CVE-2005-2005 / CVE-2005-2030): open (default for vuln*: the
+  file is served), none (default for patched*: 404), blocked (403 on db/*),
+  echo (catch-all: every db/ path answers with member-looking records).
 UPB_DIR (default /upb): install directory ("" = web root).
 """
 import html
@@ -44,6 +48,8 @@ VERSION = ("1.0" if MODE.startswith("vuln_add") else
            "1.9.6" if MODE.startswith("vuln") else "1.9.7")
 VULN_ERRORS = MODE in ("vuln", "vuln_strict")
 FORUMS = {"1": "General Discussion", "2": "Support"}
+USERS_DAT = ("admin<~>5f4dcc3b5aa765d61d8327deb882cf99<~>3<~>admin@example.test<~>1<~>1<~><~><~><~><~><~><~><~>2005-06-01<~>1\n"
+             "alice<~>e10adc3949ba59abbe56e057f20f883e<~>1<~>alice@example.test<~>1<~>1<~><~><~><~><~><~><~><~>2005-06-02<~>2\n")
 DOCROOT = "/var/www/html" + BASE
 
 HEAD = ("<html><head><title>UPB Forums</title></head><body>"
@@ -94,6 +100,29 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, HEAD + "<tr><td>Missing forum.</td></tr>" + FOOTER)
             else:
                 self._send(200, HEAD + "<tr><td>You must be logged in.</td></tr>" + FOOTER)
+            return
+        if url.path == BASE + "/login.php":
+            # CVE-2005-2004: login.php writes ref back into its hidden field
+            ref = qs.get("ref", [""])[0]
+            if MODE == "patched" or MODE == "patched_echo":
+                ref = html.escape(ref, quote=True)
+            elif MODE.startswith("vuln"):
+                ref = re.sub(r"(['\"\\])", r"\\\1", ref)  # magic_quotes_gpc
+            self._send(200, HEAD + "<tr><td><form action=\"login.php\" method=\"post\">"
+                       f"<input type=\"hidden\" name=\"ref\" value=\"{ref}\">"
+                       "<input name=\"username\"><input type=\"password\" name=\"password\">"
+                       "</form></td></tr>" + FOOTER)
+            return
+        if url.path.startswith(BASE + "/db/"):
+            users = os.environ.get("UPB_USERS", "open" if MODE.startswith("vuln") else "none")
+            if users == "echo":  # catch-all server: same record-looking body for any file
+                self._send(200, USERS_DAT)
+            elif users == "blocked":
+                self._send(403, "<html><body><h1>Forbidden</h1></body></html>")
+            elif users == "open" and url.path == BASE + "/db/users.dat":
+                self._send(200, USERS_DAT, "text/plain")
+            else:
+                self._send(404, "<html><body><h1>Not Found</h1></body></html>")
             return
         if url.path != BASE + "/viewforum.php":
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")

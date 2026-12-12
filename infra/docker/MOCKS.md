@@ -827,6 +827,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## collabtive-mock
 - collabtive/CVE-2010-5284
+- collabtive/CVE-2010-5285
 
 ## coloradoftp-mock
 - coloradoftp/CVE-2025-34110
@@ -2683,6 +2684,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-0739-mock
 - microsoft-iis/CVE-1999-0739
 
+## microsoft-iis-0778-mock
+- microsoft-iis/CVE-2000-0778
+
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
 
@@ -4205,6 +4209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siteengine-mock
 - siteengine/CVE-2010-4357
 
+## siteminder-mock
+- siteminder/CVE-2011-4054
+
 ## sitex-mock
 - sitex/CVE-2009-1846
 
@@ -4461,6 +4468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## superset-mock
 - superset/CVE-2023-27524
 
+## surgeldap-mock
+- surgeldap/CVE-2004-2253
+
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
@@ -4591,8 +4601,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
+## theserver-mock
+- theserver/CVE-2002-2389
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
+
+## thttpd-2628-mock
+- thttpd/CVE-2004-2628
 
 ## thttpd-4490-mock
 - thttpd/thttpd-mini-httpd-log-escape
@@ -4637,6 +4653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tomatocart/CVE-2012-5907
 - tomatocart/CVE-2014-3830
 
+## tomcat-0042-mock
+- tomcat/CVE-2003-0042
+
 ## tomcat-0682-mock
 - tomcat/CVE-2002-0682
 
@@ -4648,6 +4667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-2006-mock
 - tomcat/CVE-2002-2006
+
+## tomcat-2007-mock
+- tomcat/CVE-2002-2007
 
 ## tomcat-6816-mock
 - tomcat/CVE-2016-6816
@@ -4764,6 +4786,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## upb-mock
 - upb/CVE-2002-2276
+- upb/CVE-2005-2004
+- upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
 
 ## v-webmail-mock
@@ -4889,6 +4913,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - vxworks/CVE-2010-2965
 
 ## w-agora-mock
+- w-agora/CVE-2005-2648
 - w-agora/CVE-2010-4868
 
 ## wago-758-mock
@@ -4922,6 +4947,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - generic-http/web-inf-descriptor-disclosure
 - generic-http/web-inf-dotslash-disclosure
 - generic-http/web-inf-slashdotdot-disclosure
+
+## web-inf-dot-mock
+- general/web-inf-dot-info-disclosure
 
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
@@ -4965,6 +4993,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webjump-mock
 - webjump/CVE-2009-4892
 
+## weblibs-mock
+- weblibs/CVE-2004-1221
+
 ## weblogic-0682-mock
 - weblogic/CVE-2000-0682
 
@@ -5004,6 +5035,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## websphere-mock
 - websphere/CVE-2015-7450
+
+## webspirs-mock
+- webspirs/CVE-2001-0211
 
 ## webtitan-mock
 - webtitan/CVE-2014-4306
@@ -5226,6 +5260,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xclassified-mock
 - xclassified/CVE-2014-4741
 
+## xedus-mock
+- xedus/CVE-2004-1646
+
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
 
@@ -5370,6 +5407,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ziproxy-mock
 - ziproxy/CVE-2010-1513
+
+## zml-cgi-mock
+- zml-cgi/CVE-2001-1209
 
 ## zoneminder-mock
 - zoneminder/CVE-2016-10140
