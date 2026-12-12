@@ -294,6 +294,7 @@
   "clipbucket/clipbucket-multiple-vulns.yaml": "e1259490ba80ff5a07eba2942c8675a1ffcc094d9cab18b971d3b6aeef9096b6",
   "cms-faethon/CVE-2009-5094.yaml": "3415716c5ee0b2765c349166e5c97337b60e9a19a538ec795c86bb35548b1f4b",
   "cms-made-simple/CVE-2010-2797.yaml": "36d6ae3153cf5d86f6f0ed7bbc840afc19c31c76ea056920f642bea3f2780efc",
+  "cms-made-simple/CVE-2014-0334.yaml": "f93633191daba89ec36b728f56e17160c5ed50ba11327315f4b9df5c2393a9bd",
   "cmscout/CVE-2010-2154.yaml": "f4f18762485a0597a3f5a1f5b1de8310a227b122df77b76ba5aa3abab67f114d",
   "cmsqlite/CVE-2010-2095.yaml": "94d919d59a8c1ed5c76337b6d2c46488e032bb5830320f6b855fdfdd5afd27d4",
   "cmsqlite/CVE-2010-2096.yaml": "5c7d5f6b04e4e52106bcf1c64de8ee7b44c3fcb855979588a6523bfcab21f014",
