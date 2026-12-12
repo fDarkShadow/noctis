@@ -41,6 +41,9 @@ e107_plugins/alternate_profiles/newuser.php (CVE-2008-4785), modes altprof_vuln 
 `?id=N` runs `SELECT * FROM alt_profiles WHERE id = N` (31 columns, N concatenated as is when
 vulnerable, int()-cast when patched) on an in-memory SQLite table and prints column 2 (the
 user name) in the profile page; CONCAT()/CHAR() are provided like MySQL's.
+e107 email.php (CVE-2009-3444), modes referer_vuln (0.7.16) / referer_patched (0.7.17+): `email.php?news.1`
+prints the "send to a friend" form; 0.7.16 writes $_SERVER['HTTP_REFERER'] raw into the hidden
+`referer` input (value in single quotes), 0.7.17 runs strip_tags(urldecode(html_entity_decode(...))).
 E107_DIR (e.g. /e107) serves the install under a sub-directory.
 E107_MAGIC_QUOTES=1 adds PHP magic_quotes_gpc backslashes to POST values.
 """
@@ -234,6 +237,21 @@ def altprof_page(query):
     return body + "</div>\n</body></html>\n"
 
 
+def email_page(referer):
+    """email.php?news.1 (CVE-2009-3444): the Referer header goes into a hidden input."""
+    if MODE == "referer_patched":
+        r = urllib.parse.unquote(html.unescape(referer))
+        referer = re.sub(r"<[^>]*>?", "", r)
+    return (HEADER.replace("Contact Us", "Email a friend") + "<div class='tablerender'>\n"
+            "<form method='post' action='" + BASE + "/email.php?news.1'>\n<table>\n"
+            "<tr><td>Your name</td><td><input class='tbox' type='text' name='author_name' size='60' value='' maxlength='100' /></td></tr>\n"
+            "<tr><td>Comment</td><td><textarea class='tbox' name='comment' cols='70' rows='4'>I thought you might like this item at My Site (http://localhost/)\n</textarea></td></tr>\n"
+            "<tr><td>Friend's email</td><td><input class='tbox' type='text' name='email_send' size='60' value='' maxlength='100' /></td></tr>\n"
+            "<tr><td></td><td><input class='button' type='submit' name='emailsubmit' value='Send Email' />\n"
+            "<input type='hidden' name='referer' value='" + referer + "' />\n</td></tr>\n"
+            "</table>\n</form>\n</div>\n" + FOOTER)
+
+
 RC_DISABLED = (
     "<?xml version='1.0' encoding='iso-8859-1' ?>\n<html><head><title><e107 resetcore></title></head><body>\n"
     "<div class='mainbox'>\n<span class='headertext'>e107 Reset Core Utility</span>\n<br />\n"
@@ -282,6 +300,14 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, easyshop_page(urllib.parse.urlsplit(self.path).query))
         elif path == BASE + "/e107_plugins/alternate_profiles/newuser.php" and MODE.startswith("altprof_"):
             self._send(200, altprof_page(urllib.parse.urlsplit(self.path).query), "text/html")
+        elif path == BASE + "/email.php" and MODE.startswith("referer_"):
+            if urllib.parse.urlsplit(self.path).query:
+                self._send(200, email_page(self.headers.get("Referer", "")))
+            else:
+                self.send_response(302)
+                self.send_header("Location", BASE + "/index.php")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
         elif path in (BASE + "/contact.php",):
             self._send(200, HEADER + contact_form() + FOOTER)
         elif path in (BASE + "/", BASE + "/index.php", BASE + "/news.php"):

@@ -158,6 +158,7 @@ group "default" {
     "bizdb-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "blob-blog-mock",
     "blogengine-mock",
     "bloggeruniverse-mock",
     "bluedragon-5370-mock",
@@ -343,6 +344,7 @@ group "default" {
     "devana-mock",
     "devoybb-mock",
     "dewes-mock",
+    "dhcart-mock",
     "didiwiki-mock",
     "digital-scribe-mock",
     "direct-news-mock",
@@ -544,6 +546,7 @@ group "default" {
     "ftpxq-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
+    "gallarific-1326-mock",
     "gallery-mock",
     "gallo-mock",
     "ganglia-3448-mock",
@@ -3156,6 +3159,15 @@ target "blackjumbodog-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "blob-blog-mock" {
+  name       = "blob-blog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blob-blog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blob-blog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "blogengine-mock" {
   name       = "blogengine-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4811,6 +4823,15 @@ target "dewes-mock" {
   context    = "../docker/dewes-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dewes-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dhcart-mock" {
+  name       = "dhcart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dhcart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dhcart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6610,6 +6631,15 @@ target "fuzzylime-cms-mock" {
   context    = "../docker/fuzzylime-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fuzzylime-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gallarific-1326-mock" {
+  name       = "gallarific-1326-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gallarific-1326-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gallarific-1326-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
