@@ -24,7 +24,6 @@ description: |
   system() call that makes the shell print a marker followed by the sum of two random numbers,
   and reports the vulnerability when the reply contains that sum. The command only prints text.
 cves: []
-cvss: 10.0
 severity: critical
 category: rce
 confidence_base: 0.30
@@ -83,5 +82,5 @@ steps:
         remediation: "Treat the server as compromised: reinstall Piwik from a clean official release, rotate secrets and review the system for further tampering."
         confidence_delta: 0.67
         qod: 97
-        evidence: "{{pw_dir}}/core/Loader.php?s=1&g=system(...) returned the computed marker: NOCTIS<sum>"
+        evidence: "{{pw_dir}}/core/Loader.php?s=1&g=system(...) returned the computed marker NOCTIS{{q.sum}}"
       stop: true
