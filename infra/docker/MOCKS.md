@@ -3255,6 +3255,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## omnipro-httpd-mock
 - omnipro-httpd/CVE-2001-0778
 
+## onecms-mock
+- onecms/CVE-2010-4877
+
 ## oneorzero-0886-mock
 - oneorzero/CVE-2009-0886
 
