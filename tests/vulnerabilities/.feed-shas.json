@@ -1782,6 +1782,7 @@
   "sharp-mx/mx-m850-default-password.yaml": "6d81a6dbce7ec8c1c2688a623605e4f5fdc5cd51d7b393012a4a58fbd5f11c19",
   "shellshock/CVE-2014-6271.yaml": "c3e43962cfa6262e4d16a0a1008470dd431f20c9d80d2f1ce560e4a5e58cc7d2",
   "shopplus/CVE-2001-0992.yaml": "7c64dae305c41627ecf1ed05a154cb1378ed80d381eb103d111f6bb48f717072",
+  "siedle/door-controller-default-credentials.yaml": "8f2016716d729293db6ec91197631fbab9db338fd8ad818ed2f5449949f073f8",
   "sielco-winlog/winlog-runtime-multiple-vulns.yaml": "8c6eb92c2ee00da4b5cb0f6afe3525bfbe62f0a620f7c0064e11518c6ac7441e",
   "siemens-climatix/CVE-2015-4174.yaml": "1736c72d73a9e2ca9c7668c7f2b77bc2564b06a88b0141b68ddcc3901d3a6a39",
   "siemens-ip-camera/CVE-2016-9155.yaml": "c4bf5c9316582080adc22b0eafea089df7a468591bd7f594dea67fe37d54a026",

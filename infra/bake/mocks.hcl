@@ -1608,6 +1608,7 @@ group "default" {
     "sharp-mx-m850-mock",
     "shellshock-mock",
     "shopplus-mock",
+    "siedle-door-controller-mock",
     "sielco-winlog-mock",
     "siemens-climatix-4174-mock",
     "siemens-ip-camera-mock",
@@ -16533,6 +16534,15 @@ target "shopplus-mock" {
   context    = "../docker/shopplus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shopplus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siedle-door-controller-mock" {
+  name       = "siedle-door-controller-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siedle-door-controller-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siedle-door-controller-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
