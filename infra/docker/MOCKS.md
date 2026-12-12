@@ -1950,6 +1950,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
 
+## fusetalk-1594-mock
+- fusetalk/CVE-2004-1594
+
 ## fusion-sbx-mock
 - fusion-sbx/CVE-2005-1596
 
