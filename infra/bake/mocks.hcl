@@ -441,6 +441,7 @@ group "default" {
     "dlink-dir850l-telnet-mock",
     "dlink-dir8xx-16190-mock",
     "dlink-dir8xx-mock",
+    "dlink-dns-login-mock",
     "dlink-dns320-16057-mock",
     "dlink-dns320-25506-mock",
     "dlink-dns320-sms-test-mock",
@@ -1275,6 +1276,7 @@ group "default" {
     "opensmtpd-mock",
     "openssl-ccs-mock",
     "openssl-heartbleed-mock",
+    "openssl-padding-oracle-mock",
     "opensso-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
@@ -1595,6 +1597,7 @@ group "default" {
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
+    "seagate-central-mock",
     "seagate-personal-cloud-18263-mock",
     "seagull-mock",
     "searchblox-3597-mock",
@@ -6142,6 +6145,15 @@ target "dlink-dir8xx-mock" {
   context    = "../docker/dlink-dir8xx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir8xx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dns-login-mock" {
+  name       = "dlink-dns-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dns-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dns-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13594,6 +13606,15 @@ target "openssl-heartbleed-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openssl-padding-oracle-mock" {
+  name       = "openssl-padding-oracle-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openssl-padding-oracle-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openssl-padding-oracle-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opensso-mock" {
   name       = "opensso-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16451,6 +16472,14 @@ target "seagate-blackarmor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-blackarmor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seagate-central-mock" {
+  name       = "seagate-central-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-central-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-central-mock:${variant}"]
 }
 
 target "seagate-personal-cloud-18263-mock" {

@@ -1370,6 +1370,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir8xx-mock
 - dlink-dir8xx/CVE-2018-6530
 
+## dlink-dns-login-mock
+- dlink-dns320/dlink-dns-login-auth-bypass
+
 ## dlink-dns320-16057-mock
 - dlink-dns320/CVE-2019-16057
 
@@ -3976,6 +3979,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openssl-heartbleed-mock
 - openssl/CVE-2014-0160
 
+## openssl-padding-oracle-mock
+- openssl/CVE-2016-2107
+
 ## opensso-mock
 - opensso/CVE-2009-2712
 - opensso/CVE-2009-2713
@@ -4984,6 +4990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagate-blackarmor-mock
 - seagate-blackarmor/seagate-blackarmor-backupmgt-rce
+
+## seagate-central-mock
+- seagate-central/seagate-central-passwordless-root
 
 ## seagate-personal-cloud-18263-mock
 - seagate-personal-cloud/CVE-2017-18263
