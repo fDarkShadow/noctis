@@ -3990,6 +3990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pivotx-0772-mock
 - pivotx/CVE-2011-0772
 
+## pivotx-0773-mock
+- pivotx/CVE-2011-0773
+
 ## pivotx-mock
 - pivotx/CVE-2015-5456
 - pivotx/pivotx-file-upload-session-fixation
