@@ -28,7 +28,7 @@ cves: []
 severity: critical
 category: auth-bypass
 confidence_base: 0.30
-tags: [dlink, dns-320, dns-325, nas, auth-bypass, empty-password, intrusive]
+tags: [dlink, dns-320, dns-325, nas, auth-bypass, empty-password]
 services: [http, https]
 author: noctis
 version: "1.0.0"
@@ -48,6 +48,11 @@ steps:
     timeout_secs: 10
     store_as: p
 
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
   - id: control
     action: tcp_connect
     port: "{{port}}"
@@ -61,9 +66,9 @@ steps:
     code: |
       let pb = if type_of(p.banner) == "string" { p.banner } else { "" };
       let cb = if type_of(c.banner) == "string" { c.banner } else { "" };
-      let head = pb.split("\r\n\r\n")[0];
-      let chead = cb.split("\r\n\r\n")[0];
-      #{ hit: head.contains("Set-Cookie: username=root;") && !chead.contains("Set-Cookie: username=" + g.user) }
+      let head = tolower(pb.split("\r\n\r\n")[0]);
+      let chead = tolower(cb.split("\r\n\r\n")[0]);
+      #{ hit: head.contains("set-cookie: username=root;") && c.connected == true && cb != "" && !chead.contains("set-cookie: username=" + g.user) }
     store_as: res
 
   - id: report
