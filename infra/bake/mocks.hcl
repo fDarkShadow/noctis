@@ -262,6 +262,7 @@ group "default" {
     "citrix-nfuse-mock",
     "citrusdb-mock",
     "civicrm-mock",
+    "cjoverkill-2193-mock",
     "clanlite-mock",
     "clansphere-100010-mock",
     "claroline-mock",
@@ -4401,6 +4402,15 @@ target "civicrm-mock" {
   context    = "../docker/civicrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/civicrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cjoverkill-2193-mock" {
+  name       = "cjoverkill-2193-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cjoverkill-2193-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cjoverkill-2193-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
