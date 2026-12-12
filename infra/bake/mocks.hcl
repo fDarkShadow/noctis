@@ -1712,6 +1712,7 @@ group "default" {
     "webshop-hun-mock",
     "websphere-mock",
     "webspirs-mock",
+    "websvn-5221-mock",
     "webtitan-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
@@ -17132,6 +17133,15 @@ target "webspirs-mock" {
   context    = "../docker/webspirs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webspirs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "websvn-5221-mock" {
+  name       = "websvn-5221-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websvn-5221-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websvn-5221-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
