@@ -648,6 +648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## burden-mock
 - burden/CVE-2013-7137
 
+## busybox-telnet-mock
+- busybox/unprotected-telnet-console
+
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
 
@@ -3523,6 +3526,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nec-aterm-mock
 - nec-aterm/CVE-2017-12575
+
+## nec-isp-mock
+- nec-enterprise-server/nec-isp-backdoor-account
 
 ## nessus-mock
 - nessus/CVE-2014-4980

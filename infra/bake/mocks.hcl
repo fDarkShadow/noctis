@@ -206,6 +206,7 @@ group "default" {
     "bugtracker-net-mock",
     "bugzilla-mock",
     "burden-mock",
+    "busybox-telnet-mock",
     "butterfly-organizer-mock",
     "ca-arcserve-d2d-3011-mock",
     "ca-license-mock",
@@ -1129,6 +1130,7 @@ group "default" {
     "navicopa-mock",
     "navis-webaccess-mock",
     "nec-aterm-mock",
+    "nec-isp-mock",
     "nessus-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
@@ -3991,6 +3993,15 @@ target "burden-mock" {
   context    = "../docker/burden-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/burden-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "busybox-telnet-mock" {
+  name       = "busybox-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/busybox-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/busybox-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12242,6 +12253,15 @@ target "nec-aterm-mock" {
   context    = "../docker/nec-aterm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nec-aterm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nec-isp-mock" {
+  name       = "nec-isp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nec-isp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nec-isp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
