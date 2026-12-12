@@ -3817,6 +3817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## postgres-mock
 - general/postgres-trust-auth
 
+## power-phlogger-mock
+- power-phlogger/CVE-2009-4253
+
 ## powerportal-mock
 - powerportal/CVE-2004-0662
 
