@@ -722,6 +722,7 @@ group "default" {
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
     "interspire-iem-mock",
+    "interworx-2035-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invohost-mock",
@@ -8398,6 +8399,15 @@ target "interspire-iem-mock" {
   context    = "../docker/interspire-iem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interspire-iem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interworx-2035-mock" {
+  name       = "interworx-2035-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interworx-2035-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interworx-2035-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
