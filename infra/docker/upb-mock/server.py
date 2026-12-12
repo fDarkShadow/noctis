@@ -21,6 +21,7 @@ Modes (UPB_MODE):
                unknown id (sort links only rendered for an existing forum).
   patched_echo 1.9.7 that echoes postorder HTML-encoded (TN: an encoded
                echo is not XSS).
+  (login.php, CVE-2005-2004: vuln* modes write ref back raw, patched* encode it)
   patched      1.9.7: id must name an existing forum, postorder is a
                whitelist (DESC/ASC), no warning.
 UPB_USERS (db/users.dat, CVE-2005-2005 / CVE-2005-2030): open (default for vuln*: the
@@ -76,6 +77,18 @@ class Handler(BaseHTTPRequestHandler):
             rows = "".join(f"<tr><td><a href=\"viewforum.php?id={k}\">{v}</a></td></tr>"
                            for k, v in FORUMS.items())
             self._send(200, HEAD + rows + FOOTER)
+            return
+        if url.path == BASE + "/login.php":
+            # CVE-2005-2004: login.php writes ref back into its hidden field
+            ref = qs.get("ref", [""])[0]
+            if MODE == "patched" or MODE == "patched_echo":
+                ref = html.escape(ref, quote=True)
+            elif MODE.startswith("vuln"):
+                ref = re.sub(r"(['\"\\])", r"\\\1", ref)  # magic_quotes_gpc
+            self._send(200, HEAD + "<tr><td><form action=\"login.php\" method=\"post\">"
+                       f"<input type=\"hidden\" name=\"ref\" value=\"{ref}\">"
+                       "<input name=\"username\"><input type=\"password\" name=\"password\">"
+                       "</form></td></tr>" + FOOTER)
             return
         if url.path.startswith(BASE + "/db/"):
             users = os.environ.get("UPB_USERS", "open" if MODE.startswith("vuln") else "none")
