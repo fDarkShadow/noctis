@@ -305,6 +305,7 @@ group "default" {
     "crushftp-31161-mock",
     "crushftp-mock",
     "cruxcms-2717-mock",
+    "cruxpa-mock",
     "cslu-mock",
     "csnews-mock",
     "csp-mysql-user-manager-mock",
@@ -561,6 +562,7 @@ group "default" {
     "gate-one-mock",
     "gcards-mock",
     "ge-cimplicity-mock",
+    "geccbblite-mock",
     "gemitel-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
@@ -612,6 +614,7 @@ group "default" {
     "honeywell-xlweb-ftp-mock",
     "horde-0932-mock",
     "horde-3077-mock",
+    "horde-4182-mock",
     "horde-backdoor-0209-mock",
     "horde-imp-0463-mock",
     "horde-imp-mock",
@@ -631,6 +634,7 @@ group "default" {
     "hp-saniq-hydra-mock",
     "hp-sim-mock",
     "hp-sitescope-mock",
+    "hp-smh-mock",
     "hpux-ftpd-mock",
     "hserver-mock",
     "htdig-mock",
@@ -4495,6 +4499,15 @@ target "cruxcms-2717-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cruxpa-mock" {
+  name       = "cruxpa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cruxpa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cruxpa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cslu-mock" {
   name       = "cslu-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6789,6 +6802,15 @@ target "ge-cimplicity-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geccbblite-mock" {
+  name       = "geccbblite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geccbblite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geccbblite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gemitel-mock" {
   name       = "gemitel-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7245,6 +7267,15 @@ target "horde-3077-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "horde-4182-mock" {
+  name       = "horde-4182-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-4182-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-4182-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "horde-backdoor-0209-mock" {
   name       = "horde-backdoor-0209-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7410,6 +7441,15 @@ target "hp-sitescope-mock" {
   context    = "../docker/hp-sitescope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-sitescope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-smh-mock" {
+  name       = "hp-smh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-smh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-smh-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

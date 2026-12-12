@@ -955,6 +955,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cruxcms-2717-mock
 - cruxcms/CVE-2010-2717
 
+## cruxpa-mock
+- cruxpa/CVE-2010-2718
+
 ## cslu-mock
 - cslu/CVE-2024-20439
 
@@ -1780,6 +1783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ge-cimplicity-mock
 - ge-cimplicity/CVE-2013-0653
 
+## geccbblite-mock
+- geccbblite/CVE-2009-4649
+
 ## gemitel-mock
 - gemitel/CVE-2004-1934
 
@@ -1936,6 +1942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-3077-mock
 - horde/CVE-2010-3077
 
+## horde-4182-mock
+- horde/CVE-2008-4182
+
 ## horde-backdoor-0209-mock
 - horde/horde-source-package-backdoor
 
@@ -1994,6 +2003,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-sitescope-mock
 - hp-sitescope/sitescope-soap-loadfilecontent-file-read
+
+## hp-smh-mock
+- hp-smh/CVE-2010-3003
 
 ## hpux-ftpd-mock
 - hp-ux/CVE-2001-0248
