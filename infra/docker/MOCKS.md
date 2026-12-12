@@ -2002,6 +2002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freepbx-music-upload-mock
 - freepbx/freepbx-music-upload-rce
 
+## freepbx-recordings-mock
+- freepbx/freepbx-recordings-unauth-ajax-rce
+
 ## freephpblogsoftware-mock
 - freephpblogsoftware/CVE-2010-1978
 
