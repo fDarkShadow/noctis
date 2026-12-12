@@ -211,6 +211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
+## annuaire-0899-mock
+- annuaire/CVE-2012-0899
+
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
@@ -5228,8 +5231,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
 
+## vtiger-4670-mock
+- vtiger-crm/CVE-2011-4670
+
 ## vtiger-crm-2269-mock
 - vtiger-crm/CVE-2014-2269
+
+## vtiger-crm-3247-mock
+- vtiger-crm/CVE-2009-3247
 
 ## vtiger-crm-3822-mock
 - vtiger-crm/CVE-2005-3822
