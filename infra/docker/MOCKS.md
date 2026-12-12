@@ -4601,6 +4601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sugarcrm-mock
 - sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion
 
+## sun-portal-4187-mock
+- sun-portal-server/CVE-2009-4187
+
 ## sunftp-mock
 - sunftp/CVE-2000-0856
 - sunftp/CVE-2001-0283
