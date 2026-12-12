@@ -4,6 +4,8 @@
 IIS0422_MODE:
   vuln     PROPFIND replies carry Content-Location: http://10.1.2.3/...
   patched  PROPFIND replies use the Host name
+  nohost   leaks only when the PROPFIND carries no Host header (classic HTTP/1.0 behaviour)
+  proxyerr honeypot: PROPFIND answers a 502 error page naming the upstream private address
   echo     honeypot: every reply (GET too) mentions the private address
 """
 import os
@@ -34,7 +36,11 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, body)
 
     def do_PROPFIND(self):
-        host = INTERNAL if MODE in ("vuln", "echo") else self.headers.get("Host", "localhost")
+        if MODE == "proxyerr":
+            return self._send(502, "<html>Bad gateway: upstream %s refused</html>" % INTERNAL)
+        has_host = self.headers.get("Host")
+        host = INTERNAL if MODE in ("vuln", "echo") or (MODE == "nohost" and not has_host) \
+            else has_host or "localhost"
         self._send(207, "<?xml version=\"1.0\"?><D:multistatus xmlns:D=\"DAV:\"/>",
                    [("Content-Location", "http://%s/" % host)])
 
