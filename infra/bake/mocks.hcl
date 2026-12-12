@@ -418,6 +418,7 @@ group "default" {
     "dokeos-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
+    "dokuwiki-2129-mock",
     "dokuwiki-3727-mock",
     "dolibarr-mock",
     "dolphin-mock",
@@ -1618,6 +1619,7 @@ group "default" {
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
     "tvt-dvr-mock",
+    "twiki-1838-mock",
     "twiki-3010-mock",
     "twiki-3841-mock",
     "twiki-mock",
@@ -1754,8 +1756,10 @@ group "default" {
     "wordpress-register-plus-4402-mock",
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
+    "wordpress-themes-xss-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-wpss-mock",
+    "wordpress-wptouch-4779-mock",
     "workspace-one-mock",
     "wowbb-mock",
     "wp-adrotate-mock",
@@ -1767,7 +1771,9 @@ group "default" {
     "wp-download-shortcode-mock",
     "wp-duplicator-17207-mock",
     "wp-easycart-4942-mock",
+    "wp-feedlist-4637-mock",
     "wp-file-manager-25213-mock",
+    "wp-flash-album-gallery-4624-mock",
     "wp-forum-server-1047-mock",
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
@@ -1813,6 +1819,7 @@ group "default" {
     "xoops-content-mock",
     "xoops-glossaire-mock",
     "xrms-mock",
+    "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
     "yabb-mock",
@@ -5590,6 +5597,15 @@ target "dokuwiki-1960-mock" {
   context    = "../docker/dokuwiki-1960-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokuwiki-1960-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dokuwiki-2129-mock" {
+  name       = "dokuwiki-2129-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokuwiki-2129-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokuwiki-2129-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16305,6 +16321,15 @@ target "tvt-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "twiki-1838-mock" {
+  name       = "twiki-1838-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-1838-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-1838-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "twiki-3010-mock" {
   name       = "twiki-3010-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17522,6 +17547,15 @@ target "wordpress-stageshow-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-themes-xss-mock" {
+  name       = "wordpress-themes-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-themes-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-themes-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-twitter-feed-4825-mock" {
   name       = "wordpress-twitter-feed-4825-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17537,6 +17571,15 @@ target "wordpress-wpss-mock" {
   context    = "../docker/wordpress-wpss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wpss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wptouch-4779-mock" {
+  name       = "wordpress-wptouch-4779-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wptouch-4779-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wptouch-4779-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17639,12 +17682,30 @@ target "wp-easycart-4942-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-feedlist-4637-mock" {
+  name       = "wp-feedlist-4637-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-feedlist-4637-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-feedlist-4637-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-file-manager-25213-mock" {
   name       = "wp-file-manager-25213-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-flash-album-gallery-4624-mock" {
+  name       = "wp-flash-album-gallery-4624-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-flash-album-gallery-4624-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-flash-album-gallery-4624-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18049,6 +18110,15 @@ target "xrms-mock" {
   context    = "../docker/xrms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xrms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xwiki-4640-mock" {
+  name       = "xwiki-4640-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xwiki-4640-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xwiki-4640-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

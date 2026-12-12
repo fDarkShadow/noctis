@@ -1301,6 +1301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-1960-mock
 - dokuwiki/CVE-2009-1960
 
+## dokuwiki-2129-mock
+- dokuwiki/CVE-2012-2129
+
 ## dokuwiki-3727-mock
 - dokuwiki/CVE-2011-3727
 
@@ -5077,6 +5080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
+## twiki-1838-mock
+- twiki/CVE-2011-1838
+
 ## twiki-3010-mock
 - twiki/CVE-2011-3010
 
@@ -5504,12 +5510,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
 
+## wordpress-themes-xss-mock
+- wordpress/wp-themes-search-xss
+
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
 - wordpress/CVE-2014-8364
+
+## wordpress-wptouch-4779-mock
+- wordpress/CVE-2010-4779
 
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954
@@ -5546,8 +5558,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-easycart-4942-mock
 - wordpress/CVE-2014-4942
 
+## wp-feedlist-4637-mock
+- wordpress/CVE-2010-4637
+
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
+
+## wp-flash-album-gallery-4624-mock
+- wordpress/CVE-2011-4624
 
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
@@ -5686,6 +5704,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xrms-mock
 - xrms/CVE-2008-3664
+
+## xwiki-4640-mock
+- xwiki/CVE-2010-4640
 
 ## xwiki-mock
 - xwiki/CVE-2025-24893
