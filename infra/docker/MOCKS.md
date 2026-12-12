@@ -1696,6 +1696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fex-0869-mock
 - fex/CVE-2012-0869
 
+## fex-3875-mock
+- fex/fex-rup-akey-xss
+
 ## fiberhome-15647-mock
 - fiberhome-routers/CVE-2017-15647
 

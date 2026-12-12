@@ -546,6 +546,7 @@ group "default" {
     "feng-office-5744-mock",
     "feng-office-mock",
     "fex-0869-mock",
+    "fex-3875-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
     "finger-mock",
@@ -6821,6 +6822,15 @@ target "fex-0869-mock" {
   context    = "../docker/fex-0869-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fex-0869-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fex-3875-mock" {
+  name       = "fex-3875-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fex-3875-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fex-3875-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
