@@ -248,6 +248,7 @@ group "default" {
     "clipbucket-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
+    "cmscout-mock",
     "cmsqlite-mock",
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
@@ -3974,6 +3975,15 @@ target "cms-made-simple-mock" {
   context    = "../docker/cms-made-simple-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cms-made-simple-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cmscout-mock" {
+  name       = "cmscout-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmscout-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmscout-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
