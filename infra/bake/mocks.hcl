@@ -517,6 +517,7 @@ group "default" {
     "eclime-mock",
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
+    "edimax-function-script-mock",
     "edimax-router-mock",
     "editeurscripts-mock",
     "edutrac-mock",
@@ -6817,6 +6818,15 @@ target "eclipse-help-7271-mock" {
   context    = "../docker/eclipse-help-7271-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eclipse-help-7271-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edimax-function-script-mock" {
+  name       = "edimax-function-script-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edimax-function-script-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edimax-function-script-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
