@@ -4322,6 +4322,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snitz-forums-mock
 - snitz-forums/CVE-2003-0286
+- snitz-forums/CVE-2009-4554
 - snitz-forums/CVE-2010-4826
 - snitz-forums/CVE-2010-4827
 
