@@ -649,6 +649,7 @@ group "default" {
     "ha-bridge-mock",
     "habari-mock",
     "hadoop-yarn-mock",
+    "ham3d-4302-mock",
     "hassan-shopping-cart-mock",
     "hastymail-4541-mock",
     "hastymail-4542-mock",
@@ -702,6 +703,7 @@ group "default" {
     "ibm-gcm-mock",
     "ibm-http-1360-mock",
     "ibm-sametime-1106-mock",
+    "ibm-sametime-4747-mock",
     "ibm-symphony-mock",
     "ibm-wcm-0714-mock",
     "ibm-wcm-6735-mock",
@@ -728,6 +730,7 @@ group "default" {
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
     "interspire-iem-mock",
+    "interworx-2035-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invohost-mock",
@@ -7760,6 +7763,15 @@ target "hadoop-yarn-mock" {
   tags       = ["noctis/hadoop-yarn-mock:${variant}"]
 }
 
+target "ham3d-4302-mock" {
+  name       = "ham3d-4302-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ham3d-4302-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ham3d-4302-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hassan-shopping-cart-mock" {
   name       = "hassan-shopping-cart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8234,6 +8246,15 @@ target "ibm-sametime-1106-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibm-sametime-4747-mock" {
+  name       = "ibm-sametime-4747-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-sametime-4747-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-sametime-4747-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ibm-symphony-mock" {
   name       = "ibm-symphony-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8462,6 +8483,15 @@ target "interspire-iem-mock" {
   context    = "../docker/interspire-iem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/interspire-iem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "interworx-2035-mock" {
+  name       = "interworx-2035-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interworx-2035-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interworx-2035-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
