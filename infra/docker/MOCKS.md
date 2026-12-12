@@ -1086,6 +1086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ctek-skyrouter-mock
 - ctek-skyrouter/CVE-2011-5010
 
+## cubecart-3152-mock
+- cubecart/CVE-2005-3152
+
 ## cubecart-mock
 - cubecart/CVE-2005-0442
 - cubecart/CVE-2010-4903
