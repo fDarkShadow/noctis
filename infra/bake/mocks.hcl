@@ -609,6 +609,7 @@ group "default" {
     "gitlist-mock",
     "glassfish-0807-mock",
     "glassfish-mock",
+    "glfusion-1466-mock",
     "glfusion-mock",
     "gnat-tgp-mock",
     "gnew-mock",
@@ -7366,6 +7367,15 @@ target "glassfish-mock" {
   context    = "../docker/glassfish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glassfish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glfusion-1466-mock" {
+  name       = "glfusion-1466-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glfusion-1466-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glfusion-1466-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
