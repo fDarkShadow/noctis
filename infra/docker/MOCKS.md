@@ -6832,3 +6832,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zyxel-zynos-telnet-mock
 - zyxel/CVE-1999-0571
+
+## zyxel-zywall-default-mock
+- zyxel/zywall-default-password
