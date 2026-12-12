@@ -232,6 +232,7 @@ group "default" {
     "centrestack-mock",
     "cgi-irc-0050-mock",
     "cgiemail-mock",
+    "cgimail-mock",
     "cgit-2117-mock",
     "cgiwebupdate-mock",
     "chamilo-mock",
@@ -4212,6 +4213,15 @@ target "cgiemail-mock" {
   context    = "../docker/cgiemail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cgiemail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cgimail-mock" {
+  name       = "cgimail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cgimail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cgimail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
