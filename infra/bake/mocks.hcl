@@ -1845,6 +1845,7 @@ group "default" {
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
     "wp-survey-poll-mock",
+    "wp-symposium-2695-mock",
     "wp-symposium-3841-mock",
     "wp-symposium-mock",
     "wp-theme-tuner-mock",
@@ -18403,6 +18404,15 @@ target "wp-survey-poll-mock" {
   context    = "../docker/wp-survey-poll-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-survey-poll-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-symposium-2695-mock" {
+  name       = "wp-symposium-2695-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-symposium-2695-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-symposium-2695-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
