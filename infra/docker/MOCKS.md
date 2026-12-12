@@ -1648,6 +1648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## feng-office-mock
 - feng-office/CVE-2011-3738
 
+## fex-0869-mock
+- fex/CVE-2012-0869
+
 ## fiberhome-15647-mock
 - fiberhome-routers/CVE-2017-15647
 
@@ -2225,6 +2228,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ion-p-mock
 - ion-p/CVE-2002-1559
 
+## ioserver-4680-mock
+- ioserver/CVE-2012-4680
+
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
@@ -2284,6 +2290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jag-mock
 - jag/CVE-2010-0665
+
+## jamwiki-1983-mock
+- jamwiki/CVE-2012-1983
 
 ## jamwiki-5054-mock
 - jamwiki/CVE-2010-5054
@@ -5515,6 +5524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-3818-mock
 - wordpress/CVE-2011-3818
+
+## wordpress-4747-mock
+- wordpress/CVE-2010-4747
 
 ## wordpress-7241-mock
 - wordpress/CVE-2020-7241

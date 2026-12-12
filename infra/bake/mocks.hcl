@@ -530,6 +530,7 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "feng-office-mock",
+    "fex-0869-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
     "finger-mock",
@@ -705,6 +706,7 @@ group "default" {
     "invision-power-board-mock",
     "invohost-mock",
     "ion-p-mock",
+    "ioserver-4680-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
     "irokez-cms-mock",
@@ -724,6 +726,7 @@ group "default" {
     "ivanti-vtm-mock",
     "izon-telnet-mock",
     "jag-mock",
+    "jamwiki-1983-mock",
     "jamwiki-5054-mock",
     "java-rmi-mock",
     "jaws-2179-mock",
@@ -1758,6 +1761,7 @@ group "default" {
     "wordpress-2640-mock",
     "wordpress-2762-mock",
     "wordpress-3818-mock",
+    "wordpress-4747-mock",
     "wordpress-7241-mock",
     "wordpress-8801-mock",
     "wordpress-avada-2340-mock",
@@ -6617,6 +6621,15 @@ target "feng-office-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fex-0869-mock" {
+  name       = "fex-0869-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fex-0869-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fex-0869-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fiberhome-15647-mock" {
   name       = "fiberhome-15647-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8180,6 +8193,15 @@ target "ion-p-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ioserver-4680-mock" {
+  name       = "ioserver-4680-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ioserver-4680-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ioserver-4680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ipmi-mock" {
   name       = "ipmi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8343,6 +8365,15 @@ target "jag-mock" {
   context    = "../docker/jag-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jag-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jamwiki-1983-mock" {
+  name       = "jamwiki-1983-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jamwiki-1983-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jamwiki-1983-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17576,6 +17607,15 @@ target "wordpress-3818-mock" {
   context    = "../docker/wordpress-3818-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-3818-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-4747-mock" {
+  name       = "wordpress-4747-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-4747-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-4747-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
