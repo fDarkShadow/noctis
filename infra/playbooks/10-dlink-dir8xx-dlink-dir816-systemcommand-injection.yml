@@ -1,0 +1,9 @@
+- name: "dlink-dir816-systemcommand-injection — dlink-dir8xx"
+  hosts: dlink_dir816_systemcommand_injection
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dir816-systemcommand-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dir8xx/dlink-dir816-systemcommand-injection.yaml"
+  roles:
+    - common_docker
