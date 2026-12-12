@@ -4889,6 +4889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-mock
 - spip/CVE-2006-0517
 
+## splunk-5198-mock
+- splunk/CVE-2014-5198
+
 ## splunk-mock
 - splunk/splunk-multiple-vuln
 
@@ -5411,6 +5414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/CVE-2005-2004
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
+
+## usvn-4719-mock
+- user-friendly-svn/CVE-2014-4719
 
 ## v-webmail-mock
 - v-webmail/v-webmail-config-rfi

@@ -1561,6 +1561,7 @@ group "default" {
     "sphpblog-mock",
     "spip-4557-mock",
     "spip-mock",
+    "splunk-5198-mock",
     "splunk-mock",
     "splunk-pg-mock",
     "spring-cloud-function-mock",
@@ -1726,6 +1727,7 @@ group "default" {
     "unraid-mock",
     "unrealircd-mock",
     "upb-mock",
+    "usvn-4719-mock",
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
@@ -15918,6 +15920,15 @@ target "spip-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "splunk-5198-mock" {
+  name       = "splunk-5198-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/splunk-5198-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/splunk-5198-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "splunk-mock" {
   name       = "splunk-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17391,6 +17402,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "usvn-4719-mock" {
+  name       = "usvn-4719-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/usvn-4719-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/usvn-4719-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
