@@ -3997,6 +3997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
 
+## php-17082-mock
+- php/CVE-2018-17082
+
 ## php-address-book-2903-mock
 - php-address-book/CVE-2012-2903
 
