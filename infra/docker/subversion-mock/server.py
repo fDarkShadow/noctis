@@ -52,6 +52,10 @@ SRC_FILE = {
     "patched": "/usr/src/subversion-1.0.5/subversion/svnserve/serve.c",
     "modern": "",
 }
+# SVN_SRC_VERSION overrides the version named in the leaked source path (used by
+# CVE-2004-1438, which needs 1.0.5 and 1.0.6 builds that both accept the request).
+if os.environ.get("SVN_SRC_VERSION") and MODE != "modern":
+    SRC_FILE[MODE] = "/usr/src/subversion-%s/subversion/svnserve/serve.c" % os.environ["SVN_SRC_VERSION"]
 SRC_LINE = {"vuln": 1004, "patched": 1004, "modern": 0}
 
 # ( <ver> ( <caps> ) <len>:<url> ...
