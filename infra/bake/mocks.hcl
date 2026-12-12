@@ -760,6 +760,7 @@ group "default" {
     "includer-mock",
     "infoblox-netmri-mock",
     "infusionsoft-gravityforms-mock",
+    "ingreslock-mock",
     "ingress-nginx-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
@@ -8936,6 +8937,14 @@ target "infusionsoft-gravityforms-mock" {
   context    = "../docker/infusionsoft-gravityforms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/infusionsoft-gravityforms-mock:${variant}"]
+}
+
+target "ingreslock-mock" {
+  name       = "ingreslock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ingreslock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ingreslock-mock:${variant}"]
 }
 
 target "ingress-nginx-mock" {

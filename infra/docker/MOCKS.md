@@ -2390,6 +2390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## infusionsoft-gravityforms-mock
 - infusionsoft-gravityforms/CVE-2014-6446
 
+## ingreslock-mock
+- ingreslock/ingreslock-backdoor
+
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
 

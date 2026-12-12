@@ -1,0 +1,80 @@
+# Ingreslock backdoor shell — unauthenticated command shell on TCP 1524
+#
+# A root shell bound to the "ingreslock" port (1524) is the classic leftover of a
+# compromised host (and of intentionally vulnerable test systems): any client that connects
+# gets command execution without a login.
+#
+# Detection (QoD 97): connect to the service and send one shell arithmetic expansion,
+#   echo NOCTIS<random>$((A+B))
+# with random integers chosen per run, then "exit". Only a real shell prints
+# NOCTIS<random><A+B>; a service that merely reflects input can at best return the literal
+# $((A+B)) text, so it cannot fake the token. Nothing is written or changed on the target and
+# "exit" closes the session.
+#
+# Improvement over the NASL: instead of the generic "uid=..gid=" regex after "id;" the proof is a
+# per-run computed value, so a canned or reflecting service cannot match.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_ingreslock_backdoor.nasl (GPL-2.0-only).
+uid: bd8d01d0-e84e-4fa8-9541-997258fa1462
+name: "Ingreslock backdoor shell (unauthenticated command execution)"
+description: |
+  Checks the ingreslock port (TCP 1524) for an unauthenticated command shell. The check connects,
+  sends a single shell arithmetic expansion with random numbers (echo <marker>$((A+B))) followed by
+  exit, and reports the finding only when the reply carries the computed sum behind the marker,
+  which only a real shell can produce. A service that just echoes its input returns the
+  unexpanded text and is not reported. Nothing is written on the target.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [ingreslock, backdoor, shell, rce, intrusive, unauthenticated]
+services: [ingreslock]
+ports: [1524]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: build-proof
+    action: script
+    store_as: proof
+    code: |
+      let marker = "NOCTIS" + rand_hex(4);
+      let a = rand_int(100000, 900000);
+      let b = rand_int(100000, 900000);
+      #{
+        cmd: "echo " + marker + "$((" + a.to_string() + "+" + b.to_string() + "))",
+        token: marker + (a + b).to_string()
+      }
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    tls: false
+    read_banner: false
+    line_ending: "\n"   # sh would read "exit\r" as an unknown command
+    timeout_secs: 5
+    commands:
+      - "{{proof.cmd}}"
+      - "exit"
+    store_as: shell
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "shell.connected == true"
+    code: |
+      #{ ok: stridx(shell.transcript, proof.token) >= 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Ingreslock backdoor: unauthenticated shell on TCP port {{port}}"
+        description: "The service on this port ran a benign shell arithmetic expansion (echo <marker>$((A+B))) sent without any login and returned the computed token, so it is an unauthenticated command shell, the signature of the ingreslock backdoor."
+        remediation: "Treat the host as compromised: close the port, remove the listener (inetd/xinetd ingreslock entry or the implanted service), and reinstall or restore the system from a trusted source."
+        confidence_delta: 0.67
+        qod: 97
+        evidence: "port {{port}} answered '{{proof.cmd}}' with the computed token {{proof.token}}"
