@@ -296,6 +296,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
 
+## arbor-peakflow-4685-mock
+- arbor-peakflow/CVE-2012-4685
+
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 
@@ -2736,6 +2739,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-5005-mock
 - manageengine/desktop-central-statusupdate-mdmlogupload-file-upload
 
+## manageengine-5105-mock
+- manageengine/CVE-2011-5105
+
 ## manageengine-5337-mock
 - manageengine/manageengine-desktop-central-dbqueryexecutor
 
@@ -4686,6 +4692,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## squid-cachemgr-mock
 - squid/CVE-1999-0710
 
+## squidclamav-4667-mock
+- squidclamav/CVE-2012-4667
+
 ## squirrelmail-3090-mock
 - squirrelmail/squirrelmail-read-body-xss
 
@@ -4709,6 +4718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## struts-0838-mock
 - struts/CVE-2012-0838
+
+## struts-1007-mock
+- struts/CVE-2012-1007
 
 ## struts-11776-mock
 - struts/CVE-2018-11776

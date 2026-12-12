@@ -95,6 +95,7 @@ group "default" {
     "apoll-mock",
     "apprain-mock",
     "appweb-3008-mock",
+    "arbor-peakflow-4685-mock",
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
@@ -870,6 +871,7 @@ group "default" {
     "manageengine-44077-mock",
     "manageengine-44515-mock",
     "manageengine-5005-mock",
+    "manageengine-5105-mock",
     "manageengine-5337-mock",
     "manageengine-5377-mock",
     "manageengine-7390-mock",
@@ -1493,6 +1495,7 @@ group "default" {
     "sqlitemanager-mock",
     "sqlqhit-mock",
     "squid-cachemgr-mock",
+    "squidclamav-4667-mock",
     "squirrelmail-3090-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
@@ -1501,6 +1504,7 @@ group "default" {
     "stronghold-mock",
     "struts-0094-mock",
     "struts-0838-mock",
+    "struts-1007-mock",
     "struts-11776-mock",
     "struts-12611-mock",
     "struts-17530-mock",
@@ -2708,6 +2712,15 @@ target "appweb-3008-mock" {
   context    = "../docker/appweb-3008-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/appweb-3008-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arbor-peakflow-4685-mock" {
+  name       = "arbor-peakflow-4685-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arbor-peakflow-4685-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arbor-peakflow-4685-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9639,6 +9652,15 @@ target "manageengine-5005-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-5105-mock" {
+  name       = "manageengine-5105-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-5105-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-5105-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageengine-5337-mock" {
   name       = "manageengine-5337-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15199,6 +15221,15 @@ target "squid-cachemgr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "squidclamav-4667-mock" {
+  name       = "squidclamav-4667-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/squidclamav-4667-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/squidclamav-4667-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "squirrelmail-3090-mock" {
   name       = "squirrelmail-3090-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15266,6 +15297,15 @@ target "struts-0838-mock" {
   context    = "../docker/struts-0838-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/struts-0838-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "struts-1007-mock" {
+  name       = "struts-1007-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/struts-1007-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/struts-1007-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
