@@ -2078,6 +2078,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - fuzzylime-cms/CVE-2008-5291
 - fuzzylime-cms/CVE-2009-2176
 
+## fxc-router-default-mock
+- fxc/fxc-router-default-credentials
+
 ## gallarific-1326-mock
 - gallarific/CVE-2008-1326
 
@@ -2349,6 +2352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-jetdirect-telnet-mock
 - hp-printers/CVE-1999-1061
+
+## hp-laserjet-password-mock
+- hp-printers/laserjet-password-page-no-auth
 
 ## hp-laserjet-pro-mock
 - hp-printers/CVE-2013-4807
@@ -4905,6 +4911,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
+
+## qnap-cgi-heap-mock
+- qnap-qts/qnap-cgi-heap-overflow-nas-201701-06
 
 ## qnap-photostation-7195-mock
 - qnap-qts/CVE-2019-7195

@@ -659,6 +659,7 @@ group "default" {
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
+    "fxc-router-default-mock",
     "gallarific-1326-mock",
     "gallery-mock",
     "gallo-mock",
@@ -748,6 +749,7 @@ group "default" {
     "hp-data-protector-mock",
     "hp-jetdirect-snmp-mock",
     "hp-jetdirect-telnet-mock",
+    "hp-laserjet-password-mock",
     "hp-laserjet-pro-mock",
     "hp-mpa-mock",
     "hp-ovpi-2410-mock",
@@ -1576,6 +1578,7 @@ group "default" {
     "pydio-mock",
     "pyftpd-mock",
     "qlik-sense-mock",
+    "qnap-cgi-heap-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
@@ -8171,6 +8174,15 @@ target "fuzzylime-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fxc-router-default-mock" {
+  name       = "fxc-router-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fxc-router-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fxc-router-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gallarific-1326-mock" {
   name       = "gallarific-1326-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8965,6 +8977,15 @@ target "hp-jetdirect-telnet-mock" {
   context    = "../docker/hp-jetdirect-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-jetdirect-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-laserjet-password-mock" {
+  name       = "hp-laserjet-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-laserjet-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-laserjet-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16357,6 +16378,15 @@ target "qlik-sense-mock" {
   context    = "../docker/qlik-sense-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qlik-sense-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qnap-cgi-heap-mock" {
+  name       = "qnap-cgi-heap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-cgi-heap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-cgi-heap-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
