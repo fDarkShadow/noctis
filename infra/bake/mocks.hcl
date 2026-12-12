@@ -304,6 +304,7 @@ group "default" {
     "crestron-airmedia-mock",
     "crushftp-31161-mock",
     "crushftp-mock",
+    "cruxcms-2717-mock",
     "cslu-mock",
     "csnews-mock",
     "csp-mysql-user-manager-mock",
@@ -4479,6 +4480,15 @@ target "crushftp-mock" {
   context    = "../docker/crushftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/crushftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cruxcms-2717-mock" {
+  name       = "cruxcms-2717-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cruxcms-2717-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cruxcms-2717-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
