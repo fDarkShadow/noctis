@@ -2032,6 +2032,7 @@
   "xoops/CVE-2011-4565.yaml": "54a43d91a8d894690ff157688434f43573ed45d8f3fc5914c87165a17a6cb7ca",
   "xoops/CVE-2014-3935.yaml": "68d89da0cb71a1d868c2e5fd3f9c0e5a8354fbe5e515d2abf8bc0b3679d17bb3",
   "xrms/CVE-2008-3664.yaml": "e61c9ac19d07ce6abb94e1b9297c9e8d73345409cd714b49403b6e6615cbf686",
+  "xwiki/CVE-2010-4640.yaml": "b567d9d7d1f35db684debc236fbc1a625d17948e8fa8ffef0375c1f1dc5a6b95",
   "xwiki/CVE-2025-24893.yaml": "a65f40bcf2b7f2411b0bbe6c14abfedcfc907ff93ab98926d30f64d45cb4c24d",
   "xzeres-442sr/CVE-2015-0985.yaml": "57ea8ceb0435703d10bfcb00b523be8d4b6501a7da77bf68aedcefdcaf376dd6",
   "yabb/yabb-1-gold-imsend-xss.yaml": "63829d60ca58d57abee6b19fef2a8901490fe29bf7df3c51a4e1f8ad0571a5d8",

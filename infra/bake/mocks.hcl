@@ -1816,6 +1816,7 @@ group "default" {
     "xoops-content-mock",
     "xoops-glossaire-mock",
     "xrms-mock",
+    "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
     "yabb-mock",
@@ -18079,6 +18080,15 @@ target "xrms-mock" {
   context    = "../docker/xrms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xrms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xwiki-4640-mock" {
+  name       = "xwiki-4640-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xwiki-4640-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xwiki-4640-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
