@@ -674,6 +674,7 @@ group "default" {
     "greenbone-omp-mock",
     "greymatter-2816-mock",
     "gscripts-dns-tools-mock",
+    "guppy-2853-mock",
     "ha-bridge-mock",
     "habari-mock",
     "hadoop-yarn-mock",
@@ -998,6 +999,7 @@ group "default" {
     "mediawiki-1765-mock",
     "mediawiki-2244-mock",
     "mediawiki-2698-mock",
+    "mediawiki-2933-mock",
     "mediawiki-4302-mock",
     "mediawiki-9276-mock",
     "mediawiki-9477-mock",
@@ -1455,6 +1457,7 @@ group "default" {
     "prometheus-mock",
     "promotic-mock",
     "proquiz-mock",
+    "psnews-1665-mock",
     "psychostats-1417-mock",
     "ptzoptics-mock",
     "pulse-cms-mock",
@@ -8134,6 +8137,15 @@ target "gscripts-dns-tools-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "guppy-2853-mock" {
+  name       = "guppy-2853-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/guppy-2853-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/guppy-2853-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ha-bridge-mock" {
   name       = "ha-bridge-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11023,6 +11035,15 @@ target "mediawiki-2698-mock" {
   context    = "../docker/mediawiki-2698-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediawiki-2698-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mediawiki-2933-mock" {
+  name       = "mediawiki-2933-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediawiki-2933-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediawiki-2933-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15104,6 +15125,15 @@ target "proquiz-mock" {
   context    = "../docker/proquiz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/proquiz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "psnews-1665-mock" {
+  name       = "psnews-1665-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/psnews-1665-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/psnews-1665-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

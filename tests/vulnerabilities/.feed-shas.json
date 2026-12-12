@@ -763,6 +763,7 @@
   "greenbone/CVE-2018-25016.yaml": "53a20d2318ab62b9a9e3618468b10196ec11eef20758f0ddb9f5816e837237f9",
   "greymatter/CVE-2005-2816.yaml": "34b0b6b48712d014e14a16f36e3bf151f3191a164b3260fab54619714c9cc784",
   "gscripts-dns-tools/gscripts-dns-tools-dig-rce.yaml": "97c59b9746f5be53d9e48d95ba6a7a2803be4cb5874a39e7c5c2f4f28ca2e693",
+  "guppy/CVE-2005-2853.yaml": "0050a3d89517d17d6c595b5e7ce6eed84829d28a66ee40e467a4f05698e7321a",
   "ha-bridge/CVE-2018-12923.yaml": "3f727cd109977e9cf10cbad76f1bda589e9dd5df369c90bccc3d1c65a0bfc3bb",
   "habari/habari-mult-vuln-2010.yaml": "9e6d356cd9e3d416a45c6ccc55f40ba3ef8727c788383d83951df79a7ef7dfe5",
   "ham3d-shop-engine/CVE-2014-4302.yaml": "e7ae2f51be556bcb3e26288be6c673a587b8690fd7fac5743e4da2c901c5a88e",
@@ -1118,6 +1119,7 @@
   "mediawiki/CVE-2014-9477.yaml": "778b781984b9bb3137c10eeceb1eb50f9ff25a0aa1e33a1dbc17a62b328111bd",
   "mediawiki/CVE-2014-9479.yaml": "04238fabaff2d8ff77c480922f9102ae1ae3829493a4cea06ffa1df081db2449",
   "mediawiki/CVE-2014-9480.yaml": "b73a9a344ccbf925fb42aacaf5deee3d6510f0473187d4f3f9a8f65a465939ab",
+  "mediawiki/CVE-2015-2933.yaml": "3e5ee5cab535279f638f1c4f75d7ac98726b62b415ffd4c6da620091ef2a8e82",
   "megapolis-portal/CVE-2014-8381.yaml": "97b80f81db253150cc045edc058b866aba7d8c224256a2cc904e22dae47c5e88",
   "merak-webmail/CVE-2004-1719.yaml": "84084944408493d201312fd8e7d461a6994c0a3db17fdadd29262e6debf31a81",
   "merak-webmail/CVE-2005-4556.yaml": "4286cc316cd940204bb5d90b46136cb37775114afd1d12c7ac30db202e39d097",
@@ -1607,7 +1609,11 @@
   "projectsend/CVE-2024-11680.yaml": "f99832b0ae8c2462b64e9959b1c3c1261d7fa9310c9b88e52705fefced4721f5",
   "promotic/CVE-2011-4518.yaml": "54c014839ae8cf7da382dd7b307dc729f06f6e00dfec3be05b7c1d30c248c99b",
   "proquiz/proquiz-admin-login-sqli.yaml": "853aaa3adb984c210d61758a3b204dd50b822a19dfc0e7314034825bd903b90c",
+<<<<<<< HEAD
   "psychostats/CVE-2004-1417.yaml": "39eb78d245c925cde85087e088b7d914c421aa406a6a4670639c7b5c680b6079",
+=======
+  "psnews/CVE-2004-1665.yaml": "462214f92328ca91acfa36d008648c6e37f2c23b9ca4016dee4e90a9b8e7303a",
+>>>>>>> origin/main
   "ptzoptics/CVE-2024-8956.yaml": "1a9c3bee44c1042d5ce429ee5f9250b9f43dcfbac413d1288e6719cd679d6f2c",
   "pulse-cms/CVE-2010-4330.yaml": "deac786f67aae90aee6b1ba42b84e98627bf7befee6510931edafe8bd9423292",
   "pulse-secure/CVE-2019-11510.yaml": "fae295a6441ffa4810466648da3ff2f691146558e51f03857978ecab10ac6241",

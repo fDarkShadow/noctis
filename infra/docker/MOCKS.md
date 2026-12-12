@@ -2124,6 +2124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gscripts-dns-tools-mock
 - gscripts-dns-tools/gscripts-dns-tools-dig-rce
 
+## guppy-2853-mock
+- guppy/CVE-2005-2853
+
 ## ha-bridge-mock
 - ha-bridge/CVE-2018-12923
 
@@ -3119,6 +3122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mediawiki-2698-mock
 - mediawiki/CVE-2012-2698
+
+## mediawiki-2933-mock
+- mediawiki/CVE-2015-2933
 
 ## mediawiki-4302-mock
 - mediawiki/CVE-2013-4302
@@ -4540,6 +4546,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
+
+## psnews-1665-mock
+- psnews/CVE-2004-1665
 
 ## psychostats-1417-mock
 - psychostats/CVE-2004-1417
