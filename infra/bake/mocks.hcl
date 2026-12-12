@@ -119,6 +119,7 @@ group "default" {
     "atlassian-crowd-2926-mock",
     "atlassian-crowd-3925-mock",
     "atomcms-mock",
+    "atutor-6528-mock",
     "atutor-mock",
     "audistat-mock",
     "authenex-asas-mock",
@@ -2924,6 +2925,15 @@ target "atomcms-mock" {
   context    = "../docker/atomcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atomcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-6528-mock" {
+  name       = "atutor-6528-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-6528-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-6528-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
