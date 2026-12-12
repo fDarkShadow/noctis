@@ -895,6 +895,7 @@
   "ipmi/CVE-2014-8272.yaml": "c8f539652b9269c72e0027688816fc2283917fed30027729fb82ceb1472e5b35",
   "ipmi/ipmi-cipher-zero-auth-bypass.yaml": "31a2de732f5be1ee8e39f49448183a969f56f0586590ac505e5186f85010bee1",
   "ipmi/ipmi-default-credentials.yaml": "073098f9254e4e0edae05d77d43e02c52dc6951a47e5a20c28fd3f050c4fcbce",
+  "iq-invision/oidtable-command-injection.yaml": "63bcf40cdaa32501668ef39d9d1326817800f766a3848c765297ef7a7d8af0da",
   "irokez-cms/CVE-2009-4982.yaml": "625c070f14c3fc9893fe4c377bb810e5047f1c27a2700202785cdaf01c563602",
   "isc-bind/CVE-2017-3143.yaml": "0685f5901653efa9ba8d08570add72734486351952b966bbd05b488bf3850542",
   "iscripts-autohoster/CVE-2013-7190.yaml": "dd4f66c9fd5c370de0e2d6dd963e66807a2ecd7790c98cfbc27c68d379db0284",
