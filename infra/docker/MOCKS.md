@@ -5821,6 +5821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wiccle-web-builder-mock
 - wiccle-web-builder/CVE-2010-3208
 
+## wideimage-5519-mock
+- wideimage/CVE-2015-5519
+
 ## wificam-mock
 - wificam/CVE-2017-8225
 
