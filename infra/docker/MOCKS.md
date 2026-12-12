@@ -1493,6 +1493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## exposed-paths-mock
 - general/exposed-paths
 
+## expressionengine-mock
+- expressionengine/CVE-2009-1070
+
 ## extent-rbs-mock
 - extent-rbs/CVE-2000-1036
 
