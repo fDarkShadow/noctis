@@ -5387,6 +5387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zenworks-mobile-1082-mock
 - novell-zenworks-mobile/CVE-2013-1082
 
+## zeroblog-mock
+- zeroblog/CVE-2005-3264
+
 ## zeroboard-mock
 - zeroboard/zeroboard-4-1pl4-rfi-xss
 - zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities
