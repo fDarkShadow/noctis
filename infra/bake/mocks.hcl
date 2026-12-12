@@ -463,6 +463,7 @@ group "default" {
     "ds3-authserver-mock",
     "e-vision-cms-mock",
     "e-xoopport-mock",
+    "e107-2750-mock",
     "e107-3731-mock",
     "e107-mock",
     "ea-gbook-mock",
@@ -6074,6 +6075,15 @@ target "e-xoopport-mock" {
   context    = "../docker/e-xoopport-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/e-xoopport-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "e107-2750-mock" {
+  name       = "e107-2750-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/e107-2750-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/e107-2750-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
