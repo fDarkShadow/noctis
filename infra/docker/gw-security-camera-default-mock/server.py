@@ -5,6 +5,7 @@ GWSEC_CAM_MODE:
   vuln     Basic admin:888888 or admin:admin gets the OK status on /ISAPI/Security/userCheck
   patched  every Basic login is refused (401)
   echo     honeypot: the OK status is served to everyone
+  anybasic honeypot: any Basic login is accepted, requests without one are refused
 """
 import base64
 import os
@@ -35,13 +36,15 @@ class Handler(BaseHTTPRequestHandler):
         if not a.startswith("Basic "):
             return False
         try:
+            if MODE == "anybasic":
+                return True
             return base64.b64decode(a[6:]).decode() in ("admin:888888", "admin:admin")
         except Exception:
             return False
 
     def do_GET(self):
         if self.path == "/ISAPI/Security/userCheck":
-            if MODE == "echo" or (MODE == "vuln" and self._authed()):
+            if MODE == "echo" or (MODE in ("vuln", "anybasic") and self._authed()):
                 return self._send(200, OK)
             return self._send(401, "<error>Unauthorized</error>", {"WWW-Authenticate": 'Basic realm="IPCamera"'})
         self._send(404, "Not found")
