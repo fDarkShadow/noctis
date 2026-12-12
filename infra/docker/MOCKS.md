@@ -4517,6 +4517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pie-register-7377-mock
 - wordpress/CVE-2015-7377
 
+## pineapp-ldapsyncnow-mock
+- pineapp/pineapp-ldapsyncnow-rce
+
 ## pineapp-mock
 - pineapp/CVE-2013-6827
 
