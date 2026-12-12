@@ -1055,6 +1055,7 @@ group "default" {
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
+    "modula-9003-mock",
     "modx-8992-mock",
     "modx-mock",
     "moinmoin-mock",
@@ -1591,6 +1592,7 @@ group "default" {
     "siemens-ip-camera-mock",
     "siemens-scalance-mock",
     "sierra-aleos-6479-mock",
+    "siestta-1711-mock",
     "siestta-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
@@ -1733,6 +1735,7 @@ group "default" {
     "tangocms-mock",
     "tapestry-mock",
     "taskfreak-mock",
+    "tautulli-21031-mock",
     "tautulli-mock",
     "tbk-dvr-mock",
     "tcexam-mock",
@@ -11570,6 +11573,15 @@ target "mobileiron-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "modula-9003-mock" {
+  name       = "modula-9003-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modula-9003-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modula-9003-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "modx-8992-mock" {
   name       = "modx-8992-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16357,6 +16369,15 @@ target "sierra-aleos-6479-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "siestta-1711-mock" {
+  name       = "siestta-1711-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siestta-1711-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siestta-1711-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "siestta-mock" {
   name       = "siestta-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17621,6 +17642,15 @@ target "taskfreak-mock" {
   context    = "../docker/taskfreak-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/taskfreak-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tautulli-21031-mock" {
+  name       = "tautulli-21031-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tautulli-21031-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tautulli-21031-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
