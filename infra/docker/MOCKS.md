@@ -3872,6 +3872,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-3646-mock
 - phpmyadmin/CVE-2011-3646
 
+## phpmyadmin-4064-mock
+- phpmyadmin/CVE-2011-4064
+
 ## phpmyadmin-4219-mock
 - phpmyadmin/CVE-2012-4219
 
@@ -4214,6 +4217,8 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2011-0009
 - request-tracker/CVE-2011-1685
 - request-tracker/CVE-2011-1686
+- request-tracker/CVE-2011-1688
+- request-tracker/CVE-2011-1690
 
 ## resin-0281-mock
 - resin/CVE-2004-0281
@@ -4368,6 +4373,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sendmail/CVE-1999-0145
 - sendmail/sendmail-mail-relay
 
+## seo-panel-4331-mock
+- seo-panel/CVE-2010-4331
+
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
 
@@ -4417,6 +4425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sglmerchant-mock
 - sglmerchant/CVE-2001-1019
+
+## sgx-sp-3926-mock
+- sgx-sp/CVE-2010-3926
 
 ## shareaza-mock
 - shareaza/CVE-2008-7164
@@ -4869,6 +4880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tematres-mock
 - tematres/tematres-xss-sqli
 
+## tembria-3684-mock
+- tembria/CVE-2011-3684
+
 ## terramaster-13329-mock
 - terramaster/terramaster-tos-logtable-rce
 
@@ -4931,6 +4945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tikiwiki-4454-mock
 - tikiwiki/tiki-url-xss
+
+## tikiwiki-4551-mock
+- tikiwiki/CVE-2011-4551
 
 ## tikiwiki-4602-mock
 - tikiwiki/CVE-2006-4602
@@ -5631,6 +5648,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-3822-mock
 - xoops/CVE-2011-3822
+
+## xoops-4565-mock
+- xoops/CVE-2011-4565
 
 ## xoops-celepar-mock
 - xoops/CVE-2009-4698
