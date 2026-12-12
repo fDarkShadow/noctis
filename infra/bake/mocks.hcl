@@ -1227,6 +1227,7 @@ group "default" {
     "opensso-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
+    "openwebmail-0445-mock",
     "openwebmail-mock",
     "openx-mock",
     "opmanager-7864-mock",
@@ -13059,6 +13060,15 @@ target "openvas-administrator-mock" {
   context    = "../docker/openvas-administrator-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openvas-administrator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openwebmail-0445-mock" {
+  name       = "openwebmail-0445-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openwebmail-0445-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openwebmail-0445-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
