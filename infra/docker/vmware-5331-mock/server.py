@@ -4,7 +4,7 @@
 VMW_MODE:
   vuln     "GET /?<q>" answers a 303 whose Location copies the DECODED query (CR/LF included)
   patched  the query is copied still percent-encoded
-  echo     honeypot: answers 200 with the decoded request line in the body
+  echo     honeypot: answers 303 with the decoded request line in the BODY only
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -26,7 +26,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if MODE == "echo":
             body = unquote(self.path).encode("latin-1", "replace")
-            self._raw("HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\nContent-Length: %d\r\n\r\n" % len(body), body)
+            self._raw("HTTP/1.0 303 See Other\r\nLocation: /ui/\r\nContent-Length: %d\r\n\r\n" % len(body), body)
         elif self.path.startswith("/?"):
             q = unquote(self.path[2:]) if MODE == "vuln" else self.path[2:]
             self._raw("HTTP/1.0 303 See Other\r\nLocation: /ui/?%s\r\nContent-Length: 0\r\n\r\n" % q)
