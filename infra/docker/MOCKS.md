@@ -1150,6 +1150,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - diy-cms/CVE-2010-3206
 
 ## dl-stats-mock
+- dl-stats/CVE-2010-1497
 - dl-stats/CVE-2010-1498
 
 ## dlguard-5115-mock
@@ -3983,6 +3984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
 
+## pivotx-0772-mock
+- pivotx/CVE-2011-0772
+
 ## pivotx-mock
 - pivotx/CVE-2015-5456
 - pivotx/pivotx-file-upload-session-fixation
@@ -4207,6 +4211,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
+- request-tracker/CVE-2011-0009
 - request-tracker/CVE-2011-1685
 - request-tracker/CVE-2011-1686
 
@@ -4748,6 +4753,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## surgeldap-mock
 - surgeldap/CVE-2004-2253
+
+## surgemail-3201-mock
+- surgemail/CVE-2010-3201
 
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130

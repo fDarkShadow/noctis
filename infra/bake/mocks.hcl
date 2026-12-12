@@ -1272,6 +1272,7 @@ group "default" {
     "phux-download-manager-mock",
     "pineapp-mock",
     "pirelli-age-mb-telnet-mock",
+    "pivotx-0772-mock",
     "pivotx-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
@@ -1515,6 +1516,7 @@ group "default" {
     "sunsolve-cd-mock",
     "superset-mock",
     "surgeldap-mock",
+    "surgemail-3201-mock",
     "suse-sdbsearch-mock",
     "sybase-easerver-mock",
     "symantec-epm-mock",
@@ -13207,6 +13209,15 @@ target "pirelli-age-mb-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pivotx-0772-mock" {
+  name       = "pivotx-0772-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pivotx-0772-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pivotx-0772-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pivotx-mock" {
   name       = "pivotx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15364,6 +15375,15 @@ target "surgeldap-mock" {
   context    = "../docker/surgeldap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/surgeldap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "surgemail-3201-mock" {
+  name       = "surgemail-3201-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/surgemail-3201-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/surgemail-3201-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
