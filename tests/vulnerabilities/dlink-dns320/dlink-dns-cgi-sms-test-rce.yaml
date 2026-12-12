@@ -1,0 +1,71 @@
+# D-Link DNS-320 / DNS-325 ShareCenter — unauthenticated command injection in system_mgr.cgi cgi_sms_test (Feb 2012)
+#
+# system_mgr.cgi of the DNS-320 and DNS-325 ShareCenter NAS runs the "command1" parameter of the cgi_sms_test command
+# in a shell without authentication and returns its output. No CVE is assigned.
+#
+# Detection (QoD 97, confirmed command execution): GET
+#   /cgi-bin/system_mgr.cgi?cmd=cgi_sms_test&command1=echo NOCTIS$((<a>+<b>))Z
+# (percent-encoded) with two random numbers; only a shell turns the arithmetic expansion into its sum, so the reply
+# must hold "NOCTIS<a+b>Z". A device that merely reflects (or strips) the raw parameter never produces the sum, and a
+# patched device rejects the request. The command is an inert echo: it reads no files and writes nothing, but it
+# does execute on the target, hence category rce + intrusive.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/dlink/gb_dns320_dns325_rce_vuln_feb12.nasl (GPL-2.0-only), which runs
+# "cat /etc/passwd" through the same parameter. Improvement over the NVT: a benign computed marker instead of a file read.
+uid: e84c4081-3c5a-48c5-940e-bc08d8d94182
+name: "D-Link DNS-320 / DNS-325 cgi_sms_test command injection"
+description: |
+  Detects the unauthenticated command injection in the cgi_sms_test command of /cgi-bin/system_mgr.cgi on D-Link
+  DNS-320 and DNS-325 ShareCenter devices, which passes the command1 parameter to a shell and returns its output.
+
+  The test sends command1 set to an inert echo of a marker followed by a shell arithmetic expansion of two random
+  numbers, and reports the vulnerability when the reply contains the computed sum, which only a shell evaluating the
+  parameter can produce. Nothing is read or written on the device.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [dlink, dns-320, dns-325, sharecenter, nas, command-injection, rce, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# References: OpenVAS/Greenbone NASL 2013/dlink/gb_dns320_dns325_rce_vuln_feb12.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let a = rand_int(1000, 9999);
+      let b = rand_int(1000, 9999);
+      #{ a: a, b: b, marker: "NOCTIS" + (a + b) + "Z" }
+    store_as: q
+
+  - id: init-inject
+    action: set_var
+    var_name: inject
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/system_mgr.cgi?cmd=cgi_sms_test&command1=echo%20NOCTIS%24%28%28{{q.a}}%2B{{q.b}}%29%29Z"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inject
+
+  - id: report
+    action: match
+    source: inject.body
+    pattern: "NOCTIS[0-9]+Z"
+    condition: 'inject.status == 200 && stridx(inject.body, q.marker) >= 0'
+    on_match:
+      finding:
+        title: "D-Link DNS-320 / DNS-325 cgi_sms_test command injection"
+        description: "system_mgr.cgi ran the command1 parameter of cgi_sms_test in a shell without authentication: an echo carrying a shell arithmetic expansion of two random numbers returned their sum in the reply, so an attacker can run arbitrary commands on the device."
+        remediation: "Apply the vendor firmware update for the DNS-320 / DNS-325, or retire the device if it is end of life, and never expose the web interface to untrusted networks."
+        confidence_delta: 0.67
+        qod: 97
+        evidence: "GET /cgi-bin/system_mgr.cgi?cmd=cgi_sms_test with an echo of a shell arithmetic expansion returned the computed marker {{q.marker}}"
+      stop: true
