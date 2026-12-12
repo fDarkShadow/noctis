@@ -5105,6 +5105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-sma1000-mock
 - sonicwall-sma1000/CVE-2025-23006
 
+## sonicwall-soho-1006-mock
+- sonicwall-soho/CVE-2005-1006
+
 ## sonicwall-sonicos-3447-mock
 - sonicwall-sonicos/CVE-2015-3447
 
