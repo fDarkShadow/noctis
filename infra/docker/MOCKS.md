@@ -147,6 +147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ajaxportal-mock
 - ajaxportal/CVE-2009-1509
 
+## ajenti-4301-mock
+- ajenti/CVE-2014-4301
+
 ## aker-6037-mock
 - aker/CVE-2013-6037
 
@@ -1374,6 +1377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dotclear-mock
 - dotclear/CVE-2011-1584
 
+## dotcms-3484-mock
+- dotcms/CVE-2013-3484
+
 ## dotcms-mock
 - dotcms/CVE-2016-8902
 
@@ -1702,6 +1708,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fex-0869-mock
 - fex/CVE-2012-0869
 
+## fex-3875-mock
+- fex/fex-rup-akey-xss
+
 ## fiberhome-15647-mock
 - fiberhome-routers/CVE-2017-15647
 
@@ -1891,6 +1900,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gallo-mock
 - gallo/CVE-2010-1737
 
+## ganglia-0275-mock
+- ganglia/CVE-2013-0275
+
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
 
@@ -1926,6 +1938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gestioip-mock
 - gestioip/CVE-2013-10039
+
+## getsimple-6621-mock
+- getsimple/CVE-2012-6621
 
 ## gforge-mock
 - gforge/CVE-2008-6189
@@ -2033,6 +2048,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
+
+## ham3d-4302-mock
+- ham3d-shop-engine/CVE-2014-4302
 
 ## hassan-shopping-cart-mock
 - hassan-shopping-cart/CVE-2001-0985
@@ -2278,6 +2296,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## interspire-iem-mock
 - interspire-iem/CVE-2017-14322
+
+## interworx-2035-mock
+- interworx/CVE-2014-2035
 
 ## invision-power-board-1785-mock
 - invision-power-board/CVE-2004-1785
@@ -2794,6 +2815,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
+
+## lyris-5188-mock
+- lyris-listmanager/CVE-2014-5188
 
 ## machform-mock
 - machform/CVE-2018-6410
@@ -3473,6 +3497,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ocs-inventory-mock
 - ocs-inventory/CVE-2009-2166
+
+## octavocms-4331-mock
+- octavocms/CVE-2014-4331
 
 ## ofbiz-0432-mock
 - ofbiz/CVE-2010-0432
