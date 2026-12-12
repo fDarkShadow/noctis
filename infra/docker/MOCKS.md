@@ -2626,6 +2626,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## limewire-mock
 - limewire/limewire-gnutella-res-file-access
 
+## limny-5343-mock
+- limny/CVE-2012-5343
+
 ## limny-mock
 - limny/CVE-2011-5210
 
@@ -3765,12 +3768,18 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
 
+## php-address-book-2903-mock
+- php-address-book/CVE-2012-2903
+
 ## php-address-book-mock
 - php-address-book/CVE-2009-2608
 
 ## php-bible-search-mock
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
+
+## php-booking-calendar-5045-mock
+- php-booking-calendar/CVE-2011-5045
 
 ## php-calendar-mock
 - php-calendar/CVE-2009-3702
@@ -3807,6 +3816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-inventory-mock
 - php-inventory/CVE-2009-4597
+
+## php-microcms-3481-mock
+- php-microcms/CVE-2010-3481
 
 ## php-microcms-mock
 - php-microcms/CVE-2010-3480
@@ -3916,6 +3928,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmoadmin-mock
 - phpmoadmin/CVE-2015-2208
+
+## phpmyadmin-1902-mock
+- phpmyadmin/CVE-2012-1902
+
+## phpmyadmin-1941-mock
+- phpmyadmin/CVE-2011-1941
 
 ## phpmyadmin-2038-mock
 - phpmyadmin/CVE-2016-2038
@@ -4439,6 +4457,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sendmail/CVE-1999-0145
 - sendmail/sendmail-mail-relay
 
+## sentinel-6534-mock
+- novell-sentinel/CVE-2012-6534
+
 ## seo-panel-4331-mock
 - seo-panel/CVE-2010-4331
 
@@ -4528,6 +4549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-search-mock
 - simple-search/CVE-2009-4866
 
+## simplegroupware-1028-mock
+- simplegroupware/CVE-2012-1028
+
 ## simplehelp-mock
 - simplehelp/CVE-2024-57727
 - simplehelp/CVE-2026-48558
@@ -4543,6 +4567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sinecms-mock
 - sinecms/CVE-2008-7163
+
+## sit-2235-mock
+- support-incident-tracker/CVE-2012-2235
 
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
@@ -5260,6 +5287,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## versa-concerto-mock
 - versa-concerto/CVE-2025-34026
+
+## vertrigoserv-5102-mock
+- vertrigoserv/CVE-2012-5102
 
 ## vicidial-4468-mock
 - vicidial/CVE-2013-4468
