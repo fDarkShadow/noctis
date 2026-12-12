@@ -2210,6 +2210,7 @@ group "default" {
     "zimbra-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
+    "zkbiosecurity-tomcat-manager-mock",
     "zml-cgi-mock",
     "zoneminder-mock",
     "zookeeper-mock",
@@ -21976,6 +21977,15 @@ target "ziproxy-mock" {
   context    = "../docker/ziproxy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ziproxy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zkbiosecurity-tomcat-manager-mock" {
+  name       = "zkbiosecurity-tomcat-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zkbiosecurity-tomcat-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zkbiosecurity-tomcat-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
