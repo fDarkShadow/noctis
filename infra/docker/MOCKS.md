@@ -6249,6 +6249,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mycloud-9951-mock
 - wd-mycloud/CVE-2019-9951
 
+## wd-mycloud-dsdkproxy-mock
+- wd-mycloud/wd-mycloud-dsdkproxy-cmd-injection
+
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
 
