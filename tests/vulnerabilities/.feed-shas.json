@@ -1041,6 +1041,7 @@
   "linksys/CVE-2004-2508.yaml": "da3d9fb80b870ea119ca94258665c48fc3cf9dcf3aa820846be7be21e912e910",
   "linksys/CVE-2013-5122.yaml": "66ae87011aeee8eed3a62ffeea8ab41280c1fa23cc6574f211d2e611e4573e47",
   "linksys/CVE-2017-17411.yaml": "03025e288bbdb2d69154b7075293af7babb3cf4ec17f0301c8b433fada1c4887",
+  "linksys/linksys-wap610n-unauth-root-shell.yaml": "2be259f45b095e7fa7bbba96c3088456d9211b5331f0fbe4352ed9999a2214e6",
   "litespeed/CVE-2010-2333.yaml": "0d743ff466d54f1729b3d0f967033f6fdbe2ebabca6a74ea615cb9e24e80cfb3",
   "littlephpgallery/CVE-2010-4406.yaml": "3b1fc0608eb34dd8dcd7533e8ca7a62ea5b52e15ef9d5c820617ac8b4d06f291",
   "livelycart/CVE-2015-5148.yaml": "b6ed84c1fa6ba56ad301906b42a80ce756ed30409a11974ec428faca7e7cd9b8",
