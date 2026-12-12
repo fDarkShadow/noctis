@@ -1585,6 +1585,7 @@ group "default" {
     "rconfig-sqli-mock",
     "realty-web-base-mock",
     "redaxscript-mock",
+    "reddoxx-traversal-mock",
     "redis-mock",
     "refbase-mock",
     "regresshion-mock",
@@ -16409,6 +16410,15 @@ target "redaxscript-mock" {
   context    = "../docker/redaxscript-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/redaxscript-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reddoxx-traversal-mock" {
+  name       = "reddoxx-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reddoxx-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reddoxx-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

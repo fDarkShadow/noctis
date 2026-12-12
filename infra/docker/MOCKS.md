@@ -4944,6 +4944,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - redaxscript/CVE-2011-5314
 - redaxscript/CVE-2015-1518
 
+## reddoxx-traversal-mock
+- reddoxx/reddoxx-download-file-read
+
 ## redis-mock
 - general/redis-unauthenticated
 - redis/CVE-2016-8339
