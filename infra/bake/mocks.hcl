@@ -1002,6 +1002,7 @@ group "default" {
     "mediawiki-1765-mock",
     "mediawiki-2244-mock",
     "mediawiki-2698-mock",
+    "mediawiki-2788-mock",
     "mediawiki-2933-mock",
     "mediawiki-4302-mock",
     "mediawiki-9276-mock",
@@ -1712,6 +1713,7 @@ group "default" {
     "sybase-easerver-mock",
     "symantec-epm-mock",
     "symantec-message-filter-mock",
+    "symantec-mg-5312-mock",
     "symantec-sepm-mock",
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
@@ -11090,6 +11092,15 @@ target "mediawiki-2698-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mediawiki-2788-mock" {
+  name       = "mediawiki-2788-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediawiki-2788-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediawiki-2788-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mediawiki-2933-mock" {
   name       = "mediawiki-2933-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17426,6 +17437,15 @@ target "symantec-message-filter-mock" {
   context    = "../docker/symantec-message-filter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symantec-message-filter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "symantec-mg-5312-mock" {
+  name       = "symantec-mg-5312-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/symantec-mg-5312-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/symantec-mg-5312-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

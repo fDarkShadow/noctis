@@ -3132,6 +3132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mediawiki-2698-mock
 - mediawiki/CVE-2012-2698
 
+## mediawiki-2788-mock
+- mediawiki/CVE-2010-2788
+
 ## mediawiki-2933-mock
 - mediawiki/CVE-2015-2933
 
@@ -4700,6 +4703,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - request-tracker/CVE-2011-1686
 - request-tracker/CVE-2011-1688
 - request-tracker/CVE-2011-1690
+- request-tracker/rt-pre-3-8-9
 
 ## reservo-5705-mock
 - reservo/CVE-2018-5705
@@ -5345,6 +5349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-message-filter-mock
 - symantec-message-filter/CVE-2012-0300
 
+## symantec-mg-5312-mock
+- symantec-messaging-gateway/CVE-2016-5312
+
 ## symantec-sepm-mock
 - symantec-sepm/CVE-2014-3437
 
@@ -5818,6 +5825,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - viewvc/CVE-2010-0736
 
 ## viewvc-mock
+- viewvc/CVE-2010-0132
 - viewvc/viewvc-per-root-authz-bypass
 
 ## vigorconnect-mock
