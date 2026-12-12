@@ -1304,6 +1304,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-1960-mock
 - dokuwiki/CVE-2009-1960
 
+## dokuwiki-2129-mock
+- dokuwiki/CVE-2012-2129
+
 ## dokuwiki-3727-mock
 - dokuwiki/CVE-2011-3727
 
@@ -5517,6 +5520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2014-8363
 - wordpress/CVE-2014-8364
 
+## wordpress-wptouch-4779-mock
+- wordpress/CVE-2010-4779
+
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954
 
@@ -5587,6 +5593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-photoracer-mock
 - wordpress/CVE-2009-2122
+
+## wp-rss-feed-reader-0740-mock
+- wordpress/CVE-2011-0740
 
 ## wp-safe-search-4518-mock
 - wordpress/CVE-2010-4518
@@ -5698,6 +5707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xrms-mock
 - xrms/CVE-2008-3664
+
+## xwiki-4640-mock
+- xwiki/CVE-2010-4640
 
 ## xwiki-mock
 - xwiki/CVE-2025-24893
