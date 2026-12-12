@@ -5114,6 +5114,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## santafox-mock
 - santafox/CVE-2010-3463
 
+## sanyo-camera-mock
+- sanyo/default-credentials
+
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
 - sap-netweaver/webdynpro-unauth-user-disclosure
