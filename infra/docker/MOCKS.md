@@ -1894,6 +1894,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goanywhere-mock
 - goanywhere/CVE-2024-0204
 
+## gollem-3447-mock
+- horde/CVE-2010-3447
+
 ## google-doc-embedder-4915-mock
 - wordpress/CVE-2012-4915
 

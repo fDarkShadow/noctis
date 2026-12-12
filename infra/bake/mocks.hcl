@@ -598,6 +598,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "gollem-3447-mock",
     "google-doc-embedder-4915-mock",
     "gosmart-mock",
     "grafana-26148-mock",
@@ -7163,6 +7164,15 @@ target "goanywhere-mock" {
   context    = "../docker/goanywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goanywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gollem-3447-mock" {
+  name       = "gollem-3447-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gollem-3447-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gollem-3447-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
