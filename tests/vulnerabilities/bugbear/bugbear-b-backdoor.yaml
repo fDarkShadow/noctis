@@ -1,0 +1,171 @@
+# W32.Bugbear.B worm backdoor on TCP 1080 (no CVE)
+#
+# The variant B of the Bugbear worm listens on 1080/tcp, where it answers the single byte "p" with a binary blob
+# and ignores any other byte. Detection (QoD 70):
+#   1. Connect; the service must not send anything by itself (a greeting means another product).
+#   2. Send "p" (no line ending): the reply must be longer than 10 bytes (read again after a pause when it is late).
+#   3. Second connection: send "x"; the backdoor stays silent. A service that also answers "x" (error text, proxy
+#      replies) is not reported.
+# Nothing on the host is changed.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/bugbear_b_1080.nasl (GPL-2.0-only). Improvement over the NVT: a service
+# that talks first, or that is only silent after a late re-read, is handled, and the reply to "p" is kept out of the
+# evidence.
+uid: 8d2e6b14-3a97-4c05-b1f8-6e7a40d9c352
+name: "W32.Bugbear.B worm backdoor on port 1080"
+description: |
+  The W32.Bugbear.B mass-mailing worm opens a backdoor on TCP port 1080 of infected Windows hosts, which answers a
+  one-letter command with a binary reply and ignores everything else.
+
+  The check connects to port 1080, makes sure the service does not talk first, sends the single byte p and requires a
+  reply longer than 10 bytes. A second connection then sends the byte x, which the backdoor ignores: a service that
+  answers it too is not reported. Nothing on the host is changed and the reply is not kept.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [bugbear, worm, malware, backdoor, windows]
+services: [socks]
+ports: [1080]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, banner: ""}
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {response: ""}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {response: ""}
+
+  - id: init-ctl-conn
+    action: set_var
+    var_name: ctl_conn
+    var_value: {connected: false, banner: ""}
+
+  - id: init-c1
+    action: set_var
+    var_name: c1
+    var_value: {response: ""}
+
+  - id: init-c2
+    action: set_var
+    var_name: c2
+    var_value: {response: ""}
+
+  - id: open
+    action: tcp_open
+    handle: bb
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 3
+    store_as: conn
+
+  - id: gate
+    action: script
+    code: |
+      let g = if type_of(conn.banner) == "string" { conn.banner } else { "" };
+      #{ ok: conn.connected && g.len() == 0 }
+    store_as: gate
+
+  - id: send-p
+    action: tcp_send
+    handle: bb
+    condition: "gate.ok"
+    send: "p"
+    timeout_secs: 5
+    store_as: r1
+
+  - id: late-wait
+    action: sleep
+    condition: "gate.ok && !(type_of(r1.response) == \"string\" && r1.response.len() > 10)"
+    duration_ms: 2000
+
+  - id: late-read
+    action: tcp_send
+    handle: bb
+    condition: "gate.ok && !(type_of(r1.response) == \"string\" && r1.response.len() > 10)"
+    send: ""
+    timeout_secs: 5
+    store_as: r2
+
+  - id: close
+    action: tcp_close
+    handle: bb
+
+  - id: probe
+    action: script
+    code: |
+      let n = 0;
+      for r in [r1, r2] {
+        if type_of(r.response) == "string" { n += r.response.len(); }
+      }
+      #{ hit: gate.ok && n > 10 }
+    store_as: pr
+
+  - id: ctl-open
+    action: tcp_open
+    handle: ctl
+    port: "{{port}}"
+    condition: "pr.hit"
+    read_banner: false
+    timeout_secs: 5
+    store_as: ctl_conn
+
+  - id: ctl-send
+    action: tcp_send
+    handle: ctl
+    condition: "pr.hit && ctl_conn.connected == true"
+    send: "x"
+    timeout_secs: 3
+    store_as: c1
+
+  - id: ctl-wait
+    action: sleep
+    condition: "pr.hit && ctl_conn.connected == true && !(type_of(c1.response) == \"string\" && c1.response.len() > 0)"
+    duration_ms: 2000
+
+  - id: ctl-late
+    action: tcp_send
+    handle: ctl
+    condition: "pr.hit && ctl_conn.connected == true && !(type_of(c1.response) == \"string\" && c1.response.len() > 0)"
+    send: ""
+    timeout_secs: 3
+    store_as: c2
+
+  - id: ctl-close
+    action: tcp_close
+    handle: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let n = 0;
+      for r in [c1, c2] {
+        if type_of(r.response) == "string" { n += r.response.len(); }
+      }
+      #{ ok: pr.hit && ctl_conn.connected && n == 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "W32.Bugbear.B worm backdoor on port {{port}}"
+        description: "The service on this port did not speak first, answered the single byte p with more than 10 bytes and stayed silent for the byte x, the behaviour of the backdoor of the W32.Bugbear.B worm, which lets anyone on the network read data from the machine."
+        remediation: "Isolate the host, remove the worm with an up-to-date antivirus tool, change the passwords typed on it and close open Windows shares."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "no greeting; reply to 'p' longer than 10 bytes; no reply to 'x' (reply body withheld)"
+      stop: true

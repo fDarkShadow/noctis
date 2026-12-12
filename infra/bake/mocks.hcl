@@ -214,6 +214,7 @@ group "default" {
     "bscw-mock",
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
+    "bugbear-b-1080-mock",
     "bugbear-mock",
     "bugtracker-net-mock",
     "bugzilla-mock",
@@ -1211,6 +1212,7 @@ group "default" {
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
+    "netgear-dgnd3700-mock",
     "netgear-gs108e-mock",
     "netgear-gs108t-mock",
     "netgear-gs110tp-mock",
@@ -2020,6 +2022,7 @@ group "default" {
     "vmware-3733-mock",
     "vmware-5331-mock",
     "vnc-mock",
+    "vpasswd-cgi-mock",
     "vsftpd-mock",
     "vtiger-4670-mock",
     "vtiger-crm-2269-mock",
@@ -4200,6 +4203,15 @@ target "buffalo-linkstation-mock" {
   context    = "../docker/buffalo-linkstation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/buffalo-linkstation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bugbear-b-1080-mock" {
+  name       = "bugbear-b-1080-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugbear-b-1080-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugbear-b-1080-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13115,6 +13127,15 @@ target "netgear-dgn2200-currentsetting-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netgear-dgnd3700-mock" {
+  name       = "netgear-dgnd3700-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-dgnd3700-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-dgnd3700-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netgear-gs108e-mock" {
   name       = "netgear-gs108e-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20341,6 +20362,15 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "vpasswd-cgi-mock" {
+  name       = "vpasswd-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vpasswd-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vpasswd-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vsftpd-mock" {
