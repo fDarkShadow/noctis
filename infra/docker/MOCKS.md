@@ -3754,6 +3754,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
 
+## phpshop-mock
+- phpshop/CVE-2009-4570
+
 ## phpsurveyor-2398-mock
 - phpsurveyor/CVE-2005-2398
 
