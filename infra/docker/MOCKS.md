@@ -535,6 +535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beanshell-http-mock
 - beanshell/beanshell-remote-session-http
 
+## beanshell-server-mock
+- beanshell/beanshell-remote-server-rce
+
 ## beanshell-telnet-mock
 - beanshell/beanshell-remote-shell-telnet
 

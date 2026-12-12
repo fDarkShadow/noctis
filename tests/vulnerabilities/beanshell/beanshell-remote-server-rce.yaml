@@ -1,0 +1,99 @@
+# BeanShell remote server mode — unauthenticated script console on TCP 1337 (no CVE)
+#
+# A BeanShell interpreter started in remote server mode (bsh.Interpreter server, default
+# port 1337) gives every client that connects a "bsh % " prompt and evaluates what it types as
+# Java / BeanShell code, with the privileges of the Java process.
+#
+# Detection (QoD 97):
+#   1. Connect and read the greeting: it must hold the "bsh %" prompt.
+#   2. Send the statement  print("NOCTIS" + (a+b));  (two random numbers). The reply must
+#      contain NOCTIS<a+b>: the sum never appears in what we send, so only an interpreter
+#      that evaluated the statement can print it. Nothing runs on the host and nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/patniemeyer/gb_beanshell_rce_telnet.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.108445, GPL-2.0-only). The original runs operating system commands
+# with exec("..."); this feed evaluates a computed print statement, which proves the same
+# unauthenticated code evaluation without starting a process.
+uid: 7ce8c5b3-6339-45e0-aadc-379121e70337
+name: "BeanShell remote server mode unauthenticated code execution"
+description: |
+  A BeanShell interpreter running in remote server mode accepts connections without
+  authentication and evaluates the BeanShell / Java statements it receives, so any client that can
+  reach the port can run code as the Java process.
+
+  This check connects to the port (default 1337), requires the "bsh %" prompt, sends a print
+  statement that outputs the sum of two random numbers and reports the vulnerability when the
+  sum is returned, which only an evaluating interpreter can produce. No operating system command
+  is run.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [beanshell, java, remote-console, rce, unauthenticated, intrusive]
+services: [beanshell, waste]
+ports: [1337]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2018/patniemeyer/gb_beanshell_rce_telnet.nasl (GPL-2.0-only)
+  - "https://github.com/beanshell/beanshell"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let a = rand_int(100000, 999999);
+      let b = rand_int(100000, 999999);
+      #{ cmd: "print(\"NOCTIS\" + (" + a + "+" + b + "));\n", marker: "NOCTIS" + (a + b) }
+    store_as: q
+
+  - id: init-conn
+    action: set_var
+    var_name: conn
+    var_value: {connected: false, banner: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {response: ""}
+
+  - id: open
+    action: tcp_open
+    handle: bsh
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    store_as: conn
+
+  - id: run
+    action: tcp_send
+    handle: bsh
+    condition: 'conn.connected == true && type_of(conn.banner) == "string" && stridx(conn.banner, "bsh %") >= 0'
+    send: "{{q.cmd}}"
+    timeout_secs: 5
+    store_as: r
+
+  - id: close
+    action: tcp_close
+    handle: bsh
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(r.response) == "string" { r.response } else { "" };
+      if stridx(b, q.marker) >= 0 { "BSHRCE" } else { "none" }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v
+    pattern: "^BSHRCE$"
+    on_match:
+      finding:
+        title: "BeanShell remote server mode unauthenticated code execution"
+        description: "The service on port {{port}} showed a BeanShell prompt and evaluated a print statement sent without any login, returning the computed marker {{q.marker}}. Any client that can reach the port can run code as the Java process."
+        remediation: "Do not run BeanShell in remote server mode on a reachable interface; bind it to localhost or remove it, and firewall the port."
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "Port {{port}}: after the bsh % prompt, print(\"NOCTIS\" + (a+b)) returned {{q.marker}}"
+      stop: true
