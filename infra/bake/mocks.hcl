@@ -8,6 +8,7 @@ group "default" {
     "3com-nbx-1977-mock",
     "4images-mock",
     "a-blog-mock",
+    "a2billing-entity-backup-mock",
     "a4desk-event-calendar-mock",
     "aardvark-topsites-4097-mock",
     "aardvark-topsites-mock",
@@ -2300,6 +2301,15 @@ target "a-blog-mock" {
   context    = "../docker/a-blog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/a-blog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "a2billing-entity-backup-mock" {
+  name       = "a2billing-entity-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/a2billing-entity-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/a2billing-entity-backup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

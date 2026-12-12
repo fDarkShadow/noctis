@@ -1,0 +1,97 @@
+# A2Billing (all versions) — database backup script A2B_entity_backup.php (no CVE)
+#
+# A2Billing's admin/Public/A2B_entity_backup.php can be made to write a database dump into the web root
+# (form_action=add&path=<name>.sql), which is then downloadable; all versions are affected. The original check
+# triggers that dump. Writing the whole database into the web root cannot be undone by a scanner, so this feed does
+# not trigger it and only fingerprints the product (QoD 70).
+#
+# Detection (QoD 70): per install folder (/admin/Public, /a2billing/admin/Public, /Public, web root), GET
+# <dir>/A2B_entity_backup.php (no parameters, read-only) must answer 401 with a "Location: PP_error.php?c=accessdenied"
+# header — the access-denied reply that script gives without an administrator session, which is specific to
+# A2Billing — and the same reply must NOT come from a nonexistent script name in the same folder, so catch-all
+# servers answering everything this way are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_a2billing_rce.nasl (GPL-2.0-only).
+uid: 4adc7379-e793-4fe7-bdaa-ad27e47300a9
+name: "A2Billing installation with database backup script (fingerprint)"
+description: |
+  Detects an A2Billing installation, whose A2B_entity_backup.php script can be made to write a database dump into the
+  web root (all versions are affected), by requesting the script without parameters and recognising its
+  access-denied reply.
+
+  The test requests A2B_entity_backup.php under the usual admin folders and reports the host when the reply is
+  401 with a Location header to PP_error.php?c=accessdenied. A second request for a script name that does not exist
+  in the same folder must not produce that reply, so catch-all servers are not reported. Nothing is written to the
+  target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [a2billing, voip, billing, backup, database-dump]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# References: OpenVAS/Greenbone NASL 2017/gb_a2billing_rce.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, headers: {}}
+    loop:
+      over: ["/admin/Public", "/a2billing/admin/Public", "/Public", ""]
+      var: adir
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/A2B_entity_backup.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let l = if type_of(probe.headers["location"]) == "string" { probe.headers["location"] } else { "" };
+      #{ hit: probe.status == 401 && stridx(l, "PP_error.php?c=accessdenied") >= 0 }
+    store_as: res
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/noctis_none_entity.php"
+    condition: "res.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let cl = if type_of(ctl.headers["location"]) == "string" { ctl.headers["location"] } else { "" };
+      if res.hit && ctl.status > 0 && stridx(cl, "PP_error.php") < 0 { "A2BILLINGBACKUP" } else { "none" }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v
+    pattern: "^A2BILLINGBACKUP$"
+    on_match:
+      finding:
+        title: "A2Billing installation with database backup script (fingerprint)"
+        description: "A2Billing's A2B_entity_backup.php answered with its access-denied reply, so A2Billing is installed with the backup script that, according to the public advisory, can be made to write a database dump into the web root. Versions are not checked and the dump itself was not triggered."
+        remediation: "Restrict the A2Billing admin folder to trusted networks, remove A2B_entity_backup.php if backups are not needed, delete any *.sql files from the web root and update to a release that fixes the access check."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{adir}}/A2B_entity_backup.php answered 401 with Location PP_error.php?c=accessdenied, which a nonexistent script in the same folder did not"
+      stop: true
