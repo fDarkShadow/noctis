@@ -1236,6 +1236,7 @@ group "default" {
     "phpmyadmin-2044-mock",
     "phpmyadmin-2505-mock",
     "phpmyadmin-3646-mock",
+    "phpmyadmin-4064-mock",
     "phpmyadmin-4219-mock",
     "phpmyadmin-4480-mock",
     "phpmyadmin-4481-mock",
@@ -1273,6 +1274,7 @@ group "default" {
     "pineapp-mock",
     "pirelli-age-mb-telnet-mock",
     "pivotx-0772-mock",
+    "pivotx-0773-mock",
     "pivotx-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
@@ -1391,6 +1393,7 @@ group "default" {
     "selena-sol-guestbook-mock",
     "sendcard-mock",
     "sendmail-mock",
+    "seo-panel-4331-mock",
     "seowonintech-mock",
     "seportal-mock",
     "serendipity-2762-mock",
@@ -1407,6 +1410,7 @@ group "default" {
     "sgallery-mock",
     "sgdynamo-mock",
     "sglmerchant-mock",
+    "sgx-sp-3926-mock",
     "shareaza-mock",
     "shellshock-mock",
     "shopplus-mock",
@@ -1550,6 +1554,7 @@ group "default" {
     "telestar-radio-mock",
     "telnet-mock",
     "tematres-mock",
+    "tembria-3684-mock",
     "terramaster-13329-mock",
     "terramaster-15568-mock",
     "terramaster-18385-mock",
@@ -1570,6 +1575,8 @@ group "default" {
     "tikiwiki-1204-mock",
     "tikiwiki-34111-mock",
     "tikiwiki-34113-mock",
+    "tikiwiki-4454-mock",
+    "tikiwiki-4551-mock",
     "tikiwiki-4602-mock",
     "timthumb-mock",
     "tinx-cms-mock",
@@ -1610,6 +1617,7 @@ group "default" {
     "tutos-mock",
     "tvt-dvr-mock",
     "twiki-1838-mock",
+    "twiki-3010-mock",
     "twiki-3841-mock",
     "twiki-mock",
     "twonky-7171-mock",
@@ -1796,6 +1804,7 @@ group "default" {
     "xm-events-diary-mock",
     "xoda-mock",
     "xoops-3822-mock",
+    "xoops-4565-mock",
     "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
@@ -12886,6 +12895,15 @@ target "phpmyadmin-3646-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyadmin-4064-mock" {
+  name       = "phpmyadmin-4064-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-4064-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-4064-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyadmin-4219-mock" {
   name       = "phpmyadmin-4219-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13215,6 +13233,15 @@ target "pivotx-0772-mock" {
   context    = "../docker/pivotx-0772-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pivotx-0772-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pivotx-0773-mock" {
+  name       = "pivotx-0773-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pivotx-0773-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pivotx-0773-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14266,6 +14293,15 @@ target "sendmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "seo-panel-4331-mock" {
+  name       = "seo-panel-4331-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seo-panel-4331-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seo-panel-4331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "seowonintech-mock" {
   name       = "seowonintech-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14405,6 +14441,15 @@ target "sglmerchant-mock" {
   context    = "../docker/sglmerchant-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sglmerchant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sgx-sp-3926-mock" {
+  name       = "sgx-sp-3926-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sgx-sp-3926-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sgx-sp-3926-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15681,6 +15726,15 @@ target "tematres-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tembria-3684-mock" {
+  name       = "tembria-3684-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tembria-3684-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tembria-3684-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "terramaster-13329-mock" {
   name       = "terramaster-13329-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15857,6 +15911,24 @@ target "tikiwiki-34113-mock" {
   context    = "../docker/tikiwiki-34113-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-34113-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tikiwiki-4454-mock" {
+  name       = "tikiwiki-4454-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-4454-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-4454-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tikiwiki-4551-mock" {
+  name       = "tikiwiki-4551-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-4551-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-4551-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16217,6 +16289,15 @@ target "twiki-1838-mock" {
   context    = "../docker/twiki-1838-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twiki-1838-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twiki-3010-mock" {
+  name       = "twiki-3010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-3010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-3010-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17883,6 +17964,15 @@ target "xoops-3822-mock" {
   context    = "../docker/xoops-3822-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-3822-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xoops-4565-mock" {
+  name       = "xoops-4565-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xoops-4565-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xoops-4565-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
