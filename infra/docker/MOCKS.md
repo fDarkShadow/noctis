@@ -5603,6 +5603,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tcexam-mock
 - tcexam/CVE-2010-2153
 
+## tcpbx-lang-mock
+- tcpbx/tcpbx-lang-cookie-lfi
+
 ## tcpdb-mock
 - tcpdb/CVE-2009-1670
 
