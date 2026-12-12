@@ -1448,6 +1448,7 @@ group "default" {
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
     "simple-search-mock",
+    "simplegroupware-1028-mock",
     "simplehelp-mock",
     "simplehrm-mock",
     "simpleid-mock",
@@ -14823,6 +14824,15 @@ target "simple-search-mock" {
   context    = "../docker/simple-search-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simplegroupware-1028-mock" {
+  name       = "simplegroupware-1028-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simplegroupware-1028-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simplegroupware-1028-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
