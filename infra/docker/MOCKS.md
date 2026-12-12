@@ -436,6 +436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## backupbuddy-mock
 - backupbuddy/CVE-2013-2741
 
+## backuppc-index-xss-mock
+- backuppc/backuppc-index-xss
+
 ## backwpup-5208-mock
 - wordpress/CVE-2011-5208
 
