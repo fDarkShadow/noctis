@@ -913,6 +913,7 @@ group "default" {
     "kayako-mock",
     "kentico-10068-mock",
     "kentico-mock",
+    "kerio-control-dologin-xss-mock",
     "kibana-mock",
     "kimai-mock",
     "kiwix-1032-mock",
@@ -10376,6 +10377,15 @@ target "kentico-mock" {
   context    = "../docker/kentico-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kentico-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kerio-control-dologin-xss-mock" {
+  name       = "kerio-control-dologin-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerio-control-dologin-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerio-control-dologin-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

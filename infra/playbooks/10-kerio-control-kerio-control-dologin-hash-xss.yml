@@ -1,0 +1,10 @@
+---
+- name: "kerio-control-dologin-hash-xss — Kerio Control dologin.php hash parameter XSS"
+  hosts: kerio_control_dologin_xss
+  gather_facts: false
+  vars:
+    cve_id: "kerio-control-dologin-hash-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kerio-control/kerio-control-dologin-hash-xss.yaml"
+  roles:
+    - common_docker
