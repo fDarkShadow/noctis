@@ -2216,6 +2216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibm-sametime-1106-mock
 - ibm-sametime/CVE-2011-1106
 
+## ibm-sametime-4747-mock
+- ibm-sametime/CVE-2014-4747
+
 ## ibm-symphony-mock
 - ibm-platform-symphony/CVE-2013-5400
 
@@ -2554,6 +2557,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-mock
 - joomla/CVE-2023-23752
 
+## joomla-multicalendar-5953-mock
+- joomla/CVE-2013-5953
+
 ## joomla-session-rce-mock
 - joomla/CVE-2015-8562
 
@@ -2761,6 +2767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## livezilla-6224-mock
 - livezilla/livezilla-mobile-translation-xss
 
+## livezilla-7033-mock
+- livezilla/CVE-2013-7033
+
 ## livezilla-mock
 - livezilla/CVE-2013-7034
 
@@ -2948,6 +2957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mediahouse-statistics-server-mock
 - mediahouse-statistics-server/CVE-2000-0776
+
+## mediatrix-1612-mock
+- mediatrix/CVE-2014-1612
 
 ## mediawiki-1765-mock
 - mediawiki/CVE-2011-1765
@@ -4131,6 +4143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpshop-mock
 - phpshop/CVE-2009-4570
 
+## phpsound-8954-mock
+- phpsound/CVE-2014-8954
+
 ## phpsurveyor-2398-mock
 - phpsurveyor/CVE-2005-2398
 
@@ -4973,6 +4988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## struts-mock
 - struts/CVE-2024-53677
+
+## subrion-9120-mock
+- subrion/CVE-2014-9120
 
 ## subversion-mock
 - subversion/CVE-2004-0413
