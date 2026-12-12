@@ -40,7 +40,8 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         params = parse_qsl(parts.query, keep_blank_values=True)
         if MODE == "echo":
-            self._send(200, "<html><title>MyConnection Server</title><body>%s</body></html>"
+            self._send(200, "<html><head><title>MyConnection Server</title></head><body>"
+                            "<a>Administration</a><p>Visualware, Inc.</p>%s</body></html>"
                        % " ".join(v for _, v in params))
         elif parts.path == DIR + "/admin":
             self._send(200, ADMIN)
