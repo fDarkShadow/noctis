@@ -4452,6 +4452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## selena-sol-guestbook-mock
 - selena-sol-guestbook/CVE-1999-0237
 
+## semantic-mediawiki-1212-mock
+- semantic-mediawiki/CVE-2012-1212
+
 ## sendcard-mock
 - sendcard/CVE-2005-2404
 
