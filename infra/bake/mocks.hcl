@@ -185,6 +185,7 @@ group "default" {
     "boltwire-2651-mock",
     "bonita-mock",
     "bookreview-mock",
+    "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
     "brotli-decoder-mock",
@@ -853,6 +854,7 @@ group "default" {
     "kloxo-mock",
     "kodak-insite-1427-mock",
     "kodi-mock",
+    "koha-9446-mock",
     "koha-mock",
     "kolibri-mock",
     "konica-ftp-utility-mock",
@@ -966,6 +968,7 @@ group "default" {
     "mediawiki-2698-mock",
     "mediawiki-4302-mock",
     "mediawiki-9276-mock",
+    "mediawiki-9477-mock",
     "megapolis-8381-mock",
     "memcached-mock",
     "memcached-tcp-mock",
@@ -1532,6 +1535,7 @@ group "default" {
     "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
+    "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
     "siteminder-mock",
@@ -1584,6 +1588,7 @@ group "default" {
     "spip-4557-mock",
     "spip-mock",
     "splunk-5198-mock",
+    "splunk-8301-mock",
     "splunk-mock",
     "splunk-pg-mock",
     "spring-cloud-function-mock",
@@ -1740,6 +1745,7 @@ group "default" {
     "twiki-3010-mock",
     "twiki-3841-mock",
     "twiki-9325-mock",
+    "twiki-9367-mock",
     "twiki-mock",
     "twonky-7171-mock",
     "twonky-mock",
@@ -3675,6 +3681,15 @@ target "bookreview-mock" {
   context    = "../docker/bookreview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bookreview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brother-1056-mock" {
+  name       = "brother-1056-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brother-1056-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brother-1056-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9653,6 +9668,15 @@ target "kodi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "koha-9446-mock" {
+  name       = "koha-9446-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koha-9446-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koha-9446-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "koha-mock" {
   name       = "koha-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10662,6 +10686,15 @@ target "mediawiki-9276-mock" {
   context    = "../docker/mediawiki-9276-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediawiki-9276-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mediawiki-9477-mock" {
+  name       = "mediawiki-9477-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mediawiki-9477-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mediawiki-9477-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15717,6 +15750,15 @@ target "site2nite-boat-classifieds-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sitecore-100004-mock" {
+  name       = "sitecore-100004-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitecore-100004-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitecore-100004-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sitecore-mock" {
   name       = "sitecore-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16177,6 +16219,15 @@ target "splunk-5198-mock" {
   context    = "../docker/splunk-5198-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/splunk-5198-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "splunk-8301-mock" {
+  name       = "splunk-8301-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/splunk-8301-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/splunk-8301-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17573,6 +17624,15 @@ target "twiki-9325-mock" {
   context    = "../docker/twiki-9325-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twiki-9325-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twiki-9367-mock" {
+  name       = "twiki-9367-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twiki-9367-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twiki-9367-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

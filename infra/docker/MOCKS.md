@@ -582,6 +582,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
+## brother-1056-mock
+- brother/CVE-2015-1056
+
 ## brother-debut-mock
 - brother/debut-httpd-dos
 
@@ -2680,6 +2683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kodi-mock
 - kodi/CVE-2017-5982
 
+## koha-9446-mock
+- koha/CVE-2014-9446
+
 ## koha-mock
 - koha/CVE-2011-4715
 - koha/CVE-2014-1922
@@ -3023,6 +3029,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mediawiki-9276-mock
 - mediawiki/CVE-2014-9276
+
+## mediawiki-9477-mock
+- mediawiki/CVE-2014-9477
 
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
@@ -4796,6 +4805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## site2nite-boat-classifieds-mock
 - site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli
 
+## sitecore-100004-mock
+- sitecore/CVE-2014-100004
+
 ## sitecore-mock
 - sitecore/CVE-2021-42237
 
@@ -4957,6 +4969,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## splunk-5198-mock
 - splunk/CVE-2014-5198
+
+## splunk-8301-mock
+- splunk/CVE-2014-8301
 
 ## splunk-mock
 - splunk/splunk-multiple-vuln
@@ -5442,6 +5457,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## twiki-9325-mock
 - twiki/CVE-2014-9325
+
+## twiki-9367-mock
+- twiki/CVE-2014-9367
 
 ## twiki-mock
 - twiki/CVE-2012-6329
