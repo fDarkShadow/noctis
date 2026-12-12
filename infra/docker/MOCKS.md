@@ -1879,6 +1879,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## goahead-16645-mock
 - goahead/CVE-2019-16645
 
+## goahead-53155-mock
+- goahead/CVE-2023-53155
+
 ## goahead-9707-mock
 - goahead/CVE-2014-9707
 
