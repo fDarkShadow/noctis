@@ -5139,6 +5139,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sendmail/CVE-1999-0145
 - sendmail/sendmail-mail-relay
 
+## sennet-datalogger-mock
+- sennet/sennet-datalogger-unauth-root-shell
+
 ## sentinel-6534-mock
 - novell-sentinel/CVE-2012-6534
 
