@@ -2495,6 +2495,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-5952-mock
 - joomla/CVE-2013-5952
 
+## joomla-5956-mock
+- joomla/CVE-2013-5956
+
 ## joomla-artforms-mock
 - joomla/CVE-2010-2846
 - joomla/CVE-2010-2847
@@ -3775,6 +3778,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## osticket-14396-mock
 - osticket/CVE-2017-14396
 
+## osticket-4744-mock
+- osticket/CVE-2014-4744
+
 ## osticket-mock
 - osticket/CVE-2004-0613
 - osticket/CVE-2004-0614
@@ -4111,6 +4117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyadmin-8669-mock
 - phpmyadmin/CVE-2015-8669
+
+## phpmyadmin-9219-mock
+- phpmyadmin/CVE-2014-9219
 
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
@@ -4880,6 +4889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-mock
 - spip/CVE-2006-0517
 
+## splunk-5198-mock
+- splunk/CVE-2014-5198
+
 ## splunk-mock
 - splunk/splunk-multiple-vuln
 
@@ -5313,6 +5325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trane-tracer-0870-mock
 - trane-tracer/CVE-2016-0870
+
+## transform-fs-2577-mock
+- transform-foundation-server/CVE-2014-2577
 
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
@@ -5821,6 +5836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
+
+## wp-anyfont-4515-mock
+- wordpress/CVE-2014-4515
 
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
