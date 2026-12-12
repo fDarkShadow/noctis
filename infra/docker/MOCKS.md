@@ -5706,6 +5706,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## unifi-mock
 - unifi/CVE-2026-34910
 
+## uniform-server-2113-mock
+- uniform-server/CVE-2010-2113
+
 ## unitrends-bpserverd-mock
 - unitrends/CVE-2017-12477
 

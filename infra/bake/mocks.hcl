@@ -1825,6 +1825,7 @@ group "default" {
     "uebimiau-mock",
     "ultraseek-mock",
     "unifi-mock",
+    "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
     "unraid-mock",
     "unrealircd-mock",
@@ -18436,6 +18437,15 @@ target "unifi-mock" {
   context    = "../docker/unifi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/unifi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uniform-server-2113-mock" {
+  name       = "uniform-server-2113-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uniform-server-2113-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uniform-server-2113-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
