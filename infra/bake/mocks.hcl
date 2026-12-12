@@ -689,6 +689,7 @@ group "default" {
     "homeseer-hs2-mock",
     "honeywell-xlweb-ftp-mock",
     "horde-0932-mock",
+    "horde-2741-mock",
     "horde-3077-mock",
     "horde-4182-mock",
     "horde-backdoor-0209-mock",
@@ -8244,6 +8245,15 @@ target "horde-0932-mock" {
   context    = "../docker/horde-0932-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horde-0932-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horde-2741-mock" {
+  name       = "horde-2741-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-2741-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-2741-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
