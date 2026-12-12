@@ -1286,6 +1286,7 @@ group "default" {
     "resin-2440-mock",
     "resin-44138-mock",
     "reviewpost-mock",
+    "revsense-mock",
     "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
@@ -1384,6 +1385,7 @@ group "default" {
     "soappy-3242-mock",
     "sockso-mock",
     "softbb-mock",
+    "softbiz-classifieds-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
     "sollae-mock",
@@ -1494,6 +1496,7 @@ group "default" {
     "tiandy-ipcam-mock",
     "tiger-dms-mock",
     "tikiwiki-0911-mock",
+    "tikiwiki-1204-mock",
     "tikiwiki-34111-mock",
     "tikiwiki-34113-mock",
     "tikiwiki-4602-mock",
@@ -13239,6 +13242,15 @@ target "reviewpost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "revsense-mock" {
+  name       = "revsense-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/revsense-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/revsense-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rezervi-mock" {
   name       = "rezervi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14107,6 +14119,15 @@ target "softbb-mock" {
   context    = "../docker/softbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/softbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "softbiz-classifieds-mock" {
+  name       = "softbiz-classifieds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softbiz-classifieds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softbiz-classifieds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15088,6 +15109,15 @@ target "tikiwiki-0911-mock" {
   context    = "../docker/tikiwiki-0911-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-0911-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tikiwiki-1204-mock" {
+  name       = "tikiwiki-1204-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-1204-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-1204-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

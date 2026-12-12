@@ -3785,6 +3785,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpwebthings-mock
 - phpwebthings/CVE-2006-6042
+- phpwebthings/CVE-2009-2081
 - phpwebthings/forum-sqli
 
 ## phpwiki-mock
@@ -4040,6 +4041,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
+
+## revsense-mock
+- revsense/CVE-2008-6385
 
 ## rezervi-mock
 - rezervi/CVE-2010-0983
@@ -4323,6 +4327,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snitz-forums-mock
 - snitz-forums/CVE-2003-0286
+- snitz-forums/CVE-2009-4554
 - snitz-forums/CVE-2010-4826
 - snitz-forums/CVE-2010-4827
 
@@ -4347,6 +4352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## softbb-mock
 - softbb/CVE-2014-9560
 - softbb/CVE-2014-9561
+
+## softbiz-classifieds-mock
+- softbiz-classifieds/CVE-2008-6325
 
 ## solarwinds-fsm-mock
 - solarwinds-fsm/CVE-2015-2284
@@ -4693,6 +4701,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tikiwiki-0911-mock
 - tikiwiki/CVE-2012-0911
+
+## tikiwiki-1204-mock
+- tikiwiki/CVE-2009-1204
 
 ## tikiwiki-34111-mock
 - tikiwiki/CVE-2025-34111
