@@ -47,7 +47,6 @@ class Handler(BaseHTTPRequestHandler):
             err = html.escape(q.get("error", [""])[0])
             if MODE in ("vuln", "echo"):
                 err = BB.sub(lambda m: f'<a href="{m.group(1)}" target="{m.group(2)}">{m.group(3)}</a>', err)
-                typ = html.escape(typ)
             else:
                 typ = html.escape(typ)
             self._send(200, f"<html><body><h1>phpMyAdmin - {typ}</h1><p>{err}</p></body></html>\n")
