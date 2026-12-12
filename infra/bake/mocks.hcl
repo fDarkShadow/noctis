@@ -771,6 +771,7 @@ group "default" {
     "libupnp-mock",
     "liebert-intellislot-mock",
     "liferay-mock",
+    "lightneasy-1937-mock",
     "lightneasy-mock",
     "lightopencms-mock",
     "lighttpd-mock",
@@ -8629,6 +8630,15 @@ target "liferay-mock" {
   context    = "../docker/liferay-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liferay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lightneasy-1937-mock" {
+  name       = "lightneasy-1937-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lightneasy-1937-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lightneasy-1937-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
