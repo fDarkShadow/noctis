@@ -1405,6 +1405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eclime/CVE-2010-4851
 - eclime/CVE-2010-4852
 
+## eclipse-help-7271-mock
+- eclipse-ide/CVE-2008-7271
+
 ## edimax-router-mock
 - edimax/CVE-2004-1791
 
