@@ -5882,6 +5882,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-contus-video-gallery-mock
 - wordpress/CVE-2015-2065
 
+## wp-conversionninja-4017-mock
+- wordpress/CVE-2014-4017
+
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
 
