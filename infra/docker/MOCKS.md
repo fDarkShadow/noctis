@@ -600,6 +600,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
+## breach-3587-mock
+- general/CVE-2013-3587
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
@@ -2084,6 +2087,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## google-doc-embedder-4915-mock
 - wordpress/CVE-2012-4915
 
+## goollery-2246-mock
+- goollery/CVE-2004-2246
+
 ## gosmart-mock
 - gosmart/CVE-2004-1588
 - gosmart/CVE-2004-1589
@@ -2495,6 +2501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
+
+## jaws-1800-mock
+- jaws/CVE-2005-1800
 
 ## jaws-2179-mock
 - jaws/CVE-2005-2179
@@ -3274,6 +3283,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
 
+## moniwiki-1632-mock
+- moniwiki/CVE-2004-1632
+
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
 
@@ -3348,6 +3360,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## muster-mock
 - muster/CVE-2011-4714
+
+## mvnforum-1183-mock
+- mvnforum/CVE-2005-1183
 
 ## mybackup-mock
 - mybackup/CVE-2009-4978

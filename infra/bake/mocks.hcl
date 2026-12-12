@@ -191,6 +191,7 @@ group "default" {
     "boltwire-2651-mock",
     "bonita-mock",
     "bookreview-mock",
+    "breach-3587-mock",
     "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
@@ -661,6 +662,7 @@ group "default" {
     "goanywhere-mock",
     "gollem-3447-mock",
     "google-doc-embedder-4915-mock",
+    "goollery-2246-mock",
     "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
@@ -794,6 +796,7 @@ group "default" {
     "jamwiki-1983-mock",
     "jamwiki-5054-mock",
     "java-rmi-mock",
+    "jaws-1800-mock",
     "jaws-2179-mock",
     "jaws-mock",
     "jaxcms-mock",
@@ -1049,6 +1052,7 @@ group "default" {
     "mondosearch-mock",
     "mongodb-mock",
     "mongoose-4535-mock",
+    "moniwiki-1632-mock",
     "monkey-httpd-mock",
     "monster-top-list-mock",
     "moodle-1711-mock",
@@ -1072,6 +1076,7 @@ group "default" {
     "multiple-dvr-mock",
     "music-daemon-mock",
     "muster-mock",
+    "mvnforum-1183-mock",
     "mybackup-mock",
     "mybb-1840-mock",
     "mybb-4522-mock",
@@ -3796,6 +3801,15 @@ target "bookreview-mock" {
   context    = "../docker/bookreview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bookreview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "breach-3587-mock" {
+  name       = "breach-3587-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/breach-3587-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/breach-3587-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8011,6 +8025,15 @@ target "google-doc-embedder-4915-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "goollery-2246-mock" {
+  name       = "goollery-2246-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/goollery-2246-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/goollery-2246-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gosmart-mock" {
   name       = "gosmart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9191,6 +9214,15 @@ target "java-rmi-mock" {
   context    = "../docker/java-rmi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/java-rmi-mock:${variant}"]
+}
+
+target "jaws-1800-mock" {
+  name       = "jaws-1800-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaws-1800-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaws-1800-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jaws-2179-mock" {
@@ -11473,6 +11505,15 @@ target "mongoose-4535-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moniwiki-1632-mock" {
+  name       = "moniwiki-1632-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moniwiki-1632-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moniwiki-1632-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "monkey-httpd-mock" {
   name       = "monkey-httpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11674,6 +11715,15 @@ target "muster-mock" {
   context    = "../docker/muster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/muster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mvnforum-1183-mock" {
+  name       = "mvnforum-1183-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mvnforum-1183-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mvnforum-1183-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
