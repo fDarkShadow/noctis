@@ -1150,6 +1150,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - diy-cms/CVE-2010-3206
 
 ## dl-stats-mock
+- dl-stats/CVE-2010-1497
 - dl-stats/CVE-2010-1498
 
 ## dlguard-5115-mock
@@ -2353,6 +2354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-2710-mock
 - joomla/CVE-2011-2710
 
+## joomla-4718-mock
+- joomla/CVE-2010-4718
+
 ## joomla-4865-mock
 - joomla/joomla-multiple-components-sqli
 
@@ -3014,6 +3018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybackup-mock
 - mybackup/CVE-2009-4978
 
+## mybb-4522-mock
+- mybb/CVE-2010-4522
+
 ## mybb-4569-mock
 - mybb/CVE-2011-4569
 
@@ -3057,6 +3064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mysqldumper-mock
 - mysqldumper/CVE-2012-4253
+
+## n-13-news-0642-mock
+- n-13-news/CVE-2011-0642
 
 ## n8n-mock
 - n8n/CVE-2025-68613
@@ -3458,6 +3468,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opensso/CVE-2009-2713
 - opensso/CVE-2010-0894
 - opensso/CVE-2010-4444
+- opensso/sun-access-manager-opensso-apr11
 
 ## openurgence-vaccin-mock
 - openurgence-vaccin/CVE-2010-1466
@@ -3690,6 +3701,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
+## phorum-4561-mock
+- phorum/CVE-2011-4561
+
 ## photopost-mock
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
@@ -3816,6 +3830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpkick-mock
 - phpkick/CVE-2010-3029
 
+## phpldapadmin-4074-mock
+- phpldapadmin/CVE-2011-4074
+
 ## phpldapadmin-4075-mock
 - phpldapadmin/CVE-2011-4075
 
@@ -3863,6 +3880,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyadmin-4481-mock
 - phpmyadmin/CVE-2010-4481
+
+## phpmyadmin-4782-mock
+- phpmyadmin/CVE-2011-4782
 
 ## phpmyadmin-5097-mock
 - phpmyadmin/phpmyadmin-error-report-path-disclosure
@@ -3963,6 +3983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
+
+## pivotx-0772-mock
+- pivotx/CVE-2011-0772
 
 ## pivotx-0773-mock
 - pivotx/CVE-2011-0773
@@ -4733,6 +4756,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## surgeldap-mock
 - surgeldap/CVE-2004-2253
 
+## surgemail-3201-mock
+- surgemail/CVE-2010-3201
+
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
@@ -5281,7 +5307,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webgrind/CVE-2018-12909
 
 ## webid-4873-mock
-- webid/CVE-2010-4873
+- webid/webid-active-auctions-lfi
 
 ## webid-mock
 - webid/CVE-2014-5101
