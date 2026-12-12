@@ -1796,6 +1796,7 @@ group "default" {
     "vigorconnect-mock",
     "viralator-mock",
     "visual-synapse-mock",
+    "visualware-2043-mock",
     "vivotek-mock",
     "vlc-9743-mock",
     "vmturbo-3806-mock",
@@ -18097,6 +18098,15 @@ target "visual-synapse-mock" {
   context    = "../docker/visual-synapse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/visual-synapse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "visualware-2043-mock" {
+  name       = "visualware-2043-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/visualware-2043-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/visualware-2043-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
