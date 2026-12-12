@@ -1600,6 +1600,7 @@ group "default" {
     "rockmongo-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
+    "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
     "rstatd-mock",
     "rsync-mock",
@@ -16538,6 +16539,15 @@ target "roundcube-mock" {
   context    = "../docker/roundcube-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/roundcube-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rpi-cam-control-mock" {
+  name       = "rpi-cam-control-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rpi-cam-control-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rpi-cam-control-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
