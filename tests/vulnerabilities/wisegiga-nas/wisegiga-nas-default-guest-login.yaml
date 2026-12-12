@@ -87,7 +87,7 @@ steps:
   - id: control
     action: tcp_connect
     port: "{{port}}"
-    send: "POST /webfolder/login_check.php HTTP/1.0\r\nHost: {{target_host}}\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 67\r\n\r\nid={{ctrl_name}}&passwd={{ctrl_name}}x&remember_check=0&sel_lang=en"
+    send: "POST /webfolder/login_check.php HTTP/1.0\r\nHost: {{target_host}}\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 69\r\n\r\nid={{ctrl_name}}&passwd={{ctrl_name}}x&remember_check=0&sel_lang=en"
     condition: "login.connected && login_m.matched && pw_m.matched && org_m.matched"
     store_as: ctrl
 
