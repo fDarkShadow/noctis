@@ -4042,6 +4042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 
+## revsense-mock
+- revsense/CVE-2008-6385
+
 ## rezervi-mock
 - rezervi/CVE-2010-0983
 
