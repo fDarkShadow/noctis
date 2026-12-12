@@ -87,5 +87,5 @@ steps:
         confidence_delta: 0.70
         qod: 97
         evidence: "GET {{base}}/wp-content/plugins/is-human/engine.php?action=log-reset&type=<PHP code> ran the injected code: the reply carries {{rce_marker}}, the product of two random numbers that appear nowhere in the request"
-        remediation: "Remove the Is-human plugin: it is no longer maintained and no fixed release exists. Treat the server as compromised if it was exposed."
+        remediation: "Remove the Is-human plugin or update it to a release newer than 1.4.2, and treat the server as compromised if it was exposed."
       stop: true
