@@ -5967,6 +5967,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vlc-9743-mock
 - vlc/CVE-2014-9743
 
+## vmax-web-viewer-mock
+- vmax-web-viewer/vmax-web-viewer-empty-admin-password
+
 ## vmturbo-3806-mock
 - vmturbo/CVE-2014-3806
 

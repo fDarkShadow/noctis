@@ -1908,6 +1908,7 @@ group "default" {
     "visualware-2043-mock",
     "vivotek-mock",
     "vlc-9743-mock",
+    "vmax-web-viewer-mock",
     "vmturbo-3806-mock",
     "vmturbo-mock",
     "vmware-3733-mock",
@@ -19222,6 +19223,15 @@ target "vlc-9743-mock" {
   context    = "../docker/vlc-9743-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vlc-9743-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmax-web-viewer-mock" {
+  name       = "vmax-web-viewer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmax-web-viewer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmax-web-viewer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
