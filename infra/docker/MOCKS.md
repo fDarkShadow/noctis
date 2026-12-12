@@ -3411,6 +3411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
+## nordex-nc2-5408-mock
+- nordex-nc2/CVE-2014-5408
+
 ## nostromo-0751-mock
 - nostromo/CVE-2011-0751
 
