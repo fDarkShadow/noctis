@@ -4889,6 +4889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spip-mock
 - spip/CVE-2006-0517
 
+## splunk-5198-mock
+- splunk/CVE-2014-5198
+
 ## splunk-mock
 - splunk/splunk-multiple-vuln
 
@@ -5322,6 +5325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trane-tracer-0870-mock
 - trane-tracer/CVE-2016-0870
+
+## transform-fs-2577-mock
+- transform-foundation-server/CVE-2014-2577
 
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
@@ -5833,6 +5839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
+
+## wp-anyfont-4515-mock
+- wordpress/CVE-2014-4515
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117

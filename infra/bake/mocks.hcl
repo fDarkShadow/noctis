@@ -1561,6 +1561,7 @@ group "default" {
     "sphpblog-mock",
     "spip-4557-mock",
     "spip-mock",
+    "splunk-5198-mock",
     "splunk-mock",
     "splunk-pg-mock",
     "spring-cloud-function-mock",
@@ -1700,6 +1701,7 @@ group "default" {
     "trac-mock",
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
+    "transform-fs-2577-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "tribisur-mock",
@@ -1863,6 +1865,7 @@ group "default" {
     "wowbb-mock",
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
+    "wp-anyfont-4515-mock",
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
@@ -15916,6 +15919,15 @@ target "spip-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "splunk-5198-mock" {
+  name       = "splunk-5198-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/splunk-5198-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/splunk-5198-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "splunk-mock" {
   name       = "splunk-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17156,6 +17168,15 @@ target "trane-tracer-0870-mock" {
   context    = "../docker/trane-tracer-0870-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trane-tracer-0870-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "transform-fs-2577-mock" {
+  name       = "transform-fs-2577-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/transform-fs-2577-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/transform-fs-2577-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18616,6 +18637,15 @@ target "wp-all-in-one-event-calendar-1835-mock" {
   context    = "../docker/wp-all-in-one-event-calendar-1835-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-all-in-one-event-calendar-1835-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-anyfont-4515-mock" {
+  name       = "wp-anyfont-4515-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-anyfont-4515-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-anyfont-4515-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
