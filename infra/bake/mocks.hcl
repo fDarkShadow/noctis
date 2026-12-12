@@ -612,6 +612,7 @@ group "default" {
     "ftp-mock",
     "ftpd-glob-mock",
     "ftpxq-mock",
+    "fusetalk-1594-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "gallarific-1326-mock",
@@ -7548,6 +7549,15 @@ target "ftpxq-mock" {
   context    = "../docker/ftpxq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftpxq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fusetalk-1594-mock" {
+  name       = "fusetalk-1594-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fusetalk-1594-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fusetalk-1594-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
