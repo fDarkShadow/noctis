@@ -24,7 +24,6 @@ description: |
   non-existent page must not show the console: a server that answers every path with the same content is
   not reported. Only GET requests are sent and nothing is changed on the device.
 cves: []
-cvss: 10.0
 severity: critical
 category: exposure
 confidence_base: 0.30
