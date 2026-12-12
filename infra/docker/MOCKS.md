@@ -50,6 +50,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activdesk-mock
 - activdesk/activdesk-search-xss
 
+## activehelper-livehelp-4513-mock
+- wordpress/CVE-2014-4513
+
 ## activemq-0684-mock
 - activemq/CVE-2010-0684
 
@@ -3411,6 +3414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nodesforum-mock
 - nodesforum/CVE-2010-1351
 
+## nordex-nc2-5408-mock
+- nordex-nc2/CVE-2014-5408
+
 ## nostromo-0751-mock
 - nostromo/CVE-2011-0751
 
@@ -4305,6 +4311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
+
+## prestashop-1175-mock
+- prestashop/CVE-2015-1175
 
 ## prestashop-bamegamenu-mock
 - prestashop/prestashop-bamegamenu-rce
@@ -5335,6 +5344,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
 
+## tribiq-2727-mock
+- tribiq/CVE-2011-2727
+
 ## tribisur-mock
 - tribisur/CVE-2010-0958
 
@@ -5414,6 +5426,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/CVE-2005-2004
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
+
+## usvn-4719-mock
+- user-friendly-svn/CVE-2014-4719
 
 ## v-webmail-mock
 - v-webmail/v-webmail-config-rfi
@@ -5881,6 +5896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
+
+## wp-gametabs-4531-mock
+- wordpress/CVE-2014-4531
 
 ## wp-gde-mock
 - wordpress/CVE-2014-9173
