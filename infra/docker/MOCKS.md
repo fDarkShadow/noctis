@@ -2843,6 +2843,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## log4shell-mock
 - log4shell/CVE-2021-44228
 
+## loganalyzer-19877-mock
+- loganalyzer/CVE-2018-19877
+
 ## loganalyzer-3790-mock
 - loganalyzer/CVE-2012-3790
 
