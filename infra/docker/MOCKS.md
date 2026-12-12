@@ -1995,9 +1995,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-sitescope-mock
 - hp-sitescope/sitescope-soap-loadfilecontent-file-read
 
-## hp-smh-mock
-- hp-smh/CVE-2010-3003
-
 ## hpux-ftpd-mock
 - hp-ux/CVE-2001-0248
 
