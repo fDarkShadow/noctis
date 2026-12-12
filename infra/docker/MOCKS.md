@@ -600,6 +600,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
+## breach-3587-mock
+- general/CVE-2013-3587
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
