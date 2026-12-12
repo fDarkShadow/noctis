@@ -47,6 +47,7 @@ group "default" {
     "ajaxplorer-mock",
     "ajaxportal-2262-mock",
     "ajaxportal-mock",
+    "ajenti-4301-mock",
     "alcatel-omnipcx-3010-mock",
     "alcatel-omniswitch-mock",
     "alcatel-omnivista-mock",
@@ -2340,6 +2341,15 @@ target "ajaxportal-mock" {
   context    = "../docker/ajaxportal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ajaxportal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ajenti-4301-mock" {
+  name       = "ajenti-4301-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ajenti-4301-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ajenti-4301-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
