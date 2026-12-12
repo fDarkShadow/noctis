@@ -1888,6 +1888,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geccbblite-mock
 - geccbblite/CVE-2009-4649
 
+## geeklog-1470-mock
+- geeklog/CVE-2013-1470
+
 ## gemitel-mock
 - gemitel/CVE-2004-1934
 
