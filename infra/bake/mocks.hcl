@@ -1882,6 +1882,7 @@ group "default" {
     "verizon-fios-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
+    "viart-shop-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
@@ -18976,6 +18977,15 @@ target "vertrigoserv-5102-mock" {
   context    = "../docker/vertrigoserv-5102-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viart-shop-mock" {
+  name       = "viart-shop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viart-shop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viart-shop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5887,6 +5887,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102
 
+## viart-shop-mock
+- viart-shop/sips-response-rce
+
 ## vicidial-4468-mock
 - vicidial/CVE-2013-4468
 
