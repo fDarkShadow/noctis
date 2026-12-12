@@ -759,6 +759,7 @@ group "default" {
     "ibm-wcm-6735-mock",
     "iboutique-mock",
     "ibproarcade-mock",
+    "icehrm-login-key-xss-mock",
     "icewarp-webmail-mock",
     "icinga-2179-mock",
     "icingaweb2-24368-mock",
@@ -1082,6 +1083,7 @@ group "default" {
     "mollify-mock",
     "mondosearch-mock",
     "mongodb-mock",
+    "mongodb-rest-mock",
     "mongoose-4535-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
@@ -1766,6 +1768,7 @@ group "default" {
     "syntax-desktop-mock",
     "sysaid-mock",
     "taifajobs-mock",
+    "tandberg-telnet-mock",
     "tangocms-mock",
     "tapestry-mock",
     "taskfreak-mock",
@@ -8973,6 +8976,15 @@ target "ibproarcade-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icehrm-login-key-xss-mock" {
+  name       = "icehrm-login-key-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icehrm-login-key-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icehrm-login-key-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icewarp-webmail-mock" {
   name       = "icewarp-webmail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11851,6 +11863,15 @@ target "mongodb-mock" {
   context    = "../docker/mongodb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-mock:${variant}"]
+}
+
+target "mongodb-rest-mock" {
+  name       = "mongodb-rest-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-rest-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-rest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mongoose-4535-mock" {
@@ -17958,6 +17979,15 @@ target "taifajobs-mock" {
   context    = "../docker/taifajobs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/taifajobs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tandberg-telnet-mock" {
+  name       = "tandberg-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tandberg-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tandberg-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
