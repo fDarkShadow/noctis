@@ -1385,6 +1385,7 @@ group "default" {
     "soappy-3242-mock",
     "sockso-mock",
     "softbb-mock",
+    "softbiz-classifieds-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
     "sollae-mock",
@@ -14116,6 +14117,15 @@ target "softbb-mock" {
   context    = "../docker/softbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/softbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "softbiz-classifieds-mock" {
+  name       = "softbiz-classifieds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/softbiz-classifieds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/softbiz-classifieds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

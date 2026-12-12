@@ -4352,6 +4352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - softbb/CVE-2014-9560
 - softbb/CVE-2014-9561
 
+## softbiz-classifieds-mock
+- softbiz-classifieds/CVE-2008-6325
+
 ## solarwinds-fsm-mock
 - solarwinds-fsm/CVE-2015-2284
 
