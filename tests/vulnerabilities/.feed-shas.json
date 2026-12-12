@@ -1888,6 +1888,7 @@
   "struts/struts-s2-016-s2-017-ognl-redirect.yaml": "92fd62e52039c06e2d1985207d457b8ad3baa94e6fd2cbf4b53438cc58cd14ea",
   "subrion/CVE-2014-9120.yaml": "3e4265fae288f4328bad63c6b51f6306923832ce779f2f33bfa79cecaf82dfec",
   "subversion/CVE-2004-0413.yaml": "b73bae8f61496f68cc27e10024bf5836affb5b4dbfd515ec551f1176a90839c4",
+  "subversion/CVE-2004-1438.yaml": "f2bc0ac3831b502e13948447121678341eaac863fe6b78ba7be088aff163c83a",
   "sugarcrm/CVE-2025-25034.yaml": "4b9ece4fe8dd33ac7bed229c12d81b0e77e7f8d6e7a96dfb5b91b18f43c71f32",
   "sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion.yaml": "10106816ababbccc459902773534c077654645070aeb211991854942c598cc8e",
   "sun-portal-server/CVE-2009-4187.yaml": "a8801377e0e107e5e67eed84af6d1e03a3cf55b597ad20efaca88e53de56f688",
