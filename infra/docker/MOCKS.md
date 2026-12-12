@@ -1554,6 +1554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## expedition-sqli-mock
 - expedition/CVE-2024-9465
 
+## expinion-mms-mock
+- expinion-mms/CVE-2010-4896
+
 ## exponent-cms-3295-mock
 - exponent-cms/CVE-2013-3295
 
