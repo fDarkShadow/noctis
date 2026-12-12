@@ -1411,6 +1411,7 @@ group "default" {
     "searchblox-3597-mock",
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
+    "semantic-mediawiki-1212-mock",
     "sendcard-mock",
     "sendmail-mock",
     "seo-panel-4331-mock",
@@ -14486,6 +14487,15 @@ target "selena-sol-guestbook-mock" {
   context    = "../docker/selena-sol-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/selena-sol-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "semantic-mediawiki-1212-mock" {
+  name       = "semantic-mediawiki-1212-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/semantic-mediawiki-1212-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/semantic-mediawiki-1212-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
