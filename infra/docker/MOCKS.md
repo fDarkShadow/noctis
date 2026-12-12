@@ -5633,6 +5633,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
 
+## wonderdesk-1788-mock
+- wonderdesk/CVE-2012-1788
+
 ## woocommerce-blocks-mock
 - wordpress/CVE-2021-32789
 
