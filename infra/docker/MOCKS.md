@@ -2281,6 +2281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## guppy-2853-mock
 - guppy/CVE-2005-2853
 
+## gw-security-camera-default-mock
+- gw-security/gw-security-camera-default-credentials
+
 ## ha-bridge-mock
 - ha-bridge/CVE-2018-12923
 
