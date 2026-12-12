@@ -4836,6 +4836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sths-mock
 - sths/CVE-2012-1217
 
+## stoneware-4352-mock
+- stoneware/CVE-2012-4352
+
 ## stronghold-mock
 - stronghold/CVE-2001-0868
 
