@@ -1,0 +1,10 @@
+---
+- name: "js-multihotel-delete-img-xss — WordPress JS Multi Hotel delete_img.php path reflected XSS"
+  hosts: js_multihotel_delete_img_xss
+  gather_facts: false
+  vars:
+    cve_id: "js-multihotel-delete-img-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/js-multihotel-delete-img-xss.yaml"
+  roles:
+    - common_docker

@@ -2027,6 +2027,7 @@ group "default" {
     "wordpress-fbpromotions-4528-mock",
     "wordpress-garagesale-4532-mock",
     "wordpress-ghost-mock",
+    "wordpress-jsmultihotel-mock",
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-pma-mod-mock",
@@ -20300,6 +20301,15 @@ target "wordpress-ghost-mock" {
   context    = "../docker/wordpress-ghost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-ghost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-jsmultihotel-mock" {
+  name       = "wordpress-jsmultihotel-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-jsmultihotel-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-jsmultihotel-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
