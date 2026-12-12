@@ -1940,6 +1940,7 @@ group "default" {
     "webmin-mock",
     "webnms-mock",
     "websense-triton-mock",
+    "webserver-4d-1521-mock",
     "webshop-hun-mock",
     "websphere-mock",
     "webspirs-mock",
@@ -19479,6 +19480,15 @@ target "websense-triton-mock" {
   context    = "../docker/websense-triton-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/websense-triton-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webserver-4d-1521-mock" {
+  name       = "webserver-4d-1521-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webserver-4d-1521-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webserver-4d-1521-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
