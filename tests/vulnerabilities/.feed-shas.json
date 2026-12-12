@@ -1347,6 +1347,7 @@
   "php-address-book/CVE-2012-2903.yaml": "853fd3cb6622caa93093445658af9df262c4807fdc5c58bcc7b3bfce2532b9f8",
   "php-bible-search/CVE-2010-2616.yaml": "7180eea1bb2c919c1269933979d13618dd708cb79cd71d2377cc9a502bc4bd93",
   "php-bible-search/CVE-2010-2617.yaml": "fea110ff972f1224c25215c154e6a00f4b70a8279481229a6e4dc2f75e60738e",
+  "php-booking-calendar/CVE-2011-5045.yaml": "0b4622a0e7274ea6c56dbedae53a23b2b14d3b56967d01a058f0686fddcab3d9",
   "php-calendar/CVE-2009-3702.yaml": "e6efc6a65babc4eaa7571a830646b8073fb6aad80a5ffb15921eba3b366fc672",
   "php-cgi/CVE-2002-2029.yaml": "905e8d11c741d5f106e43d3d87a80150699d137c6133d68bb3684368c7aa46cc",
   "php-cgi/CVE-2024-4577.yaml": "99d44969192fc5f5443e907516105faddeac7d32e573b6f92060f1f0d5dadf6e",

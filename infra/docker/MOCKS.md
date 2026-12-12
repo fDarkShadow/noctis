@@ -3775,6 +3775,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
 
+## php-booking-calendar-5045-mock
+- php-booking-calendar/CVE-2011-5045
+
 ## php-calendar-mock
 - php-calendar/CVE-2009-3702
 
