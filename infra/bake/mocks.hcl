@@ -268,6 +268,7 @@ group "default" {
     "cisco-pvc-mock",
     "cisco-rv-mock",
     "cisco-smart-install-mock",
+    "cisco-ucm-pingexecute-mock",
     "cisco-ucs-mock",
     "cisco-unity-express-mock",
     "cisco-vpn3000-mock",
@@ -4579,6 +4580,15 @@ target "cisco-smart-install-mock" {
   context    = "../docker/cisco-smart-install-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-smart-install-mock:${variant}"]
+}
+
+target "cisco-ucm-pingexecute-mock" {
+  name       = "cisco-ucm-pingexecute-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-ucm-pingexecute-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-ucm-pingexecute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "cisco-ucs-mock" {

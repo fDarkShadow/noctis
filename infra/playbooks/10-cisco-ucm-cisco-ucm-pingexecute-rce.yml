@@ -1,0 +1,10 @@
+---
+- name: "cisco-ucm-pingexecute-rce — Cisco Unified Communications Manager pingExecute command execution"
+  hosts: cisco_ucm_pingexecute
+  gather_facts: false
+  vars:
+    cve_id: "cisco-ucm-pingexecute-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-ucm/cisco-ucm-pingexecute-rce.yaml"
+  roles:
+    - common_docker
