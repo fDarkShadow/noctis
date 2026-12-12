@@ -2,7 +2,7 @@
 import os
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlsplit, parse_qs, unquote
+from urllib.parse import urlsplit, unquote
 from mocklib import serve
 
 VULN_MODE = os.environ.get("MOCK_MODE", "patched") == "vuln"
