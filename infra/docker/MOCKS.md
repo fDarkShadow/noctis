@@ -4541,6 +4541,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
 
+## psnews-1665-mock
+- psnews/CVE-2004-1665
+
 ## ptzoptics-mock
 - ptzoptics/CVE-2024-8956
 
