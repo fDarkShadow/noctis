@@ -5200,6 +5200,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trac-mock
 - trac/CVE-2005-3980
 
+## traffic-analyzer-3526-mock
+- wordpress/CVE-2013-3526
+
 ## trane-tracer-0870-mock
 - trane-tracer/CVE-2016-0870
 
