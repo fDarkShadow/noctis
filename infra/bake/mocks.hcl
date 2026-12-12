@@ -794,6 +794,7 @@ group "default" {
     "ignition-mock",
     "igss-dataserver-mock",
     "ike-aggressive-mock",
+    "ilias-default-credentials-mock",
     "image-hosting-dpi-mock",
     "imap-mock",
     "impresspages-mock",
@@ -9369,6 +9370,15 @@ target "ike-aggressive-mock" {
   context    = "../docker/ike-aggressive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
+}
+
+target "ilias-default-credentials-mock" {
+  name       = "ilias-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilias-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilias-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "image-hosting-dpi-mock" {
