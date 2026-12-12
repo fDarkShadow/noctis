@@ -573,6 +573,7 @@ group "default" {
     "forticlientems-21643-mock",
     "forticlientems-mock",
     "fortigate-mock",
+    "fortimail-8617-mock",
     "fortimanager-mock",
     "fortios-13379-mock",
     "fortios-40684-mock",
@@ -7131,6 +7132,15 @@ target "fortigate-mock" {
   context    = "../docker/fortigate-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortigate-mock:${variant}"]
+}
+
+target "fortimail-8617-mock" {
+  name       = "fortimail-8617-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fortimail-8617-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fortimail-8617-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "fortimanager-mock" {

@@ -1814,6 +1814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortigate-mock
 - fortios/CVE-2024-55591
 
+## fortimail-8617-mock
+- fortimail/CVE-2014-8617
+
 ## fortimanager-mock
 - fortimanager/CVE-2024-47575
 
