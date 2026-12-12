@@ -258,6 +258,7 @@ group "default" {
     "citrusdb-mock",
     "civicrm-mock",
     "clanlite-mock",
+    "clansphere-100010-mock",
     "claroline-mock",
     "clearsite-mock",
     "cleo-55956-mock",
@@ -491,6 +492,7 @@ group "default" {
     "ektron-mock",
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
+    "elasticsearch-3337-mock",
     "elasticsearch-mock",
     "elastix-6608-mock",
     "elearning-server-mock",
@@ -693,6 +695,7 @@ group "default" {
     "hpux-ftpd-mock",
     "hserver-mock",
     "htdig-mock",
+    "html5-video-player-4534-mock",
     "httpdx-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -1847,6 +1850,7 @@ group "default" {
     "woocommerce-blocks-mock",
     "wordpress-0235-mock",
     "wordpress-1409-mock",
+    "wordpress-2287-mock",
     "wordpress-2334-mock",
     "wordpress-2640-mock",
     "wordpress-2762-mock",
@@ -1866,6 +1870,7 @@ group "default" {
     "wordpress-nospampti-mock",
     "wordpress-pma-mod-mock",
     "wordpress-register-plus-4402-mock",
+    "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
     "wordpress-themes-xss-mock",
@@ -1927,6 +1932,7 @@ group "default" {
     "wp-userpro-16562-mock",
     "wp-videowhisper-1905-mock",
     "wp-videowhisper-4569-mock",
+    "wp-vwpresent-4570-mock",
     "wp-webengage-4574-mock",
     "wp-wpml-mock",
     "wp-zingiri-6506-mock",
@@ -4304,6 +4310,15 @@ target "clanlite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "clansphere-100010-mock" {
+  name       = "clansphere-100010-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clansphere-100010-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clansphere-100010-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "claroline-mock" {
   name       = "claroline-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6394,6 +6409,15 @@ target "elasticsearch-3120-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "elasticsearch-3337-mock" {
+  name       = "elasticsearch-3337-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elasticsearch-3337-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elasticsearch-3337-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "elasticsearch-mock" {
   name       = "elasticsearch-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8197,6 +8221,15 @@ target "htdig-mock" {
   context    = "../docker/htdig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/htdig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "html5-video-player-4534-mock" {
+  name       = "html5-video-player-4534-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/html5-video-player-4534-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18505,6 +18538,15 @@ target "wordpress-1409-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-2287-mock" {
+  name       = "wordpress-2287-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-2287-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-2287-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-2334-mock" {
   name       = "wordpress-2334-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18673,6 +18715,15 @@ target "wordpress-register-plus-4402-mock" {
   context    = "../docker/wordpress-register-plus-4402-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-register-plus-4402-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-sagepay-4549-mock" {
+  name       = "wordpress-sagepay-4549-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-sagepay-4549-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-sagepay-4549-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19222,6 +19273,15 @@ target "wp-videowhisper-4569-mock" {
   context    = "../docker/wp-videowhisper-4569-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-videowhisper-4569-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-vwpresent-4570-mock" {
+  name       = "wp-vwpresent-4570-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-vwpresent-4570-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-vwpresent-4570-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
