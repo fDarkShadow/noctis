@@ -1058,6 +1058,7 @@ group "default" {
     "monkey-httpd-mock",
     "monster-top-list-mock",
     "moodle-1711-mock",
+    "moodle-1978-mock",
     "moodle-mock",
     "movabletype-mock",
     "moveit-mock",
@@ -1357,6 +1358,7 @@ group "default" {
     "phpdocumentor-mock",
     "phpfaber-cms-mock",
     "phpgenealogie-mock",
+    "phpgroupware-2574-mock",
     "phpgroupware-mock",
     "phpip-management-mock",
     "phpix-mock",
@@ -1399,6 +1401,7 @@ group "default" {
     "phportfolio-mock",
     "phpraincheck-mock",
     "phprecipebook-mock",
+    "phproxy-2604-mock",
     "phpscheduleit-mock",
     "phpshop-mock",
     "phpsound-8954-mock",
@@ -11564,6 +11567,15 @@ target "moodle-1711-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moodle-1978-mock" {
+  name       = "moodle-1978-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-1978-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-1978-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moodle-mock" {
   name       = "moodle-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14237,6 +14249,15 @@ target "phpgenealogie-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpgroupware-2574-mock" {
+  name       = "phpgroupware-2574-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgroupware-2574-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgroupware-2574-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpgroupware-mock" {
   name       = "phpgroupware-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14612,6 +14633,15 @@ target "phprecipebook-mock" {
   context    = "../docker/phprecipebook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phprecipebook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phproxy-2604-mock" {
+  name       = "phproxy-2604-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phproxy-2604-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phproxy-2604-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

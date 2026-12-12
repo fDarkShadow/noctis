@@ -3301,6 +3301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moodle-1711-mock
 - moodle/CVE-2004-1711
 
+## moodle-1978-mock
+- moodle/CVE-2004-1978
+
 ## moodle-mock
 - moodle/CVE-2009-4297
 - moodle/moodle-1-4-2-multiple-vulnerabilities
@@ -4235,6 +4238,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpgenealogie-mock
 - phpgenealogie/CVE-2009-3541
 
+## phpgroupware-2574-mock
+- phpgroupware/CVE-2004-2574
+
 ## phpgroupware-mock
 - phpgroupware/CVE-2009-4414
 - phpgroupware/phpgroupware-sqli-lfi
@@ -4362,6 +4368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phprecipebook-mock
 - phprecipebook/CVE-2009-4883
+
+## phproxy-2604-mock
+- phproxy/CVE-2004-2604
 
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
