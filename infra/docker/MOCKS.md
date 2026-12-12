@@ -1315,6 +1315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dcs-9517-mock
 - dlink-dcs/CVE-2014-9517
 
+## dlink-dcs-getconfig-mock
+- dlink-dcs/dlink-dcs-getconfig-auth-bypass
+
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
 
@@ -1357,6 +1360,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dns320-25506-mock
 - dlink-dns320/CVE-2020-25506
+
+## dlink-dns320-sms-test-mock
+- dlink-dns320/dlink-dns-cgi-sms-test-rce
 
 ## dlink-dsl-15655-mock
 - dlink-dsl/CVE-2019-15655
@@ -1566,6 +1572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easycafe-mock
 - easycafe/CVE-2025-34119
+
+## eaton-nsm-54161-mock
+- eaton-network-shutdown-module/eaton-nsm-view-list-code-execution
 
 ## ecava-integraxor-mock
 - ecava-integraxor/CVE-2010-4598
@@ -3352,6 +3361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
 
+## monitorix-httpd-mock
+- monitorix/monitorix-httpd-path-command-execution
+
 ## moniwiki-1632-mock
 - moniwiki/CVE-2004-1632
 
@@ -3562,6 +3574,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgear-dgn2200-17373-mock
 - netgear-routers/CVE-2019-17373
+
+## netgear-gs110tp-mock
+- netgear-prosafe/netgear-gs110tp-default-password
 
 ## netgear-prosafe-mock
 - netgear-prosafe/CVE-2013-4775
@@ -4536,6 +4551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## piwigo-mock
 - piwigo/CVE-2013-1469
 
+## piwik-backdoor-mock
+- piwik/piwik-loader-backdoor
+
 ## pixie-cms-mock
 - pixie-cms/CVE-2009-1066
 - pixie-cms/CVE-2009-1067
@@ -4616,6 +4634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## prestashop-bamegamenu-mock
 - prestashop/prestashop-bamegamenu-rce
+
+## presto-pagemanager-mock
+- presto-pagemanager/presto-pagemanager-file-read
 
 ## primefaces-1000486-mock
 - primefaces/CVE-2017-1000486
@@ -5005,6 +5026,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sharepoint-0817-mock
 - sharepoint/CVE-2010-0817
+
+## sharp-mx-m850-mock
+- sharp-mx/mx-m850-default-password
 
 ## shellshock-mock
 - shellshock/CVE-2014-6271
@@ -5886,6 +5910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102
+
+## viart-shop-mock
+- viart-shop/sips-response-rce
 
 ## vicidial-4468-mock
 - vicidial/CVE-2013-4468

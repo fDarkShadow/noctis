@@ -423,6 +423,7 @@ group "default" {
     "dlink-dcs-1599-mock",
     "dlink-dcs-9234-mock",
     "dlink-dcs-9517-mock",
+    "dlink-dcs-getconfig-mock",
     "dlink-dcs-mock",
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
@@ -437,6 +438,7 @@ group "default" {
     "dlink-dir8xx-mock",
     "dlink-dns320-16057-mock",
     "dlink-dns320-25506-mock",
+    "dlink-dns320-sms-test-mock",
     "dlink-dsl-15655-mock",
     "dlink-dsl-15656-mock",
     "dlink-dsr-mock",
@@ -505,6 +507,7 @@ group "default" {
     "ea-gbook-mock",
     "easy-file-sharing-mock",
     "easycafe-mock",
+    "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "eclime-mock",
     "eclipse-help-4647-mock",
@@ -1075,6 +1078,7 @@ group "default" {
     "mondosearch-mock",
     "mongodb-mock",
     "mongoose-4535-mock",
+    "monitorix-httpd-mock",
     "moniwiki-1632-mock",
     "monkey-httpd-mock",
     "monster-top-list-mock",
@@ -1142,6 +1146,7 @@ group "default" {
     "netdecision-mock",
     "netdynamics-mock",
     "netgear-dgn2200-17373-mock",
+    "netgear-gs110tp-mock",
     "netgear-prosafe-mock",
     "netgear-readynas-mock",
     "netgear-routers-12847-mock",
@@ -1455,6 +1460,7 @@ group "default" {
     "pivotx-mock",
     "piwigo-2014-9115-mock",
     "piwigo-mock",
+    "piwik-backdoor-mock",
     "pixie-cms-mock",
     "planex-mock",
     "plantvisor-mock",
@@ -1480,6 +1486,7 @@ group "default" {
     "pragyan-cms-mock",
     "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
+    "presto-pagemanager-mock",
     "primefaces-1000486-mock",
     "prochatrooms-mock",
     "proftpd-backdoor-mock",
@@ -1601,6 +1608,7 @@ group "default" {
     "sgx-sp-3926-mock",
     "shareaza-mock",
     "sharepoint-0817-mock",
+    "sharp-mx-m850-mock",
     "shellshock-mock",
     "shopplus-mock",
     "sielco-winlog-mock",
@@ -1882,6 +1890,7 @@ group "default" {
     "verizon-fios-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
+    "viart-shop-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
@@ -5944,6 +5953,15 @@ target "dlink-dcs-9517-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dcs-getconfig-mock" {
+  name       = "dlink-dcs-getconfig-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dcs-getconfig-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dcs-getconfig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dcs-mock" {
   name       = "dlink-dcs-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6067,6 +6085,15 @@ target "dlink-dns320-25506-mock" {
   context    = "../docker/dlink-dns320-25506-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dns320-25506-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dns320-sms-test-mock" {
+  name       = "dlink-dns320-sms-test-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dns320-sms-test-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dns320-sms-test-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6674,6 +6701,15 @@ target "easycafe-mock" {
   context    = "../docker/easycafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easycafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eaton-nsm-54161-mock" {
+  name       = "eaton-nsm-54161-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eaton-nsm-54161-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eaton-nsm-54161-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11769,6 +11805,15 @@ target "mongoose-4535-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "monitorix-httpd-mock" {
+  name       = "monitorix-httpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monitorix-httpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monitorix-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moniwiki-1632-mock" {
   name       = "moniwiki-1632-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12363,6 +12408,15 @@ target "netgear-dgn2200-17373-mock" {
   context    = "../docker/netgear-dgn2200-17373-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netgear-dgn2200-17373-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgear-gs110tp-mock" {
+  name       = "netgear-gs110tp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgear-gs110tp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgear-gs110tp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15170,6 +15224,15 @@ target "piwigo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "piwik-backdoor-mock" {
+  name       = "piwik-backdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/piwik-backdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/piwik-backdoor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pixie-cms-mock" {
   name       = "pixie-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15388,6 +15451,14 @@ target "prestashop-bamegamenu-mock" {
   context    = "../docker/prestashop-bamegamenu-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prestashop-bamegamenu-mock:${variant}"]
+}
+
+target "presto-pagemanager-mock" {
+  name       = "presto-pagemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/presto-pagemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/presto-pagemanager-mock:${variant}"]
 }
 
 target "primefaces-1000486-mock" {
@@ -16465,6 +16536,15 @@ target "sharepoint-0817-mock" {
   context    = "../docker/sharepoint-0817-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sharepoint-0817-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sharp-mx-m850-mock" {
+  name       = "sharp-mx-m850-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sharp-mx-m850-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sharp-mx-m850-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18976,6 +19056,15 @@ target "vertrigoserv-5102-mock" {
   context    = "../docker/vertrigoserv-5102-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viart-shop-mock" {
+  name       = "viart-shop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viart-shop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viart-shop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
