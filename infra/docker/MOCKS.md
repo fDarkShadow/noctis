@@ -377,6 +377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asus-1437-mock
 - asus/CVE-2015-1437
 
+## asus-4497-mock
+- asus/CVE-2011-4497
+
 ## asus-mock
 - asus/CVE-2013-3610
 - asus/CVE-2013-4937

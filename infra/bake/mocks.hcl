@@ -121,6 +121,7 @@ group "default" {
     "astium-mock",
     "astrospaces-mock",
     "asus-1437-mock",
+    "asus-4497-mock",
     "asus-mock",
     "asustor-mock",
     "athena-web-registration-mock",
@@ -3203,6 +3204,15 @@ target "asus-1437-mock" {
   context    = "../docker/asus-1437-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asus-1437-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asus-4497-mock" {
+  name       = "asus-4497-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asus-4497-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asus-4497-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
