@@ -398,6 +398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asus/CVE-2015-2676
 - asus/CVE-2021-32030
 
+## asustor-adm-auth-bypass-mock
+- asustor/asustor-adm-auth-bypass
+
 ## asustor-mock
 - asustor/CVE-2018-11509
 - asustor/asustor-adm-snmp-password-disclosure

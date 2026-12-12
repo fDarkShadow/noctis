@@ -127,6 +127,7 @@ group "default" {
     "asus-1437-mock",
     "asus-4497-mock",
     "asus-mock",
+    "asustor-adm-auth-bypass-mock",
     "asustor-mock",
     "athena-web-registration-mock",
     "atlassian-crowd-11580-mock",
@@ -3372,6 +3373,15 @@ target "asus-mock" {
   context    = "../docker/asus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asustor-adm-auth-bypass-mock" {
+  name       = "asustor-adm-auth-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asustor-adm-auth-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asustor-adm-auth-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
