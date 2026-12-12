@@ -985,6 +985,7 @@ group "default" {
     "manageengine-netflow-mock",
     "manageengine-sdp-2757-mock",
     "manageengine-sdp-fosagent-mock",
+    "mantisbt-12419-mock",
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
@@ -10932,6 +10933,15 @@ target "manageengine-sdp-fosagent-mock" {
   context    = "../docker/manageengine-sdp-fosagent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-sdp-fosagent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mantisbt-12419-mock" {
+  name       = "mantisbt-12419-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mantisbt-12419-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mantisbt-12419-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
