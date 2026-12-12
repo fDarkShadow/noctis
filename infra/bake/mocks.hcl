@@ -1827,6 +1827,7 @@ group "default" {
     "vanilla-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
+    "vbulletin-1824-mock",
     "vbulletin-6129-mock",
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
@@ -18435,6 +18436,15 @@ target "vbulletin-16759-mock" {
   context    = "../docker/vbulletin-16759-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-16759-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbulletin-1824-mock" {
+  name       = "vbulletin-1824-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-1824-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-1824-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
