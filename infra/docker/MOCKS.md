@@ -4696,6 +4696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - tcwphpalbum/CVE-2010-2714
 - tcwphpalbum/CVE-2010-2715
 
+## tdiary-mock
+- tdiary/CVE-2010-0726
+
 ## teamcity-27199-mock
 - teamcity/CVE-2024-27199
 
