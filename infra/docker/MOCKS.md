@@ -5472,6 +5472,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mycloud-mock
 - wd-mycloud/wd-mycloud-unauth-cmd-injection
 
+## wd-mynet-5006-mock
+- wd-mynet/CVE-2013-5006
+
 ## web-inf-disclosure-mock
 - generic-http/web-inf-descriptor-disclosure
 - generic-http/web-inf-dotslash-disclosure
