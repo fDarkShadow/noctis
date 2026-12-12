@@ -68,6 +68,7 @@ group "default" {
     "anaconda-mock",
     "analogx-simpleserver-mock",
     "anima-gallery-mock",
+    "annuaire-0899-mock",
     "anodyne-simm-mock",
     "answerbook2-0548-mock",
     "answerbook2-mock",
@@ -2453,6 +2454,15 @@ target "anima-gallery-mock" {
   context    = "../docker/anima-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anima-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "annuaire-0899-mock" {
+  name       = "annuaire-0899-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/annuaire-0899-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/annuaire-0899-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -211,6 +211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
+## annuaire-0899-mock
+- annuaire/CVE-2012-0899
+
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
 
