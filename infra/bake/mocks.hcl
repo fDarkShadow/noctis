@@ -62,11 +62,13 @@ group "default" {
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-mock",
+    "an-guestbook-mock",
     "an-image-gallery-mock",
     "anaconda-mock",
     "analogx-simpleserver-mock",
     "anima-gallery-mock",
     "anodyne-simm-mock",
+    "answerbook2-0548-mock",
     "answerbook2-mock",
     "anti-web-mock",
     "apache-archiva-mock",
@@ -510,6 +512,7 @@ group "default" {
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
     "fork-cms-1207-mock",
+    "formmail-mock",
     "forticlientems-21643-mock",
     "forticlientems-mock",
     "fortigate-mock",
@@ -1448,6 +1451,7 @@ group "default" {
     "syntax-desktop-mock",
     "sysaid-mock",
     "taifajobs-mock",
+    "tangocms-mock",
     "tapestry-mock",
     "taskfreak-mock",
     "tautulli-mock",
@@ -1700,6 +1704,7 @@ group "default" {
     "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
+    "xrms-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
     "yabb-mock",
@@ -2292,6 +2297,15 @@ target "amcrest-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "an-guestbook-mock" {
+  name       = "an-guestbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/an-guestbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/an-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "an-image-gallery-mock" {
   name       = "an-image-gallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -2334,6 +2348,15 @@ target "anodyne-simm-mock" {
   context    = "../docker/anodyne-simm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/anodyne-simm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "answerbook2-0548-mock" {
+  name       = "answerbook2-0548-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/answerbook2-0548-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/answerbook2-0548-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6299,6 +6322,15 @@ target "fork-cms-1207-mock" {
   context    = "../docker/fork-cms-1207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fork-cms-1207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "formmail-mock" {
+  name       = "formmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/formmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/formmail-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14665,6 +14697,15 @@ target "taifajobs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tangocms-mock" {
+  name       = "tangocms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tangocms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tangocms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tapestry-mock" {
   name       = "tapestry-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16919,6 +16960,15 @@ target "xoops-glossaire-mock" {
   context    = "../docker/xoops-glossaire-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-glossaire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xrms-mock" {
+  name       = "xrms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xrms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xrms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

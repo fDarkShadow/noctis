@@ -72,6 +72,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - acute-control-panel/CVE-2009-1247
 
 ## adaptcms-mock
+- adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
 
 ## admentor-mock
@@ -191,6 +192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
+## an-guestbook-mock
+- an-guestbook/CVE-2009-2224
+
 ## an-image-gallery-mock
 - an-image-gallery/CVE-2009-3366
 
@@ -205,6 +209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## anodyne-simm-mock
 - anodyne-simm/CVE-2010-2313
+
+## answerbook2-0548-mock
+- solaris/CVE-2005-0548
 
 ## answerbook2-mock
 - solaris/CVE-1999-1417
@@ -1618,6 +1625,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fork-cms-1207-mock
 - fork-cms/CVE-2012-1207
+
+## formmail-mock
+- formmail/CVE-2009-1776
 
 ## forticlientems-21643-mock
 - forticlientems/CVE-2026-21643
@@ -4548,6 +4558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
 
+## tangocms-mock
+- tangocms/CVE-2009-0862
+
 ## tapestry-mock
 - tapestry/CVE-2021-27850
 
@@ -5334,6 +5347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-glossaire-mock
 - xoops/CVE-2014-3935
+
+## xrms-mock
+- xrms/CVE-2008-3664
 
 ## xwiki-mock
 - xwiki/CVE-2025-24893
