@@ -1852,6 +1852,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ganglia-3448-mock
 - ganglia/CVE-2012-3448
 
+## ganglia-6395-mock
+- ganglia/CVE-2013-6395
+
 ## gate-one-mock
 - gate-one/CVE-2020-35736
 
