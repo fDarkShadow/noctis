@@ -5398,6 +5398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - taskfreak/CVE-2010-1521
 - taskfreak/CVE-2010-1583
 
+## tautulli-21031-mock
+- tautulli/CVE-2018-21031
+
 ## tautulli-mock
 - tautulli/tautulli-image-path-traversal
 
