@@ -2286,6 +2286,7 @@
   "wsn-software-directory/CVE-2011-3820.yaml": "1cceceb04ee8cc790134c42899f9c9f8fb20220c88e63d78c27e6ee3bacb6521",
   "wso2/CVE-2022-29464.yaml": "bdfc1aeb8a8725660b37919c72cee76cac5177712a6a401039da4b5a49c59883",
   "wu-ftpd/ftpd-glob-heap-corruption.yaml": "80c978bf5ccea3de0a48d4d2c75043dd57ad9eabed9cc41439973308b7c341dc",
+  "wu-imapd/CVE-2002-1782.yaml": "fbaed34fec42c87e0396f4f60106372fbc2d4795f5efcc6e47eaa4a4b67fc2ae",
   "wwwboard/CVE-1999-0953.yaml": "8a452084aecf69012f5df030c3c88038a869372a7d51a5b0b845a4d97fb7ad45",
   "wwwcount/CVE-1999-0021.yaml": "91cebc1ba7bc6d44850dbebb19c16b175016c038f732b6140a8f8d7be8ec6946",
   "x-cart/CVE-2015-1178.yaml": "0fb26fe78c05f2075a78d37088c9cae3a8be34df6ddca25d359216640dedd7ad",

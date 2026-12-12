@@ -6453,6 +6453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wso2-29464-mock
 - wso2/CVE-2022-29464
 
+## wu-imapd-1782-mock
+- wu-imapd/CVE-2002-1782
+
 ## wwwboard-mock
 - wwwboard/CVE-1999-0953
 
