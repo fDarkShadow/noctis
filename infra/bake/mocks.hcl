@@ -455,6 +455,7 @@ group "default" {
     "dmanager-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
+    "dns-axfr-mock",
     "dns-mock",
     "doc-browsable-mock",
     "docebo-mock",
@@ -1033,7 +1034,9 @@ group "default" {
     "microsoft-iis-0148-mock",
     "microsoft-iis-0246-mock",
     "microsoft-iis-0333-mock",
+    "microsoft-iis-0422-mock",
     "microsoft-iis-0500-mock",
+    "microsoft-iis-0649-mock",
     "microsoft-iis-0736-mock",
     "microsoft-iis-0739-mock",
     "microsoft-iis-0778-mock",
@@ -1945,6 +1948,7 @@ group "default" {
     "webmin-mock",
     "webnms-mock",
     "websense-triton-mock",
+    "webserver-4d-1521-mock",
     "webshop-hun-mock",
     "websphere-mock",
     "webspirs-mock",
@@ -2072,6 +2076,7 @@ group "default" {
     "wpstorecart-3576-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
+    "wu-imapd-1782-mock",
     "wwwboard-mock",
     "wwwcount-mock",
     "x-cart-1178-mock",
@@ -6217,6 +6222,14 @@ target "dnet-live-stats-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dnet-live-stats-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dns-axfr-mock" {
+  name       = "dns-axfr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dns-axfr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dns-axfr-mock:${variant}"]
 }
 
 target "dns-mock" {
@@ -11381,12 +11394,30 @@ target "microsoft-iis-0333-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "microsoft-iis-0422-mock" {
+  name       = "microsoft-iis-0422-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0422-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0422-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "microsoft-iis-0500-mock" {
   name       = "microsoft-iis-0500-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/microsoft-iis-0500-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/microsoft-iis-0500-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "microsoft-iis-0649-mock" {
+  name       = "microsoft-iis-0649-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/microsoft-iis-0649-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/microsoft-iis-0649-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19530,6 +19561,15 @@ target "websense-triton-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webserver-4d-1521-mock" {
+  name       = "webserver-4d-1521-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webserver-4d-1521-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webserver-4d-1521-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webshop-hun-mock" {
   name       = "webshop-hun-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20670,6 +20710,15 @@ target "wso2-29464-mock" {
   context    = "../docker/wso2-29464-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wso2-29464-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wu-imapd-1782-mock" {
+  name       = "wu-imapd-1782-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wu-imapd-1782-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wu-imapd-1782-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
