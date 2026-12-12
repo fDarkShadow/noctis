@@ -1904,6 +1904,7 @@ group "default" {
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
     "wp-shop-styling-mock",
+    "wp-sicaptcha-5190-mock",
     "wp-simple-ads-manager-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
@@ -19001,6 +19002,15 @@ target "wp-shop-styling-mock" {
   context    = "../docker/wp-shop-styling-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-shop-styling-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-sicaptcha-5190-mock" {
+  name       = "wp-sicaptcha-5190-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-sicaptcha-5190-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-sicaptcha-5190-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
