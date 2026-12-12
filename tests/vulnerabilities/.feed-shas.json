@@ -896,6 +896,7 @@
   "jamwiki/CVE-2012-1983.yaml": "78ec3b3ebca7626777466cbcd187293a2723361b8e98f1d825e1c606f1437d67",
   "java-rmi/CVE-2011-3556.yaml": "27694231d3d69a50cefa4c54c686e2e9a4e808692caf010c976752f1b0cbe97e",
   "java-rmi/rmi-registry-commons-collections-deserialization-rce.yaml": "022d5170c870fcca789beb25b8697a71d156be32f623b7a2e673d93fd52cdfa9",
+  "jaws/CVE-2005-1800.yaml": "3c303af985efb99e82b6ad84b297efb6d88c8a366c6708f2b6cb0558574e21bc",
   "jaws/CVE-2005-2179.yaml": "b13d59e9d258946d72a06823c2e4bb743be9a79a16dcbf0e71a368828cdbdd22",
   "jaws/CVE-2009-0645.yaml": "1ad2d2cd99ccd983644f89ea426c6fee9cb25cd96d288050bd0b33a8a089c21d",
   "jaxcms/CVE-2010-1043.yaml": "eb59a03cd53e3bc841e79865d48c10df5a817ab63a3ee775dc747d5efc21d36c",
