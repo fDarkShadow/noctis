@@ -5804,6 +5804,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
 
+## wp-anyfont-4515-mock
+- wordpress/CVE-2014-4515
+
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
 
