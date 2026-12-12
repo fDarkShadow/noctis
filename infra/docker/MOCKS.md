@@ -5964,6 +5964,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zeuscms/CVE-2010-0680
 - zeuscms/CVE-2010-0681
 
+## zikula-6168-mock
+- zikula/CVE-2013-6168
+
 ## zikula-mock
 - zikula/CVE-2016-9835
 
