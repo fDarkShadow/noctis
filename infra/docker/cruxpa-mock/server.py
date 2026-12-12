@@ -6,7 +6,7 @@
 #   vuln      : login.php re-renders the login form with txtusername echoed
 #               unescaped in the value attribute (CruxPA 2.00).
 #   patched   : same page, txtusername is HTML-escaped.
-#   reflector : not CruxPA — every *.php path, existing or not, prints the POST
+#   reflector : not CruxPA (but prints the brand) — every *.php path, existing or not, prints the POST
 #               fields unescaped (generic reflector, stopped by the control).
 #   nobrand   : vulnerable login.php but the page carries no CruxPA brand.
 import html
@@ -58,7 +58,7 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         form = self._form()
         if MODE == "reflector" and path.endswith(".php"):
-            self._send(200, "<html><body>" + " ".join(form.values()) + "</body></html>")
+            self._send(200, "<html><title>CruxPA</title><body>" + " ".join(form.values()) + "</body></html>")
             return
         if path == "/login.php":
             user = form.get("txtusername", "")
