@@ -3,13 +3,13 @@
 
 CVE-2008-6501: profiles/index.php prints the gud parameter without encoding.
 PROCHAT_MODE: vuln (raw echo) | patched (htmlspecialchars) | catchall (every page echoes
-the query raw, no product page: must give no finding).
+the decoded query raw, product title included: must give no finding).
 PROCHAT_DIR: install directory prefix (default "/prochatrooms"; "" = web root).
 """
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from mocklib import serve
 
@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         gud = parse_qs(u.query).get("gud", [""])[0]
         if MODE == "catchall":
-            return self._send(200, "<html><body>%s</body></html>" % u.query)
+            return self._send(200, "<html><head><title>Pro Chat Rooms</title></head><body>%s</body></html>" % unquote(u.query))
         if u.path == DIR + "/index.php":
             return self._send(200, INDEX)
         if u.path == DIR + "/profiles/index.php":
