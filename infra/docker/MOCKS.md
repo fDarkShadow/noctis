@@ -2626,6 +2626,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## limewire-mock
 - limewire/limewire-gnutella-res-file-access
 
+## limny-5343-mock
+- limny/CVE-2012-5343
+
 ## limny-mock
 - limny/CVE-2011-5210
 
