@@ -250,6 +250,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-modssl-mock
 - apache-httpd/CVE-2001-1379
+- apache-httpd/CVE-2002-0653
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
@@ -3392,6 +3393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owls-mock
 - owls/CVE-2004-0302
 
+## owncloud-0201-mock
+- owncloud/CVE-2013-0201
+
 ## owncloud-2269-mock
 - owncloud/CVE-2012-2269
 
@@ -3961,6 +3965,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
+- request-tracker/CVE-2011-1685
 - request-tracker/CVE-2011-1686
 
 ## resin-0281-mock
@@ -4759,6 +4764,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2008-2717-2718
 - typo3/CVE-2009-0815
 - typo3/CVE-2010-3661
+- typo3/CVE-2010-3669
 - typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
 
@@ -5261,6 +5267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xclassified-mock
 - xclassified/CVE-2014-4741
+
+## xedus-mock
+- xedus/CVE-2004-1646
 
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138

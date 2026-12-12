@@ -1082,6 +1082,7 @@ group "default" {
     "otrs-faq-mock",
     "outreach-project-tool-mock",
     "owls-mock",
+    "owncloud-0201-mock",
     "owncloud-2269-mock",
     "owncloud-5606-mock",
     "owncloud-graphapi-mock",
@@ -1678,6 +1679,7 @@ group "default" {
     "xampp-webdav-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
+    "xedus-mock",
     "xerox-docushare-mock",
     "xerver-mock",
     "xhp-cms-mock",
@@ -11393,6 +11395,15 @@ target "owls-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "owncloud-0201-mock" {
+  name       = "owncloud-0201-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owncloud-0201-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owncloud-0201-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "owncloud-2269-mock" {
   name       = "owncloud-2269-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16709,6 +16720,15 @@ target "xclassified-mock" {
   context    = "../docker/xclassified-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xclassified-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xedus-mock" {
+  name       = "xedus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xedus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xedus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
