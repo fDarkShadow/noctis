@@ -3337,6 +3337,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## muster-mock
 - muster/CVE-2011-4714
 
+## mvnforum-1183-mock
+- mvnforum/CVE-2005-1183
+
 ## mybackup-mock
 - mybackup/CVE-2009-4978
 
