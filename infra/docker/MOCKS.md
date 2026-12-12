@@ -1364,6 +1364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## edimax-router-mock
 - edimax/CVE-2004-1791
 
+## editeurscripts-mock
+- editeurscripts/CVE-2008-6868
+
 ## edutrac-mock
 - edutrac/CVE-2013-7097
 

@@ -438,6 +438,7 @@ group "default" {
     "ecava-integraxor-mock",
     "eclime-mock",
     "edimax-router-mock",
+    "editeurscripts-mock",
     "edutrac-mock",
     "efront-1003-mock",
     "efront-3660-mock",
@@ -5667,6 +5668,15 @@ target "edimax-router-mock" {
   context    = "../docker/edimax-router-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/edimax-router-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "editeurscripts-mock" {
+  name       = "editeurscripts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/editeurscripts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/editeurscripts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
