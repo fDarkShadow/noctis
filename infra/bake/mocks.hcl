@@ -1564,6 +1564,7 @@ group "default" {
     "trendnet-7034-mock",
     "tribisur-mock",
     "trombinoscope-mock",
+    "truc-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
     "turnkeyforms-classifieds-mock",
@@ -15754,6 +15755,15 @@ target "trombinoscope-mock" {
   context    = "../docker/trombinoscope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trombinoscope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "truc-mock" {
+  name       = "truc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/truc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/truc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
