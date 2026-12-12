@@ -3292,6 +3292,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mobileiron-mock
 - mobileiron/CVE-2020-15505
 
+## modula-9003-mock
+- wordpress/CVE-2020-9003
+
 ## modx-8992-mock
 - modx/CVE-2014-8992
 
@@ -3913,6 +3916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-9ias-0565-mock
 - oracle-9ias/CVE-2002-0565
+
+## oracle-9ias-0568-mock
+- oracle-9ias/CVE-2002-0568
 
 ## oracle-9ias-1217-mock
 - oracle-9ias/CVE-2001-1217
@@ -4974,6 +4980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sierra-aleos-6479-mock
 - sierra-wireless-aleos/CVE-2015-6479
+
+## siestta-1711-mock
+- siestta/CVE-2010-1711
 
 ## siestta-mock
 - siestta/CVE-2010-1710

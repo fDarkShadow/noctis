@@ -1055,6 +1055,7 @@ group "default" {
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
+    "modula-9003-mock",
     "modx-8992-mock",
     "modx-mock",
     "moinmoin-mock",
@@ -1253,6 +1254,7 @@ group "default" {
     "opmanager-mock",
     "oracle-9ias-0562-mock",
     "oracle-9ias-0565-mock",
+    "oracle-9ias-0568-mock",
     "oracle-9ias-1217-mock",
     "oracle-9ias-dms-mock",
     "oracle-9ias-owa-0560-mock",
@@ -1591,6 +1593,7 @@ group "default" {
     "siemens-ip-camera-mock",
     "siemens-scalance-mock",
     "sierra-aleos-6479-mock",
+    "siestta-1711-mock",
     "siestta-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
@@ -11570,6 +11573,15 @@ target "mobileiron-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "modula-9003-mock" {
+  name       = "modula-9003-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modula-9003-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modula-9003-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "modx-8992-mock" {
   name       = "modx-8992-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13335,6 +13347,15 @@ target "oracle-9ias-0565-mock" {
   context    = "../docker/oracle-9ias-0565-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-9ias-0565-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-0568-mock" {
+  name       = "oracle-9ias-0568-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-0568-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-0568-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16354,6 +16375,15 @@ target "sierra-aleos-6479-mock" {
   context    = "../docker/sierra-aleos-6479-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sierra-aleos-6479-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siestta-1711-mock" {
+  name       = "siestta-1711-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siestta-1711-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siestta-1711-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
