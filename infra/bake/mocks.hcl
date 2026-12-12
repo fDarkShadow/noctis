@@ -609,6 +609,7 @@ group "default" {
     "gitlist-mock",
     "glassfish-0807-mock",
     "glassfish-mock",
+    "glfusion-1466-mock",
     "glfusion-mock",
     "gnat-tgp-mock",
     "gnew-mock",
@@ -857,6 +858,7 @@ group "default" {
     "livelycart-mock",
     "livewire-mock",
     "livezilla-4276-mock",
+    "livezilla-6224-mock",
     "livezilla-mock",
     "lm-starmail-mock",
     "loadmaster-mock",
@@ -1184,6 +1186,7 @@ group "default" {
     "owncloud-0201-mock",
     "owncloud-2269-mock",
     "owncloud-5606-mock",
+    "owncloud-5666-mock",
     "owncloud-graphapi-mock",
     "pagekit-mock",
     "pandora-fms-mock",
@@ -1337,6 +1340,7 @@ group "default" {
     "powerportal-mock",
     "powerup-html-mock",
     "ppim-mock",
+    "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "prestashop-bamegamenu-mock",
     "primefaces-1000486-mock",
@@ -1837,6 +1841,7 @@ group "default" {
     "wp-nmedia-conversation-3577-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
+    "wp-platinum-seo-5918-mock",
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
     "wp-shop-styling-mock",
@@ -7367,6 +7372,15 @@ target "glassfish-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "glfusion-1466-mock" {
+  name       = "glfusion-1466-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glfusion-1466-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glfusion-1466-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "glfusion-mock" {
   name       = "glfusion-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9573,6 +9587,15 @@ target "livezilla-4276-mock" {
   context    = "../docker/livezilla-4276-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/livezilla-4276-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "livezilla-6224-mock" {
+  name       = "livezilla-6224-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/livezilla-6224-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/livezilla-6224-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12500,6 +12523,15 @@ target "owncloud-5606-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "owncloud-5666-mock" {
+  name       = "owncloud-5666-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owncloud-5666-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owncloud-5666-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "owncloud-graphapi-mock" {
   name       = "owncloud-graphapi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13865,6 +13897,15 @@ target "ppim-mock" {
   context    = "../docker/ppim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ppim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pragmamx-2452-mock" {
+  name       = "pragmamx-2452-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pragmamx-2452-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pragmamx-2452-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18330,6 +18371,15 @@ target "wp-photoracer-mock" {
   context    = "../docker/wp-photoracer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-photoracer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-platinum-seo-5918-mock" {
+  name       = "wp-platinum-seo-5918-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-platinum-seo-5918-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-platinum-seo-5918-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

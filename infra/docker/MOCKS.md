@@ -1928,6 +1928,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glassfish-mock
 - glassfish/CVE-2017-1000028
 
+## glfusion-1466-mock
+- glfusion/CVE-2013-1466
+
 ## glfusion-mock
 - glfusion/CVE-2009-4796
 
@@ -2694,6 +2697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## livezilla-4276-mock
 - livezilla/CVE-2010-4276
+
+## livezilla-6224-mock
+- livezilla/livezilla-mobile-translation-xss
 
 ## livezilla-mock
 - livezilla/CVE-2013-7034
@@ -3707,6 +3713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owncloud-5606-mock
 - owncloud/CVE-2012-5606
 
+## owncloud-5666-mock
+- owncloud/CVE-2012-5666
+
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
@@ -4185,6 +4194,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ppim-mock
 - ppim/CVE-2008-4425
+
+## pragmamx-2452-mock
+- pragmamx/CVE-2012-2452
 
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
@@ -5755,6 +5767,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-photoracer-mock
 - wordpress/CVE-2009-2122
+
+## wp-platinum-seo-5918-mock
+- wordpress/CVE-2013-5918
 
 ## wp-rss-feed-reader-0740-mock
 - wordpress/CVE-2011-0740
