@@ -4272,6 +4272,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phux-download-manager-mock
 - phux-download-manager/CVE-2012-0980
 
+## pie-register-7377-mock
+- wordpress/CVE-2015-7377
+
 ## pineapp-mock
 - pineapp/CVE-2013-6827
 
