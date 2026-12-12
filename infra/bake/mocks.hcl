@@ -1789,6 +1789,7 @@ group "default" {
     "wordpress-stageshow-mock",
     "wordpress-themes-xss-mock",
     "wordpress-twitter-feed-4825-mock",
+    "wordpress-whois-5194-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
     "workspace-one-mock",
@@ -17873,6 +17874,15 @@ target "wordpress-twitter-feed-4825-mock" {
   context    = "../docker/wordpress-twitter-feed-4825-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-twitter-feed-4825-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-whois-5194-mock" {
+  name       = "wordpress-whois-5194-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-whois-5194-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-whois-5194-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
