@@ -2683,6 +2683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## microsoft-iis-0739-mock
 - microsoft-iis/CVE-1999-0739
 
+## microsoft-iis-0778-mock
+- microsoft-iis/CVE-2000-0778
+
 ## microsoft-iis-0884-mock
 - microsoft-iis/CVE-2000-0884
 
@@ -4205,6 +4208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siteengine-mock
 - siteengine/CVE-2010-4357
 
+## siteminder-mock
+- siteminder/CVE-2011-4054
+
 ## sitex-mock
 - sitex/CVE-2009-1846
 
@@ -4594,8 +4600,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
+## theserver-mock
+- theserver/CVE-2002-2389
+
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
+
+## thttpd-2628-mock
+- thttpd/CVE-2004-2628
 
 ## thttpd-4490-mock
 - thttpd/thttpd-mini-httpd-log-escape
@@ -4651,6 +4663,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-2006-mock
 - tomcat/CVE-2002-2006
+
+## tomcat-2007-mock
+- tomcat/CVE-2002-2007
 
 ## tomcat-6816-mock
 - tomcat/CVE-2016-6816
@@ -4767,6 +4782,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## upb-mock
 - upb/CVE-2005-2004
+- upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
 
 ## v-webmail-mock
