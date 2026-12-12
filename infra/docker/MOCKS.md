@@ -3440,6 +3440,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opensso/CVE-2009-2713
 - opensso/CVE-2010-0894
 - opensso/CVE-2010-4444
+- opensso/sun-access-manager-opensso-apr11
 
 ## openurgence-vaccin-mock
 - openurgence-vaccin/CVE-2010-1466
