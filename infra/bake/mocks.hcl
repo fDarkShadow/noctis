@@ -2185,6 +2185,7 @@ group "default" {
     "zyxel-nas-29973-mock",
     "zyxel-pk5001z-telnet-mock",
     "zyxel-zynos-telnet-mock",
+    "zyxel-zywall-default-mock",
   ]
 }
 
@@ -21708,5 +21709,14 @@ target "zyxel-zynos-telnet-mock" {
   context    = "../docker/zyxel-zynos-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zyxel-zynos-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zyxel-zywall-default-mock" {
+  name       = "zyxel-zywall-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zyxel-zywall-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zyxel-zywall-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
