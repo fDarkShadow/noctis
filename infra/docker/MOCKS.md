@@ -3871,6 +3871,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nph-publish-mock
 - nph-publish/CVE-1999-1177
 
+## npm-v-userlistinfo-mock
+- npm-v/npm-v-userlistinfo-password-leak
+
 ## ntopng-default-creds-mock
 - ntopng/ntopng-default-admin-credentials
 
