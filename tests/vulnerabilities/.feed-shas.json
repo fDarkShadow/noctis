@@ -1150,6 +1150,7 @@
   "joomla/jobprofile-id-sqli.yaml": "08d6c6a2ab63c2d9d2e781a7d7655b9ae38b4c8249da1aaffee8a726d18e1520",
   "joomla/joomla-com-aist-contact-id-sqli.yaml": "182bc7d005340d100d91586da745397b8d41256ea556d50404cf91f2c9b6f32b",
   "joomla/joomla-com-astra-sqli.yaml": "aa18653e64c60a9f6957a002b7b11e1b87e60ce762efd0965ecbdb987ab8a685",
+  "joomla/joomla-com-xeslidegalfx-id-sqli.yaml": "b46cf7d61444245eaf57f056daad23165cabda09c84cbacb4a16dc7a75cf7ed8",
   "joomla/joomla-filter-order-sqli.yaml": "1e81c16f43a8ae82268868d3e11e8dcce1c92cb30828a584b63e464f5ef0ee77",
   "joomla/joomla-multiple-components-sqli.yaml": "71dc8940b36af0eaed102a0eed390b4c2a27c8b8b8806fa9a5700210477be86c",
   "joomla/joomla-s5clanroster-id-sqli.yaml": "96b18c886d1b72e0be8479e7ba86f80462f28220deb5d815790e92cf88dd4839",
