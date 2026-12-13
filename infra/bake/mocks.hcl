@@ -13,6 +13,7 @@ group "default" {
     "a4desk-event-calendar-mock",
     "aardvark-topsites-4097-mock",
     "aardvark-topsites-mock",
+    "aastra-telnet-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acemanager-mock",
@@ -2758,6 +2759,15 @@ target "aardvark-topsites-mock" {
   context    = "../docker/aardvark-topsites-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aardvark-topsites-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aastra-telnet-mock" {
+  name       = "aastra-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aastra-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aastra-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
