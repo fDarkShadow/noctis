@@ -1,0 +1,13 @@
+---
+- name: "Femitter FTP Server RETR directory traversal"
+  hosts: femitter_ftp_traversal
+  gather_facts: false
+  # The passive data port 30221 is published on the same fixed host port for every host: one at a time.
+  serial: 1
+  vars:
+    scan_timeout: 120
+    cve_id: "femitter-ftp-retr-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/femitter-ftp/femitter-ftp-retr-traversal.yaml"
+  roles:
+    - common_docker
