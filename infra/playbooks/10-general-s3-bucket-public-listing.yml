@@ -1,0 +1,10 @@
+---
+- name: "s3-bucket-public-listing — S3-compatible bucket listing publicly accessible"
+  hosts: s3_public_listing
+  gather_facts: false
+  vars:
+    cve_id: "s3-bucket-public-listing"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/s3-bucket-public-listing.yaml"
+  roles:
+    - common_docker

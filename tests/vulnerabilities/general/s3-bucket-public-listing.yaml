@@ -1,0 +1,97 @@
+# S3-compatible bucket listing publicly accessible (no CVE)
+#
+# An Amazon S3 (or S3-compatible) bucket whose ListBucket permission is open answers an anonymous GET / with an
+# application/xml <ListBucketResult> document naming every object key, so anyone can enumerate (and often download)
+# the bucket content.
+#
+# Detection (QoD 70, read-only): GET / must return HTTP 200 with an application/xml Content-Type and a body whose
+# line starts with <ListBucketResult. Control: a random absent path must not return a listing, so a server answering
+# every URL alike is not reported. Object keys are never recorded.
+#
+# Ported from OpenVAS/Greenbone NASL 2021/gb_aws_s3_public_accessible_bucket_http.nasl (GPL-2.0-only);
+# improvements: an absent-path control and no truncated body dump in the evidence.
+uid: 84da8deb-4fb6-49ea-9b3d-71ad8fb8c990
+name: "S3-compatible bucket listing publicly accessible"
+description: |
+  An Amazon S3 or S3-compatible bucket with public ListBucket access returns its object listing to anonymous
+  visitors.
+
+  This check requests / and reports the exposure when the reply is HTTP 200 with an application/xml Content-Type and a
+  ListBucketResult document, while a random absent path does not return one. Object keys are not read or recorded.
+cves: []
+severity: medium
+cvss: 5.0
+category: exposure
+confidence_base: 0.30
+tags: [aws, s3, bucket, exposure, misconfig]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: verdict0
+    action: script
+    store_as: v0
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let ct = if type_of(resp.headers) == "map" && resp.headers.contains("content-type") { tolower(resp.headers["content-type"]) } else { "" };
+      #{ listing: resp.status == 200 && stridx(ct, "application/xml") >= 0 && ereg("(^|\\n)\\s*<ListBucketResult", b) }
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "v0.listing"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: v0.listing && ctl.status > 0 && stridx(c, "<ListBucketResult") < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "S3-compatible bucket listing publicly accessible"
+        description: "A request for / returned an application/xml ListBucketResult document, while a random absent path did not: the bucket's object listing is readable without authentication."
+        remediation: "Remove public ListBucket access from the bucket policy and ACL, enable block-public-access, and serve public content only through explicit object permissions or a CDN."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned HTTP 200 with an application/xml ListBucketResult document; the absent-path control did not"
+      stop: true

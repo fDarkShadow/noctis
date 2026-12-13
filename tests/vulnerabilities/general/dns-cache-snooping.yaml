@@ -1,0 +1,104 @@
+# DNS cache snooping — the resolver answers non-recursive queries from its cache
+#
+# A resolver that serves its cache to anyone leaks which names its users looked up recently. The technique asks for
+# a name with recursion desired (the resolver resolves it and caches it), then asks for the same name again with
+# recursion NOT desired (RD=0): an answer to that second query can only come from the cache.
+#
+# Detection (QoD 70, read-only): (1) A query for example.com with RD=1 must be answered NOERROR with at least one
+# answer; (2) the same query with RD=0 must again be answered NOERROR with at least one answer; (3) a control A query
+# for a random never-requested name with RD=0 must be answered but with no answer record (a server that answers every
+# query is not reported, and a server that does not answer is not reported either).
+#
+# Ported from OpenVAS/Greenbone NVT 2021/gb_dns_cache_snooping.nasl (GPL-2.0-only). The source excerpt is cut after
+# the second query: the snooping verdict (an answer to the RD=0 query) is the standard definition of the technique,
+# it is not read from the truncated part. Improvement: a control query for a random name.
+uid: 9731f9bc-1f63-4bf4-9326-acc410f4718f
+name: "DNS cache snooping"
+description: |
+  The DNS server answers queries that do not ask for recursion (RD=0) from its cache, which lets anyone find out
+  which names its clients resolved recently.
+
+  This check asks for example.com with recursion desired, then for the same name with recursion not desired, and
+  reports the issue when the second query is answered with an answer record, while a non-recursive query for a
+  random name that was never requested is answered without any answer record. Nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [dns, cache-snooping, information-disclosure]
+services: [domain]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2021/gb_dns_cache_snooping.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let name = "noctis" + rand_hex(3);
+      let head = |id, flags| id + flags + "0001000000000000";
+      let tail = "0000010001";
+      #{ rec: head.call("4e01", "0100") + "076578616d706c6503636f6d" + tail,
+         snoop: head.call("4e02", "0000") + "076578616d706c6503636f6d" + tail,
+         ctl: head.call("4e03", "0000") + "0c" + hexstr(name) + "03636f6d" + tail }
+
+  - id: init-rec
+    action: set_var
+    var_name: rec
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-snoop
+    action: set_var
+    var_name: snoop
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {responded: false, response_hex: ""}
+
+  - id: query-recursive
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{sc.rec}}"
+    timeout_secs: 5
+    store_as: rec
+
+  - id: query-nonrecursive
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{sc.snoop}}"
+    timeout_secs: 5
+    condition: "rec.responded == true"
+    store_as: snoop
+
+  - id: query-control
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{sc.ctl}}"
+    timeout_secs: 5
+    condition: "snoop.responded == true"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let h = |r| if r.responded == true && type_of(r.response_hex) == "string" && strlen(r.response_hex) >= 24 { r.response_hex } else { "" };
+      let answers = |r| if h.call(r) == "" { -1 } else if (u8(substr(h.call(r), 6, 7)) & 15) != 0 { -1 } else { u16be(substr(h.call(r), 12, 15)) };
+      #{ ok: answers.call(rec) > 0 && answers.call(snoop) > 0 && answers.call(ctl) == 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "DNS cache snooping"
+        description: "The DNS server answered a query that did not ask for recursion with an answer record for a name it had just resolved, while a non-recursive query for a random name got no answer: its cache can be probed to learn what its clients resolve."
+        remediation: "Do not answer non-recursive queries from the cache for external clients: restrict recursion and cache access to trusted networks (allow-recursion / allow-query-cache) or disable recursion on public servers."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "A non-recursive (RD=0) query for example.com was answered with an answer record after a recursive one; a non-recursive query for a random name was answered without any"
