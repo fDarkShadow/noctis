@@ -2584,6 +2584,7 @@ group "default" {
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
+    "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
     "truc-mock",
     "trustport-webfilter-mock",
@@ -26180,6 +26181,15 @@ target "tribisur-mock" {
   context    = "../docker/tribisur-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tribisur-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trixbox-panel-variables-disclosure-mock" {
+  name       = "trixbox-panel-variables-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trixbox-panel-variables-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trixbox-panel-variables-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
