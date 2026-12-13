@@ -3109,6 +3109,7 @@ group "default" {
     "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
     "zabbix-4498-mock",
+    "zabbix-guest-account-dashboard-mock",
     "zabbix-locales-mock",
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
@@ -30997,6 +30998,15 @@ target "zabbix-4498-mock" {
   context    = "../docker/zabbix-4498-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-4498-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zabbix-guest-account-dashboard-mock" {
+  name       = "zabbix-guest-account-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-guest-account-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-guest-account-dashboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

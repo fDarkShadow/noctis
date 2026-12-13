@@ -9610,6 +9610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zabbix-4498-mock
 - zabbix/CVE-2009-4498
 
+## zabbix-guest-account-dashboard-mock
+- zabbix/zabbix-guest-account-dashboard
+
 ## zabbix-locales-mock
 - zabbix/locales-extlang-code-injection
 
