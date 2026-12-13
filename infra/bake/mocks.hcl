@@ -217,6 +217,7 @@ group "default" {
     "belkin-mock",
     "belkin-n150-webproc-mock",
     "berta-cms-mock",
+    "beward-fileread-mock",
     "beward-mock",
     "beyondtrust-mock",
     "bigforum-mock",
@@ -4731,6 +4732,15 @@ target "berta-cms-mock" {
   context    = "../docker/berta-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/berta-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beward-fileread-mock" {
+  name       = "beward-fileread-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beward-fileread-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beward-fileread-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
