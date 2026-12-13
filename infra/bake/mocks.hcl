@@ -35,6 +35,7 @@ group "default" {
     "activemq-web-default-creds-mock",
     "actualanalyzer-4409-mock",
     "acute-control-panel-mock",
+    "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
     "admentor-mock",
@@ -1026,6 +1027,7 @@ group "default" {
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-jobprofile-mock",
+    "joomla-jomtube-mock",
     "joomla-joomnik-mock",
     "joomla-joomradio-mock",
     "joomla-jooproperty-mock",
@@ -2384,6 +2386,7 @@ group "default" {
     "wordpress-7241-mock",
     "wordpress-8584-mock",
     "wordpress-8801-mock",
+    "wordpress-adsense-49713-mock",
     "wordpress-alipay-4514-mock",
     "wordpress-avada-2340-mock",
     "wordpress-cf7integrations-6445-mock",
@@ -2393,6 +2396,7 @@ group "default" {
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-garagesale-4532-mock",
+    "wordpress-gd-star-rating-mock",
     "wordpress-ghost-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-nospampti-mock",
@@ -2881,6 +2885,15 @@ target "acute-control-panel-mock" {
   context    = "../docker/acute-control-panel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acute-control-panel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ad-manager-pro-mock" {
+  name       = "ad-manager-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ad-manager-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ad-manager-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11749,6 +11762,15 @@ target "joomla-jobprofile-mock" {
   context    = "../docker/joomla-jobprofile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jobprofile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jomtube-mock" {
+  name       = "joomla-jomtube-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jomtube-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jomtube-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23895,6 +23917,15 @@ target "wordpress-8801-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-adsense-49713-mock" {
+  name       = "wordpress-adsense-49713-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-adsense-49713-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-adsense-49713-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-alipay-4514-mock" {
   name       = "wordpress-alipay-4514-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23973,6 +24004,15 @@ target "wordpress-garagesale-4532-mock" {
   context    = "../docker/wordpress-garagesale-4532-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-garagesale-4532-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-gd-star-rating-mock" {
+  name       = "wordpress-gd-star-rating-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-gd-star-rating-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-gd-star-rating-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
