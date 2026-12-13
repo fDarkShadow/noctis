@@ -2492,6 +2492,7 @@ group "default" {
     "wordpress-ghost-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-jsmultihotel-mock",
+    "wordpress-levelfour-storefront-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
@@ -24984,6 +24985,15 @@ target "wordpress-jsmultihotel-mock" {
   context    = "../docker/wordpress-jsmultihotel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-jsmultihotel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-levelfour-storefront-mock" {
+  name       = "wordpress-levelfour-storefront-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-levelfour-storefront-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-levelfour-storefront-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

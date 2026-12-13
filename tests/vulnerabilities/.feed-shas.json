@@ -2820,6 +2820,7 @@
   "wordpress/wordpress-foxypress-inventory-csv-exposure.yaml": "5c28e89a7de5f231d3ac5a673d54e2dc6d630f252128a51c6032d5e6f68813b6",
   "wordpress/wordpress-foxypress-uploadify-upload.yaml": "147c1f5657c7982ac4f5cec27eab4826d1b33076f7f56eca3870c68b823c0cb4",
   "wordpress/wordpress-gd-star-rating-ajax-votes-sqli.yaml": "5b88dbc557e83c9fc8ad7ec90c5c7f7db426939940357ddf9a7e6f2abcb68697",
+  "wordpress/wordpress-levelfour-storefront-backup-sqli.yaml": "1abfad918501ed5e9a81ebf8ffe2ef3e4a882f0fdafd3b178de4993b24cd65c3",
   "wordpress/wordpress-mailz-wpabspath-lfi.yaml": "05255e4eb1867a0b6794196b82198ae9e8474610fe4e900350b330faca867eae",
   "wordpress/wordpress-multi-vuln-jul09.yaml": "6f4baf2274c7d6da03438ebf702e496f84bb96bd60de4670b0dcc97e531f701a",
   "wordpress/wordpress-php-speedy-admin-container-rce.yaml": "7cd2acbb6f7fd4073fef7dfdcb652251858630fbac642a1d436bbca6821a40ab",
