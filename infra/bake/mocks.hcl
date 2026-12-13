@@ -2486,6 +2486,7 @@ group "default" {
     "sinecms-mock",
     "singapore-adminusers-mock",
     "sit-2235-mock",
+    "sit-feedback-xss-mock",
     "sit-kb-start-sqli-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
@@ -25562,6 +25563,15 @@ target "sit-2235-mock" {
   context    = "../docker/sit-2235-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sit-2235-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sit-feedback-xss-mock" {
+  name       = "sit-feedback-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-feedback-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-feedback-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
