@@ -2680,6 +2680,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fckeditor-connectors-mock
 - fckeditor/fckeditor-connector-exposed
 
+## fckeditor-spellchecker-xss-mock
+- fckeditor/spellchecker-textinputs-xss
+
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
