@@ -6598,6 +6598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
+## quickphp-45626-mock
+- quickphp/quickphp-trailing-dot-source-disclosure
+
 ## quickphp-traversal-mock
 - quickphp/quickphp-directory-traversal
 
