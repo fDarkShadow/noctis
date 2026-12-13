@@ -1,0 +1,10 @@
+---
+- name: "slideshow-jquery-gallery-randomid-xss — Slideshow plugin randomId XSS"
+  hosts: slideshow_gallery_xss
+  gather_facts: false
+  vars:
+    cve_id: "slideshow-jquery-gallery-randomid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-slideshow-gallery/slideshow-jquery-gallery-randomid-xss.yaml"
+  roles:
+    - common_docker

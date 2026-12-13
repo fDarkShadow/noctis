@@ -2524,6 +2524,7 @@ group "default" {
     "skadate-blogs-xss-mock",
     "skalinks-mock",
     "skybox-view-mock",
+    "slideshow-gallery-xss-mock",
     "smallftpd-mock",
     "smart-php-poll-auth-bypass-mock",
     "smartermail-52691-mock",
@@ -25939,6 +25940,15 @@ target "skybox-view-mock" {
   context    = "../docker/skybox-view-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/skybox-view-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "slideshow-gallery-xss-mock" {
+  name       = "slideshow-gallery-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/slideshow-gallery-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/slideshow-gallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
