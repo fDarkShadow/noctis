@@ -1,0 +1,10 @@
+---
+- name: "Freefloat FTP Server CWD directory traversal"
+  hosts: freefloat_ftp_traversal
+  gather_facts: false
+  vars:
+    cve_id: "freefloat-ftp-cwd-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/freefloat-ftp/freefloat-ftp-cwd-traversal.yaml"
+  roles:
+    - common_docker
