@@ -1559,6 +1559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cucm-mock
 - cucm/CVE-2026-20230
 
+## cultbooking-lang-lfi-mock
+- cultbooking/cultbooking-lang-lfi
+
 ## cuppa-cms-mock
 - cuppa-cms/cuppa-cms-alertconfigfield-file-inclusion
 
