@@ -1992,6 +1992,7 @@ group "default" {
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
+    "riello-netman-204-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
@@ -20619,6 +20620,15 @@ target "rezervi-mock" {
   context    = "../docker/rezervi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rezervi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "riello-netman-204-mock" {
+  name       = "riello-netman-204-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riello-netman-204-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riello-netman-204-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

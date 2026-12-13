@@ -2182,6 +2182,7 @@
   "reviewpost/CVE-2004-2175.yaml": "1860c688f8f314436e9559052aeca338254d87adc6115fcc7c76e2fff5ff74cb",
   "revsense/CVE-2008-6385.yaml": "835b27e79dd5281d153fa9826259d9b073a5eb0525907af5dbeab0a91a9e2b43",
   "rezervi/CVE-2010-0983.yaml": "b18854d0a039e4ba2d550b5a720f8271d9d794907482032925fce6a06179a937",
+  "riello-netman/netman-204-default-credentials.yaml": "cdf6328d329c9c7a9a5ea77e5bf20b5ea830d4c72001968092a3639ddd9a799d",
   "rips/CVE-2025-34126.yaml": "6932b8399aed1f6abfbf5c7657c091f563fbb901b5d4692ad9bd255dd9a890ec",
   "risearch/CVE-2004-2061.yaml": "c348fda5b397e2e3657d416d9a52b07b4bde5770828b163f300dd15c3bab37d2",
   "ritsblog/ritsblog-login-sqli.yaml": "84b335538d424686d213c54475539211b277dca23e6dce94aeff4cc5c6c830c7",
