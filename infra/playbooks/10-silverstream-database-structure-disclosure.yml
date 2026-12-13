@@ -1,0 +1,10 @@
+---
+- name: "database-structure-disclosure — SilverStream database structure"
+  hosts: silverstream_meta
+  gather_facts: false
+  vars:
+    cve_id: "database-structure-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/silverstream/database-structure-disclosure.yaml"
+  roles:
+    - common_docker

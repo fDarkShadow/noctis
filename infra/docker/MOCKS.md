@@ -4107,6 +4107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jupyter-mock
 - general/jupyter-no-auth
 
+## justaddcommerce-rtm-log-mock
+- rich-media-justaddcommerce/justaddcommerce-rtm-log-exposed
+
 ## justvisual-mock
 - justvisual/CVE-2010-1268
 
@@ -4247,6 +4250,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ldap-mock
 - general/ldap-anonymous-bind
+
+## ldap-ntds-info-mock
+- general/ldap-ntds-info
 
 ## ldap-null-base-mock
 - general/ldap-null-base
@@ -6299,6 +6305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
 
+## php-topsites-setup-mock
+- php-topsites/php-topsites-admin-setup-exposure
+
 ## php-utility-belt-ajax-code-execution-mock
 - php-utility-belt/php-utility-belt-ajax-code-execution
 
@@ -6308,6 +6317,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-video-conference-mock
 - php-video-conference/php-video-conference-rtmp-login-lfi
+
+## php3-nonexistent-script-path-disclosure-mock
+- php/php3-nonexistent-script-path-disclosure
 
 ## phpaacms-mock
 - phpaacms/phpaacms-id-sqli
@@ -7435,6 +7447,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silex-usb-web-mock
 - silex-usb/silex-usb-web-default-credentials
 
+## silverstream-meta-tables-mock
+- silverstream/database-structure-disclosure
+
 ## silverstripe-5062-mock
 - silverstripe/CVE-2015-5063
 
@@ -7818,6 +7833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## stronghold-mock
 - stronghold/CVE-2001-0868
+
+## stronghold-swish-mock
+- stronghold/stronghold-swish-search-sourcedir-disclosure
 
 ## struts-0094-mock
 - struts/CVE-2014-0094
@@ -8411,6 +8429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tt-web-site-manager-mock
 - tt-web-site-manager/CVE-2009-4732
+
+## turboseek-tseekdir-mock
+- turboseek/turboseek-tseekdir-file-read
 
 ## turnkey-ebook-store-mock
 - turnkey-ebook-store/turnkey-ebook-store-keywords-xss

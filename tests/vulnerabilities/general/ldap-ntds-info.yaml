@@ -1,0 +1,55 @@
+# LDAP server disclosing Windows NT Directory Services (NTDS) information to an unauthenticated search
+#
+# A domain controller still answering legacy LDAPv2-style searches without a bind returns its directory entries,
+# among them the NTDS settings object. The test sends one base-scope search for (objectclass=*) on the empty base and
+# reads the reply.
+#
+# Detection (QoD 70, read-only): the reply must be a BER frame holding the string "NTDS". The marker is absent from
+# the request, so a server that merely echoes the frame back is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/ntds_get_info.nasl (GPL-2.0-only) (OID 1.3.6.1.4.1.25623.1.0.12105).
+uid: 2deedf5f-ba04-4457-a5a4-93b3e9baa11a
+name: "LDAP server discloses NT Directory Services information"
+description: |
+  The LDAP server answers an unauthenticated search on the empty base object with a directory entry that carries NT
+  Directory Services (NTDS) information, which helps an attacker map the directory.
+
+  The test sends a single base-scope search for (objectclass=*) without binding and reports the finding when the
+  reply holds a search result entry containing the NTDS marker. A server that only echoes the request is not reported.
+cves: []
+category: exposure
+severity: medium
+confidence_base: 0.30
+tags: [ldap, active-directory, ntds, exposure, misconfig]
+services: [ldap]
+ports: [389]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc4511#section-4.5"
+  # OpenVAS/Greenbone NASL pre2008/ntds_get_info.nasl (GPL-2.0-only)
+
+steps:
+  - id: ldap-ntds
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    # searchRequest (messageID 1, empty base, baseObject scope, filter present(objectclass), no attributes)
+    send_hex: "3025020101632004000a01000a0100020100020100010100870b6f626a656374636c6173733000"
+    store_as: ldap
+
+  - id: check-ntds
+    action: match
+    source: ldap.response_hex
+    # BER sequence, then a searchResEntry (tag 64) followed, byte-aligned, by the ASCII string "NTDS" (4e544453)
+    pattern: "^30(..)*?64(..)*?4e544453"
+    condition: "ldap.connected == true"
+    on_match:
+      finding:
+        title: "LDAP server discloses NT Directory Services information"
+        description: "An unauthenticated LDAP search on the empty base object returned a search result entry containing the string NTDS."
+        remediation: "Require authentication for LDAP searches and restrict what anonymous clients can read on domain controllers."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "An unauthenticated search on port {{port}} returned an NTDS entry"

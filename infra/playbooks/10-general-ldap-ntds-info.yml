@@ -1,0 +1,10 @@
+---
+- name: "ldap-ntds-info — LDAP server discloses NT Directory Services information"
+  hosts: ldap_ntds_info
+  gather_facts: false
+  vars:
+    cve_id: "ldap-ntds-info"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ldap-ntds-info.yaml"
+  roles:
+    - common_docker

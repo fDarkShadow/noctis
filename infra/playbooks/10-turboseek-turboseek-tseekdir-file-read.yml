@@ -1,0 +1,10 @@
+---
+- name: "turboseek-tseekdir-file-read — Turbo Seek tseekdir.cgi file disclosure"
+  hosts: turboseek_tseekdir_file_read
+  gather_facts: false
+  vars:
+    cve_id: "turboseek-tseekdir-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/turboseek/turboseek-tseekdir-file-read.yaml"
+  roles:
+    - common_docker
