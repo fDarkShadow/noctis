@@ -2316,6 +2316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2007-6369
 - zimbra/CVE-2019-9621
 
+## file-replication-pro-lfi-mock
+- file-replication-pro/file-replication-pro-logreader-traversal
+
 ## filemaker-pro-auth-mock
 - filemaker/filemaker-pro-auth-password-disclosure
 
