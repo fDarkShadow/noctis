@@ -1584,6 +1584,7 @@ group "default" {
     "progea-movicon-mock",
     "projectbutler-mock",
     "projectsend-mock",
+    "prolink-prn2001-default-mock",
     "prometheus-mock",
     "promotic-mock",
     "proquiz-mock",
@@ -16453,6 +16454,15 @@ target "projectsend-mock" {
   context    = "../docker/projectsend-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/projectsend-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "prolink-prn2001-default-mock" {
+  name       = "prolink-prn2001-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prolink-prn2001-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prolink-prn2001-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
