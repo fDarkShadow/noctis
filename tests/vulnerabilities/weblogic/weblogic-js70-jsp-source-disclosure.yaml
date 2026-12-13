@@ -1,0 +1,113 @@
+# BEA WebLogic Server JSP source disclosure through a "%70" extension (no CVE)
+#
+# BEA WebLogic Server (before the fix for the %70 flaw) serves the source of a
+# JSP page when its ".jsp" extension is written ".js%70": the file is no longer
+# recognised as a JSP and is returned as plain text, scriptlets included.
+#
+# Detection (benign, read-only), for the web root and a few usual folders: GET
+# <dir>/index.js%70 over a verbatim request line must answer 200 with a body
+# holding the "<%=" JSP expression opener. QoD 75. The body is not recorded.
+#
+# Improvement over the reference check (pre2008/BEA_weblogic_Reveal_Script_Code.nasl):
+#   - the page must answer 200 (not any status), and a control request for an
+#     absent file written the same way must NOT return a "<%=" body, so a server
+#     that answers every path alike is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/BEA_weblogic_Reveal_Script_Code.nasl (GPL-2.0-only).
+uid: 22d95fd9-9a2a-4e65-8459-d7dcaa56c108
+name: "BEA WebLogic Server JSP source disclosure"
+description: |
+  Tests BEA WebLogic Server for the disclosure of JSP source code through the .js%70
+  extension. For the web root and a few usual folders the feed requests <folder>/index.js%70
+  on a verbatim request line and checks for a 200 reply holding the JSP expression opener.
+  A control request for an absent file written the same way must not return that
+  opener, so a server that answers every path alike is not reported. The page content is
+  never copied into the finding.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [weblogic, bea, jsp, source-disclosure, file-read, misconfig, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: t
+      over:
+        - {d: ""}
+        - {d: "/jsp"}
+        - {d: "/examples"}
+        - {d: "/console"}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ok
+    action: set_var
+    var_name: ok
+    var_value: ""
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: fetch
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{t.d}}/index.js%70 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: page
+
+  - id: source-marker
+    action: match
+    source: page.banner
+    pattern: "^HTTP/1\\.[01] 200[\\s\\S]*<%="
+    condition: "page.connected"
+    store_as: m
+
+  - id: verdict
+    action: script
+    code: |
+      if page.connected && m.matched { "yes" } else { "" }
+    store_as: ok
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{t.d}}/noctis-absent-{{oob_token}}.js%70 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'ok == "yes"'
+    store_as: ctrl
+
+  - id: control-content
+    action: match
+    source: ctrl.banner
+    pattern: "<%="
+    condition: 'ok == "yes"'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: report
+    action: match
+    source: ok
+    pattern: "^yes$"
+    condition: "ctrl.connected && ctrl_hit == false"
+    on_match:
+      finding:
+        title: "BEA WebLogic Server JSP source disclosure"
+        description: "A request for index.js%70 returned the JSP source of the page (its <%= scriptlet opener) instead of executing it, while the same request for an absent file did not. The flaw reveals the source code of every JSP of the server."
+        remediation: "Apply the BEA security advisory for the .js%70 flaw (upgrade WebLogic Server to a fixed service pack), and keep JSP sources out of the web root."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{t.d}}/index.js%70 returned a 200 reply holding the JSP expression opener (content not recorded); control for an absent file did not"
+      stop: true
