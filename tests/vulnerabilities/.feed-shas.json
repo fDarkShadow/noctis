@@ -3267,6 +3267,7 @@
   "wordpress-abtest/wordpress-abtest-lfi.yaml": "e3391e3e80fd37bea0be1f17b9355b1102c3fdf510cc4fb81f7f3f56aa7b4af1",
   "wordpress-ajax-category-dropdown/wordpress-ajax-category-dropdown-request-xss.yaml": "97571965e9797865385c1f508bc4bc240c6e5c11f8c874a53235b2ce5fca240c",
   "wordpress-ajax-store-locator/ajax-store-locator-download-lfi.yaml": "086de61a45191c4691eb5e033bafc99b300c93a02533d5c4a23b68018af99eff",
+  "wordpress-amazon-associate/amazon-associate-callback-xss.yaml": "8822fed94fe3ccba3767390d9c274209b9c931d0d07aaf3c671ed3e483be589c",
   "wordpress-annonces/wordpress-annonces-uploadphoto-lfi.yaml": "8c1f04786d80a3d28f89946976f43ebfaafd2e3ef6c63277225538a70cfe85ed",
   "wordpress-count-per-day/count-per-day-download-lfi.yaml": "373af1dc4cdb978b9a7a17b65e7319e4e85bebda891ff665001ba1d807a82d18",
   "wordpress-duplicator/installer-files-exposed.yaml": "a88ae38fadb998751435d4364b1fcd46be12631d50ddf7dc75838cca1c51a3fd",

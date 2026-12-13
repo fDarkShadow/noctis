@@ -1,0 +1,10 @@
+---
+- name: "amazon-associate-callback-xss — WordPress Amazon Associate XSS"
+  hosts: amzassoc_grp
+  gather_facts: false
+  vars:
+    cve_id: "amazon-associate-callback-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-amazon-associate/amazon-associate-callback-xss.yaml"
+  roles:
+    - common_docker
