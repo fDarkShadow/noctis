@@ -2115,6 +2115,7 @@ group "default" {
     "surgeldap-mock",
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
+    "swdesk-signin-mock",
     "sybase-ase-blank-password-mock",
     "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
@@ -21529,6 +21530,15 @@ target "suse-sdbsearch-mock" {
   context    = "../docker/suse-sdbsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suse-sdbsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "swdesk-signin-mock" {
+  name       = "swdesk-signin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/swdesk-signin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/swdesk-signin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

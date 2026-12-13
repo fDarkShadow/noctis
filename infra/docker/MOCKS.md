@@ -6581,6 +6581,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
+## swdesk-signin-mock
+- swdesk/swdesk-signin-php-injection
+
 ## sybase-ase-blank-password-mock
 - sybase-ase/sybase-ase-sa-blank-password
 

@@ -2319,6 +2319,7 @@
   "surgeldap/CVE-2004-2253.yaml": "b46b6e6181ba59dcef87bb011ff9d59e1397fb75f9afffd7802e72f4b30a5970",
   "surgemail/CVE-2010-3201.yaml": "30c7aa0580191ec177800d40c03f03b3dda3abaa4a690f17500a6fc2dc1eb4b6",
   "suse-sdb/CVE-2001-1130.yaml": "a8b578a7ebeee4143651d8b78ce73a30dc79c109bbff12ecdb326d63118c8ae3",
+  "swdesk/swdesk-signin-php-injection.yaml": "23022cd1b375e84f64810163928ead675c6ceafbe5383a939cdae5ea6565bd53",
   "sybase-ase/sybase-ase-sa-blank-password.yaml": "547b67624a6a36c20727fab771ec8fe8581479e340258685470bee57ec15dd4a",
   "sybase-easerver/CVE-2011-2474.yaml": "1bf8fbe39600bba5fda59341e6f7707098bf20d2068222a6e4d4757f02e7b0f4",
   "sybase-easerver/sybase-easerver-xxe-file-read.yaml": "a016979271b487253288046f3dde0e99521db187594408204ea8604f1e09b0c0",
