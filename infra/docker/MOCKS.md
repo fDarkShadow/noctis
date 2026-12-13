@@ -130,6 +130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adcon-a840/adcon-a840-telnet-default-adv
 - adcon-a840/adcon-a840-telnet-default-root
 
+## adh-web-server-variable-cgi-mock
+- adh-web-server/adh-web-server-variable-cgi-config-disclosure
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 

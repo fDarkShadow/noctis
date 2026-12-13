@@ -43,6 +43,7 @@
   "adaptcms/CVE-2010-2618.yaml": "9bde3cb460a3a265ad3ec66daa595a8d351bd39d478645109091a55309b6e49e",
   "adcon-a840/adcon-a840-telnet-default-adv.yaml": "adc5090c4d9f0aa851864df151f542f538a996f3b313a31f712c765053dcac7a",
   "adcon-a840/adcon-a840-telnet-default-root.yaml": "c0a75deea0ef5c3f342a4acc28e4cc42c62b84b84f6c22550a94c848c3547431",
+  "adh-web-server/adh-web-server-variable-cgi-config-disclosure.yaml": "5ba92997f166a8608912102d5313ca619631126851cb6d240721ce777773e567",
   "adiscon-loganalyzer/adiscon-loganalyzer-filter-xss.yaml": "9eb89298208385111ffa1bd3a587c09f7f6d4eee5575ccd712787ee30db010a3",
   "admentor/CVE-2002-0308.yaml": "2b672bac85ed128aa4b636006ca9d0d30d3b42ab6de67346d22c307ffd0c87c2",
   "admidio/CVE-2008-5209.yaml": "fb18b9b2fede574203a63d773cf3d3288475f559529bec358092c12ded7028ad",

@@ -41,6 +41,7 @@ group "default" {
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
     "adcon-a840-telnet-mock",
+    "adh-web-server-variable-cgi-mock",
     "admentor-mock",
     "admidio-mock",
     "admin-news-tools-mock",
@@ -3096,6 +3097,15 @@ target "adcon-a840-telnet-mock" {
   context    = "../docker/adcon-a840-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adcon-a840-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adh-web-server-variable-cgi-mock" {
+  name       = "adh-web-server-variable-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adh-web-server-variable-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adh-web-server-variable-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
