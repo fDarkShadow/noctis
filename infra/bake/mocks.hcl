@@ -1038,6 +1038,7 @@ group "default" {
     "linksys-snapshot-cgi-mock",
     "linksys-tmunblock-mock",
     "linksys-wap610n-mock",
+    "linux-rootkit-nginx-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
     "livelycart-mock",
@@ -11656,6 +11657,15 @@ target "linksys-wap610n-mock" {
   context    = "../docker/linksys-wap610n-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-wap610n-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linux-rootkit-nginx-mock" {
+  name       = "linux-rootkit-nginx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linux-rootkit-nginx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linux-rootkit-nginx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

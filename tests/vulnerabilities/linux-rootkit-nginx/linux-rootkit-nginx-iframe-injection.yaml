@@ -1,0 +1,66 @@
+# 64-bit Debian Linux rootkit that injects an iframe into nginx replies (no CVE)
+#
+# A Linux kernel rootkit seen on 64-bit Debian Squeeze (kernel 2.6.32-5-amd64) hooks the network stack so that the
+# nginx web server's replies carry an injected <iframe src=...></iframe> pointing at the attacker's page. The malformed
+# request below is answered by the rootkit's hook instead of nginx's own error page, so the infected host shows up even
+# when ordinary pages are not modified for the scanner.
+#
+# Detection (QoD 75): "GET / HTTP/1.1" with the misspelled header line "Hostttt <host>" must answer 400 from a server
+# that identifies as nginx and whose reply holds an <iframe src=...></iframe>. A clean nginx answers the same request
+# with its own 400 page, which holds no iframe.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_linux_rootkit_nginx_iframe_injection.nasl (GPL-2.0-only).
+uid: 6c0d7e35-a9b1-4d42-83f6-2e5b1f94c7a8
+name: "Linux rootkit injecting iframes into nginx replies"
+description: |
+  A Linux kernel rootkit known from 64-bit Debian Squeeze servers running nginx injects an iframe into the web
+  server's replies, which sends visitors to a malicious page. The infection shows even in the error page of a
+  malformed request.
+
+  This check sends GET / with a misspelled Host header line and reports the server when it answers 400 as nginx and
+  the reply contains an <iframe src=...></iframe>. A clean nginx answers the same request with its own 400 page,
+  which holds no iframe.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [malware, rootkit, nginx, iframe-injection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {banner: ""}
+
+  - id: malformed
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.1\r\nHostttt {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: resp
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(resp.banner) == "string" { resp.banner } else { "" };
+      let ok = ereg("^HTTP/1[.][01] 400", b) && ereg("(^|\n)[Ss]erver[ \t]*:[ \t]*nginx", b) && ereg("(?i)<iframe[ \t\r\n]+src=.*</iframe>", b);
+      #{ ok: ok }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Linux rootkit injecting iframes into nginx replies"
+        description: "A malformed request (misspelled Host header line) was answered with 400 by a server identifying as nginx, and the reply contained an injected <iframe src=...></iframe>, the signature of the Linux rootkit that rewrites nginx replies."
+        remediation: "Treat the host as compromised: take it off the network, reinstall the operating system from trusted media, rotate every credential used on it and review the web content that was served."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET / with a misspelled Host header returned 400 from nginx with an <iframe src=...></iframe> in the reply"
+      stop: true
