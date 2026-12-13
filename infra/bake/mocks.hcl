@@ -800,6 +800,7 @@ group "default" {
     "horde-imp-mock",
     "horde-mock",
     "horizon-qcms-mock",
+    "horos-web-portal-traversal-mock",
     "hosting-controller-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
@@ -9565,6 +9566,15 @@ target "horizon-qcms-mock" {
   context    = "../docker/horizon-qcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horizon-qcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horos-web-portal-traversal-mock" {
+  name       = "horos-web-portal-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horos-web-portal-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horos-web-portal-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
