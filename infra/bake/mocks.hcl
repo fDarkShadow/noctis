@@ -413,6 +413,7 @@ group "default" {
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclope-mock",
+    "dabber-4393-mock",
     "dada-mail-2595-mock",
     "dagger-mock",
     "dahua-13130-mock",
@@ -6103,6 +6104,15 @@ target "cyclope-mock" {
   context    = "../docker/cyclope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyclope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dabber-4393-mock" {
+  name       = "dabber-4393-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dabber-4393-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dabber-4393-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
