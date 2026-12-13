@@ -9017,6 +9017,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
 
+## wordpress-hb-audio-gallery-mock
+- wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal
+
 ## wordpress-hd-webplayer-mock
 - wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli
 
