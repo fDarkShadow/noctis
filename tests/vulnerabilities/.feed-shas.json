@@ -1690,6 +1690,7 @@
   "microsoft-iis/iis-global-asa-retrieval.yaml": "cf6cfe91f24dbb102b8055c8f54b13c01cf07ce28c5401df4fda3f46d5d31130",
   "microsoft-iis/iis-htr-source-fragment-disclosure.yaml": "11fb694988e155ae3ff25f9e58b062332adbc61db43b1ed57b762fd20420ba05",
   "microsoft-iis/iis-index-allocation-auth-bypass.yaml": "21b28d8f320d077a0cdf2e69e65e32fac56097f411586544f25e012c268bb795",
+  "microsoft-iis/iis-service-pack-404-fingerprint.yaml": "867ce273ee1bdbdaa3edc54ef53cec5e7179406ea29b83b8eede9e15818e3f7a",
   "microsoft-iis/iis-tilde-short-name-disclosure.yaml": "5db8f93855af9b296259f9a7cf3882ec4e53f531f3746fae33861b8c55dc7d1e",
   "microsoft-iis/iis2bleed-multi-range-memory-disclosure.yaml": "b528be1dba380df445223a61d90ebee944a1009b22d6fb3702f2eb77c86233b3",
   "microsoft-iis/iis5-sample-servervariables-path-disclosure.yaml": "785438ce2f11879f8eef6332a2654f5eca6358d5e8619738fa6590ccc1e25c32",

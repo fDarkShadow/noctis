@@ -1,0 +1,10 @@
+---
+- name: "iis-service-pack-404-fingerprint — outdated IIS service pack from the 404 page"
+  hosts: iis_service_pack_404_fingerprint
+  gather_facts: false
+  vars:
+    cve_id: "iis-service-pack-404-fingerprint"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/iis-service-pack-404-fingerprint.yaml"
+  roles:
+    - common_docker
