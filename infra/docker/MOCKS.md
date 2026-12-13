@@ -3180,6 +3180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## html5-video-player-4534-mock
 - wordpress/CVE-2014-4534
 
+## http-cookie-secure-attribute-mock
+- general/http-cookie-secure-attribute
+
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
