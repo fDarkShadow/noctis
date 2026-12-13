@@ -1,0 +1,10 @@
+---
+- name: "textpattern-q-parameter-xss — Textpattern CMS q parameter reflected XSS"
+  hosts: textpattern_q_xss
+  gather_facts: false
+  vars:
+    cve_id: "textpattern-q-parameter-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/textpattern/textpattern-q-parameter-xss.yaml"
+  roles:
+    - common_docker

@@ -320,6 +320,7 @@ group "default" {
     "bugtracker-net-mock",
     "bugzilla-mock",
     "burden-mock",
+    "burning-board-dereferrer-mock",
     "busybox-telnet-mock",
     "butterfly-organizer-mock",
     "c2s-dvr-mock",
@@ -859,6 +860,7 @@ group "default" {
     "filemaker-pro-auth-mock",
     "finger-mock",
     "firebird-4330-mock",
+    "firestats-xss-mock",
     "fishcart-mock",
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
@@ -2188,6 +2190,7 @@ group "default" {
     "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
+    "pligg-search-xss-mock",
     "plone-gpg-services-mock",
     "plume-cms-mock",
     "pmwiki-4748-mock",
@@ -2664,6 +2667,7 @@ group "default" {
     "testlink-sqli-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
+    "textpattern-q-xss-mock",
     "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
     "thecartpress-mock",
@@ -3245,6 +3249,7 @@ group "default" {
     "zervit-mock",
     "zeus-mock",
     "zeuscart-mock",
+    "zeuscart-post-body-xss-mock",
     "zeuscms-mock",
     "zikula-6168-mock",
     "zikula-mock",
@@ -6131,6 +6136,15 @@ target "burden-mock" {
   context    = "../docker/burden-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/burden-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "burning-board-dereferrer-mock" {
+  name       = "burning-board-dereferrer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/burning-board-dereferrer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/burning-board-dereferrer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10960,6 +10974,15 @@ target "firebird-4330-mock" {
   context    = "../docker/firebird-4330-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/firebird-4330-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "firestats-xss-mock" {
+  name       = "firestats-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/firestats-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/firestats-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22861,6 +22884,15 @@ target "pligg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pligg-search-xss-mock" {
+  name       = "pligg-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pligg-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pligg-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "plone-gpg-services-mock" {
   name       = "plone-gpg-services-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27102,6 +27134,15 @@ target "textpattern-4737-mock" {
   context    = "../docker/textpattern-4737-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/textpattern-4737-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "textpattern-q-xss-mock" {
+  name       = "textpattern-q-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/textpattern-q-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/textpattern-q-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32318,6 +32359,15 @@ target "zeuscart-mock" {
   context    = "../docker/zeuscart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeuscart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeuscart-post-body-xss-mock" {
+  name       = "zeuscart-post-body-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeuscart-post-body-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeuscart-post-body-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
