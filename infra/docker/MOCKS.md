@@ -95,6 +95,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-web-default-creds-mock
 - activemq/web-console-default-credentials
 
+## actualanalyzer-4409-mock
+- actualanalyzer/actualanalyzer-lite-ant-cookie-rce
+
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
@@ -179,6 +182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## akips-login-injection-mock
 - akips/akips-network-monitor-login-command-injection
+
+## akips-login-mock
+- akips/akips-login-username-command-injection
 
 ## alcasar-hostheader-mock
 - alcasar/host-header-command-injection
@@ -1321,6 +1327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dahua-mock
 - dahua/CVE-2021-33044
+
+## dalim-es-password-jsp-mock
+- dalim-es/dalim-es-password-jsp-file-read
 
 ## daloradius-dologin-xss-mock
 - daloradius/daloradius-dologin-reflected-xss
@@ -2608,6 +2617,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpdx/CVE-2009-4769
 - httpdx/CVE-2009-4770
 - httpdx/httpdx-1-5-2-user-format-string
+
+## huawei-hg659-traversal-mock
+- huawei-hg659/huawei-hg659-lib-traversal
 
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
@@ -5107,6 +5119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
+
+## plesk-relay-xxe-mock
+- plesk/plesk-relay-saml-xxe
 
 ## plesk-sitebuilder-4155-mock
 - plesk/plesk-sitebuilder-wizard-auth-bypass
