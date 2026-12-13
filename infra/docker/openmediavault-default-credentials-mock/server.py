@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""OpenMediaVault web GUI mock. OMV_MODE: vuln (admin/openmediavault logs in over JSON-RPC, service Session),
+"""OpenMediaVault web GUI mock. OMV_MODE: vuln (admin/openmediavault logs in over JSON-RPC, any service/params layout),
 patched (that password is refused), acceptall (every login succeeds -> random-password control suppresses),
-nobrand (start page is not OpenMediaVault)."""
+nobrand (start page is not OpenMediaVault, login would work: only the title gate stops it)."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -36,11 +36,13 @@ class Handler(BaseHTTPRequestHandler):
         try:
             req = json.loads(self.rfile.read(n))
             p = req["params"]
+            if isinstance(p, list):
+                p = p[0]
             user, pw = p["username"], p["password"]
             svc = req["service"]
         except Exception:
             return self._send(200, b'{"response":null,"error":{"code":1,"message":"bad request"}}', "application/json")
-        ok = MODE == "acceptall" or (MODE == "vuln" and svc == "Session" and user == "admin" and pw == "openmediavault")
+        ok = MODE == "acceptall" or (MODE in ("vuln", "nobrand") and svc in ("Session", "Authentication") and user == "admin" and pw == "openmediavault")
         resp = {"response": {"authenticated": ok, "username": user if ok else ""}, "error": None}
         self._send(200, json.dumps(resp).encode(), "application/json")
 
