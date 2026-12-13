@@ -2785,6 +2785,7 @@
   "wordpress/wp-comment-rating-path-xss.yaml": "ae69aea7ce541279c3f45eeae8304364750806295e4fbbf001bb896e1b31103a",
   "wordpress/wp-html5avmanager-custom-php-upload.yaml": "5a1eb06421506e8ce5116b6a793b2bb1e343910e037f64c7867b5fad27dc19bf",
   "wordpress/wp-light-post-abspath-local-file-inclusion.yaml": "6b895afc38e1fdd2040c298b9af9a2a460fb045c17e2e7326b78608107080d69",
+  "wordpress/wp-omni-secure-files-upload-php-upload.yaml": "c9d7a000b1a6deab7421a9d36b6a7ccf0ee82d2ed6acd948ba71de06e77ae446",
   "wordpress/wp-rb-agency-forcedownload-file-read.yaml": "af1d109fd8cd56caafe29874b122f1eec82d3708215780899532797147fda92c",
   "wordpress/wp-spider-calendar-sql-injection.yaml": "59539186df3fd9e43cf433ca171a7f8e713f6e28c6dfa79b5a10bd72d14d2552",
   "wordpress/wp-themes-search-xss.yaml": "c2377e1b771dc972b36a9b82b8a3e2d9d5f8f2d7c86a724f66aecc310fa9cda5",
