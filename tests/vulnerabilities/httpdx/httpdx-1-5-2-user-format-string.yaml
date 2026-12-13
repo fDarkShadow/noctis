@@ -49,8 +49,7 @@ steps:
     follow_redirects: false
     store_as: root
 
-  # Server: httpdx/1.4 (Win32) — compare the dotted version with 1.4.4, part by part.
-  # A trailing letter (0.5b) is dropped from each part.
+  # Server: httpdx/1.5.2 (Win32) — flag only the exact version 1.5.2.
   - id: version
     action: script
     store_as: ver
@@ -74,7 +73,7 @@ steps:
       stop: true
       finding:
         title: "httpdx 1.5.2 FTP USER command format string (no fixed release)"
-        description: "The Server header announces httpdx 1.5.2. That release passes the FTP USER argument to a printf-style function, so a remote attacker can crash the server or run code. No fixed release exists. The overflow is not triggered, it would crash the server."
+        description: "The Server header announces httpdx 1.5.2. That release passes the FTP USER argument to a printf-style function, so a remote attacker can crash the server or run code. No fixed release exists. The format string is not triggered, it would crash the server."
         remediation: "Stop exposing the httpdx FTP service to untrusted networks and move to a maintained web/FTP server."
         confidence_delta: 0.40
         qod: 70
