@@ -2030,6 +2030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dns-axfr-mock
 - general/CVE-1999-0532
 
+## dns-cache-snooping-mock
+- general/dns-cache-snooping
+
 ## dns-mock
 - general/dns-open-resolver
 
@@ -2526,6 +2529,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ezpublish-mock
 - ezpublish/CVE-2003-0310
+
+## ezsite-forum-mdb-mock
+- ezsite-forum/mdb-database-disclosure
 
 ## f-secure-gatekeeper-0453-mock
 - f-secure-gatekeeper/CVE-2011-0453

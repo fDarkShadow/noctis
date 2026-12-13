@@ -658,6 +658,7 @@ group "default" {
     "dnalims-mock",
     "dnet-live-stats-mock",
     "dns-axfr-mock",
+    "dns-cache-snooping-mock",
     "dns-mock",
     "doc-browsable-mock",
     "docebo-mock",
@@ -820,6 +821,7 @@ group "default" {
     "ezcontents-mock",
     "ezcourses-admin-mock",
     "ezpublish-mock",
+    "ezsite-forum-mdb-mock",
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
@@ -9095,6 +9097,14 @@ target "dns-axfr-mock" {
   tags       = ["noctis/dns-axfr-mock:${variant}"]
 }
 
+target "dns-cache-snooping-mock" {
+  name       = "dns-cache-snooping-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dns-cache-snooping-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dns-cache-snooping-mock:${variant}"]
+}
+
 target "dns-mock" {
   name       = "dns-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10542,6 +10552,15 @@ target "ezpublish-mock" {
   context    = "../docker/ezpublish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezpublish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ezsite-forum-mdb-mock" {
+  name       = "ezsite-forum-mdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ezsite-forum-mdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ezsite-forum-mdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
