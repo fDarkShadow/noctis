@@ -2573,6 +2573,7 @@ group "default" {
     "thecartpress-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
+    "thomson-cablehome-snmp-mock",
     "thomson-twg-mock",
     "thttpd-2628-mock",
     "thttpd-4490-mock",
@@ -26169,6 +26170,14 @@ target "thinkphp-20062-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thinkphp-20062-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thomson-cablehome-snmp-mock" {
+  name       = "thomson-cablehome-snmp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thomson-cablehome-snmp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thomson-cablehome-snmp-mock:${variant}"]
 }
 
 target "thomson-twg-mock" {
