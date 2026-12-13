@@ -1,0 +1,10 @@
+---
+- name: "thomson-twg850-gatewaysettings — Thomson TWG850-4 configuration backup without authentication"
+  hosts: thomson_twg
+  gather_facts: false
+  vars:
+    cve_id: "thomson-twg850-gatewaysettings"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/thomson-twg/thomson-twg850-gatewaysettings.yaml"
+  roles:
+    - common_docker
