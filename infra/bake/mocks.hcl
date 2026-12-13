@@ -299,6 +299,7 @@ group "default" {
     "bonza-digital-cart-xss-mock",
     "booked-scheduler-from-xss-mock",
     "bookreview-mock",
+    "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
@@ -3080,6 +3081,7 @@ group "default" {
     "wordpress-hd-webplayer-mock",
     "wordpress-image-export-download-traversal-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
+    "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -6007,6 +6009,15 @@ target "bookreview-mock" {
   context    = "../docker/bookreview-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bookreview-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brainkeeper-corp-search-xss-mock" {
+  name       = "brainkeeper-corp-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brainkeeper-corp-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brainkeeper-corp-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30900,6 +30911,15 @@ target "wordpress-inline-gallery-browser-do-xss-mock" {
   context    = "../docker/wordpress-inline-gallery-browser-do-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-inline-gallery-browser-do-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-iwantonebutton-xss-mock" {
+  name       = "wordpress-iwantonebutton-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-iwantonebutton-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-iwantonebutton-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

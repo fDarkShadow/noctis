@@ -929,6 +929,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
+## brainkeeper-corp-search-xss-mock
+- brainkeeper/brainkeeper-corp-search-xss
+
 ## breach-3587-mock
 - general/CVE-2013-3587
 
@@ -9516,6 +9519,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
+
+## wordpress-iwantonebutton-xss-mock
+- wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
 
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
