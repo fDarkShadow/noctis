@@ -395,6 +395,7 @@ group "default" {
     "couchdb-erlang-mock",
     "couchdb-mock",
     "count-per-day-3434-mock",
+    "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
     "craftcms-56145-mock",
@@ -6021,6 +6022,15 @@ target "count-per-day-3434-mock" {
   context    = "../docker/count-per-day-3434-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/count-per-day-3434-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "coursems-download-mock" {
+  name       = "coursems-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coursems-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coursems-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
