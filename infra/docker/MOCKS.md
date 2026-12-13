@@ -49,6 +49,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - acora-cms/CVE-2013-4722
 - acora-cms/CVE-2013-4723
 - acora-cms/CVE-2013-4724
+- acora-cms/CVE-2013-4726
 - acora-cms/CVE-2013-4727
 - acora-cms/CVE-2013-4728
 
