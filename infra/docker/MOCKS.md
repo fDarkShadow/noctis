@@ -7271,6 +7271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rompager-rom0-mock
 - allegro-rompager/rompager-rom-0-config-disclosure
 
+## room-juice-display-xss-mock
+- room-juice/room-juice-display-filename-xss
+
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
 

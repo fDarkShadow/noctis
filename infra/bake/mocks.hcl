@@ -2351,6 +2351,7 @@ group "default" {
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
+    "room-juice-display-xss-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
     "roxen-counter-mock",
@@ -24347,6 +24348,15 @@ target "rompager-rom0-mock" {
   context    = "../docker/rompager-rom0-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rompager-rom0-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "room-juice-display-xss-mock" {
+  name       = "room-juice-display-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/room-juice-display-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/room-juice-display-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

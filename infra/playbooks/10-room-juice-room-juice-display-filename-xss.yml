@@ -1,0 +1,10 @@
+---
+- name: "room-juice-display-filename-xss — Room Juice display.php filename parameter reflected XSS"
+  hosts: room_juice_display_xss
+  gather_facts: false
+  vars:
+    cve_id: "room-juice-display-filename-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/room-juice/room-juice-display-filename-xss.yaml"
+  roles:
+    - common_docker
