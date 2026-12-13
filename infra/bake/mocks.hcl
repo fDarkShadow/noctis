@@ -2194,6 +2194,7 @@ group "default" {
     "presto-pagemanager-mock",
     "pretty-link-mock",
     "primefaces-1000486-mock",
+    "printenv-cgi-exposed-mock",
     "prochatrooms-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
@@ -22855,6 +22856,15 @@ target "primefaces-1000486-mock" {
   context    = "../docker/primefaces-1000486-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/primefaces-1000486-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "printenv-cgi-exposed-mock" {
+  name       = "printenv-cgi-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/printenv-cgi-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/printenv-cgi-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

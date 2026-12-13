@@ -1,0 +1,10 @@
+---
+- name: "printenv-cgi-exposed — printenv CGI script exposed"
+  hosts: printenv_cgi_exposed
+  gather_facts: false
+  vars:
+    cve_id: "printenv-cgi-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/printenv-cgi-exposed.yaml"
+  roles:
+    - common_docker
