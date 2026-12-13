@@ -1326,6 +1326,7 @@ group "default" {
     "joomla-payplans-group-id-sqli-mock",
     "joomla-publisher-sqli-mock",
     "joomla-qcontacts-48959-mock",
+    "joomla-query-string-xss-mock",
     "joomla-rsfiles-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
@@ -15170,6 +15171,15 @@ target "joomla-qcontacts-48959-mock" {
   context    = "../docker/joomla-qcontacts-48959-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-qcontacts-48959-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-query-string-xss-mock" {
+  name       = "joomla-query-string-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-query-string-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-query-string-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
