@@ -2299,6 +2299,7 @@ group "default" {
     "savant-mock",
     "sawmill-users-cfg-mock",
     "schneider-quantum-ftp-mock",
+    "scm-files-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
@@ -23757,6 +23758,15 @@ target "schneider-quantum-ftp-mock" {
   context    = "../docker/schneider-quantum-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/schneider-quantum-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "scm-files-mock" {
+  name       = "scm-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scm-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scm-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
