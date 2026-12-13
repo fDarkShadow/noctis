@@ -1,0 +1,10 @@
+---
+- name: "mybb-member-activate-code-xss — MyBB member.php code parameter reflected XSS"
+  hosts: mybb_member_xss
+  gather_facts: false
+  vars:
+    cve_id: "mybb-member-activate-code-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mybb/mybb-member-activate-code-xss.yaml"
+  roles:
+    - common_docker
