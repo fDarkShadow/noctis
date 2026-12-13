@@ -186,6 +186,7 @@ group "default" {
     "axis-camera-8256-mock",
     "axis-camera-mock",
     "axis2-mock",
+    "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
     "ba-systems-mock",
@@ -4372,6 +4373,15 @@ target "axis2-mock" {
   context    = "../docker/axis2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/axis2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "axis2-xsd-traversal-mock" {
+  name       = "axis2-xsd-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis2-xsd-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis2-xsd-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
