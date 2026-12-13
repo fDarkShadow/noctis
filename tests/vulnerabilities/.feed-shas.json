@@ -378,6 +378,7 @@
   "cisco-vpn3000/CVE-2002-1094.yaml": "537f8d2f5b654b037bfe043545cb273dbeed28c960098e8c1f324cab49163438",
   "cisco-vsm/CVE-2013-3429.yaml": "79a9774104b953ed227b3c5bbbae535eab40ae49ddb61e640ff2126328112500",
   "cisco-vsm/cisco-vsm-default-root-credentials.yaml": "1e2f5dfd083e0bf3f1343449cedd0a30b5235a777c206a86d75ffc14a42ce923",
+  "cisco-wsa/default-credentials.yaml": "7f9e166e6b44048fbfe60e62d80c3fb1a25e710c74b53b0a454b26b1652d6615",
   "cisco-wsma/CVE-2023-20198.yaml": "37d4c5adf4df511712e3d40bfec8e5b3f3458172f87c3ee38e97ef18aa9d3391",
   "citrix-nfuse/CVE-2002-0504.yaml": "c729fe5086ec4027e9b35c2f59a7dcef4ac9c019192e7a25db6021818ec772dc",
   "citrix-nfuse/CVE-2003-1157.yaml": "ac8a9062ce3afe8d4735e193792589c0a1e9903717f1a6a2ab5c0b9361588aea",
