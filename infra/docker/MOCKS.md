@@ -5830,6 +5830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-9ias-dms-mock
 - oracle-9ias/CVE-2002-0563
 
+## oracle-9ias-gateway-menu-mock
+- oracle-9ias/mod-plsql-gateway-config-menu
+
 ## oracle-9ias-owa-0560-mock
 - oracle-9ias/CVE-2002-0560
 
