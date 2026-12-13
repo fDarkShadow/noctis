@@ -5168,6 +5168,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openforum-mock
 - openforum/CVE-2008-7066
 
+## openinferno-oiblogs-mock
+- openinferno/openinferno-oiblogs-loadscripts-lfi
+
 ## openmairie-openannuaire-mock
 - openmairie-openannuaire/CVE-2010-1920
 - openmairie-openannuaire/CVE-2010-1921

@@ -1668,6 +1668,7 @@ group "default" {
     "openengine-website-mock",
     "openfire-11688-mock",
     "openforum-mock",
+    "openinferno-oiblogs-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
     "openmairie-opencourrier-mock",
@@ -17786,6 +17787,15 @@ target "openforum-mock" {
   context    = "../docker/openforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openinferno-oiblogs-mock" {
+  name       = "openinferno-oiblogs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openinferno-oiblogs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openinferno-oiblogs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
