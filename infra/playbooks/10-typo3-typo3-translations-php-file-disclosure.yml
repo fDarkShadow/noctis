@@ -1,0 +1,10 @@
+---
+- name: "TYPO3 translations.php file disclosure"
+  hosts: typo3_translations
+  gather_facts: false
+  vars:
+    cve_id: "typo3-translations-php-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/typo3/typo3-translations-php-file-disclosure.yaml"
+  roles:
+    - common_docker

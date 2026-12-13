@@ -2318,6 +2318,7 @@ group "default" {
     "twonky-7171-mock",
     "twonky-mock",
     "typo3-mock",
+    "typo3-translations-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
@@ -23455,6 +23456,15 @@ target "typo3-mock" {
   context    = "../docker/typo3-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/typo3-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "typo3-translations-mock" {
+  name       = "typo3-translations-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-translations-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-translations-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
