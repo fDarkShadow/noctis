@@ -4398,6 +4398,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## owncloud-2269-mock
 - owncloud/CVE-2012-2269
+- owncloud/owncloud-3-0-2-redirect-csrf-download-xss
 
 ## owncloud-5606-mock
 - owncloud/CVE-2012-5606

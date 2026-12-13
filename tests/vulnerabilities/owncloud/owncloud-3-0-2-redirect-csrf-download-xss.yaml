@@ -1,0 +1,91 @@
+# ownCloud < 3.0.3 — open redirect, CSRF and download.php XSS (CVE-2012-2270, CVE-2012-2397, CVE-2012-2398)
+#
+# The three flaws sit behind a login (the redirect_url open redirect is only visible after logging in, the
+# contacts CSRF and files/ajax/download.php XSS need a session), so they cannot be proven anonymously.
+# All of them were fixed in ownCloud 3.0.3, the same release that escapes redirect_url on the login page
+# (CVE-2012-2269, covered by owncloud/CVE-2012-2269.yaml). This feed therefore fingerprints the < 3.0.3 code base
+# with the same inert, per-run marker: a request carrying redirect_url=1"><b id="noctis<token>"> is sent to the
+# login page and the finding fires only when the tag comes back unescaped on a page titled ownCloud.
+# QoD 70: a fingerprint of the vulnerable release, no better anonymous method exists.
+#
+# Source: backlog issue for these three CVEs (the Greenbone feed only covers CVE-2012-2269). CVSS: NVD carries only CVSS v2 scores for these CVEs
+# (5.8, 6.8, 4.3); the highest (6.8, CVE-2012-2397) is used.
+uid: 0f3d5f66-f059-4ebf-90bd-ab8e439cb7fc
+name: "ownCloud < 3.0.3 open redirect, CSRF and download.php XSS (CVE-2012-2270, CVE-2012-2397, CVE-2012-2398)"
+description: |
+  ownCloud before 3.0.3 has an open redirect through the redirect_url parameter (only usable after login), a
+  cross-site request forgery in the contacts application that stores script, and a cross-site scripting flaw in
+  files/ajax/download.php. They need an authenticated session, so the check identifies the vulnerable release
+  instead: it requests the login page on the web root and /owncloud with redirect_url set to an inert, per-run
+  HTML tag that closes the attribute, and reports a finding when the tag comes back unescaped on a page titled
+  ownCloud, which is the behaviour of every release before 3.0.3. Nothing is stored on the target.
+cves: [CVE-2012-2270, CVE-2012-2397, CVE-2012-2398]
+cvss: 6.8
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [owncloud, php, xss, csrf, open-redirect, fingerprint]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2012-2270"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2012-2397"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2012-2398"
+  - "http://owncloud.org/security/advisories/CVE-2012-2269/"
+
+steps:
+  - id: mint-token
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/owncloud"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?redirect_url=1%22%3E%3Cb%20id%3D%22noctis{{tok}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: page
+
+  - id: verify
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      let out = "";
+      if page.status == 200 && b.contains("<title>ownCloud</title>")
+         && b.contains("1\"><b id=\"noctis" + tok + "\">") {
+        out = dir + "/index.php release before 3.0.3 identified";
+      }
+      out
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "release before 3.0.3 identified"
+    on_match:
+      finding:
+        title: "ownCloud < 3.0.3 open redirect, CSRF and download.php XSS (CVE-2012-2270, CVE-2012-2397, CVE-2012-2398)"
+        description: "The ownCloud login page does not escape redirect_url, which identifies a release before 3.0.3. Those releases also carry an open redirect, a contacts CSRF and a download.php cross-site scripting flaw that need a login to exploit."
+        remediation: "Upgrade ownCloud to 3.0.3 or later."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "{{hit}}: the inert tag <b id=\"noctis{{tok}}\"> came back raw on an ownCloud page"
+      stop: true
