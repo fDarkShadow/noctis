@@ -118,7 +118,7 @@ steps:
       let txt = |r| if r.connected && type_of(r.banner) == "string" { r.banner } else { "" };
       let hit = |b| ereg("root:.*:0:0", b) || ereg("\\[boot loader\\]", b) || ereg("for 16-bit app support", b);
       let any = hit.call(txt.call(passwd)) || hit.call(txt.call(boot)) || hit.call(txt.call(win));
-      #{ ok: page.connected && stridx(page.banner, "Sourcefire Inc") >= 0 && ctl.connected && any && !hit.call(txt.call(ctl)) }
+      #{ ok: page.connected && type_of(page.banner) == "string" && stridx(page.banner, "Sourcefire Inc") >= 0 && ctl.connected && any && !hit.call(txt.call(ctl)) }
 
   - id: report
     action: match
