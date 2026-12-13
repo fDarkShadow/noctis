@@ -1,0 +1,10 @@
+---
+- name: "arbfile-xss — ntop arbfile XSS"
+  hosts: ntop_xss
+  gather_facts: false
+  vars:
+    cve_id: "arbfile-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ntop/arbfile-xss.yaml"
+  roles:
+    - common_docker

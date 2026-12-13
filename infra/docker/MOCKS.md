@@ -4379,6 +4379,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
 
+## labwiki-recentchanges-xss-mock
+- labwiki/labwiki-recentchanges-page-no-xss
+
 ## labwiki-xss-mock
 - labwiki/index-from-parameter-xss
 
@@ -5686,6 +5689,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## npm-v-userlistinfo-mock
 - npm-v/npm-v-userlistinfo-password-leak
 
+## ntop-arbfile-xss-mock
+- ntop/arbfile-xss
+
 ## ntopng-default-creds-mock
 - ntopng/ntopng-default-admin-credentials
 
@@ -6060,6 +6066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-http-server-expect-header-xss-mock
 - oracle-http-server/oracle-http-server-expect-header-xss
+
+## oracle-idm-forgotpassword-mock
+- oracle-identity-management/oracle-idm-forgotpassword-xss
 
 ## oracle-iplanet-mock
 - oracle-iplanet/CVE-2012-0516
