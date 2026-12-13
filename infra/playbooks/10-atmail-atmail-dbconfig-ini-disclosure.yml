@@ -1,0 +1,10 @@
+---
+- name: "Atmail dbconfig.ini database credentials disclosure"
+  hosts: atmail_dbconfig
+  gather_facts: false
+  vars:
+    cve_id: "atmail-dbconfig-ini-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/atmail/atmail-dbconfig-ini-disclosure.yaml"
+  roles:
+    - common_docker

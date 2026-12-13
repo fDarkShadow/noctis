@@ -189,6 +189,7 @@
   "atlassian-crowd/CVE-2012-2926.yaml": "55efc1a3b68a7c6d7f49c225fafc8eec7bf58d15d096a5fd9e54858a62dce027",
   "atlassian-crowd/CVE-2013-3925.yaml": "889c337b3067d771e7cfd556e410088e75804e40a7d96b227fb978e078daa6f5",
   "atlassian-crowd/CVE-2019-11580.yaml": "acf90ec8eb1270c57afa7f8f645db781bec15667e411ce11063b385d9b4a6722",
+  "atmail/atmail-dbconfig-ini-disclosure.yaml": "be18073ca126548fab0a335882d9329da45dce610228b5cb56e3edd2fe649228",
   "atomcms/CVE-2014-4852.yaml": "de75f776f9880aa1d0f8a3b4486f7c0ab386528d0c87613629e07eaf8d92e460",
   "atutor-acontent/atutor-acontent-lti-local-file-inclusion.yaml": "738be55c0ad21c4b1f358b1f5c80cd1c103cf1f5378b1357ade96557d4d2e90f",
   "atutor-acontent/atutor-acontent-xss-sqli.yaml": "20f267b36ac45a96c3980f7d16549bad6039fb74dc350e39552564ac0b7f2044",

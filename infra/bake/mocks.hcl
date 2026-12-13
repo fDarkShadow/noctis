@@ -175,6 +175,7 @@ group "default" {
     "atlassian-crowd-11580-mock",
     "atlassian-crowd-2926-mock",
     "atlassian-crowd-3925-mock",
+    "atmail-dbconfig-mock",
     "atomcms-mock",
     "atutor-2649-mock",
     "atutor-6528-mock",
@@ -4642,6 +4643,15 @@ target "atlassian-crowd-3925-mock" {
   context    = "../docker/atlassian-crowd-3925-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atlassian-crowd-3925-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atmail-dbconfig-mock" {
+  name       = "atmail-dbconfig-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atmail-dbconfig-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atmail-dbconfig-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
