@@ -3239,6 +3239,7 @@ group "default" {
     "wp-predictive-search-mock",
     "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
+    "wp-realty-xss-mock",
     "wp-recommend-7276-mock",
     "wp-reflex-gallery-mock",
     "wp-related-posts-exit-popup-mock",
@@ -32397,6 +32398,15 @@ target "wp-proplayer-mock" {
   context    = "../docker/wp-proplayer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-proplayer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-realty-xss-mock" {
+  name       = "wp-realty-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-realty-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-realty-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

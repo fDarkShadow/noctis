@@ -9998,6 +9998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-proplayer-mock
 - wordpress/proplayer-pp-playlist-id-sqli
 
+## wp-realty-xss-mock
+- wordpress-wp-realty/wp-realty-listing-id-xss
+
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
 
