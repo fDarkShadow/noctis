@@ -462,6 +462,7 @@ group "default" {
     "confluence-restore-mock",
     "confluence-setup-mock",
     "confluence-ssti-mock",
+    "confluence-status-list-mo-xss-mock",
     "consul-mock",
     "contao-4335-mock",
     "contec-smart-home-mock",
@@ -1047,6 +1048,7 @@ group "default" {
     "iboutique-mock",
     "ibproarcade-mock",
     "icehrm-login-key-xss-mock",
+    "icewarp-55507-mock",
     "icewarp-webmail-mock",
     "icewarp-xxe-mock",
     "icinga-2179-mock",
@@ -1631,6 +1633,7 @@ group "default" {
     "netbilling-2732-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
+    "netdecision-traversal-mock",
     "netdynamics-mock",
     "netgain-download-mock",
     "netgear-dgn2200-17373-mock",
@@ -2156,6 +2159,7 @@ group "default" {
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
+    "rabbitwiki-title-xss-mock",
     "raidenftpd-mock",
     "raidenhttpd-mock",
     "raidsonic-nas-mock",
@@ -7222,6 +7226,15 @@ target "confluence-ssti-mock" {
   context    = "../docker/confluence-ssti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/confluence-ssti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "confluence-status-list-mo-xss-mock" {
+  name       = "confluence-status-list-mo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/confluence-status-list-mo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/confluence-status-list-mo-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12467,6 +12480,15 @@ target "icehrm-login-key-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icewarp-55507-mock" {
+  name       = "icewarp-55507-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icewarp-55507-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icewarp-55507-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icewarp-webmail-mock" {
   name       = "icewarp-webmail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17686,6 +17708,15 @@ target "netdecision-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netdecision-traversal-mock" {
+  name       = "netdecision-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netdecision-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netdecision-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netdynamics-mock" {
   name       = "netdynamics-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22383,6 +22414,15 @@ target "rabbitmq-9494-mock" {
   context    = "../docker/rabbitmq-9494-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rabbitmq-9494-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rabbitwiki-title-xss-mock" {
+  name       = "rabbitwiki-title-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitwiki-title-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitwiki-title-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
