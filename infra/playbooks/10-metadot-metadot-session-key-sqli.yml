@@ -1,0 +1,10 @@
+---
+- name: "metadot-session-key-sqli — Metadot auto_login key parameter SQL injection"
+  hosts: metadot_session_key_sqli
+  gather_facts: false
+  vars:
+    cve_id: "metadot-session-key-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/metadot/metadot-session-key-sqli.yaml"
+  roles:
+    - common_docker
