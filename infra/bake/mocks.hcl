@@ -671,6 +671,7 @@ group "default" {
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "dsx-communication-mock",
+    "dynpage-load-mock",
     "e-vision-cms-mock",
     "e-xoopport-mock",
     "e107-2750-mock",
@@ -8995,6 +8996,15 @@ target "dsx-communication-mock" {
   context    = "../docker/dsx-communication-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dsx-communication-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dynpage-load-mock" {
+  name       = "dynpage-load-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dynpage-load-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dynpage-load-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

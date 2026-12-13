@@ -2070,6 +2070,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
 
+## dynpage-load-mock
+- dynpage/dynpage-dynpage-load-local-file-disclosure
+
 ## e-vision-cms-mock
 - e-vision-cms/CVE-2008-6551
 
