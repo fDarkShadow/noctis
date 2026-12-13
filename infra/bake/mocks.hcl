@@ -3156,6 +3156,7 @@ group "default" {
     "wp-amerisale-re-edit-xss-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
+    "wp-banners-lite-cid-xss-mock",
     "wp-bib2html-3870-mock",
     "wp-bradesco-5916-mock",
     "wp-browser-rejector-lfi-mock",
@@ -31634,6 +31635,15 @@ target "wp-aprils-100026-mock" {
   context    = "../docker/wp-aprils-100026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-aprils-100026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-banners-lite-cid-xss-mock" {
+  name       = "wp-banners-lite-cid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-banners-lite-cid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-banners-lite-cid-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
