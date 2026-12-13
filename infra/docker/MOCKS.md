@@ -1005,6 +1005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cisco-asa/CVE-2014-2120
 - cisco-asa/CVE-2018-0296
 
+## cisco-asyncos-default-credentials-mock
+- cisco-esa/cisco-esa-default-credentials
+
 ## cisco-ata-mock
 - cisco-ata/CVE-2013-1111
 
