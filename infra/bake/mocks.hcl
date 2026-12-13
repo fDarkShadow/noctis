@@ -172,6 +172,7 @@ group "default" {
     "atomcms-mock",
     "atutor-2649-mock",
     "atutor-6528-mock",
+    "atutor-acontent-lfi-mock",
     "atutor-mock",
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
@@ -278,6 +279,7 @@ group "default" {
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "buffalo-terastation-57634-mock",
+    "buffalo-webaxs-password-mock",
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
@@ -292,6 +294,7 @@ group "default" {
     "c2s-dvr-mock",
     "ca-arcserve-d2d-3011-mock",
     "ca-license-mock",
+    "cachelogic-expired-domains-mock",
     "cacti-mock",
     "cactushop-mock",
     "calendar-express-mock",
@@ -842,6 +845,7 @@ group "default" {
     "geccbblite-mock",
     "geeklog-1470-mock",
     "gemitel-mock",
+    "geneko-confile-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
     "geoclassifieds-49475-mock",
@@ -1112,6 +1116,7 @@ group "default" {
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
     "joomla-com-car-mock",
+    "joomla-com-img-controller-lfi-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contactformmaker-mock",
@@ -1432,6 +1437,7 @@ group "default" {
     "modula-9003-mock",
     "modx-4883-mock",
     "modx-8992-mock",
+    "modx-browsercheck-path-disclosure-mock",
     "modx-mock",
     "moinmoin-mock",
     "mojolicious-mock",
@@ -1769,6 +1775,7 @@ group "default" {
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
+    "pages-pro-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
@@ -2160,6 +2167,7 @@ group "default" {
     "silex-usb-web-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
+    "simple-filemanager-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
     "simple-webserver-mock",
@@ -2370,6 +2378,7 @@ group "default" {
     "testlink-sqli-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
+    "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
@@ -2379,6 +2388,7 @@ group "default" {
     "thttpd-mock",
     "tiandy-ipcam-mock",
     "tiger-dms-mock",
+    "tiki-type-xss-mock",
     "tikiwiki-0911-mock",
     "tikiwiki-1204-mock",
     "tikiwiki-34111-mock",
@@ -2566,11 +2576,13 @@ group "default" {
     "webdepo-cms-text-asp-mock",
     "webdiscount-eshop-mock",
     "webedition-mock",
+    "webedition-openbrowser-xss-mock",
     "weberp-xss-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
     "webid-4873-mock",
     "webid-loader-1046-mock",
+    "webid-loader-mock",
     "webid-mock",
     "webjump-mock",
     "weblibs-mock",
@@ -4417,6 +4429,15 @@ target "atutor-6528-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "atutor-acontent-lfi-mock" {
+  name       = "atutor-acontent-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-acontent-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-acontent-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "atutor-mock" {
   name       = "atutor-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5367,6 +5388,15 @@ target "buffalo-terastation-57634-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "buffalo-webaxs-password-mock" {
+  name       = "buffalo-webaxs-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/buffalo-webaxs-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/buffalo-webaxs-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bugbear-b-1080-mock" {
   name       = "bugbear-b-1080-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5490,6 +5520,15 @@ target "ca-license-mock" {
   context    = "../docker/ca-license-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ca-license-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cachelogic-expired-domains-mock" {
+  name       = "cachelogic-expired-domains-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cachelogic-expired-domains-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cachelogic-expired-domains-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10423,6 +10462,15 @@ target "gemitel-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geneko-confile-mock" {
+  name       = "geneko-confile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geneko-confile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geneko-confile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "generic-http-dir-trav-mock" {
   name       = "generic-http-dir-trav-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12830,6 +12878,15 @@ target "joomla-com-car-mock" {
   context    = "../docker/joomla-com-car-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-com-car-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-com-img-controller-lfi-mock" {
+  name       = "joomla-com-img-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-img-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-img-controller-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15694,6 +15751,15 @@ target "modx-8992-mock" {
   context    = "../docker/modx-8992-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/modx-8992-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "modx-browsercheck-path-disclosure-mock" {
+  name       = "modx-browsercheck-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modx-browsercheck-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modx-browsercheck-path-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18710,6 +18776,15 @@ target "pagekit-mock" {
   context    = "../docker/pagekit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pagekit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pages-pro-mock" {
+  name       = "pages-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pages-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pages-pro-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22204,6 +22279,15 @@ target "simple-ads-manager-mock" {
   tags       = ["noctis/simple-ads-manager-mock:${variant}"]
 }
 
+target "simple-filemanager-mock" {
+  name       = "simple-filemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-filemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simple-invoices-4932-mock" {
   name       = "simple-invoices-4932-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24081,6 +24165,15 @@ target "textpattern-4737-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tftgallery-adminlangfile-lfi-mock" {
+  name       = "tftgallery-adminlangfile-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tftgallery-adminlangfile-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tftgallery-adminlangfile-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tftgallery-mock" {
   name       = "tftgallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24158,6 +24251,15 @@ target "tiger-dms-mock" {
   context    = "../docker/tiger-dms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tiger-dms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tiki-type-xss-mock" {
+  name       = "tiki-type-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tiki-type-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tiki-type-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25837,6 +25939,15 @@ target "webedition-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webedition-openbrowser-xss-mock" {
+  name       = "webedition-openbrowser-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webedition-openbrowser-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webedition-openbrowser-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "weberp-xss-mock" {
   name       = "weberp-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25879,6 +25990,15 @@ target "webid-loader-1046-mock" {
   context    = "../docker/webid-loader-1046-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webid-loader-1046-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webid-loader-mock" {
+  name       = "webid-loader-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webid-loader-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webid-loader-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

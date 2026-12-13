@@ -1,0 +1,163 @@
+# Simple File Manager fm.php login bypass (no CVE)
+#
+# fm.php of Simple File Manager trusts the u parameter: fm.php?u=guest (or admin, administrator) opens the file
+# manager without a password.
+#
+# Detection (QoD 75, non-intrusive: GET requests only), under the web root, /sfm and /filemanager:
+#   1. fm.php must answer with the ">Simple File Manager" heading.
+#   2. Control: fm.php?u=<random name> must not show the logged-in page (Home and logout links).
+#   3. fm.php?u=guest, admin or administrator shows the logged-in page: both "Home" and "logout".
+#
+# Ported from OpenVAS/Greenbone NASL 2013/gb_simple_filemanager_login_bypass_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.803666); improvement: random-user control.
+uid: 3c8e2f47-a059-4d1b-b6e3-7f40c9d51a82
+name: "Simple File Manager fm.php login bypass"
+description: |
+  fm.php of Simple File Manager accepts a user name in the u parameter and opens the file manager without asking for
+  a password.
+
+  The check requests fm.php under the web root, /sfm and /filemanager, requires the Simple File Manager heading,
+  then requests fm.php with a random user name (the control, which must show the login form) and with u=guest, admin
+  and administrator. The finding is reported when one of these answers shows the logged-in page (Home and logout
+  links) while the control did not. The requests only read.
+cves: []
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [simple-filemanager, auth-bypass, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=simple+file+manager"
+  # OpenVAS/Greenbone NASL 2013/gb_simple_filemanager_login_bypass_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/sfm", "/filemanager"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-u1
+    action: set_var
+    var_name: u1
+    var_value: {status: 0, body: ""}
+
+  - id: init-u2
+    action: set_var
+    var_name: u2
+    var_value: {status: 0, body: ""}
+
+  - id: init-u3
+    action: set_var
+    var_name: u3
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-front
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/fm.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: front
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(front.body) == "string" { front.body } else { "" };
+      #{ ok: front.status == 200 && stridx(b, ">Simple File Manager") >= 0 }
+    store_as: gt
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/fm.php?u={{g.rnd}}"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: ctl-check
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: gt.ok && ctl.status == 200 && !(stridx(b, "Home") >= 0 && stridx(b, "logout") >= 0) }
+    store_as: cc
+
+  - id: try-guest
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/fm.php?u=guest"
+    condition: "cc.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: u1
+
+  - id: try-admin
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/fm.php?u=admin"
+    condition: "cc.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: u2
+
+  - id: try-administrator
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/fm.php?u=administrator"
+    condition: "cc.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: u3
+
+  - id: check
+    action: script
+    code: |
+      let b1 = if type_of(u1.body) == "string" { u1.body } else { "" };
+      let b2 = if type_of(u2.body) == "string" { u2.body } else { "" };
+      let b3 = if type_of(u3.body) == "string" { u3.body } else { "" };
+      let in1 = u1.status == 200 && stridx(b1, "Home") >= 0 && stridx(b1, "logout") >= 0;
+      let in2 = u2.status == 200 && stridx(b2, "Home") >= 0 && stridx(b2, "logout") >= 0;
+      let in3 = u3.status == 200 && stridx(b3, "Home") >= 0 && stridx(b3, "logout") >= 0;
+      #{ ok: cc.ok && (in1 || in2 || in3) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Simple File Manager fm.php login bypass"
+        description: "fm.php opened the file manager for a user name in the u parameter without a password, while a random user name showed the login form."
+        remediation: "Upgrade Simple File Manager to a release that authenticates the user name, or remove fm.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/fm.php?u=guest|admin|administrator on port {{port}} showed the logged-in page (Home and logout) while a random user did not"
+      stop: true

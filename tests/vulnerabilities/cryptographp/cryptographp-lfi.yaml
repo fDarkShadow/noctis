@@ -24,7 +24,6 @@ description: |
   included by the script. The test only reads the page.
 cves: []
 severity: medium
-cvss: 6.8
 category: file-read
 confidence_base: 0.30
 tags: [cryptographp, lfi, php]

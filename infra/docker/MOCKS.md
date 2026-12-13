@@ -539,6 +539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atutor-6528-mock
 - atutor/CVE-2012-6528
 
+## atutor-acontent-lfi-mock
+- atutor-acontent/atutor-acontent-lti-local-file-inclusion
+
 ## atutor-mock
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
@@ -866,6 +869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffalo-terastation-57634-mock
 - buffalo-terastation/buffalo-terastation-sync-cgi-file-download
 
+## buffalo-webaxs-password-mock
+- buffalo-linkstation/buffalo-linkstation-webaxs-password-exposure
+
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
 
@@ -910,6 +916,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ca-license-mock
 - ca-license/CVE-2005-0581
+
+## cachelogic-expired-domains-mock
+- cachelogic-expired-domains/cachelogic-expired-domains-stats-xss
 
 ## cacti-mock
 - cacti/CVE-2022-46169
@@ -2635,6 +2644,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gemitel-mock
 - gemitel/CVE-2004-1934
 
+## geneko-confile-mock
+- geneko/confile-backup-disclosure
+
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
 
@@ -3470,6 +3482,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
+
+## joomla-com-img-controller-lfi-mock
+- joomla-com-img/joomla-com-img-controller-lfi
 
 ## joomla-com-videogallery-mock
 - joomla/joomla-com-videogallery-itemid-sqli
@@ -4438,6 +4453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## modx-8992-mock
 - modx/CVE-2014-8992
+
+## modx-browsercheck-path-disclosure-mock
+- modx/modx-browsercheck-path-disclosure
 
 ## modx-mock
 - modx/CVE-2006-5730
@@ -5484,6 +5502,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pagekit-mock
 - pagekit/CVE-2014-8070
+
+## pages-pro-mock
+- pages-pro/pages-pro-cd-note-traversal
 
 ## paltalk-admin-bot-mock
 - paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
@@ -6707,6 +6728,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 
+## simple-filemanager-mock
+- simple-filemanager/simple-filemanager-login-bypass
+
 ## simple-invoices-4932-mock
 - simple-invoices/CVE-2012-4932
 
@@ -7361,6 +7385,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## textpattern-4737-mock
 - textpattern/CVE-2014-4737
 
+## tftgallery-adminlangfile-lfi-mock
+- tftgallery/tftgallery-adminlangfile-lfi
+
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
@@ -7387,6 +7414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tiger-dms-mock
 - tiger-dms/CVE-2009-1503
+
+## tiki-type-xss-mock
+- tikiwiki/tiki-edit-wiki-section-type-xss
 
 ## tikiwiki-0911-mock
 - tikiwiki/CVE-2012-0911
@@ -7968,6 +7998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webedition-mock
 - webedition/CVE-2009-1222
 
+## webedition-openbrowser-xss-mock
+- webedition/openbrowser-xss
+
 ## weberp-xss-mock
 - weberp/weberp-accountsections-xss
 
@@ -7982,6 +8015,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webid-loader-1046-mock
 - webid/webid-loader-js-path-traversal
+
+## webid-loader-mock
+- webid/webid-loader-js-file-disclosure
 
 ## webid-mock
 - webid/CVE-2014-5101

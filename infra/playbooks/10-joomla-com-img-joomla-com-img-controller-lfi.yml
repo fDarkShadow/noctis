@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-img-controller-lfi — Joomla com_img controller parameter local file inclusion"
+  hosts: joomla_com_img_controller_lfi
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-img-controller-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-com-img/joomla-com-img-controller-lfi.yaml"
+  roles:
+    - common_docker

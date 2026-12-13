@@ -1,0 +1,10 @@
+---
+- name: "simple-filemanager-login-bypass — Simple File Manager login bypass"
+  hosts: simple_filemanager_bypass
+  gather_facts: false
+  vars:
+    cve_id: "simple-filemanager-login-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/simple-filemanager/simple-filemanager-login-bypass.yaml"
+  roles:
+    - common_docker

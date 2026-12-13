@@ -1,0 +1,94 @@
+# MODX CMS — full path disclosure through manager/includes/browsercheck.inc.php
+#
+# Requested directly, browsercheck.inc.php of MODX fails to include its helper and PHP prints an error that
+# names the file system path of the installation (MODX_BASE_PATH ... browsercheck.inc.php).
+#
+# Detection (QoD 70, read-only): under the web root and the usual install directories, GET
+# <dir>/manager/includes/browsercheck.inc.php must answer with the PHP error "Failed opening required
+# 'MODX_BASE_PATH...browsercheck.inc.php" that also names phpSniff.class.php, as the source checks. The same
+# request for a random missing file of the same directory must not (a server that answers the same page for any
+# URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_modx_brute_force_n_path_disc_vuln.nasl (GPL-2.0-only), its path
+# disclosure part; the brute-force part of the advisory is not covered.
+# Improvement over the NASL: a control request rules out catch-all servers and several install directories
+# are probed.
+uid: 763ada7c-fced-4424-8888-54d7fec25db8
+name: "MODX manager/includes/browsercheck.inc.php path disclosure"
+description: |
+  The browsercheck.inc.php script of the MODX manager prints a PHP error when it is requested directly, and
+  the error reveals the file system path of the installation.
+
+  This check requests manager/includes/browsercheck.inc.php under the web root and the common install
+  directories and reports the issue when the reply holds the "Failed opening required" error naming
+  MODX_BASE_PATH, browsercheck.inc.php and phpSniff.class.php, while a request for a random missing file of the
+  same directory does not. Nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [modx, information-disclosure, path-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2012/gb_modx_brute_force_n_path_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/manager/includes/noctis" + rand_hex(6) + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/modx", "/cms"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/manager/includes/browsercheck.inc.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |r| type_of(r.body) == "string" && ereg("Failed opening required 'MODX_BASE_PAT.*browsercheck\\.inc\\.php", r.body) && stridx(r.body, "phpSniff.class.php") >= 0 && stridx(r.body, "MODX_BASE_PATH") >= 0;
+      #{ ok: resp.status > 0 && hit.call(resp) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "MODX manager/includes/browsercheck.inc.php path disclosure"
+        description: "A direct request to manager/includes/browsercheck.inc.php returned a PHP error naming MODX_BASE_PATH and the file system path of the installation, while a request for a random missing file of the same directory did not."
+        remediation: "Disable display_errors in production, deny direct access to the manager/includes directory and update MODX."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/manager/includes/browsercheck.inc.php returned the PHP error 'Failed opening required MODX_BASE_PATH ... browsercheck.inc.php'"
+      stop: true
