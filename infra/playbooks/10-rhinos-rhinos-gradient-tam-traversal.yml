@@ -1,0 +1,10 @@
+---
+- name: "rhinos-gradient-tam-traversal — RhinOS gradient.php tam directory traversal"
+  hosts: rhinos_gradient_traversal
+  gather_facts: false
+  vars:
+    cve_id: "rhinos-gradient-tam-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/rhinos/rhinos-gradient-tam-traversal.yaml"
+  roles:
+    - common_docker

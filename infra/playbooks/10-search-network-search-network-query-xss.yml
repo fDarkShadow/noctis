@@ -1,0 +1,10 @@
+---
+- name: "search-network-query-xss — Search Network query reflected XSS"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "search-network-query-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/search-network/search-network-query-xss.yaml"
+  roles:
+    - common_docker

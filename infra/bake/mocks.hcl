@@ -1180,6 +1180,7 @@ group "default" {
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
+    "joomla-com-some-controller-lfi-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contactformmaker-mock",
@@ -2181,6 +2182,7 @@ group "default" {
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
+    "rhinos-mock",
     "riello-netman-204-mock",
     "rips-scanner-mock",
     "risearch-mock",
@@ -2237,6 +2239,7 @@ group "default" {
     "seagate-personal-cloud-18263-mock",
     "seagate-personal-cloud-sqli-mock",
     "seagull-mock",
+    "search-network-query-xss-mock",
     "searchblox-3597-mock",
     "securitydbdata-xml-disclosure-mock",
     "segue-cms-mock",
@@ -2599,6 +2602,7 @@ group "default" {
     "twonky-console-mock",
     "twonky-mock",
     "typo3-default-admin-mock",
+    "typo3-fileadmin-download-mock",
     "typo3-mock",
     "typo3-translations-mock",
     "uaepd-mock",
@@ -2671,6 +2675,7 @@ group "default" {
     "vmware-nsx-default-credentials-mock",
     "vnc-mock",
     "voipnow-mock",
+    "vordel-traversal-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
     "vsftpd-mock",
@@ -13619,6 +13624,15 @@ target "joomla-com-redirect-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-some-controller-lfi-mock" {
+  name       = "joomla-com-some-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-some-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-some-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-videogallery-mock" {
   name       = "joomla-com-videogallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22576,6 +22590,15 @@ target "rezervi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rhinos-mock" {
+  name       = "rhinos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rhinos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rhinos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "riello-netman-204-mock" {
   name       = "riello-netman-204-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23073,6 +23096,15 @@ target "seagull-mock" {
   context    = "../docker/seagull-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagull-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "search-network-query-xss-mock" {
+  name       = "search-network-query-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/search-network-query-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/search-network-query-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26313,6 +26345,15 @@ target "typo3-default-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "typo3-fileadmin-download-mock" {
+  name       = "typo3-fileadmin-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-fileadmin-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-fileadmin-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "typo3-mock" {
   name       = "typo3-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26953,6 +26994,15 @@ target "voipnow-mock" {
   context    = "../docker/voipnow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/voipnow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vordel-traversal-mock" {
+  name       = "vordel-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vordel-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vordel-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
