@@ -1,0 +1,10 @@
+---
+- name: "Openfiler phpinfo.html information disclosure"
+  hosts: openfiler_phpinfo
+  gather_facts: false
+  vars:
+    cve_id: "openfiler-phpinfo-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openfiler/openfiler-phpinfo-exposure.yaml"
+  roles:
+    - common_docker

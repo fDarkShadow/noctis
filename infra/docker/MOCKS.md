@@ -3824,6 +3824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-lqm-mock
 - joomla/joomla-lqm-itemid-sqli
 
+## joomla-mac-gallery-mock
+- joomla-mac-gallery/joomla-mac-gallery-file-download
+
 ## joomla-machine-mock
 - joomla/joomla-machine-itemid-sqli
 
@@ -5533,6 +5536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openengine-website-mock
 - openengine/openengine-website-id-sqli
 
+## openfiler-phpinfo-mock
+- openfiler/openfiler-phpinfo-exposure
+
 ## openfire-11688-mock
 - openfire/CVE-2018-11688
 
@@ -6831,6 +6837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## resin-caucho-status-mock
 - resin/resin-caucho-status-exposed
+
+## resin-doc-viewfile-mock
+- resin/resin-doc-viewfile-source-disclosure
 
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175

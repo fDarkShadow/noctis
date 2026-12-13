@@ -1229,6 +1229,7 @@ group "default" {
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-lqm-mock",
+    "joomla-mac-gallery-mock",
     "joomla-machine-mock",
     "joomla-maianmedia-mock",
     "joomla-maplocator-mock",
@@ -1789,6 +1790,7 @@ group "default" {
     "openemr-mock",
     "openengine-template-mock",
     "openengine-website-mock",
+    "openfiler-phpinfo-mock",
     "openfire-11688-mock",
     "openforum-mock",
     "openinferno-oiblogs-mock",
@@ -2205,6 +2207,7 @@ group "default" {
     "resin-2440-mock",
     "resin-44138-mock",
     "resin-caucho-status-mock",
+    "resin-doc-viewfile-mock",
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
@@ -14114,6 +14117,15 @@ target "joomla-lqm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-mac-gallery-mock" {
+  name       = "joomla-mac-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-mac-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-mac-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-machine-mock" {
   name       = "joomla-machine-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19124,6 +19136,15 @@ target "openengine-website-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openfiler-phpinfo-mock" {
+  name       = "openfiler-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openfiler-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openfiler-phpinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openfire-11688-mock" {
   name       = "openfire-11688-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22845,6 +22866,15 @@ target "resin-caucho-status-mock" {
   context    = "../docker/resin-caucho-status-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/resin-caucho-status-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "resin-doc-viewfile-mock" {
+  name       = "resin-doc-viewfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-doc-viewfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-doc-viewfile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
