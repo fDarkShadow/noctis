@@ -1,0 +1,10 @@
+---
+- name: "shopzilla-search-xss — Shopzilla Comparison Shopping Script search.php reflected cross-site scripting"
+  hosts: szs_xss
+  gather_facts: false
+  vars:
+    cve_id: "shopzilla-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/shopzilla/shopzilla-search-xss.yaml"
+  roles:
+    - common_docker

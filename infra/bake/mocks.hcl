@@ -2452,6 +2452,7 @@ group "default" {
     "sharp-mx-m850-mock",
     "shellshock-mock",
     "shopplus-mock",
+    "shopzilla-search-xss-mock",
     "sicunet-lfi-mock",
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
@@ -25254,6 +25255,15 @@ target "shopplus-mock" {
   context    = "../docker/shopplus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shopplus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "shopzilla-search-xss-mock" {
+  name       = "shopzilla-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shopzilla-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shopzilla-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
