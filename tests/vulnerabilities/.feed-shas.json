@@ -1478,6 +1478,7 @@
   "moodle/moodle-1-4-2-multiple-vulnerabilities.yaml": "5c48cc103aaed38a1bd0c546265162b2163bed17207ce4be0a2dcfb4b46328f1",
   "moodle/moodle-1-9-4-multiple-vulnerabilities.yaml": "342f301ad03972ce7705ae73ff05f5108d9e3128d91a36f654647e4c99101c79",
   "moodle/moodle-1-9-9-xss-csrf.yaml": "37261777e133767eae57eac7e97f5820e7f90be8fade85f6bbfb312a32184953",
+  "moosocial/moosocial-tags-view-xss.yaml": "e161a1da52efaf9951b994567866ed9e01df7ebdabde2885d620d5344f805b85",
   "motion/motion-webcontrol-config-set-xss.yaml": "68fb58c35c2a685d5fd5629f2c01eac6d7f4066b8d94b2661c107cc5ae42c7ba",
   "movabletype/CVE-2013-0209.yaml": "7f97a11408640cbfcf48cbc99f83eadfd3c1669c0042992700527fba0b080a39",
   "movabletype/CVE-2021-20837.yaml": "556db52b3c02dcbd8dad14109438405ce39b7fc3b39f024f88235255514760cd",

@@ -1,0 +1,10 @@
+---
+- name: "moosocial-tags-view-xss — mooSocial tags/view XSS"
+  hosts: moosocial_tags_view_xss
+  gather_facts: false
+  vars:
+    cve_id: "moosocial-tags-view-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moosocial/moosocial-tags-view-xss.yaml"
+  roles:
+    - common_docker
