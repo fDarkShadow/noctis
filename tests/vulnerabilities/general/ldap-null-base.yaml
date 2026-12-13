@@ -1,0 +1,59 @@
+# LDAP server answering a search with an empty (null) base object
+#
+# An LDAP server that accepts an anonymous bind followed by a search whose base object is the empty string answers with
+# the root DSE or the directory, without credentials. The test sends an anonymous LDAPv2 bindRequest (message 1) and a
+# base-scope search for (objectclass=*) on the empty base (message 2) in a single frame, then reads the answers.
+#
+# Detection (QoD 70, read-only): the reply must hold a successful bindResponse for message 1 (APPLICATION 1, result
+# 0a0100) and a successful searchResultDone for message 2 (APPLICATION 5, 0201026507 0a0100). A server that refuses
+# the bind or the search returns a non-zero result code and is not reported. The directory entries are not read.
+#
+# Ported from OpenVAS/Greenbone NASL ldap_null_base.nasl (GPL-2.0-only) (OID 1.3.6.1.4.1.25623.1.0.10722);
+# improvement: well-formed BER frames, and the search answer of message 2 is checked as well as the bind answer.
+uid: ad48022e-2d12-4282-bbae-cdc95dadb358
+name: "LDAP server allows searches with a null base"
+description: |
+  The LDAP server answers a search on the empty base object after an anonymous bind, without any credentials. The
+  root DSE and the directory layout it returns help an attacker plan further queries.
+
+  The test sends an anonymous bind request and a base-scope search for (objectclass=*) on the empty base in one
+  frame, and reports the finding when the server answers both with a success result code. A server that refuses
+  either request is not reported. The directory content is not read.
+cves: []
+category: exposure
+severity: medium
+confidence_base: 0.30
+tags: [ldap, anonymous, null-base, exposure, misconfig]
+services: [ldap]
+ports: [389]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc4511#section-5.1"
+  # OpenVAS/Greenbone NASL ldap_null_base.nasl (GPL-2.0-only)
+
+steps:
+  - id: ldap-null-base
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    # anonymous bindRequest (messageID 1, version 2) + searchRequest (messageID 2, empty base, baseObject scope,
+    # filter present(objectclass), no attributes)
+    send_hex: "300b0201016006020102040080003025020102632004000a01000a0100020100020100010100870b6f626a656374636c6173733000"
+    store_as: ldap
+
+  - id: check-null-base
+    action: match
+    source: ldap.response_hex
+    # bindResponse success of message 1, then searchResultDone success of message 2 (an entry may sit between them)
+    pattern: "^300c02010161070a010004000400.*02010265070a0100"
+    condition: "ldap.connected == true"
+    on_match:
+      finding:
+        title: "LDAP server allows searches with a null base"
+        description: "The server answered an anonymous bind and a search on the empty base object with success result codes."
+        remediation: "Require authentication for LDAP searches and restrict what the root DSE and the directory reveal to anonymous clients."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "An anonymous bind and a null base search on port {{port}} both returned success"

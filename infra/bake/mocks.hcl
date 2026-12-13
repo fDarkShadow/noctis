@@ -1359,6 +1359,7 @@ group "default" {
     "laravel-mock",
     "lasernet-cms-sqli-mock",
     "ldap-mock",
+    "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
     "lexmark-mock",
@@ -15364,6 +15365,14 @@ target "ldap-mock" {
   context    = "../docker/ldap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ldap-mock:${variant}"]
+}
+
+target "ldap-null-base-mock" {
+  name       = "ldap-null-base-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ldap-null-base-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ldap-null-base-mock:${variant}"]
 }
 
 target "lead-capture-0932-mock" {
