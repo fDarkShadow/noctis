@@ -1330,6 +1330,7 @@ group "default" {
     "joomla-payplans-group-id-sqli-mock",
     "joomla-publisher-sqli-mock",
     "joomla-qcontacts-48959-mock",
+    "joomla-query-string-xss-mock",
     "joomla-rsfiles-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
@@ -2029,6 +2030,7 @@ group "default" {
     "panos-ztp-mock",
     "papercut-27350-mock",
     "papercut-mock",
+    "papoo-cms-index-path-xss-mock",
     "parasite-mothership-mock",
     "parsp-phpinfo-mock",
     "particle-wiki-mock",
@@ -2274,6 +2276,7 @@ group "default" {
     "promotic-mock",
     "proquiz-mock",
     "prowiki-id-xss-mock",
+    "prtg-login-xss-mock",
     "psnews-1665-mock",
     "psychoblogger-mock",
     "psychostats-1417-mock",
@@ -15217,6 +15220,15 @@ target "joomla-qcontacts-48959-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-query-string-xss-mock" {
+  name       = "joomla-query-string-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-query-string-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-query-string-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-rsfiles-mock" {
   name       = "joomla-rsfiles-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21474,6 +21486,15 @@ target "papercut-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "papoo-cms-index-path-xss-mock" {
+  name       = "papoo-cms-index-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/papoo-cms-index-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/papoo-cms-index-path-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "parasite-mothership-mock" {
   name       = "parasite-mothership-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23661,6 +23682,15 @@ target "prowiki-id-xss-mock" {
   context    = "../docker/prowiki-id-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/prowiki-id-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "prtg-login-xss-mock" {
+  name       = "prtg-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prtg-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prtg-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

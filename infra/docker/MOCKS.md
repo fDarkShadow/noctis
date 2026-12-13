@@ -4128,6 +4128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-qcontacts-48959-mock
 - joomla/joomla-qcontacts-filter-order-sqli
 
+## joomla-query-string-xss-mock
+- joomla/joomla-query-string-param-xss
+
 ## joomla-rsfiles-mock
 - joomla-rsfiles/joomla-rsfiles-cid-sqli
 
@@ -6267,6 +6270,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## papercut-mock
 - papercut/CVE-2023-27351
 
+## papoo-cms-index-path-xss-mock
+- papoo/papoo-cms-index-path-xss
+
 ## parasite-mothership-mock
 - parasite-mothership/parasite-mothership-backdoor
 
@@ -7018,6 +7024,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## prowiki-id-xss-mock
 - prowiki/prowiki-id-xss
+
+## prtg-login-xss-mock
+- prtg/login-errormsg-xss
 
 ## psnews-1665-mock
 - psnews/CVE-2004-1665

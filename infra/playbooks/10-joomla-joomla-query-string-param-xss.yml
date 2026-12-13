@@ -1,0 +1,10 @@
+---
+- name: "joomla-query-string-param-xss — Joomla! query string parameter name XSS"
+  hosts: joomla_query_string_xss
+  gather_facts: false
+  vars:
+    cve_id: "joomla-query-string-param-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-query-string-param-xss.yaml"
+  roles:
+    - common_docker
