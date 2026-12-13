@@ -9514,6 +9514,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-inline-gallery-browser-do-xss-mock
 - wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
 
+## wordpress-iwantonebutton-xss-mock
+- wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
+
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
 
