@@ -1,0 +1,10 @@
+---
+- name: "Jaow CMS add_ons parameter cross-site scripting"
+  hosts: jaow_xss
+  gather_facts: false
+  vars:
+    cve_id: "jaow-add-ons-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jaow/jaow-add-ons-xss.yaml"
+  roles:
+    - common_docker

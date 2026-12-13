@@ -2932,6 +2932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftpd-glob-mock
 - wu-ftpd/ftpd-glob-heap-corruption
 
+## ftplocate-flsearch-xss-mock
+- ftplocate/flsearch-fsite-xss
+
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
 
@@ -3812,6 +3815,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jamwiki-5054-mock
 - jamwiki/CVE-2010-5054
+
+## jaow-add-ons-mock
+- jaow/jaow-add-ons-xss
 
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
@@ -6377,6 +6383,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## peplink-balance-mock
 - peplink-balance/CVE-2017-8835
+
+## petite-annonce-moteur-prix-xss-mock
+- petite-annonce/petite-annonce-moteur-prix-xss
 
 ## pfile-mock
 - pfile/CVE-2012-1211
@@ -9867,6 +9876,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-platinum-seo-5918-mock
 - wordpress/CVE-2013-5918
+
+## wp-predictive-search-mock
+- wordpress-predictive-search/wordpress-predictive-search-rs-xss
 
 ## wp-property-uploadify-upload-mock
 - wordpress/wp-property-uploadify-php-upload

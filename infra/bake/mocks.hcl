@@ -941,6 +941,7 @@ group "default" {
     "ftp-client-config-files-exposed-mock",
     "ftp-mock",
     "ftpd-glob-mock",
+    "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fusetalk-1594-mock",
@@ -1228,6 +1229,7 @@ group "default" {
     "jamon-6235-mock",
     "jamwiki-1983-mock",
     "jamwiki-5054-mock",
+    "jaow-add-ons-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
@@ -2066,6 +2068,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
     "pfsense-wizard-xml-mock",
@@ -3196,6 +3199,7 @@ group "default" {
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-platinum-seo-5918-mock",
+    "wp-predictive-search-mock",
     "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
     "wp-recommend-7276-mock",
@@ -11787,6 +11791,15 @@ target "ftpd-glob-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ftplocate-flsearch-xss-mock" {
+  name       = "ftplocate-flsearch-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftplocate-flsearch-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftplocate-flsearch-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ftpxq-mock" {
   name       = "ftpxq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14349,6 +14362,15 @@ target "jamwiki-5054-mock" {
   context    = "../docker/jamwiki-5054-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jamwiki-5054-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jaow-add-ons-mock" {
+  name       = "jaow-add-ons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaow-add-ons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaow-add-ons-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21852,6 +21874,15 @@ target "peplink-balance-mock" {
   context    = "../docker/peplink-balance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/peplink-balance-mock:${variant}"]
+}
+
+target "petite-annonce-moteur-prix-xss-mock" {
+  name       = "petite-annonce-moteur-prix-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/petite-annonce-moteur-prix-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/petite-annonce-moteur-prix-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pfile-mock" {
@@ -31968,6 +31999,15 @@ target "wp-platinum-seo-5918-mock" {
   context    = "../docker/wp-platinum-seo-5918-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-platinum-seo-5918-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-predictive-search-mock" {
+  name       = "wp-predictive-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-predictive-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-predictive-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

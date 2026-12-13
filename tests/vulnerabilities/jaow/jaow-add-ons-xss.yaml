@@ -1,0 +1,110 @@
+# Jaow CMS — add_ons.php add_ons parameter reflected cross-site scripting
+#
+# add_ons.php prints the add_ons parameter into the page without encoding it, so injected markup is
+# rendered by the browser.
+#
+# Detection (benign, nothing is stored): per location (web root, '/jaow', '/cms'),
+# GET /add_ons.php?add_ons=<prefix><b id="noctis<token>"> must answer 200, carry the product markers and repeat the
+# inert tag verbatim. The same request to a script that does not exist must not repeat it, so a server that
+# echoes every query value is not reported. QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2013/gb_jaow_cms_xss_vuln.nasl (GPL-2.0-only).
+uid: 8e1acdac-a24b-46cc-ac39-694bf5129681
+name: "Jaow CMS add_ons parameter cross-site scripting"
+description: |
+  add_ons.php of Jaow CMS prints its add_ons parameter without encoding it. The check requests the page
+  with add_ons set to an inert, per-run HTML tag and reports the flaw when the response names the product and
+  returns the tag as markup. A control request to a script that does not exist must not repeat the tag. Nothing
+  is stored on the target and no script is sent.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [jaow, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2013/gb_jaow_cms_xss_vuln.nasl
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let s = rand_hex(8);
+      let t = "noctis" + s;
+      #{ tag_suffix: s, tag: t, html: "<b id=\"" + t + "\">" }
+    store_as: sc
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/jaow", "/cms"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-clean
+    action: set_var
+    var_name: clean
+    var_value: false
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/add_ons.php?add_ons=%3Cb%20id%3D%22noctis{{sc.tag_suffix}}%22%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      probe.status == 200 && b.contains(">Jaow<") && b.contains("http://www.jaow.net") && b.contains(sc.html)
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/noctis-absent-{{sc.tag_suffix}}.php?add_ons=%3Cb%20id%3D%22noctis{{sc.tag_suffix}}%22%3E"
+    condition: "hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: control-check
+    action: script
+    code: |
+      let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      ctrl.status > 0 && !b.contains(sc.tag)
+    condition: "hit"
+    store_as: clean
+
+  - id: report
+    action: match
+    source: sc.html
+    pattern: "noctis"
+    condition: "hit && clean"
+    on_match:
+      finding:
+        title: "Jaow CMS add_ons parameter cross-site scripting"
+        description: "The add_ons parameter of {{dir}}/add_ons.php comes back unencoded in the page: an inert tag was returned as markup, while the same request to a script that does not exist did not repeat it, so script can be injected the same way."
+        remediation: "Upgrade Jaow CMS to a release that encodes the add_ons parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/add_ons.php?add_ons=... returned {{probe.status}} with the tag <b id=noctis{{sc.tag_suffix}}> unescaped; the control request did not"
+      stop: true

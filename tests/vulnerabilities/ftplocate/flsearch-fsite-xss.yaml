@@ -1,0 +1,113 @@
+# FtpLocate — reflected XSS through the "fsite" parameter of flsearch.pl
+#
+# flsearch.pl of FtpLocate (2.02 and earlier) writes the "fsite" parameter into the results page without encoding, so a
+# script element in the value is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of the web root, /ftplocate and /ftp:
+#   1. GET {dir}/flsummary.pl must be a FtpLocate page (">FtpLocate" and "Ftp Search Engine<").
+#   2. GET {dir}/flsearch.pl?query=FTP&fsite=<script>alert(/noctis-<random>/)</script> must answer 200 with the script
+#      element verbatim.
+#   3. Control: the same query on a random .pl script of the same directory must NOT be reflected, so servers that echo
+#      the query of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_ftplocate_xss_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed marker, and the control request.
+uid: cabfcf5d-e526-44a0-be85-48b270cfd968
+name: "FtpLocate flsearch.pl fsite parameter reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the fsite parameter of flsearch.pl of FtpLocate 2.02 and earlier.
+
+  For the web root, /ftplocate and /ftp, the test first requires flsummary.pl to be a FtpLocate page. It then requests
+  flsearch.pl with an fsite value that is a script element carrying a random token, and reports the vulnerability when
+  the reply is a 200 containing that element with its angle brackets unescaped. A control request sends the same query
+  to a random .pl script of the same directory; a server that reflects it as well is only echoing the query and is not
+  reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [ftplocate, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis-" + rand_hex(6);
+      #{ tag: "<script>alert(/" + m + "/)</script>", enc: "query=FTP&fsite=%3Cscript%3Ealert(/" + m + "/)%3C/script%3E", ctl: "/" + "noctis" + rand_hex(8) + ".pl" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/ftplocate", "/ftp"]
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false}
+
+  - id: gate
+    action: http_request
+    method: GET
+    path: "{{base}}/flsummary.pl"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{base}}/flsearch.pl?{{sc.enc}}"
+    port: "{{port}}"
+    condition: 'page.status == 200 && type_of(page.body) == "string" && stridx(page.body, ">FtpLocate") >= 0 && stridx(page.body, "Ftp Search Engine<") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}?{{sc.enc}}"
+    port: "{{port}}"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "FtpLocate flsearch.pl fsite parameter reflected XSS"
+        description: "A request to {{base}}/flsearch.pl with a script element in the fsite parameter returned it with its markup unescaped (the same query on a random script was not reflected): the parameter is reflected and the page is open to cross-site scripting."
+        remediation: "Update FtpLocate to a release that encodes the fsite parameter of flsearch.pl."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/flsearch.pl?query=FTP&fsite=<script>alert(/noctis-token/)</script> on port {{port}} reflected the script element unescaped on a FtpLocate page; the same query on a random script was not reflected"
+      stop: true
