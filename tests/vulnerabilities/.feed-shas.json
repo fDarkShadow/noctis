@@ -930,6 +930,7 @@
   "httpdx/CVE-2009-4770.yaml": "867732a901d3b921ad50fc024fa11c3c31c967c370d7dda2145953d15646b6f4",
   "httpdx/httpdx-1-5-2-user-format-string.yaml": "68ed009f90e36b04e5ec87f4c064e8cd627ba56ecbc916175cb67c4e2c0b0ed2",
   "httpdx/httpdx-ftp-multiple-buffer-overflow.yaml": "c9fa4513109328b7c8f1908a6c9f15f6e7c3af2271fa87ff0bde35f70e0fa874",
+  "huawei-hg659/huawei-hg659-lib-traversal.yaml": "e24d082760ebb905520c33357e8453bc6042fb2116b3985c4c7229e24f06b9b2",
   "hudson/groovy-console-exposed.yaml": "6d7f3d4ef67d4e37708de8deabe1ea1c045b9944577aa0988be6f11ba92a092a",
   "hugegraph/CVE-2024-27348.yaml": "c45d7553d42004738661b2a6d3b4bcd05b5b7b2aa809644569d45515b9168ab7",
   "hughes-satellite-modem/CVE-2016-9497.yaml": "cdd65999262e4a7722a34db5d2315391e957df1c014d043a463302bc22728e08",

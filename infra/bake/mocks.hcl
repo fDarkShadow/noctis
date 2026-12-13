@@ -826,6 +826,7 @@ group "default" {
     "html5-video-player-4534-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
+    "huawei-hg659-traversal-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -9801,6 +9802,15 @@ target "httpdx-mock" {
   context    = "../docker/httpdx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/httpdx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "huawei-hg659-traversal-mock" {
+  name       = "huawei-hg659-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huawei-hg659-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huawei-hg659-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

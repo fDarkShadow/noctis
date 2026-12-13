@@ -2594,6 +2594,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpdx/CVE-2009-4770
 - httpdx/httpdx-1-5-2-user-format-string
 
+## huawei-hg659-traversal-mock
+- huawei-hg659/huawei-hg659-lib-traversal
+
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
 
