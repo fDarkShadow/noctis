@@ -1,0 +1,10 @@
+---
+- name: "sitescope-management-server-exposed — SiteScope management web server exposed"
+  hosts: sitescope_management_server_exposed
+  gather_facts: false
+  vars:
+    cve_id: "sitescope-management-server-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-sitescope/sitescope-management-server-exposed.yaml"
+  roles:
+    - common_docker

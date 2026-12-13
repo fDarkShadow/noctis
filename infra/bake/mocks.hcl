@@ -901,6 +901,7 @@ group "default" {
     "fritzbox-mock",
     "frontaccounting-mock",
     "froxlor-mock",
+    "ftp-cleartext-login-mock",
     "ftp-client-config-files-exposed-mock",
     "ftp-mock",
     "ftpd-glob-mock",
@@ -2437,6 +2438,7 @@ group "default" {
     "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
+    "sitescope-mgmt-mock",
     "sitex-mock",
     "skalinks-mock",
     "skybox-view-mock",
@@ -3183,6 +3185,7 @@ group "default" {
     "yacy-2651-mock",
     "yap-blog-mock",
     "yapig-mock",
+    "yapig-version-mock",
     "yawcam-mock",
     "yaws-4181-mock",
     "yaws-4495-mock",
@@ -11317,6 +11320,14 @@ target "froxlor-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/froxlor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ftp-cleartext-login-mock" {
+  name       = "ftp-cleartext-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftp-cleartext-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftp-cleartext-login-mock:${variant}"]
 }
 
 target "ftp-client-config-files-exposed-mock" {
@@ -25058,6 +25069,15 @@ target "sitescope-1726-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sitescope-mgmt-mock" {
+  name       = "sitescope-mgmt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitescope-mgmt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitescope-mgmt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sitex-mock" {
   name       = "sitex-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31741,6 +31761,15 @@ target "yapig-mock" {
   context    = "../docker/yapig-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yapig-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yapig-version-mock" {
+  name       = "yapig-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yapig-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yapig-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
