@@ -1122,6 +1122,7 @@ group "default" {
     "ion-p-mock",
     "ioncube-wizard-mock",
     "ioserver-4680-mock",
+    "ip-camera-chklogin-config-disclosure-mock",
     "ip-power-9258-iocontrol-unauth-mock",
     "ip-video-camera-server-mock",
     "ipb-1578-mock",
@@ -13200,6 +13201,15 @@ target "ioserver-4680-mock" {
   context    = "../docker/ioserver-4680-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ioserver-4680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ip-camera-chklogin-config-disclosure-mock" {
+  name       = "ip-camera-chklogin-config-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ip-camera-chklogin-config-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ip-camera-chklogin-config-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
