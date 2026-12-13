@@ -1403,6 +1403,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldfusion-authbypass-mock
 - coldfusion/CVE-2013-0632
 
+## coldfusion-debug-mode-mock
+- coldfusion/coldfusion-debug-mode-enabled
+
 ## coldfusion-formatjdbcurl-mock
 - coldfusion/coldfusion-formatjdbcurl-path-disclosure
 

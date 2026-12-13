@@ -1,0 +1,10 @@
+---
+- name: "coldfusion-debug-mode-enabled — ColdFusion debug mode enabled"
+  hosts: coldfusion_debug_mode_enabled
+  gather_facts: false
+  vars:
+    cve_id: "coldfusion-debug-mode-enabled"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/coldfusion/coldfusion-debug-mode-enabled.yaml"
+  roles:
+    - common_docker
