@@ -4545,6 +4545,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nagios-xi/CVE-2013-6875
 - nagios-xi/CVE-2018-10735
 
+## nagios-xi-nagiosim-mock
+- nagios-xi/nagios-xi-nagiosim-service-sqli
+
 ## nakid-cms-mock
 - nakid-cms/CVE-2010-2358
 

@@ -1464,6 +1464,7 @@ group "default" {
     "nagios-1523-mock",
     "nagios-2214-mock",
     "nagios-xi-mock",
+    "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
     "nakivo-mock",
     "narcissus-mock",
@@ -15883,6 +15884,15 @@ target "nagios-xi-mock" {
   context    = "../docker/nagios-xi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nagios-xi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nagios-xi-nagiosim-mock" {
+  name       = "nagios-xi-nagiosim-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-xi-nagiosim-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-xi-nagiosim-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
