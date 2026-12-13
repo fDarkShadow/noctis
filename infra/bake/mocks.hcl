@@ -2067,6 +2067,7 @@ group "default" {
     "pentaho-mock",
     "peoplesoft-mock",
     "peplink-balance-mock",
+    "petite-annonce-moteur-prix-xss-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
     "pfsense-wizard-xml-mock",
@@ -21862,6 +21863,15 @@ target "peplink-balance-mock" {
   context    = "../docker/peplink-balance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/peplink-balance-mock:${variant}"]
+}
+
+target "petite-annonce-moteur-prix-xss-mock" {
+  name       = "petite-annonce-moteur-prix-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/petite-annonce-moteur-prix-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/petite-annonce-moteur-prix-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "pfile-mock" {
