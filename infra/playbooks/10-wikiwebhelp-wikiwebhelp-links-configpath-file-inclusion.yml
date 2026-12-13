@@ -1,0 +1,10 @@
+---
+- name: "wikiwebhelp-links-configpath-file-inclusion — Wiki Web Help links.php configpath file inclusion"
+  hosts: wikiwebhelp_links
+  gather_facts: false
+  vars:
+    cve_id: "wikiwebhelp-links-configpath-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wikiwebhelp/wikiwebhelp-links-configpath-file-inclusion.yaml"
+  roles:
+    - common_docker

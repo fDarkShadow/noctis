@@ -2823,6 +2823,7 @@ group "default" {
     "wideimage-5519-mock",
     "wificam-mock",
     "wikidforum-mock",
+    "wikiwebhelp-links-mock",
     "wikiwebhelp-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
@@ -28378,6 +28379,15 @@ target "wikidforum-mock" {
   context    = "../docker/wikidforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikidforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wikiwebhelp-links-mock" {
+  name       = "wikiwebhelp-links-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wikiwebhelp-links-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wikiwebhelp-links-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
