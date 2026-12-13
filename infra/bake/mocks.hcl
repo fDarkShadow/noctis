@@ -2336,6 +2336,7 @@ group "default" {
     "wackowiki-2624-mock",
     "wago-758-mock",
     "wago-telnet-mock",
+    "wago-webserv-mock",
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
@@ -2471,6 +2472,7 @@ group "default" {
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
     "wp-comment-rating-sqli-mock",
+    "wp-comment-rating-xss-mock",
     "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
@@ -23520,6 +23522,15 @@ target "wago-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wago-webserv-mock" {
+  name       = "wago-webserv-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wago-webserv-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wago-webserv-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wampserver-mock" {
   name       = "wampserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24731,6 +24742,15 @@ target "wp-comment-rating-sqli-mock" {
   context    = "../docker/wp-comment-rating-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-comment-rating-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-comment-rating-xss-mock" {
+  name       = "wp-comment-rating-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-comment-rating-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-comment-rating-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
