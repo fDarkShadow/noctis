@@ -2378,6 +2378,7 @@ group "default" {
     "wordpress-7241-mock",
     "wordpress-8584-mock",
     "wordpress-8801-mock",
+    "wordpress-adsense-49713-mock",
     "wordpress-alipay-4514-mock",
     "wordpress-avada-2340-mock",
     "wordpress-cf7integrations-6445-mock",
@@ -23825,6 +23826,15 @@ target "wordpress-8801-mock" {
   context    = "../docker/wordpress-8801-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-8801-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-adsense-49713-mock" {
+  name       = "wordpress-adsense-49713-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-adsense-49713-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-adsense-49713-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
