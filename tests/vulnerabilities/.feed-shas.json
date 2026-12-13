@@ -1472,6 +1472,7 @@
   "joomla/joomla-multiple-components-sqli.yaml": "71dc8940b36af0eaed102a0eed390b4c2a27c8b8b8806fa9a5700210477be86c",
   "joomla/joomla-payplans-group-id-sqli.yaml": "63e9913eab2e14c8971bd168ea8e5f9c1947be9b12639a092bb955799cfaa8ce",
   "joomla/joomla-qcontacts-filter-order-sqli.yaml": "94ea4c5b770e5f5296312e881313a3e1c628b9fb21c788729e08ae94a870a448",
+  "joomla/joomla-query-string-param-xss.yaml": "e18ea13cfbb7933b14daae02da320d3ec46d8662c4d9779c04ef9b949a03a0f1",
   "joomla/joomla-s5clanroster-id-sqli.yaml": "96b18c886d1b72e0be8479e7ba86f80462f28220deb5d815790e92cf88dd4839",
   "joomla/joomla-scriptegrator-cssloader-lfi.yaml": "98d91cd3011ae7660c7d2879e7910ba8a8d65b4e2bdaab21fa3a9e2dcd5b2d28",
   "joomla/joomla-simple-photo-gallery-albumid-sqli.yaml": "ed0207a34b88b1c5e4f5692af05617663e229dcfc4bb64e76a769251f839ea27",
