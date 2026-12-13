@@ -991,6 +991,7 @@
   "general/nfs-user-mountable-export.yaml": "3cba1ffd6ea41139bbdbe36bfb753cb40a2c98d6811d5352e1c20e187b18b3c8",
   "general/nfs-world-readable-export.yaml": "94ea87f9bf1eb31b0c29d630e6e9584e6d928b5de22f66ec785dded250b13c05",
   "general/ntp-monlist.yaml": "afc76feabcf801d493678dc3a8b2e86a2dbc441797a457f614e8380f6d1bd913",
+  "general/pagespeed-admin-pages.yaml": "06595db0e1aca511b42042b485628324724bbfe12fc92d2217c8883bb039951f",
   "general/pop3-cleartext-auth.yaml": "1703d3d0df8a0a876fb4918d1a5fbeda7fd518027801842b7301bbfadcd64e73",
   "general/postgres-trust-auth.yaml": "99526659f5e88add3c091da39939ea1c8492c603e5a042ade9c70b8ead94c120",
   "general/prometheus-exposed.yaml": "a2abdc30d080f0020040b72fdd6319ed67c655215b860c56b208ce660779ac45",

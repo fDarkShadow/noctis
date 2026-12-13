@@ -1,0 +1,10 @@
+---
+- name: "pagespeed-admin-pages — PageSpeed module admin pages accessible"
+  hosts: pagespeed_admin
+  gather_facts: false
+  vars:
+    cve_id: "pagespeed-admin-pages"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/pagespeed-admin-pages.yaml"
+  roles:
+    - common_docker

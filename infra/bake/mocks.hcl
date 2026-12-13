@@ -1920,6 +1920,7 @@ group "default" {
     "pagekit-8069-mock",
     "pagekit-mock",
     "pages-pro-mock",
+    "pagespeed-admin-mock",
     "paid-memberships-pro-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
@@ -20350,6 +20351,15 @@ target "pages-pro-mock" {
   context    = "../docker/pages-pro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pages-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pagespeed-admin-mock" {
+  name       = "pagespeed-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pagespeed-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pagespeed-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
