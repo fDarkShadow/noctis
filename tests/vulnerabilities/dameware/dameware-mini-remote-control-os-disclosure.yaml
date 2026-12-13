@@ -1,0 +1,106 @@
+# DameWare Mini Remote Control — the agent discloses the Windows version and service pack
+#
+# The DameWare Mini Remote Control agent (TCP 6129) greets every client with a 0x30 0x11 packet. When that packet is
+# sent back with byte 28 set to 0x00 and byte 36 set to 0x01, the agent answers (0x10 0x27) with its Windows version
+# code and the service pack text, before any authentication.
+#
+# Detection (QoD 70, read-only): connect, read the greeting (it must start with 30 11 and hold at least 37 bytes),
+# send it back with those two bytes changed, and read the reply: it must start with 10 27, carry the Windows XP
+# (28 0a) or Windows 2000 (93 08) code at bytes 16-17, and the NUL-terminated service pack text from byte 24. The
+# finding reports the Windows version and the service pack text.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/dameware_mini_remote_control_disclosure.nasl (GPL-2.0-only).
+uid: 7890fe7b-e112-43cc-b58d-e4a7eb10cbfa
+name: "DameWare Mini Remote Control agent operating system disclosure"
+description: |
+  The DameWare Mini Remote Control agent answers an unauthenticated handshake with the Windows version and the
+  service pack of the host it runs on, which helps an attacker to pick exploits for that system.
+
+  This check connects to the agent (TCP 6129), answers its greeting with the two bytes the protocol expects to be
+  changed, and reports the issue when the reply carries a known Windows version code and the service pack text.
+  Nothing is written to the target and no login is attempted.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [dameware, remote-control, information-disclosure, windows]
+services: [dameware]
+ports: [6129]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL pre2008/dameware_mini_remote_control_disclosure.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-open
+    action: set_var
+    var_name: dw
+    var_value: {connected: false, banner_hex: ""}
+
+  - id: open
+    action: tcp_open
+    handle: dw
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    store_as: dw
+
+  - id: prepare
+    action: script
+    store_as: pr
+    code: |
+      let h = if type_of(dw.banner_hex) == "string" { dw.banner_hex } else { "" };
+      let ok = dw.connected == true && strlen(h) >= 74 && substr(h, 0, 3) == "3011";
+      #{ ok: ok, reply: if ok { substr(h, 0, 55) + "00" + substr(h, 58, 71) + "01" + substr(h, 74) } else { "" } }
+
+  - id: init-reply
+    action: set_var
+    var_name: rp
+    var_value: {responded: false, response_hex: ""}
+
+  - id: handshake
+    action: tcp_send
+    handle: dw
+    send_hex: "{{pr.reply}}"
+    timeout_secs: 5
+    condition: "pr.ok"
+    store_as: rp
+
+  - id: close
+    action: tcp_close
+    handle: dw
+
+  - id: parse
+    action: script
+    store_as: v
+    code: |
+      let h = if type_of(rp.response_hex) == "string" { rp.response_hex } else { "" };
+      let out = #{ ok: false, text: "" };
+      if pr.ok && rp.responded == true && strlen(h) >= 50 && substr(h, 0, 3) == "1027" {
+        let code = substr(h, 32, 35);
+        let os = if code == "280a" { "Windows XP" } else if code == "9308" { "Windows 2000" } else { "" };
+        let abc = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
+        let sp = "";
+        let i = 48;
+        while i + 1 < strlen(h) {
+          let b = u8(substr(h, i, i + 1));
+          if b == 0 { break; }
+          if b >= 32 && b <= 126 { sp += substr(abc, b - 32, b - 32); }
+          i += 2;
+        }
+        if os != "" { out.ok = true; out.text = os + " - " + sp; }
+      }
+      out
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "DameWare Mini Remote Control agent operating system disclosure"
+        description: "The DameWare Mini Remote Control agent answered an unauthenticated handshake with the Windows version and service pack of the host."
+        remediation: "Do not expose the DameWare agent port (TCP 6129) to untrusted networks, or restrict access to it with a firewall."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "DameWare agent reported: {{v.text}}"

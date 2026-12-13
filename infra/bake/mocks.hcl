@@ -550,6 +550,7 @@ group "default" {
     "dahua-mock",
     "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
+    "dameware-mini-remote-control-os-disclosure-mock",
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
@@ -8122,6 +8123,14 @@ target "daloradius-dologin-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/daloradius-dologin-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dameware-mini-remote-control-os-disclosure-mock" {
+  name       = "dameware-mini-remote-control-os-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dameware-mini-remote-control-os-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dameware-mini-remote-control-os-disclosure-mock:${variant}"]
 }
 
 target "dangerous-cgis-mock" {

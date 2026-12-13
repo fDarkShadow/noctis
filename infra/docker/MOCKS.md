@@ -1702,6 +1702,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## daloradius-dologin-xss-mock
 - daloradius/daloradius-dologin-reflected-xss
 
+## dameware-mini-remote-control-os-disclosure-mock
+- dameware/dameware-mini-remote-control-os-disclosure
+
 ## dangerous-cgis-mock
 - general/dangerous-cgi-scripts
 
