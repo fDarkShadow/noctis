@@ -2377,6 +2377,7 @@ group "default" {
     "tcpdb-mock",
     "tcwphpalbum-mock",
     "tdiary-mock",
+    "teachpress-feed-root-lfi-mock",
     "teamcity-27199-mock",
     "teamcity-mock",
     "teamcity-token-mock",
@@ -24197,6 +24198,15 @@ target "tdiary-mock" {
   context    = "../docker/tdiary-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tdiary-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "teachpress-feed-root-lfi-mock" {
+  name       = "teachpress-feed-root-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/teachpress-feed-root-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/teachpress-feed-root-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
