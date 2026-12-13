@@ -3465,6 +3465,7 @@
   "wordpress/wordpress-levelfour-storefront-backup-sqli.yaml": "1abfad918501ed5e9a81ebf8ffe2ef3e4a882f0fdafd3b178de4993b24cd65c3",
   "wordpress/wordpress-mailz-wpabspath-lfi.yaml": "05255e4eb1867a0b6794196b82198ae9e8474610fe4e900350b330faca867eae",
   "wordpress/wordpress-multi-vuln-jul09.yaml": "6f4baf2274c7d6da03438ebf702e496f84bb96bd60de4670b0dcc97e531f701a",
+  "wordpress/wordpress-newsletter-subscription-xss.yaml": "31b73a74957142fa0093d78b4621c3c2ac2e02ae74b261b0c86c3597c043dbe9",
   "wordpress/wordpress-optinfirex-id-xss.yaml": "ffeafb7de1c8a764d7d8ad763b04b3330980fe48b072f2ef38ff5a974c3e041d",
   "wordpress/wordpress-php-speedy-admin-container-rce.yaml": "7cd2acbb6f7fd4073fef7dfdcb652251858630fbac642a1d436bbca6821a40ab",
   "wordpress/wordpress-php-speedy-title-xss.yaml": "5f5154d2b4153b05d3f6348f21edb67145f6fe7dcbaf473e34b54be8cee962cb",
