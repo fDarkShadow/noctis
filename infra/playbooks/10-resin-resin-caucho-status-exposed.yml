@@ -1,0 +1,10 @@
+---
+- name: "resin-caucho-status-exposed — Caucho Resin status page exposed"
+  hosts: resin_status
+  gather_facts: false
+  vars:
+    cve_id: "resin-caucho-status-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/resin/resin-caucho-status-exposed.yaml"
+  roles:
+    - common_docker

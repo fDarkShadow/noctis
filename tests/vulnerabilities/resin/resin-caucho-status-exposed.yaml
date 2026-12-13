@@ -1,0 +1,95 @@
+# Caucho Resin status page /caucho-status exposed
+#
+# The Resin application server publishes a status page (threads, memory, sessions, host names) at
+# /caucho-status. It is meant for administrators, but unless restricted it is served to anyone.
+#
+# Detection (QoD 75):
+#   1. GET /caucho-status: 200, a "Status : Caucho Servlet Engine" title or heading, and "Resin" or
+#      "%cpu/thread" in the body.
+#   2. Control: a random absent path must not return the same title, so a server that answers every
+#      path alike is not reported.
+# Only the title is matched; the status content is never recorded. Read-only: two GET requests.
+#
+# No CVE is assigned; CVSS is left at the heuristic value of the issue.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/resin_server_status.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the 200 status check and the absent-path control.
+uid: 248c03b8-2356-448e-a0be-522e380031c5
+name: "Caucho Resin /caucho-status page exposed"
+description: |
+  The Resin application server on this host serves its status page /caucho-status to anonymous clients. The
+  page lists threads, memory, sessions and host names. The check requests /caucho-status and reports the
+  server when the reply is a 200 whose title or heading reads "Status : Caucho Servlet Engine" and which
+  mentions Resin. A request for a random absent path must not carry the same title, so a server that answers
+  every path alike is not reported. The status content is not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [resin, caucho, status-page, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL pre2008/resin_server_status.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: tr
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_str(10) }
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/caucho-status"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: tr
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{rnd.name}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'tr.status == 200 && type_of(tr.body) == "string" && ereg("<(title|h1)>Status : Caucho Servlet Engine", tr.body)'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(tr.body) == "string" { tr.body } else { "" };
+      let bc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_clean = ctl.status > 0 && !(ctl.status == 200 && ereg("<(title|h1)>Status : Caucho Servlet Engine", bc));
+      #{ ok: tr.status == 200 && ereg("<(title|h1)>Status : Caucho Servlet Engine", b) && (stridx(b, "Resin") >= 0 || stridx(b, "%cpu/thread") >= 0) && ctl_clean }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Caucho Resin /caucho-status page exposed"
+        description: "The /caucho-status page of the Resin server was returned to an anonymous client, while a request for a random absent path did not return it."
+        remediation: "Restrict /caucho-status to administrator hosts (resin:IfRemoteAddr / security constraint in resin.conf) or remove the mapping."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /caucho-status returned the Caucho Servlet Engine status page; an absent path did not"
