@@ -2680,6 +2680,7 @@ group "default" {
     "wordpress-avada-2340-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-clockstone-upload-mock",
+    "wordpress-cloudsafe365-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
     "wordpress-designfolio-plus-mock",
@@ -26893,6 +26894,15 @@ target "wordpress-clockstone-upload-mock" {
   context    = "../docker/wordpress-clockstone-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-clockstone-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cloudsafe365-mock" {
+  name       = "wordpress-cloudsafe365-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cloudsafe365-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cloudsafe365-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

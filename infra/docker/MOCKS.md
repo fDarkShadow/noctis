@@ -8313,6 +8313,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-clockstone-upload-mock
 - wordpress/wordpress-clockstone-upload
 
+## wordpress-cloudsafe365-mock
+- wordpress/wordpress-cloudsafe365-file-disclosure
+
 ## wordpress-crawlrate-yolink-mock
 - wordpress/wordpress-crawlrate-yolink-sqli
 
