@@ -2774,6 +2774,7 @@ group "default" {
     "whd-28987-mock",
     "whd-mock",
     "whizzy-cms-index-traversal-mock",
+    "whmcs-cart-templatefile-traversal-mock",
     "whmcs-dl-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
@@ -27882,6 +27883,15 @@ target "whizzy-cms-index-traversal-mock" {
   context    = "../docker/whizzy-cms-index-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/whizzy-cms-index-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whmcs-cart-templatefile-traversal-mock" {
+  name       = "whmcs-cart-templatefile-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whmcs-cart-templatefile-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whmcs-cart-templatefile-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

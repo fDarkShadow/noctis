@@ -8596,6 +8596,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whizzy-cms-index-traversal-mock
 - whizzy-cms/whizzy-cms-index-traversal
 
+## whmcs-cart-templatefile-traversal-mock
+- whmcs/whmcs-cart-templatefile-traversal
+
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli
 
