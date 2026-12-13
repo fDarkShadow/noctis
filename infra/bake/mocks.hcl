@@ -1716,6 +1716,7 @@ group "default" {
     "openpresse-mock",
     "openpro-mock",
     "opensis-mock",
+    "opensite-content-db-driver-lfi-mock",
     "opensmtpd-mock",
     "openssl-ccs-mock",
     "openssl-heartbleed-mock",
@@ -18274,6 +18275,15 @@ target "opensis-mock" {
   context    = "../docker/opensis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opensis-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opensite-content-db-driver-lfi-mock" {
+  name       = "opensite-content-db-driver-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensite-content-db-driver-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensite-content-db-driver-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
