@@ -1,0 +1,10 @@
+---
+- name: "helpdesk-knowledgebase-searchvalue-xss — HelpDesk knowledge base searchvalue reflected cross-site scripting"
+  hosts: hdk_xss
+  gather_facts: false
+  vars:
+    cve_id: "helpdesk-knowledgebase-searchvalue-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/helpdesk/helpdesk-knowledgebase-searchvalue-xss.yaml"
+  roles:
+    - common_docker
