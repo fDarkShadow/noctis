@@ -1,0 +1,106 @@
+# eFront index.php PATH_INFO reflected cross-site scripting (no CVE)
+#
+# eFront (<= 3.6.10) echoes the path that follows index.php into the page without escaping it, so
+# /index.php/'><script>...</script> comes back as markup.
+#
+# Detection (QoD 75), under the web root, /efront and /eFront:
+#   1. index.php names eFront (the NVT relies on a separate detection script; this gate replaces it).
+#   2. GET /index.php/'><script>noctis-<token></script> (sent verbatim) answers 200 and contains the intact tag.
+#   3. Control: the same path after a script name that does not exist must not echo the tag back, so servers
+#      that reflect every URL are not reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_efront_50492.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.103328); improvement: random token, eFront gate and reflect-everything control.
+uid: 71caed01-532e-434f-a412-8a6d8d477166
+name: "eFront index.php path reflected cross-site scripting"
+description: |
+  eFront (3.6.10 and earlier) writes the path info that follows index.php into the page without escaping it.
+
+  This check confirms the eFront page under the web root, /efront and /eFront, then requests index.php with a
+  quote, a script tag and a random token as path info. The finding is reported when the tag comes back intact in a
+  200 reply; the same path after a script name that does not exist must not echo it, so servers that reflect any URL
+  are not reported. The requests only read.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [efront, php, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/50492"
+  # OpenVAS/Greenbone NASL 2011/gb_efront_50492.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nc" + rand_hex(6) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/efront", "/eFront"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: inject
+    action: tcp_connect
+    port: "{{port}}"
+    condition: 'page.status == 200 && type_of(page.body) == "string" && ereg("(?i)efront", page.body)'
+    send: "GET {{adir}}/index.php/'><script>noctis-{{g.tok}}</script> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: inj
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: 'inj.connected'
+    send: "GET {{adir}}/noctis-absent-{{g.tok}}.php/'><script>noctis-{{g.tok}}</script> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let ib = if type_of(inj.banner) == "string" { inj.banner } else { "" };
+      let cb = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let tag = "'><script>noctis-" + g.tok + "</script>";
+      #{ ok: inj.connected && ctl.connected && ereg("^HTTP/1\\.[01] 200", ib) && stridx(ib, tag) >= 0 && stridx(cb, tag) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "eFront index.php path reflected cross-site scripting"
+        description: "The path info after index.php came back with an intact script tag carrying a random token, while the same path after a script name that does not exist did not."
+        remediation: "Upgrade eFront to a fixed release."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/index.php/'><script>noctis-{{g.tok}}</script> reflected the script tag"
+      stop: true

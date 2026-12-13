@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-aist-contact-id-sqli — Joomla! com_aist contact_id parameter SQL injection"
+  hosts: aist_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-aist-contact-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-aist-contact-id-sqli.yaml"
+  roles:
+    - common_docker
