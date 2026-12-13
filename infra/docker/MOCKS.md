@@ -5128,6 +5128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-rocket-addin-mock
 - php-rocket-addin/CVE-2001-1204
 
+## php-script-directory-mock
+- php-script-directory/php-script-directory-showcats-sbcat-id-sqli
+
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
 
