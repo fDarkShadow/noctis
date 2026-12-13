@@ -937,6 +937,7 @@ group "default" {
     "ivanti-vtm-mock",
     "iweb-4053-mock",
     "izon-telnet-mock",
+    "jaf-cms-forum-mock",
     "jag-mock",
     "jamon-6235-mock",
     "jamwiki-1983-mock",
@@ -1000,6 +1001,7 @@ group "default" {
     "joomla-maianmedia-mock",
     "joomla-mock",
     "joomla-multicalendar-5953-mock",
+    "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
@@ -1270,6 +1272,7 @@ group "default" {
     "multiple-dvr-mock",
     "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
+    "mundi-mail-mypid-injection-mock",
     "music-daemon-mock",
     "muster-mock",
     "mvnforum-1183-mock",
@@ -2282,6 +2285,7 @@ group "default" {
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
     "wisegiga-nas-mock",
+    "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
@@ -10860,6 +10864,15 @@ target "izon-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "jaf-cms-forum-mock" {
+  name       = "jaf-cms-forum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaf-cms-forum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaf-cms-forum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "jag-mock" {
   name       = "jag-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11420,6 +11433,15 @@ target "joomla-multicalendar-5953-mock" {
   context    = "../docker/joomla-multicalendar-5953-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-multicalendar-5953-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-rsform-mock" {
+  name       = "joomla-rsform-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-rsform-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-rsform-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13832,6 +13854,15 @@ target "multiple-dvr-webgui-mock" {
   context    = "../docker/multiple-dvr-webgui-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multiple-dvr-webgui-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mundi-mail-mypid-injection-mock" {
+  name       = "mundi-mail-mypid-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mundi-mail-mypid-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mundi-mail-mypid-injection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22880,6 +22911,15 @@ target "wisegiga-nas-mock" {
   context    = "../docker/wisegiga-nas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wisegiga-nas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woltlab-hilfsmittel-sqli-mock" {
+  name       = "woltlab-hilfsmittel-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woltlab-hilfsmittel-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woltlab-hilfsmittel-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

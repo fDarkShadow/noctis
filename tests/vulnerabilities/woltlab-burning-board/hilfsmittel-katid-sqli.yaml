@@ -1,0 +1,100 @@
+# WoltLab Burning Board — SQL injection in hilfsmittel.php (katid parameter)
+#
+# hilfsmittel.php of WoltLab Burning Board (wBB 1.x/2.x with the "Hilfsmittel" module) inserts the katid
+# parameter into a UNION-able query without escaping. BID 46501, no NVD CVE.
+#
+# Detection (QoD 75): GET <dir>/hilfsmittel.php?action=read&katid=5'/**/UNION/**/SELECT/**/1,2,0x<hex token>,
+# 4,5,6,7,8,9,10/**/FROM/**/bb1_users/* — the random token is sent only as a hex literal, so a page that merely
+# echoes the URL cannot contain it as text — must return the decoded token. A control request with a plain
+# katid=5 must NOT return it. Only a random marker is selected; no user data is read.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_burning_board_46501.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed string, the no-UNION control, and the directory
+# loop instead of depending on an earlier application fingerprint.
+uid: b4e9a26d-7f18-4c35-a0d1-62c8f3e5b790
+name: "WoltLab Burning Board hilfsmittel.php katid parameter SQL injection"
+description: |
+  Detects the SQL injection in the katid parameter of hilfsmittel.php in WoltLab Burning Board.
+
+  The test sends a UNION SELECT from the bb1_users table that selects a random token, given as a hex
+  literal, as its third column and reports the finding when the decoded token comes back in the page. A control
+  request with a plain katid must not return it. Only the random token is selected; no stored data is read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [woltlab, burning-board, wbb, sqli, union]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/46501"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(6);
+      #{ tok: t, hex: hexstr(t) }
+    store_as: q
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wbb2", "/wbb", "/forum", "/board"]
+      var: dir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/hilfsmittel.php?action=read&katid=5%27/**/UNION/**/SELECT/**/1,2,0x{{q.hex}},4,5,6,7,8,9,10/**/FROM/**/bb1_users/*"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/hilfsmittel.php?action=read&katid=5"
+    condition: 'inj.status == 200 && type_of(inj.body) == "string" && stridx(inj.body, q.tok) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status == 200 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      #{ ok: stridx(inj.body, q.tok) >= 0 && stridx(ctl.body, q.tok) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WoltLab Burning Board hilfsmittel.php katid parameter SQL injection"
+        description: "A UNION SELECT placed in the katid parameter of hilfsmittel.php returned the random token it selected, while a plain katid did not: the parameter is inserted into a SQL query without escaping, so an attacker can read the forum database (including the bb1_users table)."
+        remediation: "Remove the hilfsmittel module or apply the vendor fix; restrict access to the forum administration."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/hilfsmittel.php?action=read&katid=5' UNION SELECT ... 0x<token> returned the token on port {{port}}; a plain katid did not"
+      stop: true

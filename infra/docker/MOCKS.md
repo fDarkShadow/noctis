@@ -2937,6 +2937,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
 
+## jaf-cms-forum-mock
+- jaf-cms/jaf-cms-forum-main-file-read
+
 ## jag-mock
 - jag/CVE-2010-0665
 
@@ -3133,6 +3136,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
+
+## joomla-rsform-mock
+- joomla/rsform-com-forme-lang-file-inclusion
 
 ## joomla-s5clanroster-mock
 - joomla/joomla-s5clanroster-id-sqli
@@ -3956,6 +3962,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## multiple-dvr-webgui-mock
 - multiple-dvr/multiple-dvr-webgui-shell-auth-bypass
+
+## mundi-mail-mypid-injection-mock
+- mundi-mail/mundi-mail-status-mypid-command-injection
 
 ## music-daemon-mock
 - music-daemon/CVE-2004-1740
@@ -7116,6 +7125,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
+
+## woltlab-hilfsmittel-sqli-mock
+- woltlab-burning-board/hilfsmittel-katid-sqli
 
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
