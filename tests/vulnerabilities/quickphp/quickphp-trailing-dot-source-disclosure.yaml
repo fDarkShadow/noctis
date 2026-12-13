@@ -1,0 +1,117 @@
+# QuickPHP web server — PHP source disclosed when the URL ends with a dot
+#
+# QuickPHP (1.10.0 and earlier) does not hand "/index.php." to the PHP interpreter: the request is served as a plain
+# file and the source code of the script comes back, including its <?php tags.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of /index.php, /default.php and /home.php:
+#   1. GET <file> must answer 200 without any PHP open tag in the reply (the script is executed normally).
+#   2. GET <file>. (a trailing dot) must answer 200 with a PHP open tag (<?php, or <? followed by a space).
+#   3. Control: GET /<random>.php. (a script that does not exist) must NOT answer with a PHP open tag, so a server
+#      answering every dotted path with source-like content is discarded; an unanswered control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_quickphp_45626.nasl (GPL-2.0-only).
+# Improvement over the NVT: it requests only the index page and matches the open tag; here the plain request must
+# not show the tag, and the absent-script control rules out servers that echo source for every dotted path.
+uid: 415f216c-f4fa-46b8-81dc-7778e46c3457
+name: "QuickPHP trailing-dot PHP source disclosure"
+description: |
+  Detects the QuickPHP web server (1.10.0 and earlier), which returns the source code of a PHP script when its URL
+  ends with a dot.
+
+  For /index.php, /default.php and /home.php, the test requests the script normally (no PHP open tag expected),
+  then with a trailing dot, and reports the finding when the second reply contains a PHP open tag. A request for a
+  random script name with a trailing dot is sent as a control and must not contain the tag. The test only reads pages.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [quickphp, source-disclosure]
+services: [http, https]
+ports: [5723]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(8) }
+
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      var: file
+      over: ["/index.php", "/default.php", "/home.php"]
+
+  - id: init-dot
+    action: set_var
+    var_name: dot
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: plain
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{file}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: dotted
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{file}}."
+    condition: 'base.status == 200'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: dot
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{q.name}}.php."
+    condition: 'base.status == 200 && dot.status == 200'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'base.status == 200 && dot.status == 200 && ctl.status > 0'
+    code: |
+      let tag = |r| { type_of(r.body) == "string" && ereg("(<\\?php|<\\?[ ])", r.body) };
+      #{ ok: !tag.call(base) && tag.call(dot) && !(ctl.status == 200 && tag.call(ctl)) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "QuickPHP trailing-dot PHP source disclosure"
+        description: "{{file}}. returned PHP source code (an open tag) while {{file}} did not, and a random script name with a trailing dot did not: the server serves PHP scripts as plain files when the URL ends with a dot, which exposes their source, including any credentials it holds."
+        remediation: "Upgrade QuickPHP to a release later than 1.10.0, or run PHP behind a different web server."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{file}}. on port {{port}} returned PHP source (an open tag); {{file}} and a nonexistent script with a trailing dot did not"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "Raja Natarajan Guestbook lang local file inclusion"
+  hosts: raja_gb_lfi
+  gather_facts: false
+  vars:
+    cve_id: "raja-natarajan-guestbook-lang-local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion.yaml"
+  roles:
+    - common_docker

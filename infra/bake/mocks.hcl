@@ -1176,6 +1176,7 @@ group "default" {
     "joomla-com-aist-mock",
     "joomla-com-boss-controller-lfi-mock",
     "joomla-com-br-controller-lfi-mock",
+    "joomla-com-bulkenquery-controller-lfi-mock",
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
@@ -2003,6 +2004,7 @@ group "default" {
     "phpmyadmin-mock",
     "phpmyagenda-mock",
     "phpmychat-mock",
+    "phpmychat-plus-avatar-mock",
     "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
@@ -2133,6 +2135,7 @@ group "default" {
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
     "quick-polls-mock",
+    "quickphp-45626-mock",
     "quickphp-traversal-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
@@ -2148,6 +2151,7 @@ group "default" {
     "rails-3224-mock",
     "rails-mock",
     "rainloop-mock",
+    "raja-guestbook-lfi-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
@@ -13573,6 +13577,15 @@ target "joomla-com-br-controller-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-bulkenquery-controller-lfi-mock" {
+  name       = "joomla-com-bulkenquery-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-bulkenquery-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-bulkenquery-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-car-mock" {
   name       = "joomla-com-car-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20979,6 +20992,15 @@ target "phpmychat-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmychat-plus-avatar-mock" {
+  name       = "phpmychat-plus-avatar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmychat-plus-avatar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmychat-plus-avatar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmydirectory-mock" {
   name       = "phpmydirectory-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22137,6 +22159,15 @@ target "quick-polls-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "quickphp-45626-mock" {
+  name       = "quickphp-45626-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quickphp-45626-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quickphp-45626-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "quickphp-traversal-mock" {
   name       = "quickphp-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22269,6 +22300,15 @@ target "rainloop-mock" {
   context    = "../docker/rainloop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rainloop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raja-guestbook-lfi-mock" {
+  name       = "raja-guestbook-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raja-guestbook-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raja-guestbook-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

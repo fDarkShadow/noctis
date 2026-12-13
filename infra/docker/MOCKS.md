@@ -3665,6 +3665,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-br-controller-lfi-mock
 - joomla-com-br/joomla-com-br-controller-lfi
 
+## joomla-com-bulkenquery-controller-lfi-mock
+- joomla-com-bulkenquery/joomla-com-bulkenquery-controller-lfi
+
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
@@ -6198,6 +6201,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmychat-mock
 - phpmychat/phpmychat-setup-disclosure
 
+## phpmychat-plus-avatar-mock
+- phpmychat/phpmychat-plus-avatar-xss
+
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
 
@@ -6598,6 +6604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
+## quickphp-45626-mock
+- quickphp/quickphp-trailing-dot-source-disclosure
+
 ## quickphp-traversal-mock
 - quickphp/quickphp-directory-traversal
 
@@ -6647,6 +6656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rainloop-mock
 - rainloop/rainloop-admin-default-credentials
+
+## raja-guestbook-lfi-mock
+- raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
 
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
