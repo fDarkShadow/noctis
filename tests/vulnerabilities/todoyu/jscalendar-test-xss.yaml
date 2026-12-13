@@ -3,7 +3,7 @@
 # The bundled jscalendar test page prints the lang parameter into a script tag without encoding it, so a value that
 # closes the tag can add a script element.
 #
-# Detection (QoD 75, non-intrusive: read-only GET requests). For each of /todayu, /Todoyu and the web root:
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of /todayu, /Todoyu, /todoyu and the web root:
 #   1. Gate: {dir}/index.php answers 200 and has the title "Login - todoyu"; otherwise the directory is skipped.
 #   2. GET {dir}/lib/js/jscalendar/php/test.php?lang="></script><script>alert(/noctis-<random>/)</script> must answer
 #      200 with the script element carried verbatim, angle brackets unescaped.
@@ -17,7 +17,7 @@ name: "Todoyu jscalendar test page lang parameter reflected XSS"
 description: |
   Detects the reflected cross-site scripting in the jscalendar test page bundled with Todoyu.
 
-  For the /todayu and /Todoyu directories and the web root, the test checks that index.php is the Todoyu login page,
+  For the /todayu, /Todoyu and /todoyu directories and the web root, the test checks that index.php is the Todoyu login page,
   then requests lib/js/jscalendar/php/test.php with the lang parameter set to a value that closes the script tag and
   adds a script element carrying a random token, and reports the vulnerability when the reply contains the element
   with its angle brackets unescaped. A second request puts the same value in an unrelated parameter; a server that
@@ -45,7 +45,7 @@ steps:
     var_value: {status: 0, body: ""}
     loop:
       var: dir
-      over: ["/todayu", "/Todoyu", ""]
+      over: ["/todayu", "/Todoyu", "/todoyu", ""]
 
   - id: init-xss
     action: set_var
