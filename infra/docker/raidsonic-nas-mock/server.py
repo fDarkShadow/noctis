@@ -5,6 +5,9 @@ NAS_MODE:
   vuln     the timeZone field reaches a shell: `sleep N` delays the reply by N seconds
   patched  the field is validated, the reply is immediate
   slow     honeypot that delays every POST by 4 seconds whatever it carries
+  echo     honeypot answering the user administration page for every /cgi/ path
+Also: in vuln mode /cgi/user/user.cgi is served without a login (authentication bypass);
+in patched mode it redirects to /login.cgi.
 """
 import os
 import re
@@ -15,8 +18,12 @@ from urllib.parse import parse_qs, urlsplit
 from mocklib import serve
 
 MODE = os.environ.get("NAS_MODE", "patched")
-LOGIN = ("<html><body><script>function focusLogin(){}</script>"
+LOGIN = ("<html><head><title>IB-NAS5220</title></head><body><script>function focusLogin(){}</script>"
          "<form action='/loginHandler.cgi' method='post'></form></body></html>")
+
+
+USERS = ("<html><body><form action='/cgi/user/userHandler.cgi'><select name='user'>"
+         "<option>admin</option><option>guest</option></select></form></body></html>")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -32,8 +39,19 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if urlsplit(self.path).path == "/login.cgi":
+        path = urlsplit(self.path).path
+        if path == "/login.cgi":
             self._send(200, LOGIN)
+        elif MODE == "echo" and path.startswith("/cgi/"):
+            self._send(200, USERS)
+        elif path == "/cgi/user/user.cgi":
+            if MODE == "vuln":
+                self._send(200, USERS)
+            else:
+                self.send_response(302)
+                self.send_header("Location", "/login.cgi")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
         else:
             self._send(404, "<html><body>Not Found</body></html>")
 
