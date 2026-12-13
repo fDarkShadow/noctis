@@ -49,6 +49,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - acora-cms/CVE-2013-4722
 - acora-cms/CVE-2013-4723
 - acora-cms/CVE-2013-4724
+- acora-cms/CVE-2013-4727
 - acora-cms/CVE-2013-4728
 
 ## acti-camera-mock
@@ -5302,6 +5303,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## searchblox-3597-mock
 - searchblox/CVE-2013-3590
 - searchblox/CVE-2013-3597
+- searchblox/CVE-2013-3598
 
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
@@ -6153,6 +6155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trendnet-camera-default-mock
 - trendnet/trendnet-camera-default-credentials
+
+## trendnet-print-server-mock
+- trendnet/trendnet-print-server-auth-bypass
 
 ## trendnet-tv-ip-ptcmd-mock
 - trendnet/tv-ip-ptcmd-rce
@@ -7209,6 +7214,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zml-cgi-mock
 - zml-cgi/CVE-2001-1209
+
+## zoneminder-5367-mock
+- zoneminder/CVE-2017-5367
 
 ## zoneminder-mock
 - zoneminder/CVE-2016-10140
