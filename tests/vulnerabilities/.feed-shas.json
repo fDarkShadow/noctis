@@ -2930,6 +2930,7 @@
   "wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read.yaml": "053537437f1da9a9e2b37ffe006a1efe1b5840719d930299e83d4be66b3c76c9",
   "wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi.yaml": "a2f4bb47e0c530c88f5635a8affff0499711d19a40d67d045ef41bb76063111f",
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",
+  "wordpress-old-post-spinner/old-post-spinner-logview-lfi.yaml": "5569cc1186f6ba3698559bfb65ec64ef935dd5f96d63aa8dbc1fc8b5bfc60256",
   "wordpress-pretty-link/pretty-link-pretty-bar-xss.yaml": "285c349c0c60c2f70376db6c912bcd467790075407d82743db62ca7a4a20c0a5",
   "wordpress-reflex-gallery/wordpress-reflex-gallery-fileuploader-exposure.yaml": "898a51aed2b6b05dea0af1047d327ec59cb174dc474bf4f9f53ed2b74ef3d284",
   "wordpress-rokbox/wordpress-rokbox-thumb-xss.yaml": "08661a31ffecad42c1d9b7e2bf4722175fd3b13a6951136854ff76a2cbe766f0",
