@@ -2156,6 +2156,7 @@ group "default" {
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
+    "rabbitwiki-title-xss-mock",
     "raidenftpd-mock",
     "raidenhttpd-mock",
     "raidsonic-nas-mock",
@@ -22383,6 +22384,15 @@ target "rabbitmq-9494-mock" {
   context    = "../docker/rabbitmq-9494-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rabbitmq-9494-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rabbitwiki-title-xss-mock" {
+  name       = "rabbitwiki-title-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitwiki-title-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitwiki-title-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
