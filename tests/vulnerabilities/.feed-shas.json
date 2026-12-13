@@ -2677,6 +2677,7 @@
   "webcalendar/view-entry-id-sqli.yaml": "b61b20624a94b61c89fafdace091f5a3f6b23fefa7141a2f8b7e05f40056666e",
   "webcollab/CVE-2013-2652.yaml": "54e2453091cf40a7c5f5d36cd22bb4298abbb4057d85c9fd4aac064cb7ce029c",
   "webcookbook/webcookbook-searchrecipe-title-xss.yaml": "c0ae2744ec2dbf4034b7389621ba89223fe7892af9ab54bca29617b7faf201a5",
+  "webdepo-cms/webdepo-cms-text-asp-wood-sqli.yaml": "8fbf5d49a9b5f64188cabea57147f21c62052954547481caa3dfc0f2a5c9c6f3",
   "webdiscount-eshop/CVE-2001-1014.yaml": "37d9390aed3c6a8da0b81751daf344cc00128a91c04cf1f787692758beae0a37",
   "webedition/CVE-2009-1222.yaml": "736efda8ea0af18c569f2a9c36671653d9d99d6414f55370625e91143786a8f9",
   "weberp/weberp-accountsections-xss.yaml": "4341c255418fba7b80c31ab63bda0860425cc319f71d99c42e1fffbaaa30d7f6",
