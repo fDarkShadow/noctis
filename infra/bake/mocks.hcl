@@ -2588,6 +2588,7 @@ group "default" {
     "vbulletin-6129-mock",
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
+    "vbulletin-faq-disclosure-mock",
     "vbulletin-forumrunner-mock",
     "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
@@ -26162,6 +26163,15 @@ target "vbulletin-7808-mock" {
   context    = "../docker/vbulletin-7808-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-7808-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbulletin-faq-disclosure-mock" {
+  name       = "vbulletin-faq-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-faq-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-faq-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
