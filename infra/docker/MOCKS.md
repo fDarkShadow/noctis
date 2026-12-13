@@ -950,6 +950,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## breach-3587-mock
 - general/CVE-2013-3587
 
+## breakcalendar-version-mock
+- breakcalendar/breakcalendar-xss-version
+
 ## brekeke-pbx-mock
 - brekeke-pbx/CVE-2010-2114
 
@@ -2861,6 +2864,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## foscam-mock
 - foscam/CVE-2013-2560
+
+## fotoweb-login-xss-mock
+- fotoweb/fotoweb-login-to-xss
 
 ## foxweb-mock
 - foxweb/CVE-2003-0762
@@ -7197,6 +7203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2017-6361
 - qnap-qts/CVE-2023-47218
 
+## qnap-user-index-xss-mock
+- qnap-qts/user-index-sid-xss
+
 ## qnap-viostor-0142-mock
 - qnap-viostor/CVE-2013-0142
 - qnap-viostor/CVE-2013-0144
@@ -10001,6 +10010,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-proplayer-mock
 - wordpress/proplayer-pp-playlist-id-sqli
 
+## wp-realty-xss-mock
+- wordpress-wp-realty/wp-realty-listing-id-xss
+
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
 
@@ -10498,6 +10510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zte-zxv10-mock
 - zte-zxv10/CVE-2014-0329
+
+## ztree-mock
+- ztree/ztree-getnodesforbigdata-xss
 
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce

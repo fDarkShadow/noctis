@@ -1,0 +1,10 @@
+---
+- name: "breakcalendar-xss-version — BreakCalendar XSS"
+  hosts: bc_grp
+  gather_facts: false
+  vars:
+    cve_id: "breakcalendar-xss-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/breakcalendar/breakcalendar-xss-version.yaml"
+  roles:
+    - common_docker

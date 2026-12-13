@@ -1,0 +1,10 @@
+---
+- name: "wp-realty-listing-id-xss — WP Realty index_ext.php listing_id XSS"
+  hosts: wp_realty_xss
+  gather_facts: false
+  vars:
+    cve_id: "wp-realty-listing-id-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-wp-realty/wp-realty-listing-id-xss.yaml"
+  roles:
+    - common_docker

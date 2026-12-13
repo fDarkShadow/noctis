@@ -1,0 +1,99 @@
+# BreakCalendar 1.x — calendar.cgi cross-site scripting (version fingerprint)
+#
+# BreakCalendar versions below 1.5 let a visitor inject script through the calendar.cgi parameters. No
+# exploit source is available to prove the injection, so this check is a fingerprint only.
+#
+# Detection (QoD 70, read-only): under /, /cgi-bin and /cgi-local, GET /breakcal/calendar.cgi and report when the
+# 200 reply carries the footer "Powered by breakcal v1.<minor>" whose minor version starts with a digit 0 to 4.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/breakcal_xss.nasl (GPL-2.0-only).
+# Differences from the NASL: a 200 status is required and the version is read as an integer, directories
+# are fixed to the web root, /cgi-bin and /cgi-local.
+uid: 3082870d-4387-482d-9c08-145ac425bbe8
+name: "BreakCalendar calendar.cgi cross-site scripting (vulnerable version)"
+description: |
+  Vulnerable versions of the BreakCalendar CGI calendar do not filter user input in calendar.cgi, which allows
+  cross-site scripting.
+
+  This check requests /breakcal/calendar.cgi and reads the version from the "Powered by breakcal" footer of the
+  200 reply. It reports a version below 1.50. The check is a version fingerprint: no payload is sent.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [breakcalendar, xss, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-p0
+    action: set_var
+    var_name: p0
+    var_value: {status: 0, body: ""}
+
+  - id: probe0
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/breakcal/calendar.cgi"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: p0
+
+  - id: init-p1
+    action: set_var
+    var_name: p1
+    var_value: {status: 0, body: ""}
+
+  - id: probe1
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/breakcal/calendar.cgi"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: p1
+
+  - id: init-p2
+    action: set_var
+    var_name: p2
+    var_value: {status: 0, body: ""}
+
+  - id: probe2
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-local/breakcal/calendar.cgi"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: p2
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = "";
+      for p in [p0, p1, p2] {
+        if hit == "" && p.status == 200 && type_of(p.body) == "string" {
+          let m = eregmatch("(Powered by breakcal v1\\.[0-4][0-9]*)([^0-9]|$)", p.body);
+          if type_of(m) == "array" && m.len() > 1 { hit = m[1]; }
+        }
+      }
+      #{ hit: hit, ok: hit != "" }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "BreakCalendar calendar.cgi cross-site scripting (vulnerable version)"
+        description: "The BreakCalendar page at /breakcal/calendar.cgi reports a version below 1.50, which is affected by cross-site scripting."
+        remediation: "Upgrade BreakCalendar or remove it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "calendar.cgi footer: {{v.hit}}"
+      stop: true

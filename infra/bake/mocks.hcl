@@ -306,6 +306,7 @@ group "default" {
     "bookreview-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
+    "breakcalendar-version-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
     "brickcom-camera-mock",
@@ -919,6 +920,7 @@ group "default" {
     "fortiweb-25257-mock",
     "foscam-default-credentials-mock",
     "foscam-mock",
+    "fotoweb-login-xss-mock",
     "foxweb-mock",
     "free-articles-directory-mock",
     "free-directory-script-mock",
@@ -2333,6 +2335,7 @@ group "default" {
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
+    "qnap-user-index-xss-mock",
     "qnap-viostor-0142-mock",
     "qnap-viostor-0143-mock",
     "quagga-vty-mock",
@@ -3240,6 +3243,7 @@ group "default" {
     "wp-predictive-search-mock",
     "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
+    "wp-realty-xss-mock",
     "wp-recommend-7276-mock",
     "wp-reflex-gallery-mock",
     "wp-related-posts-exit-popup-mock",
@@ -3402,6 +3406,7 @@ group "default" {
     "zte-zxr10-telnet-mock",
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
+    "ztree-mock",
     "zycoo-system-cmd-mock",
     "zywall-usg-export-mock",
     "zyxel-28770-mock",
@@ -6137,6 +6142,15 @@ target "breach-3587-mock" {
   context    = "../docker/breach-3587-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/breach-3587-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "breakcalendar-version-mock" {
+  name       = "breakcalendar-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/breakcalendar-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/breakcalendar-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11631,6 +11645,15 @@ target "foscam-mock" {
   context    = "../docker/foscam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/foscam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fotoweb-login-xss-mock" {
+  name       = "fotoweb-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fotoweb-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fotoweb-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24286,6 +24309,15 @@ target "qnap-qts-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qnap-user-index-xss-mock" {
+  name       = "qnap-user-index-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-user-index-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-user-index-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qnap-viostor-0142-mock" {
   name       = "qnap-viostor-0142-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32410,6 +32442,15 @@ target "wp-proplayer-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-realty-xss-mock" {
+  name       = "wp-realty-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-realty-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-realty-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-recommend-7276-mock" {
   name       = "wp-recommend-7276-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -33860,6 +33901,15 @@ target "zte-zxv10-mock" {
   context    = "../docker/zte-zxv10-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zte-zxv10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ztree-mock" {
+  name       = "ztree-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ztree-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ztree-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
