@@ -1,0 +1,10 @@
+---
+- name: "joomla-morfeoshow-idm-sqli — Joomla com_morfeoshow idm SQL injection"
+  hosts: joomla_morfeoshow_idm_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-morfeoshow-idm-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-morfeoshow-idm-sqli.yaml"
+  roles:
+    - common_docker

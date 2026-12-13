@@ -1,0 +1,10 @@
+---
+- name: "mytabs-tab-sqli — MyBB MyTabs tab SQL injection"
+  hosts: mybb_mytabs
+  gather_facts: false
+  vars:
+    cve_id: "mytabs-tab-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mybb/mytabs-tab-sqli.yaml"
+  roles:
+    - common_docker
