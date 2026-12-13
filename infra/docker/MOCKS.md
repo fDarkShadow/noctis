@@ -9674,6 +9674,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wptouch-redirect-mock
 - wordpress/wptouch-url-redirection
 
+## writesrv-mock
+- general/writesrv-exposed
+
 ## wsn-software-directory-3820-mock
 - wsn-software-directory/CVE-2011-3820
 
