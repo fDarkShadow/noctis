@@ -1,0 +1,10 @@
+---
+- name: "herberlin-bremsserver-traversal — Herberlin Bremsserver overlong-dot directory traversal"
+  hosts: herberlin_bremsserver_traversal
+  gather_facts: false
+  vars:
+    cve_id: "herberlin-bremsserver-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/herberlin-bremsserver/herberlin-bremsserver-traversal.yaml"
+  roles:
+    - common_docker

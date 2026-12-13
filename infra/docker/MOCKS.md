@@ -2907,6 +2907,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## helpdezk-logo-upload-mock
 - helpdezk/helpdezk-logo-upload-exposure
 
+## herberlin-bremsserver-mock
+- herberlin-bremsserver/herberlin-bremsserver-traversal
+
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
 
