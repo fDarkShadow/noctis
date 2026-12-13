@@ -518,6 +518,7 @@ group "default" {
     "cwp-48703-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
+    "cyclope-help-lfi-mock",
     "cyclope-mock",
     "cyrus-imsp-abook-overflow-mock",
     "dabber-4393-mock",
@@ -2539,6 +2540,7 @@ group "default" {
     "tiny-http-server-mock",
     "tinybb-mock",
     "tinyweb-mock",
+    "tinywebgallery-admin-mock",
     "tls-crime-mock",
     "tls-sweet32-mock",
     "tomatocart-mock",
@@ -2562,6 +2564,7 @@ group "default" {
     "tornado-cms-mock",
     "torrenttrader-mock",
     "torrentvolve-mock",
+    "toshiba-estudio-topaccess-mock",
     "totalcalendar-mock",
     "totaljs-mock",
     "towerblog-admin-bypass-mock",
@@ -2997,6 +3000,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xplode-search-xss-mock",
     "xrms-mock",
+    "xtreamerpro-traversal-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
@@ -7699,6 +7703,15 @@ target "cyberstrong-eshop-mock" {
   context    = "../docker/cyberstrong-eshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyberstrong-eshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyclope-help-lfi-mock" {
+  name       = "cyclope-help-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyclope-help-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyclope-help-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25781,6 +25794,15 @@ target "tinyweb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tinywebgallery-admin-mock" {
+  name       = "tinywebgallery-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinywebgallery-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinywebgallery-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tls-crime-mock" {
   name       = "tls-crime-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25985,6 +26007,15 @@ target "torrentvolve-mock" {
   context    = "../docker/torrentvolve-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/torrentvolve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "toshiba-estudio-topaccess-mock" {
+  name       = "toshiba-estudio-topaccess-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toshiba-estudio-topaccess-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toshiba-estudio-topaccess-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29890,6 +29921,15 @@ target "xrms-mock" {
   context    = "../docker/xrms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xrms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xtreamerpro-traversal-mock" {
+  name       = "xtreamerpro-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xtreamerpro-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xtreamerpro-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

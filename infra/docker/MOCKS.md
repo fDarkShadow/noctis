@@ -1605,6 +1605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyberstrong-eshop-mock
 - cyberstrong-eshop/CVE-2003-0509
 
+## cyclope-help-lfi-mock
+- cyclope/cyclope-help-lfi
+
 ## cyclope-mock
 - cyclope/CVE-2012-10047
 
@@ -7870,6 +7873,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
+## tinywebgallery-admin-mock
+- tinywebgallery/tinywebgallery-admin-xss-lfi
+
 ## tls-crime-mock
 - general/tls-crime
 
@@ -7939,6 +7945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## torrentvolve-mock
 - torrentvolve/CVE-2009-2101
+
+## toshiba-estudio-topaccess-mock
+- toshiba-estudio/toshiba-estudio-topaccess-admin-bypass
 
 ## totalcalendar-mock
 - totalcalendar/CVE-2009-4973
@@ -9271,6 +9280,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xrms-mock
 - xrms/CVE-2008-3664
+
+## xtreamerpro-traversal-mock
+- xtreamer/xtreamerpro-download-directory-traversal
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640

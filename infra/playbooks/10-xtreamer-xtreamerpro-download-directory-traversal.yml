@@ -1,0 +1,10 @@
+---
+- name: "xtreamerpro-download-directory-traversal — XtreamerPRO Media Server download.php directory traversal"
+  hosts: xtreamerpro_download_directory_traversal
+  gather_facts: false
+  vars:
+    cve_id: "xtreamerpro-download-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xtreamer/xtreamerpro-download-directory-traversal.yaml"
+  roles:
+    - common_docker
