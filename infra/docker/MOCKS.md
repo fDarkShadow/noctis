@@ -368,6 +368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apoll-mock
 - apoll/CVE-2008-6270
 
+## apphp-microblog-mock
+- apphp-microblog/apphp-microblog-index-php-injection
+
 ## apprain-mock
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
@@ -3342,6 +3345,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-qcontacts-48959-mock
 - joomla/joomla-qcontacts-filter-order-sqli
 
+## joomla-rsfiles-mock
+- joomla-rsfiles/joomla-rsfiles-cid-sqli
+
 ## joomla-rsform-mock
 - joomla/rsform-com-forme-lang-file-inclusion
 
@@ -6052,6 +6058,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagate-central-mock
 - seagate-central/seagate-central-passwordless-root
 
+## seagate-nas-default-credentials-mock
+- seagate-nas/default-credentials
+
 ## seagate-personal-cloud-18263-mock
 - seagate-personal-cloud/CVE-2017-18263
 
@@ -7337,6 +7346,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wanscam-mock
 - wanscam/CVE-2017-11510
 
+## watson-lfi-mock
+- watson-management-console/watson-management-console-lfi
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
@@ -7674,6 +7686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
+
+## wordpress-omni-secure-files-mock
+- wordpress/omni-secure-files-upload-version
 
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
