@@ -111,6 +111,7 @@ group "default" {
     "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
+    "apoll-lostpass-mock",
     "apoll-mock",
     "apprain-mock",
     "appweb-3008-mock",
@@ -1559,6 +1560,7 @@ group "default" {
     "php-nuke-2001-1032-mock",
     "php-nuke-2032-mock",
     "php-nuke-mock",
+    "php-petition-sqli-mock",
     "php-ping-mock",
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
@@ -3439,6 +3441,15 @@ target "apisix-24112-mock" {
   context    = "../docker/apisix-24112-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apisix-24112-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apoll-lostpass-mock" {
+  name       = "apoll-lostpass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apoll-lostpass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apoll-lostpass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16391,6 +16402,15 @@ target "php-nuke-mock" {
   context    = "../docker/php-nuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-nuke-mock:${variant}"]
+}
+
+target "php-petition-sqli-mock" {
+  name       = "php-petition-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-petition-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-petition-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "php-ping-mock" {
