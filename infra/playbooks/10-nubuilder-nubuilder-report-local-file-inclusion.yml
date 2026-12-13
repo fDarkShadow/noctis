@@ -1,0 +1,10 @@
+---
+- name: "nuBuilder report.php local file inclusion"
+  hosts: nubuilder_report_lfi
+  gather_facts: false
+  vars:
+    cve_id: "nubuilder-report-local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nubuilder/nubuilder-report-local-file-inclusion.yaml"
+  roles:
+    - common_docker

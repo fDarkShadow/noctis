@@ -1,0 +1,10 @@
+---
+- name: "net2ftp-admin1-template-lfi — net2ftp admin1.template.php local file inclusion"
+  hosts: net2ftp_lfi
+  gather_facts: false
+  vars:
+    cve_id: "net2ftp-admin1-template-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/net2ftp/net2ftp-admin1-template-lfi.yaml"
+  roles:
+    - common_docker

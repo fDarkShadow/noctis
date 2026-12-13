@@ -363,6 +363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
 
+## aproxengine-include-mock
+- aproxengine/aproxengine-v6-vulnerable-release
+
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
@@ -3936,6 +3939,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
 
+## multilingual-ecommerce-lfi-mock
+- multilingual-ecommerce/multilingual-ecommerce-lang-lfi
+
 ## multiple-dvr-10676-mock
 - multiple-dvr/CVE-2018-10676
 
@@ -4060,6 +4066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nessus-mock
 - nessus/CVE-2014-4980
+
+## net2ftp-mock
+- net2ftp/net2ftp-admin1-template-lfi
 
 ## netart-car-portal-mock
 - netart-car-portal/CVE-2010-3418
@@ -4326,6 +4335,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nubuilder-mock
 - nubuilder/CVE-2010-2849
+
+## nubuilder-report-lfi-mock
+- nubuilder/nubuilder-report-local-file-inclusion
 
 ## nucom-mock
 - nucom/CVE-2018-8755
@@ -5299,6 +5311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
+
+## preprojects-sqli-mock
+- preprojects/page-id-sqli
 
 ## prestashop-1175-mock
 - prestashop/CVE-2015-1175
@@ -7521,6 +7536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-glossaire-mock
 - xoops/CVE-2014-3935
+
+## xplode-search-xss-mock
+- xplode/xplode-module-wrapper-search-xss
 
 ## xrms-mock
 - xrms/CVE-2008-3664
