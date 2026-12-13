@@ -307,6 +307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
+## ampache-login-xss-mock
+- ampache/ampache-login-username-xss
+
 ## amsi-download-mock
 - amsi/amsi-download-file-read
 
