@@ -2163,6 +2163,7 @@
   "risearch/CVE-2004-2061.yaml": "c348fda5b397e2e3657d416d9a52b07b4bde5770828b163f300dd15c3bab37d2",
   "ritsblog/ritsblog-login-sqli.yaml": "84b335538d424686d213c54475539211b277dca23e6dce94aeff4cc5c6c830c7",
   "rockmongo/CVE-2013-5108.yaml": "b5c4536a969bc28f290c843eb639b7cf76909dfd61f58114c69dd4ae041f2f0d",
+  "rockmongo/rockmongo-default-credentials.yaml": "8568f04578a33efa3f61ffe8ce9f9d97cffb1351c9c777d63425feb8be59bd51",
   "rootkit-backdoors/alya-cgi-backdoor.yaml": "013633ad7a89a2141ba37077f6dc5acab5bc110b98a253d68c1fb8972d9ea32d",
   "roundcube/CVE-2020-12641.yaml": "6f0c764f8309dec44a5c2392a72c27beb1ef9f337919196148a93e0301441eb7",
   "roundcube/CVE-2023-43770.yaml": "ffc642f0d0b270e520a97719c5a297eb05a414889ff819c2e30c0aa79cc4d9de",
