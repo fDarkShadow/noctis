@@ -1,0 +1,56 @@
+# httpdx 0.5b — FTP command buffer overflows (no CVE; BID 35006)
+#
+# httpdx 0.5b (a small Win32 web and FTP server) does not bound-check the user name and other FTP command
+# arguments, so an overlong value overflows a buffer and crashes the server or runs attacker code. The only way
+# to trigger the bug is the overflow itself, so there is no benign proof and a destructive probe is never sent.
+#
+# Detection (QoD 70, read-only): read the FTP greeting. It must name httpdx and announce version 0.5 beta
+# ("httpdx 0.5 beta", or the "httpdx/0.5b" spelling the web server uses). Nothing is sent to the service. Other
+# releases, which the advisory only says may be affected, are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/httpdx_35006.nasl (OID 1.3.6.1.4.1.25623.1.0.100210, GPL-2.0-only).
+# Differences: the NASL's active branch sends a 100000-byte user name and reports when the port stops accepting
+# connections, which crashes the server; only its banner (safe_checks) branch is ported, and the 0.5b spelling
+# of the greeting is accepted too.
+uid: 4b9de0a3-1c52-4a77-8e61-3c05f2b7d914
+name: "httpdx 0.5b FTP command remote buffer overflows"
+description: |
+  httpdx 0.5b, a small Win32 web and FTP server, does not check the length of the arguments of several FTP
+  commands, so a remote attacker can overflow a buffer and crash the server or run code with its privileges.
+
+  The overflow can only be triggered by sending the overlong value, so the check never does that: it connects
+  to the FTP service, reads the greeting and reports a finding when it names httpdx 0.5 beta (0.5b). Nothing is
+  sent to the service.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [httpdx, ftp, buffer-overflow, version-check, windows]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/35006"
+  # OpenVAS/Greenbone NASL 2009/httpdx_35006.nasl
+
+steps:
+  - id: greet
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 8
+    store_as: greet
+
+  - id: report
+    action: match
+    source: greet.banner
+    pattern: "(?i)^220[ -][^\\r\\n]*httpdx[ /]0\\.5(b| beta)([^0-9.]|$)"
+    condition: 'greet.connected == true && type_of(greet.banner) == "string"'
+    on_match:
+      finding:
+        title: "httpdx 0.5b FTP command remote buffer overflows"
+        description: "The FTP greeting announces httpdx 0.5 beta, a release whose FTP command handlers overflow a buffer on overlong arguments, which lets a remote attacker crash the server or run code."
+        remediation: "Upgrade httpdx to a current release, or stop exposing its FTP service."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "FTP greeting: {{greet.banner}}"
+      stop: true
