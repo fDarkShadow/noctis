@@ -1,0 +1,83 @@
+# phpGedView 2.61 — authentication_index.php PGV_BASE_DIRECTORY remote file inclusion
+#
+# phpGedView 2.61 builds the path of a PHP file to include from the PGV_BASE_DIRECTORY request parameter, so a URL
+# supplied there is fetched and run by the server. The failed include prints the path it tried, which shows that the
+# parameter reached the include call.
+#
+# Detection (benign, nothing is written and no remote code is supplied): per install folder (web root, /phpgedview,
+# /phpGedView, /genealogy) request authentication_index.php?PGV_BASE_DIRECTORY=http://<token>.invalid/ with a random
+# per-run host name that cannot resolve, and look for http://<token>.invalid/authenticate.php in the reply. The
+# parameter value is never followed by "authenticate.php" unless the application appended it itself to build an
+# include path, so a page that merely echoes the query string does not match. QoD 75.
+#
+# Source: Greenbone/OpenVAS NASL pre2008/phpgedview_multiple_flaws.nasl (OID 1.3.6.1.4.1.25623.1.0.11982,
+# GPL-2.0-only). No CVE is assigned to this issue.
+uid: c164e75d-fd20-47c9-a55a-2e8de212419e
+name: "phpGedView PGV_BASE_DIRECTORY remote file inclusion"
+description: |
+  phpGedView 2.61 includes a PHP file whose location is built from the PGV_BASE_DIRECTORY parameter of
+  authentication_index.php, which lets a remote attacker make the server run PHP code hosted elsewhere.
+
+  Under the web root, /phpgedview, /phpGedView and /genealogy the check requests authentication_index.php with
+  PGV_BASE_DIRECTORY set to a random, unresolvable per-run host name and reports the flaw when the reply shows that
+  host name followed by authenticate.php, meaning the application appended its own file name to the value and tried
+  to include it. No remote code is supplied and nothing is written on the target.
+category: rce
+cves: []
+severity: high
+confidence_base: 0.30
+tags: [phpgedview, php, file-inclusion, rce, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: pre2008/phpgedview_multiple_flaws.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(10)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/phpgedview", "/phpGedView", "/genealogy"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: inclusion-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/authentication_index.php?PGV_BASE_DIRECTORY=http://{{tok}}.invalid/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      if probe.status > 0 && b.contains("http://" + tok + ".invalid/authenticate.php") { "inclusion" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^inclusion$"
+    on_match:
+      finding:
+        title: "phpGedView PGV_BASE_DIRECTORY remote file inclusion"
+        description: "{{dir}}/authentication_index.php built an include path from the PGV_BASE_DIRECTORY parameter: the supplied host name came back followed by authenticate.php, so a URL given there is fetched and run as PHP code."
+        remediation: "Upgrade phpGedView to a release that no longer builds include paths from request parameters, and disable allow_url_include / allow_url_fopen."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/authentication_index.php?PGV_BASE_DIRECTORY=http://{{tok}}.invalid/ returned http://{{tok}}.invalid/authenticate.php"
+      stop: true

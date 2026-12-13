@@ -1204,6 +1204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cmsms-2784-mock
 - cms-made-simple/CVE-2016-2784
 
+## cmsms-printing-lfi-mock
+- cms-made-simple/cms-made-simple-printing-local-file-inclusion
+
 ## cmsqlite-mock
 - cmsqlite/CVE-2010-2095
 - cmsqlite/CVE-2010-2096
@@ -1422,6 +1425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cruxpa-mock
 - cruxpa/CVE-2010-2718
+
+## cryptographp-lfi-mock
+- cryptographp/cryptographp-lfi
 
 ## cs-whois-lookup-mock
 - cs-whois-lookup/cs-whois-lookup-command-execution
@@ -2589,6 +2595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gdl-download-mock
 - gdl/gdl-download-id-sqli
+
+## gdl-search-keyword-xss-mock
+- gdl/gdl-search-keyword-xss
 
 ## gdl-sqli-mock
 - gdl/publisher-id-sqli
@@ -4916,6 +4925,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## noticeboardpro-version-mock
 - noticeboardpro/noticeboardpro-1-0-vulnerable-release
 
+## novaboard-nova-lang-mock
+- novaboard/novaboard-nova-lang-lfi
+
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
 
@@ -5709,6 +5721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpfaber-cms-mock
 - phpfaber-cms/CVE-2009-4382
 
+## phpgedview-rfi-mock
+- phpgedview/phpgedview-pgv-base-directory-file-inclusion
+
 ## phpgenealogie-mock
 - phpgenealogie/CVE-2009-3541
 
@@ -5950,6 +5965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pirelli-age-mb-telnet-mock
 - pirelli/pirelli-age-mb-default-credentials
+
+## pivot-mock
+- pivot/pivot-module-db-rfi
 
 ## pivotx-0772-mock
 - pivotx/CVE-2011-0772
@@ -6251,6 +6269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
+
+## redaxscript-language-lfi-mock
+- redaxscript/redaxscript-language-lfi
 
 ## redaxscript-mock
 - redaxscript/CVE-2011-5313
@@ -8062,6 +8083,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
+
+## winsatan-ftp-mock
+- winsatan/winsatan-backdoor-ftp-login
 
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login

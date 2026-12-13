@@ -1,0 +1,10 @@
+---
+- name: "gdl-search-keyword-xss — GDL search keyword XSS"
+  hosts: gdl_search_keyword_xss
+  gather_facts: false
+  vars:
+    cve_id: "gdl-search-keyword-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/gdl/gdl-search-keyword-xss.yaml"
+  roles:
+    - common_docker

@@ -386,6 +386,7 @@ group "default" {
     "cmsimple-2392-mock",
     "cmsms-0334-mock",
     "cmsms-2784-mock",
+    "cmsms-printing-lfi-mock",
     "cmsqlite-mock",
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
@@ -458,6 +459,7 @@ group "default" {
     "cruxcms-2717-mock",
     "cruxcms-template-lfi-mock",
     "cruxpa-mock",
+    "cryptographp-lfi-mock",
     "cs-whois-lookup-mock",
     "cs121-ups-mock",
     "cslu-mock",
@@ -827,6 +829,7 @@ group "default" {
     "gate-one-mock",
     "gcards-mock",
     "gdl-download-mock",
+    "gdl-search-keyword-xss-mock",
     "gdl-sqli-mock",
     "ge-cimplicity-mock",
     "geccbblite-mock",
@@ -1586,6 +1589,7 @@ group "default" {
     "nostromo-16278-mock",
     "notftp-mock",
     "noticeboardpro-version-mock",
+    "novaboard-nova-lang-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
@@ -1841,6 +1845,7 @@ group "default" {
     "phpdirectorysource-mock",
     "phpdocumentor-mock",
     "phpfaber-cms-mock",
+    "phpgedview-rfi-mock",
     "phpgenealogie-mock",
     "phpgroupware-2574-mock",
     "phpgroupware-mock",
@@ -1920,6 +1925,7 @@ group "default" {
     "ping-asp-exposed-mock",
     "pinnacle-1700-mock",
     "pirelli-age-mb-telnet-mock",
+    "pivot-mock",
     "pivotx-0772-mock",
     "pivotx-0773-mock",
     "pivotx-mock",
@@ -2016,6 +2022,7 @@ group "default" {
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
+    "redaxscript-language-lfi-mock",
     "redaxscript-mock",
     "reddoxx-traversal-mock",
     "redis-mock",
@@ -2597,6 +2604,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "winsatan-ftp-mock",
     "wisegiga-nas-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
@@ -6309,6 +6317,15 @@ target "cmsms-2784-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cmsms-printing-lfi-mock" {
+  name       = "cmsms-printing-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmsms-printing-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmsms-printing-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cmsqlite-mock" {
   name       = "cmsqlite-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6951,6 +6968,15 @@ target "cruxpa-mock" {
   context    = "../docker/cruxpa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cruxpa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cryptographp-lfi-mock" {
+  name       = "cryptographp-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cryptographp-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cryptographp-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10260,6 +10286,15 @@ target "gdl-download-mock" {
   context    = "../docker/gdl-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gdl-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gdl-search-keyword-xss-mock" {
+  name       = "gdl-search-keyword-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gdl-search-keyword-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gdl-search-keyword-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17044,6 +17079,15 @@ target "noticeboardpro-version-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "novaboard-nova-lang-mock" {
+  name       = "novaboard-nova-lang-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novaboard-nova-lang-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novaboard-nova-lang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novell-file-reporter-mock" {
   name       = "novell-file-reporter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19332,6 +19376,15 @@ target "phpfaber-cms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpgedview-rfi-mock" {
+  name       = "phpgedview-rfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpgedview-rfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpgedview-rfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpgenealogie-mock" {
   name       = "phpgenealogie-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20039,6 +20092,15 @@ target "pirelli-age-mb-telnet-mock" {
   context    = "../docker/pirelli-age-mb-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pirelli-age-mb-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pivot-mock" {
+  name       = "pivot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pivot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pivot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20892,6 +20954,15 @@ target "realty-web-base-mock" {
   context    = "../docker/realty-web-base-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/realty-web-base-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redaxscript-language-lfi-mock" {
+  name       = "redaxscript-language-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redaxscript-language-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redaxscript-language-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26088,6 +26159,14 @@ target "wing-ftp-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "winsatan-ftp-mock" {
+  name       = "winsatan-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winsatan-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winsatan-ftp-mock:${variant}"]
 }
 
 target "wisegiga-nas-mock" {
