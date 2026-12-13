@@ -1430,6 +1430,7 @@ group "default" {
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
+    "noticeboardpro-version-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
@@ -1656,6 +1657,7 @@ group "default" {
     "phpalbum-mock",
     "phpauctions-sqli-mock",
     "phpbazar-mock",
+    "phpbb-mypage-mock",
     "phpcdb-mock",
     "phpcms-mock",
     "phpcommunity2-mock",
@@ -15339,6 +15341,15 @@ target "notftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "noticeboardpro-version-mock" {
+  name       = "noticeboardpro-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/noticeboardpro-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/noticeboardpro-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novell-file-reporter-mock" {
   name       = "novell-file-reporter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17363,6 +17374,15 @@ target "phpbazar-mock" {
   context    = "../docker/phpbazar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpbazar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpbb-mypage-mock" {
+  name       = "phpbb-mypage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpbb-mypage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpbb-mypage-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
