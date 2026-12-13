@@ -2417,6 +2417,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hikvision-7921-mock
 - hikvision/CVE-2017-7921
 
+## hikvision-default-credentials-mock
+- hikvision/hikvision-default-credentials
+
 ## hisilicon-encoder-mock
 - hisilicon-encoder/CVE-2020-24219
 

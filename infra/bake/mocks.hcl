@@ -769,6 +769,7 @@ group "default" {
     "hfs-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
+    "hikvision-default-credentials-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "home-assistant-mock",
@@ -9254,6 +9255,15 @@ target "hikvision-7921-mock" {
   context    = "../docker/hikvision-7921-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hikvision-7921-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hikvision-default-credentials-mock" {
+  name       = "hikvision-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hikvision-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hikvision-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
