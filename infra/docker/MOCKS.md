@@ -3886,6 +3886,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kimai-mock
 - kimai/CVE-2013-10033
 
+## kiwi-syslog-mock
+- kiwi-syslog/kiwi-syslog-login-user-enumeration
+
 ## kiwix-1032-mock
 - kiwix/CVE-2015-1032
 

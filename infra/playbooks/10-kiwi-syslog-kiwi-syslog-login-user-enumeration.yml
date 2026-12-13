@@ -1,0 +1,10 @@
+---
+- name: "Kiwi Syslog Server Web Access login user-name enumeration"
+  hosts: kiwi_syslog_enum
+  gather_facts: false
+  vars:
+    cve_id: "kiwi-syslog-login-user-enumeration"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kiwi-syslog/kiwi-syslog-login-user-enumeration.yaml"
+  roles:
+    - common_docker
