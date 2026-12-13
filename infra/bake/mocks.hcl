@@ -776,6 +776,7 @@ group "default" {
     "fortios-ssl-vpn-mock",
     "fortios-zebos-mock",
     "fortiweb-25257-mock",
+    "foscam-default-credentials-mock",
     "foscam-mock",
     "foxweb-mock",
     "free-articles-directory-mock",
@@ -9753,6 +9754,15 @@ target "fortiweb-25257-mock" {
   context    = "../docker/fortiweb-25257-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fortiweb-25257-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "foscam-default-credentials-mock" {
+  name       = "foscam-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/foscam-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/foscam-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
