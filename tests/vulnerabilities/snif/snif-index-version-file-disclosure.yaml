@@ -1,0 +1,71 @@
+# Snif <= 1.2.4 file disclosure through the web interface (no CVE), version fingerprint
+#
+# Snif, a PHP file browser, lets a remote visitor request a path outside its bound HTML root and returns any world
+# readable file. Releases 1.0, 1.1, 1.1a, 1.2 and 1.2.1 to 1.2.4 are affected. The index page prints the program name,
+# version and author in its footer, which is the only non-intrusive indicator: the traversal parameter is not
+# exercised.
+#
+# Detection (QoD 70, read-only): GET <dir>/index.php for the web root and /snif must come back with HTTP 200, a footer
+# of the form "snif <affected version>  &copy;" and the author name. Only the version is recorded.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/sniff_file_disclosure.nasl (GPL-2.0-only);
+# improvements: an HTTP 200 requirement and the extra /snif folder.
+uid: b72eb7bb-706f-4943-9ea0-854285171640
+name: "Snif file browser vulnerable to file disclosure"
+description: |
+  Snif up to 1.2.4 returns any world readable file when a path outside its bound HTML root is requested.
+
+  This check requests index.php under the web root and /snif, and reports the site when the reply is HTTP 200 and its
+  footer names an affected Snif version (1.0, 1.1, 1.1a, 1.2, 1.2.1 to 1.2.4) with the author name. This is a version
+  fingerprint: the traversal itself is not attempted. Only the version string is recorded.
+cves: []
+severity: medium
+cvss: 5.0
+category: file-read
+confidence_base: 0.30
+tags: [snif, php, file-disclosure, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/snif"]
+      var: bd
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{bd}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let m = eregmatch("snif (1\\.[01]|1\\.1a|1\\.2|1\\.2\\.[1-4])  &copy;", b);
+      #{ ok: resp.status == 200 && m.len() > 1 && stridx(b, "Kai Blankenhorn") >= 0, ver: if m.len() > 1 { m[1] } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Snif file browser vulnerable to file disclosure"
+        description: "The index page of a Snif installation prints an affected version (1.0 to 1.2.4) in its footer; these releases return any world readable file when a path outside the bound HTML root is requested."
+        remediation: "Upgrade Snif to a release newer than 1.2.4, or remove the program from the web server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{bd}}/index.php footer names affected Snif version {{v.ver}}"
+      stop: true

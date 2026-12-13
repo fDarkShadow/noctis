@@ -1,0 +1,10 @@
+---
+- name: "sysadmin-area-present — Sambar Server sysadmin area"
+  hosts: sambar_sysadmin
+  gather_facts: false
+  vars:
+    cve_id: "sysadmin-area-present"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sambar/sysadmin-area-present.yaml"
+  roles:
+    - common_docker

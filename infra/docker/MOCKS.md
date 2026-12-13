@@ -4107,6 +4107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jupyter-mock
 - general/jupyter-no-auth
 
+## justaddcommerce-rtm-log-mock
+- rich-media-justaddcommerce/justaddcommerce-rtm-log-exposed
+
 ## justvisual-mock
 - justvisual/CVE-2010-1268
 
@@ -5361,6 +5364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscaler-saml-mock
 - netscaler/CVE-2026-3055
 
+## netscape-enterprise-mock
+- oracle-iplanet/netscape-enterprise-default-files
+
 ## netscape-perf-mock
 - netscape-enterprise/netscape-perf-accessible
 
@@ -5472,6 +5478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
+
+## novell-ldap-rootdse-mock
+- novell-netware/novell-ldap-search-disclosure
 
 ## novell-ncp-connection-mock
 - novell-netware/novell-ncp-anonymous-connection
@@ -5902,8 +5911,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-sjs-3514-mock
 - oracle-iplanet/CVE-2010-3514
 
+## oracle-tnslsnr-no-password-mock
+- oracle-tnslsnr/oracle-tnslsnr-no-password
+
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
+
+## oracle9ias-soapdocs-documentation-exposed-mock
+- oracle-9ias/oracle9ias-soapdocs-documentation-exposed
 
 ## oraclejsp-demos-mock
 - oracle-jsp/oraclejsp-demos-connstr-xss
@@ -6287,6 +6302,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
 
+## php-topsites-setup-mock
+- php-topsites/php-topsites-admin-setup-exposure
+
 ## php-utility-belt-ajax-code-execution-mock
 - php-utility-belt/php-utility-belt-ajax-code-execution
 
@@ -6296,6 +6314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-video-conference-mock
 - php-video-conference/php-video-conference-rtmp-login-lfi
+
+## php3-nonexistent-script-path-disclosure-mock
+- php/php3-nonexistent-script-path-disclosure
 
 ## phpaacms-mock
 - phpaacms/phpaacms-id-sqli
@@ -6934,6 +6955,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
+## raidenftpd-get-traversal-mock
+- raidenftpd/raidenftpd-get-traversal
+
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
 
@@ -7151,6 +7175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sambar-mock
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
+
+## sambar-sysadmin-mock
+- sambar/sysadmin-area-present
 
 ## sametime-1038-mock
 - ibm-lotus-sametime/CVE-2011-1038
@@ -7417,6 +7444,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silverstream-dirlisting-mock
 - silverstream/silverstream-directory-listing
 
+## silverstream-meta-tables-mock
+- silverstream/database-structure-disclosure
+
 ## silverstripe-5062-mock
 - silverstripe/CVE-2015-5063
 
@@ -7562,6 +7592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snapstream-pvs-mock
 - snapstream-pvs/CVE-2001-1108
+
+## snif-version-mock
+- snif/snif-index-version-file-disclosure
 
 ## snipegallery-mock
 - snipe-gallery/CVE-2010-2126
@@ -8390,6 +8423,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tt-web-site-manager-mock
 - tt-web-site-manager/CVE-2009-4732
+
+## turboseek-tseekdir-mock
+- turboseek/turboseek-tseekdir-file-read
 
 ## turnkey-ebook-store-mock
 - turnkey-ebook-store/turnkey-ebook-store-keywords-xss

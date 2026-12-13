@@ -1,0 +1,10 @@
+---
+- name: "php-topsites-admin-setup-exposure — PHP TopSites admin setup page accessible without authentication"
+  hosts: topsites_setup
+  gather_facts: false
+  vars:
+    cve_id: "php-topsites-admin-setup-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-topsites/php-topsites-admin-setup-exposure.yaml"
+  roles:
+    - common_docker

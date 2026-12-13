@@ -1,0 +1,10 @@
+---
+- name: "snif-index-version-file-disclosure — Snif file browser vulnerable to file disclosure"
+  hosts: snif_version
+  gather_facts: false
+  vars:
+    cve_id: "snif-index-version-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/snif/snif-index-version-file-disclosure.yaml"
+  roles:
+    - common_docker
