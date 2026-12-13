@@ -7271,6 +7271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wago-telnet-mock
 - wago/CVE-2012-4879
 
+## wago-webserv-mock
+- wago/wago-webserv-default-credentials
+
 ## wampserver-mock
 - wampserver/CVE-2010-0700
 

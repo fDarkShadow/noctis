@@ -2335,6 +2335,7 @@ group "default" {
     "wackowiki-2624-mock",
     "wago-758-mock",
     "wago-telnet-mock",
+    "wago-webserv-mock",
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
@@ -23507,6 +23508,15 @@ target "wago-telnet-mock" {
   context    = "../docker/wago-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wago-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wago-webserv-mock" {
+  name       = "wago-webserv-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wago-webserv-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wago-webserv-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
