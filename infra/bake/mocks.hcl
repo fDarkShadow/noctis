@@ -932,6 +932,7 @@ group "default" {
     "hisilicon-telnet-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
+    "home-ftp-server-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
     "honeywell-ipcam-mock",
@@ -11259,6 +11260,15 @@ target "home-assistant-nopw-mock" {
   context    = "../docker/home-assistant-nopw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/home-assistant-nopw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "home-ftp-server-mock" {
+  name       = "home-ftp-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-ftp-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-ftp-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
