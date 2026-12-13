@@ -976,6 +976,7 @@ group "default" {
     "geneko-confile-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
+    "genixcms-xss-mock",
     "geoclassifieds-49475-mock",
     "geoserver-mock",
     "geoserver-xxe-mock",
@@ -1723,6 +1724,7 @@ group "default" {
     "mybb-6936-mock",
     "mybb-kingchat-mock",
     "mybb-member-mock",
+    "mybb-member-xss-mock",
     "mybb-mock",
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
@@ -12152,6 +12154,15 @@ target "genixcms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "genixcms-xss-mock" {
+  name       = "genixcms-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/genixcms-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/genixcms-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geoclassifieds-49475-mock" {
   name       = "geoclassifieds-49475-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18829,6 +18840,15 @@ target "mybb-member-mock" {
   context    = "../docker/mybb-member-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-member-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-member-xss-mock" {
+  name       = "mybb-member-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-member-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-member-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

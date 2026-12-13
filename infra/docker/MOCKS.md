@@ -3038,6 +3038,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## genixcms-mock
 - genixcms/CVE-2015-3933
 
+## genixcms-xss-mock
+- genixcms/genixcms-page-param-xss
+
 ## geoclassifieds-49475-mock
 - geoclassifieds/geoclassifieds-lite-c-xss
 
@@ -5320,6 +5323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybb-member-mock
 - mybb/member-uid-sqli
+
+## mybb-member-xss-mock
+- mybb/mybb-member-activate-code-xss
 
 ## mybb-mock
 - mybb/CVE-2011-10018
