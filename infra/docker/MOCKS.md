@@ -4223,6 +4223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-kingchat-mock
 - mybb/kingchat-username-sqli
 
+## mybb-member-mock
+- mybb/member-uid-sqli
+
 ## mybb-mock
 - mybb/CVE-2011-10018
 
