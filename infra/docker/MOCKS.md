@@ -8595,6 +8595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-jsrestaurant-mock
 - wordpress/js-restaurant-restuarant-id-sqli
 
+## wp-kento-post-view-counter-geo-xss-mock
+- wordpress/wp-kento-post-view-counter-geo-xss
+
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
 
