@@ -1,0 +1,10 @@
+---
+- name: "booked-scheduler-index-from-xss — Booked Scheduler index.php reflected XSS"
+  hosts: booked_scheduler_from_xss
+  gather_facts: false
+  vars:
+    cve_id: "booked-scheduler-index-from-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/booked-scheduler/booked-scheduler-index-from-xss.yaml"
+  roles:
+    - common_docker

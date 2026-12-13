@@ -119,6 +119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-mock
 - activemq/CVE-2023-46604
 
+## activemq-queuebrowse-xss-mock
+- activemq/queuebrowse-xss
+
 ## activemq-web-default-creds-mock
 - activemq/web-console-default-credentials
 
@@ -896,6 +899,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bonza-digital-cart-xss-mock
 - bonza-digital-cart/bonza-digital-cart-searchresults-xss
 
+## booked-scheduler-from-xss-mock
+- booked-scheduler/booked-scheduler-index-from-xss
+
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
@@ -1284,6 +1290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clearsite-mock
 - clearsite/CVE-2009-3306
 
+## cleartext-login-mock
+- general/http-cleartext-credentials-submit
+
 ## cleo-55956-mock
 - cleo/CVE-2024-55956
 
@@ -1649,6 +1658,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cutenews-mock
 - cutenews/CVE-2004-0660
 - cutenews/CVE-2005-3507
+
+## cutenews-search-path-xss-mock
+- cutenews/cutenews-search-path-xss
 
 ## cvsweb-detect-mock
 - viewcvs/cvsweb-detection
@@ -5693,6 +5705,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-error-log-mock
 - opencart/opencart-error-log-exposure
 
+## opencart-fckeditor-connector-mock
+- opencart/opencart-fckeditor-upload-connector
+
 ## opencart-mock
 - opencart/CVE-2010-0956
 
@@ -5979,6 +5994,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscommerce-4543-mock
 - oscommerce/CVE-2011-4543
+
+## oscommerce-categories-mock
+- oscommerce/oscommerce-categories-login-bypass
 
 ## oscommerce-malware-mock
 - oscommerce/osc-injected-malware
@@ -6752,6 +6770,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
+
+## pop2-mock
+- general/pop2-cleartext-login
 
 ## pop3-mock
 - general/pop3-cleartext-auth
@@ -7936,6 +7957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sugarcrm-mock
 - sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion
+
+## sun-cobalt-adaptive-firewall-exposed-mock
+- sun-cobalt/sun-cobalt-adaptive-firewall-exposed
 
 ## sun-portal-4187-mock
 - sun-portal-server/CVE-2009-4187
