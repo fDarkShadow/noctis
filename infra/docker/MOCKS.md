@@ -9008,6 +9008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-hd-webplayer-mock
 - wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli
 
+## wordpress-image-export-download-traversal-mock
+- wordpress-image-export/wordpress-image-export-download-traversal
+
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
 
