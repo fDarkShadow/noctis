@@ -30,7 +30,7 @@ cvss: 4.3
 severity: medium
 category: xss
 confidence_base: 0.30
-tags: [wordpress, dzs-videogallery, plugin, php, xss]
+tags: [wordpress, ss-downloads, plugin, php, xss]
 services: [http, https]
 author: noctis
 version: "1.0.0"
