@@ -857,6 +857,7 @@ group "default" {
     "filemaker-pro-auth-mock",
     "finger-mock",
     "firebird-4330-mock",
+    "firestats-xss-mock",
     "fishcart-mock",
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
@@ -10939,6 +10940,15 @@ target "firebird-4330-mock" {
   context    = "../docker/firebird-4330-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/firebird-4330-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "firestats-xss-mock" {
+  name       = "firestats-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/firestats-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/firestats-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

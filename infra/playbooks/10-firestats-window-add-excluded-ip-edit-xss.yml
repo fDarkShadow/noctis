@@ -1,0 +1,10 @@
+---
+- name: "window-add-excluded-ip-edit-xss — FireStats edit parameter XSS"
+  hosts: firestats_xss
+  gather_facts: false
+  vars:
+    cve_id: "window-add-excluded-ip-edit-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/firestats/window-add-excluded-ip-edit-xss.yaml"
+  roles:
+    - common_docker
