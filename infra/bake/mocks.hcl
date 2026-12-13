@@ -1929,6 +1929,7 @@ group "default" {
     "osticket-4744-mock",
     "osticket-backdoor-mock",
     "osticket-mock",
+    "osticket-setup-mock",
     "otrs-2524-mock",
     "otrs-3894-mock",
     "otrs-default-credentials-mock",
@@ -20478,6 +20479,15 @@ target "osticket-mock" {
   context    = "../docker/osticket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/osticket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "osticket-setup-mock" {
+  name       = "osticket-setup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osticket-setup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osticket-setup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
