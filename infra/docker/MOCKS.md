@@ -9667,6 +9667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-amazon-associate-callback-xss-mock
 - wordpress-amazon-associate/amazon-associate-callback-xss
 
+## wp-amerisale-re-edit-xss-mock
+- wordpress-amerisale-re/amerisale-re-upload-edit-xss
+
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515
 

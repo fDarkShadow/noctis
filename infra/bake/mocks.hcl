@@ -3129,6 +3129,7 @@ group "default" {
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-amazon-associate-callback-xss-mock",
+    "wp-amerisale-re-edit-xss-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
     "wp-bib2html-3870-mock",
@@ -31363,6 +31364,15 @@ target "wp-amazon-associate-callback-xss-mock" {
   context    = "../docker/wp-amazon-associate-callback-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-amazon-associate-callback-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-amerisale-re-edit-xss-mock" {
+  name       = "wp-amerisale-re-edit-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-amerisale-re-edit-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-amerisale-re-edit-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
