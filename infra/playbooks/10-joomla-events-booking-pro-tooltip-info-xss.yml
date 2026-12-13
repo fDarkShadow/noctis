@@ -1,0 +1,10 @@
+---
+- name: "tooltip-info-xss — Events Booking Pro tooltip info XSS"
+  hosts: ebp_xss
+  gather_facts: false
+  vars:
+    cve_id: "tooltip-info-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-events-booking-pro/tooltip-info-xss.yaml"
+  roles:
+    - common_docker

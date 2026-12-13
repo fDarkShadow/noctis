@@ -1301,6 +1301,7 @@ group "default" {
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
     "joomla-event-booking-mock",
+    "joomla-events-booking-pro-xss-mock",
     "joomla-filter-order-mock",
     "joomla-foto-mock",
     "joomla-gallery-wd-theme-id-sqli-mock",
@@ -3137,6 +3138,7 @@ group "default" {
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
     "wp-amazon-associate-callback-xss-mock",
+    "wp-amerisale-re-edit-xss-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
     "wp-bib2html-3870-mock",
@@ -15009,6 +15011,15 @@ target "joomla-event-booking-mock" {
   context    = "../docker/joomla-event-booking-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-event-booking-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-events-booking-pro-xss-mock" {
+  name       = "joomla-events-booking-pro-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-events-booking-pro-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-events-booking-pro-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31444,6 +31455,15 @@ target "wp-amazon-associate-callback-xss-mock" {
   context    = "../docker/wp-amazon-associate-callback-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-amazon-associate-callback-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-amerisale-re-edit-xss-mock" {
+  name       = "wp-amerisale-re-edit-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-amerisale-re-edit-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-amerisale-re-edit-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
