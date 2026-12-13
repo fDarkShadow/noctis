@@ -3189,6 +3189,7 @@ group "default" {
     "wp-omni-secure-files-upload-mock",
     "wp-optinfirex-mock",
     "wp-paypal-converter-mock",
+    "wp-photo-album-plus-search-xss-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-platinum-seo-5918-mock",
@@ -31901,6 +31902,15 @@ target "wp-paypal-converter-mock" {
   context    = "../docker/wp-paypal-converter-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-paypal-converter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-photo-album-plus-search-xss-mock" {
+  name       = "wp-photo-album-plus-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-photo-album-plus-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-photo-album-plus-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

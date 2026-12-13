@@ -1,0 +1,10 @@
+---
+- name: "wp-photo-album-plus-search-xss — WordPress WP Photo Album Plus search photos reflected cross-site scripting"
+  hosts: wpap_xss
+  gather_facts: false
+  vars:
+    cve_id: "wp-photo-album-plus-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-photo-album-plus-search-xss.yaml"
+  roles:
+    - common_docker

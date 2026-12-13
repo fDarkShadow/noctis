@@ -9847,6 +9847,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
 
+## wp-photo-album-plus-search-xss-mock
+- wordpress/wp-photo-album-plus-search-xss
+
 ## wp-photo-gallery-mock
 - wordpress/CVE-2015-1055
 

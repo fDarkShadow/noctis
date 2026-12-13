@@ -3467,6 +3467,7 @@
   "wordpress/wp-light-post-abspath-local-file-inclusion.yaml": "6b895afc38e1fdd2040c298b9af9a2a460fb045c17e2e7326b78608107080d69",
   "wordpress/wp-nmedia-website-contact-form-upload-php-upload.yaml": "16c186d689c06ac092c5572c03a5f02845a3938f5e3911c6f89ebff03830f3b5",
   "wordpress/wp-omni-secure-files-upload-php-upload.yaml": "c9d7a000b1a6deab7421a9d36b6a7ccf0ee82d2ed6acd948ba71de06e77ae446",
+  "wordpress/wp-photo-album-plus-search-xss.yaml": "c90daf8f03372c36693aa806df72778abd4bc8c95b6acc73cae3eb2843642a28",
   "wordpress/wp-property-uploadify-php-upload.yaml": "408ff487a12abcc26c7193d190e8dbafe9da1db5fcc67c7840c2fe28fd38910d",
   "wordpress/wp-rb-agency-forcedownload-file-read.yaml": "af1d109fd8cd56caafe29874b122f1eec82d3708215780899532797147fda92c",
   "wordpress/wp-simple-photo-gallery-gallery-id-sqli.yaml": "29c526fb08038e8d7f7af61d77604ce9cb228a43f5d58dc2d2323c10d12e9b56",
