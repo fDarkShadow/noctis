@@ -3496,6 +3496,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## idoit-lang-mock
 - idoit/idoit-lang-lfi
 
+## igallery-xss-mock
+- i-gallery/igallery-d-parameter-xss
+
 ## ignition-comment-blog-lfi-mock
 - ignition/ignition-comment-blog-lfi
 

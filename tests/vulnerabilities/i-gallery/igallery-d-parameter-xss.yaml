@@ -1,0 +1,102 @@
+# i-Gallery — reflected XSS through the "d" parameter of igallery.asp
+#
+# igallery.asp of i-Gallery (3.4 and earlier) writes the "d" parameter into the page without encoding, so a value
+# that closes the current tag and adds a script element is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of the web root, /igallery and /gallery:
+#   1. GET {dir}/igallery.asp?d="><script>alert('noctis-<random>')</script> must answer 200 and carry the script
+#      element verbatim (angle brackets and quotes unescaped).
+#   2. Witness: the same query sent to a random .asp page of the same directory must NOT be reflected, so servers
+#      that echo the query of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_igallery_49712.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed marker, and the echo-server witness.
+uid: e7873625-c4aa-4035-a5ae-8b1f3ee195dd
+name: "i-Gallery igallery.asp d parameter reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the d parameter of igallery.asp of i-Gallery 3.4 and earlier.
+
+  For the web root, /igallery and /gallery, the test requests the page with a d value that closes the current tag and
+  adds a script element carrying a random token, and reports the vulnerability when the reply is a 200 containing that
+  element with its angle brackets and quotes unescaped. A second request sends the same query to a random .asp page of
+  the same directory; a server that reflects it as well is only echoing the query and is not reported. Nothing is
+  stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [i-gallery, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(5);
+      #{ tok: t, w: "noctis" + rand_hex(8), tag: "<script>alert('" + t + "')</script>", q: "d=%22%3E%3Cscript%3Ealert%28%27" + t + "%27%29%3C/script%3E" }
+    store_as: g
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/igallery", "/gallery"]
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/igallery.asp?{{g.q}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: xss
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{g.w}}.asp?{{g.q}}"
+    condition: 'xss.status == 200 && type_of(xss.body) == "string" && stridx(xss.body, g.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'xss.status == 200 && wit.status > 0'
+    code: |
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      #{ ok: stridx(x, g.tag) >= 0 && stridx(w, g.tag) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "i-Gallery igallery.asp d parameter reflected XSS"
+        description: "{{dir}}/igallery.asp wrote its d parameter into the page with its markup unescaped (a script element carrying a random token came back verbatim), while the same query sent to a random .asp page was not reflected: an attacker can run script in a visitor's browser through a crafted link."
+        remediation: "Update i-Gallery to a release that encodes the d parameter of igallery.asp."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/igallery.asp?d=\"><script>alert('noctis-token')</script> on port {{port}} was reflected with its markup unescaped; the same query on a random .asp page was not"
+      stop: true

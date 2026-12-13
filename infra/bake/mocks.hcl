@@ -1124,6 +1124,7 @@ group "default" {
     "idealbb-mock",
     "ident-bot-4207-mock",
     "idoit-lang-mock",
+    "igallery-xss-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
     "ignition-page-mock",
@@ -13353,6 +13354,15 @@ target "idoit-lang-mock" {
   context    = "../docker/idoit-lang-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/idoit-lang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "igallery-xss-mock" {
+  name       = "igallery-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/igallery-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/igallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
