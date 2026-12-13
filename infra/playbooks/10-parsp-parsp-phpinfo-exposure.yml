@@ -1,0 +1,10 @@
+---
+- name: "parsp-phpinfo-exposure — Parsp Shopping CMS phpinfo.php exposure"
+  hosts: parsp_phpinfo_exposure
+  gather_facts: false
+  vars:
+    cve_id: "parsp-phpinfo-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/parsp/parsp-phpinfo-exposure.yaml"
+  roles:
+    - common_docker

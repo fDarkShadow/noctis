@@ -1,0 +1,10 @@
+---
+- name: "search-query-xss — SnipSnap search query reflected XSS"
+  hosts: snipsnap_xss
+  gather_facts: false
+  vars:
+    cve_id: "search-query-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/snipsnap/search-query-xss.yaml"
+  roles:
+    - common_docker

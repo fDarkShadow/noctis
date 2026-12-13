@@ -5889,6 +5889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## parasite-mothership-mock
 - parasite-mothership/parasite-mothership-backdoor
 
+## parsp-phpinfo-mock
+- parsp/parsp-phpinfo-exposure
+
 ## particle-wiki-mock
 - particle-wiki/CVE-2006-2861
 
@@ -7313,6 +7316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## snipegallery-mock
 - snipe-gallery/CVE-2010-2126
+
+## snipsnap-xss-mock
+- snipsnap/search-query-xss
 
 ## snitz-forums-mock
 - snitz-forums/CVE-2003-0286
@@ -8942,6 +8948,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-wptouch-4779-mock
 - wordpress/CVE-2010-4779
+
+## wordpress-zingiri-tickets-mock
+- wordpress-zingiri-tickets/wordpress-zingiri-tickets-log-disclosure
 
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954

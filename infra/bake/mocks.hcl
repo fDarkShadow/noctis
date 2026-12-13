@@ -1903,6 +1903,7 @@ group "default" {
     "papercut-27350-mock",
     "papercut-mock",
     "parasite-mothership-mock",
+    "parsp-phpinfo-mock",
     "particle-wiki-mock",
     "passwiki-mock",
     "password-protect-mock",
@@ -2361,6 +2362,7 @@ group "default" {
     "smtp-vrfy-expn-mock",
     "snapstream-pvs-mock",
     "snipegallery-mock",
+    "snipsnap-xss-mock",
     "snitz-forums-mock",
     "snitz-forums-xff-mock",
     "snmp-mock",
@@ -2889,6 +2891,7 @@ group "default" {
     "wordpress-work-the-flow-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
+    "wordpress-zingiri-tickets-mock",
     "workspace-one-mock",
     "wowbb-mock",
     "wp-adrotate-mock",
@@ -20142,6 +20145,15 @@ target "parasite-mothership-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "parsp-phpinfo-mock" {
+  name       = "parsp-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/parsp-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/parsp-phpinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "particle-wiki-mock" {
   name       = "particle-wiki-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24230,6 +24242,15 @@ target "snipegallery-mock" {
   context    = "../docker/snipegallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snipegallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snipsnap-xss-mock" {
+  name       = "snipsnap-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snipsnap-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snipsnap-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28961,6 +28982,15 @@ target "wordpress-wptouch-4779-mock" {
   context    = "../docker/wordpress-wptouch-4779-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wptouch-4779-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-zingiri-tickets-mock" {
+  name       = "wordpress-zingiri-tickets-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-zingiri-tickets-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-zingiri-tickets-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
