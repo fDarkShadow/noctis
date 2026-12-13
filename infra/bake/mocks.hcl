@@ -1685,6 +1685,7 @@ group "default" {
     "openvas-administrator-mock",
     "openwebmail-0445-mock",
     "openwebmail-mock",
+    "openwebmail-userstat-command-exec-mock",
     "openx-mock",
     "opmanager-7864-mock",
     "opmanager-7868-mock",
@@ -17917,6 +17918,15 @@ target "openwebmail-mock" {
   context    = "../docker/openwebmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openwebmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openwebmail-userstat-command-exec-mock" {
+  name       = "openwebmail-userstat-command-exec-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openwebmail-userstat-command-exec-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openwebmail-userstat-command-exec-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -5230,6 +5230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openwebmail-mock
 - openwebmail/CVE-2004-2284
 
+## openwebmail-userstat-command-exec-mock
+- openwebmail/openwebmail-userstat-command-exec
+
 ## openx-mock
 - openx/CVE-2013-4211
 - openx/CVE-2014-2230
