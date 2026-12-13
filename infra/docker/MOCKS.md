@@ -9613,6 +9613,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-social-discussions-mock
 - wordpress/wordpress-social-discussions-path-disclosure
 
+## wordpress-spider-calendar-xss-mock
+- wordpress-spider-calendar/wordpress-spider-calendar-date-xss
+
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
 
@@ -9657,6 +9660,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wowbb/CVE-2004-2180
 - wowbb/CVE-2004-2181
 - wowbb/CVE-2005-1554
+
+## wp-2click-xing-url-xss-mock
+- wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss
 
 ## wp-adrotate-mock
 - wordpress/CVE-2014-1854
