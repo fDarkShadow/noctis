@@ -1727,6 +1727,7 @@ group "default" {
     "phpvidz-mock",
     "phpwebgallery-mock",
     "phpweblog-mock",
+    "phpwebsite-49354-mock",
     "phpwebthings-mock",
     "phpwiki-mock",
     "phpx-mock",
@@ -2087,6 +2088,7 @@ group "default" {
     "symantec-web-gateway-0296-mock",
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
+    "syndeocms-scroll-mock",
     "synology-4656-mock",
     "synology-6955-mock",
     "synology-9553-mock",
@@ -2094,6 +2096,7 @@ group "default" {
     "synology-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
+    "ta-cms-lang-lfi-mock",
     "taifajobs-mock",
     "tandberg-telnet-mock",
     "tangocms-mock",
@@ -2274,6 +2277,7 @@ group "default" {
     "vtiger-crm-3910-mock",
     "vtiger-crm-4867-mock",
     "vtiger-crm-mock",
+    "vtiger-graph-mock",
     "vtls-virtua-mock",
     "vwebserver-mock",
     "vxworks-wdb-mock",
@@ -18011,6 +18015,15 @@ target "phpweblog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpwebsite-49354-mock" {
+  name       = "phpwebsite-49354-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpwebsite-49354-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpwebsite-49354-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpwebthings-mock" {
   name       = "phpwebthings-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21219,6 +21232,15 @@ target "symantec-web-security-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "syndeocms-scroll-mock" {
+  name       = "syndeocms-scroll-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/syndeocms-scroll-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/syndeocms-scroll-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "synology-4656-mock" {
   name       = "synology-4656-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21279,6 +21301,15 @@ target "sysaid-mock" {
   context    = "../docker/sysaid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sysaid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ta-cms-lang-lfi-mock" {
+  name       = "ta-cms-lang-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ta-cms-lang-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ta-cms-lang-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22889,6 +22920,15 @@ target "vtiger-crm-mock" {
   context    = "../docker/vtiger-crm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtiger-crm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vtiger-graph-mock" {
+  name       = "vtiger-graph-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-graph-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-graph-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

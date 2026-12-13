@@ -1,0 +1,10 @@
+---
+- name: "syndeocms-scroll-page-xss — SyndeoCMS scroll_page.php reflected XSS"
+  hosts: syndeocms_scroll_page_xss
+  gather_facts: false
+  vars:
+    cve_id: "syndeocms-scroll-page-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/syndeocms/syndeocms-scroll-page-xss.yaml"
+  roles:
+    - common_docker
