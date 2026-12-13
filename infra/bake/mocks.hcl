@@ -2145,6 +2145,7 @@ group "default" {
     "teampass-26980-mock",
     "teampass-mock",
     "techboard-syac-mock",
+    "tecomat-foxtrot-mock",
     "teekai-2055-mock",
     "telaen-mock",
     "telepark-wiki-mock",
@@ -21787,6 +21788,15 @@ target "techboard-syac-mock" {
   context    = "../docker/techboard-syac-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/techboard-syac-mock:${variant}"]
+}
+
+target "tecomat-foxtrot-mock" {
+  name       = "tecomat-foxtrot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tecomat-foxtrot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tecomat-foxtrot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "teekai-2055-mock" {
