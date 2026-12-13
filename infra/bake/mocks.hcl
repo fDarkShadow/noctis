@@ -1817,6 +1817,7 @@ group "default" {
     "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
     "presto-pagemanager-mock",
+    "pretty-link-mock",
     "primefaces-1000486-mock",
     "prochatrooms-mock",
     "proftpd-backdoor-mock",
@@ -2334,6 +2335,7 @@ group "default" {
     "wackowiki-2624-mock",
     "wago-758-mock",
     "wago-telnet-mock",
+    "wago-webserv-mock",
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
@@ -2469,6 +2471,7 @@ group "default" {
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
     "wp-comment-rating-sqli-mock",
+    "wp-comment-rating-xss-mock",
     "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
@@ -2488,6 +2491,7 @@ group "default" {
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
     "wp-forum-server-1047-mock",
+    "wp-fsml-lfi-mock",
     "wp-gametabs-4531-mock",
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
@@ -18883,6 +18887,15 @@ target "presto-pagemanager-mock" {
   tags       = ["noctis/presto-pagemanager-mock:${variant}"]
 }
 
+target "pretty-link-mock" {
+  name       = "pretty-link-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pretty-link-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pretty-link-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "primefaces-1000486-mock" {
   name       = "primefaces-1000486-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23500,6 +23513,15 @@ target "wago-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wago-webserv-mock" {
+  name       = "wago-webserv-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wago-webserv-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wago-webserv-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wampserver-mock" {
   name       = "wampserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24714,6 +24736,15 @@ target "wp-comment-rating-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-comment-rating-xss-mock" {
+  name       = "wp-comment-rating-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-comment-rating-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-comment-rating-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-contactme-4518-mock" {
   name       = "wp-contactme-4518-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24882,6 +24913,15 @@ target "wp-forum-server-1047-mock" {
   context    = "../docker/wp-forum-server-1047-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-forum-server-1047-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-fsml-lfi-mock" {
+  name       = "wp-fsml-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-fsml-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-fsml-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
