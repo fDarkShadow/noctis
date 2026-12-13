@@ -797,6 +797,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brickcom-camera-mock
 - brickcom/brickcom-default-credentials
 
+## broadlight-gateway-getconf-mock
+- broadlight-gateway/broadlight-gateway-getconf
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
@@ -1085,6 +1088,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-vsm-root-creds-mock
 - cisco-vsm/cisco-vsm-default-root-credentials
+
+## cisco-wsa-default-credentials-mock
+- cisco-wsa/default-credentials
 
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
@@ -2712,6 +2718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## helpcenterlive-mock
 - helpcenterlive/CVE-2005-3639
 
+## helpdezk-logo-upload-mock
+- helpdezk/helpdezk-logo-upload-exposure
+
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
 
@@ -3338,6 +3347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-ignitegallery-sqli-mock
 - joomla/joomla-com-ignitegallery-sql-injection
+
+## joomla-informations-sqli-mock
+- joomla/joomla-com-informations-sql-injection
 
 ## joomla-inneradmission-mock
 - joomla/joomla-inneradmission-id-sqli
@@ -7417,6 +7429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vmware-5331-mock
 - vmware/CVE-2016-5331
+
+## vmware-nsx-default-credentials-mock
+- vmware-nsx/vmware-nsx-default-credentials
 
 ## vnc-mock
 - general/vnc-no-auth

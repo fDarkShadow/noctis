@@ -255,6 +255,7 @@ group "default" {
     "brekeke-pbx-mock",
     "brewthology-mock",
     "brickcom-camera-mock",
+    "broadlight-gateway-getconf-mock",
     "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
@@ -347,6 +348,7 @@ group "default" {
     "cisco-vpn3000-mock",
     "cisco-vsm-mock",
     "cisco-vsm-root-creds-mock",
+    "cisco-wsa-default-credentials-mock",
     "cisco-wsma-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
@@ -867,6 +869,7 @@ group "default" {
     "hastymail-4541-mock",
     "hastymail-4542-mock",
     "helpcenterlive-mock",
+    "helpdezk-logo-upload-mock",
     "hesk-5287-mock",
     "hfs-mock",
     "hikvision-36260-mock",
@@ -1068,6 +1071,7 @@ group "default" {
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
     "joomla-ignitegallery-sqli-mock",
+    "joomla-informations-sqli-mock",
     "joomla-inneradmission-mock",
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
@@ -2384,6 +2388,7 @@ group "default" {
     "vmturbo-mock",
     "vmware-3733-mock",
     "vmware-5331-mock",
+    "vmware-nsx-default-credentials-mock",
     "vnc-mock",
     "voipnow-mock",
     "voxlog-getphp-mock",
@@ -5011,6 +5016,15 @@ target "brickcom-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "broadlight-gateway-getconf-mock" {
+  name       = "broadlight-gateway-getconf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/broadlight-gateway-getconf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/broadlight-gateway-getconf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "brother-1056-mock" {
   name       = "brother-1056-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5831,6 +5845,15 @@ target "cisco-vsm-root-creds-mock" {
   context    = "../docker/cisco-vsm-root-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-vsm-root-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-wsa-default-credentials-mock" {
+  name       = "cisco-wsa-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-wsa-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-wsa-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10495,6 +10518,15 @@ target "helpcenterlive-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "helpdezk-logo-upload-mock" {
+  name       = "helpdezk-logo-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/helpdezk-logo-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/helpdezk-logo-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hesk-5287-mock" {
   name       = "hesk-5287-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12284,6 +12316,15 @@ target "joomla-ignitegallery-sqli-mock" {
   context    = "../docker/joomla-ignitegallery-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-ignitegallery-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-informations-sqli-mock" {
+  name       = "joomla-informations-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-informations-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-informations-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24053,6 +24094,15 @@ target "vmware-5331-mock" {
   context    = "../docker/vmware-5331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vmware-5331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vmware-nsx-default-credentials-mock" {
+  name       = "vmware-nsx-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vmware-nsx-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vmware-nsx-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
