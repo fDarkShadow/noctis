@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-xball-sqli — Joomla! com_xball team_id parameter SQL injection"
+  hosts: xball_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-xball-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-xball-sqli.yaml"
+  roles:
+    - common_docker
