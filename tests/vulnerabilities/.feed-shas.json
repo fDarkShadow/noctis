@@ -2122,6 +2122,7 @@
   "rails/CVE-2013-0156.yaml": "2b2711d5f9bda36b61436ef559e01c72c58d8c83d83d0644d747ad61ede7e0be",
   "rails/CVE-2015-3224.yaml": "ab6511c75072a634f973c522026d0df44b7223299edb8733f5ad79862a4213cc",
   "rails/CVE-2019-5418.yaml": "53689c5789a7f50830cc203ea7864f6a1e4fd4320e949cbcedf09930325907b8",
+  "rainloop/rainloop-admin-default-credentials.yaml": "65fb54a1d1d35fa18b37394c10b8411fcb9e4dd0da6781ee04b82fb9a0375d78",
   "raritan-poweriq/CVE-2014-9095.yaml": "8cfce3adade27c066a530b243e36f3f4ae430106a77331ecc9b01f2b211ba410",
   "raritan-poweriq/raritan-poweriq-rails-secret-token.yaml": "b941558bdf1cf9c5fb521be9346746c1a35340f92e352969da30d4ca26217337",
   "rcblog/rcblog-post-traversal.yaml": "b736ed03fd6fe1dec0a6bbe51759409d3d0b2b178639111bbf5e4de5771dd1c8",
