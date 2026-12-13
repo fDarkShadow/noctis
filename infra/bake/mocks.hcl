@@ -494,6 +494,7 @@ group "default" {
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclope-mock",
+    "cyrus-imsp-abook-overflow-mock",
     "dabber-4393-mock",
     "dada-mail-2595-mock",
     "dagger-mock",
@@ -7316,6 +7317,14 @@ target "cyclope-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyclope-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyrus-imsp-abook-overflow-mock" {
+  name       = "cyrus-imsp-abook-overflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyrus-imsp-abook-overflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyrus-imsp-abook-overflow-mock:${variant}"]
 }
 
 target "dabber-4393-mock" {

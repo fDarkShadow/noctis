@@ -1533,6 +1533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyclope-mock
 - cyclope/CVE-2012-10047
 
+## cyrus-imsp-abook-overflow-mock
+- cyrus-imsp/cyrus-imsp-abook-overflow
+
 ## dabber-4393-mock
 - dabber/dabber-worm-backdoor
 
