@@ -7317,6 +7317,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## traq-plugin-injection-mock
 - traq/traq-admincp-plugin-code-injection
 
+## trend-micro-iwsva-mock
+- trend-micro-iwsva/default-credentials
+
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
 
