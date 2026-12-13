@@ -796,6 +796,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugs-online-sqli-mock
 - bugs-online/sqli-help-asp
 
+## bugtracker-net-52279-mock
+- bugtracker-net/bugtracker-net-default-msg-xss
+
 ## bugtracker-net-mock
 - bugtracker-net/CVE-2010-3188
 - bugtracker-net/CVE-2010-3266-3267
@@ -2953,6 +2956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interworx-2035-mock
 - interworx/CVE-2014-2035
 
+## intramaps-application-xss-mock
+- intramaps/intramaps-application-aspx-xss
+
 ## invision-power-board-1785-mock
 - invision-power-board/CVE-2004-1785
 
@@ -3296,6 +3302,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-s5clanroster-mock
 - joomla/joomla-s5clanroster-id-sqli
 
+## joomla-sanpham-mock
+- joomla-sanpham/joomla-sanpham-kindid-sqli
+
 ## joomla-scriptegrator-mock
 - joomla/joomla-scriptegrator-cssloader-lfi
 
@@ -3313,6 +3322,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-timereturns-sqli-mock
 - joomla/joomla-com-timereturns-sql-injection
+
+## joomla-xball-mock
+- joomla/joomla-com-xball-sqli
 
 ## joomla-xmap-mock
 - joomla/xmap-view-sqli
@@ -4191,6 +4203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybb-6936-mock
 - mybb/CVE-2013-6936
+
+## mybb-kingchat-mock
+- mybb/kingchat-username-sqli
 
 ## mybb-mock
 - mybb/CVE-2011-10018
