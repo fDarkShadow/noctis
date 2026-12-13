@@ -1,0 +1,109 @@
+# Ganesha Digital Library (GDL) <= 4.0 — SQL injection in publisher.php (id parameter)
+#
+# publisher.php of GDL (KBPublisher based) inserts the id parameter into a MySQL query without escaping, so a quoted
+# value makes the application print the database syntax error that quotes the injected text, inside the
+# "PublisherID:" label. No CVE.
+#
+# Detection (QoD 75): index.php must carry ">KBPublisher<" and "Digital Library" (the gate), then
+# GET <dir>/publisher.php?id='mehaha!!! must return "You have an error in your SQL syntax near 'mehaha!!!'"
+# together with ">PublisherID:</". A control request with id=1 must NOT carry the syntax error, which rules out pages
+# that always print one; an unanswered control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_gdl_mult_sql_inj_n_xss_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the well-formed-value control.
+uid: 447afa27-fcf3-49ab-bb39-18f16134ac9e
+name: "Ganesha Digital Library publisher.php id parameter SQL injection"
+description: |
+  Detects the SQL injection in the id parameter of publisher.php in Ganesha Digital Library 4.0 and earlier.
+
+  The test checks that index.php is a Ganesha Digital Library page, then requests publisher.php with an id that
+  starts with a single quote and reports the finding when the reply quotes that text in a MySQL syntax error
+  next to the "PublisherID:" label. A control request with id=1 must not carry a syntax error, which rules out
+  pages that always print one. Nothing is read from the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [gdl, ganesha, kbpublisher, php, sqli, mysql, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/GDL"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/publisher.php?id=%27mehaha!!!"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && stridx(base.body, ">KBPublisher<") >= 0 && stridx(base.body, "Digital Library") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/publisher.php?id=1"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && stridx(inj.body, "You have an error in your SQL syntax near") >= 0 && stridx(inj.body, "mehaha!!!") >= 0 && stridx(inj.body, ">PublisherID:</") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = "You have an error in your SQL syntax";
+      #{ ok: stridx(inj.body, m + " near") >= 0 && stridx(inj.body, "mehaha!!!") >= 0 && stridx(inj.body, ">PublisherID:</") >= 0 && stridx(ctl.body, m) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Ganesha Digital Library publisher.php id parameter SQL injection"
+        description: "A quoted value in the id parameter of publisher.php made the application print a MySQL syntax error that quotes the injected text next to the PublisherID label, while id=1 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read or change the database."
+        remediation: "Apply the vendor fix for publisher.php or restrict access to the application to a trusted network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/publisher.php?id='mehaha!!! on port {{port}} returned a MySQL syntax error quoting the injected text; id=1 did not"
+      stop: true
