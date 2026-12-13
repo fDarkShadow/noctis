@@ -1074,6 +1074,7 @@ group "default" {
     "joomla-com-xeslidegalfx-mock",
     "joomla-contactformmaker-mock",
     "joomla-contenthistory-mock",
+    "joomla-easy-youtube-gallery-mock",
     "joomla-easyfaq-sqli-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
@@ -12386,6 +12387,15 @@ target "joomla-contenthistory-mock" {
   context    = "../docker/joomla-contenthistory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-contenthistory-mock:${variant}"]
+}
+
+target "joomla-easy-youtube-gallery-mock" {
+  name       = "joomla-easy-youtube-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-easy-youtube-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-easy-youtube-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "joomla-easyfaq-sqli-mock" {
