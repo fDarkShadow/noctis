@@ -1724,6 +1724,7 @@ group "default" {
     "resin-2032-mock",
     "resin-2440-mock",
     "resin-44138-mock",
+    "resin-caucho-status-mock",
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
@@ -17830,6 +17831,15 @@ target "resin-44138-mock" {
   context    = "../docker/resin-44138-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/resin-44138-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "resin-caucho-status-mock" {
+  name       = "resin-caucho-status-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/resin-caucho-status-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/resin-caucho-status-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
