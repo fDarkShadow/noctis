@@ -3188,6 +3188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-jobprofile-mock
 - joomla/jobprofile-id-sqli
 
+## joomla-joomnik-mock
+- joomla/joomnik-album-sqli
+
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633
 

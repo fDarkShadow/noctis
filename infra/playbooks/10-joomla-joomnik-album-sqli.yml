@@ -1,0 +1,10 @@
+---
+- name: "joomnik-album-sqli — Joomla com_joomnik album SQL injection"
+  hosts: joomla_joomnik
+  gather_facts: false
+  vars:
+    cve_id: "joomnik-album-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomnik-album-sqli.yaml"
+  roles:
+    - common_docker
