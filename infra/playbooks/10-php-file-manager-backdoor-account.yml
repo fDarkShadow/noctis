@@ -1,0 +1,10 @@
+---
+- name: "backdoor-account — PHP File Manager built-in backdoor account"
+  hosts: php_file_manager_backdoor
+  gather_facts: false
+  vars:
+    cve_id: "backdoor-account"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-file-manager/backdoor-account.yaml"
+  roles:
+    - common_docker
