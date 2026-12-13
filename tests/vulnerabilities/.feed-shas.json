@@ -1873,6 +1873,7 @@
   "seagate-central/seagate-central-passwordless-root.yaml": "729e376dbe68d6a2026f7c83121e4ab3d81f245b5c559ecaa49c2beba2f16e2e",
   "seagate-personal-cloud/CVE-2017-18263.yaml": "41798b916d1ca070bc4e917b27544616d6824c8b3bd319ea2ecbb20ebe53693f",
   "seagull/CVE-2010-3212.yaml": "2ccd8ae2479cecdd0854d0d8365dc37c6fdb3dca6d5821260c4a44dd1e522bcb",
+  "searchblox/CVE-2013-3590.yaml": "0dfd54b70ffc255b3e42c75771af2f9a8c000f26ae35c4f6631f1ab549565b8f",
   "searchblox/CVE-2013-3597.yaml": "c723cbde7ee27972afd3383fbdd57a174997306cc489b48d3a4b2bc6556e4d79",
   "segue-cms/CVE-2006-5497.yaml": "b04c8813374768b27c7f261f7a8aac52f040a2aa4160eb402c67f70c4c51eefd",
   "selena-sol-guestbook/CVE-1999-0237.yaml": "3c03af78ec9effaf6d15dcc5f5268ea5e396b20d0635bc8b3fdfc31d22f00476",
