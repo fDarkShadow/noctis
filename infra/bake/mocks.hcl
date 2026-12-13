@@ -1374,6 +1374,7 @@ group "default" {
     "merak-webmail-mock",
     "mercur-imap-mock",
     "metabase-mock",
+    "metacart-mock",
     "metadot-session-sqli-mock",
     "meteocontrol-weblog-mock",
     "micollab-mock",
@@ -15145,6 +15146,15 @@ target "metabase-mock" {
   context    = "../docker/metabase-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metabase-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "metacart-mock" {
+  name       = "metacart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metacart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metacart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

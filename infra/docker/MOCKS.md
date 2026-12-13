@@ -4265,6 +4265,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## metabase-mock
 - metabase/CVE-2021-41277
 
+## metacart-mock
+- metacart/metacart-productsbycategory-sqli
+
 ## metadot-session-sqli-mock
 - metadot/metadot-session-key-sqli
 

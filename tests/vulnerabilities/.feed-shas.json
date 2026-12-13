@@ -1506,6 +1506,7 @@
   "merak-webmail/CVE-2015-1503.yaml": "d0c2deffe70b0aded845592d6f30eea3c7e0cd1f7562ec1bb5b68559e7ebb6a8",
   "mercur/CVE-2006-1255.yaml": "425ecec4d1ee61a224cbdffd9395ef45d8668ab3b79300acb707898e68d1d6db",
   "metabase/CVE-2021-41277.yaml": "e55ee8aa7e3edde1ffa56f7546230cc2f0eee20bc4ce07199edeb5174a51a453",
+  "metacart/metacart-productsbycategory-sqli.yaml": "4a0c1ce849e06d9472903674b82189eac56adc805cf1356396e862715c0dc0a2",
   "metadot/metadot-session-key-sqli.yaml": "bf1c837980b2af3f36b559e767b04a648c24b160e08a166728c6a9836c242dde",
   "meteocontrol-weblog/CVE-2016-2296.yaml": "a3248ef5f6dbd01d4561383664e7e85db36da7471913b37f7c61cb63343b5aaa",
   "micollab/CVE-2024-41713.yaml": "1e4a47f1a6e4687f483091f1e4cddcdad6c2cec6cf45a2ab1827da814669a510",
