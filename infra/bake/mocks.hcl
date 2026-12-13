@@ -706,6 +706,7 @@ group "default" {
     "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
+    "elemata-cms-sqli-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
     "elitecms-mock",
@@ -9273,6 +9274,15 @@ target "electro-industries-12921-mock" {
   context    = "../docker/electro-industries-12921-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/electro-industries-12921-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elemata-cms-sqli-mock" {
+  name       = "elemata-cms-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elemata-cms-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elemata-cms-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
