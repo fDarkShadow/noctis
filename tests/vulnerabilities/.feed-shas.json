@@ -461,6 +461,7 @@
   "cruxcms/cruxcms-template-style-lfi.yaml": "689e4d84da5fedb2e42c6a723693ced445d6c439eb6fdf8747f292eec9dc67d7",
   "cruxpa/CVE-2010-2718.yaml": "1174d9807144dce409f3bbcf8bd525435d3f628d1c94339e3eccd80767cc59ce",
   "cs-whois-lookup/cs-whois-lookup-command-execution.yaml": "3cd3ac2908acb278cfedda7c50ae575bcbcd273a554a427bcf803b370925e433",
+  "cs121-ups/cs121-ups-default-credentials.yaml": "1e258c2ce4a493f914ee37d873e401bcf2c986f88e9d6ab88d9d39bd20c400dd",
   "cslu/CVE-2024-20439.yaml": "faf025390ef0b27cb744ddaa9d150d2c7293f2925fd2027cd9e2a876c5d336ae",
   "csnews/CVE-2002-0923.yaml": "3112cd4bda47149c8591e70132f9c41383b0ca0d58f1bba9baba5af22e1713be",
   "csp-mysql-user-manager/CVE-2014-1466.yaml": "7e70e2be9351d9e5409e75e30b805454465aec706362ba32c673a489118f3a61",
