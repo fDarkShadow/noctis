@@ -2580,6 +2580,7 @@ group "default" {
     "vertrigoserv-5102-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
+    "vicftps-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
@@ -26061,6 +26062,15 @@ target "viart-shop-mock" {
   context    = "../docker/viart-shop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/viart-shop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vicftps-mock" {
+  name       = "vicftps-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vicftps-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vicftps-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

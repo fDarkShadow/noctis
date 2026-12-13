@@ -8006,6 +8006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## viart-shop-mock
 - viart-shop/sips-response-rce
 
+## vicftps-mock
+- vicftps/vicftps-ftp-dir-traversal
+
 ## vicidial-4468-mock
 - vicidial/CVE-2013-4468
 
