@@ -1,0 +1,10 @@
+---
+- name: "netgain-download-do-file-disclosure — NetGain download_do.jsp file disclosure"
+  hosts: netgain_dl
+  gather_facts: false
+  vars:
+    cve_id: "netgain-download-do-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netgain/netgain-download-do-file-disclosure.yaml"
+  roles:
+    - common_docker

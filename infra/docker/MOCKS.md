@@ -3996,6 +3996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netdynamics-mock
 - netdynamics/CVE-2001-0922
 
+## netgain-download-mock
+- netgain/netgain-download-do-file-disclosure
+
 ## netgear-dgn2200-17373-mock
 - netgear-routers/CVE-2019-17373
 

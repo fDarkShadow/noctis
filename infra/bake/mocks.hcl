@@ -1282,6 +1282,7 @@ group "default" {
     "netdecision-1464-mock",
     "netdecision-mock",
     "netdynamics-mock",
+    "netgain-download-mock",
     "netgear-dgn2200-17373-mock",
     "netgear-dgn2200-currentsetting-mock",
     "netgear-dgnd3700-mock",
@@ -13874,6 +13875,15 @@ target "netdynamics-mock" {
   context    = "../docker/netdynamics-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netdynamics-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netgain-download-mock" {
+  name       = "netgain-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netgain-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netgain-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

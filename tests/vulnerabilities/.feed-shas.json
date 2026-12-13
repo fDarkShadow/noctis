@@ -1411,6 +1411,7 @@
   "netdecision/CVE-2012-1464.yaml": "89129a21e0c2446aef080b4d305f51e974fdf221a594563d7b58bbd5eb487fc8",
   "netdecision/CVE-2012-1466.yaml": "7d943a7dc76670bd05d91bdd9fbcf13a610b77dea5b05c741845564e0a9a61b3",
   "netdynamics/CVE-2001-0922.yaml": "6610bccd42196aea5acd52e81cb34c1037415e9d5bbb1b293d8cdafec2480714",
+  "netgain/netgain-download-do-file-disclosure.yaml": "9756cd18b34fdc77cec00503cf4ee28a75c29061690562c415db0b4c889e71f6",
   "netgear-dgn2200/netgear-dgn2200-currentsetting-exposure.yaml": "6279002411a2f8dd73ff51bfb0fb92822ac4efde3530a3145973ff2d42b3bb78",
   "netgear-dgnd3700/netgear-dgnd3700-password-recovery.yaml": "c8670b8e73ed07e8414d74618081f73abe4e2b1642cc945962036afebd5e452e",
   "netgear-prosafe/CVE-2013-4775.yaml": "0e11123b45df9cdde8e9bf910e4d910b44041ee8e3a038d78c4a3c017aa57264",
