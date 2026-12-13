@@ -1,0 +1,103 @@
+# vBulletin vBTube add-on — reflected XSS through the "uname" parameter of vBTube.php
+#
+# vBTube.php (vBTube 1.2.9 and earlier, a vBulletin add-on) writes the "uname" parameter into the page without
+# encoding, so a value that closes the attribute and adds a script element is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of the web root, /forum and /vbulletin:
+#   1. GET {dir}/vBTube.php?page=1&do=user&uname="><script>alert(/noctis-<random>/);</script> must answer 200, mention
+#      the product ("vBulletin") and carry the script element verbatim.
+#   2. Witness: the same query sent to a random .php page of the same directory must NOT be reflected, so servers
+#      that echo the query of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_vbulletin_vbtube_xss_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token, a product gate on the reply itself, and the echo-server witness.
+uid: d075e7a0-1718-4892-8a73-344d98bd4b26
+name: "vBulletin vBTube uname parameter reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the uname parameter of vBTube.php, the vBTube add-on of vBulletin
+  (1.2.9 and earlier).
+
+  For the web root, /forum and /vbulletin, the test requests vBTube.php with a uname value that closes the attribute and
+  adds a script element carrying a random token, and reports the vulnerability when the reply is a 200 for a vBulletin
+  page containing that element with its angle brackets and quotes unescaped. A second request sends the same query to a
+  random .php page of the same directory; a server that reflects it as well is only echoing the query and is not
+  reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [vbulletin, vbtube, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(5);
+      #{ tok: t, w: "noctis" + rand_hex(8), tag: "\"><script>alert(/" + t + "/);</script>", q: "page=1&do=user&uname=%22%3E%3Cscript%3Ealert%28/" + t + "/%29%3B%3C/script%3E" }
+    store_as: g
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/forum", "/vbulletin"]
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/vBTube.php?{{g.q}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: xss
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{g.w}}.php?{{g.q}}"
+    condition: 'xss.status == 200 && type_of(xss.body) == "string" && stridx(xss.body, g.tag) >= 0 && stridx(xss.body, "vBulletin") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'xss.status == 200 && wit.status > 0'
+    code: |
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      #{ ok: stridx(x, g.tag) >= 0 && stridx(x, "vBulletin") >= 0 && stridx(w, g.tag) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "vBulletin vBTube uname parameter reflected XSS"
+        description: "{{dir}}/vBTube.php wrote its uname parameter into the page with its markup unescaped (a script element carrying a random token came back verbatim), while the same query sent to a random .php page was not reflected: an attacker can run script in a visitor's browser through a crafted link."
+        remediation: "Update vBulletin to a release that encodes the uname parameter of vBTube.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/vBTube.php?page=1&do=user&uname=\"><script>alert(/noctis-token/);</script> on port {{port}} was reflected with its markup unescaped; the same query on a random .php page was not"
+      stop: true
