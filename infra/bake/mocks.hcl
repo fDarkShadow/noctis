@@ -845,6 +845,7 @@ group "default" {
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
     "fxc-router-default-mock",
+    "galilery-index-d-traversal-mock",
     "gallarific-1326-mock",
     "gallery-mock",
     "gallo-mock",
@@ -10512,6 +10513,15 @@ target "fxc-router-default-mock" {
   context    = "../docker/fxc-router-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fxc-router-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "galilery-index-d-traversal-mock" {
+  name       = "galilery-index-d-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/galilery-index-d-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/galilery-index-d-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

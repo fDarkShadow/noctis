@@ -2644,6 +2644,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fxc-router-default-mock
 - fxc/fxc-router-default-credentials
 
+## galilery-index-d-traversal-mock
+- galilery/galilery-index-d-traversal
+
 ## gallarific-1326-mock
 - gallarific/CVE-2008-1326
 
