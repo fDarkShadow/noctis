@@ -1,0 +1,10 @@
+---
+- name: "adiscon-loganalyzer-filter-xss — Adiscon LogAnalyzer index.php XSS"
+  hosts: loganalyzer_filter_xss
+  gather_facts: false
+  vars:
+    cve_id: "adiscon-loganalyzer-filter-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/adiscon-loganalyzer/adiscon-loganalyzer-filter-xss.yaml"
+  roles:
+    - common_docker

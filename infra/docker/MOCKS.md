@@ -3645,6 +3645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loganalyzer-3790-mock
 - loganalyzer/CVE-2012-3790
 
+## loganalyzer-filter-xss-mock
+- adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
+
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
 
