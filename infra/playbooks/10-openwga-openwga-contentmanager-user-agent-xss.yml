@@ -1,0 +1,10 @@
+---
+- name: "openwga-contentmanager-user-agent-xss — OpenWGA Content Manager User-Agent XSS"
+  hosts: openwga_user_agent_xss
+  gather_facts: false
+  vars:
+    cve_id: "openwga-contentmanager-user-agent-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openwga/openwga-contentmanager-user-agent-xss.yaml"
+  roles:
+    - common_docker

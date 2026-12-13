@@ -5380,6 +5380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openwebmail-userstat-command-exec-mock
 - openwebmail/openwebmail-userstat-command-exec
 
+## openwga-contentmanager-mock
+- openwga/openwga-contentmanager-user-agent-xss
+
 ## openx-mock
 - openx/CVE-2013-4211
 - openx/CVE-2014-2230

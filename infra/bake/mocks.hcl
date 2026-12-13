@@ -1735,6 +1735,7 @@ group "default" {
     "openwebmail-0445-mock",
     "openwebmail-mock",
     "openwebmail-userstat-command-exec-mock",
+    "openwga-contentmanager-mock",
     "openx-mock",
     "opmanager-7864-mock",
     "opmanager-7868-mock",
@@ -18456,6 +18457,15 @@ target "openwebmail-userstat-command-exec-mock" {
   context    = "../docker/openwebmail-userstat-command-exec-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openwebmail-userstat-command-exec-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openwga-contentmanager-mock" {
+  name       = "openwga-contentmanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openwga-contentmanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openwga-contentmanager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
