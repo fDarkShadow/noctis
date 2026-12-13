@@ -474,6 +474,7 @@ group "default" {
     "deepofix-mock",
     "delegate-mock",
     "dell-equallogic-mock",
+    "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
     "deluxebb-mock",
@@ -6882,6 +6883,15 @@ target "dell-equallogic-mock" {
   context    = "../docker/dell-equallogic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-equallogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-kvm-default-credentials-mock" {
+  name       = "dell-kvm-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-kvm-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-kvm-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
