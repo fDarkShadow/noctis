@@ -1,0 +1,10 @@
+---
+- name: "Horde Chora diff.php command injection"
+  hosts: horde_chora_diff
+  gather_facts: false
+  vars:
+    cve_id: "horde-chora-diff-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/horde/horde-chora-diff-command-injection.yaml"
+  roles:
+    - common_docker

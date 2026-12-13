@@ -917,6 +917,7 @@ group "default" {
     "horde-3077-mock",
     "horde-4182-mock",
     "horde-backdoor-0209-mock",
+    "horde-chora-mock",
     "horde-go-redirect-mock",
     "horde-imp-0463-mock",
     "horde-imp-mock",
@@ -11049,6 +11050,15 @@ target "horde-backdoor-0209-mock" {
   context    = "../docker/horde-backdoor-0209-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horde-backdoor-0209-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horde-chora-mock" {
+  name       = "horde-chora-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-chora-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-chora-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
