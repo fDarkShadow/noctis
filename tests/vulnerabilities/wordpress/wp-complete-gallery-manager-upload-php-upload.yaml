@@ -4,8 +4,8 @@
 # login and stores it in a web-served directory under the given name, where a .php file is run by the web
 # server. The reply is JSON naming the stored file ("success":true and its "url").
 #
-# Detection (QoD 97, intrusive: one small file is uploaded and stays on the target, its name is chosen by the
-# server and the plugin offers no way to overwrite it): under the web root, /wordpress and /wp, POST a multipart upload to
+# Detection (QoD 97, intrusive: one small harmless file is uploaded and stays on the target, no cleanup request
+# is sent because the source's cleanup, if any, is cut off in the backlog issue): under the web root, /wordpress and /wp, POST a multipart upload to
 # <dir>/wp-content/plugins/complete-gallery-manager/frames/upload-images.php with a random .php name and the
 # content <?php print "NOCTIS".(A*B); die; ?> (A, B random); the JSON reply must hold "success":true and a url.
 # Then GET the /wp-content/... part of that url must return NOCTIS<A*B>. Only a server that runs the uploaded
@@ -14,7 +14,7 @@
 # Ported from OpenVAS/Greenbone NVT 2013/gb_wordpress_complete_gallery_file_upload_09_13.nasl (GPL-2.0-only);
 # same upload and the same url parsing. Deviations: the Expect: 100-continue handshake is not used (the body
 # is sent with the headers, which servers accept the same way), and the benign proof is a computed marker
-# instead of echoing a constant string. The tail of the source is truncated in the backlog issue.
+# instead of echoing a constant string.
 uid: 3580c0fd-e1cb-40a1-8695-1fcb26ee9db9
 name: "WordPress Complete Gallery Manager upload-images.php unauthenticated upload and PHP code execution"
 description: |
