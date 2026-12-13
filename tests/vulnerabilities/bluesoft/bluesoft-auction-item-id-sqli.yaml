@@ -1,0 +1,148 @@
+# BlueSoft Auction Site Script item.php id parameter SQL injection
+#
+# The id parameter of item.php is placed in an SQL query without escaping, and MySQL errors are printed in the page.
+#
+# Detection (benign real-exploitation proof, QoD 75): under /script, /Auction and the web root, index.php must carry
+# the "BlueSoft Auction Script" / "BlueSoft Auction Site" banner. The feed then sends four read-only requests to
+# item.php: id=1 (control), id=-1 (empty result), id=1 AND 1=1 (must behave like the control) and id=1 AND 1=2
+# (must behave like the empty result). Injection is proven when the injected boolean condition alone switches the
+# page between "no error" and a MySQL error ("error in your SQL syntax;", "Unable to jump to row",
+# "MySQL result index"), while the normal id never errors. Nothing is read or written.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_bluesoft_auction_site_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: it flagged any error on id=-1, which a product that errors on every unknown id would
+# also show; the control and the true/false pair make the verdict depend on the injected condition.
+uid: c03f458e-5c5e-49e4-9e83-0d804d0c892a
+name: "BlueSoft Auction Site Script item.php id parameter SQL injection"
+description: |
+  Tests the BlueSoft Auction Site Script for the SQL injection in the id parameter of item.php.
+
+  Under /script, /Auction and the web root, the feed checks that the home page is the BlueSoft Auction Script, then
+  requests item.php with a normal id, an unknown id, and a normal id followed by an always-true and an always-false
+  condition. The injection is confirmed when only the always-false condition makes the page print a MySQL error
+  (or an empty-result warning), exactly like the unknown id, and the normal id and the always-true condition do
+  not. No table is read or written.
+cves: []
+severity: high
+cvss: 7.5
+category: sqli
+confidence_base: 0.30
+tags: [bluesoft, auction, php, sqli, mysql]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2011/gb_bluesoft_auction_site_sql_inj_vuln.nasl (GPL-2.0-only)
+  - "https://www.exploit-db.com/search?q=BlueSoft+Auction"
+
+steps:
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/script", "/Auction", ""]
+      var: adir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-neg
+    action: set_var
+    var_name: neg
+    var_value: {status: 0, body: ""}
+
+  - id: init-t
+    action: set_var
+    var_name: tru
+    var_value: {status: 0, body: ""}
+
+  - id: init-f
+    action: set_var
+    var_name: fls
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/item.php?id=1"
+    port: "{{port}}"
+    condition: "home.status == 200 && (home.body.contains(\"BlueSoft Auction Script\") || home.body.contains(\"BlueSoft Auction Site\"))"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: negative
+    action: http_request
+    method: GET
+    path: "{{adir}}/item.php?id=-1"
+    port: "{{port}}"
+    condition: "ctrl.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: neg
+
+  - id: cond-true
+    action: http_request
+    method: GET
+    path: "{{adir}}/item.php?id=1%20AND%201=1"
+    port: "{{port}}"
+    condition: "ctrl.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: tru
+
+  - id: cond-false
+    action: http_request
+    method: GET
+    path: "{{adir}}/item.php?id=1%20AND%201=2"
+    port: "{{port}}"
+    condition: "ctrl.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: fls
+
+  - id: verdict
+    action: script
+    code: |
+      let errs = ["error in your SQL syntax;", "Unable to jump to row", "MySQL result index"];
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        let hit = false;
+        for e in errs { if b.contains(e) { hit = true; } }
+        hit
+      };
+      #{ ok: ctrl.status == 200 && neg.status == 200 && tru.status == 200 && fls.status == 200
+             && !has.call(ctrl) && has.call(neg) && !has.call(tru) && has.call(fls) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "BlueSoft Auction Site Script item.php id parameter SQL injection"
+        description: "The id parameter of item.php was placed in an SQL query without escaping: appending an always-false condition to a valid id made the page print a MySQL error, exactly like an unknown id, while an always-true condition and the plain id did not. An attacker can read any table of the application database."
+        remediation: "Cast the id parameter to an integer or use prepared statements in item.php, disable display of database errors, or replace the script, as the vendor ships no fix."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/item.php: id=1 AND 1=1 answered normally; id=1 AND 1=2 printed a MySQL error like id=-1"
+      stop: true
