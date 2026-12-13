@@ -1,0 +1,10 @@
+---
+- name: "apoll-lost-pass-sqli — Apoll lost-pass.php SQL injection"
+  hosts: apoll_lp
+  gather_facts: false
+  vars:
+    cve_id: "apoll-lost-pass-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/apoll/apoll-lost-pass-sqli.yaml"
+  roles:
+    - common_docker

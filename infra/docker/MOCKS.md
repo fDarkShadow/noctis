@@ -347,6 +347,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apisix-24112-mock
 - apisix/CVE-2022-24112
 
+## apoll-lostpass-mock
+- apoll/apoll-lost-pass-sqli
+
 ## apoll-mock
 - apoll/CVE-2008-6270
 
