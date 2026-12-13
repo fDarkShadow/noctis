@@ -1033,6 +1033,7 @@ group "default" {
     "hastymail-4541-mock",
     "hastymail-4542-mock",
     "helpcenterlive-mock",
+    "helpdesk-knowledgebase-xss-mock",
     "helpdezk-logo-upload-mock",
     "herberlin-bremsserver-mock",
     "hesk-5287-mock",
@@ -12583,6 +12584,15 @@ target "helpcenterlive-mock" {
   context    = "../docker/helpcenterlive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/helpcenterlive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "helpdesk-knowledgebase-xss-mock" {
+  name       = "helpdesk-knowledgebase-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/helpdesk-knowledgebase-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/helpdesk-knowledgebase-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
