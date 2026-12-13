@@ -1102,6 +1102,7 @@ group "default" {
     "manageengine-mock",
     "manageengine-netflow-mock",
     "manageengine-sdp-2757-mock",
+    "manageengine-sdp-domain-mock",
     "manageengine-sdp-fosagent-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
@@ -12227,6 +12228,15 @@ target "manageengine-sdp-2757-mock" {
   context    = "../docker/manageengine-sdp-2757-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-sdp-2757-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-sdp-domain-mock" {
+  name       = "manageengine-sdp-domain-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-sdp-domain-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-sdp-domain-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
