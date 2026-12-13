@@ -1,0 +1,10 @@
+---
+- name: "typo3-scripts-download-path-traversal — TYPO3 fileadmin download.php path directory traversal"
+  hosts: typo3_scripts_download
+  gather_facts: false
+  vars:
+    cve_id: "typo3-scripts-download-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/typo3/typo3-scripts-download-path-traversal.yaml"
+  roles:
+    - common_docker

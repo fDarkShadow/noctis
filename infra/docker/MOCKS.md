@@ -8206,6 +8206,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
 
+## typo3-scripts-download-mock
+- typo3/typo3-scripts-download-path-traversal
+
 ## typo3-translations-mock
 - typo3/typo3-translations-php-file-disclosure
 
