@@ -1,0 +1,10 @@
+---
+- name: "count-per-day-ajax-vulnerable-release — Count per Day plugin ajax.php"
+  hosts: wp_count_per_day_ajax
+  gather_facts: false
+  vars:
+    cve_id: "count-per-day-ajax-vulnerable-release"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/count-per-day-ajax-vulnerable-release.yaml"
+  roles:
+    - common_docker

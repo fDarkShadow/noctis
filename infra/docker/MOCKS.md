@@ -7077,6 +7077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-conversionninja-4017-mock
 - wordpress/CVE-2014-4017
 
+## wp-count-per-day-mock
+- wordpress/count-per-day-ajax-vulnerable-release
+
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
 

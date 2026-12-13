@@ -1,0 +1,97 @@
+# WordPress Count per Day plugin <= 3.2.5 — ajax.php (multiple vulnerabilities, no CVE)
+#
+# ajax.php of Count per Day up to 3.2.5 answers an unsigned count request with an EMPTY 403 page
+# (`header("HTTP/1.0 403 Forbidden"); die();`) and runs eval() on values of the count loop; release 3.2.6
+# removed the eval calls and made the same refusal print "wrong request". The reference check only looks for the
+# PHP notice "Undefined index: f in ajax.php", which every release of the file prints when display_errors is on
+# (the line `if ( $_GET['f'] == 'count' )` was never fixed), so it also reports the fixed releases.
+#
+# Detection (QoD 70, read-only), per WordPress location (web root, /wordpress, /blog, /wp):
+#   1. GET <dir>/wp-content/plugins/count-per-day/ajax.php?f=count must answer 403 with an empty body (the
+#      vulnerable releases' refusal; fixed releases print "wrong request").
+#   2. Control: the same request on a plugin folder that cannot exist must not answer 403 with an empty body,
+#      so servers that refuse every plugin URL with an empty page are not reported.
+# Improvement over the NVT: separates vulnerable from fixed releases and works with display_errors off.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_wordpress_count_per_day_plugin_mult_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.803430).
+uid: 67a927c8-eec6-4926-8b0b-a257a9735b8f
+name: "WordPress Count per Day plugin <= 3.2.5 ajax.php multiple vulnerabilities"
+description: |
+  Versions 3.2.5 and earlier of the Count per Day plugin for WordPress ship an ajax.php that evaluates values
+  of its counting loop and are affected by several vulnerabilities. Releases from 3.2.6 print "wrong request"
+  when this file refuses a request; the vulnerable releases answer with an empty 403 page.
+
+  Under the web root and the common WordPress folders, this check requests the plugin's ajax.php with f=count
+  and no signed time and reports a plugin that answers 403 with an empty body. The same request on a plugin
+  folder that does not exist must not give that answer, so servers that refuse every plugin URL are not
+  reported. The requests only read.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, plugin, count-per-day, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://wordpress.org/plugins/count-per-day/"
+  # OpenVAS/Greenbone NASL 2013/gb_wordpress_count_per_day_plugin_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: {status: 0, body: null}
+    loop:
+      var: wdir
+      over: ["", "/wordpress", "/blog", "/wp"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{wdir}}/wp-content/plugins/count-per-day/ajax.php?f=count"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: hit
+
+  - id: control
+    action: http_request
+    condition: 'hit.status == 403 && type_of(hit.body) == "string" && ereg("^\\s*$", hit.body)'
+    method: GET
+    port: "{{port}}"
+    path: "{{wdir}}/wp-content/plugins/noctis-absent-{{oob_token}}/ajax.php?f=count"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let hb = if type_of(hit.body) == "string" { hit.body } else { "x" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: hit.status == 403 && ereg("^\\s*$", hb) && ctl.status > 0 && !(ctl.status == 403 && ereg("^\\s*$", cb)) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WordPress Count per Day plugin <= 3.2.5 ajax.php multiple vulnerabilities"
+        description: "The plugin's ajax.php answered the unsigned count request with an empty 403 page, as releases up to 3.2.5 do; releases from 3.2.6 print \"wrong request\". A request to a plugin folder that does not exist did not give that answer. Those releases evaluate values in the counting loop and carry several vulnerabilities."
+        remediation: "Update the Count per Day plugin to the latest release."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{wdir}}/wp-content/plugins/count-per-day/ajax.php?f=count returned an empty 403 page; the absent-plugin control did not"
+      stop: true
