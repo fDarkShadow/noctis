@@ -2239,6 +2239,7 @@ group "default" {
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
     "vbulletin-forumrunner-mock",
+    "vbulletin-search-sqli-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
@@ -22585,6 +22586,15 @@ target "vbulletin-forumrunner-mock" {
   context    = "../docker/vbulletin-forumrunner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-forumrunner-mock:${variant}"]
+}
+
+target "vbulletin-search-sqli-mock" {
+  name       = "vbulletin-search-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-search-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-search-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vbulletin-widget-mock" {

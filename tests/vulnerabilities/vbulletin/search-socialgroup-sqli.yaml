@@ -1,0 +1,115 @@
+# vBulletin 4.0.x - 4.1.3 — SQL injection in the search UI (messagegroupid[] of a social-group message search)
+#
+# search.php?search_type=1 of vBulletin 4 inserts the messagegroupid[0] value of a social-group message search into
+# a MySQL query without escaping, so a single quote makes the forum print its "Database error" page with the
+# "MySQL Error" line. No CVE.
+#
+# Detection (QoD 75): index.php must carry "vBulletin" (the gate), then POST <dir>/search.php?search_type=1 with
+# messagegroupid[0]=' must return both "Database error" and "MySQL Error". A control POST with messagegroupid[0]=1
+# must NOT carry them, which rules out pages that always print a database error; an unanswered control
+# withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_vbulletin_search_mult_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the well-formed-value control.
+uid: 23dbc820-084e-41f7-87fb-22ad74baf351
+name: "vBulletin 4 search messagegroupid SQL injection"
+description: |
+  Detects the SQL injection in the social-group message search of vBulletin 4.0.x through 4.1.3.
+
+  The test checks that index.php is a vBulletin page, then posts a social-group message search to search.php with
+  messagegroupid[0] set to a single quote and reports the finding when the reply carries the forum's "Database
+  error" page with a "MySQL Error" line. A control search with messagegroupid[0]=1 must not carry them, which
+  rules out pages that always print a database error. Nothing is read from the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [vbulletin, php, sqli, mysql, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/forum", "/vb"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/search.php?search_type=1"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "query=VT+SQL+Injection&titleonly=0&searchuser=&starteronly=0&searchdate=0&beforeafter=after&sortby=dateline&order=descending&showposts=1&saveprefs=1&dosearch=Search+Now&s=&securitytoken=&searchfromtype=vBForum%3ASocialGroupMessage&do=process&contenttypeid=5&messagegroupid%5B0%5D=%27"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && stridx(base.body, "vBulletin") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/search.php?search_type=1"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "query=VT+SQL+Injection&titleonly=0&searchuser=&starteronly=0&searchdate=0&beforeafter=after&sortby=dateline&order=descending&showposts=1&saveprefs=1&dosearch=Search+Now&s=&securitytoken=&searchfromtype=vBForum%3ASocialGroupMessage&do=process&contenttypeid=5&messagegroupid%5B0%5D=1"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && stridx(inj.body, "Database error") >= 0 && stridx(inj.body, "MySQL Error") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = "Database error";
+      #{ ok: stridx(inj.body, m) >= 0 && stridx(inj.body, "MySQL Error") >= 0 && stridx(ctl.body, m) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "vBulletin 4 search messagegroupid SQL injection"
+        description: "A single quote in messagegroupid[0] of a social-group message search made vBulletin print its Database error page with a MySQL Error line, while the value 1 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read or change the database."
+        remediation: "Upgrade vBulletin to a release newer than 4.1.3 (or apply the vendor patch for the search UI), or restrict access to a trusted network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{adir}}/search.php?search_type=1 with messagegroupid[0]=' on port {{port}} returned a Database error page with a MySQL Error line; messagegroupid[0]=1 did not"
+      stop: true
