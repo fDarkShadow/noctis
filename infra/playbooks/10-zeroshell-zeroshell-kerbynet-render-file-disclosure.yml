@@ -1,0 +1,10 @@
+---
+- name: "zeroshell-kerbynet-render-file-disclosure — ZeroShell kerbynet Render file disclosure"
+  hosts: zeroshell_render_lfi
+  gather_facts: false
+  vars:
+    cve_id: "zeroshell-kerbynet-render-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zeroshell/zeroshell-kerbynet-render-file-disclosure.yaml"
+  roles:
+    - common_docker
