@@ -2164,6 +2164,7 @@ group "default" {
     "silex-usb-web-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
+    "simple-filemanager-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
     "simple-webserver-mock",
@@ -22244,6 +22245,15 @@ target "simple-ads-manager-mock" {
   context    = "../docker/simple-ads-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-ads-manager-mock:${variant}"]
+}
+
+target "simple-filemanager-mock" {
+  name       = "simple-filemanager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-filemanager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "simple-invoices-4932-mock" {
