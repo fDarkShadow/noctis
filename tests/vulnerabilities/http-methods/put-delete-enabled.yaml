@@ -9,7 +9,7 @@
 #      the request path is discarded; an unanswered control skips the directory).
 #   2. PUT the file with the body "NOCTIS-PUT-<random>" (a text line, no script).
 #   3. GET the file again: a 200 reply holding the marker proves the upload.
-#   4. DELETE the file to clean up, whatever the result of step 3 was; a follow-up GET records whether DELETE worked.
+#   4. DELETE the file to clean up, whatever the result of step 3 was.
 #
 # Ported from OpenVAS/Greenbone NVT pre2008/http_methods.nasl (GPL-2.0-only).
 # Improvements over the NVT: a random marker and path control, and a guaranteed clean-up DELETE.
