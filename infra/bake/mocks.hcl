@@ -2665,6 +2665,7 @@ group "default" {
     "vmware-nsx-default-credentials-mock",
     "vnc-mock",
     "voipnow-mock",
+    "vordel-traversal-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
     "vsftpd-mock",
@@ -26893,6 +26894,15 @@ target "voipnow-mock" {
   context    = "../docker/voipnow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/voipnow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vordel-traversal-mock" {
+  name       = "vordel-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vordel-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vordel-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
