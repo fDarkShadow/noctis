@@ -6797,6 +6797,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rusersd-mock
 - nfs-utils/CVE-1999-0626
 
+## s40-cms-xss-mock
+- s40-cms/search-field-xss
+
 ## safenet-sas-owa-mock
 - safenet-sas/CVE-2014-5359
 
