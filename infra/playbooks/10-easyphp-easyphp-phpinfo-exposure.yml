@@ -1,0 +1,10 @@
+---
+- name: "easyphp-phpinfo-exposure — EasyPHP phpinfo.php exposure"
+  hosts: easyphp_phpinfo_exposure
+  gather_facts: false
+  vars:
+    cve_id: "easyphp-phpinfo-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/easyphp/easyphp-phpinfo-exposure.yaml"
+  roles:
+    - common_docker
