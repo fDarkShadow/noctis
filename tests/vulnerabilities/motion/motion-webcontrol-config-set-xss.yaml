@@ -1,0 +1,106 @@
+# Motion (motion-project) 3.2.12 webcontrol config/set process_id_file reflected XSS (no CVE)
+#
+# The Motion web control interface (default port 8080) prints the value set through /0/config/set into its answer
+# without encoding it, so /0/config/set?process_id_file=</li><script>alert('<marker>')</script><li> puts the script into
+# the reply.
+#
+# Detection (QoD 75): the start page must show ">Motion" and ">All<", and the request of the NVT with a random marker in
+# the alert must return HTTP 200 with the script unescaped next to ">process_id_file". Control: the same payload on a
+# camera path that does not exist must not be reflected, so servers that echo every URL are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_motion_cam_video_sig_mon_mult_vuln.nasl (GPL-2.0-only). Improvement over
+# the NVT: random marker instead of document.cookie and echo-everything control. Only the XSS the NVT tests is covered.
+uid: 72e89db2-6337-4015-bc54-30f0cdec5f15
+name: "Motion web control config/set process_id_file reflected cross-site scripting"
+description: |
+  The web control interface of Motion 3.2.12 prints the value passed to /0/config/set into its page without encoding
+  it, which lets an attacker run script in the browser of a user who follows a crafted link.
+
+  This check opens the start page of the Motion web control (default port 8080) to recognise it, then requests
+  /0/config/set with process_id_file set to a script element carrying a random marker. It reports the application when
+  that script comes back unescaped. The same payload on a camera number that does not exist must not be reflected, so
+  servers that echo every URL are not reported.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [motion, webcam, xss, reflected]
+services: [http, https]
+ports: [8080]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ tok: t, inj: "</li><script>alert('" + t + "')</script><li>", ctl: "noctis" + rand_hex(4) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "page.status == 200 && stridx(page.body, \">Motion\") >= 0 && stridx(page.body, \">All<\") >= 0"
+    send: "GET /0/config/set?process_id_file={{g.inj}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let motion = page.status == 200 && stridx(pb, ">Motion") >= 0 && stridx(pb, ">All<") >= 0;
+      #{ ok: motion && r.connected && ereg("^HTTP/1\\.[01] 200", b) && stridx(b, g.inj) >= 0 && stridx(b, ">process_id_file") >= 0 }
+    store_as: m
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "m.ok"
+    send: "GET /{{g.ctl}}/config/set?process_id_file={{g.inj}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      #{ ok: m.ok && ctl.connected && stridx(b, g.inj) < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Motion web control config/set process_id_file reflected cross-site scripting"
+        description: "A script element sent in the process_id_file value of /0/config/set came back unescaped in the answer of the Motion web control, while the same payload on a camera path that does not exist was not reflected."
+        remediation: "Upgrade Motion to a release that encodes the values it prints, and restrict the web control port (8080) to trusted hosts."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /0/config/set?process_id_file= with a script element carrying a random marker returned the script unescaped"
+      stop: true
