@@ -1,0 +1,10 @@
+---
+- name: "joomla-smartformer-2-4-1 — Joomla SmartFormer 2.4.1"
+  hosts: joomla_smartformer
+  gather_facts: false
+  vars:
+    cve_id: "joomla-smartformer-2-4-1"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-smartformer/joomla-smartformer-2-4-1.yaml"
+  roles:
+    - common_docker

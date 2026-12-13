@@ -1365,6 +1365,7 @@ group "default" {
     "joomla-session-rce-mock",
     "joomla-simple-photo-gallery-mock",
     "joomla-simplephotogallery-mock",
+    "joomla-smartformer-mock",
     "joomla-spider-faq-mock",
     "joomla-spider-random-article-mock",
     "joomla-spider-video-player-mock",
@@ -15632,6 +15633,15 @@ target "joomla-simplephotogallery-mock" {
   context    = "../docker/joomla-simplephotogallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-simplephotogallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-smartformer-mock" {
+  name       = "joomla-smartformer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-smartformer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-smartformer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
