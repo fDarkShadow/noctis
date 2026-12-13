@@ -2079,6 +2079,7 @@ group "default" {
     "refbase-mock",
     "regresshion-mock",
     "remotenc-4202-mock",
+    "reolink-ip-camera-default-credentials-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
     "resin-0281-mock",
@@ -21534,6 +21535,15 @@ target "remotenc-4202-mock" {
   context    = "../docker/remotenc-4202-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/remotenc-4202-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "reolink-ip-camera-default-credentials-mock" {
+  name       = "reolink-ip-camera-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reolink-ip-camera-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reolink-ip-camera-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
