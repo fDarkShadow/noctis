@@ -2515,6 +2515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## html5-video-player-4534-mock
 - wordpress/CVE-2014-4534
 
+## httpdx-35006-mock
+- httpdx/httpdx-ftp-multiple-buffer-overflow
+
 ## httpdx-mock
 - httpdx/CVE-2009-3711
 - httpdx/CVE-2009-4769
