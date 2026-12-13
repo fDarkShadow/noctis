@@ -7710,6 +7710,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitex-mock
 - sitex/CVE-2009-1846
 
+## skadate-blogs-xss-mock
+- skadate/blogs-tag-xss
+
 ## skalinks-mock
 - skalinks/CVE-2009-0451
 
