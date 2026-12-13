@@ -1670,6 +1670,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolibarr-sall-sqli-mock
 - dolibarr/CVE-2011-4802
 
+## dolphin-44620-mock
+- dolphin/dolphin-gzip-loader-traversal
+
 ## dolphin-mock
 - dolphin/CVE-2011-3728
 
