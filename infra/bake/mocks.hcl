@@ -1886,6 +1886,7 @@ group "default" {
     "powerportal-mock",
     "powerup-html-mock",
     "ppim-mock",
+    "pppblog-search-xss-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "preprojects-sqli-mock",
@@ -19624,6 +19625,15 @@ target "ppim-mock" {
   context    = "../docker/ppim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ppim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pppblog-search-xss-mock" {
+  name       = "pppblog-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pppblog-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pppblog-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

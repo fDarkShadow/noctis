@@ -2059,6 +2059,7 @@
   "powerportal/CVE-2004-0662.yaml": "7596bf3099e395fc04ee64ae598cf4a6fbc06fe8f98983f94c661710518156b0",
   "powerup-html/CVE-2001-1138.yaml": "4f0bb889fadc7a2104374e4a837106abd789d061c5c49f755c3ec4d57af66744",
   "ppim/CVE-2008-4425.yaml": "8b8ce1e5f74bb3b0109d5eba6148d6b52a4364cf51e439642a31f67c7ed7768c",
+  "pppblog/pppblog-search-q-xss.yaml": "a25ca8fde2f0ec75fd6dc69b7055d66ae16635fbc401e754e1086e52af82a1d9",
   "pragmamx/CVE-2012-2452.yaml": "30606b37ff8748c8a9d20bcf1cf1992de1e8320fb421afb7758d4b1f5dc352be",
   "pragyan-cms/CVE-2015-1471.yaml": "8b2dead2e624f7ce35f3d8ac671a13508d9ee5a22056d04d7a529db3c2f4e5d3",
   "preprojects/page-id-sqli.yaml": "5e5c4636a514f7bbfe457887c299c071168f8186d550e820765123ea745b9ee7",
