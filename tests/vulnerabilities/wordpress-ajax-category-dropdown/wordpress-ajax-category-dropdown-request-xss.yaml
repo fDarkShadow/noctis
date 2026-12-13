@@ -1,0 +1,111 @@
+# WordPress Ajax Category Dropdown plugin 0.1.5 — category_id reflected cross-site scripting
+#
+# The request handler dhat-ajax-cat-dropdown-request.php of the Ajax Category Dropdown plugin prints the
+# category_id parameter inside an HTML attribute without escaping it, so a quote and a closing bracket break out of
+# the attribute and inject markup.
+#
+# Detection (benign, nothing is stored): per WordPress location (web root, /wordpress, /blog), the handler
+# .../ajax-category-dropdown/includes/dhat-ajax-cat-dropdown-request.php?admin&category_id="><b id="noctis<token>">
+# must answer 200 with the inert tag unescaped (an inert random token instead of a script, so nothing can run). A
+# control request through a plugin folder that does not exist must not reflect it, so a server that echoes every
+# query value is not reported. QoD 75 (response analysis). The SQL injection of the advisory is not covered.
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_wordpress_category_dropdown_plugin_xss_n_sql_inj_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.902505, GPL-2.0-only). No CVE is assigned to this issue.
+uid: 73434053-b040-48af-8e39-0bd054281c63
+name: "WordPress Ajax Category Dropdown category_id cross-site scripting"
+description: |
+  The request handler of the WordPress Ajax Category Dropdown plugin prints its category_id parameter without
+  escaping it. Under the web root, /wordpress and /blog the check requests the handler with category_id set to a
+  quote, a closing bracket and an inert, per-run HTML tag, and reports the flaw when the tag comes back as markup.
+  A control request through a plugin folder that does not exist must not reflect the tag. Nothing is stored on the
+  target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, wordpress-plugin, ajax-category-dropdown, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2011/gb_wordpress_category_dropdown_plugin_xss_n_sql_inj_vuln.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/blog"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/wp-content/plugins/ajax-category-dropdown/includes/dhat-ajax-cat-dropdown-request.php?admin&category_id=%22%3E%3Cb%20id%3D%22noctis{{tok}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: probe-check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      if probe.status == 200 && b.contains("\"><b id=\"noctis" + tok + "\">") { "xss" } else { "" }
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/wp-content/plugins/noctis-absent-{{tok}}/includes/dhat-ajax-cat-dropdown-request.php?admin&category_id=%22%3E%3Cb%20id%3D%22noctis{{tok}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'hit == "xss"'
+    store_as: ctrl
+
+  - id: control-check
+    action: script
+    code: |
+      let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      b.contains("noctis" + tok)
+    condition: 'hit == "xss"'
+    store_as: ctrl_hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^xss$"
+    condition: 'ctrl.status > 0 && ctrl_hit == false'
+    on_match:
+      finding:
+        title: "WordPress Ajax Category Dropdown category_id cross-site scripting"
+        description: "The category_id parameter of the Ajax Category Dropdown request handler under {{dir}}/wp-content/plugins is printed without escaping: an inert tag after a quote and closing bracket came back as markup, while a request through an absent plugin folder did not reflect it, so script can be injected the same way."
+        remediation: "Remove or update the Ajax Category Dropdown plugin to a release that escapes category_id."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/wp-content/plugins/ajax-category-dropdown/includes/dhat-ajax-cat-dropdown-request.php?admin&category_id=\"><b id=\"noctis{{tok}}\"> reflected the tag unescaped; the control request did not"
+      stop: true

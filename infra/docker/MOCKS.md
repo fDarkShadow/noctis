@@ -8747,6 +8747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
 
+## wordpress-ajax-category-dropdown-mock
+- wordpress-ajax-category-dropdown/wordpress-ajax-category-dropdown-request-xss
+
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
