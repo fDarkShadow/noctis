@@ -1231,6 +1231,7 @@
   "joomla/joomla-gallery-wd-theme-id-sqli.yaml": "3ee5f548031aebd3c5e007872986c625d8eb389b1ef6c28ef421d94c03ed80e8",
   "joomla/joomla-inneradmission-id-sqli.yaml": "6d1bb5cbb0baecd7ab801b87ad1c919985f08d9bc62b21eb42a331a09fedf19e",
   "joomla/joomla-jomsocial-ajaxuploadavatar-code-execution.yaml": "d7eb510af2769c89512259475ac31891b9ff3173704f37efc507cce7dc9fcd2e",
+  "joomla/joomla-joomshopping-products-module-sql-injection.yaml": "bf6a46e8a255f365718a5709ef22071b182ee7702d1597e0c443e60087057d27",
   "joomla/joomla-lqm-itemid-sqli.yaml": "a720178fcabc1340f7cb47d2e5b2cad4d80c315afa3829a23ac19ff0b8fbe63f",
   "joomla/joomla-machine-itemid-sqli.yaml": "e4b9b3aa1a409a43294946d65f4aa9b507f09c30d4956bc02cd6f41df105e3c6",
   "joomla/joomla-morfeoshow-idm-sqli.yaml": "e31805dc65c765bb98703eec7ab5ec1144d0f6527c25f8a546ebf634fb86b045",

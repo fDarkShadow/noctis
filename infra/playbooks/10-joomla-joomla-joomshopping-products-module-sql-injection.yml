@@ -1,0 +1,10 @@
+---
+- name: "Joomla! JoomShopping products module id SQL injection"
+  hosts: joomla_joomshopping_wfl
+  gather_facts: false
+  vars:
+    cve_id: "joomla-joomshopping-products-module-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-joomshopping-products-module-sql-injection.yaml"
+  roles:
+    - common_docker
