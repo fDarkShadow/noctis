@@ -967,6 +967,7 @@ group "default" {
     "kimai-mock",
     "kiwix-1032-mock",
     "kloxo-mock",
+    "knowledge-builder-mock",
     "kodak-insite-1427-mock",
     "kodi-mock",
     "koha-9446-mock",
@@ -10983,6 +10984,15 @@ target "kloxo-mock" {
   context    = "../docker/kloxo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kloxo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "knowledge-builder-mock" {
+  name       = "knowledge-builder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/knowledge-builder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/knowledge-builder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
