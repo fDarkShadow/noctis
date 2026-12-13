@@ -1,0 +1,10 @@
+---
+- name: "wordpress-silverorchid-search-xss — silverOrchid theme search parameter reflected XSS"
+  hosts: wp_silverorchid_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-silverorchid-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-silverorchid/wordpress-silverorchid-search-xss.yaml"
+  roles:
+    - common_docker
