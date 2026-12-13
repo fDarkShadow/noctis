@@ -1507,6 +1507,7 @@ group "default" {
     "milesight-mock",
     "milw0rm-clone-mock",
     "minalic-encoded-traversal-mock",
+    "mingle-forum-search-xss-mock",
     "mini-httpd-mock",
     "minibb-5673-mock",
     "minibb-mock",
@@ -16589,6 +16590,15 @@ target "minalic-encoded-traversal-mock" {
   context    = "../docker/minalic-encoded-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/minalic-encoded-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mingle-forum-search-xss-mock" {
+  name       = "mingle-forum-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mingle-forum-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mingle-forum-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
