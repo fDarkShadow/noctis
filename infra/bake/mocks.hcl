@@ -2116,6 +2116,7 @@ group "default" {
     "wikiwebhelp-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
+    "wimax-mt711x-mock",
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
@@ -21215,6 +21216,15 @@ target "wikyblog-0754-mock" {
   context    = "../docker/wikyblog-0754-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wikyblog-0754-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wimax-mt711x-mock" {
+  name       = "wimax-mt711x-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wimax-mt711x-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wimax-mt711x-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
