@@ -6998,6 +6998,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## prowiki-id-xss-mock
 - prowiki/prowiki-id-xss
 
+## prtg-login-xss-mock
+- prtg/login-errormsg-xss
+
 ## psnews-1665-mock
 - psnews/CVE-2004-1665
 
