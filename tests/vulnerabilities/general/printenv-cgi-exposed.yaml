@@ -1,0 +1,115 @@
+# printenv CGI script exposed (no CVE)
+#
+# The sample CGI script /cgi-bin/printenv shipped with Apache and other web servers prints the environment of the CGI process (server software, paths, request headers) to any client.
+#
+# Detection (benign, read-only): GET /cgi-bin/printenv must answer 200 with a body
+# that matches (?m)^GATEWAY_INTERFACE="?CGI/, (?m)^SERVER_PROTOCOL="?HTTP/. QoD 75. The body is never copied into the finding.
+#
+# Improvement over the reference check (pre2008/printenv.nasl):
+#   - a control request for an absent file in the same folder must NOT return
+#     those markers, so a server that answers every path alike is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/printenv.nasl (GPL-2.0-only).
+uid: 2b68d6d8-7058-480e-88ad-8a58fdc0ac37
+name: "printenv CGI script exposed"
+description: |
+  Tests web servers for the sample CGI script printenv left installed. The feed requests
+  /cgi-bin/printenv and checks for a 200 reply that lists the CGI environment variables
+  GATEWAY_INTERFACE and SERVER_PROTOCOL, which discloses the server software, local paths
+  and request headers. A control request for an absent script in the same folder must not
+  return those lines, so a server that answers every path alike is not reported. The
+  environment values are never copied into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: ["cgi", "printenv", "exposure", "info-disclosure", "misconfig", "unauthenticated"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ok
+    action: set_var
+    var_name: ok
+    var_value: ""
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: fetch
+    action: http_request
+    method: GET
+    path: "/cgi-bin/printenv"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: marker-0
+    action: match
+    source: resp.body
+    pattern: "(?m)^GATEWAY_INTERFACE=\"?CGI/"
+    condition: "resp.status == 200"
+    store_as: m0
+
+  - id: marker-1
+    action: match
+    source: resp.body
+    pattern: "(?m)^SERVER_PROTOCOL=\"?HTTP/"
+    condition: "resp.status == 200"
+    store_as: m1
+
+  - id: verdict
+    action: script
+    code: |
+      if resp.status == 200 && m0.matched && m1.matched { "yes" } else { "" }
+    store_as: ok
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/cgi-bin/noctis-absent-{{oob_token}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'ok == "yes"'
+    store_as: ctrl
+
+  - id: control-content
+    action: match
+    source: ctrl.body
+    pattern: "(?m)^GATEWAY_INTERFACE=\"?CGI/"
+    condition: 'ok == "yes"'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: report
+    action: match
+    source: ok
+    pattern: "^yes$"
+    condition: "ctrl.status != 0 && ctrl_hit == false"
+    on_match:
+      finding:
+        title: "printenv CGI script exposed"
+        description: "An unauthenticated request for /cgi-bin/printenv returned the CGI environment dump of the sample printenv script (GATEWAY_INTERFACE and SERVER_PROTOCOL variables), while a request for an absent script next to it did not. The dump discloses the server software, local paths and request headers."
+        remediation: "Delete the sample CGI scripts (printenv, test-cgi and others) from the cgi-bin directory of the web server."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /cgi-bin/printenv returned HTTP {{resp.status}} with the expected markers (content not recorded); control for an absent file did not"
+      stop: true

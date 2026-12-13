@@ -1,0 +1,10 @@
+---
+- name: "novell-ncp-anonymous-connection — Novell NCP service accepts anonymous connections"
+  hosts: novell_ncp
+  gather_facts: false
+  vars:
+    cve_id: "novell-ncp-anonymous-connection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/novell-netware/novell-ncp-anonymous-connection.yaml"
+  roles:
+    - common_docker

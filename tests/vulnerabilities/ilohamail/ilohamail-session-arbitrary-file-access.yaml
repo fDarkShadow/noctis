@@ -1,0 +1,94 @@
+# IlohaMail webmail — arbitrary file access through the session parameter of index.php
+#
+# index.php of IlohaMail uses the session parameter as the name of a session file without filtering it, so ../ sequences and a trailing NUL byte make it load any file readable by the web server as session data.
+#
+# Detection (QoD 70, read-only): under /ilohamail, /IlohaMail and the web root, GET /index.php?session=../../README%00
+# with the request line sent verbatim so the ../ sequences reach the server untouched. A vulnerable server accepts
+# the file as a session, so the line following </HEAD> of the reply is no longer the "Session timeout" notice.
+# The same request with a random session name must still show "Session timeout" after </HEAD>, so a server that
+# never produces that notice is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/ilohamail_arbitrary_file_access_via_session.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request with a random session name rules out pages that never time out.
+uid: fa0b2cae-0f9e-4d58-ae6c-4bbbe7485a68
+name: "IlohaMail index.php session parameter arbitrary file access"
+description: |
+  The index.php script of IlohaMail uses its session parameter as a file name without restricting it,
+  which lets a remote user make the application load a file of the server as session data.
+
+  This check requests index.php with a session value that climbs out of the session folder to a README file
+  (terminated by a NUL byte) and reports the issue when the page no longer shows the "Session timeout" notice
+  that follows the head of the page for an unknown session, while a request with a random session name still
+  shows it. Nothing is written to the target.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [ilohamail, webmail, path-traversal]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL pre2008/ilohamail_arbitrary_file_access_via_session.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) }
+
+  - id: init-rd
+    action: set_var
+    var_name: rd
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["/ilohamail", "/IlohaMail", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: read-file
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php?session=../../README%00 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: rd
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php?session={{sc.ctl}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let txt = |r| if r.connected && type_of(r.banner) == "string" { r.banner } else { "" };
+      let nxt = |b| {
+        let m = ereg_replace("(?is)^.*?</head>[^\\n]*\\n", "", b);
+        if m == b { () } else { ereg_replace("(?s)\\n.*$", "", m) }
+      };
+      let a = nxt.call(txt.call(rd));
+      let c = nxt.call(txt.call(ctl));
+      let timed = |l| type_of(l) == "string" && ereg("(?i)Session timeout", l);
+      #{ ok: type_of(a) == "string" && !timed.call(a) && timed.call(c) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IlohaMail index.php session parameter arbitrary file access"
+        description: "A request to index.php with the session parameter climbing to a README file was accepted as a session (the page did not show the Session timeout notice) while a random session name was rejected: any file readable by the web server can be loaded as session data."
+        remediation: "Update IlohaMail to a release that validates the session parameter, or do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/index.php?session=../../README%00 did not return the Session timeout notice that a random session name returns"
+      stop: true

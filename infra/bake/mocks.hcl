@@ -578,6 +578,7 @@ group "default" {
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
+    "delta-ups-daemon-exposed-mock",
     "deluxebb-mock",
     "demium-cms-lfi-mock",
     "deonix-web-templates-mock",
@@ -1103,6 +1104,7 @@ group "default" {
     "ignition-mock",
     "ignition-page-mock",
     "igss-dataserver-mock",
+    "iis-404-fingerprint-mock",
     "iis-global-asa-mock",
     "iis-index-allocation-mock",
     "iis-tilde-mock",
@@ -1113,6 +1115,7 @@ group "default" {
     "ilias-default-credentials-mock",
     "ilohamail-conf-mock",
     "ilohamail-lang-mock",
+    "ilohamail-session-arbitrary-file-access-mock",
     "image-hosting-dpi-mock",
     "imageview-admin-page-lfi-mock",
     "imap-mock",
@@ -1732,6 +1735,7 @@ group "default" {
     "netscaler-default-credentials-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
+    "netscape-perf-mock",
     "netsweeper-mock",
     "netsynt-crd-telnet-mock",
     "nette-mock",
@@ -1768,6 +1772,7 @@ group "default" {
     "novell-groupwise-1195-mock",
     "novell-groupwise-1458-mock",
     "novell-groupwise-mock",
+    "novell-ncp-connection-mock",
     "novell-netbasic-1417-mock",
     "novell-netware-1210-mock",
     "novell-netware-1580-mock",
@@ -1885,6 +1890,7 @@ group "default" {
     "oracle-9ias-0568-mock",
     "oracle-9ias-1217-mock",
     "oracle-9ias-dms-mock",
+    "oracle-9ias-gateway-menu-mock",
     "oracle-9ias-owa-0560-mock",
     "oracle-9ias-plsql-mock",
     "oracle-9ias-portal-mock",
@@ -2191,6 +2197,7 @@ group "default" {
     "presto-pagemanager-mock",
     "pretty-link-mock",
     "primefaces-1000486-mock",
+    "printenv-cgi-exposed-mock",
     "prochatrooms-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
@@ -2691,6 +2698,7 @@ group "default" {
     "traq-plugin-injection-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
+    "trend-scanmail-databases-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
     "trendnet-camera-default-mock",
@@ -8390,6 +8398,15 @@ target "dell-omsa-6272-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "delta-ups-daemon-exposed-mock" {
+  name       = "delta-ups-daemon-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/delta-ups-daemon-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/delta-ups-daemon-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "deluxebb-mock" {
   name       = "deluxebb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13095,6 +13112,15 @@ target "igss-dataserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iis-404-fingerprint-mock" {
+  name       = "iis-404-fingerprint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-404-fingerprint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-404-fingerprint-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iis-global-asa-mock" {
   name       = "iis-global-asa-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13181,6 +13207,15 @@ target "ilohamail-lang-mock" {
   context    = "../docker/ilohamail-lang-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ilohamail-lang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ilohamail-session-arbitrary-file-access-mock" {
+  name       = "ilohamail-session-arbitrary-file-access-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilohamail-session-arbitrary-file-access-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilohamail-session-arbitrary-file-access-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18713,6 +18748,15 @@ target "netscaler-saml-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netscape-perf-mock" {
+  name       = "netscape-perf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscape-perf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscape-perf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netsweeper-mock" {
   name       = "netsweeper-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19033,6 +19077,15 @@ target "novell-groupwise-mock" {
   context    = "../docker/novell-groupwise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-groupwise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-ncp-connection-mock" {
+  name       = "novell-ncp-connection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-ncp-connection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-ncp-connection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20084,6 +20137,15 @@ target "oracle-9ias-dms-mock" {
   context    = "../docker/oracle-9ias-dms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-9ias-dms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-9ias-gateway-menu-mock" {
+  name       = "oracle-9ias-gateway-menu-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-9ias-gateway-menu-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-9ias-gateway-menu-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22825,6 +22887,15 @@ target "primefaces-1000486-mock" {
   context    = "../docker/primefaces-1000486-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/primefaces-1000486-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "printenv-cgi-exposed-mock" {
+  name       = "printenv-cgi-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/printenv-cgi-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/printenv-cgi-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27292,6 +27363,15 @@ target "trend-micro-officescan-mock" {
   context    = "../docker/trend-micro-officescan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-scanmail-databases-mock" {
+  name       = "trend-scanmail-databases-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-scanmail-databases-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-scanmail-databases-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

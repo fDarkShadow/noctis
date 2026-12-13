@@ -1,0 +1,88 @@
+# Delta UPS daemon (TCP 2710) answering without authentication
+#
+# The Delta UPS management daemon listens on TCP 2710 and answers an empty request with its status / modem strings
+# (product name, "NET01", "STS00", "ATZ", "ATDT"). Through it a client reads the operating system type and version,
+# internal network addresses, pager numbers, an encrypted password and the latest event log of the host.
+#
+# Detection (QoD 70, read-only): send a bare newline (then, when nothing comes back, only read the greeting) and
+# require either the product name "DeltaUPS" or at least two of the daemon's protocol strings (NET01, STS00, ATZ,
+# ATDT) in the reply. Nothing is written; the reply is not copied into the finding.
+#
+# Source: Greenbone/OpenVAS NASL pre2008/deltaups_detect.nasl (OID 1.3.6.1.4.1.25623.1.0.10876, GPL-2.0-only). No CVE
+# is assigned. Difference: the NASL reports on any single one of the five strings; this feed needs the product name or
+# two of the protocol strings, so a banner that merely contains "ATZ" is not reported.
+uid: 51da1511-7792-43a7-aef6-e1f87a05bdd8
+name: "Delta UPS daemon exposed"
+description: |
+  The Delta UPS management daemon (TCP port 2710) answers unauthenticated clients and exposes sensitive information:
+  the operating system type and version, internal network addresses, pager numbers, an encrypted password and the
+  latest event log of the machine.
+
+  The test sends a bare newline to the port (and, if nothing comes back, only listens for a greeting) and reports the
+  finding when the reply names DeltaUPS or holds at least two of the daemon's protocol strings. Nothing is written
+  and none of the reply is copied into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [delta-ups, ups, exposure, information-disclosure]
+services: [delta-ups]
+ports: [2710]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: pre2008/deltaups_detect.nasl
+
+steps:
+  - id: init-nl
+    action: set_var
+    var_name: nl
+    var_value: {connected: false, response_hex: ""}
+
+  - id: init-bn
+    action: set_var
+    var_name: bn
+    var_value: {connected: false, banner: ""}
+
+  - id: newline
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 6
+    send_hex: "0a"
+    store_as: nl
+
+  - id: greeting
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 4
+    commands: []
+    store_as: bn
+
+  - id: judge
+    action: script
+    store_as: v
+    code: |
+      let a = if type_of(nl.response_hex) == "string" { nl.response_hex } else { "" };
+      let has = |s| { stridx(a, hexstr(s)) >= 0 };
+      let g = if type_of(bn.banner) == "string" { bn.banner } else { "" };
+      let hasg = |s| { stridx(g, s) >= 0 };
+      let name = has.call("DeltaUPS") || hasg.call("DeltaUPS");
+      let n = 0;
+      for s in ["NET01", "STS00", "ATZ", "ATDT"] { if has.call(s) || hasg.call(s) { n += 1; } }
+      #{ ok: name || n >= 2 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Delta UPS daemon exposed"
+        description: "The service on port {{port}} answered like the Delta UPS management daemon (product name or its protocol strings), which exposes the operating system version, internal addresses, pager numbers, an encrypted password and the event log of the host."
+        remediation: "Block TCP port 2710 from untrusted networks, or disable the Delta UPS daemon if it is not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Port {{port}} answered a bare newline with Delta UPS daemon strings"
+      stop: true
