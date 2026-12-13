@@ -1,0 +1,10 @@
+---
+- name: "Joomla! com_informations component themeid SQL injection"
+  hosts: joomla_informations_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-informations-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-informations-sql-injection.yaml"
+  roles:
+    - common_docker
