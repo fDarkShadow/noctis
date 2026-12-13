@@ -1,0 +1,10 @@
+---
+- name: "joomla-event-booking-date-sqli — Joomla Event Booking weekly calendar date SQL injection"
+  hosts: joomla_event_booking_date_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-event-booking-date-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-event-booking/joomla-event-booking-date-sqli.yaml"
+  roles:
+    - common_docker

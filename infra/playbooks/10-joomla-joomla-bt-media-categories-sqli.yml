@@ -1,0 +1,10 @@
+---
+- name: "joomla-bt-media-categories-sqli — Joomla! BT Media categories SQL injection"
+  hosts: joomla_bt_media_categories_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-bt-media-categories-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-bt-media-categories-sqli.yaml"
+  roles:
+    - common_docker
