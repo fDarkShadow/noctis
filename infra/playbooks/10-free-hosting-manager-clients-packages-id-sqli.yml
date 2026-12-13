@@ -1,0 +1,10 @@
+---
+- name: "Free Hosting Manager clients/packages.php id parameter SQL injection"
+  hosts: fhm_packages_sqli
+  gather_facts: false
+  vars:
+    cve_id: "clients-packages-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/free-hosting-manager/clients-packages-id-sqli.yaml"
+  roles:
+    - common_docker

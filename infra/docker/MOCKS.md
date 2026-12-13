@@ -2087,6 +2087,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## free-directory-script-mock
 - free-directory-script/CVE-2008-6305
 
+## free-hosting-manager-mock
+- free-hosting-manager/clients-packages-id-sqli
+
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
