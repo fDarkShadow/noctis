@@ -1,0 +1,101 @@
+# PQI Air Pen Express router configuration export without authentication (no CVE)
+#
+# /cgi-bin/ExportSettings.sh of the PQI Air Pen Express wireless router returns the whole configuration file
+# (wireless mode, WAN settings, host name, LAN address, MAC address) to anyone, without a login.
+#
+# Detection (QoD 75, read-only):
+#   GET /cgi-bin/ExportSettings.sh answers 200 with the configuration keys staWirelessMode, wanConnectionMode,
+#   HostName, lan_ipaddr and WAN_MAC_ADDR (all of them, as the NVT requires). Control: a script name that cannot exist
+#   in the same folder must not return them, so catch-all servers are not reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/gb_pqi_air_pen_express_mult_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.807536); improvement: nonexistent-path control.
+uid: 7a52f1c8-3d94-4e06-b0a7-e68c21d97f35
+name: "PQI Air Pen Express configuration export without authentication"
+description: |
+  The PQI Air Pen Express wireless router serves its configuration file from /cgi-bin/ExportSettings.sh without
+  asking for a login, which discloses the wireless mode, WAN connection settings, host name, LAN address and MAC
+  address.
+
+  This check requests /cgi-bin/ExportSettings.sh and reports the router when the reply holds the configuration keys
+  staWirelessMode, wanConnectionMode, HostName, lan_ipaddr and WAN_MAC_ADDR. A request for a script that cannot exist
+  must not return them. The requests only read.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [pqi, air-pen, router, exposure, config-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=pqi+air+pen"
+  # OpenVAS/Greenbone NASL 2016/gb_pqi_air_pen_express_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) + ".sh" }
+    store_as: g
+
+  - id: init-exp
+    action: set_var
+    var_name: exp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: export
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/ExportSettings.sh"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: exp
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(exp.body) == "string" { exp.body } else { "" };
+      #{ ok: exp.status == 200 && stridx(b, "staWirelessMode") >= 0 && stridx(b, "wanConnectionMode") >= 0
+            && stridx(b, "HostName") >= 0 && stridx(b, "lan_ipaddr") >= 0 && stridx(b, "WAN_MAC_ADDR") >= 0 }
+    store_as: gt
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/{{g.ctl}}"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: gt.ok && ctl.status > 0 && stridx(c, "staWirelessMode") < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "PQI Air Pen Express configuration export without authentication"
+        description: "/cgi-bin/ExportSettings.sh returned the router configuration without a login, while a script that does not exist did not."
+        remediation: "Restrict the management interface of the router and update its firmware."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /cgi-bin/ExportSettings.sh returned the configuration keys staWirelessMode, wanConnectionMode, HostName, lan_ipaddr and WAN_MAC_ADDR"
+      stop: true
