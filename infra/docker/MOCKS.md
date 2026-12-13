@@ -2030,6 +2030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dns-axfr-mock
 - general/CVE-1999-0532
 
+## dns-cache-snooping-mock
+- general/dns-cache-snooping
+
 ## dns-mock
 - general/dns-open-resolver
 
