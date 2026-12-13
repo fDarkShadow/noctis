@@ -1752,6 +1752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eclipse-help-7271-mock
 - eclipse-ide/CVE-2008-7271
 
+## edgecore-es3526xa-mock
+- edgecore/edgecore-es3526xa-default-credentials
+
 ## edimax-function-script-mock
 - edimax/edimax-function-script-exposure
 
