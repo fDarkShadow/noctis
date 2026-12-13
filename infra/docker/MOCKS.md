@@ -4251,6 +4251,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ldap-mock
 - general/ldap-anonymous-bind
 
+## ldap-ntds-info-mock
+- general/ldap-ntds-info
+
 ## ldap-null-base-mock
 - general/ldap-null-base
 
@@ -7827,6 +7830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## stronghold-mock
 - stronghold/CVE-2001-0868
+
+## stronghold-swish-mock
+- stronghold/stronghold-swish-search-sourcedir-disclosure
 
 ## struts-0094-mock
 - struts/CVE-2014-0094

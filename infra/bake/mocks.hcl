@@ -1370,6 +1370,7 @@ group "default" {
     "laravel-mock",
     "lasernet-cms-sqli-mock",
     "ldap-mock",
+    "ldap-ntds-info-mock",
     "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
@@ -2530,6 +2531,7 @@ group "default" {
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
     "stronghold-mock",
+    "stronghold-swish-mock",
     "struts-0094-mock",
     "struts-0838-mock",
     "struts-1007-mock",
@@ -15499,6 +15501,14 @@ target "ldap-mock" {
   tags       = ["noctis/ldap-mock:${variant}"]
 }
 
+target "ldap-ntds-info-mock" {
+  name       = "ldap-ntds-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ldap-ntds-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ldap-ntds-info-mock:${variant}"]
+}
+
 target "ldap-null-base-mock" {
   name       = "ldap-null-base-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25872,6 +25882,15 @@ target "stronghold-mock" {
   context    = "../docker/stronghold-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/stronghold-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "stronghold-swish-mock" {
+  name       = "stronghold-swish-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stronghold-swish-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stronghold-swish-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
