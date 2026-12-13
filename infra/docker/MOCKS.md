@@ -2240,6 +2240,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freewebshop-mock
 - freewebshop/CVE-2009-2338
 
+## fretsweb-lfi-mock
+- fretsweb/charts-lfi
+
 ## freznoshop-mock
 - freznoshop/freznoshop-product-details-sqli
 
