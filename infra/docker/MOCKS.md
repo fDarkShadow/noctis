@@ -3239,6 +3239,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interactive-story-mock
 - interactive-story/CVE-2001-0804
 
+## interlogix-truvision-mock
+- interlogix-truvision/default-credentials
+
 ## interscan-emanager-mock
 - interscan-viruswall/CVE-2001-0958
 
@@ -5332,6 +5335,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opensis-mock
 - opensis/CVE-2014-8366
+
+## opensite-content-db-driver-lfi-mock
+- opensite/opensite-content-db-driver-lfi
 
 ## opensmtpd-mock
 - opensmtpd/CVE-2020-7247
@@ -7850,6 +7856,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## veeam-mock
 - veeam/CVE-2024-40711
 
+## vegadns-axfr-get-mock
+- vegadns/vegadns-axfr-get-command-injection
+
 ## verax-nms-1350-mock
 - verax-nms/CVE-2013-1350
 
@@ -8949,6 +8958,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
 - zen-cart/CVE-2009-4321
+
+## zen-cart-redirect-goto-open-redirect-mock
+- zen-cart/zen-cart-redirect-goto-open-redirect
 
 ## zen-load-balancer-config-mock
 - zen-load-balancer/zen-load-balancer-config-disclosure

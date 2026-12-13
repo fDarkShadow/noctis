@@ -1039,6 +1039,7 @@ group "default" {
     "intelbras-wrn-mock",
     "intellio-visus-mock",
     "interactive-story-mock",
+    "interlogix-truvision-mock",
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
     "interspire-articlelive-0881-mock",
@@ -1721,6 +1722,7 @@ group "default" {
     "openpresse-mock",
     "openpro-mock",
     "opensis-mock",
+    "opensite-content-db-driver-lfi-mock",
     "opensmtpd-mock",
     "openssl-ccs-mock",
     "openssl-heartbleed-mock",
@@ -2528,6 +2530,7 @@ group "default" {
     "vcms-mock",
     "vdg-security-sense-mock",
     "veeam-mock",
+    "vegadns-axfr-get-mock",
     "verax-nms-1350-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
@@ -2889,6 +2892,7 @@ group "default" {
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
     "zen-cart-mock",
+    "zen-cart-redirect-goto-open-redirect-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
     "zenphoto-mock",
@@ -12231,6 +12235,15 @@ target "interactive-story-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "interlogix-truvision-mock" {
+  name       = "interlogix-truvision-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/interlogix-truvision-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/interlogix-truvision-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "interscan-emanager-mock" {
   name       = "interscan-emanager-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18326,6 +18339,15 @@ target "opensis-mock" {
   context    = "../docker/opensis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opensis-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opensite-content-db-driver-lfi-mock" {
+  name       = "opensite-content-db-driver-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensite-content-db-driver-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensite-content-db-driver-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25546,6 +25568,15 @@ target "veeam-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vegadns-axfr-get-mock" {
+  name       = "vegadns-axfr-get-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vegadns-axfr-get-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vegadns-axfr-get-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "verax-nms-1350-mock" {
   name       = "verax-nms-1350-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28785,6 +28816,15 @@ target "zen-cart-mock" {
   context    = "../docker/zen-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-cart-redirect-goto-open-redirect-mock" {
+  name       = "zen-cart-redirect-goto-open-redirect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-cart-redirect-goto-open-redirect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-cart-redirect-goto-open-redirect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
