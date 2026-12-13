@@ -3186,6 +3186,7 @@
   "wordpress/wordpress-php-speedy-admin-container-rce.yaml": "7cd2acbb6f7fd4073fef7dfdcb652251858630fbac642a1d436bbca6821a40ab",
   "wordpress/wordpress-setup-config-xss.yaml": "74426697e934d35ce1e288d09674b2be5ee1862b79840e5121b3c5c50f9a03be",
   "wordpress/wordpress-store-locator-plus-downloadcsv-sqli.yaml": "ba0acb4ca11102535c815359fd658c51507bdd9b93218438be5843cc74ba1099",
+  "wordpress/wordpress-universal-post-manager-number-xss.yaml": "249ad9844fe7b27618fc154e2bb78d449e14c5860d7464db9fb4b4e440cb7ef0",
   "wordpress/work-the-flow-file-upload-version.yaml": "9070124adbf7a1b76f6fb1937b9fdb8ee6afbe99e463e1ba3a6d8b938ef42452",
   "wordpress/wp-browser-rejector-wppath-local-file-inclusion.yaml": "b269d44a57f02bc1c76cb6932d70f3079f268f9b1d248bb103c21406929bd507",
   "wordpress/wp-business-intelligence-lite-t-sqli.yaml": "3370d4ca7fb9bcfe6999e2b72147b1315fec0734c1308594ebe39d3c661e4c5a",
