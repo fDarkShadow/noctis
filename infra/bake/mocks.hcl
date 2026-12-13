@@ -1945,6 +1945,7 @@ group "default" {
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "seagate-central-mock",
+    "seagate-nas-default-credentials-mock",
     "seagate-personal-cloud-18263-mock",
     "seagull-mock",
     "searchblox-3597-mock",
@@ -20062,6 +20063,15 @@ target "seagate-central-mock" {
   context    = "../docker/seagate-central-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-central-mock:${variant}"]
+}
+
+target "seagate-nas-default-credentials-mock" {
+  name       = "seagate-nas-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-nas-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-nas-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "seagate-personal-cloud-18263-mock" {

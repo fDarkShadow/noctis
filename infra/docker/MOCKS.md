@@ -6055,6 +6055,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagate-central-mock
 - seagate-central/seagate-central-passwordless-root
 
+## seagate-nas-default-credentials-mock
+- seagate-nas/default-credentials
+
 ## seagate-personal-cloud-18263-mock
 - seagate-personal-cloud/CVE-2017-18263
 
