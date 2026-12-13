@@ -2433,6 +2433,7 @@
   "wordpress/CVE-2024-2340.yaml": "bb2642b9c9fe017268563ece1acb6a832e6efd053e7d80b02b54a55468a6b46e",
   "wordpress/is-human-code-injection.yaml": "e150bf9d6649a56a4a1627acbd1edd02753ed84f531fed97aa089bd2000c3458",
   "wordpress/js-multihotel-delete-img-xss.yaml": "49df3e36fb419d264fecf833a604a13646ed78fedd6784d6e19754e105fb1600",
+  "wordpress/wordpress-clockstone-upload.yaml": "789163e3b0b1cf4a74bde684cd3da9884c689ecc294ce73a5ec024e34fa60c71",
   "wordpress/wordpress-multi-vuln-jul09.yaml": "6f4baf2274c7d6da03438ebf702e496f84bb96bd60de4670b0dcc97e531f701a",
   "wordpress/wordpress-setup-config-xss.yaml": "74426697e934d35ce1e288d09674b2be5ee1862b79840e5121b3c5c50f9a03be",
   "wordpress/wp-rb-agency-forcedownload-file-read.yaml": "af1d109fd8cd56caafe29874b122f1eec82d3708215780899532797147fda92c",

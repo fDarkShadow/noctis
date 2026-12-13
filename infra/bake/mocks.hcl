@@ -2139,6 +2139,7 @@ group "default" {
     "wordpress-alipay-4514-mock",
     "wordpress-avada-2340-mock",
     "wordpress-cf7integrations-6445-mock",
+    "wordpress-clockstone-upload-mock",
     "wordpress-cron-22622-mock",
     "wordpress-dirtrav-mock",
     "wordpress-fbpromotions-4528-mock",
@@ -21421,6 +21422,15 @@ target "wordpress-cf7integrations-6445-mock" {
   context    = "../docker/wordpress-cf7integrations-6445-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cf7integrations-6445-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-clockstone-upload-mock" {
+  name       = "wordpress-clockstone-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-clockstone-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-clockstone-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -6667,6 +6667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-cf7integrations-6445-mock
 - wordpress/CVE-2014-6445
 
+## wordpress-clockstone-upload-mock
+- wordpress/wordpress-clockstone-upload
+
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
 
