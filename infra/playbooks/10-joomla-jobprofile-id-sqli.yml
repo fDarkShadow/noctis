@@ -1,0 +1,10 @@
+---
+- name: "jobprofile-id-sqli — Joomla! JobProfile id SQL injection"
+  hosts: jobprofile
+  gather_facts: false
+  vars:
+    cve_id: "jobprofile-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/jobprofile-id-sqli.yaml"
+  roles:
+    - common_docker
