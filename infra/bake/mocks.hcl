@@ -1307,6 +1307,7 @@ group "default" {
     "kajona-4742-mock",
     "kaltura-mock",
     "kanboard-default-credentials-mock",
+    "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
     "kayako-mock",
     "kbpublisher-52252-mock",
@@ -14877,6 +14878,15 @@ target "kanboard-default-credentials-mock" {
   context    = "../docker/kanboard-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kanboard-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kaseya-install-page-mock" {
+  name       = "kaseya-install-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kaseya-install-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kaseya-install-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
