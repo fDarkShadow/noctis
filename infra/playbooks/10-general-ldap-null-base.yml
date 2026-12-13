@@ -1,0 +1,10 @@
+---
+- name: "ldap-null-base — LDAP server allows searches with a null base"
+  hosts: ldap_null_base
+  gather_facts: false
+  vars:
+    cve_id: "ldap-null-base"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/ldap-null-base.yaml"
+  roles:
+    - common_docker
