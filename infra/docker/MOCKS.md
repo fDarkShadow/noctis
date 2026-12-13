@@ -3801,6 +3801,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 
+## mitel-awc-vcs-mock
+- mitel-awc/mitel-awc-vcs-command-execution
+
 ## mldonkey-mock
 - mldonkey/CVE-2009-0753
 

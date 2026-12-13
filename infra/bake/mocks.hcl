@@ -1220,6 +1220,7 @@ group "default" {
     "minishare-mock",
     "miniweb-mock",
     "mirth-connect-mock",
+    "mitel-awc-vcs-mock",
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -13380,6 +13381,15 @@ target "mirth-connect-mock" {
   context    = "../docker/mirth-connect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mirth-connect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mitel-awc-vcs-mock" {
+  name       = "mitel-awc-vcs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mitel-awc-vcs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mitel-awc-vcs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
