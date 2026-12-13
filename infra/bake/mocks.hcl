@@ -383,6 +383,7 @@ group "default" {
     "clanlite-mock",
     "clansphere-100010-mock",
     "claroline-mock",
+    "clearbudget-mock",
     "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
@@ -778,6 +779,7 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "femitter-ftp-mock",
+    "femitter-http-dot-mock",
     "feng-office-5744-mock",
     "feng-office-mock",
     "fex-0869-mock",
@@ -2526,6 +2528,7 @@ group "default" {
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
+    "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
     "uhttp-traversal-mock",
     "ultra-protect-mock",
@@ -6394,6 +6397,15 @@ target "claroline-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "clearbudget-mock" {
+  name       = "clearbudget-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clearbudget-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clearbudget-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "clearsite-mock" {
   name       = "clearsite-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9933,6 +9945,15 @@ target "femitter-ftp-mock" {
   context    = "../docker/femitter-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/femitter-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "femitter-http-dot-mock" {
+  name       = "femitter-http-dot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/femitter-http-dot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/femitter-http-dot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25567,6 +25588,15 @@ target "ubiquiti-unifi-video-default-mock" {
   context    = "../docker/ubiquiti-unifi-video-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ubiquiti-unifi-video-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uebimiau-install-stage-lfi-mock" {
+  name       = "uebimiau-install-stage-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uebimiau-install-stage-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uebimiau-install-stage-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
