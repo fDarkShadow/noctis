@@ -658,6 +658,7 @@ group "default" {
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
+    "facilcms-albums-mock",
     "family-connections-mock",
     "faqmanager-mock",
     "feng-office-5744-mock",
@@ -765,6 +766,7 @@ group "default" {
     "goahead-mock",
     "goanywhere-0669-mock",
     "goanywhere-mock",
+    "golabi-cms-lfi-mock",
     "gollem-3447-mock",
     "google-doc-embedder-4915-mock",
     "goollery-2246-mock",
@@ -1261,6 +1263,7 @@ group "default" {
     "music-daemon-mock",
     "muster-mock",
     "mvnforum-1183-mock",
+    "my-dealer-cms-mock",
     "mybackup-mock",
     "mybb-1840-mock",
     "mybb-4522-mock",
@@ -1726,6 +1729,7 @@ group "default" {
     "quickshare-mock",
     "quicksilver-forums-mock",
     "quixplorer-mock",
+    "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
@@ -8347,6 +8351,15 @@ target "f3site-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "facilcms-albums-mock" {
+  name       = "facilcms-albums-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/facilcms-albums-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/facilcms-albums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "family-connections-mock" {
   name       = "family-connections-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9303,6 +9316,15 @@ target "goanywhere-mock" {
   context    = "../docker/goanywhere-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/goanywhere-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "golabi-cms-lfi-mock" {
+  name       = "golabi-cms-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/golabi-cms-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/golabi-cms-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13732,6 +13754,15 @@ target "mvnforum-1183-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "my-dealer-cms-mock" {
+  name       = "my-dealer-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/my-dealer-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/my-dealer-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybackup-mock" {
   name       = "mybackup-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17887,6 +17918,15 @@ target "quixplorer-mock" {
   context    = "../docker/quixplorer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quixplorer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qwerty-cms-mock" {
+  name       = "qwerty-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qwerty-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qwerty-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
