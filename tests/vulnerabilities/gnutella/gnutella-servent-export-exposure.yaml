@@ -1,0 +1,138 @@
+# Gnutella servent sharing system files (root directory visible through the service)
+#
+# A Gnutella servent that exports the root directory of its host answers searches for system file names (passwd,
+# win.ini) with a QueryHit that lists them, so confidential files may be downloaded by any peer.
+#
+# Detection (read-only, QoD 70): connect, send "GNUTELLA CONNECT/0.4\n\n" and expect "GNUTELLA OK\n\n", then send
+# a Query (type 0x80, TTL 1) for "passwd" and, when that gets no hit, for "win.ini". A QueryHit (type 0x81) that echoes our
+# random message id and reports at least one result shows the servent shares such a file. Control: a Query for a random
+# word on the same connection must not get a hit (rules out servents answering every search). No file is downloaded.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/gnutella_export.nasl (GPL-2.0-only).
+# Improvement over the NVT: it relied on searches listing the root folder; here the proof is a hit for a system file
+# name, with the random-word control.
+uid: c8e3a916-4d72-4b0f-8a15-3f6d9b20e741
+name: "Gnutella servent exports system files"
+description: |
+  Detects a Gnutella servent that shares the root directory of its host, so that system files can be found and downloaded by any peer.
+
+  The check performs the Gnutella 0.4 handshake and sends a search for "passwd", then for "win.ini". A QueryHit that
+  answers the search (same message id) and lists at least one result shows that such a file is shared. A search for
+  a random word on the same connection must not return a hit, which rules out servents that answer every search. Only
+  searches are sent; no file is downloaded.
+cves: []
+severity: medium
+cvss: 5.1
+category: exposure
+confidence_base: 0.30
+tags: [gnutella, p2p, file-sharing, exposure]
+services: [gnutella]
+ports: [6346]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let build = |id, word| {
+        let search = hexstr(word) + "00";
+        id + "80" + "01" + "00" + p32le(strlen(search) / 2 + 2) + "0000" + search
+      };
+      let id1 = rand_hex(16);
+      let id2 = rand_hex(16);
+      let id3 = rand_hex(16);
+      #{ id1: id1, id2: id2, id3: id3,
+         m1: build.call(id1, "passwd"), m2: build.call(id2, "win.ini"), m3: build.call(id3, "noctis" + rand_hex(4)) }
+
+  - id: init-hello
+    action: set_var
+    var_name: hello
+    var_value: {responded: false, response: "", response_hex: ""}
+
+  - id: init-s1
+    action: set_var
+    var_name: s1
+    var_value: {sent: false, responded: false, response_hex: ""}
+
+  - id: init-s2
+    action: set_var
+    var_name: s2
+    var_value: {sent: false, responded: false, response_hex: ""}
+
+  - id: init-s3
+    action: set_var
+    var_name: s3
+    var_value: {sent: false, responded: false, response_hex: ""}
+
+  - id: open
+    action: tcp_open
+    handle: gnu
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 8
+    store_as: gopen
+
+  - id: handshake
+    action: tcp_send
+    handle: gnu
+    send: "GNUTELLA CONNECT/0.4\n\n"
+    condition: "gopen.connected"
+    timeout_secs: 8
+    store_as: hello
+
+  - id: search-passwd
+    action: tcp_send
+    handle: gnu
+    send_hex: "{{q.m1}}"
+    condition: 'type_of(hello.response) == "string" && hello.response.contains("GNUTELLA OK")'
+    timeout_secs: 4
+    store_as: s1
+
+  - id: search-winini
+    action: tcp_send
+    handle: gnu
+    send_hex: "{{q.m2}}"
+    condition: 'type_of(hello.response) == "string" && hello.response.contains("GNUTELLA OK")'
+    timeout_secs: 4
+    store_as: s2
+
+  - id: search-random
+    action: tcp_send
+    handle: gnu
+    send_hex: "{{q.m3}}"
+    condition: 'type_of(hello.response) == "string" && hello.response.contains("GNUTELLA OK")'
+    timeout_secs: 4
+    store_as: s3
+
+  - id: close
+    action: tcp_close
+    handle: gnu
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      // A QueryHit echoes our message id with function id 0x81; the hit count is the first payload byte (23-byte header).
+      let hits = |r, id| {
+        let h = if type_of(r.response_hex) == "string" { r.response_hex } else { "" };
+        let p = stridx(h, id + "81");
+        if p < 0 { 0 } else { u8(substr(h, p + 46, p + 47)) }
+      };
+      let ok = type_of(hello.response) == "string" && hello.response.contains("GNUTELLA OK");
+      ok && s3.sent && hits.call(s3, q.id3) == 0 && (hits.call(s1, q.id1) > 0 || hits.call(s2, q.id2) > 0)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Gnutella servent exports system files"
+        description: "The Gnutella servent on port {{port}} answered a search for a system file name (passwd or win.ini) with a QueryHit, while a search for a random word got none: the root directory of the host appears to be shared."
+        remediation: "Stop sharing the root directory in the Gnutella client, share only a dedicated folder, or remove the client from the server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "A Gnutella search for passwd or win.ini got a QueryHit with results on port {{port}}; a random word did not"

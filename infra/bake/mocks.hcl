@@ -896,6 +896,7 @@ group "default" {
     "glpi-lfi-mock",
     "gnat-tgp-mock",
     "gnew-mock",
+    "gnutella-servent-mock",
     "goahead-1603-mock",
     "goahead-16645-mock",
     "goahead-53155-mock",
@@ -2375,6 +2376,7 @@ group "default" {
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
     "swdesk-signin-mock",
+    "sybase-asa-udp-ping-disclosure-mock",
     "sybase-ase-blank-password-mock",
     "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
@@ -2514,6 +2516,7 @@ group "default" {
     "truc-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
+    "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
     "tvt-dvr-mock",
@@ -10999,6 +11002,15 @@ target "gnew-mock" {
   context    = "../docker/gnew-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gnew-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gnutella-servent-mock" {
+  name       = "gnutella-servent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gnutella-servent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gnutella-servent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24224,6 +24236,14 @@ target "swdesk-signin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sybase-asa-udp-ping-disclosure-mock" {
+  name       = "sybase-asa-udp-ping-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sybase-asa-udp-ping-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sybase-asa-udp-ping-disclosure-mock:${variant}"]
+}
+
 target "sybase-ase-blank-password-mock" {
   name       = "sybase-ase-blank-password-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25467,6 +25487,15 @@ target "tt-web-site-manager-mock" {
   context    = "../docker/tt-web-site-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tt-web-site-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "turnkey-ebook-store-mock" {
+  name       = "turnkey-ebook-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/turnkey-ebook-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/turnkey-ebook-store-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
