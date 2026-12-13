@@ -692,6 +692,7 @@ group "default" {
     "etouch-samepage-mock",
     "event-horizon-mock",
     "everfocus-lfi-mock",
+    "exagrid-default-credentials-mock",
     "exchange-0420-mock",
     "exchange-0660-mock",
     "exchange-34473-mock",
@@ -831,6 +832,7 @@ group "default" {
     "gitlab-password-reset-mock",
     "gitlist-mock",
     "glassfish-0807-mock",
+    "glassfish-default-credentials-mock",
     "glassfish-mock",
     "glfusion-1466-mock",
     "glfusion-mock",
@@ -1256,6 +1258,7 @@ group "default" {
     "magento-mock",
     "magento-xmlrpc-xxe-mock",
     "magicinfo-mock",
+    "magmi-download-file-mock",
     "magmi-mock",
     "magnolia-4621-mock",
     "maian-gallery-mock",
@@ -1942,6 +1945,7 @@ group "default" {
     "raidsonic-nas-mock",
     "rails-3224-mock",
     "rails-mock",
+    "rainloop-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
@@ -1969,6 +1973,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
+    "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
     "roundcube-12641-mock",
@@ -2064,6 +2069,7 @@ group "default" {
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
     "siestta-mock",
+    "silex-usb-telnet-mock",
     "silverstripe-5062-mock",
     "simple-ads-manager-mock",
     "simple-invoices-4932-mock",
@@ -2726,6 +2732,7 @@ group "default" {
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
     "zavio-mock",
+    "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
     "zen-cart-mock",
     "zen-load-balancer-config-mock",
@@ -8964,6 +8971,15 @@ target "everfocus-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "exagrid-default-credentials-mock" {
+  name       = "exagrid-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exagrid-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exagrid-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exchange-0420-mock" {
   name       = "exchange-0420-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10207,6 +10223,15 @@ target "glassfish-0807-mock" {
   context    = "../docker/glassfish-0807-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glassfish-0807-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glassfish-default-credentials-mock" {
+  name       = "glassfish-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glassfish-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glassfish-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14003,6 +14028,15 @@ target "magicinfo-mock" {
   context    = "../docker/magicinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magicinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magmi-download-file-mock" {
+  name       = "magmi-download-file-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magmi-download-file-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magmi-download-file-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20142,6 +20176,15 @@ target "rails-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rainloop-mock" {
+  name       = "rainloop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rainloop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rainloop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raritan-poweriq-mock" {
   name       = "raritan-poweriq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20379,6 +20422,15 @@ target "ritsblog-login-sqli-mock" {
   context    = "../docker/ritsblog-login-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rockmongo-default-credentials-mock" {
+  name       = "rockmongo-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rockmongo-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rockmongo-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21228,6 +21280,14 @@ target "siestta-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siestta-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silex-usb-telnet-mock" {
+  name       = "silex-usb-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silex-usb-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silex-usb-telnet-mock:${variant}"]
 }
 
 target "silverstripe-5062-mock" {
@@ -27161,6 +27221,15 @@ target "zavio-mock" {
   context    = "../docker/zavio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zavio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zebra-printserver-default-credentials-mock" {
+  name       = "zebra-printserver-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zebra-printserver-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zebra-printserver-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

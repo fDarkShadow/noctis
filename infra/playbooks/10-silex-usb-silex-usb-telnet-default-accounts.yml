@@ -1,0 +1,10 @@
+---
+- name: "silex-usb-telnet-default-accounts — Silex USB device server Telnet default accounts"
+  hosts: silex_usb_telnet_default_accounts
+  gather_facts: false
+  vars:
+    cve_id: "silex-usb-telnet-default-accounts"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/silex-usb/silex-usb-telnet-default-accounts.yaml"
+  roles:
+    - common_docker

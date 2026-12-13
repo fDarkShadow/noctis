@@ -2143,6 +2143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
+## exagrid-default-credentials-mock
+- exagrid/default-credentials
+
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
 
@@ -2602,6 +2605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glassfish-0807-mock
 - glassfish/CVE-2011-0807
 - glassfish/CVE-2011-1511
+
+## glassfish-default-credentials-mock
+- glassfish/glassfish-admin-default-credentials
 
 ## glassfish-mock
 - glassfish/CVE-2017-1000028
@@ -3908,6 +3914,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
+
+## magmi-download-file-mock
+- magmi/magmi-download-file-local-file-disclosure
 
 ## magmi-mock
 - magmi/CVE-2015-2067
@@ -6028,6 +6037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rails/CVE-2013-0156
 - rails/CVE-2019-5418
 
+## rainloop-mock
+- rainloop/rainloop-admin-default-credentials
+
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
@@ -6121,6 +6133,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ritsblog-login-sqli-mock
 - ritsblog/ritsblog-login-sqli
+
+## rockmongo-default-credentials-mock
+- rockmongo/rockmongo-default-credentials
 
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
@@ -6418,6 +6433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siestta-mock
 - siestta/CVE-2010-1710
+
+## silex-usb-telnet-mock
+- silex-usb/silex-usb-telnet-default-accounts
 
 ## silverstripe-5062-mock
 - silverstripe/CVE-2015-5063
@@ -8458,6 +8476,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zavio-mock
 - zavio/CVE-2013-2567
+
+## zebra-printserver-default-credentials-mock
+- zebra-printserver/zebra-printserver-default-credentials
 
 ## zebra-printserver-telnet-mock
 - zebra-printserver/zebra-printserver-telnet-default-password
