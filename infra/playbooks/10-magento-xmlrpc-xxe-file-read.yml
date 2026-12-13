@@ -1,0 +1,10 @@
+---
+- name: "Magento XML-RPC API XML external entity file disclosure"
+  hosts: magento_xmlrpc_xxe_file_read
+  gather_facts: false
+  vars:
+    cve_id: "xmlrpc-xxe-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/magento/xmlrpc-xxe-file-read.yaml"
+  roles:
+    - common_docker

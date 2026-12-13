@@ -3685,6 +3685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - magento/CVE-2019-7139
 - magento/CVE-2024-34102
 
+## magento-xmlrpc-xxe-mock
+- magento/xmlrpc-xxe-file-read
+
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
