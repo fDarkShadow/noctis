@@ -1,0 +1,10 @@
+---
+- name: "Joomla! com_jomdirectory component SQL injection"
+  hosts: joomla_jomdirectory_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-jomdirectory-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-jomdirectory-sql-injection.yaml"
+  roles:
+    - common_docker
