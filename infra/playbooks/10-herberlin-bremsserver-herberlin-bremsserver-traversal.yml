@@ -1,5 +1,5 @@
 ---
-- name: "herberlin-bremsserver-traversal — Herberlin Bremsserver overlong-dot directory traversal"
+- name: "herberlin-bremsserver-traversal — Herberlin Bremsserver directory traversal"
   hosts: herberlin_bremsserver_traversal
   gather_facts: false
   vars:

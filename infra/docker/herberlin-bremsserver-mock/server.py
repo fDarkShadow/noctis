@@ -4,7 +4,7 @@
 # HERBERLIN_MODE
 #   vuln    : joins the request path to the document root and resolves "/.."
 #             segments, so the traversal path returns the file.
-#   patched : answers 404 to everything but the front page.
+#   patched : answers 404 to every request.
 #   blanket : returns the same file content for every request.
 #   honeypot: fake passwd / win.ini / boot.ini for any path ENDING in the file name.
 # HERBERLIN_OS windows serves windows/win.ini and boot.ini instead of /etc/passwd.
