@@ -7601,6 +7601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shopplus-mock
 - shopplus/CVE-2001-0992
 
+## shopzilla-search-xss-mock
+- shopzilla/shopzilla-search-xss
+
 ## sicunet-lfi-mock
 - sicunet-access-controller/sicunet-access-controller-file-read
 
