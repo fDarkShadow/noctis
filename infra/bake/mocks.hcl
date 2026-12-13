@@ -1681,6 +1681,7 @@ group "default" {
     "safenet-sentinel-mock",
     "sahana-mock",
     "saltstack-16846-mock",
+    "sambar-default-accounts-mock",
     "sambar-mock",
     "sametime-1038-mock",
     "sami-http-mock",
@@ -17355,6 +17356,15 @@ target "saltstack-16846-mock" {
   context    = "../docker/saltstack-16846-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/saltstack-16846-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sambar-default-accounts-mock" {
+  name       = "sambar-default-accounts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sambar-default-accounts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sambar-default-accounts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
