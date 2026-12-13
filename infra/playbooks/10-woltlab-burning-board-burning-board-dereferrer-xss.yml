@@ -1,0 +1,10 @@
+---
+- name: "burning-board-dereferrer-xss — WoltLab Burning Board dereferrer.php reflected cross-site scripting"
+  hosts: bbdr_xss
+  gather_facts: false
+  vars:
+    cve_id: "burning-board-dereferrer-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/woltlab-burning-board/burning-board-dereferrer-xss.yaml"
+  roles:
+    - common_docker

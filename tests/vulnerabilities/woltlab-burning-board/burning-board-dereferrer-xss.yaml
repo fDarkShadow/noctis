@@ -1,0 +1,97 @@
+# WoltLab Burning Board <= 3.0.5 wcf/acp/dereferrer.php reflected cross-site scripting (no CVE)
+#
+# wcf/acp/dereferrer.php of WoltLab Burning Board prints its url parameter into a link without escaping it, so a
+# javascript: value becomes the href of a clickable link (reflected cross-site scripting).
+#
+# Detection (QoD 75, read-only), for each usual folder (web root, /forum, /board):
+#   GET <dir>/wcf/acp/dereferrer.php?url=javascript:noctis<random>; must answer HTTP 200 with the link
+#   <a href="javascript:noctis<random>;">javascript:noctis<random>;</a>. Control: the same query on a random absent
+#   script of the same directory must not return that link, so a server answering every URL alike is not reported.
+#   The value is a random identifier, never an alert or a real script.
+#
+# Ported from OpenVAS/Greenbone NASL 2009/gb_burning_board_validation_vuln.nasl (GPL-2.0-only);
+# improvements: a random marker instead of alert(document.cookie), an HTTP 200 requirement and a control request.
+uid: 04a1ff2e-536e-49b1-beba-34fd488c7d3d
+name: "WoltLab Burning Board dereferrer.php reflected cross-site scripting"
+description: |
+  The wcf/acp/dereferrer.php script of WoltLab Burning Board 3.0.5 and earlier writes its url parameter into a link
+  without validation, which allows cross-site scripting with a javascript: URL.
+
+  This check requests that script under the web root, /forum and /board with url set to javascript: followed by a
+  random identifier, and reports the issue when the reply is HTTP 200 and holds a link whose href and text are that
+  value. A request to a random absent script of the same directory must not return it. Nothing is written to the
+  target.
+cves: []
+severity: medium
+cvss: 4.3
+category: xss
+confidence_base: 0.30
+tags: [burning-board, woltlab, php, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ val: "javascript:" + m + ";", re: "<a href=.javascript:" + m + ";.>javascript:" + m + ";</a>", ctl: "/wcf/acp/" + m + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: bd
+      over: ["", "/forum", "/board"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{bd}}/wcf/acp/dereferrer.php?url={{g.val}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{bd}}{{g.ctl}}?url={{g.val}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && ereg(g.re, resp.body)'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: resp.status == 200 && ereg(g.re, b) && ctl.status > 0 && !ereg(g.re, c) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WoltLab Burning Board dereferrer.php reflected cross-site scripting"
+        description: "A request to wcf/acp/dereferrer.php with a javascript: URL in the url parameter returned a link carrying that URL as its href, while the same query on an absent script did not: the parameter is reflected unescaped and the page is open to cross-site scripting."
+        remediation: "Upgrade WoltLab Burning Board to a release newer than 3.0.5 and restrict the dereferrer to http and https URLs."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{bd}}/wcf/acp/dereferrer.php?url=javascript:<marker>; returned a link whose href and text are the javascript: value; the absent-script control did not"
+      stop: true

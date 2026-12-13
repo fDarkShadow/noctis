@@ -995,6 +995,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## burden-mock
 - burden/CVE-2013-7137
 
+## burning-board-dereferrer-mock
+- woltlab-burning-board/burning-board-dereferrer-xss
+
 ## busybox-telnet-mock
 - busybox/unprotected-telnet-console
 
