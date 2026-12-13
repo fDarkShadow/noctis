@@ -1029,6 +1029,7 @@ group "default" {
     "joomla-kp-mock",
     "joomla-maianmedia-mock",
     "joomla-mock",
+    "joomla-morfeoshow-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
@@ -11723,6 +11724,15 @@ target "joomla-mock" {
   context    = "../docker/joomla-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-morfeoshow-mock" {
+  name       = "joomla-morfeoshow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-morfeoshow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-morfeoshow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
