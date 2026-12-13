@@ -1,0 +1,105 @@
+# phpMyAdmin 3.4.x before 3.4.0-beta3 — index.php 'db' parameter reflected cross-site scripting
+#
+# Source: OpenVAS/Greenbone NASL 2011/gb_phpmyadmin_db_xss_vuln.nasl.
+# The NASL sends '"--></script><script>alert(/XSS/)</script>; this feed closes the script block
+# with the same characters but injects a harmless random tag instead:
+#   0. Gate: the login page carries phpMyAdmin's pma_username field (site root, /phpmyadmin,
+#      /phpMyAdmin and /pma are tried).
+#   1. GET index.php?db='"--></script><noctis-random> must return that sequence raw. As in the NASL,
+#      a reply where the quote is backslash-escaped (\"--) is a patched release and is ignored.
+uid: 1d8e4b6a-7f23-4c95-a0b1-6e9c2d5f8a37
+name: "phpMyAdmin index.php db parameter reflected XSS"
+description: |
+  phpMyAdmin 3.4.x before 3.4.0 beta 3 writes the db parameter of index.php into an
+  inline script block without escaping it, so a crafted link closes the block and
+  runs script in the context of phpMyAdmin.
+
+  This check first confirms that the page is a phpMyAdmin login page. It then
+  requests index.php with a db value made of a quote, a double quote, dashes, a
+  closing script tag and a random, harmless HTML tag, and confirms the reply
+  repeats that sequence verbatim with the quotes unescaped. Nothing is changed on
+  the server and no script is sent.
+cves: []
+severity: medium
+confidence_base: 0.30
+category: xss
+tags: [phpmyadmin, xss, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.phpmyadmin.net/security/"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(8);
+      #{ seq: "'\"--></script><" + t + ">", enc: "%27%22--%3E%3C%2Fscript%3E%3C" + t + "%3E" }
+    store_as: sc
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+    loop:
+      over: ["", "/phpmyadmin", "/phpMyAdmin", "/pma"]
+      var: base
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: home
+
+  - id: gate
+    action: script
+    code: |
+      let ok = home.status == 200 && type_of(home.body) == "string"
+        && ereg("name=.pma_username.", home.body) && ereg("(?i)phpmyadmin", home.body);
+      #{ ok: ok }
+    store_as: g
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/index.php?db={{sc.enc}}"
+    condition: "g.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let hit = g.ok && probe.status == 200 && type_of(probe.body) == "string"
+        && stridx(probe.body, sc.seq) >= 0
+        && stridx(probe.body, "\\\"--") < 0;
+      #{ hit: hit, found: if hit { "REFLECTED" } else { "" } }
+    store_as: pr
+
+  - id: report
+    action: match
+    source: pr.found
+    pattern: "^REFLECTED$"
+    condition: "pr.hit"
+    on_match:
+      finding:
+        title: "phpMyAdmin index.php db parameter reflected XSS"
+        description: "{{base}}/index.php writes the db parameter unescaped into an inline script block, so injected markup is rendered by the browser."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/index.php?db=<quote sequence + {{sc.seq}}> answered {{probe.status}} containing the sequence verbatim"
+        remediation: "Upgrade phpMyAdmin to 3.4.0 or later."
+      stop: true

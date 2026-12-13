@@ -5490,6 +5490,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netsaro-3692-mock
 - netsaro/CVE-2011-3692
 
+## netsaro-login-xss-mock
+- netsaro/netsaro-login-username-xss
+
 ## netsaro-mock
 - netsaro/CVE-2011-3694
 
@@ -6657,6 +6660,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyadmin-9219-mock
 - phpmyadmin/CVE-2014-9219
 
+## phpmyadmin-db-xss-mock
+- phpmyadmin/index-db-xss
+
 ## phpmyadmin-mock
 - phpmyadmin/CVE-2010-3055
 
@@ -7052,6 +7058,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pyftpd-mock
 - pyftpd/CVE-2010-2073
 
+## qianbo-search-mock
+- qianbo/qianbo-search-xss
+
 ## qianbo-search-xss-mock
 - qianbo/qianbo-search-keyword-xss
 
@@ -7285,6 +7294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rompager-rom0-mock
 - allegro-rompager/rompager-rom-0-config-disclosure
+
+## room-juice-display-xss-mock
+- room-juice/room-juice-display-filename-xss
 
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
@@ -7718,6 +7730,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sitex-mock
 - sitex/CVE-2009-1846
+
+## skadate-blogs-xss-mock
+- skadate/blogs-tag-xss
 
 ## skalinks-mock
 - skalinks/CVE-2009-0451

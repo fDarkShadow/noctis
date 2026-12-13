@@ -1777,6 +1777,7 @@ group "default" {
     "netref-mock",
     "netrisk-mock",
     "netsaro-3692-mock",
+    "netsaro-login-xss-mock",
     "netsaro-mock",
     "netscaler-19781-mock",
     "netscaler-5777-mock",
@@ -2156,6 +2157,7 @@ group "default" {
     "phpmyadmin-5159-mock",
     "phpmyadmin-8669-mock",
     "phpmyadmin-9219-mock",
+    "phpmyadmin-db-xss-mock",
     "phpmyadmin-mock",
     "phpmyagenda-mock",
     "phpmychat-mock",
@@ -2285,6 +2287,7 @@ group "default" {
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
+    "qianbo-search-mock",
     "qianbo-search-xss-mock",
     "qlik-sense-mock",
     "qmtp-open-relay-mock",
@@ -2356,6 +2359,7 @@ group "default" {
     "rockmongo-default-credentials-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
+    "room-juice-display-xss-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
     "roxen-counter-mock",
@@ -2496,6 +2500,7 @@ group "default" {
     "sitescope-1726-mock",
     "sitescope-mgmt-mock",
     "sitex-mock",
+    "skadate-blogs-xss-mock",
     "skalinks-mock",
     "skybox-view-mock",
     "smallftpd-mock",
@@ -19216,6 +19221,15 @@ target "netsaro-3692-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netsaro-login-xss-mock" {
+  name       = "netsaro-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netsaro-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netsaro-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netsaro-mock" {
   name       = "netsaro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22617,6 +22631,15 @@ target "phpmyadmin-9219-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmyadmin-db-xss-mock" {
+  name       = "phpmyadmin-db-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmyadmin-db-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmyadmin-db-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyadmin-mock" {
   name       = "phpmyadmin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23765,6 +23788,15 @@ target "pyftpd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qianbo-search-mock" {
+  name       = "qianbo-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qianbo-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qianbo-search-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qianbo-search-xss-mock" {
   name       = "qianbo-search-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24397,6 +24429,15 @@ target "rompager-rom0-mock" {
   context    = "../docker/rompager-rom0-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rompager-rom0-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "room-juice-display-xss-mock" {
+  name       = "room-juice-display-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/room-juice-display-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/room-juice-display-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25648,6 +25689,15 @@ target "sitex-mock" {
   context    = "../docker/sitex-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitex-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "skadate-blogs-xss-mock" {
+  name       = "skadate-blogs-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/skadate-blogs-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/skadate-blogs-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

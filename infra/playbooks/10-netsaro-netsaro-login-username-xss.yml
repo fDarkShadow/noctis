@@ -1,0 +1,10 @@
+---
+- name: "netsaro-login-username-xss — NetSaro Enterprise Messenger login.nsp username reflected cross-site scripting"
+  hosts: nslx_xss
+  gather_facts: false
+  vars:
+    cve_id: "netsaro-login-username-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netsaro/netsaro-login-username-xss.yaml"
+  roles:
+    - common_docker
