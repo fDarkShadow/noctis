@@ -45,6 +45,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
+## acora-cms-4725-mock
+- acora-cms/CVE-2013-4725
+
 ## acora-cms-mock
 - acora-cms/CVE-2013-4722
 - acora-cms/CVE-2013-4723
@@ -1553,6 +1556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolibarr-mock
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
+
+## dolibarr-sall-sqli-mock
+- dolibarr/CVE-2011-4802
 
 ## dolphin-mock
 - dolphin/CVE-2011-3728
@@ -5263,6 +5269,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## samsung-syncthru-mock
 - samsung-syncthru/CVE-2018-14904
+- samsung-syncthru/CVE-2018-14908
 
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
@@ -5288,6 +5295,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## savant-mock
 - savant/CVE-2000-0521
+
+## sawmill-users-cfg-mock
+- sawmill/sawmill-users-cfg-disclosure
 
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials

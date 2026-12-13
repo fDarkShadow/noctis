@@ -15,6 +15,7 @@ group "default" {
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acidcat-cms-mock",
+    "acora-cms-4725-mock",
     "acora-cms-mock",
     "acti-camera-mock",
     "activdesk-mock",
@@ -500,6 +501,7 @@ group "default" {
     "dokuwiki-2129-mock",
     "dokuwiki-3727-mock",
     "dolibarr-mock",
+    "dolibarr-sall-sqli-mock",
     "dolphin-mock",
     "domoticz-mock",
     "dotclear-3781-mock",
@@ -1694,6 +1696,7 @@ group "default" {
     "saprouter-7093-mock",
     "saurus-cms-1562-mock",
     "savant-mock",
+    "sawmill-users-cfg-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -2457,6 +2460,15 @@ target "acidcat-cms-mock" {
   context    = "../docker/acidcat-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acidcat-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acora-cms-4725-mock" {
+  name       = "acora-cms-4725-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acora-cms-4725-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acora-cms-4725-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6801,6 +6813,15 @@ target "dolibarr-mock" {
   context    = "../docker/dolibarr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolibarr-sall-sqli-mock" {
+  name       = "dolibarr-sall-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolibarr-sall-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolibarr-sall-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17467,6 +17488,15 @@ target "savant-mock" {
   context    = "../docker/savant-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/savant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sawmill-users-cfg-mock" {
+  name       = "sawmill-users-cfg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sawmill-users-cfg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sawmill-users-cfg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
