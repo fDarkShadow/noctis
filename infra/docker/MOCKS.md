@@ -4079,6 +4079,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotuscms-system-lfi-mock
 - lotuscms/lotuscms-system-lfi
 
+## lovecms-modules-install-lfi-mock
+- lovecms/lovecms-modules-install-lfi
+
 ## loxone-crlf-xss-mock
 - loxone/loxone-dev-cfg-version-crlf-xss
 

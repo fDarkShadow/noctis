@@ -1313,6 +1313,7 @@ group "default" {
     "lotuscms-mock",
     "lotuscms-post-mock",
     "lotuscms-system-lfi-mock",
+    "lovecms-modules-install-lfi-mock",
     "loxone-crlf-xss-mock",
     "loxone-default-login-mock",
     "lucee-mock",
@@ -14663,6 +14664,15 @@ target "lotuscms-system-lfi-mock" {
   context    = "../docker/lotuscms-system-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotuscms-system-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lovecms-modules-install-lfi-mock" {
+  name       = "lovecms-modules-install-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lovecms-modules-install-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lovecms-modules-install-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
