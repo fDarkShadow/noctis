@@ -5324,6 +5324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-member-mock
 - mybb/member-uid-sqli
 
+## mybb-member-xss-mock
+- mybb/mybb-member-activate-code-xss
+
 ## mybb-mock
 - mybb/CVE-2011-10018
 

@@ -1724,6 +1724,7 @@ group "default" {
     "mybb-6936-mock",
     "mybb-kingchat-mock",
     "mybb-member-mock",
+    "mybb-member-xss-mock",
     "mybb-mock",
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
@@ -18838,6 +18839,15 @@ target "mybb-member-mock" {
   context    = "../docker/mybb-member-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-member-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-member-xss-mock" {
+  name       = "mybb-member-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-member-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-member-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
