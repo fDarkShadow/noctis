@@ -853,6 +853,7 @@ group "default" {
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
+    "intellio-visus-mock",
     "interactive-story-mock",
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
@@ -9993,6 +9994,15 @@ target "intelbras-wrn-mock" {
   context    = "../docker/intelbras-wrn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-wrn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intellio-visus-mock" {
+  name       = "intellio-visus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intellio-visus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intellio-visus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
