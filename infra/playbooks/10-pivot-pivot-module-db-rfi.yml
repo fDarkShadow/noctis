@@ -1,0 +1,10 @@
+---
+- name: "Pivot module_db.php pivot_path file inclusion"
+  hosts: pivot_module_db_rfi
+  gather_facts: false
+  vars:
+    cve_id: "pivot-module-db-rfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pivot/pivot-module-db-rfi.yaml"
+  roles:
+    - common_docker

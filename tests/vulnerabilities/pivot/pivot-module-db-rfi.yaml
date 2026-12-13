@@ -1,0 +1,96 @@
+# Pivot weblog modules/module_db.php pivot_path file inclusion
+#
+# modules/module_db.php of Pivot builds an include path from the request parameter pivot_path:
+# pivot_path + "modules/module_db_xml.php". A remote URL given as pivot_path is therefore fetched and
+# executed (remote file inclusion).
+#
+# Detection (QoD 75, category file-read, read-only, nothing is executed): GET
+# <dir>/modules/module_db.php?pivot_path=http://<marker host>/ with an unroutable marker host. The include fails
+# and PHP prints the path it tried; the page is reported when it shows <marker URL>modules/module_db_xml.php,
+# which proves that the parameter is used as the prefix of an include path. A control request with a
+# plain relative value must not print it appended, which excludes pages that merely echo the query string.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/pivot_file_inclusion.nasl (GPL-2.0-only).
+uid: 0a47c9d3-61e2-4f58-b3d9-7c25e18a4b6f
+name: "Pivot module_db.php pivot_path file inclusion"
+description: |
+  Requests modules/module_db.php of Pivot (under /pivot and the web root) with pivot_path set to a URL on an
+  unroutable marker host, and reports the page when the PHP error shows the include path built from that URL with
+  /modules/module_db_xml.php appended. A control request with a different value must show its own value appended
+  and not the marker. The marker host is never contacted successfully and nothing is executed.
+cves: []
+severity: high
+category: file-read
+confidence_base: 0.30
+tags: [pivot, php, weblog, rfi, file-inclusion, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://pivotlog.net/"
+  # OpenVAS/Greenbone NASL pre2008/pivot_file_inclusion.nasl (GPL-2.0-only)
+
+steps:
+  - id: init
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/pivot", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: marker
+    action: script
+    code: |
+      #{ host: "noctis-" + rand_hex(6) + ".invalid" }
+    store_as: mk
+
+  - id: get
+    action: http_request
+    method: GET
+    path: "{{dir}}/modules/module_db.php?pivot_path=http://{{mk.host}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/modules/module_db.php?pivot_path=nonexistent-{{mk.host}}"
+    port: "{{port}}"
+    condition: "probe.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let want = "http://" + mk.host + "/modules/module_db_xml.php";
+      #{ ok: probe.status > 0 && stridx(pb, want) >= 0 && stridx(cb, "http://" + mk.host + "/modules/module_db_xml.php") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Pivot module_db.php pivot_path file inclusion"
+        description: "modules/module_db.php of Pivot uses the pivot_path parameter as the prefix of a PHP include path: the error page shows the supplied URL with modules/module_db_xml.php appended, so a remote PHP file can be included and executed."
+        remediation: "Update Pivot, or disable register_globals and allow_url_include, and restrict access to the modules directory."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/modules/module_db.php?pivot_path=http://{{mk.host}}/ on port {{port}} printed the include path {{mk.host}}/modules/module_db_xml.php"
+      stop: true
