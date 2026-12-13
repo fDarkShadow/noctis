@@ -5605,6 +5605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phd-help-desk-mock
 - phd-help-desk/phd-help-desk-login-sqli
 
+## phlymail-lite-mock
+- phlymail/phlymail-lite-derefer-open-redirect
+
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
 
