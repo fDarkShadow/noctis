@@ -774,6 +774,7 @@ group "default" {
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
     "file-replication-pro-lfi-mock",
+    "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
     "finger-mock",
     "firebird-4330-mock",
@@ -9835,6 +9836,15 @@ target "file-replication-pro-lfi-mock" {
   context    = "../docker/file-replication-pro-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/file-replication-pro-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "filecopa-ftp-mock" {
+  name       = "filecopa-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filecopa-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filecopa-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
