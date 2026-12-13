@@ -5091,6 +5091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpalbum-mock
 - phpalbum/phpalbum-cmd-phpinfo
 
+## phpauctions-sqli-mock
+- phpauctions/viewfaqs-cat-sqli
+
 ## phpbazar-mock
 - phpbazar/CVE-2009-4221
 - phpbazar/CVE-2009-4222
