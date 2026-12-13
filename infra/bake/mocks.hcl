@@ -1026,6 +1026,7 @@ group "default" {
     "hp-laserjet-password-mock",
     "hp-laserjet-pro-mock",
     "hp-mpa-mock",
+    "hp-officejet-contacts-mock",
     "hp-ovpi-2410-mock",
     "hp-ovpi-mock",
     "hp-power-manager-mock",
@@ -12375,6 +12376,15 @@ target "hp-mpa-mock" {
   context    = "../docker/hp-mpa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-mpa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-officejet-contacts-mock" {
+  name       = "hp-officejet-contacts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-officejet-contacts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-officejet-contacts-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
