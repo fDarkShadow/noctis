@@ -8707,6 +8707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102
 
+## viart-cms-version-mock
+- viart-shop/viart-cms-3-6-admin-articles-xss
+
 ## viart-shop-lfi-mock
 - viart-shop/viart-shop-admin-header-file-inclusion
 
