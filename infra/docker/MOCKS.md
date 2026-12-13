@@ -95,6 +95,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
+## adaptbb-box-injection-mock
+- adaptbb/adaptbb-profile-box-code-injection
+
 ## adaptcms-mock
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
@@ -411,6 +414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asus/CVE-2015-2676
 - asus/CVE-2021-32030
 
+## asus-rt56u-mock
+- asus/asus-rt56u-nologin-asp
+
 ## asustor-adm-auth-bypass-mock
 - asustor/asustor-adm-auth-bypass
 
@@ -543,6 +549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## barracuda-mock
 - barracuda/CVE-2010-20109
+
+## basilic-diff-mock
+- basilic/basilic-diff-php-command-injection
 
 ## basilix-mock
 - basilix/CVE-2001-1045
@@ -3898,6 +3907,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netiq-access-manager-mock
 - netiq-access-manager/CVE-2014-5216
+- netiq-access-manager/netiq-access-manager-4-0-1-hf3-multiple
 
 ## netiq-pum-mock
 - netiq-pum/CVE-2012-5932
@@ -4071,6 +4081,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nullam-blog/CVE-2009-3664
 - nullam-blog/CVE-2009-3665
 - nullam-blog/CVE-2009-3666
+
+## nuralstorm-webmail-xss-mock
+- nuralstorm-webmail/nuralstorm-webmail-bgcolor-xss
 
 ## nuuo-1338-mock
 - nuuo/CVE-2025-1338
@@ -5272,6 +5285,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## samsung-syncthru-mock
 - samsung-syncthru/CVE-2018-14904
+- samsung-syncthru/CVE-2018-14908
 
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
@@ -5736,6 +5750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ssh-terrapin-mock
 - ssh-terrapin/CVE-2023-48795
+
+## star57-cgi-mock
+- star57/star57-cgi-command-execution
 
 ## statd-mock
 - nfs-utils/rpc-statd-format-string
@@ -6286,6 +6303,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/CVE-2005-2004
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
+
+## urcs-mock
+- urcs/urcs-server-backdoor
 
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719

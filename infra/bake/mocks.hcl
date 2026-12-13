@@ -30,6 +30,7 @@ group "default" {
     "activemq-mock",
     "activemq-web-default-creds-mock",
     "acute-control-panel-mock",
+    "adaptbb-box-injection-mock",
     "adaptcms-mock",
     "admentor-mock",
     "admidio-mock",
@@ -130,6 +131,7 @@ group "default" {
     "asus-1437-mock",
     "asus-4497-mock",
     "asus-mock",
+    "asus-rt56u-mock",
     "asustor-adm-auth-bypass-mock",
     "asustor-mock",
     "atcom-pbx-auth-bypass-mock",
@@ -171,6 +173,7 @@ group "default" {
     "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
+    "basilic-diff-mock",
     "basilix-mock",
     "bblog-mock",
     "beanshell-http-mock",
@@ -1307,6 +1310,7 @@ group "default" {
     "nucom-mock",
     "nuked-klan-mock",
     "nullam-blog-mock",
+    "nuralstorm-webmail-xss-mock",
     "nuuo-1338-mock",
     "nuuo-14933-mock",
     "nuuo-mock",
@@ -1838,6 +1842,7 @@ group "default" {
     "squirrelmail-3090-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
+    "star57-cgi-mock",
     "statd-mock",
     "status2k-mock",
     "sths-mock",
@@ -2012,6 +2017,7 @@ group "default" {
     "unrealircd-mock",
     "upb-2217-mock",
     "upb-mock",
+    "urcs-mock",
     "usvn-4719-mock",
     "v-webmail-mock",
     "vacron-mock",
@@ -2595,6 +2601,15 @@ target "acute-control-panel-mock" {
   context    = "../docker/acute-control-panel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acute-control-panel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adaptbb-box-injection-mock" {
+  name       = "adaptbb-box-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adaptbb-box-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adaptbb-box-injection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -3492,6 +3507,15 @@ target "asus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "asus-rt56u-mock" {
+  name       = "asus-rt56u-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asus-rt56u-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asus-rt56u-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "asustor-adm-auth-bypass-mock" {
   name       = "asustor-adm-auth-bypass-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -3857,6 +3881,15 @@ target "barracuda-mock" {
   context    = "../docker/barracuda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "basilic-diff-mock" {
+  name       = "basilic-diff-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/basilic-diff-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/basilic-diff-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14012,6 +14045,15 @@ target "nullam-blog-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nuralstorm-webmail-xss-mock" {
+  name       = "nuralstorm-webmail-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nuralstorm-webmail-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nuralstorm-webmail-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nuuo-1338-mock" {
   name       = "nuuo-1338-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18757,6 +18799,15 @@ target "ssh-terrapin-mock" {
   tags       = ["noctis/ssh-terrapin-mock:${variant}"]
 }
 
+target "star57-cgi-mock" {
+  name       = "star57-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/star57-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/star57-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "statd-mock" {
   name       = "statd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20312,6 +20363,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "urcs-mock" {
+  name       = "urcs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/urcs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/urcs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
