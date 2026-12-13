@@ -835,6 +835,7 @@ group "default" {
     "facilcms-albums-mock",
     "family-connections-mock",
     "faqmanager-mock",
+    "fckeditor-connectors-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -10734,6 +10735,15 @@ target "faqmanager-mock" {
   context    = "../docker/faqmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/faqmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fckeditor-connectors-mock" {
+  name       = "fckeditor-connectors-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fckeditor-connectors-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fckeditor-connectors-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

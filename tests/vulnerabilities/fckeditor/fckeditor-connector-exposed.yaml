@@ -1,0 +1,127 @@
+# FCKeditor file manager connectors reachable (arbitrary file upload when the connector is not restricted)
+#
+# The file manager of FCKeditor ships connectors for several server languages (PHP, ASP, ASPX, ColdFusion, Lasso, Perl,
+# Python). When one is left enabled without authentication, any visitor can list folders and upload files, including
+# scripts, to the server.
+#
+# Detection (read-only, QoD 70): nothing is uploaded. For the usual FCKeditor folders (/fckeditor, /FCKeditor,
+# /admin/fckeditor) each connector is requested with the harmless GetFolders command; a reply that is the connector
+# XML ("<Connector command=\"GetFolders\" resourceType=\"File\">") shows the unrestricted connector answers. Control:
+# the same request for a random absent file of the same folder and extension must not return that XML. The upload of
+# the original check is deliberately not attempted.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/sw_fckeditor_file_upload.nasl (GPL-2.0-only), as a non-intrusive fingerprint.
+uid: 0e7c3a58-b2d4-4f19-9a60-7d31e8c5b4f2
+name: "FCKeditor file manager connector accessible"
+description: |
+  Detects an FCKeditor file manager connector that is reachable without authentication. Such a connector lets any
+  visitor browse folders and, when uploads are enabled, place files (including scripts) on the web server.
+
+  The check requests the connectors of the usual FCKeditor folders with the harmless GetFolders command and reports a
+  connector when the reply is the connector XML, while a random absent file of the same folder does not return it. No
+  file is uploaded.
+cves: []
+cvss: 4.6
+severity: medium
+category: rce
+confidence_base: 0.30
+tags: [fckeditor, file-upload, connector]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: conn
+      over:
+        - "/fckeditor/editor/filemanager/connectors/php/connector.php"
+        - "/fckeditor/editor/filemanager/connectors/asp/connector.asp"
+        - "/fckeditor/editor/filemanager/connectors/aspx/connector.aspx"
+        - "/fckeditor/editor/filemanager/connectors/cfm/connector.cfm"
+        - "/fckeditor/editor/filemanager/connectors/lasso/connector.lasso"
+        - "/fckeditor/editor/filemanager/connectors/perl/connector.cgi"
+        - "/fckeditor/editor/filemanager/connectors/py/connector.py"
+        - "/FCKeditor/editor/filemanager/connectors/php/connector.php"
+        - "/FCKeditor/editor/filemanager/connectors/asp/connector.asp"
+        - "/FCKeditor/editor/filemanager/connectors/aspx/connector.aspx"
+        - "/FCKeditor/editor/filemanager/connectors/cfm/connector.cfm"
+        - "/FCKeditor/editor/filemanager/connectors/lasso/connector.lasso"
+        - "/FCKeditor/editor/filemanager/connectors/perl/connector.cgi"
+        - "/FCKeditor/editor/filemanager/connectors/py/connector.py"
+        - "/admin/fckeditor/editor/filemanager/connectors/php/connector.php"
+        - "/admin/fckeditor/editor/filemanager/connectors/asp/connector.asp"
+        - "/admin/fckeditor/editor/filemanager/connectors/aspx/connector.aspx"
+        - "/admin/fckeditor/editor/filemanager/connectors/cfm/connector.cfm"
+        - "/admin/fckeditor/editor/filemanager/connectors/lasso/connector.lasso"
+        - "/admin/fckeditor/editor/filemanager/connectors/perl/connector.cgi"
+        - "/admin/fckeditor/editor/filemanager/connectors/py/connector.py"
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: cpath
+    action: script
+    store_as: cp
+    code: |
+      #{ path: str_replace(conn, "connector.", q.name + ".") }
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{conn}}?Command=GetFolders&Type=File&CurrentFolder=%2F"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cp.path}}?Command=GetFolders&Type=File&CurrentFolder=%2F"
+    condition: "res.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let rb = if type_of(res.body) == "string" { res.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      res.status == 200 && ctl.status > 0 && rb.contains("<Connector command=\"GetFolders\" resourceType=\"File\">") && !cb.contains("<Connector command=")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "FCKeditor file manager connector accessible"
+        description: "{{conn}} on port {{port}} answered a GetFolders command without authentication, while a random absent file of the same folder did not. An unrestricted FCKeditor connector lets any visitor list folders and, when uploads are enabled, upload files including scripts."
+        remediation: "Remove the FCKeditor file manager connectors from the web server, or require authentication for them and disable uploads of executable file types."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{conn}}?Command=GetFolders returned the connector XML on port {{port}}; a random absent file did not"
+      stop: true

@@ -2572,6 +2572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## faqmanager-mock
 - faqmanager/CVE-2002-2033
 
+## fckeditor-connectors-mock
+- fckeditor/fckeditor-connector-exposed
+
 ## femitter-ftp-mock
 - femitter-ftp/femitter-ftp-retr-traversal
 
