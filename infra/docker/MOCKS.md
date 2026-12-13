@@ -7677,6 +7677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serendipity-research-sqli-mock
 - serendipity-research/research-display-sqli
 
+## serimux-syslog-xss-mock
+- serimux/syslog-page-xss
+
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
 

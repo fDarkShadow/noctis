@@ -1,0 +1,99 @@
+# Serimux SSH Console Switch — reflected XSS through the PAGE parameter of nti/syslog.asp
+#
+# The web interface of the Serimux SSH Console Switch (nti/syslog.asp) writes the PAGE parameter into the page without
+# encoding, so a value that closes the current tag and opens an iframe with an onload handler is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests):
+#   1. GET /nti/syslog.asp?PAGE=>"<iframe>>"<iframe src=test.source onload=alert(noctis<random>) < (percent-encoded) must
+#      answer 200, show the Serimux settings page (">Syslog Location" and ">Administrative Settings") and contain the
+#      injected iframe with its handler verbatim.
+#   2. Control: the same value sent to a random .asp script of the same directory must NOT be reflected, so servers that
+#      echo the query string of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_serimux_ssh_console_switch_mult_xss_vuln.nasl (GPL-2.0-only).
+# Improvements over the NVT: a random token replaces document.cookie, the injected element must come back unescaped
+# in full, and the control request is added.
+uid: 8e91b96d-7c77-4d0d-86bb-4cc57b5bc5eb
+name: "Serimux SSH Console Switch syslog.asp PAGE reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the PAGE parameter of nti/syslog.asp on the Serimux SSH Console
+  Switch web interface.
+
+  The test requests syslog.asp with a PAGE value that closes the current tag and opens an iframe whose onload handler
+  carries a random token, and reports the vulnerability when the reply is a 200 that shows the Serimux settings page
+  and contains the injected iframe unescaped. A control request sends the same value to a random .asp script; a server
+  that reflects it as well is only echoing the query and is not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [serimux, console-switch, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2016/gb_serimux_ssh_console_switch_mult_xss_vuln.nasl (GPL-2.0-only)
+  - "https://nvd.nist.gov/vuln/search"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<iframe src=test.source onload=alert(" + m + ") <", enc: "%3E%22%3Ciframe%3E%3E%22%3Ciframe%20src=test.source%20onload=alert(" + m + ")%20%3C", ctl: "noctis" + rand_hex(8) + ".asp" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "/nti/syslog.asp?PAGE={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/nti/{{sc.ctl}}?PAGE={{sc.enc}}"
+    port: "{{port}}"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && stridx(resp.body, ">Syslog Location") >= 0 && stridx(resp.body, ">Administrative Settings") >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Serimux SSH Console Switch syslog.asp PAGE reflected XSS"
+        description: "A request to /nti/syslog.asp with a PAGE value that closes the tag and opens an iframe with an onload handler returned the iframe unescaped on a Serimux settings page (the same query sent to a random script was not reflected): the PAGE parameter is written into the page without encoding and is open to cross-site scripting."
+        remediation: "Apply the vendor update for the Serimux SSH Console Switch firmware that encodes the PAGE parameter in syslog.asp, and restrict access to the management interface."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /nti/syslog.asp?PAGE={{sc.enc}} returned the injected iframe unescaped on a Serimux settings page; the same query on a random .asp script did not"
+      stop: true
