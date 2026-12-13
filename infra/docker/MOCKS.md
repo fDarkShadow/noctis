@@ -1709,6 +1709,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-44620-mock
 - dolphin/dolphin-gzip-loader-traversal
 
+## dolphin-getlist-mock
+- dolphin/dolphin-get-list-sqli
+
 ## dolphin-mock
 - dolphin/CVE-2011-3728
 
