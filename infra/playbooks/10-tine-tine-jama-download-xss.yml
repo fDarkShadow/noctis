@@ -1,0 +1,10 @@
+---
+- name: "tine-jama-download-xss — Tine JAMA download.php XSS"
+  hosts: tine_jama_download_xss
+  gather_facts: false
+  vars:
+    cve_id: "tine-jama-download-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tine/tine-jama-download-xss.yaml"
+  roles:
+    - common_docker

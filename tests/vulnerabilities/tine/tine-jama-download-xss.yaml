@@ -1,0 +1,118 @@
+# Tine 2.0 — bundled PHPExcel JAMA docs/download.php path-info reflected XSS (no CVE)
+#
+# library/PHPExcel/PHPExcel/Shared/JAMA/docs/download.php, shipped inside Tine 2.0, prints the path
+# info that follows the script name into the page without encoding.
+#
+# Detection (QoD 75), per location (/tine, web root):
+#   1. Gate: <dir>/index.php answers 200 with a Tine marker ("Tinebase" or a "Tine" HTML comment).
+#   2. <dir>/library/PHPExcel/PHPExcel/Shared/JAMA/docs/download.php/'><noctis-<token>> must come back
+#      with the tag verbatim (quote and angle brackets not encoded).
+#   3. Control: the same path info after an absent script name in that folder must NOT be reflected,
+#      so servers that echo any path are discarded.
+# Read-only: the payload is a harmless random tag, no script is sent.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_tine_50307.nasl (OID 1.3.6.1.4.1.25623.1.0.103325, GPL-2.0-only).
+# Improvement over the NASL: random tag instead of a script, and an echo-server control request.
+uid: f9aad3af-b89a-4d37-a9c8-475e76d8458b
+name: "Tine JAMA download.php path info reflected XSS"
+description: |
+  The PHPExcel library bundled with Tine 2.0 includes a JAMA documentation script, download.php, that
+  prints the path info of the request into the page without HTML encoding, which allows reflected
+  cross-site scripting against users who open a crafted link.
+
+  Under /tine and the web root, this check first requires a Tine page at index.php. It then requests
+  download.php with a path info made of a quote, a closing bracket and a random, harmless HTML tag, and
+  reports the issue when the tag comes back verbatim. The same path info after an absent script name
+  must not be reflected, so a server that echoes every path is not reported. Nothing is stored on the
+  target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [tine, tine20, phpexcel, jama, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/50307"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(8);
+      #{ tag: "'><" + t + ">", enc: "%27%3E%3C" + t + "%3E", miss: "noctis" + rand_hex(6) }
+    store_as: sc
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["/tine", ""]
+      var: dir
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/library/PHPExcel/PHPExcel/Shared/JAMA/docs/download.php/{{sc.enc}}"
+    condition: 'home.status == 200 && type_of(home.body) == "string" && (stridx(home.body, "Tinebase") >= 0 || stridx(home.body, "<!-- Tine") >= 0)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/library/PHPExcel/PHPExcel/Shared/JAMA/docs/{{sc.miss}}.php/{{sc.enc}}"
+    condition: 'probe.status == 200 && type_of(probe.body) == "string" && stridx(probe.body, sc.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let p = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: probe.status == 200 && ctl.status > 0 && stridx(p, sc.tag) >= 0 && stridx(c, sc.tag) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Tine JAMA download.php path info reflected XSS"
+        description: "The path info given to the PHPExcel JAMA download.php script bundled with Tine came back in the page with its quote and angle brackets unescaped, while the same path info after an absent script name did not: the value is inserted into the HTML without encoding, so an attacker can run script in a user's browser by luring them to a crafted link."
+        remediation: "Upgrade Tine to a release that no longer ships the JAMA docs scripts, or delete the library/PHPExcel/PHPExcel/Shared/JAMA/docs folder from the web root."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/library/PHPExcel/PHPExcel/Shared/JAMA/docs/download.php/'><random-tag> reflected the markup unescaped on a Tine installation; the same path info after an absent script was not reflected"
+      stop: true

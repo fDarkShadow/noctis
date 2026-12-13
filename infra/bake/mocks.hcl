@@ -2737,6 +2737,7 @@ group "default" {
     "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
     "timthumb-mock",
+    "tine-jama-xss-mock",
     "tinx-cms-mock",
     "tiny-http-server-mock",
     "tinybb-mock",
@@ -27811,6 +27812,15 @@ target "timthumb-mock" {
   context    = "../docker/timthumb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/timthumb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tine-jama-xss-mock" {
+  name       = "tine-jama-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tine-jama-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tine-jama-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
