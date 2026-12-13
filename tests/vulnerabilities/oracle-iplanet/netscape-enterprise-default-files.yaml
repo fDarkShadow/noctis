@@ -1,0 +1,103 @@
+# Netscape Enterprise Server default documentation files left installed (no CVE)
+#
+# Netscape Enterprise Server installs its administrator guide under /help/contents.htm and /manual/ag/contents.htm.
+# Their presence shows the product and version family, and means the default installation was never cleaned up.
+#
+# Detection (QoD 70, read-only GET requests):
+#   1. GET /help/contents.htm and /manual/ag/contents.htm must answer 200 with "Netscape Enterprise Server
+#      Administrator's Guide", "Enterprise Edition Administrator's Guide" or "Netshare and Web Publisher User's Guide".
+#   2. Control: a random file name in the same folder must not hold those phrases.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/netscape_server_default_files.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.12077); improvement: 200 status requirement and nonexistent-file control.
+uid: f5377ce5-aad2-4e6a-8282-acf0f2b27325
+name: "Netscape Enterprise Server default documentation files accessible"
+description: |
+  The web server serves the default administrator guide of Netscape Enterprise Server. The files show that the
+  default installation was left in place and identify an old, unsupported web server product.
+
+  The test requests /help/contents.htm and /manual/ag/contents.htm and reports the finding when a 200 reply holds the
+  title of a Netscape Enterprise Server guide. A request for a random file name in the same folder must not hold that
+  title.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [netscape, enterprise-server, default-files, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://en.wikipedia.org/wiki/Netscape_Enterprise_Server"
+  # OpenVAS/Greenbone NASL pre2008/netscape_server_default_files.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: f
+      over: ["/help/contents.htm", "/manual/ag/contents.htm"]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: fetch
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{f}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: pat
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let pat = "Netscape Enterprise Server Administrator's Guide|Enterprise Edition Administrator's Guide|Netshare and Web Publisher User's Guide";
+      #{ p: pat, cp: ereg_replace("[^/]+$", "", f) + g.rnd + ".htm", hit: r.status == 200 && ereg(pat, b) }
+    store_as: pt
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{pt.cp}}"
+    condition: "pt.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: c
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      #{ ok: pt.hit && c.status > 0 && !ereg(pt.p, cb) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Netscape Enterprise Server default documentation files accessible"
+        description: "A default documentation file of Netscape Enterprise Server was returned, while a random file name in the same folder did not hold that guide."
+        remediation: "Remove the default documentation from the web root and replace the unsupported web server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{f}} on port {{port}} returned a Netscape Enterprise Server guide"
+      stop: true
