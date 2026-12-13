@@ -896,6 +896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bonza-digital-cart-xss-mock
 - bonza-digital-cart/bonza-digital-cart-searchresults-xss
 
+## booked-scheduler-from-xss-mock
+- booked-scheduler/booked-scheduler-index-from-xss
+
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
