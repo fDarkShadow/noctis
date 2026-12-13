@@ -2204,6 +2204,7 @@ group "default" {
     "s40-cms-xss-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
+    "sahana-accesscontroller-approot-lfi-mock",
     "sahana-mock",
     "sahana-xml-mock",
     "salescart-login-mock",
@@ -22783,6 +22784,15 @@ target "safenet-sentinel-mock" {
   context    = "../docker/safenet-sentinel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/safenet-sentinel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sahana-accesscontroller-approot-lfi-mock" {
+  name       = "sahana-accesscontroller-approot-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sahana-accesscontroller-approot-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sahana-accesscontroller-approot-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

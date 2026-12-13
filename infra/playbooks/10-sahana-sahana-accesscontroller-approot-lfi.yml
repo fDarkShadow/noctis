@@ -1,0 +1,10 @@
+---
+- name: "sahana-accesscontroller-approot-lfi — Sahana approot LFI"
+  hosts: sahana_accesscontroller_approot_lfi
+  gather_facts: false
+  vars:
+    cve_id: "sahana-accesscontroller-approot-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sahana/sahana-accesscontroller-approot-lfi.yaml"
+  roles:
+    - common_docker
