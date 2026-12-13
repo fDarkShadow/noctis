@@ -2196,6 +2196,7 @@ group "default" {
     "pydio-mock",
     "pyftpd-mock",
     "qlik-sense-mock",
+    "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
@@ -22846,6 +22847,15 @@ target "qlik-sense-mock" {
   context    = "../docker/qlik-sense-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qlik-sense-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qmtp-open-relay-mock" {
+  name       = "qmtp-open-relay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qmtp-open-relay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qmtp-open-relay-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

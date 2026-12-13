@@ -1005,6 +1005,7 @@
   "general/pop3-cleartext-auth.yaml": "1703d3d0df8a0a876fb4918d1a5fbeda7fd518027801842b7301bbfadcd64e73",
   "general/postgres-trust-auth.yaml": "99526659f5e88add3c091da39939ea1c8492c603e5a042ade9c70b8ead94c120",
   "general/prometheus-exposed.yaml": "a2abdc30d080f0020040b72fdd6319ed67c655215b860c56b208ce660779ac45",
+  "general/qmtp-open-relay.yaml": "01ac79213ecd38ad54ce16614efe4cfb8739c9b4c13f75926a303e06f05840de",
   "general/redis-unauthenticated.yaml": "6170c58e43f33084ae3c6a2fb923bc17aad88541b3539ecb62bc461017a5e595",
   "general/rsync-anonymous-list.yaml": "7373e8582159b5127526c97da11499a79a94efe2d55226abc2532efae0c1f97f",
   "general/scm-files-accessible-http.yaml": "2bdc3323258714df63f85c89e1690670bee5337ca544e6febfc16051235b63b7",
