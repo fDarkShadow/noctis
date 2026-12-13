@@ -1,0 +1,10 @@
+---
+- name: "joomla-minitek-faqbook-sqli — Joomla Minitek FAQ Book com_faqbook category id SQL injection"
+  hosts: joomla_minitek_faqbook_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-minitek-faqbook-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-minitek-faqbook/joomla-minitek-faqbook-sqli.yaml"
+  roles:
+    - common_docker

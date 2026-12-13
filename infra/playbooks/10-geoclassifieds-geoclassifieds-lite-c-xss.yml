@@ -1,0 +1,10 @@
+---
+- name: "GeoClassifieds Lite index.php c parameter cross-site scripting"
+  hosts: geoclassifieds_xss
+  gather_facts: false
+  vars:
+    cve_id: "geoclassifieds-lite-c-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/geoclassifieds/geoclassifieds-lite-c-xss.yaml"
+  roles:
+    - common_docker
