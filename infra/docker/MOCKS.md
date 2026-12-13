@@ -180,6 +180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aker-6037-mock
 - aker/CVE-2013-6037
 
+## akips-login-mock
+- akips/akips-login-username-command-injection
+
 ## alcasar-hostheader-mock
 - alcasar/host-header-command-injection
 
@@ -2212,6 +2215,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freewebshop-mock
 - freewebshop/CVE-2009-2338
+
+## freznoshop-mock
+- freznoshop/freznoshop-product-details-sqli
 
 ## fritzbox-mock
 - fritzbox/CVE-2014-9727
@@ -5319,6 +5325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
 
+## raidenhttpd-mock
+- raidenhttpd/directory-traversal
+
 ## raidsonic-nas-mock
 - raidsonic-ib-nas/raidsonic-nas-timehandler-rce
 - raidsonic-ib-nas/raidsonic-nas-user-auth-bypass
@@ -5402,6 +5411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## resin-44138-mock
 - resin/CVE-2021-44138
+
+## resin-caucho-status-mock
+- resin/resin-caucho-status-exposed
 
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
@@ -5901,6 +5913,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-web-appliance-mock
 - sophos-web-appliance/CVE-2013-2641
 - sophos-web-appliance/CVE-2013-4983
+
+## sp-client-document-manager-mock
+- wordpress/sp-client-document-manager-email-vendor-xss
 
 ## spamass-milter-mock
 - spamass-milter/CVE-2010-1132

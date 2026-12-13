@@ -1,0 +1,106 @@
+# WordPress SP Projects & Document Manager (sp-client-document-manager) — reflected XSS in admin/ajax.php
+#
+# The email-vendor function of wp-content/plugins/sp-client-document-manager/admin/ajax.php (plugin 2.5.9.6)
+# writes the vendor parameter into the "Files Sent to" message without encoding, which allows reflected
+# cross-site scripting.
+#
+# Detection (QoD 75, read-only): POST function=email-vendor with vendor_email[]=1 (an invalid address, as in the
+# advisory) and vendor=<script>noctis-<token></script>; the 200 reply must carry "Files Sent to" and the tag
+# unescaped. A baseline POST with a plain vendor must not contain the tag. Nothing is stored on the target.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_wordpress_sp_projects_dm_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a random inert marker instead of alert(document.cookie) and a baseline request;
+# several WordPress install directories are tried.
+uid: 0989d46b-216f-4b56-81a4-77e0a0a55d12
+name: "WordPress SP Projects & Document Manager email-vendor reflected XSS"
+description: |
+  Tests the WordPress plugin SP Projects & Document Manager (sp-client-document-manager, version 2.5.9.6) for
+  reflected cross-site scripting in the email-vendor function of its admin/ajax.php.
+
+  Under the usual WordPress locations (web root, /wordpress, /blog, /wp), the feed posts a plain vendor value as a
+  baseline, then a script tag around a random token, and reports the vulnerability when the reply carries the
+  "Files Sent to" message and the tag appears unescaped only in the second reply. Nothing is stored on the target.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [wordpress, wp-plugin, sp-client-document-manager, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2016/gb_wordpress_sp_projects_dm_mult_vuln.nasl (GPL-2.0-only)
+  - "https://wordpress.org/plugins/sp-client-document-manager/"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(6);
+      #{ tok: t, tag: "<script>noctis-" + t + "</script>", enc: "%3Cscript%3Enoctis-" + t + "%3C/script%3E" }
+    store_as: q
+
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/blog", "/wp"]
+      var: wdir
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+
+  - id: baseline
+    action: http_request
+    method: POST
+    path: "{{wdir}}/wp-content/plugins/sp-client-document-manager/admin/ajax.php?function=email-vendor"
+    port: "{{port}}"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "vendor_email[]=1&vendor=noctis-plain"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "{{wdir}}/wp-content/plugins/sp-client-document-manager/admin/ajax.php?function=email-vendor"
+    port: "{{port}}"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "vendor_email[]=1&vendor={{q.enc}}"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && stridx(base.body, "Files Sent to") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(base.body) == "string" { base.body } else { "" };
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      #{ ok: base.status == 200 && xss.status == 200
+            && stridx(b, "Files Sent to") >= 0 && stridx(x, "Files Sent to") >= 0
+            && stridx(b, q.tag) < 0 && stridx(x, q.tag) >= 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress SP Projects & Document Manager email-vendor reflected XSS"
+        description: "The email-vendor function of the SP Projects & Document Manager plugin returned a script tag posted in the vendor parameter unescaped inside its Files Sent to message, while a plain value did not: the parameter is inserted into the HTML without encoding, so an attacker can run script in the browser of a user lured to a crafted form."
+        remediation: "Update the SP Projects & Document Manager plugin to a release newer than 2.5.9.6 that encodes the vendor value, or remove the plugin."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{wdir}}/wp-content/plugins/sp-client-document-manager/admin/ajax.php?function=email-vendor reflected the posted vendor tag unescaped in the Files Sent to message; a plain vendor did not"
+      stop: true
