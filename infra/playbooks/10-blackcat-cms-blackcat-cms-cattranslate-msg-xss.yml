@@ -1,0 +1,10 @@
+---
+- name: "blackcat-cms-cattranslate-msg-xss — BlackCat CMS XSS"
+  hosts: blackcat_cms_cattranslate_msg_xss
+  gather_facts: false
+  vars:
+    cve_id: "blackcat-cms-cattranslate-msg-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/blackcat-cms/blackcat-cms-cattranslate-msg-xss.yaml"
+  roles:
+    - common_docker

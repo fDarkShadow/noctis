@@ -869,6 +869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackboard-newsboard-mock
 - blackboard-newsboard/CVE-2004-1582
 
+## blackcat-cms-cattranslate-msg-xss-mock
+- blackcat-cms/blackcat-cms-cattranslate-msg-xss
+
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 

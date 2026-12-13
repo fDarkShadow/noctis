@@ -279,6 +279,7 @@ group "default" {
     "bizdb-mock",
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
+    "blackcat-cms-cattranslate-msg-xss-mock",
     "blackjumbodog-ftp-mock",
     "blackstratus-logstorm-mock",
     "blindblog-mock",
@@ -5860,6 +5861,15 @@ target "blackboard-newsboard-mock" {
   context    = "../docker/blackboard-newsboard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackboard-newsboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blackcat-cms-cattranslate-msg-xss-mock" {
+  name       = "blackcat-cms-cattranslate-msg-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackcat-cms-cattranslate-msg-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackcat-cms-cattranslate-msg-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -299,6 +299,7 @@
   "bizdb/CVE-2000-0287.yaml": "e993407865b771fd99e502560b55b5c0cdc5ef5f95afd0da91dbe0886cefebaa",
   "blackboard-lc3000/default-telnet-password.yaml": "17ef883f96e030a0f82cc79bca4ee3da30320a1d8533a1b6036f2f27ae6837b0",
   "blackboard-newsboard/CVE-2004-1582.yaml": "8e806a868880ccaa50bea90380bc34bb69ee2929f37dad469eb5439f64c3862c",
+  "blackcat-cms/blackcat-cms-cattranslate-msg-xss.yaml": "989ced30e5d66caad1615806e3b415042d528ea28566924efb900ffec27233c9",
   "blackjumbodog/CVE-2004-1439.yaml": "986bdf0c431234bfa4985c9da598affe00c4dd14d1f63c0bc2cc77a2324cd420",
   "blackstratus/logstorm-hardcoded-credentials.yaml": "2d34516054f4045fe88e329f5ac820c10249999cb6924c771ef63f482c1e47a7",
   "blindblog/blindblog-comment-id-sqli.yaml": "f9aa983ffbac76dc3c980e44d69e1fd5c3863b9783cc0eb2920d3b3a538554fd",
