@@ -1,0 +1,10 @@
+---
+- name: "compactcms-afdrukken-page-xss — CompactCMS afdrukken.php XSS"
+  hosts: compactcms_afdrukken_xss
+  gather_facts: false
+  vars:
+    cve_id: "compactcms-afdrukken-page-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/compactcms/compactcms-afdrukken-page-xss.yaml"
+  roles:
+    - common_docker

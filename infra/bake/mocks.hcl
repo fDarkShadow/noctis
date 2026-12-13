@@ -479,6 +479,7 @@ group "default" {
     "comicshout-mock",
     "community-cms-mock",
     "commvault-mock",
+    "compactcms-afdrukken-xss-mock",
     "compaq-wbem-mock",
     "compaq-web-mgmt-mock",
     "comparison-engine-power-mock",
@@ -7568,6 +7569,15 @@ target "commvault-mock" {
   context    = "../docker/commvault-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/commvault-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "compactcms-afdrukken-xss-mock" {
+  name       = "compactcms-afdrukken-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/compactcms-afdrukken-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/compactcms-afdrukken-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

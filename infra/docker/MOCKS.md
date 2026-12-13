@@ -1485,6 +1485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## commvault-mock
 - commvault/CVE-2025-34028
 
+## compactcms-afdrukken-xss-mock
+- compactcms/compactcms-afdrukken-page-xss
+
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
 

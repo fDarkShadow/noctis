@@ -512,6 +512,7 @@
   "comicshout/CVE-2008-6425.yaml": "31c04c51fd0ffb4e31acd277e8a0bc4d652ad0ae195e9731a244ef692c72027c",
   "community-cms/CVE-2009-4794.yaml": "b6def93eca0e8162e0c7888fdf7792bdcd44ef053d03fc5851a465b3f22246be",
   "commvault/CVE-2025-34028.yaml": "41a349271efe129f634a1acfe1eba534938fb80d87c505d78942ead84a4ba427",
+  "compactcms/compactcms-afdrukken-page-xss.yaml": "6d45f14bd2ebd83bd9a0d078ee4500cacbdf1192cbee04f427ee22753c71489e",
   "compaq-wbem/CVE-2001-0374.yaml": "89039b10afbc5b2f7ed3f26ffc159c71ada0bf51e79a1b921cff55dc3e483955",
   "compaq-wbem/compaq-web-management-default-password.yaml": "0554d64dfbf6d818987df287f8665b272fe77b0b8a5c88123abdec58bfa4d1f3",
   "comparison-engine-power/comparison-engine-power-sqli.yaml": "4337626a906725f34d03db88662a86c26a0fea074f6cfb9efab83157ae23c965",
