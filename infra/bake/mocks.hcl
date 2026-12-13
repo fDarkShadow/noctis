@@ -1979,6 +1979,7 @@ group "default" {
     "piwigo-mock",
     "piwik-backdoor-mock",
     "pixie-cms-mock",
+    "planet-ip-camera-mock",
     "planex-mock",
     "plantvisor-mock",
     "playsms-mock",
@@ -20644,6 +20645,15 @@ target "pixie-cms-mock" {
   context    = "../docker/pixie-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pixie-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "planet-ip-camera-mock" {
+  name       = "planet-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/planet-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/planet-ip-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
