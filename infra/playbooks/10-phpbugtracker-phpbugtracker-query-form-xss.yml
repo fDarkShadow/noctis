@@ -1,0 +1,10 @@
+---
+- name: "phpbugtracker-query-form-xss — phpBugTracker query form XSS"
+  hosts: phpbugtracker_query_form_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpbugtracker-query-form-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpbugtracker/phpbugtracker-query-form-xss.yaml"
+  roles:
+    - common_docker

@@ -6042,6 +6042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpauctions-sqli-mock
 - phpauctions/viewfaqs-cat-sqli
 
+## phpb2b-xss-mock
+- phpb2b/phpb2b-offer-search-xss
+
 ## phpbazar-mock
 - phpbazar/CVE-2009-4221
 - phpbazar/CVE-2009-4222
@@ -6054,6 +6057,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpbugtracker-bug-sqli-mock
 - phpbugtracker/phpbugtracker-bug-vote-bugid-sqli
+
+## phpbugtracker-query-form-xss-mock
+- phpbugtracker/phpbugtracker-query-form-xss
 
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
@@ -6434,6 +6440,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## portainer-noauth-mock
 - portainer/portainer-ui-no-auth
+
+## portix-print-page-lfi-mock
+- portix-cms/portix-print-page-lfi
 
 ## posh-mock
 - posh/CVE-2014-2211
@@ -7413,6 +7422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## stoneware-4352-mock
 - stoneware/CVE-2012-4352
+
+## storecalc-traversal-mock
+- storecalc/storecalc-simple-web-server-traversal
 
 ## stronghold-mock
 - stronghold/CVE-2001-0868

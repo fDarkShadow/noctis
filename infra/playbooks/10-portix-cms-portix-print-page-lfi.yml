@@ -1,0 +1,10 @@
+---
+- name: "portix-print-page-lfi — Portix-CMS print page LFI"
+  hosts: portix_print_page_lfi
+  gather_facts: false
+  vars:
+    cve_id: "portix-print-page-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/portix-cms/portix-print-page-lfi.yaml"
+  roles:
+    - common_docker

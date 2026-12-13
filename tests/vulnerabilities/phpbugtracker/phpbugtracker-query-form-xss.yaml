@@ -1,0 +1,92 @@
+# phpBugTracker 1.0.5 and earlier — reflected cross-site scripting in the form parameter of query.php
+#
+# query.php of phpBugTracker prints the form parameter of its query operation into the page without escaping it, so a
+# value that closes the markup can add a script tag.
+#
+# Detection (QoD 70, read-only): under the web root, /phpbt and /phpbugtracker, GET
+# /query.php?op=doquery&form=1>'><script>alert('noctis<random>')</script> (the source's request, with a random
+# marker) must return a page that carries the script tag unescaped, while the same query on a random script of the
+# same directory must not return it (a server that echoes any URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_phpbugtracker_multiple_xss.nasl (GPL-2.0-only).
+# Improvement over the NASL: the payload carries a random marker and a control request rules out echo servers.
+uid: 9b842936-523f-4339-bc48-010f803a1e43
+name: "phpBugTracker query.php form parameter reflected cross-site scripting"
+description: |
+  The query.php script of phpBugTracker reflects its form parameter into the page without escaping it, which allows
+  cross-site scripting.
+
+  This check requests query.php under the web root, /phpbt and /phpbugtracker with a form value that closes the
+  markup and adds a script tag carrying a random marker. The issue is reported when the reply returns the script tag
+  unescaped, while a control request to a random script of the same directory does not return it. Nothing is
+  written to the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [phpbugtracker, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_phpbugtracker_multiple_xss.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>", enc: "1%3E%27%3E%3Cscript%3Ealert(%27" + m + "%27)%3C/script%3E", ctl: "/" + m + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/phpbt", "/phpbugtracker"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{base}}/query.php?op=doquery&form={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}?op=doquery&form={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 200 && type_of(resp.body) == \"string\" && stridx(resp.body, sc.tag) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "phpBugTracker query.php form parameter reflected cross-site scripting"
+        description: "A request to query.php with a script tag in the form parameter returned the tag unescaped, while the same request to a random script did not: the parameter is reflected and the page is open to cross-site scripting."
+        remediation: "Update phpBugTracker to a release that escapes the form parameter, or do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{base}}/query.php?op=doquery&form=1>'><script>alert('marker')</script> reflected the script tag unescaped"
+      stop: true

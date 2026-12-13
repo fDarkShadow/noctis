@@ -1,0 +1,10 @@
+---
+- name: "phpb2b-offer-search-xss — PHPB2B offer/list.php q reflected XSS"
+  hosts: phpb2b_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpb2b-offer-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpb2b/phpb2b-offer-search-xss.yaml"
+  roles:
+    - common_docker
