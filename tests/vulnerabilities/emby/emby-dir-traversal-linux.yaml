@@ -28,7 +28,6 @@ description: |
   file content is included in the evidence.
 cves: []
 severity: high
-cvss: 7.5
 category: file-read
 confidence_base: 0.30
 tags: [emby, media-server, path-traversal, file-read, unauthenticated]
