@@ -1,0 +1,10 @@
+---
+- name: "vbexperience-sortorder-xss — vBulletin vBExperience sortorder reflected XSS"
+  hosts: vbexperience_sortorder_xss
+  gather_facts: false
+  vars:
+    cve_id: "vbexperience-sortorder-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vbulletin/vbexperience-sortorder-xss.yaml"
+  roles:
+    - common_docker
