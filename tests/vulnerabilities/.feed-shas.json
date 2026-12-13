@@ -2268,6 +2268,7 @@
   "refbase/CVE-2015-6007.yaml": "87630015209069e75094a91bd68e010fb84ed01765f74b342f6831d43443bad3",
   "regresshion/CVE-2024-6387.yaml": "fdd6552add12c76fba8621c1e74be395df6f4bcb7667462520f45cd1c78cd36f",
   "remotenc/remotenc-backdoor-detection.yaml": "b36b61a983673da01add84d87d5d5cf1d9779521f7843611b119be808b3c4f9c",
+  "reolink/reolink-ip-camera-default-credentials.yaml": "e2a0b1a6bd0b8048aa20c944f670728a3ca0d95c74de0fbfe8ea421210e4825a",
   "request-tracker/CVE-2009-3585.yaml": "f78bc00115c9f55b6062ca34a5300fd08adcc8d3e2e0f82e73b2be89c95c3b7a",
   "request-tracker/CVE-2011-0009.yaml": "45b1a12f750e38a159b6746a2cedad8a1c87f2a48829d4c4e93aaf2e19591e47",
   "request-tracker/CVE-2011-1685.yaml": "280af8dc5f0106919fb6df8c634a949e7471379b39252fc34dbbdf51bc788de6",

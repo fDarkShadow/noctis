@@ -6463,6 +6463,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## remotenc-4202-mock
 - remotenc/remotenc-backdoor-detection
 
+## reolink-ip-camera-default-credentials-mock
+- reolink/reolink-ip-camera-default-credentials
+
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-0009
