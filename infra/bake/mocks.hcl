@@ -30,6 +30,7 @@ group "default" {
     "activemq-mock",
     "activemq-web-default-creds-mock",
     "acute-control-panel-mock",
+    "adaptbb-box-injection-mock",
     "adaptcms-mock",
     "admentor-mock",
     "admidio-mock",
@@ -2593,6 +2594,15 @@ target "acute-control-panel-mock" {
   context    = "../docker/acute-control-panel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acute-control-panel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adaptbb-box-injection-mock" {
+  name       = "adaptbb-box-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adaptbb-box-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adaptbb-box-injection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
