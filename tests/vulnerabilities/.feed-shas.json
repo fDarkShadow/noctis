@@ -465,6 +465,7 @@
   "coldfusion/CVE-2023-26360.yaml": "e1619d0ee63d88b39201b225f0c364f03e39c9974315215e26d2d0b25f9c073e",
   "coldfusion/CVE-2024-20767.yaml": "b7486fe068dc7c9b3f9a0de6a0dc8fa672708d9984019157cb8900f210256a66",
   "coldfusion/CVE-2026-48282.yaml": "00dd58e1fed45b5f628e775a37034171f8e1a2c7c501786dea901f33a085e5cb",
+  "coldfusion/coldfusion-formatjdbcurl-path-disclosure.yaml": "2470ce90ca170d8e84ab6ab81fc65d6c057e13ae1d5f6dd050a42136286b09b6",
   "coldusergroup/CVE-2010-4913.yaml": "e6aa215b4b587ce59e89598d8f15b3e2119e7ba942529e464d1b5942c3d11dfc",
   "collabnet-svn-edge/version-4-0-11.yaml": "16fac8bfd3cb9f3804255264d137c915c9606f93b82d685fcf5ae1ad3e874fd8",
   "collabtive/CVE-2010-5284.yaml": "587044e042da1b04dfbbe32824af3fc5538084c14ffa55c0a7f33bf5648657a0",
