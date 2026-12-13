@@ -4440,6 +4440,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## liferay-mock
 - liferay/CVE-2020-7961
 
+## liferay-upload-progress-xss-mock
+- liferay/liferay-upload-progress-poller-xss
+
 ## lightneasy-1937-mock
 - lightneasy/CVE-2009-1937
 
