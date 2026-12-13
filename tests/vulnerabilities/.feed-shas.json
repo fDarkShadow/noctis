@@ -2277,6 +2277,7 @@
   "planet/planet-ip-camera-default-credentials.yaml": "a634e0f52c1dc380f5f943c7665f925c7dcd106ed469580039df139e55ce385d",
   "planex/CVE-2017-12574.yaml": "3963221b3ad50320a9a0d2be035caf7edfe3f86af8587245c1db2871c7ca40d0",
   "plantvisor/CVE-2011-3487.yaml": "4d142d4c03c39a7740b46faae5b64e965a2e9ea6c49b9dc0d42a7529ad11836b",
+  "platform-cgi/platform-cgi-file-disclosure.yaml": "9f527e8377630d54495e2a309ff1bbe440c005ddc04cea0b9f826fcfd97abfe3",
   "play-framework/play-framework-public-traversal.yaml": "966b3d4e4b7c2837e35b0c6bd4691a782a5674e37607096f7c3f8710ddddf725",
   "playsms/CVE-2004-2263.yaml": "3caf615438c6ff449c605d647b02dd6ce7da2294d7bb8ea4f4d701d556261d01",
   "playsms/playsms-page-forgot-lfi.yaml": "d015b8381c30828f35570df9690cdea51ba270f6c849a4890356453ee8ed7f19",
