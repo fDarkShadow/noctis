@@ -1,0 +1,107 @@
+# RaidenFTPD < 2.1 build 952 directory traversal through the GET command (no CVE)
+#
+# RaidenFTPD before 2.1 build 952 accepts the nonstandard GET command with a path made of "....\" segments and
+# answers "150 Sending ..." for a file outside the FTP root (autoexec.bat of the system drive).
+#
+# Detection (QoD 75, read-only): the greeting must name RaidenFTPD. The check logs in as anonymous and sends
+# GET ....\....\autoexec.bat; a reply starting "150 Sending " means the transfer was granted. No data connection is
+# opened, so no file content is read. Control: the same command for a random absent file name must not be answered
+# "150 Sending ", otherwise the reply says nothing about the traversal (fail-closed).
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/raidenftpd_dir_traversal.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvements: absent-file control, and anonymous login when no
+# scan credentials are available (the NVT needs credentials).
+uid: b0db9029-7c28-465a-8e36-1ad64f9c4235
+name: "RaidenFTPD GET command directory traversal"
+description: |
+  RaidenFTPD before 2.1 build 952 lets a logged-in FTP user request files outside the FTP root with the GET command and
+  a path of "....\" segments.
+
+  This check reads the FTP greeting and goes on only for a RaidenFTPD server. It logs in as anonymous, sends GET
+  ....\....\autoexec.bat and reports the server when it answers "150 Sending ". The same command for a random absent
+  file must not be answered that way. No data connection is opened and no file content is read.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [raidenftpd, ftp, directory-traversal, windows]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.raidenftpd.com/"
+  # OpenVAS/Greenbone NASL pre2008/raidenftpd_dir_traversal.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-tr
+    action: set_var
+    var_name: tr
+    var_value: {connected: false, banner: null, responses: []}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: null, responses: []}
+
+  - id: traverse
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 8
+    commands:
+      - "USER anonymous"
+      - "PASS noctis@example.org"
+      - "GET ....\\....\\autoexec.bat"
+      - "QUIT"
+    store_as: tr
+
+  - id: gate
+    action: script
+    code: |
+      let ban = if type_of(tr.banner) == "string" { tr.banner } else { "" };
+      let r = if tr.responses.len() > 2 && type_of(tr.responses[2]) == "string" { tr.responses[2] } else { "" };
+      #{ ok: tr.connected && ereg("(?i)RaidenFTPD", ban) && ereg("^150 Sending ", r) }
+    store_as: m
+
+  - id: control
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 8
+    condition: "m.ok"
+    commands:
+      - "USER anonymous"
+      - "PASS noctis@example.org"
+      - "GET ....\\....\\{{g.ctl}}.bat"
+      - "QUIT"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let r = if ctl.responses.len() > 2 && type_of(ctl.responses[2]) == "string" { ctl.responses[2] } else { "" };
+      #{ ok: m.ok && ctl.connected && ctl.responses.len() > 2 && !ereg("^150 ", r) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "RaidenFTPD GET command directory traversal"
+        description: "The FTP server answered 150 Sending to GET ....\\....\\autoexec.bat, a file outside the FTP root, while the same command for a random absent file was not accepted."
+        remediation: "Upgrade RaidenFTPD to build 952 of version 2.1 or later."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET ....\\....\\autoexec.bat on port {{port}} was answered 150 Sending; a random absent file was not"
+      stop: true

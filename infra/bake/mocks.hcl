@@ -2246,6 +2246,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "rabbitwiki-title-xss-mock",
+    "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
     "raidenhttpd-mock",
     "raidsonic-nas-mock",
@@ -23328,6 +23329,14 @@ target "rabbitwiki-title-xss-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rabbitwiki-title-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raidenftpd-get-traversal-mock" {
+  name       = "raidenftpd-get-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raidenftpd-get-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raidenftpd-get-traversal-mock:${variant}"]
 }
 
 target "raidenftpd-mock" {

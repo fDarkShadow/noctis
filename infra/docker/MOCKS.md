@@ -6940,6 +6940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitwiki-title-xss-mock
 - rabbitwiki/rabbitwiki-title-xss
 
+## raidenftpd-get-traversal-mock
+- raidenftpd/raidenftpd-get-traversal
+
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
 

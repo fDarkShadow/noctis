@@ -2427,6 +2427,7 @@
   "rabbitmq/CVE-2014-9494.yaml": "8dc965f506063430f32a266b3d85dee516ad5147c36a749f14484883141d062d",
   "rabbitwiki/rabbitwiki-title-xss.yaml": "c9d054d86540d0d952ae2df7b45c42c679b6cafddee1e4a6eb74fc610d37e813",
   "raidenftpd/CVE-2005-1480.yaml": "2c87d9cd56ca2696b6e32fb442f364ae902e36a70367424ba0b08fbf08e11219",
+  "raidenftpd/raidenftpd-get-traversal.yaml": "3b8dd130b6ee743494df86a233796c7c035bd9c8d4bdbada542a151b4d736552",
   "raidenhttpd/directory-traversal.yaml": "515c459a244d5b1d3a0bb5439b4aad11a4d7c6dbccfdfad1c0d809759f38a0b0",
   "raidsonic-ib-nas/raidsonic-nas-timehandler-rce.yaml": "a4a2a304a9f7f2f1f97da3d89ce2eedfa8d9b050dba8e4b4efc7050d9f208042",
   "raidsonic-ib-nas/raidsonic-nas-user-auth-bypass.yaml": "232982dac9aa758ca2bd3c76fbab048677938b746212dd6018c3e0aec2190d25",
