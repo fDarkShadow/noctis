@@ -3,7 +3,7 @@
 # A cookie sent over HTTPS without the Secure attribute is also sent by the browser over plain HTTP, where a network
 # attacker can read or replace it.
 #
-# Detection (QoD 80, read-only): GET / over HTTPS and read every Set-Cookie header of the reply (the raw response is
+# Detection (QoD 75, read-only): GET / over HTTPS and read every Set-Cookie header of the reply (the raw response is
 # parsed, so several cookies are all seen); the issue is reported when at least one lacks the Secure attribute. Only
 # the cookie names reach the finding, never their values.
 #
@@ -70,6 +70,6 @@ steps:
         title: "HTTPS cookie set without the Secure attribute"
         description: "The HTTPS service sets at least one cookie without the Secure attribute, so browsers also send it over unencrypted HTTP where it can be read or replaced by a network attacker."
         remediation: "Add the Secure attribute to every cookie set over HTTPS (and consider HttpOnly and SameSite as well)."
-        confidence_delta: 0.50
-        qod: 80
+        confidence_delta: 0.45
+        qod: 75
         evidence: "Set-Cookie without Secure: {{v.names}}"
