@@ -1042,6 +1042,7 @@ group "default" {
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
     "joomla-techfolio-mock",
+    "joomla-timereturns-sqli-mock",
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
@@ -11856,6 +11857,15 @@ target "joomla-techfolio-mock" {
   context    = "../docker/joomla-techfolio-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-techfolio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-timereturns-sqli-mock" {
+  name       = "joomla-timereturns-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-timereturns-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-timereturns-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
