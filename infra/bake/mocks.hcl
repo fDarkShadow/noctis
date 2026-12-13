@@ -1191,6 +1191,7 @@ group "default" {
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
+    "joomla-jek2-submit-lfi-mock",
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-jobprofile-mock",
@@ -13680,6 +13681,15 @@ target "joomla-jclassifieds-mock" {
   context    = "../docker/joomla-jclassifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jclassifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jek2-submit-lfi-mock" {
+  name       = "joomla-jek2-submit-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jek2-submit-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jek2-submit-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

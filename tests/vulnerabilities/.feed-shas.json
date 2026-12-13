@@ -1322,6 +1322,7 @@
   "joomla/CVE-2023-23752.yaml": "349bcbfd565197aa060fb93080124e2f6d661825773cb363481e05d533d46a02",
   "joomla/com-redirect-view-lfi.yaml": "8d148f7e9e8bf8c07981dfa2b3f51677fe9d6050a9064403d7da97c323cf64e1",
   "joomla/foto-id-categoria-sqli.yaml": "e76834d239274c17df26ac9a488dd6c9924cea0d613c622ea3bf73f23da64fdf",
+  "joomla/jek2-story-submit-lfi.yaml": "2a3c7a0027c84d91383ef265f8f220879555710886ded35e7f40e25ba0cc2a47",
   "joomla/jevents-year-sqli.yaml": "dbed2215f0b6d5ab15fbd46540603aac0b5e04ccbd267721ec4fcd17d8e65d22",
   "joomla/jobprofile-id-sqli.yaml": "08d6c6a2ab63c2d9d2e781a7d7655b9ae38b4c8249da1aaffee8a726d18e1520",
   "joomla/joomla-ajax-shoutbox-lastid-sqli.yaml": "1b64f357e919e44bdb173f608a84bf876a53aa9e15493617f8c00ca8d3d5bf5b",
