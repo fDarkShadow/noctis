@@ -1594,6 +1594,7 @@
   "mediawiki/CVE-2014-9479.yaml": "04238fabaff2d8ff77c480922f9102ae1ae3829493a4cea06ffa1df081db2449",
   "mediawiki/CVE-2014-9480.yaml": "b73a9a344ccbf925fb42aacaf5deee3d6510f0473187d4f3f9a8f65a465939ab",
   "mediawiki/CVE-2015-2933.yaml": "3e5ee5cab535279f638f1c4f75d7ac98726b62b415ffd4c6da620091ef2a8e82",
+  "megafilemanager/megafilemanager-cimages-traversal.yaml": "04b5c56059ec6dfd6d8f67b4e9543b0d79f68b2b7515d1e4f0ca6a23132a94df",
   "megapolis-portal/CVE-2014-8381.yaml": "97b80f81db253150cc045edc058b866aba7d8c224256a2cc904e22dae47c5e88",
   "merak-webmail/CVE-2004-1719.yaml": "84084944408493d201312fd8e7d461a6994c0a3db17fdadd29262e6debf31a81",
   "merak-webmail/CVE-2005-4556.yaml": "4286cc316cd940204bb5d90b46136cb37775114afd1d12c7ac30db202e39d097",
