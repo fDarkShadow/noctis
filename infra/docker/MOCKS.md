@@ -3142,6 +3142,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-jetdirect-telnet-mock
 - hp-printers/CVE-1999-1061
 
+## hp-laserjet-infopages-mock
+- hp-printers/laserjet-info-pages-exposed
+
 ## hp-laserjet-password-mock
 - hp-printers/laserjet-password-page-no-auth
 
