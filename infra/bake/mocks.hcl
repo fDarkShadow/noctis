@@ -579,6 +579,7 @@ group "default" {
     "easy-file-sharing-mock",
     "easycafe-mock",
     "easyio-bacnet-injection-mock",
+    "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "eclime-mock",
@@ -7647,6 +7648,15 @@ target "easyio-bacnet-injection-mock" {
   context    = "../docker/easyio-bacnet-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easyio-bacnet-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easysiteedit-lfi-mock" {
+  name       = "easysiteedit-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easysiteedit-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easysiteedit-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

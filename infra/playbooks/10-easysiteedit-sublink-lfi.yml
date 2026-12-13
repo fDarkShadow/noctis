@@ -1,0 +1,10 @@
+---
+- name: "EasySiteEdit sublink.php langval parameter local file inclusion"
+  hosts: easysiteedit_sublink_lfi
+  gather_facts: false
+  vars:
+    cve_id: "sublink-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/easysiteedit/sublink-lfi.yaml"
+  roles:
+    - common_docker

@@ -612,6 +612,7 @@
   "easy-file-sharing/CVE-2006-5714.yaml": "93fea4acd26437f09f07c493abf0254763f32cee1353eff5fbb9f66926f7ee34",
   "easycafe/CVE-2025-34119.yaml": "ecf8b35c0dd0d27b4b6111fef9d99a5e27113d88ced5bcd09ac182ff237da586",
   "easyio/easyio-bacnet-discover-devices-command-injection.yaml": "e46dd46d5e91c21cee992cdb23144b1c83f7be9a0ef320c2598528f08db904e2",
+  "easysiteedit/sublink-lfi.yaml": "f0d2a0c09033b346586e68b98b770261f0d8f5db74c6fc30ad813bdb258369e0",
   "eaton-network-shutdown-module/eaton-nsm-view-list-code-execution.yaml": "7717813ee75b67dc14bf61c49bad68e55848887ef761f990bd5813edebcc5481",
   "ecava-integraxor/CVE-2010-4598.yaml": "98f9edaeb89ab04b72ce1d1d857a7cab4a55fc6b9bb2fe58f98d03753f597552",
   "eclime/CVE-2010-4851.yaml": "38fef0de7974dcfdfc07317e4727a8f9eb1067f3b942846c71bbc9a1e563f400",
