@@ -1,0 +1,102 @@
+# Roxen Challenger counter module enabled (no CVE)
+#
+# The Roxen Challenger web server ships a counter module that renders GIF images on request from the path alone.
+# Asking for a very large counter consumes CPU time on the server, and on a build without thread support it stops the
+# server from answering other clients. The finding is the reachable module on a Roxen server.
+#
+# Detection (QoD 70, read-only, the small counter of the original check): GET /counter/1/n/n/0/3/5/0/a/123.gif on a
+# server whose Server header names Roxen must come back HTTP 200 with an image/gif Content-Type and a GIF body.
+# Control: a random absent path under /counter/ must not return an image, so a server answering every URL alike is
+# not reported. No large counter is ever requested.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/roxen_counter.nasl (GPL-2.0-only);
+# improvements: the Roxen product check is made from the Server header, an absent-path control and an image
+# Content-Type plus GIF signature requirement instead of the word "image" anywhere in the reply.
+uid: 25342f92-9628-4fc3-b68b-3e0e4109e877
+name: "Roxen Challenger counter module enabled"
+description: |
+  The counter module of the Roxen Challenger web server generates GIF counters on request; requesting a very large
+  counter uses a lot of CPU time and can stop the server from serving other clients.
+
+  This check requires a Server header naming Roxen, requests the small counter /counter/1/n/n/0/3/5/0/a/123.gif and
+  reports the module when the reply is HTTP 200 with an image/gif Content-Type and a GIF body, while a random absent
+  path under /counter/ does not return an image. No large counter is requested.
+cves: []
+severity: medium
+cvss: 5.0
+category: exposure
+confidence_base: 0.30
+tags: [roxen, counter, dos-exposure, misconfig]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/counter/1/n/n/0/3/5/0/a/123.gif"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: resp
+
+  - id: verdict0
+    action: script
+    store_as: v0
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let ct = if type_of(resp.headers) == "map" && resp.headers.contains("content-type") { tolower(resp.headers["content-type"]) } else { "" };
+      let sv = if type_of(resp.headers) == "map" && resp.headers.contains("server") { tolower(resp.headers["server"]) } else { "" };
+      #{ img: resp.status == 200 && stridx(sv, "roxen") >= 0 && stridx(ct, "image/gif") >= 0 && b.starts_with("GIF8") }
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/counter/{{rnd.name}}.gif"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "v0.img"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let cct = if type_of(ctl.headers) == "map" && ctl.headers.contains("content-type") { tolower(ctl.headers["content-type"]) } else { "" };
+      #{ ok: v0.img && ctl.status > 0 && stridx(cct, "image/") < 0 && !c.starts_with("GIF8") }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Roxen Challenger counter module enabled"
+        description: "The Roxen Challenger server returned a counter GIF for /counter/1/n/n/0/3/5/0/a/123.gif, while an absent path under /counter/ did not return an image: the counter module is enabled and can be abused with very large counters to exhaust CPU time."
+        remediation: "Disable the counter module in the Roxen configuration, or restrict the maximum counter size and update to a release that bounds it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /counter/1/n/n/0/3/5/0/a/123.gif on a Roxen server returned HTTP 200 image/gif with a GIF signature; the absent-path control did not return an image"
+      stop: true
