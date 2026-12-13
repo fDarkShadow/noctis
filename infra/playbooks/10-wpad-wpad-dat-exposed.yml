@@ -1,0 +1,10 @@
+---
+- name: "wpad-dat-exposed — WPAD proxy auto-config file exposed"
+  hosts: wpad_exposed
+  gather_facts: false
+  vars:
+    cve_id: "wpad-dat-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wpad/wpad-dat-exposed.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,67 @@
+# Web Proxy Auto-Discovery (WPAD) file served by the web server — /wpad.dat
+#
+# A web server that answers /wpad.dat with a proxy auto-config script can be used to push a proxy
+# configuration to clients that resolve the name wpad (badWPAD): anyone able to register or poison that name
+# on the network gets the clients' web traffic through a proxy of their choice.
+#
+# Detection (QoD 70, read-only): GET /wpad.dat, report when the reply is 200, its Content-Type is
+# application/x-ns-proxy-autoconfig and the body defines FindProxyForURL.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_badwpad_vuln_active.nasl (GPL-2.0-only).
+# Differences from the NASL: a 200 status is required and the header match is case-insensitive.
+uid: 9e2a6f40-3b17-4d85-8c0e-5a7d1f2b6c43
+name: "WPAD proxy auto-config file exposed on the web server"
+description: |
+  The web server publishes a Web Proxy Auto-Discovery file at /wpad.dat. Clients that resolve the name wpad
+  fetch and run this script to choose their proxy, so whoever controls what is served for that name (or
+  can take over the name on the network) controls where those clients' web traffic goes (badWPAD).
+
+  This check requests /wpad.dat and reports it when the reply is 200, has the Content-Type
+  application/x-ns-proxy-autoconfig and defines FindProxyForURL. Nothing is sent beyond a plain GET.
+cves: []
+cvss: 4.3
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wpad, proxy, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2016/gb_badwpad_vuln_active.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-wpad
+    action: set_var
+    var_name: wpad
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: wpad
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/wpad.dat"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: wpad
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ct = if "content-type" in wpad.headers { tolower(wpad.headers["content-type"]) } else { "" };
+      let b = if type_of(wpad.body) == "string" { wpad.body } else { "" };
+      #{ ok: wpad.status == 200 && stridx(ct, "application/x-ns-proxy-autoconfig") >= 0 && stridx(b, "FindProxyForURL") >= 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WPAD proxy auto-config file exposed on the web server"
+        description: "GET /wpad.dat returned a proxy auto-config script (Content-Type application/x-ns-proxy-autoconfig defining FindProxyForURL)."
+        remediation: "Remove /wpad.dat from the web server unless the host is meant to provide proxy auto-configuration, and make sure the name wpad cannot be registered or poisoned by untrusted hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /wpad.dat returned 200 with Content-Type application/x-ns-proxy-autoconfig and FindProxyForURL"

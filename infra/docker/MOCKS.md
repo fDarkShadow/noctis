@@ -10148,6 +10148,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-zingiri-initinc-mock
 - wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read
 
+## wpad-mock
+- wpad/wpad-dat-exposed
+
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608
 
