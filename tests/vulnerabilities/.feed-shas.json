@@ -2930,6 +2930,7 @@
   "wordpress-sharebar/sharebar-admin-status-xss.yaml": "de0f36c4cb8729bb49950337c37d845d6650eaa60e427dca46f6bbe74829af13",
   "wordpress-teachpress/teachpress-feed-root-lfi.yaml": "a84e2f67c28d74b821e994f23ea0f5eaacf52b1b3848f82b3fb0ac8e5f2d52e0",
   "wordpress-theme-method/wordpress-theme-method-dl-skin-file-read.yaml": "881c5bb6cad3d572f44b4198e0f6e82dbdb4abab45ff8ce5cd77f5741f0d5e59",
+  "wordpress-ungallery/ungallery-source-pic-lfi.yaml": "72748d74b8f4497e598186b00dad5a0f033d0926f554c8edc0e906a62752e2ee",
   "wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read.yaml": "8d99c00ce61d66ffb4cdb2ffcfac2b6ae33af7c556b539faca64db5a19e85ef6",
   "wordpress/CVE-2007-6369.yaml": "d83d2f3155ce212b90d06d8cc0185c2499f2871f12f9b4f290a77bcad15fc05e",
   "wordpress/CVE-2009-2122.yaml": "2b1549ee0c81d51f596fe5fb81c73ffaa321db32aef838b0fe07badae3b975e8",
