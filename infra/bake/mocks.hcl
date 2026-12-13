@@ -2312,6 +2312,7 @@ group "default" {
     "vmware-3733-mock",
     "vmware-5331-mock",
     "vnc-mock",
+    "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
     "vsftpd-mock",
     "vtiger-4670-mock",
@@ -23296,6 +23297,15 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "voxlog-getphp-mock" {
+  name       = "voxlog-getphp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/voxlog-getphp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/voxlog-getphp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vpasswd-cgi-mock" {
