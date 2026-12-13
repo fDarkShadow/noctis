@@ -284,6 +284,7 @@
   "broadlight-gateway/broadlight-gateway-getconf.yaml": "58aae96cd09008921e98c1722cf23e10f01933b536aaa0328ee9237836a850dc",
   "brother/CVE-2015-1056.yaml": "6007e52b76c646e56fb6eba03a86ee429f9c1537aa293d0e5c0fd3be9c6dd74b",
   "brother/CVE-2017-7588.yaml": "202df1eadc5c0b34e4a69b397e0593d7eeb0c4b28dadc6a224c04c2b4ab98bd4",
+  "brother/brother-telnet-default-password.yaml": "f9c97bbced8a1850bf5ba9aae34e86c54777058a3c653657e0a2ff2901804824",
   "brother/debut-httpd-dos.yaml": "73b6f9914d11845d8957ead8cf25ea26b8dac5c0bd6be545db103cfdb7c5ef46",
   "browsercrm/CVE-2011-5214.yaml": "bb42e2a551a53788c19c7ac91492f25f71e9c3d52bbf105153953e642ca212c7",
   "bscw/CVE-2014-2301.yaml": "fc407ac2768995385e133a3229bf88020b678c938cd53aaf8e31e92bfe3515a5",

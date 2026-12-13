@@ -827,6 +827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brother-mock
 - brother/CVE-2017-7588
 
+## brother-telnet-mock
+- brother/brother-telnet-default-password
+
 ## brotli-decoder-mock
 - node-brotli/CVE-2026-111497
 
