@@ -1,4 +1,4 @@
 FROM noctis/py-mock-base:latest
 COPY server.py /app/server.py
-ENV VICFTPS_MODE=vuln
+ENV VICFTPS_MODE=patched
 EXPOSE 21 30350
