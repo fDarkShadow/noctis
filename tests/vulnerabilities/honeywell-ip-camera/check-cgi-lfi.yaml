@@ -65,11 +65,25 @@ steps:
     timeout_secs: 10
     store_as: ctl
 
+  # The verdict is computed here so the account line (it can hold a password hash) is never copied into
+  # the finding: the match below reads a plain boolean.
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'lfi.connected == true && ctl.connected == true && type_of(lfi.banner) == "string" && type_of(ctl.banner) == "string"'
+    code: |
+      #{ ok: ereg("root:[^:\\r\\n]*:0:0:", lfi.banner) && !ereg("root:[^:\\r\\n]*:0:0:", ctl.banner) }
+
   - id: report
     action: match
-    source: lfi.banner
-    pattern: "root:[^:\\r\\n]*:0:0:"
-    condition: 'lfi.connected == true && ctl.connected == true && type_of(lfi.banner) == "string" && type_of(ctl.banner) == "string" && !ereg("root:[^:\\r\\n]*:0:0:", ctl.banner)'
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
     on_match:
       finding:
         title: "Honeywell IP camera check.cgi local file inclusion"

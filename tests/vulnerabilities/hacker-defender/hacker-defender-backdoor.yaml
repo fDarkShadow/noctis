@@ -1,0 +1,132 @@
+# Hacker Defender rootkit backdoor port (indicator of compromise, no CVE)
+#
+# The rootkit opens a backdoor on a port it hijacks (typically 80, 3389, 21, 25, 7, 1025 or 443):
+# a 32-byte authentication blob per release is answered with 0xe0, and a 0xe1 byte then with 0xe2.
+#
+# Detection (QoD 70): for each of the three known blobs open the port, send the blob and require a
+# single-byte 0xe0 reply, then send 0xe1 (up to three times) and require a single-byte 0xe2 reply.
+# The probes only send these protocol bytes.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/hacker_defender.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.15517).
+uid: 1dd4a69a-fe0a-4397-819e-90bc3ea8911c
+name: "Hacker Defender rootkit backdoor"
+description: |
+  A port of the host answers the Hacker Defender rootkit backdoor handshake. The check sends each
+  of the three known 32-byte authentication blobs (one per rootkit release family) and requires a
+  single-byte 0xe0 answer, then sends 0xe1 and requires a single-byte 0xe2 answer. A normal
+  service does not answer these bytes this way, so the host is compromised by the rootkit.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [malware, rootkit, hacker-defender, backdoor, indicator-of-compromise]
+services: [http, https, ms-wbt-server, ftp, smtp, echo]
+ports: [80, 443, 3389, 21, 25, 7, 1025]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://en.wikipedia.org/wiki/Hacker_Defender"
+  # OpenVAS/Greenbone NASL pre2008/hacker_defender.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-open
+    action: set_var
+    var_name: op
+    var_value: {connected: false}
+
+  - id: init-a
+    action: set_var
+    var_name: a1
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: b1
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: b2
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-d
+    action: set_var
+    var_name: b3
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-ok
+    action: set_var
+    var_name: ok
+    var_value: false
+    loop:
+      var: item
+      over:
+        - {key: "011e3c6c6aff99a834833824a1a4f2115ad3188dbcc43e4007a428d41848fe00", ver: "Hacker Defender v0.51-0.82b"}
+        - {key: "013845693a1f441289557faac09fee613f9a7e8432044e1dd7e4a8c448e89e00", ver: "Hacker Defender v0.82-0.83"}
+        - {key: "019a8c66afc04a119e3f4088122c3a4a846538b0b4080bafdbce0294345f2200", ver: "Hacker Defender v0.84-1.0.0"}
+
+  - id: open
+    action: tcp_open
+    port: "{{port}}"
+    handle: hd
+    tls: false
+    timeout_secs: 3
+    store_as: op
+
+  - id: auth
+    action: tcp_send
+    handle: hd
+    send_hex: "{{item.key}}"
+    timeout_secs: 2
+    condition: "op.connected"
+    store_as: a1
+
+  - id: poll1
+    action: tcp_send
+    handle: hd
+    send_hex: "e1"
+    timeout_secs: 1
+    condition: 'a1.response_hex == "e0"'
+    store_as: b1
+
+  - id: poll2
+    action: tcp_send
+    handle: hd
+    send_hex: "e1"
+    timeout_secs: 1
+    condition: 'a1.response_hex == "e0" && b1.response_hex != "e2"'
+    store_as: b2
+
+  - id: poll3
+    action: tcp_send
+    handle: hd
+    send_hex: "e1"
+    timeout_secs: 1
+    condition: 'a1.response_hex == "e0" && b1.response_hex != "e2" && b2.response_hex != "e2"'
+    store_as: b3
+
+  - id: close
+    action: tcp_close
+    handle: hd
+
+  - id: verdict
+    action: script
+    code: |
+      a1.response_hex == "e0" && (b1.response_hex == "e2" || b2.response_hex == "e2" || b3.response_hex == "e2")
+    store_as: ok
+
+  - id: report
+    action: match
+    source: ok
+    pattern: "^true$"
+    condition: "ok == true"
+    on_match:
+      finding:
+        title: "{{item.ver}} rootkit backdoor"
+        description: "The port answered the Hacker Defender backdoor handshake for {{item.ver}}: a single 0xe0 byte for the authentication blob and a single 0xe2 byte for the 0xe1 poll. The host is running the rootkit."
+        remediation: "Treat the host as compromised: isolate it, rebuild it from trusted media and rotate all credentials that were used on it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "authentication blob answered 0xe0, poll 0xe1 answered 0xe2 on port {{port}}"
+      stop: true
