@@ -1,0 +1,10 @@
+---
+- name: "nextgen-smooth-gallery-galleryid-xss — NextGen Smooth Gallery galleryID XSS"
+  hosts: nextgen_smooth_gallery_xss
+  gather_facts: false
+  vars:
+    cve_id: "nextgen-smooth-gallery-galleryid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-nextgen-smooth-gallery/nextgen-smooth-gallery-galleryid-xss.yaml"
+  roles:
+    - common_docker

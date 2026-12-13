@@ -821,6 +821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bigace-cms-404-url-xss-mock
+- bigace-cms/bigace-cms-404-url-xss
+
 ## bigforum-mock
 - bigforum/CVE-2010-0948
 
@@ -1147,6 +1150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ceragon-fibeair-mock
 - ceragon/ceragon-fibeair-auth-bypass
+
+## cetil-logon-xss-mock
+- cetil/logon-senha-uid-xss
 
 ## cgi-irc-0050-mock
 - cgi-irc/CVE-2011-0050
@@ -5615,6 +5621,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nextgen-gallery-filetree-mock
 - wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal
+
+## nextgen-smooth-gallery-xss-mock
+- wordpress-nextgen-smooth-gallery/nextgen-smooth-gallery-galleryid-xss
 
 ## nextjs-mock
 - nextjs/CVE-2025-29927

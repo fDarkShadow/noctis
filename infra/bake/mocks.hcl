@@ -263,6 +263,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-mock",
     "beyondtrust-mock",
+    "bigace-cms-404-url-xss-mock",
     "bigforum-mock",
     "bigip-22986-mock",
     "bigip-46747-mock",
@@ -369,6 +370,7 @@ group "default" {
     "centreon-mock",
     "centrestack-mock",
     "ceragon-fibeair-mock",
+    "cetil-logon-xss-mock",
     "cgi-irc-0050-mock",
     "cgiemail-mock",
     "cgimail-mock",
@@ -1819,6 +1821,7 @@ group "default" {
     "network-query-tool-1964-mock",
     "newscoop-1935-mock",
     "nextgen-gallery-filetree-mock",
+    "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
     "nexxt-router-mock",
     "nforum-mock",
@@ -5732,6 +5735,15 @@ target "beyondtrust-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bigace-cms-404-url-xss-mock" {
+  name       = "bigace-cms-404-url-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigace-cms-404-url-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigace-cms-404-url-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bigforum-mock" {
   name       = "bigforum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6681,6 +6693,15 @@ target "ceragon-fibeair-mock" {
   context    = "../docker/ceragon-fibeair-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ceragon-fibeair-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cetil-logon-xss-mock" {
+  name       = "cetil-logon-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cetil-logon-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cetil-logon-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19656,6 +19677,15 @@ target "nextgen-gallery-filetree-mock" {
   context    = "../docker/nextgen-gallery-filetree-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextgen-gallery-filetree-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nextgen-smooth-gallery-xss-mock" {
+  name       = "nextgen-smooth-gallery-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nextgen-smooth-gallery-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nextgen-smooth-gallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
