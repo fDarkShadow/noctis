@@ -3677,6 +3677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-redirect-lfi-mock
 - joomla/com-redirect-view-lfi
 
+## joomla-com-some-controller-lfi-mock
+- joomla-com-some/joomla-com-some-controller-lfi
+
 ## joomla-com-videogallery-mock
 - joomla/joomla-com-videogallery-itemid-sqli
 
@@ -6129,6 +6132,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phplinkadmin-mock
 - phplinkadmin/CVE-2009-1024
 
+## phplist-forward-mock
+- phplist/phplist-forward-message-disclosure
+
 ## phplistpro-mock
 - phplistpro/CVE-2006-1749
 
@@ -6383,6 +6389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## playsms-mock
 - playsms/CVE-2004-2263
+
+## playsms-page-forgot-mock
+- playsms/playsms-page-forgot-lfi
 
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
@@ -6711,6 +6720,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## reolink-ip-camera-default-credentials-mock
 - reolink/reolink-ip-camera-default-credentials
 
+## reos-jobs-lang-lfi-mock
+- reos/reos-jobs-lang-lfi
+
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-0009
@@ -6750,6 +6762,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rezervi-mock
 - rezervi/CVE-2010-0983
+
+## rhinos-mock
+- rhinos/rhinos-gradient-tam-traversal
 
 ## riello-netman-204-mock
 - riello-netman/netman-204-default-credentials
@@ -6805,6 +6820,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rusersd-mock
 - nfs-utils/CVE-1999-0626
+
+## s40-cms-xss-mock
+- s40-cms/search-field-xss
 
 ## safenet-sas-owa-mock
 - safenet-sas/CVE-2014-5359
@@ -8041,6 +8059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## typo3-default-admin-mock
 - typo3/typo3-default-admin-credentials
 
+## typo3-fileadmin-download-mock
+- typo3/typo3-fileadmin-download-localconf-disclosure
+
 ## typo3-mock
 - typo3/CVE-2005-4875
 - typo3/CVE-2008-2717-2718
@@ -8269,6 +8290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi
+
+## vordel-traversal-mock
+- vordel/vordel-gateway-manager-traversal
 
 ## voxlog-getphp-mock
 - voxtronic-voxlog/voxtronic-voxlog-get-php-file-read

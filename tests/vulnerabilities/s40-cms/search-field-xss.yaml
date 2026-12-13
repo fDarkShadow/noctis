@@ -1,0 +1,126 @@
+# S40 CMS — reflected XSS in the site search form (gsearchfield)
+#
+# S40 CMS prints the gsearchfield value of its search form into the results page without encoding it, so a value
+# carrying a script element is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: the search form is posted, nothing is stored). For each of /cms, the web root,
+# /s40 and /s40cms:
+#   1. Gate: {dir}/index.php answers 200 and carries the footer "Powered by S40 CMS"; otherwise the directory is skipped.
+#   2. POST gsearchfield=<script>alert(/noctis-<random>/)</script>&gs=true&gsearchsubmit=Search must answer 200 with the
+#      script element carried verbatim, angle brackets unescaped.
+#   3. Witness: the same value in an unrelated form field must NOT be reflected, so servers echoing any submitted
+#      value are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_s40_cms_xss_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed string, and the echo-server witness request.
+uid: 05b4c091-0cf4-4ab0-afea-816cbd0e42de
+name: "S40 CMS search field reflected XSS"
+description: |
+  Detects the reflected cross-site scripting in the search form of S40 CMS.
+
+  For the /cms, /s40 and /s40cms directories and the web root, the test checks that index.php carries the S40 CMS
+  footer, then posts the search form with the gsearchfield value set to a script element carrying a random token,
+  and reports the vulnerability when the reply contains the element with its angle brackets unescaped. A second
+  post puts the same value in an unrelated field; a server that reflects it as well is only echoing the form and is
+  not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [s40, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(5);
+      #{ tok: t, tag: "<script>alert(/" + t + "/)</script>", q: "%3Cscript%3Ealert(/" + t + "/)%3C/script%3E" }
+    store_as: g
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/cms", "", "/s40", "/s40cms"]
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: gate-index
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: gate
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    condition: 'gate.status == 200 && type_of(gate.body) == "string" && stridx(gate.body, "Powered by S40 CMS") >= 0'
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "gsearchfield={{g.q}}&gs=true&gsearchsubmit=Search"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: xss
+
+  - id: witness
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    condition: 'xss.status == 200 && type_of(xss.body) == "string" && stridx(xss.body, g.tag) >= 0'
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "nofield={{g.q}}&gs=true&gsearchsubmit=Search"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'xss.status == 200 && wit.status == 200'
+    code: |
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      #{ ok: stridx(x, g.tag) >= 0 && stridx(w, g.tag) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "S40 CMS search field reflected XSS"
+        description: "{{dir}}/index.php put the gsearchfield value of the search form into the page with its angle brackets unescaped (a script element carrying a random token came back verbatim), while the same value in an unrelated field was not reflected: an attacker can run script in a visitor's browser through a crafted form submission."
+        remediation: "Update S40 CMS to a release that encodes the search field, or remove the application."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{dir}}/index.php with a script element in gsearchfield on port {{port}} was reflected unescaped in an S40 CMS page; the same value in another field was not"
+      stop: true

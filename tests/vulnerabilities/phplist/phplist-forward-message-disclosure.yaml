@@ -1,0 +1,94 @@
+# phpList — forward page discloses message subjects without a valid user id
+#
+# The forward page of phpList (lists/?p=forward) accepts any user id and prints the subject of the campaign message
+# whose number is given in mid, so queued campaigns can be enumerated without logging in.
+#
+# Detection (benign, read-only): when /lists/ (web root) or /phplist/lists/ answers with 2xx/3xx, then
+# /lists/?p=forward&uid=foo&mid=<1..49> under that folder must answer
+# 200 with the text "Forwarding the message with subject" for one of the message numbers. QoD 75 (response
+# analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_phplist_49188.nasl (OID 1.3.6.1.4.1.25623.1.0.103231, GPL-2.0-only).
+# No CVE is assigned to this issue.
+uid: bac0ff78-3108-48de-a5f2-88379f58637e
+name: "phpList forward page message subject disclosure"
+description: |
+  The forward page of phpList answers requests with an unknown user id and prints the subject of the campaign
+  message whose number is passed in the mid parameter. The check requests /lists/?p=forward&uid=foo&mid=N for the
+  message numbers 1 to 49 under the web root and /phplist (only when the /lists/ folder there answers), and reports the flaw when a reply says "Forwarding the
+  message with subject", which shows that message content is served without a valid subscriber. Only a page is
+  read; nothing is sent or changed on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [phplist, php, information-disclosure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2011/gb_phplist_49188.nasl
+
+steps:
+  - id: init-gate-root
+    action: set_var
+    var_name: gate_root
+    var_value: {status: 0}
+
+  - id: init-gate-sub
+    action: set_var
+    var_name: gate_sub
+    var_value: {status: 0}
+
+  - id: gate-root
+    action: http_request
+    method: GET
+    path: "/lists/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    store_as: gate_root
+
+  - id: gate-sub
+    action: http_request
+    method: GET
+    path: "/phplist/lists/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    store_as: gate_sub
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: url
+      over: ["/lists/?p=forward&uid=foo&mid=1", "/lists/?p=forward&uid=foo&mid=2", "/lists/?p=forward&uid=foo&mid=3", "/lists/?p=forward&uid=foo&mid=4", "/lists/?p=forward&uid=foo&mid=5", "/lists/?p=forward&uid=foo&mid=6", "/lists/?p=forward&uid=foo&mid=7", "/lists/?p=forward&uid=foo&mid=8", "/lists/?p=forward&uid=foo&mid=9", "/lists/?p=forward&uid=foo&mid=10", "/lists/?p=forward&uid=foo&mid=11", "/lists/?p=forward&uid=foo&mid=12", "/lists/?p=forward&uid=foo&mid=13", "/lists/?p=forward&uid=foo&mid=14", "/lists/?p=forward&uid=foo&mid=15", "/lists/?p=forward&uid=foo&mid=16", "/lists/?p=forward&uid=foo&mid=17", "/lists/?p=forward&uid=foo&mid=18", "/lists/?p=forward&uid=foo&mid=19", "/lists/?p=forward&uid=foo&mid=20", "/lists/?p=forward&uid=foo&mid=21", "/lists/?p=forward&uid=foo&mid=22", "/lists/?p=forward&uid=foo&mid=23", "/lists/?p=forward&uid=foo&mid=24", "/lists/?p=forward&uid=foo&mid=25", "/lists/?p=forward&uid=foo&mid=26", "/lists/?p=forward&uid=foo&mid=27", "/lists/?p=forward&uid=foo&mid=28", "/lists/?p=forward&uid=foo&mid=29", "/lists/?p=forward&uid=foo&mid=30", "/lists/?p=forward&uid=foo&mid=31", "/lists/?p=forward&uid=foo&mid=32", "/lists/?p=forward&uid=foo&mid=33", "/lists/?p=forward&uid=foo&mid=34", "/lists/?p=forward&uid=foo&mid=35", "/lists/?p=forward&uid=foo&mid=36", "/lists/?p=forward&uid=foo&mid=37", "/lists/?p=forward&uid=foo&mid=38", "/lists/?p=forward&uid=foo&mid=39", "/lists/?p=forward&uid=foo&mid=40", "/lists/?p=forward&uid=foo&mid=41", "/lists/?p=forward&uid=foo&mid=42", "/lists/?p=forward&uid=foo&mid=43", "/lists/?p=forward&uid=foo&mid=44", "/lists/?p=forward&uid=foo&mid=45", "/lists/?p=forward&uid=foo&mid=46", "/lists/?p=forward&uid=foo&mid=47", "/lists/?p=forward&uid=foo&mid=48", "/lists/?p=forward&uid=foo&mid=49", "/phplist/lists/?p=forward&uid=foo&mid=1", "/phplist/lists/?p=forward&uid=foo&mid=2", "/phplist/lists/?p=forward&uid=foo&mid=3", "/phplist/lists/?p=forward&uid=foo&mid=4", "/phplist/lists/?p=forward&uid=foo&mid=5", "/phplist/lists/?p=forward&uid=foo&mid=6", "/phplist/lists/?p=forward&uid=foo&mid=7", "/phplist/lists/?p=forward&uid=foo&mid=8", "/phplist/lists/?p=forward&uid=foo&mid=9", "/phplist/lists/?p=forward&uid=foo&mid=10", "/phplist/lists/?p=forward&uid=foo&mid=11", "/phplist/lists/?p=forward&uid=foo&mid=12", "/phplist/lists/?p=forward&uid=foo&mid=13", "/phplist/lists/?p=forward&uid=foo&mid=14", "/phplist/lists/?p=forward&uid=foo&mid=15", "/phplist/lists/?p=forward&uid=foo&mid=16", "/phplist/lists/?p=forward&uid=foo&mid=17", "/phplist/lists/?p=forward&uid=foo&mid=18", "/phplist/lists/?p=forward&uid=foo&mid=19", "/phplist/lists/?p=forward&uid=foo&mid=20", "/phplist/lists/?p=forward&uid=foo&mid=21", "/phplist/lists/?p=forward&uid=foo&mid=22", "/phplist/lists/?p=forward&uid=foo&mid=23", "/phplist/lists/?p=forward&uid=foo&mid=24", "/phplist/lists/?p=forward&uid=foo&mid=25", "/phplist/lists/?p=forward&uid=foo&mid=26", "/phplist/lists/?p=forward&uid=foo&mid=27", "/phplist/lists/?p=forward&uid=foo&mid=28", "/phplist/lists/?p=forward&uid=foo&mid=29", "/phplist/lists/?p=forward&uid=foo&mid=30", "/phplist/lists/?p=forward&uid=foo&mid=31", "/phplist/lists/?p=forward&uid=foo&mid=32", "/phplist/lists/?p=forward&uid=foo&mid=33", "/phplist/lists/?p=forward&uid=foo&mid=34", "/phplist/lists/?p=forward&uid=foo&mid=35", "/phplist/lists/?p=forward&uid=foo&mid=36", "/phplist/lists/?p=forward&uid=foo&mid=37", "/phplist/lists/?p=forward&uid=foo&mid=38", "/phplist/lists/?p=forward&uid=foo&mid=39", "/phplist/lists/?p=forward&uid=foo&mid=40", "/phplist/lists/?p=forward&uid=foo&mid=41", "/phplist/lists/?p=forward&uid=foo&mid=42", "/phplist/lists/?p=forward&uid=foo&mid=43", "/phplist/lists/?p=forward&uid=foo&mid=44", "/phplist/lists/?p=forward&uid=foo&mid=45", "/phplist/lists/?p=forward&uid=foo&mid=46", "/phplist/lists/?p=forward&uid=foo&mid=47", "/phplist/lists/?p=forward&uid=foo&mid=48", "/phplist/lists/?p=forward&uid=foo&mid=49"]
+
+  - id: forward
+    action: http_request
+    method: GET
+    path: "{{url}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 3
+    condition: '(url.starts_with("/phplist") && gate_sub.status >= 200 && gate_sub.status < 400) || (!url.starts_with("/phplist") && gate_root.status >= 200 && gate_root.status < 400)'
+    store_as: probe
+
+  - id: report
+    action: match
+    source: probe.body
+    pattern: "Forwarding the message with subject"
+    condition: "probe.status == 200"
+    on_match:
+      finding:
+        title: "phpList forward page message subject disclosure"
+        description: "The forward page of phpList answered a request with an unknown user id and printed the subject of a campaign message, so queued messages can be enumerated without a valid subscriber."
+        remediation: "Upgrade phpList to a release that checks the subscriber id on the forward page, and restrict access to unsent campaigns."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{url}} returned the text 'Forwarding the message with subject'"
+      stop: true
