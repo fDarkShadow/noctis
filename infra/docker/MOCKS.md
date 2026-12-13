@@ -7043,6 +7043,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ruubikcms-image-mock
 - ruubikcms/ruubikcms-image-traversal
 
+## s3-bucket-listing-mock
+- general/s3-bucket-public-listing
+
 ## s40-cms-xss-mock
 - s40-cms/search-field-xss
 
