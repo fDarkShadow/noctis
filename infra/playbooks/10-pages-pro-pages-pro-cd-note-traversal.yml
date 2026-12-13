@@ -1,0 +1,10 @@
+---
+- name: "Pages Pro CD note.txt filenote directory traversal"
+  hosts: pages_pro_cd_note_traversal
+  gather_facts: false
+  vars:
+    cve_id: "pages-pro-cd-note-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pages-pro/pages-pro-cd-note-traversal.yaml"
+  roles:
+    - common_docker

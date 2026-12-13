@@ -1,0 +1,10 @@
+---
+- name: "CMScout iBrowser plugin lang parameter local file inclusion"
+  hosts: cmscout_ibrowser_lfi
+  gather_facts: false
+  vars:
+    cve_id: "cmscout-ibrowser-lang-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cmscout/cmscout-ibrowser-lang-lfi.yaml"
+  roles:
+    - common_docker
