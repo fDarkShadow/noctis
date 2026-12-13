@@ -459,6 +459,7 @@ group "default" {
     "cp-creator-mock",
     "cpanel-whm-mock",
     "cpassman-downloadfile-mock",
+    "cpassman-index-language-lfi-mock",
     "cpassman-uploadify-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
@@ -7040,6 +7041,15 @@ target "cpassman-downloadfile-mock" {
   context    = "../docker/cpassman-downloadfile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cpassman-downloadfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cpassman-index-language-lfi-mock" {
+  name       = "cpassman-index-language-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cpassman-index-language-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cpassman-index-language-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
