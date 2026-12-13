@@ -1398,6 +1398,7 @@
   "joomla-easy-youtube-gallery/joomla-easy-youtube-gallery-mycategory-sqli.yaml": "2babde4fd03e74ab3590fd527c0bb33352cb74e8a0cc15f156d77c0d80da7d33",
   "joomla-event-booking/joomla-event-booking-date-sqli.yaml": "2c78c34f6b82013b1cb75b1b37d08cd19b30516b7f876da1c49150018a3f3bdb",
   "joomla-ja-t3-framework/joomla-ja-t3-framework-file-traversal.yaml": "7602200ca68d6b7c3621e5bd550efe18986feb4ceb9e5f0281b23100360544d1",
+  "joomla-jdownloads/joomla-jdownloads-search-xss.yaml": "0e3406691cf7b4799974eaf9332c59c737dcf3e402a4420df6f0846fd6abe1e3",
   "joomla-jomtube/joomla-jomtube-id-sqli.yaml": "b73ebd734b738f1137cee1fd94380a459cc8a9268daa89c211ba131be5a5c73e",
   "joomla-joomtouch/joomla-joomtouch-controller-lfi.yaml": "4f590d7b081f5d1b4d650827282beedb440f3b77e36e18a5d6933474bcb90820",
   "joomla-mac-gallery/joomla-mac-gallery-file-download.yaml": "46c1dd89bf513bdae1b5b4324552a05e69edba6dab9e882fcf6124fa680ae7a3",
