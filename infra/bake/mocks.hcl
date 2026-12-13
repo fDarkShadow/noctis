@@ -571,6 +571,7 @@ group "default" {
     "elasticsearch-3337-mock",
     "elasticsearch-mock",
     "elastix-6608-mock",
+    "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
     "elfinder-26960-mock",
@@ -7465,6 +7466,15 @@ target "elastix-6608-mock" {
   context    = "../docker/elastix-6608-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elastix-6608-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elastix-vtigercrm-upload-mock" {
+  name       = "elastix-vtigercrm-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elastix-vtigercrm-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elastix-vtigercrm-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
