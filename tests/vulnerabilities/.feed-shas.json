@@ -1785,6 +1785,7 @@
   "modx/CVE-2006-5730.yaml": "cd7519aacb95b8a2013479f0dad07e984c58811c28e849476b66d65a86f7f224",
   "modx/CVE-2010-4883.yaml": "06b7602d60d52b6c847cfc1cd628e45cf58318bf1e477090e5aef3fb819aa27b",
   "modx/CVE-2014-8992.yaml": "2cc7d74f730055fb2a0267f2ec2ea7ee86f996d6e1083bef9249bea31570f779",
+  "modx/findcore-path-xss.yaml": "e9da2eee35f3f4bb238b8d83426af28c61c92bca578ed9f8d759f2b9cbc751d4",
   "modx/modx-browsercheck-path-disclosure.yaml": "7e127b6ee830ac0ac819dca1fee7f3f10e5682ebeb68f9993a5a7aac0e07a6b1",
   "moinmoin/CVE-2012-6082.yaml": "92f0af70d75075a7738a43abc07104925c2a27ff5959ceda65405c0002347906",
   "mojolicious/CVE-2011-1589.yaml": "561ed7dd25ed720d05f72213ad26eea2dd994aad40e066c14a6e20b75a7919e0",
