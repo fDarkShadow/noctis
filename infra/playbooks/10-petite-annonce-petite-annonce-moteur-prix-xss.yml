@@ -1,0 +1,10 @@
+---
+- name: "petite-annonce-moteur-prix-xss — Petite Annonce XSS"
+  hosts: petite_annonce_moteur_prix_xss
+  gather_facts: false
+  vars:
+    cve_id: "petite-annonce-moteur-prix-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/petite-annonce/petite-annonce-moteur-prix-xss.yaml"
+  roles:
+    - common_docker
