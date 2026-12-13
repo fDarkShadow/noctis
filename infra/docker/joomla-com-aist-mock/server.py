@@ -2,7 +2,7 @@
 """Joomla com_aist mock — contact_id parameter SQL injection.
 
 AIST_MODE:
-  vuln     the id parameter is placed in the SQL query: a 36-column UNION SELECT whose last column is
+  vuln     the contact_id parameter is placed in the SQL query: a 36-column UNION SELECT whose fifth column is
            CONCAT(0x4e4f43544953,A*B) shows NOCTIS<A*B> in the page (the product is computed here).
   patched  the id parameter is cast to an integer: no injected value is ever shown.
   echo     honeypot printing the whole query string on every page (never a computed value).
