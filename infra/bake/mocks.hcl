@@ -2271,6 +2271,7 @@ group "default" {
     "ruckus-unleashed-mock",
     "rusersd-mock",
     "ruubikcms-image-mock",
+    "s3-bucket-listing-mock",
     "s40-cms-xss-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
@@ -23513,6 +23514,15 @@ target "ruubikcms-image-mock" {
   context    = "../docker/ruubikcms-image-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ruubikcms-image-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "s3-bucket-listing-mock" {
+  name       = "s3-bucket-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/s3-bucket-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/s3-bucket-listing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
