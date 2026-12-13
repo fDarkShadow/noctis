@@ -2517,6 +2517,7 @@ group "default" {
     "wp-ip-logger-mock",
     "wp-is-human-mock",
     "wp-keyword-strategy-4537-mock",
+    "wp-levelfourstorefront-mock",
     "wp-light-post-lfi-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
@@ -2531,6 +2532,7 @@ group "default" {
     "wp-proplayer-mock",
     "wp-recommend-7276-mock",
     "wp-related-posts-exit-popup-mock",
+    "wp-rokbox-xss-mock",
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
     "wp-shop-styling-mock",
@@ -25171,6 +25173,15 @@ target "wp-keyword-strategy-4537-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-levelfourstorefront-mock" {
+  name       = "wp-levelfourstorefront-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-levelfourstorefront-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-levelfourstorefront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-light-post-lfi-mock" {
   name       = "wp-light-post-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25294,6 +25305,15 @@ target "wp-related-posts-exit-popup-mock" {
   context    = "../docker/wp-related-posts-exit-popup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-related-posts-exit-popup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-rokbox-xss-mock" {
+  name       = "wp-rokbox-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-rokbox-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-rokbox-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

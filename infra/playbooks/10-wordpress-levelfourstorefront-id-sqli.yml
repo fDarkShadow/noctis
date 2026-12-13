@@ -1,0 +1,10 @@
+---
+- name: "levelfourstorefront-id-sqli — WordPress Level Four Storefront id SQL injection"
+  hosts: wp_lfsf
+  gather_facts: false
+  vars:
+    cve_id: "levelfourstorefront-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/levelfourstorefront-id-sqli.yaml"
+  roles:
+    - common_docker
