@@ -7294,6 +7294,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silverstripe-5062-mock
 - silverstripe/CVE-2015-5063
 
+## silverstripe-dev-build-mock
+- silverstripe/dev-build-path-disclosure
+
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
 

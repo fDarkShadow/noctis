@@ -1,0 +1,105 @@
+# SilverStripe CMS (before 3.1.10) — dev/build page discloses a PHP warning with the path of DebugView.php
+#
+# Requested without being logged in, the /dev/build/ page of SilverStripe CMS ends in a PHP warning ("Cannot modify
+# header information - headers already sent (output started at .../dev/DebugView.php ...)") that discloses the
+# installation path.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests). For each of the web root, /silverstripe and /cms:
+#   1. Control: GET {dir}/dev/<random>/ must NOT carry the "output started on ... /dev/DebugView.php" text, so a server
+#      that answers every path with it is discarded; an unanswered control skips the directory.
+#   2. GET {dir}/dev/build/ must carry "output started on" followed by a path ending in /dev/DebugView.php. The disclosed
+#      path itself is not copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_silverstripe_cms_info_disc_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-path control (the NVT matches the page alone).
+uid: 3103ddbd-1d4d-476b-986c-3f796b57131d
+name: "SilverStripe dev/build path disclosure"
+description: |
+  Detects the path disclosure of the dev/build page of SilverStripe CMS (before 3.1.10).
+
+  For the web root and the /silverstripe and /cms directories, the test requests a random path under /dev/ as a
+  control, then requests /dev/build/. The finding is reported when only the second reply carries the PHP warning
+  "output started on ... /dev/DebugView.php", which exposes the absolute path of the installation. The disclosed
+  path is not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [silverstripe, path-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL 2017/gb_silverstripe_cms_info_disc_vuln.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/silverstripe", "/cms"]
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/dev/{{g.w}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/dev/build/"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0 && hit.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("output started on .*/dev/DebugView\\.php", b)
+      };
+      #{ ok: has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "SilverStripe dev/build path disclosure"
+        description: "{{dir}}/dev/build/ returned a PHP warning (output started on ... /dev/DebugView.php) that discloses the absolute path of the installation, while a random path under /dev/ did not."
+        remediation: "Upgrade SilverStripe CMS to 3.1.10 or later, and disable display_errors in production."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/dev/build/ on port {{port}} returned a PHP warning naming /dev/DebugView.php (output started on ...); a random path under /dev/ did not"
+      stop: true
