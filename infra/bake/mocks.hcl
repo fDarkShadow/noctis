@@ -151,6 +151,7 @@ group "default" {
     "avcon6-mock",
     "avenger-news-system-mock",
     "aviatrix-mock",
+    "avigilon-camera-default-mock",
     "avirt-gateway-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
@@ -743,6 +744,7 @@ group "default" {
     "grafana-mock",
     "grandstream-gxp-mock",
     "grandstream-telnet-mock",
+    "grandstream-web-mock",
     "graphite-mock",
     "gravityboardx-mock",
     "greenbone-gos-25047-mock",
@@ -1105,6 +1107,7 @@ group "default" {
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
     "mantisbt-mock",
+    "march-networks-visionweb-default-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "maygion-mock",
@@ -1607,6 +1610,7 @@ group "default" {
     "pmwiki-4748-mock",
     "pmwiki-mock",
     "poll-it-mock",
+    "polycom-getlog-mock",
     "polycom-hdx-telnet-mock",
     "polyfill-cdn-mock",
     "pop3-mock",
@@ -1719,6 +1723,7 @@ group "default" {
     "sangoma-nsc-mock",
     "santafox-mock",
     "sanyo-camera-mock",
+    "sap-configservlet-mock",
     "sap-netweaver-mock",
     "sap-solman-6207-mock",
     "saprouter-7093-mock",
@@ -1917,6 +1922,7 @@ group "default" {
     "synology-4656-mock",
     "synology-6955-mock",
     "synology-9553-mock",
+    "synology-dsm-uistrings-mock",
     "synology-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
@@ -2360,6 +2366,7 @@ group "default" {
     "zoneminder-5367-mock",
     "zoneminder-mock",
     "zookeeper-mock",
+    "zoom-telephonics-toolbox-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
     "zte-zxdsl-16953-mock",
@@ -3712,6 +3719,15 @@ target "aviatrix-mock" {
   context    = "../docker/aviatrix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aviatrix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avigilon-camera-default-mock" {
+  name       = "avigilon-camera-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avigilon-camera-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avigilon-camera-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9017,6 +9033,15 @@ target "grandstream-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "grandstream-web-mock" {
+  name       = "grandstream-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grandstream-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grandstream-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "graphite-mock" {
   name       = "graphite-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12243,6 +12268,15 @@ target "mantisbt-mock" {
   context    = "../docker/mantisbt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mantisbt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "march-networks-visionweb-default-mock" {
+  name       = "march-networks-visionweb-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/march-networks-visionweb-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/march-networks-visionweb-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16740,6 +16774,15 @@ target "poll-it-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "polycom-getlog-mock" {
+  name       = "polycom-getlog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/polycom-getlog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/polycom-getlog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "polycom-hdx-telnet-mock" {
   name       = "polycom-hdx-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17729,6 +17772,15 @@ target "sanyo-camera-mock" {
   context    = "../docker/sanyo-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sanyo-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sap-configservlet-mock" {
+  name       = "sap-configservlet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sap-configservlet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sap-configservlet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19495,6 +19547,15 @@ target "synology-9553-mock" {
   context    = "../docker/synology-9553-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/synology-9553-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "synology-dsm-uistrings-mock" {
+  name       = "synology-dsm-uistrings-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synology-dsm-uistrings-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synology-dsm-uistrings-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23468,6 +23529,15 @@ target "zookeeper-mock" {
   context    = "../docker/zookeeper-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zookeeper-mock:${variant}"]
+}
+
+target "zoom-telephonics-toolbox-mock" {
+  name       = "zoom-telephonics-toolbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zoom-telephonics-toolbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zoom-telephonics-toolbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "zpanel-mock" {

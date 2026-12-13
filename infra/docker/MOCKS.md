@@ -477,6 +477,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aviatrix-mock
 - aviatrix/CVE-2024-50603
 
+## avigilon-camera-default-mock
+- avigilon/avigilon-camera-default-credentials
+
 ## avirt-gateway-mock
 - avirt-gateway/CVE-2002-0134
 
@@ -1284,6 +1287,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dahua-default-creds-mock
 - dahua/dahua-default-credentials
+- q-see/qsee-default-credentials
 
 ## dahua-mock
 - dahua/CVE-2021-33044
@@ -2336,6 +2340,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## grandstream-telnet-mock
 - grandstream/CVE-2013-3542
+
+## grandstream-web-mock
+- grandstream-gxp/grandstream-web-default-credentials
 
 ## graphite-mock
 - graphite/CVE-2013-5093
@@ -3451,6 +3458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
+
+## march-networks-visionweb-default-mock
+- march-networks/march-networks-visionweb-default-credentials
 
 ## mathopd-1050-mock
 - mathopd/CVE-2012-1050
@@ -5011,6 +5021,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
+## polycom-getlog-mock
+- polycom/polycom-a-getlog-directory-traversal
+
 ## polycom-hdx-telnet-mock
 - polycom/polycom-hdx-telnet-default-credentials
 
@@ -5368,6 +5381,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sanyo-camera-mock
 - sanyo/default-credentials
+
+## sap-configservlet-mock
+- sap-netweaver/sap-configservlet-command-execution
 
 ## sap-netweaver-mock
 - sap-netweaver/CVE-2025-31324
@@ -5986,6 +6002,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## synology-9553-mock
 - synology/dsm-sa-17-29
+
+## synology-dsm-uistrings-mock
+- synology/dsm-uistrings-lang-lfi
 
 ## synology-mock
 - synology/CVE-2024-50630
@@ -7359,6 +7378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zookeeper-mock
 - general/zookeeper-4lw-exposed
+
+## zoom-telephonics-toolbox-mock
+- zoom-telephonics/zoom-telephonics-toolbox-auth-bypass
 
 ## zpanel-mock
 - zpanel/CVE-2013-2097
