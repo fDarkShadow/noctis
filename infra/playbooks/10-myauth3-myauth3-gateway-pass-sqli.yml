@@ -1,0 +1,10 @@
+---
+- name: "myauth3-gateway-pass-sqli — MyAuth3 Gateway login pass SQL injection"
+  hosts: myauth3_gateway_pass_sqli
+  gather_facts: false
+  vars:
+    cve_id: "myauth3-gateway-pass-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/myauth3/myauth3-gateway-pass-sqli.yaml"
+  roles:
+    - common_docker

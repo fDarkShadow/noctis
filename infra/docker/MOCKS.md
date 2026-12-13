@@ -4101,6 +4101,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## my-dealer-cms-mock
 - my-dealer-cms/login-sqli
 
+## myauth3-gateway-mock
+- myauth3/myauth3-gateway-pass-sqli
+
 ## mybackup-mock
 - mybackup/CVE-2009-4977
 - mybackup/CVE-2009-4978
