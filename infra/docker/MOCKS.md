@@ -3597,6 +3597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-joomshopping-wfl-mock
 - joomla/joomla-joomshopping-products-module-sql-injection
 
+## joomla-joomtouch-controller-lfi-mock
+- joomla-joomtouch/joomla-joomtouch-controller-lfi
+
 ## joomla-jooproperty-mock
 - joomla/jooproperty-product-id-sqli
 

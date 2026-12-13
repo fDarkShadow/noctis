@@ -1154,6 +1154,7 @@ group "default" {
     "joomla-joomnik-mock",
     "joomla-joomradio-mock",
     "joomla-joomshopping-wfl-mock",
+    "joomla-joomtouch-controller-lfi-mock",
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
     "joomla-kp-mock",
@@ -13233,6 +13234,15 @@ target "joomla-joomshopping-wfl-mock" {
   context    = "../docker/joomla-joomshopping-wfl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-joomshopping-wfl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-joomtouch-controller-lfi-mock" {
+  name       = "joomla-joomtouch-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-joomtouch-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-joomtouch-controller-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
