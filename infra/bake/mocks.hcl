@@ -2778,6 +2778,7 @@ group "default" {
     "wp-ip-logger-mock",
     "wp-is-human-mock",
     "wp-jsrestaurant-mock",
+    "wp-kento-post-view-counter-geo-xss-mock",
     "wp-keyword-strategy-4537-mock",
     "wp-levelfourstorefront-mock",
     "wp-light-post-lfi-mock",
@@ -27792,6 +27793,15 @@ target "wp-jsrestaurant-mock" {
   context    = "../docker/wp-jsrestaurant-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-jsrestaurant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-kento-post-view-counter-geo-xss-mock" {
+  name       = "wp-kento-post-view-counter-geo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-kento-post-view-counter-geo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-kento-post-view-counter-geo-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
