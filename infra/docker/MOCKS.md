@@ -1230,6 +1230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cjoverkill-2193-mock
 - cjoverkill/CVE-2004-2193
 
+## ckeditor-posteddata-mock
+- ckeditor/ckeditor-sample-posteddata-xss
+
 ## clanlite-mock
 - clanlite/clanlite-calendrier-profil
 
@@ -4351,6 +4354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magento-2461-mock
 - magento/CVE-2011-2461
 
+## magento-local-xml-mock
+- magento/magento-local-xml-disclosure
+
 ## magento-mock
 - magento/CVE-2019-7139
 - magento/CVE-2024-34102
@@ -6110,6 +6116,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-version-mock
 - php/CVE-2004-0594
 - php/php-mail-function-injection
+
+## php-video-conference-mock
+- php-video-conference/php-video-conference-rtmp-login-lfi
 
 ## phpaacms-mock
 - phpaacms/phpaacms-id-sqli
@@ -9307,6 +9316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
+
+## wptouch-path-disclosure-mock
+- wordpress/wptouch-path-disclosure
 
 ## wptouch-redirect-mock
 - wordpress/wptouch-url-redirection

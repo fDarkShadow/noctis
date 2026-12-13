@@ -395,6 +395,7 @@ group "default" {
     "citrusdb-mock",
     "civicrm-mock",
     "cjoverkill-2193-mock",
+    "ckeditor-posteddata-mock",
     "clanlite-mock",
     "clansphere-100010-mock",
     "claroline-mock",
@@ -1403,6 +1404,7 @@ group "default" {
     "macos-ds-store-mock",
     "macosx-finder-mock",
     "magento-2461-mock",
+    "magento-local-xml-mock",
     "magento-mock",
     "magento-xmlrpc-xxe-mock",
     "magicinfo-mock",
@@ -1976,6 +1978,7 @@ group "default" {
     "php-script-directory-mock",
     "php-support-tickets-page-mock",
     "php-version-mock",
+    "php-video-conference-mock",
     "phpaacms-mock",
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
@@ -3010,6 +3013,7 @@ group "default" {
     "wp-zingiri-initinc-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
+    "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
@@ -6652,6 +6656,15 @@ target "cjoverkill-2193-mock" {
   context    = "../docker/cjoverkill-2193-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cjoverkill-2193-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ckeditor-posteddata-mock" {
+  name       = "ckeditor-posteddata-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ckeditor-posteddata-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ckeditor-posteddata-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15680,6 +15693,15 @@ target "magento-2461-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "magento-local-xml-mock" {
+  name       = "magento-local-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magento-local-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magento-local-xml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "magento-mock" {
   name       = "magento-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20808,6 +20830,15 @@ target "php-version-mock" {
   context    = "../docker/php-version-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-video-conference-mock" {
+  name       = "php-video-conference-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-video-conference-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-video-conference-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30065,6 +30096,15 @@ target "wpstorecart-3576-mock" {
   context    = "../docker/wpstorecart-3576-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpstorecart-3576-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wptouch-path-disclosure-mock" {
+  name       = "wptouch-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wptouch-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wptouch-path-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
