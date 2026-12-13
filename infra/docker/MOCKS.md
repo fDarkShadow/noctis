@@ -9548,6 +9548,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-medialib-categories-mock
 - wordpress/media-library-categories-termid-sqli
 
+## wp-mobile-detector-mock
+- wordpress-wp-mobile-detector/wp-mobile-detector-resize-file-write
+
 ## wp-mobile-pack-5337-mock
 - wordpress/CVE-2014-5337
 
