@@ -5315,6 +5315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openemr-mock
 - openemr/CVE-2018-1000020
 
+## openengine-template-mock
+- openengine/openengine-website-template-lfi
+
 ## openengine-website-mock
 - openengine/openengine-website-id-sqli
 
