@@ -1746,6 +1746,7 @@ group "default" {
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
     "nakivo-mock",
+    "nameko-webmail-mock",
     "nanocms-pagesdata-mock",
     "narcissus-mock",
     "nas4free-default-credentials-mock",
@@ -3114,6 +3115,7 @@ group "default" {
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
+    "wordpress-mobilechief-captcha-xss-mock",
     "wordpress-newsletter-subscription-xss-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
@@ -19006,6 +19008,15 @@ target "nakivo-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nameko-webmail-mock" {
+  name       = "nameko-webmail-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nameko-webmail-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nameko-webmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nanocms-pagesdata-mock" {
   name       = "nanocms-pagesdata-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31248,6 +31259,15 @@ target "wordpress-levelfour-storefront-mock" {
   context    = "../docker/wordpress-levelfour-storefront-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-levelfour-storefront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-mobilechief-captcha-xss-mock" {
+  name       = "wordpress-mobilechief-captcha-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-mobilechief-captcha-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-mobilechief-captcha-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
