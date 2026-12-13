@@ -7611,6 +7611,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-platinum-seo-5918-mock
 - wordpress/CVE-2013-5918
 
+## wp-proplayer-mock
+- wordpress/proplayer-pp-playlist-id-sqli
+
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
 

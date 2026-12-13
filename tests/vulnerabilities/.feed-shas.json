@@ -2698,6 +2698,7 @@
   "wordpress/is-human-code-injection.yaml": "e150bf9d6649a56a4a1627acbd1edd02753ed84f531fed97aa089bd2000c3458",
   "wordpress/js-multihotel-delete-img-xss.yaml": "49df3e36fb419d264fecf833a604a13646ed78fedd6784d6e19754e105fb1600",
   "wordpress/paypal-currency-converter-proxy-file-read.yaml": "1ccad6f9b5d02e2f851c7cc86459a3212cd3afb954cbd2dca9cf2316d95bffb2",
+  "wordpress/proplayer-pp-playlist-id-sqli.yaml": "62ace19093d52817f1fe5e0bd8ba79f7cb53478c4bb4c527ea60834b8f690b63",
   "wordpress/sp-client-document-manager-email-vendor-xss.yaml": "afbc7f9ee8f5303dec702f8227c8b7c4ef7878462cb7723af5e42d7834e2dd16",
   "wordpress/upm-polls-qid-sqli.yaml": "8900c6a8342ee30d63fb342d2bde81c5fb310b72c478d744ba654bd88704853a",
   "wordpress/wordpress-clockstone-upload.yaml": "789163e3b0b1cf4a74bde684cd3da9884c689ecc294ce73a5ec024e34fa60c71",
