@@ -1,0 +1,10 @@
+---
+- name: "ezcourses-admin-profile-auth-bypass — ezCourses admin profile without authentication"
+  hosts: ezcourses_admin_profile_auth_bypass
+  gather_facts: false
+  vars:
+    cve_id: "ezcourses-admin-profile-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ezcourses/ezcourses-admin-profile-auth-bypass.yaml"
+  roles:
+    - common_docker

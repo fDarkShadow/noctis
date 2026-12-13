@@ -1,0 +1,10 @@
+---
+- name: "plugincontroller-path-lfi — OrangeHRM PluginController.php path parameter local file inclusion"
+  hosts: orangehrm_path_lfi
+  gather_facts: false
+  vars:
+    cve_id: "plugincontroller-path-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/orangehrm/plugincontroller-path-lfi.yaml"
+  roles:
+    - common_docker
