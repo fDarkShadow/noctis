@@ -1,0 +1,10 @@
+---
+- name: "Magmi download_file.php local file disclosure"
+  hosts: magmi_download_file
+  gather_facts: false
+  vars:
+    cve_id: "magmi-download-file-local-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/magmi/magmi-download-file-local-file-disclosure.yaml"
+  roles:
+    - common_docker

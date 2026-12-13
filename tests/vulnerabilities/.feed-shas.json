@@ -1381,6 +1381,7 @@
   "magento/xmlrpc-xxe-file-read.yaml": "5403fbc524a5821df4ecb97eec56a5948989f8d0df56d47247c6cb2bfd483049",
   "magicinfo/CVE-2024-7399.yaml": "4cffc625157ea0ea3bfca147c0ade4205549bde4a0f0524567d8d8c3245c990d",
   "magmi/CVE-2015-2067.yaml": "7fda16dc6f433da5f751eed0d89f11ea2df62feedeb915c8ec3d655de645cb04",
+  "magmi/magmi-download-file-local-file-disclosure.yaml": "676593215635b52a7e523e58d226f103d5d321e7655f6e86440360789053da1b",
   "magnolia/CVE-2013-4621.yaml": "57681f4407c2b62f0c76b7f28d1d7d575615abd37820e982a5cb570467ba8928",
   "maian-gallery/maian-gallery-search-type-sqli.yaml": "b89eb85e44b0e243efba33104cf0c7518ddb97c8bf143263020daf06e2bcb39b",
   "mailenable/CVE-2012-0389.yaml": "09945c1ed1a872d80525b4717d875f1bec22bfc10a0cc1be3d89c1a5404a812f",
