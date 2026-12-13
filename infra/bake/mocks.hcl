@@ -613,6 +613,7 @@ group "default" {
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-mock",
+    "efront-save-template-mock",
     "eftp-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
@@ -904,6 +905,7 @@ group "default" {
     "idealbb-mock",
     "ident-bot-4207-mock",
     "ignition-mock",
+    "ignition-page-mock",
     "igss-dataserver-mock",
     "iis-global-asa-mock",
     "ike-aggressive-mock",
@@ -1143,6 +1145,7 @@ group "default" {
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
+    "luxcal-sqli-mock",
     "lyris-5188-mock",
     "machform-mock",
     "macos-ds-store-mock",
@@ -8003,6 +8006,15 @@ target "efront-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "efront-save-template-mock" {
+  name       = "efront-save-template-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-save-template-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-save-template-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eftp-mock" {
   name       = "eftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10609,6 +10621,15 @@ target "ignition-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ignition-page-mock" {
+  name       = "ignition-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ignition-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ignition-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "igss-dataserver-mock" {
   name       = "igss-dataserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12734,6 +12755,15 @@ target "lutron-telnet-mock" {
   context    = "../docker/lutron-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lutron-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "luxcal-sqli-mock" {
+  name       = "luxcal-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/luxcal-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/luxcal-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

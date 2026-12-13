@@ -1900,6 +1900,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## efront-mock
 - efront/CVE-2010-1918
 
+## efront-save-template-mock
+- efront/efront-save-template-code-injection
+
 ## eftp-mock
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
@@ -2833,6 +2836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ignition-mock
 - inductive-automation-ignition/ignition-multiple-vulnerabilities
 
+## ignition-page-mock
+- ignition/ignition-page-php-file-read
+
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
@@ -3566,6 +3572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
+
+## luxcal-sqli-mock
+- luxcal/index-id-sqli
 
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188
