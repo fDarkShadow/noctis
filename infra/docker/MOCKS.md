@@ -2010,6 +2010,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - general/CVE-1999-0612
 - general/finger-exposed
 
+## firebird-4330-mock
+- firebird/firebird-default-credentials
+
 ## fishcart-mock
 - fishcart/CVE-2005-1487
 

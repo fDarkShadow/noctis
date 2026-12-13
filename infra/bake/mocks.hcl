@@ -637,6 +637,7 @@ group "default" {
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
     "finger-mock",
+    "firebird-4330-mock",
     "fishcart-mock",
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
@@ -8054,6 +8055,15 @@ target "finger-mock" {
   context    = "../docker/finger-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/finger-mock:${variant}"]
+}
+
+target "firebird-4330-mock" {
+  name       = "firebird-4330-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/firebird-4330-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/firebird-4330-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "fishcart-mock" {
