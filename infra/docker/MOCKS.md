@@ -1130,6 +1130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cherokee-40831-mock
 - cherokee/cherokee-backslash-traversal
 
+## chillycms-mock
+- chillycms/chillycms-media-upload
+
 ## chipmunk-board-mock
 - chipmunk-board/CVE-2005-3514
 

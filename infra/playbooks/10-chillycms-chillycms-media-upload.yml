@@ -1,0 +1,10 @@
+---
+- name: "chillycms-media-upload — chillyCMS media.site.php upload"
+  hosts: chillycms_media_upload
+  gather_facts: false
+  vars:
+    cve_id: "chillycms-media-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/chillycms/chillycms-media-upload.yaml"
+  roles:
+    - common_docker
