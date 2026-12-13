@@ -221,6 +221,7 @@ group "default" {
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
+    "bluesoft-relcms-mock",
     "boa-0920-mock",
     "boa-4496-mock",
     "boa-camera-mock",
@@ -540,6 +541,7 @@ group "default" {
     "dokuwiki-3727-mock",
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
+    "dolphin-44620-mock",
     "dolphin-mock",
     "domoticz-mock",
     "dotclear-3781-mock",
@@ -921,6 +923,7 @@ group "default" {
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
+    "ispcp-net2ftp-mock",
     "ispworker-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -1225,6 +1228,7 @@ group "default" {
     "minishare-mock",
     "miniweb-mock",
     "mirth-connect-mock",
+    "mitel-awc-vcs-mock",
     "mldonkey-mock",
     "mnogosearch-mock",
     "mobileiron-mock",
@@ -4457,6 +4461,15 @@ target "bluesoft-auction-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bluesoft-relcms-mock" {
+  name       = "bluesoft-relcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluesoft-relcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluesoft-relcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "boa-0920-mock" {
   name       = "boa-0920-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7314,6 +7327,15 @@ target "dolibarr-sall-sqli-mock" {
   context    = "../docker/dolibarr-sall-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-sall-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolphin-44620-mock" {
+  name       = "dolphin-44620-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-44620-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-44620-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10723,6 +10745,15 @@ target "iscripts-autohoster-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ispcp-net2ftp-mock" {
+  name       = "ispcp-net2ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ispcp-net2ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ispcp-net2ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ispworker-mock" {
   name       = "ispworker-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13435,6 +13466,15 @@ target "mirth-connect-mock" {
   context    = "../docker/mirth-connect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mirth-connect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mitel-awc-vcs-mock" {
+  name       = "mitel-awc-vcs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mitel-awc-vcs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mitel-awc-vcs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

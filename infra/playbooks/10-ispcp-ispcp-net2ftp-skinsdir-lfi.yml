@@ -1,0 +1,10 @@
+---
+- name: "ispcp-net2ftp-skinsdir-lfi — ispCP Omega filemanager local file inclusion"
+  hosts: ispcp_net2ftp_skinsdir_lfi
+  gather_facts: false
+  vars:
+    cve_id: "ispcp-net2ftp-skinsdir-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ispcp/ispcp-net2ftp-skinsdir-lfi.yaml"
+  roles:
+    - common_docker

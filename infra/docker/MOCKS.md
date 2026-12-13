@@ -694,6 +694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluesoft-auction-mock
 - bluesoft/bluesoft-auction-item-id-sqli
 
+## bluesoft-relcms-mock
+- bluesoft/bluesoft-relcms-search-realtor-sqli
+
 ## boa-0920-mock
 - boa/CVE-2000-0920
 
@@ -1675,6 +1678,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dolibarr-sall-sqli-mock
 - dolibarr/CVE-2011-4802
+
+## dolphin-44620-mock
+- dolphin/dolphin-gzip-loader-traversal
 
 ## dolphin-mock
 - dolphin/CVE-2011-3728
@@ -2885,6 +2891,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iscripts-autohoster-mock
 - iscripts-autohoster/CVE-2013-7190
 
+## ispcp-net2ftp-mock
+- ispcp/ispcp-net2ftp-skinsdir-lfi
+
 ## ispworker-mock
 - ispworker/CVE-2007-5813
 
@@ -3815,6 +3824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
+
+## mitel-awc-vcs-mock
+- mitel-awc/mitel-awc-vcs-command-execution
 
 ## mldonkey-mock
 - mldonkey/CVE-2009-0753
