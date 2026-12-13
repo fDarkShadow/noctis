@@ -663,6 +663,7 @@ group "default" {
     "drupal-restws-4106-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
+    "dsx-communication-mock",
     "e-vision-cms-mock",
     "e-xoopport-mock",
     "e107-2750-mock",
@@ -8874,6 +8875,15 @@ target "ds3-authserver-mock" {
   context    = "../docker/ds3-authserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ds3-authserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dsx-communication-mock" {
+  name       = "dsx-communication-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dsx-communication-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dsx-communication-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
