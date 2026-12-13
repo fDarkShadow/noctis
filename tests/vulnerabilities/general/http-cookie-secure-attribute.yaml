@@ -1,0 +1,75 @@
+# HTTPS cookies set without the Secure attribute
+#
+# A cookie sent over HTTPS without the Secure attribute is also sent by the browser over plain HTTP, where a network
+# attacker can read or replace it.
+#
+# Detection (QoD 80, read-only): GET / over HTTPS and read every Set-Cookie header of the reply (the raw response is
+# parsed, so several cookies are all seen); the issue is reported when at least one lacks the Secure attribute. Only
+# the cookie names reach the finding, never their values.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_missing_secure_cookie_attribute.nasl (GPL-2.0-only).
+uid: 3072233d-0d32-4375-a717-e45fde7eb1eb
+name: "HTTPS cookie set without the Secure attribute"
+description: |
+  A cookie that an HTTPS service sets without the Secure attribute is also sent by browsers over unencrypted HTTP,
+  which exposes it to network attackers.
+
+  This check requests the root page over HTTPS and reads every Set-Cookie header of the reply. It reports the
+  issue when at least one cookie has no Secure attribute and lists the names of those cookies, never their values.
+  Nothing is written to the target.
+cves: []
+severity: medium
+category: hardening
+confidence_base: 0.30
+tags: [http, cookie, hardening, owasp]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://owasp.org/www-community/controls/SecureCookieAttribute"
+# Source: OpenVAS/Greenbone NASL 2012/gb_missing_secure_cookie_attribute.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {connected: false, banner: ""}
+
+  - id: fetch
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: root
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if root.connected && type_of(root.banner) == "string" { root.banner } else { "" };
+      let names = [];
+      let list = "";
+      for raw in split(b, "\n") {
+        let l = ereg_replace("\r$", "", raw);
+        if l == "" { break; }
+        if ereg("^set-cookie[ \t]*:", l, true) && !ereg(";[ \t]*secure[ \t]*(;|$)", l, true) {
+          let n = ereg_replace("^set-cookie[ \t]*:[ \t]*([^=;]*).*$", "$1", l, true);
+          names.push(n);
+          list = if list == "" { n } else { list + ", " + n };
+        }
+      }
+      #{ ok: names.len() > 0, names: names.len().to_string() + " cookie(s): " + list }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "HTTPS cookie set without the Secure attribute"
+        description: "The HTTPS service sets at least one cookie without the Secure attribute, so browsers also send it over unencrypted HTTP where it can be read or replaced by a network attacker."
+        remediation: "Add the Secure attribute to every cookie set over HTTPS (and consider HttpOnly and SameSite as well)."
+        confidence_delta: 0.50
+        qod: 80
+        evidence: "Set-Cookie without Secure: {{v.names}}"
