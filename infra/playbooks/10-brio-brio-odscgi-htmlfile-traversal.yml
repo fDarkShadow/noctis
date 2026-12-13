@@ -1,0 +1,10 @@
+---
+- name: "brio-odscgi-htmlfile-traversal — Brio odscgi HTMLFile directory traversal"
+  hosts: brio_odscgi
+  gather_facts: false
+  vars:
+    cve_id: "brio-odscgi-htmlfile-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/brio/brio-odscgi-htmlfile-traversal.yaml"
+  roles:
+    - common_docker

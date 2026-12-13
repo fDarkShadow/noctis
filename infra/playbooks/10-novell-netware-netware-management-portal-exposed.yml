@@ -1,0 +1,10 @@
+---
+- name: "netware-management-portal-exposed — Novell NetWare Management Portal exposed"
+  hosts: netware_management_portal
+  gather_facts: false
+  vars:
+    cve_id: "netware-management-portal-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/novell-netware/netware-management-portal-exposed.yaml"
+  roles:
+    - common_docker

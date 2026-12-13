@@ -1,0 +1,93 @@
+# Legacy Microsoft IIS service pack level from the size of its 404 page (no CVE)
+#
+# IIS 5.0, 5.1 and 6.0 ship a default 404 error page whose size changes with the service pack level, so the
+# Content-Length of the reply to a request for a missing file identifies an outdated, unsupported release.
+#
+# Detection (QoD 70, one benign GET request for a random missing path):
+#   the reply must be a 404 whose Server header names Microsoft-IIS/5.0, /5.1 or /6.0 and whose Content-Length is one of
+#   the known sizes: IIS 5.0 3243 (SP0/SP1), 2352 (SP2/SRP1), 4040 (SP3/SP4); IIS 5.1 1330 (SP2), 4040 (SP0);
+#   IIS 6.0 2166 (SP0), 1635 (Windows Server 2003 build 3790).
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/iis_ver_check.nasl (GPL-2.0-only) (OID 1.3.6.1.4.1.25623.1.0.11874).
+uid: df236080-7ad6-49db-b80a-5ab177eb0dcb
+name: "Outdated Microsoft IIS service pack identified from the 404 page"
+description: |
+  The web server is an old release of Microsoft IIS (5.0, 5.1 or 6.0) whose service pack level can be read from the
+  size of its default 404 page. These releases are out of support and no longer receive security fixes.
+
+  The test requests a random path that does not exist and reports the finding when the reply is a 404 from a
+  Microsoft-IIS 5.0, 5.1 or 6.0 server whose Content-Length matches the default page of a known service pack.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [iis, microsoft, eol, fingerprint, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://learn.microsoft.com/en-us/lifecycle/products/internet-information-services-iis"
+  # OpenVAS/Greenbone NASL pre2008/iis_ver_check.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "vttest" + rand_hex(5) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{g.rnd}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: check
+    action: script
+    code: |
+      let srv = "";
+      let cl = 0;
+      if r.status == 404 {
+        if "server" in r.headers { srv = r.headers["server"]; }
+        if "content-length" in r.headers { cl = int(r.headers["content-length"]); }
+      }
+      let label = "";
+      if ereg("Microsoft-IIS/5\\.0", srv) {
+        if cl == 3243 { label = "Microsoft IIS 5.0 SP0 or SP1"; }
+        if cl == 2352 { label = "Microsoft IIS 5.0 SP2 or SRP1"; }
+        if cl == 4040 { label = "Microsoft IIS 5.0 SP3 or SP4"; }
+      }
+      if ereg("Microsoft-IIS/5\\.1", srv) {
+        if cl == 1330 { label = "Microsoft IIS 5.1 SP2"; }
+        if cl == 4040 { label = "Microsoft IIS 5.1 SP0"; }
+      }
+      if ereg("Microsoft-IIS/6\\.0", srv) {
+        if cl == 2166 { label = "Microsoft IIS 6.0 SP0"; }
+        if cl == 1635 { label = "Microsoft IIS 6.0 on Windows Server 2003 build 3790"; }
+      }
+      #{ ok: label != "", label: label }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Outdated Microsoft IIS service pack identified from the 404 page"
+        description: "The 404 page of the server has the size of the default error page of an old Microsoft IIS release, which is out of support."
+        remediation: "Upgrade to a supported version of Windows and IIS."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The 404 page of port {{port}} matches {{res.label}}"
+      stop: true

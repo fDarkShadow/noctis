@@ -914,6 +914,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brickcom-camera-mock
 - brickcom/brickcom-default-credentials
 
+## brio-odscgi-mock
+- brio/brio-odscgi-htmlfile-traversal
+
 ## broadlight-gateway-getconf-mock
 - broadlight-gateway/broadlight-gateway-getconf
 
@@ -1244,6 +1247,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
+
+## citrix-ica-browser-mock
+- citrix-ica-browser/citrix-published-applications-enumeration
 
 ## citrix-nfuse-1157-mock
 - citrix-nfuse/CVE-2003-1157
@@ -1704,6 +1710,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## daloradius-dologin-xss-mock
 - daloradius/daloradius-dologin-reflected-xss
+
+## dameware-mini-remote-control-os-disclosure-mock
+- dameware/dameware-mini-remote-control-os-disclosure
 
 ## dangerous-cgis-mock
 - general/dangerous-cgi-scripts
@@ -3182,6 +3191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-mock
 - horde/CVE-2014-1691
 
+## horde-test-php-mock
+- horde/test-php-disclosure
+
 ## horizon-qcms-mock
 - horizon-qcms/CVE-2013-7138
 - horizon-qcms/CVE-2013-7139
@@ -3421,6 +3433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
+## iis-404-fingerprint-mock
+- microsoft-iis/iis-service-pack-404-fingerprint
+
 ## iis-global-asa-mock
 - microsoft-iis/iis-global-asa-retrieval
 
@@ -3433,6 +3448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iis-welcome-page-mock
 - microsoft-iis/iis-default-welcome-page
 
+## iis5-sample-servervariables-mock
+- microsoft-iis/iis5-sample-servervariables-path-disclosure
+
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
@@ -3441,6 +3459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ilias-default-credentials-mock
 - ilias/ilias-default-credentials
+
+## ilohamail-lang-mock
+- ilohamail/ilohamail-lang-arbitrary-file-access
 
 ## image-hosting-dpi-mock
 - image-hosting-dpi/CVE-2009-4252
@@ -4408,6 +4429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotus-domino-mock
 - lotus-domino/domino-default-databases
 
+## lotus-domino-openserver-mock
+- lotus-domino/openserver-database-listing
+
 ## lotuscms-mock
 - lotuscms/CVE-2011-0518
 
@@ -4625,6 +4649,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## maygion-mock
 - maygion/CVE-2013-1604
+
+## mcafee-mycio-detect-mock
+- mcafee-mycio/mcafee-mycio-detect
 
 ## mcafee-mycio-mock
 - mcafee-mycio/CVE-2001-1144
@@ -5340,6 +5367,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nette-mock
 - nette/CVE-2020-15227
 
+## netware-management-portal-mock
+- novell-netware/netware-management-portal-exposed
+
 ## netwave-mock
 - netwave/CVE-2018-11653
 
@@ -5436,6 +5466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
+
+## novell-ncp-connection-mock
+- novell-netware/novell-ncp-anonymous-connection
 
 ## novell-netbasic-1417-mock
 - novell-netware/CVE-2002-1417
@@ -6808,6 +6841,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
+
+## qmtp-open-relay-mock
+- general/qmtp-open-relay
 
 ## qnap-cgi-heap-mock
 - qnap-qts/qnap-cgi-heap-overflow-nas-201701-06
@@ -8753,6 +8789,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
 
+## web-inf-lowdot-webxml-disclosure-mock
+- general/web-inf-lowdot-webxml-disclosure
+
 ## web-installers-mock
 - general/unprotected-web-app-installers
 
@@ -8857,6 +8896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weblogic-4852-mock
 - weblogic/CVE-2015-4852
+
+## weblogic-js70-jsp-source-disclosure-mock
+- weblogic/weblogic-js70-jsp-source-disclosure
 
 ## weblogic-mock
 - weblogic/CVE-2024-21182
