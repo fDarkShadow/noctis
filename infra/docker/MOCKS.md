@@ -4312,6 +4312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nubuilder-mock
 - nubuilder/CVE-2010-2849
 
+## nubuilder-report-lfi-mock
+- nubuilder/nubuilder-report-local-file-inclusion
+
 ## nucom-mock
 - nucom/CVE-2018-8755
 
