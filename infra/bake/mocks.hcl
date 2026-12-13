@@ -2358,6 +2358,7 @@ group "default" {
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
     "silverstripe-5062-mock",
+    "silverstripe-dev-build-mock",
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
     "simple-invoices-4932-mock",
@@ -24279,6 +24280,15 @@ target "silverstripe-5062-mock" {
   context    = "../docker/silverstripe-5062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/silverstripe-5062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silverstripe-dev-build-mock" {
+  name       = "silverstripe-dev-build-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silverstripe-dev-build-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silverstripe-dev-build-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
