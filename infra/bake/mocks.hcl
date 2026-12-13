@@ -3,6 +3,7 @@
 
 group "default" {
   targets = [
+    "1024cms-mock",
     "11in1-mock",
     "12planet-chat-0678-mock",
     "3com-nbx-1977-mock",
@@ -2879,6 +2880,15 @@ target "py-mock-base" {
   context    = "../docker/_base/python-mock"
   dockerfile = "Dockerfile"
   tags       = ["noctis/py-mock-base:latest"]
+}
+
+target "1024cms-mock" {
+  name       = "1024cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/1024cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/1024cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "11in1-mock" {

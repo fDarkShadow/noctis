@@ -1,0 +1,10 @@
+---
+- name: "1024 CMS force_download.php filename local file inclusion"
+  hosts: 1024cms_force_download_lfi
+  gather_facts: false
+  vars:
+    cve_id: "1024cms-force-download-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/1024cms/1024cms-force-download-lfi.yaml"
+  roles:
+    - common_docker
