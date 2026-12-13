@@ -11,6 +11,7 @@
   "aardvark-topsites/CVE-2010-4097.yaml": "5223ec041d0fae892b8ef6ed780cf8fe10defbf3d337c1f97b6333d810b344bf",
   "aastra-opencom/aastra-opencom-1000-default-credentials.yaml": "e6ba2e3604401c8d4900c4956f1aff6ab5b6db10b521ab045b1c671263d43817",
   "aastra/aastra-ip-telephone-telnet-hardcoded-credentials.yaml": "1aaeacf596b3862543fbd2ffb6ee56c7d604ca0188da358b2b8ca2a7f285a054",
+  "abtp-portal/abtp-portal-skel-null-lfi.yaml": "bfbb33cf2a9fb8b799bc01b8407adf926dda40dbe7d4d32e4a753683719731f4",
   "acc-tigris/CVE-1999-0383.yaml": "49524113e9d8b819a539dd142395a0e7fd34439cc5546b7f20e0cf5c03f4a9ce",
   "accellion-fta/CVE-2015-2856.yaml": "26c3171d87d813f3ff540efc15eef7ff4e2992c22b1029bf73b7cca5a4c98dde",
   "accellion-fta/CVE-2015-2857.yaml": "287e00a453b64cf51980aadd65724588ff2996d939b68bb7bfdaaf773a0cdc4e",

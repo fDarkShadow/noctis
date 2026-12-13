@@ -44,6 +44,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aastra-telnet-mock
 - aastra/aastra-ip-telephone-telnet-hardcoded-credentials
 
+## abtp-portal-mock
+- abtp-portal/abtp-portal-skel-null-lfi
+
 ## acc-tigris-telnet-mock
 - acc-tigris/CVE-1999-0383
 
