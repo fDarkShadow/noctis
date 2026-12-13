@@ -1,0 +1,90 @@
+# Oracle 9iAS — mod_plsql gateway configuration menu reachable at /pls/portal30/admin_/
+#
+# The mod_plsql DAD administration pages of Oracle 9i Application Server (the portal30 DAD) must not be reachable
+# without authentication: /pls/portal30/admin_/ shows the "Gateway Configuration Menu", from which the gateway and
+# its database access descriptors can be configured.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests).
+#   1. Control: GET /pls/portal30/<random>_/ must NOT carry "Gateway Configuration Menu", so a server that answers every
+#      path with it is discarded; an unanswered control stops the test.
+#   2. GET /pls/portal30/admin_/ must answer 200 and carry "Gateway Configuration Menu".
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/oracle9i_dad_admin.nasl (GPL-2.0-only).
+# Improvements over the NVT: the random-path control, and the 200 status requirement (the NVT matches the page alone).
+uid: 5e776659-e4c4-4784-95f9-1df25e5f7428
+name: "Oracle 9iAS mod_plsql gateway configuration menu exposed"
+description: |
+  Detects an Oracle 9i Application Server whose mod_plsql gateway configuration menu is reachable without
+  authentication.
+
+  The test first requests a random page under /pls/portal30/ as a control, then requests /pls/portal30/admin_/. The
+  finding is reported when only the second reply is a 200 carrying the "Gateway Configuration Menu" title.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [oracle-9ias, mod-plsql, admin-interface]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL pre2008/oracle9i_dad_admin.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/pls/portal30/{{g.w}}_/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/pls/portal30/admin_/"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0 && hit.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("Gateway Configuration Menu", b)
+      };
+      #{ ok: hit.status == 200 && has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Oracle 9iAS mod_plsql gateway configuration menu exposed"
+        description: "/pls/portal30/admin_/ returned the mod_plsql Gateway Configuration Menu without authentication, while a random page under /pls/portal30/ did not."
+        remediation: "Restrict the mod_plsql administration pages (/pls/<dad>/admin_/) to administrators, or disable them, and apply the Oracle patches."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /pls/portal30/admin_/ on port {{port}} returned 200 with the Gateway Configuration Menu title; a random page under /pls/portal30/ did not"
+      stop: true

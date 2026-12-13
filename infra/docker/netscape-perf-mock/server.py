@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Mock for the Apache mod_perl status handler at /perl-status.
+"""Mock for the Netscape/iPlanet /.perf monitor page at /.perf.
 
-APPERLSTATUS_MODE
-  vuln    : /perl-status serves the status page.
-  patched : the handler is restricted (403).
+NSPERF_MODE
+  vuln    : /.perf serves the status page.
+  patched : the page is restricted (403).
   blanket : the page for every request.
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
-MODE = os.environ.get("APPERLSTATUS_MODE", "patched")
-PAGE = '<html><head><title>Apache2::Status</title></head><body>Embedded Perl version <b>v5.34.0</b> for <b>Apache/2.4.58 (Unix)</b> process 1</body></html>'
+MODE = os.environ.get("NSPERF_MODE", "patched")
+PAGE = '<html><body><pre>ns-httpd perf\nListenSocket ls1:\n  Address http://0.0.0.0:80\n  ActiveThreads 1</pre></body></html>'
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -27,9 +27,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if MODE == "blanket" or (MODE == "vuln" and self.path == "/perl-status"):
+        if MODE == "blanket" or (MODE == "vuln" and self.path == "/.perf"):
             self._send(200, PAGE)
-        elif MODE == "patched" and self.path == "/perl-status":
+        elif MODE == "patched" and self.path == "/.perf":
             self._send(403, "forbidden")
         else:
             self._send(404, "not found")

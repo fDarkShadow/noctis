@@ -1,0 +1,104 @@
+# IlohaMail configuration files readable over the web (no CVE)
+#
+# IlohaMail keeps its settings in conf/conf.inc and conf/mysqlrc.inc, plain PHP files. When the web server hands them
+# out instead of executing them (the .inc extension is not mapped to PHP), anyone can read the settings, which may
+# include SMTP and database credentials.
+#
+# Detection (QoD 70, read-only), for each usual install folder (web root, /ilohamail, /IlohaMail, /webmail, /mail):
+#   GET <dir>/conf/conf.inc and <dir>/conf/mysqlrc.inc must come back with HTTP 200, a "<?php" opening tag and a PHP
+#   variable assignment ($name = value;). Control: the same request for a random absent file of that folder must not
+#   look like PHP source. Only the file name is recorded, never the content.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/ilohamail_conf_files_readable.nasl (GPL-2.0-only);
+# improvements: no dependency on an earlier product detection, an absent-file control and an HTTP 200 requirement.
+uid: 62a6c925-0a6b-48e7-bdde-1f852331566d
+name: "IlohaMail configuration files readable over the web"
+description: |
+  IlohaMail stores its settings in conf/conf.inc and conf/mysqlrc.inc. When the web server serves these files as plain
+  text, anyone can read the settings, which may include SMTP or database credentials.
+
+  This check requests conf/conf.inc and conf/mysqlrc.inc under the usual install folders (web root, /ilohamail,
+  /IlohaMail, /webmail, /mail) and reports the site when the reply is HTTP 200 and carries a PHP opening tag and a
+  variable assignment, while a random absent file of the same folder does not. Only the file name is recorded.
+cves: []
+severity: medium
+cvss: 5.0
+category: exposure
+confidence_base: 0.30
+tags: [ilohamail, webmail, php, exposure, config-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_str(10) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+    loop:
+      over: ["", "/ilohamail", "/IlohaMail", "/webmail", "/mail"]
+      var: bd
+
+  - id: init-ci
+    action: set_var
+    var_name: ci
+    var_value: {connected: false, banner: ""}
+
+  - id: init-my
+    action: set_var
+    var_name: my
+    var_value: {connected: false, banner: ""}
+
+  - id: ctl
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{bd}}/conf/{{rnd.name}}.inc HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: ci
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{bd}}/conf/conf.inc HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 15
+    condition: 'ctl.connected && type_of(ctl.banner) == "string" && !(ereg("<\\?php", ctl.banner) && ereg("\\$[A-Za-z_]+ *= *.+;", ctl.banner))'
+    store_as: ci
+
+  - id: my
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{bd}}/conf/mysqlrc.inc HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 15
+    condition: 'ctl.connected && type_of(ctl.banner) == "string" && !(ereg("<\\?php", ctl.banner) && ereg("\\$[A-Za-z_]+ *= *.+;", ctl.banner))'
+    store_as: my
+
+  - id: check
+    action: script
+    code: |
+      let a = if type_of(ci.banner) == "string" { ci.banner } else { "" };
+      let b = if type_of(my.banner) == "string" { my.banner } else { "" };
+      let ha = a.starts_with("HTTP/1.") && a.contains(" 200");
+      let hb = b.starts_with("HTTP/1.") && b.contains(" 200");
+      #{ ok: (ha && ereg("<\\?php", a) && ereg("\\$[A-Za-z_]+ *= *.+;", a)) || (hb && ereg("<\\?php", b) && ereg("\\$[A-Za-z_]+ *= *.+;", b)) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "IlohaMail configuration files readable over the web"
+        description: "A request for conf/conf.inc or conf/mysqlrc.inc returned the PHP source of the configuration file, while a random absent file of the same folder did not: the mail server and database settings can be read by anyone."
+        remediation: "Block web access to the conf directory, map the .inc extension to the PHP handler or move the configuration files outside the web root, and rotate any credential they hold."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{bd}}/conf/conf.inc or {{bd}}/conf/mysqlrc.inc returned HTTP 200 with a PHP opening tag and a variable assignment; the absent-file control did not"
+      stop: true

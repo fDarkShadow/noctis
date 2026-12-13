@@ -1,0 +1,82 @@
+# Novell NetWare / eDirectory NCP over IP service accepting anonymous service connections (TCP 524)
+#
+# The NCP service of NetWare and eDirectory servers accepts a "create service connection" request without
+# authentication. The connection is what a client needs before it can browse the directory tree: with browse rights on
+# the [Public] object it can enumerate the NDS objects (users, groups, servers), which helps further attacks.
+#
+# Detection (read-only, QoD 70): one NCP over IP "Create Service Connection" frame (signature "DmdT", type 0x1111) is
+# sent on port 524; a reply starting with the NCP over IP signature "tNcP" shows the server hands out an anonymous
+# connection. Control: a 23-byte frame of the same size with a wrong signature must not get a "tNcP" reply (rules out
+# a service answering every frame alike). The NDS object enumeration that follows in the original check is not
+# attempted.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/NDS_Object_Enum.nasl (GPL-2.0-only), first request only.
+uid: c5a8e317-9d02-4b46-a1f3-7e60d4b92c85
+name: "Novell NCP service accepts anonymous connections"
+description: |
+  Detects a Novell NetWare or eDirectory server whose NCP over IP service (TCP 524) accepts an anonymous service
+  connection, the first step for browsing the NDS tree with the rights of the [Public] object.
+
+  The check sends one NCP over IP "Create Service Connection" request and reports the service when the reply
+  carries the NCP over IP signature, while a frame of the same length with a wrong signature gets no such reply.
+  Nothing is read from the directory.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [novell, netware, edirectory, ncp, tcp-524]
+services: [ncp]
+ports: [524]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, response_hex: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {connected: false, response_hex: ""}
+
+  - id: control
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "6e6f6374000000170000000100000000111100ff01ff04"
+    store_as: ctl
+
+  - id: connect
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "446d6454000000170000000100000000111100ff01ff04"
+    condition: "ctl.connected"
+    store_as: res
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let r = if type_of(res.response_hex) == "string" { res.response_hex } else { "" };
+      let c = if type_of(ctl.response_hex) == "string" { ctl.response_hex } else { "" };
+      ctl.connected && res.connected && r.starts_with("744e6350") && !c.starts_with("744e6350")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Novell NCP service accepts anonymous connections"
+        description: "The NCP over IP service on port {{port}} answered an anonymous Create Service Connection request with an NCP reply, so a client can open a connection without authentication and try to browse the NDS tree with the rights of the [Public] object."
+        remediation: "Restrict access to the NCP port (TCP 524) to trusted networks and remove browse rights of the [Public] object that are not needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "An NCP over IP Create Service Connection frame was answered with the tNcP signature on port {{port}}"

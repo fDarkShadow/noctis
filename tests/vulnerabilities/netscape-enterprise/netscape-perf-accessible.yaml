@@ -1,24 +1,24 @@
-# Apache HTTP Server mod_perl /perl-status accessible (no CVE)
+# Netscape/iPlanet web server /.perf accessible (no CVE)
 #
-# The mod_perl status handler at /perl-status is reachable by anyone and shows
-# the mod_perl Apache2::Status page.
+# The Netscape/iPlanet /.perf monitor page at /.perf is reachable by anyone and shows
+# the Netscape/iPlanet performance monitor output (listen sockets).
 #
-# Detection (benign, read-only): GET /perl-status must answer 200 with
-# "<title>Apache2::Status" or "Embedded Perl version ... for ... Apache". QoD 75.
+# Detection (benign, read-only): GET /.perf must answer 200 with
+# "ListenSocket". QoD 75.
 #
-# Improvements over the reference check (gb_apache_perl_status.nasl):
+# Improvements over the reference check (pre2008/iplanet_perf.nasl):
 #   - A control request (an absent random path with the same prefix) must not carry
 #     the same markers, so a responder that serves them on every request is not
 #     reported (fail-closed).
 #   - The page content is never copied into the finding.
 #
-# Ported from OpenVAS/Greenbone NVT gb_apache_perl_status.nasl (GPL-2.0-only).
-uid: 4866cc0d-3d11-4239-ade6-e8c8de843e43
-name: "Apache HTTP Server mod_perl /perl-status accessible"
+# Ported from OpenVAS/Greenbone NVT pre2008/iplanet_perf.nasl (GPL-2.0-only).
+uid: 146b1a16-f93d-417d-9589-2888ecb89877
+name: "Netscape/iPlanet web server /.perf accessible"
 description: |
-  Tests web servers for the mod_perl status handler left open at /perl-status. The
-  feed requests /perl-status and reports the server when the reply is a 200 carrying
-  "<title>Apache2::Status" or "Embedded Perl version ... for ... Apache", which are specific to the handler. A control request for an absent
+  Tests web servers for the Netscape/iPlanet /.perf monitor page left open at /.perf. The
+  feed requests /.perf and reports the server when the reply is a 200 carrying
+  "ListenSocket", which the Netscape/iPlanet /.perf page contains. A control request for an absent
   random path with the same prefix must not carry them, so a server that answers
   every request the same way is not reported. The content of the page is not copied
   into the finding.
@@ -26,7 +26,7 @@ cves: []
 severity: medium
 category: exposure
 confidence_base: 0.30
-tags: [apache, httpd, mod_perl, perl-status, information-disclosure, exposure, unauthenticated]
+tags: [netscape, iplanet, perf, information-disclosure, exposure, unauthenticated]
 services: [http, https]
 author: noctis
 version: "1.0.0"
@@ -55,7 +55,7 @@ steps:
   - id: read-page
     action: http_request
     method: GET
-    path: "/perl-status"
+    path: "/.perf"
     port: "{{port}}"
     tls_insecure: true
     follow_redirects: false
@@ -65,7 +65,7 @@ steps:
   - id: page-content
     action: match
     source: page_r.body
-    pattern: "<title>Apache2::Status[^<]*</title>|Embedded Perl version.+for.+Apache"
+    pattern: "ListenSocket"
     condition: 'page_r.status == 200'
     on_match:
       set_vars:
@@ -74,7 +74,7 @@ steps:
   - id: control
     action: http_request
     method: GET
-    path: "/perl-status-noctis-{{oob_token}}"
+    path: "/.perf-noctis-{{oob_token}}"
     port: "{{port}}"
     tls_insecure: true
     follow_redirects: false
@@ -85,7 +85,7 @@ steps:
   - id: control-content
     action: match
     source: ctrl_r.body
-    pattern: "<title>Apache2::Status[^<]*</title>|Embedded Perl version.+for.+Apache"
+    pattern: "ListenSocket"
     condition: 'hit && ctrl_r.status != 0'
     on_match:
       set_vars:
@@ -104,10 +104,10 @@ steps:
     condition: "v.ok"
     on_match:
       finding:
-        title: "Apache HTTP Server mod_perl /perl-status accessible"
-        description: "An unauthenticated request for /perl-status returned content carrying the mod_perl Apache2::Status markers, while a request for an absent path with the same prefix did not."
-        remediation: "Restrict the mod_perl /perl-status handler to administrators or remove the Apache2::Status handler configuration."
+        title: "Netscape/iPlanet web server /.perf accessible"
+        description: "An unauthenticated request for /.perf returned a page containing 'ListenSocket' (as served by the Netscape/iPlanet /.perf monitor), while a request for an absent path with the same prefix did not."
+        remediation: "Disable the /.perf performance monitoring URI on the web server, or restrict it to administrator addresses."
         confidence_delta: 0.55
         qod: 75
-        evidence: "/perl-status returned HTTP 200 with the mod_perl status page markers; the control request for an absent path returned none (content not copied)"
+        evidence: "/.perf returned HTTP 200 containing 'ListenSocket'; the control request for an absent path returned none (content not copied)"
       stop: true

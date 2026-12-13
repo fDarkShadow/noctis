@@ -393,9 +393,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
-## apache-perl-status-mock
-- apache-httpd/apache-perl-status-accessible
-
 ## apache-server-info-mock
 - apache-httpd/apache-server-info-accessible
 
@@ -1785,6 +1782,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dell-omsa-6272-mock
 - dell-omsa/CVE-2012-6272
+
+## delta-ups-daemon-exposed-mock
+- delta-ups/delta-ups-daemon-exposed
 
 ## deluxebb-mock
 - deluxebb/CVE-2005-2989
@@ -3460,8 +3460,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ilias-default-credentials-mock
 - ilias/ilias-default-credentials
 
+## ilohamail-conf-mock
+- ilohamail/ilohamail-conf-files-readable
+
 ## ilohamail-lang-mock
 - ilohamail/ilohamail-lang-arbitrary-file-access
+
+## ilohamail-session-arbitrary-file-access-mock
+- ilohamail/ilohamail-session-arbitrary-file-access
 
 ## image-hosting-dpi-mock
 - image-hosting-dpi/CVE-2009-4252
@@ -5358,6 +5364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscape-enterprise-mock
 - oracle-iplanet/netscape-enterprise-default-files
 
+## netscape-perf-mock
+- netscape-enterprise/netscape-perf-accessible
+
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
 
@@ -5466,6 +5475,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
+
+## novell-ncp-connection-mock
+- novell-netware/novell-ncp-anonymous-connection
 
 ## novell-netbasic-1417-mock
 - novell-netware/CVE-2002-1417
@@ -5835,6 +5847,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-9ias-dms-mock
 - oracle-9ias/CVE-2002-0563
+
+## oracle-9ias-gateway-menu-mock
+- oracle-9ias/mod-plsql-gateway-config-menu
 
 ## oracle-9ias-owa-0560-mock
 - oracle-9ias/CVE-2002-0560
@@ -6772,6 +6787,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## primefaces-1000486-mock
 - primefaces/CVE-2017-1000486
+
+## printenv-cgi-exposed-mock
+- general/printenv-cgi-exposed
 
 ## prochatrooms-mock
 - prochatrooms/CVE-2008-6501
@@ -8330,6 +8348,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
+
+## trend-scanmail-databases-mock
+- trend-scanmail/scanmail-databases-exposed
 
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
