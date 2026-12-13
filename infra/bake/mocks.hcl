@@ -2459,6 +2459,7 @@ group "default" {
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
+    "wordpress-store-locator-plus-mock",
     "wordpress-themes-xss-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-whois-5194-mock",
@@ -2501,6 +2502,7 @@ group "default" {
     "wp-gde-mock",
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
+    "wp-html5avmanager-upload-mock",
     "wp-instasqueeze-9176-mock",
     "wp-ip-logger-mock",
     "wp-is-human-mock",
@@ -2528,6 +2530,7 @@ group "default" {
     "wp-social-login-4576-mock",
     "wp-social-network-tabs-20555-mock",
     "wp-spider-calendar-mock",
+    "wp-spider-calendar-sqli-mock",
     "wp-survey-poll-mock",
     "wp-symposium-2695-mock",
     "wp-symposium-3841-mock",
@@ -24635,6 +24638,15 @@ target "wordpress-stageshow-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-store-locator-plus-mock" {
+  name       = "wordpress-store-locator-plus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-store-locator-plus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-store-locator-plus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-themes-xss-mock" {
   name       = "wordpress-themes-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25013,6 +25025,15 @@ target "wp-html5-mp3-9177-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-html5avmanager-upload-mock" {
+  name       = "wp-html5avmanager-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-html5avmanager-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-html5avmanager-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-instasqueeze-9176-mock" {
   name       = "wp-instasqueeze-9176-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25253,6 +25274,15 @@ target "wp-spider-calendar-mock" {
   context    = "../docker/wp-spider-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-spider-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-spider-calendar-sqli-mock" {
+  name       = "wp-spider-calendar-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-spider-calendar-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-spider-calendar-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

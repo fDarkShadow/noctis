@@ -1,0 +1,104 @@
+# WordPress Google Maps Via Store Locator Plus (store-locator-le) — downloadcsv.php arbitrary SQL query
+#
+# wp-content/plugins/store-locator-le/downloadcsv.php executes the SQL text posted in the "query" form field and
+# returns the rows as a CSV download, without any authentication.
+#
+# Detection (benign real-exploitation proof, QoD 75): under the web root, /wordpress, /blog and /wp, the feed posts a
+# multipart form whose query field is
+#   SELECT CONCAT(0x4e4f43544953,A*B)
+# with two random numbers A and B. The 200 reply must contain NOCTIS followed by A*B, a value computed by the
+# database that appears nowhere in the request. Control: the same form with query SELECT CONCAT(0x4e4f43544953,0x78)
+# must not carry the computed value. Read-only: no table is read or written (the original probe reads wp_users).
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_store_locator_plus_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a database-computed marker instead of a read of the users table, and a control request.
+uid: 513be7d5-3587-4de6-8ab9-3c37b76d0576
+name: "WordPress Store Locator Plus downloadcsv.php arbitrary SQL query"
+description: |
+  Tests the WordPress Google Maps Via Store Locator Plus plugin (store-locator-le) for the unauthenticated SQL query
+  execution in downloadcsv.php.
+
+  Under the web root, /wordpress, /blog and /wp, the feed posts a multipart form whose query field selects a string
+  built from two random numbers multiplied by the database. The vulnerability is confirmed when the 200 reply carries
+  that string, a value that appears nowhere in the request, and a control query does not. No table is read or
+  written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [wordpress, wp-plugin, store-locator-plus, sqli]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+steps:
+  - id: gen
+    action: script
+    code: |
+      let a = rand_int(1000, 9000);
+      let b = rand_int(1000, 9000);
+      #{ a: a, b: b, sum: (a * b).to_string() }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/blog", "/wp"]
+      var: wdir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "{{wdir}}/wp-content/plugins/store-locator-le/downloadcsv.php"
+    port: "{{port}}"
+    headers:
+      Content-Type: "multipart/form-data; boundary=----------------------------7e0b3991dc3a"
+    body: "------------------------------7e0b3991dc3a\r\nContent-Disposition: form-data; name=\"query\"\r\n\r\nSELECT CONCAT(0x4e4f43544953,{{g.a}}*{{g.b}})\r\n------------------------------7e0b3991dc3a--\r\n"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "{{wdir}}/wp-content/plugins/store-locator-le/downloadcsv.php"
+    port: "{{port}}"
+    headers:
+      Content-Type: "multipart/form-data; boundary=----------------------------7e0b3991dc3a"
+    body: "------------------------------7e0b3991dc3a\r\nContent-Disposition: form-data; name=\"query\"\r\n\r\nSELECT CONCAT(0x4e4f43544953,0x78)\r\n------------------------------7e0b3991dc3a--\r\n"
+    condition: "probe.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      let m = "NOCTIS" + g.sum;
+      #{ ok: probe.status == 200 && ctrl.status != 0 && pb.contains(m) && !cb.contains(m) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress Store Locator Plus downloadcsv.php arbitrary SQL query"
+        description: "downloadcsv.php executed the SQL text posted in its query field without authentication: a SELECT of a string computed by the database from two random numbers was returned in the reply, while a control query did not return it. An attacker can run arbitrary SELECT statements and read any table of the WordPress database."
+        remediation: "Update the Store Locator Plus plugin to a release that no longer executes client-supplied SQL in downloadcsv.php, or remove the plugin."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{wdir}}/wp-content/plugins/store-locator-le/downloadcsv.php returned NOCTIS{{g.sum}} for a posted SELECT of a computed value; a control query did not"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "wp-html5avmanager-custom-php-upload — WordPress HTML5 AV Manager custom.php upload code execution"
+  hosts: wp_html5avmanager_upload
+  gather_facts: false
+  vars:
+    cve_id: "wp-html5avmanager-custom-php-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-html5avmanager-custom-php-upload.yaml"
+  roles:
+    - common_docker
