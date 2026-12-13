@@ -1,0 +1,10 @@
+---
+- name: "phpauction administration authentication bypass"
+  hosts: phpauction_admin_auth_bypass
+  gather_facts: false
+  vars:
+    cve_id: "phpauction-admin-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpauction/phpauction-admin-auth-bypass.yaml"
+  roles:
+    - common_docker
