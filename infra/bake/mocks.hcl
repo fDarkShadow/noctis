@@ -2851,6 +2851,7 @@ group "default" {
     "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
     "vbulletin-vb-test-mock",
+    "vbulletin-vbtube-xss-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
@@ -28827,6 +28828,15 @@ target "vbulletin-vb-test-mock" {
   context    = "../docker/vbulletin-vb-test-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-vb-test-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbulletin-vbtube-xss-mock" {
+  name       = "vbulletin-vbtube-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-vbtube-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-vbtube-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

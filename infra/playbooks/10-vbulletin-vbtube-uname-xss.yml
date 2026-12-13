@@ -1,0 +1,10 @@
+---
+- name: "vbtube-uname-xss — vBulletin vBTube uname XSS"
+  hosts: vbtube_xss
+  gather_facts: false
+  vars:
+    cve_id: "vbtube-uname-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vbulletin/vbtube-uname-xss.yaml"
+  roles:
+    - common_docker

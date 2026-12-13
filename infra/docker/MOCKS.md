@@ -8821,6 +8821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-vb-test-mock
 - vbulletin/vbulletin-vb-test-accessible
 
+## vbulletin-vbtube-xss-mock
+- vbulletin/vbtube-uname-xss
+
 ## vbulletin-widget-mock
 - vbulletin/CVE-2020-17496
 
