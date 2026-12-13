@@ -845,6 +845,7 @@ group "default" {
     "geccbblite-mock",
     "geeklog-1470-mock",
     "gemitel-mock",
+    "geneko-confile-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
     "geoclassifieds-49475-mock",
@@ -10457,6 +10458,15 @@ target "gemitel-mock" {
   context    = "../docker/gemitel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gemitel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geneko-confile-mock" {
+  name       = "geneko-confile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geneko-confile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geneko-confile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
