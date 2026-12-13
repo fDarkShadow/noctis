@@ -7422,6 +7422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801
 
+## wordpress-adsense-49713-mock
+- wordpress/adsense-extreme-lang-lfi
+
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
@@ -7449,6 +7452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
 
+## wordpress-gd-star-rating-mock
+- wordpress/wordpress-gd-star-rating-ajax-votes-sqli
+
 ## wordpress-ghost-mock
 - wordpress/CVE-2015-0235
 
@@ -7460,6 +7466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
+
+## wordpress-php-speedy-mock
+- wordpress/wordpress-php-speedy-admin-container-rce
 
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
@@ -7530,6 +7539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-cm-download-manager-mock
 - wordpress/CVE-2014-8877
 
+## wp-comment-rating-sqli-mock
+- wordpress/wp-comment-rating-id-sql-injection
+
 ## wp-contactme-4518-mock
 - wordpress/CVE-2014-4518
 
@@ -7581,6 +7593,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-flash-album-gallery-4624-mock
 - wordpress/CVE-2011-4624
 
+## wp-flash-album-gallery-mock
+- wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read
+
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
 
@@ -7631,6 +7646,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-platinum-seo-5918-mock
 - wordpress/CVE-2013-5918
+
+## wp-proplayer-mock
+- wordpress/proplayer-pp-playlist-id-sqli
 
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
@@ -7763,6 +7781,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xedus-mock
 - xedus/CVE-2004-1646
+
+## xenon-sqli-mock
+- xenon/viewstory-id-sqli
 
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
