@@ -1,0 +1,10 @@
+---
+- name: "oracle-http-server-expect-header-xss — Oracle HTTP Server Expect header XSS"
+  hosts: oracle_http_server_expect_header_xss
+  gather_facts: false
+  vars:
+    cve_id: "oracle-http-server-expect-header-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-http-server/oracle-http-server-expect-header-xss.yaml"
+  roles:
+    - common_docker

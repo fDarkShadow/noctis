@@ -3659,6 +3659,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-aist-mock
 - joomla/joomla-com-aist-contact-id-sqli
 
+## joomla-com-boss-controller-lfi-mock
+- joomla-com-boss/joomla-com-boss-controller-lfi
+
+## joomla-com-br-controller-lfi-mock
+- joomla-com-br/joomla-com-br-controller-lfi
+
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
@@ -4795,6 +4801,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mssql/mssql-default-credentials
 - wincc/CVE-2010-2772
 
+## multicms-lng-lfi-mock
+- multicms/multicms-lng-local-file-inclusion
+
 ## multilingual-ecommerce-lfi-mock
 - multilingual-ecommerce/multilingual-ecommerce-lang-lfi
 
@@ -4874,6 +4883,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-sid-sqli-mock
 - mybb/mybb-search-sid-sql-injection
 
+## mybb-tags-xss-mock
+- mybb/mybb-tags-tag-xss
+
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
 
@@ -4932,6 +4944,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nagios-looking-glass-mock
 - nagios-looking-glass/nagios-looking-glass-s3-download-config-disclosure
+
+## nagios-xi-login-xss-mock
+- nagios-xi/nagios-xi-login-xss
 
 ## nagios-xi-mock
 - nagios-xi/CVE-2013-6875
@@ -5611,6 +5626,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-forms-mock
 - oracle-forms/CVE-2014-4278
 
+## oracle-http-server-expect-header-xss-mock
+- oracle-http-server/oracle-http-server-expect-header-xss
+
 ## oracle-iplanet-mock
 - oracle-iplanet/CVE-2012-0516
 
@@ -5637,6 +5655,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
+
+## oraclejsp-demos-mock
+- oracle-jsp/oraclejsp-demos-connstr-xss
 
 ## orange-livebox-default-mock
 - orange-livebox/orange-livebox-default-credentials
@@ -6567,6 +6588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
+
+## quickphp-traversal-mock
+- quickphp/quickphp-directory-traversal
 
 ## quickshare-ftp-traversal-mock
 - quickshare/quickshare-ftp-retr-directory-traversal

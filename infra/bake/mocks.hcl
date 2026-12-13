@@ -1174,6 +1174,8 @@ group "default" {
     "joomla-bfquiz-mock",
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
+    "joomla-com-boss-controller-lfi-mock",
+    "joomla-com-br-controller-lfi-mock",
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
@@ -1548,6 +1550,7 @@ group "default" {
     "mrtg-mock",
     "ms4w-mock",
     "mssql-mock",
+    "multicms-lng-lfi-mock",
     "multilingual-ecommerce-lfi-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-mock",
@@ -1574,6 +1577,7 @@ group "default" {
     "mybb-search-sqli-mock",
     "mybb-shutdown-functions-mock",
     "mybb-sid-sqli-mock",
+    "mybb-tags-xss-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
     "myevent-mock",
@@ -1593,6 +1597,7 @@ group "default" {
     "nagios-2214-mock",
     "nagios-log-server-session-mock",
     "nagios-looking-glass-mock",
+    "nagios-xi-login-xss-mock",
     "nagios-xi-mock",
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
@@ -1811,6 +1816,7 @@ group "default" {
     "oracle-ats-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
+    "oracle-http-server-expect-header-xss-mock",
     "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
@@ -1820,6 +1826,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
     "oracle-web-listener-mock",
+    "oraclejsp-demos-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
     "orangehrm-plugincontroller-lfi-mock",
@@ -2123,6 +2130,7 @@ group "default" {
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
     "quick-polls-mock",
+    "quickphp-traversal-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
     "quicksilver-forums-mock",
@@ -13542,6 +13550,24 @@ target "joomla-com-aist-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-boss-controller-lfi-mock" {
+  name       = "joomla-com-boss-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-boss-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-boss-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-com-br-controller-lfi-mock" {
+  name       = "joomla-com-br-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-br-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-br-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-car-mock" {
   name       = "joomla-com-car-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16887,6 +16913,15 @@ target "mssql-mock" {
   tags       = ["noctis/mssql-mock:${variant}"]
 }
 
+target "multicms-lng-lfi-mock" {
+  name       = "multicms-lng-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multicms-lng-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multicms-lng-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "multilingual-ecommerce-lfi-mock" {
   name       = "multilingual-ecommerce-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17121,6 +17156,15 @@ target "mybb-sid-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mybb-tags-xss-mock" {
+  name       = "mybb-tags-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-tags-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-tags-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybloggie-mock" {
   name       = "mybloggie-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17288,6 +17332,15 @@ target "nagios-looking-glass-mock" {
   context    = "../docker/nagios-looking-glass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nagios-looking-glass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nagios-xi-login-xss-mock" {
+  name       = "nagios-xi-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-xi-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-xi-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19243,6 +19296,15 @@ target "oracle-forms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-http-server-expect-header-xss-mock" {
+  name       = "oracle-http-server-expect-header-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-http-server-expect-header-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-http-server-expect-header-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-iplanet-mock" {
   name       = "oracle-iplanet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19321,6 +19383,15 @@ target "oracle-web-listener-mock" {
   context    = "../docker/oracle-web-listener-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-web-listener-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oraclejsp-demos-mock" {
+  name       = "oraclejsp-demos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oraclejsp-demos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oraclejsp-demos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22031,6 +22102,15 @@ target "quick-polls-mock" {
   context    = "../docker/quick-polls-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quick-polls-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quickphp-traversal-mock" {
+  name       = "quickphp-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quickphp-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quickphp-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

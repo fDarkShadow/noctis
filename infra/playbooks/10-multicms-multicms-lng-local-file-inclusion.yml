@@ -1,0 +1,10 @@
+---
+- name: "MultiCMS lng local file inclusion"
+  hosts: multicms_lfi
+  gather_facts: false
+  vars:
+    cve_id: "multicms-lng-local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/multicms/multicms-lng-local-file-inclusion.yaml"
+  roles:
+    - common_docker
