@@ -1275,6 +1275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cucm-mock
 - cucm/CVE-2026-20230
 
+## cuppa-cms-mock
+- cuppa-cms/cuppa-cms-alertconfigfield-file-inclusion
+
 ## cups-1748-mock
 - cups/CVE-2010-1748
 
@@ -2323,6 +2326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## getsimple-6621-mock
 - getsimple/CVE-2012-6621
+
+## getsimple-user-xml-mock
+- getsimple/getsimple-user-xml-disclosure
 
 ## gforge-mock
 - gforge/CVE-2008-6189
@@ -4192,6 +4198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nortel-annex-telnet-mock
 - nortel-annex/nortel-annex-default-password
 
+## nortel-bay-router-telnet-mock
+- nortel-bay-router/nortel-bay-router-passwordless-user-telnet
+
 ## nortel-baystack-telnet-mock
 - nortel/nortel-baystack-telnet-default-password
 
@@ -5774,6 +5783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sinecms-mock
 - sinecms/CVE-2008-7163
 
+## singapore-adminusers-mock
+- singapore/singapore-adminusers-csv-disclosure
+
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
 
@@ -6145,6 +6157,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
+
+## sybase-ase-blank-password-mock
+- sybase-ase/sybase-ase-sa-blank-password
 
 ## sybase-easerver-61358-mock
 - sybase-easerver/sybase-easerver-xxe-file-read
