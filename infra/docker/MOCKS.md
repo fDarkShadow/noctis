@@ -3301,6 +3301,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## image-hosting-dpi-mock
 - image-hosting-dpi/CVE-2009-4252
 
+## imageview-admin-page-lfi-mock
+- imageview/imageview-admin-page-lfi
+
 ## imap-mock
 - general/imap-cleartext-auth
 
