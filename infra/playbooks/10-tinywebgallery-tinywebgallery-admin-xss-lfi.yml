@@ -1,0 +1,10 @@
+---
+- name: "tinywebgallery-admin-xss-lfi — TinyWebGallery admin/index.php XSS and local file inclusion"
+  hosts: twg_admin
+  gather_facts: false
+  vars:
+    cve_id: "tinywebgallery-admin-xss-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tinywebgallery/tinywebgallery-admin-xss-lfi.yaml"
+  roles:
+    - common_docker

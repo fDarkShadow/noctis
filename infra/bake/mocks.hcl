@@ -518,6 +518,7 @@ group "default" {
     "cwp-48703-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
+    "cyclope-help-lfi-mock",
     "cyclope-mock",
     "cyrus-imsp-abook-overflow-mock",
     "dabber-4393-mock",
@@ -2201,9 +2202,11 @@ group "default" {
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
     "rusersd-mock",
+    "ruubikcms-image-mock",
     "s40-cms-xss-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
+    "sahana-accesscontroller-approot-lfi-mock",
     "sahana-mock",
     "sahana-xml-mock",
     "salescart-login-mock",
@@ -2536,6 +2539,7 @@ group "default" {
     "tiny-http-server-mock",
     "tinybb-mock",
     "tinyweb-mock",
+    "tinywebgallery-admin-mock",
     "tls-crime-mock",
     "tls-sweet32-mock",
     "tomatocart-mock",
@@ -2559,6 +2563,7 @@ group "default" {
     "tornado-cms-mock",
     "torrenttrader-mock",
     "torrentvolve-mock",
+    "toshiba-estudio-topaccess-mock",
     "totalcalendar-mock",
     "totaljs-mock",
     "towerblog-admin-bypass-mock",
@@ -2627,6 +2632,7 @@ group "default" {
     "vacron-mock",
     "valarsoft-webmatic-mock",
     "vanderbilt-chklogin-mock",
+    "vanilla-forum-lfi-mock",
     "vanilla-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
@@ -2790,6 +2796,7 @@ group "default" {
     "wing-ftp-mock",
     "winsatan-ftp-mock",
     "wisegiga-nas-mock",
+    "wodwebserver-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
     "wondercms-page-lfi-mock",
@@ -2994,6 +3001,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xplode-search-xss-mock",
     "xrms-mock",
+    "xtreamerpro-traversal-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
@@ -7696,6 +7704,15 @@ target "cyberstrong-eshop-mock" {
   context    = "../docker/cyberstrong-eshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyberstrong-eshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyclope-help-lfi-mock" {
+  name       = "cyclope-help-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyclope-help-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyclope-help-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22760,6 +22777,15 @@ target "rusersd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ruubikcms-image-mock" {
+  name       = "ruubikcms-image-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ruubikcms-image-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ruubikcms-image-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "s40-cms-xss-mock" {
   name       = "s40-cms-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22784,6 +22810,15 @@ target "safenet-sentinel-mock" {
   context    = "../docker/safenet-sentinel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/safenet-sentinel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sahana-accesscontroller-approot-lfi-mock" {
+  name       = "sahana-accesscontroller-approot-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sahana-accesscontroller-approot-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sahana-accesscontroller-approot-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25751,6 +25786,15 @@ target "tinyweb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tinywebgallery-admin-mock" {
+  name       = "tinywebgallery-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tinywebgallery-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tinywebgallery-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tls-crime-mock" {
   name       = "tls-crime-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25955,6 +25999,15 @@ target "torrentvolve-mock" {
   context    = "../docker/torrentvolve-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/torrentvolve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "toshiba-estudio-topaccess-mock" {
+  name       = "toshiba-estudio-topaccess-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toshiba-estudio-topaccess-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toshiba-estudio-topaccess-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26566,6 +26619,15 @@ target "vanderbilt-chklogin-mock" {
   context    = "../docker/vanderbilt-chklogin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanderbilt-chklogin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vanilla-forum-lfi-mock" {
+  name       = "vanilla-forum-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vanilla-forum-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vanilla-forum-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28025,6 +28087,15 @@ target "wisegiga-nas-mock" {
   context    = "../docker/wisegiga-nas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wisegiga-nas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wodwebserver-mock" {
+  name       = "wodwebserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wodwebserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wodwebserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29860,6 +29931,15 @@ target "xrms-mock" {
   context    = "../docker/xrms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xrms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xtreamerpro-traversal-mock" {
+  name       = "xtreamerpro-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xtreamerpro-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xtreamerpro-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1605,6 +1605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyberstrong-eshop-mock
 - cyberstrong-eshop/CVE-2003-0509
 
+## cyclope-help-lfi-mock
+- cyclope/cyclope-help-lfi
+
 ## cyclope-mock
 - cyclope/CVE-2012-10047
 
@@ -6821,6 +6824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rusersd-mock
 - nfs-utils/CVE-1999-0626
 
+## ruubikcms-image-mock
+- ruubikcms/ruubikcms-image-traversal
+
 ## s40-cms-xss-mock
 - s40-cms/search-field-xss
 
@@ -6829,6 +6835,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## safenet-sentinel-mock
 - safenet-sentinel/CVE-2007-6483
+
+## sahana-accesscontroller-approot-lfi-mock
+- sahana/sahana-accesscontroller-approot-lfi
 
 ## sahana-mock
 - sahana/CVE-2009-3625
@@ -7861,6 +7870,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tinyweb-mock
 - tinyweb/CVE-2003-1510
 
+## tinywebgallery-admin-mock
+- tinywebgallery/tinywebgallery-admin-xss-lfi
+
 ## tls-crime-mock
 - general/tls-crime
 
@@ -7930,6 +7942,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## torrentvolve-mock
 - torrentvolve/CVE-2009-2101
+
+## toshiba-estudio-topaccess-mock
+- toshiba-estudio/toshiba-estudio-topaccess-admin-bypass
 
 ## totalcalendar-mock
 - totalcalendar/CVE-2009-4973
@@ -8147,6 +8162,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanderbilt-chklogin-mock
 - vanderbilt/vanderbilt-camera-chklogin-file-disclosure
+
+## vanilla-forum-lfi-mock
+- vanilla/vanilla-forum-p-local-file-inclusion
 
 ## vanilla-mock
 - vanilla/CVE-2009-1845
@@ -8644,6 +8662,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
+
+## wodwebserver-mock
+- wodwebserver/wodwebserver-dir-traversal
 
 ## woltlab-hilfsmittel-sqli-mock
 - woltlab-burning-board/hilfsmittel-katid-sqli
@@ -9262,6 +9283,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xrms-mock
 - xrms/CVE-2008-3664
+
+## xtreamerpro-traversal-mock
+- xtreamer/xtreamerpro-download-directory-traversal
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
