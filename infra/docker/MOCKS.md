@@ -5681,6 +5681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-error-log-mock
 - opencart/opencart-error-log-exposure
 
+## opencart-fckeditor-connector-mock
+- opencart/opencart-fckeditor-upload-connector
+
 ## opencart-mock
 - opencart/CVE-2010-0956
 

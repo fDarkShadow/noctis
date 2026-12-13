@@ -1839,6 +1839,7 @@ group "default" {
     "openbb-mock",
     "opencart-1621-mock",
     "opencart-error-log-mock",
+    "opencart-fckeditor-connector-mock",
     "opencart-mock",
     "opencart-route-lfi-mock",
     "opencast-login-mock",
@@ -19702,6 +19703,15 @@ target "opencart-error-log-mock" {
   context    = "../docker/opencart-error-log-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencart-error-log-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencart-fckeditor-connector-mock" {
+  name       = "opencart-fckeditor-connector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-fckeditor-connector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-fckeditor-connector-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
