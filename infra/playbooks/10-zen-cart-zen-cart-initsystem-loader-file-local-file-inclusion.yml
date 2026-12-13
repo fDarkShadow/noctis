@@ -1,0 +1,10 @@
+---
+- name: "Zen Cart initsystem.php loader_file local file inclusion"
+  hosts: zencart_lfi
+  gather_facts: false
+  vars:
+    cve_id: "zen-cart-initsystem-loader-file-local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zen-cart/zen-cart-initsystem-loader-file-local-file-inclusion.yaml"
+  roles:
+    - common_docker

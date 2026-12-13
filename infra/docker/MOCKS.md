@@ -9160,6 +9160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zeeways-cms-createpdf-file-read-mock
 - zeeways-cms/zeeways-cms-createpdf-file-read
 
+## zen-cart-loader-lfi-mock
+- zen-cart/zen-cart-initsystem-loader-file-local-file-inclusion
+
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
 - zen-cart/CVE-2009-4321
