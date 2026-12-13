@@ -697,6 +697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bloggeruniverse-mock
 - bloggeruniverse/CVE-2009-5090
 
+## bluadmin-sqli-mock
+- bluadmin/get-flash-info-ver-sqli
+
 ## bluedragon-5370-mock
 - bluedragon/CVE-2014-5370
 
@@ -1262,6 +1265,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cpanel-whm-mock
 - cpanel-whm/CVE-2026-41940
+
+## cpassman-uploadify-mock
+- cpassman/cpassman-uploadify-code-execution
 
 ## craftcms-56145-mock
 - craftcms/CVE-2024-56145
@@ -2334,6 +2340,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freewebshop-mock
 - freewebshop/CVE-2009-2338
 
+## freewebshop-xss-mock
+- freewebshop/freewebshop-searchfor-xss
+
 ## fretsweb-lfi-mock
 - fretsweb/charts-lfi
 
@@ -3289,6 +3298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-xobbix-mock
 - joomla/CVE-2010-5053
+
+## joomla-xshop-mock
+- joomla-xshop/joomla-xshop-idd-sqli
 
 ## joomla-youtube-gallery-mock
 - joomla/CVE-2014-4960
@@ -7449,6 +7461,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-clockstone-upload-mock
 - wordpress/wordpress-clockstone-upload
 
+## wordpress-crawlrate-yolink-mock
+- wordpress/wordpress-crawlrate-yolink-sqli
+
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
 
@@ -7635,8 +7650,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
 
+## wp-light-post-lfi-mock
+- wordpress/wp-light-post-abspath-local-file-inclusion
+
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
+
+## wp-mailz-mock
+- wordpress/wordpress-mailz-wpabspath-lfi
 
 ## wp-medialib-categories-mock
 - wordpress/media-library-categories-termid-sqli
@@ -7739,6 +7760,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-zingiri-6506-mock
 - wordpress/CVE-2012-6506
+
+## wp-zingiri-initinc-mock
+- wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read
 
 ## wpquiz-mock
 - wpquiz/CVE-2010-3608

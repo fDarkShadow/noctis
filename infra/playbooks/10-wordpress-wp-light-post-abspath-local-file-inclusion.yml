@@ -1,0 +1,10 @@
+---
+- name: "WordPress Light Post plugin abspath local file inclusion"
+  hosts: wp_light_post_lfi
+  gather_facts: false
+  vars:
+    cve_id: "wp-light-post-abspath-local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-light-post-abspath-local-file-inclusion.yaml"
+  roles:
+    - common_docker
