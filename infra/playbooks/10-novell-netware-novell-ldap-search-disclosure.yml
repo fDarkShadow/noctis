@@ -1,0 +1,10 @@
+---
+- name: "novell-ldap-search-disclosure — Novell LDAP server discloses its identity to anonymous searches"
+  hosts: novell_ldap
+  gather_facts: false
+  vars:
+    cve_id: "novell-ldap-search-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/novell-netware/novell-ldap-search-disclosure.yaml"
+  roles:
+    - common_docker

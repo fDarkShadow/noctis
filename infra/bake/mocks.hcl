@@ -1735,6 +1735,7 @@ group "default" {
     "netscaler-default-credentials-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
+    "netscape-enterprise-mock",
     "netscape-perf-mock",
     "netsweeper-mock",
     "netsynt-crd-telnet-mock",
@@ -1772,6 +1773,7 @@ group "default" {
     "novell-groupwise-1195-mock",
     "novell-groupwise-1458-mock",
     "novell-groupwise-mock",
+    "novell-ldap-rootdse-mock",
     "novell-ncp-connection-mock",
     "novell-netbasic-1417-mock",
     "novell-netware-1210-mock",
@@ -1910,6 +1912,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
     "oracle-web-listener-mock",
+    "oracle9ias-soapdocs-documentation-exposed-mock",
     "oraclejsp-demos-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
@@ -2245,6 +2248,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "rabbitwiki-title-xss-mock",
+    "raidenftpd-get-traversal-mock",
     "raidenftpd-mock",
     "raidenhttpd-mock",
     "raidsonic-nas-mock",
@@ -2312,6 +2316,7 @@ group "default" {
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
     "sambar-mock",
+    "sambar-sysadmin-mock",
     "sametime-1038-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
@@ -2444,6 +2449,7 @@ group "default" {
     "smtp-starttls-mock",
     "smtp-vrfy-expn-mock",
     "snapstream-pvs-mock",
+    "snif-version-mock",
     "snipegallery-mock",
     "snipsnap-xss-mock",
     "snitz-forums-mock",
@@ -18748,6 +18754,15 @@ target "netscaler-saml-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netscape-enterprise-mock" {
+  name       = "netscape-enterprise-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscape-enterprise-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscape-enterprise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netscape-perf-mock" {
   name       = "netscape-perf-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19077,6 +19092,15 @@ target "novell-groupwise-mock" {
   context    = "../docker/novell-groupwise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-groupwise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-ldap-rootdse-mock" {
+  name       = "novell-ldap-rootdse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-ldap-rootdse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-ldap-rootdse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20317,6 +20341,15 @@ target "oracle-web-listener-mock" {
   context    = "../docker/oracle-web-listener-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-web-listener-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle9ias-soapdocs-documentation-exposed-mock" {
+  name       = "oracle9ias-soapdocs-documentation-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle9ias-soapdocs-documentation-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle9ias-soapdocs-documentation-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23318,6 +23351,14 @@ target "rabbitwiki-title-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raidenftpd-get-traversal-mock" {
+  name       = "raidenftpd-get-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raidenftpd-get-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raidenftpd-get-traversal-mock:${variant}"]
+}
+
 target "raidenftpd-mock" {
   name       = "raidenftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23914,6 +23955,15 @@ target "sambar-mock" {
   context    = "../docker/sambar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sambar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sambar-sysadmin-mock" {
+  name       = "sambar-sysadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sambar-sysadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sambar-sysadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25090,6 +25140,15 @@ target "snapstream-pvs-mock" {
   context    = "../docker/snapstream-pvs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snapstream-pvs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snif-version-mock" {
+  name       = "snif-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snif-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snif-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
