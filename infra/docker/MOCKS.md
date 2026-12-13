@@ -5883,6 +5883,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## parasite-mothership-mock
 - parasite-mothership/parasite-mothership-backdoor
 
+## parsp-phpinfo-mock
+- parsp/parsp-phpinfo-exposure
+
 ## particle-wiki-mock
 - particle-wiki/CVE-2006-2861
 

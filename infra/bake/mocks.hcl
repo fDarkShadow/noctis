@@ -1901,6 +1901,7 @@ group "default" {
     "papercut-27350-mock",
     "papercut-mock",
     "parasite-mothership-mock",
+    "parsp-phpinfo-mock",
     "particle-wiki-mock",
     "passwiki-mock",
     "password-protect-mock",
@@ -20116,6 +20117,15 @@ target "parasite-mothership-mock" {
   context    = "../docker/parasite-mothership-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/parasite-mothership-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "parsp-phpinfo-mock" {
+  name       = "parsp-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/parsp-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/parsp-phpinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
