@@ -1040,6 +1040,7 @@ group "default" {
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
+    "joomla-techfolio-mock",
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
@@ -1075,6 +1076,7 @@ group "default" {
     "kodak-insite-1427-mock",
     "kodi-mock",
     "koha-9446-mock",
+    "koha-help-lfi-mock",
     "koha-mock",
     "kolibri-mock",
     "konica-ftp-utility-mock",
@@ -1324,6 +1326,7 @@ group "default" {
     "mybb-5277-mock",
     "mybb-6936-mock",
     "mybb-mock",
+    "mybb-mytabs-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
     "myevent-mock",
@@ -1636,6 +1639,7 @@ group "default" {
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
     "phpalbum-mock",
+    "phpauctions-sqli-mock",
     "phpbazar-mock",
     "phpcdb-mock",
     "phpcms-mock",
@@ -11833,6 +11837,15 @@ target "joomla-teams-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-techfolio-mock" {
+  name       = "joomla-techfolio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-techfolio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-techfolio-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-xmap-mock" {
   name       = "joomla-xmap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12142,6 +12155,15 @@ target "koha-9446-mock" {
   context    = "../docker/koha-9446-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koha-9446-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "koha-help-lfi-mock" {
+  name       = "koha-help-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koha-help-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koha-help-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14368,6 +14390,15 @@ target "mybb-mock" {
   context    = "../docker/mybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-mytabs-mock" {
+  name       = "mybb-mytabs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-mytabs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-mytabs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17161,6 +17192,15 @@ target "phpalbum-mock" {
   context    = "../docker/phpalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpauctions-sqli-mock" {
+  name       = "phpauctions-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpauctions-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpauctions-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

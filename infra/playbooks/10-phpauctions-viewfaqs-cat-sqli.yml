@@ -1,0 +1,10 @@
+---
+- name: "PHPAuctions viewfaqs.php cat parameter SQL injection"
+  hosts: phpauctions_viewfaqs_cat_sqli
+  gather_facts: false
+  vars:
+    cve_id: "viewfaqs-cat-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpauctions/viewfaqs-cat-sqli.yaml"
+  roles:
+    - common_docker
