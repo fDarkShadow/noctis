@@ -274,6 +274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
 
+## alt-n-webadmin-login-wdm-mock
+- alt-n-webadmin/alt-n-webadmin-login-wdm-source-disclosure
+
 ## alt-n-webadmin-mock
 - alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
 
@@ -5632,6 +5635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-session-fixation-mock
 - oscommerce/oscommerce-oscsid-session-fixation
 
+## oscommerce-uninstall-lfi-mock
+- oscommerce/oscommerce-uninstall-module-lfi
+
 ## oscommerce-unprotected-admin-mock
 - oscommerce/unprotected-admin
 
@@ -8031,6 +8037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-7808-mock
 - vbulletin/CVE-2015-7808
 
+## vbulletin-faq-disclosure-mock
+- vbulletin/faq-database-settings-disclosure
+
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
 
@@ -8503,6 +8512,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## woltlab-info-db-mock
 - woltlab-burning-board/info-db-fileid-sqli
+
+## wondercms-page-lfi-mock
+- wondercms/wondercms-page-lfi
 
 ## wonderdesk-1788-mock
 - wonderdesk/CVE-2012-1788
@@ -9023,6 +9035,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xampp-2586-mock
 - xampp/CVE-2013-2586
 
+## xampp-phonebook-mock
+- xampp/xampp-phonebook-xss
+
 ## xampp-webdav-mock
 - xampp/CVE-2012-10062
 
@@ -9184,6 +9199,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeeways-cms-createpdf-file-read-mock
 - zeeways-cms/zeeways-cms-createpdf-file-read
+
+## zen-cart-loader-lfi-mock
+- zen-cart/zen-cart-initsystem-loader-file-local-file-inclusion
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
