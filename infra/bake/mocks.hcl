@@ -3131,6 +3131,7 @@ group "default" {
     "wp-dzs-videogallery-9094-mock",
     "wp-easycart-4942-mock",
     "wp-easypost-4524-mock",
+    "wp-ecommerce-cart-messages-xss-mock",
     "wp-ezpz-backup-mock",
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
@@ -31354,6 +31355,15 @@ target "wp-easypost-4524-mock" {
   context    = "../docker/wp-easypost-4524-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-easypost-4524-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ecommerce-cart-messages-xss-mock" {
+  name       = "wp-ecommerce-cart-messages-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ecommerce-cart-messages-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ecommerce-cart-messages-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
