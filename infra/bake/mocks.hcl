@@ -2590,6 +2590,7 @@ group "default" {
     "twonky-console-mock",
     "twonky-mock",
     "typo3-default-admin-mock",
+    "typo3-fileadmin-download-mock",
     "typo3-mock",
     "typo3-translations-mock",
     "uaepd-mock",
@@ -26220,6 +26221,15 @@ target "typo3-default-admin-mock" {
   context    = "../docker/typo3-default-admin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/typo3-default-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "typo3-fileadmin-download-mock" {
+  name       = "typo3-fileadmin-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-fileadmin-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-fileadmin-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
