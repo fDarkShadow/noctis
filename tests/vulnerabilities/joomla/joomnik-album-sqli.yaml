@@ -1,0 +1,111 @@
+# Joomla! com_joomnik album parameter SQL injection (error based)
+#
+# The Joomnik Gallery component for Joomla! passes the "album" parameter of index.php?option=com_joomnik to a
+# query without escaping it, so a single quote makes the application print the MySQL error
+# ("You have an error in your SQL syntax;") instead of the album.
+#
+# Detection (benign, read-only): for the web root and /joomla, GET
+# index.php?option=com_joomnik&album=%27SQLi and look for the MySQL error, then send the
+# same request with a harmless value (album=1) as a control: the error must be absent there. QoD 70
+# (error message analysis), nothing is read or written.
+#
+# Improvement over the source NASL: it reports any reply with the error text; the feed also requires the
+# control request to come back without it, so a page that always prints a MySQL error is not reported.
+# The vulnerability has no CVE, so the feed has no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_joomla_joomnik_comp_album_param_sql_inj_vuln.nasl (GPL-2.0-only).
+uid: faf43a06-035d-4b98-9c66-7ad708a97dcd
+name: "Joomla! com_joomnik album parameter SQL injection"
+description: |
+  Tests the Joomnik Gallery component for Joomla! (com_joomnik) for the unauthenticated SQL injection in the
+  album parameter of index.php?option=com_joomnik. In the web root and under /joomla, the feed sends album
+  with a single quote and looks for the MySQL error the broken query produces ("You have an error in your SQL
+  syntax;"). A control request with a harmless album value must not show the error, so a page that prints the
+  same error on every request is not reported. Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, joomla-component, com_joomnik, joomnik, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=com_joomnik"
+  # OpenVAS/Greenbone NASL 2011/gb_joomla_joomnik_comp_album_param_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/joomla"}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/index.php?option=com_joomnik&album=%27SQLi"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == "" && r.status == 200'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if b.contains("You have an error in your SQL syntax;") { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/index.php?option=com_joomnik&album=1"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status == 200 && !b.contains("You have an error in your SQL syntax;") { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "Joomla! com_joomnik album parameter SQL injection"
+        description: "An unauthenticated request to index.php?option=com_joomnik with a single quote in the album parameter made the application print the MySQL error (You have an error in your SQL syntax) caused by the broken SQL query, while the same request with a harmless value did not: the parameter reaches the SQL query unescaped, so an attacker can read the Joomla database."
+        remediation: "Update or remove the Joomnik Gallery component, or make it validate the album parameter against the list of album identifiers."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.dir}}/index.php?option=com_joomnik&album='SQLi returned the MySQL syntax error; the control with album=1 did not"
+      stop: true

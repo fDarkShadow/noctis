@@ -613,6 +613,7 @@ group "default" {
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-mock",
+    "efront-pathinfo-mock",
     "efront-save-template-mock",
     "eftp-mock",
     "egroupware-mock",
@@ -767,6 +768,7 @@ group "default" {
     "gemitel-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
+    "geoclassifieds-49475-mock",
     "geoserver-mock",
     "geovision-login-mock",
     "geovision-psia-4176-mock",
@@ -1003,6 +1005,7 @@ group "default" {
     "joomla-5952-mock",
     "joomla-5956-mock",
     "joomla-6939-mock",
+    "joomla-alameda-mock",
     "joomla-artforms-mock",
     "joomla-astra-mock",
     "joomla-barter-sites-mock",
@@ -1021,18 +1024,23 @@ group "default" {
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-jobprofile-mock",
+    "joomla-joomnik-mock",
     "joomla-joomradio-mock",
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-maianmedia-mock",
+    "joomla-maplocator-mock",
+    "joomla-minitek-faqbook-mock",
     "joomla-mock",
+    "joomla-morfeoshow-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
+    "joomla-techfolio-mock",
     "joomla-timereturns-sqli-mock",
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
@@ -1317,6 +1325,7 @@ group "default" {
     "mybb-5277-mock",
     "mybb-6936-mock",
     "mybb-mock",
+    "mybb-mytabs-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
     "myevent-mock",
@@ -1343,6 +1352,7 @@ group "default" {
     "nec-isp-mock",
     "nessus-mock",
     "net2ftp-mock",
+    "netart-car-portal-login-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
@@ -1628,6 +1638,7 @@ group "default" {
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
     "phpalbum-mock",
+    "phpauctions-sqli-mock",
     "phpbazar-mock",
     "phpcdb-mock",
     "phpcms-mock",
@@ -1920,6 +1931,7 @@ group "default" {
     "sinecms-mock",
     "singapore-adminusers-mock",
     "sit-2235-mock",
+    "sit-kb-start-sqli-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecom-telnet-mock",
@@ -8008,6 +8020,15 @@ target "efront-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "efront-pathinfo-mock" {
+  name       = "efront-pathinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-pathinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-pathinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "efront-save-template-mock" {
   name       = "efront-save-template-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9385,6 +9406,15 @@ target "genixcms-mock" {
   context    = "../docker/genixcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/genixcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geoclassifieds-49475-mock" {
+  name       = "geoclassifieds-49475-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geoclassifieds-49475-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geoclassifieds-49475-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11493,6 +11523,15 @@ target "joomla-6939-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-alameda-mock" {
+  name       = "joomla-alameda-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-alameda-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-alameda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-artforms-mock" {
   name       = "joomla-artforms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11653,6 +11692,15 @@ target "joomla-jobprofile-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-joomnik-mock" {
+  name       = "joomla-joomnik-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-joomnik-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-joomnik-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-joomradio-mock" {
   name       = "joomla-joomradio-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11698,12 +11746,39 @@ target "joomla-maianmedia-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-maplocator-mock" {
+  name       = "joomla-maplocator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-maplocator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-maplocator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-minitek-faqbook-mock" {
+  name       = "joomla-minitek-faqbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-minitek-faqbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-minitek-faqbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-mock" {
   name       = "joomla-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
   context    = "../docker/joomla-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-morfeoshow-mock" {
+  name       = "joomla-morfeoshow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-morfeoshow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-morfeoshow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11758,6 +11833,15 @@ target "joomla-teams-mock" {
   context    = "../docker/joomla-teams-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-teams-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-techfolio-mock" {
+  name       = "joomla-techfolio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-techfolio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-techfolio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14299,6 +14383,15 @@ target "mybb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mybb-mytabs-mock" {
+  name       = "mybb-mytabs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-mytabs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-mytabs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybloggie-mock" {
   name       = "mybloggie-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14528,6 +14621,15 @@ target "net2ftp-mock" {
   context    = "../docker/net2ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/net2ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netart-car-portal-login-mock" {
+  name       = "netart-car-portal-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netart-car-portal-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netart-car-portal-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17080,6 +17182,15 @@ target "phpalbum-mock" {
   context    = "../docker/phpalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpauctions-sqli-mock" {
+  name       = "phpauctions-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpauctions-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpauctions-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19685,6 +19796,15 @@ target "sit-2235-mock" {
   context    = "../docker/sit-2235-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sit-2235-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sit-kb-start-sqli-mock" {
+  name       = "sit-kb-start-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-kb-start-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-kb-start-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
