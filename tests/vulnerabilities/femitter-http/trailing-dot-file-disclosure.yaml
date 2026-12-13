@@ -1,0 +1,121 @@
+# Acritum Femitter HTTP server — file served as raw content when the URL ends with a dot
+#
+# Femitter's web server does not treat "/index.htm." as the page "/index.htm": it returns the file's bytes under the
+# generic type application/binary. For scripts and protected pages this gives the raw source (file disclosure).
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of /index.htm, /index.html and /default.htm:
+#   1. GET <file> must answer 200 with a Content-Type (the page type, e.g. text/html).
+#   2. GET <file>. (a trailing dot) must answer 200 with Content-Type application/binary, a different type from the
+#      first reply, and the same body as the plain request (the file itself is served).
+#   3. Control: GET /<random>.htm. (a trailing dot, a page that does not exist) must NOT answer 200 with
+#      application/binary, so a server that answers every path with that type is discarded; an unanswered control
+#      withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/femitter_httpd_36656.nasl (GPL-2.0-only).
+# Improvement over the NVT: the identical-body check and the absent-page control (the NVT only compares content types).
+uid: 71c8a0d3-5e92-4b64-8f1a-3d07b6e24c95
+name: "Acritum Femitter HTTP server trailing-dot file disclosure"
+description: |
+  Detects the Acritum Femitter HTTP server (1.03) that serves a file as raw application/binary content when its URL
+  ends with a dot.
+
+  The test requests a home page (/index.htm, /index.html or /default.htm), then the same URL with a trailing dot, and
+  reports the finding when the second reply is a 200 with the type application/binary, a type different from the
+  first reply, and the same content as the first. A request for a random page name with a trailing dot is sent as a
+  control and must not return application/binary. The test only reads pages.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [femitter, file-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: rand_hex(8) }
+
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, headers: {}, body: ""}
+    loop:
+      var: file
+      over: ["/index.htm", "/index.html", "/default.htm"]
+
+  - id: init-dot
+    action: set_var
+    var_name: dot
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: plain
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{file}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: dotted
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{file}}."
+    condition: 'base.status == 200'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: dot
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{q.name}}.htm."
+    condition: 'base.status == 200 && dot.status == 200'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'base.status == 200 && dot.status == 200 && ctl.status > 0'
+    code: |
+      let ct = |r| { if type_of(r.headers) == "map" && "content-type" in r.headers { tolower(r.headers["content-type"]) } else { "" } };
+      let bin = |r| { r.status == 200 && stridx(ct.call(r), "application/binary") >= 0 };
+      let b = if type_of(base.body) == "string" { base.body } else { "" };
+      let d = if type_of(dot.body) == "string" { dot.body } else { "" };
+      #{ ok: ct.call(base) != "" && !bin.call(base) && bin.call(dot) && b != "" && b == d && !bin.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Acritum Femitter HTTP server trailing-dot file disclosure"
+        description: "{{file}}. was served with the type application/binary and the same content as {{file}}, while a random page name with a trailing dot was not: the server hands files out as raw content when the URL ends with a dot, which exposes the source of scripts and protected pages."
+        remediation: "Upgrade or replace the Femitter server, and keep scripts and sensitive files outside its document root."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{file}}. on port {{port}} returned the content of {{file}} as application/binary; a nonexistent page with a trailing dot did not"
+      stop: true
