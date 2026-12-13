@@ -1106,6 +1106,7 @@ group "default" {
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
     "mantisbt-mock",
+    "march-networks-visionweb-default-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "maygion-mock",
@@ -12257,6 +12258,15 @@ target "mantisbt-mock" {
   context    = "../docker/mantisbt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mantisbt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "march-networks-visionweb-default-mock" {
+  name       = "march-networks-visionweb-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/march-networks-visionweb-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/march-networks-visionweb-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
