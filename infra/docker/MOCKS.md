@@ -3799,6 +3799,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jv2-folder-gallery-mock
 - jv2-folder-gallery/CVE-2010-2127
 
+## jvc-camera-mock
+- jvc/jvc-network-camera-default-credentials
+
 ## kace-mock
 - kace/CVE-2025-32975
 
