@@ -9532,6 +9532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-php-speedy-mock
 - wordpress/wordpress-php-speedy-admin-container-rce
 
+## wordpress-php-speedy-title-xss-mock
+- wordpress/wordpress-php-speedy-title-xss
+
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 

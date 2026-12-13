@@ -3430,6 +3430,7 @@
   "wordpress/wordpress-multi-vuln-jul09.yaml": "6f4baf2274c7d6da03438ebf702e496f84bb96bd60de4670b0dcc97e531f701a",
   "wordpress/wordpress-optinfirex-id-xss.yaml": "ffeafb7de1c8a764d7d8ad763b04b3330980fe48b072f2ef38ff5a974c3e041d",
   "wordpress/wordpress-php-speedy-admin-container-rce.yaml": "7cd2acbb6f7fd4073fef7dfdcb652251858630fbac642a1d436bbca6821a40ab",
+  "wordpress/wordpress-php-speedy-title-xss.yaml": "5f5154d2b4153b05d3f6348f21edb67145f6fe7dcbaf473e34b54be8cee962cb",
   "wordpress/wordpress-setup-config-xss.yaml": "74426697e934d35ce1e288d09674b2be5ee1862b79840e5121b3c5c50f9a03be",
   "wordpress/wordpress-store-locator-plus-downloadcsv-sqli.yaml": "ba0acb4ca11102535c815359fd658c51507bdd9b93218438be5843cc74ba1099",
   "wordpress/wordpress-universal-post-manager-number-xss.yaml": "1e6f80df0309c4b4822478ecba4a4b32931a3f0a0f9556a0af5713fdd9001d80",
