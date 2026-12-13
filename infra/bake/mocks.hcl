@@ -323,6 +323,7 @@ group "default" {
     "cisco-ata-mock",
     "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
+    "cisco-csm-default-creds-mock",
     "cisco-ddr2200-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
@@ -5605,6 +5606,15 @@ target "cisco-collaboration-server-mock" {
   context    = "../docker/cisco-collaboration-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-collaboration-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-csm-default-creds-mock" {
+  name       = "cisco-csm-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-csm-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-csm-default-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
