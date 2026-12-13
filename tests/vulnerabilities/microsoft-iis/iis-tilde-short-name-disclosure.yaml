@@ -1,0 +1,100 @@
+# Microsoft IIS tilde (8.3 short file name) information disclosure (no CVE)
+#
+# IIS on NTFS answers a request for "/*~1*/" differently depending on whether a file or folder with a matching 8.3 short
+# name exists, which lets an attacker list the short names of the files and folders of the web root.
+#
+# Detection (read-only, QoD 75, differential): the Server header must name Microsoft-IIS. For each file suffix of the
+# original check (a.aspx, a.asp, none), GET /%2F*~1*%2F<file>?aspxerrorpath=/ (a pattern that matches an existing short
+# name) and GET /%2F1234567890*1~*%2F<file>?aspxerrorpath=/ (a pattern that cannot match). IIS 7.x answers the first
+# with the error code 0x00000000 and the second with 0x80070002 in its error page; other IIS versions answer 404 and
+# 400. The server is reported when both replies differ in this way, which is the observable that the enumeration
+# relies on. No short name is enumerated or stored; only GET requests are sent.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_ms_iis_tilde_info_disc_vuln.nasl (GPL-2.0-only), whose detection logic is
+# the same differential (the enumeration that follows it in the NVT is not performed here).
+uid: 4c7a9e15-b2d0-4638-a1f4-6e08d3b59c72
+name: "Microsoft IIS tilde character short file name disclosure"
+description: |
+  Detects an IIS server that discloses the existence of 8.3 short file names through wildcard requests containing a
+  tilde character.
+
+  Against a server announcing Microsoft-IIS, the check sends a wildcard request that matches an existing short name
+  and one that cannot match, and reports the server when the two replies differ the way a vulnerable IIS answers
+  (error codes 0x00000000 and 0x80070002 on IIS 7.x, 404 and 400 on other versions). No short name is enumerated or
+  stored; only GET requests are sent.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [iis, microsoft, short-name, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: file
+      over: ["a.aspx", "a.asp", ""]
+
+  - id: init-valid
+    action: set_var
+    var_name: valid
+    var_value: {connected: false, banner: ""}
+
+  - id: init-invalid
+    action: set_var
+    var_name: invalid
+    var_value: {connected: false, banner: ""}
+
+  - id: valid
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /%2F*~1*%2F{{file}}?aspxerrorpath=/ HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: valid
+
+  - id: gate
+    action: script
+    store_as: iis
+    code: |
+      let b = if type_of(valid.banner) == "string" { valid.banner } else { "" };
+      valid.connected && ereg("(?i)\\r?\\nServer:[ \\t]*Microsoft-IIS", b)
+
+  - id: invalid
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /%2F1234567890*1~*%2F{{file}}?aspxerrorpath=/ HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "iis"
+    timeout_secs: 10
+    store_as: invalid
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let v = if type_of(valid.banner) == "string" { valid.banner } else { "" };
+      let i = if type_of(invalid.banner) == "string" { invalid.banner } else { "" };
+      let iis7 = ereg("(?i)Server:[ \\t]*Microsoft-IIS/7\\.", v);
+      let classic = !iis7 && ereg("^HTTP/1\\.[01] 404", v) && ereg("^HTTP/1\\.[01] 400", i);
+      let seven = iis7 && v.contains("Error Code</th><td>0x00000000") && i.contains("Error Code</th><td>0x80070002");
+      iis && invalid.connected && (classic || seven)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "IIS tilde short file name disclosure"
+        description: "The IIS server on port {{port}} answers a wildcard request that matches an existing 8.3 short name differently from one that cannot match (suffix '{{file}}'): the existence of short file and folder names under the web root can be enumerated."
+        remediation: "Disable 8.3 short name creation (fsutil behavior set disable8dot3 1) and re-create the existing short names, or apply the URL filtering rule recommended by Microsoft for the tilde wildcard."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "IIS answered the matching tilde wildcard and the non-matching one differently on port {{port}}"
+      stop: true

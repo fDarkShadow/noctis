@@ -1064,6 +1064,7 @@ group "default" {
     "igss-dataserver-mock",
     "iis-global-asa-mock",
     "iis-index-allocation-mock",
+    "iis-tilde-mock",
     "ike-aggressive-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
@@ -12625,6 +12626,15 @@ target "iis-index-allocation-mock" {
   context    = "../docker/iis-index-allocation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iis-index-allocation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis-tilde-mock" {
+  name       = "iis-tilde-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-tilde-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-tilde-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1632,6 +1632,7 @@
   "microsoft-iis/iis-global-asa-retrieval.yaml": "cf6cfe91f24dbb102b8055c8f54b13c01cf07ce28c5401df4fda3f46d5d31130",
   "microsoft-iis/iis-htr-source-fragment-disclosure.yaml": "11fb694988e155ae3ff25f9e58b062332adbc61db43b1ed57b762fd20420ba05",
   "microsoft-iis/iis-index-allocation-auth-bypass.yaml": "21b28d8f320d077a0cdf2e69e65e32fac56097f411586544f25e012c268bb795",
+  "microsoft-iis/iis-tilde-short-name-disclosure.yaml": "5db8f93855af9b296259f9a7cf3882ec4e53f531f3746fae33861b8c55dc7d1e",
   "microsoft-iis/iis2bleed-multi-range-memory-disclosure.yaml": "b528be1dba380df445223a61d90ebee944a1009b22d6fb3702f2eb77c86233b3",
   "microsoft-iis/w3who-dll-xss-overflow.yaml": "c0c4620480214e3fe621637b0fda5bb81901a389722183ac53bab4bae79b5939",
   "microsoft-omi/CVE-2021-38647.yaml": "5cbf9902d2edff38381d11a87ed8fef1c38cf09ff4e59f4df8b131bb327e8a5b",
