@@ -1,0 +1,10 @@
+---
+- name: "bugport-attachment-handling-flaw — BugPort attachment handling flaw (version check)"
+  hosts: bugport_attachment_handling_flaw
+  gather_facts: false
+  vars:
+    cve_id: "bugport-attachment-handling-flaw"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bugport/bugport-attachment-handling-flaw.yaml"
+  roles:
+    - common_docker

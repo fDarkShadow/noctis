@@ -279,6 +279,7 @@ group "default" {
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
+    "bugport-attachment-mock",
     "bugs-online-sqli-mock",
     "bugtracker-net-52279-mock",
     "bugtracker-net-mock",
@@ -418,6 +419,7 @@ group "default" {
     "community-cms-mock",
     "commvault-mock",
     "compaq-wbem-mock",
+    "compaq-web-mgmt-mock",
     "comparison-engine-power-mock",
     "conceptronic-nas-mock",
     "concrete5-mock",
@@ -846,6 +848,7 @@ group "default" {
     "gitlab-ci-mock",
     "gitlab-mock",
     "gitlab-password-reset-mock",
+    "gitlab-uninitialized-admin-mock",
     "gitlist-mock",
     "glassfish-0807-mock",
     "glassfish-default-credentials-mock",
@@ -949,6 +952,7 @@ group "default" {
     "httpdx-35006-mock",
     "httpdx-mock",
     "huawei-hg659-traversal-mock",
+    "huawei-vrp-telnet-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
     "hughes-modem-mock",
@@ -1011,6 +1015,7 @@ group "default" {
     "intramaps-application-xss-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
+    "invision-top-site-list-offset-sqli-mock",
     "invohost-mock",
     "ion-p-mock",
     "ioserver-4680-mock",
@@ -1813,6 +1818,7 @@ group "default" {
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
     "phpalbum-mock",
+    "phpauction-admin-mock",
     "phpauctions-sqli-mock",
     "phpbazar-mock",
     "phpbb-mypage-mock",
@@ -2401,6 +2407,7 @@ group "default" {
     "twiki-9367-mock",
     "twiki-mock",
     "twonky-7171-mock",
+    "twonky-console-mock",
     "twonky-mock",
     "typo3-default-admin-mock",
     "typo3-mock",
@@ -5324,6 +5331,15 @@ target "bugbear-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bugport-attachment-mock" {
+  name       = "bugport-attachment-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugport-attachment-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugport-attachment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bugs-online-sqli-mock" {
   name       = "bugs-online-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6567,6 +6583,15 @@ target "compaq-wbem-mock" {
   context    = "../docker/compaq-wbem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-wbem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "compaq-web-mgmt-mock" {
+  name       = "compaq-web-mgmt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/compaq-web-mgmt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/compaq-web-mgmt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10407,6 +10432,15 @@ target "gitlab-password-reset-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gitlab-uninitialized-admin-mock" {
+  name       = "gitlab-uninitialized-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-uninitialized-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-uninitialized-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gitlist-mock" {
   name       = "gitlist-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11327,6 +11361,15 @@ target "huawei-hg659-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "huawei-vrp-telnet-mock" {
+  name       = "huawei-vrp-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/huawei-vrp-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/huawei-vrp-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hudson-groovy-console-mock" {
   name       = "hudson-groovy-console-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11877,6 +11920,15 @@ target "invision-power-board-mock" {
   context    = "../docker/invision-power-board-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/invision-power-board-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "invision-top-site-list-offset-sqli-mock" {
+  name       = "invision-top-site-list-offset-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invision-top-site-list-offset-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invision-top-site-list-offset-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19053,6 +19105,15 @@ target "phpalbum-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpauction-admin-mock" {
+  name       = "phpauction-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpauction-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpauction-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpauctions-sqli-mock" {
   name       = "phpauctions-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24304,6 +24365,15 @@ target "twonky-7171-mock" {
   context    = "../docker/twonky-7171-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twonky-7171-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twonky-console-mock" {
+  name       = "twonky-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twonky-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twonky-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

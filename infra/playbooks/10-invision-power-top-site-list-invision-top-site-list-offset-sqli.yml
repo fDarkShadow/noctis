@@ -1,0 +1,10 @@
+---
+- name: "invision-top-site-list-offset-sqli — Invision Power Top Site List offset SQL injection"
+  hosts: invision_top_site_list_offset_sqli
+  gather_facts: false
+  vars:
+    cve_id: "invision-top-site-list-offset-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/invision-power-top-site-list/invision-top-site-list-offset-sqli.yaml"
+  roles:
+    - common_docker

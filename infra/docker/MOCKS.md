@@ -869,6 +869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 
+## bugport-attachment-mock
+- bugport/bugport-attachment-handling-flaw
+
 ## bugs-online-sqli-mock
 - bugs-online/sqli-help-asp
 
@@ -1301,6 +1304,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
+
+## compaq-web-mgmt-mock
+- compaq-wbem/compaq-web-management-default-password
 
 ## comparison-engine-power-mock
 - comparison-engine-power/comparison-engine-power-sqli
@@ -2647,6 +2653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-password-reset-mock
 - gitlab/CVE-2023-7028
 
+## gitlab-uninitialized-admin-mock
+- gitlab/uninitialized-admin-password
+
 ## gitlist-mock
 - gitlist/CVE-2014-4511
 
@@ -2966,6 +2975,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## huawei-hg659-traversal-mock
 - huawei-hg659/huawei-hg659-lib-traversal
 
+## huawei-vrp-telnet-mock
+- huawei-vrp/huawei-vrp-telnet-default-credentials
+
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
 
@@ -3154,6 +3166,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## invision-power-board-mock
 - invision-power-board/CVE-2012-5692
+
+## invision-top-site-list-offset-sqli-mock
+- invision-power-top-site-list/invision-top-site-list-offset-sqli
 
 ## invohost-mock
 - invohost/CVE-2010-1336
@@ -5620,6 +5635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpalbum-mock
 - phpalbum/phpalbum-cmd-phpinfo
 
+## phpauction-admin-mock
+- phpauction/phpauction-admin-auth-bypass
+
 ## phpauctions-sqli-mock
 - phpauctions/viewfaqs-cat-sqli
 
@@ -7455,6 +7473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## twonky-7171-mock
 - twonky/CVE-2018-7171
+
+## twonky-console-mock
+- twonky/twonky-unprotected-web-console
 
 ## twonky-mock
 - twonky/CVE-2025-13315
