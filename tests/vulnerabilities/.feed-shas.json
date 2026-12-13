@@ -2328,6 +2328,7 @@
   "vicidial/CVE-2025-34099.yaml": "465392439c58b8cc41318ea49baa0ca67331c2c171d3287c40c3fbc5f3cb10f3",
   "vicon/CVE-2018-14019.yaml": "a4d91ddfed41c40c83dd3e6a7948d2411acb3fdd4f4603e65c2826ead7e7f886",
   "videoiq-camera/default-credentials.yaml": "d0bb54b64248e0c41f16618a3f77c31386b37f33941c37742090cb2f7f952254",
+  "videoiq-camera/local-file-inclusion.yaml": "2445402daddf00dfd7003432ab495bdef3e2943c4600f470b5fe9d9b04b80788",
   "viewcvs/CVE-2002-0771.yaml": "5f645bfb82673dde9492d9889031cffb1d327b99ea0fbaf10fa9223c18975abf",
   "viewvc/CVE-2010-0132.yaml": "29fd44021beb4218b9a8ca6dbae7fe716e52f69ac8a517d3bf6cf1f2c2b47ab1",
   "viewvc/CVE-2010-0736.yaml": "7166ecd8141725202afd13303f8b2815f2e23a83860cd0d9ebe961069a746463",
