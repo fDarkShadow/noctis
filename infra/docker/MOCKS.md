@@ -9524,6 +9524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce
 
+## zywall-usg-export-mock
+- zywall-usg/zywall-usg-export-cgi-config-disclosure
+
 ## zyxel-28770-mock
 - zyxel/zyxel-export-log-file-read
 
