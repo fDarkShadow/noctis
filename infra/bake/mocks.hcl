@@ -519,6 +519,7 @@ group "default" {
     "deonix-web-templates-mock",
     "desknow-mock",
     "devana-mock",
+    "device42-appliance-manager-mock",
     "devoybb-mock",
     "dewes-mock",
     "dhcart-mock",
@@ -7492,6 +7493,15 @@ target "devana-mock" {
   context    = "../docker/devana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/devana-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "device42-appliance-manager-mock" {
+  name       = "device42-appliance-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/device42-appliance-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/device42-appliance-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
