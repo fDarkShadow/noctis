@@ -615,6 +615,7 @@ group "default" {
     "edimax-function-script-mock",
     "edimax-router-mock",
     "editeurscripts-mock",
+    "editwrx-download-injection-mock",
     "edutrac-mock",
     "efront-1003-mock",
     "efront-3660-mock",
@@ -646,6 +647,7 @@ group "default" {
     "epmm-mock",
     "epractize-showimg-mock",
     "erlang-otp-ssh-mock",
+    "erp-daily-ashx-mock",
     "escortservice-sqli-mock",
     "esesix-thintune-mock",
     "espocrm-mock",
@@ -770,6 +772,7 @@ group "default" {
     "gate-one-mock",
     "gcards-mock",
     "gdl-download-mock",
+    "gdl-sqli-mock",
     "ge-cimplicity-mock",
     "geccbblite-mock",
     "geeklog-1470-mock",
@@ -1021,6 +1024,7 @@ group "default" {
     "joomla-com-aist-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contenthistory-mock",
+    "joomla-easyfaq-sqli-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
@@ -2520,6 +2524,7 @@ group "default" {
     "xedus-1645-mock",
     "xedus-mock",
     "xenon-sqli-mock",
+    "xenserver-dvsc-mock",
     "xerox-docushare-mock",
     "xerver-3562-mock",
     "xerver-mock",
@@ -8098,6 +8103,15 @@ target "editeurscripts-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "editwrx-download-injection-mock" {
+  name       = "editwrx-download-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/editwrx-download-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/editwrx-download-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "edutrac-mock" {
   name       = "edutrac-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8374,6 +8388,15 @@ target "erlang-otp-ssh-mock" {
   context    = "../docker/erlang-otp-ssh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/erlang-otp-ssh-mock:${variant}"]
+}
+
+target "erp-daily-ashx-mock" {
+  name       = "erp-daily-ashx-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/erp-daily-ashx-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/erp-daily-ashx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "escortservice-sqli-mock" {
@@ -9484,6 +9507,15 @@ target "gdl-download-mock" {
   context    = "../docker/gdl-download-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gdl-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gdl-sqli-mock" {
+  name       = "gdl-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gdl-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gdl-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11724,6 +11756,15 @@ target "joomla-contenthistory-mock" {
   context    = "../docker/joomla-contenthistory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-contenthistory-mock:${variant}"]
+}
+
+target "joomla-easyfaq-sqli-mock" {
+  name       = "joomla-easyfaq-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-easyfaq-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-easyfaq-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "joomla-eq-calendar-mock" {
@@ -25133,6 +25174,15 @@ target "xenon-sqli-mock" {
   context    = "../docker/xenon-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xenon-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xenserver-dvsc-mock" {
+  name       = "xenserver-dvsc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xenserver-dvsc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xenserver-dvsc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

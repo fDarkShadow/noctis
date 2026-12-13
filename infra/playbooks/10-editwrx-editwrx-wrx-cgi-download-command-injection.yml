@@ -1,0 +1,10 @@
+---
+- name: "editwrx-wrx-cgi-download-command-injection — EditWrx wrx.cgi download command injection"
+  hosts: editwrx_download_injection
+  gather_facts: false
+  vars:
+    cve_id: "editwrx-wrx-cgi-download-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/editwrx/editwrx-wrx-cgi-download-command-injection.yaml"
+  roles:
+    - common_docker

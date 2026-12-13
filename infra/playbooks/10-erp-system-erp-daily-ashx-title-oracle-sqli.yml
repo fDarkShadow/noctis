@@ -1,0 +1,10 @@
+---
+- name: "erp-daily-ashx-title-oracle-sqli — ERP daily.ashx title parameter SQL injection"
+  hosts: erp_sqli
+  gather_facts: false
+  vars:
+    cve_id: "erp-daily-ashx-title-oracle-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/erp-system/erp-daily-ashx-title-oracle-sqli.yaml"
+  roles:
+    - common_docker

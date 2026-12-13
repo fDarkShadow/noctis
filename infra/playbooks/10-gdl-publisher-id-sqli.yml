@@ -1,0 +1,10 @@
+---
+- name: "Ganesha Digital Library publisher.php id parameter SQL injection"
+  hosts: gdl_publisher_id_sqli
+  gather_facts: false
+  vars:
+    cve_id: "publisher-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/gdl/publisher-id-sqli.yaml"
+  roles:
+    - common_docker

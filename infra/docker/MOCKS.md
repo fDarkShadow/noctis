@@ -1906,6 +1906,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## editeurscripts-mock
 - editeurscripts/CVE-2008-6868
 
+## editwrx-download-injection-mock
+- editwrx/editwrx-wrx-cgi-download-command-injection
+
 ## edutrac-mock
 - edutrac/CVE-2013-7097
 
@@ -2001,6 +2004,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
+
+## erp-daily-ashx-mock
+- erp-system/erp-daily-ashx-title-oracle-sqli
 
 ## escortservice-sqli-mock
 - escortservice/show-profile-sqli
@@ -2417,6 +2423,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gdl-download-mock
 - gdl/gdl-download-id-sqli
+
+## gdl-sqli-mock
+- gdl/publisher-id-sqli
 
 ## ge-cimplicity-mock
 - ge-cimplicity/CVE-2013-0653
@@ -3196,6 +3205,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
+
+## joomla-easyfaq-sqli-mock
+- joomla/joomla-com-easyfaq-sql-injection
 
 ## joomla-eq-calendar-mock
 - joomla/CVE-2015-4654
@@ -7832,6 +7844,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xenon-sqli-mock
 - xenon/viewstory-id-sqli
+
+## xenserver-dvsc-mock
+- citrix-xenserver/citrix-xenserver-dvsc-missing-csrf
 
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
