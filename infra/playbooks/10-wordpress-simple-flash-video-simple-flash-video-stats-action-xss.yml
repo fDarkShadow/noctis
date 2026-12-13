@@ -1,0 +1,10 @@
+---
+- name: "simple-flash-video-stats-action-xss — Simple Flash Video stats action XSS"
+  hosts: simple_flash_video_xss
+  gather_facts: false
+  vars:
+    cve_id: "simple-flash-video-stats-action-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-simple-flash-video/simple-flash-video-stats-action-xss.yaml"
+  roles:
+    - common_docker
