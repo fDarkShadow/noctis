@@ -1215,6 +1215,7 @@ group "default" {
     "jupyter-mock",
     "justvisual-mock",
     "jv2-folder-gallery-mock",
+    "jvc-camera-mock",
     "kace-mock",
     "kajona-4742-mock",
     "kaltura-mock",
@@ -13796,6 +13797,15 @@ target "jv2-folder-gallery-mock" {
   context    = "../docker/jv2-folder-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jv2-folder-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jvc-camera-mock" {
+  name       = "jvc-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jvc-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jvc-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
