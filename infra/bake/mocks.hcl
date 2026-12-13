@@ -2212,6 +2212,7 @@ group "default" {
     "sp-client-document-manager-mock",
     "spamass-milter-mock",
     "spark-mock",
+    "sparkleblog-mock",
     "specview-mock",
     "sphider-5211-mock",
     "sphider-mock",
@@ -22629,6 +22630,15 @@ target "spark-mock" {
   context    = "../docker/spark-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spark-mock:${variant}"]
+}
+
+target "sparkleblog-mock" {
+  name       = "sparkleblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sparkleblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sparkleblog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "specview-mock" {
