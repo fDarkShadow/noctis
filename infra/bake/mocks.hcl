@@ -615,6 +615,7 @@ group "default" {
     "edimax-function-script-mock",
     "edimax-router-mock",
     "editeurscripts-mock",
+    "editwrx-download-injection-mock",
     "edutrac-mock",
     "efront-1003-mock",
     "efront-3660-mock",
@@ -8094,6 +8095,15 @@ target "editeurscripts-mock" {
   context    = "../docker/editeurscripts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/editeurscripts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "editwrx-download-injection-mock" {
+  name       = "editwrx-download-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/editwrx-download-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/editwrx-download-injection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
