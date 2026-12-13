@@ -1,0 +1,10 @@
+---
+- name: "sahana-stream-mod-lfi — Sahana stream.php mod LFI"
+  hosts: sahana_stream_mod_lfi
+  gather_facts: false
+  vars:
+    cve_id: "sahana-stream-mod-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sahana/sahana-stream-mod-lfi.yaml"
+  roles:
+    - common_docker
