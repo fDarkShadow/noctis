@@ -1366,6 +1366,7 @@ group "default" {
     "merak-webmail-mock",
     "mercur-imap-mock",
     "metabase-mock",
+    "metadot-session-sqli-mock",
     "meteocontrol-weblog-mock",
     "micollab-mock",
     "microfocus-obr-22502-mock",
@@ -15053,6 +15054,15 @@ target "metabase-mock" {
   context    = "../docker/metabase-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metabase-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "metadot-session-sqli-mock" {
+  name       = "metadot-session-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metadot-session-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metadot-session-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
