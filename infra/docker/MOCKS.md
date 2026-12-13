@@ -1003,6 +1003,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cart32-mock
 - cart32/CVE-2004-0675
 
+## cartweaver-adminhelp-lfi-mock
+- cartweaver/cartweaver-adminhelp-lfi
+
 ## cassandra-mock
 - general/cassandra-no-auth
 
@@ -2424,6 +2427,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## femitter-traversal-mock
 - femitter-http/femitter-http-backslash-traversal
+- femitter-http/femitter-http-slashrun-traversal
 
 ## feng-office-5744-mock
 - feng-office/CVE-2013-5744
@@ -3605,6 +3609,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-com-img-controller-lfi-mock
 - joomla-com-img/joomla-com-img-controller-lfi
+
+## joomla-com-redirect-lfi-mock
+- joomla/com-redirect-view-lfi
 
 ## joomla-com-videogallery-mock
 - joomla/joomla-com-videogallery-itemid-sqli

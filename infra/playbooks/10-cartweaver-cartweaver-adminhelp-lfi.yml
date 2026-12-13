@@ -1,0 +1,10 @@
+---
+- name: "cartweaver-adminhelp-lfi — Cartweaver AdminHelp.php helpFileName parameter local file inclusion"
+  hosts: cartweaver_adminhelp_lfi
+  gather_facts: false
+  vars:
+    cve_id: "cartweaver-adminhelp-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cartweaver/cartweaver-adminhelp-lfi.yaml"
+  roles:
+    - common_docker
