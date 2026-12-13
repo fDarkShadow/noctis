@@ -1,0 +1,10 @@
+---
+- name: "webid-loader-js-path-traversal — WeBid loader.php js parameter directory traversal"
+  hosts: webid_loader_js_traversal
+  gather_facts: false
+  vars:
+    cve_id: "webid-loader-js-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webid/webid-loader-js-path-traversal.yaml"
+  roles:
+    - common_docker

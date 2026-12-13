@@ -7980,6 +7980,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webid-4873-mock
 - webid/webid-active-auctions-lfi
 
+## webid-loader-1046-mock
+- webid/webid-loader-js-path-traversal
+
 ## webid-mock
 - webid/CVE-2014-5101
 
