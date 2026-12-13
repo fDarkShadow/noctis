@@ -1,0 +1,10 @@
+---
+- name: "facilcms-modules-albums-id-sqli — FacilCMS modules.php Albums id parameter SQL injection"
+  hosts: facilcms_sqli
+  gather_facts: false
+  vars:
+    cve_id: "facilcms-modules-albums-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/facilcms/facilcms-modules-albums-id-sqli.yaml"
+  roles:
+    - common_docker
