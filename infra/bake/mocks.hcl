@@ -818,6 +818,7 @@ group "default" {
     "ibproarcade-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-webmail-mock",
+    "icewarp-xxe-mock",
     "icinga-2179-mock",
     "icingaweb2-24368-mock",
     "icingaweb2-mock",
@@ -9656,6 +9657,15 @@ target "icewarp-webmail-mock" {
   context    = "../docker/icewarp-webmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/icewarp-webmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "icewarp-xxe-mock" {
+  name       = "icewarp-xxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icewarp-xxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icewarp-xxe-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
