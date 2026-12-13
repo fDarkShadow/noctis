@@ -122,6 +122,7 @@ group "default" {
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
+    "apache-mod-negotiation-multiviews-disclosure-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-server-info-mock",
@@ -2300,6 +2301,7 @@ group "default" {
     "savant-mock",
     "sawmill-users-cfg-mock",
     "schneider-quantum-ftp-mock",
+    "scm-files-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
@@ -2803,6 +2805,7 @@ group "default" {
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
+    "wd-sharespace-config-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
@@ -4269,6 +4272,15 @@ target "apache-httpd-9798-mock" {
   context    = "../docker/apache-httpd-9798-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-9798-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-mod-negotiation-multiviews-disclosure-mock" {
+  name       = "apache-mod-negotiation-multiviews-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-mod-negotiation-multiviews-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-mod-negotiation-multiviews-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23770,6 +23782,15 @@ target "schneider-quantum-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "scm-files-mock" {
+  name       = "scm-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scm-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scm-files-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "screenconnect-mock" {
   name       = "screenconnect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28264,6 +28285,15 @@ target "wd-mynet-5006-mock" {
   context    = "../docker/wd-mynet-5006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mynet-5006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-sharespace-config-mock" {
+  name       = "wd-sharespace-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-sharespace-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-sharespace-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

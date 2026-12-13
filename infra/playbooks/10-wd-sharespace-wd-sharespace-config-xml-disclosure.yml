@@ -1,0 +1,10 @@
+---
+- name: "wd-sharespace-config-xml-disclosure — WD ShareSpace configuration file disclosure"
+  hosts: wd_sharespace_config_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "wd-sharespace-config-xml-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wd-sharespace/wd-sharespace-config-xml-disclosure.yaml"
+  roles:
+    - common_docker

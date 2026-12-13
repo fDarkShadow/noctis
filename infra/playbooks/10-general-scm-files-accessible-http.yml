@@ -1,0 +1,10 @@
+---
+- name: "scm-files-accessible-http — source control files accessible over HTTP"
+  hosts: scm_files_accessible_http
+  gather_facts: false
+  vars:
+    cve_id: "scm-files-accessible-http"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/scm-files-accessible-http.yaml"
+  roles:
+    - common_docker

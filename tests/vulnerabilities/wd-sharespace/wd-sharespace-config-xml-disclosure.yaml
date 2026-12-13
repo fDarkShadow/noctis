@@ -1,0 +1,100 @@
+# Western Digital ShareSpace web GUI configuration disclosure (no CVE)
+#
+# The web GUI of WD ShareSpace (D and E series, firmware up to 2.3.02) serves its configuration file
+# /admin/config.xml without authentication. The file holds the certificate and key material, the user and share
+# definitions and the e-mail and network settings of the device.
+#
+# Detection (QoD 70, read-only): GET /admin/config.xml must return 200 with an XML document that carries a
+# <certificate element and at least one more configuration element (<key, <passwd>, <htusers>, <smblan, <nfsright,
+# <emaillist, <sharename or <htpasswd). The values are not recorded. Control: GET /admin/<random name>.xml must not
+# carry those elements, so servers that answer every path with the same content are not reported (fail-closed).
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_wd_sharespace_information_disc_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: absent-file control, no prior detection plugin needed.
+uid: 58705138-7bf5-4b67-afef-34587c507379
+name: "WD ShareSpace unauthenticated configuration file disclosure"
+description: |
+  The web GUI of Western Digital ShareSpace network storage serves /admin/config.xml without authentication. The file
+  holds certificate and key material, user and share definitions and network settings of the device.
+
+  This check requests /admin/config.xml and reports the device when the reply is an XML configuration document with a
+  certificate element and further configuration elements. A request for a random absent XML file must not return
+  them. The requests only read, and the values of the file are not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [western-digital, sharespace, information-disclosure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/"
+  # OpenVAS/Greenbone NASL 2017/gb_wd_sharespace_information_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: cfg
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/admin/config.xml"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: cfg
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(cfg.body) == "string" { cfg.body } else { "" };
+      #{ ok: cfg.status == 200 && b.contains("<certificate") && ereg("<key|<passwd>|<htusers>|<smblan|<nfsright|<emaillist|<sharename|<htpasswd", b) }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/admin/{{g.ctl}}.xml"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && !b.contains("<certificate") }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WD ShareSpace unauthenticated configuration file disclosure"
+        description: "GET /admin/config.xml returned the device configuration (certificate and further configuration elements) without authentication, while a random absent XML file did not. The values were not recorded."
+        remediation: "Update the ShareSpace firmware, restrict the web GUI to trusted hosts, and replace the certificate and credentials stored in the configuration."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /admin/config.xml on port {{port}} returned a configuration document with certificate and configuration elements; a random absent XML file did not (values not recorded)"
+      stop: true
