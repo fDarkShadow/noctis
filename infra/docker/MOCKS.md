@@ -3319,6 +3319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-camera-2508-mock
 - linksys/CVE-2004-2508
 
+## linksys-default-admin-password-mock
+- linksys/linksys-default-admin-password
+
 ## linksys-mock
 - linksys/CVE-2013-5122
 
