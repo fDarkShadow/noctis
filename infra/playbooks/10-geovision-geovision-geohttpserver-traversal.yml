@@ -1,0 +1,10 @@
+---
+- name: "geovision-geohttpserver-traversal — GeoHttpServer .../ traversal"
+  hosts: geovision_geohttpserver_traversal
+  gather_facts: false
+  vars:
+    cve_id: "geovision-geohttpserver-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/geovision/geovision-geohttpserver-traversal.yaml"
+  roles:
+    - common_docker

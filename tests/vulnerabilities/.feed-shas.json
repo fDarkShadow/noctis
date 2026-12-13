@@ -1012,6 +1012,7 @@
   "geoclassifieds/geoclassifieds-lite-c-xss.yaml": "631e26e70b4b76cb21eeb5f6f87f54447b1a6ce3d1b92febc24e7429b396168e",
   "geoserver/CVE-2024-36401.yaml": "421e30ccfb9523d4919b7c1c3ea9665cad6fca8e3fb06f37363e2fe49e37dcee",
   "geovision/geovision-default-credentials.yaml": "3129b8715a2a1edd59e2c2e1bc9282636cb9da6f7ec0783bfbf436ef1fed34b8",
+  "geovision/geovision-geohttpserver-traversal.yaml": "abbbee3b8b75e7b623e09a132954e0ce31b62c681498b58f695038f99cb2626a",
   "geovision/geovision-ip-camera-psia-exposure.yaml": "a8b3ef94f253d3bcf8f741eaaf02fd517fcb9c6a4f51132b2feec98c79560543",
   "gestioip/CVE-2013-10039.yaml": "b2a1884d2427717b686ef174f21487a30eee4cb8bcf79b20244350453470a070",
   "getsimple/CVE-2012-6621.yaml": "06e58bdc46ef0921e7f6db2e304b08e053afec6d963fad844c1985311f8de434",
