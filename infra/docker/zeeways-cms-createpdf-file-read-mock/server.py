@@ -5,7 +5,7 @@ ZEEWAYS_MODE:
   vuln     //createPDF.php embeds the file named by targeturl: /etc/passwd gives a PDF with an image
            (BitsPerComponent) and CreationDate, a missing file gives an empty PDF
   patched  createPDF.php refuses paths outside its folder (403)
-  echo     honeypot: every request returns the same image-bearing PDF
+  echo     honeypot: createPDF.php returns the same image-bearing PDF whatever targeturl is
 """
 import base64
 import os

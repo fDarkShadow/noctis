@@ -4,7 +4,7 @@
 # generated PDF, so a path with ../ sequences discloses any file the web server can read.
 #
 # Detection (QoD 75, read-only): under the web root and /zeeways, GET //createPDF.php?targeturl=<base64 of
-# /../../../../../../../../../etc/passwd>&&pay_id=4&&type=actual with the request line sent verbatim (the
+# /../../../../../../../../etc/passwd>&&pay_id=4&&type=actual with the request line sent verbatim (the
 # double slash is part of the source request) must answer 200 with Content-Disposition: inline;
 # filename="download.pdf" and a PDF holding the BitsPerComponent and CreationDate keywords, as the source
 # checks. The same request for a random non-existent file under /etc/ must not return such a PDF (a server
@@ -38,7 +38,7 @@ steps:
     action: script
     store_as: sc
     code: |
-      #{ ctl: base64_encode("/../../../../../../../../../etc/noctis" + rand_hex(6)) }
+      #{ ctl: base64_encode("/../../../../../../../../etc/noctis" + rand_hex(6)) }
 
   - id: init-pdf
     action: set_var
@@ -87,5 +87,5 @@ steps:
         remediation: "Update ZeewaysCMS to a release that restricts the targeturl path, or remove createPDF.php and do not expose the application to untrusted users."
         confidence_delta: 0.45
         qod: 75
-        evidence: "GET {{dir}}//createPDF.php?targeturl=<base64 of /../../../../../../../../../etc/passwd> returned download.pdf with the PDF keywords; a random non-existent file did not"
+        evidence: "GET {{dir}}//createPDF.php?targeturl=<base64 of /../../../../../../../../etc/passwd> returned download.pdf with the PDF keywords; a random non-existent file did not"
       stop: true
