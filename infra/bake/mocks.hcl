@@ -1444,6 +1444,7 @@ group "default" {
     "openssl-heartbleed-mock",
     "openssl-padding-oracle-mock",
     "opensso-mock",
+    "opentaps-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
     "openwebmail-0445-mock",
@@ -15368,6 +15369,15 @@ target "opensso-mock" {
   context    = "../docker/opensso-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opensso-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opentaps-mock" {
+  name       = "opentaps-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opentaps-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opentaps-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
