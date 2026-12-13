@@ -5770,6 +5770,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyagenda-mock
 - phpmyagenda/CVE-2006-2009
 
+## phpmychat-mock
+- phpmychat/phpmychat-setup-disclosure
+
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
 
