@@ -1,0 +1,93 @@
+# w-CMS — reflected cross-site scripting in the p parameter of the home page
+#
+# The front page of w-CMS prints the p parameter into the page without escaping it, so a script tag in it
+# runs in the visitor's browser.
+#
+# Detection (QoD 70, read-only): under the web root, /cms, /w-cms and /w_cms, GET /?p=<script>alert('noctis<random>')</script>
+# must answer 200 with a page that carries the script tag unescaped and the "Powered by ... w-CMS" footer,
+# as the source checks, while the same query on a random missing script of the same directory must not return
+# the tag (a server that echoes any URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_w_cms_51359.nasl (GPL-2.0-only), its XSS part; the other issues of
+# the advisory are covered by other feeds or not at all.
+# Improvement over the NASL: the payload carries a random marker and a control request rules out echo servers.
+uid: 1e549a02-64cb-4c59-8887-2402d86e592b
+name: "w-CMS p parameter reflected cross-site scripting"
+description: |
+  The home page of w-CMS reflects its p parameter into the page without escaping it, which allows
+  cross-site scripting.
+
+  This check requests the home page under the web root and the common install directories with a p value that
+  is a script tag carrying a random marker. The issue is reported when the reply is the w-CMS page (it carries
+  the "Powered by w-CMS" footer) and returns the script tag unescaped, while a control request to a random
+  script of the same directory does not return it. Nothing is written to the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [w-cms, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2012/gb_w_cms_51359.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>", enc: "%3Cscript%3Ealert('" + m + "')%3C/script%3E", ctl: "/" + m + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/cms", "/w-cms", "/w_cms"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{base}}/?p={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}?p={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 200 && type_of(resp.body) == \"string\" && stridx(resp.body, sc.tag) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && egrep("Powered by.*w-CMS", resp.body) != "" && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "w-CMS p parameter reflected cross-site scripting"
+        description: "A request to the w-CMS home page with a script tag in the p parameter returned the tag unescaped: the parameter is reflected and the page is open to cross-site scripting."
+        remediation: "Update w-CMS to a release that escapes the p parameter, or remove it from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{base}}/?p=<script>alert('marker')</script> reflected the script tag unescaped in a w-CMS page"
+      stop: true

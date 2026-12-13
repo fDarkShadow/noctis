@@ -2542,6 +2542,7 @@ group "default" {
     "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-mock",
+    "w-cms-p-parameter-xss-mock",
     "w-cms-userfunctions-mock",
     "wackowiki-2624-mock",
     "wago-758-mock",
@@ -25632,6 +25633,15 @@ target "w-agora-mock" {
   context    = "../docker/w-agora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/w-agora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "w-cms-p-parameter-xss-mock" {
+  name       = "w-cms-p-parameter-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/w-cms-p-parameter-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/w-cms-p-parameter-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

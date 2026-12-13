@@ -1,0 +1,10 @@
+---
+- name: "w-cms-p-parameter-xss — w-CMS p parameter XSS"
+  hosts: w_cms_p_parameter_xss
+  gather_facts: false
+  vars:
+    cve_id: "w-cms-p-parameter-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/w-cms/w-cms-p-parameter-xss.yaml"
+  roles:
+    - common_docker
