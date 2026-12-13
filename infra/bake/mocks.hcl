@@ -2270,6 +2270,7 @@ group "default" {
     "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
     "zabbix-4498-mock",
+    "zabbix-locales-mock",
     "zabbix-mock",
     "zavio-mock",
     "zen-cart-mock",
@@ -22599,6 +22600,15 @@ target "zabbix-4498-mock" {
   context    = "../docker/zabbix-4498-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-4498-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zabbix-locales-mock" {
+  name       = "zabbix-locales-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-locales-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-locales-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
