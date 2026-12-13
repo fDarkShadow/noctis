@@ -1,0 +1,10 @@
+---
+- name: "beward-cgi-view-image-unauthenticated — Beward unauthenticated image"
+  hosts: beward_cgi_view_image_unauthenticated
+  gather_facts: false
+  vars:
+    cve_id: "beward-cgi-view-image-unauthenticated"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/beward/beward-cgi-view-image-unauthenticated.yaml"
+  roles:
+    - common_docker

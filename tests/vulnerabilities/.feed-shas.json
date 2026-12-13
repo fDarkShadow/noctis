@@ -269,6 +269,7 @@
   "berta-cms/CVE-2015-2780.yaml": "69b2d092481e90a6f53bd0ec4b431e6315df1311df726da8aea9bde9658aaedf",
   "betsy/betsy-ress-page-lfi.yaml": "74e8acebc7636085ca6a4a46f928db5e726eb9694d21beb005dd631cb884ca2e",
   "beward/CVE-2025-34042.yaml": "f7f501e4562eaf612bd24cbbecd0c0d7356463d89cee2599d9b545d8cf02b815",
+  "beward/beward-cgi-view-image-unauthenticated.yaml": "31a3e3709f3b06111b4c5a180be8494df085cbb444a5c417e437d5f128462360",
   "beward/beward-ip-camera-default-credentials.yaml": "c99a4fb325b9d853e29e64aea9acbcc591e368a1cfc9c5bf311458e72e2ad90e",
   "beward/beward-ip-camera-file-disclosure.yaml": "b43764ef2455a79f1e3c3fb34d3f89a1b9d5a002d3a9d75327f7963d108546bb",
   "beyondtrust/CVE-2024-12356.yaml": "01129046ee5b0abce56d5a672106347f86eac35bc384af38a11ee056fa520644",
