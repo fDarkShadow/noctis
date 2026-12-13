@@ -191,6 +191,7 @@ group "default" {
     "awcm-1668-mock",
     "awcm-mock",
     "awstats-mock",
+    "awstats-rawlog-mock",
     "awstats-totals-mock",
     "axdcms-mock",
     "axigen-3459-mock",
@@ -4598,6 +4599,15 @@ target "awstats-mock" {
   context    = "../docker/awstats-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/awstats-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "awstats-rawlog-mock" {
+  name       = "awstats-rawlog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/awstats-rawlog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/awstats-rawlog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
