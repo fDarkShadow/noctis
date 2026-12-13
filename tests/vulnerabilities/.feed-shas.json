@@ -3348,6 +3348,7 @@
   "zen-cart/CVE-2009-2254.yaml": "5451dfb02de6f336cd96f8f11395e6d18d38ee3bc355769b9d5afc507fdfe8a0",
   "zen-cart/CVE-2009-4321.yaml": "ed796ed4c9292ea3cf65522b1ebe0f80d901588ac32c6b56433909d8f3c39ef0",
   "zen-cart/zen-cart-initsystem-loader-file-local-file-inclusion.yaml": "8201faa3b2ea7a0a897b1cdc2c32c549606ccaef2dc89ea4b6d8cc2157f9411b",
+  "zen-cart/zen-cart-install-sql-exposure.yaml": "f22ec0e19a3ef8f52688382419931ea154d78b3633424fc6a790d5cc01751ff6",
   "zen-cart/zen-cart-redirect-goto-open-redirect.yaml": "97bc4ba47d16da01859c85118940a18dd44427e16b07568a2461b3068833fb26",
   "zen-cart/zen-cart-typefilter-lfi.yaml": "9c4fc4fb7246a5130e3ba36f85672d912bf95d31631809e90a1a32780f203017",
   "zen-load-balancer/zen-load-balancer-config-disclosure.yaml": "9058222d2952aff1ff52286aba6eccda99a5dbf6a6046ef795eb8fc65c77a0a1",
