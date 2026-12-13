@@ -3101,6 +3101,7 @@ group "default" {
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
+    "zenworks-mobile-xss-mock",
     "zeroblog-mock",
     "zeroboard-0495-mock",
     "zeroboard-mock",
@@ -30899,6 +30900,15 @@ target "zenworks-mobile-1082-mock" {
   context    = "../docker/zenworks-mobile-1082-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zenworks-mobile-1082-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zenworks-mobile-xss-mock" {
+  name       = "zenworks-mobile-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenworks-mobile-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenworks-mobile-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

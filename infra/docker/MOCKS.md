@@ -9588,6 +9588,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zenworks-mobile-1082-mock
 - novell-zenworks-mobile/CVE-2013-1082
 
+## zenworks-mobile-xss-mock
+- novell-zenworks-mobile/login-username-xss
+
 ## zeroblog-mock
 - zeroblog/CVE-2005-3264
 

@@ -1,0 +1,10 @@
+---
+- name: "login-username-xss — Novell ZENworks Mobile Management login username reflected XSS"
+  hosts: zmm_username_xss
+  gather_facts: false
+  vars:
+    cve_id: "login-username-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/novell-zenworks-mobile/login-username-xss.yaml"
+  roles:
+    - common_docker
