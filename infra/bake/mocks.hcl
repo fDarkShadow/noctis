@@ -1494,6 +1494,7 @@ group "default" {
     "mongodb-rest-mock",
     "mongodb-startup-log-mock",
     "mongoose-4535-mock",
+    "mongoose-traversal-mock",
     "monit-default-creds-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
@@ -16359,6 +16360,15 @@ target "mongoose-4535-mock" {
   context    = "../docker/mongoose-4535-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongoose-4535-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mongoose-traversal-mock" {
+  name       = "mongoose-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongoose-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongoose-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
