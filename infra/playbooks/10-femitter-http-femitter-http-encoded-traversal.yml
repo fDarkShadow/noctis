@@ -1,0 +1,10 @@
+---
+- name: "femitter-http-encoded-traversal — Femitter encoded path traversal"
+  hosts: femitter_http_encoded_traversal
+  gather_facts: false
+  vars:
+    cve_id: "femitter-http-encoded-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/femitter-http/femitter-http-encoded-traversal.yaml"
+  roles:
+    - common_docker
