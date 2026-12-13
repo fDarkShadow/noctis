@@ -2612,6 +2612,7 @@ group "default" {
     "wp-symposium-3841-mock",
     "wp-symposium-mock",
     "wp-taggedalbums-mock",
+    "wp-theme-method-mock",
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
     "wp-upm-polls-mock",
@@ -26089,6 +26090,15 @@ target "wp-taggedalbums-mock" {
   context    = "../docker/wp-taggedalbums-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-taggedalbums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-theme-method-mock" {
+  name       = "wp-theme-method-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-theme-method-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-theme-method-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

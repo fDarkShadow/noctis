@@ -2713,6 +2713,7 @@
   "wordpress-pretty-link/pretty-link-pretty-bar-xss.yaml": "285c349c0c60c2f70376db6c912bcd467790075407d82743db62ca7a4a20c0a5",
   "wordpress-rokbox/wordpress-rokbox-thumb-xss.yaml": "08661a31ffecad42c1d9b7e2bf4722175fd3b13a6951136854ff76a2cbe766f0",
   "wordpress-sharebar/sharebar-admin-status-xss.yaml": "de0f36c4cb8729bb49950337c37d845d6650eaa60e427dca46f6bbe74829af13",
+  "wordpress-theme-method/wordpress-theme-method-dl-skin-file-read.yaml": "881c5bb6cad3d572f44b4198e0f6e82dbdb4abab45ff8ce5cd77f5741f0d5e59",
   "wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read.yaml": "8d99c00ce61d66ffb4cdb2ffcfac2b6ae33af7c556b539faca64db5a19e85ef6",
   "wordpress/CVE-2007-6369.yaml": "d83d2f3155ce212b90d06d8cc0185c2499f2871f12f9b4f290a77bcad15fc05e",
   "wordpress/CVE-2009-2122.yaml": "2b1549ee0c81d51f596fe5fb81c73ffaa321db32aef838b0fe07badae3b975e8",
