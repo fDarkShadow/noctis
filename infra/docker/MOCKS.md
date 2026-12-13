@@ -351,6 +351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
+## arecont-vision-nvr-default-mock
+- arecont-vision/arecont-vision-nvr-default-credentials
+
 ## arecont-vision-nvr-mock
 - arecont-vision/arecont-vision-nvr-no-admin
 
@@ -1886,6 +1889,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
 
+## everfocus-lfi-mock
+- everfocus/directory-traversal
+
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
 
@@ -2485,6 +2491,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## horde-backdoor-0209-mock
 - horde/horde-source-package-backdoor
+
+## horde-go-redirect-mock
+- horde/horde-webmail-go-open-redirect
 
 ## horde-imp-0463-mock
 - horde/CVE-2010-0463
@@ -5348,6 +5357,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## risearch-mock
 - risearch/CVE-2004-2061
+
+## ritsblog-login-sqli-mock
+- ritsblog/ritsblog-login-sqli
 
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108

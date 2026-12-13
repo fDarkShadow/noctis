@@ -106,6 +106,9 @@ jobs:
       - name: Docs in sync with engine
         run: python3 scripts/check_docs.py
 
+      - name: No stray files at the repo root
+        run: python3 scripts/check_repo_layout.py
+
   bake:
     name: Validate bake files
     runs-on: ubuntu-latest

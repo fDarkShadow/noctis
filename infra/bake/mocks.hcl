@@ -112,6 +112,7 @@ group "default" {
     "apprain-mock",
     "appweb-3008-mock",
     "arbor-peakflow-4685-mock",
+    "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
@@ -607,6 +608,7 @@ group "default" {
     "etomite-mock",
     "etouch-samepage-mock",
     "event-horizon-mock",
+    "everfocus-lfi-mock",
     "exchange-0420-mock",
     "exchange-0660-mock",
     "exchange-34473-mock",
@@ -792,6 +794,7 @@ group "default" {
     "horde-3077-mock",
     "horde-4182-mock",
     "horde-backdoor-0209-mock",
+    "horde-go-redirect-mock",
     "horde-imp-0463-mock",
     "horde-imp-mock",
     "horde-mock",
@@ -1713,6 +1716,7 @@ group "default" {
     "rezervi-mock",
     "rips-scanner-mock",
     "risearch-mock",
+    "ritsblog-login-sqli-mock",
     "rockmongo-mock",
     "rompager-rom0-mock",
     "roundcube-12641-mock",
@@ -3397,6 +3401,15 @@ target "arbor-peakflow-4685-mock" {
   context    = "../docker/arbor-peakflow-4685-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arbor-peakflow-4685-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arecont-vision-nvr-default-mock" {
+  name       = "arecont-vision-nvr-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arecont-vision-nvr-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arecont-vision-nvr-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7832,6 +7845,15 @@ target "event-horizon-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "everfocus-lfi-mock" {
+  name       = "everfocus-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/everfocus-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/everfocus-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "exchange-0420-mock" {
   name       = "exchange-0420-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9486,6 +9508,15 @@ target "horde-backdoor-0209-mock" {
   context    = "../docker/horde-backdoor-0209-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horde-backdoor-0209-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horde-go-redirect-mock" {
+  name       = "horde-go-redirect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-go-redirect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-go-redirect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17710,6 +17741,15 @@ target "risearch-mock" {
   context    = "../docker/risearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/risearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ritsblog-login-sqli-mock" {
+  name       = "ritsblog-login-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ritsblog-login-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ritsblog-login-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
