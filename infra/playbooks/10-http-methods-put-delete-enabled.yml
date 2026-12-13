@@ -1,0 +1,10 @@
+---
+- name: "put-delete-enabled — HTTP PUT method enabled"
+  hosts: http_put_delete_enabled
+  gather_facts: false
+  vars:
+    cve_id: "put-delete-enabled"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/http-methods/put-delete-enabled.yaml"
+  roles:
+    - common_docker
