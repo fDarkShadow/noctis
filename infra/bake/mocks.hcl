@@ -40,6 +40,7 @@ group "default" {
     "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
+    "adh-web-server-variable-cgi-mock",
     "admentor-mock",
     "admidio-mock",
     "admin-news-tools-mock",
@@ -3071,6 +3072,15 @@ target "adaptcms-mock" {
   context    = "../docker/adaptcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adaptcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adh-web-server-variable-cgi-mock" {
+  name       = "adh-web-server-variable-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adh-web-server-variable-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adh-web-server-variable-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

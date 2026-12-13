@@ -41,6 +41,7 @@
   "adaptbb/adaptbb-profile-box-code-injection.yaml": "63e1ac2a99925db9dd86a411d53f145b19773e1013fe44242a499b5386d4a843",
   "adaptcms/CVE-2009-0526.yaml": "766e8a82db0a5ab2f478516ec5ac7e9269c80eb55c14be7cd623b6926368b463",
   "adaptcms/CVE-2010-2618.yaml": "9bde3cb460a3a265ad3ec66daa595a8d351bd39d478645109091a55309b6e49e",
+  "adh-web-server/adh-web-server-variable-cgi-config-disclosure.yaml": "5ba92997f166a8608912102d5313ca619631126851cb6d240721ce777773e567",
   "adiscon-loganalyzer/adiscon-loganalyzer-filter-xss.yaml": "9eb89298208385111ffa1bd3a587c09f7f6d4eee5575ccd712787ee30db010a3",
   "admentor/CVE-2002-0308.yaml": "2b672bac85ed128aa4b636006ca9d0d30d3b42ab6de67346d22c307ffd0c87c2",
   "admidio/CVE-2008-5209.yaml": "fb18b9b2fede574203a63d773cf3d3288475f559529bec358092c12ded7028ad",

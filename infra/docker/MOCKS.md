@@ -126,6 +126,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
 
+## adh-web-server-variable-cgi-mock
+- adh-web-server/adh-web-server-variable-cgi-config-disclosure
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 

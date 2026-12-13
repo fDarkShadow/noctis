@@ -1,0 +1,116 @@
+# ADH-Web Server IP cameras — camera configuration disclosed by /variable.cgi without authentication
+#
+# The ADH-Web server of several IP cameras serves /variable.cgi to anyone, which returns the camera configuration
+# (stream, lens and protocol settings) for the variable asked, with no access restriction.
+#
+# Detection (read-only, QoD 70): GET /gui/gui_outer_frame.shtml must show the camera interface ("ipCamera" in the
+# page and a "Server: ADH-Web" header). GET /variable.cgi?variable=camconfig[0]&slaveip=127.0.0.1 must then answer
+# 200 with the configuration keys telm_cam_protocol=, supported_streams=, aspect_ratio= and lens_type=, while the
+# same request for a variable that does not exist must not carry them. The configuration values are not stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_adh_webserver_ip_cameras_mult_vuln.nasl (GPL-2.0-only).
+# Improvements over the NVT: the unknown-variable control, and all four configuration keys are required.
+uid: 8608c940-a424-4ce7-8a22-4e873d9a16f5
+name: "ADH-Web server IP camera configuration disclosure through variable.cgi"
+description: |
+  Detects ADH-Web server IP cameras that return their configuration to unauthenticated requests through
+  /variable.cgi.
+
+  The check first confirms the camera interface (the outer frame page mentions ipCamera and the server announces
+  ADH-Web), then requests variable.cgi for the camera configuration and reports the finding when the reply holds
+  the configuration keys telm_cam_protocol=, supported_streams=, aspect_ratio= and lens_type=. The same request for
+  a variable that does not exist must not return them. Nothing is written to the camera and the values are not
+  stored.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [adh-web, ip-camera, information-disclosure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/gui/gui_outer_frame.shtml"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: gate
+
+  - id: gate-ok
+    action: script
+    store_as: gateok
+    code: |
+      let b = if type_of(gate.body) == "string" { gate.body } else { "" };
+      let s = if type_of(gate.headers) == "map" && "server" in gate.headers { gate.headers["server"] } else { "" };
+      gate.status == 200 && b.contains("ipCamera") && s.contains("ADH-Web")
+
+  - id: config-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/variable.cgi?variable=camconfig[0]&slaveip=127.0.0.1"
+    condition: "gateok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cfg
+
+  - id: control-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/variable.cgi?variable=noctisunknownzz[0]&slaveip=127.0.0.1"
+    condition: "gateok && cfg.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: res
+    code: |
+      let keys = |s| s.contains("telm_cam_protocol=") && s.contains("supported_streams=") && s.contains("aspect_ratio=") && s.contains("lens_type=");
+      let cb = if type_of(cfg.body) == "string" { cfg.body } else { "" };
+      let tb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: gateok && cfg.status == 200 && ctl.status > 0 && keys.call(cb) && !keys.call(tb) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "ADH-Web IP camera configuration disclosure"
+        description: "The ADH-Web server of the IP camera on port {{port}} returned the camera configuration (protocol, stream, lens and aspect ratio settings) from /variable.cgi to an unauthenticated request, while a request for an unknown variable returned none."
+        remediation: "Restrict /variable.cgi to authenticated users, keep the camera off untrusted networks and apply the vendor firmware update."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /variable.cgi?variable=camconfig[0] answered 200 with the camera configuration keys on port {{port}}; an unknown variable did not"
+      stop: true
