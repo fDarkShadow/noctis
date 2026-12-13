@@ -9,7 +9,7 @@
 # request with an absent random action as a control: the settings page markers must be absent there, so a page
 # that shows them on every request is not reported. QoD 70 (response analysis), nothing is written.
 #
-# Improvement over the source NASL: no control request. The vulnerability has no CVE, so the feed has no cvss.
+# Improvement over the source NASL: the feed adds a control request. The vulnerability has no CVE, so the feed has no cvss.
 #
 # Ported from OpenVAS/Greenbone NVT 2011/gb_vtiger_51192.nasl (GPL-2.0-only).
 uid: ae58e111-ae6e-47a1-a9e2-b7ef3c95d1ac
@@ -92,7 +92,7 @@ steps:
     condition: 'hit == ""'
     code: |
       let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
-      if warn == "warn" && ctl.status != 0 && !b.contains("Company Details") && !b.contains("EditCompanyDetails") { "bypass" } else { "" }
+      if warn == "warn" && ctl.status != 0 && !b.contains("Company Details") && !b.contains("EditCompanyDetails") && !b.contains("Company Name") { "bypass" } else { "" }
     store_as: hit
 
   - id: report
