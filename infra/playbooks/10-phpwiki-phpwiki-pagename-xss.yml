@@ -1,0 +1,10 @@
+---
+- name: "PhpWiki pagename cross-site scripting"
+  hosts: phpwiki_pagename_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpwiki-pagename-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpwiki/phpwiki-pagename-xss.yaml"
+  roles:
+    - common_docker

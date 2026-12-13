@@ -1,0 +1,10 @@
+---
+- name: "WordPress Reflex Gallery FileUploader php.php unauthenticated file upload"
+  hosts: wordpress_reflex_gallery_fileuploader_exposure
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-reflex-gallery-fileuploader-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-reflex-gallery/wordpress-reflex-gallery-fileuploader-exposure.yaml"
+  roles:
+    - common_docker
