@@ -907,6 +907,7 @@ group "default" {
     "genixcms-mock",
     "geoclassifieds-49475-mock",
     "geoserver-mock",
+    "geovision-geohttpserver-mock",
     "geovision-login-mock",
     "geovision-psia-4176-mock",
     "gestioip-mock",
@@ -11254,6 +11255,15 @@ target "geoserver-mock" {
   context    = "../docker/geoserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/geoserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geovision-geohttpserver-mock" {
+  name       = "geovision-geohttpserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geovision-geohttpserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geovision-geohttpserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

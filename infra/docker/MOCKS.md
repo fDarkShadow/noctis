@@ -2831,6 +2831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
+## geovision-geohttpserver-mock
+- geovision/geovision-geohttpserver-traversal
+
 ## geovision-login-mock
 - geovision/geovision-default-credentials
 
