@@ -4991,6 +4991,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## omnistar-mailer-sqli-mock
 - omnistar-mailer/register-nav-id-sqli
 
+## oncam-ip360-web-mock
+- oncam-ip360/oncam-ip360-default-credentials
+
 ## onecms-mock
 - onecms/CVE-2010-4877
 
