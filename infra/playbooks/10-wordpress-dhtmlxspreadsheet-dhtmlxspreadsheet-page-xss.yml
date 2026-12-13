@@ -1,0 +1,10 @@
+---
+- name: "dhtmlxspreadsheet-page-xss — WordPress dhtmlxspreadsheet XSS"
+  hosts: dhtmlx_grp
+  gather_facts: false
+  vars:
+    cve_id: "dhtmlxspreadsheet-page-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-dhtmlxspreadsheet/dhtmlxspreadsheet-page-xss.yaml"
+  roles:
+    - common_docker
