@@ -6290,6 +6290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
 
+## plesk-help-servlet-mock
+- plesk/plesk-help-servlet-locale-file-read
+
 ## plesk-relay-xxe-mock
 - plesk/plesk-relay-saml-xxe
 
