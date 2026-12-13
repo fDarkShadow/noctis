@@ -2854,6 +2854,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-backdoor-0209-mock
 - horde/horde-source-package-backdoor
 
+## horde-chora-mock
+- horde/horde-chora-diff-command-injection
+
 ## horde-go-redirect-mock
 - horde/horde-webmail-go-open-redirect
 
