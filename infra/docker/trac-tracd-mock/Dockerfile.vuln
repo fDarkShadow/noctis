@@ -1,0 +1,3 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV TRACD_SERVER="tracd/0.11.6 Python/2.5.2"
