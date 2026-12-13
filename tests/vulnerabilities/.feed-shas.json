@@ -3097,6 +3097,7 @@
   "wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal.yaml": "edf417394f391dcc02c50652c89800b888e416165bce6d245f72dd942327b58d",
   "wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read.yaml": "053537437f1da9a9e2b37ffe006a1efe1b5840719d930299e83d4be66b3c76c9",
   "wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi.yaml": "a2f4bb47e0c530c88f5635a8affff0499711d19a40d67d045ef41bb76063111f",
+  "wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal.yaml": "a2f86603c1fa66cadb2c397ed301372f5120db54c7dd06253ef46e6afe09c121",
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",
   "wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal.yaml": "e0c7b6a44e2e9ddcf9b8c124c57e212d9b32bd200b8f993571f930297826c2ef",
   "wordpress-old-post-spinner/old-post-spinner-logview-lfi.yaml": "302153617df67d9decb69c6e4ad461efa309a77ff9331f0afdf192a7bd6f9483",
