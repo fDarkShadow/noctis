@@ -1,0 +1,101 @@
+# Sambar Server — default accounts without a password (no CVE)
+#
+# Sambar ships the accounts admin, billy-bob and anonymous with an empty password. A login
+# through /session/login on the Document Manager page succeeds with an empty RCpwd.
+#
+# Detection (QoD 97, category default-credentials): POST /session/login with RCuser=<account>
+# and an empty password; a success reply is the "Sambar Server Document Manager" page. Control: a
+# random account name with the same empty password must NOT return that page, so a server that
+# renders the page for any login is not reported. Only the login is sent; nothing is changed.
+#
+# Ported from OpenVAS/Greenbone NVT 2008/sambar_default_accounts.nasl (GPL-2.0-only).
+# Improvement: the unknown-account control request, and the finding names the account that worked.
+uid: c2c2f0b7-303e-402c-86b2-cd445c28e11d
+name: "Sambar Server default accounts without a password"
+description: |
+  The Sambar web server comes with the accounts admin, billy-bob and anonymous configured
+  without a password, which lets anyone log in to the Document Manager and change the
+  content of the server.
+
+  The test posts the login form of /session/login with each account name and an empty password and
+  reports the server when the Document Manager page comes back, while the same request with a random
+  account name does not return it. Only the login is attempted; nothing is changed on the target.
+cves: []
+severity: critical
+category: default-credentials
+confidence_base: 0.25
+tags: [sambar, default-credentials]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: ctl-name
+    action: script
+    code: '"noctis" + rand_hex(6)'
+    store_as: bad
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: user
+      over: ["admin", "billy-bob", "anonymous"]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: login
+    action: http_request
+    method: POST
+    path: "/session/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "RCpage=%2Fsysuser%2Fdocmgr%2Fbrowse.stm&onfailure=%2Fsysuser%2Fdocmgr%2Frelogin.htm&path=%2F&RCSsortby=name&RCSbrowse=%2Fsysuser%2Fdocmgr&RCuser={{user}}&RCpwd="
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "/session/login"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "RCpage=%2Fsysuser%2Fdocmgr%2Fbrowse.stm&onfailure=%2Fsysuser%2Fdocmgr%2Frelogin.htm&path=%2F&RCSsortby=name&RCSbrowse=%2Fsysuser%2Fdocmgr&RCuser={{bad}}&RCpwd="
+    condition: "r.status == 200 && r.body.contains(\"Sambar Server Document Manager\")"
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let rb = if type_of(r.body) == "string" { r.body } else { "" };
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      let m = "Sambar Server Document Manager";
+      let hit = r.status == 200 && rb.contains(m) && c.status != 0 && !cb.contains(m);
+      #{ hit: hit, user: user }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Sambar Server default account without a password"
+        description: "The Sambar Document Manager accepted a login with an empty password for a built-in account, while a random account name was refused."
+        remediation: "Set a strong password for the admin, billy-bob and anonymous accounts or remove the ones that are not needed."
+        confidence_delta: 0.70
+        qod: 97
+        evidence: "POST /session/login as {{user}} with an empty password returned the Sambar Server Document Manager page"
+      stop: true

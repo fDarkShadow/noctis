@@ -213,6 +213,7 @@ group "default" {
     "bookreview-mock",
     "breach-3587-mock",
     "brekeke-pbx-mock",
+    "brewthology-mock",
     "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
@@ -661,6 +662,7 @@ group "default" {
     "foxweb-mock",
     "free-articles-directory-mock",
     "free-directory-script-mock",
+    "free-hosting-manager-mock",
     "freebsd-telnetd-mock",
     "freenac-mock",
     "freenas-mock",
@@ -729,6 +731,7 @@ group "default" {
     "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
+    "grandstream-gxp-mock",
     "grandstream-telnet-mock",
     "graphite-mock",
     "gravityboardx-mock",
@@ -1686,6 +1689,7 @@ group "default" {
     "safenet-sentinel-mock",
     "sahana-mock",
     "saltstack-16846-mock",
+    "sambar-default-accounts-mock",
     "sambar-mock",
     "sametime-1038-mock",
     "sami-http-mock",
@@ -1938,6 +1942,7 @@ group "default" {
     "tftgallery-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
+    "thomson-twg-mock",
     "thttpd-2628-mock",
     "thttpd-4490-mock",
     "thttpd-mock",
@@ -2171,6 +2176,7 @@ group "default" {
     "wordpress-clockstone-upload-mock",
     "wordpress-cron-22622-mock",
     "wordpress-dirtrav-mock",
+    "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-garagesale-4532-mock",
     "wordpress-ghost-mock",
@@ -4238,6 +4244,15 @@ target "brekeke-pbx-mock" {
   context    = "../docker/brekeke-pbx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brekeke-pbx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brewthology-mock" {
+  name       = "brewthology-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brewthology-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brewthology-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8254,6 +8269,15 @@ target "free-directory-script-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "free-hosting-manager-mock" {
+  name       = "free-hosting-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/free-hosting-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/free-hosting-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freebsd-telnetd-mock" {
   name       = "freebsd-telnetd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8861,6 +8885,15 @@ target "grafana-mock" {
   context    = "../docker/grafana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grafana-mock:${variant}"]
+}
+
+target "grandstream-gxp-mock" {
+  name       = "grandstream-gxp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grandstream-gxp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grandstream-gxp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "grandstream-telnet-mock" {
@@ -17409,6 +17442,15 @@ target "saltstack-16846-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sambar-default-accounts-mock" {
+  name       = "sambar-default-accounts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sambar-default-accounts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sambar-default-accounts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sambar-mock" {
   name       = "sambar-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19657,6 +19699,15 @@ target "thinkphp-20062-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "thomson-twg-mock" {
+  name       = "thomson-twg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thomson-twg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thomson-twg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "thttpd-2628-mock" {
   name       = "thttpd-2628-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21742,6 +21793,15 @@ target "wordpress-dirtrav-mock" {
   context    = "../docker/wordpress-dirtrav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-dirtrav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-dzs-videogallery-xss-mock" {
+  name       = "wordpress-dzs-videogallery-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-dzs-videogallery-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-dzs-videogallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

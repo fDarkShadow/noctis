@@ -1,0 +1,10 @@
+---
+- name: "Sambar Server default accounts without a password"
+  hosts: sambar_default_accounts
+  gather_facts: false
+  vars:
+    cve_id: "sambar-default-accounts"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sambar/sambar-default-accounts.yaml"
+  roles:
+    - common_docker
