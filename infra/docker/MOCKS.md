@@ -1650,6 +1650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - cutenews/CVE-2004-0660
 - cutenews/CVE-2005-3507
 
+## cutenews-search-path-xss-mock
+- cutenews/cutenews-search-path-xss
+
 ## cwmail-mock
 - cwmail/CVE-2002-0273
 
