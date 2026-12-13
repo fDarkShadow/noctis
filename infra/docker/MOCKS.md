@@ -4694,6 +4694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - open-ftpd/CVE-2010-2620
 - open-ftpd/open-ftpd-retr-traversal
 
+## open-realty-mock
+- open-realty/open-realty-select-users-template-lfi
+
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
 
