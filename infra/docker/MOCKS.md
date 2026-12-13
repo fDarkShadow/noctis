@@ -3007,6 +3007,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koschtit-mock
 - koschtit/CVE-2009-1510
 
+## kuang2-mock
+- kuang2/kuang2-virus-backdoor
+
 ## kubernetes-mock
 - general/kubernetes-anonymous
 

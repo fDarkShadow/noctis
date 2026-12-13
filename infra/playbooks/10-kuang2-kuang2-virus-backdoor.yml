@@ -1,0 +1,10 @@
+---
+- name: "kuang2-virus-backdoor — Kuang2 virus backdoor"
+  hosts: kuang2_virus
+  gather_facts: false
+  vars:
+    cve_id: "kuang2-virus-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kuang2/kuang2-virus-backdoor.yaml"
+  roles:
+    - common_docker
