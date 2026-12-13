@@ -2611,6 +2611,7 @@
   "sonicwall-sonicos/CVE-2015-3447.yaml": "da87e4621c9bb9b6a7b67fe4cd91ce50b10b056b5a931143598b48060fd3cac2",
   "sonicwall-sra/CVE-2019-7481.yaml": "1e64ed6191a8701538c18c9f9864c0957256cdcad1a61e585d8f978cc6dfbc3a",
   "sonicwall-sslvpn/CVE-2024-53704.yaml": "8101b749ff35a8b83fcc287116311fcd0799acfc8f3d686acbf2d4e83dfb395c",
+  "sonos/sonos-status-topology-disclosure.yaml": "41e8a89dd2e17f180dcea62873ad4e016482b4d0b75e72030f300170f51c1d4b",
   "sony/network-camera-default-credentials.yaml": "7fc5129977b210dd3b15633e4bb3f80d1888c1a14840179fa019ca24b049600a",
   "sophos-utm/CVE-2016-2046.yaml": "c9e8a54f80c76e24eb9a6a4e163be43e794bbde763cec80d5da76f0dbbaa1dc9",
   "sophos-utm/CVE-2020-25223.yaml": "0a8ed7147b7d125ac276eaa47804d26cd89c0723d183845e81aed85a8a062e74",

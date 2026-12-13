@@ -1,0 +1,10 @@
+---
+- name: "sonos-status-topology-disclosure — Sonos topology disclosure"
+  hosts: sonos_status_topology_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "sonos-status-topology-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sonos/sonos-status-topology-disclosure.yaml"
+  roles:
+    - common_docker

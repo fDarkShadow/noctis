@@ -2411,6 +2411,7 @@ group "default" {
     "sonicwall-sra-mock",
     "sonicwall-sslvpn-mock",
     "sonicwall-viewpoint-5169-mock",
+    "sonos-status-topology-disclosure-mock",
     "sony-network-camera-default-credentials-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
@@ -24706,6 +24707,15 @@ target "sonicwall-viewpoint-5169-mock" {
   context    = "../docker/sonicwall-viewpoint-5169-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sonicwall-viewpoint-5169-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sonos-status-topology-disclosure-mock" {
+  name       = "sonos-status-topology-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonos-status-topology-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonos-status-topology-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
