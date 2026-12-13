@@ -1,0 +1,10 @@
+---
+- name: "zerocms-article-id-union-sqli — ZeroCMS zero_view_article.php article_id SQL injection"
+  hosts: zerocms_article_id_union_sqli
+  gather_facts: false
+  vars:
+    cve_id: "zerocms-article-id-union-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zerocms/zerocms-article-id-union-sqli.yaml"
+  roles:
+    - common_docker

@@ -2719,6 +2719,7 @@ group "default" {
     "zeroboard-0495-mock",
     "zeroboard-mock",
     "zerocms-mock",
+    "zerocms-union-sqli-mock",
     "zeroshell-12725-mock",
     "zeroshell-mock",
     "zeroshell-render-lfi-mock",
@@ -27079,6 +27080,15 @@ target "zerocms-mock" {
   context    = "../docker/zerocms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zerocms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zerocms-union-sqli-mock" {
+  name       = "zerocms-union-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zerocms-union-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zerocms-union-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
