@@ -3190,6 +3190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - httpdx/httpdx-1-5-2-user-format-string
 - httpdx/httpdx-1-5-space-character-file-disclosure
 
+## https-cookie-secure-mock
+- general/https-cookie-missing-secure
+
 ## huawei-hg659-traversal-mock
 - huawei-hg659/huawei-hg659-lib-traversal
 
