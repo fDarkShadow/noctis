@@ -42,6 +42,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - accellion-fta/CVE-2015-2856
 - accellion-fta/CVE-2015-2857
 
+## acemanager-mock
+- sierra-wireless-aleos/acemanager-default-password
+
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
