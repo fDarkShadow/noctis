@@ -415,6 +415,7 @@ group "default" {
     "clipbucket-mock",
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
+    "cloudera-manager-config-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmscout-ibrowser-mock",
@@ -6880,6 +6881,15 @@ target "clipshare-ugroup-sqli-mock" {
   context    = "../docker/clipshare-ugroup-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipshare-ugroup-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cloudera-manager-config-mock" {
+  name       = "cloudera-manager-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudera-manager-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudera-manager-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

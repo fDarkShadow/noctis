@@ -1291,6 +1291,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clipshare-ugroup-sqli-mock
 - clipshare/clipshare-ugroup-videos-sqli
 
+## cloudera-manager-config-mock
+- cloudera-manager/cloudera-manager-client-config-download
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
