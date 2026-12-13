@@ -3607,6 +3607,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-img-controller-lfi-mock
 - joomla-com-img/joomla-com-img-controller-lfi
 
+## joomla-com-redirect-lfi-mock
+- joomla/com-redirect-view-lfi
+
 ## joomla-com-videogallery-mock
 - joomla/joomla-com-videogallery-itemid-sqli
 
