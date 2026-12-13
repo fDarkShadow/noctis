@@ -52,6 +52,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - acora-cms/CVE-2013-4722
 - acora-cms/CVE-2013-4723
 - acora-cms/CVE-2013-4724
+- acora-cms/CVE-2013-4726
 - acora-cms/CVE-2013-4727
 - acora-cms/CVE-2013-4728
 
@@ -2606,6 +2607,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
 
+## innoedit-mock
+- innoedit/innoedit-cgi-command-execution
+
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
 
@@ -2951,6 +2955,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jshop-2084-mock
 - jshop/CVE-2004-2084
+
+## jung-smart-visu-traversal-mock
+- jung-smart-visu/jung-smart-visu-path-traversal
 
 ## juniper-junos-mock
 - juniper-junos/CVE-2023-36845
@@ -3573,6 +3580,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mobotix-webcam-mock
 - mobotix/mobotix-webcam-default-credentials
 
+## mod-rootme-mock
+- apache-httpd/mod-rootme-backdoor
+
 ## modula-9003-mock
 - wordpress/CVE-2020-9003
 
@@ -3703,6 +3713,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mvnforum/CVE-2005-1183
 
 ## mybackup-mock
+- mybackup/CVE-2009-4977
 - mybackup/CVE-2009-4978
 
 ## mybb-1840-mock
@@ -4403,6 +4414,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## owncloud-2269-mock
 - owncloud/CVE-2012-2269
+- owncloud/owncloud-3-0-2-redirect-csrf-download-xss
 
 ## owncloud-5606-mock
 - owncloud/CVE-2012-5606
@@ -6229,6 +6241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
 
+## ubiquiti-airos-mock
+- ubiquiti-airos/airos-admin-cgi-command-injection
+
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
 
@@ -7248,6 +7263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zte-zxv10-mock
 - zte-zxv10/CVE-2014-0329
+
+## zycoo-system-cmd-mock
+- zycoo-ip-phone-system/zycoo-ip-phone-system-rce
 
 ## zyxel-28770-mock
 - zyxel/zyxel-export-log-file-read

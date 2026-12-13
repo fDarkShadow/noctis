@@ -830,6 +830,7 @@ group "default" {
     "infusionsoft-gravityforms-mock",
     "ingreslock-mock",
     "ingress-nginx-mock",
+    "innoedit-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
@@ -941,6 +942,7 @@ group "default" {
     "jrun-1544-mock",
     "jrun-mock",
     "jshop-2084-mock",
+    "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "jupyter-mock",
@@ -1146,6 +1148,7 @@ group "default" {
     "mnogosearch-mock",
     "mobileiron-mock",
     "mobotix-webcam-mock",
+    "mod-rootme-mock",
     "modula-9003-mock",
     "modx-4883-mock",
     "modx-8992-mock",
@@ -1995,6 +1998,7 @@ group "default" {
     "twonky-mock",
     "typo3-mock",
     "uaepd-mock",
+    "ubiquiti-airos-mock",
     "uebimiau-mock",
     "ultraseek-mock",
     "unifi-mock",
@@ -2326,6 +2330,7 @@ group "default" {
     "zte-zxr10-telnet-mock",
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
+    "zycoo-system-cmd-mock",
     "zyxel-28770-mock",
     "zyxel-30525-mock",
     "zyxel-4093-mock",
@@ -9748,6 +9753,15 @@ target "ingress-nginx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "innoedit-mock" {
+  name       = "innoedit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/innoedit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/innoedit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "instantforum-9468-mock" {
   name       = "instantforum-9468-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10734,6 +10748,15 @@ target "jshop-2084-mock" {
   context    = "../docker/jshop-2084-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jshop-2084-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jung-smart-visu-traversal-mock" {
+  name       = "jung-smart-visu-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jung-smart-visu-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jung-smart-visu-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12565,6 +12588,15 @@ target "mobotix-webcam-mock" {
   context    = "../docker/mobotix-webcam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mobotix-webcam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mod-rootme-mock" {
+  name       = "mod-rootme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mod-rootme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mod-rootme-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20154,6 +20186,15 @@ target "uaepd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ubiquiti-airos-mock" {
+  name       = "ubiquiti-airos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ubiquiti-airos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ubiquiti-airos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uebimiau-mock" {
   name       = "uebimiau-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23118,6 +23159,15 @@ target "zte-zxv10-mock" {
   context    = "../docker/zte-zxv10-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zte-zxv10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zycoo-system-cmd-mock" {
+  name       = "zycoo-system-cmd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zycoo-system-cmd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zycoo-system-cmd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

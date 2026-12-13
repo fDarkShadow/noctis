@@ -1,0 +1,10 @@
+---
+- name: "jung-smart-visu-path-traversal — JUNG Smart Visu Server path traversal"
+  hosts: jung_smart_visu_traversal
+  gather_facts: false
+  vars:
+    cve_id: "jung-smart-visu-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jung-smart-visu/jung-smart-visu-path-traversal.yaml"
+  roles:
+    - common_docker
