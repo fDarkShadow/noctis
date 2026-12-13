@@ -110,6 +110,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
+## ad-manager-pro-mock
+- ad-manager-pro/ad-manager-pro-advertiser-xss
+
 ## adaptbb-box-injection-mock
 - adaptbb/adaptbb-profile-box-code-injection
 
@@ -3208,6 +3211,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-jobprofile-mock
 - joomla/jobprofile-id-sqli
+
+## joomla-jomtube-mock
+- joomla-jomtube/joomla-jomtube-id-sqli
 
 ## joomla-joomnik-mock
 - joomla/joomnik-album-sqli
@@ -7418,6 +7424,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-8801-mock
 - wordpress/CVE-2014-8801
+
+## wordpress-adsense-49713-mock
+- wordpress/adsense-extreme-lang-lfi
 
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
