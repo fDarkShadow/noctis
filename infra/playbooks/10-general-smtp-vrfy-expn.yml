@@ -1,0 +1,10 @@
+---
+- name: "smtp-vrfy-expn — SMTP VRFY / EXPN user enumeration"
+  hosts: smtp_vrfy_expn
+  gather_facts: false
+  vars:
+    cve_id: "smtp-vrfy-expn"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/smtp-vrfy-expn.yaml"
+  roles:
+    - common_docker

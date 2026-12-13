@@ -1,0 +1,69 @@
+# SMTP VRFY / EXPN user enumeration.
+# Credit: detection logic follows the public OpenVAS "sendmail_expn" check; stricter here:
+# a random unknown name must be refused, so accept-everything servers are not reported.
+uid: 877592c4-16b5-43f8-b11a-9e843d6ea97f
+name: "SMTP server answers VRFY and EXPN requests"
+description: |
+  Opens an SMTP session, sends EHLO, then VRFY and EXPN for the account "root" and for
+  a random, certainly non-existent name. The server is reported when it confirms
+  "root" with a 250/251 reply while refusing the random name with a 5xx reply, which
+  means valid local accounts and mailing lists can be enumerated. Servers that answer 252,
+  disable the commands, or accept every name are not reported. No mail is sent.
+category: exposure
+severity: medium
+confidence_base: 0.30
+tags: [smtp, vrfy, expn, user-enumeration, exposure]
+services: [smtp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.rfc-editor.org/rfc/rfc5321#section-3.5.3"
+  - "https://cwe.mitre.org/data/definitions/200.html"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let r = rand_hex(10);
+      #{ name: "noctis" + r }
+    store_as: g
+
+  - id: dialogue
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 6
+    commands:
+      - "EHLO noctis.test"
+      - "VRFY root"
+      - "VRFY {{g.name}}"
+      - "EXPN root"
+      - "EXPN {{g.name}}"
+    store_as: smtp
+
+  - id: classify
+    action: script
+    condition: "smtp.connected && type_of(smtp.responses) == \"array\" && smtp.responses.len() >= 5"
+    code: |
+      let rs = smtp.responses;
+      let vrfy = ereg("^25[01]", rs[1]) && ereg("^5[0-9][0-9]", rs[2]);
+      let expn = ereg("^250", rs[3]) && ereg("^5[0-9][0-9]", rs[4]);
+      let what = "EXPN";
+      if vrfy && expn { what = "VRFY and EXPN"; } else if vrfy { what = "VRFY"; }
+      #{ vrfy: vrfy, expn: expn, ok: vrfy || expn, what: what,
+         v1: chomp("" + rs[1]), v2: chomp("" + rs[2]), e1: chomp("" + rs[3]), e2: chomp("" + rs[4]) }
+    store_as: res
+
+  - id: check
+    action: match
+    condition: "res.ok"
+    source: res.ok
+    pattern: "^true$"
+    on_match:
+      finding:
+        title: "SMTP server enumerates users via VRFY / EXPN"
+        description: "The SMTP server confirmed the account root and refused a random name for the following command(s): {{res.what}}. Valid accounts and lists can be enumerated by an unauthenticated client."
+        remediation: "Disable VRFY and EXPN (Postfix: disable_vrfy_command = yes; Sendmail: PrivacyOptions=noexpn,novrfy)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "VRFY root: {{res.v1}} | VRFY random: {{res.v2}} | EXPN root: {{res.e1}} | EXPN random: {{res.e2}}"

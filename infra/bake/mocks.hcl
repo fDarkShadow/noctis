@@ -896,6 +896,7 @@ group "default" {
     "glpi-lfi-mock",
     "gnat-tgp-mock",
     "gnew-mock",
+    "gnutella-servent-mock",
     "goahead-1603-mock",
     "goahead-16645-mock",
     "goahead-53155-mock",
@@ -1562,6 +1563,7 @@ group "default" {
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
     "nakivo-mock",
+    "nanocms-pagesdata-mock",
     "narcissus-mock",
     "nas4free-default-credentials-mock",
     "nasdeluxe-ndl2400r-mock",
@@ -2267,6 +2269,7 @@ group "default" {
     "smc8024l2-mock",
     "smtp-mock",
     "smtp-starttls-mock",
+    "smtp-vrfy-expn-mock",
     "snapstream-pvs-mock",
     "snipegallery-mock",
     "snitz-forums-mock",
@@ -2375,6 +2378,7 @@ group "default" {
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
     "swdesk-signin-mock",
+    "sybase-asa-udp-ping-disclosure-mock",
     "sybase-ase-blank-password-mock",
     "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
@@ -11003,6 +11007,15 @@ target "gnew-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gnutella-servent-mock" {
+  name       = "gnutella-servent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gnutella-servent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gnutella-servent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "goahead-1603-mock" {
   name       = "goahead-1603-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16953,6 +16966,15 @@ target "nakivo-mock" {
   context    = "../docker/nakivo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nakivo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nanocms-pagesdata-mock" {
+  name       = "nanocms-pagesdata-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nanocms-pagesdata-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nanocms-pagesdata-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23259,6 +23281,14 @@ target "smtp-starttls-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smtp-vrfy-expn-mock" {
+  name       = "smtp-vrfy-expn-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smtp-vrfy-expn-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smtp-vrfy-expn-mock:${variant}"]
+}
+
 target "snapstream-pvs-mock" {
   name       = "snapstream-pvs-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24223,6 +24253,14 @@ target "swdesk-signin-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/swdesk-signin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sybase-asa-udp-ping-disclosure-mock" {
+  name       = "sybase-asa-udp-ping-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sybase-asa-udp-ping-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sybase-asa-udp-ping-disclosure-mock:${variant}"]
 }
 
 target "sybase-ase-blank-password-mock" {
