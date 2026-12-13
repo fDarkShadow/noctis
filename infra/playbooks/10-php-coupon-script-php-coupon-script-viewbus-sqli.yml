@@ -1,0 +1,10 @@
+---
+- name: "php-coupon-script-viewbus-sqli — PHP Coupon Script index.php bus parameter SQL injection"
+  hosts: coupon_sqli
+  gather_facts: false
+  vars:
+    cve_id: "php-coupon-script-viewbus-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-coupon-script/php-coupon-script-viewbus-sqli.yaml"
+  roles:
+    - common_docker

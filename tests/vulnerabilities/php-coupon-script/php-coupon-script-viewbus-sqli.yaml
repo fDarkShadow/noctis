@@ -1,0 +1,122 @@
+# PHP Coupon Script index.php bus parameter SQL injection
+#
+# The bus parameter of index.php?page=viewbus is placed inside a quoted SQL string without escaping, and MySQL errors are printed in the page.
+#
+# Detection (benign real-exploitation proof, QoD 75): under /phpcoupon, /coupon, the web root, /index.php must answer 200 and carry
+# Coupon Script. The feed then sends three read-only requests: a normal value (control), the value with a lone
+# quote (breaks the string) and the value with a doubled quote (stays inside the string). Injection is proven when only the lone
+# quote makes the page print "You have an error in your SQL syntax" while the control and the doubled quote do not. Nothing is read or written.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_php_coupon_45968.nasl (GPL-2.0-only).
+# Improvement over the NASL: it flagged any SQL error on the lone quote, which a page printing an error for every odd
+# input would also show; the control and the doubled-quote request tie the error to the broken string.
+uid: 7dd01852-4927-43c3-aa27-480241bd5b4f
+name: "PHP Coupon Script index.php bus parameter SQL injection"
+description: |
+  Tests PHP Coupon Script (6.0 and earlier) for the SQL injection in the bus parameter of index.php?page=viewbus.
+
+  Under /phpcoupon, /coupon, the web root, the feed checks that the home page is the PHP Coupon Script, then requests the page with a plain value, a value
+  with a lone quote and a value with a doubled quote. The injection is confirmed when only the lone quote makes the page print
+  a MySQL syntax error. No table is read or written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: ["php-coupon-script", "php", "sqli", "mysql"]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2011/gb_php_coupon_45968.nasl (GPL-2.0-only)
+  - "https://www.exploit-db.com/search?q=PHP+Coupon+Script"
+
+steps:
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/phpcoupon", "/coupon", ""]
+      var: adir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-lone
+    action: set_var
+    var_name: lone
+    var_value: {status: 0, body: ""}
+
+  - id: init-dbl
+    action: set_var
+    var_name: dbl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php?page=viewbus&bus=1"
+    port: "{{port}}"
+    condition: "home.status == 200 && (home.body.contains(\"Coupon Script\"))"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: lone-quote
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php?page=viewbus&bus=1%27"
+    port: "{{port}}"
+    condition: "ctrl.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: lone
+
+  - id: doubled-quote
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php?page=viewbus&bus=1%27%27"
+    port: "{{port}}"
+    condition: "ctrl.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: dbl
+
+  - id: verdict
+    action: script
+    code: |
+      let m = "You have an error in your SQL syntax";
+      let has = |r| { type_of(r.body) == "string" && r.body.contains(m) };
+      #{ ok: ctrl.status == 200 && lone.status != 0 && dbl.status != 0
+             && !has.call(ctrl) && has.call(lone) && !has.call(dbl) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "PHP Coupon Script index.php bus parameter SQL injection"
+        description: "The bus parameter of index.php?page=viewbus was placed inside a quoted SQL string without escaping. A lone quote made the page print a MySQL syntax error, while the plain value and a doubled quote (which stays inside the string) did not. An attacker can read any table of the application database."
+        remediation: "Cast the bus parameter to an integer or use prepared statements in the viewbus page, disable display of database errors, or replace the script."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/index.php?page=viewbus&bus: the plain value and the doubled quote answered normally; the lone quote printed a MySQL syntax error"
+      stop: true

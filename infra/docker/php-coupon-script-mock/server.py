@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""the PHP Coupon Script mock — PHP Coupon Script index.php bus parameter SQL injection.
+
+COUPON_MODE:
+  vuln     the parameter is placed inside a quoted SQL string: a lone quote prints a MySQL syntax error, a doubled quote does not.
+  patched  the parameter is escaped: never an SQL error.
+  always   honeypot printing a MySQL syntax error on every request to the vulnerable page (control fails -> clean).
+COUPON_DIR  install folder, default "/phpcoupon".
+"""
+import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlsplit
+
+from mocklib import serve
+
+MODE = os.environ.get("COUPON_MODE", "patched")
+DIR = os.environ.get("COUPON_DIR", "/phpcoupon")
+ERR = "You have an error in your SQL syntax check the manual that corresponds to your MySQL server version"
+GATE = "<html><body><img alt=\"PHP Coupon Script\" src=\"logo.png\">Coupons</body></html>"
+SINK = {"path": "/index.php", "fixed": {"page": "viewbus"}, "param": "bus", "keys": ["page"]}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body):
+        body = body.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        u = urlsplit(self.path)
+        if u.path == DIR + "/index.php" and not any(k in u.query for k in SINK.get("keys", [])):
+            return self._send(200, GATE)
+        if u.path != DIR + SINK["path"]:
+            return self._send(404, "Not Found")
+        q = parse_qs(u.query, keep_blank_values=True)
+        if any(q.get(k, [None])[0] != v for k, v in SINK["fixed"].items()):
+            return self._send(200, GATE)
+        raw = q.get(SINK["param"], [""])[0]
+        if MODE == "always" or (MODE == "vuln" and "'" in raw.replace("''", "")):
+            return self._send(200, "<html><body>" + ERR + "</body></html>")
+        self._send(200, "<html><body>0 results</body></html>")
+
+    def do_POST(self):
+        self.do_GET()
+
+
+if __name__ == "__main__":
+    serve(Handler, HTTPServer)
