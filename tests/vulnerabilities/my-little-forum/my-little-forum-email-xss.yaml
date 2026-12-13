@@ -12,7 +12,7 @@
 # Ported from OpenVAS/Greenbone NVT pre2008/my_little_forum_xss.nasl (GPL-2.0-only).
 # Differences from the NASL: random token in the alert, a 200 status is required, the absent-page control is
 # added, the installation directory is searched among the web root and /forum.
-uid: 2c049e88-978a-4338-890f-39be8334c3fd
+uid: 5f7050c4-919a-4618-9211-83f04b8677e7
 name: "my little forum forum_contact parameter cross-site scripting"
 description: |
   my little forum writes the forum_contact parameter of its email.php into the output
