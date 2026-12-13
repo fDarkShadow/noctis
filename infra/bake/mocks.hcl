@@ -1710,6 +1710,7 @@ group "default" {
     "openemr-2115-mock",
     "openemr-4453-mock",
     "openemr-mock",
+    "openengine-template-mock",
     "openengine-website-mock",
     "openfire-11688-mock",
     "openforum-mock",
@@ -18254,6 +18255,15 @@ target "openemr-mock" {
   context    = "../docker/openemr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openengine-template-mock" {
+  name       = "openengine-template-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openengine-template-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openengine-template-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
