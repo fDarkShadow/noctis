@@ -229,6 +229,7 @@ group "default" {
     "bofra-mock",
     "boltwire-2651-mock",
     "bonita-mock",
+    "bonza-digital-cart-xss-mock",
     "bookreview-mock",
     "breach-3587-mock",
     "brekeke-pbx-mock",
@@ -258,6 +259,7 @@ group "default" {
     "cacti-mock",
     "cactushop-mock",
     "calendar-express-mock",
+    "calendarix-cal-login-xss-mock",
     "calendarix-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
@@ -624,6 +626,7 @@ group "default" {
     "episodex-guestbook-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
+    "escortservice-sqli-mock",
     "esesix-thintune-mock",
     "espocrm-mock",
     "esva-mock",
@@ -4541,6 +4544,15 @@ target "bonita-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bonza-digital-cart-xss-mock" {
+  name       = "bonza-digital-cart-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bonza-digital-cart-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bonza-digital-cart-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bookreview-mock" {
   name       = "bookreview-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4799,6 +4811,15 @@ target "calendar-express-mock" {
   context    = "../docker/calendar-express-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calendar-express-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "calendarix-cal-login-xss-mock" {
+  name       = "calendarix-cal-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/calendarix-cal-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/calendarix-cal-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8079,6 +8100,15 @@ target "erlang-otp-ssh-mock" {
   context    = "../docker/erlang-otp-ssh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/erlang-otp-ssh-mock:${variant}"]
+}
+
+target "escortservice-sqli-mock" {
+  name       = "escortservice-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/escortservice-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/escortservice-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "esesix-thintune-mock" {

@@ -718,6 +718,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bonita-mock
 - bonita/CVE-2015-3897
 
+## bonza-digital-cart-xss-mock
+- bonza-digital-cart/bonza-digital-cart-searchresults-xss
+
 ## bookreview-mock
 - bookreview/CVE-2005-1782
 
@@ -808,6 +811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## calendar-express-mock
 - calendar-express/calendar-express-search-xss
+
+## calendarix-cal-login-xss-mock
+- calendarix/calendarix-cal-login-xss
 
 ## calendarix-mock
 - calendarix/CVE-2005-1865
@@ -1935,6 +1941,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
+
+## escortservice-sqli-mock
+- escortservice/show-profile-sqli
 
 ## esesix-thintune-mock
 - esesix-thintune/CVE-2004-2048

@@ -1,0 +1,10 @@
+---
+- name: "calendarix-cal-login-xss — Calendarix cal_login.php reflected cross-site scripting"
+  hosts: calendarix_cal_login_xss
+  gather_facts: false
+  vars:
+    cve_id: "calendarix-cal-login-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/calendarix/calendarix-cal-login-xss.yaml"
+  roles:
+    - common_docker
