@@ -1,0 +1,10 @@
+---
+- name: "podcast-generator-themes-xss — Podcast Generator themes.php reflected cross-site scripting"
+  hosts: podcast_generator_themes_xss
+  gather_facts: false
+  vars:
+    cve_id: "podcast-generator-themes-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/podcast-generator/podcast-generator-themes-xss.yaml"
+  roles:
+    - common_docker
