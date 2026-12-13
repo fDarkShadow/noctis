@@ -871,6 +871,7 @@ group "default" {
     "hosting-controller-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
+    "hp-ip-console-switch-default-credentials-mock",
     "hp-jetadmin-about-mock",
     "hp-jetdirect-snmp-mock",
     "hp-jetdirect-telnet-mock",
@@ -2530,6 +2531,7 @@ group "default" {
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-platinum-seo-5918-mock",
+    "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
     "wp-recommend-7276-mock",
     "wp-related-posts-exit-popup-mock",
@@ -10453,6 +10455,15 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-ip-console-switch-default-credentials-mock" {
+  name       = "hp-ip-console-switch-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-ip-console-switch-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-ip-console-switch-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25288,6 +25299,15 @@ target "wp-platinum-seo-5918-mock" {
   context    = "../docker/wp-platinum-seo-5918-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-platinum-seo-5918-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-property-uploadify-upload-mock" {
+  name       = "wp-property-uploadify-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-property-uploadify-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-property-uploadify-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
