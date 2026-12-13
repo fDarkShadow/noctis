@@ -4209,6 +4209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ldap-mock
 - general/ldap-anonymous-bind
 
+## ldap-null-base-mock
+- general/ldap-null-base
+
 ## lead-capture-0932-mock
 - lead-capture-page-system/CVE-2012-0932
 
