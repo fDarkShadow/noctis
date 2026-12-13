@@ -1714,6 +1714,7 @@ group "default" {
     "saurus-cms-1562-mock",
     "savant-mock",
     "sawmill-users-cfg-mock",
+    "scalance-login-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -17672,6 +17673,15 @@ target "sawmill-users-cfg-mock" {
   context    = "../docker/sawmill-users-cfg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sawmill-users-cfg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "scalance-login-mock" {
+  name       = "scalance-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scalance-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scalance-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

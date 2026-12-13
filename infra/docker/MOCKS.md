@@ -5353,6 +5353,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sawmill-users-cfg-mock
 - sawmill/sawmill-users-cfg-disclosure
 
+## scalance-login-mock
+- siemens-scalance/scalance-default-web-credentials
+
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
 
