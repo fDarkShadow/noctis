@@ -70,6 +70,7 @@ steps:
     action: tcp_open
     port: "{{port}}"
     handle: hd
+    tls: false
     timeout_secs: 3
     store_as: op
 
