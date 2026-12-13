@@ -63,7 +63,7 @@ steps:
   - id: check
     action: script
     store_as: res
-    condition: "root.connected && hit.connected"
+    condition: "root.connected && hit.connected && type_of(root.banner) == \"string\" && strlen(root.banner) > 0"
     code: |
       let lst = |r| {
         let b = if type_of(r.banner) == "string" { tolower(r.banner) } else { "" };
@@ -83,5 +83,5 @@ steps:
         remediation: "Upgrade WebLogic Server to a release that no longer lists directories for encoded dot, slash, backslash or NUL paths, and disable directory listing."
         confidence_delta: 0.40
         qod: 70
-        evidence: "GET {{p}} on port {{port}} returned a directory listing (Index of / Directory Listing Of); the root page did not"
+        evidence: "GET {{p}} on port {{port}} returned a directory listing; the root page did not"
       stop: true
