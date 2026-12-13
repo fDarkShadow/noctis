@@ -5975,6 +5975,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
 
+## sit-kb-start-sqli-mock
+- support-incident-tracker/sit-portal-kb-start-sqli
+
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
 

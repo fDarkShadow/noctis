@@ -1,0 +1,10 @@
+---
+- name: "sit-portal-kb-start-sqli — SiT! portal/kb.php start SQLi"
+  hosts: sit_kb_sqli
+  gather_facts: false
+  vars:
+    cve_id: "sit-portal-kb-start-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/support-incident-tracker/sit-portal-kb-start-sqli.yaml"
+  roles:
+    - common_docker
