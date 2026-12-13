@@ -4,6 +4,7 @@
 RT56U_MODE:
   vuln     "/" asks for Basic auth (realm RT-N56U), /Nologin.asp is served without authentication
   patched  same router, /Nologin.asp asks for Basic auth as well
+  catchall "/" asks for Basic auth (realm RT-N56U) but every other URL returns the Nologin page markers
   echo     every URL returns the Nologin page markers with 200 (no Basic realm on "/")
 """
 import os
@@ -40,6 +41,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if MODE == "echo":
+            return self._send(200, PAGE)
+        if MODE == "catchall" and path != "/":
             return self._send(200, PAGE)
         if path == "/Nologin.asp" and MODE == "vuln":
             return self._send(200, PAGE)

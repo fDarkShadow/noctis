@@ -19,7 +19,7 @@ description: |
   user first" message and the "ASUS Wireless Router Web Manager" title). A random .asp page of the
   same router must not contain them.
 cves: []
-severity: critical
+severity: medium
 category: exposure
 confidence_base: 0.30
 tags: [asus, router, information-disclosure]
