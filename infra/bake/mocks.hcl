@@ -1695,6 +1695,7 @@ group "default" {
     "ofbiz-mock",
     "offiria-2689-mock",
     "oim-mock",
+    "old-post-spinner-logview-lfi-mock",
     "ollance-member-login-mock",
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
@@ -18144,6 +18145,15 @@ target "oim-mock" {
   context    = "../docker/oim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "old-post-spinner-logview-lfi-mock" {
+  name       = "old-post-spinner-logview-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/old-post-spinner-logview-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/old-post-spinner-logview-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
