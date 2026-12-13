@@ -1,0 +1,10 @@
+---
+- name: "CubeCart sale_cat.php reflected XSS"
+  hosts: cubecart_sale_cat_xss
+  gather_facts: false
+  vars:
+    cve_id: "cubecart-sale-cat-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cubecart/cubecart-sale-cat-xss.yaml"
+  roles:
+    - common_docker

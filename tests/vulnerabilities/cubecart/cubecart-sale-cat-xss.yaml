@@ -1,0 +1,98 @@
+# CubeCart 2.0.6 — reflected XSS in the path of sale_cat.php (no CVE)
+#
+# sale_cat.php writes its PATH_INFO into the page without escaping it, so
+# /sale_cat.php/"><script>...</script> runs script in the visitor's browser.
+#
+# Detection (QoD 75, category xss): the store's index.php must carry the CubeCart brand, so an echo server that
+# reflects every request is not reported. sale_cat.php/<tag> is then requested with an inert HTML element
+# (<b id="noctis...">) that closes an attribute, and the finding is reported when the element comes back
+# unescaped. The requests are plain GETs and store nothing on the server.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_cubecart_46641.nasl (GPL-2.0-only).
+# Improvement: inert tag instead of a script payload, brand gate on the store page.
+uid: 2ebef9c6-94e2-482b-8783-b955850a54a0
+name: "CubeCart sale_cat.php reflected XSS"
+description: |
+  The sale_cat.php script of CubeCart 2.0.6 writes the path information of the request into the page without
+  escaping it, which allows cross-site scripting.
+
+  The test loads the store's home page and requires the CubeCart brand, then requests sale_cat.php with an
+  inert HTML element with a random id that closes an attribute appended to the path, and reports a finding
+  when the element comes back unescaped. The requests are plain GETs and store nothing on the server.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [cubecart, xss, reflected-xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: marker
+    action: script
+    code: |
+      "noctis" + oob_token.sub_string(0, 8) + oob_token.sub_string(9, 4)
+    store_as: tok
+
+  - id: init-home
+    action: set_var
+    var_name: home_r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cubecart", "/store", "/shop"]
+
+  - id: init-path
+    action: set_var
+    var_name: path_r
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home_r
+
+  - id: probe-path
+    action: http_request
+    method: GET
+    path: "{{dir}}/sale_cat.php/%22%3E%3Cb%20id%3D%22{{tok}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "home_r.status == 200"
+    store_as: path_r
+
+  - id: verdict
+    action: script
+    code: |
+      let hb = if type_of(home_r.body) == "string" { home_r.body } else { "" };
+      let pb = if type_of(path_r.body) == "string" { path_r.body } else { "" };
+      let out = "";
+      if home_r.status == 200 && hb.contains("CubeCart") {
+        if pb.contains("\"><b id=\"" + tok + "\">") {
+          out = "PATH_INFO of " + dir + "/sale_cat.php echoed unescaped";
+        }
+      }
+      out
+    store_as: xss_proof
+
+  - id: report
+    action: match
+    source: xss_proof
+    pattern: 'echoed unescaped$'
+    on_match:
+      finding:
+        title: "CubeCart sale_cat.php reflected XSS"
+        description: "sale_cat.php wrote an inert HTML element sent in the URL path back into the page without escaping it. An attacker can run script in a victim's browser in the context of the store."
+        remediation: "Upgrade CubeCart to a release that escapes the path information, or remove sale_cat.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{xss_proof}} (inert tag with a random id came back raw on a CubeCart page)"
+      stop: true
