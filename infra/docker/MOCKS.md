@@ -7002,6 +7002,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raidenhttpd-mock
 - raidenhttpd/directory-traversal
+- raidenhttpd/raidenhttpd-webadmin-version
 
 ## raidsonic-nas-mock
 - raidsonic-ib-nas/raidsonic-nas-timehandler-rce
