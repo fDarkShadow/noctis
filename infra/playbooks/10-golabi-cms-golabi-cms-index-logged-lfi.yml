@@ -1,0 +1,10 @@
+---
+- name: "golabi-cms-index-logged-lfi — Golabi CMS index_logged.php cur_module file inclusion"
+  hosts: golabi_cms_index_logged_lfi
+  gather_facts: false
+  vars:
+    cve_id: "golabi-cms-index-logged-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/golabi-cms/golabi-cms-index-logged-lfi.yaml"
+  roles:
+    - common_docker

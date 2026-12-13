@@ -1,0 +1,10 @@
+---
+- name: "Fretsweb charts.php language parameter local file inclusion"
+  hosts: fretsweb_charts_lfi
+  gather_facts: false
+  vars:
+    cve_id: "charts-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/fretsweb/charts-lfi.yaml"
+  roles:
+    - common_docker

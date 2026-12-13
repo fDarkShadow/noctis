@@ -1,0 +1,10 @@
+---
+- name: "qwerty-cms-sqli — Qwerty CMS index.php id SQL injection"
+  hosts: qwerty_cms_sqli
+  gather_facts: false
+  vars:
+    cve_id: "qwerty-cms-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/qwerty-cms/qwerty-cms-sqli.yaml"
+  roles:
+    - common_docker
