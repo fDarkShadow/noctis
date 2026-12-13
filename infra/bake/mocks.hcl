@@ -1300,6 +1300,7 @@ group "default" {
     "joomla-informations-sqli-mock",
     "joomla-inneradmission-mock",
     "joomla-j2store-mock",
+    "joomla-ja-t3-framework-file-traversal-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
     "joomla-jek2-submit-lfi-mock",
@@ -14970,6 +14971,15 @@ target "joomla-j2store-mock" {
   context    = "../docker/joomla-j2store-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-j2store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-ja-t3-framework-file-traversal-mock" {
+  name       = "joomla-ja-t3-framework-file-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-ja-t3-framework-file-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-ja-t3-framework-file-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

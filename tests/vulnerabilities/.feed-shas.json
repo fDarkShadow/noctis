@@ -1390,6 +1390,7 @@
   "joomla-contactformmaker/joomla-contactformmaker-id-sqli.yaml": "fc0862972dbf214ff1e6925574f29125ef571195af133d9597594d73907c6e09",
   "joomla-easy-youtube-gallery/joomla-easy-youtube-gallery-mycategory-sqli.yaml": "2babde4fd03e74ab3590fd527c0bb33352cb74e8a0cc15f156d77c0d80da7d33",
   "joomla-event-booking/joomla-event-booking-date-sqli.yaml": "2c78c34f6b82013b1cb75b1b37d08cd19b30516b7f876da1c49150018a3f3bdb",
+  "joomla-ja-t3-framework/joomla-ja-t3-framework-file-traversal.yaml": "165d494c5aa7ed95b951122b8866a1f8d1536711de5b76225c131a691ed9b769",
   "joomla-jomtube/joomla-jomtube-id-sqli.yaml": "b73ebd734b738f1137cee1fd94380a459cc8a9268daa89c211ba131be5a5c73e",
   "joomla-joomtouch/joomla-joomtouch-controller-lfi.yaml": "4f590d7b081f5d1b4d650827282beedb440f3b77e36e18a5d6933474bcb90820",
   "joomla-mac-gallery/joomla-mac-gallery-file-download.yaml": "46c1dd89bf513bdae1b5b4324552a05e69edba6dab9e882fcf6124fa680ae7a3",

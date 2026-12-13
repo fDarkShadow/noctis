@@ -4037,6 +4037,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-j2store-mock
 - joomla/CVE-2015-6513
 
+## joomla-ja-t3-framework-file-traversal-mock
+- joomla-ja-t3-framework/joomla-ja-t3-framework-file-traversal
+
 ## joomla-jclassifieds-1477-mock
 - joomla/CVE-2015-1477
 
