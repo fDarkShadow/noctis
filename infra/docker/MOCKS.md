@@ -10001,6 +10001,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zoom-telephonics-toolbox-mock
 - zoom-telephonics/zoom-telephonics-toolbox-auth-bypass
 
+## zope-error-page-path-disclosure-mock
+- zope/zope-error-page-path-disclosure
+
 ## zpanel-mock
 - zpanel/CVE-2013-2097
 

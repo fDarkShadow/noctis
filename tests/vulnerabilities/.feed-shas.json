@@ -3497,6 +3497,7 @@
   "zoneminder/CVE-2017-5367.yaml": "510a963955dde82e0d5b3ce7814cdbef048e2c89f47121799776299136b1a081",
   "zoneminder/CVE-2017-5595.yaml": "7ce0bed86a5420c637ed79faaea5663c44257ff22985c83148a8141e6705c7e1",
   "zoom-telephonics/zoom-telephonics-toolbox-auth-bypass.yaml": "7327b055df40e17483001d38ac27af3c7f41745240e038d3f102bb02cd87fccd",
+  "zope/zope-error-page-path-disclosure.yaml": "7adefab0a5c0cbb837982c8ba04f2ace1bca72d2801d4348e277623d7ec68a8f",
   "zpanel/CVE-2013-2097.yaml": "11481d2b04ece51c4833ae87f60ebe1a2198bed6395e00ee1a7091773646239a",
   "zte-f460-f660/CVE-2014-2321.yaml": "1f3b3298bc65e289df2ab916fe3d170a27af6078ec9b1f200c52d9a42fd3b08e",
   "zte-zxdsl/CVE-2014-9183.yaml": "5fb89398536508f4bed9d6a73b9fa648ea940447b1b8144515cbfcaff8aa7958",
