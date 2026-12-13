@@ -1479,6 +1479,7 @@
   "nessus/CVE-2014-4980.yaml": "d1ff0fae99b781f2d441c9906209a59fd5a89597f19e0678fae9c5aaaebd9fed",
   "net2ftp/net2ftp-admin1-template-lfi.yaml": "afd7995f99df3a68d6ab806ed735990f44d7d5f77c3f6f0a1b57f672c121d96c",
   "netart-car-portal/CVE-2010-3418.yaml": "777541117b7de2ccf9614d5944bc0c610b81dc4e0f7baa117e141c8e7a0149ea",
+  "netart-car-portal/login-sqli.yaml": "6ff2874e028af8c94e3d737a7e2a9c5e3dfc1672803512a911811d1f86e96776",
   "netartmedia-websiteadmin/CVE-2010-3688.yaml": "c5477fe33b42efd108f2c01642e471a1130104d1f5298a6834a01a6b12056e15",
   "netatalk/CVE-2018-1160.yaml": "c1b19aafc4bf5a611e55d06d3c80b38c0dd01b31d42697f3d311b3ddadd5f1d6",
   "netautor/CVE-2010-3489.yaml": "c40f1ddfe48d5cc816237c8b3425099baaaf0beb8102fc66a714e69c4e963dcf",
