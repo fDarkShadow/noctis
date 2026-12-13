@@ -2576,6 +2576,7 @@ group "default" {
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
     "symphony-retrieve-password-mock",
+    "synchrologic-email-accelerator-admin-exposed-mock",
     "syncrify-mock",
     "syndeocms-scroll-mock",
     "synology-4656-mock",
@@ -26276,6 +26277,15 @@ target "symphony-retrieve-password-mock" {
   context    = "../docker/symphony-retrieve-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/symphony-retrieve-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "synchrologic-email-accelerator-admin-exposed-mock" {
+  name       = "synchrologic-email-accelerator-admin-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synchrologic-email-accelerator-admin-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synchrologic-email-accelerator-admin-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
