@@ -1,0 +1,10 @@
+---
+- name: "joomla-ja-t3-framework-file-traversal — JA T3 traversal"
+  hosts: joomla_ja_t3_framework_file_traversal
+  gather_facts: false
+  vars:
+    cve_id: "joomla-ja-t3-framework-file-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-ja-t3-framework/joomla-ja-t3-framework-file-traversal.yaml"
+  roles:
+    - common_docker
