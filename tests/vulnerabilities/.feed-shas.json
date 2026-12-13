@@ -2297,6 +2297,7 @@
   "prolink/prolink-prn2001-default-credentials.yaml": "21aed839427e5e8f1602dd6f2cc389b29dd8befe2e3869bc30a514fea9819d18",
   "promotic/CVE-2011-4518.yaml": "54c014839ae8cf7da382dd7b307dc729f06f6e00dfec3be05b7c1d30c248c99b",
   "proquiz/proquiz-admin-login-sqli.yaml": "853aaa3adb984c210d61758a3b204dd50b822a19dfc0e7314034825bd903b90c",
+  "prowiki/prowiki-id-xss.yaml": "3b2b10849326eafa8f2b04c53ca6030a9ffdd0ecaabec9156f5835d1b4893c0e",
   "psnews/CVE-2004-1665.yaml": "462214f92328ca91acfa36d008648c6e37f2c23b9ca4016dee4e90a9b8e7303a",
   "psychoblogger/psychoblogger-shouts-sqli.yaml": "16b497a7bbd0ceccba47b20936ec581ef827f722b9ae1f11c978d9c9e1035ee3",
   "psychostats/CVE-2004-1417.yaml": "39eb78d245c925cde85087e088b7d914c421aa406a6a4670639c7b5c680b6079",
