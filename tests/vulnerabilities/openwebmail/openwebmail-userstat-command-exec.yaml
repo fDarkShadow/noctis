@@ -1,0 +1,92 @@
+# Open WebMail — userstat.pl loginname parameter command execution
+#
+# userstat.pl of Open WebMail passes the loginname parameter to a shell command, so a value such as
+# |echo <text> runs echo on the server and its output is returned in the page.
+#
+# Detection (QoD 97, benign): per install directory (/cgi-bin/openwebmail, /openwebmail, /cgi-bin, web root),
+# GET <dir>/userstat.pl?loginname=|echo NOCTISOWM<random> has mail. The command only prints a random token, and
+# the finding requires the token in the reply. A control request with the same token as a plain loginname (no
+# pipe) must not show it, so servers that reflect the query string are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/openwebmail_userstat_command_execution.nasl (GPL-2.0-only).
+# Improvement over the NASL: a random token (not a fixed string) and a reflection control.
+uid: f75f2349-2324-48ec-a0dd-9d62a5a3e95c
+name: "Open WebMail userstat.pl loginname command execution"
+description: |
+  The userstat.pl script of Open WebMail uses the loginname parameter in a shell command without
+  neutralising shell metacharacters, which lets a remote user run commands as the web server user.
+
+  This check requests userstat.pl with a loginname of the form |echo <random token> has mail and reports the
+  issue when the reply contains the token, while a request carrying the same token without the pipe does not
+  show it. The command only prints the token; nothing is written to the target.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.30
+tags: [openwebmail, command-injection, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL pre2008/openwebmail_userstat_command_execution.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ tok: "NOCTISOWM" + rand_hex(8) }
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/cgi-bin/openwebmail", "/openwebmail", "/cgi-bin", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/userstat.pl?loginname=|echo%20{{sc.tok}}%20has%20mail"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/userstat.pl?loginname={{sc.tok}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let txt = |r| if type_of(r.body) == "string" { r.body } else { "" };
+      #{ ok: inj.status > 0 && ctl.status > 0 && stridx(txt.call(inj), sc.tok) >= 0 && stridx(txt.call(ctl), sc.tok) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Open WebMail userstat.pl loginname command execution"
+        description: "A request to userstat.pl with a loginname of the form |echo <token> returned the token printed by the command, while a request with the same token and no pipe did not: commands can be run on the server through the loginname parameter."
+        remediation: "Upgrade Open WebMail to a release where userstat.pl validates the loginname parameter, or remove the script."
+        confidence_delta: 0.65
+        qod: 97
+        evidence: "GET {{dir}}/userstat.pl?loginname=|echo <token> has mail printed the token; the control without the pipe did not"
+      stop: true

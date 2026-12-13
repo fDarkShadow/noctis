@@ -1610,6 +1610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## devana-mock
 - devana/CVE-2010-2673
 
+## device42-appliance-manager-mock
+- device42/device42-appliance-manager-default-credentials
+
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
 
@@ -3190,6 +3193,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ipb-1578-mock
 - invision-power-board/CVE-2004-1578
+
+## ipb-debug-mock
+- invision-power-board/ipb-sql-debug-disclosure
 
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
@@ -5233,6 +5239,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openwebmail-mock
 - openwebmail/CVE-2004-2284
 
+## openwebmail-userstat-command-exec-mock
+- openwebmail/openwebmail-userstat-command-exec
+
 ## openx-mock
 - openx/CVE-2013-4211
 - openx/CVE-2014-2230
@@ -5296,6 +5305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oracle-oam-mock
 - oracle-oam/CVE-2021-35587
+
+## oracle-one-hour-install-mock
+- oracle-one-hour-install/one-hour-install-exposed
 
 ## oracle-opera-mock
 - oracle-opera/oracle-opera-multiple-vulns-2016
@@ -5666,6 +5678,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpbb-mypage-mock
 - phpbb-mypage/phpbb-mypage-plugin-id-sqli
 
+## phpbugtracker-bug-sqli-mock
+- phpbugtracker/phpbugtracker-bug-vote-bugid-sqli
+
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
 
@@ -5842,6 +5857,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
+
+## phpshop-cart-mock
+- phpshop/phpshop-cart-sqli
 
 ## phpshop-mock
 - phpshop/CVE-2009-4570
@@ -6172,6 +6190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quicksilver-forums-mock
 - quicksilver-forums/CVE-2008-7064
+
+## quixplorer-download-mock
+- quixplorer/quixplorer-download-item-directory-traversal
 
 ## quixplorer-mock
 - quixplorer/CVE-2009-1911
@@ -6867,6 +6888,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## spark-mock
 - general/spark-master-exposed
 
+## sparkleblog-mock
+- sparkleblog/sparkleblog-journal-id-sqli
+
 ## specview-mock
 - specview/CVE-2012-5972
 
@@ -7401,6 +7425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totaljs-mock
 - totaljs/CVE-2019-8903
 
+## towerblog-admin-bypass-mock
+- towerblog/admin-cookie-bypass
+
 ## tp-link-3949-mock
 - tp-link/CVE-2018-3949
 
@@ -7527,6 +7554,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
+
+## uhttp-traversal-mock
+- uhttp/uhttp-directory-traversal
 
 ## ultra-protect-mock
 - ultra-protect/ultra-protect-login-realm-traversal

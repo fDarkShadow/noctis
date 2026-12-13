@@ -1,0 +1,10 @@
+---
+- name: "one-hour-install-exposed — Oracle One-Hour Install server exposed"
+  hosts: one_hour_install_exposed
+  gather_facts: false
+  vars:
+    cve_id: "one-hour-install-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-one-hour-install/one-hour-install-exposed.yaml"
+  roles:
+    - common_docker

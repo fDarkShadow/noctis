@@ -1,0 +1,96 @@
+# Invision Power Board SQL debugger disclosure (no CVE)
+#
+# Appending the debug variable to a request makes old Invision Power Board releases print their SQL debugger: the
+# queries run for the page and the time spent in them.
+#
+# Detection (QoD 70, non-intrusive: two GET requests), under the web root and the usual board directories:
+#   1. Control: GET /?  (no debug variable) must answer 200 without any debugger text, so a page that always shows
+#      such text is not reported.
+#   2. GET /?debug=whatever must answer with "SQL Debugger", "Total SQL Time" or "mySQL time".
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/ipb_sql_disclosure.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.12648); improvement: control request without the debug variable.
+uid: 4f1b8c63-9a27-4d50-b6e8-c05d7a312e49
+name: "Invision Power Board SQL debugger disclosure"
+description: |
+  Old Invision Power Board releases print the SQL queries used for a page, with timing, when the debug variable is
+  added to the request.
+
+  The check requests the board page under the web root and common board directories, first without the variable
+  (the page must not hold any debugger text) and then with ?debug=whatever, and reports the board when the second
+  answer holds "SQL Debugger", "Total SQL Time" or "mySQL time". Both requests only read.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [invision-power-board, ipb, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.invisionpower.com/"
+  # OpenVAS/Greenbone NASL pre2008/ipb_sql_disclosure.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/forums", "/forum", "/board", "/ipb"]
+
+  - id: init-dbg
+    action: set_var
+    var_name: dbg
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/?"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: ctl.status == 200 && stridx(b, "SQL Debugger") < 0 && stridx(b, "Total SQL Time") < 0 && stridx(b, "mySQL time") < 0 }
+    store_as: gt
+
+  - id: debug
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/?debug=whatever"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: dbg
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(dbg.body) == "string" { dbg.body } else { "" };
+      #{ ok: gt.ok && dbg.status == 200 && (stridx(b, "SQL Debugger") >= 0 || stridx(b, "Total SQL Time") >= 0 || stridx(b, "mySQL time") >= 0) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Invision Power Board SQL debugger disclosure"
+        description: "Adding the debug variable to a board request made the page print its SQL debugger output, which the same request without the variable did not."
+        remediation: "Upgrade Invision Power Board to a release that ignores the debug variable."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/?debug=whatever on port {{port}} printed the SQL debugger; the request without debug did not"
+      stop: true

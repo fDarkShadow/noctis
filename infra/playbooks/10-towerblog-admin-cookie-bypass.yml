@@ -1,0 +1,10 @@
+---
+- name: "admin-cookie-bypass — TowerBlog administration login bypass"
+  hosts: towerblog_admin_cookie_bypass
+  gather_facts: false
+  vars:
+    cve_id: "admin-cookie-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/towerblog/admin-cookie-bypass.yaml"
+  roles:
+    - common_docker

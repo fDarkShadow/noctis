@@ -1,0 +1,10 @@
+---
+- name: "phpbugtracker-bug-vote-bugid-sqli — phpBugTracker bug.php bugid parameter SQL injection"
+  hosts: phpbugtracker_bug_vote_sqli
+  gather_facts: false
+  vars:
+    cve_id: "phpbugtracker-bug-vote-bugid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpbugtracker/phpbugtracker-bug-vote-bugid-sqli.yaml"
+  roles:
+    - common_docker
