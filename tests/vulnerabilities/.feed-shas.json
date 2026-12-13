@@ -3208,6 +3208,7 @@
   "wordpress/wp-spider-calendar-sql-injection.yaml": "59539186df3fd9e43cf433ca171a7f8e713f6e28c6dfa79b5a10bd72d14d2552",
   "wordpress/wp-themes-search-xss.yaml": "c2377e1b771dc972b36a9b82b8a3e2d9d5f8f2d7c86a724f66aecc310fa9cda5",
   "wordpress/wp-viewheadline-id-sql-injection.yaml": "8ea7f656268e611ea21a9499cabbec83e462f28db9c62b5c225336d2f99e85b5",
+  "wordpress/wptouch-url-redirection.yaml": "8065c47236f6a42bc00cce9d801a47a857024ccf416962b177f33254f3e9cbf0",
   "workspace-one/CVE-2022-22954.yaml": "9def87c975e691d3fb464e155bac131933f075e24ba26017cd75eb1456777920",
   "wowbb/CVE-2004-2180.yaml": "6b534932229a55026123d827faf04ef7a4e7cbc72a159ecd8894095217c023bb",
   "wowbb/CVE-2004-2181.yaml": "155b3039641414eb3936899a64828a11f9acea989ae7690e739e51c91084dbe5",

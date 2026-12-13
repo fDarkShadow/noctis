@@ -2971,6 +2971,7 @@ group "default" {
     "wp-zingiri-initinc-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
+    "wptouch-redirect-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
     "wu-imapd-1782-mock",
@@ -29671,6 +29672,15 @@ target "wpstorecart-3576-mock" {
   context    = "../docker/wpstorecart-3576-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpstorecart-3576-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wptouch-redirect-mock" {
+  name       = "wptouch-redirect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wptouch-redirect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wptouch-redirect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
