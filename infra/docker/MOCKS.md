@@ -7024,6 +7024,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smtp-starttls-mock
 - smtp-starttls/smtp-starttls-plaintext-injection
 
+## smtp-vrfy-expn-mock
+- general/smtp-vrfy-expn
+
 ## snapstream-pvs-mock
 - snapstream-pvs/CVE-2001-1108
 
