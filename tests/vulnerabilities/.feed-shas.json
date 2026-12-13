@@ -1605,6 +1605,7 @@
   "milesight/CVE-2016-2359.yaml": "5764b6d206b0928065ecaa2cd6d875fcd4b5645c00e7411edcba895b44c7544a",
   "milesight/default-credentials-admin-ms1234.yaml": "fe269607521307a3e824baf739ce61c3cf9eea31deb3fe54fc51105426134cae",
   "milw0rm-clone/CVE-2015-4137.yaml": "16f82dfb09091f722c896fb4345fcff96f0a5b1ab9878f8d61c371478823a7ff",
+  "minalic/minalic-encoded-traversal.yaml": "6d147952ffc825934c8bb4b7eed5c7abd2b443c5aa2c1d977138e80d9b102736",
   "mini-httpd/CVE-2015-1548.yaml": "471d4a73bb20b048eeaa780cac7ca4e801f21bf9151f40f028b6e64401f1dcac",
   "minibb/CVE-2006-5673.yaml": "8655e21008bb7ea338b691f11483ccf6f87612cb99daa9541b7b652823fa2f90",
   "minibb/CVE-2014-9254.yaml": "c1e1f7011a2406ce970c43a3d74b075f276e85bc8c8c20020406d52df6ae455b",

@@ -1469,6 +1469,7 @@ group "default" {
     "milesight-default-credentials-mock",
     "milesight-mock",
     "milw0rm-clone-mock",
+    "minalic-encoded-traversal-mock",
     "mini-httpd-mock",
     "minibb-5673-mock",
     "minibb-mock",
@@ -16141,6 +16142,15 @@ target "milw0rm-clone-mock" {
   context    = "../docker/milw0rm-clone-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/milw0rm-clone-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "minalic-encoded-traversal-mock" {
+  name       = "minalic-encoded-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/minalic-encoded-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/minalic-encoded-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
