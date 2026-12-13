@@ -1846,6 +1846,7 @@ group "default" {
     "simply-classified-mock",
     "simpnews-mock",
     "sinecms-mock",
+    "singapore-adminusers-mock",
     "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
@@ -18940,6 +18941,15 @@ target "sinecms-mock" {
   context    = "../docker/sinecms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sinecms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "singapore-adminusers-mock" {
+  name       = "singapore-adminusers-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/singapore-adminusers-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/singapore-adminusers-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
