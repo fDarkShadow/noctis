@@ -1675,6 +1675,7 @@ group "default" {
     "opencart-1621-mock",
     "opencart-error-log-mock",
     "opencart-mock",
+    "opencart-route-lfi-mock",
     "opencast-login-mock",
     "opencatalogue-mock",
     "opencimetiere-mock",
@@ -17880,6 +17881,15 @@ target "opencart-mock" {
   context    = "../docker/opencart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencart-route-lfi-mock" {
+  name       = "opencart-route-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-route-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-route-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

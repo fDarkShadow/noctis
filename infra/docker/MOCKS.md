@@ -5187,6 +5187,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-mock
 - opencart/CVE-2010-0956
 
+## opencart-route-lfi-mock
+- opencart/opencart-route-lfi
+
 ## opencast-login-mock
 - opencast/opencast-default-credentials
 

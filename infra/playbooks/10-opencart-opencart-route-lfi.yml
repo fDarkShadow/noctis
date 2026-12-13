@@ -1,0 +1,10 @@
+---
+- name: "opencart-route-lfi — OpenCart index.php route local file inclusion"
+  hosts: opencart_lfi
+  gather_facts: false
+  vars:
+    cve_id: "opencart-route-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opencart/opencart-route-lfi.yaml"
+  roles:
+    - common_docker
