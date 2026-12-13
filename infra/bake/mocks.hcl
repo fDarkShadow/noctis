@@ -2177,6 +2177,7 @@ group "default" {
     "websvn-5221-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
+    "wedgeos-ssgimages-mock",
     "wepresent-wipg-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
@@ -21847,6 +21848,15 @@ target "webtrees-100006-mock" {
   context    = "../docker/webtrees-100006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtrees-100006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wedgeos-ssgimages-mock" {
+  name       = "wedgeos-ssgimages-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wedgeos-ssgimages-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wedgeos-ssgimages-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
