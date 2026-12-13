@@ -2310,6 +2310,7 @@ group "default" {
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
     "sambar-mock",
+    "sambar-sysadmin-mock",
     "sametime-1038-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
@@ -23895,6 +23896,15 @@ target "sambar-mock" {
   context    = "../docker/sambar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sambar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sambar-sysadmin-mock" {
+  name       = "sambar-sysadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sambar-sysadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sambar-sysadmin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
