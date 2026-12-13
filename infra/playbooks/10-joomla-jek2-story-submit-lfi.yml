@@ -1,0 +1,10 @@
+---
+- name: "jek2-story-submit-lfi — Joomla JE K2 Story Submit view parameter local file inclusion"
+  hosts: joomla_jek2_lfi
+  gather_facts: false
+  vars:
+    cve_id: "jek2-story-submit-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/jek2-story-submit-lfi.yaml"
+  roles:
+    - common_docker
