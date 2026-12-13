@@ -7987,6 +7987,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-social-network-tabs-20555-mock
 - wordpress/CVE-2018-20555
 
+## wp-spicy-blogroll-lfi-mock
+- wordpress/wp-spicy-blogroll-var2-local-file-inclusion
+
 ## wp-spider-calendar-mock
 - wordpress/CVE-2015-2196
 

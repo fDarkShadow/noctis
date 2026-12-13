@@ -2571,6 +2571,7 @@ group "default" {
     "wp-social-invitations-4597-mock",
     "wp-social-login-4576-mock",
     "wp-social-network-tabs-20555-mock",
+    "wp-spicy-blogroll-lfi-mock",
     "wp-spider-calendar-mock",
     "wp-spider-calendar-sqli-mock",
     "wp-survey-poll-mock",
@@ -25685,6 +25686,15 @@ target "wp-social-network-tabs-20555-mock" {
   context    = "../docker/wp-social-network-tabs-20555-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-social-network-tabs-20555-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-spicy-blogroll-lfi-mock" {
+  name       = "wp-spicy-blogroll-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-spicy-blogroll-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-spicy-blogroll-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
