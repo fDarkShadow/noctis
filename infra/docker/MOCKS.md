@@ -4422,8 +4422,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nortel-annex-telnet-mock
 - nortel-annex/nortel-annex-default-password
 
-## nortel-bay-router-telnet-mock
+## nortel-bay-router-manager-mock
 - nortel-bay-router/nortel-bay-router-manager-no-password
+
+## nortel-bay-router-telnet-mock
 - nortel-bay-router/nortel-bay-router-passwordless-user-telnet
 
 ## nortel-baystack-telnet-mock
@@ -4443,6 +4445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## notftp-mock
 - notftp/CVE-2009-1407
+
+## noticeboardpro-version-mock
+- noticeboardpro/noticeboardpro-1-0-vulnerable-release
 
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
@@ -5090,6 +5095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-inventory-mock
 - php-inventory/CVE-2009-4597
 
+## php-link-directory-sbcat-sqli-mock
+- php-link-directory/php-link-directory-sbcat-id-sql-injection
+
 ## php-microcms-3481-mock
 - php-microcms/CVE-2010-3481
 
@@ -5142,6 +5150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpbazar-mock
 - phpbazar/CVE-2009-4221
 - phpbazar/CVE-2009-4222
+
+## phpbb-mypage-mock
+- phpbb-mypage/phpbb-mypage-plugin-id-sqli
 
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537

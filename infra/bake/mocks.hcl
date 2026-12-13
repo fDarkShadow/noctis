@@ -1422,6 +1422,7 @@ group "default" {
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
     "nortel-annex-telnet-mock",
+    "nortel-bay-router-manager-mock",
     "nortel-bay-router-telnet-mock",
     "nortel-baystack-telnet-mock",
     "nortel-passport-telnet-mock",
@@ -1429,6 +1430,7 @@ group "default" {
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
+    "noticeboardpro-version-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
@@ -1637,6 +1639,7 @@ group "default" {
     "php-fusion-6043-mock",
     "php-fusion-mock",
     "php-inventory-mock",
+    "php-link-directory-sbcat-sqli-mock",
     "php-microcms-3481-mock",
     "php-microcms-mock",
     "php-nuke-1481-mock",
@@ -1654,6 +1657,7 @@ group "default" {
     "phpalbum-mock",
     "phpauctions-sqli-mock",
     "phpbazar-mock",
+    "phpbb-mypage-mock",
     "phpcdb-mock",
     "phpcms-mock",
     "phpcommunity2-mock",
@@ -15266,6 +15270,14 @@ target "nortel-annex-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nortel-bay-router-manager-mock" {
+  name       = "nortel-bay-router-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-bay-router-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-bay-router-manager-mock:${variant}"]
+}
+
 target "nortel-bay-router-telnet-mock" {
   name       = "nortel-bay-router-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15326,6 +15338,15 @@ target "notftp-mock" {
   context    = "../docker/notftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/notftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "noticeboardpro-version-mock" {
+  name       = "noticeboardpro-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/noticeboardpro-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/noticeboardpro-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17195,6 +17216,15 @@ target "php-inventory-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-link-directory-sbcat-sqli-mock" {
+  name       = "php-link-directory-sbcat-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-link-directory-sbcat-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-link-directory-sbcat-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-microcms-3481-mock" {
   name       = "php-microcms-3481-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17344,6 +17374,15 @@ target "phpbazar-mock" {
   context    = "../docker/phpbazar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpbazar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpbb-mypage-mock" {
+  name       = "phpbb-mypage-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpbb-mypage-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpbb-mypage-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
