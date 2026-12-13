@@ -3227,11 +3227,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-maianmedia-mock
 - joomla/CVE-2010-4739
 
+## joomla-maplocator-mock
+- joomla/joomla-com-maplocator-sqli
+
 ## joomla-minitek-faqbook-mock
 - joomla-minitek-faqbook/joomla-minitek-faqbook-sqli
 
 ## joomla-mock
 - joomla/CVE-2023-23752
+
+## joomla-morfeoshow-mock
+- joomla/joomla-morfeoshow-idm-sqli
 
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
@@ -3250,6 +3256,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-teams-mock
 - joomla/CVE-2010-4941
+
+## joomla-techfolio-mock
+- joomla-techfolio/joomla-techfolio-catid-sqli
 
 ## joomla-xmap-mock
 - joomla/xmap-view-sqli
@@ -4113,6 +4122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybb-mock
 - mybb/CVE-2011-10018
+
+## mybb-mytabs-mock
+- mybb/mytabs-tab-sqli
 
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
@@ -5081,6 +5093,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpalbum-mock
 - phpalbum/phpalbum-cmd-phpinfo
+
+## phpauctions-sqli-mock
+- phpauctions/viewfaqs-cat-sqli
 
 ## phpbazar-mock
 - phpbazar/CVE-2009-4221

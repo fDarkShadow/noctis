@@ -1,0 +1,109 @@
+# PHPAuctions — SQL injection in viewfaqs.php (cat parameter)
+#
+# viewfaqs.php of PHPAuctions inserts the cat parameter into a MySQL query without escaping, so a UNION SELECT
+# with the wrong number of columns makes the database answer with its column-count error. BID 45928, no NVD CVE.
+#
+# Detection (QoD 75): viewfaqs.php must answer 200 (the gate), then GET <dir>/viewfaqs.php?cat=-1+union+select+1
+# must return "The used SELECT statements have a different number of columns". A control request with cat=1
+# must NOT carry it, which rules out pages that always print a database error; an unanswered control withholds
+# the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_phpauctions_45928.nasl (GPL-2.0-only).
+# Improvement over the NVT: the well-formed-cat control.
+uid: a62d8f13-9c4b-4e07-b1d5-70e3c8a95f24
+name: "PHPAuctions viewfaqs.php cat parameter SQL injection"
+description: |
+  Detects the SQL injection in the cat parameter of viewfaqs.php in PHPAuctions.
+
+  The test requests viewfaqs.php, then sends a UNION SELECT with a single column and reports the finding when
+  the reply carries the MySQL column-count error message. A control request with cat=1 must not carry the
+  message, which rules out pages that always print a database error. Nothing is read from the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [phpauctions, php, sqli, mysql, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/45928"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0}
+    loop:
+      over: ["/phpauctions", "/phpauction", "/auction", ""]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/viewfaqs.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/viewfaqs.php?cat=-1+union+select+1"
+    condition: "base.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/viewfaqs.php?cat=1"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && stridx(inj.body, "The used SELECT statements have a different number of columns") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = "The used SELECT statements have a different number of columns";
+      #{ ok: stridx(inj.body, m) >= 0 && stridx(ctl.body, m) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "PHPAuctions viewfaqs.php cat parameter SQL injection"
+        description: "A UNION SELECT with the wrong number of columns in the cat parameter of viewfaqs.php made the database answer with its column-count error, while cat=1 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read the database."
+        remediation: "PHPAuctions is no longer maintained; remove it or restrict access to a trusted network, and cast the cat parameter to an integer."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/viewfaqs.php?cat=-1 union select 1 on port {{port}} returned a MySQL column-count error; cat=1 did not"
+      stop: true

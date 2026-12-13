@@ -1,0 +1,91 @@
+# Joomla! Techfolio 1.0 com_techfolio catid parameter SQL injection (no CVE)
+#
+# The catid parameter of index.php?option=com_techfolio&view=techfoliodetail reaches an SQL query unquoted-safe, so a
+# single quote breaks the query and the component prints a PHP warning ("Invalid argument supplied for foreach()").
+#
+# Detection (QoD 75): catid=1' must answer with the warning ("Invalid argument supplied for foreach()" and a
+# ">Warning<" marker); the same request with catid=1 (no quote) must not show it, so catch-all servers that always
+# print the warning are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_joomla_techfolio_comp_catid_param_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: no-quote control request.
+uid: b63ec69b-f7bc-4f66-8955-c5423ee7150e
+name: "Joomla! Techfolio component catid SQL injection"
+description: |
+  The Techfolio component 1.0 for Joomla! places the catid parameter of the techfoliodetail view in an SQL query
+  without sanitising it, so a single quote breaks the query.
+
+  This check requests index.php?option=com_techfolio&view=techfoliodetail with catid=1' under the web root and /joomla
+  and reports the component when the reply shows the PHP warning "Invalid argument supplied for foreach()". The same
+  request with catid=1 must not show it, so servers that always print the warning are not reported.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, techfolio, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-dir
+    action: set_var
+    var_name: dir
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/joomla"]
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php?option=com_techfolio&view=techfoliodetail&catid=1' HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+      #{ ok: stridx(b, "Invalid argument supplied for foreach()") >= 0 && stridx(b, ">Warning<") >= 0 }
+    store_as: m
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "m.ok"
+    send: "GET {{dir}}/index.php?option=com_techfolio&view=techfoliodetail&catid=1 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      #{ ok: m.ok && ctl.connected && strlen(b) > 0 && stridx(b, "Invalid argument supplied for foreach()") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Joomla! Techfolio component catid SQL injection"
+        description: "A single quote in the catid parameter of the com_techfolio techfoliodetail view broke the SQL query and the page printed the PHP warning 'Invalid argument supplied for foreach()', while the same request without the quote did not."
+        remediation: "Remove or update the Techfolio component, or put a filtering layer in front of the com_techfolio views."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/index.php?option=com_techfolio&view=techfoliodetail&catid=1' returned the PHP warning 'Invalid argument supplied for foreach()'; catid=1 did not"
+      stop: true

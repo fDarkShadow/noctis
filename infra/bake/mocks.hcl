@@ -1031,14 +1031,17 @@ group "default" {
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-maianmedia-mock",
+    "joomla-maplocator-mock",
     "joomla-minitek-faqbook-mock",
     "joomla-mock",
+    "joomla-morfeoshow-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
+    "joomla-techfolio-mock",
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
@@ -1322,6 +1325,7 @@ group "default" {
     "mybb-5277-mock",
     "mybb-6936-mock",
     "mybb-mock",
+    "mybb-mytabs-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
     "myevent-mock",
@@ -1634,6 +1638,7 @@ group "default" {
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
     "phpalbum-mock",
+    "phpauctions-sqli-mock",
     "phpbazar-mock",
     "phpcdb-mock",
     "phpcms-mock",
@@ -11750,6 +11755,15 @@ target "joomla-maianmedia-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-maplocator-mock" {
+  name       = "joomla-maplocator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-maplocator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-maplocator-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-minitek-faqbook-mock" {
   name       = "joomla-minitek-faqbook-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11765,6 +11779,15 @@ target "joomla-mock" {
   context    = "../docker/joomla-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-morfeoshow-mock" {
+  name       = "joomla-morfeoshow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-morfeoshow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-morfeoshow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11819,6 +11842,15 @@ target "joomla-teams-mock" {
   context    = "../docker/joomla-teams-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-teams-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-techfolio-mock" {
+  name       = "joomla-techfolio-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-techfolio-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-techfolio-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14348,6 +14380,15 @@ target "mybb-mock" {
   context    = "../docker/mybb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-mytabs-mock" {
+  name       = "mybb-mytabs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-mytabs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-mytabs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17141,6 +17182,15 @@ target "phpalbum-mock" {
   context    = "../docker/phpalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpauctions-sqli-mock" {
+  name       = "phpauctions-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpauctions-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpauctions-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
