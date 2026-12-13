@@ -829,6 +829,7 @@ group "default" {
     "infusionsoft-gravityforms-mock",
     "ingreslock-mock",
     "ingress-nginx-mock",
+    "innoedit-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
@@ -9739,6 +9740,15 @@ target "ingress-nginx-mock" {
   context    = "../docker/ingress-nginx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ingress-nginx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "innoedit-mock" {
+  name       = "innoedit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/innoedit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/innoedit-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
