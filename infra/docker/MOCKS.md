@@ -1423,6 +1423,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cruxpa-mock
 - cruxpa/CVE-2010-2718
 
+## cryptographp-lfi-mock
+- cryptographp/cryptographp-lfi
+
 ## cs-whois-lookup-mock
 - cs-whois-lookup/cs-whois-lookup-command-execution
 
