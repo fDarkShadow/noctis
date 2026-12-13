@@ -713,6 +713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## basler-ip-camera-mock
 - basler-ip-camera/default-credentials
 
+## batavi-mock
+- batavi/batavi-info-module-lfi
+
 ## bblog-mock
 - bblog/CVE-2004-1570
 
@@ -1465,6 +1468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## count-per-day-3434-mock
 - wordpress/CVE-2012-3434
 
+## count-per-day-download-lfi-mock
+- wordpress-count-per-day/count-per-day-download-lfi
+
 ## coursems-download-mock
 - coursems/coursems-download-file-path-traversal
 
@@ -1561,6 +1567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cucm-mock
 - cucm/CVE-2026-20230
+
+## cultbooking-lang-lfi-mock
+- cultbooking/cultbooking-lang-lfi
 
 ## cuppa-cms-mock
 - cuppa-cms/cuppa-cms-alertconfigfield-file-inclusion
@@ -3710,6 +3719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-jclassifieds-mock
 - joomla/CVE-2015-1478
 
+## joomla-jek2-submit-lfi-mock
+- joomla/jek2-story-submit-lfi
+
 ## joomla-jevents-mock
 - joomla/jevents-year-sqli
 
@@ -4197,6 +4209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## logsign-mock
 - logsign/logsign-log-browser-command-injection
+
+## lokomedia-downlot-mock
+- lokomedia/lokomedia-downlot-file-download
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009

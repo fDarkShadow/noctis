@@ -227,6 +227,7 @@ group "default" {
     "basilic-diff-mock",
     "basilix-mock",
     "basler-ip-camera-mock",
+    "batavi-mock",
     "bblog-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -472,6 +473,7 @@ group "default" {
     "couchdb-erlang-mock",
     "couchdb-mock",
     "count-per-day-3434-mock",
+    "count-per-day-download-lfi-mock",
     "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
@@ -504,6 +506,7 @@ group "default" {
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
+    "cultbooking-lang-lfi-mock",
     "cuppa-cms-mock",
     "cups-1748-mock",
     "cups-2856-mock",
@@ -1191,6 +1194,7 @@ group "default" {
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
+    "joomla-jek2-submit-lfi-mock",
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-jobprofile-mock",
@@ -1352,6 +1356,7 @@ group "default" {
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
+    "lokomedia-downlot-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -5054,6 +5059,15 @@ target "basler-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "batavi-mock" {
+  name       = "batavi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/batavi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/batavi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bblog-mock" {
   name       = "bblog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7248,6 +7262,15 @@ target "count-per-day-3434-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "count-per-day-download-lfi-mock" {
+  name       = "count-per-day-download-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/count-per-day-download-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/count-per-day-download-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "coursems-download-mock" {
   name       = "coursems-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7533,6 +7556,15 @@ target "cucm-mock" {
   context    = "../docker/cucm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cucm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cultbooking-lang-lfi-mock" {
+  name       = "cultbooking-lang-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cultbooking-lang-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cultbooking-lang-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13684,6 +13716,15 @@ target "joomla-jclassifieds-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-jek2-submit-lfi-mock" {
+  name       = "joomla-jek2-submit-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jek2-submit-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jek2-submit-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-jevents-mock" {
   name       = "joomla-jevents-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15121,6 +15162,15 @@ target "logsign-mock" {
   context    = "../docker/logsign-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logsign-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lokomedia-downlot-mock" {
+  name       = "lokomedia-downlot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lokomedia-downlot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lokomedia-downlot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
