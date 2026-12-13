@@ -1,0 +1,108 @@
+# AbanteCart index.php limit parameter reflected cross-site scripting (no CVE)
+#
+# index.php of AbanteCart writes the limit parameter into the page without encoding it, so a value that closes the
+# attribute and opens a script element is returned as markup.
+#
+# Detection (QoD 75, read-only): for each of "", /abantecart and /cart, GET <dir>/index.php?limit="><script>
+# alert('<token>')</script>, where <token> is random. The reply must be a 200 that carries the script element unescaped
+# together with ">AbanteCart<". Control: the same value sent to a random absent .php page of the same directory must
+# not be reflected, so echo servers that reflect every request are not reported (fail-closed). Only a harmless alert
+# call is reflected; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_abantecart_mult_xss_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker and an absent-page reflection control.
+uid: 9d4f7b13-62ae-4c80-b1d5-7a3e0c92f6e4
+name: "AbanteCart limit parameter reflected cross-site scripting"
+description: |
+  The index.php page of AbanteCart returns the limit parameter without encoding it, which allows script injection into
+  the page of a user who follows a crafted link.
+
+  This check requests the page with a limit value that closes the attribute and opens a script element carrying a
+  random marker, and reports the shop when the 200 reply, which names AbanteCart, returns that element unescaped. The
+  same value sent to a random absent page must not be reflected. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [abantecart, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.abantecart.com/"
+  # OpenVAS/Greenbone NASL 2011/gb_abantecart_mult_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6), ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - dir: ""
+        - dir: /abantecart
+        - dir: /cart
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/index.php?limit=%22%3E%3Cscript%3Ealert(%27{{g.tok}}%27)%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "><script>alert('" + g.tok + "')</script>";
+      #{ ok: probe.status == 200 && b.contains(mark) && b.contains(">AbanteCart<") }
+    store_as: m
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/{{g.ctl}}.php?limit=%22%3E%3Cscript%3Ealert(%27{{g.tok}}%27)%3C/script%3E"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let mark = "><script>alert('" + g.tok + "')</script>";
+      #{ ok: m.ok && ctl.status > 0 && !b.contains(mark) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "AbanteCart reflected cross-site scripting: {{item.dir}}/index.php"
+        description: "{{item.dir}}/index.php returned the limit parameter as an unescaped script element, while the same value sent to a random absent page was not reflected."
+        remediation: "Update AbanteCart to a release that encodes the limit parameter, or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{item.dir}}/index.php with a marker script element in limit on port {{port}} returned the element unescaped; a random absent page did not reflect it"
+      stop: true

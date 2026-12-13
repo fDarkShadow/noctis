@@ -50,6 +50,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aastra-telnet-mock
 - aastra/aastra-ip-telephone-telnet-hardcoded-credentials
 
+## abantecart-limit-xss-mock
+- abantecart/abantecart-limit-xss
+
 ## abtp-portal-mock
 - abtp-portal/abtp-portal-skel-null-lfi
 
