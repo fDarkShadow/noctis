@@ -2361,6 +2361,7 @@ group "default" {
     "zoneminder-5367-mock",
     "zoneminder-mock",
     "zookeeper-mock",
+    "zoom-telephonics-toolbox-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
     "zte-zxdsl-16953-mock",
@@ -23478,6 +23479,15 @@ target "zookeeper-mock" {
   context    = "../docker/zookeeper-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zookeeper-mock:${variant}"]
+}
+
+target "zoom-telephonics-toolbox-mock" {
+  name       = "zoom-telephonics-toolbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zoom-telephonics-toolbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zoom-telephonics-toolbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "zpanel-mock" {
