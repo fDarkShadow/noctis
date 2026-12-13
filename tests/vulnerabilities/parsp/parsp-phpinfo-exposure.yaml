@@ -1,0 +1,95 @@
+# Parsp Shopping CMS phpinfo.php exposure (no CVE)
+#
+# Parsp Shopping CMS ships a phpinfo.php page that prints the PHP configuration of the server to any visitor.
+#
+# Detection (QoD 75, non-intrusive: two GET requests), under the web root and /parsp:
+#   1. index.php must carry the "powered by ... www.parsp.com" footer.
+#   2. phpinfo.php must answer 200 with a phpinfo page ("<title>phpinfo" and ">PHP Core<").
+# Nothing of the page is copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_parsp_shopping_cms_mult_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.802575); improvement: 200 status requirement.
+uid: b74c686b-54c0-436d-8588-65d50904f2b4
+name: "Parsp Shopping CMS phpinfo.php exposure"
+description: |
+  Parsp Shopping CMS exposes phpinfo.php, which prints the PHP configuration, loaded modules and paths of the server
+  to anyone who requests it.
+
+  The check first recognises the CMS from the "powered by ... www.parsp.com" footer of index.php under the web root
+  and /parsp, then requests phpinfo.php and reports the CMS when a 200 reply is a phpinfo page. The page content is not
+  stored in the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [parsp, phpinfo, information-disclosure, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "http://www.parsp.com/"
+  # OpenVAS/Greenbone NASL 2012/gb_parsp_shopping_cms_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/parsp"]
+
+  - id: init-info
+    action: set_var
+    var_name: info
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-front
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: front
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(front.body) == "string" { front.body } else { "" };
+      #{ ok: front.status == 200 && ereg("powered by .*>www\\.parsp\\.com<", b) }
+    store_as: gt
+
+  - id: fetch-info
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/phpinfo.php"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: info
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(info.body) == "string" { info.body } else { "" };
+      #{ ok: gt.ok && info.status == 200 && stridx(b, "<title>phpinfo") >= 0 && stridx(b, ">PHP Core<") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Parsp Shopping CMS phpinfo.php exposure"
+        description: "phpinfo.php of the Parsp Shopping CMS returned a phpinfo page to an unauthenticated request."
+        remediation: "Delete phpinfo.php from the web root."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/phpinfo.php on port {{port}} returned a phpinfo page"
+      stop: true
