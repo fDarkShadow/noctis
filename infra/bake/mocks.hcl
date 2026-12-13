@@ -1744,6 +1744,7 @@ group "default" {
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
     "siemens-climatix-4174-mock",
+    "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
     "siemens-scalance-mock",
     "sierra-aleos-6479-mock",
@@ -17919,6 +17920,15 @@ target "siemens-climatix-4174-mock" {
   context    = "../docker/siemens-climatix-4174-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-climatix-4174-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-gigaset-sx762-mock" {
+  name       = "siemens-gigaset-sx762-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-gigaset-sx762-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-gigaset-sx762-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
