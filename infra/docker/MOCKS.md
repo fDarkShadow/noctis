@@ -3319,6 +3319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linksys-camera-2508-mock
 - linksys/CVE-2004-2508
 
+## linksys-default-admin-password-mock
+- linksys/linksys-default-admin-password
+
 ## linksys-mock
 - linksys/CVE-2013-5122
 
@@ -4185,6 +4188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nortel-annex-telnet-mock
 - nortel-annex/nortel-annex-default-password
+
+## nortel-bay-router-telnet-mock
+- nortel-bay-router/nortel-bay-router-passwordless-user-telnet
 
 ## nortel-baystack-telnet-mock
 - nortel/nortel-baystack-telnet-default-password
@@ -5771,6 +5777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sinecms-mock
 - sinecms/CVE-2008-7163
 
+## singapore-adminusers-mock
+- singapore/singapore-adminusers-csv-disclosure
+
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
 
@@ -6142,6 +6151,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
+
+## sybase-ase-blank-password-mock
+- sybase-ase/sybase-ase-sa-blank-password
 
 ## sybase-easerver-61358-mock
 - sybase-easerver/sybase-easerver-xxe-file-read

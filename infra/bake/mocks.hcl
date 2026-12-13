@@ -1061,6 +1061,7 @@ group "default" {
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
+    "linksys-default-admin-password-mock",
     "linksys-mock",
     "linksys-scfgmgr-mock",
     "linksys-snapshot-cgi-mock",
@@ -1344,6 +1345,7 @@ group "default" {
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
     "nortel-annex-telnet-mock",
+    "nortel-bay-router-telnet-mock",
     "nortel-baystack-telnet-mock",
     "nortel-passport-telnet-mock",
     "nortel-webadmin-mock",
@@ -1849,6 +1851,7 @@ group "default" {
     "simply-classified-mock",
     "simpnews-mock",
     "sinecms-mock",
+    "singapore-adminusers-mock",
     "sit-2235-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
@@ -1970,6 +1973,7 @@ group "default" {
     "surgeldap-mock",
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
+    "sybase-ase-blank-password-mock",
     "sybase-easerver-61358-mock",
     "sybase-easerver-mock",
     "symantec-epm-mock",
@@ -11932,6 +11936,15 @@ target "linksys-camera-2508-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "linksys-default-admin-password-mock" {
+  name       = "linksys-default-admin-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-default-admin-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-default-admin-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "linksys-mock" {
   name       = "linksys-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14456,6 +14469,15 @@ target "nortel-annex-telnet-mock" {
   context    = "../docker/nortel-annex-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nortel-annex-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nortel-bay-router-telnet-mock" {
+  name       = "nortel-bay-router-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-bay-router-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-bay-router-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18974,6 +18996,15 @@ target "sinecms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "singapore-adminusers-mock" {
+  name       = "singapore-adminusers-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/singapore-adminusers-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/singapore-adminusers-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sit-2235-mock" {
   name       = "sit-2235-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20051,6 +20082,15 @@ target "suse-sdbsearch-mock" {
   context    = "../docker/suse-sdbsearch-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/suse-sdbsearch-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sybase-ase-blank-password-mock" {
+  name       = "sybase-ase-blank-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sybase-ase-blank-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sybase-ase-blank-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
