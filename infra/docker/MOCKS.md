@@ -3086,6 +3086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linknat-vos-mock
 - linknat-vos/CVE-2025-34118
 
+## linknat-vos-sqli-mock
+- linknat-vos/linknat-vos-login-sqli
+
 ## linkspheric-mock
 - linkspheric/CVE-2009-3510
 
