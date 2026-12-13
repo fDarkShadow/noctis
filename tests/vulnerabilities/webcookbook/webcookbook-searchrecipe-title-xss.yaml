@@ -22,7 +22,6 @@ description: |
   exist must not be reflected, so servers that echo every URL are not reported.
 cves: []
 severity: high
-cvss: 7.5
 category: xss
 confidence_base: 0.30
 tags: [webcookbook, xss, reflected, php]
