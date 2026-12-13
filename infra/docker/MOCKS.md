@@ -2345,6 +2345,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gforge-mock
 - gforge/CVE-2008-6189
 
+## ghostscripter-amazon-shop-xss-mock
+- ghostscripter-amazon-shop/ghostscripter-amazon-shop-search-xss
+
 ## gigs-6901-mock
 - gigs/CVE-2008-6901
 

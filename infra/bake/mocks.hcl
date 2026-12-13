@@ -746,6 +746,7 @@ group "default" {
     "getsimple-6621-mock",
     "getsimple-user-xml-mock",
     "gforge-mock",
+    "ghostscripter-amazon-shop-xss-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
     "gitlab-4191-mock",
@@ -9137,6 +9138,15 @@ target "gforge-mock" {
   context    = "../docker/gforge-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gforge-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ghostscripter-amazon-shop-xss-mock" {
+  name       = "ghostscripter-amazon-shop-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ghostscripter-amazon-shop-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ghostscripter-amazon-shop-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
