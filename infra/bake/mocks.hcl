@@ -1808,6 +1808,7 @@ group "default" {
     "samsung-printer-snmp-mock",
     "samsung-srn-mock",
     "samsung-syncthru-mock",
+    "sandbox-admin-lfi-mock",
     "sangoma-nsc-mock",
     "santafox-mock",
     "sanyo-camera-mock",
@@ -18646,6 +18647,15 @@ target "samsung-syncthru-mock" {
   context    = "../docker/samsung-syncthru-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/samsung-syncthru-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sandbox-admin-lfi-mock" {
+  name       = "sandbox-admin-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sandbox-admin-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sandbox-admin-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
