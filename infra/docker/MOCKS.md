@@ -1434,6 +1434,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## confluence-ssti-mock
 - confluence/CVE-2023-22527
 
+## confluence-status-list-mo-xss-mock
+- confluence/confluence-status-list-mo-xss
+
 ## consul-mock
 - general/consul-no-acl
 
@@ -3266,6 +3269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icehrm-login-key-xss-mock
 - icehrm/icehrm-login-key-xss
 
+## icewarp-55507-mock
+- icewarp/webmail-pda-raw-phpinfo
+
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
 
@@ -4182,6 +4188,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linux-rootkit-nginx-mock
 - linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection
 
+## listserv-showtpl-mock
+- listserv/listserv-showtpl-xss
+
 ## literadius-mock
 - literadius/literadius-locator-sqli
 
@@ -5048,6 +5057,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netdecision-mock
 - netdecision/CVE-2012-1466
+
+## netdecision-traversal-mock
+- netdecision/netdecision-directory-traversal
 
 ## netdynamics-mock
 - netdynamics/CVE-2001-0922
@@ -6669,6 +6681,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
+
+## rabbitwiki-title-xss-mock
+- rabbitwiki/rabbitwiki-title-xss
 
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
@@ -8494,6 +8509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webcalendar-viewentry-mock
 - webcalendar/view-entry-id-sqli
+
+## webcamxp-traversal-mock
+- webcamxp/webcamxp-backslash-traversal
 
 ## webcollab-2652-mock
 - webcollab/CVE-2013-2652

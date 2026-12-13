@@ -1,0 +1,130 @@
+# IceWarp Mail Server <= 10.4.3 WebMail PDA raw.php — phpinfo() information disclosure
+#
+# The PDA front end of IceWarp WebMail ships a controller script, /webmail/pda/controller/raw.php, that runs
+# phpinfo() for an unauthenticated visitor and returns the full PHP configuration page.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests):
+#   1. Gate: GET / must identify IceWarp in the Server or X-Powered-By header.
+#   2. Control: a random sibling script under /webmail/pda/controller/ must NOT return a phpinfo() page, so a server
+#      that answers every path with one is discarded; an unanswered control withholds the finding.
+#   3. GET /webmail/pda/controller/raw.php must answer 200 with the phpinfo() title and the "PHP Version" heading.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_icewarp_mail_server_55507.nasl (GPL-2.0-only).
+# Improvement over the NVT: the IceWarp banner gate, the "PHP Version" heading requirement and the random-script control.
+uid: 93d168b6-072b-4c95-9d2b-63aa8ff69864
+name: "IceWarp WebMail PDA raw.php phpinfo() information disclosure"
+description: |
+  Tests an IceWarp Mail Server (10.4.3 and earlier) for the phpinfo() disclosure in the PDA controller of WebMail.
+
+  The test checks that the web server identifies itself as IceWarp, requests a random script name under
+  /webmail/pda/controller/ as a control, then requests /webmail/pda/controller/raw.php. The finding is reported
+  when only the second reply is a phpinfo() page (its title and the "PHP Version" heading). Only read-only GET
+  requests are sent and nothing from the page is recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [icewarp, webmail, phpinfo, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/55507"
+  - "OpenVAS/Greenbone NASL 2012/gb_icewarp_mail_server_55507.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: root-probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: banner-check
+    action: script
+    code: |
+      let h = root.headers;
+      let s = "";
+      if type_of(h) == "map" {
+        if "server" in h { s += h["server"]; }
+        if "x-powered-by" in h { s += " " + h["x-powered-by"]; }
+      }
+      stridx(s, "IceWarp") >= 0
+    store_as: is_icewarp
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/webmail/pda/controller/{{g.w}}.php"
+    condition: "is_icewarp == true"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/webmail/pda/controller/raw.php"
+    condition: "is_icewarp == true && ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "is_icewarp == true && ctl.status > 0 && hit.status == 200"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("(?is)<title>phpinfo\\(\\)</title>.*PHP Version", b)
+      };
+      #{ ok: has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "IceWarp WebMail PDA raw.php phpinfo() information disclosure"
+        description: "/webmail/pda/controller/raw.php returned a phpinfo() page to an unauthenticated request on an IceWarp server, while a random sibling script did not: the PHP configuration, modules and environment are exposed."
+        remediation: "Upgrade IceWarp Mail Server to a release later than 10.4.3, or block access to /webmail/pda/controller/raw.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "IceWarp banner on {{target_host}}:{{port}} and GET /webmail/pda/controller/raw.php returned a phpinfo() page (status {{hit.status}}); a random sibling script did not"
+      stop: true
