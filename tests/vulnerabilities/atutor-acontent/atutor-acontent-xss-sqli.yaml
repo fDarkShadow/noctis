@@ -154,7 +154,6 @@ steps:
         confidence_delta: 0.45
         qod: 75
         evidence: "GET {{adir}}/documentation/search.php?query=' returned a MySQL syntax error; query=111 did not"
-      stop: true
 
   - id: report-xss
     action: match

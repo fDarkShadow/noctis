@@ -164,7 +164,7 @@
   "atlassian-crowd/CVE-2013-3925.yaml": "889c337b3067d771e7cfd556e410088e75804e40a7d96b227fb978e078daa6f5",
   "atlassian-crowd/CVE-2019-11580.yaml": "acf90ec8eb1270c57afa7f8f645db781bec15667e411ce11063b385d9b4a6722",
   "atomcms/CVE-2014-4852.yaml": "de75f776f9880aa1d0f8a3b4486f7c0ab386528d0c87613629e07eaf8d92e460",
-  "atutor-acontent/atutor-acontent-xss-sqli.yaml": "bc20b5c7c7c60b3d3e5be24fcf5cb5195984d83e8cb6fefd6744682d3c38c0d1",
+  "atutor-acontent/atutor-acontent-xss-sqli.yaml": "42bb6f84392179acbd7de150cacf1c3f0f0d9535ae708d51bf1401fdb0284739",
   "atutor/CVE-2005-2649.yaml": "3f1bbb09b973c2ad3fc76bdfd6107b71a0c35bc021a826b853877e36050e8287",
   "atutor/CVE-2005-2954.yaml": "22450ab4588a7f625afce254c8de3bf90391a88f6a25b2fdc996545b8b19bcce",
   "atutor/CVE-2012-6528.yaml": "f7231174507ab5b811ba2a51f7d15de612465b8c690bd47b6aa6001e0301273b",
