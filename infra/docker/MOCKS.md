@@ -5478,6 +5478,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netsaro-3692-mock
 - netsaro/CVE-2011-3692
 
+## netsaro-login-xss-mock
+- netsaro/netsaro-login-username-xss
+
 ## netsaro-mock
 - netsaro/CVE-2011-3694
 

@@ -1923,6 +1923,7 @@
   "netrisk/CVE-2008-7155.yaml": "88f5472b3c26a863baeab10a0dcf9bc98e71441c490b268b355bd4641a71be4e",
   "netsaro/CVE-2011-3692.yaml": "cb311c39fdb3fd2e60ebc377adf4c6bd1311e5ebb0d9b0c115b53ab359420295",
   "netsaro/CVE-2011-3694.yaml": "caa58e4ab31ac9eec9fd97104fcc6769f158d77b4e65a53077ea0df99e66cb39",
+  "netsaro/netsaro-login-username-xss.yaml": "a2027ad5311b9fd5fc83b89996e62be516162fbf7793f4bce6461955f897612b",
   "netscaler/CVE-2007-6037.yaml": "75d69901fc36696d4aee65df1a2f84efbc197c63a91e9becd921892645587e0e",
   "netscaler/CVE-2019-19781.yaml": "1d24a88d95e8bde99f6a0bbbf86780b1850e32c7b7aaa642519ceed79a25da2e",
   "netscaler/CVE-2023-4966.yaml": "ecf961b6125c968de20004f8b736679d42d66794db3a3289434b31128f9c5f0e",
