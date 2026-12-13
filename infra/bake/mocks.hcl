@@ -2014,6 +2014,7 @@ group "default" {
     "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecom-telnet-mock",
+    "sitecom-wlm3500-backdoor-mock",
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
@@ -20679,6 +20680,15 @@ target "sitecom-telnet-mock" {
   context    = "../docker/sitecom-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitecom-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitecom-wlm3500-backdoor-mock" {
+  name       = "sitecom-wlm3500-backdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitecom-wlm3500-backdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitecom-wlm3500-backdoor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

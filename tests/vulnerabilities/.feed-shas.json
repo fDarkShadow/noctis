@@ -2212,6 +2212,7 @@
   "singapore/singapore-adminusers-csv-disclosure.yaml": "f5f4fd005adf73dcb3801d4a5819e7226ba21e3e67b8c7e81345bb2152823604",
   "site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli.yaml": "b2449a83469ece7a6a3f044af6604b717714b4d424a210a716b9e528107595b1",
   "sitecom/hard-coded-telnet-credentials.yaml": "f3db31f9933dc0c46044a67e60ea447539cb5ac445b78ba1b56be1807a141088",
+  "sitecom/wlm3500-backdoor-accounts.yaml": "3bee7f84ce207579ad53829b76c1026088d563f1271705fa56d3bbe11aa5ba81",
   "sitecore/CVE-2014-100004.yaml": "36b05d00dd0acb0de3fc6023bd158155870d8eb6b9ab3148c64bd503346fff5a",
   "sitecore/CVE-2021-42237.yaml": "4fb7f0ad6c57b59d89002b54d4fe7d2c433d06453df359b6f4b12b0e293b74a1",
   "siteengine/CVE-2010-4357.yaml": "e02a816f52061f0400bf747c94e72069691c9a238dbf1cac9c7f433299102827",

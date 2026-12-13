@@ -6269,6 +6269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitecom-telnet-mock
 - sitecom/hard-coded-telnet-credentials
 
+## sitecom-wlm3500-backdoor-mock
+- sitecom/wlm3500-backdoor-accounts
+
 ## sitecore-100004-mock
 - sitecore/CVE-2014-100004
 
