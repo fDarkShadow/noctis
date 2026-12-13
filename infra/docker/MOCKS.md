@@ -1679,6 +1679,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolibarr-sall-sqli-mock
 - dolibarr/CVE-2011-4802
 
+## dolphin-44620-mock
+- dolphin/dolphin-gzip-loader-traversal
+
 ## dolphin-mock
 - dolphin/CVE-2011-3728
 
@@ -5972,6 +5975,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - snitz-forums/CVE-2009-4554
 - snitz-forums/CVE-2010-4826
 - snitz-forums/CVE-2010-4827
+
+## snitz-forums-xff-mock
+- snitz-forums/snitz-forums-xff-sqli-version
 
 ## snmp-mock
 - general/snmp-default-community

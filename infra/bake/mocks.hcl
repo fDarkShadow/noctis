@@ -541,6 +541,7 @@ group "default" {
     "dokuwiki-3727-mock",
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
+    "dolphin-44620-mock",
     "dolphin-mock",
     "domoticz-mock",
     "dotclear-3781-mock",
@@ -1914,6 +1915,7 @@ group "default" {
     "snapstream-pvs-mock",
     "snipegallery-mock",
     "snitz-forums-mock",
+    "snitz-forums-xff-mock",
     "snmp-mock",
     "snmpxdmid-mock",
     "snort-report-mock",
@@ -7326,6 +7328,15 @@ target "dolibarr-sall-sqli-mock" {
   context    = "../docker/dolibarr-sall-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolibarr-sall-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolphin-44620-mock" {
+  name       = "dolphin-44620-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-44620-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-44620-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19594,6 +19605,15 @@ target "snitz-forums-mock" {
   context    = "../docker/snitz-forums-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snitz-forums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snitz-forums-xff-mock" {
+  name       = "snitz-forums-xff-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snitz-forums-xff-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snitz-forums-xff-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

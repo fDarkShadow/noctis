@@ -1,0 +1,10 @@
+---
+- name: "snitz-forums-xff-sqli-version — Snitz Forums 2000 3.4.07 X-Forwarded-For SQL injection"
+  hosts: snitz_forums_xff_sqli_version
+  gather_facts: false
+  vars:
+    cve_id: "snitz-forums-xff-sqli-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/snitz-forums/snitz-forums-xff-sqli-version.yaml"
+  roles:
+    - common_docker
