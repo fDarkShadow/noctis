@@ -1,0 +1,120 @@
+# Silex USB device server Telnet console — default accounts root / access without a password (no CVE)
+#
+# Detection (QoD 75, intrusive: console logins), on the Telnet service:
+#   1. The greeting must name "silex" and offer a "login:" prompt.
+#   2. Logging in as "root" or "access" with an empty password must be answered with "User <name> logged in.".
+#   3. Control: a random user name must NOT get that reply, so consoles that accept any name are not reported.
+# No command is run and every session is closed after the login reply.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/sw_silex_usb_telnet_credentials.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.111054); improvement: random-user control.
+uid: 591ebd3c-b9ac-46f6-ad71-c483c3c2aaba
+name: "Silex USB device server Telnet default accounts"
+description: |
+  The Telnet console of this Silex USB device server accepts the default accounts root and access with an empty
+  password. The check reads the greeting, which must name silex and offer a login: prompt, then logs in as each
+  account and requires the "User <name> logged in." reply. A connection with a random user name must not get
+  that reply, so consoles that accept any user are not reported. Only the logins are attempted; the sessions are
+  closed without running any command.
+cves: []
+severity: high
+category: default-credentials
+confidence_base: 0.30
+tags: [silex, usb, telnet, default-credentials, intrusive]
+services: [telnet]
+ports: [23]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.silexamerica.com/"
+  # OpenVAS/Greenbone NASL 2015/sw_silex_usb_telnet_credentials.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {connected: false, banner: null, responses: []}
+
+  - id: init-acc
+    action: set_var
+    var_name: acc
+    var_value: {connected: false, banner: null, responses: []}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: null, responses: []}
+
+  - id: login-root
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 8
+    commands:
+      - "root"
+      - ""
+    store_as: root
+
+  - id: login-access
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 8
+    condition: "root.connected == true"
+    commands:
+      - "access"
+      - ""
+    store_as: acc
+
+  - id: login-random
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    line_ending: "\r\n"
+    timeout_secs: 8
+    condition: "root.connected == true"
+    commands:
+      - "{{g.rnd}}"
+      - ""
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      fn txt(r) {
+        let s = if type_of(r.banner) == "string" { r.banner } else { "" };
+        for x in r.responses { if type_of(x) == "string" { s += x; } }
+        s
+      }
+      fn logged(r, name) {
+        let t = txt(r);
+        r.connected && stridx(tolower(t), "silex") >= 0 && stridx(t, "login:") >= 0
+          && stridx(t, "User " + name) >= 0 && stridx(t, "logged in.") >= 0
+      }
+      let hit = logged(root, "root") || logged(acc, "access");
+      let ctl_in = stridx(txt(ctl), "logged in.") >= 0;
+      #{ ok: hit && ctl.connected && !ctl_in }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Silex USB device server Telnet default accounts"
+        description: "The Silex console logged in the default root or access account with an empty password, while a random user name was not logged in."
+        remediation: "Set passwords on the root and access accounts and restrict the Telnet console to a management network, or disable it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "Telnet login with a default account on port {{port}} answered \"logged in.\" without a password; a random user name did not"
+      stop: true
