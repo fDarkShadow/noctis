@@ -1650,6 +1650,7 @@ group "default" {
     "php-ping-mock",
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
+    "php-support-tickets-page-mock",
     "php-version-mock",
     "phpaacms-mock",
     "phpads-ads-dat-mock",
@@ -1909,6 +1910,7 @@ group "default" {
     "serendipity-2762-mock",
     "serendipity-mock",
     "serendipity-research-sqli-mock",
+    "serva32-traversal-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
@@ -17314,6 +17316,15 @@ target "php-rocket-addin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-support-tickets-page-mock" {
+  name       = "php-support-tickets-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-support-tickets-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-support-tickets-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-version-mock" {
   name       = "php-version-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19623,6 +19634,15 @@ target "serendipity-research-sqli-mock" {
   context    = "../docker/serendipity-research-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/serendipity-research-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serva32-traversal-mock" {
+  name       = "serva32-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serva32-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serva32-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
