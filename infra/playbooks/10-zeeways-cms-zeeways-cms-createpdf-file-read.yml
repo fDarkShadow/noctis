@@ -1,0 +1,10 @@
+---
+- name: "zeeways-cms-createpdf-file-read — ZeewaysCMS createPDF.php file read"
+  hosts: zeeways_cms_createpdf_file_read
+  gather_facts: false
+  vars:
+    cve_id: "zeeways-cms-createpdf-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zeeways-cms/zeeways-cms-createpdf-file-read.yaml"
+  roles:
+    - common_docker
