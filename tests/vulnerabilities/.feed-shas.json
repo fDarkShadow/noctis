@@ -1511,6 +1511,7 @@
   "monitorix/monitorix-httpd-path-command-execution.yaml": "cc695cc918802d8dcffd4ec34b006f48011477a6d0cc1b55306a8816caf92ca1",
   "moniwiki/CVE-2004-1632.yaml": "86e989ad45269cf028262bf771f3b3bed58183182c41fda854d14ec144783fa3",
   "monkey-httpd/CVE-2003-0218.yaml": "f5be7241b4dabc7ffb4f161703c421bc2f6f12b0275eabcf06876bc82b1fc063",
+  "monsta-ftp/monsta-ftp-openfolder-xss.yaml": "c278971168689dc790fc865ca45d8c81987ceaf339c65636a74683c019bfe10a",
   "monster-top-list/CVE-2006-1781.yaml": "d64cc860505dc1a761bb577b5ac4c3c90b2dca8ff141cc3d79c040561345246e",
   "moodle/CVE-2004-1711.yaml": "2e402ebe795a5c855a3aeee04efdef056e9aed5b0b8730f7257149caecfe9689",
   "moodle/CVE-2004-1978.yaml": "3e02251ca8f6b3e9beb076deb521733287a5adc145e219d5a12e4dba1fab1952",

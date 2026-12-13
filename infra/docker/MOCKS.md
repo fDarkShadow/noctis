@@ -4289,6 +4289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
 
+## monsta-ftp-openfolder-xss-mock
+- monsta-ftp/monsta-ftp-openfolder-xss
+
 ## monster-top-list-mock
 - monster-top-list/CVE-2006-1781
 
