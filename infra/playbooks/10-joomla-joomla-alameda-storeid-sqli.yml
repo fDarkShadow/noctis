@@ -1,0 +1,10 @@
+---
+- name: "joomla-alameda-storeid-sqli — Joomla Alameda storeid SQL injection"
+  hosts: joomla_alameda_storeid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-alameda-storeid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-alameda-storeid-sqli.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "NetArt Media Car Portal loginaction.php SQL injection authentication bypass"
+  hosts: netart_car_portal_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "login-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netart-car-portal/login-sqli.yaml"
+  roles:
+    - common_docker

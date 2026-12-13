@@ -3147,6 +3147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-6939-mock
 - joomla/CVE-2015-6939
 
+## joomla-alameda-mock
+- joomla/joomla-alameda-storeid-sqli
+
 ## joomla-artforms-mock
 - joomla/CVE-2010-2846
 - joomla/CVE-2010-2847
@@ -3226,6 +3229,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-mock
 - joomla/CVE-2023-23752
+
+## joomla-morfeoshow-mock
+- joomla/joomla-morfeoshow-idm-sqli
 
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
@@ -4192,6 +4198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## net2ftp-mock
 - net2ftp/net2ftp-admin1-template-lfi
+
+## netart-car-portal-login-mock
+- netart-car-portal/login-sqli
 
 ## netart-car-portal-mock
 - netart-car-portal/CVE-2010-3418
@@ -5998,6 +6007,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
+
+## sit-kb-start-sqli-mock
+- support-incident-tracker/sit-portal-kb-start-sqli
 
 ## sit-mock
 - support-incident-tracker/CVE-2011-5073
