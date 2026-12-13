@@ -1,0 +1,10 @@
+---
+- name: "vordel-gateway-manager-traversal — Vordel Gateway manager directory traversal"
+  hosts: vordel_gateway_manager_traversal
+  gather_facts: false
+  vars:
+    cve_id: "vordel-gateway-manager-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vordel/vordel-gateway-manager-traversal.yaml"
+  roles:
+    - common_docker

@@ -8285,6 +8285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## voipnow-mock
 - voipnow/voipnow-help-screen-lfi
 
+## vordel-traversal-mock
+- vordel/vordel-gateway-manager-traversal
+
 ## voxlog-getphp-mock
 - voxtronic-voxlog/voxtronic-voxlog-get-php-file-read
 
