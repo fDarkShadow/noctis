@@ -1258,6 +1258,7 @@ group "default" {
     "music-daemon-mock",
     "muster-mock",
     "mvnforum-1183-mock",
+    "my-dealer-cms-mock",
     "mybackup-mock",
     "mybb-1840-mock",
     "mybb-4522-mock",
@@ -13697,6 +13698,15 @@ target "mvnforum-1183-mock" {
   context    = "../docker/mvnforum-1183-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mvnforum-1183-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "my-dealer-cms-mock" {
+  name       = "my-dealer-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/my-dealer-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/my-dealer-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

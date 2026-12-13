@@ -3920,6 +3920,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mvnforum-1183-mock
 - mvnforum/CVE-2005-1183
 
+## my-dealer-cms-mock
+- my-dealer-cms/login-sqli
+
 ## mybackup-mock
 - mybackup/CVE-2009-4977
 - mybackup/CVE-2009-4978
