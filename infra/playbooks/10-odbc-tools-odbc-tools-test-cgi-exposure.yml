@@ -1,0 +1,10 @@
+---
+- name: "ODBC test tools exposed (getdrvrs.exe, dsnform.exe)"
+  hosts: odbc_tools_cgi
+  gather_facts: false
+  vars:
+    cve_id: "odbc-tools-test-cgi-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/odbc-tools/odbc-tools-test-cgi-exposure.yaml"
+  roles:
+    - common_docker
