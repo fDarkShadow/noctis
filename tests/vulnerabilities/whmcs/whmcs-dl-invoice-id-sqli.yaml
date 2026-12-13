@@ -1,0 +1,92 @@
+# WHMCS dl.php id parameter SQL injection (no CVE)
+#
+# dl.php of WHMCS 4.5.2 and earlier builds an invoice PDF from a query that includes the id parameter without
+# sanitising it, so a UNION SELECT supplies the row the PDF is built from.
+#
+# Detection (QoD 75, read-only), under the web root, /whmcs and /billing:
+#   1. dl.php?type=i&id=1 and 0x0=0x1 union select 1,2,3,4,<constant>,6,7 -- (the NVT's request, with a constant instead
+#      of the admin credentials) answers with a PDF download: a filename=...pdf header and the PDF markers
+#      CreationDate and ViewerPreferences in the body.
+#   2. Control: the same request without the UNION SELECT part (the false condition alone) must NOT return a PDF, so
+#      the UNION row is what produced it and pages that always return a PDF are not reported.
+# The raw request is sent verbatim (HTTP/1.0).
+#
+# Ported from OpenVAS/Greenbone NASL 2013/gb_whmcs_sql_inj_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.803197); improvement: a constant replaces the admin credentials, false-condition control.
+uid: c14e7a92-3d85-4f60-b2a7-98e5d3f01b64
+name: "WHMCS dl.php id parameter SQL injection"
+description: |
+  The dl.php script of WHMCS 4.5.2 and earlier passes the id parameter to an SQL query without sanitising it, which
+  allows a UNION SELECT to supply the row used to build the downloaded invoice PDF.
+
+  This check requests dl.php?type=i with a false condition followed by a UNION SELECT of constant values, under the
+  web root, /whmcs and /billing, and reports the flaw when a PDF comes back. The same request without the UNION
+  SELECT must not return a PDF. The requests only read and no stored data is selected.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [whmcs, sqli, php, billing]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=whmcs"
+  # OpenVAS/Greenbone NASL 2013/gb_whmcs_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["", "/whmcs", "/billing"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: inject
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/dl.php?type=i&id=1%20and%200x0=0x1%20union%20select%201,2,3,4,0x6e6f63746973,6,7%20--%20 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: inj
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(inj.banner) == "string" { inj.banner } else { "" };
+      #{ ok: inj.connected && ereg("(?i)filename=[^\\r\\n]*\\.pdf", b) && stridx(b, "CreationDate") >= 0 && stridx(b, "ViewerPreferences") >= 0 }
+    store_as: gt
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "gt.ok"
+    send: "GET {{dir}}/dl.php?type=i&id=1%20and%200x0=0x1 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let pdf = ereg("(?i)filename=[^\\r\\n]*\\.pdf", c) || stridx(c, "CreationDate") >= 0 || stridx(c, "ViewerPreferences") >= 0;
+      #{ ok: gt.ok && ctl.connected && !pdf }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WHMCS dl.php id parameter SQL injection"
+        description: "dl.php returned an invoice PDF built from an injected UNION SELECT row, while the same request without the UNION SELECT did not return a PDF."
+        remediation: "Upgrade WHMCS to a release later than 4.5.2."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/dl.php?type=i with a UNION SELECT in id returned a PDF; the request without it did not"
+      stop: true
