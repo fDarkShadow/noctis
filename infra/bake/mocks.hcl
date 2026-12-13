@@ -348,6 +348,7 @@ group "default" {
     "coloradoftp-mock",
     "comersus-0301-mock",
     "comersus-0681-mock",
+    "cometchat-phpinfo-mock",
     "comicshout-mock",
     "community-cms-mock",
     "commvault-mock",
@@ -5470,6 +5471,15 @@ target "comersus-0681-mock" {
   context    = "../docker/comersus-0681-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/comersus-0681-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cometchat-phpinfo-mock" {
+  name       = "cometchat-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cometchat-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cometchat-phpinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

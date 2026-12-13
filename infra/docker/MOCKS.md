@@ -1091,6 +1091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comersus-0681-mock
 - comersus/CVE-2004-0681
 
+## cometchat-phpinfo-mock
+- cometchat/cometchat-phpinfo-exposure
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
