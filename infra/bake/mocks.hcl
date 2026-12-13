@@ -496,6 +496,7 @@ group "default" {
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclope-mock",
+    "cyrus-imsp-abook-overflow-mock",
     "dabber-4393-mock",
     "dada-mail-2595-mock",
     "dagger-mock",
@@ -693,6 +694,7 @@ group "default" {
     "elasticsearch-3337-mock",
     "elasticsearch-mock",
     "elastix-6608-mock",
+    "elastix-graph-mock",
     "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
@@ -1002,6 +1004,7 @@ group "default" {
     "icingaweb2-mock",
     "idealbb-mock",
     "ident-bot-4207-mock",
+    "ignition-comment-blog-lfi-mock",
     "ignition-mock",
     "ignition-page-mock",
     "igss-dataserver-mock",
@@ -1816,6 +1819,7 @@ group "default" {
     "pfsense-wizard-xml-mock",
     "pgpmail-mock",
     "phd-help-desk-mock",
+    "phlymail-lite-mock",
     "phorum-4561-mock",
     "photopost-mock",
     "php-17082-mock",
@@ -1860,6 +1864,7 @@ group "default" {
     "phpauction-admin-mock",
     "phpauctions-sqli-mock",
     "phpbazar-mock",
+    "phpbb-fetch-all-mock",
     "phpbb-mypage-mock",
     "phpbugtracker-bug-sqli-mock",
     "phpcdb-mock",
@@ -7341,6 +7346,14 @@ target "cyclope-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cyrus-imsp-abook-overflow-mock" {
+  name       = "cyrus-imsp-abook-overflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyrus-imsp-abook-overflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyrus-imsp-abook-overflow-mock:${variant}"]
+}
+
 target "dabber-4393-mock" {
   name       = "dabber-4393-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9105,6 +9118,15 @@ target "elastix-6608-mock" {
   context    = "../docker/elastix-6608-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elastix-6608-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elastix-graph-mock" {
+  name       = "elastix-graph-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elastix-graph-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elastix-graph-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11873,6 +11895,15 @@ target "ident-bot-4207-mock" {
   context    = "../docker/ident-bot-4207-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ident-bot-4207-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ignition-comment-blog-lfi-mock" {
+  name       = "ignition-comment-blog-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ignition-comment-blog-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ignition-comment-blog-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19153,6 +19184,15 @@ target "phd-help-desk-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phlymail-lite-mock" {
+  name       = "phlymail-lite-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phlymail-lite-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phlymail-lite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phorum-4561-mock" {
   name       = "phorum-4561-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19545,6 +19585,15 @@ target "phpbazar-mock" {
   context    = "../docker/phpbazar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpbazar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpbb-fetch-all-mock" {
+  name       = "phpbb-fetch-all-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpbb-fetch-all-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpbb-fetch-all-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

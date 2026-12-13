@@ -1539,6 +1539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyclope-mock
 - cyclope/CVE-2012-10047
 
+## cyrus-imsp-abook-overflow-mock
+- cyrus-imsp/cyrus-imsp-abook-overflow
+
 ## dabber-4393-mock
 - dabber/dabber-worm-backdoor
 
@@ -2143,6 +2146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## elastix-6608-mock
 - elastix/CVE-2012-6608
+
+## elastix-graph-mock
+- elastix/elastix-vtigercrm-graph-lfi
 
 ## elastix-vtigercrm-upload-mock
 - elastix/elastix-vtigercrm-graph-upload-rce
@@ -3127,6 +3133,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ident-bot-4207-mock
 - ident-bot/ident-bot-random-userid
+
+## ignition-comment-blog-lfi-mock
+- ignition/ignition-comment-blog-lfi
 
 ## ignition-mock
 - inductive-automation-ignition/ignition-multiple-vulnerabilities
@@ -5626,6 +5635,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phd-help-desk-mock
 - phd-help-desk/phd-help-desk-login-sqli
 
+## phlymail-lite-mock
+- phlymail/phlymail-lite-derefer-open-redirect
+
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
 
@@ -5761,6 +5773,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpbazar-mock
 - phpbazar/CVE-2009-4221
 - phpbazar/CVE-2009-4222
+
+## phpbb-fetch-all-mock
+- phpbb-fetch-all/phpbb-fetch-all-sqli
 
 ## phpbb-mypage-mock
 - phpbb-mypage/phpbb-mypage-plugin-id-sqli

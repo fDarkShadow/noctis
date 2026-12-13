@@ -1,0 +1,10 @@
+---
+- name: "ignition-comment-blog-lfi — Ignition comment.php blog parameter local file inclusion"
+  hosts: ignition_comment_blog_lfi
+  gather_facts: false
+  vars:
+    cve_id: "ignition-comment-blog-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ignition/ignition-comment-blog-lfi.yaml"
+  roles:
+    - common_docker
