@@ -1,0 +1,69 @@
+# NaviCOPA Web Server 3.01 (before 2009) — remote buffer overflow, detected by the Server banner
+#
+# NaviCOPA Web Server 3.01 releases dated before 2009 overflow a buffer on a very long request URL, which
+# crashes the server and may allow code execution. The overflow is not triggered: crashing a web server to
+# prove it is not acceptable on a production target.
+#
+# Detection (QoD 70, read-only): GET / and read the Server header. It must name InterVations and carry
+# "Version <number> ... 200<year>"; the finding fires when the version is exactly 3.01 and the year is before
+# 2009. No long URL is sent.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/NaviCOPA_33585.nasl (GPL-2.0-only), its banner (safe checks) branch;
+# the crash probe of the source is left out on purpose.
+uid: 6c82aad9-7354-4f89-b918-2139899f7bff
+name: "NaviCOPA Web Server 3.01 long URL buffer overflow"
+description: |
+  NaviCOPA Web Server version 3.01 built before 2009 contains a buffer overflow that a very long request URL
+  triggers, which crashes the server and can allow arbitrary code execution.
+
+  This check reads the Server header of the web server without sending a long URL. It reports the issue when
+  the header names InterVations and announces version 3.01 with a year earlier than 2009. The finding is
+  based on the banner only. Nothing is written to the target.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.30
+tags: [navicopa, web-server, buffer-overflow, version]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2009/NaviCOPA_33585.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: ""}
+
+  - id: root
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let srv = if root.status > 0 && ("server" in root.headers) { root.headers["server"] } else { "" };
+      let m = if stridx(srv, "InterVations") >= 0 { eregmatch("Version ([0-9.]+).*(200[0-9]+)", srv) } else { [] };
+      #{ ok: m.len() >= 3 && m[1] == "3.01" && int(m[2]) < 2009, banner: srv }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NaviCOPA Web Server 3.01 long URL buffer overflow"
+        description: "The Server header announces NaviCOPA Web Server version 3.01 built before 2009, a release with a buffer overflow triggered by a very long request URL that crashes the server and can allow code execution. Based on the banner only."
+        remediation: "Upgrade NaviCOPA Web Server to a release newer than 3.01 (2008) or replace it, and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server: {{v.banner}}"
+      stop: true
