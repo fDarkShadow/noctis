@@ -2438,6 +2438,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## fortiweb-25257-mock
 - fortiweb/CVE-2025-25257
 
+## foscam-default-credentials-mock
+- foscam/ip-camera-default-credentials
+
 ## foscam-mock
 - foscam/CVE-2013-2560
 
