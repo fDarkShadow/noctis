@@ -1,0 +1,10 @@
+---
+- name: "iis5-sample-servervariables-path-disclosure — IIS sample application path disclosure"
+  hosts: iis5_sample_servervariables
+  gather_facts: false
+  vars:
+    cve_id: "iis5-sample-servervariables-path-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/iis5-sample-servervariables-path-disclosure.yaml"
+  roles:
+    - common_docker

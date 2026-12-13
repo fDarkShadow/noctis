@@ -1,0 +1,10 @@
+---
+- name: "qmtp-open-relay — QMTP / QMQP server accepts relayed mail"
+  hosts: qmtp_open_relay
+  gather_facts: false
+  vars:
+    cve_id: "qmtp-open-relay"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/qmtp-open-relay.yaml"
+  roles:
+    - common_docker

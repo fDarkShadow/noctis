@@ -1,0 +1,90 @@
+# Lotus Domino — server database listing through /?OpenServer
+#
+# A Lotus Domino web server answers /?OpenServer with the list of its databases (names, titles and icons) without
+# authentication, disclosing the layout of the server.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests).
+#   1. Control: GET /?<random> must NOT carry both the "!-- Lotus-Domino" comment and the /icons/abook.gif icon, so a
+#      server that answers every query string with them is discarded; an unanswered control stops the test.
+#   2. GET /?OpenServer must answer 200 and carry both the "!-- Lotus-Domino" comment and /icons/abook.gif. The listed
+#      database names are not copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/lotus_notes_openserver_disclosure.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-query control (the NVT matches the page alone).
+uid: b1a9d6d8-b5bf-4f28-a187-aa5b65ce08f1
+name: "Lotus Domino OpenServer database listing"
+description: |
+  Detects a Lotus Domino web server that lists its databases without authentication.
+
+  The test first requests the root page with a random query string as a control, then requests /?OpenServer. The
+  finding is reported when only the second reply is a 200 carrying the "!-- Lotus-Domino" comment and the
+  /icons/abook.gif icon of the database listing. The listed names are not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [lotus-domino, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL pre2008/lotus_notes_openserver_disclosure.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/?{{g.w}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/?OpenServer"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0 && hit.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("!-- Lotus-Domino", b) && ereg("/icons/abook\\.gif", b)
+      };
+      #{ ok: hit.status == 200 && has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Lotus Domino OpenServer database listing"
+        description: "/?OpenServer returned the Lotus Domino database listing without authentication, while the root page with a random query string did not."
+        remediation: "Restrict the database listing in the Domino server document (disable the list of databases for anonymous users)."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /?OpenServer on port {{port}} returned 200 with the Lotus-Domino comment and the database listing icon; a random query string did not"
+      stop: true

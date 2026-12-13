@@ -401,6 +401,7 @@ group "default" {
     "cisco-vsm-root-creds-mock",
     "cisco-wsa-default-credentials-mock",
     "cisco-wsma-mock",
+    "citrix-ica-browser-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
     "citrusdb-mock",
@@ -1106,10 +1107,12 @@ group "default" {
     "iis-index-allocation-mock",
     "iis-tilde-mock",
     "iis-welcome-page-mock",
+    "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "ilohamail-conf-mock",
+    "ilohamail-lang-mock",
     "image-hosting-dpi-mock",
     "imageview-admin-page-lfi-mock",
     "imap-mock",
@@ -1426,6 +1429,7 @@ group "default" {
     "lotus-domino-3015-mock",
     "lotus-domino-3154-mock",
     "lotus-domino-mock",
+    "lotus-domino-openserver-mock",
     "lotuscms-mock",
     "lotuscms-post-mock",
     "lotuscms-system-lfi-mock",
@@ -2209,6 +2213,7 @@ group "default" {
     "pydio-mock",
     "pyftpd-mock",
     "qlik-sense-mock",
+    "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
@@ -2868,6 +2873,7 @@ group "default" {
     "weblogic-21371-mock",
     "weblogic-2725-mock",
     "weblogic-4852-mock",
+    "weblogic-js70-jsp-source-disclosure-mock",
     "weblogic-mock",
     "webmaid-mock",
     "webmedia-explorer-mock",
@@ -6795,6 +6801,14 @@ target "cisco-wsma-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-wsma-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "citrix-ica-browser-mock" {
+  name       = "citrix-ica-browser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-ica-browser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-ica-browser-mock:${variant}"]
 }
 
 target "citrix-nfuse-1157-mock" {
@@ -13117,6 +13131,15 @@ target "iis-welcome-page-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iis5-sample-servervariables-mock" {
+  name       = "iis5-sample-servervariables-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis5-sample-servervariables-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis5-sample-servervariables-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ike-aggressive-mock" {
   name       = "ike-aggressive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13149,6 +13172,15 @@ target "ilohamail-conf-mock" {
   context    = "../docker/ilohamail-conf-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ilohamail-conf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ilohamail-lang-mock" {
+  name       = "ilohamail-lang-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilohamail-lang-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilohamail-lang-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15969,6 +16001,15 @@ target "lotus-domino-mock" {
   context    = "../docker/lotus-domino-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotus-domino-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lotus-domino-openserver-mock" {
+  name       = "lotus-domino-openserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotus-domino-openserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotus-domino-openserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22981,6 +23022,15 @@ target "qlik-sense-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qmtp-open-relay-mock" {
+  name       = "qmtp-open-relay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qmtp-open-relay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qmtp-open-relay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qnap-cgi-heap-mock" {
   name       = "qnap-cgi-heap-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28873,6 +28923,15 @@ target "weblogic-4852-mock" {
   context    = "../docker/weblogic-4852-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weblogic-4852-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weblogic-js70-jsp-source-disclosure-mock" {
+  name       = "weblogic-js70-jsp-source-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-js70-jsp-source-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-js70-jsp-source-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

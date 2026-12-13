@@ -1248,6 +1248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-wsma-mock
 - cisco-wsma/CVE-2023-20198
 
+## citrix-ica-browser-mock
+- citrix-ica-browser/citrix-published-applications-enumeration
+
 ## citrix-nfuse-1157-mock
 - citrix-nfuse/CVE-2003-1157
 
@@ -3442,6 +3445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iis-welcome-page-mock
 - microsoft-iis/iis-default-welcome-page
 
+## iis5-sample-servervariables-mock
+- microsoft-iis/iis5-sample-servervariables-path-disclosure
+
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
@@ -3453,6 +3459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ilohamail-conf-mock
 - ilohamail/ilohamail-conf-files-readable
+
+## ilohamail-lang-mock
+- ilohamail/ilohamail-lang-arbitrary-file-access
 
 ## image-hosting-dpi-mock
 - image-hosting-dpi/CVE-2009-4252
@@ -4419,6 +4428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lotus-domino-mock
 - lotus-domino/domino-default-databases
+
+## lotus-domino-openserver-mock
+- lotus-domino/openserver-database-listing
 
 ## lotuscms-mock
 - lotuscms/CVE-2011-0518
@@ -6824,6 +6836,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
+## qmtp-open-relay-mock
+- general/qmtp-open-relay
+
 ## qnap-cgi-heap-mock
 - qnap-qts/qnap-cgi-heap-overflow-nas-201701-06
 
@@ -8875,6 +8890,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weblogic-4852-mock
 - weblogic/CVE-2015-4852
+
+## weblogic-js70-jsp-source-disclosure-mock
+- weblogic/weblogic-js70-jsp-source-disclosure
 
 ## weblogic-mock
 - weblogic/CVE-2024-21182

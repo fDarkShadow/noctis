@@ -1,0 +1,101 @@
+# Citrix ICA Browser published applications enumeration over UDP 1604 (no CVE)
+#
+# The ICA Browser service of Citrix MetaFrame / Presentation Server answers an anonymous "get published applications"
+# request on UDP port 1604, which lists the applications and servers of the farm.
+#
+# Detection (QoD 70, read-only datagrams):
+#   1. A 32-byte initial datagram must be answered (the service is a Citrix ICA Browser).
+#   2. The 42-byte published applications request must be answered with a datagram that holds the bytes 02 00 06 44.
+#   3. Control: a random 32-byte datagram must not get such a reply, so a service that answers everything is not
+#      reported. The list of applications is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/citrix.nasl (GPL-2.0-only); improvement: nonexistent-request control.
+uid: 5733a238-bd13-4989-9748-fd142e335e22
+name: "Citrix published applications enumeration over UDP"
+description: |
+  The Citrix ICA Browser service answers an anonymous request on UDP port 1604 with the list of published applications
+  of the farm, which gives an attacker the names of the applications and the servers that host them.
+
+  The test sends the initial ICA Browser datagram and the published applications request, and reports the finding
+  when the second reply holds the published applications marker. A random datagram of the same size must not get that
+  reply. The application list is not copied into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [citrix, ica, udp, exposure, information-disclosure, enumeration]
+services: [icabrowser, ica-browser]
+ports: [1604]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://docs.citrix.com/"
+  # OpenVAS/Greenbone NASL pre2008/citrix.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "20" + rand_hex(31) }
+    store_as: g
+
+  - id: init-p1
+    action: set_var
+    var_name: p1
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-p2
+    action: set_var
+    var_name: p2
+    var_value: {responded: false, response_hex: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {responded: false, response_hex: ""}
+
+  - id: hello
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "2000013002fda8e3000000000000000000000000000000000000000000000000"
+    timeout_secs: 5
+    store_as: p1
+
+  - id: get-pa
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "2a00013202fda8e300000000000000000000000000000000000000002100020000000000000000000000"
+    timeout_secs: 5
+    condition: "p1.responded == true"
+    store_as: p2
+
+  - id: control
+    action: udp_probe
+    port: "{{port}}"
+    send_hex: "{{g.ctl}}"
+    timeout_secs: 5
+    condition: "p2.responded == true"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let r = if type_of(p2.response_hex) == "string" { p2.response_hex } else { "" };
+      let c = if type_of(ctl.response_hex) == "string" { ctl.response_hex } else { "" };
+      #{ ok: p2.responded && stridx(r, "02000644") >= 0 && stridx(c, "02000644") < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Citrix published applications enumeration over UDP"
+        description: "The ICA Browser service on UDP port {{port}} answered the published applications request, while a random datagram of the same size got no such reply."
+        remediation: "Block UDP port 1604 from untrusted networks and disable published application enumeration for anonymous clients."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "UDP port {{port}} answered the published applications request"
+      stop: true

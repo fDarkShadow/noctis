@@ -1,0 +1,10 @@
+---
+- name: "IlohaMail lang parameter arbitrary file access"
+  hosts: ilohamail_lang
+  gather_facts: false
+  vars:
+    cve_id: "ilohamail-lang-arbitrary-file-access"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ilohamail/ilohamail-lang-arbitrary-file-access.yaml"
+  roles:
+    - common_docker
