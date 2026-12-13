@@ -204,6 +204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ajaxplorer-10013-mock
 - ajaxplorer/CVE-2010-10013
 
+## ajaxplorer-display-doc-mock
+- ajaxplorer/ajaxplorer-display-doc-local-file-disclosure
+
 ## ajaxplorer-mock
 - ajaxplorer/CVE-2013-6226
 - ajaxplorer/CVE-2013-6227
@@ -477,6 +480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asbru-cms-mock
 - asbru-cms/asbru-webinf-path-traversal
+
+## asp-cms-mdb-mock
+- asp-cms/asp-cms-news-database-exposure
 
 ## asp-dev-xm-forum-1008-mock
 - asp-dev-xm-forum/CVE-2005-1008
@@ -1430,6 +1436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## confluence-ssti-mock
 - confluence/CVE-2023-22527
+
+## confluence-status-list-mo-xss-mock
+- confluence/confluence-status-list-mo-xss
 
 ## consul-mock
 - general/consul-no-acl
@@ -3260,6 +3269,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icehrm-login-key-xss-mock
 - icehrm/icehrm-login-key-xss
 
+## icewarp-55507-mock
+- icewarp/webmail-pda-raw-phpinfo
+
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
 
@@ -5043,6 +5055,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netdecision-mock
 - netdecision/CVE-2012-1466
 
+## netdecision-traversal-mock
+- netdecision/netdecision-directory-traversal
+
 ## netdynamics-mock
 - netdynamics/CVE-2001-0922
 
@@ -6664,6 +6679,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rabbitmq-9494-mock
 - rabbitmq/CVE-2014-9494
 
+## rabbitwiki-title-xss-mock
+- rabbitwiki/rabbitwiki-title-xss
+
 ## raidenftpd-mock
 - raidenftpd/CVE-2005-1480
 
@@ -8064,6 +8082,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tutos-mock
 - tutos/CVE-2008-0149
 
+## tversity-geturl-mock
+- tversity/tversity-geturl-traversal
+
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
@@ -9137,6 +9158,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-spider-calendar-sqli-mock
 - wordpress/wp-spider-calendar-sql-injection
 
+## wp-stats-dashboard-mock
+- wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss
+
 ## wp-survey-poll-mock
 - wordpress/CVE-2015-2090
 
@@ -9544,6 +9568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce
+
+## zywall-usg-export-mock
+- zywall-usg/zywall-usg-export-cgi-config-disclosure
 
 ## zyxel-28770-mock
 - zyxel/zyxel-export-log-file-read

@@ -1,0 +1,10 @@
+---
+- name: "rabbitwiki-title-xss — RabbitWiki title reflected XSS"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "rabbitwiki-title-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/rabbitwiki/rabbitwiki-title-xss.yaml"
+  roles:
+    - common_docker

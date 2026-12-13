@@ -1,0 +1,10 @@
+---
+- name: "confluence-status-list-mo-xss — Confluence status-list-mo XSS"
+  hosts: confluence_status_list_mo_xss
+  gather_facts: false
+  vars:
+    cve_id: "confluence-status-list-mo-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/confluence/confluence-status-list-mo-xss.yaml"
+  roles:
+    - common_docker

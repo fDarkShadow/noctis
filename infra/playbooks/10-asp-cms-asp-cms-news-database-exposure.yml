@@ -1,0 +1,10 @@
+---
+- name: "asp-cms-news-database-exposure — ASP CMS news database exposure"
+  hosts: asp_cms_news_database_exposure
+  gather_facts: false
+  vars:
+    cve_id: "asp-cms-news-database-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/asp-cms/asp-cms-news-database-exposure.yaml"
+  roles:
+    - common_docker

@@ -65,6 +65,7 @@ group "default" {
     "airlive-mock",
     "ajax-store-locator-download-lfi-mock",
     "ajaxplorer-10013-mock",
+    "ajaxplorer-display-doc-mock",
     "ajaxplorer-mock",
     "ajaxportal-2262-mock",
     "ajaxportal-mock",
@@ -153,6 +154,7 @@ group "default" {
     "artmedic-links-mock",
     "asaancart-mock",
     "asbru-cms-mock",
+    "asp-cms-mdb-mock",
     "asp-dev-xm-forum-1008-mock",
     "asp-inline-calendar-mock",
     "aspen-mock",
@@ -461,6 +463,7 @@ group "default" {
     "confluence-restore-mock",
     "confluence-setup-mock",
     "confluence-ssti-mock",
+    "confluence-status-list-mo-xss-mock",
     "consul-mock",
     "contao-4335-mock",
     "contec-smart-home-mock",
@@ -1046,6 +1049,7 @@ group "default" {
     "iboutique-mock",
     "ibproarcade-mock",
     "icehrm-login-key-xss-mock",
+    "icewarp-55507-mock",
     "icewarp-webmail-mock",
     "icewarp-xxe-mock",
     "icinga-2179-mock",
@@ -1629,6 +1633,7 @@ group "default" {
     "netbilling-2732-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
+    "netdecision-traversal-mock",
     "netdynamics-mock",
     "netgain-download-mock",
     "netgear-dgn2200-17373-mock",
@@ -2154,6 +2159,7 @@ group "default" {
     "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
+    "rabbitwiki-title-xss-mock",
     "raidenftpd-mock",
     "raidenhttpd-mock",
     "raidsonic-nas-mock",
@@ -2603,6 +2609,7 @@ group "default" {
     "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
+    "tversity-geturl-mock",
     "tvt-dvr-mock",
     "twiki-1838-mock",
     "twiki-3010-mock",
@@ -2953,6 +2960,7 @@ group "default" {
     "wp-spicy-blogroll-lfi-mock",
     "wp-spider-calendar-mock",
     "wp-spider-calendar-sqli-mock",
+    "wp-stats-dashboard-mock",
     "wp-survey-poll-mock",
     "wp-symposium-2695-mock",
     "wp-symposium-3841-mock",
@@ -3085,6 +3093,7 @@ group "default" {
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
     "zycoo-system-cmd-mock",
+    "zywall-usg-export-mock",
     "zyxel-28770-mock",
     "zyxel-30525-mock",
     "zyxel-4093-mock",
@@ -3660,6 +3669,15 @@ target "ajaxplorer-10013-mock" {
   context    = "../docker/ajaxplorer-10013-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ajaxplorer-10013-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ajaxplorer-display-doc-mock" {
+  name       = "ajaxplorer-display-doc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ajaxplorer-display-doc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ajaxplorer-display-doc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4447,6 +4465,15 @@ target "asbru-cms-mock" {
   context    = "../docker/asbru-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asbru-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asp-cms-mdb-mock" {
+  name       = "asp-cms-mdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asp-cms-mdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asp-cms-mdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7208,6 +7235,15 @@ target "confluence-ssti-mock" {
   context    = "../docker/confluence-ssti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/confluence-ssti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "confluence-status-list-mo-xss-mock" {
+  name       = "confluence-status-list-mo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/confluence-status-list-mo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/confluence-status-list-mo-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12453,6 +12489,15 @@ target "icehrm-login-key-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icewarp-55507-mock" {
+  name       = "icewarp-55507-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icewarp-55507-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icewarp-55507-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icewarp-webmail-mock" {
   name       = "icewarp-webmail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17663,6 +17708,15 @@ target "netdecision-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netdecision-traversal-mock" {
+  name       = "netdecision-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netdecision-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netdecision-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netdynamics-mock" {
   name       = "netdynamics-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22363,6 +22417,15 @@ target "rabbitmq-9494-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "rabbitwiki-title-xss-mock" {
+  name       = "rabbitwiki-title-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rabbitwiki-title-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rabbitwiki-title-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raidenftpd-mock" {
   name       = "raidenftpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26376,6 +26439,15 @@ target "tutos-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tversity-geturl-mock" {
+  name       = "tversity-geturl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tversity-geturl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tversity-geturl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tvt-dvr-mock" {
   name       = "tvt-dvr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29517,6 +29589,15 @@ target "wp-spider-calendar-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-stats-dashboard-mock" {
+  name       = "wp-stats-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-stats-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-stats-dashboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-survey-poll-mock" {
   name       = "wp-survey-poll-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30698,6 +30779,15 @@ target "zycoo-system-cmd-mock" {
   context    = "../docker/zycoo-system-cmd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zycoo-system-cmd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zywall-usg-export-mock" {
+  name       = "zywall-usg-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zywall-usg-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zywall-usg-export-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

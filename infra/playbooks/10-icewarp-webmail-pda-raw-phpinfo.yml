@@ -1,0 +1,10 @@
+---
+- name: "webmail-pda-raw-phpinfo — IceWarp WebMail PDA raw.php phpinfo() disclosure"
+  hosts: icewarp_pda_raw
+  gather_facts: false
+  vars:
+    cve_id: "webmail-pda-raw-phpinfo"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/icewarp/webmail-pda-raw-phpinfo.yaml"
+  roles:
+    - common_docker
