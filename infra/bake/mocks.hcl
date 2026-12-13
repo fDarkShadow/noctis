@@ -1076,6 +1076,7 @@ group "default" {
     "kodak-insite-1427-mock",
     "kodi-mock",
     "koha-9446-mock",
+    "koha-help-lfi-mock",
     "koha-mock",
     "kolibri-mock",
     "konica-ftp-utility-mock",
@@ -1638,6 +1639,7 @@ group "default" {
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
     "phpalbum-mock",
+    "phpauctions-sqli-mock",
     "phpbazar-mock",
     "phpcdb-mock",
     "phpcms-mock",
@@ -12156,6 +12158,15 @@ target "koha-9446-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "koha-help-lfi-mock" {
+  name       = "koha-help-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koha-help-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koha-help-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "koha-mock" {
   name       = "koha-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17181,6 +17192,15 @@ target "phpalbum-mock" {
   context    = "../docker/phpalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpauctions-sqli-mock" {
+  name       = "phpauctions-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpauctions-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpauctions-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
