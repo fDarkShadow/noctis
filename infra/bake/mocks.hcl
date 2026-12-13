@@ -1027,6 +1027,7 @@ group "default" {
     "hp-laserjet-password-mock",
     "hp-laserjet-pro-mock",
     "hp-mpa-mock",
+    "hp-officejet-contacts-mock",
     "hp-ovpi-2410-mock",
     "hp-ovpi-mock",
     "hp-power-manager-mock",
@@ -1311,6 +1312,7 @@ group "default" {
     "kajona-4742-mock",
     "kaltura-mock",
     "kanboard-default-credentials-mock",
+    "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
     "kayako-mock",
     "kbpublisher-52252-mock",
@@ -2575,6 +2577,7 @@ group "default" {
     "telepark-wiki-mock",
     "telerik-report-mock",
     "teles-voip-default-credentials-mock",
+    "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock",
     "telestar-airmusic-mock",
     "telestar-radio-mock",
     "telnet-ftp-server-6240-mock",
@@ -12386,6 +12389,15 @@ target "hp-mpa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hp-officejet-contacts-mock" {
+  name       = "hp-officejet-contacts-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-officejet-contacts-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-officejet-contacts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hp-ovpi-2410-mock" {
   name       = "hp-ovpi-2410-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14920,6 +14932,15 @@ target "kanboard-default-credentials-mock" {
   context    = "../docker/kanboard-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kanboard-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kaseya-install-page-mock" {
+  name       = "kaseya-install-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kaseya-install-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kaseya-install-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26225,6 +26246,15 @@ target "teles-voip-default-credentials-mock" {
   context    = "../docker/teles-voip-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/teles-voip-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock" {
+  name       = "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telesquare-sdt-cs3b1-systemutil-info-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telesquare-sdt-cs3b1-systemutil-info-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

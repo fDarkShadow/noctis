@@ -1,0 +1,10 @@
+---
+- name: "telesquare-sdt-cs3b1-systemutil-info-disclosure — Telesquare SDT-CS3B1 system info"
+  hosts: telesquare_sdt_cs3b1_systemutil_info_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "telesquare-sdt-cs3b1-systemutil-info-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-systemutil-info-disclosure.yaml"
+  roles:
+    - common_docker
