@@ -1,0 +1,10 @@
+---
+- name: "rsform-com-forme-lang-file-inclusion — Joomla RSForm lang file inclusion"
+  hosts: joomla_rsform
+  gather_facts: false
+  vars:
+    cve_id: "rsform-com-forme-lang-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/rsform-com-forme-lang-file-inclusion.yaml"
+  roles:
+    - common_docker
