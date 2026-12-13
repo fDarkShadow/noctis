@@ -363,6 +363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
 
+## aproxengine-include-mock
+- aproxengine/aproxengine-v6-vulnerable-release
+
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 

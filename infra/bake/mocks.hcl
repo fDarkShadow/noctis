@@ -116,6 +116,7 @@ group "default" {
     "apoll-mock",
     "apprain-mock",
     "appweb-3008-mock",
+    "aproxengine-include-mock",
     "arbor-peakflow-4685-mock",
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
@@ -3506,6 +3507,15 @@ target "appweb-3008-mock" {
   context    = "../docker/appweb-3008-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/appweb-3008-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aproxengine-include-mock" {
+  name       = "aproxengine-include-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aproxengine-include-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aproxengine-include-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
