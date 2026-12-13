@@ -6145,6 +6145,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pixie-cms/CVE-2009-1066
 - pixie-cms/CVE-2009-1067
 
+## planet-ip-camera-mock
+- planet/planet-ip-camera-default-credentials
+
 ## planex-mock
 - planex/CVE-2017-12574
 
