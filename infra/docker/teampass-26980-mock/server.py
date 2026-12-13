@@ -3,6 +3,7 @@
 
 TP26980_MODE:
   vuln     GET <dir>/ prints the decoded query string unencoded inside the page
+  echo_title  every path has a TeamPass title and reflects the decoded query unencoded
   patched  the query string is HTML-escaped
   echo     honeypot: every path echoes the request line and the decoded query (no <title>)
 TP26980_DIR: install folder, default "" (web root); other paths answer 404 (echo answers everywhere).
@@ -33,6 +34,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parts = urlsplit(self.path)
         query = unquote(parts.query)
+        if MODE == "echo_title":
+            # hostile echo: a TeamPass <title> on every path and the query reflected everywhere
+            self._send(200, "<html><head><title>Teampass</title></head><body>%s</body></html>" % query)
+            return
         if MODE == "echo":
             # request echo: the raw request line (which may hold "teampass" in the path) and the decoded query
             self._send(200, "<html><body><pre>%s</pre>\n%s</body></html>" % (self.requestline, query))
