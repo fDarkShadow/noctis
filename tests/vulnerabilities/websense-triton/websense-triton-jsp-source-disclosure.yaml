@@ -99,7 +99,7 @@ steps:
     on_match:
       finding:
         title: "Websense Triton certificateDone.jsp source code disclosure"
-        description: "An unauthenticated request for /triton/login/pages/certificateDone.jsp with a trailing double quote returned the raw source of the JSP page (its page directive importing the Websense login classes) instead of executing it, while the same request for an absent JSP name did not return a page directive. The same flaw discloses the source of other JSP pages."
+        description: "An unauthenticated request for /triton/login/pages/certificateDone.jsp with a trailing double quote returned the raw source of the JSP page (its page directive importing the Websense login classes) instead of executing it, while the same request for an absent JSP name did not return a page directive."
         remediation: "Apply the vendor fix for Websense Triton 7.7 / 7.8.3, or filter requests containing a double quote in the path at a front-end proxy."
         confidence_delta: 0.55
         qod: 75
