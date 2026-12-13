@@ -3095,6 +3095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## inim-smartlan-mock
 - inim/inim-smartlan-http-default-credentials
 
+## inim-smartlan-telnet-mock
+- inim-smartlan/inim-smartlan-telnet-hardcoded-credentials
+
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
 

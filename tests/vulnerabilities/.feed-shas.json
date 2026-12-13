@@ -1103,6 +1103,7 @@
   "infusionsoft-gravityforms/CVE-2014-6446.yaml": "095f833324343344f8eb182f0d2fa110a33a7b56903ba9e4b09bf51bbd3c3f0a",
   "ingreslock/ingreslock-backdoor.yaml": "95edf9aff0879fbeb59e67a9253b2dcc7269c9125a472cb5b3779aa911483f6e",
   "ingress-nginx/CVE-2025-1974.yaml": "a7095c8247a310b598f44deed95b824957048f2fa91ca11206372ee4a2aae15d",
+  "inim-smartlan/inim-smartlan-telnet-hardcoded-credentials.yaml": "12cd53e6889e6f7452090bfe63bd65e0302f7553f5a7ecb592c45a08a5bb283e",
   "inim/inim-smartlan-http-default-credentials.yaml": "47f333b98f59fd2e09c35bbdd472a47c4a90f0ca779b416e7812b7ad684dfa0a",
   "innoedit/innoedit-cgi-command-execution.yaml": "7c863fb886e46df6f82b45f83309d07e64bf7477b0a8a460a3deee760d23e622",
   "instantforum/CVE-2014-9468.yaml": "662c28094fff447ba1250260508473fe98365a169a641009f130107b07d8d398",
