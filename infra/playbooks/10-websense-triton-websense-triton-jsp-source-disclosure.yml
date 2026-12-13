@@ -1,0 +1,10 @@
+---
+- name: "websense-triton-jsp-source-disclosure — Websense Triton JSP source disclosure"
+  hosts: websense_triton_jsp_source_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "websense-triton-jsp-source-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/websense-triton/websense-triton-jsp-source-disclosure.yaml"
+  roles:
+    - common_docker

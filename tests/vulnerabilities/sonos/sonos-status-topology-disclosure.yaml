@@ -1,0 +1,105 @@
+# Sonos speaker /status/topology information disclosure (no CVE)
+#
+# The web server of a Sonos ZonePlayer (TCP 1400) answers /status/topology to
+# any client with an XML list of the players of the system: names, UUIDs,
+# addresses, software versions. No credentials are needed.
+#
+# Detection (benign, read-only): GET /status/topology must answer 200 with a
+# body that starts the <ZPSupportInfo><ZonePlayers> document. QoD 75.
+#
+# Improvement over the reference check (2018/sonos/gb_sonos_info_discl_vuln.nasl):
+#   - a control request for an absent path next to it must NOT return that
+#     document, so a server answering every path alike is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/sonos/gb_sonos_info_discl_vuln.nasl (GPL-2.0-only).
+uid: 61ebbeb0-a3fd-48c2-9f5a-99c3bb676960
+name: "Sonos speaker topology information disclosure"
+description: |
+  Tests whether a Sonos speaker discloses the topology of its system to
+  unauthenticated clients. The feed requests /status/topology (on the web
+  port of the player, 1400, and on any http service) and checks for a 200
+  reply holding the ZPSupportInfo / ZonePlayers XML document that lists the
+  players with their names, identifiers and addresses. A control request for
+  an absent path in the same folder must not return that document, so a server
+  that answers every path alike is not reported.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [sonos, iot, disclosure, exposure, misconfig, unauthenticated]
+services: [http, https]
+ports: [1400]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-topo
+    action: set_var
+    var_name: topo
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: topology
+    action: http_request
+    method: GET
+    path: "/status/topology"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: topo
+
+  - id: topology-content
+    action: match
+    source: topo.body
+    pattern: "<ZPSupportInfo>\\s*<ZonePlayers>"
+    condition: "topo.status == 200"
+    store_as: topo_m
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/status/noctis-absent-{{oob_token}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "topo.status == 200 && topo_m.matched"
+    store_as: ctrl
+
+  - id: control-content
+    action: match
+    source: ctrl.body
+    pattern: "<ZPSupportInfo>"
+    condition: "topo.status == 200 && topo_m.matched"
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: report
+    action: script
+    code: "if topo.status == 200 && topo_m.matched && ctrl.status != 0 && ctrl_hit == false { \"yes\" } else { \"\" }"
+    store_as: verdict
+
+  - id: report-finding
+    action: match
+    source: verdict
+    pattern: "^yes$"
+    on_match:
+      finding:
+        title: "Sonos speaker topology information disclosure"
+        description: "An unauthenticated request for /status/topology returned the ZPSupportInfo document that lists the players of the Sonos system, while a request for an absent path next to it did not."
+        remediation: "Install the current Sonos software, keep the players on a trusted network segment, and block access to TCP 1400 from untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /status/topology returned HTTP {{topo.status}} with the ZPSupportInfo / ZonePlayers document; control for an absent path did not"
+      stop: true

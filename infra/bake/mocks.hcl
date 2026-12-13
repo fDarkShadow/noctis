@@ -909,6 +909,7 @@ group "default" {
     "genixcms-mock",
     "geoclassifieds-49475-mock",
     "geoserver-mock",
+    "geoserver-xxe-mock",
     "geovision-geohttpserver-mock",
     "geovision-login-mock",
     "geovision-psia-4176-mock",
@@ -1549,6 +1550,7 @@ group "default" {
     "mollify-mock",
     "mondosearch-mock",
     "mongodb-mock",
+    "mongodb-rest-api-mock",
     "mongodb-rest-mock",
     "mongodb-startup-log-mock",
     "mongoose-4535-mock",
@@ -2415,6 +2417,7 @@ group "default" {
     "sonicwall-sra-mock",
     "sonicwall-sslvpn-mock",
     "sonicwall-viewpoint-5169-mock",
+    "sonos-status-topology-disclosure-mock",
     "sony-network-camera-default-credentials-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
@@ -2814,6 +2817,7 @@ group "default" {
     "webnms-mock",
     "weborf-mock",
     "webpagetest-gettext-mock",
+    "websense-triton-jsp-mock",
     "websense-triton-mock",
     "webserver-4d-1521-mock",
     "webshop-hun-mock",
@@ -3123,7 +3127,6 @@ group "default" {
     "zimbra-9621-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
-    "zingiri-tickets-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
     "zkbiosecurity-tomcat-manager-mock",
@@ -11285,6 +11288,15 @@ target "geoserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geoserver-xxe-mock" {
+  name       = "geoserver-xxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geoserver-xxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geoserver-xxe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geovision-geohttpserver-mock" {
   name       = "geovision-geohttpserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17006,6 +17018,15 @@ target "mongodb-mock" {
   context    = "../docker/mongodb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mongodb-mock:${variant}"]
+}
+
+target "mongodb-rest-api-mock" {
+  name       = "mongodb-rest-api-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongodb-rest-api-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongodb-rest-api-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "mongodb-rest-mock" {
@@ -24753,6 +24774,15 @@ target "sonicwall-viewpoint-5169-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sonos-status-topology-disclosure-mock" {
+  name       = "sonos-status-topology-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sonos-status-topology-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sonos-status-topology-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sony-network-camera-default-credentials-mock" {
   name       = "sony-network-camera-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28326,6 +28356,15 @@ target "webpagetest-gettext-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "websense-triton-jsp-mock" {
+  name       = "websense-triton-jsp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websense-triton-jsp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websense-triton-jsp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "websense-triton-mock" {
   name       = "websense-triton-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31101,15 +31140,6 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
-}
-
-target "zingiri-tickets-mock" {
-  name       = "zingiri-tickets-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/zingiri-tickets-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/zingiri-tickets-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ziproxy-2350-mock" {
