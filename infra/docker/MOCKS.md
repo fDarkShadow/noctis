@@ -595,6 +595,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-machine-cgi-mock
 - avtech/avtech-machine-cgi-exposure
 
+## avtech-verifycode-mock
+- avtech/ip-camera-default-credentials
+
 ## awcm-1668-mock
 - awcm/CVE-2011-1668
 

@@ -190,6 +190,7 @@ group "default" {
     "avtech-avc787-login-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
+    "avtech-verifycode-mock",
     "awcm-1668-mock",
     "awcm-mock",
     "awstats-mock",
@@ -4632,6 +4633,15 @@ target "avtech-machine-cgi-mock" {
   context    = "../docker/avtech-machine-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avtech-machine-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avtech-verifycode-mock" {
+  name       = "avtech-verifycode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-verifycode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-verifycode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
