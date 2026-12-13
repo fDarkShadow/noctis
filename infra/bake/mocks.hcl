@@ -385,6 +385,7 @@ group "default" {
     "clipshare-ugroup-sqli-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
+    "cmscout-ibrowser-mock",
     "cmscout-mock",
     "cmsimple-2392-mock",
     "cmsms-0334-mock",
@@ -1112,6 +1113,7 @@ group "default" {
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
     "joomla-com-car-mock",
+    "joomla-com-img-controller-lfi-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contactformmaker-mock",
@@ -1769,6 +1771,7 @@ group "default" {
     "page-layout-builder-1000141-mock",
     "pagekit-8069-mock",
     "pagekit-mock",
+    "pages-pro-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
@@ -1788,6 +1791,7 @@ group "default" {
     "path-disclosure-mock",
     "payara-mock",
     "paypal-merchant-sdk-6099-mock",
+    "pbboard-admin-lfi-mock",
     "pbboard-mock",
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
@@ -1927,6 +1931,7 @@ group "default" {
     "phpwiki-mock",
     "phpwiki-pagename-xss-mock",
     "phpx-mock",
+    "phreebooks-language-lfi-mock",
     "phux-download-manager-mock",
     "pie-register-7377-mock",
     "pineapp-4067-mock",
@@ -6319,6 +6324,15 @@ target "cms-made-simple-mock" {
   context    = "../docker/cms-made-simple-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cms-made-simple-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cmscout-ibrowser-mock" {
+  name       = "cmscout-ibrowser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmscout-ibrowser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmscout-ibrowser-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12830,6 +12844,15 @@ target "joomla-com-car-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-img-controller-lfi-mock" {
+  name       = "joomla-com-img-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-img-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-img-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-videogallery-mock" {
   name       = "joomla-com-videogallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18710,6 +18733,15 @@ target "pagekit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pages-pro-mock" {
+  name       = "pages-pro-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pages-pro-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pages-pro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "paltalk-admin-bot-mock" {
   name       = "paltalk-admin-bot-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18876,6 +18908,15 @@ target "paypal-merchant-sdk-6099-mock" {
   context    = "../docker/paypal-merchant-sdk-6099-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/paypal-merchant-sdk-6099-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pbboard-admin-lfi-mock" {
+  name       = "pbboard-admin-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pbboard-admin-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pbboard-admin-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20124,6 +20165,15 @@ target "phpx-mock" {
   context    = "../docker/phpx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phreebooks-language-lfi-mock" {
+  name       = "phreebooks-language-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phreebooks-language-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phreebooks-language-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
