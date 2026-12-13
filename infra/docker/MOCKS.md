@@ -213,6 +213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
 
+## alienvault-ossim-tele-compress-mock
+- alienvault-ossim/ossim-tele-compress-traversal
+
 ## allegro-rompager-6786-mock
 - allegro-rompager/CVE-2013-6786
 
@@ -3814,6 +3817,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mozilo-mock
 - mozilo/CVE-2009-1367
+
+## mpc-hc-webserver-mock
+- mpc-hc/mpc-hc-webserver-browser-path-xss
 
 ## mqtt-mock
 - general/mqtt-anonymous

@@ -68,6 +68,7 @@ group "default" {
     "alienvault-ossim-7955-mock",
     "alienvault-ossim-geoloc-mock",
     "alienvault-ossim-mock",
+    "alienvault-ossim-tele-compress-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
     "allwebmenus-mock",
@@ -1224,6 +1225,7 @@ group "default" {
     "moxa-nport-noauth-mock",
     "mozilla-nss-sslv2-mock",
     "mozilo-mock",
+    "mpc-hc-webserver-mock",
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
@@ -3007,6 +3009,15 @@ target "alienvault-ossim-mock" {
   context    = "../docker/alienvault-ossim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alienvault-ossim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alienvault-ossim-tele-compress-mock" {
+  name       = "alienvault-ossim-tele-compress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienvault-ossim-tele-compress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienvault-ossim-tele-compress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13345,6 +13356,15 @@ target "mozilo-mock" {
   context    = "../docker/mozilo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mozilo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mpc-hc-webserver-mock" {
+  name       = "mpc-hc-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mpc-hc-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mpc-hc-webserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
