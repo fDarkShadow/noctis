@@ -5164,6 +5164,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
 
+## rompager-rom0-mock
+- allegro-rompager/rompager-rom-0-config-disclosure
+
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
 
