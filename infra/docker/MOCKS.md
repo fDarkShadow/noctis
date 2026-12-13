@@ -4089,6 +4089,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## music-daemon-mock
 - music-daemon/CVE-2004-1740
 
+## musicbox-xss-mock
+- musicbox/musicbox-index-search-xss
+
 ## muster-mock
 - muster/CVE-2011-4714
 
