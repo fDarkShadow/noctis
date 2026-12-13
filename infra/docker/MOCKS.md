@@ -7285,6 +7285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## testlink-7668-mock
 - testlink/CVE-2018-7668
 
+## testlink-sqli-mock
+- testlink/testlink-projectnodes-sqli
+
 ## textor-listrec-mock
 - textor-listrec/CVE-2001-0997
 

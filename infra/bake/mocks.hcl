@@ -2345,6 +2345,7 @@ group "default" {
     "terramaster-mock",
     "terramaster-upload-mock",
     "testlink-7668-mock",
+    "testlink-sqli-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
     "tftgallery-mock",
@@ -23826,6 +23827,15 @@ target "testlink-7668-mock" {
   context    = "../docker/testlink-7668-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/testlink-7668-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "testlink-sqli-mock" {
+  name       = "testlink-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/testlink-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/testlink-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

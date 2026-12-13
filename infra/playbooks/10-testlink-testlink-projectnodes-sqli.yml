@@ -1,0 +1,10 @@
+---
+- name: "testlink-projectnodes-sqli — TestLink gettprojectnodes.php root_node SQL injection"
+  hosts: testlink_sqli
+  gather_facts: false
+  vars:
+    cve_id: "testlink-projectnodes-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/testlink/testlink-projectnodes-sqli.yaml"
+  roles:
+    - common_docker
