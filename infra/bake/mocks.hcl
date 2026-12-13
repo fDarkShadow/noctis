@@ -1356,6 +1356,7 @@ group "default" {
     "mcshoutbox-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
+    "media-in-spot-page-lfi-mock",
     "mediahouse-statistics-server-mock",
     "mediatrix-1612-mock",
     "mediawiki-1765-mock",
@@ -14990,6 +14991,15 @@ target "measuresoft-scadapro-mock" {
   context    = "../docker/measuresoft-scadapro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/measuresoft-scadapro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "media-in-spot-page-lfi-mock" {
+  name       = "media-in-spot-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/media-in-spot-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/media-in-spot-page-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
