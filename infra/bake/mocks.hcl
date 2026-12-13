@@ -2484,6 +2484,7 @@ group "default" {
     "webtester-phpinfo-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
+    "webui-mock",
     "wedgeos-ssgimages-mock",
     "wepresent-wipg-mock",
     "whatsupgold-2531-mock",
@@ -24971,6 +24972,15 @@ target "webtrees-100006-mock" {
   context    = "../docker/webtrees-100006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtrees-100006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webui-mock" {
+  name       = "webui-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webui-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webui-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
