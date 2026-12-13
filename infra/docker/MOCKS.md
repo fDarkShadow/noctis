@@ -715,6 +715,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffalo-linkstation-mock
 - buffalo-linkstation/CVE-2025-26167
 
+## buffalo-terastation-57634-mock
+- buffalo-terastation/buffalo-terastation-sync-cgi-file-download
+
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
 
