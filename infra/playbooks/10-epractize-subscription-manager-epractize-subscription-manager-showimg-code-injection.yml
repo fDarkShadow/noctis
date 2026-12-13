@@ -1,0 +1,10 @@
+---
+- name: "epractize-subscription-manager-showimg-code-injection — EPractize showImg.php code injection"
+  hosts: epractize_showimg
+  gather_facts: false
+  vars:
+    cve_id: "epractize-subscription-manager-showimg-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/epractize-subscription-manager/epractize-subscription-manager-showimg-code-injection.yaml"
+  roles:
+    - common_docker
