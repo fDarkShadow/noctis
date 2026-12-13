@@ -1700,6 +1700,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
+    "raidenhttpd-mock",
     "raidsonic-nas-mock",
     "rails-3224-mock",
     "rails-mock",
@@ -17616,6 +17617,15 @@ target "raidenftpd-mock" {
   context    = "../docker/raidenftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/raidenftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raidenhttpd-mock" {
+  name       = "raidenhttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raidenhttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raidenhttpd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
