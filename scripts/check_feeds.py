@@ -668,6 +668,25 @@ def check_mock_entrypoint() -> list[str]:
     return errors
 
 
+def check_conflict_markers() -> list[str]:
+    """Git conflict markers committed into a feed, mock, inventory or generated file break the
+    build (the Nortel mock shipped with them on main, #7576)."""
+    errors = []
+    marker = re.compile(r"^(<<<<<<< |>>>>>>> )", re.M)
+    for top in ("tests", "infra", "scripts", "schemas"):
+        for root, _dirs, files in os.walk(os.path.join(REPO_ROOT, top)):
+            for name in files:
+                path = os.path.join(root, name)
+                try:
+                    with open(path, encoding="utf-8") as f:
+                        src = f.read()
+                except (UnicodeDecodeError, OSError):
+                    continue
+                if marker.search(src):
+                    errors.append(f"{os.path.relpath(path, REPO_ROOT)}: unresolved git merge conflict markers")
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -702,6 +721,7 @@ def main() -> int:
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
     errors.extend(check_http_tls_insecure(feed_paths()))
     errors.extend(check_mock_entrypoint())
+    errors.extend(check_conflict_markers())
     errors.extend(check_duplicate_keys(feed_paths() + common_paths() + infra_yaml_paths()))
 
     if errors:
@@ -710,7 +730,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, Python mocks start their server.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, Python mocks start their server, no merge conflict markers.")
     return 0
 
 
