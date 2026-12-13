@@ -8056,6 +8056,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tikiwiki-4602-mock
 - tikiwiki/CVE-2006-4602
 
+## tikiwiki-flv-stream-mock
+- tikiwiki/tiki-flv-stream-config-disclosure
+
 ## timelive-filedownload-mock
 - timelive/timelive-filedownload-web-config-disclosure
 
