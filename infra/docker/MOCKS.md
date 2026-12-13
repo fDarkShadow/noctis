@@ -1606,6 +1606,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## count-per-day-download-lfi-mock
 - wordpress-count-per-day/count-per-day-download-lfi
 
+## count-per-day-notes-xss-mock
+- wordpress-count-per-day/count-per-day-notes-stored-xss
+
 ## coursems-download-mock
 - coursems/coursems-download-file-path-traversal
 
@@ -4236,6 +4239,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-simplephotogallery-mock
 - joomla/joomla-simplephotogallery-uploadfile-exposure
 
+## joomla-smartformer-mock
+- joomla-smartformer/joomla-smartformer-2-4-1
+
 ## joomla-spider-faq-mock
 - joomla/joomla-spider-faq-theme-sqli
 
@@ -5301,6 +5307,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## my-dealer-cms-mock
 - my-dealer-cms/login-sqli
+
+## my-little-forum-email-xss-mock
+- my-little-forum/my-little-forum-email-xss
 
 ## myauth3-gateway-mock
 - myauth3/myauth3-gateway-pass-sqli
@@ -7218,6 +7227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2017-6361
 - qnap-qts/CVE-2023-47218
 
+## qnap-qts-qname-mock
+- qnap-qts/qnap-qts-qname-xss
+
 ## qnap-user-index-xss-mock
 - qnap-qts/user-index-sid-xss
 
@@ -7680,6 +7692,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serendipity-research-sqli-mock
 - serendipity-research/research-display-sqli
 
+## serimux-syslog-xss-mock
+- serimux/syslog-page-xss
+
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
 
@@ -8071,6 +8086,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sophos-utm-25223-mock
 - sophos-utm/CVE-2020-25223
+
+## sophos-utm-blocked-xss-mock
+- sophos-utm/sophos-utm-blocked-page-url-xss
 
 ## sophos-web-appliance-mock
 - sophos-web-appliance/CVE-2013-2641

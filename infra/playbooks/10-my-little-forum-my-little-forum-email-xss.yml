@@ -1,0 +1,10 @@
+---
+- name: "my-little-forum-email-xss — my little forum XSS"
+  hosts: mlf_grp
+  gather_facts: false
+  vars:
+    cve_id: "my-little-forum-email-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/my-little-forum/my-little-forum-email-xss.yaml"
+  roles:
+    - common_docker

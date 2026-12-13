@@ -519,6 +519,7 @@ group "default" {
     "couchdb-mock",
     "count-per-day-3434-mock",
     "count-per-day-download-lfi-mock",
+    "count-per-day-notes-xss-mock",
     "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
@@ -1366,6 +1367,7 @@ group "default" {
     "joomla-session-rce-mock",
     "joomla-simple-photo-gallery-mock",
     "joomla-simplephotogallery-mock",
+    "joomla-smartformer-mock",
     "joomla-spider-faq-mock",
     "joomla-spider-random-article-mock",
     "joomla-spider-video-player-mock",
@@ -1717,6 +1719,7 @@ group "default" {
     "muster-mock",
     "mvnforum-1183-mock",
     "my-dealer-cms-mock",
+    "my-little-forum-email-xss-mock",
     "myauth3-gateway-mock",
     "mybackup-mock",
     "mybb-1840-mock",
@@ -2340,6 +2343,7 @@ group "default" {
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
+    "qnap-qts-qname-mock",
     "qnap-user-index-xss-mock",
     "qnap-viostor-0142-mock",
     "qnap-viostor-0143-mock",
@@ -2484,6 +2488,7 @@ group "default" {
     "serendipity-2762-mock",
     "serendipity-mock",
     "serendipity-research-sqli-mock",
+    "serimux-syslog-xss-mock",
     "serva32-traversal-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
@@ -2612,6 +2617,7 @@ group "default" {
     "sony-network-camera-default-credentials-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
+    "sophos-utm-blocked-xss-mock",
     "sophos-web-appliance-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
@@ -8057,6 +8063,15 @@ target "count-per-day-download-lfi-mock" {
   context    = "../docker/count-per-day-download-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/count-per-day-download-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "count-per-day-notes-xss-mock" {
+  name       = "count-per-day-notes-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/count-per-day-notes-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/count-per-day-notes-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15645,6 +15660,15 @@ target "joomla-simplephotogallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-smartformer-mock" {
+  name       = "joomla-smartformer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-smartformer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-smartformer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-spider-faq-mock" {
   name       = "joomla-spider-faq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18780,6 +18804,15 @@ target "my-dealer-cms-mock" {
   context    = "../docker/my-dealer-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/my-dealer-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "my-little-forum-email-xss-mock" {
+  name       = "my-little-forum-email-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/my-little-forum-email-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/my-little-forum-email-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24361,6 +24394,15 @@ target "qnap-qts-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qnap-qts-qname-mock" {
+  name       = "qnap-qts-qname-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-qts-qname-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-qts-qname-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qnap-user-index-xss-mock" {
   name       = "qnap-user-index-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25649,6 +25691,15 @@ target "serendipity-research-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "serimux-syslog-xss-mock" {
+  name       = "serimux-syslog-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serimux-syslog-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serimux-syslog-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "serva32-traversal-mock" {
   name       = "serva32-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26788,6 +26839,15 @@ target "sophos-utm-25223-mock" {
   context    = "../docker/sophos-utm-25223-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-utm-25223-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sophos-utm-blocked-xss-mock" {
+  name       = "sophos-utm-blocked-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-utm-blocked-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-utm-blocked-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
