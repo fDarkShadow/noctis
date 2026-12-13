@@ -1,0 +1,10 @@
+---
+- name: "http-cookie-secure-attribute — HTTPS cookie without Secure attribute"
+  hosts: http_cookie_secure_attribute
+  gather_facts: false
+  vars:
+    cve_id: "http-cookie-secure-attribute"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-cookie-secure-attribute.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,77 @@
+# Microsoft IIS default welcome page exposure (no CVE)
+#
+# A default IIS install answers the root with one of its stock pages (IIS 4.0 option pack, "Under Construction",
+# or the IIS 7 welcome image), which discloses the web server product and shows the site was never configured.
+#
+# Detection (QoD 70, read-only): GET / must return one of the stock pages: the "Under Construction" title with the
+# "does not currently have a default page" text, the "Welcome to IIS 4.0" text with "Microsoft Windows NT 4.0 Option
+# Pack", or the IIS7 title with the welcome.png image tagged alt="IIS7". Only a page name is recorded.
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_ms_iis_default_welcome_page_info_disc_vuln.nasl (GPL-2.0-only);
+# improvements: matching is case-insensitive and the three pairs are matched on the same reply.
+uid: c11fb5df-0692-43c6-a433-c210229d57fe
+name: "Microsoft IIS default welcome page"
+description: |
+  The web server answers the root URL with one of the stock Microsoft IIS welcome pages. This reveals the product
+  (and often its generation) and shows that the site was never configured or hardened.
+
+  This check requests / and reports the exposure when the reply is HTTP 200 and carries the IIS "Under Construction"
+  page (title plus the missing-default-page text), the IIS 4.0 welcome text with the Windows NT 4.0 Option Pack
+  text, or the IIS 7 welcome page (IIS7 title plus the welcome.png image with an IIS7 alt text). Only the page
+  generation is recorded.
+cves: []
+severity: medium
+cvss: 5.0
+category: exposure
+confidence_base: 0.30
+tags: [microsoft-iis, information-disclosure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let page = "";
+      if resp.status == 200 {
+        if ereg("(?i)<title[^>]*>Under Construction</title>", b) && ereg("(?i)does not currently have a default page", b) {
+          page = "Under Construction";
+        } else if ereg("(?i)welcome to iis 4\\.0", b) && ereg("(?i)microsoft windows nt 4\\.0 option pack", b) {
+          page = "IIS 4.0 welcome";
+        } else if ereg("(?i)<title>IIS7</title>", b) && ereg("(?i)<img src=.welcome\\.png. alt=.IIS7.", b) {
+          page = "IIS 7 welcome";
+        }
+      }
+      #{ ok: page != "", page: page }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Microsoft IIS default welcome page"
+        description: "The root URL returned a stock Microsoft IIS welcome page, which discloses the web server product and shows that the site was never configured."
+        remediation: "Replace the default page with the site content (or disable the default web site) and remove the stock IIS files."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the stock IIS page: {{v.page}}"
+      stop: true

@@ -3180,6 +3180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## html5-video-player-4534-mock
 - wordpress/CVE-2014-4534
 
+## http-cookie-secure-attribute-mock
+- general/http-cookie-secure-attribute
+
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
 
@@ -3324,6 +3327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## iis-tilde-mock
 - microsoft-iis/iis-tilde-short-name-disclosure
+
+## iis-welcome-page-mock
+- microsoft-iis/iis-default-welcome-page
 
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
@@ -6602,6 +6608,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## proquiz-mock
 - proquiz/proquiz-admin-login-sqli
 
+## prowiki-id-xss-mock
+- prowiki/prowiki-id-xss
+
 ## psnews-1665-mock
 - psnews/CVE-2004-1665
 
@@ -8934,6 +8943,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-wptouch-4779-mock
 - wordpress/CVE-2010-4779
 
+## wordpress-zingiri-tickets-mock
+- wordpress-zingiri-tickets/wordpress-zingiri-tickets-log-disclosure
+
 ## workspace-one-mock
 - workspace-one/CVE-2022-22954
 
@@ -9476,6 +9488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zen-time-tracking-mock
 - zen-time-tracking/CVE-2010-1053
+
+## zend-application-ini-mock
+- zend-framework/zend-application-ini-disclosure
 
 ## zenphoto-mock
 - zenphoto/CVE-2012-0993
