@@ -4,7 +4,7 @@
 ROCKMONGO_DC_MODE:
   vuln       admin / admin logs in; the admin page needs the logged-in session
   patched    admin / admin is refused (the password was changed)
-  echo  every login is accepted: the random-credentials control suppresses the finding
+  echo       every login is accepted: the random-credentials control suppresses the finding
 """
 import os
 import secrets
