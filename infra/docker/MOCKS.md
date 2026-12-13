@@ -2421,6 +2421,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gdl-download-mock
 - gdl/gdl-download-id-sqli
 
+## gdl-sqli-mock
+- gdl/publisher-id-sqli
+
 ## ge-cimplicity-mock
 - ge-cimplicity/CVE-2013-0653
 
@@ -3199,6 +3202,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
+
+## joomla-easyfaq-sqli-mock
+- joomla/joomla-com-easyfaq-sql-injection
 
 ## joomla-eq-calendar-mock
 - joomla/CVE-2015-4654
@@ -7835,6 +7841,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xenon-sqli-mock
 - xenon/viewstory-id-sqli
+
+## xenserver-dvsc-mock
+- citrix-xenserver/citrix-xenserver-dvsc-missing-csrf
 
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
