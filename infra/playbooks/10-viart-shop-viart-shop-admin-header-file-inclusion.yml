@@ -1,0 +1,10 @@
+---
+- name: "viart-shop-admin-header-file-inclusion — ViArt Shop admin_header.php root_folder_path file inclusion"
+  hosts: viart_lfi
+  gather_facts: false
+  vars:
+    cve_id: "viart-shop-admin-header-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/viart-shop/viart-shop-admin-header-file-inclusion.yaml"
+  roles:
+    - common_docker

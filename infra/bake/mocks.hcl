@@ -1230,6 +1230,7 @@ group "default" {
     "manageengine-sdp-domain-mock",
     "manageengine-sdp-filedownload-mock",
     "manageengine-sdp-fosagent-mock",
+    "manageengine-secmgr-store-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mantisbt-12419-mock",
@@ -2283,6 +2284,7 @@ group "default" {
     "verizon-fios-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
+    "viart-shop-lfi-mock",
     "viart-shop-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
@@ -13619,6 +13621,15 @@ target "manageengine-sdp-fosagent-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-secmgr-store-mock" {
+  name       = "manageengine-secmgr-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-secmgr-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-secmgr-store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageupsnet-ftp-mock" {
   name       = "manageupsnet-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23028,6 +23039,15 @@ target "vertrigoserv-5102-mock" {
   context    = "../docker/vertrigoserv-5102-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viart-shop-lfi-mock" {
+  name       = "viart-shop-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viart-shop-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viart-shop-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
