@@ -686,6 +686,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 
+## beward-fileread-mock
+- beward/beward-ip-camera-file-disclosure
+
 ## beward-mock
 - beward/CVE-2025-34042
 
@@ -826,6 +829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## brother-mock
 - brother/CVE-2017-7588
+
+## brother-telnet-mock
+- brother/brother-telnet-default-password
 
 ## brotli-decoder-mock
 - node-brotli/CVE-2026-111497
@@ -2099,6 +2105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## emby-traversal-mock
 - emby/emby-dir-traversal-linux
 
+## emby-win-traversal-mock
+- emby/emby-swagger-ui-directory-traversal-windows
+
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
@@ -2784,6 +2793,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hikvision-default-credentials-mock
 - hikvision/hikvision-default-credentials
+
+## hisilicon-asic-traversal-mock
+- hisilicon-asic/hisilicon-asic-webserver-path-traversal
 
 ## hisilicon-encoder-mock
 - hisilicon-encoder/CVE-2020-24219
@@ -4558,6 +4570,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nagios-2214-mock
 - nagios/CVE-2013-2214
+
+## nagios-log-server-session-mock
+- nagios-log-server/nagios-log-server-session-forgery
 
 ## nagios-xi-mock
 - nagios-xi/CVE-2013-6875
@@ -7320,6 +7335,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## traq-plugin-injection-mock
 - traq/traq-admincp-plugin-code-injection
 
+## trend-micro-iwsva-mock
+- trend-micro-iwsva/default-credentials
+
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
 
@@ -8566,6 +8584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zebra-printserver-telnet-mock
 - zebra-printserver/zebra-printserver-telnet-default-password
+
+## zeeways-cms-createpdf-file-read-mock
+- zeeways-cms/zeeways-cms-createpdf-file-read
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
