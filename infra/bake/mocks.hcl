@@ -2374,6 +2374,7 @@ group "default" {
     "testlink-sqli-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
+    "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
@@ -24119,6 +24120,15 @@ target "textpattern-4737-mock" {
   context    = "../docker/textpattern-4737-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/textpattern-4737-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tftgallery-adminlangfile-lfi-mock" {
+  name       = "tftgallery-adminlangfile-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tftgallery-adminlangfile-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tftgallery-adminlangfile-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
