@@ -661,6 +661,7 @@
   "dlink-dsl/CVE-2019-15656.yaml": "35ac652178bd583f245a96a65f0ad544d02ce24ce795e5eaebbbdbcd0c74efa6",
   "dlink-dsl/dlink-dsl-320b-config-bin-disclosure.yaml": "6253070c0876273f2b88a5c56280709cd1da88b7236109bba3a3a202aab15ea0",
   "dlink-dsl/dlink-dsl-password-cgi-auth-bypass.yaml": "f5be2e8c6f87d09b0f4bc31b10e1d01114a59d7c07acbb5206faf4cd152c847a",
+  "dlink-dsl/dlink-dsl6850u-default-credentials.yaml": "8453a79a1889c1be38d418132281811d62d387e54263d526173193e142d9460d",
   "dlink-dsr/CVE-2013-5945.yaml": "0ccdf39f9ac710840787aaac0b071f645fe68c22683d11b5c1b78690caae7146",
   "dlink-dsr/dlink-dsr-default-credentials.yaml": "48caa2245cebdbcc8ad7fa4fe1b819ca5ff1fe6b63226b75ce227308a3fb60ed",
   "dlink-dwr/CVE-2018-19300.yaml": "d46c205eff39d7040bece4bb042a3ed18d48613d27b64602cb695aea5905b67f",
