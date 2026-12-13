@@ -1,0 +1,10 @@
+---
+- name: "Emby Server swagger-ui directory traversal (Windows)"
+  hosts: emby_win_traversal
+  gather_facts: false
+  vars:
+    cve_id: "emby-swagger-ui-directory-traversal-windows"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/emby/emby-swagger-ui-directory-traversal-windows.yaml"
+  roles:
+    - common_docker
