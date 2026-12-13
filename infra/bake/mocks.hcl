@@ -1028,6 +1028,7 @@ group "default" {
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
+    "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
     "http-put-delete-mock",
     "httpcombiner-mock",
@@ -12343,6 +12344,15 @@ target "html5-video-player-4534-mock" {
   context    = "../docker/html5-video-player-4534-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-cookie-httponly-attribute-mock" {
+  name       = "http-cookie-httponly-attribute-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-cookie-httponly-attribute-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-cookie-httponly-attribute-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
