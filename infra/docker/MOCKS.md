@@ -5716,6 +5716,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ssh-terrapin-mock
 - ssh-terrapin/CVE-2023-48795
 
+## star57-cgi-mock
+- star57/star57-cgi-command-execution
+
 ## statd-mock
 - nfs-utils/rpc-statd-format-string
 

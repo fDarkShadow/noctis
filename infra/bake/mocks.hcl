@@ -1831,6 +1831,7 @@ group "default" {
     "squirrelmail-3090-mock",
     "ssh-mock",
     "ssh-terrapin-mock",
+    "star57-cgi-mock",
     "statd-mock",
     "status2k-mock",
     "sths-mock",
@@ -18685,6 +18686,15 @@ target "ssh-terrapin-mock" {
   context    = "../docker/ssh-terrapin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ssh-terrapin-mock:${variant}"]
+}
+
+target "star57-cgi-mock" {
+  name       = "star57-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/star57-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/star57-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "statd-mock" {
