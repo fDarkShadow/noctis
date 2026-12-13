@@ -566,6 +566,7 @@ group "default" {
     "ea-gbook-mock",
     "easy-file-sharing-mock",
     "easycafe-mock",
+    "easyio-bacnet-injection-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "eclime-mock",
@@ -7479,6 +7480,15 @@ target "easycafe-mock" {
   context    = "../docker/easycafe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easycafe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easyio-bacnet-injection-mock" {
+  name       = "easyio-bacnet-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyio-bacnet-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyio-bacnet-injection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
