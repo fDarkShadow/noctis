@@ -4,7 +4,7 @@
 VX_MODE
   vuln      /voxlog/GET.PHP?v=base64("file=C:/windows/win.ini" | "file=C:/boot.ini") returns the Windows file
   patched   GET.PHP ignores the parameter
-  catchall  every path answers 200 with win.ini content
+  catchall  every path answers 200 with win.ini content (oben.php also carries the title, so the control request is exercised)
 """
 import base64
 import os
@@ -35,7 +35,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlsplit(self.path)
         if MODE == "catchall":
-            self._send(200, FILES["file=C:/windows/win.ini"])
+            title = "<title>voxLog Professional</title>" if u.path.endswith("oben.php") else ""
+            self._send(200, title + FILES["file=C:/windows/win.ini"])
         elif u.path == "/voxlog/oben.php":
             self._send(200, "<html><head><title>voxLog Professional</title></head></html>")
         elif u.path == "/voxlog/GET.PHP":
