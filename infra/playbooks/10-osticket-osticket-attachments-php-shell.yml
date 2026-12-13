@@ -1,0 +1,10 @@
+---
+- name: "osticket-attachments-php-shell — osTicket backdoor PHP shell"
+  hosts: osticket_backdoor
+  gather_facts: false
+  vars:
+    cve_id: "osticket-attachments-php-shell"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/osticket/osticket-attachments-php-shell.yaml"
+  roles:
+    - common_docker

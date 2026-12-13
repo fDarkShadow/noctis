@@ -1,0 +1,119 @@
+# osTicket backdoored upload folder — PHP shell planted in /attachments/
+#
+# Compromised osTicket installations carry a PHP web shell in the attachments folder, whose directory listing is
+# enabled. The shell page shows the text "PHP Shell" or a command input field.
+#
+# Detection (read-only): for the web root and the usual osTicket folders, GET <dir>/attachments/, require an
+# Apache-style listing ("[DIR]") with a link to a .php file, GET that file and look for the shell markers
+# ("PHP Shell" or the command input field named cmd). No command is sent to the shell. Control: an absent .php
+# name of the same folder must not show the markers, so a server that answers every path with the shell page
+# (or any honeypot) is not reported.
+#
+# No CVE applies, so no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/osticket_backdoored.nasl (GPL-2.0-only).
+uid: 6e6665b6-671e-42c7-8637-aa7793ebbeed
+name: "osTicket backdoor: PHP shell in the attachments folder"
+description: |
+  Tests osTicket installations (web root, /osticket, /support, /tickets and /helpdesk) for a planted PHP web
+  shell. The feed requests the attachments folder, requires a directory listing with a link to a .php file and
+  requests that file; the shell is reported when the page shows "PHP Shell" or the command input field named
+  cmd. No command is sent to it. A request for an absent .php file of the same folder is sent as a control; a
+  server that also shows the shell markers there is not reported.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [osticket, backdoor, webshell, compromised]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://osticket.com/"
+  # OpenVAS/Greenbone NASL pre2008/osticket_backdoored.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ name: "noctis" + rand_hex(6) + ".php" }
+
+  - id: init-list
+    action: set_var
+    var_name: list
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/osticket", "/support", "/tickets", "/helpdesk"]
+
+  - id: init-shell
+    action: set_var
+    var_name: shell
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: listing
+    action: http_request
+    method: GET
+    path: "{{dir}}/attachments/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: list
+
+  - id: pick
+    action: script
+    store_as: php
+    code: |
+      let b = if type_of(list.body) == "string" && list.status == 200 && list.body.contains("[DIR]") { list.body } else { "" };
+      let m = eregmatch("(?i)<A HREF=\"([^\"/?]+\\.php)\">", b);
+      if type_of(m) == "array" && m.len() > 1 { m[1] } else { "" }
+
+  - id: fetch-shell
+    action: http_request
+    method: GET
+    path: "{{dir}}/attachments/{{php}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'php != ""'
+    store_as: shell
+
+  - id: is-shell
+    action: script
+    store_as: hit
+    code: |
+      php != "" && shell.status == 200 && type_of(shell.body) == "string" && (shell.body.contains("PHP Shell") || shell.body.contains("<input type = 'text' name = 'cmd' value = '' size = '75'>"))
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/attachments/{{g.name}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "hit == true"
+    store_as: ctl
+
+  - id: report
+    action: match
+    source: shell.status
+    pattern: "^200$"
+    condition: "hit == true && ctl.status != 0 && !(type_of(ctl.body) == \"string\" && (ctl.body.contains(\"PHP Shell\") || ctl.body.contains(\"size = '75'\")))"
+    on_match:
+      finding:
+        title: "osTicket installation carries a PHP web shell"
+        description: "The osTicket attachments folder at {{dir}}/attachments/ lists a .php file ({{php}}) whose page shows the markers of a PHP web shell, while an absent .php file of the same folder does not. The installation is backdoored: anyone can run commands on the server."
+        remediation: "Take the host offline, remove the shell, rebuild the osTicket installation from a clean source, and change every password and key used on the server."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/attachments/{{php}} showed the web shell markers; an absent .php file in the same folder did not"
+      stop: true
