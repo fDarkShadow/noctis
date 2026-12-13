@@ -1,0 +1,10 @@
+---
+- name: "wordpress-crawlrate-yolink-sqli — WordPress crawlrate-tracker and yolink-search plugins SQL injection"
+  hosts: wpcy_sqli
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-crawlrate-yolink-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-crawlrate-yolink-sqli.yaml"
+  roles:
+    - common_docker
