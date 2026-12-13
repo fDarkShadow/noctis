@@ -1,0 +1,10 @@
+---
+- name: "pfsense-wizard-xml-dir-traversal — pfSense 2.2.5 and earlier wizard XML directory traversal"
+  hosts: pfsense_wizard_xml
+  gather_facts: false
+  vars:
+    cve_id: "pfsense-wizard-xml-dir-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pfsense/pfsense-wizard-xml-dir-traversal.yaml"
+  roles:
+    - common_docker

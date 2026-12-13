@@ -683,6 +683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 
+## beward-fileread-mock
+- beward/beward-ip-camera-file-disclosure
+
 ## beward-mock
 - beward/CVE-2025-34042
 
@@ -5422,6 +5425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pfsense-default-credentials-mock
 - pfsense/default-admin-credentials
 
+## pfsense-wizard-xml-mock
+- pfsense/pfsense-wizard-xml-dir-traversal
+
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
@@ -5982,6 +5988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectbutler-mock
 - projectbutler/CVE-2009-2791
 
+## projectsend-4854-mock
+- projectsend/projectsend-actions-log-export
+
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 
@@ -6184,6 +6193,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rezervi-mock
 - rezervi/CVE-2010-0983
+
+## riello-netman-204-mock
+- riello-netman/netman-204-default-credentials
 
 ## rips-scanner-mock
 - rips/CVE-2025-34126
@@ -8523,6 +8535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
+
+## yealink-servlet-login-mock
+- yealink/yealink-ip-phone-servlet-default-credentials
 
 ## yii2-mock
 - yii2/CVE-2024-58136

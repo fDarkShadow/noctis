@@ -1,0 +1,10 @@
+---
+- name: "beward-ip-camera-file-disclosure — Beward IP camera fileread file disclosure"
+  hosts: beward_file_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "beward-ip-camera-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/beward/beward-ip-camera-file-disclosure.yaml"
+  roles:
+    - common_docker

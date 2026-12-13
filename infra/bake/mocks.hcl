@@ -217,6 +217,7 @@ group "default" {
     "belkin-mock",
     "belkin-n150-webproc-mock",
     "berta-cms-mock",
+    "beward-fileread-mock",
     "beward-mock",
     "beyondtrust-mock",
     "bigforum-mock",
@@ -1748,6 +1749,7 @@ group "default" {
     "peplink-balance-mock",
     "pfile-mock",
     "pfsense-default-credentials-mock",
+    "pfsense-wizard-xml-mock",
     "pgpmail-mock",
     "phd-help-desk-mock",
     "phorum-4561-mock",
@@ -1929,6 +1931,7 @@ group "default" {
     "proftpd-mock",
     "progea-movicon-mock",
     "projectbutler-mock",
+    "projectsend-4854-mock",
     "projectsend-mock",
     "prolink-prn2001-default-mock",
     "prometheus-mock",
@@ -1990,6 +1993,7 @@ group "default" {
     "reviewpost-mock",
     "revsense-mock",
     "rezervi-mock",
+    "riello-netman-204-mock",
     "rips-scanner-mock",
     "risearch-mock",
     "ritsblog-login-sqli-mock",
@@ -2748,6 +2752,7 @@ group "default" {
     "yaws-4181-mock",
     "yaws-4495-mock",
     "yealink-mock",
+    "yealink-servlet-login-mock",
     "yii2-mock",
     "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
@@ -4734,6 +4739,15 @@ target "berta-cms-mock" {
   context    = "../docker/berta-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/berta-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beward-fileread-mock" {
+  name       = "beward-fileread-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beward-fileread-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beward-fileread-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18440,6 +18454,15 @@ target "pfsense-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pfsense-wizard-xml-mock" {
+  name       = "pfsense-wizard-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pfsense-wizard-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pfsense-wizard-xml-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pgpmail-mock" {
   name       = "pgpmail-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20058,6 +20081,15 @@ target "projectbutler-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "projectsend-4854-mock" {
+  name       = "projectsend-4854-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/projectsend-4854-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/projectsend-4854-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "projectsend-mock" {
   name       = "projectsend-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20599,6 +20631,15 @@ target "rezervi-mock" {
   context    = "../docker/rezervi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rezervi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "riello-netman-204-mock" {
+  name       = "riello-netman-204-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/riello-netman-204-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/riello-netman-204-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27389,6 +27430,15 @@ target "yealink-mock" {
   context    = "../docker/yealink-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yealink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yealink-servlet-login-mock" {
+  name       = "yealink-servlet-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yealink-servlet-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yealink-servlet-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
