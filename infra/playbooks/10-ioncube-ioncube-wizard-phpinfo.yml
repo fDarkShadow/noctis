@@ -1,0 +1,10 @@
+---
+- name: "ionCube Loader Wizard phpinfo disclosure"
+  hosts: ioncube_wizard_phpinfo
+  gather_facts: false
+  vars:
+    cve_id: "ioncube-wizard-phpinfo"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ioncube/ioncube-wizard-phpinfo.yaml"
+  roles:
+    - common_docker
