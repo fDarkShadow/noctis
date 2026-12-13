@@ -598,6 +598,7 @@ group "default" {
     "exposed-paths-mock",
     "expressionengine-mock",
     "extent-rbs-mock",
+    "extplorer-login-mock",
     "extropia-webstore-mock",
     "eyeos-3737-mock",
     "eyeos-mock",
@@ -7651,6 +7652,15 @@ target "extent-rbs-mock" {
   context    = "../docker/extent-rbs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/extent-rbs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "extplorer-login-mock" {
+  name       = "extplorer-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/extplorer-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/extplorer-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
