@@ -5128,6 +5128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-rocket-addin-mock
 - php-rocket-addin/CVE-2001-1204
 
+## php-script-directory-mock
+- php-script-directory/php-script-directory-showcats-sbcat-id-sqli
+
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
 
@@ -6811,6 +6814,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## transform-fs-2577-mock
 - transform-foundation-server/CVE-2014-2577
 
+## traq-plugin-injection-mock
+- traq/traq-admincp-plugin-code-injection
+
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
 
@@ -6972,6 +6978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
+
+## vbulletin-search-sqli-mock
+- vbulletin/search-socialgroup-sqli
 
 ## vbulletin-widget-mock
 - vbulletin/CVE-2020-17496
@@ -7205,6 +7214,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webedition-mock
 - webedition/CVE-2009-1222
+
+## weberp-xss-mock
+- weberp/weberp-accountsections-xss
 
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
@@ -7584,6 +7596,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-instasqueeze-9176-mock
 - wordpress/CVE-2014-9176
 
+## wp-ip-logger-mock
+- wordpress/ip-logger-map-details-sqli
+
 ## wp-is-human-mock
 - wordpress/is-human-code-injection
 
@@ -7595,6 +7610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-mailz-mock
 - wordpress/wordpress-mailz-wpabspath-lfi
+
+## wp-medialib-categories-mock
+- wordpress/media-library-categories-termid-sqli
 
 ## wp-mobile-pack-5337-mock
 - wordpress/CVE-2014-5337

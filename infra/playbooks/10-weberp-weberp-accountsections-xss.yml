@@ -1,0 +1,10 @@
+---
+- name: "weberp-accountsections-xss — webERP AccountSections.php reflected cross-site scripting"
+  hosts: weberp_accountsections_xss
+  gather_facts: false
+  vars:
+    cve_id: "weberp-accountsections-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/weberp/weberp-accountsections-xss.yaml"
+  roles:
+    - common_docker

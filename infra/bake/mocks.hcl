@@ -1650,6 +1650,7 @@ group "default" {
     "php-ping-mock",
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
+    "php-script-directory-mock",
     "php-support-tickets-page-mock",
     "php-version-mock",
     "phpaacms-mock",
@@ -2187,6 +2188,7 @@ group "default" {
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
     "transform-fs-2577-mock",
+    "traq-plugin-injection-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
@@ -2237,6 +2239,7 @@ group "default" {
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
     "vbulletin-forumrunner-mock",
+    "vbulletin-search-sqli-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
@@ -2313,6 +2316,7 @@ group "default" {
     "webcollab-2652-mock",
     "webdiscount-eshop-mock",
     "webedition-mock",
+    "weberp-xss-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
     "webid-4873-mock",
@@ -2437,10 +2441,12 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
     "wp-instasqueeze-9176-mock",
+    "wp-ip-logger-mock",
     "wp-is-human-mock",
     "wp-keyword-strategy-4537-mock",
     "wp-mailpoet-4725-mock",
     "wp-mailz-mock",
+    "wp-medialib-categories-mock",
     "wp-mobile-pack-5337-mock",
     "wp-nmedia-conversation-3577-mock",
     "wp-paypal-converter-mock",
@@ -17323,6 +17329,15 @@ target "php-rocket-addin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-script-directory-mock" {
+  name       = "php-script-directory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-script-directory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-script-directory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-support-tickets-page-mock" {
   name       = "php-support-tickets-page-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22119,6 +22134,15 @@ target "transform-fs-2577-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "traq-plugin-injection-mock" {
+  name       = "traq-plugin-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/traq-plugin-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/traq-plugin-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trend-micro-officescan-mock" {
   name       = "trend-micro-officescan-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22565,6 +22589,15 @@ target "vbulletin-forumrunner-mock" {
   context    = "../docker/vbulletin-forumrunner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-forumrunner-mock:${variant}"]
+}
+
+target "vbulletin-search-sqli-mock" {
+  name       = "vbulletin-search-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-search-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-search-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vbulletin-widget-mock" {
@@ -23243,6 +23276,15 @@ target "webedition-mock" {
   context    = "../docker/webedition-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webedition-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weberp-xss-mock" {
+  name       = "weberp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weberp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weberp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24361,6 +24403,15 @@ target "wp-instasqueeze-9176-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-ip-logger-mock" {
+  name       = "wp-ip-logger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ip-logger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ip-logger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-is-human-mock" {
   name       = "wp-is-human-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24394,6 +24445,15 @@ target "wp-mailz-mock" {
   context    = "../docker/wp-mailz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-mailz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-medialib-categories-mock" {
+  name       = "wp-medialib-categories-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-medialib-categories-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-medialib-categories-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
