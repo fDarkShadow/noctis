@@ -1,0 +1,10 @@
+---
+- name: "joomla-ajax-shoutbox-lastid-sqli — Joomla! AJAX Shoutbox jal_lastID SQL injection"
+  hosts: joomla_ajax_shoutbox
+  gather_facts: false
+  vars:
+    cve_id: "joomla-ajax-shoutbox-lastid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-ajax-shoutbox-lastid-sqli.yaml"
+  roles:
+    - common_docker

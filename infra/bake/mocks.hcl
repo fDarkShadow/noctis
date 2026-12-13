@@ -1029,6 +1029,7 @@ group "default" {
     "joomla-5952-mock",
     "joomla-5956-mock",
     "joomla-6939-mock",
+    "joomla-ajax-shoutbox-mock",
     "joomla-alameda-mock",
     "joomla-artforms-mock",
     "joomla-astra-mock",
@@ -11875,6 +11876,15 @@ target "joomla-6939-mock" {
   context    = "../docker/joomla-6939-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-6939-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-ajax-shoutbox-mock" {
+  name       = "joomla-ajax-shoutbox-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-ajax-shoutbox-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-ajax-shoutbox-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
