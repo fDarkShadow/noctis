@@ -1,0 +1,92 @@
+# Sambar Server — /sysadmin/dbms/dbms.htm answers 403 with the Sambar signature
+#
+# The administration area of Sambar Server is served under /sysadmin. A request for /sysadmin/dbms/dbms.htm that is
+# refused with a 403 page naming Sambar shows that the administration pages are installed on the server (they are
+# normally reachable by their default accounts, see the Sambar default account feed).
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests).
+#   1. Control: GET /sysadmin/<random>/<random>.htm must NOT answer 403 with the Sambar signature, so a server that
+#      refuses every path the same way is discarded; an unanswered control stops the test.
+#   2. GET /sysadmin/dbms/dbms.htm must answer 403 and carry "Sambar" (case-insensitive) in the Server header or the
+#      body.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/sambar_sysadmin.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-path control, and the signature is also looked for in the Server header.
+uid: 6df714ab-ca41-44f1-a6d3-7787c6f7d61c
+name: "Sambar Server sysadmin area present"
+description: |
+  Detects the administration area of Sambar Server.
+
+  The test first requests a random path under /sysadmin/ as a control, then requests /sysadmin/dbms/dbms.htm. The
+  finding is reported when only the second reply is a 403 refusal that names Sambar in the Server header or in the
+  page, which shows that the sysadmin pages are installed.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [sambar, admin-interface]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL pre2008/sambar_sysadmin.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/sysadmin/{{g.w}}/{{g.w}}.htm"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/sysadmin/dbms/dbms.htm"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0 && hit.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        let s = if type_of(r.headers["server"]) == "string" { r.headers["server"] } else { "" };
+        r.status == 403 && (ereg("[sS][aA][mM][bB][aA][rR]", b) || ereg("[sS][aA][mM][bB][aA][rR]", s))
+      };
+      #{ ok: has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Sambar Server sysadmin area present"
+        description: "/sysadmin/dbms/dbms.htm was refused with a 403 page naming Sambar, which shows that the Sambar administration pages are installed, while a random path under /sysadmin/ was not."
+        remediation: "Remove the /sysadmin pages from internet-facing Sambar servers, change the default administrator accounts, and restrict the administration area to trusted hosts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /sysadmin/dbms/dbms.htm on port {{port}} returned 403 naming Sambar; a random path under /sysadmin/ did not"
+      stop: true
