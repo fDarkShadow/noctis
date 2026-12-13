@@ -967,6 +967,7 @@ group "default" {
     "invohost-mock",
     "ion-p-mock",
     "ioserver-4680-mock",
+    "ip-video-camera-server-mock",
     "ipb-1578-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
@@ -11345,6 +11346,15 @@ target "ioserver-4680-mock" {
   context    = "../docker/ioserver-4680-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ioserver-4680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ip-video-camera-server-mock" {
+  name       = "ip-video-camera-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ip-video-camera-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ip-video-camera-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
