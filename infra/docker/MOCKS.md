@@ -9131,6 +9131,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
 
+## wp-universal-post-manager-mock
+- wordpress/wordpress-universal-post-manager-number-xss
+
 ## wp-upm-polls-mock
 - wordpress/upm-polls-qid-sqli
 
