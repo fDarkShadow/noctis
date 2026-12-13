@@ -1,0 +1,10 @@
+---
+- name: "phd-help-desk-login-sqli — PHD Help Desk login.php SQL injection"
+  hosts: phd_help_desk
+  gather_facts: false
+  vars:
+    cve_id: "phd-help-desk-login-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phd-help-desk/phd-help-desk-login-sqli.yaml"
+  roles:
+    - common_docker

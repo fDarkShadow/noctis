@@ -474,6 +474,7 @@ group "default" {
     "deepofix-mock",
     "delegate-mock",
     "dell-equallogic-mock",
+    "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
     "dell-omsa-6272-mock",
     "deluxebb-mock",
@@ -1652,6 +1653,7 @@ group "default" {
     "pfile-mock",
     "pfsense-default-credentials-mock",
     "pgpmail-mock",
+    "phd-help-desk-mock",
     "phorum-4561-mock",
     "photopost-mock",
     "php-17082-mock",
@@ -6885,6 +6887,15 @@ target "dell-equallogic-mock" {
   context    = "../docker/dell-equallogic-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dell-equallogic-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dell-kvm-default-credentials-mock" {
+  name       = "dell-kvm-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-kvm-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-kvm-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17421,6 +17432,15 @@ target "pgpmail-mock" {
   context    = "../docker/pgpmail-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pgpmail-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phd-help-desk-mock" {
+  name       = "phd-help-desk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phd-help-desk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phd-help-desk-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1473,6 +1473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-equallogic-mock
 - dell-equallogic/CVE-2013-3304
 
+## dell-kvm-default-credentials-mock
+- dell-kvm/default-credentials
+
 ## dell-laser-mfp-15748-mock
 - dell-laser-mfp/CVE-2018-15748
 
@@ -5132,6 +5135,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
+
+## phd-help-desk-mock
+- phd-help-desk/phd-help-desk-login-sqli
 
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
