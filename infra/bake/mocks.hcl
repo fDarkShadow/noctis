@@ -218,6 +218,7 @@ group "default" {
     "breach-3587-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
+    "brickcom-camera-mock",
     "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
@@ -769,6 +770,7 @@ group "default" {
     "hfs-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
+    "hikvision-default-credentials-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "home-assistant-mock",
@@ -856,6 +858,7 @@ group "default" {
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
+    "intellio-visus-mock",
     "interactive-story-mock",
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
@@ -4318,6 +4321,15 @@ target "brewthology-mock" {
   context    = "../docker/brewthology-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brewthology-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brickcom-camera-mock" {
+  name       = "brickcom-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brickcom-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brickcom-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9256,6 +9268,15 @@ target "hikvision-7921-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hikvision-default-credentials-mock" {
+  name       = "hikvision-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hikvision-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hikvision-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hisilicon-encoder-mock" {
   name       = "hisilicon-encoder-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10029,6 +10050,15 @@ target "intelbras-wrn-mock" {
   context    = "../docker/intelbras-wrn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-wrn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intellio-visus-mock" {
+  name       = "intellio-visus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intellio-visus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intellio-visus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
