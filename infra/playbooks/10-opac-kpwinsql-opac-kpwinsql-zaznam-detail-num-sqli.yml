@@ -1,0 +1,10 @@
+---
+- name: "OPAC KpwinSQL zaznam.php detail_num SQL injection"
+  hosts: opac_kpwinsql_sqli
+  gather_facts: false
+  vars:
+    cve_id: "opac-kpwinsql-zaznam-detail-num-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli.yaml"
+  roles:
+    - common_docker

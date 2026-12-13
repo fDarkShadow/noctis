@@ -676,6 +676,7 @@ group "default" {
     "elite-bulletin-board-mock",
     "elitecms-mock",
     "elog-mock",
+    "emby-traversal-mock",
     "emc-cta-mock",
     "emo-realty-manager-mock",
     "emule-mock",
@@ -1608,6 +1609,7 @@ group "default" {
     "oneorzero-mock",
     "online-grades-mock",
     "op5-monitor-mock",
+    "opac-kpwinsql-zaznam-mock",
     "open-audit-list-xss-mock",
     "open-ftpd-mock",
     "open-realty-mock",
@@ -1914,6 +1916,7 @@ group "default" {
     "powerup-html-mock",
     "ppim-mock",
     "pppblog-search-xss-mock",
+    "pqi-air-pen-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "preprojects-sqli-mock",
@@ -1927,6 +1930,7 @@ group "default" {
     "proftpd-mock",
     "progea-movicon-mock",
     "projectbutler-mock",
+    "projectsend-4854-mock",
     "projectsend-mock",
     "prolink-prn2001-default-mock",
     "prometheus-mock",
@@ -2040,6 +2044,7 @@ group "default" {
     "seagate-personal-cloud-18263-mock",
     "seagull-mock",
     "searchblox-3597-mock",
+    "securitydbdata-xml-disclosure-mock",
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
@@ -2284,6 +2289,7 @@ group "default" {
     "telestar-radio-mock",
     "telnet-ftp-server-6240-mock",
     "telnet-mock",
+    "telpho10-backup-mock",
     "tematres-mock",
     "tembria-3684-mock",
     "terramaster-13329-mock",
@@ -8845,6 +8851,15 @@ target "elog-mock" {
   context    = "../docker/elog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "emby-traversal-mock" {
+  name       = "emby-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/emby-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/emby-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17179,6 +17194,15 @@ target "op5-monitor-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opac-kpwinsql-zaznam-mock" {
+  name       = "opac-kpwinsql-zaznam-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opac-kpwinsql-zaznam-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opac-kpwinsql-zaznam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "open-audit-list-xss-mock" {
   name       = "open-audit-list-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19923,6 +19947,15 @@ target "pppblog-search-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pqi-air-pen-mock" {
+  name       = "pqi-air-pen-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pqi-air-pen-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pqi-air-pen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pragmamx-2452-mock" {
   name       = "pragmamx-2452-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20032,6 +20065,15 @@ target "projectbutler-mock" {
   context    = "../docker/projectbutler-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/projectbutler-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "projectsend-4854-mock" {
+  name       = "projectsend-4854-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/projectsend-4854-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/projectsend-4854-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21040,6 +21082,15 @@ target "searchblox-3597-mock" {
   context    = "../docker/searchblox-3597-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/searchblox-3597-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "securitydbdata-xml-disclosure-mock" {
+  name       = "securitydbdata-xml-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/securitydbdata-xml-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/securitydbdata-xml-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23219,6 +23270,15 @@ target "telnet-mock" {
   context    = "../docker/telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telnet-mock:${variant}"]
+}
+
+target "telpho10-backup-mock" {
+  name       = "telpho10-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telpho10-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telpho10-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "tematres-mock" {
