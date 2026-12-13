@@ -1,0 +1,10 @@
+---
+- name: "foto-id-categoria-sqli — Joomla com_foto id_categoria SQL injection"
+  hosts: joomla_foto
+  gather_facts: false
+  vars:
+    cve_id: "foto-id-categoria-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/foto-id-categoria-sqli.yaml"
+  roles:
+    - common_docker
