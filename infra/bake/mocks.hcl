@@ -1113,6 +1113,7 @@ group "default" {
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "ilohamail-lang-mock",
+    "ilohamail-session-arbitrary-file-access-mock",
     "image-hosting-dpi-mock",
     "imageview-admin-page-lfi-mock",
     "imap-mock",
@@ -13183,6 +13184,15 @@ target "ilohamail-lang-mock" {
   context    = "../docker/ilohamail-lang-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ilohamail-lang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ilohamail-session-arbitrary-file-access-mock" {
+  name       = "ilohamail-session-arbitrary-file-access-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilohamail-session-arbitrary-file-access-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilohamail-session-arbitrary-file-access-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
