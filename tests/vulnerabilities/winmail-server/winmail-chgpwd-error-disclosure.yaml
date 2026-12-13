@@ -1,0 +1,102 @@
+# Winmail Server admin scripts disclose a PHP error with the installation path (no CVE)
+#
+# The administration scripts chgpwd.php, domain.php and user.php of Winmail Mail Server, called without a session, die
+# with a PHP fatal error ("Call to a member function on a non-object in ...") that names the script and the server path.
+#
+# Detection (QoD 70, read-only GET requests, /admin and the usual script folders):
+#   GET <dir>/chgpwd.php must answer with a body that holds "Call to a member function on a non-object in", "Fatal error",
+#   "Winmail", "admin" and "chgpwd.php". Control: GET <dir>/<random name>.php must not hold that error text.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/winmail_mail_server_information_disclosure.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.16042); improvement: nonexistent-script control.
+uid: 2e49d00d-b40b-48ef-a169-f93dddc59707
+name: "Winmail Server administration script discloses a PHP error with the installation path"
+description: |
+  The administration script chgpwd.php of Winmail Mail Server, requested without a session, ends with a PHP fatal
+  error that names the script and the path of the installation, which helps an attacker plan further attacks.
+
+  The test requests chgpwd.php in /admin and in the usual script folders, and reports the finding when the reply holds
+  the fatal error text together with the Winmail name and the script path. A request for a random PHP name in the same
+  folder must not hold that error text.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [winmail, mail-server, php, information-disclosure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.magicwinmail.net/"
+  # OpenVAS/Greenbone NASL pre2008/winmail_mail_server_information_disclosure.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/admin", "", "/cgi-bin", "/scripts"]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: fetch
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/chgpwd.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: pat
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let hit = stridx(b, "Call to a member function on a non-object in") >= 0 && stridx(b, "Fatal error") >= 0 && stridx(b, "Winmail") >= 0 && stridx(b, "admin") >= 0 && stridx(b, "chgpwd.php") >= 0;
+      #{ hit: hit }
+    store_as: pt
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{g.rnd}}.php"
+    condition: "pt.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: c
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      #{ ok: pt.hit && c.status > 0 && stridx(cb, "Call to a member function on a non-object in") < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Winmail Server administration script discloses a PHP error with the installation path"
+        description: "chgpwd.php returned a PHP fatal error naming Winmail and the script path, while a random PHP name in the same folder did not."
+        remediation: "Upgrade Winmail Server, turn off PHP error display and restrict access to the administration scripts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/chgpwd.php on port {{port}} returned a Winmail PHP fatal error"
+      stop: true

@@ -1,0 +1,86 @@
+# Synchrologic Email Accelerator administration page reachable without authentication
+#
+# Synchrologic Email Accelerator (an ASP-based mobile e-mail synchronisation server) serves its administration pages
+# under /en/admin/. The account aggregation page /en/admin/aggregate.asp answers a client without any login and
+# discloses the user accounts handled by the server.
+#
+# Detection (QoD 75, read-only): GET /en/admin/aggregate.asp and require HTTP 200 and the admin stylesheet reference
+# "/css/rsg_admin_nav.css" that the product's admin pages include. A control request for an absent random page in the
+# same directory must not return that reference, so a server that answers every request with the same page is not
+# reported. Nothing is written; none of the page content is copied into the finding.
+#
+# Source: Greenbone/OpenVAS NASL pre2008/synchrologic_detect.nasl (OID 1.3.6.1.4.1.25623.1.0.11657, GPL-2.0-only).
+# No CVE is assigned. Difference: status 200 is required and the absent-page control is added; the NASL's ASP
+# capability pre-check is not needed because the page itself is requested.
+uid: 01649de2-fc0f-471a-8fec-028cab46528e
+name: "Synchrologic Email Accelerator administration page exposed"
+description: |
+  Synchrologic Email Accelerator serves its administration pages without authentication, and the account aggregation
+  page discloses information about the user accounts handled by the server.
+
+  The test requests /en/admin/aggregate.asp and reports the finding when the page answers 200 and includes the
+  product's administration stylesheet (/css/rsg_admin_nav.css). A request for an absent page in the same directory
+  must not return it, so a server that answers every request with the same content is not reported. Nothing is
+  written and the page content is not copied into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [synchrologic, email-accelerator, asp, exposure, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: pre2008/synchrologic_detect.nasl
+
+steps:
+  - id: build
+    action: script
+    store_as: rnd
+    code: |
+      #{ tok: rand_hex(8) }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "/en/admin/aggregate.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/en/admin/noctis-{{rnd.tok}}.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "page.status == 200 && stridx(page.body, \"/css/rsg_admin_nav.css\") >= 0"
+    store_as: ctl
+
+  - id: report
+    action: match
+    source: page.body
+    pattern: "/css/rsg_admin_nav\\.css"
+    condition: "page.status == 200 && !(ctl.status == 200 && stridx(ctl.body, \"/css/rsg_admin_nav.css\") >= 0)"
+    on_match:
+      finding:
+        title: "Synchrologic Email Accelerator administration page exposed"
+        description: "/en/admin/aggregate.asp on port {{port}} answered 200 with the product's administration page without authentication, while an absent page in the same directory did not, so the account information handled by the server is exposed."
+        remediation: "Restrict /en/admin/ to administrators (authentication or network ACL) and upgrade or replace the unsupported product."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /en/admin/aggregate.asp returned the Email Accelerator administration page"
+      stop: true

@@ -6205,6 +6205,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-address-book-mock
 - php-address-book/CVE-2009-2608
 
+## php-apc-info-mock
+- php-apc/apc-info-page-accessible
+
 ## php-bible-search-mock
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
@@ -7447,6 +7450,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## silex-usb-web-mock
 - silex-usb/silex-usb-web-default-credentials
 
+## silverstream-dirlisting-mock
+- silverstream/silverstream-directory-listing
+
 ## silverstream-meta-tables-mock
 - silverstream/database-structure-disclosure
 
@@ -7994,6 +8000,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symphony-retrieve-password-mock
 - symphony/symphony-retrieve-password-email-xss
 
+## synchrologic-email-accelerator-admin-exposed-mock
+- synchrologic/synchrologic-email-accelerator-admin-exposed
+
 ## syncrify-mock
 - syncrify/syncrify-security-bypass-version
 
@@ -8511,6 +8520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
+
+## uebimiau-session-listing-mock
+- uebimiau/uebimiau-session-directory-listing
 
 ## uhttp-traversal-mock
 - uhttp/uhttp-directory-traversal
@@ -9100,6 +9112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
+
+## winmail-server-mock
+- winmail-server/winmail-chgpwd-error-disclosure
 
 ## winsatan-ftp-mock
 - winsatan/winsatan-backdoor-ftp-login

@@ -2008,6 +2008,7 @@ group "default" {
     "php-17082-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
+    "php-apc-info-mock",
     "php-bible-search-mock",
     "php-booking-calendar-5045-mock",
     "php-calendar-mock",
@@ -2406,6 +2407,7 @@ group "default" {
     "siestta-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
+    "silverstream-dirlisting-mock",
     "silverstream-meta-tables-mock",
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
@@ -2583,6 +2585,7 @@ group "default" {
     "symantec-web-gateway-mock",
     "symantec-web-security-mock",
     "symphony-retrieve-password-mock",
+    "synchrologic-email-accelerator-admin-exposed-mock",
     "syncrify-mock",
     "syndeocms-scroll-mock",
     "synology-4656-mock",
@@ -2750,6 +2753,7 @@ group "default" {
     "ubiquiti-unifi-video-default-mock",
     "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
+    "uebimiau-session-listing-mock",
     "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
@@ -2942,6 +2946,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "winmail-server-mock",
     "winsatan-ftp-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
@@ -21214,6 +21219,15 @@ target "php-address-book-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-apc-info-mock" {
+  name       = "php-apc-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-apc-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-apc-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-bible-search-mock" {
   name       = "php-bible-search-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24771,6 +24785,15 @@ target "silex-usb-web-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "silverstream-dirlisting-mock" {
+  name       = "silverstream-dirlisting-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silverstream-dirlisting-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silverstream-dirlisting-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "silverstream-meta-tables-mock" {
   name       = "silverstream-meta-tables-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26351,6 +26374,15 @@ target "symphony-retrieve-password-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "synchrologic-email-accelerator-admin-exposed-mock" {
+  name       = "synchrologic-email-accelerator-admin-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/synchrologic-email-accelerator-admin-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/synchrologic-email-accelerator-admin-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "syncrify-mock" {
   name       = "syncrify-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27846,6 +27878,15 @@ target "uebimiau-mock" {
   context    = "../docker/uebimiau-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uebimiau-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uebimiau-session-listing-mock" {
+  name       = "uebimiau-session-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uebimiau-session-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uebimiau-session-listing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29566,6 +29607,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "winmail-server-mock" {
+  name       = "winmail-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winmail-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winmail-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
