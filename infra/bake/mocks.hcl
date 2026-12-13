@@ -2004,6 +2004,7 @@ group "default" {
     "tikiwiki-4602-mock",
     "timthumb-mock",
     "tinx-cms-mock",
+    "tiny-http-server-mock",
     "tinybb-mock",
     "tinyweb-mock",
     "tls-crime-mock",
@@ -20305,6 +20306,15 @@ target "tinx-cms-mock" {
   context    = "../docker/tinx-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tinx-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tiny-http-server-mock" {
+  name       = "tiny-http-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tiny-http-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tiny-http-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
