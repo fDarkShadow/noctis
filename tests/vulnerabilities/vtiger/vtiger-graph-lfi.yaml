@@ -15,8 +15,7 @@ name: "vtiger CRM graph.php current_language local file inclusion"
 description: |
   Tests vtiger CRM 5.4.0 and earlier for the local file inclusion in graph.php, which includes the file named by the current_language parameter (a trailing %00 cuts the file extension).
 
-  The feed requests /graph.php under the web root, then /vtigercrm, then /vtigerCRM, then /crm with current_language set to ../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../etc/passwd and, when no passwd content comes back, ../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../windows/win.ini. The content of the file in the reply confirms
-  the read. A control request for an absent random file through the same parameter must not return any of these files, so a server that serves the same
+  The feed requests /graph.php under the web root, then /vtigercrm, then /vtigerCRM, then /crm with current_language set to a long run of ../ sequences before etc/passwd and, when no passwd content comes back, ../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../windows/win.ini. The content of the file in the reply confirms the read. A control request for an absent random file through the same parameter must not return any of these files, so a server that serves the same
   content on every request is not reported. Only world-readable system files are read.
 cves: []
 severity: high
@@ -156,7 +155,7 @@ steps:
     on_match:
       finding:
         title: "vtiger CRM graph.php current_language local file inclusion"
-        description: "A request to /graph.php with current_language set to ../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../etc/passwd returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw reads any other file the web server user can read."
+        description: "A request to /graph.php with current_language set to a long run of ../ sequences before etc/passwd returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw reads any other file the web server user can read."
         remediation: "Update vtiger CRM to a version that validates the current_language parameter, or restrict access to graph.php."
         confidence_delta: 0.45
         qod: 75
@@ -171,7 +170,7 @@ steps:
     on_match:
       finding:
         title: "vtiger CRM graph.php current_language local file inclusion"
-        description: "A request to /graph.php with current_language set to ../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../../windows/win.ini returned that file's content, while the same request for an absent file did not. The same flaw reads any other file the web server user can read."
+        description: "A request to /graph.php with current_language set to a long run of ../ sequences before windows/win.ini returned that file's content, while the same request for an absent file did not. The same flaw reads any other file the web server user can read."
         remediation: "Update vtiger CRM to a version that validates the current_language parameter, or restrict access to graph.php."
         confidence_delta: 0.45
         qod: 75
