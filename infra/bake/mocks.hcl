@@ -984,6 +984,7 @@ group "default" {
     "infusionsoft-gravityforms-mock",
     "ingreslock-mock",
     "ingress-nginx-mock",
+    "inim-smartlan-telnet-mock",
     "innoedit-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
@@ -11615,6 +11616,14 @@ target "ingress-nginx-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ingress-nginx-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "inim-smartlan-telnet-mock" {
+  name       = "inim-smartlan-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inim-smartlan-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inim-smartlan-telnet-mock:${variant}"]
 }
 
 target "innoedit-mock" {

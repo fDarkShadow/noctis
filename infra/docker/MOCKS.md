@@ -3074,6 +3074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
 
+## inim-smartlan-telnet-mock
+- inim-smartlan/inim-smartlan-telnet-hardcoded-credentials
+
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
 
