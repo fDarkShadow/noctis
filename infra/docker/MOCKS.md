@@ -5650,6 +5650,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - samsung-syncthru/CVE-2018-14904
 - samsung-syncthru/CVE-2018-14908
 
+## sandbox-admin-lfi-mock
+- sandbox/sandbox-admin-lfi
+
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
 
