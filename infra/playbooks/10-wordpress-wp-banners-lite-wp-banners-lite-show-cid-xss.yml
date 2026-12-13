@@ -1,0 +1,10 @@
+---
+- name: "wp-banners-lite-show-cid-xss — WordPress WP Banners Lite XSS"
+  hosts: wpblite_grp
+  gather_facts: false
+  vars:
+    cve_id: "wp-banners-lite-show-cid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss.yaml"
+  roles:
+    - common_docker
