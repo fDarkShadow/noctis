@@ -2078,6 +2078,7 @@ group "default" {
     "poptop-pptpd-mock",
     "portainer-mock",
     "portainer-noauth-mock",
+    "portix-print-page-lfi-mock",
     "posh-mock",
     "postgres-mock",
     "postgresql-trust-mock",
@@ -21642,6 +21643,15 @@ target "portainer-noauth-mock" {
   context    = "../docker/portainer-noauth-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/portainer-noauth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "portix-print-page-lfi-mock" {
+  name       = "portix-print-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/portix-print-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/portix-print-page-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
