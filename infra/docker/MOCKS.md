@@ -8527,6 +8527,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## yealink-mock
 - yealink/yealink-sip-t38g-default-credentials
 
+## yealink-servlet-login-mock
+- yealink/yealink-ip-phone-servlet-default-credentials
+
 ## yii2-mock
 - yii2/CVE-2024-58136
 

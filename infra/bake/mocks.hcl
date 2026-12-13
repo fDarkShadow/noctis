@@ -2749,6 +2749,7 @@ group "default" {
     "yaws-4181-mock",
     "yaws-4495-mock",
     "yealink-mock",
+    "yealink-servlet-login-mock",
     "yii2-mock",
     "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
@@ -27399,6 +27400,15 @@ target "yealink-mock" {
   context    = "../docker/yealink-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/yealink-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "yealink-servlet-login-mock" {
+  name       = "yealink-servlet-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/yealink-servlet-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/yealink-servlet-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
