@@ -1883,6 +1883,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
 
+## everfocus-lfi-mock
+- everfocus/directory-traversal
+
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
 
