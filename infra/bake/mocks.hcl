@@ -1829,6 +1829,7 @@ group "default" {
     "phpauctions-sqli-mock",
     "phpbazar-mock",
     "phpbb-mypage-mock",
+    "phpbugtracker-bug-sqli-mock",
     "phpcdb-mock",
     "phpcms-mock",
     "phpcommunity2-mock",
@@ -19211,6 +19212,15 @@ target "phpbb-mypage-mock" {
   context    = "../docker/phpbb-mypage-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpbb-mypage-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpbugtracker-bug-sqli-mock" {
+  name       = "phpbugtracker-bug-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpbugtracker-bug-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpbugtracker-bug-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

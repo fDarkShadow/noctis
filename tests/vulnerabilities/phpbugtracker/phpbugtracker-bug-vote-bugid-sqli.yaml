@@ -1,0 +1,92 @@
+# phpBugTracker bug.php bugid parameter SQL injection (no CVE)
+#
+# bug.php (op=vote) puts the bugid parameter into an SQL statement, so a lone quote prints the database layer's
+# "DB Error: syntax error" page (or the MySQL "server version for" hint).
+#
+# Detection (QoD 70), under the web root, /phpbt, /phpbugtracker and /bugs:
+#   1. Control: bugid=1 must answer without a database error.
+#   2. bugid=1' must print "DB Error: syntax error" or "MySQL server version for" (the NVT's check).
+# Only reads.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/phpbugtracker_bug_sql.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.15751); improvement: plain-id control (the NVT would flag a page that always prints
+# the error).
+uid: c930421b-4270-4fde-ac86-5f1d01e74841
+name: "phpBugTracker bug.php bugid parameter SQL injection"
+description: |
+  The vote operation of phpBugTracker's bug.php inserts the bugid parameter into an SQL statement without
+  sanitising it.
+
+  This check requests bug.php?op=vote under the web root, /phpbt, /phpbugtracker and /bugs with a plain bugid, then
+  with a lone quote, and reports the application when only the quote produces a database syntax error. The requests
+  only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [phpbugtracker, php, mysql, sqli]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL pre2008/phpbugtracker_bug_sql.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: adir
+      over: ["", "/phpbt", "/phpbugtracker", "/bugs"]
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/bug.php?op=vote&bugid=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/bug.php?op=vote&bugid=1%27"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status > 0 && ctl.status < 500'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ib = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let err = |b| stridx(b, "DB Error: syntax error") >= 0 || stridx(b, "MySQL server version for") >= 0;
+      #{ ok: ctl.status > 0 && ctl.status < 500 && inj.status > 0 && !err.call(cb) && err.call(ib) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "phpBugTracker bug.php bugid parameter SQL injection"
+        description: "The bugid parameter of bug.php?op=vote produced a database syntax error for a lone quote, while a numeric value did not: the value reaches an SQL statement unsanitised."
+        remediation: "Upgrade phpBugTracker to a release that casts bugid to an integer, or remove the application."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{adir}}/bug.php?op=vote&bugid=1' returned a database syntax error; bugid=1 did not"
+      stop: true
