@@ -5249,6 +5249,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## samsung-syncthru-mock
 - samsung-syncthru/CVE-2018-14904
+- samsung-syncthru/CVE-2018-14908
 
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
