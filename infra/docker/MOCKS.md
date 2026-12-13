@@ -8501,6 +8501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zebra-printserver-default-credentials-mock
 - zebra-printserver/zebra-printserver-default-credentials
 
+## zebra-printserver-telnet-mock
+- zebra-printserver/zebra-printserver-telnet-default-password
+
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
 - zen-cart/CVE-2009-4321
