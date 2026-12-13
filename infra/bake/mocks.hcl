@@ -1120,6 +1120,7 @@ group "default" {
     "jung-smart-visu-traversal-mock",
     "juniper-junos-mock",
     "juniper-screenos-mock",
+    "junos-space-default-credentials-mock",
     "jupyter-mock",
     "justvisual-mock",
     "jv2-folder-gallery-mock",
@@ -12743,6 +12744,15 @@ target "juniper-screenos-mock" {
   context    = "../docker/juniper-screenos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/juniper-screenos-mock:${variant}"]
+}
+
+target "junos-space-default-credentials-mock" {
+  name       = "junos-space-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/junos-space-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/junos-space-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "jupyter-mock" {
