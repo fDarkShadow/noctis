@@ -10008,6 +10008,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - zeuscart/CVE-2009-4940
 - zeuscart/CVE-2015-2184
 
+## zeuscart-post-body-xss-mock
+- zeuscart/zeuscart-post-body-xss
+
 ## zeuscms-mock
 - zeuscms/CVE-2010-0680
 - zeuscms/CVE-2010-0681

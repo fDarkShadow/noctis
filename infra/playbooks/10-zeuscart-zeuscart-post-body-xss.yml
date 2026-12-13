@@ -1,0 +1,10 @@
+---
+- name: "zeuscart-post-body-xss — ZeusCart POST XSS"
+  hosts: zeuscart_post_body_xss
+  gather_facts: false
+  vars:
+    cve_id: "zeuscart-post-body-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zeuscart/zeuscart-post-body-xss.yaml"
+  roles:
+    - common_docker
