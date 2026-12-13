@@ -3,7 +3,7 @@
 # apply.cgi of the Linksys EA2700 router firmware up to 1.0.12.128947 serves the file named by the next_page
 # parameter of a gozila_cgi request, without any login, so any file of the device can be read.
 #
-# Detection (QoD 75, read-only): GET / must carry the product name EA2700 in its response headers; then POST
+# Detection (QoD 75, read-only): GET / must carry the product name EA2700 in its reply; then POST
 # /apply.cgi with submit_button=Wireless_Basic&change_action=gozila_cgi&next_page=/etc/passwd must return a
 # passwd line (root:...:0:0), while the same request for a random non-existent file name returns none.
 #
@@ -17,7 +17,7 @@ description: |
   next_page parameter of a gozila_cgi request without requiring a login, which discloses any file of the
   device.
 
-  This check first confirms the product name EA2700 in the response headers of the web interface, then posts
+  This check first confirms the product name EA2700 in the reply of the web interface, then posts
   a gozila_cgi request for /etc/passwd and reports the issue when the reply holds a passwd line while a
   request for a random non-existent file holds none. Nothing is written to the target.
 cves: []
