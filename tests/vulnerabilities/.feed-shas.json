@@ -2492,6 +2492,7 @@
   "teamcity/CVE-2024-27199.yaml": "94889c2af5b0d83e691d5721d3103b34893ee613b8304688932905ef0c4e74ff",
   "teampass/CVE-2014-3772.yaml": "fc4f649ff6587e8d2c4ce24ba5d7fc39898622a98159e6365940956b4b5d5a0f",
   "teampass/CVE-2022-26980.yaml": "c89e74b59b17defa1a2b9973f389b1446a123cacbaefb97951beb59fc9ee0dfc",
+  "teampass/teampass-default-admin-credentials.yaml": "845113d3aa48d2a1a095d32d15cb8ae4b4721b3e28cf54f7e4af9411c3f403fb",
   "techboard-syac/backdoor-7339.yaml": "b64ffec76dedce8097abd1d1e953a806489143b8180e272404a3a68c97ad512a",
   "tecomat-foxtrot/tecomat-foxtrot-default-credentials.yaml": "c415bcc76e5e4a43cece9f543199c9063fe7dfd1bedac88de383bcb2806a6fcf",
   "teekai-tracking-online/CVE-2002-2055.yaml": "6815cfcb755262159e7df0dc2432938e19913bf8a9d00e4988c3eaaca914eaa5",

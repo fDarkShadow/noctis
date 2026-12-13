@@ -7075,6 +7075,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## teampass-26980-mock
 - teampass/CVE-2022-26980
 
+## teampass-default-admin-mock
+- teampass/teampass-default-admin-credentials
+
 ## teampass-mock
 - teampass/CVE-2014-3772
 
