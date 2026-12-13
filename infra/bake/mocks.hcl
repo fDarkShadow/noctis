@@ -1473,6 +1473,7 @@ group "default" {
     "ofbiz-mock",
     "offiria-2689-mock",
     "oim-mock",
+    "ollance-member-login-mock",
     "omnipro-httpd-mock",
     "onecms-mock",
     "oneorzero-0886-mock",
@@ -1494,6 +1495,7 @@ group "default" {
     "openemr-2115-mock",
     "openemr-4453-mock",
     "openemr-mock",
+    "openengine-website-mock",
     "openfire-11688-mock",
     "openforum-mock",
     "openmairie-openannuaire-mock",
@@ -1857,6 +1859,7 @@ group "default" {
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
     "sahana-mock",
+    "sahana-xml-mock",
     "salescart-login-mock",
     "saltstack-16846-mock",
     "sambar-default-accounts-mock",
@@ -15719,6 +15722,15 @@ target "oim-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ollance-member-login-mock" {
+  name       = "ollance-member-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ollance-member-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ollance-member-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "omnipro-httpd-mock" {
   name       = "omnipro-httpd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15905,6 +15917,15 @@ target "openemr-mock" {
   context    = "../docker/openemr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openemr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openengine-website-mock" {
+  name       = "openengine-website-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openengine-website-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openengine-website-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19151,6 +19172,15 @@ target "sahana-mock" {
   context    = "../docker/sahana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sahana-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sahana-xml-mock" {
+  name       = "sahana-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sahana-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sahana-xml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

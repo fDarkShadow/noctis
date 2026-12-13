@@ -29,7 +29,7 @@ services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
-  - "https://www.securityfocus.com/bid/50347"
+  - "https://www.exploit-db.com/search?q=com_morfeoshow"
   # OpenVAS/Greenbone NASL 2011/gb_joomla_morfeoshow_sql_inj_vuln.nasl (GPL-2.0-only)
 
 steps:
