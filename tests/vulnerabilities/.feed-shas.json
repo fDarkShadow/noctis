@@ -1101,7 +1101,7 @@
   "intel-amt/CVE-2017-5689.yaml": "b67c71e89a1240aa760776c5a5fd0985103a9fd1c9683fa8ef3dd2e928c46897",
   "intelbras/CVE-2017-14942.yaml": "d9fac6e1d539d14ee0897a45cf50fce6ba916b0b2079eb45b8123c1c15bc79fa",
   "intelbras/CVE-2018-11094.yaml": "0c10ab38431d10c0b84485a5c512c35f50b82c98bdae5707cc944e22273846b8",
-  "intelbras/intelbras-ncloud300-telnet-default-credentials.yaml": "a000199fb883188b7070d88f571335cfa1bb7b7a94a2b8612f43f11b8bc9253d",
+  "intelbras/intelbras-ncloud300-telnet-default-credentials.yaml": "5d8b4db65d329b1c6fd63e531064c3cd2eb175031b829a32445a951fe6fc411b",
   "intellio-visus/default-credentials.yaml": "cac0a7d1067331d61811b85df2a8a22ca53dc379301e6d26475eca50671a094b",
   "interactive-story/CVE-2001-0804.yaml": "60c8bfe4ee36bcdc68749aed0c9d9ed02d4e1f40fa376103b62608a8bc03ce69",
   "interscan-viruswall/CVE-2001-0432.yaml": "820d8482d9bf2c30c49835834f2045263ad093868cccff2556bdf96d3138e371",
