@@ -1021,10 +1021,12 @@ group "default" {
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
+    "http-cookie-secure-attribute-mock",
     "http-put-delete-mock",
     "httpdasm-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
+    "https-cookie-secure-mock",
     "huawei-hg659-traversal-mock",
     "huawei-vrp-telnet-mock",
     "hudson-groovy-console-mock",
@@ -2134,6 +2136,7 @@ group "default" {
     "prometheus-mock",
     "promotic-mock",
     "proquiz-mock",
+    "prowiki-id-xss-mock",
     "psnews-1665-mock",
     "psychoblogger-mock",
     "psychostats-1417-mock",
@@ -3063,6 +3066,7 @@ group "default" {
     "zen-cart-typefilter-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
+    "zend-application-ini-mock",
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
@@ -12246,6 +12250,15 @@ target "html5-video-player-4534-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "http-cookie-secure-attribute-mock" {
+  name       = "http-cookie-secure-attribute-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-cookie-secure-attribute-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-cookie-secure-attribute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "http-put-delete-mock" {
   name       = "http-put-delete-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12279,6 +12292,15 @@ target "httpdx-mock" {
   context    = "../docker/httpdx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/httpdx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "https-cookie-secure-mock" {
+  name       = "https-cookie-secure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/https-cookie-secure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/https-cookie-secure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22202,6 +22224,15 @@ target "proquiz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "prowiki-id-xss-mock" {
+  name       = "prowiki-id-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/prowiki-id-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/prowiki-id-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "psnews-1665-mock" {
   name       = "psnews-1665-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30521,6 +30552,15 @@ target "zen-time-tracking-mock" {
   context    = "../docker/zen-time-tracking-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-time-tracking-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zend-application-ini-mock" {
+  name       = "zend-application-ini-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zend-application-ini-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zend-application-ini-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
