@@ -1005,6 +1005,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 
+## cambium-nss-sensitive-files-disclosure-mock
+- cambium-nss/cambium-nss-sensitive-files-disclosure
+
 ## campaign-enterprise-mock
 - campaign-enterprise/campaign-enterprise-user-edit
 
