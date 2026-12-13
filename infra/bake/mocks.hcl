@@ -817,6 +817,7 @@ group "default" {
     "ezcontents-mock",
     "ezcourses-admin-mock",
     "ezpublish-mock",
+    "ezsite-forum-mdb-mock",
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
     "f3site-mock",
@@ -10508,6 +10509,15 @@ target "ezpublish-mock" {
   context    = "../docker/ezpublish-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezpublish-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ezsite-forum-mdb-mock" {
+  name       = "ezsite-forum-mdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ezsite-forum-mdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ezsite-forum-mdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
