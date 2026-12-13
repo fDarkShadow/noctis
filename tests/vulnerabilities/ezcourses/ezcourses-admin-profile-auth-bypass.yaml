@@ -1,0 +1,115 @@
+# ezCourses admin.asp edit_admin profile exposure without authentication (no CVE)
+#
+# admin/admin.asp of ezCourses serves the "Edit Admin Profile" form for an administrator account to any visitor: the
+# cmd=edit_admin request is not protected by the admin login.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests), under /eafb, /ezCourses, /ezcourses, /courses and the
+# web root:
+#   1. GET admin/admin.asp must answer 200.
+#   2. GET admin/admin.asp?cmd=edit_admin&AdminID=1&Master=Master must answer 200 with "<b>Edit Admin Profile</b>".
+#   3. Control: the same page with an unknown cmd value must not hold that heading, so a server that prints the
+#      heading for every request is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_ezcourses_49907.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.103284); improvement: unknown-command control.
+uid: fdb82cc2-2230-45e6-aea7-c39ad106b3df
+name: "ezCourses admin profile page reachable without authentication"
+description: |
+  ezCourses serves the administrator profile editor of admin/admin.asp to visitors who have not logged in, which
+  bypasses the administration login.
+
+  The check requests admin/admin.asp under the usual ezCourses directories, then the edit_admin command for the
+  first administrator, and reports the application when the reply holds the "Edit Admin Profile" heading. The same
+  page requested with an unknown command must not hold it. The requests only read.
+cves: []
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [ezcourses, asp, auth-bypass]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/49907"
+  # OpenVAS/Greenbone NASL 2011/gb_ezcourses_49907.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/eafb", "/ezCourses", "/ezcourses", "/courses", ""]
+
+  - id: init-edit
+    action: set_var
+    var_name: edit
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-base
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/admin.asp"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base
+
+  - id: fetch-edit
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/admin.asp?cmd=edit_admin&AdminID=1&Master=Master"
+    condition: "base.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: edit
+
+  - id: fetch-ctl
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/admin.asp?cmd={{g.ctl}}&AdminID=1&Master=Master"
+    condition: "edit.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let e = if type_of(edit.body) == "string" { edit.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let h = "<b>Edit Admin Profile</b>";
+      #{ ok: edit.status == 200 && stridx(e, h) >= 0 && ctl.status > 0 && stridx(c, h) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "ezCourses admin profile page reachable without authentication"
+        description: "admin/admin.asp returned the Edit Admin Profile form to an unauthenticated request, while the same page with an unknown command did not."
+        remediation: "Restrict admin/admin.asp to authenticated administrators or remove ezCourses."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/admin/admin.asp?cmd=edit_admin returned the Edit Admin Profile form without credentials"
+      stop: true

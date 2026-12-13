@@ -789,6 +789,7 @@ group "default" {
     "eyesofnetwork-mock",
     "ez-blog-mock",
     "ezcontents-mock",
+    "ezcourses-admin-mock",
     "ezpublish-mock",
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
@@ -10092,6 +10093,15 @@ target "ezcontents-mock" {
   context    = "../docker/ezcontents-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezcontents-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ezcourses-admin-mock" {
+  name       = "ezcourses-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ezcourses-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ezcourses-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
