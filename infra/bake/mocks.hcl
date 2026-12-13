@@ -338,6 +338,7 @@ group "default" {
     "cisco-vg248-telnet-mock",
     "cisco-vpn3000-mock",
     "cisco-vsm-mock",
+    "cisco-vsm-root-creds-mock",
     "cisco-wsma-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
@@ -2687,6 +2688,7 @@ group "default" {
     "ziproxy-2350-mock",
     "ziproxy-mock",
     "zkbiosecurity-tomcat-manager-mock",
+    "zksoftware-webserver-mock",
     "zml-cgi-mock",
     "zoneminder-5367-mock",
     "zoneminder-mock",
@@ -5718,6 +5720,15 @@ target "cisco-vsm-mock" {
   context    = "../docker/cisco-vsm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-vsm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-vsm-root-creds-mock" {
+  name       = "cisco-vsm-root-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-vsm-root-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-vsm-root-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26742,6 +26753,15 @@ target "zkbiosecurity-tomcat-manager-mock" {
   context    = "../docker/zkbiosecurity-tomcat-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zkbiosecurity-tomcat-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zksoftware-webserver-mock" {
+  name       = "zksoftware-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zksoftware-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zksoftware-webserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
