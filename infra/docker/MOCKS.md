@@ -1726,6 +1726,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-equallogic-mock
 - dell-equallogic/CVE-2013-3304
 
+## dell-foundation-services-service-tag-disclosure-mock
+- dell-foundation-services/dell-foundation-services-service-tag-disclosure
+
 ## dell-foundation-services-wmi-mock
 - dell-foundation-services/dell-foundation-services-soap-wmi-disclosure
 
@@ -2837,6 +2840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
+## geoserver-xxe-mock
+- geoserver/geoserver-wfs-filter-xxe
+
 ## geovision-geohttpserver-mock
 - geovision/geovision-geohttpserver-traversal
 
@@ -3203,6 +3209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## html5-video-player-4534-mock
 - wordpress/CVE-2014-4534
+
+## http-cookie-httponly-attribute-mock
+- general/http-cookie-httponly-attribute
 
 ## http-cookie-secure-attribute-mock
 - general/http-cookie-secure-attribute
@@ -7710,6 +7719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
 
+## svn-entries-mock
+- general/svn-entries-exposed
+
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
 
@@ -9588,6 +9600,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zenworks-mobile-1082-mock
 - novell-zenworks-mobile/CVE-2013-1082
 
+## zenworks-mobile-xss-mock
+- novell-zenworks-mobile/login-username-xss
+
 ## zeroblog-mock
 - zeroblog/CVE-2005-3264
 
@@ -9645,9 +9660,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zimbra-mock
 - zimbra/CVE-2024-45519
-
-## zingiri-tickets-mock
-- wordpress-zingiri-tickets/zingiri-tickets-log-disclosure
 
 ## ziproxy-2350-mock
 - ziproxy/CVE-2010-2350

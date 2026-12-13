@@ -1,0 +1,10 @@
+---
+- name: "http-cookie-httponly-attribute — cookie without HttpOnly attribute"
+  hosts: http_cookie_httponly_attribute
+  gather_facts: false
+  vars:
+    cve_id: "http-cookie-httponly-attribute"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/http-cookie-httponly-attribute.yaml"
+  roles:
+    - common_docker

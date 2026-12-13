@@ -558,6 +558,7 @@ group "default" {
     "delegate-mock",
     "dell-drac-default-credentials-mock",
     "dell-equallogic-mock",
+    "dell-foundation-services-service-tag-disclosure-mock",
     "dell-foundation-services-wmi-mock",
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
@@ -909,6 +910,7 @@ group "default" {
     "genixcms-mock",
     "geoclassifieds-49475-mock",
     "geoserver-mock",
+    "geoserver-xxe-mock",
     "geovision-geohttpserver-mock",
     "geovision-login-mock",
     "geovision-psia-4176-mock",
@@ -1029,6 +1031,7 @@ group "default" {
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
+    "http-cookie-httponly-attribute-mock",
     "http-cookie-secure-attribute-mock",
     "http-put-delete-mock",
     "httpcombiner-mock",
@@ -2490,6 +2493,7 @@ group "default" {
     "surgeldap-mock",
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
+    "svn-entries-mock",
     "swdesk-signin-mock",
     "sybase-asa-udp-ping-disclosure-mock",
     "sybase-ase-blank-password-mock",
@@ -3101,6 +3105,7 @@ group "default" {
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
     "zenworks-mobile-1082-mock",
+    "zenworks-mobile-xss-mock",
     "zeroblog-mock",
     "zeroboard-0495-mock",
     "zeroboard-mock",
@@ -3119,7 +3124,6 @@ group "default" {
     "zimbra-9621-mock",
     "zimbra-9670-mock",
     "zimbra-mock",
-    "zingiri-tickets-mock",
     "ziproxy-2350-mock",
     "ziproxy-mock",
     "zkbiosecurity-tomcat-manager-mock",
@@ -8134,6 +8138,15 @@ target "dell-equallogic-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-foundation-services-service-tag-disclosure-mock" {
+  name       = "dell-foundation-services-service-tag-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-foundation-services-service-tag-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-foundation-services-service-tag-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dell-foundation-services-wmi-mock" {
   name       = "dell-foundation-services-wmi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11281,6 +11294,15 @@ target "geoserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geoserver-xxe-mock" {
+  name       = "geoserver-xxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geoserver-xxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geoserver-xxe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geovision-geohttpserver-mock" {
   name       = "geovision-geohttpserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12351,6 +12373,15 @@ target "html5-video-player-4534-mock" {
   context    = "../docker/html5-video-player-4534-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-cookie-httponly-attribute-mock" {
+  name       = "http-cookie-httponly-attribute-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-cookie-httponly-attribute-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-cookie-httponly-attribute-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25419,6 +25450,15 @@ target "suse-sdbsearch-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "svn-entries-mock" {
+  name       = "svn-entries-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/svn-entries-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/svn-entries-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "swdesk-signin-mock" {
   name       = "swdesk-signin-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30902,6 +30942,15 @@ target "zenworks-mobile-1082-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "zenworks-mobile-xss-mock" {
+  name       = "zenworks-mobile-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zenworks-mobile-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zenworks-mobile-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "zeroblog-mock" {
   name       = "zeroblog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31061,15 +31110,6 @@ target "zimbra-mock" {
   context    = "../docker/zimbra-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zimbra-mock:${variant}"]
-}
-
-target "zingiri-tickets-mock" {
-  name       = "zingiri-tickets-mock-${variant}"
-  matrix     = { variant = ["vuln", "patched"] }
-  context    = "../docker/zingiri-tickets-mock"
-  dockerfile = "Dockerfile.${variant}"
-  tags       = ["noctis/zingiri-tickets-mock:${variant}"]
-  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "ziproxy-2350-mock" {

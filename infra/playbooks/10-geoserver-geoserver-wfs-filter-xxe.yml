@@ -1,0 +1,10 @@
+---
+- name: "geoserver-wfs-filter-xxe — GeoServer WFS filter XML external entity file read"
+  hosts: geoserver_wfs_filter_xxe
+  gather_facts: false
+  vars:
+    cve_id: "geoserver-wfs-filter-xxe"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/geoserver/geoserver-wfs-filter-xxe.yaml"
+  roles:
+    - common_docker

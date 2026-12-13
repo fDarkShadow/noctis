@@ -1,0 +1,10 @@
+---
+- name: "dell-foundation-services-service-tag-disclosure — Dell Foundation Services service tag"
+  hosts: dell_foundation_services_service_tag_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "dell-foundation-services-service-tag-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dell-foundation-services/dell-foundation-services-service-tag-disclosure.yaml"
+  roles:
+    - common_docker
