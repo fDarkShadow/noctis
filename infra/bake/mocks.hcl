@@ -383,6 +383,7 @@ group "default" {
     "clanlite-mock",
     "clansphere-100010-mock",
     "claroline-mock",
+    "clearbudget-mock",
     "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
@@ -6392,6 +6393,15 @@ target "claroline-mock" {
   context    = "../docker/claroline-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/claroline-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clearbudget-mock" {
+  name       = "clearbudget-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clearbudget-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clearbudget-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

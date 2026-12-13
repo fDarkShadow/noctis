@@ -1,0 +1,10 @@
+---
+- name: "clearbudget-sqlite-database-exposure — ClearBudget SQLite database exposure"
+  hosts: clearbudget_database_exposure
+  gather_facts: false
+  vars:
+    cve_id: "clearbudget-sqlite-database-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/clearbudget/clearbudget-sqlite-database-exposure.yaml"
+  roles:
+    - common_docker

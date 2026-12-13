@@ -1,0 +1,126 @@
+# ClearBudget SQLite database exposure (no CVE)
+#
+# ClearBudget keeps its data in db/budget.sqlite under the web root, which can be downloaded without logging in.
+#
+# Detection (QoD 75, non-intrusive: GET requests only), under /ClearBudget, /cb and the web root:
+#   1. index.php must answer 200 and be ClearBudget (title, copyright note or login notice).
+#   2. Control: db/<random name>.sqlite must not answer with a SQLite database.
+#   3. db/budget.sqlite must answer with a SQLite database ("SQLite format").
+# The database content is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NASL 2009/gb_clearbudget_unauthorized_access_feb09.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.100010); improvement: nonexistent-file control.
+uid: b8e5c2a7-1d34-4f90-a6b3-5c7f0e92d148
+name: "ClearBudget SQLite database exposure"
+description: |
+  ClearBudget stores its data in db/budget.sqlite under the web root, so anyone can download the budget database
+  without logging in.
+
+  The check first recognises ClearBudget from index.php (its title, copyright note or login notice) under /ClearBudget,
+  /cb and the web root, then requests db/budget.sqlite and reports the application when the answer is a SQLite
+  database. A request for a database name that cannot exist must not return one. The database content is not stored
+  in the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [clearbudget, database-exposure, sqlite]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=clearbudget"
+  # OpenVAS/Greenbone NASL 2009/gb_clearbudget_unauthorized_access_feb09.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/ClearBudget", "/cb", ""]
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-front
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: front
+
+  - id: front-gate
+    action: script
+    code: |
+      let b = if type_of(front.body) == "string" { front.body } else { "" };
+      #{ ok: front.status == 200 && (stridx(b, "<title>ClearBudget</title>") >= 0 || stridx(b, "id=\"copyrightnote\">ClearBudget") >= 0 || stridx(b, "<div class=\"title\">You must login to access the application</div><br/>") >= 0) }
+    store_as: fg
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/db/{{g.rnd}}.sqlite"
+    condition: "fg.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: fg.ok && ctl.status > 0 && stridx(b, "SQLite format") < 0 }
+    store_as: gt
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/db/budget.sqlite"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      #{ ok: gt.ok && inj.status == 200 && stridx(b, "SQLite format") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "ClearBudget SQLite database exposure"
+        description: "db/budget.sqlite returned a SQLite database, while a database name that does not exist did not."
+        remediation: "Move the database out of the web root or deny access to the db directory."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/db/budget.sqlite on port {{port}} returned a SQLite database"
+      stop: true
