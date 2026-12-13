@@ -1919,6 +1919,7 @@ group "default" {
     "owncloud-2269-mock",
     "owncloud-5606-mock",
     "owncloud-5666-mock",
+    "owncloud-datadir-mock",
     "owncloud-graphapi-mock",
     "p1-wimax-modem-login-mock",
     "page-layout-builder-1000141-mock",
@@ -20359,6 +20360,15 @@ target "owncloud-5666-mock" {
   context    = "../docker/owncloud-5666-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/owncloud-5666-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "owncloud-datadir-mock" {
+  name       = "owncloud-datadir-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owncloud-datadir-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owncloud-datadir-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

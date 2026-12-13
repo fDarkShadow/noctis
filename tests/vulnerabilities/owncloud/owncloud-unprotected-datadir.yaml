@@ -1,0 +1,149 @@
+# ownCloud / Nextcloud data directory reachable over HTTP
+#
+# The data directory of ownCloud and Nextcloud holds user files, the application log and, with SQLite, the database. It
+# is protected by an .htaccess file only; on a web server that ignores .htaccess (nginx, Apache with AllowOverride None)
+# anybody can download its content.
+#
+# Detection (read-only, QoD 75): per install folder (web root, /owncloud, /nextcloud, /cloud), GET of
+# data/htaccesstest.txt ("This is used for testing whether htaccess"), data/owncloud.log or data/nextcloud.log (JSON log
+# lines with "app":" or "reqId":") and data/owncloud.db ("SQLite format") must answer 200 with the file signature.
+# Control: a random absent file under data/ must be answered and must not carry any of these signatures (rules out
+# servers answering every path alike). The content is never stored, only a signature check.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/sw_owncloud_unprotected_datadir.nasl (GPL-2.0-only).
+# Improvement over the NVT: the absent-file control, and the usual folders are tried without prior detection.
+uid: 2f6b9d03-84a1-4c7e-b5d8-1e3a07c6f942
+name: "ownCloud / Nextcloud data directory accessible"
+description: |
+  Detects an ownCloud or Nextcloud installation whose data directory is served by the web server, so that its files
+  can be downloaded without authentication.
+
+  Under the web root and the usual folders (/owncloud, /nextcloud, /cloud), the check requests data/htaccesstest.txt,
+  data/owncloud.log, data/nextcloud.log and data/owncloud.db and reports the folder when a reply carries the
+  signature of one of these files, while a random absent file under data/ does not. File content is never stored.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [owncloud, nextcloud, exposure, data-directory]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/owncloud", "/nextcloud", "/cloud"]
+
+  - id: init-a
+    action: set_var
+    var_name: fa
+    var_value: {status: 0, body: ""}
+
+  - id: init-b
+    action: set_var
+    var_name: fb
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: fc
+    var_value: {status: 0, body: ""}
+
+  - id: init-d
+    action: set_var
+    var_name: fd
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: p-htaccess
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/data/htaccesstest.txt"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: fa
+
+  - id: p-owncloud-log
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/data/owncloud.log"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: fb
+
+  - id: p-nextcloud-log
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/data/nextcloud.log"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: fc
+
+  - id: p-db
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/data/owncloud.db"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: fd
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/data/{{q.name}}.txt"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let b = |r| if type_of(r.body) == "string" { r.body } else { "" };
+      let sig = |s| s.contains("This is used for testing whether htaccess") || ereg("(\"app\":\"|\"reqId\":\")", s) || s.contains("SQLite format");
+      let a = fa.status == 200 && b.call(fa).contains("This is used for testing whether htaccess");
+      let l1 = fb.status == 200 && ereg("(\"app\":\"|\"reqId\":\")", b.call(fb));
+      let l2 = fc.status == 200 && ereg("(\"app\":\"|\"reqId\":\")", b.call(fc));
+      let d = fd.status == 200 && b.call(fd).contains("SQLite format");
+      ctl.status > 0 && !sig.call(b.call(ctl)) && (a || l1 || l2 || d)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "ownCloud / Nextcloud data directory accessible"
+        description: "Under {{dir}} on port {{port}}, a file of the ownCloud / Nextcloud data directory (htaccess test file, application log or SQLite database) was served by the web server, while a random absent file under data/ was not: user data and logs can be downloaded without authentication."
+        remediation: "Move the data directory outside the web root, or deny web access to it in the web server configuration (the .htaccess file only works where .htaccess files are honoured)."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/data/ files (htaccesstest.txt, owncloud.log, nextcloud.log, owncloud.db) answered with the expected signature on port {{port}}; a random absent file did not"
+      stop: true

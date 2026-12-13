@@ -1,0 +1,10 @@
+---
+- name: "owncloud-unprotected-datadir — ownCloud / Nextcloud data directory accessible"
+  hosts: owncloud_datadir
+  gather_facts: false
+  vars:
+    cve_id: "owncloud-unprotected-datadir"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/owncloud/owncloud-unprotected-datadir.yaml"
+  roles:
+    - common_docker
