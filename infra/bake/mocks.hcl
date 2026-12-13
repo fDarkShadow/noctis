@@ -1195,6 +1195,7 @@ group "default" {
     "koobi-cms-mock",
     "korgo-worm-mock",
     "koschtit-mock",
+    "kronos-telnet-mock",
     "kuang2-mock",
     "kubernetes-mock",
     "kyocera-1026-mock",
@@ -13510,6 +13511,15 @@ target "koschtit-mock" {
   context    = "../docker/koschtit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koschtit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kronos-telnet-mock" {
+  name       = "kronos-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kronos-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kronos-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
