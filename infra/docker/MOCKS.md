@@ -2189,6 +2189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## electro-industries-12921-mock
 - electro-industries/CVE-2018-12921
 
+## elemata-cms-sqli-mock
+- elemata/elemata-cms-id-sql-injection
+
 ## elfinder-26960-mock
 - elfinder/CVE-2022-26960
 
@@ -4790,6 +4793,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mysqldumper-mock
 - mysqldumper/CVE-2012-4253
 
+## mysqldumper-sql-php-mock
+- mysqldumper/mysqldumper-sql-php-db-sqli
+
 ## n-13-news-0642-mock
 - n-13-news/CVE-2011-0642
 
@@ -5311,6 +5317,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openemr-mock
 - openemr/CVE-2018-1000020
+
+## openengine-template-mock
+- openengine/openengine-website-template-lfi
 
 ## openengine-website-mock
 - openengine/openengine-website-id-sqli
