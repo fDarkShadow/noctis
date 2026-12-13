@@ -958,6 +958,7 @@ group "default" {
     "joomla-maianmedia-mock",
     "joomla-mock",
     "joomla-multicalendar-5953-mock",
+    "joomla-s5clanroster-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
@@ -10951,6 +10952,15 @@ target "joomla-multicalendar-5953-mock" {
   context    = "../docker/joomla-multicalendar-5953-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-multicalendar-5953-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-s5clanroster-mock" {
+  name       = "joomla-s5clanroster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-s5clanroster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-s5clanroster-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
