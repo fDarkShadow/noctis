@@ -126,6 +126,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
 
+## adcon-a840-telnet-mock
+- adcon-a840/adcon-a840-telnet-default-adv
+- adcon-a840/adcon-a840-telnet-default-root
+
 ## admentor-mock
 - admentor/CVE-2002-0308
 
