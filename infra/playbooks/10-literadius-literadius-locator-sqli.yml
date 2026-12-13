@@ -1,0 +1,10 @@
+---
+- name: "literadius-locator-sqli — LiteRadius locator.php long parameter SQL injection"
+  hosts: literad_sqli
+  gather_facts: false
+  vars:
+    cve_id: "literadius-locator-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/literadius/literadius-locator-sqli.yaml"
+  roles:
+    - common_docker
