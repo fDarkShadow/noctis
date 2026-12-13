@@ -1,0 +1,10 @@
+---
+- name: "nagios-xi-login-xss — Nagios XI login.php reflected cross-site scripting"
+  hosts: nagios_xi_login_xss
+  gather_facts: false
+  vars:
+    cve_id: "nagios-xi-login-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nagios-xi/nagios-xi-login-xss.yaml"
+  roles:
+    - common_docker

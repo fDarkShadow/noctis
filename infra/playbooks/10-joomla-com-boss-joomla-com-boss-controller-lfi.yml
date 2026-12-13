@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-boss-controller-lfi — Joomla Boss component controller parameter local file inclusion"
+  hosts: joomla_com_boss_controller_lfi
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-boss-controller-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-com-boss/joomla-com-boss-controller-lfi.yaml"
+  roles:
+    - common_docker
