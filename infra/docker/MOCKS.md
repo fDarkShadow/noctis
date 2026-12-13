@@ -6118,6 +6118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shareaza-mock
 - shareaza/CVE-2008-7164
 
+## sharebar-mock
+- wordpress-sharebar/sharebar-admin-status-xss
+
 ## sharepoint-0817-mock
 - sharepoint/CVE-2010-0817
 
@@ -7570,6 +7573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
+## wordpress-asset-manager-52326-mock
+- wordpress/asset-manager-upload-version
+
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
@@ -7818,6 +7824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
+
+## wp-related-posts-exit-popup-mock
+- wordpress/related-posts-exit-popup-id-sqli
 
 ## wp-rss-feed-reader-0740-mock
 - wordpress/CVE-2011-0740
