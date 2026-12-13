@@ -2419,6 +2419,7 @@ group "default" {
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
+    "wp-comment-rating-sqli-mock",
     "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
@@ -24204,6 +24205,15 @@ target "wp-cm-download-manager-mock" {
   context    = "../docker/wp-cm-download-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cm-download-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-comment-rating-sqli-mock" {
+  name       = "wp-comment-rating-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-comment-rating-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-comment-rating-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
