@@ -2,7 +2,7 @@
 """Huawei HG659 mock — static files under /lib/ with a single-pass "../" filter.
 
 Vuln: "../" is removed once ("....//" collapses to "../"), the rest is normalised against
-/lib/, so eight "....//" + etc/passwd reaches /etc/passwd. Patched: any ".." answers 404.
+the web root, DEPTH (6) levels below /, so at least six "....//" + etc/passwd reach /etc/passwd. Patched: any ".." answers 404.
 acceptall (HG659_MODE): honeypot answering a passwd file for every /lib/ request.
 """
 import os
@@ -12,6 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("HG659_MODE", "patched")
+DEPTH = 6  # directories between / and the served /lib/ tree
 PASSWD = "root:x:0:0:root:/root:/bin/sh\nnobody:x:99:99:nobody:/:/bin/false\n"
 
 
@@ -38,8 +39,13 @@ class Handler(BaseHTTPRequestHandler):
         name = path[len("/lib/"):]
         if MODE == "vuln":
             name = name.replace("../", "")
-            full = posixpath.normpath("/lib/" + name)
-            self._send(200, PASSWD) if full == "/etc/passwd" else self._send(404, "Not found")
+            # The web root sits DEPTH levels below /: fewer sequences stay inside it.
+            ups = name.count("../")
+            full = posixpath.normpath("/" + "/".join(["x"] * DEPTH) + "/" + name)
+            if ups >= DEPTH and full == "/etc/passwd":
+                self._send(200, PASSWD)
+            else:
+                self._send(404, "Not found")
             return
         self._send(404, "Not found")
 
