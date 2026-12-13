@@ -1115,6 +1115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
 
+## conceptronic-nas-mock
+- conceptronic/conceptronic-nas-log-cgi-traversal
+
 ## concrete5-mock
 - concrete5/CVE-2014-5107
 
@@ -3006,6 +3009,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
 
+## joomla-s5clanroster-mock
+- joomla/joomla-s5clanroster-id-sqli
+
 ## joomla-session-rce-mock
 - joomla/CVE-2015-8562
 
@@ -3458,6 +3464,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-sdp-2757-mock
 - manageengine/CVE-2011-2757
+
+## manageengine-sdp-domain-mock
+- manageengine/servicedesk-plus-ajaxdomainservlet-user-enumeration
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
@@ -4738,6 +4747,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpaacms-mock
 - phpaacms/phpaacms-id-sqli
+
+## phpads-ads-dat-mock
+- phpads/phpads-ads-dat-disclosure
 
 ## phpadsnew-0791-mock
 - phpadsnew/CVE-2005-0791
@@ -6521,6 +6533,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicon-mock
 - vicon/CVE-2018-14019
 
+## videoiq-camera-mock
+- videoiq-camera/default-credentials
+
 ## viewcvs-mock
 - viewcvs/CVE-2002-0771
 
@@ -6606,6 +6621,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## w-agora-mock
 - w-agora/CVE-2005-2648
 - w-agora/CVE-2010-4868
+
+## w-cms-userfunctions-mock
+- w-cms/w-cms-userfunctions-file-write
 
 ## wackowiki-2624-mock
 - wackowiki/CVE-2004-2624

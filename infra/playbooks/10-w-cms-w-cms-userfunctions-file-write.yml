@@ -1,0 +1,10 @@
+---
+- name: "w-CMS userFunctions.php unauthenticated file write"
+  hosts: wcms_file_write
+  gather_facts: false
+  vars:
+    cve_id: "w-cms-userfunctions-file-write"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/w-cms/w-cms-userfunctions-file-write.yaml"
+  roles:
+    - common_docker

@@ -356,6 +356,7 @@ group "default" {
     "community-cms-mock",
     "commvault-mock",
     "compaq-wbem-mock",
+    "conceptronic-nas-mock",
     "concrete5-mock",
     "confluence-26084-mock",
     "confluence-3396-mock",
@@ -958,6 +959,7 @@ group "default" {
     "joomla-maianmedia-mock",
     "joomla-mock",
     "joomla-multicalendar-5953-mock",
+    "joomla-s5clanroster-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
@@ -1107,6 +1109,7 @@ group "default" {
     "manageengine-mock",
     "manageengine-netflow-mock",
     "manageengine-sdp-2757-mock",
+    "manageengine-sdp-domain-mock",
     "manageengine-sdp-fosagent-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
@@ -1521,6 +1524,7 @@ group "default" {
     "php-rocket-addin-mock",
     "php-version-mock",
     "phpaacms-mock",
+    "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
     "phpalbum-mock",
     "phpbazar-mock",
@@ -2087,6 +2091,7 @@ group "default" {
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
+    "videoiq-camera-mock",
     "viewcvs-mock",
     "viewvc-0736-mock",
     "viewvc-mock",
@@ -2115,6 +2120,7 @@ group "default" {
     "vwebserver-mock",
     "vxworks-wdb-mock",
     "w-agora-mock",
+    "w-cms-userfunctions-mock",
     "wackowiki-2624-mock",
     "wago-758-mock",
     "wago-telnet-mock",
@@ -5565,6 +5571,15 @@ target "compaq-wbem-mock" {
   context    = "../docker/compaq-wbem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-wbem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "conceptronic-nas-mock" {
+  name       = "conceptronic-nas-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/conceptronic-nas-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/conceptronic-nas-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10950,6 +10965,15 @@ target "joomla-multicalendar-5953-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-s5clanroster-mock" {
+  name       = "joomla-s5clanroster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-s5clanroster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-s5clanroster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-session-rce-mock" {
   name       = "joomla-session-rce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12279,6 +12303,15 @@ target "manageengine-sdp-2757-mock" {
   context    = "../docker/manageengine-sdp-2757-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-sdp-2757-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-sdp-domain-mock" {
+  name       = "manageengine-sdp-domain-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-sdp-domain-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-sdp-domain-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15981,6 +16014,15 @@ target "phpaacms-mock" {
   context    = "../docker/phpaacms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpaacms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpads-ads-dat-mock" {
+  name       = "phpads-ads-dat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpads-ads-dat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpads-ads-dat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21038,6 +21080,15 @@ target "vicon-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "videoiq-camera-mock" {
+  name       = "videoiq-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/videoiq-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/videoiq-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "viewcvs-mock" {
   name       = "viewcvs-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21283,6 +21334,15 @@ target "w-agora-mock" {
   context    = "../docker/w-agora-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/w-agora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "w-cms-userfunctions-mock" {
+  name       = "w-cms-userfunctions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/w-cms-userfunctions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/w-cms-userfunctions-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
