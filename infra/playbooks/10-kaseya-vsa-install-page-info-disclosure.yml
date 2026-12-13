@@ -1,0 +1,10 @@
+---
+- name: "install-page-info-disclosure — Kaseya VSA installer page disclosure"
+  hosts: kaseya_installpage
+  gather_facts: false
+  vars:
+    cve_id: "install-page-info-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kaseya-vsa/install-page-info-disclosure.yaml"
+  roles:
+    - common_docker

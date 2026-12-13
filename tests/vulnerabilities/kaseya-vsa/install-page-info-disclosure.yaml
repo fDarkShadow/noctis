@@ -1,0 +1,89 @@
+# Kaseya VSA — /install/kaseya.html installer page disclosure
+#
+# The installer helper page /install/kaseya.html of Kaseya VSA is served without authentication and discloses the
+# installed version and support directory settings (IFX_INSTALLED_VERSION, SUPPORTDIR).
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests).
+#   1. Control: GET /install/<random>.html must NOT carry the markers, so a server answering every path with them is
+#      discarded; an unanswered control stops the test.
+#   2. GET /install/kaseya.html must answer 200 and carry both IFX_INSTALLED_VERSION and SUPPORTDIR.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_kaseya_vsa_info_disc_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-path control (the NVT matches the page alone).
+uid: 13488906-c6b5-4606-aa98-68c12d09535c
+name: "Kaseya VSA installer page information disclosure"
+description: |
+  Detects the unauthenticated installer page of Kaseya VSA.
+
+  The test first requests a random page under /install/ as a control, then requests /install/kaseya.html. The finding
+  is reported when only the second reply is a 200 carrying the IFX_INSTALLED_VERSION and SUPPORTDIR settings, which
+  disclose the installed version and directory layout. The values are not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [kaseya, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL 2017/gb_kaseya_vsa_info_disc_vuln.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/install/{{g.w}}.html"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/install/kaseya.html"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0 && hit.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("IFX_INSTALLED_VERSION", b) && ereg("SUPPORTDIR", b)
+      };
+      #{ ok: hit.status == 200 && has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Kaseya VSA installer page information disclosure"
+        description: "/install/kaseya.html is served without authentication and exposes the installed version and support directory settings, while a random page under /install/ did not."
+        remediation: "Restrict access to the /install/ directory or remove the installer page from the web root."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /install/kaseya.html on port {{port}} returned 200 with IFX_INSTALLED_VERSION and SUPPORTDIR; a random page under /install/ did not"
+      stop: true

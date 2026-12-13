@@ -1438,6 +1438,7 @@
   "kaltura/CVE-2016-15044.yaml": "49b684be3d911f4ff53178532414d23dca3255fd7dc7b6dad5fa50590b819ab1",
   "kanboard/default-credentials.yaml": "42e943b2317f01586824ad45d966a69b51731dc0318d3073729bdde54dfb2295",
   "kaseya-vsa/CVE-2015-2863.yaml": "bb7b92ce14da068bf3aa291b8956ab3a55a514fa621f96b1e940eb157d7eec61",
+  "kaseya-vsa/install-page-info-disclosure.yaml": "1e998ff20d6b13fa2b9a410ab183f90369d869caf075aeea9671ecf9b141dda7",
   "kayako/CVE-2004-1412.yaml": "96392ffd4552f82c96416363cafe6654d9bf941811b883d9d6c1546b110c88ff",
   "kbpublisher/kbpublisher-sid-xss.yaml": "38a15751864ed47acae365d0ee2f6a5ba9959b40a2fbf3d77b1dec776e590ed6",
   "kentico/CVE-2019-10068.yaml": "9a946be49108437942d049c1f26f1f7d232c19c448905b0f103034ac35418f17",

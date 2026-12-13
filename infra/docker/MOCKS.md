@@ -4068,6 +4068,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
 
+## kaseya-install-page-mock
+- kaseya-vsa/install-page-info-disclosure
+
 ## kaseya-vsa-2863-mock
 - kaseya-vsa/CVE-2015-2863
 
