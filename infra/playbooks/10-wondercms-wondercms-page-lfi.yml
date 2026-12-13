@@ -1,0 +1,10 @@
+---
+- name: "wondercms-page-lfi — WonderCMS page LFI"
+  hosts: wondercms_page_lfi
+  gather_facts: false
+  vars:
+    cve_id: "wondercms-page-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wondercms/wondercms-page-lfi.yaml"
+  roles:
+    - common_docker
