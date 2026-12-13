@@ -1,0 +1,56 @@
+# XM Easy Personal FTP Server 5.7.0 — multiple FTP command buffer overflows (no CVE; BID 35239)
+#
+# XM Easy Personal FTP Server 5.7.0 does not bound-check the arguments of several FTP commands, so an overlong
+# value (for example a very long HELP argument) overflows a buffer and crashes the server or runs attacker code.
+# The only way to trigger the bug is the overflow itself, so there is no benign proof and a destructive probe is
+# never sent.
+#
+# Detection (QoD 70, read-only): read the FTP greeting. It must read "Welcome to DXM's FTP Server 5.7.0". Nothing
+# is sent to the service. Other releases, which the advisory only says may be affected, are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/xm_easy_ftp_35239.nasl (OID 1.3.6.1.4.1.25623.1.0.100223, GPL-2.0-only).
+# Differences: the NASL's active branch logs in, sends a HELP command with a 100000-byte argument and reports when
+# the port stops answering, which crashes the server; only its banner (safe_checks) branch is ported.
+uid: d8cc0389-7fad-44e7-be58-90efb4e49959
+name: "XM Easy Personal FTP Server 5.7.0 FTP command remote buffer overflows"
+description: |
+  XM Easy Personal FTP Server 5.7.0 does not check the length of the arguments of several FTP commands, so a
+  remote attacker can overflow a buffer and crash the server or run code with its privileges. No fixed release is
+  available.
+
+  The overflow can only be triggered by sending the overlong value, so the check never does that: it connects to
+  the FTP service, reads the greeting and reports a finding when it announces version 5.7.0. Nothing is sent to
+  the service.
+cves: []
+severity: medium
+category: rce
+confidence_base: 0.30
+tags: [xm-easy-ftp, ftp, buffer-overflow, version-check, windows]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/35239"
+  # OpenVAS/Greenbone NASL 2009/xm_easy_ftp_35239.nasl
+
+steps:
+  - id: greet
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 8
+    store_as: greet
+
+  - id: report
+    action: match
+    source: greet.banner
+    pattern: "^220[ -][^\\r\\n]*Welcome to DXM's FTP Server 5\\.7\\.0([^0-9.]|$)"
+    condition: 'greet.connected == true && type_of(greet.banner) == "string"'
+    on_match:
+      finding:
+        title: "XM Easy Personal FTP Server 5.7.0 FTP command remote buffer overflows"
+        description: "The FTP greeting announces XM Easy Personal FTP Server 5.7.0, a release whose FTP command handlers overflow a buffer on overlong arguments, which lets a remote attacker crash the server or run code."
+        remediation: "Replace XM Easy Personal FTP Server with a maintained FTP server or stop exposing its FTP service; no fixed release exists."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "FTP greeting: {{greet.banner}}"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "XM Easy Personal FTP Server 5.7.0 FTP command remote buffer overflows"
+  hosts: xm_easy_ftp_overflow
+  gather_facts: false
+  vars:
+    cve_id: "xm-easy-ftp-multiple-command-buffer-overflow"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xm-easy-ftp/xm-easy-ftp-multiple-command-buffer-overflow.yaml"
+  roles:
+    - common_docker
