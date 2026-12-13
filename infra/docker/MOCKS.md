@@ -6235,6 +6235,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscss-mock
 - oscss/CVE-2011-4713
 
+## ossec-wui-searchid-mock
+- ossec-wui/ossec-wui-searchid-xss
+
 ## ossim-download-mock
 - alienvault-ossim/ossim-repository-download-traversal
 
