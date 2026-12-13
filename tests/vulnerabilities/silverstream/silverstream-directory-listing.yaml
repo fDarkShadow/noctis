@@ -1,0 +1,84 @@
+# SilverStream application server — directory listing at /SilverStream (no CVE)
+#
+# A GET of /SilverStream returns a generated listing of the server's deployed content (the /Pages folder among it).
+#
+# Detection (QoD 75, category exposure): /SilverStream must answer HTTP 200 with a page titled "...SilverStream..."
+# that names /Pages. Control: an absent path of the same depth must NOT carry both, so a server that answers every
+# request with the same page is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/silverstream_dirlisting.nasl (GPL-2.0-only).
+# Improvement: HTTP 200 anchoring and absent-path control request.
+uid: e9301e8f-89f9-45f5-8b94-2fd7f30ba3be
+name: "SilverStream directory listing"
+description: |
+  The SilverStream application server returns a directory listing of its deployed content when /SilverStream is
+  requested, which reveals the layout of the applications and pages hosted on the server.
+
+  The test requests /SilverStream and reports the server when the reply is a page titled with SilverStream that
+  lists the /Pages folder, while a request for an absent path does not. Only the listing page is requested;
+  nothing is changed on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [silverstream, directory-listing, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ab: "noctis-absent-" + rand_hex(5) }
+    store_as: g
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false, banner: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /SilverStream HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /{{g.ab}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "p.connected == true && type_of(p.banner) == \"string\" && (p.banner.starts_with(\"HTTP/1.0 200\") || p.banner.starts_with(\"HTTP/1.1 200\")) && p.banner.contains(\"/Pages\")"
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(p.banner) == "string" { p.banner } else { "" };
+      let cb = if type_of(c.banner) == "string" { c.banner } else { "" };
+      let hit_p = p.connected == true && (pb.starts_with("HTTP/1.0 200") || pb.starts_with("HTTP/1.1 200")) && egrep("<html><head><title>.*SilverStream.*</title>", pb) != "" && pb.contains("/Pages");
+      let ctl_dirty = egrep("<html><head><title>.*SilverStream.*</title>", cb) != "" || cb.contains("/Pages");
+      #{ hit: hit_p && c.connected == true && !ctl_dirty }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "SilverStream directory listing"
+        description: "/SilverStream returned a SilverStream directory listing naming the /Pages folder, while a request for an absent path did not."
+        remediation: "Disable directory listing for the SilverStream server and restrict access to the /SilverStream path."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "/SilverStream returned a SilverStream directory listing"
+      stop: true

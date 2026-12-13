@@ -2395,6 +2395,7 @@ group "default" {
     "siestta-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
+    "silverstream-dirlisting-mock",
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
     "simple-ads-manager-mock",
@@ -24654,6 +24655,15 @@ target "silex-usb-web-mock" {
   context    = "../docker/silex-usb-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/silex-usb-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silverstream-dirlisting-mock" {
+  name       = "silverstream-dirlisting-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silverstream-dirlisting-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silverstream-dirlisting-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
