@@ -1,0 +1,10 @@
+---
+- name: "syncrify-security-bypass-version — Syncrify <= 2.1 build 415 version check"
+  hosts: syncrify_ver
+  gather_facts: false
+  vars:
+    cve_id: "syncrify-security-bypass-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/syncrify/syncrify-security-bypass-version.yaml"
+  roles:
+    - common_docker

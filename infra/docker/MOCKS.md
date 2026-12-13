@@ -7480,6 +7480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symphony-retrieve-password-mock
 - symphony/symphony-retrieve-password-email-xss
 
+## syncrify-mock
+- syncrify/syncrify-security-bypass-version
+
 ## syndeocms-scroll-mock
 - syndeocms/syndeocms-scroll-page-xss
 
