@@ -611,6 +611,7 @@ group "default" {
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-mock",
+    "efront-pathinfo-mock",
     "eftp-mock",
     "egroupware-mock",
     "ektron-mock",
@@ -7975,6 +7976,15 @@ target "efront-mock" {
   context    = "../docker/efront-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/efront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "efront-pathinfo-mock" {
+  name       = "efront-pathinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-pathinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-pathinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
