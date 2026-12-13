@@ -3700,6 +3700,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mvnforum/CVE-2005-1183
 
 ## mybackup-mock
+- mybackup/CVE-2009-4977
 - mybackup/CVE-2009-4978
 
 ## mybb-1840-mock
