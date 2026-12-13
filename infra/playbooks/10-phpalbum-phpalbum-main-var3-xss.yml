@@ -1,0 +1,10 @@
+---
+- name: "phpAlbum.net main.php var3 cross-site scripting"
+  hosts: phpalbum_var3_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpalbum-main-var3-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpalbum/phpalbum-main-var3-xss.yaml"
+  roles:
+    - common_docker
