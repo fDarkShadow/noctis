@@ -1,0 +1,10 @@
+---
+- name: "hisilicon-asic-webserver-path-traversal — HiSilicon ASIC firmware web server directory traversal"
+  hosts: hisilicon_asic_webserver_traversal
+  gather_facts: false
+  vars:
+    cve_id: "hisilicon-asic-webserver-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hisilicon-asic/hisilicon-asic-webserver-path-traversal.yaml"
+  roles:
+    - common_docker
