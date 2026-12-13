@@ -1,0 +1,10 @@
+---
+- name: "redatam-rpwebutilities-traversal — Redatam rpwebutilities.exe LFN traversal"
+  hosts: redatam_rpwebutilities_traversal
+  gather_facts: false
+  vars:
+    cve_id: "redatam-rpwebutilities-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/redatam/redatam-rpwebutilities-traversal.yaml"
+  roles:
+    - common_docker
