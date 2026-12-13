@@ -1,0 +1,93 @@
+# inserter.cgi file inclusion (no CVE)
+#
+# The "inserter" CGI includes the file named in its query string: a path such as
+# /inserter.cgi?/etc/passwd is read and printed, and a piped instruction runs a command.
+#
+# Detection (QoD 75, nothing is changed): GET <dir>/inserter.cgi?/etc/passwd for the site root,
+# /cgi-bin and /cgi must come back with a passwd line ("root:...:0:0"). Control: the same request for a
+# random absent file under /etc must NOT carry such a line, so a CGI that answers every request with the
+# password file is not reported. Only a marker name is recorded, never the file content.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/inserter_file_inclusion.nasl (GPL-2.0-only);
+# improvement: a random-absent-file control.
+uid: d6faea1b-d56a-4acd-af3a-3bdc16fb39f4
+name: "inserter.cgi file inclusion"
+description: |
+  The inserter CGI includes the file named in its query string, which lets a remote attacker read any file
+  the web server can read and, with a piped instruction, run commands.
+
+  This check requests /inserter.cgi?/etc/passwd at the site root, /cgi-bin and /cgi and reports the script
+  when the reply carries a passwd line (root:...:0:0). The same request for a random absent file under /etc
+  must not return one, so a script that answers every request with the password file is not reported. Only
+  a marker name is recorded.
+cves: []
+severity: high
+category: file-read
+confidence_base: 0.30
+tags: [inserter, cgi, lfi, file-read]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_str(10) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/cgi-bin", "/cgi"]
+      var: ins_dir
+
+  - id: init-lfi
+    action: set_var
+    var_name: lfi
+    var_value: {status: 0, body: null}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{ins_dir}}/inserter.cgi?/etc/{{rnd.name}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: lfi
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{ins_dir}}/inserter.cgi?/etc/passwd"
+    condition: 'ctl.status > 0 && type_of(ctl.body) == "string" && !ereg("root:.*:0:0", ctl.body)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: lfi
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(lfi.body) == "string" { lfi.body } else { "" };
+      #{ ok: lfi.status == 200 && ereg("root:.*:0:0", b) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "inserter.cgi file inclusion"
+        description: "inserter.cgi returned the password file for a path in its query string, while a random absent file did not: the script includes arbitrary files."
+        remediation: "Remove the inserter CGI, or replace it with a version that does not include files named by the request."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{ins_dir}}/inserter.cgi?/etc/passwd returned a passwd line (root:...:0:0); the random-file control did not"
+      stop: true
