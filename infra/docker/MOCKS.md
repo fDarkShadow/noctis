@@ -448,6 +448,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asaancart-mock
 - asaancart/asaancart-smarty-ajax
 
+## asbru-cms-mock
+- asbru-cms/asbru-webinf-path-traversal
+
 ## asp-dev-xm-forum-1008-mock
 - asp-dev-xm-forum/CVE-2005-1008
 
@@ -1853,6 +1856,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## domoticz-mock
 - domoticz/no-password
+
+## dorg-results-mock
+- dorg/dorg-results-q-xss
 
 ## dotclear-3781-mock
 - dotclear/CVE-2014-3781

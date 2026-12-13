@@ -1,0 +1,10 @@
+---
+- name: "DORG results.php q parameter reflected cross-site scripting"
+  hosts: dorg_results_xss
+  gather_facts: false
+  vars:
+    cve_id: "dorg-results-q-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dorg/dorg-results-q-xss.yaml"
+  roles:
+    - common_docker
