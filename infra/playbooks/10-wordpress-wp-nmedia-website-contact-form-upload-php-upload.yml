@@ -1,0 +1,10 @@
+---
+- name: "wp-nmedia-website-contact-form-upload-php-upload — WordPress N-Media Website Contact Form upload code execution"
+  hosts: wp_nmedia_website_contact_form_upload
+  gather_facts: false
+  vars:
+    cve_id: "wp-nmedia-website-contact-form-upload-php-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-nmedia-website-contact-form-upload-php-upload.yaml"
+  roles:
+    - common_docker

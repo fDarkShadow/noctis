@@ -2616,6 +2616,7 @@ group "default" {
     "wp-medialib-categories-mock",
     "wp-mobile-pack-5337-mock",
     "wp-nmedia-conversation-3577-mock",
+    "wp-nmedia-website-contact-form-upload-mock",
     "wp-omni-secure-files-upload-mock",
     "wp-paypal-converter-mock",
     "wp-photo-gallery-mock",
@@ -26157,6 +26158,15 @@ target "wp-nmedia-conversation-3577-mock" {
   context    = "../docker/wp-nmedia-conversation-3577-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-nmedia-conversation-3577-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-nmedia-website-contact-form-upload-mock" {
+  name       = "wp-nmedia-website-contact-form-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-nmedia-website-contact-form-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-nmedia-website-contact-form-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
