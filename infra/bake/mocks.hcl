@@ -418,6 +418,7 @@ group "default" {
     "community-cms-mock",
     "commvault-mock",
     "compaq-wbem-mock",
+    "compaq-web-mgmt-mock",
     "comparison-engine-power-mock",
     "conceptronic-nas-mock",
     "concrete5-mock",
@@ -6569,6 +6570,15 @@ target "compaq-wbem-mock" {
   context    = "../docker/compaq-wbem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-wbem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "compaq-web-mgmt-mock" {
+  name       = "compaq-web-mgmt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/compaq-web-mgmt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/compaq-web-mgmt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

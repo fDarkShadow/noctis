@@ -1302,6 +1302,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
 
+## compaq-web-mgmt-mock
+- compaq-wbem/compaq-web-management-default-password
+
 ## comparison-engine-power-mock
 - comparison-engine-power/comparison-engine-power-sqli
 
