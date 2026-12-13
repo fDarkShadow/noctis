@@ -7838,6 +7838,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ubiquiti-unifi-video-default-mock
 - ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials
 
+## uebimiau-install-stage-lfi-mock
+- uebimiau/uebimiau-install-stage-lfi
+
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
 

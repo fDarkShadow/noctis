@@ -1,0 +1,10 @@
+---
+- name: "uebimiau-install-stage-lfi — Uebimiau installer stage LFI"
+  hosts: uebimiau_install_stage_lfi
+  gather_facts: false
+  vars:
+    cve_id: "uebimiau-install-stage-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/uebimiau/uebimiau-install-stage-lfi.yaml"
+  roles:
+    - common_docker
