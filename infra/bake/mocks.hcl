@@ -1768,6 +1768,7 @@ group "default" {
     "novell-groupwise-1195-mock",
     "novell-groupwise-1458-mock",
     "novell-groupwise-mock",
+    "novell-ldap-rootdse-mock",
     "novell-ncp-connection-mock",
     "novell-netbasic-1417-mock",
     "novell-netware-1210-mock",
@@ -19034,6 +19035,15 @@ target "novell-groupwise-mock" {
   context    = "../docker/novell-groupwise-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/novell-groupwise-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "novell-ldap-rootdse-mock" {
+  name       = "novell-ldap-rootdse-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/novell-ldap-rootdse-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/novell-ldap-rootdse-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

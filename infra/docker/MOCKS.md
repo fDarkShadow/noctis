@@ -5464,6 +5464,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## novell-groupwise-mock
 - novell-groupwise/CVE-2014-0600
 
+## novell-ldap-rootdse-mock
+- novell-netware/novell-ldap-search-disclosure
+
 ## novell-ncp-connection-mock
 - novell-netware/novell-ncp-anonymous-connection
 

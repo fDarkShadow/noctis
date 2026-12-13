@@ -1,0 +1,65 @@
+# Novell NetWare / eDirectory LDAP server answering an anonymous null-base search with its identity
+#
+# A Novell LDAP server whose directory base is not restricted answers an anonymous search for (objectclass=*) on the
+# empty base with its root DSE, which carries the product name ("Novell ... LDAP Server"), its version and its host
+# name, helping an attacker choose and prepare further attacks.
+#
+# Detection (read-only, QoD 70): the search request of the original check (a single LDAP frame, no bind) is sent on
+# port 389; the reply must hold both "Novell" and "LDAP Server" (hex-matched in the raw reply). The host name and the
+# version are not copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/netware_ldap_search_request.nasl (GPL-2.0-only).
+uid: e1b7f4a2-0d95-4c38-8a6e-9f5d2c70b1a4
+name: "Novell LDAP server discloses its identity to anonymous searches"
+description: |
+  Detects a Novell NetWare or eDirectory LDAP server that answers an anonymous search on the empty base object and
+  names itself in the reply (product and LDAP server banner), so that anyone can fingerprint the directory server.
+
+  The check sends one search request for (objectclass=*) on the empty base, without any bind, and reports the server
+  when the reply carries the strings "Novell" and "LDAP Server". Nothing else is read from the directory.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [novell, netware, edirectory, ldap, tcp-389]
+services: [ldap]
+ports: [389]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {connected: false, response_hex: ""}
+
+  - id: search
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    # searchRequest (messageID 2, empty base, wholeSubtree scope, filter present(objectclass)) as in the original check
+    send_hex: "3025020102632004000a01020a0100020100020100010100870b6f626a656374636c6173733000"
+    store_as: res
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let r = if type_of(res.response_hex) == "string" { res.response_hex } else { "" };
+      res.connected && r.contains("4e6f76656c6c") && r.contains("4c44415020536572766572")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Novell LDAP server discloses its identity to anonymous searches"
+        description: "The LDAP server on port {{port}} answered an anonymous search on the empty base object with a reply naming it as a Novell LDAP server. The directory base is not restricted, so product, version and host name can be read without credentials."
+        remediation: "Require authentication for LDAP searches and restrict what the root DSE reveals to anonymous clients."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "An anonymous null-base search on port {{port}} returned a reply naming a Novell LDAP server"
