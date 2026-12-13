@@ -1903,6 +1903,7 @@ group "default" {
     "serendipity-2762-mock",
     "serendipity-mock",
     "serendipity-research-sqli-mock",
+    "serva32-traversal-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
@@ -19563,6 +19564,15 @@ target "serendipity-research-sqli-mock" {
   context    = "../docker/serendipity-research-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/serendipity-research-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serva32-traversal-mock" {
+  name       = "serva32-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serva32-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serva32-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
