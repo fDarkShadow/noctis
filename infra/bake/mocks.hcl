@@ -180,6 +180,7 @@ group "default" {
     "atutor-6528-mock",
     "atutor-acontent-lfi-mock",
     "atutor-mock",
+    "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
     "authenex-asas-mock",
@@ -1138,6 +1139,7 @@ group "default" {
     "jetty-test-webapp-mock",
     "jetty-webinf-mock",
     "jgs-portal-mock",
+    "jhttpd-traversal-mock",
     "jira-8442-mock",
     "jira-mock",
     "jobhut-mock",
@@ -4623,6 +4625,15 @@ target "atutor-mock" {
   context    = "../docker/atutor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atutor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-social-index-public-xss-mock" {
+  name       = "atutor-social-index-public-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-social-index-public-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-social-index-public-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13200,6 +13211,15 @@ target "jgs-portal-mock" {
   context    = "../docker/jgs-portal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jgs-portal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jhttpd-traversal-mock" {
+  name       = "jhttpd-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jhttpd-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jhttpd-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -564,6 +564,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
 
+## atutor-social-index-public-xss-mock
+- atutor/atutor-social-index-public-xss
+
 ## audemat-fmb80-telnet-mock
 - audemat/fmb80-telnet-default-credentials
 
@@ -3548,6 +3551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jgs-portal-mock
 - jgs-portal/CVE-2005-1633
+
+## jhttpd-traversal-mock
+- jhttpd/jhttpd-directory-traversal
 
 ## jira-8442-mock
 - jira/CVE-2019-8442
@@ -9264,6 +9270,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zervit-mock
 - zervit/CVE-2009-1353
+- zervit/zervit-trailing-dot-source-disclosure
 
 ## zeus-mock
 - zeus/CVE-2010-0359

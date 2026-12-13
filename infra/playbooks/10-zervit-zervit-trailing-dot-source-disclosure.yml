@@ -1,0 +1,10 @@
+---
+- name: "zervit-trailing-dot-source-disclosure — Zervit 0.4 trailing dot source disclosure"
+  hosts: zervit_src
+  gather_facts: false
+  vars:
+    cve_id: "zervit-trailing-dot-source-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zervit/zervit-trailing-dot-source-disclosure.yaml"
+  roles:
+    - common_docker
