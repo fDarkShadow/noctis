@@ -1719,6 +1719,7 @@ group "default" {
     "quickshare-mock",
     "quicksilver-forums-mock",
     "quixplorer-mock",
+    "qwerty-cms-mock",
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
@@ -17817,6 +17818,15 @@ target "quixplorer-mock" {
   context    = "../docker/quixplorer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quixplorer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qwerty-cms-mock" {
+  name       = "qwerty-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qwerty-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qwerty-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
