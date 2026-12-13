@@ -714,6 +714,7 @@ group "default" {
     "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
+    "dolphin-viewfriends-xss-mock",
     "domoticz-mock",
     "dorg-results-mock",
     "dotclear-3781-mock",
@@ -9803,6 +9804,15 @@ target "dolphin-mock" {
   context    = "../docker/dolphin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolphin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolphin-viewfriends-xss-mock" {
+  name       = "dolphin-viewfriends-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-viewfriends-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-viewfriends-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
