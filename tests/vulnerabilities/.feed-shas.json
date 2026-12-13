@@ -2746,6 +2746,7 @@
   "wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi.yaml": "a2f4bb47e0c530c88f5635a8affff0499711d19a40d67d045ef41bb76063111f",
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",
   "wordpress-pretty-link/pretty-link-pretty-bar-xss.yaml": "285c349c0c60c2f70376db6c912bcd467790075407d82743db62ca7a4a20c0a5",
+  "wordpress-reflex-gallery/wordpress-reflex-gallery-fileuploader-exposure.yaml": "898a51aed2b6b05dea0af1047d327ec59cb174dc474bf4f9f53ed2b74ef3d284",
   "wordpress-rokbox/wordpress-rokbox-thumb-xss.yaml": "08661a31ffecad42c1d9b7e2bf4722175fd3b13a6951136854ff76a2cbe766f0",
   "wordpress-sharebar/sharebar-admin-status-xss.yaml": "de0f36c4cb8729bb49950337c37d845d6650eaa60e427dca46f6bbe74829af13",
   "wordpress-theme-method/wordpress-theme-method-dl-skin-file-read.yaml": "881c5bb6cad3d572f44b4198e0f6e82dbdb4abab45ff8ce5cd77f5741f0d5e59",

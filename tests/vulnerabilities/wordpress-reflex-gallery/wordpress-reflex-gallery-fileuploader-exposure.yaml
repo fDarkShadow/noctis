@@ -1,0 +1,107 @@
+# WordPress Reflex Gallery <= 3.1.3 — unauthenticated FileUploader/php.php arbitrary file upload (no CVE)
+#
+# admin/scripts/FileUploader/php.php of the Reflex Gallery plugin accepts an upload from anyone, with no extension
+# check, and stores it under wp-content/uploads (a PHP file sent that way can then be run). Release 3.1.4 removed the
+# script.
+#
+# Detection (QoD 75, non-intrusive): nothing is uploaded. A plain GET of the script, without any parameter, must
+# answer 200 with the JSON error that only this script produces when it receives no file
+# ({"error":"No files were uploaded."}). Control: the same GET on a path inside a plugin folder that does not exist
+# must not return it, so catch-all servers are not reported. Install folders tried: web root, /wordpress, /wp, /blog.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_wp_reflex_gallery_arbit_file_upload_vuln.nasl (GPL-2.0-only).
+# Deviation from the NVT: the NVT uploads a PHP file and runs it; this check only reads the script's own error reply
+# (the script is not present in 3.1.4 and later).
+uid: 899992ea-55f2-42e7-a7e3-067015c7748f
+name: "WordPress Reflex Gallery FileUploader php.php unauthenticated file upload"
+description: |
+  The Reflex Gallery plugin for WordPress up to 3.1.3 ships admin/scripts/FileUploader/php.php, which stores any file
+  sent to it without authentication or an extension check, so an uploaded PHP file can be run on the web server.
+
+  This check requests that script without any parameter under the web root, /wordpress, /wp and /blog and reports the
+  plugin when the script answers with its own "No files were uploaded." error. The same request on a plugin folder
+  that does not exist must not return it, so catch-all servers are not reported. Nothing is uploaded and no file is
+  written on the target.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.30
+tags: [wordpress, reflex-gallery, file-upload, plugin]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: probe-dir
+    action: set_var
+    var_name: dir
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/wp", "/blog"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/reflex-gallery/admin/scripts/FileUploader/php.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      #{ ok: r.status == 200 && stridx(b, "No files were uploaded.") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/{{g.ctl}}/admin/scripts/FileUploader/php.php"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(c.body) == "string" { c.body } else { "" };
+      #{ ok: m.ok && c.status > 0 && stridx(b, "No files were uploaded.") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress Reflex Gallery FileUploader php.php unauthenticated file upload"
+        description: "The Reflex Gallery upload script admin/scripts/FileUploader/php.php answered a request without a file with its own error message, while the same request on a plugin folder that does not exist did not. Releases up to 3.1.3 accept uploads there without authentication."
+        remediation: "Update Reflex Gallery to 3.1.4 or later (or remove the plugin), delete any unexpected files under wp-content/uploads, and check the site for web shells."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/wp-content/plugins/reflex-gallery/admin/scripts/FileUploader/php.php returned the upload script error {\"error\":\"No files were uploaded.\"}"
+      stop: true
