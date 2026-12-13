@@ -1,0 +1,10 @@
+---
+- name: "b2evolution-title-sqli — b2evolution title SQL injection"
+  hosts: b2evolution_title_sqli
+  gather_facts: false
+  vars:
+    cve_id: "b2evolution-title-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/b2evolution/b2evolution-title-sqli.yaml"
+  roles:
+    - common_docker
