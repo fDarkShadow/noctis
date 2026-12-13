@@ -1063,6 +1063,7 @@ group "default" {
     "ignition-page-mock",
     "igss-dataserver-mock",
     "iis-global-asa-mock",
+    "iis-welcome-page-mock",
     "ike-aggressive-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
@@ -12614,6 +12615,15 @@ target "iis-global-asa-mock" {
   context    = "../docker/iis-global-asa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iis-global-asa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis-welcome-page-mock" {
+  name       = "iis-welcome-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-welcome-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-welcome-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

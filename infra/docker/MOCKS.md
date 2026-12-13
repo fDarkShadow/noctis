@@ -3313,6 +3313,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## iis-global-asa-mock
 - microsoft-iis/iis-global-asa-retrieval
 
+## iis-welcome-page-mock
+- microsoft-iis/iis-default-welcome-page
+
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 

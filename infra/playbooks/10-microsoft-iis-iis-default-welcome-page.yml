@@ -1,0 +1,10 @@
+---
+- name: "iis-default-welcome-page — Microsoft IIS default welcome page"
+  hosts: iis_welcome_page
+  gather_facts: false
+  vars:
+    cve_id: "iis-default-welcome-page"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/iis-default-welcome-page.yaml"
+  roles:
+    - common_docker
