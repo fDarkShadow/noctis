@@ -1,0 +1,10 @@
+---
+- name: "urcs-server-backdoor — URCS server detection"
+  hosts: urcs_server
+  gather_facts: false
+  vars:
+    cve_id: "urcs-server-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/urcs/urcs-server-backdoor.yaml"
+  roles:
+    - common_docker

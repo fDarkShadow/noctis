@@ -2012,6 +2012,7 @@ group "default" {
     "unrealircd-mock",
     "upb-2217-mock",
     "upb-mock",
+    "urcs-mock",
     "usvn-4719-mock",
     "v-webmail-mock",
     "vacron-mock",
@@ -20312,6 +20313,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "urcs-mock" {
+  name       = "urcs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/urcs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/urcs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
