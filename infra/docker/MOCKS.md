@@ -4839,6 +4839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nakivo-mock
 - nakivo/CVE-2024-48248
 
+## nanocms-pagesdata-mock
+- nanocms/nanocms-pagesdata-password-hash-disclosure
+
 ## narcissus-mock
 - narcissus/CVE-2012-10033
 

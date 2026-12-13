@@ -1562,6 +1562,7 @@ group "default" {
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
     "nakivo-mock",
+    "nanocms-pagesdata-mock",
     "narcissus-mock",
     "nas4free-default-credentials-mock",
     "nasdeluxe-ndl2400r-mock",
@@ -16954,6 +16955,15 @@ target "nakivo-mock" {
   context    = "../docker/nakivo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nakivo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nanocms-pagesdata-mock" {
+  name       = "nanocms-pagesdata-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nanocms-pagesdata-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nanocms-pagesdata-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
