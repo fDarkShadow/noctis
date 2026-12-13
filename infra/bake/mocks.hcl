@@ -1089,6 +1089,7 @@ group "default" {
     "kaltura-mock",
     "kaseya-vsa-2863-mock",
     "kayako-mock",
+    "kbpublisher-52252-mock",
     "kentico-10068-mock",
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
@@ -1506,6 +1507,7 @@ group "default" {
     "oim-mock",
     "ollance-member-login-mock",
     "omnipro-httpd-mock",
+    "omnistar-mailer-sqli-mock",
     "onecms-mock",
     "oneorzero-0886-mock",
     "oneorzero-mock",
@@ -12354,6 +12356,15 @@ target "kayako-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kbpublisher-52252-mock" {
+  name       = "kbpublisher-52252-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kbpublisher-52252-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kbpublisher-52252-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kentico-10068-mock" {
   name       = "kentico-10068-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16077,6 +16088,15 @@ target "omnipro-httpd-mock" {
   context    = "../docker/omnipro-httpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/omnipro-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "omnistar-mailer-sqli-mock" {
+  name       = "omnistar-mailer-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omnistar-mailer-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omnistar-mailer-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
