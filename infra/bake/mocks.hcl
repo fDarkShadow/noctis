@@ -1286,6 +1286,7 @@ group "default" {
     "manageengine-secmgr-store-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
+    "mango-automation-mock",
     "mantisbt-12419-mock",
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
@@ -14245,6 +14246,15 @@ target "manageupsnet-telnet-mock" {
   context    = "../docker/manageupsnet-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageupsnet-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mango-automation-mock" {
+  name       = "mango-automation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mango-automation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mango-automation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
