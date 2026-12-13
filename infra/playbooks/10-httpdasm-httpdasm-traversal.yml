@@ -1,0 +1,10 @@
+---
+- name: "httpdasm-traversal — httpdASM directory traversal"
+  hosts: httpdasm_traversal
+  gather_facts: false
+  vars:
+    cve_id: "httpdasm-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/httpdasm/httpdasm-traversal.yaml"
+  roles:
+    - common_docker

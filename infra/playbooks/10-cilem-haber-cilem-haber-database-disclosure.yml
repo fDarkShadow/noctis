@@ -1,0 +1,10 @@
+---
+- name: "cilem-haber-database-disclosure — Cilem Haber database disclosure"
+  hosts: cilem_haber_database_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "cilem-haber-database-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cilem-haber/cilem-haber-database-disclosure.yaml"
+  roles:
+    - common_docker
