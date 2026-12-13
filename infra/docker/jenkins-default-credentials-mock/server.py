@@ -53,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
             if user:
                 body = '{"_class":"hudson.security.WhoAmI","authenticated":true,"name":"%s"}' % user
             else:
-                body = '{"_class":"hudson.security.WhoAmI","authenticated":false,"name":"anonymous"}'
+                body = '{"_class":"hudson.security.WhoAmI","authenticated":true,"anonymous":true,"name":"anonymous"}'
             self._send(200, body, ct="application/json")
         else:
             self._send(404, "not found")
