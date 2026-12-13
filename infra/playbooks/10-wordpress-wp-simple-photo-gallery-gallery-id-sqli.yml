@@ -1,0 +1,11 @@
+---
+- name: "wp-simple-photo-gallery gallery_id blind SQL injection"
+  hosts: wpspg_gid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "wp-simple-photo-gallery-gallery-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-simple-photo-gallery-gallery-id-sqli.yaml"
+    scan_timeout: 120
+  roles:
+    - common_docker

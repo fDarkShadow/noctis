@@ -1,0 +1,10 @@
+---
+- name: "wordpress-designfolio-plus-upload-file — WordPress DesignFolio Plus theme upload script"
+  hosts: wordpress_designfolio_plus_upload_file
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-designfolio-plus-upload-file"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-designfolio-plus-upload-file.yaml"
+  roles:
+    - common_docker
