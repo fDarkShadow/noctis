@@ -13,7 +13,6 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("TSEEKDIR_MODE", "patched")
-ROOT = "/"
 FILES = {
     "/etc/passwd": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/bin/false\n",
 }
@@ -40,10 +39,10 @@ class Handler(BaseHTTPRequestHandler):
         if path != "/cgi/tseekdir.cgi":
             self._send(404, "not found")
             return
-        pag = parse_qs(query).get("location", [None])[0]
-        if MODE == "vuln" and pag:
-            pag = pag.split("\x00")[0]
-            target = posixpath.normpath("/" + pag.lstrip("/"))
+        location = parse_qs(query).get("location", [None])[0]
+        if MODE == "vuln" and location:
+            location = location.split("\x00")[0]
+            target = posixpath.normpath("/" + location.lstrip("/"))
             if target in FILES:
                 self._send(200, PAGE + FILES[target])
                 return

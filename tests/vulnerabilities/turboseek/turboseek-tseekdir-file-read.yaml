@@ -31,7 +31,7 @@ cves: []
 severity: medium
 category: file-read
 confidence_base: 0.30
-tags: [turboseek, cgi, path-traversal, file-read, unauthenticated]
+tags: [turboseek, cgi, file-read, unauthenticated]
 services: [http, https]
 author: noctis
 version: "1.0.0"
@@ -135,8 +135,8 @@ steps:
     on_match:
       finding:
         title: "Turbo Seek tseekdir.cgi arbitrary file disclosure"
-        description: "An unauthenticated request to /cgi/tseekdir.cgi with a location parameter naming /etc/passwd returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw reads any other file the web server user can read."
-        remediation: "Remove or replace the Turbo Seek tseekdir.cgi script, or upgrade to a release that does not read the file named by the location parameter; never pass request input to a file read."
+        description: "An unauthenticated request to /cgi/tseekdir.cgi with a location parameter naming /etc/passwd returned the content of /etc/passwd, while the same request through an absent directory did not."
+        remediation: "Remove the Turbo Seek tseekdir.cgi script or make it accept only directory names from its own listing; never pass request input to a file read."
         confidence_delta: 0.55
         qod: 75
         evidence: "{{rq.label}} set to /etc/passwd returned /etc/passwd; control for an absent file returned no file content ({{lin_proof}})"
