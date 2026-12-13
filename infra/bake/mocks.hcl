@@ -1788,6 +1788,7 @@ group "default" {
     "openemr-mock",
     "openengine-template-mock",
     "openengine-website-mock",
+    "openfiler-phpinfo-mock",
     "openfire-11688-mock",
     "openforum-mock",
     "openinferno-oiblogs-mock",
@@ -19112,6 +19113,15 @@ target "openengine-website-mock" {
   context    = "../docker/openengine-website-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openengine-website-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openfiler-phpinfo-mock" {
+  name       = "openfiler-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openfiler-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openfiler-phpinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
