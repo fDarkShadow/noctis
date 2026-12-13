@@ -1,0 +1,113 @@
+# Brother HL-5370DW printer — panel command accepted without authentication (post/panel.html)
+#
+# The web interface of the Brother HL-5370DW accepts the panel command URL /printer/post/panel.html?EXECUTE2=PRTCONFIG
+# without asking for the administrator password; the printer answers "Request ... acknowledged" and runs the command.
+#
+# Detection (QoD 75). The command makes the printer print its configuration page: one sheet, nothing is changed or stored.
+#   1. Gate: GET /printer/main.html answers 200 with the title "Brother HL-5370DW"; otherwise nothing more is sent.
+#   2. Control: GET /printer/post/<random>.html?EXECUTE2=PRTCONFIG (a page that does not exist) must NOT contain
+#      "Request ... acknowledged", so a server acknowledging every request is discarded; an unanswered control
+#      withholds the finding.
+#   3. GET /printer/post/panel.html?EXECUTE2=PRTCONFIG answers 200 with "Request ... acknowledged".
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_brother_hl_5370DW_48050.nasl (GPL-2.0-only).
+# Improvement over the NVT: the absent-page control; the NVT only matches the acknowledgement text.
+uid: 6c20f70a-98a6-48ae-9941-cec5a79f2561
+name: "Brother HL-5370DW unauthenticated panel command"
+description: |
+  Detects Brother HL-5370DW printers whose web interface runs panel commands without authentication.
+
+  The test first checks that /printer/main.html is the HL-5370DW start page, requests a page that does not exist
+  as a control, then sends /printer/post/panel.html?EXECUTE2=PRTCONFIG. The vulnerability is reported when only
+  the real panel page answers with the "Request ... acknowledged" confirmation. The command makes the printer
+  print its configuration page (one sheet); no setting is changed.
+cves: []
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [brother, printer, hl-5370dw, auth-bypass, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ p: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-cmd
+    action: set_var
+    var_name: cmd
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: gate-main
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/printer/main.html"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: gate
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/printer/post/{{g.p}}.html?EXECUTE2=PRTCONFIG"
+    condition: 'gate.status == 200 && type_of(gate.body) == "string" && ereg("(?i)<title>Brother HL-5370DW", gate.body)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: panel
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/printer/post/panel.html?EXECUTE2=PRTCONFIG"
+    condition: 'ctl.status > 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cmd
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && cmd.status == 200'
+    code: |
+      let ack = |r| { type_of(r.body) == "string" && ereg("Request.*:.*acknowledged", r.body) };
+      #{ ok: ack.call(cmd) && !ack.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Brother HL-5370DW unauthenticated panel command"
+        description: "/printer/post/panel.html?EXECUTE2=PRTCONFIG was accepted without credentials on a Brother HL-5370DW (the printer answered Request ... acknowledged), while a page that does not exist was not acknowledged: anyone who reaches the web interface can run panel commands."
+        remediation: "Install the firmware update from the vendor, set an administrator password on the web interface and restrict access to the printer network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /printer/post/panel.html?EXECUTE2=PRTCONFIG on port {{port}} was acknowledged without authentication; a nonexistent page was not"
+      stop: true
