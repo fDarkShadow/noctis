@@ -2361,6 +2361,7 @@ group "default" {
     "smtp-vrfy-expn-mock",
     "snapstream-pvs-mock",
     "snipegallery-mock",
+    "snipsnap-xss-mock",
     "snitz-forums-mock",
     "snitz-forums-xff-mock",
     "snmp-mock",
@@ -24230,6 +24231,15 @@ target "snipegallery-mock" {
   context    = "../docker/snipegallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snipegallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snipsnap-xss-mock" {
+  name       = "snipsnap-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snipsnap-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snipsnap-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

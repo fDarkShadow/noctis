@@ -7314,6 +7314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snipegallery-mock
 - snipe-gallery/CVE-2010-2126
 
+## snipsnap-xss-mock
+- snipsnap/search-query-xss
+
 ## snitz-forums-mock
 - snitz-forums/CVE-2003-0286
 - snitz-forums/CVE-2009-4554
