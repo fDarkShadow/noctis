@@ -2750,6 +2750,7 @@ group "default" {
     "ubiquiti-unifi-video-default-mock",
     "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
+    "uebimiau-session-listing-mock",
     "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
@@ -2835,6 +2836,7 @@ group "default" {
     "vtls-virtua-mock",
     "vwebserver-mock",
     "vxworks-wdb-mock",
+    "w-agora-fm-file-traversal-mock",
     "w-agora-mock",
     "w-cms-p-parameter-xss-mock",
     "w-cms-userfunctions-mock",
@@ -27848,6 +27850,15 @@ target "uebimiau-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "uebimiau-session-listing-mock" {
+  name       = "uebimiau-session-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uebimiau-session-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uebimiau-session-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uhttp-traversal-mock" {
   name       = "uhttp-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28604,6 +28615,15 @@ target "vxworks-wdb-mock" {
   context    = "../docker/vxworks-wdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vxworks-wdb-mock:${variant}"]
+}
+
+target "w-agora-fm-file-traversal-mock" {
+  name       = "w-agora-fm-file-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/w-agora-fm-file-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/w-agora-fm-file-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "w-agora-mock" {

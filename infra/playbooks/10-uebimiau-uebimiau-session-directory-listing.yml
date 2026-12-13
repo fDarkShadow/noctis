@@ -1,0 +1,10 @@
+---
+- name: "uebimiau-session-directory-listing — Uebimiau session directory listing exposed"
+  hosts: uebimiau_session_listing
+  gather_facts: false
+  vars:
+    cve_id: "uebimiau-session-directory-listing"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/uebimiau/uebimiau-session-directory-listing.yaml"
+  roles:
+    - common_docker
