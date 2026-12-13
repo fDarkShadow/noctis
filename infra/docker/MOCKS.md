@@ -2576,6 +2576,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-sim/CVE-2010-3286
 
 ## hp-sitescope-mock
+- hp-sitescope/sitescope-soap-getfileinternal
 - hp-sitescope/sitescope-soap-getsitescopeconfiguration
 - hp-sitescope/sitescope-soap-loadfilecontent-file-read
 
