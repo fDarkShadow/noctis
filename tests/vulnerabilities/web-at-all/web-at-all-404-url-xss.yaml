@@ -1,0 +1,72 @@
+# web@all — cross-site scripting through the url parameter of 404.php
+#
+# 404.php of web@all 1.1 and earlier writes the url parameter into the error page without encoding it, so a script injected through it is run by the browser of anyone who follows the link.
+#
+# Detection (QoD 75, read-only): under /webatall, /weball and the web root, GET
+# /404.php?url=1%3Cscript%3Ealert(%27<random token>%27)%3C/script%3E (request line sent verbatim); the reply is
+# reported when it answers 200 and holds the decoded script tag unchanged.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_webatall_45976.nasl (GPL-2.0-only).
+# Improvement over the NASL: the alert argument is a random token; the NASL's leading space before the tag is
+# not required, since the surrounding markup of the error page is not known.
+uid: ac4c6bfb-0212-4835-8820-5f3867df8768
+name: "web@all 404.php url parameter cross-site scripting"
+description: |
+  404.php of web@all echoes its url parameter without encoding, which allows cross-site scripting.
+
+  This check requests 404.php with a url value holding a script tag with a random token and reports the issue
+  when the 200 reply contains the decoded tag unchanged. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [web-at-all, webatall, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_webatall_45976.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["/webatall", "/weball", ""]
+
+  - id: inject
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/404.php?url=1%3Cscript%3Ealert(%27{{sc.tok}}%27)%3C/script%3E HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: xss
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if xss.connected && type_of(xss.banner) == "string" { xss.banner } else { "" };
+      let needle = "<script>alert('" + sc.tok + "')</script>";
+      #{ ok: ereg("^HTTP/1\\.[01] 200", b) && stridx(b, needle) >= 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "web@all 404.php url cross-site scripting"
+        description: "A request to 404.php with a script tag in the url parameter returned a 200 page holding the tag unencoded."
+        remediation: "Update web@all to a release that encodes the url parameter of 404.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/404.php?url=1 followed by an encoded script tag with a random token returned the tag unchanged in a 200 page"
+      stop: true
