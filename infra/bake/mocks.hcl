@@ -1103,6 +1103,7 @@ group "default" {
     "ignition-mock",
     "ignition-page-mock",
     "igss-dataserver-mock",
+    "iis-404-fingerprint-mock",
     "iis-global-asa-mock",
     "iis-index-allocation-mock",
     "iis-tilde-mock",
@@ -13087,6 +13088,15 @@ target "igss-dataserver-mock" {
   context    = "../docker/igss-dataserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/igss-dataserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis-404-fingerprint-mock" {
+  name       = "iis-404-fingerprint-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis-404-fingerprint-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis-404-fingerprint-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
