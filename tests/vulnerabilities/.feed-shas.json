@@ -1559,6 +1559,7 @@
   "lotus-domino/CVE-2005-3015.yaml": "85b73279ead8a3e5af7e1042a48f2f620010fd754c8018006fa5aa5284d25b18",
   "lotus-domino/domino-default-databases.yaml": "3cecf98fe3012c6a81248d43f90cc1da5d1f8b5573034c709fa3598a59bb9354",
   "lotus-domino/domino-domcfg-exposure.yaml": "ad99a1090c55458f2c325ff01dfc9dabe637ef98838d504efe9dcfb6fb0966b0",
+  "lotus-domino/openserver-database-listing.yaml": "027371bc0fdb61554ce5c1641a0ba63b43fb2387d50cc53cebde5cc6b03038ab",
   "lotuscms/CVE-2011-0518.yaml": "1c594bcef79b0decd1a401df59a13fa12cf0a37da4f571f1f46093fad46ad72e",
   "lotuscms/lotuscms-post-page-code-injection.yaml": "928ee2873a41768bbb6c5cd11863205faa5773ddc0fdfac4fbd91e6495bbb4a6",
   "lotuscms/lotuscms-system-lfi.yaml": "33ec4063535963468d654e5195f17ccc7992e5d29c6defde03e260b65ba2cb48",

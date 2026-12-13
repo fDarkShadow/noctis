@@ -1428,6 +1428,7 @@ group "default" {
     "lotus-domino-3015-mock",
     "lotus-domino-3154-mock",
     "lotus-domino-mock",
+    "lotus-domino-openserver-mock",
     "lotuscms-mock",
     "lotuscms-post-mock",
     "lotuscms-system-lfi-mock",
@@ -15990,6 +15991,15 @@ target "lotus-domino-mock" {
   context    = "../docker/lotus-domino-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotus-domino-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lotus-domino-openserver-mock" {
+  name       = "lotus-domino-openserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotus-domino-openserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotus-domino-openserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
