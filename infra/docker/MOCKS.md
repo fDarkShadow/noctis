@@ -2393,6 +2393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## enigma2-mock
 - enigma2/CVE-2012-1024
 
+## eocms-index-theme-lfi-mock
+- eocms/eocms-index-theme-lfi
+
 ## episodex-guestbook-mock
 - episodex-guestbook/CVE-2005-1685
 
