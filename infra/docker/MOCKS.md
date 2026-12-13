@@ -6361,6 +6361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
 
+## photosmash-action-xss-mock
+- wordpress-photosmash/photosmash-galleries-action-xss
+
 ## php-17082-mock
 - php/CVE-2018-17082
 
