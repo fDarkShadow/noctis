@@ -3627,6 +3627,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mod-rootme-mock
 - apache-httpd/mod-rootme-backdoor
 
+## modicon-m340-web-mock
+- schneider-modicon/modicon-m340-default-web-credentials
+
 ## modula-9003-mock
 - wordpress/CVE-2020-9003
 
@@ -4186,6 +4189,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## open-ftpd-mock
 - open-ftpd/CVE-2010-2620
+- open-ftpd/open-ftpd-retr-traversal
 
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
