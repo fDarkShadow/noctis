@@ -788,6 +788,7 @@ group "default" {
     "etouch-samepage-mock",
     "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
+    "eventum-forgot-password-xss-mock",
     "everfocus-lfi-mock",
     "exagrid-default-credentials-mock",
     "exchange-0420-mock",
@@ -10299,6 +10300,15 @@ target "event-horizon-mock" {
   context    = "../docker/event-horizon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/event-horizon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eventum-forgot-password-xss-mock" {
+  name       = "eventum-forgot-password-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eventum-forgot-password-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eventum-forgot-password-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
