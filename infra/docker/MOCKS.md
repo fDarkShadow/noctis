@@ -5905,6 +5905,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmoadmin-mock
 - phpmoadmin/CVE-2015-2208
 
+## phpmongodb-mock
+- phpmongodb/phpmongodb-index-pathinfo-xss
+
 ## phpmyadmin-1902-mock
 - phpmyadmin/CVE-2012-1902
 

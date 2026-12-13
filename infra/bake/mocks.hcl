@@ -1906,6 +1906,7 @@ group "default" {
     "phplive-mock",
     "phpmailer-10033-mock",
     "phpmoadmin-mock",
+    "phpmongodb-mock",
     "phpmyadmin-1902-mock",
     "phpmyadmin-1941-mock",
     "phpmyadmin-2038-mock",
@@ -19985,6 +19986,15 @@ target "phpmoadmin-mock" {
   context    = "../docker/phpmoadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmoadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmongodb-mock" {
+  name       = "phpmongodb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmongodb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmongodb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
