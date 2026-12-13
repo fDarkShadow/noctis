@@ -2837,6 +2837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
+## geoserver-xxe-mock
+- geoserver/geoserver-wfs-filter-xxe
+
 ## geovision-geohttpserver-mock
 - geovision/geovision-geohttpserver-traversal
 
@@ -3144,6 +3147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hp-jetdirect-telnet-mock
 - hp-printers/CVE-1999-1061
+
+## hp-laserjet-infopages-mock
+- hp-printers/laserjet-info-pages-exposed
 
 ## hp-laserjet-password-mock
 - hp-printers/laserjet-password-page-no-auth
@@ -4788,6 +4794,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mongodb-mock
 - general/mongodb-unauth
+
+## mongodb-rest-api-mock
+- mongodb/mongodb-rest-api-unprotected
 
 ## mongodb-rest-mock
 - mongodb/mongodb-rest-ssjs-execution
@@ -7480,6 +7489,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sonicwall-viewpoint-5169-mock
 - sonicwall-gms/CVE-2011-5169
 
+## sonos-status-topology-disclosure-mock
+- sonos/sonos-status-topology-disclosure
+
 ## sony-network-camera-default-credentials-mock
 - sony/network-camera-default-credentials
 
@@ -8715,6 +8727,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
 
+## websense-triton-jsp-mock
+- websense-triton/websense-triton-jsp-source-disclosure
+
 ## websense-triton-mock
 - websense-triton/CVE-2015-2748
 
@@ -9657,9 +9672,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zimbra-mock
 - zimbra/CVE-2024-45519
-
-## zingiri-tickets-mock
-- wordpress-zingiri-tickets/zingiri-tickets-log-disclosure
 
 ## ziproxy-2350-mock
 - ziproxy/CVE-2010-2350

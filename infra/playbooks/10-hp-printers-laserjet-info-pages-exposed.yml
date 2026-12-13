@@ -1,0 +1,10 @@
+---
+- name: "laserjet-info-pages-exposed — HP LaserJet information pages exposed without authentication"
+  hosts: hp_lj_infopages
+  gather_facts: false
+  vars:
+    cve_id: "laserjet-info-pages-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-printers/laserjet-info-pages-exposed.yaml"
+  roles:
+    - common_docker
