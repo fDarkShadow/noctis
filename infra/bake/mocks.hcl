@@ -213,6 +213,7 @@ group "default" {
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "blindblog-mock",
     "blob-blog-mock",
     "blogengine-mock",
     "bloggeruniverse-mock",
@@ -4368,6 +4369,15 @@ target "blackjumbodog-ftp-mock" {
   context    = "../docker/blackjumbodog-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackjumbodog-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blindblog-mock" {
+  name       = "blindblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blindblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blindblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

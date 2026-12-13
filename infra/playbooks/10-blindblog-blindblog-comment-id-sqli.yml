@@ -1,0 +1,10 @@
+---
+- name: "blindblog-comment-id-sqli — BlindBlog comment.php id SQL injection"
+  hosts: blindblog
+  gather_facts: false
+  vars:
+    cve_id: "blindblog-comment-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/blindblog/blindblog-comment-id-sqli.yaml"
+  roles:
+    - common_docker
