@@ -125,6 +125,7 @@ group "default" {
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
     "argus-dvr-mock",
+    "arkeia-appliance-58348-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
     "arris-2307-mock",
@@ -610,6 +611,7 @@ group "default" {
     "easy-file-sharing-mock",
     "easycafe-mock",
     "easyio-bacnet-injection-mock",
+    "easyphp-phpinfo-exposure-mock",
     "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
@@ -805,6 +807,7 @@ group "default" {
     "glassfish-mock",
     "glfusion-1466-mock",
     "glfusion-mock",
+    "glpi-lfi-mock",
     "gnat-tgp-mock",
     "gnew-mock",
     "goahead-1603-mock",
@@ -906,6 +909,7 @@ group "default" {
     "ibill-pm-mock",
     "ibm-clearquest-mock",
     "ibm-director-mock",
+    "ibm-gcm-default-credentials-mock",
     "ibm-gcm-mock",
     "ibm-http-1360-mock",
     "ibm-sametime-1106-mock",
@@ -1041,6 +1045,7 @@ group "default" {
     "joomla-foto-mock",
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
+    "joomla-ignitegallery-sqli-mock",
     "joomla-inneradmission-mock",
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
@@ -2520,6 +2525,7 @@ group "default" {
     "wp-instasqueeze-9176-mock",
     "wp-ip-logger-mock",
     "wp-is-human-mock",
+    "wp-jsrestaurant-mock",
     "wp-keyword-strategy-4537-mock",
     "wp-levelfourstorefront-mock",
     "wp-light-post-lfi-mock",
@@ -3774,6 +3780,15 @@ target "argus-dvr-mock" {
   context    = "../docker/argus-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/argus-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arkeia-appliance-58348-mock" {
+  name       = "arkeia-appliance-58348-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arkeia-appliance-58348-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arkeia-appliance-58348-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8121,6 +8136,15 @@ target "easyio-bacnet-injection-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "easyphp-phpinfo-exposure-mock" {
+  name       = "easyphp-phpinfo-exposure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyphp-phpinfo-exposure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyphp-phpinfo-exposure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "easysiteedit-lfi-mock" {
   name       = "easysiteedit-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9869,6 +9893,15 @@ target "glfusion-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "glpi-lfi-mock" {
+  name       = "glpi-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glpi-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glpi-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gnat-tgp-mock" {
   name       = "gnat-tgp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10769,6 +10802,15 @@ target "ibm-director-mock" {
   context    = "../docker/ibm-director-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-director-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-gcm-default-credentials-mock" {
+  name       = "ibm-gcm-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-gcm-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-gcm-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11970,6 +12012,15 @@ target "joomla-googlemaps-mock" {
   context    = "../docker/joomla-googlemaps-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-googlemaps-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-ignitegallery-sqli-mock" {
+  name       = "joomla-ignitegallery-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-ignitegallery-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-ignitegallery-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25202,6 +25253,15 @@ target "wp-is-human-mock" {
   context    = "../docker/wp-is-human-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-is-human-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-jsrestaurant-mock" {
+  name       = "wp-jsrestaurant-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-jsrestaurant-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-jsrestaurant-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

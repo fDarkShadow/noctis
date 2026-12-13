@@ -390,6 +390,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 
+## arkeia-appliance-58348-mock
+- arkeia/arkeia-appliance-lang-cookie-traversal
+
 ## arkeia-arkeiad-mock
 - arkeia/CVE-2015-7709
 
@@ -1890,6 +1893,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
 
+## easyphp-phpinfo-exposure-mock
+- easyphp/easyphp-phpinfo-exposure
+
 ## easysiteedit-lfi-mock
 - easysiteedit/sublink-lfi
 
@@ -2524,6 +2530,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glfusion-mock
 - glfusion/CVE-2009-4796
 
+## glpi-lfi-mock
+- glpi/glpi-0837-ajax-lfi
+
 ## gnat-tgp-mock
 - gnat-tgp/CVE-2010-1272
 
@@ -2835,6 +2844,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
+
+## ibm-gcm-default-credentials-mock
+- ibm-gcm/default-credentials
 
 ## ibm-gcm-mock
 - ibm-gcm/CVE-2014-3080
@@ -3256,6 +3268,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-googlemaps-mock
 - joomla/CVE-2013-7433
+
+## joomla-ignitegallery-sqli-mock
+- joomla/joomla-com-ignitegallery-sql-injection
 
 ## joomla-inneradmission-mock
 - joomla/joomla-inneradmission-id-sqli
@@ -7833,6 +7848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-is-human-mock
 - wordpress/is-human-code-injection
+
+## wp-jsrestaurant-mock
+- wordpress/js-restaurant-restuarant-id-sqli
 
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
