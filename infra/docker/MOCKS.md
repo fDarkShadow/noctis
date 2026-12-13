@@ -5890,6 +5890,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sophos-web-appliance/CVE-2013-2641
 - sophos-web-appliance/CVE-2013-4983
 
+## sp-client-document-manager-mock
+- wordpress/sp-client-document-manager-email-vendor-xss
+
 ## spamass-milter-mock
 - spamass-milter/CVE-2010-1132
 
