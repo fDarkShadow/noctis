@@ -9637,6 +9637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
 
+## wordpress-newsletter-subscription-xss-mock
+- wordpress/wordpress-newsletter-subscription-xss
+
 ## wordpress-nmedia-uploader-53132-mock
 - wordpress/nmedia-uploader-upload-version
 
