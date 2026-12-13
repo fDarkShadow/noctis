@@ -2122,6 +2122,7 @@ group "default" {
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
     "quick-polls-mock",
+    "quickphp-45626-mock",
     "quickshare-ftp-traversal-mock",
     "quickshare-mock",
     "quicksilver-forums-mock",
@@ -22021,6 +22022,15 @@ target "quick-polls-mock" {
   context    = "../docker/quick-polls-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quick-polls-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quickphp-45626-mock" {
+  name       = "quickphp-45626-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quickphp-45626-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quickphp-45626-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
