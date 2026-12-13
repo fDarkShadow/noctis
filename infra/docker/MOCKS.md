@@ -827,6 +827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brother-mock
 - brother/CVE-2017-7588
 
+## brother-telnet-mock
+- brother/brother-telnet-default-password
+
 ## brotli-decoder-mock
 - node-brotli/CVE-2026-111497
 
@@ -8569,6 +8572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zebra-printserver-telnet-mock
 - zebra-printserver/zebra-printserver-telnet-default-password
+
+## zeeways-cms-createpdf-file-read-mock
+- zeeways-cms/zeeways-cms-createpdf-file-read
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
