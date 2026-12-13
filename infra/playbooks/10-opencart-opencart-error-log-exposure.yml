@@ -1,0 +1,10 @@
+---
+- name: "OpenCart error log exposed in system/logs/error.txt"
+  hosts: opencart_error_log
+  gather_facts: false
+  vars:
+    cve_id: "opencart-error-log-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opencart/opencart-error-log-exposure.yaml"
+  roles:
+    - common_docker
