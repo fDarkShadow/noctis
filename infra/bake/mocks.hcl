@@ -1949,6 +1949,7 @@ group "default" {
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
+    "oscommerce-shop-file-manager-download-mock",
     "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
@@ -2186,6 +2187,7 @@ group "default" {
     "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
+    "pligg-search-xss-mock",
     "plone-gpg-services-mock",
     "plume-cms-mock",
     "pmwiki-4748-mock",
@@ -20714,6 +20716,15 @@ target "oscommerce-session-fixation-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oscommerce-shop-file-manager-download-mock" {
+  name       = "oscommerce-shop-file-manager-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-shop-file-manager-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-shop-file-manager-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oscommerce-uninstall-lfi-mock" {
   name       = "oscommerce-uninstall-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22838,6 +22849,15 @@ target "pligg-mock" {
   context    = "../docker/pligg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pligg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pligg-search-xss-mock" {
+  name       = "pligg-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pligg-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pligg-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
