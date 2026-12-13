@@ -17,7 +17,7 @@ MODE = os.environ.get("UNGALLERYZIP_MODE", "patched")
 FILES = {
     "/etc/passwd": "root:x:0:0:root:/root:/bin/bash\nnobody:x:65534:65534:nobody:/nonexistent:/bin/false\n",
 }
-PAGE = "<html><head><title>the WordPress UnGallery plugin</title></head><body>the WordPress UnGallery plugin CMS</body></html>"
+PAGE = "<html><head><title>UnGallery</title></head><body>UnGallery</body></html>"
 
 
 class Handler(BaseHTTPRequestHandler):

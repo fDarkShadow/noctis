@@ -195,8 +195,8 @@ steps:
     on_match:
       finding:
         title: "WordPress UnGallery source.php zip parameter file disclosure"
-        description: "An unauthenticated request to the WordPress UnGallery plugin with the zip parameter made of a ../ sequence ending in etc/passwd returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw includes any other file the web server user can read, and runs the PHP code of any included file."
-        remediation: "Update or remove the WordPress UnGallery plugin: make the zip parameter accept only a fixed list of names, never pass request input to include."
+        description: "An unauthenticated request to the WordPress UnGallery plugin with the zip parameter made of a ../ sequence ending in etc/passwd returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw includes any other file the web server user can read."
+        remediation: "Update or remove the WordPress UnGallery plugin: make the zip parameter accept only a fixed list of names, never pass request input to file functions."
         confidence_delta: 0.55
         qod: 75
         evidence: "{{rq.label}} set to ../../../../../../../../../../../../../../etc/passwd returned /etc/passwd; control for an absent file returned no file content ({{lin_proof}})"
@@ -210,8 +210,8 @@ steps:
     on_match:
       finding:
         title: "WordPress UnGallery source.php zip parameter file disclosure"
-        description: "An unauthenticated request to the WordPress UnGallery plugin with the zip parameter made of a ../ sequence ending in windows/win.ini returned the content of win.ini, while the same request for an absent file did not. The same flaw includes any other file the web server user can read, and runs the PHP code of any included file."
-        remediation: "Update or remove the WordPress UnGallery plugin: make the zip parameter accept only a fixed list of names, never pass request input to include."
+        description: "An unauthenticated request to the WordPress UnGallery plugin with the zip parameter made of a ../ sequence ending in windows/win.ini returned the content of win.ini, while the same request for an absent file did not. The same flaw includes any other file the web server user can read."
+        remediation: "Update or remove the WordPress UnGallery plugin: make the zip parameter accept only a fixed list of names, never pass request input to file functions."
         confidence_delta: 0.55
         qod: 75
         evidence: "{{rq.label}} set to ../../../../../../../../../../../../../../windows/win.ini returned the content of win.ini; control for an absent file returned no file content"
