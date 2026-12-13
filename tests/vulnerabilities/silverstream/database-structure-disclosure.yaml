@@ -1,0 +1,90 @@
+# SilverStream Application Server — database structure listing at /SilverStream/Meta/Tables/
+#
+# The meta-data servlet of SilverStream answers /SilverStream/Meta/Tables/?access-mode=text without authentication with
+# the list of the database tables (table names, product and type columns), disclosing the structure of the database.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests).
+#   1. Control: GET /SilverStream/Meta/<random>/?access-mode=text must NOT carry the "_DBProduct" column name, so a
+#      server that answers every path with it is discarded; an unanswered control stops the test.
+#   2. GET /SilverStream/Meta/Tables/?access-mode=text must answer 200 and carry "_DBProduct". The listing itself is
+#      not copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/silverstream_database.nasl (GPL-2.0-only).
+# Improvements over the NVT: the random-path control, and the 200 status requirement.
+uid: 6e95ab12-0e33-45cf-b0ef-1d95eacfdd5d
+name: "SilverStream database structure disclosure"
+description: |
+  Detects a SilverStream Application Server that discloses the structure of its database.
+
+  The test first requests a random meta-data path as a control, then requests
+  /SilverStream/Meta/Tables/?access-mode=text. The finding is reported when only the second reply is a 200 carrying the
+  "_DBProduct" column of the table listing. The listing is not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [silverstream, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL pre2008/silverstream_database.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/SilverStream/Meta/{{g.w}}/?access-mode=text"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/SilverStream/Meta/Tables/?access-mode=text"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0 && hit.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("_DBProduct", b)
+      };
+      #{ ok: hit.status == 200 && has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "SilverStream database structure disclosure"
+        description: "/SilverStream/Meta/Tables/?access-mode=text returned the database table listing (_DBProduct column) without authentication, while a random meta-data path did not."
+        remediation: "Restrict access to the SilverStream meta-data servlet to administrators."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /SilverStream/Meta/Tables/?access-mode=text on port {{port}} returned 200 with the _DBProduct table listing; a random meta-data path did not"
+      stop: true

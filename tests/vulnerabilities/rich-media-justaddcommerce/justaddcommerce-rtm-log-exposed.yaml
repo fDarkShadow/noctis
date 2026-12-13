@@ -1,0 +1,99 @@
+# Rich Media JustAddCommerce rtm.log readable over HTTP (no CVE)
+#
+# Rich Media's JustAddCommerce e-commerce module writes its checkout post-back log to rtm.log, inside the web tree. The
+# log holds the client data of the orders, including passwords, and is readable by anyone who asks for it.
+#
+# Detection (QoD 70, read-only): GET /rtm.log, /cgi-bin/rtm.log and /cgi-local/rtm.log; a path is reported when the
+# reply is a 200 whose body carries "HttpPost Retry", "checkouthtml" and "password". Control: a random absent .log name
+# must not return such a body, so catch-all servers are not reported (fail-closed). The log content is not recorded.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/rich_media_ecommerce_stores_sensitive_information_insecurely.nasl
+# (GPL-2.0-only) (the NVT body is the source of this check); improvement: 200 status and absent-path control.
+uid: 17a1827b-0ceb-453d-9d15-9219de6762e9
+name: "Rich Media JustAddCommerce rtm.log exposed"
+description: |
+  The e-commerce module JustAddCommerce of Rich Media stores its checkout log as rtm.log in the web tree, where it can
+  be read without authentication. The log contains order data, including customer passwords.
+
+  This check requests rtm.log from the web root and the usual CGI directories and reports the server when a 200 reply
+  carries the signature of that log. A random absent .log name must not return it. The requests only read, and the log
+  content is not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [justaddcommerce, rich-media, log-exposure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL pre2008/rich_media_ecommerce_stores_sensitive_information_insecurely.nasl (GPL-2.0-only)
+
+steps:
+  - id: control-name
+    action: script
+    store_as: ctl
+    code: |
+      "nx" + rand_hex(8) + ".log"
+
+  - id: init-control
+    action: set_var
+    var_name: control
+    var_value: {status: 0, body: ""}
+
+  - id: control-probe
+    action: http_request
+    method: GET
+    path: "/{{ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: control
+
+  - id: init-probe
+    action: set_var
+    var_name: path_response
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /rtm.log
+        - path: /cgi-bin/rtm.log
+        - path: /cgi-local/rtm.log
+
+  - id: probe-path
+    action: http_request
+    method: GET
+    path: "{{item.path}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 8
+    store_as: path_response
+
+  - id: check-path
+    action: script
+    store_as: hit
+    code: |
+      let body = if type_of(path_response.body) == "string" { path_response.body } else { "" };
+      let cbody = if type_of(control.body) == "string" { control.body } else { "" };
+      let seen = path_response.status == 200 && body.contains("HttpPost Retry") && body.contains("checkouthtml") && body.contains("password");
+      let catch_all = control.status == 200 && cbody.contains("HttpPost Retry");
+      seen && control.status > 0 && !catch_all
+
+  - id: report
+    action: match
+    source: item.path
+    pattern: ".+"
+    condition: "hit == true"
+    on_match:
+      finding:
+        title: "JustAddCommerce checkout log exposed: {{item.path}}"
+        description: "{{item.path}} returned the checkout post-back log of JustAddCommerce, which holds order data including passwords, while a random absent .log name did not."
+        remediation: "Move the log out of the web tree, delete the existing log, and change the passwords it contains."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item.path}} on port {{port}} returned the checkout log signature; random control /{{ctl}} returned {{control.status}} without it (content not recorded)"
+      stop: true

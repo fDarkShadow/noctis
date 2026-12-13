@@ -1323,6 +1323,7 @@ group "default" {
     "juniper-screenos-mock",
     "junos-space-default-credentials-mock",
     "jupyter-mock",
+    "justaddcommerce-rtm-log-mock",
     "justvisual-mock",
     "jv2-folder-gallery-mock",
     "jvc-camera-mock",
@@ -1369,6 +1370,7 @@ group "default" {
     "laravel-mock",
     "lasernet-cms-sqli-mock",
     "ldap-mock",
+    "ldap-ntds-info-mock",
     "ldap-null-base-mock",
     "lead-capture-0932-mock",
     "leaguemanager-mock",
@@ -2039,9 +2041,11 @@ group "default" {
     "php-rocket-addin-mock",
     "php-script-directory-mock",
     "php-support-tickets-page-mock",
+    "php-topsites-setup-mock",
     "php-utility-belt-ajax-code-execution-mock",
     "php-version-mock",
     "php-video-conference-mock",
+    "php3-nonexistent-script-path-disclosure-mock",
     "phpaacms-mock",
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
@@ -2401,6 +2405,7 @@ group "default" {
     "siestta-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
+    "silverstream-meta-tables-mock",
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
     "simple-ads-manager-mock",
@@ -2526,6 +2531,7 @@ group "default" {
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
     "stronghold-mock",
+    "stronghold-swish-mock",
     "struts-0094-mock",
     "struts-0838-mock",
     "struts-1007-mock",
@@ -2719,6 +2725,7 @@ group "default" {
     "truc-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
+    "turboseek-tseekdir-mock",
     "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
@@ -15074,6 +15081,15 @@ target "jupyter-mock" {
   tags       = ["noctis/jupyter-mock:${variant}"]
 }
 
+target "justaddcommerce-rtm-log-mock" {
+  name       = "justaddcommerce-rtm-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/justaddcommerce-rtm-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/justaddcommerce-rtm-log-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "justvisual-mock" {
   name       = "justvisual-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15483,6 +15499,14 @@ target "ldap-mock" {
   context    = "../docker/ldap-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ldap-mock:${variant}"]
+}
+
+target "ldap-ntds-info-mock" {
+  name       = "ldap-ntds-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ldap-ntds-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ldap-ntds-info-mock:${variant}"]
 }
 
 target "ldap-null-base-mock" {
@@ -21484,6 +21508,15 @@ target "php-support-tickets-page-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-topsites-setup-mock" {
+  name       = "php-topsites-setup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-topsites-setup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-topsites-setup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-utility-belt-ajax-code-execution-mock" {
   name       = "php-utility-belt-ajax-code-execution-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21508,6 +21541,15 @@ target "php-video-conference-mock" {
   context    = "../docker/php-video-conference-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-video-conference-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php3-nonexistent-script-path-disclosure-mock" {
+  name       = "php3-nonexistent-script-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php3-nonexistent-script-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php3-nonexistent-script-path-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24718,6 +24760,15 @@ target "silex-usb-web-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "silverstream-meta-tables-mock" {
+  name       = "silverstream-meta-tables-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silverstream-meta-tables-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silverstream-meta-tables-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "silverstripe-5062-mock" {
   name       = "silverstripe-5062-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25831,6 +25882,15 @@ target "stronghold-mock" {
   context    = "../docker/stronghold-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/stronghold-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "stronghold-swish-mock" {
+  name       = "stronghold-swish-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stronghold-swish-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stronghold-swish-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27559,6 +27619,15 @@ target "tt-web-site-manager-mock" {
   context    = "../docker/tt-web-site-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tt-web-site-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "turboseek-tseekdir-mock" {
+  name       = "turboseek-tseekdir-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/turboseek-tseekdir-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/turboseek-tseekdir-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
