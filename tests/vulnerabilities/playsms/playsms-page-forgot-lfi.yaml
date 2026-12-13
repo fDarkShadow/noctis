@@ -115,7 +115,7 @@ steps:
       let p = if type_of(pw.banner) == "string" { pw.banner } else { "" };
       let w = if type_of(wi.banner) == "string" { wi.banner } else { "" };
       let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
-      ps && ctl.connected && (sig.call(p) || sig.call(w)) && !sig.call(c)
+      ps && ctl.connected && ereg("^HTTP/1\\.[01] ", c) && (sig.call(p) || sig.call(w)) && !sig.call(c)
 
   - id: report
     action: match
