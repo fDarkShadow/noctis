@@ -13,6 +13,7 @@ group "default" {
     "a4desk-event-calendar-mock",
     "aardvark-topsites-4097-mock",
     "aardvark-topsites-mock",
+    "aastra-opencom-1000-login-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acemanager-mock",
@@ -761,6 +762,7 @@ group "default" {
     "ftp-mock",
     "ftpd-glob-mock",
     "ftpxq-mock",
+    "fujitsu-kvm-default-credentials-mock",
     "fusetalk-1594-mock",
     "fusion-sbx-mock",
     "fuzzylime-cms-mock",
@@ -1988,6 +1990,7 @@ group "default" {
     "simple-ads-manager-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
+    "simple-webserver-mock",
     "simplegroupware-1028-mock",
     "simplehelp-mock",
     "simplehrm-mock",
@@ -2449,6 +2452,7 @@ group "default" {
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-foxypress-mock",
+    "wordpress-foxypress-upload-mock",
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
     "wordpress-ghost-mock",
@@ -2518,6 +2522,7 @@ group "default" {
     "wp-medialib-categories-mock",
     "wp-mobile-pack-5337-mock",
     "wp-nmedia-conversation-3577-mock",
+    "wp-omni-secure-files-upload-mock",
     "wp-paypal-converter-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
@@ -2756,6 +2761,15 @@ target "aardvark-topsites-mock" {
   context    = "../docker/aardvark-topsites-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aardvark-topsites-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aastra-opencom-1000-login-mock" {
+  name       = "aastra-opencom-1000-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aastra-opencom-1000-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aastra-opencom-1000-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9458,6 +9472,15 @@ target "ftpxq-mock" {
   context    = "../docker/ftpxq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftpxq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fujitsu-kvm-default-credentials-mock" {
+  name       = "fujitsu-kvm-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fujitsu-kvm-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fujitsu-kvm-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20426,6 +20449,15 @@ target "simple-search-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "simple-webserver-mock" {
+  name       = "simple-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-webserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "simplegroupware-1028-mock" {
   name       = "simplegroupware-1028-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24553,6 +24585,15 @@ target "wordpress-foxypress-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-foxypress-upload-mock" {
+  name       = "wordpress-foxypress-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-foxypress-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-foxypress-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-garagesale-4532-mock" {
   name       = "wordpress-garagesale-4532-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25171,6 +25212,15 @@ target "wp-nmedia-conversation-3577-mock" {
   context    = "../docker/wp-nmedia-conversation-3577-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-nmedia-conversation-3577-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-omni-secure-files-upload-mock" {
+  name       = "wp-omni-secure-files-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-omni-secure-files-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-omni-secure-files-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

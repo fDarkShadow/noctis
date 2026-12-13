@@ -38,6 +38,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aardvark-topsites-mock
 - aardvark-topsites/CVE-2006-2149
 
+## aastra-opencom-1000-login-mock
+- aastra-opencom/aastra-opencom-1000-default-credentials
+
 ## acc-tigris-telnet-mock
 - acc-tigris/CVE-1999-0383
 
@@ -2389,6 +2392,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
+
+## fujitsu-kvm-default-credentials-mock
+- fujitsu-kvm/default-credentials
 
 ## fusetalk-1594-mock
 - fusetalk/CVE-2004-1594
@@ -6190,6 +6196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simple-search-mock
 - simple-search/CVE-2009-4866
 
+## simple-webserver-mock
+- simple-webserver/simple-webserver-dir-traversal
+
 ## simplegroupware-1028-mock
 - simplegroupware/CVE-2012-1028
 
@@ -7618,6 +7627,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-foxypress-mock
 - wordpress/wordpress-foxypress-inventory-csv-exposure
 
+## wordpress-foxypress-upload-mock
+- wordpress/wordpress-foxypress-uploadify-upload
+
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
 
@@ -7827,6 +7839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
+
+## wp-omni-secure-files-upload-mock
+- wordpress/wp-omni-secure-files-upload-php-upload
 
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
