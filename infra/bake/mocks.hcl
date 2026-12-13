@@ -2039,6 +2039,7 @@ group "default" {
     "php-utility-belt-ajax-code-execution-mock",
     "php-version-mock",
     "php-video-conference-mock",
+    "php3-nonexistent-script-path-disclosure-mock",
     "phpaacms-mock",
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
@@ -21474,6 +21475,15 @@ target "php-video-conference-mock" {
   context    = "../docker/php-video-conference-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-video-conference-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php3-nonexistent-script-path-disclosure-mock" {
+  name       = "php3-nonexistent-script-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php3-nonexistent-script-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php3-nonexistent-script-path-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

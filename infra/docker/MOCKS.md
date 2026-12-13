@@ -6300,6 +6300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-video-conference-mock
 - php-video-conference/php-video-conference-rtmp-login-lfi
 
+## php3-nonexistent-script-path-disclosure-mock
+- php/php3-nonexistent-script-path-disclosure
+
 ## phpaacms-mock
 - phpaacms/phpaacms-id-sqli
 
