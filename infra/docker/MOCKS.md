@@ -6275,6 +6275,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - upb/upb-users-dat-disclosure
 - upb/upb-viewforum-xss-path-disclosure
 
+## urcs-mock
+- urcs/urcs-server-backdoor
+
 ## usvn-4719-mock
 - user-friendly-svn/CVE-2014-4719
 
