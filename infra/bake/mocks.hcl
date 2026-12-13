@@ -1818,6 +1818,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
     "oracle-web-listener-mock",
+    "oraclejsp-demos-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
     "orbis-cms-mock",
@@ -19299,6 +19300,15 @@ target "oracle-web-listener-mock" {
   context    = "../docker/oracle-web-listener-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-web-listener-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oraclejsp-demos-mock" {
+  name       = "oraclejsp-demos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oraclejsp-demos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oraclejsp-demos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

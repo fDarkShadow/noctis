@@ -1,0 +1,10 @@
+---
+- name: "oraclejsp-demos-connstr-xss — OracleJSP demos connStr cross-site scripting"
+  hosts: oraclejsp_demos_connstr_xss
+  gather_facts: false
+  vars:
+    cve_id: "oraclejsp-demos-connstr-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-jsp/oraclejsp-demos-connstr-xss.yaml"
+  roles:
+    - common_docker
