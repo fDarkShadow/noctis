@@ -5645,6 +5645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## presto-pagemanager-mock
 - presto-pagemanager/presto-pagemanager-file-read
 
+## pretty-link-mock
+- wordpress-pretty-link/pretty-link-pretty-bar-xss
+
 ## primefaces-1000486-mock
 - primefaces/CVE-2017-1000486
 

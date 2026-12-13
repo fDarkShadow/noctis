@@ -1817,6 +1817,7 @@ group "default" {
     "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
     "presto-pagemanager-mock",
+    "pretty-link-mock",
     "primefaces-1000486-mock",
     "prochatrooms-mock",
     "proftpd-backdoor-mock",
@@ -18876,6 +18877,15 @@ target "presto-pagemanager-mock" {
   context    = "../docker/presto-pagemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/presto-pagemanager-mock:${variant}"]
+}
+
+target "pretty-link-mock" {
+  name       = "pretty-link-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pretty-link-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pretty-link-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "primefaces-1000486-mock" {
