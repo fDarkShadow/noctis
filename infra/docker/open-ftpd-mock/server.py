@@ -24,6 +24,11 @@ OPENFTPD_PASV_UNREACHABLE=1  the 227 reply announces a port nothing listens
                        falls back to the bare LIST on a new session.
 OPENFTPD_EMPTY_ROOT=1  the FTP root is empty: the listing has no entry
                        (QoD 70 fallback on the accepted LIST).
+OPENFTPD_ROOT_C=1      the FTP root is the system drive itself (RETR windows/win.ini works
+                       without "..": a server rooted at C:\\, not traversal).
+OPENFTPD_RETR_ANY=1    honeypot: RETR of any name ending in win.ini serves the file.
+(RETR in vuln mode resolves "../" sequences up to the drive root, as the original
+server does not remove them; absent files get 550.)
 OPENFTPD_GREETING_DELAY  seconds before the greeting.
 OPENFTPD_REPLY_DELAY     seconds before every command reply.
 OPENFTPD_PASV_ADDR       address announced in the 227 reply (default
@@ -40,6 +45,8 @@ PASV_PORT = int(os.environ.get("FTP_PASV_PORT", "30220"))
 NO_PASV = os.environ.get("OPENFTPD_NO_PASV", "") == "1"
 PASV_UNREACHABLE = os.environ.get("OPENFTPD_PASV_UNREACHABLE", "") == "1"
 EMPTY_ROOT = os.environ.get("OPENFTPD_EMPTY_ROOT", "") == "1"
+ROOT_C = os.environ.get("OPENFTPD_ROOT_C", "") == "1"
+RETR_ANY = os.environ.get("OPENFTPD_RETR_ANY", "") == "1"
 PASV_ADDR = os.environ.get("OPENFTPD_PASV_ADDR", "192.168.1.20")
 GREETING_DELAY = float(os.environ.get("OPENFTPD_GREETING_DELAY", "0"))
 REPLY_DELAY = float(os.environ.get("OPENFTPD_REPLY_DELAY", "0"))
@@ -58,6 +65,27 @@ LISTING = (
     "drw-rw-rw-   1 user     group           0 Jun 18  2010 incoming\r\n"
     "-rw-rw-rw-   1 user     group      104857 Jun 18  2010 report.xls\r\n"
 )
+
+WIN_INI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n[mci extensions]\r\n"
+HOME_DIR = "c:/" if ROOT_C else "c:/ftp/home"
+FILES = {"c:/windows/win.ini": WIN_INI, "c:/ftp/home/changelog.txt": "changes\r\n"}
+
+
+def read_file(arg):
+    """RETR resolution: no filtering of ".." (clamped at the drive root)."""
+    if RETR_ANY and arg.replace("\\", "/").lower().endswith("win.ini"):
+        return WIN_INI
+    parts = []
+    for seg in (HOME_DIR + "/" + arg.replace("\\", "/")).split("/"):
+        if seg in ("", "."):
+            continue
+        if seg == "..":
+            if len(parts) > 1:
+                parts.pop()
+            continue
+        parts.append(seg)
+    return FILES.get("/".join(parts).lower())
+
 
 # One shared passive listener; a session drains stale connections on PASV.
 _pasv_lock = threading.Lock()
@@ -142,6 +170,22 @@ def session(conn):
                 # as observed by the original banner + LIST check.
                 send("150 Opening ASCII mode data connection for file list.\r\n")
                 send("226 Transfer Complete\r\n")
+            pasv_ready = False
+        elif cmd == "RETR":
+            content = read_file(arg)
+            if content is None:
+                send("550 File not found.\r\n")
+            elif pasv_ready:
+                data = accept_data()
+                if data is None:
+                    send("425 Can't open data connection.\r\n")
+                else:
+                    send("150 Opening ASCII mode data connection for file.\r\n")
+                    data.sendall(content.encode())
+                    data.close()
+                    send("226 Transfer Complete\r\n")
+            else:
+                send("425 Use PASV first.\r\n")
             pasv_ready = False
         elif cmd == "SYST":
             send("215 UNIX Type: L8\r\n")

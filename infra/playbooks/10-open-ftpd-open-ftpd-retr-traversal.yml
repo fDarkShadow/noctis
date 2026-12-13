@@ -1,0 +1,13 @@
+---
+- name: "Open-FTPD RETR directory traversal"
+  hosts: open_ftpd_retr_traversal
+  gather_facts: false
+  # The passive data port 30220 is published on the same fixed host port for every host: one at a time.
+  serial: 1
+  vars:
+    scan_timeout: 120
+    cve_id: "open-ftpd-retr-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/open-ftpd/open-ftpd-retr-traversal.yaml"
+  roles:
+    - common_docker
