@@ -460,6 +460,7 @@ group "default" {
     "confluence-restore-mock",
     "confluence-setup-mock",
     "confluence-ssti-mock",
+    "confluence-status-list-mo-xss-mock",
     "consul-mock",
     "contao-4335-mock",
     "contec-smart-home-mock",
@@ -7196,6 +7197,15 @@ target "confluence-ssti-mock" {
   context    = "../docker/confluence-ssti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/confluence-ssti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "confluence-status-list-mo-xss-mock" {
+  name       = "confluence-status-list-mo-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/confluence-status-list-mo-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/confluence-status-list-mo-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

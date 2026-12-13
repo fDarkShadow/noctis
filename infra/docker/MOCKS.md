@@ -1428,6 +1428,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## confluence-ssti-mock
 - confluence/CVE-2023-22527
 
+## confluence-status-list-mo-xss-mock
+- confluence/confluence-status-list-mo-xss
+
 ## consul-mock
 - general/consul-no-acl
 
