@@ -1,0 +1,10 @@
+---
+- name: "Sitecom WLM-3500 backdoor accounts"
+  hosts: sitecom_wlm3500_backdoor_accounts
+  gather_facts: false
+  vars:
+    cve_id: "wlm3500-backdoor-accounts"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sitecom/wlm3500-backdoor-accounts.yaml"
+  roles:
+    - common_docker
