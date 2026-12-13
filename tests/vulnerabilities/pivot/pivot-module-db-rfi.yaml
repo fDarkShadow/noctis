@@ -7,8 +7,9 @@
 # Detection (QoD 75, category file-read, read-only, nothing is executed): GET
 # <dir>/modules/module_db.php?pivot_path=http://<marker host>/ with an unroutable marker host. The include fails
 # and PHP prints the path it tried; the page is reported when it shows <marker URL>modules/module_db_xml.php,
-# which proves that the parameter is used as the prefix of an include path. A control request with a
-# plain relative value must not print it appended, which excludes pages that merely echo the query string.
+# which proves that the parameter is used as the prefix of an include path. A second request with another
+# marker host must show its own URL with the suffix appended, and not the first marker, so every value is
+# printed once with the suffix appended and pages that echo a fixed text are excluded.
 #
 # Ported from OpenVAS/Greenbone NVT pre2008/pivot_file_inclusion.nasl (GPL-2.0-only).
 uid: 0a47c9d3-61e2-4f58-b3d9-7c25e18a4b6f
@@ -16,11 +17,11 @@ name: "Pivot module_db.php pivot_path file inclusion"
 description: |
   Requests modules/module_db.php of Pivot (under /pivot and the web root) with pivot_path set to a URL on an
   unroutable marker host, and reports the page when the PHP error shows the include path built from that URL with
-  /modules/module_db_xml.php appended. A control request with a different value must show its own value appended
-  and not the marker. The marker host is never contacted successfully and nothing is executed.
+  modules/module_db_xml.php appended. A second request with another marker host must show its own URL with the
+  same suffix and not the first marker. The marker host is never contacted successfully and nothing is executed.
 cves: []
 severity: high
-category: file-read
+category: rce
 confidence_base: 0.30
 tags: [pivot, php, weblog, rfi, file-inclusion, web-application]
 services: [http, https]
@@ -47,7 +48,7 @@ steps:
   - id: marker
     action: script
     code: |
-      #{ host: "noctis-" + rand_hex(6) + ".invalid" }
+      #{ host: "noctis-" + rand_hex(6) + ".invalid", other: "noctis-" + rand_hex(6) + ".invalid" }
     store_as: mk
 
   - id: get
@@ -63,9 +64,9 @@ steps:
   - id: control
     action: http_request
     method: GET
-    path: "{{dir}}/modules/module_db.php?pivot_path=nonexistent-{{mk.host}}"
+    path: "{{dir}}/modules/module_db.php?pivot_path=http://{{mk.other}}/"
     port: "{{port}}"
-    condition: "probe.status > 0"
+    condition: "probe.status == 200"
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 15
@@ -77,7 +78,8 @@ steps:
       let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
       let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
       let want = "http://" + mk.host + "/modules/module_db_xml.php";
-      #{ ok: probe.status > 0 && stridx(pb, want) >= 0 && stridx(cb, "http://" + mk.host + "/modules/module_db_xml.php") < 0 }
+      let want2 = "http://" + mk.other + "/modules/module_db_xml.php";
+      #{ ok: probe.status == 200 && ctl.status == 200 && stridx(pb, want) >= 0 && stridx(cb, want2) >= 0 && stridx(cb, want) < 0 }
     store_as: v
 
   - id: report
