@@ -8085,6 +8085,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webid-getthumb-mock
 - webid/getthumb-file-disclosure
 
+## webid-include-path-mock
+- webid/webid-loader-include-path-lfi
+
 ## webid-loader-1046-mock
 - webid/webid-loader-js-path-traversal
 
