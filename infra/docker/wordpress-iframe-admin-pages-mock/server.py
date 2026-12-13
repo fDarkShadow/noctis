@@ -5,11 +5,11 @@
 # IFAP_MODE
 #   vuln    : url is printed unescaped inside the form.
 #   patched : url is HTML-escaped.
-#   echo    : every path (GET and POST) prints the request body and query unescaped (control must catch it).
+#   echo    : every path prints the decoded POST body unescaped (control must catch it).
 import html
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote_plus, urlsplit
 
 from mocklib import serve
 
@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(n).decode("latin-1")
         form = dict(parse_qsl(raw, keep_blank_values=True))
         if MODE == "echo":
-            return self._send(200, "<html><body><h2>iFrame</h2>%s</body></html>" % raw)
+            return self._send(200, "<html><body><h2>iFrame</h2>%s</body></html>" % unquote_plus(raw))
         if urlsplit(self.path).path != DIR + PAGE:
             return self._send(404, "<html><body>Not found</body></html>")
         u = form.get("url", "")
