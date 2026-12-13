@@ -319,6 +319,7 @@ group "default" {
     "cis-manager-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
+    "cisco-asyncos-default-credentials-mock",
     "cisco-ata-mock",
     "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
@@ -5563,6 +5564,15 @@ target "cisco-asa-mock" {
   context    = "../docker/cisco-asa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-asa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-asyncos-default-credentials-mock" {
+  name       = "cisco-asyncos-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-asyncos-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-asyncos-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
