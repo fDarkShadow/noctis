@@ -5671,6 +5671,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## npm-v-userlistinfo-mock
 - npm-v/npm-v-userlistinfo-password-leak
 
+## ntop-arbfile-xss-mock
+- ntop/arbfile-xss
+
 ## ntopng-default-creds-mock
 - ntopng/ntopng-default-admin-credentials
 
