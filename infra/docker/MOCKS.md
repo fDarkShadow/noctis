@@ -3466,6 +3466,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-simple-photo-gallery-mock
 - joomla/joomla-simple-photo-gallery-albumid-sqli
 
+## joomla-simplephotogallery-mock
+- joomla/joomla-simplephotogallery-uploadfile-exposure
+
 ## joomla-spider-faq-mock
 - joomla/joomla-spider-faq-theme-sqli
 

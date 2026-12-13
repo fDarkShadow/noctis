@@ -1,0 +1,99 @@
+# Joomla! Simple Photo Gallery component <= 1.1 — unauthenticated arbitrary file upload (reachable upload handler)
+#
+# The administrator side of the Simple Photo Gallery component (com_simplephotogallery) ships lib/uploadFile.php,
+# an upload handler that can be requested without any login and stores an uploaded file, PHP scripts included,
+# under a path chosen by the client, which leads to code execution.
+#
+# Detection (read-only, QoD 70): nothing is uploaded, because the upload writes a file on the target. Per install
+# folder (web root, /joomla, /cms), GET administrator/components/com_simplephotogallery/lib/uploadFile.php must
+# answer 200 although it sits in the administrator area, while a request for a script that does not exist in the
+# same component folder must not answer 200 (rules out servers that answer every path alike).
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_joomla_simplephotogallery_file_upload_vuln.nasl (GPL-2.0-only).
+# Deviation: the NVT also uploads a PHP file and removes it; this feed stops at the reachability check of the
+# handler (the NVT's own gate). Improvement: the absent-script control.
+uid: 6f7157e3-aa3c-4afb-93f5-53ce55f75b1f
+name: "Joomla! Simple Photo Gallery unauthenticated upload handler exposed"
+description: |
+  Detects the Joomla! Simple Photo Gallery component (version 1.1 and earlier) whose upload handler,
+  administrator/components/com_simplephotogallery/lib/uploadFile.php, can be requested without a login. That handler
+  accepts any file, PHP scripts included, and a client-chosen target path, so the flaw leads to code execution.
+
+  Under the web root and the folders /joomla and /cms, the check requests the handler and reports it when the
+  answer is a 200, while a script that does not exist in the same folder must not answer 200. No file is uploaded
+  or written on the target, so the result rests on the handler being reachable, not on a completed upload.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.30
+tags: [joomla, simple-photo-gallery, file-upload, php, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: rand_hex(8) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/joomla", "/cms"]
+
+  - id: init-h
+    action: set_var
+    var_name: hnd
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: handler-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/administrator/components/com_simplephotogallery/lib/uploadFile.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hnd
+
+  - id: control-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/administrator/components/com_simplephotogallery/lib/{{q.name}}.php"
+    condition: "hnd.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      hnd.status == 200 && ctl.status > 0 && ctl.status != 200
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Joomla! Simple Photo Gallery upload handler reachable without login"
+        description: "The upload handler of the Simple Photo Gallery component under {{dir}}/administrator/components/com_simplephotogallery/lib/uploadFile.php answered 200 on port {{port}} without a login, while a script that does not exist in the same folder did not. The handler accepts any file, PHP included, which leads to code execution. Nothing was uploaded."
+        remediation: "Remove the Simple Photo Gallery component or upgrade it to a release that requires authentication and restricts uploads, and block direct access to the administrator component scripts."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/administrator/components/com_simplephotogallery/lib/uploadFile.php answered 200 on port {{port}}; an unknown script in the same folder did not"
+      stop: true

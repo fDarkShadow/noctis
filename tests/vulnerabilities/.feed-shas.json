@@ -1240,6 +1240,7 @@
   "joomla/joomla-s5clanroster-id-sqli.yaml": "96b18c886d1b72e0be8479e7ba86f80462f28220deb5d815790e92cf88dd4839",
   "joomla/joomla-scriptegrator-cssloader-lfi.yaml": "98d91cd3011ae7660c7d2879e7910ba8a8d65b4e2bdaab21fa3a9e2dcd5b2d28",
   "joomla/joomla-simple-photo-gallery-albumid-sqli.yaml": "ed0207a34b88b1c5e4f5692af05617663e229dcfc4bb64e76a769251f839ea27",
+  "joomla/joomla-simplephotogallery-uploadfile-exposure.yaml": "2317205739fa0e7375b08c4e22b9fc9ade13f0801a433274e71cf5c068077ae8",
   "joomla/joomla-spider-faq-theme-sqli.yaml": "7792f141fe219913287f7fe1e63bef24e3e80691b382cefe5f9d6458a615e572",
   "joomla/joomla-spider-random-article-catid-sqli.yaml": "fffd457aa18f686ac75b40c83e83cc648774f73d801da1581a3d5ea37ddafe61",
   "joomla/joomla-spider-video-player-theme-sqli.yaml": "3b682df1d33ab819fbc52feb8d5d80b1ec99be03784b669e3f645e41a36ba53b",
