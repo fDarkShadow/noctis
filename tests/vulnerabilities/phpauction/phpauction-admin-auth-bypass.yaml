@@ -1,0 +1,95 @@
+# phpauction administration panel — authentication bypass with the cookie authenticated=1
+#
+# The administration script /admin/admin.php of phpauction trusts a client-side cookie: sending
+# "Cookie: authenticated=1" opens the administration menu without a login.
+#
+# Detection (QoD 75, category auth-bypass, read-only: two GETs per directory):
+#   1. A plain GET of admin/admin.php (without cookie) must NOT show the administration menu.
+#   2. The same GET with Cookie: authenticated=1 must show it: a link to settings.php or durations.php, or
+#      main.php together with the page title "Administration".
+# The application is looked for at the web root and in /phpauction, /auction and /auktion. A page that shows the
+# menu without the cookie is open to everyone, which is another issue and is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/phpauction_admin.nasl (GPL-2.0-only).
+uid: 7e54981a-1088-4bf7-b09a-341ec40377e0
+name: "phpauction administration authentication bypass"
+description: |
+  Requests admin/admin.php of phpauction (web root, /phpauction, /auction, /auktion) first without and then with
+  the cookie authenticated=1. The issue is reported when only the request with the cookie answers the
+  administration menu (links to settings.php or durations.php, or main.php with the page title "Administration"),
+  proving that the administration panel trusts a cookie the client sets itself. Pages that show the menu without
+  the cookie are not reported. The test only reads the menu.
+cves: []
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [phpauction, php, auction, auth-bypass, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.phpauction.org/"
+  # OpenVAS/Greenbone NASL pre2008/phpauction_admin.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-plain
+    action: set_var
+    var_name: plain
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/phpauction", "/auction", "/auktion"]
+
+  - id: init-cookie
+    action: set_var
+    var_name: ck
+    var_value: {status: 0, body: ""}
+
+  - id: plain-get
+    action: http_request
+    method: GET
+    path: "{{dir}}/admin/admin.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: plain
+
+  - id: cookie-get
+    action: http_request
+    method: GET
+    path: "{{dir}}/admin/admin.php"
+    port: "{{port}}"
+    condition: "plain.status > 0"
+    headers:
+      Cookie: "authenticated=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ck
+
+  - id: verdict
+    action: script
+    code: |
+      let menu = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        r.status == 200 && (stridx(b, "settings.php") >= 0 || stridx(b, "durations.php") >= 0
+          || (stridx(b, "main.php") >= 0 && stridx(b, "<title>Administration</title>") >= 0))
+      };
+      #{ ok: plain.status > 0 && !menu.call(plain) && menu.call(ck) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "phpauction administration authentication bypass"
+        description: "The administration script admin/admin.php of phpauction showed its administration menu to a request carrying the cookie authenticated=1, while the same request without the cookie did not. Anyone can open the administration panel by setting that cookie."
+        remediation: "Update phpauction to a version that checks the administrator session on the server, and restrict the admin directory to trusted addresses."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/admin/admin.php on port {{port}} with Cookie: authenticated=1 showed the administration menu; without the cookie it did not"
+      stop: true

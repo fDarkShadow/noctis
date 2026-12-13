@@ -1,0 +1,10 @@
+---
+- name: "Twonky Server unprotected web console"
+  hosts: twonky_console
+  gather_facts: false
+  vars:
+    cve_id: "twonky-unprotected-web-console"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/twonky/twonky-unprotected-web-console.yaml"
+  roles:
+    - common_docker

@@ -620,6 +620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## b2epms-sqli-mock
 - b2epms/post-msg-phone-sqli
 
+## b2evolution-title-sqli-mock
+- b2evolution/b2evolution-title-sqli
+
 ## ba-systems-mock
 - ba-systems/CVE-2017-17974
 
@@ -865,6 +868,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bugbear-mock
 - bugbear/CVE-2001-0154
+
+## bugport-attachment-mock
+- bugport/bugport-attachment-handling-flaw
 
 ## bugs-online-sqli-mock
 - bugs-online/sqli-help-asp
@@ -1298,6 +1304,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
+
+## compaq-web-mgmt-mock
+- compaq-wbem/compaq-web-management-default-password
 
 ## comparison-engine-power-mock
 - comparison-engine-power/comparison-engine-power-sqli
@@ -1756,6 +1765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dsl320b-config-mock
 - dlink-dsl/dlink-dsl-320b-config-bin-disclosure
+
+## dlink-dsr-default-credentials-mock
+- dlink-dsr/dlink-dsr-default-credentials
 
 ## dlink-dsr-mock
 - dlink-dsr/CVE-2013-5945
@@ -2644,6 +2656,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-password-reset-mock
 - gitlab/CVE-2023-7028
 
+## gitlab-uninitialized-admin-mock
+- gitlab/uninitialized-admin-password
+
 ## gitlist-mock
 - gitlist/CVE-2014-4511
 
@@ -2959,6 +2974,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## huawei-hg659-traversal-mock
 - huawei-hg659/huawei-hg659-lib-traversal
+
+## huawei-vrp-telnet-mock
+- huawei-vrp/huawei-vrp-telnet-default-credentials
 
 ## hudson-groovy-console-mock
 - hudson/groovy-console-exposed
@@ -5024,6 +5042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## omnistar-mailer-sqli-mock
 - omnistar-mailer/register-nav-id-sqli
 
+## oncam-ip360-web-mock
+- oncam-ip360/oncam-ip360-default-credentials
+
 ## onecms-mock
 - onecms/CVE-2010-4877
 
@@ -5610,6 +5631,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpalbum-mock
 - phpalbum/phpalbum-cmd-phpinfo
+
+## phpauction-admin-mock
+- phpauction/phpauction-admin-auth-bypass
 
 ## phpauctions-sqli-mock
 - phpauctions/viewfaqs-cat-sqli
@@ -7446,6 +7470,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## twonky-7171-mock
 - twonky/CVE-2018-7171
+
+## twonky-console-mock
+- twonky/twonky-unprotected-web-console
 
 ## twonky-mock
 - twonky/CVE-2025-13315

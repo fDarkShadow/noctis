@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV VRP_MODE=patched
+EXPOSE 23
+# Huawei VRP Telnet console, default accounts. Raw Telnet mock (no HTTP/HTTPS).
