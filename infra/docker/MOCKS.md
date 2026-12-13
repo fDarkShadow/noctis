@@ -3230,6 +3230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interactive-story-mock
 - interactive-story/CVE-2001-0804
 
+## interlogix-truvision-mock
+- interlogix-truvision/default-credentials
+
 ## interscan-emanager-mock
 - interscan-viruswall/CVE-2001-0958
 
