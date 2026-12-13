@@ -108,7 +108,7 @@ steps:
     on_match:
       finding:
         title: "PHP Script Directory Software showcats.php sbcat_id parameter SQL injection"
-        description: "The sbcat_id parameter of showcats.php was placed in an SQL query without escaping: a UNION SELECT whose fifth column is a string computed by the database from two random numbers was returned in the page, while a request with a normal id did not return it. An attacker can read any table of the application database."
+        description: "The sbcat_id parameter of showcats.php was placed in an SQL query without escaping: a UNION SELECT whose second column is a string computed by the database from two random numbers was returned in the page, while a request with a normal id did not return it. An attacker can read any table of the application database."
         remediation: "Cast or escape the sbcat_id parameter (use prepared statements) in showcats.php, or remove the product, as no fixed release is known."
         confidence_delta: 0.40
         qod: 70
