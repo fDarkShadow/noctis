@@ -1,0 +1,101 @@
+# Zen Cart install SQL script left on the web server (zc_install/sql/mysql_zencart.sql)
+#
+# The installer folder of Zen Cart holds the database creation script. When the folder is left in place after the
+# installation, anybody can download it; the script gives the table layout, including the administrator and customer
+# tables, which helps further attacks.
+#
+# Detection (read-only, QoD 75): per install folder (web root, /zencart, /zen-cart, /cart, /shop, /store), GET
+# zc_install/sql/mysql_zencart.sql must answer 200 with "Zen Cart SQL Load" in the body and "customers_id" or
+# "admin_name". Control: a random absent .sql name in the same folder must not return the "Zen Cart SQL Load" marker
+# (rules out servers that answer every path alike). The script content is never stored, only a marker.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_zencart_database_backup_disclosure_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the absent-file control, and the usual install folders are tried without prior detection.
+uid: 6a0d3f82-95c7-4e14-b8a1-d27e5c9014f3
+name: "Zen Cart installation SQL script exposed"
+description: |
+  Detects a Zen Cart shop whose installer folder was left on the server, so that the database creation script
+  zc_install/sql/mysql_zencart.sql can be downloaded by anyone.
+
+  Under the web root and the usual shop folders, the check requests the script and reports the folder when the reply
+  carries the "Zen Cart SQL Load" header of the script and a table field name, while a random absent .sql name in the
+  same folder does not return that marker. The script content is never stored.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [zen-cart, exposure, installer, sql]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/zencart", "/zen-cart", "/cart", "/shop", "/store"]
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/zc_install/sql/mysql_zencart.sql"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/zc_install/sql/{{q.name}}.sql"
+    condition: "res.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let rb = if type_of(res.body) == "string" { res.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      res.status == 200 && ctl.status > 0 && rb.contains("Zen Cart SQL Load") && (rb.contains("customers_id") || rb.contains("admin_name"))
+        && !cb.contains("Zen Cart SQL Load")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Zen Cart installation SQL script exposed"
+        description: "{{dir}}/zc_install/sql/mysql_zencart.sql on port {{port}} returned the Zen Cart database creation script, while a random absent .sql name in the same folder did not: the installer folder was left on the server and discloses the table layout."
+        remediation: "Delete the zc_install folder after the installation, or deny web access to it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/zc_install/sql/mysql_zencart.sql returned the Zen Cart SQL script on port {{port}}; a random absent .sql name did not"
+      stop: true

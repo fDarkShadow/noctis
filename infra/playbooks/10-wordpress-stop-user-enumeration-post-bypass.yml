@@ -1,0 +1,10 @@
+---
+- name: "stop-user-enumeration-post-bypass — Stop User Enumeration plugin author restriction bypass"
+  hosts: wp_sue_bypass
+  gather_facts: false
+  vars:
+    cve_id: "stop-user-enumeration-post-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/stop-user-enumeration-post-bypass.yaml"
+  roles:
+    - common_docker

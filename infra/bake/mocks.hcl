@@ -907,6 +907,7 @@ group "default" {
     "genixcms-mock",
     "geoclassifieds-49475-mock",
     "geoserver-mock",
+    "geovision-geohttpserver-mock",
     "geovision-login-mock",
     "geovision-psia-4176-mock",
     "gestioip-mock",
@@ -1695,6 +1696,7 @@ group "default" {
     "netwin-webnews-mock",
     "network-query-tool-1964-mock",
     "newscoop-1935-mock",
+    "nextgen-gallery-filetree-mock",
     "nextjs-mock",
     "nexxt-router-mock",
     "nforum-mock",
@@ -2198,6 +2200,7 @@ group "default" {
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
+    "redatam-rpwebutilities-traversal-mock",
     "redaxscript-language-lfi-mock",
     "redaxscript-mock",
     "reddoxx-traversal-mock",
@@ -2449,6 +2452,7 @@ group "default" {
     "status2k-mock",
     "sths-mock",
     "stoneware-4352-mock",
+    "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
     "stronghold-mock",
     "struts-0094-mock",
@@ -2908,6 +2912,7 @@ group "default" {
     "wordpress-work-the-flow-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
+    "wordpress-xili-language-lang-xss-mock",
     "wordpress-zingiri-tickets-mock",
     "workspace-one-mock",
     "wowbb-mock",
@@ -3089,6 +3094,7 @@ group "default" {
     "zen-cart-typefilter-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
+    "zencart-install-sql-mock",
     "zend-application-ini-mock",
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
@@ -11255,6 +11261,15 @@ target "geoserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geovision-geohttpserver-mock" {
+  name       = "geovision-geohttpserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geovision-geohttpserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geovision-geohttpserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geovision-login-mock" {
   name       = "geovision-login-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18298,6 +18313,15 @@ target "newscoop-1935-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nextgen-gallery-filetree-mock" {
+  name       = "nextgen-gallery-filetree-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nextgen-gallery-filetree-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nextgen-gallery-filetree-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nextjs-mock" {
   name       = "nextjs-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22805,6 +22829,15 @@ target "realty-web-base-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "redatam-rpwebutilities-traversal-mock" {
+  name       = "redatam-rpwebutilities-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redatam-rpwebutilities-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redatam-rpwebutilities-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "redaxscript-language-lfi-mock" {
   name       = "redaxscript-language-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25041,6 +25074,15 @@ target "stoneware-4352-mock" {
   context    = "../docker/stoneware-4352-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/stoneware-4352-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "stop-user-enumeration-mock" {
+  name       = "stop-user-enumeration-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stop-user-enumeration-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stop-user-enumeration-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29158,6 +29200,15 @@ target "wordpress-wptouch-4779-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-xili-language-lang-xss-mock" {
+  name       = "wordpress-xili-language-lang-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-xili-language-lang-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-xili-language-lang-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-zingiri-tickets-mock" {
   name       = "wordpress-zingiri-tickets-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30783,6 +30834,15 @@ target "zen-time-tracking-mock" {
   context    = "../docker/zen-time-tracking-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-time-tracking-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zencart-install-sql-mock" {
+  name       = "zencart-install-sql-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zencart-install-sql-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zencart-install-sql-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
