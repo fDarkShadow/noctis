@@ -2789,6 +2789,7 @@
   "woltlab-burning-board/hilfsmittel-katid-sqli.yaml": "3c1d11c1fa2d6955bd60691bdf63e69bf0ed5f600a531b7bdb0fa9ed9da156b8",
   "woltlab-burning-board/info-db-fileid-sqli.yaml": "f710bfa4ee6ce4446215115adb6df147d5e97c598fe6391fda0e9207416e7642",
   "wonderdesk/CVE-2012-1788.yaml": "0975318fe28fa3e568fc5472862ba128c8555923003a761a1ca9d4eae7405d9b",
+  "wordpress-duplicator/installer-files-exposed.yaml": "a88ae38fadb998751435d4364b1fcd46be12631d50ddf7dc75838cca1c51a3fd",
   "wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read.yaml": "053537437f1da9a9e2b37ffe006a1efe1b5840719d930299e83d4be66b3c76c9",
   "wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi.yaml": "a2f4bb47e0c530c88f5635a8affff0499711d19a40d67d045ef41bb76063111f",
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",

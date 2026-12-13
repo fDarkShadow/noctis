@@ -2585,6 +2585,7 @@ group "default" {
     "wordpress-cron-22622-mock",
     "wordpress-designfolio-plus-mock",
     "wordpress-dirtrav-mock",
+    "wordpress-duplicator-installer-mock",
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-foxypress-mock",
@@ -25939,6 +25940,15 @@ target "wordpress-dirtrav-mock" {
   context    = "../docker/wordpress-dirtrav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-dirtrav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-duplicator-installer-mock" {
+  name       = "wordpress-duplicator-installer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-duplicator-installer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-duplicator-installer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
