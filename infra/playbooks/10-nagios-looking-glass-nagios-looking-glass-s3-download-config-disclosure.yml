@@ -1,0 +1,10 @@
+---
+- name: "Nagios Looking Glass s3_download.php configuration file disclosure"
+  hosts: nagios_lg
+  gather_facts: false
+  vars:
+    cve_id: "nagios-looking-glass-s3-download-config-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nagios-looking-glass/nagios-looking-glass-s3-download-config-disclosure.yaml"
+  roles:
+    - common_docker

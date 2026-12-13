@@ -1,0 +1,10 @@
+---
+- name: "vegadns-axfr-get-command-injection — VegaDNS axfr_get command injection"
+  hosts: vegadns_axfr_get_command_injection
+  gather_facts: false
+  vars:
+    cve_id: "vegadns-axfr-get-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vegadns/vegadns-axfr-get-command-injection.yaml"
+  roles:
+    - common_docker
