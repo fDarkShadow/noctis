@@ -1,0 +1,96 @@
+# TP-Link TD-W8951ND — Referer header reflected into the 404 page (cross-site scripting)
+#
+# The RomPager web server of the TD-W8951ND ADSL router prints the Referer header of a request for a missing page back
+# into the answer without encoding it.
+#
+# Detection (read-only, QoD 75): GET /doesnotexists with a Referer of http://pwned"><script>noctis<random></script>
+# must answer 200 from a RomPager server and carry the script tag back verbatim, unencoded. Control: the same request
+# with a Referer holding only the random token (no markup) must not contain a script tag (rules out echo servers).
+# The script is inert (it holds only a random token); nothing is written to the device.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_tplink_tdw8951nd_xss_n_csrf_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: an inert random marker instead of alert(document.cookie), and the plain-Referer control.
+uid: 6e3b8f15-a2d4-4c79-8b06-3f9d1e75c248
+name: "TP-Link TD-W8951ND Referer header reflected cross-site scripting"
+description: |
+  Detects a TP-Link TD-W8951ND router (RomPager web server) that prints the Referer header of a request for a missing
+  page back into the answer without encoding it, which allows cross-site scripting.
+
+  The check requests a page that does not exist with a Referer that carries a script tag holding a random token. The
+  finding is reported when the server answers 200, names RomPager and returns the tag unencoded; a request whose Referer
+  holds only the token must not return a script tag. The script is inert and nothing is written to the device.
+cves: []
+severity: medium
+cvss: 6.8
+category: xss
+confidence_base: 0.30
+tags: [tp-link, td-w8951nd, rompager, xss, referer]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: referer-probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/doesnotexists"
+    headers:
+      Referer: 'http://pwned"><script>{{q.tok}}</script>'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: prb
+
+  - id: referer-control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/doesnotexists"
+    headers:
+      Referer: "http://pwned{{q.tok}}"
+    condition: "prb.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let pb = if type_of(prb.body) == "string" { prb.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let sv = if type_of(prb.headers) == "map" && "server" in prb.headers { "" + prb.headers["server"] } else { "" };
+      let rp = sv.contains("RomPager") || pb.contains("RomPager");
+      prb.status == 200 && ctl.status > 0 && rp && pb.contains("\"><script>" + q.tok + "</script>") && !cb.contains("<script>")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "TP-Link TD-W8951ND Referer header reflected (cross-site scripting)"
+        description: "The RomPager web server on port {{port}} printed the Referer header of a request for a missing page back unencoded (an inert script tag came back), while a plain Referer produced no script tag: a crafted link can run script in the browser of an administrator."
+        remediation: "Update the router firmware, and do not browse other sites while logged in to the router's web interface."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /doesnotexists with a script tag in the Referer header returned the tag unencoded on port {{port}}; a plain Referer did not"
