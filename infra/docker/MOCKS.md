@@ -1601,6 +1601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## devana-mock
 - devana/CVE-2010-2673
 
+## device42-appliance-manager-mock
+- device42/device42-appliance-manager-default-credentials
+
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
 
