@@ -3193,6 +3193,7 @@ group "default" {
     "wp-feedlist-4637-mock",
     "wp-fgallery-plus-album-xss-mock",
     "wp-file-manager-25213-mock",
+    "wp-flagem-cid-xss-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
     "wp-flexolio-thumb-xss-mock",
@@ -31972,6 +31973,15 @@ target "wp-file-manager-25213-mock" {
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-flagem-cid-xss-mock" {
+  name       = "wp-flagem-cid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-flagem-cid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-flagem-cid-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
