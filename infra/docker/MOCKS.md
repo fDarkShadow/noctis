@@ -3083,6 +3083,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## intelbras-ncloud-mock
 - intelbras/CVE-2018-11094
 
+## intelbras-ncloud300-telnet-mock
+- intelbras/intelbras-ncloud300-telnet-default-credentials
+
 ## intelbras-wrn-mock
 - intelbras/CVE-2017-14942
 
