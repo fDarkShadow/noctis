@@ -1,0 +1,10 @@
+---
+- name: "redaxscript-language-lfi — Redaxscript language parameter LFI"
+  hosts: redaxscript_language_lfi
+  gather_facts: false
+  vars:
+    cve_id: "redaxscript-language-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/redaxscript/redaxscript-language-lfi.yaml"
+  roles:
+    - common_docker

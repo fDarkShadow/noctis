@@ -2018,6 +2018,7 @@ group "default" {
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
+    "redaxscript-language-lfi-mock",
     "redaxscript-mock",
     "reddoxx-traversal-mock",
     "redis-mock",
@@ -20911,6 +20912,15 @@ target "realty-web-base-mock" {
   context    = "../docker/realty-web-base-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/realty-web-base-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redaxscript-language-lfi-mock" {
+  name       = "redaxscript-language-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redaxscript-language-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redaxscript-language-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -2201,6 +2201,7 @@
   "redaxscript/CVE-2011-5313.yaml": "664279ec42e61d2b7b2c69556e0c6b3e461f1521b6c0c66cdfe705c2160003bd",
   "redaxscript/CVE-2011-5314.yaml": "33b5f50b04b4cfe4821a81210de19e6ebd5bad267c207e3bfecae87a92402003",
   "redaxscript/CVE-2015-1518.yaml": "2ddeda13faf71e9acbf5eab40274825af4ade966d442e48ae67f11438bd9f242",
+  "redaxscript/redaxscript-language-lfi.yaml": "0f9b4b8023eed08c6e8e4a6d027e64e599a6b1a5be188acb91c4a3d1665e11f5",
   "reddoxx/reddoxx-download-file-read.yaml": "2d354937c311d923c4abe54fa68395d934322cbdbe64d709ffad23f449892010",
   "redis/CVE-2016-8339.yaml": "db4b3ed63d960e92275a1417eaeed81089119489e952de9d2709ac049388b7ff",
   "redis/CVE-2022-0543.yaml": "4bb3a8eb6d3162f000207fd40b90c3d6a929acf17e27db7a8c1a72be69312606",
