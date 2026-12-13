@@ -1,0 +1,10 @@
+---
+- name: "cyclope-help-lfi — Cyclope help.php pag parameter LFI"
+  hosts: cyclope_help_lfi
+  gather_facts: false
+  vars:
+    cve_id: "cyclope-help-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cyclope/cyclope-help-lfi.yaml"
+  roles:
+    - common_docker
