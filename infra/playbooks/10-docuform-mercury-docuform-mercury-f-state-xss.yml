@@ -1,0 +1,10 @@
+---
+- name: "docuform-mercury-f-state-xss — docuFORM Mercury f_state.php reflected cross-site scripting"
+  hosts: dfm_xss
+  gather_facts: false
+  vars:
+    cve_id: "docuform-mercury-f-state-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/docuform-mercury/docuform-mercury-f-state-xss.yaml"
+  roles:
+    - common_docker

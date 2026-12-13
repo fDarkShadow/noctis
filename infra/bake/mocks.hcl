@@ -687,6 +687,7 @@ group "default" {
     "docebo-mock",
     "docker-api-mock",
     "docmgr-history-mock",
+    "docuform-mercury-fstate-mock",
     "docusafe-mock",
     "dokeos-3363-mock",
     "dokeos-latex-xss-mock",
@@ -9446,6 +9447,15 @@ target "docmgr-history-mock" {
   context    = "../docker/docmgr-history-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docmgr-history-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "docuform-mercury-fstate-mock" {
+  name       = "docuform-mercury-fstate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docuform-mercury-fstate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docuform-mercury-fstate-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
