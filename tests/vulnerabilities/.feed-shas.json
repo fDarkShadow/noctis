@@ -1864,6 +1864,7 @@
   "otrs/CVE-2005-3894.yaml": "52a758fcf466c26ed4ed596aa118892d45e30034dfce3c2d2e149fe5e66f2336",
   "otrs/CVE-2007-2524.yaml": "187fc87eb37b921bb4faa09792637b8eff87b5ad3fb940a76b28fef96655dc51",
   "otrs/CVE-2016-5843.yaml": "235fead86fc02adfb3cc1e1707e03d9fb8bdf81c198fec8ff0d45cbaa3e0d5cd",
+  "otrs/otrs-default-credentials.yaml": "6a74a0d7103084abc63847e5ca8618b32f9f303afdbe7c728dc3bbf76dec851e",
   "outreach-project-tool/CVE-2009-4082.yaml": "8e32823cc5b425ba2cd26a87197902166768771d51762d0a2f1fcc2dc42c6489",
   "ovidentia/ovidentia-gantt-xss.yaml": "5b8bf7ce27cc8cd6d79a38cc3e12a73eb6b397859c0a1b83170c6466e10a550c",
   "owls/CVE-2004-0302.yaml": "b4b92f817ec9a11708f21e3831c831edaf4eac0c5f64e01ecbe48ad6d64b4bf0",

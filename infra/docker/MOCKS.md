@@ -5289,6 +5289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## otrs-3894-mock
 - otrs/CVE-2005-3894
 
+## otrs-default-credentials-mock
+- otrs/otrs-default-credentials
+
 ## otrs-faq-mock
 - otrs/CVE-2016-5843
 
