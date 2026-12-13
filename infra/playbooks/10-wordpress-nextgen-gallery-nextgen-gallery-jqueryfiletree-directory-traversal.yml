@@ -1,0 +1,10 @@
+---
+- name: "WordPress NextGEN Gallery jqueryFileTree.php directory traversal"
+  hosts: nextgen_filetree
+  gather_facts: false
+  vars:
+    cve_id: "nextgen-gallery-jqueryfiletree-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal.yaml"
+  roles:
+    - common_docker
