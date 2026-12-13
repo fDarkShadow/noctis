@@ -3721,6 +3721,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-xshop-mock
 - joomla-xshop/joomla-xshop-idd-sqli
 
+## joomla-yjcontactus-view-lfi-mock
+- joomla-yjcontactus/joomla-yjcontactus-view-lfi
+
 ## joomla-youtube-gallery-mock
 - joomla/CVE-2014-4960
 
@@ -7932,6 +7935,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vtiger-crm-mock
 - vtiger-crm/CVE-2013-3215
 
+## vtiger-graph-lfi-mock
+- vtiger/vtiger-graph-lfi
+
 ## vtiger-graph-mock
 - vtiger/vtiger-graph-php-auth-bypass
 
@@ -8309,6 +8315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-clockstone-upload-mock
 - wordpress/wordpress-clockstone-upload
+
+## wordpress-cloudsafe365-mock
+- wordpress/wordpress-cloudsafe365-file-disclosure
 
 ## wordpress-crawlrate-yolink-mock
 - wordpress/wordpress-crawlrate-yolink-sqli

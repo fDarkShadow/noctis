@@ -1,0 +1,10 @@
+---
+- name: "wordpress-cloudsafe365-file-disclosure — WordPress Cloudsafe365 file disclosure"
+  hosts: wordpress_cloudsafe365_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-cloudsafe365-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-cloudsafe365-file-disclosure.yaml"
+  roles:
+    - common_docker

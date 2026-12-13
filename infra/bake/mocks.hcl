@@ -1195,6 +1195,7 @@ group "default" {
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-xshop-mock",
+    "joomla-yjcontactus-view-lfi-mock",
     "joomla-youtube-gallery-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
@@ -2555,6 +2556,7 @@ group "default" {
     "vtiger-crm-3910-mock",
     "vtiger-crm-4867-mock",
     "vtiger-crm-mock",
+    "vtiger-graph-lfi-mock",
     "vtiger-graph-mock",
     "vtls-virtua-mock",
     "vwebserver-mock",
@@ -2679,6 +2681,7 @@ group "default" {
     "wordpress-avada-2340-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-clockstone-upload-mock",
+    "wordpress-cloudsafe365-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
     "wordpress-designfolio-plus-mock",
@@ -13609,6 +13612,15 @@ target "joomla-xshop-mock" {
   context    = "../docker/joomla-xshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-xshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-yjcontactus-view-lfi-mock" {
+  name       = "joomla-yjcontactus-view-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-yjcontactus-view-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-yjcontactus-view-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25773,6 +25785,15 @@ target "vtiger-crm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vtiger-graph-lfi-mock" {
+  name       = "vtiger-graph-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-graph-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-graph-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vtiger-graph-mock" {
   name       = "vtiger-graph-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26883,6 +26904,15 @@ target "wordpress-clockstone-upload-mock" {
   context    = "../docker/wordpress-clockstone-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-clockstone-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-cloudsafe365-mock" {
+  name       = "wordpress-cloudsafe365-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-cloudsafe365-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-cloudsafe365-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
