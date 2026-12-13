@@ -1023,6 +1023,7 @@ group "default" {
     "ioserver-4680-mock",
     "ip-video-camera-server-mock",
     "ipb-1578-mock",
+    "ipb-debug-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
@@ -12000,6 +12001,15 @@ target "ipb-1578-mock" {
   context    = "../docker/ipb-1578-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ipb-1578-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ipb-debug-mock" {
+  name       = "ipb-debug-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipb-debug-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipb-debug-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
