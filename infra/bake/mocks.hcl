@@ -425,6 +425,7 @@ group "default" {
     "cubecart-3152-mock",
     "cubecart-catid-sqli-mock",
     "cubecart-mock",
+    "cubecart-referer-xss-mock",
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
@@ -6380,6 +6381,15 @@ target "cubecart-mock" {
   context    = "../docker/cubecart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cubecart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cubecart-referer-xss-mock" {
+  name       = "cubecart-referer-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubecart-referer-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubecart-referer-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

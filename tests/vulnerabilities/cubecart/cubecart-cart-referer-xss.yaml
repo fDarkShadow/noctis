@@ -1,0 +1,110 @@
+# CubeCart 3.0.x - 3.0.20 cart.php Referer header reflected XSS (no CVE)
+#
+# cart.php?act=cart prints the Referer request header into the page without encoding it, so a Referer of
+# "/><script>alert('<marker>')</script> puts the script into the reply.
+#
+# Detection (QoD 75): cart.php?act=cart must answer 200 with "Powered by CubeCart" and "Devellion Limited", and the
+# NVT request with a random marker in the Referer must return the injected script unescaped. Control: the same Referer
+# on a path that is not cart.php must not be reflected, so servers that echo the header everywhere are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_cubecart_mult_vuln.nasl (GPL-2.0-only). Improvement over the NVT: random
+# marker instead of document.cookie and echo-everything control. The NVT title lists several flaws; only the XSS it
+# actually tests is covered.
+uid: 9a920641-d130-45ec-bf9a-10eb5cb9b59b
+name: "CubeCart cart.php Referer header reflected cross-site scripting"
+description: |
+  CubeCart 3.0.x up to 3.0.20 prints the Referer header of cart.php into its page without encoding it, which lets an
+  attacker run script in the browser of a user who is led to the shop from a crafted page.
+
+  This check requests cart.php?act=cart under the web root, /cubecart, /store and /shop with a Referer that closes an
+  attribute and adds a script element carrying a random marker. It reports CubeCart (page footer "Powered by CubeCart"
+  and "Devellion Limited") when that script comes back unescaped. The same Referer on another path must not be
+  reflected, so servers that echo the header everywhere are not reported.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [cubecart, xss, reflected, php, header]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ tok: t, ref: "\"/><script>alert('" + t + "')</script>", inj: "><script>alert('" + t + "')</script>" }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-dir
+    action: set_var
+    var_name: dir
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/cubecart", "/store", "/shop"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/cart.php?act=cart"
+    headers:
+      Referer: "{{g.ref}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      #{ ok: r.status == 200 && stridx(b, "Powered by CubeCart") >= 0 && stridx(b, "Devellion Limited") >= 0 && stridx(b, g.inj) >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "m.ok"
+    path: "{{dir}}/{{g.tok}}.php?act=cart"
+    headers:
+      Referer: "{{g.ref}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, g.inj) < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "CubeCart cart.php Referer header reflected cross-site scripting"
+        description: "A script element sent in the Referer header of cart.php?act=cart came back unescaped in the CubeCart page, while the same header on another path was not reflected."
+        remediation: "Upgrade CubeCart to a release that encodes the Referer header (or to a current major version), and restrict access to the old shop."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/cart.php?act=cart with a Referer carrying a script element and a random marker returned the script unescaped"
+      stop: true
