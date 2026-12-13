@@ -1760,6 +1760,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
+## easyio-bacnet-injection-mock
+- easyio/easyio-bacnet-discover-devices-command-injection
+
 ## eaton-nsm-54161-mock
 - eaton-network-shutdown-module/eaton-nsm-view-list-code-execution
 
