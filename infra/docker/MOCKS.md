@@ -5645,6 +5645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## presto-pagemanager-mock
 - presto-pagemanager/presto-pagemanager-file-read
 
+## pretty-link-mock
+- wordpress-pretty-link/pretty-link-pretty-bar-xss
+
 ## primefaces-1000486-mock
 - primefaces/CVE-2017-1000486
 
@@ -6114,6 +6117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## shareaza-mock
 - shareaza/CVE-2008-7164
+
+## sharebar-mock
+- wordpress-sharebar/sharebar-admin-status-xss
 
 ## sharepoint-0817-mock
 - sharepoint/CVE-2010-0817
@@ -6595,6 +6601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## suse-sdbsearch-mock
 - suse-sdb/CVE-2001-1130
+
+## swdesk-signin-mock
+- swdesk/swdesk-signin-php-injection
 
 ## sybase-ase-blank-password-mock
 - sybase-ase/sybase-ase-sa-blank-password
@@ -7210,6 +7219,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## voxlog-getphp-mock
+- voxtronic-voxlog/voxtronic-voxlog-get-php-file-read
+
 ## vpasswd-cgi-mock
 - vpasswd-cgi/vpasswd-cgi-exposed
 
@@ -7264,6 +7276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wago-telnet-mock
 - wago/CVE-2012-4879
+
+## wago-webserv-mock
+- wago/wago-webserv-default-credentials
 
 ## wampserver-mock
 - wampserver/CVE-2010-0700
@@ -7558,6 +7573,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
+## wordpress-asset-manager-52326-mock
+- wordpress/asset-manager-upload-version
+
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
 
@@ -7581,6 +7599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
+
+## wordpress-foxypress-mock
+- wordpress/wordpress-foxypress-inventory-csv-exposure
 
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
@@ -7678,6 +7699,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-comment-rating-sqli-mock
 - wordpress/wp-comment-rating-id-sql-injection
 
+## wp-comment-rating-xss-mock
+- wordpress/wp-comment-rating-path-xss
+
 ## wp-contactme-4518-mock
 - wordpress/CVE-2014-4518
 
@@ -7734,6 +7758,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-forum-server-1047-mock
 - wp-forum-server/CVE-2011-1047
+
+## wp-fsml-lfi-mock
+- wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi
 
 ## wp-gametabs-4531-mock
 - wordpress/CVE-2014-4531
@@ -7797,6 +7824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
+
+## wp-related-posts-exit-popup-mock
+- wordpress/related-posts-exit-popup-id-sqli
 
 ## wp-rss-feed-reader-0740-mock
 - wordpress/CVE-2011-0740
