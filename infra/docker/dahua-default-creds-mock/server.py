@@ -70,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         params = req.get("params", {})
         rid = req.get("id", 0)
-        if params.get("password", "") == "" and MODE != "blanket":
+        if params.get("password", "") == "":
             enc = "Basic" if MODE == "vuln_basic" else "Default"
             p = {"encryption": enc}
             if enc == "Default":
