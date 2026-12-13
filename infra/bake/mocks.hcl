@@ -2902,6 +2902,7 @@ group "default" {
     "weblogic-21371-mock",
     "weblogic-2725-mock",
     "weblogic-4852-mock",
+    "weblogic-encoded-listing-mock",
     "weblogic-js70-jsp-source-disclosure-mock",
     "weblogic-mock",
     "webmaid-mock",
@@ -3132,6 +3133,7 @@ group "default" {
     "wpstorecart-3576-mock",
     "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
+    "writesrv-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
     "wu-imapd-1782-mock",
@@ -3237,6 +3239,7 @@ group "default" {
     "zoneminder-mock",
     "zookeeper-mock",
     "zoom-telephonics-toolbox-mock",
+    "zope-error-page-path-disclosure-mock",
     "zpanel-mock",
     "zte-f460-f660-mock",
     "zte-zxdsl-16953-mock",
@@ -29215,6 +29218,15 @@ target "weblogic-4852-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "weblogic-encoded-listing-mock" {
+  name       = "weblogic-encoded-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-encoded-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-encoded-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "weblogic-js70-jsp-source-disclosure-mock" {
   name       = "weblogic-js70-jsp-source-disclosure-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31283,6 +31295,14 @@ target "wptouch-redirect-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "writesrv-mock" {
+  name       = "writesrv-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/writesrv-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/writesrv-mock:${variant}"]
+}
+
 target "wsn-software-directory-3820-mock" {
   name       = "wsn-software-directory-3820-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32222,6 +32242,15 @@ target "zoom-telephonics-toolbox-mock" {
   context    = "../docker/zoom-telephonics-toolbox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zoom-telephonics-toolbox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zope-error-page-path-disclosure-mock" {
+  name       = "zope-error-page-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zope-error-page-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zope-error-page-path-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

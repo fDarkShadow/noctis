@@ -8978,6 +8978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weblogic-4852-mock
 - weblogic/CVE-2015-4852
 
+## weblogic-encoded-listing-mock
+- weblogic/encoded-path-directory-listing
+
 ## weblogic-js70-jsp-source-disclosure-mock
 - weblogic/weblogic-js70-jsp-source-disclosure
 
@@ -9674,6 +9677,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wptouch-redirect-mock
 - wordpress/wptouch-url-redirection
 
+## writesrv-mock
+- general/writesrv-exposed
+
 ## wsn-software-directory-3820-mock
 - wsn-software-directory/CVE-2011-3820
 
@@ -10000,6 +10006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zoom-telephonics-toolbox-mock
 - zoom-telephonics/zoom-telephonics-toolbox-auth-bypass
+
+## zope-error-page-path-disclosure-mock
+- zope/zope-error-page-path-disclosure
 
 ## zpanel-mock
 - zpanel/CVE-2013-2097

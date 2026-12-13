@@ -1,0 +1,10 @@
+---
+- name: "zope-error-page-path-disclosure — Zope path disclosure"
+  hosts: zope_error_page_path_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "zope-error-page-path-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zope/zope-error-page-path-disclosure.yaml"
+  roles:
+    - common_docker
