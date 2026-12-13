@@ -1048,6 +1048,7 @@ group "default" {
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
     "joomla-ignitegallery-sqli-mock",
+    "joomla-inneradmission-mock",
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
@@ -1777,6 +1778,7 @@ group "default" {
     "phpunit-mock",
     "phpunity-newsmanager-mock",
     "phpvidz-mock",
+    "phpvms-popupnews-sqli-mock",
     "phpwebgallery-mock",
     "phpweblog-mock",
     "phpwebsite-49354-mock",
@@ -1946,6 +1948,7 @@ group "default" {
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "seagate-central-mock",
+    "seagate-nas-default-credentials-mock",
     "seagate-personal-cloud-18263-mock",
     "seagull-mock",
     "searchblox-3597-mock",
@@ -2471,6 +2474,7 @@ group "default" {
     "wordpress-jsmultihotel-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
+    "wordpress-omni-secure-files-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-php-speedy-mock",
     "wordpress-pma-mod-mock",
@@ -12045,6 +12049,15 @@ target "joomla-ignitegallery-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-inneradmission-mock" {
+  name       = "joomla-inneradmission-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-inneradmission-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-inneradmission-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-j2store-mock" {
   name       = "joomla-j2store-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18571,6 +18584,15 @@ target "phpvidz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpvms-popupnews-sqli-mock" {
+  name       = "phpvms-popupnews-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpvms-popupnews-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpvms-popupnews-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpwebgallery-mock" {
   name       = "phpwebgallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20072,6 +20094,15 @@ target "seagate-central-mock" {
   context    = "../docker/seagate-central-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-central-mock:${variant}"]
+}
+
+target "seagate-nas-default-credentials-mock" {
+  name       = "seagate-nas-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-nas-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-nas-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "seagate-personal-cloud-18263-mock" {
@@ -24770,6 +24801,15 @@ target "wordpress-nospampti-mock" {
   context    = "../docker/wordpress-nospampti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-nospampti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-omni-secure-files-mock" {
+  name       = "wordpress-omni-secure-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-omni-secure-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-omni-secure-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -3278,6 +3278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-ignitegallery-sqli-mock
 - joomla/joomla-com-ignitegallery-sql-injection
 
+## joomla-inneradmission-mock
+- joomla/joomla-inneradmission-id-sqli
+
 ## joomla-j2store-mock
 - joomla/CVE-2015-6513
 
@@ -5518,6 +5521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpvidz-mock
 - phpvidz/phpvidz-init-inc-credentials-disclosure
 
+## phpvms-popupnews-sqli-mock
+- phpvms/phpvms-popupnewsitem-sql-injection
+
 ## phpwebgallery-mock
 - phpwebgallery/CVE-2008-4591
 - phpwebgallery/CVE-2008-4702
@@ -6057,6 +6063,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagate-central-mock
 - seagate-central/seagate-central-passwordless-root
+
+## seagate-nas-default-credentials-mock
+- seagate-nas/default-credentials
 
 ## seagate-personal-cloud-18263-mock
 - seagate-personal-cloud/CVE-2017-18263
@@ -7683,6 +7692,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
+
+## wordpress-omni-secure-files-mock
+- wordpress/omni-secure-files-upload-version
 
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
