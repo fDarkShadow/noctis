@@ -393,9 +393,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
-## apache-perl-status-mock
-- apache-httpd/apache-perl-status-accessible
-
 ## apache-server-info-mock
 - apache-httpd/apache-server-info-accessible
 
@@ -5989,6 +5986,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## osticket-mock
 - osticket/CVE-2004-0613
 - osticket/CVE-2004-0614
+
+## osticket-setup-mock
+- osticket/osticket-setup-php-accessible
 
 ## otrs-2524-mock
 - otrs/CVE-2007-2524
