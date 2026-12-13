@@ -6374,6 +6374,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ubiquiti-airos-mock
 - ubiquiti-airos/airos-admin-cgi-command-injection
 
+## ubiquiti-unifi-video-default-mock
+- ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials
+
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
 
