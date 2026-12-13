@@ -2949,6 +2949,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jshop-2084-mock
 - jshop/CVE-2004-2084
 
+## jung-smart-visu-traversal-mock
+- jung-smart-visu/jung-smart-visu-path-traversal
+
 ## juniper-junos-mock
 - juniper-junos/CVE-2023-36845
 
