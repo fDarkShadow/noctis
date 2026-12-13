@@ -2463,6 +2463,7 @@ group "default" {
     "totaljs-mock",
     "towerblog-admin-bypass-mock",
     "tp-link-3949-mock",
+    "tp-link-ip-camera-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
     "tplink-td-w8951nd-mock",
@@ -24972,6 +24973,15 @@ target "tp-link-3949-mock" {
   context    = "../docker/tp-link-3949-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tp-link-3949-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tp-link-ip-camera-mock" {
+  name       = "tp-link-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tp-link-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tp-link-ip-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
