@@ -5098,6 +5098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## modx-browsercheck-path-disclosure-mock
 - modx/modx-browsercheck-path-disclosure
 
+## modx-findcore-xss-mock
+- modx/findcore-path-xss
+
 ## modx-mock
 - modx/CVE-2006-5730
 
