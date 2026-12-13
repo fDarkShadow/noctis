@@ -1048,6 +1048,7 @@ group "default" {
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
     "joomla-ignitegallery-sqli-mock",
+    "joomla-inneradmission-mock",
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
@@ -1163,6 +1164,7 @@ group "default" {
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
     "linksys-default-admin-password-mock",
+    "linksys-ea2700-applycgi-lfi-mock",
     "linksys-mock",
     "linksys-scfgmgr-mock",
     "linksys-snapshot-cgi-mock",
@@ -1777,6 +1779,7 @@ group "default" {
     "phpunit-mock",
     "phpunity-newsmanager-mock",
     "phpvidz-mock",
+    "phpvms-popupnews-sqli-mock",
     "phpwebgallery-mock",
     "phpweblog-mock",
     "phpwebsite-49354-mock",
@@ -12047,6 +12050,15 @@ target "joomla-ignitegallery-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-inneradmission-mock" {
+  name       = "joomla-inneradmission-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-inneradmission-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-inneradmission-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-j2store-mock" {
   name       = "joomla-j2store-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13073,6 +13085,15 @@ target "linksys-default-admin-password-mock" {
   context    = "../docker/linksys-default-admin-password-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linksys-default-admin-password-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linksys-ea2700-applycgi-lfi-mock" {
+  name       = "linksys-ea2700-applycgi-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linksys-ea2700-applycgi-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linksys-ea2700-applycgi-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18570,6 +18591,15 @@ target "phpvidz-mock" {
   context    = "../docker/phpvidz-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpvidz-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpvms-popupnews-sqli-mock" {
+  name       = "phpvms-popupnews-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpvms-popupnews-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpvms-popupnews-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

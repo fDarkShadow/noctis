@@ -1,0 +1,10 @@
+---
+- name: "joomla-inneradmission-id-sqli — Joomla! com_inneradmission id SQL injection"
+  hosts: joomla_inneradmission_id
+  gather_facts: false
+  vars:
+    cve_id: "joomla-inneradmission-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-inneradmission-id-sqli.yaml"
+  roles:
+    - common_docker

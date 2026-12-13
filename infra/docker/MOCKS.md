@@ -3278,6 +3278,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-ignitegallery-sqli-mock
 - joomla/joomla-com-ignitegallery-sql-injection
 
+## joomla-inneradmission-mock
+- joomla/joomla-inneradmission-id-sqli
+
 ## joomla-j2store-mock
 - joomla/CVE-2015-6513
 
@@ -3626,6 +3629,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linksys-default-admin-password-mock
 - linksys/linksys-default-admin-password
+
+## linksys-ea2700-applycgi-lfi-mock
+- linksys/linksys-ea2700-apply-cgi-file-read
 
 ## linksys-mock
 - linksys/CVE-2013-5122
@@ -5517,6 +5523,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpvidz-mock
 - phpvidz/phpvidz-init-inc-credentials-disclosure
+
+## phpvms-popupnews-sqli-mock
+- phpvms/phpvms-popupnewsitem-sql-injection
 
 ## phpwebgallery-mock
 - phpwebgallery/CVE-2008-4591
