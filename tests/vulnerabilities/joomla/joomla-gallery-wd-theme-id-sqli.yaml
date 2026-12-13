@@ -36,16 +36,6 @@ steps:
     var_name: hit
     var_value: ""
 
-  - id: init-warn
-    action: set_var
-    var_name: warn
-    var_value: ""
-
-  - id: init-ctl
-    action: set_var
-    var_name: ctl
-    var_value: {status: 0, body: ""}
-
   - id: init-r
     action: set_var
     var_name: r
@@ -55,6 +45,16 @@ steps:
       over:
         - {dir: ""}
         - {dir: "/joomla"}
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
 
   - id: probe
     action: http_request

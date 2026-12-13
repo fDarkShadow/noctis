@@ -8,7 +8,7 @@ GALLERYWD_MODE:
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from mocklib import serve
 
