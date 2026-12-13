@@ -1,0 +1,94 @@
+# Loxone Smart Home Miniserver 5.49 — /dev/cfg/version CRLF injection / reflected XSS (no CVE)
+#
+# The Miniserver builds the reply to /dev/cfg/<path> from the requested path without removing CR LF, so a path that
+# carries %0D%0A%0D%0A followed by markup ends the header block early and puts the markup into the body, in a page
+# titled "Loxone Miniserver error".
+#
+# Detection (QoD 75): GET /dev/cfg/version%0D%0A%0D%0A<html><script>alert('<marker>')</script></html> with a random
+# marker must come back with the script unescaped and the page title ">Loxone Miniserver error<". Control: the same
+# request carrying plain text instead of markup must not return a script element, so servers that only echo the
+# request are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_loxone_smart_home_mult_vuln_mar15.nasl (GPL-2.0-only).
+# Improvement over the NVT: random marker instead of document.cookie and a no-markup control.
+uid: 12e93c4e-a86c-450f-bf6a-88877f0d37bf
+name: "Loxone Miniserver /dev/cfg path CRLF injection and reflected cross-site scripting"
+description: |
+  The Loxone Miniserver (Smart Home 5.49 and earlier) puts the requested /dev/cfg path into its reply without
+  removing CR LF characters, so an attacker can inject markup into the reply and run script in the browser of a
+  user who follows a crafted link.
+
+  This check requests /dev/cfg/version followed by an encoded CR LF CR LF and a script element carrying a random
+  marker, and reports the device when the reply holds that script unescaped on a page titled "Loxone Miniserver
+  error". The same request carrying plain text instead of markup must not return a script element, so servers that
+  only echo the request are not reported.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [loxone, miniserver, xss, crlf-injection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ tok: t, inj: "<html><script>alert('" + t + "')</script></html>", plain: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /dev/cfg/version%0D%0A%0D%0A{{g.inj}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+      #{ ok: r.connected && stridx(b, g.inj) >= 0 && stridx(b, ">Loxone Miniserver error<") >= 0 }
+    store_as: m
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "m.ok"
+    send: "GET /dev/cfg/version%0D%0A%0D%0A{{g.plain}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(c.banner) == "string" { c.banner } else { "" };
+      #{ ok: m.ok && c.connected && stridx(b, "<script>") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Loxone Miniserver /dev/cfg path CRLF injection and reflected cross-site scripting"
+        description: "A script element sent after an encoded CR LF CR LF in a /dev/cfg path came back unescaped in the Loxone Miniserver error page, while the same request with plain text returned no script."
+        remediation: "Update the Loxone Miniserver firmware to a release newer than 5.49 and keep the web interface off untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /dev/cfg/version with an encoded CR LF CR LF and a script element returned the script unescaped on the Loxone Miniserver error page"
+      stop: true

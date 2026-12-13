@@ -3830,6 +3830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotuscms-post-mock
 - lotuscms/lotuscms-post-page-code-injection
 
+## loxone-crlf-xss-mock
+- loxone/loxone-dev-cfg-version-crlf-xss
+
 ## lucee-mock
 - lucee/CVE-2021-21307
 
