@@ -1,0 +1,9 @@
+- name: "simply-classified-adverts-sqli — Simply Classified adverts.php SQL injection"
+  hosts: simply_classified_adverts_sqli
+  gather_facts: false
+  vars:
+    cve_id: "simply-classified-adverts-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/simply-classified/simply-classified-adverts-sqli.yaml"
+  roles:
+    - common_docker
