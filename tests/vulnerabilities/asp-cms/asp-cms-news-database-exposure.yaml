@@ -1,0 +1,102 @@
+# ASP CMS news database exposure (no CVE)
+#
+# ASP CMS keeps its news data in news/news_data.mdb under the web root, a Microsoft Jet database that can be downloaded
+# without logging in.
+#
+# Detection (QoD 75, non-intrusive: GET requests only), under /cms and the web root:
+#   1. Control: news/<random name>.mdb must not answer with a Jet database.
+#   2. news/news_data.mdb must answer 200 with a Jet database ("Jet DB" in its header).
+# The database content is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_asp_cms_54100.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.103497); improvement: nonexistent-file control and a 200 status requirement.
+uid: 62551c89-def7-425d-900f-e6236d6bde42
+name: "ASP CMS news database exposure"
+description: |
+  ASP CMS stores its news data in news/news_data.mdb under the web root, so anyone can download the Microsoft Jet
+  database without logging in.
+
+  The check requests news/news_data.mdb under /cms and the web root and reports the application when the answer is
+  a 200 holding a Jet database header. A request for a database name that cannot exist must not return one. The
+  database content is not stored in the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [asp-cms, database-exposure, jet, mdb]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/54100"
+  # OpenVAS/Greenbone NASL 2012/gb_asp_cms_54100.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/cms", ""]
+
+  - id: init-db
+    action: set_var
+    var_name: db
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/news/{{g.rnd}}.mdb"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: ctl.status > 0 && stridx(b, "Jet DB") < 0 }
+    store_as: gt
+
+  - id: fetch-db
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/news/news_data.mdb"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: db
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(db.body) == "string" { db.body } else { "" };
+      #{ ok: gt.ok && db.status == 200 && stridx(b, "Jet DB") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "ASP CMS news database exposure"
+        description: "news/news_data.mdb returned a Microsoft Jet database, while a database name that does not exist did not."
+        remediation: "Move the database out of the web root or deny access to the news directory."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/news/news_data.mdb on port {{port}} returned a Jet database"
+      stop: true
