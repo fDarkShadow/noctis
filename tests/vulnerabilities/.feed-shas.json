@@ -2344,6 +2344,7 @@
   "seagate-central/seagate-central-passwordless-root.yaml": "729e376dbe68d6a2026f7c83121e4ab3d81f245b5c559ecaa49c2beba2f16e2e",
   "seagate-nas/default-credentials.yaml": "048e08f3b320771363e1d350e06eb6f1614bead3551313b96e64fd0cbd1f96de",
   "seagate-personal-cloud/CVE-2017-18263.yaml": "41798b916d1ca070bc4e917b27544616d6824c8b3bd319ea2ecbb20ebe53693f",
+  "seagate-personal-cloud/seagate-personal-cloud-folderview-sqli.yaml": "85b8e3ad887bc376e46e446199751e6e84b7029fe27aae51e7c10af4e7c5ecaa",
   "seagull/CVE-2010-3212.yaml": "2ccd8ae2479cecdd0854d0d8365dc37c6fdb3dca6d5821260c4a44dd1e522bcb",
   "searchblox/CVE-2013-3590.yaml": "0dfd54b70ffc255b3e42c75771af2f9a8c000f26ae35c4f6631f1ab549565b8f",
   "searchblox/CVE-2013-3597.yaml": "c723cbde7ee27972afd3383fbdd57a174997306cc489b48d3a4b2bc6556e4d79",
