@@ -1263,6 +1263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cometchat-phpinfo-mock
 - cometchat/cometchat-phpinfo-exposure
 
+## comfortable-mexican-sofa-default-credentials-mock
+- comfortable-mexican-sofa/comfy-default-credentials
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 

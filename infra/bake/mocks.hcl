@@ -405,6 +405,7 @@ group "default" {
     "comersus-0301-mock",
     "comersus-0681-mock",
     "cometchat-phpinfo-mock",
+    "comfortable-mexican-sofa-default-credentials-mock",
     "comicshout-mock",
     "community-cms-mock",
     "commvault-mock",
@@ -6373,6 +6374,15 @@ target "cometchat-phpinfo-mock" {
   context    = "../docker/cometchat-phpinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cometchat-phpinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "comfortable-mexican-sofa-default-credentials-mock" {
+  name       = "comfortable-mexican-sofa-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/comfortable-mexican-sofa-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/comfortable-mexican-sofa-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
