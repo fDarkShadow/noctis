@@ -701,6 +701,7 @@ group "default" {
     "freeswitch-mock",
     "freeway-3739-mock",
     "freewebshop-mock",
+    "freznoshop-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
     "froxlor-mock",
@@ -8698,6 +8699,15 @@ target "freewebshop-mock" {
   context    = "../docker/freewebshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freewebshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freznoshop-mock" {
+  name       = "freznoshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freznoshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freznoshop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
