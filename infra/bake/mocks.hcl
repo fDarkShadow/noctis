@@ -173,6 +173,7 @@ group "default" {
     "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
+    "basilic-diff-mock",
     "basilix-mock",
     "bblog-mock",
     "beanshell-http-mock",
@@ -3879,6 +3880,15 @@ target "barracuda-mock" {
   context    = "../docker/barracuda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/barracuda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "basilic-diff-mock" {
+  name       = "basilic-diff-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/basilic-diff-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/basilic-diff-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
