@@ -1337,6 +1337,7 @@ group "default" {
     "myevent-mock",
     "mymsg-mock",
     "myphpnuke-mock",
+    "myre-agent-sqli-mock",
     "myre-mock",
     "myserver-2516-mock",
     "myserver-mock",
@@ -14495,6 +14496,15 @@ target "myphpnuke-mock" {
   context    = "../docker/myphpnuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/myphpnuke-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myre-agent-sqli-mock" {
+  name       = "myre-agent-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myre-agent-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myre-agent-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
