@@ -1,0 +1,10 @@
+---
+- name: "freewebshop-searchfor-xss — FreeWebshop searchfor reflected XSS"
+  hosts: freewebshop_xss
+  gather_facts: false
+  vars:
+    cve_id: "freewebshop-searchfor-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/freewebshop/freewebshop-searchfor-xss.yaml"
+  roles:
+    - common_docker
