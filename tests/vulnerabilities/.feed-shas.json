@@ -864,6 +864,7 @@
   "goahead/CVE-2023-53155.yaml": "e087312ebdd47fdda5fecaf5d46f76c17c17442eaa7a390692f1ad179b2386a0",
   "goanywhere/CVE-2023-0669.yaml": "87f89437666b00bdd90c7319a3ac1dd14e26a05ef7d5daf062daf46c596d5bac",
   "goanywhere/CVE-2024-0204.yaml": "1c9a71543a438ba4d3157500b79e4fb30a586e5ba7519ed6126b602aef03425d",
+  "golabi-cms/golabi-cms-index-logged-lfi.yaml": "558773445309a287bd6610f39c96e118c3f05dd699b61ad3b2c95dcf47d1b8ee",
   "goollery/CVE-2004-2246.yaml": "4af978260902342200e2a7db32c2e2994863e92bcc1f6f345b34bf5d7527e85f",
   "gosmart/CVE-2004-1588.yaml": "abe181f75fbb08e292b4a2ebdb74cf6ddbc9f5ab8268fe688a707b0347f80d63",
   "gosmart/CVE-2004-1589.yaml": "238487da1a83d0d743e1cea3a4c67b51330b5b5ebf43532e6dc8e506796ad21c",
