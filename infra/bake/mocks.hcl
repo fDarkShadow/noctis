@@ -1416,6 +1416,7 @@ group "default" {
     "owncloud-5666-mock",
     "owncloud-graphapi-mock",
     "page-layout-builder-1000141-mock",
+    "pagekit-8069-mock",
     "pagekit-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -1972,6 +1973,7 @@ group "default" {
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "trendnet-camera-default-mock",
+    "trendnet-print-server-mock",
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
@@ -2312,6 +2314,7 @@ group "default" {
     "ziproxy-mock",
     "zkbiosecurity-tomcat-manager-mock",
     "zml-cgi-mock",
+    "zoneminder-5367-mock",
     "zoneminder-mock",
     "zookeeper-mock",
     "zpanel-mock",
@@ -14979,6 +14982,15 @@ target "page-layout-builder-1000141-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pagekit-8069-mock" {
+  name       = "pagekit-8069-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pagekit-8069-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pagekit-8069-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pagekit-mock" {
   name       = "pagekit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19943,6 +19955,15 @@ target "trendnet-camera-default-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trendnet-print-server-mock" {
+  name       = "trendnet-print-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-print-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-print-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trendnet-tv-ip-ptcmd-mock" {
   name       = "trendnet-tv-ip-ptcmd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22990,6 +23011,15 @@ target "zml-cgi-mock" {
   context    = "../docker/zml-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zml-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zoneminder-5367-mock" {
+  name       = "zoneminder-5367-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zoneminder-5367-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zoneminder-5367-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
