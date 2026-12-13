@@ -3086,6 +3086,7 @@ group "default" {
     "wordpress-ghost-mock",
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
+    "wordpress-iframe-admin-pages-mock",
     "wordpress-image-export-download-traversal-mock",
     "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-iwantonebutton-xss-mock",
@@ -30965,6 +30966,15 @@ target "wordpress-hd-webplayer-mock" {
   context    = "../docker/wordpress-hd-webplayer-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-hd-webplayer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-iframe-admin-pages-mock" {
+  name       = "wordpress-iframe-admin-pages-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-iframe-admin-pages-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-iframe-admin-pages-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
