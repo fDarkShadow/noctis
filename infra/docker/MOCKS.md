@@ -7816,6 +7816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
 
+## wp-rokbox-xss-mock
+- wordpress-rokbox/wordpress-rokbox-thumb-xss
+
 ## wp-rss-feed-reader-0740-mock
 - wordpress/CVE-2011-0740
 
