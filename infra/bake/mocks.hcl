@@ -702,6 +702,7 @@ group "default" {
     "dolibarr-sall-sqli-mock",
     "dolphin-44620-mock",
     "dolphin-auth-bypass-mock",
+    "dolphin-custom-rss-mock",
     "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
@@ -1962,6 +1963,7 @@ group "default" {
     "oraclejsp-demos-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
+    "orangehrm-jobvacancy-xss-mock",
     "orangehrm-plugincontroller-lfi-mock",
     "orbis-cms-mock",
     "orientdb-default-creds-mock",
@@ -9587,6 +9589,15 @@ target "dolphin-auth-bypass-mock" {
   context    = "../docker/dolphin-auth-bypass-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dolphin-auth-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dolphin-custom-rss-mock" {
+  name       = "dolphin-custom-rss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-custom-rss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-custom-rss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20863,6 +20874,15 @@ target "orange-livebox-mock" {
   context    = "../docker/orange-livebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orange-livebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orangehrm-jobvacancy-xss-mock" {
+  name       = "orangehrm-jobvacancy-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orangehrm-jobvacancy-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orangehrm-jobvacancy-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

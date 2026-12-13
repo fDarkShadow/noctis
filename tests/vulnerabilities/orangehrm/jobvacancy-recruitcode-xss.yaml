@@ -1,0 +1,103 @@
+# OrangeHRM — reflected XSS through the "recruitcode" parameter of templates/recruitment/jobVacancy.php
+#
+# jobVacancy.php of OrangeHRM (2.6.2 and earlier) writes the "recruitcode" parameter into an inline script without
+# encoding, so a value that closes the script block and adds a new script element is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of the web root and /orangehrm:
+#   1. GET {dir}/templates/recruitment/jobVacancy.php?recruitcode=</script><script>alert('noctis-<random>')</script>
+#      must answer 200, mention the product ("Employee") and carry the script element verbatim.
+#   2. Witness: the same query sent to a random .php page of the same directory must NOT be reflected, so servers
+#      that echo the query of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_orangehrm_47046.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed marker, and the echo-server witness.
+uid: fc7ae5b5-b4b5-42ef-b71e-81ef6d701824
+name: "OrangeHRM jobVacancy.php recruitcode parameter reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the recruitcode parameter of templates/recruitment/jobVacancy.php
+  of OrangeHRM 2.6.2 and earlier.
+
+  For the web root and /orangehrm, the test requests the page with a recruitcode value that closes the script block and
+  adds a script element carrying a random token, and reports the vulnerability when the reply is a 200 for an
+  OrangeHRM page containing that element with its angle brackets and quotes unescaped. A second request sends the same
+  query to a random .php page of the same directory; a server that reflects it as well is only echoing the query and is not reported. Nothing is
+  stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [orangehrm, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(5);
+      #{ tok: t, w: "noctis" + rand_hex(8), tag: "</script><script>alert('" + t + "')</script>", q: "recruitcode=%3C/script%3E%3Cscript%3Ealert%28%27" + t + "%27%29%3C/script%3E" }
+    store_as: g
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/orangehrm"]
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/templates/recruitment/jobVacancy.php?{{g.q}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: xss
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/templates/recruitment/{{g.w}}.php?{{g.q}}"
+    condition: 'xss.status == 200 && type_of(xss.body) == "string" && stridx(xss.body, g.tag) >= 0 && stridx(xss.body, "Employee") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'xss.status == 200 && wit.status > 0'
+    code: |
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      #{ ok: stridx(x, g.tag) >= 0 && stridx(x, "Employee") >= 0 && stridx(w, g.tag) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "OrangeHRM jobVacancy.php recruitcode parameter reflected XSS"
+        description: "{{dir}}/templates/recruitment/jobVacancy.php wrote its recruitcode parameter into the page with its markup unescaped (a script element carrying a random token came back verbatim), while the same query sent to a random .php page was not reflected: an attacker can run script in a visitor's browser through a crafted link."
+        remediation: "Update OrangeHRM to a release that encodes the recruitcode parameter of jobVacancy.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/templates/recruitment/jobVacancy.php?recruitcode=</script><script>alert('noctis-token')</script> on port {{port}} was reflected with its markup unescaped; the same query on a random .php page was not"
+      stop: true
