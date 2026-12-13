@@ -5,7 +5,7 @@ in memory under their file name and their PHP is emulated by matching `print "NO
 OMNISEC_MODE:
   vuln     /wp-content/plugins/omni-secure-files/plupload/examples/upload.php stores the upload; the file served from
            /wp-content/plugins/omni-secure-files/plupload/examples/uploads/ prints NOCTIS<A*B>
-  patched  custom.php refuses the upload (403)
+  patched  upload.php refuses the upload (403)
   echo     honeypot: stores uploads and serves their raw source (never evaluates it)
 """
 import os
