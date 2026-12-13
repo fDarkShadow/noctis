@@ -2959,6 +2959,7 @@
   "webcalendar/CVE-2006-2247.yaml": "69e1b4079dfa9428ea7dcd658e9d5c5aede64af8832625765f778acadbe8c311",
   "webcalendar/CVE-2012-1495.yaml": "cfabc74b33fd795229cc155f32d07643dc510a49f3c835ed813b3d256ec41e24",
   "webcalendar/view-entry-id-sqli.yaml": "b61b20624a94b61c89fafdace091f5a3f6b23fefa7141a2f8b7e05f40056666e",
+  "webcamxp/webcamxp-backslash-traversal.yaml": "a10a0e434b87e05f50310f2056951213c1f28fd4bbc8ce30ee0c31898467bb2c",
   "webcollab/CVE-2013-2652.yaml": "54e2453091cf40a7c5f5d36cd22bb4298abbb4057d85c9fd4aac064cb7ce029c",
   "webcookbook/webcookbook-searchrecipe-title-xss.yaml": "c0ae2744ec2dbf4034b7389621ba89223fe7892af9ab54bca29617b7faf201a5",
   "webdepo-cms/webdepo-cms-text-asp-wood-sqli.yaml": "8fbf5d49a9b5f64188cabea57147f21c62052954547481caa3dfc0f2a5c9c6f3",
