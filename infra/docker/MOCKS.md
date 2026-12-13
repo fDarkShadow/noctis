@@ -1898,6 +1898,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dir8xx-mock
 - dlink-dir8xx/CVE-2018-6530
 
+## dlink-dns-info-mock
+- dlink-dns320/dlink-dns-cgi-information-disclosure
+
 ## dlink-dns-login-mock
 - dlink-dns320/dlink-dns-login-auth-bypass
 
