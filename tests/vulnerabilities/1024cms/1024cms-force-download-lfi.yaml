@@ -2,7 +2,7 @@
 #
 # The module forcedownload of 1024 CMS (up to 1.1.0 beta) hands the filename parameter to a file read without checking it, so an absolute path returns any file the web server user can read.
 #
-# Detection (benign, read-only, QoD 75): GET /complete-modules/modules/forcedownload/force_download.php?filename=/etc/passwd under /cms, the web root;
+# Detection (benign, read-only, QoD 75): GET /complete-modules/modules/forcedownload/force_download.php?filename=/etc/passwd under /cms, then the web root;
 # the page must answer 200 and carry the content of /etc/passwd; when it does not, windows/win.ini is tried.
 # A control request (same parameter, a path in an absent random directory that still ends with the file that hit)
 # must come back WITHOUT any of these files, so a blanket responder or a honeypot keying a fake file on the file
@@ -10,12 +10,12 @@
 # field and gecos of the uid-0 line are redacted before they reach the finding.
 #
 # Ported from OpenVAS/Greenbone NVT 2011/gb_1024_cms_50275.nasl (GPL-2.0-only).
-uid: ef5e148c-2cf6-4ded-95c7-e15aaa38102c
+uid: da248d49-beee-4e3e-87e2-c6c051e3abb2
 name: "1024 CMS force_download.php filename local file inclusion"
 description: |
   Tests 1024 CMS 1.1.0 beta and earlier for the local file inclusion in the forcedownload module (complete-modules/modules/forcedownload/force_download.php), which sends the file named by the filename parameter.
 
-  The feed requests /complete-modules/modules/forcedownload/force_download.php under /cms, the web root with filename set to /etc/passwd and, when no passwd content comes back, /windows/win.ini. The content of the file in the reply confirms
+  The feed requests /complete-modules/modules/forcedownload/force_download.php under /cms, then the web root with filename set to /etc/passwd and, when no passwd content comes back, /windows/win.ini. The content of the file in the reply confirms
   the read. A control request for an absent random file through the same parameter must not return any of these files, so a server that serves the same
   content on every request is not reported. Only world-readable system files are read.
 cves: []
@@ -107,14 +107,14 @@ steps:
     tls_insecure: true
     follow_redirects: false
     timeout_secs: 10
-    condition: 'lin_proof == "" && passwd_r.status == 200'
+    condition: 'lin_proof == "" && passwd_r.status != 0'
     store_as: winini_r
 
   - id: winini-content
     action: match
     source: winini_r.body
     pattern: "(?i)(; for 16-bit app support|\\[fonts\\])"
-    condition: 'lin_proof == "" && passwd_r.status == 200'
+    condition: 'lin_proof == "" && winini_r.status == 200'
     on_match:
       set_vars:
         win_file: "windows/win.ini"

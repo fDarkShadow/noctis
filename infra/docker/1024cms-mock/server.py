@@ -14,7 +14,8 @@ SCRIPT = DIR + "/complete-modules/modules/forcedownload/force_download.php"
 SCRIPT_DIR = "/var/www/html" + posixpath.dirname(SCRIPT)
 PASSWD = ("root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/bin/sh\n"
           "www-data:x:33:33:www-data:/var/www:/bin/sh\nnobody:x:65534:65534:nobody:/nonexistent:/bin/sh\n")
-FILES = {"/etc/passwd": PASSWD}
+WIN_INI = "; for 16-bit app support\r\n[fonts]\r\n[extensions]\r\n"
+FILES = {"/etc/passwd": PASSWD} if os.environ.get("CMS1024_OS", "linux") == "linux" else {"/windows/win.ini": WIN_INI}
 
 
 class Handler(BaseHTTPRequestHandler):
