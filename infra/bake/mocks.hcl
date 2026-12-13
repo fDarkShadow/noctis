@@ -1332,6 +1332,7 @@ group "default" {
     "myeasybackup-mock",
     "myevent-mock",
     "mymsg-mock",
+    "mynews-49818-mock",
     "myphpnuke-mock",
     "myre-mock",
     "myserver-2516-mock",
@@ -14445,6 +14446,15 @@ target "mymsg-mock" {
   context    = "../docker/mymsg-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mymsg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mynews-49818-mock" {
+  name       = "mynews-49818-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mynews-49818-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mynews-49818-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
