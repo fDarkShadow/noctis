@@ -7216,6 +7216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## voipnow-mock
+- voipnow/voipnow-help-screen-lfi
+
 ## voxlog-getphp-mock
 - voxtronic-voxlog/voxtronic-voxlog-get-php-file-read
 

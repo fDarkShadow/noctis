@@ -2317,6 +2317,7 @@ group "default" {
     "vmware-3733-mock",
     "vmware-5331-mock",
     "vnc-mock",
+    "voipnow-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
     "vsftpd-mock",
@@ -23353,6 +23354,15 @@ target "vnc-mock" {
   context    = "../docker/vnc-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vnc-mock:${variant}"]
+}
+
+target "voipnow-mock" {
+  name       = "voipnow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/voipnow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/voipnow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "voxlog-getphp-mock" {

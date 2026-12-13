@@ -1,0 +1,10 @@
+---
+- name: "voipnow-help-screen-lfi — 4psa VoipNow help/index.php screen local file inclusion"
+  hosts: voipnow_help_lfi
+  gather_facts: false
+  vars:
+    cve_id: "voipnow-help-screen-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/voipnow/voipnow-help-screen-lfi.yaml"
+  roles:
+    - common_docker
