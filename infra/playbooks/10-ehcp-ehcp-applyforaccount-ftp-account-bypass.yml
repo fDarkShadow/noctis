@@ -1,0 +1,10 @@
+---
+- name: "ehcp-applyforaccount-ftp-account-bypass — Easy Hosting Control Panel FTP account request page reachable without authentication"
+  hosts: ehcp_bypass
+  gather_facts: false
+  vars:
+    cve_id: "ehcp-applyforaccount-ftp-account-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ehcp/ehcp-applyforaccount-ftp-account-bypass.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "dotnetnuke-ajaxfbs-browser-exposure — DotNetNuke module ajaxfbs file browser exposed"
+  hosts: dotnetnuke_ajaxfbs_browser_exposure
+  gather_facts: false
+  vars:
+    cve_id: "dotnetnuke-ajaxfbs-browser-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dotnetnuke/dotnetnuke-ajaxfbs-browser-exposure.yaml"
+  roles:
+    - common_docker

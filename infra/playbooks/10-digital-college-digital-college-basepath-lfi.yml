@@ -1,0 +1,10 @@
+---
+- name: "Digital College imagemanager config.php basepath local file inclusion"
+  hosts: digital_college_lfi
+  gather_facts: false
+  vars:
+    cve_id: "digital-college-basepath-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/digital-college/digital-college-basepath-lfi.yaml"
+  roles:
+    - common_docker

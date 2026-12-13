@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-astra-sqli — Joomla! com_astra F parameter SQL injection"
+  hosts: astra_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-astra-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-astra-sqli.yaml"
+  roles:
+    - common_docker
