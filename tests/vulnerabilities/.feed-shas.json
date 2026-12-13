@@ -2892,6 +2892,7 @@
   "wordpress/wp-flexolio-thumb-xss.yaml": "6d1aab0bb898b1999817fc9090e83a0e4980f385dae99ce82dc5bf1571c0652c",
   "wordpress/wp-html5avmanager-custom-php-upload.yaml": "5a1eb06421506e8ce5116b6a793b2bb1e343910e037f64c7867b5fad27dc19bf",
   "wordpress/wp-light-post-abspath-local-file-inclusion.yaml": "6b895afc38e1fdd2040c298b9af9a2a460fb045c17e2e7326b78608107080d69",
+  "wordpress/wp-nmedia-website-contact-form-upload-php-upload.yaml": "16c186d689c06ac092c5572c03a5f02845a3938f5e3911c6f89ebff03830f3b5",
   "wordpress/wp-omni-secure-files-upload-php-upload.yaml": "c9d7a000b1a6deab7421a9d36b6a7ccf0ee82d2ed6acd948ba71de06e77ae446",
   "wordpress/wp-property-uploadify-php-upload.yaml": "408ff487a12abcc26c7193d190e8dbafe9da1db5fcc67c7840c2fe28fd38910d",
   "wordpress/wp-rb-agency-forcedownload-file-read.yaml": "af1d109fd8cd56caafe29874b122f1eec82d3708215780899532797147fda92c",
