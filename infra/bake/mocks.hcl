@@ -1428,6 +1428,7 @@ group "default" {
     "panos-ztp-mock",
     "papercut-27350-mock",
     "papercut-mock",
+    "parasite-mothership-mock",
     "particle-wiki-mock",
     "passwiki-mock",
     "password-protect-mock",
@@ -15087,6 +15088,15 @@ target "papercut-mock" {
   context    = "../docker/papercut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/papercut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "parasite-mothership-mock" {
+  name       = "parasite-mothership-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/parasite-mothership-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/parasite-mothership-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
