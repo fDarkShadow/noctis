@@ -801,6 +801,7 @@ group "default" {
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
+    "httpdx-35006-mock",
     "httpdx-mock",
     "hudson-groovy-console-mock",
     "hugegraph-mock",
@@ -9520,6 +9521,15 @@ target "html5-video-player-4534-mock" {
   context    = "../docker/html5-video-player-4534-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "httpdx-35006-mock" {
+  name       = "httpdx-35006-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/httpdx-35006-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/httpdx-35006-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
