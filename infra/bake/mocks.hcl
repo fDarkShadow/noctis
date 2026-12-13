@@ -2968,6 +2968,7 @@ group "default" {
     "zeeways-cms-createpdf-file-read-mock",
     "zen-cart-mock",
     "zen-cart-redirect-goto-open-redirect-mock",
+    "zen-cart-typefilter-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
     "zenphoto-mock",
@@ -29572,6 +29573,15 @@ target "zen-cart-redirect-goto-open-redirect-mock" {
   context    = "../docker/zen-cart-redirect-goto-open-redirect-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-redirect-goto-open-redirect-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-cart-typefilter-mock" {
+  name       = "zen-cart-typefilter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-cart-typefilter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-cart-typefilter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
