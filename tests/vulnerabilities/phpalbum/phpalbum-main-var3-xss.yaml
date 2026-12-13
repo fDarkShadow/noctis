@@ -1,0 +1,98 @@
+# phpAlbum.net 0.4.1-14_fix06 and earlier — main.php var3 parameter reflected cross-site scripting
+#
+# The setup command of main.php prints the var3 parameter inside an HTML attribute without escaping it, so a quote
+# and a closing bracket break out of the attribute and inject markup.
+#
+# Detection (benign, nothing is stored): per install folder (/phpAlbum, /phpAlbumnet, web root) main.php must answer
+# 200 with the phpAlbum.net page title; then main.php?cmd=setup&var1=user&var3=1"><b id="noctis<token>"> must come
+# back with the inert tag unescaped on a page that still carries the title (an inert random token instead of a
+# script, so nothing can run). QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_phpalbum_multiple_vuln.nasl (OID 1.3.6.1.4.1.25623.1.0.801924,
+# GPL-2.0-only). No CVE is assigned to this issue.
+uid: a26c8bc2-a76d-4e48-9cf3-3d6c5f50c46e
+name: "phpAlbum.net main.php var3 cross-site scripting"
+description: |
+  The setup command of phpAlbum.net's main.php prints its var3 parameter without escaping it. Under /phpAlbum,
+  /phpAlbumnet and the web root the check first confirms the phpAlbum.net page, then requests main.php with var3 set
+  to a quote, a closing bracket and an inert, per-run HTML tag, and reports the flaw when the tag comes back as
+  markup on a phpAlbum.net page. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [phpalbum, php, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2011/gb_phpalbum_multiple_vuln.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(12)'
+    store_as: tok
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/phpAlbum", "/phpAlbumnet", ""]
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: front-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/main.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: front
+
+  - id: xss-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/main.php?cmd=setup&var1=user&var3=1%22%3E%3Cb%20id%3D%22noctis{{tok}}%22%3E"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "front.status == 200"
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let f = if type_of(front.body) == "string" { front.body } else { "" };
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      if front.status == 200 && f.contains("<title>phpAlbum.net</title>") && probe.status == 200
+         && b.contains("<title>phpAlbum.net</title>") && b.contains("\"><b id=\"noctis" + tok + "\">") {
+        "xss"
+      } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^xss$"
+    on_match:
+      finding:
+        title: "phpAlbum.net main.php var3 cross-site scripting"
+        description: "The var3 parameter of {{dir}}/main.php is printed without escaping: an inert tag after a quote and closing bracket came back as markup on a phpAlbum.net page, so script can be injected the same way."
+        remediation: "Upgrade phpAlbum.net to a release that escapes the var3 parameter, or remove the application."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/main.php?cmd=setup&var1=user&var3=1\"><b id=\"noctis{{tok}}\"> reflected the tag unescaped"
+      stop: true

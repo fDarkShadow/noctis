@@ -383,6 +383,7 @@ group "default" {
     "clanlite-mock",
     "clansphere-100010-mock",
     "claroline-mock",
+    "clearbudget-mock",
     "clearsite-mock",
     "cleo-55956-mock",
     "cleo-mock",
@@ -708,6 +709,7 @@ group "default" {
     "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
+    "elemata-cms-sqli-mock",
     "elfinder-26960-mock",
     "elite-bulletin-board-mock",
     "elitecms-mock",
@@ -778,6 +780,7 @@ group "default" {
     "faqmanager-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
+    "femitter-http-dot-mock",
     "feng-office-5744-mock",
     "feng-office-mock",
     "fex-0869-mock",
@@ -934,6 +937,7 @@ group "default" {
     "hastymail-4542-mock",
     "helpcenterlive-mock",
     "helpdezk-logo-upload-mock",
+    "herberlin-bremsserver-mock",
     "hesk-5287-mock",
     "hfs-mock",
     "hikvision-36260-mock",
@@ -1004,6 +1008,7 @@ group "default" {
     "ibm-gcm-default-credentials-mock",
     "ibm-gcm-mock",
     "ibm-http-1360-mock",
+    "ibm-http-server-source-mock",
     "ibm-sametime-1106-mock",
     "ibm-sametime-4747-mock",
     "ibm-symphony-mock",
@@ -1717,6 +1722,7 @@ group "default" {
     "openemr-2115-mock",
     "openemr-4453-mock",
     "openemr-mock",
+    "openengine-template-mock",
     "openengine-website-mock",
     "openfire-11688-mock",
     "openforum-mock",
@@ -1791,6 +1797,7 @@ group "default" {
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
+    "oscommerce-unprotected-admin-mock",
     "oscss-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
@@ -1894,6 +1901,7 @@ group "default" {
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
     "phpalbum-mock",
+    "phpalbum-var3-xss-mock",
     "phpauction-admin-mock",
     "phpauctions-sqli-mock",
     "phpbazar-mock",
@@ -2506,6 +2514,7 @@ group "default" {
     "truc-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
+    "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
     "tvt-dvr-mock",
@@ -2524,11 +2533,13 @@ group "default" {
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
+    "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
     "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
     "ungallery-source-pic-lfi-mock",
+    "ungallery-source-zip-lfi-mock",
     "unifi-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
@@ -6392,6 +6403,15 @@ target "claroline-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "clearbudget-mock" {
+  name       = "clearbudget-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clearbudget-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clearbudget-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "clearsite-mock" {
   name       = "clearsite-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9307,6 +9327,15 @@ target "electro-industries-12921-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "elemata-cms-sqli-mock" {
+  name       = "elemata-cms-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elemata-cms-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elemata-cms-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "elfinder-26960-mock" {
   name       = "elfinder-26960-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9931,6 +9960,15 @@ target "femitter-ftp-rootrel-mock" {
   context    = "../docker/femitter-ftp-rootrel-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/femitter-ftp-rootrel-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "femitter-http-dot-mock" {
+  name       = "femitter-http-dot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/femitter-http-dot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/femitter-http-dot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11331,6 +11369,15 @@ target "helpdezk-logo-upload-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "herberlin-bremsserver-mock" {
+  name       = "herberlin-bremsserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/herberlin-bremsserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/herberlin-bremsserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hesk-5287-mock" {
   name       = "hesk-5287-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11955,6 +12002,15 @@ target "ibm-http-1360-mock" {
   context    = "../docker/ibm-http-1360-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibm-http-1360-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibm-http-server-source-mock" {
+  name       = "ibm-http-server-source-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibm-http-server-source-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibm-http-server-source-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18330,6 +18386,15 @@ target "openemr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "openengine-template-mock" {
+  name       = "openengine-template-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openengine-template-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openengine-template-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "openengine-website-mock" {
   name       = "openengine-website-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18993,6 +19058,15 @@ target "oscommerce-session-fixation-mock" {
   context    = "../docker/oscommerce-session-fixation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-session-fixation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-unprotected-admin-mock" {
+  name       = "oscommerce-unprotected-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-unprotected-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-unprotected-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19915,6 +19989,15 @@ target "phpalbum-mock" {
   context    = "../docker/phpalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpalbum-var3-xss-mock" {
+  name       = "phpalbum-var3-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpalbum-var3-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpalbum-var3-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25388,6 +25471,15 @@ target "tt-web-site-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "turnkey-ebook-store-mock" {
+  name       = "turnkey-ebook-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/turnkey-ebook-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/turnkey-ebook-store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "turnkeyforms-classifieds-mock" {
   name       = "turnkeyforms-classifieds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25550,6 +25642,15 @@ target "ubiquiti-unifi-video-default-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "uebimiau-install-stage-lfi-mock" {
+  name       = "uebimiau-install-stage-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uebimiau-install-stage-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uebimiau-install-stage-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uebimiau-mock" {
   name       = "uebimiau-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25592,6 +25693,15 @@ target "ungallery-source-pic-lfi-mock" {
   context    = "../docker/ungallery-source-pic-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ungallery-source-pic-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ungallery-source-zip-lfi-mock" {
+  name       = "ungallery-source-zip-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ungallery-source-zip-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ungallery-source-zip-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

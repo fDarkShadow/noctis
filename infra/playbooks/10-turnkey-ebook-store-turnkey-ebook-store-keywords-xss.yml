@@ -1,0 +1,10 @@
+---
+- name: "turnkey-ebook-store-keywords-xss — Turnkey eBook Store keywords XSS"
+  hosts: turnkey_ebook_store_xss
+  gather_facts: false
+  vars:
+    cve_id: "turnkey-ebook-store-keywords-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/turnkey-ebook-store/turnkey-ebook-store-keywords-xss.yaml"
+  roles:
+    - common_docker

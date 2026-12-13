@@ -1,0 +1,10 @@
+---
+- name: "ibm-http-server-slash-source-disclosure — IBM HTTP Server trailing-slash source disclosure"
+  hosts: ibm_http_server_slash_source
+  gather_facts: false
+  vars:
+    cve_id: "ibm-http-server-slash-source-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ibm-http-server/ibm-http-server-slash-source-disclosure.yaml"
+  roles:
+    - common_docker

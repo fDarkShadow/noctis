@@ -1,0 +1,10 @@
+---
+- name: "openEngine website.php template local file inclusion"
+  hosts: openengine_template_lfi
+  gather_facts: false
+  vars:
+    cve_id: "openengine-website-template-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openengine/openengine-website-template-lfi.yaml"
+  roles:
+    - common_docker

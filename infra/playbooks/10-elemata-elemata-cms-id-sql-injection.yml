@@ -1,0 +1,10 @@
+---
+- name: "Elemata CMS id SQL injection"
+  hosts: elemata_sqli
+  gather_facts: false
+  vars:
+    cve_id: "elemata-cms-id-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/elemata/elemata-cms-id-sql-injection.yaml"
+  roles:
+    - common_docker
