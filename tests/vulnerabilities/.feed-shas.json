@@ -247,6 +247,7 @@
   "bofra/CVE-2004-1050.yaml": "a80be7f29da050aff11abe16fe7a50a5a0bc9440258b35e7bae8a60da80708d5",
   "boltwire/CVE-2013-2651.yaml": "c4baf45b79205902f1387cef35888ff81925bab7e4baf3ba09acbc1fb72b7e46",
   "bonita/CVE-2015-3897.yaml": "d8ac6558d51bb99247a74ff3a384ea5505c8ad9f5017f5df9dcdbfa73d16b431",
+  "bonza-digital-cart/bonza-digital-cart-searchresults-xss.yaml": "44631a6d25975ea2458486a4c33afdfe7b231b66c8cc5ec1bab0ac78bac3b3f4",
   "bookreview/CVE-2005-1782.yaml": "c503dc234306434c089c75107e39f0bfc337143361564df374045c19e7add946",
   "brekeke-pbx/CVE-2010-2114.yaml": "210e6cc1c3ccdde2d6fdb259e7e036bec5b027436973512ac76359457f80d64a",
   "brewthology/brewthology-beerxml-sqli.yaml": "33a268a3153894ee855fcbfe0c53dd06953c81dff800c3a898825a32e0b932e7",

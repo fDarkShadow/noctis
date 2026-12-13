@@ -1,0 +1,10 @@
+---
+- name: "bonza-digital-cart-searchresults-xss — Bonza Digital Cart searchresults.php XSS"
+  hosts: bonza_digital_cart_xss
+  gather_facts: false
+  vars:
+    cve_id: "bonza-digital-cart-searchresults-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bonza-digital-cart/bonza-digital-cart-searchresults-xss.yaml"
+  roles:
+    - common_docker
