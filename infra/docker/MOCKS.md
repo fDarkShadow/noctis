@@ -198,6 +198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airlive-mock
 - airlive/airlive-cgi-command-injection
 
+## ajax-store-locator-download-lfi-mock
+- wordpress-ajax-store-locator/ajax-store-locator-download-lfi
+
 ## ajaxplorer-10013-mock
 - ajaxplorer/CVE-2010-10013
 
@@ -273,6 +276,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## alstrasoft-askme-mock
 - alstrasoft-askme/CVE-2008-2902
+
+## alt-n-webadmin-login-wdm-mock
+- alt-n-webadmin/alt-n-webadmin-login-wdm-source-disclosure
 
 ## alt-n-webadmin-mock
 - alt-n-webadmin/webadmin-dll-multiple-vulnerabilities
@@ -871,6 +877,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## brother-1056-mock
 - brother/CVE-2015-1056
+
+## brother-48050-mock
+- brother/hl-5370dw-panel-auth-bypass
 
 ## brother-debut-mock
 - brother/debut-httpd-dos
@@ -9209,6 +9218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zen-cart-redirect-goto-open-redirect-mock
 - zen-cart/zen-cart-redirect-goto-open-redirect
+
+## zen-cart-typefilter-mock
+- zen-cart/zen-cart-typefilter-lfi
 
 ## zen-load-balancer-config-mock
 - zen-load-balancer/zen-load-balancer-config-disclosure
