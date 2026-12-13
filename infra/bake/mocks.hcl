@@ -1435,6 +1435,7 @@ group "default" {
     "libupnp-mock",
     "liebert-intellislot-mock",
     "liferay-mock",
+    "liferay-upload-progress-xss-mock",
     "lightneasy-1937-mock",
     "lightneasy-mock",
     "lightopencms-mock",
@@ -16188,6 +16189,15 @@ target "liferay-mock" {
   context    = "../docker/liferay-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/liferay-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "liferay-upload-progress-xss-mock" {
+  name       = "liferay-upload-progress-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/liferay-upload-progress-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/liferay-upload-progress-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
