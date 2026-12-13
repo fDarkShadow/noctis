@@ -1,0 +1,10 @@
+---
+- name: "megafilemanager-cimages-traversal — Mega File Manager cimages traversal"
+  hosts: megafilemanager_cimages_traversal
+  gather_facts: false
+  vars:
+    cve_id: "megafilemanager-cimages-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/megafilemanager/megafilemanager-cimages-traversal.yaml"
+  roles:
+    - common_docker

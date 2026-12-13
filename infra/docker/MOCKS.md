@@ -4516,6 +4516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2014-9479
 - mediawiki/CVE-2014-9480
 
+## megafilemanager-cimages-traversal-mock
+- megafilemanager/megafilemanager-cimages-traversal
+
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
 
@@ -9146,6 +9149,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-titan-6444-mock
 - wordpress/CVE-2014-6444
 
+## wp-universal-post-manager-mock
+- wordpress/wordpress-universal-post-manager-number-xss
+
 ## wp-upm-polls-mock
 - wordpress/upm-polls-qid-sqli
 
@@ -9184,6 +9190,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
+
+## wptouch-redirect-mock
+- wordpress/wptouch-url-redirection
 
 ## wsn-software-directory-3820-mock
 - wsn-software-directory/CVE-2011-3820

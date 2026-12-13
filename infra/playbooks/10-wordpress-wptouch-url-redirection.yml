@@ -1,0 +1,10 @@
+---
+- name: "wptouch-url-redirection — WPtouch wptouch_redirect open redirect"
+  hosts: wordpress_wptouch_redirect
+  gather_facts: false
+  vars:
+    cve_id: "wptouch-url-redirection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wptouch-url-redirection.yaml"
+  roles:
+    - common_docker

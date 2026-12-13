@@ -1,0 +1,10 @@
+---
+- name: "wordpress-universal-post-manager-number-xss — WordPress Universal Post Manager cross-site scripting"
+  hosts: wordpress_universal_post_manager_number_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-universal-post-manager-number-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-universal-post-manager-number-xss.yaml"
+  roles:
+    - common_docker

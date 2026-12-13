@@ -1,0 +1,78 @@
+# WordPress Universal Post Manager bookmarks_slider_h.php number reflected cross-site scripting (no CVE)
+#
+# template/bookmarks_slider_h.php of the Universal Post Manager plugin prints the number parameter into the page
+# without encoding, so script can be injected through a crafted link.
+#
+# Detection (QoD 75, non-intrusive: one read-only GET request per directory), under the web root, /wordpress and /wp:
+#   GET /wp-content/plugins/universal-post-manager/template/bookmarks_slider_h.php?number=<script>alert('<random token>')</script>
+#   must answer 200 with that script text unencoded.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_wordpress_universal_post_mgr_plug_mult_xss.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.802018); improvement: random token instead of a fixed marker.
+uid: 9b2edcef-52a0-49fd-adc5-7ec774ba2e3a
+name: "WordPress Universal Post Manager number parameter cross-site scripting"
+description: |
+  bookmarks_slider_h.php of the Universal Post Manager WordPress plugin reflects its number parameter into the page
+  without encoding it, which allows script injection through a crafted link.
+
+  The test requests the template under the web root, /wordpress and /wp with a script payload that calls alert() with
+  a random token in the number parameter, and reports the finding when the reply holds that script text unencoded.
+  The request only reads.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, universal-post-manager, xss, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://wordpress.org/plugins/universal-post-manager/"
+  # OpenVAS/Greenbone NASL 2011/gb_wordpress_universal_post_mgr_plug_mult_xss.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/wp"]
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/universal-post-manager/template/bookmarks_slider_h.php?number=<script>alert('{{g.tok}}')</script>"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(xss.body) == "string" { xss.body } else { "" };
+      #{ ok: xss.status == 200 && stridx(b, "<script>alert('" + g.tok + "')</script>") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WordPress Universal Post Manager number parameter cross-site scripting"
+        description: "bookmarks_slider_h.php of the Universal Post Manager plugin reflected a script payload in the number parameter unencoded."
+        remediation: "Update or remove the Universal Post Manager plugin."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/wp-content/plugins/universal-post-manager/template/bookmarks_slider_h.php with a script payload in number returned the script text unencoded"
+      stop: true
