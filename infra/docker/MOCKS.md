@@ -6361,6 +6361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
 
+## photosmash-action-xss-mock
+- wordpress-photosmash/photosmash-galleries-action-xss
+
 ## php-17082-mock
 - php/CVE-2018-17082
 
@@ -7704,6 +7707,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
 
+## sit-feedback-xss-mock
+- support-incident-tracker/sit-feedback-ax-xss
+
 ## sit-kb-start-sqli-mock
 - support-incident-tracker/sit-portal-kb-start-sqli
 
@@ -9000,6 +9006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vtiger-graph-mock
 - vtiger/vtiger-graph-php-auth-bypass
+
+## vtiger-service-xss-mock
+- vtiger-crm/vtigerservice-xss
 
 ## vtls-virtua-mock
 - vtls-virtua/CVE-2014-2081

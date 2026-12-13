@@ -2060,6 +2060,7 @@ group "default" {
     "phlymail-lite-mock",
     "phorum-4561-mock",
     "photopost-mock",
+    "photosmash-action-xss-mock",
     "php-17082-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
@@ -2491,6 +2492,7 @@ group "default" {
     "sinecms-mock",
     "singapore-adminusers-mock",
     "sit-2235-mock",
+    "sit-feedback-xss-mock",
     "sit-kb-start-sqli-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
@@ -2910,6 +2912,7 @@ group "default" {
     "vtiger-crm-mock",
     "vtiger-graph-lfi-mock",
     "vtiger-graph-mock",
+    "vtiger-service-xss-mock",
     "vtls-virtua-mock",
     "vwebserver-mock",
     "vxworks-wdb-mock",
@@ -21769,6 +21772,15 @@ target "photopost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "photosmash-action-xss-mock" {
+  name       = "photosmash-action-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/photosmash-action-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/photosmash-action-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-17082-mock" {
   name       = "php-17082-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25621,6 +25633,15 @@ target "sit-2235-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sit-feedback-xss-mock" {
+  name       = "sit-feedback-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-feedback-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-feedback-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sit-kb-start-sqli-mock" {
   name       = "sit-kb-start-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29366,6 +29387,15 @@ target "vtiger-graph-mock" {
   context    = "../docker/vtiger-graph-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtiger-graph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vtiger-service-xss-mock" {
+  name       = "vtiger-service-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-service-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-service-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
