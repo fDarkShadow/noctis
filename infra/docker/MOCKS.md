@@ -5970,6 +5970,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectbutler-mock
 - projectbutler/CVE-2009-2791
 
+## projectsend-4854-mock
+- projectsend/projectsend-actions-log-export
+
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 
