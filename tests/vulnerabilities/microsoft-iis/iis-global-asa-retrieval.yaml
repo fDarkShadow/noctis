@@ -1,0 +1,95 @@
+# IIS global.asa retrievable — the ASP application file is served as plain text
+#
+# IIS normally refuses requests for global.asa. When it is served, anyone can read the application's
+# event handlers, which often hold database connection strings and credentials.
+#
+# Detection (QoD 75):
+#   1. GET /global.asa: 200 and the ASP marker "RUNAT" in the body (global.asa keeps its code in
+#      <SCRIPT RUNAT=Server> blocks).
+#   2. Control: a random absent .asa file must not return the marker, so a server that answers every
+#      path alike is not reported.
+# Only the marker is matched; the file content is never recorded. Read-only: two GET requests.
+#
+# No CVE is assigned; CVSS is left at the heuristic value of the issue.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/DDI_GlobalASA_Retrieval.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the 200 status check and the absent-file control.
+uid: 09f9b365-964d-4d7b-90f8-7261d3e1a545
+name: "IIS global.asa file retrievable"
+description: |
+  The web server returns the ASP application file /global.asa instead of refusing the request, so its source
+  (event handlers, connection strings, credentials) can be read by anyone. The check requests /global.asa and
+  reports the server when the reply is a 200 carrying the "RUNAT" ASP marker. A request for a random absent
+  .asa file must not carry the marker, so a server that answers every path alike is not reported. The file
+  content is not recorded.
+cves: []
+severity: high
+category: file-read
+confidence_base: 0.30
+tags: [iis, global-asa, source-disclosure, file-read]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL pre2008/DDI_GlobalASA_Retrieval.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: tr
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_str(10) }
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/global.asa"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: tr
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{rnd.name}}.asa"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'tr.status == 200 && type_of(tr.body) == "string" && stridx(tr.body, "RUNAT") >= 0'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(tr.body) == "string" { tr.body } else { "" };
+      let bc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let ctl_clean = ctl.status > 0 && !(ctl.status == 200 && stridx(bc, "RUNAT") >= 0);
+      #{ ok: tr.status == 200 && stridx(b, "RUNAT") >= 0 && ctl_clean }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "IIS global.asa file retrievable"
+        description: "The /global.asa file was served to an anonymous client with its ASP source, while a request for a random absent .asa file was not."
+        remediation: "Apply the IIS patches that stop serving .asa files and map .asa to a handler that refuses requests; move credentials out of global.asa."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /global.asa returned a page with the ASP source marker; an absent .asa file did not"

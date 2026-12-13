@@ -2690,6 +2690,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
+## iis-global-asa-mock
+- microsoft-iis/iis-global-asa-retrieval
+
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
@@ -6602,6 +6605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicon-mock
 - vicon/CVE-2018-14019
 
+## videoiq-camera-lfi-mock
+- videoiq-camera/local-file-inclusion
+
 ## videoiq-camera-mock
 - videoiq-camera/default-credentials
 
@@ -7447,6 +7453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zeroshell-mock
 - zeroshell/CVE-2009-0545
+
+## zeroshell-render-lfi-mock
+- zeroshell/zeroshell-kerbynet-render-file-disclosure
 
 ## zervit-mock
 - zervit/CVE-2009-1353
