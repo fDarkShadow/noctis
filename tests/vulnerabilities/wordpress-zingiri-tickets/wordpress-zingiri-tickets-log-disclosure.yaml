@@ -1,0 +1,120 @@
+# WordPress Zingiri Tickets plugin log.txt disclosure (no CVE)
+#
+# The Zingiri Tickets plugin writes a debug log (log.txt) into its own plugin
+# directory, inside the web root; it holds the records of ticket users, among
+# them user ids, departments, e-mail addresses and password hashes, and is served
+# to anyone who requests it.
+#
+# Detection (benign, read-only), under the web root, /wordpress, /wp and /blog:
+#   GET <dir>/wp-content/plugins/zingiri-tickets/log.txt must answer 200 with
+#   "[group_id]" and at least one of "[dept_id]", "[passwd]", "[email]". QoD 75.
+#
+# Improvements over the reference check (2012/gb_wordpress_zingiri_tickets_file_disc_vuln.nasl):
+#   - A control request (an absent random file name in the same directory) must
+#     not carry the same markers, so a responder that answers every request with
+#     them is not reported (fail-closed).
+#   - The log content is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_zingiri_tickets_file_disc_vuln.nasl (GPL-2.0-only).
+uid: f9e03e77-e563-45b8-9213-91dd75fcb823
+name: "WordPress Zingiri Tickets plugin log.txt disclosure"
+description: |
+  Tests WordPress sites running the Zingiri Tickets plugin for the exposed debug
+  log of the plugin. Under the web root, /wordpress, /wp and /blog the feed
+  requests wp-content/plugins/zingiri-tickets/log.txt and reports the site when
+  the reply is a 200 carrying the "[group_id]" field together with "[dept_id]",
+  "[passwd]" or "[email]", the field names of the ticket user records the plugin
+  logs. A control request for an absent random file in the same directory must
+  not carry them, so a server that answers every request the same way is not
+  reported. The content of the log is not copied into the finding.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [wordpress, zingiri, zingiri-tickets, information-disclosure, file-read, log, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  # ── Loop group: every following step runs once per directory. ──────────
+  - id: init-log
+    action: set_var
+    var_name: log_r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: t
+      over:
+        - {d: ""}
+        - {d: "/wordpress"}
+        - {d: "/wp"}
+        - {d: "/blog"}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: read-log
+    action: http_request
+    method: GET
+    path: "{{t.d}}/wp-content/plugins/zingiri-tickets/log.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: log_r
+
+  - id: log-content
+    action: match
+    source: log_r.body
+    pattern: "(?s)\\[group_id\\].*(?:\\[dept_id\\]|\\[passwd\\]|\\[email\\])|(?s)(?:\\[dept_id\\]|\\[passwd\\]|\\[email\\]).*\\[group_id\\]"
+    condition: 'log_r.status == 200'
+    on_match:
+      set_vars:
+        hit: true
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{t.d}}/wp-content/plugins/zingiri-tickets/log-{{oob_token}}.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'hit'
+    store_as: ctrl_r
+
+  - id: control-content
+    action: match
+    source: ctrl_r.body
+    pattern: "\\[group_id\\]"
+    condition: 'hit && ctrl_r.status != 0'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: report
+    action: match
+    source: log_r.body
+    pattern: "\\[group_id\\]"
+    condition: 'hit && ctrl_r.status != 0 && ctrl_hit == false'
+    on_match:
+      finding:
+        title: "WordPress Zingiri Tickets plugin log.txt disclosure"
+        description: "An unauthenticated request for wp-content/plugins/zingiri-tickets/log.txt returned the debug log of the Zingiri Tickets plugin, which carries the ticket user records (group_id, dept_id, passwd, email fields), while a request for an absent file in the same directory did not."
+        remediation: "Remove log.txt from the plugin directory, update or remove the Zingiri Tickets plugin, and deny web access to its log files; treat the password hashes and e-mail addresses it holds as exposed."
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "{{t.d}}/wp-content/plugins/zingiri-tickets/log.txt returned HTTP 200 with the ticket user record fields; the control request for an absent file returned none (content not copied)"
+      stop: true

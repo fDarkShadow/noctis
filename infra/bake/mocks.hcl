@@ -2884,6 +2884,7 @@ group "default" {
     "wordpress-work-the-flow-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
+    "wordpress-zingiri-tickets-mock",
     "workspace-one-mock",
     "wowbb-mock",
     "wp-adrotate-mock",
@@ -28910,6 +28911,15 @@ target "wordpress-wptouch-4779-mock" {
   context    = "../docker/wordpress-wptouch-4779-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wptouch-4779-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-zingiri-tickets-mock" {
+  name       = "wordpress-zingiri-tickets-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-zingiri-tickets-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-zingiri-tickets-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
