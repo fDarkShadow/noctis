@@ -1,0 +1,10 @@
+---
+- name: "noticeboardpro-1-0-vulnerable-release — NoticeBoardPro 1.0 vulnerable release"
+  hosts: noticeboardpro_1_0_vulnerable_release
+  gather_facts: false
+  vars:
+    cve_id: "noticeboardpro-1-0-vulnerable-release"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/noticeboardpro/noticeboardpro-1-0-vulnerable-release.yaml"
+  roles:
+    - common_docker

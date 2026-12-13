@@ -1428,6 +1428,7 @@ group "default" {
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
+    "noticeboardpro-version-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
@@ -15315,6 +15316,15 @@ target "notftp-mock" {
   context    = "../docker/notftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/notftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "noticeboardpro-version-mock" {
+  name       = "noticeboardpro-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/noticeboardpro-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/noticeboardpro-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
