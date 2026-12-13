@@ -539,6 +539,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atutor-6528-mock
 - atutor/CVE-2012-6528
 
+## atutor-acontent-lfi-mock
+- atutor-acontent/atutor-acontent-lti-local-file-inclusion
+
 ## atutor-mock
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
@@ -4442,6 +4445,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## modx-8992-mock
 - modx/CVE-2014-8992
 
+## modx-browsercheck-path-disclosure-mock
+- modx/modx-browsercheck-path-disclosure
+
 ## modx-mock
 - modx/CVE-2006-5730
 
@@ -7370,6 +7376,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## textpattern-4737-mock
 - textpattern/CVE-2014-4737
 
+## tftgallery-adminlangfile-lfi-mock
+- tftgallery/tftgallery-adminlangfile-lfi
+
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
@@ -7979,6 +7988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webedition-mock
 - webedition/CVE-2009-1222
+
+## webedition-openbrowser-xss-mock
+- webedition/openbrowser-xss
 
 ## weberp-xss-mock
 - weberp/weberp-accountsections-xss

@@ -172,6 +172,7 @@ group "default" {
     "atomcms-mock",
     "atutor-2649-mock",
     "atutor-6528-mock",
+    "atutor-acontent-lfi-mock",
     "atutor-mock",
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
@@ -1433,6 +1434,7 @@ group "default" {
     "modula-9003-mock",
     "modx-4883-mock",
     "modx-8992-mock",
+    "modx-browsercheck-path-disclosure-mock",
     "modx-mock",
     "moinmoin-mock",
     "mojolicious-mock",
@@ -2373,6 +2375,7 @@ group "default" {
     "testlink-sqli-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
+    "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
@@ -2570,6 +2573,7 @@ group "default" {
     "webdepo-cms-text-asp-mock",
     "webdiscount-eshop-mock",
     "webedition-mock",
+    "webedition-openbrowser-xss-mock",
     "weberp-xss-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
@@ -4417,6 +4421,15 @@ target "atutor-6528-mock" {
   context    = "../docker/atutor-6528-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atutor-6528-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-acontent-lfi-mock" {
+  name       = "atutor-acontent-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-acontent-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-acontent-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15709,6 +15722,15 @@ target "modx-8992-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "modx-browsercheck-path-disclosure-mock" {
+  name       = "modx-browsercheck-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modx-browsercheck-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modx-browsercheck-path-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "modx-mock" {
   name       = "modx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24111,6 +24133,15 @@ target "textpattern-4737-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tftgallery-adminlangfile-lfi-mock" {
+  name       = "tftgallery-adminlangfile-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tftgallery-adminlangfile-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tftgallery-adminlangfile-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tftgallery-mock" {
   name       = "tftgallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25873,6 +25904,15 @@ target "webedition-mock" {
   context    = "../docker/webedition-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webedition-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webedition-openbrowser-xss-mock" {
+  name       = "webedition-openbrowser-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webedition-openbrowser-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webedition-openbrowser-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

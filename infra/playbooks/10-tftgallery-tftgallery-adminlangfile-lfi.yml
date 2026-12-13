@@ -1,0 +1,10 @@
+---
+- name: "tftgallery-adminlangfile-lfi — TFTgallery adminlangfile parameter local file inclusion"
+  hosts: tftgallery_adminlangfile_lfi
+  gather_facts: false
+  vars:
+    cve_id: "tftgallery-adminlangfile-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tftgallery/tftgallery-adminlangfile-lfi.yaml"
+  roles:
+    - common_docker

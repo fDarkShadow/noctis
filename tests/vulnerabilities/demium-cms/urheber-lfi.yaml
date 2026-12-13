@@ -24,7 +24,6 @@ description: |
   return the content of the file (a root entry, or the [fonts] section). The test only reads files.
 cves: []
 severity: medium
-cvss: 6.8
 category: file-read
 confidence_base: 0.30
 tags: [demium, lfi, php]
