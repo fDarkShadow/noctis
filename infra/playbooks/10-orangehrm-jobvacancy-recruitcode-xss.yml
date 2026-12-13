@@ -1,0 +1,10 @@
+---
+- name: "jobvacancy-recruitcode-xss — OrangeHRM jobVacancy.php recruitcode XSS"
+  hosts: orangehrm_xss
+  gather_facts: false
+  vars:
+    cve_id: "jobvacancy-recruitcode-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/orangehrm/jobvacancy-recruitcode-xss.yaml"
+  roles:
+    - common_docker

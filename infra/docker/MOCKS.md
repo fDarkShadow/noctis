@@ -2163,6 +2163,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-auth-bypass-mock
 - dolphin/dolphin-admin-auth-bypass
 
+## dolphin-custom-rss-mock
+- dolphin/dolphin-custom-rss-xss
+
 ## dolphin-flash-xml-mock
 - dolphin/dolphin-flash-xml-membership-sqli
 
@@ -2381,6 +2384,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## eftp-mock
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
+
+## egroupware-jscalendar-xss-mock
+- egroupware/egroupware-jscalendar-test-xss
 
 ## egroupware-mock
 - egroupware/CVE-2010-3313
@@ -5086,6 +5092,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/moodle-1-9-4-multiple-vulnerabilities
 - moodle/moodle-1-9-9-xss-csrf
 
+## moodle-phpcoverage-home-xss-mock
+- moodle/moodle-phpcoverage-home-xss
+
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
 
@@ -6057,6 +6066,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
+
+## orangehrm-jobvacancy-xss-mock
+- orangehrm/jobvacancy-recruitcode-xss
 
 ## orangehrm-plugincontroller-lfi-mock
 - orangehrm/plugincontroller-path-lfi

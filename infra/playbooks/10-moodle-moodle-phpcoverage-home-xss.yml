@@ -1,0 +1,10 @@
+---
+- name: "moodle-phpcoverage-home-xss — Moodle PHPCOVERAGE_HOME XSS"
+  hosts: moodle_phpcoverage_home_xss
+  gather_facts: false
+  vars:
+    cve_id: "moodle-phpcoverage-home-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/moodle/moodle-phpcoverage-home-xss.yaml"
+  roles:
+    - common_docker

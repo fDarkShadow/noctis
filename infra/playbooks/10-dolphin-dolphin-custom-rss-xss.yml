@@ -1,0 +1,10 @@
+---
+- name: "Dolphin custom_rss module cross-site scripting"
+  hosts: dolphin_custom_rss
+  gather_facts: false
+  vars:
+    cve_id: "dolphin-custom-rss-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dolphin/dolphin-custom-rss-xss.yaml"
+  roles:
+    - common_docker

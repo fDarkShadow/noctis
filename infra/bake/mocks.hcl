@@ -702,6 +702,7 @@ group "default" {
     "dolibarr-sall-sqli-mock",
     "dolphin-44620-mock",
     "dolphin-auth-bypass-mock",
+    "dolphin-custom-rss-mock",
     "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
@@ -773,6 +774,7 @@ group "default" {
     "efront-pathinfo-mock",
     "efront-save-template-mock",
     "eftp-mock",
+    "egroupware-jscalendar-xss-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
     "ektron-mock",
@@ -1646,6 +1648,7 @@ group "default" {
     "moodle-1711-mock",
     "moodle-1978-mock",
     "moodle-mock",
+    "moodle-phpcoverage-home-xss-mock",
     "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
     "movabletype-mock",
@@ -1960,6 +1963,7 @@ group "default" {
     "oraclejsp-demos-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
+    "orangehrm-jobvacancy-xss-mock",
     "orangehrm-plugincontroller-lfi-mock",
     "orbis-cms-mock",
     "orientdb-default-creds-mock",
@@ -9588,6 +9592,15 @@ target "dolphin-auth-bypass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dolphin-custom-rss-mock" {
+  name       = "dolphin-custom-rss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-custom-rss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-custom-rss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dolphin-flash-xml-mock" {
   name       = "dolphin-flash-xml-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10221,6 +10234,15 @@ target "eftp-mock" {
   context    = "../docker/eftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "egroupware-jscalendar-xss-mock" {
+  name       = "egroupware-jscalendar-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/egroupware-jscalendar-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/egroupware-jscalendar-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18034,6 +18056,15 @@ target "moodle-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moodle-phpcoverage-home-xss-mock" {
+  name       = "moodle-phpcoverage-home-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moodle-phpcoverage-home-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moodle-phpcoverage-home-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "moosocial-tags-view-xss-mock" {
   name       = "moosocial-tags-view-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20843,6 +20874,15 @@ target "orange-livebox-mock" {
   context    = "../docker/orange-livebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orange-livebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orangehrm-jobvacancy-xss-mock" {
+  name       = "orangehrm-jobvacancy-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orangehrm-jobvacancy-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orangehrm-jobvacancy-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
