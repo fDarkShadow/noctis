@@ -1,0 +1,10 @@
+---
+- name: "WordPress Nmedia Users File Uploader plugin 1.8 arbitrary file upload"
+  hosts: wpnm_upload
+  gather_facts: false
+  vars:
+    cve_id: "nmedia-uploader-upload-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/nmedia-uploader-upload-version.yaml"
+  roles:
+    - common_docker
