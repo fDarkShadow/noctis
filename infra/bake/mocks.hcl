@@ -189,6 +189,7 @@ group "default" {
     "beanshell-telnet-mock",
     "belkin-2307-mock",
     "belkin-mock",
+    "belkin-n150-webproc-mock",
     "berta-cms-mock",
     "beward-mock",
     "beyondtrust-mock",
@@ -1330,6 +1331,7 @@ group "default" {
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
+    "nortel-webadmin-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
@@ -2278,6 +2280,7 @@ group "default" {
     "wp-contactme-4518-mock",
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
+    "wp-count-per-day-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
@@ -4102,6 +4105,15 @@ target "belkin-mock" {
   context    = "../docker/belkin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/belkin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "belkin-n150-webproc-mock" {
+  name       = "belkin-n150-webproc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/belkin-n150-webproc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/belkin-n150-webproc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14306,6 +14318,15 @@ target "nordex-nc2-5408-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nortel-webadmin-mock" {
+  name       = "nortel-webadmin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-webadmin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-webadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nostromo-0751-mock" {
   name       = "nostromo-0751-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22783,6 +22804,15 @@ target "wp-conversionninja-4017-mock" {
   context    = "../docker/wp-conversionninja-4017-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-conversionninja-4017-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-count-per-day-mock" {
+  name       = "wp-count-per-day-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-count-per-day-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-count-per-day-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

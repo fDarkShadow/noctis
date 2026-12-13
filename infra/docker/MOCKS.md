@@ -598,6 +598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## belkin-mock
 - belkin/CVE-2014-2962
 
+## belkin-n150-webproc-mock
+- belkin-n150/belkin-n150-webproc-xss
+
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 
@@ -4143,6 +4146,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nordex-nc2-5408-mock
 - nordex-nc2/CVE-2014-5408
 
+## nortel-webadmin-mock
+- nortel-web-management/default-credentials
+
 ## nostromo-0751-mock
 - nostromo/CVE-2011-0751
 
@@ -7103,6 +7109,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-conversionninja-4017-mock
 - wordpress/CVE-2014-4017
+
+## wp-count-per-day-mock
+- wordpress/count-per-day-ajax-vulnerable-release
 
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
