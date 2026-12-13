@@ -1,0 +1,10 @@
+---
+- name: "joomla-techfolio-catid-sqli — Joomla! Techfolio component catid SQL injection"
+  hosts: joomla_techfolio_catid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-techfolio-catid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-techfolio/joomla-techfolio-catid-sqli.yaml"
+  roles:
+    - common_docker

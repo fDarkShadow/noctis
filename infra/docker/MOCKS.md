@@ -3242,6 +3242,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-teams-mock
 - joomla/CVE-2010-4941
 
+## joomla-techfolio-mock
+- joomla-techfolio/joomla-techfolio-catid-sqli
+
 ## joomla-xmap-mock
 - joomla/xmap-view-sqli
 
