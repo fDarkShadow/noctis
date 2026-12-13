@@ -869,6 +869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackboard-newsboard-mock
 - blackboard-newsboard/CVE-2004-1582
 
+## blackcat-cms-cattranslate-msg-xss-mock
+- blackcat-cms/blackcat-cms-cattranslate-msg-xss
+
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
@@ -3238,6 +3241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## herberlin-bremsserver-mock
 - herberlin-bremsserver/herberlin-bremsserver-traversal
 
+## hero-framework-login-xss-mock
+- hero-framework/hero-framework-login-username-xss
+
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
 
@@ -4079,6 +4085,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-jclassifieds-mock
 - joomla/CVE-2015-1478
 
+## joomla-jdownloads-xss-mock
+- joomla-jdownloads/joomla-jdownloads-search-xss
+
 ## joomla-jek2-submit-lfi-mock
 - joomla/jek2-story-submit-lfi
 
@@ -4274,6 +4283,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## junos-space-default-credentials-mock
 - juniper-junos/junos-space-default-credentials
+
+## junos-web-login-mock
+- juniper-junos/junos-web-login-xss
 
 ## jupyter-mock
 - general/jupyter-no-auth
@@ -8886,6 +8898,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanilla-mock
 - vanilla/CVE-2009-1845
+
+## vbexperience-sortorder-xss-mock
+- vbulletin/vbexperience-sortorder-xss
 
 ## vbseo-mock
 - vbseo/CVE-2012-5223

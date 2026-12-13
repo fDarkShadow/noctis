@@ -279,6 +279,7 @@ group "default" {
     "bizdb-mock",
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
+    "blackcat-cms-cattranslate-msg-xss-mock",
     "blackjumbodog-ftp-mock",
     "blackstratus-logstorm-mock",
     "blindblog-mock",
@@ -1042,6 +1043,7 @@ group "default" {
     "helpdesk-knowledgebase-xss-mock",
     "helpdezk-logo-upload-mock",
     "herberlin-bremsserver-mock",
+    "hero-framework-login-xss-mock",
     "hesk-5287-mock",
     "hfs-mock",
     "hikvision-36260-mock",
@@ -1314,6 +1316,7 @@ group "default" {
     "joomla-ja-t3-framework-file-traversal-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
+    "joomla-jdownloads-xss-mock",
     "joomla-jek2-submit-lfi-mock",
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
@@ -1379,6 +1382,7 @@ group "default" {
     "juniper-junos-mock",
     "juniper-screenos-mock",
     "junos-space-default-credentials-mock",
+    "junos-web-login-mock",
     "jupyter-mock",
     "justaddcommerce-rtm-log-mock",
     "justvisual-mock",
@@ -2873,6 +2877,7 @@ group "default" {
     "vanderbilt-chklogin-mock",
     "vanilla-forum-lfi-mock",
     "vanilla-mock",
+    "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
     "vbulletin-1824-mock",
@@ -5860,6 +5865,15 @@ target "blackboard-newsboard-mock" {
   context    = "../docker/blackboard-newsboard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackboard-newsboard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blackcat-cms-cattranslate-msg-xss-mock" {
+  name       = "blackcat-cms-cattranslate-msg-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blackcat-cms-cattranslate-msg-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blackcat-cms-cattranslate-msg-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12701,6 +12715,15 @@ target "herberlin-bremsserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "hero-framework-login-xss-mock" {
+  name       = "hero-framework-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hero-framework-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hero-framework-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "hesk-5287-mock" {
   name       = "hesk-5287-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15131,6 +15154,15 @@ target "joomla-jclassifieds-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-jdownloads-xss-mock" {
+  name       = "joomla-jdownloads-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jdownloads-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jdownloads-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-jek2-submit-lfi-mock" {
   name       = "joomla-jek2-submit-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15712,6 +15744,15 @@ target "junos-space-default-credentials-mock" {
   context    = "../docker/junos-space-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/junos-space-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "junos-web-login-mock" {
+  name       = "junos-web-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/junos-web-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/junos-web-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29078,6 +29119,15 @@ target "vanilla-mock" {
   context    = "../docker/vanilla-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanilla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbexperience-sortorder-xss-mock" {
+  name       = "vbexperience-sortorder-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbexperience-sortorder-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbexperience-sortorder-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
