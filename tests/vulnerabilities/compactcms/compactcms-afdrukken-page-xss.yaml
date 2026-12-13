@@ -1,0 +1,100 @@
+# CompactCMS <= 1.4.1 — reflected cross-site scripting in afdrukken.php (page parameter)
+#
+# afdrukken.php writes the page parameter into the printable page without encoding it, so a value that closes the
+# markup and adds a script element runs in the visitor's browser.
+#
+# Detection (QoD 75, read-only): under /compactcms, /ccms, /cms and the web root, afdrukken.php must answer 200;
+# then GET afdrukken.php?page="><script>alert('<token>')</script> and report when the reply is 200 and holds the
+# script element unchanged. A control GET of the same query on a random absent .php name must not echo it
+# (fail-closed; suppresses servers that reflect every request).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_ccms_45819.nasl (GPL-2.0-only).
+# Differences from the NASL: random token in the alert, the generic-XSS pre-check is replaced by the absent-page
+# control, the CGI directory list is not enumerated.
+uid: 3288bd85-2747-4111-a9ed-01bdf1685f22
+name: "CompactCMS afdrukken.php page parameter cross-site scripting"
+description: |
+  The printable page script afdrukken.php of CompactCMS writes the page parameter into its output without
+  encoding it, which allows reflected cross-site scripting.
+
+  This check requests afdrukken.php with a page value that adds a script element carrying a random token, and
+  reports the issue when the 200 reply contains the element unchanged. A control request to a page that does
+  not exist must not echo it. Nothing is stored on the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [compactcms, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_ccms_45819.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ q: "page=%22%3E%3Cscript%3Ealert(%27" + t + "%27)%3C/script%3E", needle: "<script>alert('" + t + "')</script>", absent: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["/compactcms", "/ccms", "/cms", ""]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/afdrukken.php?{{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{sc.absent}}.php?{{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "probe.status == 200 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.needle) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ok = probe.status == 200 && type_of(probe.body) == "string" && stridx(probe.body, sc.needle) >= 0;
+      let clean = ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.needle) >= 0);
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "CompactCMS afdrukken.php page parameter cross-site scripting"
+        description: "A GET to afdrukken.php with a page value adding a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        remediation: "Upgrade CompactCMS to a release that encodes the page parameter, or remove afdrukken.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/afdrukken.php with a script element carrying a random token returned it unencoded"
+      stop: true

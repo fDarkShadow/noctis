@@ -482,6 +482,7 @@ group "default" {
     "community-cms-mock",
     "community-server-tagselector-mock",
     "commvault-mock",
+    "compactcms-afdrukken-xss-mock",
     "compaq-wbem-mock",
     "compaq-web-mgmt-mock",
     "comparison-engine-power-mock",
@@ -684,9 +685,11 @@ group "default" {
     "doc-browsable-mock",
     "docebo-mock",
     "docker-api-mock",
+    "docmgr-history-mock",
     "docuform-mercury-fstate-mock",
     "docusafe-mock",
     "dokeos-3363-mock",
+    "dokeos-latex-xss-mock",
     "dokeos-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
@@ -754,6 +757,7 @@ group "default" {
     "eclime-mock",
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
+    "ecoder-edit-mode-xss-mock",
     "edgecore-es3526xa-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
@@ -7603,6 +7607,15 @@ target "commvault-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "compactcms-afdrukken-xss-mock" {
+  name       = "compactcms-afdrukken-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/compactcms-afdrukken-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/compactcms-afdrukken-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "compaq-wbem-mock" {
   name       = "compaq-wbem-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9412,6 +9425,15 @@ target "docker-api-mock" {
   tags       = ["noctis/docker-api-mock:${variant}"]
 }
 
+target "docmgr-history-mock" {
+  name       = "docmgr-history-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docmgr-history-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docmgr-history-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "docuform-mercury-fstate-mock" {
   name       = "docuform-mercury-fstate-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9436,6 +9458,15 @@ target "dokeos-3363-mock" {
   context    = "../docker/dokeos-3363-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokeos-3363-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dokeos-latex-xss-mock" {
+  name       = "dokeos-latex-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokeos-latex-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokeos-latex-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10036,6 +10067,15 @@ target "eclipse-help-7271-mock" {
   context    = "../docker/eclipse-help-7271-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eclipse-help-7271-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ecoder-edit-mode-xss-mock" {
+  name       = "ecoder-edit-mode-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ecoder-edit-mode-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ecoder-edit-mode-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

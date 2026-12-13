@@ -1494,6 +1494,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## commvault-mock
 - commvault/CVE-2025-34028
 
+## compactcms-afdrukken-xss-mock
+- compactcms/compactcms-afdrukken-page-xss
+
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
 
@@ -2108,6 +2111,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## docker-api-mock
 - general/docker-api-exposed
 
+## docmgr-history-mock
+- docmgr/docmgr-history-xss
+
 ## docuform-mercury-fstate-mock
 - docuform-mercury/docuform-mercury-f-state-xss
 
@@ -2116,6 +2122,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dokeos-3363-mock
 - dokeos/CVE-2008-3363
+
+## dokeos-latex-xss-mock
+- dokeos/latex-code-parameter-xss
 
 ## dokeos-mock
 - dokeos/CVE-2013-6341
@@ -2323,6 +2332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## eclipse-help-7271-mock
 - eclipse-ide/CVE-2008-7271
+
+## ecoder-edit-mode-xss-mock
+- ecoder/ecoder-edit-mode-xss
 
 ## edgecore-es3526xa-mock
 - edgecore/edgecore-es3526xa-default-credentials

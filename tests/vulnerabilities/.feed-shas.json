@@ -515,6 +515,7 @@
   "community-cms/CVE-2009-4794.yaml": "b6def93eca0e8162e0c7888fdf7792bdcd44ef053d03fc5851a465b3f22246be",
   "community-server/community-server-tagselector-xss.yaml": "e20ad1f4626afdb35a45ccaf3cd7ea0fcc55e99a1e64e422c26e7d26fd20c3e4",
   "commvault/CVE-2025-34028.yaml": "41a349271efe129f634a1acfe1eba534938fb80d87c505d78942ead84a4ba427",
+  "compactcms/compactcms-afdrukken-page-xss.yaml": "6d45f14bd2ebd83bd9a0d078ee4500cacbdf1192cbee04f427ee22753c71489e",
   "compaq-wbem/CVE-2001-0374.yaml": "89039b10afbc5b2f7ed3f26ffc159c71ada0bf51e79a1b921cff55dc3e483955",
   "compaq-wbem/compaq-web-management-default-password.yaml": "0554d64dfbf6d818987df287f8665b272fe77b0b8a5c88123abdec58bfa4d1f3",
   "comparison-engine-power/comparison-engine-power-sqli.yaml": "4337626a906725f34d03db88662a86c26a0fea074f6cfb9efab83157ae23c965",
@@ -710,10 +711,15 @@
   "dnalims/dnalims-sysadmin-shell-traversal.yaml": "d4ee065f78578da9cf3856ac96b8433064d1cd9d21396d9556ee11c425e98f3c",
   "dnet-live-stats/CVE-2010-4858.yaml": "c07a7a50c5866bee9fa1d005d9971b008eaeaa242afe213a07d329be0e5dacc5",
   "docebo/CVE-2006-2576.yaml": "39b7998218d556eccb83660e046a10f490d422c7e453fecb57426b0163022173",
+<<<<<<< HEAD
   "docuform-mercury/docuform-mercury-f-state-xss.yaml": "4fc3c40d5bb9bb5d00a4a1cf6ecf2d7955be91093ce5fb6b5fa076793de3c4c3",
+=======
+  "docmgr/docmgr-history-xss.yaml": "063c365ff60cf64a34d2c37098315f2fe4c1122f11fbce2f12c6dc2dcbd37305",
+>>>>>>> origin/main
   "docusafe/CVE-2010-4736.yaml": "846ab49fb1311756b7b32984ca957518699d1901ca24d4cd44bc06d5fdde2e6f",
   "dokeos/CVE-2008-3363.yaml": "12753dc453368071f1ffc722bd233c0e94e76434e00d69395207eb35d612f223",
   "dokeos/CVE-2013-6341.yaml": "90af0909f730a9fdf90369475f78f604f497583ffc26dec2901f2e3765b6f9f7",
+  "dokeos/latex-code-parameter-xss.yaml": "d33f745edb35e6fb0e086ede7e3fc18257b453d89ed76a7ca0bacb4f857720ac",
   "dokuwiki/CVE-2009-1960.yaml": "15b5e84ea834bbd38176d80e5fefc16cfb018163966d5461d5d86834f5c0525d",
   "dokuwiki/CVE-2011-3727.yaml": "00273eabca76981bc113ac12893eecfd41e64e0326f19c7af6df919b177c7610",
   "dokuwiki/CVE-2012-2129.yaml": "a5c2b9786f9568ac9849caa7feda7f8b3d67b77e1b853dbfc7fcd61a4e6d203b",
@@ -785,6 +791,7 @@
   "eclime/CVE-2010-4852.yaml": "9597cdc2617523c7b0f05054a1fa2cc3c0a1007956e9466270f3decc2574ecd8",
   "eclipse-ide/CVE-2008-7271.yaml": "8b38fdb0828b0be56d334cb0c0b58c4ca7ef4088b54799c4f773c7712ae0fba0",
   "eclipse-ide/CVE-2010-4647.yaml": "71255f48a2b93bc22e1e89be7235db22d3f664a8d0e1e50862f3d173ae04b7d1",
+  "ecoder/ecoder-edit-mode-xss.yaml": "c22e729e1ab1b0c25a09b8458fc20b95970bf766237cb0e9954e391cb9dfc7e8",
   "edgecore/edgecore-es3526xa-default-credentials.yaml": "41f37527ecba6d3b9c321d305e4c81e3eb46e4775fd0be6f9d66e026184ae69c",
   "edimax/CVE-2004-1791.yaml": "8df5ba45dfdd75c01f1205f8b7b20b52c25b2502ae47d6c15a93392a2162bf08",
   "edimax/edimax-function-script-exposure.yaml": "e3ce4de0d7b9fd2f89a7eb4135fe349e527361bc24fb4491a320e927b5437f09",
