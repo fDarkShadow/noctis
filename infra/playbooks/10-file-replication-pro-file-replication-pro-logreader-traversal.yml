@@ -1,0 +1,10 @@
+---
+- name: "File Replication Pro DetailedLogReader.jsp directory traversal"
+  hosts: file_replication_pro_lfi
+  gather_facts: false
+  vars:
+    cve_id: "file-replication-pro-logreader-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/file-replication-pro/file-replication-pro-logreader-traversal.yaml"
+  roles:
+    - common_docker

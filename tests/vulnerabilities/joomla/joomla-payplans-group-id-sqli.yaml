@@ -1,0 +1,107 @@
+# Joomla! Payplans component (com_payplans) — SQL injection in the group_id parameter (error based)
+#
+# The Payplans extension passes the group_id parameter of index.php?option=com_payplans to a query without
+# escaping it, so a stray quote makes the database return its syntax error, which the component prints with
+# the offending text.
+#
+# Detection (QoD 70, read-only): for the web root and /joomla, GET index.php?option=com_payplans&group_id=4'
+# SQL-INJECTION-TEST (quote sent as %27) and look for "You have an error in your SQL syntax" together with the
+# SQL-INJECTION-TEST text echoed in the error, as the source does. A control request with group_id=4 must not
+# show the error, so a page that prints it on every request is not reported. Nothing is read from a table and
+# nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_joomla_com_payplans_sql_injection_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request rules out pages that always print the error.
+uid: 3573bf2a-ace0-494f-bb02-4cb254946f0d
+name: "Joomla! Payplans extension group_id SQL injection"
+description: |
+  Tests the Payplans extension for Joomla! (com_payplans) for the unauthenticated SQL injection in the
+  group_id parameter of index.php?option=com_payplans. In the web root and under /joomla, the feed sends a
+  group_id with a stray quote and a marker and looks for the database syntax error that echoes the marker. A
+  control request with a plain group_id must not show the error, so a page that prints the same error on every
+  request is not reported. Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, joomla-component, payplans, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2016/gb_joomla_com_payplans_sql_injection_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/joomla"}
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/index.php?option=com_payplans&group_id=4%27SQL-INJECTION-TEST"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == "" && r.status > 0'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if b.contains("You have an error in your SQL syntax") && b.contains("SQL-INJECTION-TEST") { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/index.php?option=com_payplans&group_id=4"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status > 0 && !b.contains("You have an error in your SQL syntax") && !b.contains("SQL-INJECTION-TEST") { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "Joomla! Payplans extension group_id SQL injection"
+        description: "An unauthenticated request to index.php?option=com_payplans with a quote and a marker in group_id returned the database syntax error that echoes the marker, while the same request with a plain group_id did not: the parameter reaches the SQL query unescaped, so an attacker can read the Joomla database."
+        remediation: "Update or remove the Payplans extension, or make it cast group_id to an integer before using it in a query."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.dir}}/index.php?option=com_payplans&group_id=4'SQL-INJECTION-TEST returned a SQL syntax error; the control with group_id=4 did not"
+      stop: true

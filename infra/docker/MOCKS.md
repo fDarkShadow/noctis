@@ -2328,6 +2328,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wordpress/CVE-2007-6369
 - zimbra/CVE-2019-9621
 
+## file-replication-pro-lfi-mock
+- file-replication-pro/file-replication-pro-logreader-traversal
+
 ## filemaker-pro-auth-mock
 - filemaker/filemaker-pro-auth-password-disclosure
 
@@ -3481,6 +3484,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
 
+## joomla-payplans-group-id-sqli-mock
+- joomla/joomla-payplans-group-id-sqli
+
 ## joomla-qcontacts-48959-mock
 - joomla/joomla-qcontacts-filter-order-sqli
 
@@ -4542,6 +4548,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nagios-xi/CVE-2013-6875
 - nagios-xi/CVE-2018-10735
 
+## nagios-xi-nagiosim-mock
+- nagios-xi/nagios-xi-nagiosim-service-sqli
+
 ## nakid-cms-mock
 - nakid-cms/CVE-2010-2358
 
@@ -4897,6 +4906,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nuuo-nvrmini2-5674-mock
 - nuuo/CVE-2016-5674
+
+## nuuo-nvrmini2-css-parser-mock
+- nuuo/nvrmini2-css-parser-lfi
 
 ## nuuo-nvrmini2-mock
 - nuuo/CVE-2011-5325
