@@ -102,6 +102,7 @@ group "default" {
     "apache-archiva-mock",
     "apache-cve-2021-41773",
     "apache-cve-2021-42013",
+    "apache-guacamole-default-credentials-mock",
     "apache-httpd-0053-mock",
     "apache-httpd-0061-mock",
     "apache-httpd-0505-mock",
@@ -3723,6 +3724,15 @@ target "apache-cve-2021-42013" {
   context    = "../docker/apache-cve-2021-42013"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-cve-2021-42013:${variant}"]
+}
+
+target "apache-guacamole-default-credentials-mock" {
+  name       = "apache-guacamole-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-guacamole-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-guacamole-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "apache-httpd-0053-mock" {
