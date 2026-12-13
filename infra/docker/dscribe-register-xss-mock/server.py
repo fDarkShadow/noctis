@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Digital Scribe mock — register.php 'title' / 'last' POST fields reflected.
+"""Digital Scribe mock — register.php title POST field reflected.
 
 DSCRIBE_REG_MODE: vuln (echoed raw), patched (HTML-encoded), echo (not Digital Scribe:
 reflects every POST body on every path). The app may live under /DigitalScribe or /digitalscribe.
@@ -40,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self._path()
-        if MODE != "echo" and path == "/index.php":
+        if path == "/index.php":
             return self._send(200, "<HTML><HEAD><TITLE>Digital Scribe</TITLE></HEAD><BODY>Welcome</BODY></HTML>")
         return self._send(404, "Not found", "text/plain")
 

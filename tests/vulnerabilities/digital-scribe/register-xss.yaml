@@ -1,4 +1,4 @@
-# Digital Scribe — register.php 'title' / 'last' POST fields reflected cross-site scripting
+# Digital Scribe — register.php 'title' POST field reflected cross-site scripting
 #
 # Source: OpenVAS/Greenbone NASL 2011/gb_digital_scribe_mult_xss_vuln.nasl. That plugin sends a
 # script payload; this feed proves the reflection itself, read-only (a harmless random tag,
@@ -10,10 +10,10 @@
 #   2. Control: the same POST to a random non-existent .php path must NOT echo the tag, so a
 #      server that reflects every request stays clean.
 uid: 8c2d6f14-3a7b-4e19-b5d0-9e41a7c3f562
-name: "Digital Scribe register.php title and last fields reflected XSS"
+name: "Digital Scribe register.php title field reflected XSS"
 description: |
-  Digital Scribe prints the title and last fields submitted to register.php back in
-  the page without encoding them, so a crafted form runs script in the context of
+  Digital Scribe prints the title field submitted to register.php back in
+  the page without encoding it, so a crafted form runs script in the context of
   the site.
 
   This check first confirms that index.php (at the site root, under /DigitalScribe
@@ -132,10 +132,10 @@ steps:
     condition: "cc.ok"
     on_match:
       finding:
-        title: "Digital Scribe register.php title and last fields reflected XSS"
+        title: "Digital Scribe register.php title field reflected XSS"
         description: "{{base}}/register.php repeats the title field unescaped, so injected markup is rendered by the browser."
         confidence_delta: 0.45
         qod: 75
         evidence: "POST {{base}}/register.php with title={{sc.payload}} answered {{probe.status}} containing the markup verbatim; a non-existent page did not echo it"
-        remediation: "Encode the title and last fields before printing them, or filter the registration form input."
+        remediation: "Encode the title field before printing it, or filter the registration form input."
       stop: true
