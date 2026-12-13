@@ -808,6 +808,7 @@ group "default" {
     "icingaweb2-24368-mock",
     "icingaweb2-mock",
     "idealbb-mock",
+    "ident-bot-4207-mock",
     "ignition-mock",
     "igss-dataserver-mock",
     "ike-aggressive-mock",
@@ -9530,6 +9531,15 @@ target "idealbb-mock" {
   context    = "../docker/idealbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/idealbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ident-bot-4207-mock" {
+  name       = "ident-bot-4207-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ident-bot-4207-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ident-bot-4207-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
