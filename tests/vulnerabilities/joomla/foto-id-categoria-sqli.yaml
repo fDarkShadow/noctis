@@ -1,0 +1,111 @@
+# Joomla! com_foto id_categoria parameter SQL injection (error based)
+#
+# The Foto component for Joomla! passes the "id_categoria" parameter of index.php?option=com_foto&task=categoria to a
+# query without escaping it, so a single quote makes the application print a PHP warning
+# ("Warning ... Invalid argument supplied") instead of the category page.
+#
+# Detection (benign, read-only): for the web root and /joomla, GET
+# index.php?option=com_foto&task=categoria&id_categoria=%27 and look for the warning markers, then send the
+# same request with a harmless value (id_categoria=1) as a control: the markers must be absent there. QoD 70
+# (error message analysis), nothing is read or written.
+#
+# Improvement over the source NASL: it reports any reply with the two markers; the feed also requires the
+# control request to come back without them, so a page that always prints a PHP warning is not reported.
+# The vulnerability has no CVE, so the feed has no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_joomla_com_foto_sql_inj_vuln.nasl (GPL-2.0-only).
+uid: 13b557ac-8972-4e2c-9089-e4ab4c9c8530
+name: "Joomla! com_foto id_categoria parameter SQL injection"
+description: |
+  Tests the Foto component for Joomla! (com_foto) for the unauthenticated SQL injection in the id_categoria parameter
+  of index.php?option=com_foto&task=categoria. In the web root and under /joomla, the feed sends id_categoria with a
+  single quote and looks for the PHP warning the broken query produces ("Warning" and "Invalid argument
+  supplied"). A control request with a harmless id_categoria value must not show the warning, so a page that prints
+  the same warning on every request is not reported. Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, joomla-component, com_foto, foto, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=com_foto"
+  # OpenVAS/Greenbone NASL 2011/gb_joomla_com_foto_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/joomla"}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/index.php?option=com_foto&task=categoria&id_categoria=%27"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == "" && r.status == 200'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if b.contains(">Warning<") && b.contains("Invalid argument supplied") { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/index.php?option=com_foto&task=categoria&id_categoria=html"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status == 200 && !b.contains("Invalid argument supplied") && !b.contains(">Warning<") { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "Joomla! com_foto id_categoria parameter SQL injection"
+        description: "An unauthenticated request to index.php?option=com_foto with a single quote in the id_categoria parameter made the application print a PHP warning (Invalid argument supplied) caused by the broken SQL query, while the same request with a harmless value did not: the parameter reaches the SQL query unescaped, so an attacker can read the Joomla database."
+        remediation: "Update or remove the Foto component, or make it validate the id_categoria parameter against the list of known categories."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.dir}}/index.php?option=com_foto&task=categoria&id_categoria=' returned a PHP warning (Invalid argument supplied); the control with id_categoria=1 did not"
+      stop: true
