@@ -1,0 +1,10 @@
+---
+- name: "Xataface WebAuction and Librarian DB file inclusion, SQL injection and XSS"
+  hosts: xataface_multi
+  gather_facts: false
+  vars:
+    cve_id: "xataface-webauction-librariandb"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xataface/xataface-webauction-librariandb.yaml"
+  roles:
+    - common_docker

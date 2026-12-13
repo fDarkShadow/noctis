@@ -1,0 +1,10 @@
+---
+- name: "joomla-lqm-itemid-sqli — Joomla LQM Itemid SQL injection"
+  hosts: joomla_lqm_itemid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-lqm-itemid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-lqm-itemid-sqli.yaml"
+  roles:
+    - common_docker

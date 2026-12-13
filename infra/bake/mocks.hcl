@@ -131,6 +131,7 @@ group "default" {
     "arris-muhttpd-mock",
     "arsc-mock",
     "articlefr-mock",
+    "articlesetup-mock",
     "artmedic-links-mock",
     "asaancart-mock",
     "asp-dev-xm-forum-1008-mock",
@@ -222,6 +223,7 @@ group "default" {
     "blob-blog-mock",
     "blogengine-mock",
     "bloggeruniverse-mock",
+    "bluadmin-sqli-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
@@ -405,6 +407,7 @@ group "default" {
     "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
+    "cpassman-uploadify-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
     "crawltrack-mock",
@@ -425,6 +428,7 @@ group "default" {
     "cubecart-3152-mock",
     "cubecart-catid-sqli-mock",
     "cubecart-mock",
+    "cubecart-referer-xss-mock",
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
@@ -744,6 +748,7 @@ group "default" {
     "freeswitch-mock",
     "freeway-3739-mock",
     "freewebshop-mock",
+    "freewebshop-xss-mock",
     "fretsweb-lfi-mock",
     "freznoshop-mock",
     "fritzbox-mock",
@@ -1035,6 +1040,7 @@ group "default" {
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
     "joomla-kp-mock",
+    "joomla-lqm-mock",
     "joomla-maianmedia-mock",
     "joomla-maplocator-mock",
     "joomla-minitek-faqbook-mock",
@@ -2507,6 +2513,7 @@ group "default" {
     "x3cms-5255-mock",
     "xampp-2586-mock",
     "xampp-webdav-mock",
+    "xataface-48552-mock",
     "xcart-5455-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
@@ -3754,6 +3761,15 @@ target "articlefr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "articlesetup-mock" {
+  name       = "articlesetup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/articlesetup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/articlesetup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "artmedic-links-mock" {
   name       = "artmedic-links-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4565,6 +4581,15 @@ target "bloggeruniverse-mock" {
   context    = "../docker/bloggeruniverse-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bloggeruniverse-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluadmin-sqli-mock" {
+  name       = "bluadmin-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluadmin-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluadmin-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6207,6 +6232,15 @@ target "cpanel-whm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cpassman-uploadify-mock" {
+  name       = "cpassman-uploadify-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cpassman-uploadify-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cpassman-uploadify-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "craftcms-56145-mock" {
   name       = "craftcms-56145-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6384,6 +6418,15 @@ target "cubecart-mock" {
   context    = "../docker/cubecart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cubecart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cubecart-referer-xss-mock" {
+  name       = "cubecart-referer-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubecart-referer-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubecart-referer-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9247,6 +9290,15 @@ target "freewebshop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freewebshop-xss-mock" {
+  name       = "freewebshop-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freewebshop-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freewebshop-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fretsweb-lfi-mock" {
   name       = "fretsweb-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11841,6 +11893,15 @@ target "joomla-kp-mock" {
   context    = "../docker/joomla-kp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-kp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-lqm-mock" {
+  name       = "joomla-lqm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-lqm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-lqm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25009,6 +25070,15 @@ target "xampp-webdav-mock" {
   context    = "../docker/xampp-webdav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-webdav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xataface-48552-mock" {
+  name       = "xataface-48552-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xataface-48552-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xataface-48552-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
