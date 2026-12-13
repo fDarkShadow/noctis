@@ -122,6 +122,7 @@ group "default" {
     "apache-httpd-25073-mock",
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
+    "apache-mod-negotiation-multiviews-disclosure-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-server-info-mock",
@@ -417,6 +418,7 @@ group "default" {
     "clipbucket-mock",
     "clipperz-rpc-rce-mock",
     "clipshare-ugroup-sqli-mock",
+    "cloudera-manager-config-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmscout-ibrowser-mock",
@@ -1309,6 +1311,7 @@ group "default" {
     "kajona-4742-mock",
     "kaltura-mock",
     "kanboard-default-credentials-mock",
+    "kaseya-install-page-mock",
     "kaseya-vsa-2863-mock",
     "kayako-mock",
     "kbpublisher-52252-mock",
@@ -1919,6 +1922,7 @@ group "default" {
     "owncloud-2269-mock",
     "owncloud-5606-mock",
     "owncloud-5666-mock",
+    "owncloud-datadir-mock",
     "owncloud-graphapi-mock",
     "p1-wimax-modem-login-mock",
     "page-layout-builder-1000141-mock",
@@ -2298,6 +2302,7 @@ group "default" {
     "savant-mock",
     "sawmill-users-cfg-mock",
     "schneider-quantum-ftp-mock",
+    "scm-files-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
     "scrutinizer-mock",
@@ -2571,6 +2576,7 @@ group "default" {
     "telepark-wiki-mock",
     "telerik-report-mock",
     "teles-voip-default-credentials-mock",
+    "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock",
     "telestar-airmusic-mock",
     "telestar-radio-mock",
     "telnet-ftp-server-6240-mock",
@@ -2801,6 +2807,7 @@ group "default" {
     "wd-mycloud-dsdkproxy-mock",
     "wd-mycloud-mock",
     "wd-mynet-5006-mock",
+    "wd-sharespace-config-mock",
     "web-file-browser-4831-mock",
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
@@ -4267,6 +4274,15 @@ target "apache-httpd-9798-mock" {
   context    = "../docker/apache-httpd-9798-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-httpd-9798-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-mod-negotiation-multiviews-disclosure-mock" {
+  name       = "apache-mod-negotiation-multiviews-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-mod-negotiation-multiviews-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-mod-negotiation-multiviews-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6909,6 +6925,15 @@ target "clipshare-ugroup-sqli-mock" {
   context    = "../docker/clipshare-ugroup-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipshare-ugroup-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cloudera-manager-config-mock" {
+  name       = "cloudera-manager-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cloudera-manager-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cloudera-manager-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14900,6 +14925,15 @@ target "kanboard-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kaseya-install-page-mock" {
+  name       = "kaseya-install-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kaseya-install-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kaseya-install-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kaseya-vsa-2863-mock" {
   name       = "kaseya-vsa-2863-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20362,6 +20396,15 @@ target "owncloud-5666-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "owncloud-datadir-mock" {
+  name       = "owncloud-datadir-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/owncloud-datadir-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/owncloud-datadir-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "owncloud-graphapi-mock" {
   name       = "owncloud-graphapi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23750,6 +23793,15 @@ target "schneider-quantum-ftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "scm-files-mock" {
+  name       = "scm-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/scm-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/scm-files-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "screenconnect-mock" {
   name       = "screenconnect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26187,6 +26239,15 @@ target "teles-voip-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock" {
+  name       = "telesquare-sdt-cs3b1-systemutil-info-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telesquare-sdt-cs3b1-systemutil-info-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telesquare-sdt-cs3b1-systemutil-info-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "telestar-airmusic-mock" {
   name       = "telestar-airmusic-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28244,6 +28305,15 @@ target "wd-mynet-5006-mock" {
   context    = "../docker/wd-mynet-5006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wd-mynet-5006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wd-sharespace-config-mock" {
+  name       = "wd-sharespace-config-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wd-sharespace-config-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wd-sharespace-config-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
