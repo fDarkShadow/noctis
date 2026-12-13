@@ -2829,6 +2829,7 @@ group "default" {
     "web-inf-disclosure-mock",
     "web-inf-dot-mock",
     "web-inf-doubleslash-mock",
+    "web-inf-lowdot-webxml-disclosure-mock",
     "web-installers-mock",
     "web-remote-viewer-mock",
     "web-shopper-mock",
@@ -28518,6 +28519,15 @@ target "web-inf-doubleslash-mock" {
   context    = "../docker/web-inf-doubleslash-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-inf-doubleslash-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "web-inf-lowdot-webxml-disclosure-mock" {
+  name       = "web-inf-lowdot-webxml-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/web-inf-lowdot-webxml-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/web-inf-lowdot-webxml-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
