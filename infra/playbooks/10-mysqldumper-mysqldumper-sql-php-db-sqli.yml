@@ -1,0 +1,10 @@
+---
+- name: "mysqldumper-sql-php-db-sqli — MySQLDumper sql.php db parameter SQL injection"
+  hosts: mysqldumper_sql_php_db_sqli
+  gather_facts: false
+  vars:
+    cve_id: "mysqldumper-sql-php-db-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mysqldumper/mysqldumper-sql-php-db-sqli.yaml"
+  roles:
+    - common_docker
