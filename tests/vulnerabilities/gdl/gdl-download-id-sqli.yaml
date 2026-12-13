@@ -1,0 +1,118 @@
+# GDL (4.2 and earlier) download.php id parameter SQL injection
+#
+# The id parameter of download.php is placed in an SQL query without escaping, so a UNION SELECT with two columns
+# shows its values in the page.
+#
+# Detection (benign real-exploitation proof, QoD 70): under /gdl, /gdl42 and the web root, download.php must answer 200;
+# the feed then requests
+#   download.php?id=-1 UNION SELECT 1,CONCAT(0x4e4f43544953,A*B)
+# with two random numbers A and B. The page must show NOCTIS followed by A*B, a value computed by the database
+# that appears nowhere in the request, so a page that merely echoes the query cannot match. A control request with
+# id=1 must not carry the marker. Read-only: no table is touched.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_gdl_44786.nasl (GPL-2.0-only).
+# Improvement over the NASL: a computed product instead of a fixed hex string that an echoing page could contain,
+# and a control request.
+uid: c24b9b6d-48e2-4a0b-b954-55133621ff03
+name: "GDL download.php id parameter SQL injection"
+description: |
+  Tests GDL (4.2 and earlier) for the SQL injection in the id parameter of download.php.
+
+  Under /gdl, /gdl42 and the web root, the feed requests download.php with an id that appends a two-column
+  UNION SELECT whose last column is a string built from two random numbers multiplied by the database. The
+  injection is confirmed when the page shows that string, a value that appears nowhere in the request, and a
+  control request with a normal id does not. No table is read or written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [gdl, php, sqli, union]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2010/gb_gdl_44786.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/44786"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let a = rand_int(1000, 9000);
+      let b = rand_int(1000, 9000);
+      #{ a: a, b: b, sum: (a * b).to_string() }
+    store_as: g
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/gdl", "/gdl42", ""]
+      var: adir
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{adir}}/download.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{adir}}/download.php?id=-1+UNION+SELECT+1,CONCAT(0x4e4f43544953,{{g.a}}*{{g.b}})"
+    port: "{{port}}"
+    condition: "home.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/download.php?id=1"
+    port: "{{port}}"
+    condition: "home.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      let m = "NOCTIS" + g.sum;
+      #{ ok: home.status == 200 && probe.status == 200 && ctrl.status != 0 && pb.contains(m) && !cb.contains(m) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "GDL download.php id parameter SQL injection"
+        description: "The id parameter of download.php was placed in an SQL query without escaping: a UNION SELECT whose last column is a string computed by the database from two random numbers was returned in the page, while a request with a normal id did not return it. An attacker can read any table of the application database."
+        remediation: "Cast or escape the id parameter (use prepared statements) of download.php, or remove GDL from the server, as no fixed release exists."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{adir}}/download.php?id=-1 UNION SELECT 1,CONCAT(0x4e4f43544953,A*B) returned NOCTIS{{g.sum}}; a request with a normal id did not"
+      stop: true

@@ -20,6 +20,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## 4images-mock
 - 4images/CVE-2006-0899
 
+## 68kb-show-mock
+- 68kb/68kb-show-php-file-read
+
 ## a-blog-mock
 - a-blog/CVE-2010-4917
 
@@ -2309,6 +2312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gcards-mock
 - gcards/CVE-2006-1346
+
+## gdl-download-mock
+- gdl/gdl-download-id-sqli
 
 ## ge-cimplicity-mock
 - ge-cimplicity/CVE-2013-0653
@@ -5566,6 +5572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sahana-mock
 - sahana/CVE-2009-3625
+
+## salescart-login-mock
+- salescart/salescart-login-sqli
 
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
