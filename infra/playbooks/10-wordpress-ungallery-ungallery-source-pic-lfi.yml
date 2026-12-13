@@ -1,0 +1,10 @@
+---
+- name: "ungallery-source-pic-lfi — WordPress UnGallery source.php pic parameter file disclosure"
+  hosts: ungallery_source_pic_lfi
+  gather_facts: false
+  vars:
+    cve_id: "ungallery-source-pic-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-ungallery/ungallery-source-pic-lfi.yaml"
+  roles:
+    - common_docker
