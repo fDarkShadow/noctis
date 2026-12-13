@@ -6298,6 +6298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## solarwinds-storage-manager-upload-mock
 - solarwinds-storage-manager/solarwinds-storage-manager-upload-rce
 
+## solgens-ecommerce-mock
+- solgens-ecommerce/solgens-ecommerce-pid-sqli
+
 ## sollae-mock
 - sollae/CVE-2018-12924
 
