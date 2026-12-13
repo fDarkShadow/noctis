@@ -65,6 +65,7 @@ group "default" {
     "airlive-mock",
     "ajax-store-locator-download-lfi-mock",
     "ajaxplorer-10013-mock",
+    "ajaxplorer-display-doc-mock",
     "ajaxplorer-mock",
     "ajaxportal-2262-mock",
     "ajaxportal-mock",
@@ -3645,6 +3646,15 @@ target "ajaxplorer-10013-mock" {
   context    = "../docker/ajaxplorer-10013-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ajaxplorer-10013-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ajaxplorer-display-doc-mock" {
+  name       = "ajaxplorer-display-doc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ajaxplorer-display-doc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ajaxplorer-display-doc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
