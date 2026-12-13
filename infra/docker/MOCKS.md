@@ -7527,6 +7527,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tomcat-ajp-mock
 - tomcat/CVE-2020-1938
 
+## tomcat-default-files-mock
+- tomcat/tomcat-default-files-exposure
+
 ## tomcat-invoker-mock
 - tomcat/tomcat-invoker-jsp-source-disclosure
 
