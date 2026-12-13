@@ -1,0 +1,10 @@
+---
+- name: "lokomedia-downlot-file-download — CMS Lokomedia downlot.php file download"
+  hosts: lokomedia_downlot_file_download
+  gather_facts: false
+  vars:
+    cve_id: "lokomedia-downlot-file-download"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lokomedia/lokomedia-downlot-file-download.yaml"
+  roles:
+    - common_docker
