@@ -3164,6 +3164,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## invision-power-board-mock
 - invision-power-board/CVE-2012-5692
 
+## invision-top-site-list-offset-sqli-mock
+- invision-power-top-site-list/invision-top-site-list-offset-sqli
+
 ## invohost-mock
 - invohost/CVE-2010-1336
 
