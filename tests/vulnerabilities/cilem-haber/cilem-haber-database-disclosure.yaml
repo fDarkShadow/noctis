@@ -1,0 +1,117 @@
+# Cilem Haber database disclosure (no CVE)
+#
+# Cilem Haber 1.4.4 keeps its Access database under /db/cilemhaber.mdb inside the web root, so anyone can download the
+# whole database (accounts and content).
+#
+# Detection (QoD 75), under /cilemhaber and the web root: www/default.asp must answer 200 and mention "cilemhaber",
+# then GET db/cilemhaber.mdb must answer 200 with the "Standard Jet DB" header of an Access file. Control: a random
+# .mdb name in the same directory must not return that header, so a server that returns the same content for every
+# path is not reported (fail-closed). Only reads.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_cilemhaber_info_disc_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.801354 family); improvement: absent-file control.
+uid: d5ff3a4e-06e4-45e9-a146-2c1ebeaf7e45
+name: "Cilem Haber database disclosure"
+description: |
+  Cilem Haber stores its Access database at /db/cilemhaber.mdb inside the web root, which lets anyone download it.
+
+  This check recognises a Cilem Haber installation under /cilemhaber and the web root from www/default.asp, then
+  requests db/cilemhaber.mdb and reports the application when the reply is an Access database ("Standard Jet DB").
+  A random database name in the same directory must not return one. The requests only read.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [cilem-haber, asp, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL 2010/gb_cilemhaber_info_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/cilemhaber", ""]
+
+  - id: init-db
+    action: set_var
+    var_name: db
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/www/default.asp"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: db
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/db/cilemhaber.mdb"
+    condition: 'page.status == 200 && stridx(page.body, "cilemhaber") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: db
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(db.body) == "string" { db.body } else { "" };
+      #{ ok: db.status == 200 && stridx(b, "Standard Jet DB") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/db/{{g.ctl}}.mdb"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "Standard Jet DB") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cilem Haber database disclosure"
+        description: "The Access database db/cilemhaber.mdb of a Cilem Haber installation can be downloaded without authentication, while a random database name returned no Access file."
+        remediation: "Move the database outside the web root or deny access to the db directory, and change the passwords stored in it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/db/cilemhaber.mdb on port {{port}} returned an Access database (Standard Jet DB); a random .mdb name did not"
+      stop: true

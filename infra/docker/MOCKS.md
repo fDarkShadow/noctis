@@ -1061,6 +1061,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
 
+## cherokee-40831-mock
+- cherokee/cherokee-backslash-traversal
+
 ## chipmunk-board-mock
 - chipmunk-board/CVE-2005-3514
 
@@ -1078,6 +1081,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chyrp-mock
 - chyrp/CVE-2011-2780
+
+## cilem-haber-mock
+- cilem-haber/cilem-haber-database-disclosure
 
 ## cis-manager-mock
 - cis-manager/CVE-2014-2847
@@ -2067,6 +2073,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
 
+## dynpage-load-mock
+- dynpage/dynpage-dynpage-load-local-file-disclosure
+
 ## e-vision-cms-mock
 - e-vision-cms/CVE-2008-6551
 
@@ -2413,6 +2422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## femitter-http-dot-mock
 - femitter-http/trailing-dot-file-disclosure
 
+## femitter-traversal-mock
+- femitter-http/femitter-http-backslash-traversal
+
 ## feng-office-5744-mock
 - feng-office/CVE-2013-5744
 
@@ -2495,6 +2507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flashcard-mock
 - flashcard/CVE-2010-1872
+
+## flashchat-topcmm-mock
+- flash-chat/flash-chat-error-page-xss
 
 ## flashlight-mock
 - flashlight/CVE-2009-4204
@@ -3097,6 +3112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## http-put-delete-mock
 - http-methods/put-delete-enabled
+
+## httpdasm-mock
+- httpdasm/httpdasm-traversal
 
 ## httpdx-35006-mock
 - httpdx/httpdx-ftp-multiple-buffer-overflow
@@ -8678,6 +8696,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
+
+## wp-css-compress-lfi-mock
+- wordpress-wp-css/wp-css-compress-lfi
 
 ## wp-custom-pages-mock
 - wordpress/CVE-2011-1669
