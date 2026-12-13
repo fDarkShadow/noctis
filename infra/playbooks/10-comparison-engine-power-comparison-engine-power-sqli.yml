@@ -1,0 +1,9 @@
+- name: "comparison-engine-power-sqli — Comparison Engine Power product.comparision.php SQL injection"
+  hosts: comparison_engine_power_sqli
+  gather_facts: false
+  vars:
+    cve_id: "comparison-engine-power-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/comparison-engine-power/comparison-engine-power-sqli.yaml"
+  roles:
+    - common_docker

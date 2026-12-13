@@ -748,6 +748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 
+## bugs-online-sqli-mock
+- bugs-online/sqli-help-asp
+
 ## bugtracker-net-mock
 - bugtracker-net/CVE-2010-3188
 - bugtracker-net/CVE-2010-3266-3267
@@ -1141,6 +1144,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
+
+## comparison-engine-power-mock
+- comparison-engine-power/comparison-engine-power-sqli
 
 ## conceptronic-nas-mock
 - conceptronic/conceptronic-nas-log-cgi-traversal
@@ -4099,6 +4105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netmaster-modem-snmp-mock
 - netmaster-cable-modem/CVE-2014-4862
 
+## netobserve-mock
+- netobserve/netobserve-unauthenticated-file-access
+
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
 
@@ -4176,6 +4185,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nortel-annex-telnet-mock
 - nortel-annex/nortel-annex-default-password
+
+## nortel-baystack-telnet-mock
+- nortel/nortel-baystack-telnet-default-password
 
 ## nortel-passport-telnet-mock
 - nortel-passport/nortel-passport-telnet-default-passwords
@@ -6825,6 +6837,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## web-shopper-mock
 - web-shopper/CVE-2000-0922
+
+## webadmin-php-show-mock
+- webadmin-php/webadmin-php-show-file-read
 
 ## webalbum-mock
 - webalbum/CVE-2006-1480
