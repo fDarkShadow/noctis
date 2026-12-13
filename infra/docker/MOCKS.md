@@ -3485,6 +3485,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ibproarcade-mock
 - ibproarcade/CVE-2004-1430
 
+## ibsng-show-multistr-xss-mock
+- ibsng/ibsng-show-multistr-xss
+
 ## icehrm-login-key-xss-mock
 - icehrm/icehrm-login-key-xss
 
