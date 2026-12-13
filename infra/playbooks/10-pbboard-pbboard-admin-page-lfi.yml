@@ -1,0 +1,10 @@
+---
+- name: "pbboard-admin-page-lfi — PBBoard admin.php page LFI"
+  hosts: pbboard_admin_page_lfi
+  gather_facts: false
+  vars:
+    cve_id: "pbboard-admin-page-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pbboard/pbboard-admin-page-lfi.yaml"
+  roles:
+    - common_docker

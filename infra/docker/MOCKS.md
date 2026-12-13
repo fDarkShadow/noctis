@@ -5524,6 +5524,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## paypal-merchant-sdk-6099-mock
 - paypal-merchant-sdk/CVE-2017-6099
 
+## pbboard-admin-lfi-mock
+- pbboard/pbboard-admin-page-lfi
+
 ## pbboard-mock
 - pbboard/CVE-2014-9215
 

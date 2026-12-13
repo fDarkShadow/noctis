@@ -1782,6 +1782,7 @@ group "default" {
     "path-disclosure-mock",
     "payara-mock",
     "paypal-merchant-sdk-6099-mock",
+    "pbboard-admin-lfi-mock",
     "pbboard-mock",
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
@@ -18815,6 +18816,15 @@ target "paypal-merchant-sdk-6099-mock" {
   context    = "../docker/paypal-merchant-sdk-6099-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/paypal-merchant-sdk-6099-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pbboard-admin-lfi-mock" {
+  name       = "pbboard-admin-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pbboard-admin-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pbboard-admin-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
