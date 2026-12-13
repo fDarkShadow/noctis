@@ -687,6 +687,7 @@ group "default" {
     "docmgr-history-mock",
     "docusafe-mock",
     "dokeos-3363-mock",
+    "dokeos-latex-xss-mock",
     "dokeos-mock",
     "dokuwiki-18123-mock",
     "dokuwiki-1960-mock",
@@ -9436,6 +9437,15 @@ target "dokeos-3363-mock" {
   context    = "../docker/dokeos-3363-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dokeos-3363-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dokeos-latex-xss-mock" {
+  name       = "dokeos-latex-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dokeos-latex-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dokeos-latex-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
