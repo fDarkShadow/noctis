@@ -1525,6 +1525,7 @@
   "koha/CVE-2014-1922.yaml": "77631b0534924b7cb14d8a7a593b2e8c95273945c9eaa84a9e4c9e2adf1654e0",
   "koha/CVE-2014-9446.yaml": "cb1f284758f5401cdcfd9d79f07500edd543eb68ff1b7b7197835a23158ef489",
   "koha/koha-help-pl-url-lfi.yaml": "14984fb4d8e81718700c1b22cf0c9053f2923071a8d63f2628ba4c0cd1161fa3",
+  "koha/opac-review-xss.yaml": "574e58c64e2e14688877126772e5a90d19f1a5f34c5a1dc3f73fe7f64e62555a",
   "kolibri/CVE-2010-5301.yaml": "b9b2bbcf52b98c8c3d7c9b7d7fe0bd40325cd3581f2261b7c9fdb39383f794ed",
   "konica-minolta-ftp-utility/CVE-2015-7603.yaml": "2f0035a574fb3607d7bc8b4abbbb8095ae191ef6f566e81ba8e56a6307e6039d",
   "konica-minolta-ftp-utility/konica-ftp-utility-buffer-overflows.yaml": "c6b4ac178fa3c69f6d51862ec1de3282e7f4f1c90252599231bccb7aa7b41a2f",
