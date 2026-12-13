@@ -9176,6 +9176,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-omni-secure-files-upload-mock
 - wordpress/wp-omni-secure-files-upload-php-upload
 
+## wp-optinfirex-mock
+- wordpress/wordpress-optinfirex-id-xss
+
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
 

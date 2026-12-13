@@ -2966,6 +2966,7 @@ group "default" {
     "wp-nmedia-conversation-3577-mock",
     "wp-nmedia-website-contact-form-upload-mock",
     "wp-omni-secure-files-upload-mock",
+    "wp-optinfirex-mock",
     "wp-paypal-converter-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
@@ -29673,6 +29674,15 @@ target "wp-omni-secure-files-upload-mock" {
   context    = "../docker/wp-omni-secure-files-upload-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-omni-secure-files-upload-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-optinfirex-mock" {
+  name       = "wp-optinfirex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-optinfirex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-optinfirex-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
