@@ -164,6 +164,7 @@ group "default" {
     "atutor-2649-mock",
     "atutor-6528-mock",
     "atutor-mock",
+    "audemat-fmb80-telnet-mock",
     "audistat-mock",
     "authenex-asas-mock",
     "av-arcade-mock",
@@ -4156,6 +4157,15 @@ target "atutor-mock" {
   context    = "../docker/atutor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atutor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "audemat-fmb80-telnet-mock" {
+  name       = "audemat-fmb80-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/audemat-fmb80-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/audemat-fmb80-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
