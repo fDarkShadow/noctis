@@ -2716,6 +2716,7 @@
   "wordpress/sp-client-document-manager-email-vendor-xss.yaml": "afbc7f9ee8f5303dec702f8227c8b7c4ef7878462cb7723af5e42d7834e2dd16",
   "wordpress/upm-polls-qid-sqli.yaml": "8900c6a8342ee30d63fb342d2bde81c5fb310b72c478d744ba654bd88704853a",
   "wordpress/wordpress-clockstone-upload.yaml": "789163e3b0b1cf4a74bde684cd3da9884c689ecc294ce73a5ec024e34fa60c71",
+  "wordpress/wordpress-crawlrate-yolink-sqli.yaml": "ce0180d7cc8a67ad523c6b1aed5dd5a068c80f8d17840bcc6f1eae0f6dbbc1d0",
   "wordpress/wordpress-dzs-videogallery-ajax-xss.yaml": "a44aed5a3cf598f625cbad7c5ef66a4767dd24165c62416728b4371c881037c3",
   "wordpress/wordpress-gd-star-rating-ajax-votes-sqli.yaml": "5b88dbc557e83c9fc8ad7ec90c5c7f7db426939940357ddf9a7e6f2abcb68697",
   "wordpress/wordpress-mailz-wpabspath-lfi.yaml": "05255e4eb1867a0b6794196b82198ae9e8474610fe4e900350b330faca867eae",
