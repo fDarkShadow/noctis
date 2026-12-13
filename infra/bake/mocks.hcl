@@ -1491,6 +1491,7 @@ group "default" {
     "oscommerce-4543-mock",
     "oscommerce-malware-mock",
     "oscommerce-mock",
+    "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
     "oscss-mock",
     "osticket-14396-mock",
@@ -15795,6 +15796,15 @@ target "oscommerce-mock" {
   context    = "../docker/oscommerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-photogallery-mock" {
+  name       = "oscommerce-photogallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-photogallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-photogallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
