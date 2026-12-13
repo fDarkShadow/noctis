@@ -1134,6 +1134,7 @@
   "htdig/CVE-2000-1191.yaml": "2e60dac1d2e48563089d03c4c70a8e06b2fa3c9721d6eb57eaba2ea687083075",
   "htdig/CVE-2002-2010.yaml": "580ee631f8950e98340f81183b273b687faaa4ed202edad2f90d036af3cad039",
   "http-methods/put-delete-enabled.yaml": "ed91a052752cfa43c0d18c97c339a3ab2ebfab930e7eac7d31d9f58ed7d38898",
+  "httpcombiner/httpcombiner-web-config-disclosure.yaml": "622a8b6fc02c262c84f0cd738471ea3972adab1d68ec2393f059cae1cc9cc3c3",
   "httpdasm/httpdasm-traversal.yaml": "4ad2ad46609df83a5bd54c168145a4f5194e6dbfe6fcc880d7dd7b2e41dda83b",
   "httpdx/CVE-2009-3711.yaml": "1e7d42ba943ff63ab91c2af3a0620a70ed5324835088ef72fcff5935a73ad6a2",
   "httpdx/CVE-2009-4769.yaml": "245a76bf1072ad08979265d3629a54a2c5ba2897409b27d98bd261973dbbf060",
