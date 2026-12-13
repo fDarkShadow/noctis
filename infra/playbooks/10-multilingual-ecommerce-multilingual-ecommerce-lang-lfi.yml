@@ -1,0 +1,10 @@
+---
+- name: "multilingual-ecommerce-lang-lfi — Multi-lingual E-Commerce System index.php lang parameter file inclusion"
+  hosts: mles_lfi
+  gather_facts: false
+  vars:
+    cve_id: "multilingual-ecommerce-lang-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/multilingual-ecommerce/multilingual-ecommerce-lang-lfi.yaml"
+  roles:
+    - common_docker
