@@ -18,6 +18,7 @@ group "default" {
     "acemanager-mock",
     "achecker-4501-mock",
     "acidcat-cms-mock",
+    "acontent-mock",
     "acora-cms-4725-mock",
     "acora-cms-mock",
     "acti-camera-mock",
@@ -222,6 +223,7 @@ group "default" {
     "bluedragon-5370-mock",
     "bluekeep-mock",
     "bluesoft-auction-mock",
+    "bluesoft-classifieds-mock",
     "bluesoft-relcms-mock",
     "bluesoft-sn-cms-mock",
     "boa-0920-mock",
@@ -398,6 +400,7 @@ group "default" {
     "couchdb-erlang-mock",
     "couchdb-mock",
     "count-per-day-3434-mock",
+    "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
     "craftcms-56145-mock",
@@ -532,6 +535,7 @@ group "default" {
     "dlxspot-mock",
     "dm-filemanager-mock",
     "dmanager-mock",
+    "dmxready-sdl-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
     "dns-axfr-mock",
@@ -897,6 +901,7 @@ group "default" {
     "igss-dataserver-mock",
     "iis-global-asa-mock",
     "ike-aggressive-mock",
+    "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "image-hosting-dpi-mock",
     "imap-mock",
@@ -1004,6 +1009,7 @@ group "default" {
     "joomla-jclassifieds-mock",
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
+    "joomla-jobprofile-mock",
     "joomla-joomradio-mock",
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
@@ -2653,6 +2659,15 @@ target "acidcat-cms-mock" {
   context    = "../docker/acidcat-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acidcat-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "acontent-mock" {
+  name       = "acontent-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/acontent-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/acontent-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -4482,6 +4497,15 @@ target "bluesoft-auction-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bluesoft-classifieds-mock" {
+  name       = "bluesoft-classifieds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluesoft-classifieds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluesoft-classifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bluesoft-relcms-mock" {
   name       = "bluesoft-relcms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6058,6 +6082,15 @@ target "count-per-day-3434-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "coursems-download-mock" {
+  name       = "coursems-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coursems-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coursems-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cp-creator-mock" {
   name       = "cp-creator-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7261,6 +7294,15 @@ target "dmanager-mock" {
   context    = "../docker/dmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dmxready-sdl-mock" {
+  name       = "dmxready-sdl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dmxready-sdl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dmxready-sdl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10529,6 +10571,15 @@ target "ike-aggressive-mock" {
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
 }
 
+target "ileys-sqli-mock" {
+  name       = "ileys-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ileys-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ileys-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ilias-default-credentials-mock" {
   name       = "ilias-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11476,6 +11527,15 @@ target "joomla-jimtawl-mock" {
   context    = "../docker/joomla-jimtawl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jimtawl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jobprofile-mock" {
+  name       = "joomla-jobprofile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jobprofile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jobprofile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

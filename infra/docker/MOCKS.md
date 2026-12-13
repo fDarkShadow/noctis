@@ -54,6 +54,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 
+## acontent-mock
+- atutor-acontent/atutor-acontent-xss-sqli
+
 ## acora-cms-4725-mock
 - acora-cms/CVE-2013-4725
 
@@ -697,6 +700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluesoft-auction-mock
 - bluesoft/bluesoft-auction-item-id-sqli
 
+## bluesoft-classifieds-mock
+- bluesoft-classifieds/bluesoft-classifieds-search-sqli
+
 ## bluesoft-relcms-mock
 - bluesoft/bluesoft-relcms-search-realtor-sqli
 
@@ -1242,6 +1248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## count-per-day-3434-mock
 - wordpress/CVE-2012-3434
 
+## coursems-download-mock
+- coursems/coursems-download-file-path-traversal
+
 ## cp-creator-mock
 - cp-creator/CVE-2009-3330
 
@@ -1650,6 +1659,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dmanager-mock
 - dmanager/CVE-2010-0612
+
+## dmxready-sdl-mock
+- dmxready/dmxready-secure-document-library-itemid-sqli
 
 ## dnalims-mock
 - dnalims/dnalims-sysadmin-shell-traversal
@@ -2812,6 +2824,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
+## ileys-sqli-mock
+- ileys-web-control/view-id-sqli
+
 ## ilias-default-credentials-mock
 - ilias/ilias-default-credentials
 
@@ -3145,6 +3160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-jimtawl-mock
 - joomla/CVE-2010-4769
+
+## joomla-jobprofile-mock
+- joomla/jobprofile-id-sqli
 
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633

@@ -1,0 +1,10 @@
+---
+- name: "bluesoft-classifieds-search-sqli — BlueSoft Classifieds Script search.php SQL injection"
+  hosts: bluesoft_cls
+  gather_facts: false
+  vars:
+    cve_id: "bluesoft-classifieds-search-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bluesoft-classifieds/bluesoft-classifieds-search-sqli.yaml"
+  roles:
+    - common_docker
