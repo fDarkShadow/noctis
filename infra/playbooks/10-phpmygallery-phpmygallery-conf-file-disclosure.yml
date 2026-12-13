@@ -1,0 +1,10 @@
+---
+- name: "phpmygallery-conf-file-disclosure — PHPmyGallery _conf delsettings local file disclosure"
+  hosts: phpmygallery_conf_file_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "phpmygallery-conf-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpmygallery/phpmygallery-conf-file-disclosure.yaml"
+  roles:
+    - common_docker
