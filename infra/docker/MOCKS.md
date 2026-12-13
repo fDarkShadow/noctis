@@ -3389,6 +3389,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kayako-mock
 - kayako/CVE-2004-1412
 
+## kbpublisher-52252-mock
+- kbpublisher/kbpublisher-sid-xss
+
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
 
