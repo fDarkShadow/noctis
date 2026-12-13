@@ -18,7 +18,7 @@ description: |
   The Amerisale-Re plugin for WordPress writes the edit parameter of its netriesdetail/upload.php into the output
   without encoding it, which allows reflected cross-site scripting.
 
-  This check requests the plugin page with a edit value that is a script element carrying a random token,
+  This check requests the plugin page with an edit value that is a script element carrying a random token,
   and reports the issue when the 200 reply contains the element unchanged. A control request to a page that does
   not exist must not echo it. Nothing is stored on the target.
 cves: []
@@ -94,7 +94,7 @@ steps:
     on_match:
       finding:
         title: "WordPress Amerisale-Re plugin edit parameter cross-site scripting"
-        description: "A GET to the plugin's upload.php with a edit value that is a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        description: "A GET to the plugin's upload.php with an edit value that is a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
         remediation: "Update or remove the WordPress Amerisale-Re plugin."
         confidence_delta: 0.45
         qod: 75
