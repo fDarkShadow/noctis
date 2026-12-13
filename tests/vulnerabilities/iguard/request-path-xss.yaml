@@ -1,0 +1,100 @@
+# iGuard Security Access Control — reflected XSS through the request path (error page)
+#
+# The embedded web server of iGuard Security Access Control devices writes the requested URL path, decoded and
+# unescaped, into its error page, so a path carrying an IFRAME element is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests):
+#   1. GET /index.html must identify the product ("Server: iGuard" header or an "iGuard Security" title).
+#   2. GET /%3E%3C/font%3E%3CIFRAME%20SRC=%22JAVASCRIPT:alert(%27noctis-<random>%27);%22%3E.asp must come back with
+#      the IFRAME element decoded and verbatim (<IFRAME SRC="JAVASCRIPT:alert('noctis-<random>');">). The request only
+#      carries the percent-encoded form, so a server that merely echoes the raw request line does not match.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_iguard_53355.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed marker and a decoded-markup requirement.
+uid: 92cd9db9-d29d-4f20-9e23-4fa9c5870d6f
+name: "iGuard Security Access Control request path reflected XSS"
+description: |
+  Detects the reflected cross-site scripting in the error page of the embedded web server of iGuard Security Access
+  Control devices, which writes the requested path into the page without escaping it.
+
+  The test first requires the index page to identify an iGuard device (Server header or page title). It then requests
+  a path that closes the current element and adds an IFRAME with a script URL carrying a random token, and reports the
+  vulnerability when the reply contains that element decoded and unescaped; the request itself only carries the
+  percent-encoded form, so an echo of the raw request line is not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [iguard, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(5);
+      #{ tag: "<IFRAME SRC=\"JAVASCRIPT:alert('" + t + "');\">", path: "/%3E%3C/font%3E%3CIFRAME%20SRC=%22JAVASCRIPT:alert(%27" + t + "%27);%22%3E.asp" }
+    store_as: g
+
+  - id: init-idx
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: index
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/index.html"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: idx
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{g.path}}"
+    condition: 'idx.status > 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: xss
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'idx.status > 0 && xss.status > 0'
+    code: |
+      let ib = if type_of(idx.body) == "string" { idx.body } else { "" };
+      let sv = if type_of(idx.headers) == "map" && "server" in idx.headers { "" + idx.headers["server"] } else { "" };
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      #{ ok: (stridx(sv, "iGuard") >= 0 || stridx(ib, "<TITLE>iGuard Security") >= 0 || stridx(ib, "<title>iGuard Security") >= 0) && stridx(x, g.tag) >= 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "iGuard Security Access Control request path reflected XSS"
+        description: "The iGuard device wrote the requested path into its error page with its markup decoded and unescaped (an IFRAME element carrying a random token came back verbatim): an attacker can run script in a visitor's browser through a crafted link."
+        remediation: "Update the iGuard firmware to a release that escapes the requested path in its error page, or restrict access to the management interface."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /%3E%3C/font%3E%3CIFRAME%20SRC=%22JAVASCRIPT:alert(%27noctis-token%27);%22%3E.asp on port {{port}} returned the IFRAME element decoded and unescaped on an iGuard device"
+      stop: true

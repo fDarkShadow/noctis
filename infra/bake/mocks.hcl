@@ -106,6 +106,7 @@ group "default" {
     "an-image-gallery-mock",
     "anaconda-mock",
     "analogx-simpleserver-mock",
+    "andromeda-xss-mock",
     "anima-gallery-mock",
     "annuaire-0899-mock",
     "anodyne-simm-mock",
@@ -147,6 +148,7 @@ group "default" {
     "apoll-mock",
     "apphp-microblog-mock",
     "apprain-mock",
+    "appserv-appservlang-mock",
     "appweb-3008-mock",
     "aproxengine-include-mock",
     "arbor-peakflow-4685-mock",
@@ -1144,6 +1146,7 @@ group "default" {
     "ignition-mock",
     "ignition-page-mock",
     "igss-dataserver-mock",
+    "iguard-path-xss-mock",
     "iis-404-fingerprint-mock",
     "iis-global-asa-mock",
     "iis-index-allocation-mock",
@@ -1265,6 +1268,7 @@ group "default" {
     "joomla-5952-mock",
     "joomla-5956-mock",
     "joomla-6939-mock",
+    "joomla-aclassif-xss-mock",
     "joomla-ajax-shoutbox-mock",
     "joomla-alameda-mock",
     "joomla-artforms-mock",
@@ -3137,6 +3141,7 @@ group "default" {
     "wp-dzs-videogallery-9094-mock",
     "wp-easycart-4942-mock",
     "wp-easypost-4524-mock",
+    "wp-ecommerce-cart-messages-xss-mock",
     "wp-ezpz-backup-mock",
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
@@ -4285,6 +4290,15 @@ target "analogx-simpleserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "andromeda-xss-mock" {
+  name       = "andromeda-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/andromeda-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/andromeda-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "anima-gallery-mock" {
   name       = "anima-gallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4649,6 +4663,15 @@ target "apprain-mock" {
   context    = "../docker/apprain-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apprain-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "appserv-appservlang-mock" {
+  name       = "appserv-appservlang-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/appserv-appservlang-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/appserv-appservlang-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13585,6 +13608,15 @@ target "igss-dataserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "iguard-path-xss-mock" {
+  name       = "iguard-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iguard-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iguard-path-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "iis-404-fingerprint-mock" {
   name       = "iis-404-fingerprint-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14658,6 +14690,15 @@ target "joomla-6939-mock" {
   context    = "../docker/joomla-6939-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-6939-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-aclassif-xss-mock" {
+  name       = "joomla-aclassif-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-aclassif-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-aclassif-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31415,6 +31456,15 @@ target "wp-easypost-4524-mock" {
   context    = "../docker/wp-easypost-4524-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-easypost-4524-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ecommerce-cart-messages-xss-mock" {
+  name       = "wp-ecommerce-cart-messages-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ecommerce-cart-messages-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ecommerce-cart-messages-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

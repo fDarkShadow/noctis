@@ -329,6 +329,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
+## andromeda-xss-mock
+- andromeda-mp3-server/andromeda-mp3-server-xss
+
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
@@ -456,6 +459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apprain-mock
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
+
+## appserv-appservlang-mock
+- appserv/appserv-appservlang-xss
 
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
@@ -3556,6 +3562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
+## iguard-path-xss-mock
+- iguard/request-path-xss
+
 ## iis-404-fingerprint-mock
 - microsoft-iis/iis-service-pack-404-fingerprint
 
@@ -3929,6 +3938,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-6939-mock
 - joomla/CVE-2015-6939
+
+## joomla-aclassif-xss-mock
+- joomla-aclassif/joomla-aclassif-query-xss
 
 ## joomla-ajax-shoutbox-mock
 - joomla/joomla-ajax-shoutbox-lastid-sqli
@@ -9690,6 +9702,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-easypost-4524-mock
 - wordpress/CVE-2014-4524
+
+## wp-ecommerce-cart-messages-xss-mock
+- wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss
 
 ## wp-ezpz-backup-mock
 - wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
