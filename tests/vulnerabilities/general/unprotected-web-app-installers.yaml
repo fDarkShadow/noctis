@@ -48,7 +48,7 @@ steps:
         - {path: "/index.php", dir: "/", re: '<title>((Microweber|phpipam|VoIPmonitor) installation|Installation|WackoWiki Installation|(Piwik|Matomo) .* &rsaquo; Installation|LimeSurvey installer)</title>', app: "Microweber / phpipam / VoIPmonitor / WackoWiki / Piwik / Matomo / LimeSurvey"}
         - {path: "/index.php?module=Users&parent=Settings&view=SystemSetup", dir: "/", re: '<title>Install</title>', app: "vtiger CRM"}
         - {path: "/index.php/index/install", dir: "/index.php/index/", re: '<title>O(JS|MP) Installation</title>', app: "Open Journal Systems / Open Monograph Press"}
-        - {path: "/install.php", dir: "/", re: '<title>((Moodle|PHP-Fusion) Install|Piwigo * - Installation|Monstra :: Install|Kohana Installation|SMF Installer|vtiger CRM .* - Configuration Wizard - Welcome)</title>', app: "Moodle / PHP-Fusion / Piwigo / Monstra / Kohana / SMF / vtiger"}
+        - {path: "/install.php", dir: "/", re: '<title>((Moodle|PHP-Fusion) Install|Piwigo .* - Installation|Monstra :: Install|Kohana Installation|SMF Installer|vtiger CRM .* - Configuration Wizard - Welcome)</title>', app: "Moodle / PHP-Fusion / Piwigo / Monstra / Kohana / SMF / vtiger"}
         - {path: "/setup.php", dir: "/", re: '<title>Installation</title>|class="setup_wizard setup_wizard_welcome"|Check of pre-requisites', app: "Zabbix"}
         - {path: "/admin/install", dir: "/admin/", re: '<title>Installer &mdash; Orchestra Platform</title>', app: "Orchestra Platform"}
         - {path: "/cb_install/", dir: "/cb_install/", re: '<title>ClipBucket .* Installer</title>', app: "ClipBucket"}
