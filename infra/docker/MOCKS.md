@@ -4461,6 +4461,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## papercut-mock
 - papercut/CVE-2023-27351
 
+## parasite-mothership-mock
+- parasite-mothership/parasite-mothership-backdoor
+
 ## particle-wiki-mock
 - particle-wiki/CVE-2006-2861
 
