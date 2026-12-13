@@ -3264,6 +3264,7 @@
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",
   "wordpress-image-export/wordpress-image-export-download-traversal.yaml": "32c32055db1ca77330b9ec59c45a2987f1b8e1707f62d1da93a5addc42ee0c59",
   "wordpress-import-csv/wordpress-import-csv-fichier-traversal.yaml": "62b4a2500d6baf7e671820dd4deddfa64dd0953ed8f174ce81076a58a50d4576",
+  "wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss.yaml": "12a3a25dcce40aff73289dff722eee3640e5722b4b5a82cf7ad022d00cd78697",
   "wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal.yaml": "e0c7b6a44e2e9ddcf9b8c124c57e212d9b32bd200b8f993571f930297826c2ef",
   "wordpress-old-post-spinner/old-post-spinner-logview-lfi.yaml": "302153617df67d9decb69c6e4ad461efa309a77ff9331f0afdf192a7bd6f9483",
   "wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure.yaml": "e5c1004e254cc29de1590f07915163cc0f589a51870baeb9a343280d01335991",

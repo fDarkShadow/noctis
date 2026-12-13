@@ -3070,6 +3070,7 @@ group "default" {
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-image-export-download-traversal-mock",
+    "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
     "wordpress-nmedia-uploader-53132-mock",
@@ -30797,6 +30798,15 @@ target "wordpress-image-export-download-traversal-mock" {
   context    = "../docker/wordpress-image-export-download-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-image-export-download-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-iwantonebutton-xss-mock" {
+  name       = "wordpress-iwantonebutton-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-iwantonebutton-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-iwantonebutton-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

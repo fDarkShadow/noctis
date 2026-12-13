@@ -9487,6 +9487,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-image-export-download-traversal-mock
 - wordpress-image-export/wordpress-image-export-download-traversal
 
+## wordpress-iwantonebutton-xss-mock
+- wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss
+
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
 
