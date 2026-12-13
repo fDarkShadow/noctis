@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-resman-city-xss — Joomla! com_resman city parameter reflected XSS"
+  hosts: joomla_com_resman_xss
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-resman-city-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-com-resman/joomla-com-resman-city-xss.yaml"
+  roles:
+    - common_docker
