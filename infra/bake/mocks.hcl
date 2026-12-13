@@ -1366,6 +1366,7 @@ group "default" {
     "joomla-session-rce-mock",
     "joomla-simple-photo-gallery-mock",
     "joomla-simplephotogallery-mock",
+    "joomla-smartformer-mock",
     "joomla-spider-faq-mock",
     "joomla-spider-random-article-mock",
     "joomla-spider-video-player-mock",
@@ -2485,6 +2486,7 @@ group "default" {
     "serendipity-2762-mock",
     "serendipity-mock",
     "serendipity-research-sqli-mock",
+    "serimux-syslog-xss-mock",
     "serva32-traversal-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
@@ -15647,6 +15649,15 @@ target "joomla-simplephotogallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-smartformer-mock" {
+  name       = "joomla-smartformer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-smartformer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-smartformer-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-spider-faq-mock" {
   name       = "joomla-spider-faq-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25657,6 +25668,15 @@ target "serendipity-research-sqli-mock" {
   context    = "../docker/serendipity-research-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/serendipity-research-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "serimux-syslog-xss-mock" {
+  name       = "serimux-syslog-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serimux-syslog-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serimux-syslog-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

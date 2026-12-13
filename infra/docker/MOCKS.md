@@ -4236,6 +4236,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-simplephotogallery-mock
 - joomla/joomla-simplephotogallery-uploadfile-exposure
 
+## joomla-smartformer-mock
+- joomla-smartformer/joomla-smartformer-2-4-1
+
 ## joomla-spider-faq-mock
 - joomla/joomla-spider-faq-theme-sqli
 
@@ -7682,6 +7685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## serendipity-research-sqli-mock
 - serendipity-research/research-display-sqli
+
+## serimux-syslog-xss-mock
+- serimux/syslog-page-xss
 
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
