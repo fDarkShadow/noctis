@@ -1822,6 +1822,7 @@ group "default" {
     "oracle-web-listener-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
+    "orangehrm-plugincontroller-lfi-mock",
     "orbis-cms-mock",
     "orientdb-default-creds-mock",
     "orion-4493-mock",
@@ -19337,6 +19338,15 @@ target "orange-livebox-mock" {
   context    = "../docker/orange-livebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orange-livebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orangehrm-plugincontroller-lfi-mock" {
+  name       = "orangehrm-plugincontroller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orangehrm-plugincontroller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orangehrm-plugincontroller-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
