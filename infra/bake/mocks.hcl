@@ -2060,6 +2060,7 @@ group "default" {
     "phlymail-lite-mock",
     "phorum-4561-mock",
     "photopost-mock",
+    "photosmash-action-xss-mock",
     "php-17082-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
@@ -21761,6 +21762,15 @@ target "photopost-mock" {
   context    = "../docker/photopost-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/photopost-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "photosmash-action-xss-mock" {
+  name       = "photosmash-action-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/photosmash-action-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/photosmash-action-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
