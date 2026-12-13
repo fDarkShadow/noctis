@@ -1,7 +1,7 @@
 # Apache HTTP Server mod_perl /perl-status accessible (no CVE)
 #
 # The mod_perl status handler at /perl-status is reachable by anyone and shows
-# the Apache2::Status page of mod_perl (Perl version, loaded modules, environment).
+# the mod_perl Apache2::Status page.
 #
 # Detection (benign, read-only): GET /perl-status must answer 200 with
 # "<title>Apache2::Status" or "Embedded Perl version ... for ... Apache". QoD 75.
@@ -65,7 +65,7 @@ steps:
   - id: page-content
     action: match
     source: page_r.body
-    pattern: "(?m)(^\\s*<title>Apache2::Status[^<]+</title>|Embedded Perl version.+for.+Apache)"
+    pattern: "<title>Apache2::Status[^<]*</title>|Embedded Perl version.+for.+Apache"
     condition: 'page_r.status == 200'
     on_match:
       set_vars:
@@ -85,7 +85,7 @@ steps:
   - id: control-content
     action: match
     source: ctrl_r.body
-    pattern: "(?m)(^\\s*<title>Apache2::Status[^<]+</title>|Embedded Perl version.+for.+Apache)"
+    pattern: "<title>Apache2::Status[^<]*</title>|Embedded Perl version.+for.+Apache"
     condition: 'hit && ctrl_r.status != 0'
     on_match:
       set_vars:
@@ -105,7 +105,7 @@ steps:
     on_match:
       finding:
         title: "Apache HTTP Server mod_perl /perl-status accessible"
-        description: "An unauthenticated request for /perl-status returned the Apache2::Status page of mod_perl (Perl version, loaded modules, environment), while a request for an absent path with the same prefix did not."
+        description: "An unauthenticated request for /perl-status returned content carrying the mod_perl Apache2::Status markers, while a request for an absent path with the same prefix did not."
         remediation: "Restrict the mod_perl /perl-status handler to administrators or remove the Apache2::Status handler configuration."
         confidence_delta: 0.55
         qod: 75
