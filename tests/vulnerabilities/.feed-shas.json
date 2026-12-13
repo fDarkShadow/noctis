@@ -3348,6 +3348,7 @@
   "zte-zxv10/CVE-2014-0329.yaml": "0b0adf96ed852a4331b5982662147553a1060a0fa4b434258d8601434cb42a68",
   "zte-zxv10/w300-rom0-wan-password-disclosure.yaml": "6131b625eefc73c3344cf211ad45e45bc6aa86aeb3910c72f1f42ca1be11b61f",
   "zycoo-ip-phone-system/zycoo-ip-phone-system-rce.yaml": "c9b90f5058f8157517bb6e4d35417eda11fa67629e867f365e7ed6b521e19a62",
+  "zywall-usg/zywall-usg-export-cgi-config-disclosure.yaml": "bd0b85585cdfd9de85b4ec94a1ec6a3b9304e94e6bf274c1bf4bc4ed5a33a554",
   "zyxel/CVE-1999-0571.yaml": "ec4c18c3d4090e088f13928fcb0d1e56ec73e5fc64fef70d8a5738790260b919",
   "zyxel/CVE-2016-10401.yaml": "3eb2694f6441bcbf167671f82d918f1f3458b7a20c66d655d3a0c77f3f83a91a",
   "zyxel/CVE-2020-9054.yaml": "5385d0168d7e4eec7bc85b39170f61fca5d518273e53344f112de65c347ce699",

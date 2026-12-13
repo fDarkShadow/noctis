@@ -1,0 +1,109 @@
+# ZyWALL USG export-cgi configuration download without authentication (no CVE)
+#
+# The web interface of several ZyWALL USG firewalls serves its startup configuration file to anybody who asks for
+# /cgi-bin/export-cgi/images/?category=config&arg0=startup-config.conf, without a login. The file holds the interface
+# layout and the account list with password material of the device.
+#
+# Detection (read-only, QoD 75): the home page must carry "<title>ZyWALL USG"; GET the export URL must answer 200 with
+# "model: ZyWALL USG" in the body and at least one of "password", "interface", "user-type admin". Control: the same
+# export request for a random absent configuration name must not return "model: ZyWALL USG" (rules out pages that
+# print the same text for every request). The configuration content is never stored or reported, only a marker.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_zywall_usg_47707.nasl (GPL-2.0-only).
+# Improvement over the NVT: the absent-name control.
+uid: 2d9f6a41-b738-4c05-9e12-a85c70e3f6b9
+name: "ZyWALL USG export-cgi configuration disclosure"
+description: |
+  Detects a ZyWALL USG firewall that serves its startup configuration file through /cgi-bin/export-cgi without
+  authentication.
+
+  The check recognises the product from the title of its home page, then requests the export URL for
+  startup-config.conf and reports the device when the reply is a ZyWALL USG configuration (model line plus interface,
+  password or admin account entries), while a request for a random absent configuration name does not return a
+  configuration. The file content is never stored or reported.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [zywall, zyxel, firewall, config-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+
+  - id: init-exp
+    action: set_var
+    var_name: exp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: export
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/export-cgi/images/?category=config&arg0=startup-config.conf"
+    condition: 'home.status == 200 && type_of(home.body) == "string" && stridx(home.body, "<title>ZyWALL USG") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: exp
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/export-cgi/images/?category=config&arg0={{q.name}}.conf"
+    condition: "exp.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let eb = if type_of(exp.body) == "string" { exp.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let cfg = |b| b.contains("model: ZyWALL USG") && (b.contains("password") || b.contains("interface") || b.contains("user-type admin"));
+      exp.status == 200 && ctl.status > 0 && cfg.call(eb) && !cb.contains("model: ZyWALL USG")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "ZyWALL USG configuration file disclosed without authentication"
+        description: "GET /cgi-bin/export-cgi/images/?category=config&arg0=startup-config.conf on port {{port}} returned a ZyWALL USG configuration without any login, while a request for an absent configuration name did not: the device configuration, including account entries, can be downloaded by anyone."
+        remediation: "Update the ZyWALL firmware to a release that requires authentication for export-cgi, and restrict the management interface to trusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "export-cgi returned a ZyWALL USG configuration (model line and interface/password/admin entries) on port {{port}} without authentication; an absent name did not"
