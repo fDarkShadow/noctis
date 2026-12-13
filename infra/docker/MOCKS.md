@@ -6058,6 +6058,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpbugtracker-bug-sqli-mock
 - phpbugtracker/phpbugtracker-bug-vote-bugid-sqli
 
+## phpbugtracker-query-form-xss-mock
+- phpbugtracker/phpbugtracker-query-form-xss
+
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
 

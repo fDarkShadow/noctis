@@ -1958,6 +1958,7 @@ group "default" {
     "phpbb-fetch-all-mock",
     "phpbb-mypage-mock",
     "phpbugtracker-bug-sqli-mock",
+    "phpbugtracker-query-form-xss-mock",
     "phpcdb-mock",
     "phpcms-mock",
     "phpcommunity2-mock",
@@ -20568,6 +20569,15 @@ target "phpbugtracker-bug-sqli-mock" {
   context    = "../docker/phpbugtracker-bug-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpbugtracker-bug-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpbugtracker-query-form-xss-mock" {
+  name       = "phpbugtracker-query-form-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpbugtracker-query-form-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpbugtracker-query-form-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
