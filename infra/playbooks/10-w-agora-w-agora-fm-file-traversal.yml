@@ -1,0 +1,10 @@
+---
+- name: "w-agora-fm-file-traversal — W-Agora fm traversal"
+  hosts: w_agora_fm_file_traversal
+  gather_facts: false
+  vars:
+    cve_id: "w-agora-fm-file-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/w-agora/w-agora-fm-file-traversal.yaml"
+  roles:
+    - common_docker
