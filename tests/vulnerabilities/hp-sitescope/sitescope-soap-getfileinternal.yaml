@@ -1,0 +1,73 @@
+# HP SiteScope — unauthenticated SOAP API getFileInternal (APISiteScopeImpl)
+#
+# Source: Greenbone/OpenVAS NASL 2017/gb_hp_sitescope_mult_vuln.nasl (OID 1.3.6.1.4.1.25623.1.0.106881, GPL-2.0-only).
+# The NASL first POSTs a getFileInternal SOAP call with nil arguments to <dir>/services/APISiteScopeImpl and
+# only continues when the reply carries <ns3:hostname xmlns:ns3="http://xml.apache.org/axis/">; the file-read
+# stage that follows is truncated in the source excerpt of the issue and is not reproduced. This feed keeps the
+# first stage, which already proves that the SOAP API answers without authentication: a fixed release rejects
+# the call before the Axis fault detail names the host. QoD 70 (exposure of the vulnerable API, nothing read).
+uid: d4352a4e-ef80-4677-96be-802a49888097
+name: "HP SiteScope SOAP API getFileInternal reachable without authentication"
+description: |
+  HP SiteScope exposes Apache Axis SOAP services under /SiteScope/services/. In vulnerable releases the
+  APISiteScopeImpl service accepts calls without authentication, including getFileInternal, which the
+  product uses to read files. The check POSTs a getFileInternal call with nil arguments to
+  /SiteScope/services/APISiteScopeImpl and to /services/APISiteScopeImpl and reports the host when the
+  Axis fault that comes back names the SiteScope host (ns3:hostname), which only happens when the call was
+  processed without a login. No file is requested and nothing is written on the target.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [hp, sitescope, soap, axis, unauthenticated]
+services: [http, https, http-proxy]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/55269"
+  # Greenbone/OpenVAS NASL: 2017/gb_hp_sitescope_mult_vuln.nasl
+
+steps:
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: sitescope_dir
+      over: ["/SiteScope", ""]
+
+  - id: get-file
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{sitescope_dir}}/services/APISiteScopeImpl"
+    headers:
+      SOAPAction: '""'
+      Content-Type: "text/xml; charset=UTF-8"
+    body: "<?xml version='1.0' encoding='UTF-8'?>\r\n<wsns0:Envelope\r\nxmlns:wsns1='http://www.w3.org/2001/XMLSchema-instance'\r\nxmlns:xsd='http://www.w3.org/2001/XMLSchema'\r\nxmlns:wsns0='http://schemas.xmlsoap.org/soap/envelope/'\r\n>\r\n<wsns0:Body\r\nwsns0:encodingStyle='http://schemas.xmlsoap.org/soap/encoding/'\r\n>\r\n<impl:getFileInternal\r\nxmlns:impl='http://Api.freshtech.COM'\r\n>\r\n<in0\r\nxsi:nil='true'\r\nxsi:type='xsd:string'\r\nxmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'\r\n></in0>\r\n<in1\r\nxsi:nil='true'\r\nxsi:type='xsd:string'\r\nxmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'\r\n></in1>\r\n</impl:getFileInternal>\r\n</wsns0:Body>\r\n</wsns0:Envelope>"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: resp
+
+  - id: extract
+    action: script
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let m = eregmatch("<ns3:hostname xmlns:ns3=\"http://xml.apache.org/axis/\">([^<]+)", b);
+      if m.len() > 1 && m[1].len() > 0 { "SOAP call answered, host " + m[1] } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "SOAP call answered"
+    on_match:
+      finding:
+        title: "HP SiteScope SOAP API getFileInternal reachable without authentication"
+        description: "The SOAP call getFileInternal on {{sitescope_dir}}/services/APISiteScopeImpl was processed without authentication: the Axis fault names the SiteScope host. Such releases let anyone reach the file-handling operations of the SOAP API."
+        remediation: "Upgrade HP SiteScope to a release that requires authentication for its SOAP API and restrict network access to the SiteScope web interface."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST {{sitescope_dir}}/services/APISiteScopeImpl getFileInternal: {{hit}}"
+      stop: true
