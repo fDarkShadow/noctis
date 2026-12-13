@@ -3257,6 +3257,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
 
+## ip-power-9258-iocontrol-unauth-mock
+- ip-power/ip-power-9258-iocontrol-unauth
+
 ## ip-video-camera-server-mock
 - ip-video-camera-server/default-credentials
 
