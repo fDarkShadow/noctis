@@ -413,6 +413,7 @@ group "default" {
     "crushftp-31161-mock",
     "crushftp-mock",
     "cruxcms-2717-mock",
+    "cruxcms-template-lfi-mock",
     "cruxpa-mock",
     "cs-whois-lookup-mock",
     "cslu-mock",
@@ -564,6 +565,7 @@ group "default" {
     "dotnetnuke-4514-mock",
     "dotnetnuke-4649-mock",
     "dotnetnuke-5117-mock",
+    "dotnetnuke-ajaxfbs-mock",
     "dotnetnuke-mock",
     "dotproject-3729-mock",
     "dotproject-3886-mock",
@@ -612,6 +614,7 @@ group "default" {
     "efront-mock",
     "eftp-mock",
     "egroupware-mock",
+    "ehcp-applyforaccount-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
@@ -6202,6 +6205,15 @@ target "cruxcms-2717-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cruxcms-template-lfi-mock" {
+  name       = "cruxcms-template-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cruxcms-template-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cruxcms-template-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cruxpa-mock" {
   name       = "cruxpa-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7558,6 +7570,15 @@ target "dotnetnuke-5117-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dotnetnuke-ajaxfbs-mock" {
+  name       = "dotnetnuke-ajaxfbs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dotnetnuke-ajaxfbs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dotnetnuke-ajaxfbs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dotnetnuke-mock" {
   name       = "dotnetnuke-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7984,6 +8005,15 @@ target "egroupware-mock" {
   context    = "../docker/egroupware-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/egroupware-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ehcp-applyforaccount-mock" {
+  name       = "ehcp-applyforaccount-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ehcp-applyforaccount-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ehcp-applyforaccount-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
