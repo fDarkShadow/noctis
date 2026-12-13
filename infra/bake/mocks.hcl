@@ -1248,6 +1248,7 @@ group "default" {
     "magicinfo-mock",
     "magmi-mock",
     "magnolia-4621-mock",
+    "maian-gallery-mock",
     "mailenable-0389-mock",
     "mailgust-mock",
     "mailreader-mock",
@@ -13901,6 +13902,15 @@ target "magnolia-4621-mock" {
   context    = "../docker/magnolia-4621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magnolia-4621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "maian-gallery-mock" {
+  name       = "maian-gallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maian-gallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maian-gallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
