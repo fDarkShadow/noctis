@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dahua web login mock (POST /RPC2_Login, global.login two-step exchange).
 
-DAHUA_MODE: vuln (admin/admin and admin/000000 accepted, Default MD5 digest) |
+DAHUA_MODE: vuln (admin/admin and admin/000000 accepted, or the passwords of DAHUA_DEFAULTS, Default MD5 digest) |
 vuln_basic (same accounts, Basic = base64(user:password)) |
 patched (the default passwords are refused) | blanket (honeypot: every login accepted) |
 other (not a Dahua device: 404)
@@ -18,7 +18,7 @@ MODE = os.environ.get("DAHUA_MODE", "patched")
 REALM = "Login to NOCTISDVR"
 RANDOM = "1948372650"
 SESSION = 2418335
-DEFAULTS = ("admin", "000000")
+DEFAULTS = tuple(os.environ.get("DAHUA_DEFAULTS", "admin,000000").split(","))
 
 
 def md5u(s):
