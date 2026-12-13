@@ -1,0 +1,100 @@
+# PageSpeed modules (mod_pagespeed / ngx_pagespeed) — admin pages reachable without restriction
+#
+# The PageSpeed modules serve statistics, message and console pages (the "Pagespeed Admin" pages) that are meant to be
+# limited to trusted addresses. When the web server does not restrict them, anybody can read them.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests):
+#   1. Control: GET /<random> must NOT carry the "Pagespeed Admin" marker, so a server that returns the same page for
+#      every path is discarded; an unanswered control withholds the finding.
+#   2. GET each of /ngx_pagespeed_statistics, /ngx_pagespeed_global_statistics, /ngx_pagespeed_message,
+#      /mod_pagespeed_statistics, /mod_pagespeed_global_statistics, /mod_pagespeed_message, /pagespeed_console,
+#      /pagespeed_admin/ and /pagespeed_global_admin/: a 200 reply carrying <b>Pagespeed Admin</b> is the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/sw_pagespeed_pages.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-path control and the 200 status requirement; the finding names the page that answered.
+uid: d2a3ad63-12cc-4c35-a0ed-ab1393b0bee0
+name: "PageSpeed module admin pages accessible"
+description: |
+  Detects PageSpeed modules (mod_pagespeed and ngx_pagespeed) whose admin pages are reachable without restriction.
+
+  The test requests a random path as a control, then the statistics, message, console and admin pages of the modules.
+  The finding is reported when one of them answers 200 with the "Pagespeed Admin" heading and the random path does
+  not. Only read-only GET requests are sent and nothing from the pages is recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [pagespeed, mod_pagespeed, ngx_pagespeed, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL 2016/sw_pagespeed_pages.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{g.w}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: init-ok
+    action: set_var
+    var_name: ctl_ok
+    var_value: false
+
+  - id: ctl-check
+    action: script
+    store_as: ctl_ok
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      ctl.status > 0 && stridx(b, "<b>Pagespeed Admin</b>") < 0
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: p
+      over: ["/ngx_pagespeed_statistics", "/ngx_pagespeed_global_statistics", "/ngx_pagespeed_message", "/mod_pagespeed_statistics", "/mod_pagespeed_global_statistics", "/mod_pagespeed_message", "/pagespeed_console", "/pagespeed_admin/", "/pagespeed_global_admin/"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{p}}"
+    condition: "ctl_ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: report
+    action: match
+    source: page.body
+    pattern: "<b>Pagespeed Admin</b>"
+    condition: 'ctl_ok && page.status == 200'
+    on_match:
+      finding:
+        title: "PageSpeed module admin pages accessible"
+        description: "{{p}} answered 200 with the Pagespeed Admin heading, while a random path did not: the admin pages of mod_pagespeed or ngx_pagespeed are not restricted and expose statistics, messages and the console to any visitor."
+        remediation: "Restrict the PageSpeed admin and statistics locations to trusted addresses in the web server configuration, or disable them."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{p}} on port {{port}} returned a page with the Pagespeed Admin heading; a random path did not"
+      stop: true
