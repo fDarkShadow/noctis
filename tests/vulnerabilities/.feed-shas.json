@@ -770,6 +770,7 @@
   "garrettcom/garrettcom-getsysteminformation-auth-bypass.yaml": "eb6e938dbc84111642663a9b9cda142ead7ab36aeb202b4990df9d95d7f298e5",
   "gate-one/CVE-2020-35736.yaml": "01f53e430ac916b80221a3f07246e70e319c7566a431a28832af0e834209fa44",
   "gcards/CVE-2006-1346.yaml": "c262f3e77edec241829afa6e43246e498f877d3baf9d86e8ed4383f480529685",
+  "gdl/gdl-download-id-sqli.yaml": "6dfc729dc2a6095523317c38e1595765619efd0520da29e6c615619f6df9e451",
   "ge-cimplicity/CVE-2013-0653.yaml": "1c163ffce24bb56967a7e3eb8bf1b0843dd5c495aefd861240c231d75e675322",
   "geccbblite/CVE-2009-4649.yaml": "3f243f30175d5a938d0a73b58a49fed3ec326efa2297cbe146826e84cd65b14e",
   "geeklog/CVE-2013-1470.yaml": "b69276756bbe96ce4ff451e3993745ecb5e7821a4a4285206ec7a11a0839e153",
