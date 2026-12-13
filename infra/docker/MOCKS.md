@@ -3816,6 +3816,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jamwiki-5054-mock
 - jamwiki/CVE-2010-5054
 
+## jaow-add-ons-mock
+- jaow/jaow-add-ons-xss
+
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce

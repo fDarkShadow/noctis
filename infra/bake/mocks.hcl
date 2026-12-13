@@ -1229,6 +1229,7 @@ group "default" {
     "jamon-6235-mock",
     "jamwiki-1983-mock",
     "jamwiki-5054-mock",
+    "jaow-add-ons-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
@@ -14360,6 +14361,15 @@ target "jamwiki-5054-mock" {
   context    = "../docker/jamwiki-5054-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jamwiki-5054-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jaow-add-ons-mock" {
+  name       = "jaow-add-ons-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jaow-add-ons-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jaow-add-ons-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
