@@ -1637,6 +1637,7 @@ group "default" {
     "php-fusion-6043-mock",
     "php-fusion-mock",
     "php-inventory-mock",
+    "php-link-directory-sbcat-sqli-mock",
     "php-microcms-3481-mock",
     "php-microcms-mock",
     "php-nuke-1481-mock",
@@ -17191,6 +17192,15 @@ target "php-inventory-mock" {
   context    = "../docker/php-inventory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-inventory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-link-directory-sbcat-sqli-mock" {
+  name       = "php-link-directory-sbcat-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-link-directory-sbcat-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-link-directory-sbcat-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
