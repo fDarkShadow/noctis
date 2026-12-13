@@ -386,6 +386,7 @@ group "default" {
     "contec-smart-home-mock",
     "contenido-9433-mock",
     "coppermine-4693-mock",
+    "copyscape-sqli-mock",
     "corehttp-mock",
     "cotonti-mock",
     "coturn-mock",
@@ -5931,6 +5932,15 @@ target "coppermine-4693-mock" {
   context    = "../docker/coppermine-4693-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coppermine-4693-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "copyscape-sqli-mock" {
+  name       = "copyscape-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/copyscape-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/copyscape-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
