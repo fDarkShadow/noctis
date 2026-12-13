@@ -280,6 +280,7 @@ group "default" {
     "brickcom-camera-mock",
     "broadlight-gateway-getconf-mock",
     "brother-1056-mock",
+    "brother-48050-mock",
     "brother-debut-mock",
     "brother-mock",
     "brother-telnet-mock",
@@ -5516,6 +5517,15 @@ target "brother-1056-mock" {
   context    = "../docker/brother-1056-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/brother-1056-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "brother-48050-mock" {
+  name       = "brother-48050-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brother-48050-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brother-48050-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -872,6 +872,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
+## brother-48050-mock
+- brother/hl-5370dw-panel-auth-bypass
+
 ## brother-debut-mock
 - brother/debut-httpd-dos
 
