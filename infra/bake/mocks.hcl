@@ -230,6 +230,7 @@ group "default" {
     "belkin-mock",
     "belkin-n150-webproc-mock",
     "berta-cms-mock",
+    "betsy-ress-page-lfi-mock",
     "beward-fileread-mock",
     "beward-ip-camera-default-credentials-mock",
     "beward-mock",
@@ -5047,6 +5048,15 @@ target "berta-cms-mock" {
   context    = "../docker/berta-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/berta-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "betsy-ress-page-lfi-mock" {
+  name       = "betsy-ress-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/betsy-ress-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/betsy-ress-page-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
