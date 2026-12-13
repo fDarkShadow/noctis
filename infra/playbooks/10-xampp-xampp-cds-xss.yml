@@ -1,0 +1,10 @@
+---
+- name: "xampp-cds-xss — XAMPP cds.php reflected cross-site scripting"
+  hosts: xampp_cds_xss
+  gather_facts: false
+  vars:
+    cve_id: "xampp-cds-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xampp/xampp-cds-xss.yaml"
+  roles:
+    - common_docker

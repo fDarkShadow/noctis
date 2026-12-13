@@ -1,0 +1,91 @@
+# XAMPP cds.php path-information reflected cross-site scripting (no CVE)
+#
+# cds.php of the XAMPP demo pages (XAMPP before 1.7.7) prints the path information of the request into the page
+# without escaping it, so a value that closes the attribute can add an event handler.
+#
+# Detection (QoD 75, read-only): under /xampp and the web root,
+# GET /cds.php/<random>'onmouseover=alert(document.cookie)> must return 200 with the suffix unescaped, while the
+# same suffix on a random script of the same directory must not return it (a server that echoes any URL is not
+# reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_xampp_mult_xss_vuln.nasl (GPL-2.0-only);
+# improvements: a random token in the path and a control request on an absent script.
+uid: e3a08d45-4ee6-48ce-bd8a-bee8e5b0d016
+name: "XAMPP cds.php reflected cross-site scripting"
+description: |
+  The XAMPP demo page cds.php (XAMPP before 1.7.7) reflects the path information of the request
+  into the page without escaping it, which allows cross-site scripting.
+
+  This check requests cds.php under /xampp and the web root with an onmouseover handler preceded by a random
+  token appended to the path. The issue is reported when the reply returns the suffix with its quote and angle bracket unescaped, while a control
+  request to a random script of the same directory with the same suffix does not return it. Nothing is
+  written to the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [xampp, xss, cds]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: m + "'onmouseover=alert(document.cookie)>", enc: m + "%27onmouseover=alert(document.cookie)%3E", ctl: "/" + m + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["/xampp", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{base}}/cds.php/{{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}/{{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 200 && type_of(resp.body) == \"string\" && stridx(resp.body, sc.tag) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "XAMPP cds.php reflected cross-site scripting"
+        description: "A request to cds.php with an onmouseover handler appended to the path returned it with its quote and angle bracket unescaped: the path information is reflected and the page is open to cross-site scripting."
+        remediation: "Update XAMPP to a release 1.7.7 or later or remove the demo pages (cds.php) from the web root."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/cds.php/token'onmouseover=alert(document.cookie)> reflected the suffix unescaped"
+      stop: true

@@ -2337,6 +2337,7 @@ group "default" {
     "redis-mock",
     "redis-wannamine-mock",
     "refbase-mock",
+    "register-plus-redux-xss-mock",
     "regresshion-mock",
     "remotenc-4202-mock",
     "reolink-ip-camera-default-credentials-mock",
@@ -3093,6 +3094,7 @@ group "default" {
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
+    "wordpress-tagninja-mock",
     "wordpress-themes-xss-mock",
     "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
@@ -3225,6 +3227,7 @@ group "default" {
     "x11-mock",
     "x3cms-5255-mock",
     "xampp-2586-mock",
+    "xampp-cds-mock",
     "xampp-phonebook-mock",
     "xampp-webdav-mock",
     "xataface-48552-mock",
@@ -24248,6 +24251,15 @@ target "refbase-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "register-plus-redux-xss-mock" {
+  name       = "register-plus-redux-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/register-plus-redux-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/register-plus-redux-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "regresshion-mock" {
   name       = "regresshion-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31016,6 +31028,15 @@ target "wordpress-store-locator-plus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-tagninja-mock" {
+  name       = "wordpress-tagninja-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-tagninja-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-tagninja-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-themes-xss-mock" {
   name       = "wordpress-themes-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -32199,6 +32220,15 @@ target "xampp-2586-mock" {
   context    = "../docker/xampp-2586-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xampp-2586-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xampp-cds-mock" {
+  name       = "xampp-cds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xampp-cds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xampp-cds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
