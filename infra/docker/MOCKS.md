@@ -679,6 +679,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigip-5902-mock
 - bigip/CVE-2020-5902
 
+## bigip-default-credentials-mock
+- bigip/bigip-default-credentials
+
 ## bigip-mock
 - bigip/CVE-2022-1388
 
@@ -923,6 +926,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## celerbb-mock
 - celerbb/CVE-2009-0711
+
+## centreon-login-injection-mock
+- centreon/centreon-login-useralias-command-injection
 
 ## centreon-mock
 - centreon/CVE-2014-3828
@@ -2300,6 +2306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flir-camera-mock
 - flir-cameras/api-xml-file-read
+
+## flussonic-traversal-lfi-mock
+- flussonic/flussonic-media-server-path-traversal
 
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
@@ -4340,6 +4349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-mytabs-mock
 - mybb/mytabs-tab-sqli
 
+## mybb-sid-sqli-mock
+- mybb/mybb-search-sid-sql-injection
+
 ## mybloggie-mock
 - mybloggie/CVE-2005-1500
 
@@ -4568,6 +4580,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
+
+## netsynt-crd-telnet-mock
+- netsynt/crd-telnet-default-password
 
 ## nette-mock
 - nette/CVE-2020-15227
@@ -7762,6 +7777,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
 
+## wordpress-levelfour-storefront-mock
+- wordpress/wordpress-levelfour-storefront-backup-sqli
+
 ## wordpress-nmedia-uploader-53132-mock
 - wordpress/nmedia-uploader-upload-version
 
@@ -7899,6 +7917,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-easypost-4524-mock
 - wordpress/CVE-2014-4524
+
+## wp-ezpz-backup-mock
+- wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
 
 ## wp-fancybox-1494-mock
 - wordpress/CVE-2015-1494
