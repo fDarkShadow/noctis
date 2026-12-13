@@ -7954,6 +7954,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
+## thomson-cablehome-snmp-mock
+- thomson-cablehome/thomson-cablehome-snmp-credential-disclosure
+
 ## thomson-twg-mock
 - thomson-twg/thomson-twg850-gatewaysettings
 
