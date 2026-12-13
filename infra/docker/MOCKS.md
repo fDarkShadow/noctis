@@ -894,6 +894,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-unity-express-mock
 - cisco-unity-express/CVE-2013-1114
+- cisco-unity-express/CVE-2013-1120
 
 ## cisco-vg248-telnet-mock
 - cisco-vg248/vg248-telnet-no-password
