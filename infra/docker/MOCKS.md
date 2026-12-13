@@ -5518,6 +5518,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpvidz-mock
 - phpvidz/phpvidz-init-inc-credentials-disclosure
 
+## phpvms-popupnews-sqli-mock
+- phpvms/phpvms-popupnewsitem-sql-injection
+
 ## phpwebgallery-mock
 - phpwebgallery/CVE-2008-4591
 - phpwebgallery/CVE-2008-4702
