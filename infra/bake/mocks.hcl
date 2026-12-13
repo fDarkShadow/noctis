@@ -123,6 +123,7 @@ group "default" {
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
     "apache-mod-negotiation-multiviews-disclosure-mock",
+    "apache-mod-perl-status-exposed-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-server-info-mock",
@@ -4283,6 +4284,15 @@ target "apache-mod-negotiation-multiviews-disclosure-mock" {
   context    = "../docker/apache-mod-negotiation-multiviews-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-mod-negotiation-multiviews-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-mod-perl-status-exposed-mock" {
+  name       = "apache-mod-perl-status-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-mod-perl-status-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-mod-perl-status-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

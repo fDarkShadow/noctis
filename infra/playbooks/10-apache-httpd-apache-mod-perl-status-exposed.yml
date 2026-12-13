@@ -1,0 +1,10 @@
+---
+- name: "apache-mod-perl-status-exposed — Apache HTTP Server mod_perl /perl-status accessible"
+  hosts: apache_mod_perl_status_exposed
+  gather_facts: false
+  vars:
+    cve_id: "apache-mod-perl-status-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/apache-httpd/apache-mod-perl-status-exposed.yaml"
+  roles:
+    - common_docker

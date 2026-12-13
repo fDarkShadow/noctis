@@ -381,6 +381,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-mod-negotiation-multiviews-disclosure-mock
 - apache-httpd/apache-mod-negotiation-multiviews-disclosure
 
+## apache-mod-perl-status-exposed-mock
+- apache-httpd/apache-mod-perl-status-exposed
+
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
