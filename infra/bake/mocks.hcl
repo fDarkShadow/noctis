@@ -1555,6 +1555,7 @@ group "default" {
     "php-nuke-2001-1032-mock",
     "php-nuke-2032-mock",
     "php-nuke-mock",
+    "php-petition-sqli-mock",
     "php-ping-mock",
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
@@ -16348,6 +16349,15 @@ target "php-nuke-mock" {
   context    = "../docker/php-nuke-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-nuke-mock:${variant}"]
+}
+
+target "php-petition-sqli-mock" {
+  name       = "php-petition-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-petition-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-petition-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "php-ping-mock" {
