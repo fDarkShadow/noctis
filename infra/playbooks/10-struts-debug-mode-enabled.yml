@@ -1,0 +1,10 @@
+---
+- name: "debug-mode-enabled — Apache Struts debug mode enabled"
+  hosts: struts_debug
+  gather_facts: false
+  vars:
+    cve_id: "debug-mode-enabled"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/struts/debug-mode-enabled.yaml"
+  roles:
+    - common_docker
