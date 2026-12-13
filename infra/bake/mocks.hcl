@@ -2017,6 +2017,7 @@ group "default" {
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
+    "pandora-fms-search-xss-mock",
     "pandora-mock",
     "panos-0108-mock",
     "panos-15944-mock",
@@ -21361,6 +21362,15 @@ target "pandora-fms-mock" {
   context    = "../docker/pandora-fms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pandora-fms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pandora-fms-search-xss-mock" {
+  name       = "pandora-fms-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pandora-fms-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pandora-fms-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

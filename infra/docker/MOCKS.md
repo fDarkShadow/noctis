@@ -6231,6 +6231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pandora-fms-mock
 - pandora-fms/CVE-2010-4278
 
+## pandora-fms-search-xss-mock
+- pandora-fms/pandora-fms-estado-agente-search-xss
+
 ## pandora-mock
 - pandora-fms/CVE-2014-125115
 
