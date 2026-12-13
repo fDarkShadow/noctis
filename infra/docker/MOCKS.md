@@ -697,6 +697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bloggeruniverse-mock
 - bloggeruniverse/CVE-2009-5090
 
+## bluadmin-sqli-mock
+- bluadmin/get-flash-info-ver-sqli
+
 ## bluedragon-5370-mock
 - bluedragon/CVE-2014-5370
 
