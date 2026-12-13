@@ -1568,6 +1568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cucm-mock
 - cucm/CVE-2026-20230
 
+## cultbooking-lang-lfi-mock
+- cultbooking/cultbooking-lang-lfi
+
 ## cuppa-cms-mock
 - cuppa-cms/cuppa-cms-alertconfigfield-file-inclusion
 
@@ -4206,6 +4209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## logsign-mock
 - logsign/logsign-log-browser-command-injection
+
+## lokomedia-downlot-mock
+- lokomedia/lokomedia-downlot-file-download
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009

@@ -1,0 +1,10 @@
+---
+- name: "cultbooking-lang-lfi — CultBooking lang LFI"
+  hosts: cultbooking_lang_lfi
+  gather_facts: false
+  vars:
+    cve_id: "cultbooking-lang-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cultbooking/cultbooking-lang-lfi.yaml"
+  roles:
+    - common_docker

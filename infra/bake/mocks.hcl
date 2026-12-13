@@ -506,6 +506,7 @@ group "default" {
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
+    "cultbooking-lang-lfi-mock",
     "cuppa-cms-mock",
     "cups-1748-mock",
     "cups-2856-mock",
@@ -1355,6 +1356,7 @@ group "default" {
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
+    "lokomedia-downlot-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -7554,6 +7556,15 @@ target "cucm-mock" {
   context    = "../docker/cucm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cucm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cultbooking-lang-lfi-mock" {
+  name       = "cultbooking-lang-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cultbooking-lang-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cultbooking-lang-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15151,6 +15162,15 @@ target "logsign-mock" {
   context    = "../docker/logsign-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logsign-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lokomedia-downlot-mock" {
+  name       = "lokomedia-downlot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lokomedia-downlot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lokomedia-downlot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
