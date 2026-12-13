@@ -4,7 +4,7 @@
 #
 # Detection (benign, read-only), for each usual folder (web root, /xboard, /xBoard):
 #   1. GET <dir>/main.php must answer 200 and carry ">xBoard<".
-#   GET <dir>/view.php?post=<14 x ../>etc/passwd%00 (windows/win.ini when no passwd
+#   2. GET <dir>/view.php?post=<14 x ../>etc/passwd%00 (windows/win.ini when no passwd
 #   line comes back). The content of the file in the reply confirms the
 #   inclusion. QoD 75.
 #
@@ -213,7 +213,7 @@ steps:
     on_match:
       finding:
         title: "xBoard view.php post parameter local file inclusion"
-        description: "An unauthenticated request to xBoard with the post parameter made of a ../ sequence ending in etc/passwd returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw includes any other file the web server user can read, and runs the PHP code of any included file."
+        description: "An unauthenticated request to xBoard with the post parameter made of a ../ sequence ending in etc/passwd returned the content of /etc/passwd, while the same request for an absent file did not. The same flaw includes any other file the web server user can read."
         remediation: "Update or remove xBoard: make the post parameter accept only a fixed list of names, never pass request input to include or file functions, and run PHP 5.3.4 or later, which no longer cuts paths at a NUL byte."
         confidence_delta: 0.55
         qod: 75
@@ -228,7 +228,7 @@ steps:
     on_match:
       finding:
         title: "xBoard view.php post parameter local file inclusion"
-        description: "An unauthenticated request to xBoard with the post parameter made of a ../ sequence ending in windows/win.ini returned the content of win.ini, while the same request for an absent file did not. The same flaw includes any other file the web server user can read, and runs the PHP code of any included file."
+        description: "An unauthenticated request to xBoard with the post parameter made of a ../ sequence ending in windows/win.ini returned the content of win.ini, while the same request for an absent file did not. The same flaw includes any other file the web server user can read."
         remediation: "Update or remove xBoard: make the post parameter accept only a fixed list of names, never pass request input to include or file functions, and run PHP 5.3.4 or later, which no longer cuts paths at a NUL byte."
         confidence_delta: 0.55
         qod: 75
