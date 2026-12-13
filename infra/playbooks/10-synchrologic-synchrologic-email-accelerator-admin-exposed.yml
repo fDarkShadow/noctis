@@ -1,0 +1,10 @@
+---
+- name: "synchrologic-email-accelerator-admin-exposed — Synchrologic Email Accelerator administration page exposed"
+  hosts: synchrologic_email_accelerator_admin_exposed
+  gather_facts: false
+  vars:
+    cve_id: "synchrologic-email-accelerator-admin-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/synchrologic/synchrologic-email-accelerator-admin-exposed.yaml"
+  roles:
+    - common_docker
