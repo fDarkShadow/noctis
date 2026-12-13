@@ -713,6 +713,7 @@
   "elite-bulletin-board/CVE-2012-5874.yaml": "5e571fbebb45dfe693866385eb73d304cf7441d92ba59c13df2d8c612d40067e",
   "elitecms/CVE-2008-4046.yaml": "3c6565d9130bf632ca719acbf1be0637a0228e1157e8473aff7816171193684b",
   "elog/elog-config-file-disclosure.yaml": "cd30c62399da14945923a4b3328512b4dbdc270902e351a5cd4b5facc637d401",
+  "emby/emby-dir-traversal-linux.yaml": "adabb328c0d9394dc9a3b52753e753d575426870d157bfd84903e600f3659351",
   "emc-cta/CVE-2014-0644.yaml": "e359a725c1de69174f8e906475ad581be1ba21b4a76aa941b885675d0c09c860",
   "emo-realty-manager/CVE-2010-5006.yaml": "7e25dae70c588238d253185bff12f316accaf9bb6030307eeb7ccd25ed4196b9",
   "emule/CVE-2004-1892.yaml": "fb579f843fa996bf44c068c207cae589fd4fad0b7a021a1b0eae3b59a5b649de",

@@ -2087,6 +2087,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elog-mock
 - elog/elog-config-file-disclosure
 
+## emby-traversal-mock
+- emby/emby-dir-traversal-linux
+
 ## emc-cta-mock
 - emc-cta/CVE-2014-0644
 
