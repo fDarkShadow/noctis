@@ -1,0 +1,10 @@
+---
+- name: "wordpress-mailz-wpabspath-lfi — WordPress Mailing List plugin wpabspath local file disclosure"
+  hosts: wordpress_mailz_wpabspath_lfi
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-mailz-wpabspath-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-mailz-wpabspath-lfi.yaml"
+  roles:
+    - common_docker

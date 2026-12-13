@@ -2702,6 +2702,7 @@
   "wordpress/upm-polls-qid-sqli.yaml": "8900c6a8342ee30d63fb342d2bde81c5fb310b72c478d744ba654bd88704853a",
   "wordpress/wordpress-clockstone-upload.yaml": "789163e3b0b1cf4a74bde684cd3da9884c689ecc294ce73a5ec024e34fa60c71",
   "wordpress/wordpress-dzs-videogallery-ajax-xss.yaml": "a44aed5a3cf598f625cbad7c5ef66a4767dd24165c62416728b4371c881037c3",
+  "wordpress/wordpress-mailz-wpabspath-lfi.yaml": "05255e4eb1867a0b6794196b82198ae9e8474610fe4e900350b330faca867eae",
   "wordpress/wordpress-multi-vuln-jul09.yaml": "6f4baf2274c7d6da03438ebf702e496f84bb96bd60de4670b0dcc97e531f701a",
   "wordpress/wordpress-setup-config-xss.yaml": "74426697e934d35ce1e288d09674b2be5ee1862b79840e5121b3c5c50f9a03be",
   "wordpress/wp-rb-agency-forcedownload-file-read.yaml": "af1d109fd8cd56caafe29874b122f1eec82d3708215780899532797147fda92c",
