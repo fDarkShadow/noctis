@@ -7064,6 +7064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qianbo-search-mock
 - qianbo/qianbo-search-xss
 
+## qianbo-search-xss-mock
+- qianbo/qianbo-search-keyword-xss
+
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
@@ -7601,6 +7604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shopplus-mock
 - shopplus/CVE-2001-0992
 
+## shopzilla-search-xss-mock
+- shopzilla/shopzilla-search-xss
+
 ## sicunet-lfi-mock
 - sicunet-access-controller/sicunet-access-controller-file-read
 
@@ -7633,6 +7639,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siestta-mock
 - siestta/CVE-2010-1710
+
+## silex-sitemap-xss-mock
+- silex/silex-sitemap-id-site-xss
 
 ## silex-usb-telnet-mock
 - silex-usb/silex-usb-telnet-default-accounts

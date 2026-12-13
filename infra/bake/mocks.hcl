@@ -2289,6 +2289,7 @@ group "default" {
     "pydio-mock",
     "pyftpd-mock",
     "qianbo-search-mock",
+    "qianbo-search-xss-mock",
     "qlik-sense-mock",
     "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
@@ -2457,6 +2458,7 @@ group "default" {
     "sharp-mx-m850-mock",
     "shellshock-mock",
     "shopplus-mock",
+    "shopzilla-search-xss-mock",
     "sicunet-lfi-mock",
     "siedle-door-controller-mock",
     "sielco-winlog-mock",
@@ -2468,6 +2470,7 @@ group "default" {
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
     "siestta-mock",
+    "silex-sitemap-xss-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
     "silverstream-dirlisting-mock",
@@ -23809,6 +23812,15 @@ target "qianbo-search-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qianbo-search-xss-mock" {
+  name       = "qianbo-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qianbo-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qianbo-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qlik-sense-mock" {
   name       = "qlik-sense-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25310,6 +25322,15 @@ target "shopplus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "shopzilla-search-xss-mock" {
+  name       = "shopzilla-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/shopzilla-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/shopzilla-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sicunet-lfi-mock" {
   name       = "sicunet-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25406,6 +25427,15 @@ target "siestta-mock" {
   context    = "../docker/siestta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siestta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silex-sitemap-xss-mock" {
+  name       = "silex-sitemap-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silex-sitemap-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silex-sitemap-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
