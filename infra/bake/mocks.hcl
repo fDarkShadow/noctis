@@ -3095,6 +3095,7 @@ group "default" {
     "wordpress-asset-manager-52326-mock",
     "wordpress-author-enum-mock",
     "wordpress-avada-2340-mock",
+    "wordpress-bonuspressx-xss-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-clockstone-upload-mock",
@@ -31090,6 +31091,15 @@ target "wordpress-avada-2340-mock" {
   context    = "../docker/wordpress-avada-2340-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-avada-2340-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-bonuspressx-xss-mock" {
+  name       = "wordpress-bonuspressx-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-bonuspressx-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-bonuspressx-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
