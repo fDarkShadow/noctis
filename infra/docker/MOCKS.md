@@ -8452,6 +8452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zerocms-mock
 - zerocms/CVE-2014-4034
 
+## zerocms-union-sqli-mock
+- zerocms/zerocms-article-id-union-sqli
+
 ## zeroshell-12725-mock
 - zeroshell/CVE-2019-12725
 

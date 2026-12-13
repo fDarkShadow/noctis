@@ -2977,6 +2977,7 @@
   "zeroboard/zeroboard-4-1pl4-rfi-xss.yaml": "02e5ab88dc6c0f67a67834b56ad3a4d0aba6a104259f564e46ef45f8d6041502",
   "zeroboard/zeroboard-4-1pl5-multiple-vulnerabilities.yaml": "424741dba382afb111862a7a01412912f5baea5c06909875ef280541fd863108",
   "zerocms/CVE-2014-4034.yaml": "865584b45c5dd45689c9c08da46f919ec90f8f671cefb898f23be99e9743cedb",
+  "zerocms/zerocms-article-id-union-sqli.yaml": "aff70e606399b2e6d6727d3660f92188b887ce60d084e5a61939bf6a99f72551",
   "zeroshell/CVE-2009-0545.yaml": "7b33fe18d41771f36f83f4e6e7319a83587ec3812d64a5b196073145a8bfbc75",
   "zeroshell/CVE-2019-12725.yaml": "306a3ec0b57a7b3389e94e08e0d85cf80753abe7ada587db356dbd68420914ad",
   "zeroshell/zeroshell-kerbynet-render-file-disclosure.yaml": "4923bf891f73ac83ebaae5c39c4dfb2ab067930791d89bd9d230d0a79fd8520b",
