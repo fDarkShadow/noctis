@@ -1,0 +1,10 @@
+---
+- name: "MyBB shutdown_functions variable overwrite remote code execution"
+  hosts: mybb_shutdown_functions
+  gather_facts: false
+  vars:
+    cve_id: "mybb-shutdown-functions-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mybb/mybb-shutdown-functions-rce.yaml"
+  roles:
+    - common_docker

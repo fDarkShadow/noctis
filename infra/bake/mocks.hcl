@@ -186,6 +186,7 @@ group "default" {
     "axis-camera-8256-mock",
     "axis-camera-mock",
     "axis2-mock",
+    "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
     "ba-systems-mock",
@@ -218,6 +219,7 @@ group "default" {
     "bigip-5902-mock",
     "bigip-default-credentials-mock",
     "bigip-mock",
+    "bigiq-default-credentials-mock",
     "bigtree-4879-mock",
     "bisonftp-mock",
     "bitdefender-mock",
@@ -1405,6 +1407,7 @@ group "default" {
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
     "mybb-search-sqli-mock",
+    "mybb-shutdown-functions-mock",
     "mybb-sid-sqli-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
@@ -2611,6 +2614,7 @@ group "default" {
     "wp-symposium-3841-mock",
     "wp-symposium-mock",
     "wp-taggedalbums-mock",
+    "wp-theme-method-mock",
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
     "wp-upm-polls-mock",
@@ -4381,6 +4385,15 @@ target "axis2-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "axis2-xsd-traversal-mock" {
+  name       = "axis2-xsd-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/axis2-xsd-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/axis2-xsd-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aztek-forum-2725-mock" {
   name       = "aztek-forum-2725-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4663,6 +4676,15 @@ target "bigip-mock" {
   context    = "../docker/bigip-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigip-mock:${variant}"]
+}
+
+target "bigiq-default-credentials-mock" {
+  name       = "bigiq-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigiq-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigiq-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "bigtree-4879-mock" {
@@ -15286,6 +15308,15 @@ target "mybb-search-sqli-mock" {
   context    = "../docker/mybb-search-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-search-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-shutdown-functions-mock" {
+  name       = "mybb-shutdown-functions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-shutdown-functions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-shutdown-functions-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -26079,6 +26110,15 @@ target "wp-taggedalbums-mock" {
   context    = "../docker/wp-taggedalbums-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-taggedalbums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-theme-method-mock" {
+  name       = "wp-theme-method-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-theme-method-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-theme-method-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -586,6 +586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## axis2-mock
 - axis2/CVE-2010-0219
 
+## axis2-xsd-traversal-mock
+- axis2/xsd-config-disclosure
+
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
@@ -684,6 +687,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bigip-mock
 - bigip/CVE-2022-1388
+
+## bigiq-default-credentials-mock
+- bigiq/bigiq-default-credentials
 
 ## bigtree-4879-mock
 - bigtree/CVE-2013-4879
@@ -4363,6 +4369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mybb-search-sqli-mock
 - mybb/mybb-search-keywords-sqli-aug14
+
+## mybb-shutdown-functions-mock
+- mybb/mybb-shutdown-functions-rce
 
 ## mybb-sid-sqli-mock
 - mybb/mybb-search-sid-sql-injection
@@ -8106,6 +8115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-taggedalbums-mock
 - wordpress/tagged-albums-id-sqli
+
+## wp-theme-method-mock
+- wordpress-theme-method/wordpress-theme-method-dl-skin-file-read
 
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
