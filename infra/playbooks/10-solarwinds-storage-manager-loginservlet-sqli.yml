@@ -1,0 +1,10 @@
+---
+- name: "SolarWinds Storage Manager LoginServlet SQL injection login bypass"
+  hosts: solarwinds_storage_manager_loginservlet_sqli
+  gather_facts: false
+  vars:
+    cve_id: "loginservlet-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/solarwinds-storage-manager/loginservlet-sqli.yaml"
+  roles:
+    - common_docker

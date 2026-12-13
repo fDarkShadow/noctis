@@ -5,6 +5,7 @@ TERASTATION_MODE:
   vuln     sync.cgi (gMode=log, gType=save) returns the file named by gKey
   patched  sync.cgi only serves files under the log directory: any other gKey is refused
   echo     honeypot: prints the request line for every path
+  passwd   honeypot: every path answers the passwd body
   win      vuln, but the device is Windows-based: only the win.ini path exists
 """
 import os
@@ -36,6 +37,8 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         if MODE == "echo":
             return self._send(200, "<pre>%s</pre>" % self.path, "text/html")
+        if MODE == "passwd":
+            return self._send(200, FILES["/etc/passwd"])
         if u.path == "/cgi-bin/sync.cgi":
             q = {k: v[0] for k, v in parse_qs(u.query).items()}
             key = q.get("gKey", "")

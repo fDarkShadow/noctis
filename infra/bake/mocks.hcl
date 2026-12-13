@@ -1025,6 +1025,7 @@ group "default" {
     "joomla-bfquiz-mock",
     "joomla-com-aist-mock",
     "joomla-com-car-mock",
+    "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contenthistory-mock",
     "joomla-easyfaq-sqli-mock",
@@ -1229,6 +1230,7 @@ group "default" {
     "manageengine-sdp-domain-mock",
     "manageengine-sdp-filedownload-mock",
     "manageengine-sdp-fosagent-mock",
+    "manageengine-secmgr-store-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mantisbt-12419-mock",
@@ -1424,6 +1426,7 @@ group "default" {
     "netis-noauth-mock",
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
+    "netoffice-dwins-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -2025,6 +2028,7 @@ group "default" {
     "softbiz-classifieds-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
+    "solarwinds-storage-manager-sqli-mock",
     "solarwinds-storage-manager-upload-mock",
     "solgens-ecommerce-mock",
     "sollae-mock",
@@ -2107,6 +2111,7 @@ group "default" {
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
     "superset-mock",
+    "supportcenter-plus-homepage-xss-mock",
     "surgeldap-mock",
     "surgemail-3201-mock",
     "suse-sdbsearch-mock",
@@ -2282,6 +2287,7 @@ group "default" {
     "verizon-fios-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
+    "viart-shop-lfi-mock",
     "viart-shop-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
@@ -11784,6 +11790,15 @@ target "joomla-com-car-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-videogallery-mock" {
+  name       = "joomla-com-videogallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-videogallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-videogallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-xeslidegalfx-mock" {
   name       = "joomla-com-xeslidegalfx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13609,6 +13624,15 @@ target "manageengine-sdp-fosagent-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-secmgr-store-mock" {
+  name       = "manageengine-secmgr-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-secmgr-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-secmgr-store-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageupsnet-ftp-mock" {
   name       = "manageupsnet-ftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15346,6 +15370,15 @@ target "netobserve-mock" {
   context    = "../docker/netobserve-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netobserve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netoffice-dwins-mock" {
+  name       = "netoffice-dwins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netoffice-dwins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netoffice-dwins-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20721,6 +20754,15 @@ target "solarwinds-srm-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "solarwinds-storage-manager-sqli-mock" {
+  name       = "solarwinds-storage-manager-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-storage-manager-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-storage-manager-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "solarwinds-storage-manager-upload-mock" {
   name       = "solarwinds-storage-manager-upload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21452,6 +21494,15 @@ target "superset-mock" {
   context    = "../docker/superset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/superset-mock:${variant}"]
+}
+
+target "supportcenter-plus-homepage-xss-mock" {
+  name       = "supportcenter-plus-homepage-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/supportcenter-plus-homepage-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/supportcenter-plus-homepage-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "surgeldap-mock" {
@@ -23018,6 +23069,15 @@ target "vertrigoserv-5102-mock" {
   context    = "../docker/vertrigoserv-5102-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viart-shop-lfi-mock" {
+  name       = "viart-shop-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viart-shop-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viart-shop-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

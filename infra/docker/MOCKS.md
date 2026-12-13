@@ -3209,6 +3209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
+## joomla-com-videogallery-mock
+- joomla/joomla-com-videogallery-itemid-sqli
+
 ## joomla-com-xeslidegalfx-mock
 - joomla/joomla-com-xeslidegalfx-id-sqli
 
@@ -3828,6 +3831,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
 
+## manageengine-secmgr-store-mock
+- manageengine/manageengine-security-manager-plus-store-traversal
+
 ## manageupsnet-ftp-mock
 - manageupsnet/manageupsnet-ftp-default-credentials
 
@@ -4427,6 +4433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netobserve-mock
 - netobserve/netobserve-unauthenticated-file-access
+
+## netoffice-dwins-mock
+- netoffice/netoffice-dwins-approveexpense-sqli
 
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
@@ -6307,6 +6316,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## solarwinds-srm-mock
 - solarwinds-srm/CVE-2016-4350
 
+## solarwinds-storage-manager-sqli-mock
+- solarwinds-storage-manager/loginservlet-sqli
+
 ## solarwinds-storage-manager-upload-mock
 - solarwinds-storage-manager/solarwinds-storage-manager-upload-rce
 
@@ -6556,6 +6568,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## superset-mock
 - superset/CVE-2023-27524
+
+## supportcenter-plus-homepage-xss-mock
+- manageengine-supportcenter-plus/supportcenter-plus-homepage-xss
 
 ## surgeldap-mock
 - surgeldap/CVE-2004-2253
@@ -7109,6 +7124,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102
+
+## viart-shop-lfi-mock
+- viart-shop/viart-shop-admin-header-file-inclusion
 
 ## viart-shop-mock
 - viart-shop/sips-response-rce
