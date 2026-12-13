@@ -7512,6 +7512,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-count-per-day-mock
 - wordpress/count-per-day-ajax-vulnerable-release
 
+## wp-count-per-day-notes-mock
+- wordpress/count-per-day-notes-month-sqli
+
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
 
