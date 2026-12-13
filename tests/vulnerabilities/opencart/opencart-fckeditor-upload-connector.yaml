@@ -1,0 +1,100 @@
+# OpenCart <= 1.3.2: FCKeditor file manager connector exposed in the admin tree (arbitrary file upload)
+#
+# OpenCart up to 1.3.2 ships the PHP connector of the FCKeditor file manager under admin/view/javascript/fckeditor/ and
+# does not restrict it: its FileUpload command accepts any file type, including PHP scripts, which leads to code
+# execution.
+#
+# Detection (read-only, QoD 70): nothing is uploaded. A GetFolders request is sent to the connector; a reply that is
+# the connector's XML ("<Connector command=\"GetFolders\"") shows the unrestricted connector is present and answering,
+# which is the vulnerable component. Control: a random absent PHP file in the same folder must not return that XML.
+# Per install folder: web root, /opencart, /shop, /store. The upload itself, which the original check performs, is
+# deliberately not attempted.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_opencart_43325.nasl (GPL-2.0-only), as a non-intrusive fingerprint.
+uid: 9b5e2d71-0c48-4a93-8f6b-d14a37e8c052
+name: "OpenCart FCKeditor file manager connector accessible"
+description: |
+  Detects the FCKeditor file manager connector of OpenCart 1.3.2 and earlier, which is reachable without
+  authentication in the admin tree and accepts file uploads of any type, so that PHP code can be placed on the server.
+
+  Under the web root and the usual folders, the check requests the connector with the harmless GetFolders command and
+  reports the folder when the reply is the connector XML, while a random absent file in the same folder does not return
+  it. No file is uploaded.
+cves: []
+cvss: 4.6
+severity: medium
+category: rce
+confidence_base: 0.30
+tags: [opencart, fckeditor, file-upload]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/opencart", "/shop", "/store"]
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/view/javascript/fckeditor/editor/filemanager/connectors/php/connector.php?Command=GetFolders&Type=File&CurrentFolder=%2F"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: res
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/view/javascript/fckeditor/editor/filemanager/connectors/php/{{q.name}}.php?Command=GetFolders&Type=File&CurrentFolder=%2F"
+    condition: "res.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let rb = if type_of(res.body) == "string" { res.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      res.status == 200 && ctl.status > 0 && rb.contains("<Connector command=\"GetFolders\"") && !cb.contains("<Connector command=")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "OpenCart FCKeditor file manager connector accessible"
+        description: "The FCKeditor connector under {{dir}}/admin/view/javascript/fckeditor/ on port {{port}} answered a GetFolders command without authentication, while a random absent file in the same folder did not. This connector of OpenCart 1.3.2 and earlier accepts uploads of any file type, which allows code execution."
+        remediation: "Upgrade OpenCart, or remove the fckeditor connector from admin/view/javascript and deny web access to it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET the fckeditor connector.php with Command=GetFolders under {{dir}} returned the connector XML on port {{port}}; a random absent file did not"
+      stop: true

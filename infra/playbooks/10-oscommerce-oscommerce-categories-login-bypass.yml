@@ -1,0 +1,10 @@
+---
+- name: "oscommerce-categories-login-bypass — osCommerce admin bypass through categories.php/login.php"
+  hosts: oscommerce_categories_login_bypass
+  gather_facts: false
+  vars:
+    cve_id: "oscommerce-categories-login-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oscommerce/oscommerce-categories-login-bypass.yaml"
+  roles:
+    - common_docker

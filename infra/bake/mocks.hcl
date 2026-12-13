@@ -38,6 +38,7 @@ group "default" {
     "activemq-6092-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
+    "activemq-queuebrowse-xss-mock",
     "activemq-web-default-creds-mock",
     "actualanalyzer-4409-mock",
     "acute-control-panel-mock",
@@ -288,6 +289,7 @@ group "default" {
     "boltwire-2651-mock",
     "bonita-mock",
     "bonza-digital-cart-xss-mock",
+    "booked-scheduler-from-xss-mock",
     "bookreview-mock",
     "breach-3587-mock",
     "brekeke-pbx-mock",
@@ -789,6 +791,7 @@ group "default" {
     "etouch-samepage-mock",
     "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
+    "eventum-forgot-password-xss-mock",
     "everfocus-lfi-mock",
     "exagrid-default-credentials-mock",
     "exchange-0420-mock",
@@ -1363,6 +1366,7 @@ group "default" {
     "kuang2-mock",
     "kubernetes-mock",
     "kyocera-1026-mock",
+    "labwiki-xss-mock",
     "land-down-under-mock",
     "langflow-mock",
     "lanproxy-mock",
@@ -1841,6 +1845,7 @@ group "default" {
     "openbb-mock",
     "opencart-1621-mock",
     "opencart-error-log-mock",
+    "opencart-fckeditor-connector-mock",
     "opencart-mock",
     "opencart-route-lfi-mock",
     "opencast-login-mock",
@@ -1932,6 +1937,7 @@ group "default" {
     "oscommerce-1219-mock",
     "oscommerce-2021-mock",
     "oscommerce-4543-mock",
+    "oscommerce-categories-mock",
     "oscommerce-malware-mock",
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
@@ -2183,6 +2189,7 @@ group "default" {
     "polycom-hdx-telnet-mock",
     "polycom-soundpoint-mock",
     "polyfill-cdn-mock",
+    "pop2-mock",
     "pop3-mock",
     "poprelayd-mock",
     "poptop-pptpd-mock",
@@ -2564,6 +2571,7 @@ group "default" {
     "subversion-mock",
     "sugarcrm-25034-mock",
     "sugarcrm-mock",
+    "sun-cobalt-adaptive-firewall-exposed-mock",
     "sun-portal-4187-mock",
     "sunftp-mock",
     "sunny-webbox-mock",
@@ -3586,6 +3594,15 @@ target "activemq-mock" {
   context    = "../docker/activemq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activemq-queuebrowse-xss-mock" {
+  name       = "activemq-queuebrowse-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-queuebrowse-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-queuebrowse-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5825,6 +5842,15 @@ target "bonza-digital-cart-xss-mock" {
   context    = "../docker/bonza-digital-cart-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bonza-digital-cart-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "booked-scheduler-from-xss-mock" {
+  name       = "booked-scheduler-from-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booked-scheduler-from-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booked-scheduler-from-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10314,6 +10340,15 @@ target "event-horizon-mock" {
   context    = "../docker/event-horizon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/event-horizon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eventum-forgot-password-xss-mock" {
+  name       = "eventum-forgot-password-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eventum-forgot-password-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eventum-forgot-password-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15452,6 +15487,15 @@ target "kyocera-1026-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "labwiki-xss-mock" {
+  name       = "labwiki-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/labwiki-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/labwiki-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "land-down-under-mock" {
   name       = "land-down-under-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19726,6 +19770,15 @@ target "opencart-error-log-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencart-fckeditor-connector-mock" {
+  name       = "opencart-fckeditor-connector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-fckeditor-connector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-fckeditor-connector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opencart-mock" {
   name       = "opencart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20542,6 +20595,15 @@ target "oscommerce-4543-mock" {
   context    = "../docker/oscommerce-4543-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-4543-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-categories-mock" {
+  name       = "oscommerce-categories-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-categories-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-categories-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22796,6 +22858,14 @@ target "polyfill-cdn-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/polyfill-cdn-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pop2-mock" {
+  name       = "pop2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pop2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pop2-mock:${variant}"]
 }
 
 target "pop3-mock" {
@@ -26191,6 +26261,15 @@ target "sugarcrm-mock" {
   context    = "../docker/sugarcrm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sugarcrm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sun-cobalt-adaptive-firewall-exposed-mock" {
+  name       = "sun-cobalt-adaptive-firewall-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sun-cobalt-adaptive-firewall-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sun-cobalt-adaptive-firewall-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

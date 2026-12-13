@@ -119,6 +119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-mock
 - activemq/CVE-2023-46604
 
+## activemq-queuebrowse-xss-mock
+- activemq/queuebrowse-xss
+
 ## activemq-web-default-creds-mock
 - activemq/web-console-default-credentials
 
@@ -895,6 +898,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bonza-digital-cart-xss-mock
 - bonza-digital-cart/bonza-digital-cart-searchresults-xss
+
+## booked-scheduler-from-xss-mock
+- booked-scheduler/booked-scheduler-index-from-xss
 
 ## bookreview-mock
 - bookreview/CVE-2005-1782
@@ -2433,6 +2439,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## event-horizon-mock
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
+
+## eventum-forgot-password-xss-mock
+- eventum/eventum-forgot-password-xss
 
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
@@ -4229,6 +4238,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
 
+## labwiki-xss-mock
+- labwiki/index-from-parameter-xss
+
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
 
@@ -5687,6 +5699,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-error-log-mock
 - opencart/opencart-error-log-exposure
 
+## opencart-fckeditor-connector-mock
+- opencart/opencart-fckeditor-upload-connector
+
 ## opencart-mock
 - opencart/CVE-2010-0956
 
@@ -5973,6 +5988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscommerce-4543-mock
 - oscommerce/CVE-2011-4543
+
+## oscommerce-categories-mock
+- oscommerce/oscommerce-categories-login-bypass
 
 ## oscommerce-malware-mock
 - oscommerce/osc-injected-malware
@@ -6746,6 +6764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
+
+## pop2-mock
+- general/pop2-cleartext-login
 
 ## pop3-mock
 - general/pop3-cleartext-auth
@@ -7930,6 +7951,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sugarcrm-mock
 - sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion
+
+## sun-cobalt-adaptive-firewall-exposed-mock
+- sun-cobalt/sun-cobalt-adaptive-firewall-exposed
 
 ## sun-portal-4187-mock
 - sun-portal-server/CVE-2009-4187

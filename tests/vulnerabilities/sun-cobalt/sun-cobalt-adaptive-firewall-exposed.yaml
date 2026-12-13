@@ -1,0 +1,84 @@
+# Sun Cobalt Adaptive Firewall administration interface exposed
+#
+# Sun Cobalt appliances run a firewall whose built-in HTTP server (default port 8181) starts a Java administration
+# applet that is protected only by a pass phrase, with no user name, which makes brute-forcing it easier.
+#
+# Detection (QoD 70, read-only): GET / and require HTTP 200 with the product title "Sun Cobalt Adaptive Firewall" and the
+# loading text "One moment please" that its start page shows. A control request for an absent random page must not
+# return both strings, so a server that answers every request with the same page is not reported. Nothing is written.
+#
+# Source: Greenbone/OpenVAS NASL sun_cobalt_adaptive_firewall_detect.nasl (OID 1.3.6.1.4.1.25623.1.0.10878,
+# GPL-2.0-only). No CVE is assigned. Difference: status 200 is required and the absent-page control is added.
+uid: c5798151-2882-4140-ad1d-5375c72a4c90
+name: "Sun Cobalt Adaptive Firewall administration interface exposed"
+description: |
+  Sun Cobalt appliances serve the web administration of their Adaptive Firewall on a built-in HTTP server (port 8181 by
+  default). It asks only for a pass phrase, with no user name, so guessing the pass phrase is easier than guessing an
+  account.
+
+  The test requests the start page and reports the finding when it answers 200 and shows the Sun Cobalt Adaptive
+  Firewall title and the "One moment please" loading text. A request for an absent page must not return both, so a
+  server that answers every request with the same content is not reported. Nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [sun-cobalt, firewall, exposure, administration]
+services: [http, https]
+ports: [8181]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: sun_cobalt_adaptive_firewall_detect.nasl
+
+steps:
+  - id: build
+    action: script
+    store_as: rnd
+    code: |
+      #{ tok: rand_hex(8) }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/noctis-absent-{{rnd.tok}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "page.status == 200 && stridx(page.body, \"Sun Cobalt Adaptive Firewall\") >= 0 && stridx(page.body, \"One moment please\") >= 0"
+    store_as: ctl
+
+  - id: report
+    action: match
+    source: page.body
+    pattern: "Sun Cobalt Adaptive Firewall"
+    condition: "page.status == 200 && stridx(page.body, \"One moment please\") >= 0 && !(ctl.status == 200 && stridx(ctl.body, \"Sun Cobalt Adaptive Firewall\") >= 0 && stridx(ctl.body, \"One moment please\") >= 0)"
+    on_match:
+      finding:
+        title: "Sun Cobalt Adaptive Firewall administration interface exposed"
+        description: "The HTTP service on port {{port}} serves the Sun Cobalt Adaptive Firewall start page, whose administration is protected only by a pass phrase with no user name."
+        remediation: "Restrict the firewall's administration port to trusted management hosts and use a long, random pass phrase."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / on port {{port}} returned the Sun Cobalt Adaptive Firewall start page"
+      stop: true

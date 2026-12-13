@@ -1,0 +1,10 @@
+---
+- name: "POP2 service with cleartext logins"
+  hosts: pop2_cleartext_login
+  gather_facts: false
+  vars:
+    cve_id: "pop2-cleartext-login"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/pop2-cleartext-login.yaml"
+  roles:
+    - common_docker
