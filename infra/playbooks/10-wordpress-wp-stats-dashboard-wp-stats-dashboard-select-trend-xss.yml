@@ -1,0 +1,10 @@
+---
+- name: "wp-stats-dashboard-select-trend-xss — WordPress WP-Stats-Dashboard select-trend.php reflected cross-site scripting"
+  hosts: wp_stats_dashboard_xss
+  gather_facts: false
+  vars:
+    cve_id: "wp-stats-dashboard-select-trend-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss.yaml"
+  roles:
+    - common_docker

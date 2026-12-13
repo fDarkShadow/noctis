@@ -204,6 +204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ajaxplorer-10013-mock
 - ajaxplorer/CVE-2010-10013
 
+## ajaxplorer-display-doc-mock
+- ajaxplorer/ajaxplorer-display-doc-local-file-disclosure
+
 ## ajaxplorer-mock
 - ajaxplorer/CVE-2013-6226
 - ajaxplorer/CVE-2013-6227
@@ -477,6 +480,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## asbru-cms-mock
 - asbru-cms/asbru-webinf-path-traversal
+
+## asp-cms-mdb-mock
+- asp-cms/asp-cms-news-database-exposure
 
 ## asp-dev-xm-forum-1008-mock
 - asp-dev-xm-forum/CVE-2005-1008
@@ -1428,6 +1434,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## confluence-ssti-mock
 - confluence/CVE-2023-22527
 
+## confluence-status-list-mo-xss-mock
+- confluence/confluence-status-list-mo-xss
+
 ## consul-mock
 - general/consul-no-acl
 
@@ -1732,6 +1741,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## device42-appliance-manager-mock
 - device42/device42-appliance-manager-default-credentials
+
+## deviceexpert-traversal-mock
+- manageengine-deviceexpert/deviceexpert-scheduleresult-traversal
 
 ## devoybb-mock
 - devoybb/devoybb-multiple-flaws
@@ -8061,6 +8073,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tutos-mock
 - tutos/CVE-2008-0149
 
+## tversity-geturl-mock
+- tversity/tversity-geturl-traversal
+
 ## tvt-dvr-mock
 - tvt-dvr/CVE-2013-6023
 
@@ -8747,6 +8762,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-adsense-49713-mock
 - wordpress/adsense-extreme-lang-lfi
 
+## wordpress-ajax-category-dropdown-mock
+- wordpress-ajax-category-dropdown/wordpress-ajax-category-dropdown-request-xss
+
 ## wordpress-alipay-4514-mock
 - wordpress/CVE-2014-4514
 
@@ -8839,6 +8857,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-register-plus-4402-mock
 - wordpress/CVE-2010-4402
+
+## wordpress-register-plus-redux-path-disclosure-mock
+- wordpress-register-plus-redux/wordpress-register-plus-redux-path-disclosure
 
 ## wordpress-sagepay-4549-mock
 - wordpress/CVE-2014-4549
@@ -9128,6 +9149,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-spider-calendar-sqli-mock
 - wordpress/wp-spider-calendar-sql-injection
 
+## wp-stats-dashboard-mock
+- wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss
+
 ## wp-survey-poll-mock
 - wordpress/CVE-2015-2090
 
@@ -9193,6 +9217,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
+
+## wptouch-redirect-mock
+- wordpress/wptouch-url-redirection
 
 ## wsn-software-directory-3820-mock
 - wsn-software-directory/CVE-2011-3820
@@ -9532,6 +9559,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce
+
+## zywall-usg-export-mock
+- zywall-usg/zywall-usg-export-cgi-config-disclosure
 
 ## zyxel-28770-mock
 - zyxel/zyxel-export-log-file-read
