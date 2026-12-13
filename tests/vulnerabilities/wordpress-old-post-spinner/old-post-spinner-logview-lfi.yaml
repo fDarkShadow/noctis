@@ -216,5 +216,5 @@ steps:
         remediation: "Update or remove the WordPress OPS Old Post Spinner plugin: make the ops_file parameter accept only a fixed list of names, never pass request input to file functions, and run PHP 5.3.4 or later, which no longer cuts paths at a NUL byte."
         confidence_delta: 0.55
         qod: 75
-        evidence: "{{rq.label}} set to ..%2f..%2f.. (15 levels, URL-encoded) windows/win.ini returned the content of win.ini; control for an absent file returned no file content"
+        evidence: "{{rq.label}} set to 15 x ..%2f followed by windows/win.ini returned the content of win.ini; control for an absent file returned no file content"
       stop: true
