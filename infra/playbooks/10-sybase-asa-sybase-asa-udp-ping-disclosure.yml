@@ -1,0 +1,10 @@
+---
+- name: "sybase-asa-udp-ping-disclosure — Sybase SQL Anywhere UDP ping disclosure"
+  hosts: sybase_asa_udp_ping_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "sybase-asa-udp-ping-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sybase-asa/sybase-asa-udp-ping-disclosure.yaml"
+  roles:
+    - common_docker

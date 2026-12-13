@@ -4842,6 +4842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nakivo-mock
 - nakivo/CVE-2024-48248
 
+## nanocms-pagesdata-mock
+- nanocms/nanocms-pagesdata-password-hash-disclosure
+
 ## narcissus-mock
 - narcissus/CVE-2012-10033
 
@@ -7365,6 +7368,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## swdesk-signin-mock
 - swdesk/swdesk-signin-php-injection
+
+## sybase-asa-udp-ping-disclosure-mock
+- sybase-asa/sybase-asa-udp-ping-disclosure
 
 ## sybase-ase-blank-password-mock
 - sybase-ase/sybase-ase-sa-blank-password
