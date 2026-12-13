@@ -1,0 +1,68 @@
+# Toshiba e-STUDIO devices — TopAccess administrator pages served without authentication
+#
+# The TopAccess web interface of several Toshiba e-STUDIO multifunction devices serves its administrator pages when
+# the path contains a double slash ("/TopAccess//Administrator/..."), skipping the login, so the stored Scan to File
+# settings (protocol, server name, account) can be read by anyone.
+#
+# Detection (benign, read-only): GET /TopAccess//Administrator/Setup/ScanToFile/List.htm sent verbatim (a client
+# library would normalise the double slash) must answer 200 from a server whose header names TOSHIBA, with the page
+# title "Save as file Setting" and the setting labels Password, Protocol and Server Name. The stored values are not
+# copied into the finding. QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_toshiba_e_studio_50168.nasl (OID 1.3.6.1.4.1.25623.1.0.103301,
+# GPL-2.0-only). No CVE is assigned to this issue. Difference: the NASL does not check the status line; this feed
+# requires 200.
+uid: 0be50b10-64be-4d79-9141-3316cd3977be
+name: "Toshiba e-STUDIO TopAccess administrator page authentication bypass"
+description: |
+  The TopAccess interface of Toshiba e-STUDIO devices serves its administrator pages without a login when the path
+  contains a double slash. The check sends GET /TopAccess//Administrator/Setup/ScanToFile/List.htm verbatim and
+  reports the flaw when a server that names TOSHIBA in its Server header answers 200 with the "Save as file Setting"
+  page carrying the Password, Protocol and Server Name labels. Only the page is read; its stored values are not
+  reported and nothing is changed on the device.
+cves: []
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [toshiba, e-studio, printer, topaccess, auth-bypass, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2011/gb_toshiba_e_studio_50168.nasl
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {connected: false, banner: ""}
+
+  - id: admin-page
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /TopAccess//Administrator/Setup/ScanToFile/List.htm HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: page
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(page.banner) == "string" { page.banner } else { "" };
+      if ereg("^HTTP/1\\.[01] 200", b) && ereg("(?im)^Server:[ \\t]*TOSHIBA", b) && ereg("(?i)<TITLE>Save as file Setting", b)
+         && b.contains("Password") && b.contains("Protocol") && b.contains("Server Name") {
+        "bypass"
+      } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^bypass$"
+    on_match:
+      finding:
+        title: "Toshiba e-STUDIO TopAccess administrator page authentication bypass"
+        description: "The TopAccess administrator page /TopAccess//Administrator/Setup/ScanToFile/List.htm was served without authentication: the Scan to File settings page (Protocol, Server Name, Password) was returned to an anonymous request."
+        remediation: "Apply the vendor firmware update, and restrict network access to the TopAccess interface of the device."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /TopAccess//Administrator/Setup/ScanToFile/List.htm answered 200 with the 'Save as file Setting' page on a TOSHIBA server"
+      stop: true

@@ -1605,6 +1605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyberstrong-eshop-mock
 - cyberstrong-eshop/CVE-2003-0509
 
+## cyclope-help-lfi-mock
+- cyclope/cyclope-help-lfi
+
 ## cyclope-mock
 - cyclope/CVE-2012-10047
 
@@ -7940,6 +7943,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## torrentvolve-mock
 - torrentvolve/CVE-2009-2101
 
+## toshiba-estudio-topaccess-mock
+- toshiba-estudio/toshiba-estudio-topaccess-admin-bypass
+
 ## totalcalendar-mock
 - totalcalendar/CVE-2009-4973
 - totalcalendar/CVE-2009-4974
@@ -8156,6 +8162,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vanderbilt-chklogin-mock
 - vanderbilt/vanderbilt-camera-chklogin-file-disclosure
+
+## vanilla-forum-lfi-mock
+- vanilla/vanilla-forum-p-local-file-inclusion
 
 ## vanilla-mock
 - vanilla/CVE-2009-1845
@@ -8604,6 +8613,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whizzy-cms-index-traversal-mock
 - whizzy-cms/whizzy-cms-index-traversal
+
+## whmcs-cart-templatefile-traversal-mock
+- whmcs/whmcs-cart-templatefile-traversal
 
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli
@@ -9274,6 +9286,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xrms-mock
 - xrms/CVE-2008-3664
+
+## xtreamerpro-traversal-mock
+- xtreamer/xtreamerpro-download-directory-traversal
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640

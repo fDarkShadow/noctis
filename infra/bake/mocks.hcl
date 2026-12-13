@@ -518,6 +518,7 @@ group "default" {
     "cwp-48703-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
+    "cyclope-help-lfi-mock",
     "cyclope-mock",
     "cyrus-imsp-abook-overflow-mock",
     "dabber-4393-mock",
@@ -2562,6 +2563,7 @@ group "default" {
     "tornado-cms-mock",
     "torrenttrader-mock",
     "torrentvolve-mock",
+    "toshiba-estudio-topaccess-mock",
     "totalcalendar-mock",
     "totaljs-mock",
     "towerblog-admin-bypass-mock",
@@ -2630,6 +2632,7 @@ group "default" {
     "vacron-mock",
     "valarsoft-webmatic-mock",
     "vanderbilt-chklogin-mock",
+    "vanilla-forum-lfi-mock",
     "vanilla-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
@@ -2777,6 +2780,7 @@ group "default" {
     "whd-28987-mock",
     "whd-mock",
     "whizzy-cms-index-traversal-mock",
+    "whmcs-cart-templatefile-traversal-mock",
     "whmcs-dl-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
@@ -2998,6 +3002,7 @@ group "default" {
     "xoops-glossaire-mock",
     "xplode-search-xss-mock",
     "xrms-mock",
+    "xtreamerpro-traversal-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
@@ -7700,6 +7705,15 @@ target "cyberstrong-eshop-mock" {
   context    = "../docker/cyberstrong-eshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyberstrong-eshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyclope-help-lfi-mock" {
+  name       = "cyclope-help-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyclope-help-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyclope-help-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25989,6 +26003,15 @@ target "torrentvolve-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "toshiba-estudio-topaccess-mock" {
+  name       = "toshiba-estudio-topaccess-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/toshiba-estudio-topaccess-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/toshiba-estudio-topaccess-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "totalcalendar-mock" {
   name       = "totalcalendar-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26597,6 +26620,15 @@ target "vanderbilt-chklogin-mock" {
   context    = "../docker/vanderbilt-chklogin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanderbilt-chklogin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vanilla-forum-lfi-mock" {
+  name       = "vanilla-forum-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vanilla-forum-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vanilla-forum-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27914,6 +27946,15 @@ target "whizzy-cms-index-traversal-mock" {
   context    = "../docker/whizzy-cms-index-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/whizzy-cms-index-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whmcs-cart-templatefile-traversal-mock" {
+  name       = "whmcs-cart-templatefile-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whmcs-cart-templatefile-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whmcs-cart-templatefile-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -29900,6 +29941,15 @@ target "xrms-mock" {
   context    = "../docker/xrms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xrms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xtreamerpro-traversal-mock" {
+  name       = "xtreamerpro-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xtreamerpro-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xtreamerpro-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
