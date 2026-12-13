@@ -1349,6 +1349,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldfusion-authbypass-mock
 - coldfusion/CVE-2013-0632
 
+## coldfusion-formatjdbcurl-mock
+- coldfusion/coldfusion-formatjdbcurl-path-disclosure
+
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
 
@@ -2102,6 +2105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
+
+## dynmedia-downloadfile-mock
+- dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
 
 ## dynpage-load-mock
 - dynpage/dynpage-dynpage-load-local-file-disclosure
@@ -3256,6 +3262,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ident-bot-4207-mock
 - ident-bot/ident-bot-random-userid
 
+## idoit-lang-mock
+- idoit/idoit-lang-lfi
+
 ## ignition-comment-blog-lfi-mock
 - ignition/ignition-comment-blog-lfi
 
@@ -3555,6 +3564,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jgs-portal-mock
 - jgs-portal/CVE-2005-1633
 
+## jhttpd-traversal-mock
+- jhttpd/jhttpd-directory-traversal
+
 ## jira-8442-mock
 - jira/CVE-2019-8442
 
@@ -3700,6 +3712,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-jclassifieds-mock
 - joomla/CVE-2015-1478
+
+## joomla-jek2-submit-lfi-mock
+- joomla/jek2-story-submit-lfi
 
 ## joomla-jevents-mock
 - joomla/jevents-year-sqli
