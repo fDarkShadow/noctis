@@ -17,6 +17,7 @@ group "default" {
     "aardvark-topsites-version-mock",
     "aastra-opencom-1000-login-mock",
     "aastra-telnet-mock",
+    "abantecart-limit-xss-mock",
     "abtp-portal-mock",
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
@@ -3503,6 +3504,15 @@ target "aastra-telnet-mock" {
   context    = "../docker/aastra-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aastra-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "abantecart-limit-xss-mock" {
+  name       = "abantecart-limit-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/abantecart-limit-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/abantecart-limit-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
