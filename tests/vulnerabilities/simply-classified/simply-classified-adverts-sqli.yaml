@@ -108,7 +108,7 @@ steps:
     on_match:
       finding:
         title: "Simply Classified adverts.php SQL Injection"
-        description: "A GET request to adverts.php with a UNION SELECT appended to the recipe id made the database compute the product of two random numbers, which came back in the page. Any query the database user may run can be injected the same way."
+        description: "A GET request to adverts.php with a UNION SELECT appended to the category_id value made the database compute the product of two random numbers, which came back in the page. Any query the database user may run can be injected the same way."
         remediation: "Simply Classified 0.2 has no fixed release. Remove the application or restrict access to it, or cast the category_id parameter to an integer before it is used in the query."
         confidence_delta: 0.65
         qod: 97

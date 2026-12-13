@@ -5629,6 +5629,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## simpleid-mock
 - simpleid/CVE-2009-4972
 
+## simply-classified-mock
+- simply-classified/simply-classified-adverts-sqli
+
 ## simpnews-mock
 - simpnews/CVE-2010-2858
 
