@@ -5376,6 +5376,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - quixplorer/CVE-2013-1641
 - quixplorer/CVE-2013-1642
 
+## qwerty-cms-mock
+- qwerty-cms/qwerty-cms-sqli
+
 ## qwikiwiki-mock
 - qwikiwiki/CVE-2005-0283
 
