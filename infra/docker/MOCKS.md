@@ -2603,6 +2603,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
 
+## innoedit-mock
+- innoedit/innoedit-cgi-command-execution
+
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
 
