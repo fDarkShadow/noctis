@@ -2,9 +2,9 @@
 """WordPress GD Star Rating mock — ajax.php votes parameter SQL injection.
 
 GDSR_MODE:
-  vuln     the votes parameter is placed in the SQL query: a eight-column UNION SELECT whose fifth column is
+  vuln     the votes parameter is placed in the SQL query: an eight-column UNION SELECT whose fifth column is
            CONCAT(0x4e4f43544953,A*B) shows NOCTIS<A*B> in the page (the product is computed here).
-  patched  the id parameter is cast to an integer: no injected value is ever shown.
+  patched  the votes parameter is cast to an integer: no injected value is ever shown.
   echo     honeypot printing the whole query string on every page (never a computed value).
 GDSR_DIR  install folder, default "/blog".
 """
