@@ -1041,6 +1041,7 @@ group "default" {
     "helpdesk-knowledgebase-xss-mock",
     "helpdezk-logo-upload-mock",
     "herberlin-bremsserver-mock",
+    "hero-framework-login-xss-mock",
     "hesk-5287-mock",
     "hfs-mock",
     "hikvision-36260-mock",
@@ -12685,6 +12686,15 @@ target "herberlin-bremsserver-mock" {
   context    = "../docker/herberlin-bremsserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/herberlin-bremsserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hero-framework-login-xss-mock" {
+  name       = "hero-framework-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hero-framework-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hero-framework-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

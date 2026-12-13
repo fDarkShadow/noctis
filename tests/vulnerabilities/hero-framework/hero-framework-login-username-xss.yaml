@@ -1,0 +1,109 @@
+# Hero Framework users/login username parameter reflected cross-site scripting (no CVE)
+#
+# The login page of the Hero framework writes the username parameter into an inline script without encoding it, so a
+# value that closes the script block and opens another one is returned as markup.
+#
+# Detection (QoD 75, read-only): for each of "", /hero_os, /framework and /hero, GET <dir>/users/login?errors=true&
+# username=";></style></script><script>alert('<token>')</script>, where <token> is random. The reply must be a 200 that
+# carries "</script><script>alert('<token>')</script>" unescaped together with ">Password<". Control: the same value
+# sent to a random absent path of the same directory must not be reflected, so echo servers that reflect every request
+# are not reported (fail-closed). Only a harmless alert call is reflected; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_hero_framework_mult_xss_n_csrf_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker and an absent-path reflection control.
+uid: b3e18a56-0c7d-4f29-95a1-6d2e8f4c7b03
+name: "Hero Framework login username parameter reflected cross-site scripting"
+description: |
+  The login page of the Hero framework returns the username parameter inside a script block without encoding it, which
+  allows script injection into the page of a user who follows a crafted link.
+
+  This check requests the login page with a username value that closes the script block and opens another one carrying
+  a random marker, and reports the application when the 200 reply, which shows the password field, returns that markup
+  unescaped. The same value sent to a random absent path must not be reflected. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [hero-framework, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.heroframework.com/"
+  # OpenVAS/Greenbone NASL 2013/gb_hero_framework_mult_xss_n_csrf_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6), ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - dir: ""
+        - dir: /hero_os
+        - dir: /framework
+        - dir: /hero
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/users/login?errors=true&username=%22;%3E%3C/style%3E%3C/script%3E%3Cscript%3Ealert(%27{{g.tok}}%27)%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "</script><script>alert('" + g.tok + "')</script>";
+      #{ ok: probe.status == 200 && b.contains(mark) && b.contains(">Password<") }
+    store_as: m
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/users/{{g.ctl}}?errors=true&username=%22;%3E%3C/style%3E%3C/script%3E%3Cscript%3Ealert(%27{{g.tok}}%27)%3C/script%3E"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let mark = "</script><script>alert('" + g.tok + "')</script>";
+      #{ ok: m.ok && ctl.status > 0 && !b.contains(mark) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Hero Framework reflected cross-site scripting: {{item.dir}}/users/login"
+        description: "{{item.dir}}/users/login returned the username parameter as unescaped script markup, while the same value sent to a random absent path was not reflected."
+        remediation: "Update the Hero framework to a release that encodes the username parameter, or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{item.dir}}/users/login with a marker script element in username on port {{port}} returned the element unescaped; a random absent path did not reflect it"
+      stop: true
