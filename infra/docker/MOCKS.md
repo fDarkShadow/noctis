@@ -4052,6 +4052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nessus-mock
 - nessus/CVE-2014-4980
 
+## net2ftp-mock
+- net2ftp/net2ftp-admin1-template-lfi
+
 ## netart-car-portal-mock
 - netart-car-portal/CVE-2010-3418
 

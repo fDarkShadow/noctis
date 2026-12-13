@@ -1300,6 +1300,7 @@ group "default" {
     "nec-aterm-mock",
     "nec-isp-mock",
     "nessus-mock",
+    "net2ftp-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
@@ -14089,6 +14090,15 @@ target "nessus-mock" {
   context    = "../docker/nessus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nessus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "net2ftp-mock" {
+  name       = "net2ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/net2ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/net2ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
