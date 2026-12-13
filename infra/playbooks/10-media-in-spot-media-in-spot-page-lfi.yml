@@ -1,0 +1,10 @@
+---
+- name: "media-in-spot-page-lfi — Media In Spot CMS page parameter LFI"
+  hosts: media_in_spot_page_lfi
+  gather_facts: false
+  vars:
+    cve_id: "media-in-spot-page-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/media-in-spot/media-in-spot-page-lfi.yaml"
+  roles:
+    - common_docker

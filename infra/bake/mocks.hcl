@@ -1359,6 +1359,7 @@ group "default" {
     "mcshoutbox-mock",
     "mdpro-mock",
     "measuresoft-scadapro-mock",
+    "media-in-spot-page-lfi-mock",
     "mediahouse-statistics-server-mock",
     "mediatrix-1612-mock",
     "mediawiki-1765-mock",
@@ -1669,6 +1670,7 @@ group "default" {
     "openengine-website-mock",
     "openfire-11688-mock",
     "openforum-mock",
+    "openinferno-oiblogs-mock",
     "openmairie-openannuaire-mock",
     "openmairie-opencominterne-mock",
     "openmairie-opencourrier-mock",
@@ -2243,6 +2245,7 @@ group "default" {
     "spring-cloud-gateway-mock",
     "spring-data-1273-mock",
     "spring4shell-mock",
+    "spybot-identd-mock",
     "sql-ledger-mock",
     "sqlitemanager-5105-mock",
     "sqlitemanager-mock",
@@ -15028,6 +15031,15 @@ target "measuresoft-scadapro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "media-in-spot-page-lfi-mock" {
+  name       = "media-in-spot-page-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/media-in-spot-page-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/media-in-spot-page-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mediahouse-statistics-server-mock" {
   name       = "mediahouse-statistics-server-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17795,6 +17807,15 @@ target "openforum-mock" {
   context    = "../docker/openforum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openforum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openinferno-oiblogs-mock" {
+  name       = "openinferno-oiblogs-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openinferno-oiblogs-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openinferno-oiblogs-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22927,6 +22948,15 @@ target "spring4shell-mock" {
   context    = "../docker/spring4shell-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/spring4shell-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "spybot-identd-mock" {
+  name       = "spybot-identd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/spybot-identd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/spybot-identd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
