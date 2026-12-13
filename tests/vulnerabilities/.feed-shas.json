@@ -298,6 +298,7 @@
   "bugbear/CVE-2001-0154.yaml": "bc9add0da1cf737c22fae651eac12d3fbef3021c3976a9e70c3d122f485066cb",
   "bugbear/bugbear-b-backdoor.yaml": "4d21d01f11a12c9adf3319d0a311a2619e27cbb54d6949cfdd00cdd175ee3a79",
   "bugbear/bugbear-b-web-backdoor.yaml": "300add76eefdcb424e4eef59b1f49a79c29ceab0174f2c02533699c6e3ba20ee",
+  "bugport/bugport-attachment-handling-flaw.yaml": "8fd7ba76094c3a98f7e5a701ff276b0c2843efbb4dd3480ff050eaf92304bda7",
   "bugs-online/sqli-help-asp.yaml": "12bed659cc42dbd84743ba583a35a88768d7e6de2261d75be11471149422cdac",
   "bugtracker-net/CVE-2010-3188.yaml": "f37af97466ea28192a98cba4750e7c58e7fa38318c39a9d236c5ad4514319f65",
   "bugtracker-net/CVE-2010-3266-3267.yaml": "dd6ac82782d1e5061727e8bbab20413e20d0f701a84ebb63af3a04021b7fc89b",

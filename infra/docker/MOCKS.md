@@ -869,6 +869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 
+## bugport-attachment-mock
+- bugport/bugport-attachment-handling-flaw
+
 ## bugs-online-sqli-mock
 - bugs-online/sqli-help-asp
 

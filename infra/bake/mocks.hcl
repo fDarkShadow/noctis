@@ -279,6 +279,7 @@ group "default" {
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
+    "bugport-attachment-mock",
     "bugs-online-sqli-mock",
     "bugtracker-net-52279-mock",
     "bugtracker-net-mock",
@@ -5324,6 +5325,15 @@ target "bugbear-mock" {
   context    = "../docker/bugbear-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bugbear-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bugport-attachment-mock" {
+  name       = "bugport-attachment-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugport-attachment-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugport-attachment-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
