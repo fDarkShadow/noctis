@@ -5470,6 +5470,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pagekit-mock
 - pagekit/CVE-2014-8070
 
+## pages-pro-mock
+- pages-pro/pages-pro-cd-note-traversal
+
 ## paltalk-admin-bot-mock
 - paltalk-admin-bot/paltalk-admin-bot-news-wgo-sqli
 
