@@ -1072,6 +1072,7 @@ group "default" {
     "joomla-estateagent-mock",
     "joomla-filter-order-mock",
     "joomla-foto-mock",
+    "joomla-gallery-wd-theme-id-sqli-mock",
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
     "joomla-ignitegallery-sqli-mock",
@@ -12330,6 +12331,15 @@ target "joomla-foto-mock" {
   context    = "../docker/joomla-foto-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-foto-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-gallery-wd-theme-id-sqli-mock" {
+  name       = "joomla-gallery-wd-theme-id-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-gallery-wd-theme-id-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-gallery-wd-theme-id-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

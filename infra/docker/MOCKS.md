@@ -3351,6 +3351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-foto-mock
 - joomla/foto-id-categoria-sqli
 
+## joomla-gallery-wd-theme-id-sqli-mock
+- joomla/joomla-gallery-wd-theme-id-sqli
+
 ## joomla-gigcal-mock
 - joomla/CVE-2009-0730
 

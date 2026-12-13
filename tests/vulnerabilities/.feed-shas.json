@@ -1227,6 +1227,7 @@
   "joomla/joomla-com-xeslidegalfx-id-sqli.yaml": "b46cf7d61444245eaf57f056daad23165cabda09c84cbacb4a16dc7a75cf7ed8",
   "joomla/joomla-com-yvhotels-sql-injection.yaml": "2227ab154614e91aa4a245cf21e67c756b86fa25aa863fe1b9669f6e90c4466f",
   "joomla/joomla-filter-order-sqli.yaml": "1e81c16f43a8ae82268868d3e11e8dcce1c92cb30828a584b63e464f5ef0ee77",
+  "joomla/joomla-gallery-wd-theme-id-sqli.yaml": "3ee5f548031aebd3c5e007872986c625d8eb389b1ef6c28ef421d94c03ed80e8",
   "joomla/joomla-inneradmission-id-sqli.yaml": "6d1bb5cbb0baecd7ab801b87ad1c919985f08d9bc62b21eb42a331a09fedf19e",
   "joomla/joomla-jomsocial-ajaxuploadavatar-code-execution.yaml": "d7eb510af2769c89512259475ac31891b9ff3173704f37efc507cce7dc9fcd2e",
   "joomla/joomla-lqm-itemid-sqli.yaml": "a720178fcabc1340f7cb47d2e5b2cad4d80c315afa3829a23ac19ff0b8fbe63f",
