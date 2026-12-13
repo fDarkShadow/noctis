@@ -178,6 +178,7 @@ group "default" {
     "axis-camera-mock",
     "axis2-mock",
     "aztek-forum-2725-mock",
+    "b2epms-sqli-mock",
     "ba-systems-mock",
     "babygekko-mock",
     "backupbuddy-mock",
@@ -639,6 +640,7 @@ group "default" {
     "enigma2-mock",
     "episodex-guestbook-mock",
     "epmm-mock",
+    "epractize-showimg-mock",
     "erlang-otp-ssh-mock",
     "escortservice-sqli-mock",
     "esesix-thintune-mock",
@@ -4166,6 +4168,15 @@ target "aztek-forum-2725-mock" {
   context    = "../docker/aztek-forum-2725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aztek-forum-2725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "b2epms-sqli-mock" {
+  name       = "b2epms-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/b2epms-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/b2epms-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8297,6 +8308,15 @@ target "epmm-mock" {
   context    = "../docker/epmm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/epmm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "epractize-showimg-mock" {
+  name       = "epractize-showimg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/epractize-showimg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/epractize-showimg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

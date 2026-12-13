@@ -562,6 +562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aztek-forum-2725-mock
 - aztek-forum/CVE-2004-2725
 
+## b2epms-sqli-mock
+- b2epms/post-msg-phone-sqli
+
 ## ba-systems-mock
 - ba-systems/CVE-2017-17974
 
@@ -1980,6 +1983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
+
+## epractize-showimg-mock
+- epractize-subscription-manager/epractize-subscription-manager-showimg-code-injection
 
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
