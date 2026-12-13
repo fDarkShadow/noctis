@@ -2182,6 +2182,7 @@ group "default" {
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
     "transform-fs-2577-mock",
+    "traq-plugin-injection-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
@@ -22062,6 +22063,15 @@ target "transform-fs-2577-mock" {
   context    = "../docker/transform-fs-2577-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/transform-fs-2577-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "traq-plugin-injection-mock" {
+  name       = "traq-plugin-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/traq-plugin-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/traq-plugin-injection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

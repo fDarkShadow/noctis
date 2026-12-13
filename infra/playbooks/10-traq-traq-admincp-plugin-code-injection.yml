@@ -1,0 +1,10 @@
+---
+- name: "traq-admincp-plugin-code-injection — Traq plugin editor code injection"
+  hosts: traq_plugin_injection
+  gather_facts: false
+  vars:
+    cve_id: "traq-admincp-plugin-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/traq/traq-admincp-plugin-code-injection.yaml"
+  roles:
+    - common_docker
