@@ -1,0 +1,10 @@
+---
+- name: "quickphp-trailing-dot-source-disclosure — QuickPHP trailing-dot PHP source disclosure"
+  hosts: quickphp_trailing_dot
+  gather_facts: false
+  vars:
+    cve_id: "quickphp-trailing-dot-source-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/quickphp/quickphp-trailing-dot-source-disclosure.yaml"
+  roles:
+    - common_docker

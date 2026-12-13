@@ -6058,6 +6058,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpbugtracker-bug-sqli-mock
 - phpbugtracker/phpbugtracker-bug-vote-bugid-sqli
 
+## phpbugtracker-query-form-xss-mock
+- phpbugtracker/phpbugtracker-query-form-xss
+
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
 
@@ -6408,6 +6411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pmwiki-mock
 - pmwiki/CVE-2011-4453
 
+## podcast-generator-xss-mock
+- podcast-generator/podcast-generator-themes-xss
+
 ## poll-it-mock
 - poll-it/CVE-2000-0590
 
@@ -6595,6 +6601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
 
+## quickphp-45626-mock
+- quickphp/quickphp-trailing-dot-source-disclosure
+
 ## quickphp-traversal-mock
 - quickphp/quickphp-directory-traversal
 
@@ -6644,6 +6653,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rainloop-mock
 - rainloop/rainloop-admin-default-credentials
+
+## raja-guestbook-lfi-mock
+- raja-natarajan-guestbook/raja-natarajan-guestbook-lang-local-file-inclusion
 
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
