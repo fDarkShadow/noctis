@@ -1647,6 +1647,7 @@ group "default" {
     "phptroubleticket-mock",
     "phpunit-mock",
     "phpunity-newsmanager-mock",
+    "phpvidz-mock",
     "phpwebgallery-mock",
     "phpweblog-mock",
     "phpwebthings-mock",
@@ -17197,6 +17198,15 @@ target "phpunity-newsmanager-mock" {
   context    = "../docker/phpunity-newsmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpunity-newsmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpvidz-mock" {
+  name       = "phpvidz-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpvidz-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpvidz-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
