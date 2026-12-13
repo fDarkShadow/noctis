@@ -1642,6 +1642,7 @@ group "default" {
     "php-ping-mock",
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
+    "php-support-tickets-page-mock",
     "php-version-mock",
     "phpaacms-mock",
     "phpads-ads-dat-mock",
@@ -17229,6 +17230,15 @@ target "php-rocket-addin-mock" {
   context    = "../docker/php-rocket-addin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-rocket-addin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-support-tickets-page-mock" {
+  name       = "php-support-tickets-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-support-tickets-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-support-tickets-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
