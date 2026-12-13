@@ -1,0 +1,11 @@
+---
+- name: "actiontec-c1000a-telnet-backdoor — Actiontec C1000A backup Telnet account"
+  hosts: actiontec_c1000a_telnet
+  gather_facts: false
+  vars:
+    cve_id: "actiontec-c1000a-telnet-backdoor"
+    expected_cves: []
+    scan_timeout: 180
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/actiontec/actiontec-c1000a-telnet-backdoor.yaml"
+  roles:
+    - common_docker

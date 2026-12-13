@@ -1,0 +1,10 @@
+---
+- name: "rpi-cam-control-preview-file-read — RPi Cam Control preview.php arbitrary file read"
+  hosts: rpi_cam_control_preview_file_read
+  gather_facts: false
+  vars:
+    cve_id: "rpi-cam-control-preview-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/rpi-cam-control/rpi-cam-control-preview-file-read.yaml"
+  roles:
+    - common_docker

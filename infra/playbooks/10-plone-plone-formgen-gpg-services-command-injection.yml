@@ -1,0 +1,10 @@
+---
+- name: "plone-formgen-gpg-services-command-injection — PloneFormGen gpg_services command injection"
+  hosts: plone_formgen_gpg_services_command_injection
+  gather_facts: false
+  vars:
+    cve_id: "plone-formgen-gpg-services-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/plone/plone-formgen-gpg-services-command-injection.yaml"
+  roles:
+    - common_docker

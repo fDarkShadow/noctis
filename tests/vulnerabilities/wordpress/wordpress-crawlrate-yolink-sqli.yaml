@@ -1,0 +1,100 @@
+# WordPress crawlrate-tracker and yolink-search plugins — SQL injection
+#
+# Two WordPress plugins place a request parameter in an SQL query without escaping:
+# crawlrate-tracker (sbtracking-chart-data.php, page_url) and yolink-search (includes/bulkcrawl.php, page). A single
+# quote makes the database error appear in the reply.
+#
+# Detection (error-based proof, QoD 75): under /wordpress, /blog and the web root, the feed requests
+#   wp-content/plugins/crawlrate-tracker/sbtracking-chart-data.php?chart_data=1&page_url='
+#   wp-content/plugins/yolink-search/includes/bulkcrawl.php?page='
+# and requires an HTTP 200 reply carrying a MySQL syntax error or the PHP "Invalid argument supplied for foreach()"
+# warning, while the same request with a plain value must not carry either. Read-only: no table is touched.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_wordpress_mult_plugins_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: HTTP 200 required and a control request with a plain value.
+uid: e5aa3182-946e-482a-9a64-e6986e70762e
+name: "WordPress crawlrate-tracker and yolink-search plugins SQL injection"
+description: |
+  Tests the WordPress crawlrate-tracker and yolink-search plugins for SQL injection in the page_url parameter of
+  sbtracking-chart-data.php and the page parameter of includes/bulkcrawl.php.
+
+  Under /wordpress, /blog and the web root, the feed requests each plugin file with a single quote as the value. The
+  injection is confirmed when the reply shows a MySQL syntax error or the PHP warning for an invalid foreach
+  argument and the same request with a plain value does not. No table is read or written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [wordpress, crawlrate-tracker, yolink-search, php, sqli]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      over:
+        - "/wordpress/wp-content/plugins/crawlrate-tracker/sbtracking-chart-data.php?chart_data=1&page_url=%27"
+        - "/wordpress/wp-content/plugins/yolink-search/includes/bulkcrawl.php?page=%27"
+        - "/blog/wp-content/plugins/crawlrate-tracker/sbtracking-chart-data.php?chart_data=1&page_url=%27"
+        - "/blog/wp-content/plugins/yolink-search/includes/bulkcrawl.php?page=%27"
+        - "/wp-content/plugins/crawlrate-tracker/sbtracking-chart-data.php?chart_data=1&page_url=%27"
+        - "/wp-content/plugins/yolink-search/includes/bulkcrawl.php?page=%27"
+      var: purl
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: mk
+    action: script
+    code: 'str_replace(purl, "%27", "1")'
+    store_as: curl
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{purl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{curl}}"
+    port: "{{port}}"
+    condition: "probe.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      let pat = "(<b>Warning</b>: +Invalid argument supplied for foreach\\(\\)|You have an error in your SQL syntax;)";
+      #{ ok: probe.status == 200 && ctrl.status != 0 && ereg(pat, pb) && !ereg(pat, cb) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress crawlrate-tracker and yolink-search plugins SQL injection"
+        description: "A single quote in the page_url parameter of crawlrate-tracker/sbtracking-chart-data.php or the page parameter of yolink-search/includes/bulkcrawl.php made the reply show a database error or an invalid foreach argument warning, while the same request with a plain value did not. An attacker can read or modify the WordPress database."
+        remediation: "Update or remove the crawlrate-tracker and yolink-search plugins; both place the parameter in an SQL query without escaping."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{purl}} returned a database error or foreach warning; the same request with a plain value did not"
+      stop: true

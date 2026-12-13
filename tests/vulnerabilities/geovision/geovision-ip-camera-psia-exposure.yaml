@@ -1,0 +1,72 @@
+# GeoVision IP cameras — PSIA resource index readable without authentication (no CVE)
+#
+# GeoVision IP cameras expose the PSIA (Physical Security Interoperability Alliance) resource index at /PSIA/indexr
+# to anyone, without credentials. The index lists the camera's PSIA resources and is the entry point to the device
+# configuration and video interfaces (the vendor documents it among the camera's multiple vulnerabilities).
+#
+# Detection (QoD 70, read-only): GET /PSIA/indexr answers 200 with a <ResourceList ... version=...> document whose
+# entries carry <type>resource</type>, a numeric <version> and a <name>. Nothing is changed on the device.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/geovision/gb_geovision_ip_camera_mult_vuln.nasl.
+uid: 7d2e4a91-5c08-4b3f-9a6d-e1f3b80c2a57
+name: "GeoVision IP camera PSIA resource index accessible without authentication"
+description: |
+  GeoVision IP cameras serve the PSIA resource index at /PSIA/indexr without asking for credentials, which
+  discloses the device's management and streaming interface layout to any unauthenticated client.
+
+  The check requests /PSIA/indexr and reports it when the reply is a 200 document containing a ResourceList
+  element with a version attribute together with resource entries (type resource, a numeric version and a name).
+  A login page, an error page or an authenticated device does not return such a document. The request only reads
+  the index.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [geovision, ip-camera, psia, exposure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/exploits/44819"
+  # OpenVAS/Greenbone NASL 2018/geovision/gb_geovision_ip_camera_mult_vuln.nasl
+
+steps:
+  - id: init-idx
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: ""}
+
+  - id: idx
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/PSIA/indexr"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: idx
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(idx.body) == "string" { idx.body } else { "" };
+      #{ ok: idx.status == 200 && ereg("<ResourceList[^>]*version=[^>]*>", b)
+            && stridx(b, "<type>resource</type>") >= 0
+            && ereg("<version>[0-9.]+</version>", b)
+            && ereg("<name>[a-zA-Z]+</name>", b) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "GeoVision IP camera PSIA resource index accessible without authentication"
+        description: "/PSIA/indexr returned the camera's PSIA resource list (a ResourceList document with resource entries) to a request without credentials, disclosing the device's management and streaming interfaces."
+        remediation: "Update the GeoVision camera firmware, require authentication on the PSIA interface, and keep the device off untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /PSIA/indexr answered 200 with a ResourceList document listing resource entries, without credentials"
+      stop: true

@@ -45,6 +45,11 @@ ECHO_KILL = MODE == "vuln"
 SINKS = set(os.environ.get("BLACKARMOR_SINKS", "kill,localjob,preconnect").split(","))
 
 ECHO_CMD = re.compile(r"^echo NOCTIS\$\(\((\d+)\+(\d+)\)\)$")
+# `echo NOCTIS$((a+b)) > <name>` / `rm <name>`: a file in the /backupmgt/ web directory
+# (localJob.php?session=...;echo...>file%00 — the NUL ends the command line).
+REDIR_CMD = re.compile(r"^echo NOCTIS\$\(\((\d+)\+(\d+)\)\)\s*>\s*([A-Za-z0-9_.-]+)$")
+RM_CMD = re.compile(r"^rm\s+([A-Za-z0-9_.-]+)$")
+FILES = {}
 LOGIN = ("<html><head><title>Login to BlackArmor</title></head><body>"
          "<form action=\"/index.php/mv_system/login\" method=\"post\">"
          "Login to BlackArmor</form></body></html>\n")
@@ -60,12 +65,18 @@ def _fetch(url):
 
 def _shell(line):
     """Run `line` as /bin/sh would for the two emulated commands; return stdout."""
-    line = line.split("#", 1)[0]
+    line = line.split("\x00", 1)[0].split("#", 1)[0]
     out = []
     for cmd in line.split(";"):
         cmd = cmd.strip()
         m = ECHO_CMD.match(cmd)
-        if m:
+        r = REDIR_CMD.match(cmd)
+        d = RM_CMD.match(cmd)
+        if r:
+            FILES[r.group(3)] = "NOCTIS%d\n" % (int(r.group(1)) + int(r.group(2)))
+        elif d:
+            FILES.pop(d.group(1), None)
+        elif m:
             out.append("NOCTIS%d\n" % (int(m.group(1)) + int(m.group(2))))
         elif cmd.startswith("wget "):
             u = re.search(r"http://\S+", cmd)
@@ -113,6 +124,8 @@ class Handler(BaseHTTPRequestHandler):
                 _shell("rsync -rnP /usr/sbin " + q.get("auth_name", "") + "@"
                        + q.get("server_ip", "") + "::" + q.get("alias_name", ""))
             return self._send(200, "fail")
+        if path.startswith("/backupmgt/") and path[len("/backupmgt/"):] in FILES:
+            return self._send(200, FILES[path[len("/backupmgt/"):]], "text/plain")
         return self._send(404, NOT_FOUND)
 
     def do_POST(self):

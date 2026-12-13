@@ -1,0 +1,140 @@
+# netOffice Dwins approveexpense.php SQL injection (error based)
+#
+# expenses/approveexpense.php of netOffice Dwins <= 1.4p3 puts its id, auth and doc parameters into queries
+# without escaping them; a UNION payload makes the database print a syntax error that echoes the injected string:
+#   expenses/approveexpense.php?id=-1 union select 0,SQL-Injection-Test-&auth=-1&doc=-1
+#
+# Detection (benign, read-only): in the web root, /netoffice and /Dwins, first require the netOffice Dwins login
+# page (general/login.php), then GET the URL above and require the echoed 'SQL-Injection-Test- marker with a
+# MySQL "SQL syntax;" error naming approveexpense.php. A control request with harmless id/auth/doc values must not
+# show the error. QoD 70 (error message analysis), nothing is read or written.
+#
+# Improvement over the source NASL: it reports any reply with those strings; the feed also requires the control
+# request to come back without a SQL error, so a page that always prints one is not reported.
+# The vulnerability has no CVE, so the feed has no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_netoffice_dwins_mult_sql_injection_vuln.nasl (GPL-2.0-only).
+uid: e39d35e0-b953-49fa-b20a-f5ae5c8260e8
+name: "netOffice Dwins approveexpense.php SQL injection"
+description: |
+  Tests netOffice Dwins (1.4p3 and earlier) for the unauthenticated SQL injection in expenses/approveexpense.php. In
+  the web root, /netoffice and /Dwins, the feed first checks for the netOffice Dwins login page, then sends a UNION
+  payload in the id parameter and looks for the MySQL "SQL syntax;" error that echoes the injected marker and names
+  approveexpense.php. A control request with harmless parameters must not show a SQL error, so a page that prints
+  the same error on every request is not reported. Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [netoffice, netoffice-dwins, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=netoffice+dwins"
+  # OpenVAS/Greenbone NASL 2012/gb_netoffice_dwins_mult_sql_injection_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-app
+    action: set_var
+    var_name: app
+    var_value: ""
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/netoffice"}
+        - {dir: "/Dwins"}
+
+  - id: init-g
+    action: set_var
+    var_name: g
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: gate
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/general/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: g
+
+  - id: gate-check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(g.body) == "string" { g.body } else { "" };
+      if g.status == 200 && (b.contains(">netOffice Dwins") || b.contains(">Powered by netOffice Dwins")) && b.contains("Log In<") { "app" } else { "" }
+    store_as: app
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/expenses/approveexpense.php?id=-1%20union%20select%200,SQL-Injection-Test-&auth=-1&doc=-1"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && app == "app"'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if app == "app" && b.contains("'SQL-Injection-Test-") && b.contains("SQL syntax;") && b.contains("approveexpense.php") { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/expenses/approveexpense.php?id=1&auth=1&doc=1"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status == 200 && !b.contains("SQL syntax;") { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "netOffice Dwins approveexpense.php SQL injection"
+        description: "An unauthenticated request to expenses/approveexpense.php of netOffice Dwins with a UNION payload in the id parameter made the database print a MySQL syntax error echoing the injected marker, while the same request with harmless values did not: the parameters reach the SQL queries unescaped, so an attacker can read the application database, user password hashes included."
+        remediation: "Upgrade netOffice Dwins to a release that escapes the parameters of approveexpense.php, or remove the application."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.dir}}/expenses/approveexpense.php with a UNION marker payload returned a MySQL syntax error echoing the marker; the control with harmless values did not"
+      stop: true

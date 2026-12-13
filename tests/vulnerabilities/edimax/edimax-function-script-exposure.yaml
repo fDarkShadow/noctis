@@ -1,0 +1,91 @@
+# Edimax BR6228nS/BR6228nC (and other Edimax PDTS firmware) — unauthenticated /FUNCTION_SCRIPT disclosure (Sep 2015, no CVE)
+#
+# The web server of Edimax routers protects its pages with HTTP Basic authentication (the 401 page carries the hint
+# "Default: admin/1234") but serves /FUNCTION_SCRIPT without it. The script holds the model, platform and wireless
+# driver settings and marks the system as affected by the other issues of the September 2015 advisory.
+#
+# Detection (QoD 70, exposure): GET / must answer 401 with a Basic realm and the text "Default: admin/1234"; GET
+# /FUNCTION_SCRIPT must then answer 200 with MODE_="Edimax..." and one of WIRELESS_DRIVER_VERSION_="<digits>",
+# _MODEL_="..." or _PLATFORM_="...". Read-only.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_edimax_pdts_mult_vuln_sep15.nasl (GPL-2.0-only).
+uid: 648dbbb7-c36e-4e59-bae2-3e17a030f541
+name: "Edimax router unauthenticated /FUNCTION_SCRIPT disclosure"
+description: |
+  Edimax routers (BR6228nS / BR6228nC firmware 1.22 and similar PDTS firmware) serve /FUNCTION_SCRIPT without
+  authentication, disclosing the model, platform and wireless driver settings; such a device is affected by the other
+  flaws of the September 2015 advisory as well.
+
+  The test requests the landing page and requires the HTTP Basic challenge with the default-credentials hint, then
+  requests /FUNCTION_SCRIPT and reports the exposure when the reply is an Edimax settings script. Both requests only
+  read.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [edimax, router, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# References: OpenVAS/Greenbone NASL 2015/gb_edimax_pdts_mult_vuln_sep15.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, headers: {}, body: ""}
+
+  - id: root
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: root
+
+  - id: gate
+    action: script
+    code: |
+      let h = if type_of(root.headers["www-authenticate"]) == "string" { root.headers["www-authenticate"] } else { "" };
+      let b = if type_of(root.body) == "string" { root.body } else { "" };
+      #{ ok: root.status == 401 && ereg("Basic realm=", h) && stridx(b, "Default: admin/1234") >= 0 }
+    store_as: g
+
+  - id: init-fs
+    action: set_var
+    var_name: fs
+    var_value: {status: 0, body: ""}
+
+  - id: function-script
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/FUNCTION_SCRIPT"
+    condition: "g.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: fs
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(fs.body) == "string" { fs.body } else { "" };
+      if g.ok && fs.status == 200 && ereg("MODE_=\"Edimax[^\"]*\"", b)
+         && (ereg("WIRELESS_DRIVER_VERSION_=\"[0-9]+\"", b) || ereg("_(MODEL|PLATFORM)_=\"[^\"]+\"", b)) { "EDIMAXEXPOSED" } else { "none" }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v
+    pattern: "^EDIMAXEXPOSED$"
+    on_match:
+      finding:
+        title: "Edimax router unauthenticated /FUNCTION_SCRIPT disclosure"
+        description: "The Edimax router served /FUNCTION_SCRIPT without authentication although the rest of the web interface requires it, disclosing its model and platform settings; such devices are affected by further flaws of the same advisory."
+        remediation: "Update the router firmware if a fixed release exists, change the default admin password, restrict the web interface to the local network and replace the device if it is no longer supported."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /FUNCTION_SCRIPT returned 200 with the Edimax settings script without credentials"

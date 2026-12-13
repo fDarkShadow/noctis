@@ -1,0 +1,97 @@
+# Presto! PageManager <= 9.01 — directory traversal in the file service on TCP 2502 (no CVE)
+#
+# The PageManager file service on TCP 2502 accepts a request frame that names a file and does not
+# keep the path inside its folder, so "../../../../windows/system.ini" is returned to any client.
+#
+# Detection (QoD 75): send the request frame of the source plugin (a fixed 37-byte header, the path,
+# 228 NUL bytes and a 6-byte trailer) naming ../../../../windows/system.ini and look for the "[drivers]"
+# section header of that file in the reply. A control frame with the same layout naming a file that does
+# not exist must NOT return it, so a server that answers every request with the same text is not reported.
+# Read-only: one frame names a public Windows configuration file; nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_presto_pagemanager_mult_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.802620, GPL-2.0-only).
+# Improvement: random-name control frame (the NASL has none).
+uid: 647c3a2d-ea3f-4c78-a820-a9b0568cd7ae
+name: "Presto! PageManager <= 9.01 file service directory traversal"
+description: |
+  The file service of Presto! PageManager 9.01 and earlier (TCP 2502) returns files outside its folder
+  when the requested name contains ../ sequences.
+
+  The test connects to port 2502 and sends the service's request frame naming
+  ../../../../windows/system.ini, then reports the service when the reply contains the "[drivers]"
+  section header of that file. A second frame naming a random file that does not exist is sent as a control:
+  a server that returns the same text for it is not reported. Nothing is written to the target.
+cves: []
+severity: critical
+category: file-read
+confidence_base: 0.30
+tags: [presto, pagemanager, directory-traversal, file-read]
+services: [presto-pagemanager]
+ports: [2502]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2012/gb_presto_pagemanager_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: frames
+    action: script
+    code: |
+      let head = "0000010015000000" + "6d79626c61680066" + "696c650001000000" + "0000000000000002" + "0000010000";
+      let pad = "";
+      let i = 0;
+      while i < 228 { pad += "00"; i += 1; }
+      let tail = "200000000000";
+      let nm = "noctis" + rand_hex(5) + ".ini";
+      #{ probe: head + hexstr("../../../../windows/system.ini") + pad + tail,
+         ctl: head + hexstr("../../../../windows/" + nm) + pad + tail }
+    store_as: f
+
+  - id: init-reply
+    action: set_var
+    var_name: r1
+    var_value: {connected: false, response: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: r2
+    var_value: {connected: false, response: ""}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{f.probe}}"
+    timeout_secs: 5
+    store_as: r1
+
+  - id: control
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{f.ctl}}"
+    timeout_secs: 5
+    store_as: r2
+
+  - id: verdict
+    action: script
+    code: |
+      let a = if type_of(r1.responses) == "array" && r1.responses.len() > 0 { r1.responses[0] } else { "" };
+      let c = if type_of(r2.responses) == "array" && r2.responses.len() > 0 { r2.responses[0] } else { "" };
+      #{ hit: a.contains("[drivers]") && !c.contains("[drivers]") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Presto! PageManager file service directory traversal"
+        description: "The file service on TCP 2502 returned the content of ../../../../windows/system.ini (its [drivers] section) for a traversal request, while a request for a non-existent file returned nothing of the kind."
+        remediation: "Remove or update Presto! PageManager and do not expose its file service (TCP 2502) to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "A request naming ../../../../windows/system.ini returned a reply containing the [drivers] section of that file"
+      stop: true

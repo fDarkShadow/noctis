@@ -1,0 +1,161 @@
+# '//WEB-INF/' deployment-descriptor disclosure (CVE-2000-1050, CVE-2001-0404, CVE-2007-6672)
+#
+# Mort Bay Jetty 6.1.5/6.1.6 (and Openfire bundling it), Apache Tomcat < 3.2.1, Allaire
+# JRun 3.0 and JSWDK 1.0.1 check the request path against "/WEB-INF/" before collapsing
+# the doubled slash, so "//WEB-INF/web.xml" (or the lower-case "//web-inf/web.xml" on a
+# case-insensitive file system) returns the web application's deployment descriptor.
+#
+# Detection (QoD 75 — read-only proof that the protected file is served):
+#   1. GET /WEB-INF/web.xml — when it is already readable the server simply publishes
+#      the directory (a plain exposure, not this bypass) and nothing is reported;
+#   2. GET //WEB-INF/web.xml, then GET //web-inf/web.xml: hit = HTTP 200 AND the body
+#      carries an opening descriptor element at the start of a line (<web-app ...>,
+#      <servlet>, <servlet-mapping>) and a closing one at the end of a line (the NASL's
+#      base + extra patterns, tolerant of CRLF line ends);
+#   3. control (fail-closed): the same variant with a file name that cannot exist
+#      (web.xml.noctis-absent-<token>) must NOT return a descriptor, and must be
+#      answered at all — a blanket responder / honeypot is not reported.
+#
+# Better than the OpenVAS NASL: requires HTTP 200 (the NASL matches the body only, so an
+# error page quoting XML can match), adds the absent-file control, sends the "//"
+# verbatim over a raw socket (an HTTP client may collapse it before sending), and quotes
+# only the name of the descriptor's root element in the evidence (web.xml can hold
+# secrets), where the NASL pastes 1500 bytes of it. Only the web root is probed (the
+# NASL also walks the CGI directories it discovered).
+#
+# Ported from OpenVAS/Greenbone NVT `2021/gb_web-inf_doubleslash_info_disclosure.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.117195, GPL-2.0-only).
+uid: 783e1a94-9053-47a7-8d96-4192458a35bf
+name: "'//WEB-INF/' Deployment Descriptor Disclosure (HTTP)"
+description: |
+  Detects servlet containers and web servers (Jetty 6.1.5/6.1.6, Tomcat before 3.2.1,
+  JRun 3.0 and JSWDK 1.0.1 among them) that serve the protected /WEB-INF/web.xml
+  deployment descriptor of a Java web application when the path is written with a
+  doubled slash. The test first checks that the plain /WEB-INF/web.xml is not readable,
+  then requests //WEB-INF/web.xml and //web-inf/web.xml verbatim and reports a finding
+  when the reply is HTTP 200 and contains a real descriptor (an opening and a closing
+  <web-app>, <servlet> or <servlet-mapping> element). A control request for a file name
+  that cannot exist must not return a descriptor, so servers that answer every such URL
+  with the same content are not reported. Only the name of the descriptor's root element
+  is quoted in the evidence, never its content.
+cves: [CVE-2000-1050, CVE-2001-0404, CVE-2007-6672]
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.25
+tags: [web-inf, web-xml, servlet, java, jetty, tomcat, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2000-1050"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2001-0404"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2007-6672"
+
+steps:
+  # Pre-initialise every stored result: a refused / reset connection leaves
+  # store_as unset, which would abort the verdict script.
+  - id: init-plain
+    action: set_var
+    var_name: plain
+    var_value: {connected: false, banner: ""}
+
+  - id: init-dot
+    action: set_var
+    var_name: dot
+    var_value: {connected: false, banner: ""}
+
+  - id: init-dot-ctrl
+    action: set_var
+    var_name: dot_ctrl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-low
+    action: set_var
+    var_name: low
+    var_value: {connected: false, banner: ""}
+
+  - id: init-low-ctrl
+    action: set_var
+    var_name: low_ctrl
+    var_value: {connected: false, banner: ""}
+
+  - id: plain-webxml
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /WEB-INF/web.xml HTTP/1.0\r\nHost: {{target_host}}\r\nUser-Agent: noctis\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: plain
+
+  - id: dot-webxml
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET //WEB-INF/web.xml HTTP/1.0\r\nHost: {{target_host}}\r\nUser-Agent: noctis\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: dot
+
+  - id: dot-absent
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET //WEB-INF/web.xml.noctis-absent-{{oob_token}} HTTP/1.0\r\nHost: {{target_host}}\r\nUser-Agent: noctis\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: dot_ctrl
+
+  - id: low-webxml
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET //web-inf/web.xml HTTP/1.0\r\nHost: {{target_host}}\r\nUser-Agent: noctis\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: low
+
+  - id: low-absent
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET //web-inf/web.xml.noctis-absent-{{oob_token}} HTTP/1.0\r\nHost: {{target_host}}\r\nUser-Agent: noctis\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: low_ctrl
+
+  - id: verdict
+    action: script
+    store_as: webinf
+    code: |
+      let ok = "^HTTP/1\\.[01] 200";
+      let open = "^\\s*(?:<\\?xml[^>]*\\?>\\s*)?<(?:[A-Za-z][A-Za-z0-9_.-]*:)?(web-app|servlet|servlet-mapping)([ \\t>]|\\s*$)";
+      let close = "^\\s*</(?:[A-Za-z][A-Za-z0-9_.-]*:)?(web-app|servlet|servlet-mapping)>\\s*$";
+      let res = #{ hit: false, url: "", root: "" };
+      let pb = if type_of(plain.banner) == "string" { plain.banner } else { "" };
+      // Plain /WEB-INF/web.xml already readable: plain exposure, not this bypass.
+      if ereg(ok, pb) && egrep(open, pb) != "" && egrep(close, pb) != "" { return res; }
+      let tries = [
+        [dot.banner, dot_ctrl.banner, "//WEB-INF/web.xml"],
+        [low.banner, low_ctrl.banner, "//web-inf/web.xml"]
+      ];
+      for t in tries {
+        let b = if type_of(t[0]) == "string" { t[0] } else { "" };
+        let c = if type_of(t[1]) == "string" { t[1] } else { "" };
+        // Fail-closed: the control must have been answered and carry no descriptor.
+        if c == "" { continue; }
+        if ereg(ok, c) && egrep(open, c) != "" && egrep(close, c) != "" { continue; }
+        let o = egrep(open, b);
+        if ereg(ok, b) && o != "" && egrep(close, b) != "" {
+          res.hit = true;
+          res.url = t[2];
+          res.root = eregmatch(open, split(o, "\n")[0])[1];
+          break;
+        }
+      }
+      res
+
+  - id: report
+    action: match
+    source: webinf.hit
+    pattern: "^true$"
+    condition: "webinf.hit == true"
+    on_match:
+      stop: true
+      finding:
+        confidence_delta: 0.50
+        qod: 75
+        title: "WEB-INF/web.xml Deployment Descriptor Disclosure via doubled slash"
+        evidence: "GET {{webinf.url}} returned HTTP 200 with the web application's deployment descriptor (root element <{{webinf.root}}>) while the plain /WEB-INF/web.xml was not readable; a control request for an absent file under the same path did not return one."
+        remediation: "Upgrade the servlet container / web server to a version that normalises the request path before the /WEB-INF/ access check (Jetty 6.1.7 or later, Tomcat 3.2.1 or later), or deny every request under /WEB-INF/ and /META-INF/ in a front-end web server in a case-insensitive way."

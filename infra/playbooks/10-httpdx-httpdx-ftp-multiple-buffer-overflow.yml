@@ -1,0 +1,10 @@
+---
+- name: "httpdx 0.5b FTP command remote buffer overflows"
+  hosts: httpdx_ftp_overflow
+  gather_facts: false
+  vars:
+    cve_id: "httpdx-ftp-multiple-buffer-overflow"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/httpdx/httpdx-ftp-multiple-buffer-overflow.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "exodus-android-spyware — Exodus Android spyware remote shell"
+  hosts: exodus_android_spyware
+  gather_facts: false
+  vars:
+    cve_id: "exodus-android-spyware"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/exodus/exodus-android-spyware.yaml"
+  roles:
+    - common_docker

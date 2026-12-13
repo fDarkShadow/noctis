@@ -1,0 +1,10 @@
+---
+- name: "ZYCOO IP Phone System system_cmd.cgi command execution"
+  hosts: zycoo_rce
+  gather_facts: false
+  vars:
+    cve_id: "zycoo-ip-phone-system-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zycoo-ip-phone-system/zycoo-ip-phone-system-rce.yaml"
+  roles:
+    - common_docker

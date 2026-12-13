@@ -1,0 +1,10 @@
+---
+- name: "sourcefire-report-cgi-file-lfi — Sourcefire Defense Center report.cgi file read"
+  hosts: sourcefire_lfi
+  gather_facts: false
+  vars:
+    cve_id: "sourcefire-report-cgi-file-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sourcefire-defense-center/sourcefire-report-cgi-file-lfi.yaml"
+  roles:
+    - common_docker

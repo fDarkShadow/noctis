@@ -1,0 +1,212 @@
+# LimeWire unauthorized file access via /gnutella/res/ — CVE-2005-0788, CVE-2005-0789
+#
+# LimeWire's built-in Gnutella HTTP server (default port 6346) serves system files
+# for a request below /gnutella/res/ that is followed by an absolute path
+# ("/gnutella/res//etc/passwd", "/gnutella/res/C:\windows/win.ini"), without any
+# authentication.
+#
+# Detection (benign, read-only): GET / must answer a Server header naming LimeWire; then
+# GET /gnutella/res//etc/passwd and the Windows files windows/win.ini, winnt/win.ini and
+# boot.ini; the file CONTENT (root:x:0:0, [fonts], [boot loader]) under an HTTP 200 status
+# line confirms it. QoD 75 (response analysis). tcp_connect sends the path verbatim.
+#
+# Improvements over the source NASL:
+#   - a 200 status line is required (the NASL matches the signature anywhere in the reply);
+#   - a control request for an absent resource under the same prefix must return NO file
+#     content, so a server that answers every request with file text is not reported
+#     (fail-closed: no control reply, no finding).
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/limewire_remote_unauth_access.nasl (GPL-2.0-only).
+# CVSS: NVD publishes only a CVSS v2 base score (5.0) for these CVEs.
+uid: 7353e21f-131b-4be1-bf09-1a551bcca067
+name: "LimeWire unauthorized file access via /gnutella/res/ (CVE-2005-0788, CVE-2005-0789)"
+description: |
+  Tests a LimeWire peer-to-peer client's built-in HTTP server for unauthenticated
+  access to local files. The feed first checks that the Server header names LimeWire,
+  then requests /gnutella/res//etc/passwd and the Windows system files win.ini and
+  boot.ini below /gnutella/res/. The content of one of these standard files in a 200
+  reply confirms that arbitrary files can be downloaded. A control request for an
+  absent resource under the same prefix must return no file content, so a server that
+  answers every request alike is not reported. Only standard system files are read.
+cves: [CVE-2005-0788, CVE-2005-0789]
+cvss: 5.0   # NVD publishes only a CVSS v2 base score (5.0) for these CVEs
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [limewire, gnutella, p2p, file-read, path-traversal]
+services: [http, https]
+ports: [6346]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2005-0788"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2005-0789"
+  # OpenVAS/Greenbone NASL pre2008/limewire_remote_unauth_access.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-srv-r
+    action: set_var
+    var_name: srv_r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-passwd-r
+    action: set_var
+    var_name: passwd_r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-winini-r
+    action: set_var
+    var_name: winini_r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-winnt-r
+    action: set_var
+    var_name: winnt_r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-bootini-r
+    action: set_var
+    var_name: bootini_r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctrl-r
+    action: set_var
+    var_name: ctrl_r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-hit-file
+    action: set_var
+    var_name: hit_file
+    var_value: ""
+
+  - id: init-is-lw
+    action: set_var
+    var_name: is_lw
+    var_value: false
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: server-banner
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: srv_r
+
+  - id: is-limewire
+    action: match
+    source: srv_r.banner
+    pattern: "(?im)^server:[^\\r\\n]*limewire"
+    condition: 'srv_r.connected == true'
+    on_match:
+      set_vars:
+        is_lw: true
+
+  - id: read-passwd
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /gnutella/res//etc/passwd HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'is_lw == true'
+    store_as: passwd_r
+
+  - id: passwd-content
+    action: match
+    source: passwd_r.banner
+    pattern: "(?s)^HTTP/1\\.[01] 200\\b.*(?m)^root:[^:\\r\\n]*:0:0"
+    case_insensitive: true
+    condition: 'hit_file == "" && passwd_r.connected == true'
+    on_match:
+      set_vars:
+        hit_file: "/gnutella/res//etc/passwd"
+
+  - id: read-winini
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /gnutella/res/C:\\windows/win.ini HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'is_lw == true && hit_file == ""'
+    store_as: winini_r
+
+  - id: winini-content
+    action: match
+    source: winini_r.banner
+    pattern: "(?s)^HTTP/1\\.[01] 200\\b.*(; for 16-bit app support|\\[fonts\\])"
+    case_insensitive: true
+    condition: 'hit_file == "" && winini_r.connected == true'
+    on_match:
+      set_vars:
+        hit_file: "/gnutella/res/C:\\windows/win.ini"
+
+  - id: read-winnt
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /gnutella/res/C:\\winnt/win.ini HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'is_lw == true && hit_file == ""'
+    store_as: winnt_r
+
+  - id: winnt-content
+    action: match
+    source: winnt_r.banner
+    pattern: "(?s)^HTTP/1\\.[01] 200\\b.*(; for 16-bit app support|\\[fonts\\])"
+    case_insensitive: true
+    condition: 'hit_file == "" && winnt_r.connected == true'
+    on_match:
+      set_vars:
+        hit_file: "/gnutella/res/C:\\winnt/win.ini"
+
+  - id: read-bootini
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /gnutella/res/C:\\boot.ini HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'is_lw == true && hit_file == ""'
+    store_as: bootini_r
+
+  - id: bootini-content
+    action: match
+    source: bootini_r.banner
+    pattern: "(?s)^HTTP/1\\.[01] 200\\b.*\\[boot loader\\]"
+    case_insensitive: true
+    condition: 'hit_file == "" && bootini_r.connected == true'
+    on_match:
+      set_vars:
+        hit_file: "/gnutella/res/C:\\boot.ini"
+
+  # Control: an absent resource under the same prefix must NOT carry file content.
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /gnutella/res//noctis-absent-{{oob_token}}/etc/passwd HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'hit_file != ""'
+    store_as: ctrl_r
+
+  - id: control-content
+    action: match
+    source: ctrl_r.banner
+    pattern: "(root:[^:\\r\\n]*:0:0|; for 16-bit app support|\\[fonts\\]|\\[boot loader\\])"
+    case_insensitive: true
+    condition: 'hit_file != "" && ctrl_r.connected == true'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: report
+    action: match
+    source: hit_file
+    pattern: "^/gnutella/res/"
+    condition: 'ctrl_r.connected == true && type_of(ctrl_r.banner) == "string" && ctrl_r.banner != "" && ctrl_hit == false'
+    on_match:
+      finding:
+        title: "LimeWire unauthorized file access via /gnutella/res/ (CVE-2005-0788, CVE-2005-0789)"
+        description: "LimeWire's built-in Gnutella HTTP server returned the content of a system file for a request below /gnutella/res/ without any authentication, while a request for an absent resource under the same prefix did not. Files readable by the LimeWire user can be downloaded remotely."
+        remediation: "Upgrade LimeWire to a release that fixes the /gnutella/res/ path handling (4.8 or later) and do not expose the Gnutella HTTP port to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{hit_file}} returned system file content (200); control for an absent resource returned none"
+      stop: true

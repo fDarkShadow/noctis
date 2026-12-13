@@ -1,0 +1,9 @@
+- name: "CVE-2009-1583/1584/1585 — TemaTres letra SQL injection and XSS"
+  hosts: tematres_xss_sqli
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2009-1583, CVE-2009-1584, CVE-2009-1585"
+    expected_cves: ["CVE-2009-1583", "CVE-2009-1584", "CVE-2009-1585"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tematres/tematres-xss-sqli.yaml"
+  roles:
+    - common_docker

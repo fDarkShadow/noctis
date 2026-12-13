@@ -1,0 +1,169 @@
+# ArticleSetup upload/search.php s parameter SQL injection and reflected XSS (no CVE)
+#
+# The s parameter of upload/search.php goes into an SQL statement and back into the page unescaped.
+#
+# Detection (QoD 75), under the web root and /ArticleSetup:
+#   1. upload/index.php holds ">Article Script</" plus ">Submit Articles<" and "All Categories<" (the NVT's gate).
+#   2. SQL injection: s=' must print "You have an error in your SQL syntax"; control: s=1 must not.
+#   3. XSS: s=<script>noctis-<token></script> must come back intact; control: the same payload in an unrelated
+#      parameter (q) must not, so servers that echo the whole query are not reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_articlesetup_mult_xss_n_sql_inj_vuln.nasl (GPL-2.0-only);
+# improvement: tokenised payload and negative controls.
+uid: 2ca6c225-780c-4620-886f-ec7e01bf8f71
+name: "ArticleSetup search.php SQL injection and cross-site scripting"
+description: |
+  The search page of ArticleSetup puts its s parameter into an SQL statement and into the page without escaping it.
+
+  This check confirms the ArticleSetup home page under the web root and /ArticleSetup, then sends a lone quote and a
+  script tag carrying a random token in s. A MySQL syntax error (absent for a plain value) or a reflected script tag
+  (absent when the same payload goes in an unrelated parameter) is reported. The requests only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [articlesetup, php, mysql, sqli, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=articlesetup"
+  # OpenVAS/Greenbone NASL 2012/gb_articlesetup_mult_xss_n_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nc" + rand_hex(6) }
+    store_as: g
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/ArticleSetup"]
+      var: adir
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+
+  - id: init-xctl
+    action: set_var
+    var_name: xctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-sql
+    action: set_var
+    var_name: sql
+    var_value: {status: 0, body: ""}
+
+  - id: init-sctl
+    action: set_var
+    var_name: sctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/upload/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(home.body) == "string" { home.body } else { "" };
+      #{ ok: home.status == 200 && stridx(b, ">Article Script</") >= 0 && stridx(b, ">Submit Articles<") >= 0 && stridx(b, "All Categories<") >= 0 }
+    store_as: gt
+
+  - id: xss
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/upload/search.php?s=%3Cscript%3Enoctis-{{g.tok}}%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gt.ok"
+    store_as: xss
+
+  - id: xss-control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/upload/search.php?q=%3Cscript%3Enoctis-{{g.tok}}%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gt.ok"
+    store_as: xctl
+
+  - id: sql
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/upload/search.php?s=%27"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gt.ok"
+    store_as: sql
+
+  - id: sql-control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/upload/search.php?s=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "gt.ok"
+    store_as: sctl
+
+  - id: check
+    action: script
+    code: |
+      let xb = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let xc = if type_of(xctl.body) == "string" { xctl.body } else { "" };
+      let sb = if type_of(sql.body) == "string" { sql.body } else { "" };
+      let sc = if type_of(sctl.body) == "string" { sctl.body } else { "" };
+      let tag = "<script>noctis-" + g.tok + "</script>";
+      let err = "You have an error in your SQL syntax;";
+      #{ xss: gt.ok && xss.status == 200 && stridx(xb, tag) >= 0 && xctl.status > 0 && stridx(xc, tag) < 0,
+         sqli: gt.ok && sql.status > 0 && stridx(sb, err) >= 0 && sctl.status > 0 && stridx(sc, err) < 0 }
+    store_as: res
+
+  - id: report-sqli
+    action: match
+    source: res.sqli
+    pattern: "^true$"
+    condition: "res.sqli"
+    on_match:
+      finding:
+        title: "ArticleSetup search.php SQL injection"
+        description: "The s parameter of upload/search.php produced a MySQL syntax error for a lone quote, while a plain value did not: the value reaches an SQL statement unsanitised."
+        remediation: "Upgrade ArticleSetup to a fixed release."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/upload/search.php?s=' returned a MySQL syntax error; s=1 did not"
+
+  - id: report-xss
+    action: match
+    source: res.xss
+    pattern: "^true$"
+    condition: "res.xss"
+    on_match:
+      finding:
+        title: "ArticleSetup search.php reflected cross-site scripting"
+        description: "The s parameter of upload/search.php came back with an intact script tag carrying a random token, while the same payload in another parameter did not."
+        remediation: "Upgrade ArticleSetup to a fixed release."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/upload/search.php?s=<script>noctis-{{g.tok}}</script> reflected the script tag"
+      stop: true

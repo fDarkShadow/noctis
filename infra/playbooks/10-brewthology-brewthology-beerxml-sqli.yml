@@ -1,0 +1,9 @@
+- name: "brewthology-beerxml-sqli — Brewthology beerxml.php SQL injection"
+  hosts: brewthology_beerxml_sqli
+  gather_facts: false
+  vars:
+    cve_id: "brewthology-beerxml-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/brewthology/brewthology-beerxml-sqli.yaml"
+  roles:
+    - common_docker

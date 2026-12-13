@@ -1,0 +1,10 @@
+---
+- name: "Oracle Application Testing Suite OLT authentication bypass and file upload (CVE-2016-0491, CVE-2016-0492)"
+  hosts: oracle_ats_auth_bypass_upload
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2016-0491"
+    expected_cves: ["CVE-2016-0491", "CVE-2016-0492"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-ats/oracle-ats-auth-bypass-upload.yaml"
+  roles:
+    - common_docker

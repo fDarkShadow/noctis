@@ -1,0 +1,9 @@
+- name: "zyxel-rompager-rpauth-xss — zyxel"
+  hosts: zyxel_rompager_rpauth_xss
+  gather_facts: false
+  vars:
+    cve_id: "zyxel-rompager-rpauth-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zyxel/zyxel-rompager-rpauth-xss.yaml"
+  roles:
+    - common_docker

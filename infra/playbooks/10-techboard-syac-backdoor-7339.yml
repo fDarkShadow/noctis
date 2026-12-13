@@ -1,0 +1,10 @@
+---
+- name: "Techboard / Syac backdoor service"
+  hosts: techboard_syac_backdoor
+  gather_facts: false
+  vars:
+    cve_id: "backdoor-7339"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/techboard-syac/backdoor-7339.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "rompager-rom-0-config-disclosure — RomPager /rom-0 backup disclosure"
+  hosts: rompager_rom0
+  gather_facts: false
+  vars:
+    cve_id: "rompager-rom-0-config-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/allegro-rompager/rompager-rom-0-config-disclosure.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "is-human-code-injection — Is-human plugin engine.php PHP code injection"
+  hosts: is_human_code_injection
+  gather_facts: false
+  vars:
+    cve_id: "is-human-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/is-human-code-injection.yaml"
+  roles:
+    - common_docker

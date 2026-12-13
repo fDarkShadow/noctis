@@ -1,0 +1,10 @@
+---
+- name: "Unprotected Telnet console gives a shell without login"
+  hosts: busybox_unprotected_telnet
+  gather_facts: false
+  vars:
+    cve_id: "unprotected-telnet-console"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/busybox/unprotected-telnet-console.yaml"
+  roles:
+    - common_docker

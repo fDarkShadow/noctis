@@ -5,6 +5,10 @@ COLLABTIVE_MODE:
   vuln     thumb.php prints ?pic= unencoded in its "file=" error line.
   patched  same page, ?pic= HTML-encoded.
   reflect  every .php path echoes the query (generic reflector, not Collabtive).
+
+CVE-2010-5285 (admin.php edituser CSRF, version fingerprint): the login page
+(<dir>/index.php, <dir>/) footer shows the release. COLLABTIVE_VERSION sets it
+(default: 0.6.5 in vuln mode, 0.7.1 otherwise; "none" = no version shown).
 """
 import html
 import os
@@ -14,6 +18,7 @@ from urllib.parse import urlsplit, parse_qs
 from mocklib import serve
 
 MODE = os.environ.get("COLLABTIVE_MODE", "patched")
+VERSION = os.environ.get("COLLABTIVE_VERSION", "0.6.5" if MODE == "vuln" else "0.7.1")
 DIRS = ("", "/collabtive", "/collab")
 
 
@@ -32,6 +37,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlsplit(self.path)
+        if MODE != "reflect" and u.path in tuple(d + p for d in DIRS for p in ("/index.php", "/")):
+            ver = "" if VERSION == "none" else " " + VERSION
+            return self._send(200, "<html><head><title>Login @ Collabtive</title></head><body>"
+                                   "<form action='manageuser.php?action=login' method='post'>"
+                                   "<input name='username'><input name='pass' type='password'></form>"
+                                   "<div id='footer'><a href='http://collabtive.o-dyn.de'>Collabtive%s</a>"
+                                   "</div></body></html>" % ver)
         is_thumb = u.path in tuple(d + "/thumb.php" for d in DIRS)
         if not is_thumb and not (MODE == "reflect" and u.path.endswith(".php")):
             return self._send(404, "Not found")

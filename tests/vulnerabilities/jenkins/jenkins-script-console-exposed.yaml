@@ -1,0 +1,173 @@
+# Jenkins Script Console reachable without authentication
+#
+# /script (and /scriptText) of Jenkins runs Groovy inside the controller JVM. When anonymous users
+# may use it (security disabled, or anonymous granted Overall/Administer) anyone can run code as
+# the Jenkins user. A product-wide setting, no CVE.
+#
+# Detection per install path (/ and /jenkins):
+#   1. GET <dir>/script: 200 and the page holds "Script Console" and "Groovy script" (QoD 70 alone);
+#   2. benign proof (QoD 97): the CSRF crumb is fetched when the server issues one, then
+#      POST <dir>/scriptText with script=println("NOCTIS"+(A*B)), A and B random. The request has only
+#      the multiplication; the reply must hold NOCTIS<A*B>, which shows that Groovy ran. Nothing else
+#      is executed or written.
+# The page-only finding is reported only when the execution proof did not work (scripting blocked
+# by the crumb, a proxy in front, ...).
+#
+# Source: OpenVAS/Greenbone NVT 2015/sw_jenkins_groovy_console.nasl (GPL-2.0-only): it only looks
+# for the page text; the computed proof is an addition.
+uid: ee992aad-0364-4b56-9fc8-f2656af4f4c6
+name: "Jenkins Script Console accessible without authentication"
+description: |
+  The Jenkins Script Console (/script) lets whoever opens it run Groovy code on the Jenkins controller
+  with the rights of the Jenkins process. When it is reachable without logging in, anyone can take
+  over the CI server and every credential and job it holds.
+
+  The test requests <dir>/script (the root and /jenkins) and looks for the "Script Console" and
+  "Groovy script" text. It then asks the server for a CSRF crumb if one is issued and posts a Groovy
+  statement that prints a fixed word followed by the product of two random numbers to
+  <dir>/scriptText. The request carries only the multiplication, so finding the product in the reply
+  proves that the script ran (high confidence). If only the page is reachable and the script does
+  not run, a lower-confidence finding is reported. Nothing is written to the controller.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [jenkins, groovy, script-console, rce, unauthenticated, ci, intrusive]
+services: [http, https]
+ports: [8080]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.jenkins.io/doc/book/managing/script-console/"
+  - "https://www.jenkins.io/doc/book/security/"
+  # OpenVAS/Greenbone NASL 2015/sw_jenkins_groovy_console.nasl (GPL-2.0-only)
+
+steps:
+  - id: build
+    action: script
+    store_as: p
+    code: |
+      let a = rand_int(500, 999);
+      let b = rand_int(500, 999);
+      #{ a: "" + a, b: "" + b, marker: "NOCTIS" + (a * b) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over:
+        - ""
+        - "/jenkins"
+
+  - id: init-crumb
+    action: set_var
+    var_name: crumb
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-exec
+    action: set_var
+    var_name: ex
+    var_value: {status: 0, body: ""}
+
+  - id: console-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/script"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: page
+
+  - id: console-ok
+    action: script
+    store_as: pg
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ ok: page.status == 200 && stridx(b, "Script Console") >= 0 && stridx(b, "Groovy script") >= 0 }
+
+  - id: get-crumb
+    action: http_request
+    method: GET
+    path: "{{dir}}/crumbIssuer/api/json"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'hit == "" && pg.ok'
+    store_as: crumb
+
+  - id: crumb-parts
+    action: script
+    store_as: cr
+    condition: 'hit == "" && pg.ok'
+    code: |
+      let b = if type_of(crumb.body) == "string" { crumb.body } else { "" };
+      let m = eregmatch("\"crumb\"\\s*:\\s*\"([0-9a-fA-F]{8,128})\"", b);
+      let c = "";
+      if crumb.status > 0 && "set-cookie" in crumb.headers && type_of(crumb.headers["set-cookie"]) == "string" {
+        let k = eregmatch("(JSESSIONID[A-Za-z0-9._]*=[A-Za-z0-9._-]+)", crumb.headers["set-cookie"]);
+        if type_of(k) == "array" && k.len() > 1 { c = k[1]; }
+      }
+      #{ crumb: if type_of(m) == "array" && m.len() > 1 { m[1] } else { "" }, cookie: c }
+
+  - id: run-groovy
+    action: http_request
+    method: POST
+    path: "{{dir}}/scriptText"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      Jenkins-Crumb: "{{cr.crumb}}"
+      Cookie: "{{cr.cookie}}"
+    body: "script=println%28%22NOCTIS%22%2B%28{{p.a}}%2A{{p.b}}%29%29"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    condition: 'hit == "" && pg.ok'
+    store_as: ex
+
+  - id: verdict
+    action: script
+    store_as: hit
+    condition: 'hit == "" && pg.ok'
+    code: |
+      let b = if type_of(ex.body) == "string" { ex.body } else { "" };
+      if ex.status == 200 && stridx(b, p.marker) >= 0 { "exec " + dir + "/script" } else { "page " + dir + "/script" }
+
+  - id: report-exec
+    action: match
+    source: hit
+    pattern: "^exec "
+    on_match:
+      finding:
+        title: "Jenkins Script Console runs Groovy for anonymous users"
+        description: "A Groovy statement posted to the Jenkins script console without authentication printed the product of two random numbers (never sent as a product), so anyone who can reach this Jenkins can run code on the controller as the Jenkins user."
+        remediation: "Enable security (a real security realm plus an authorization strategy), remove Overall/Administer from anonymous, and restrict the network exposure of the Jenkins controller."
+        confidence_delta: 0.67
+        qod: 97
+        evidence: "POST {{dir}}/scriptText with println(\"NOCTIS\"+({{p.a}}*{{p.b}})) returned {{p.marker}}"
+      stop: true
+
+  - id: report-page
+    action: match
+    source: hit
+    pattern: "^page "
+    on_match:
+      finding:
+        title: "Jenkins Script Console page reachable without authentication"
+        description: "GET {{dir}}/script returned the Jenkins Script Console page ('Script Console', 'Groovy script') without logging in. Running a statement through /scriptText did not return the expected result, but the console is exposed."
+        remediation: "Enable security (a real security realm plus an authorization strategy) and remove Overall/Administer from anonymous users."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/script returned the Script Console page"
+      stop: true

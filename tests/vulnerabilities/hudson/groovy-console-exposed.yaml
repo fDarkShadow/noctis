@@ -1,0 +1,96 @@
+# Hudson CI — Groovy Script Console reachable without authentication.
+#
+# GET /script returns the Script Console page ("Script Console" + "Groovy script") to an
+# anonymous request: whoever opens it can run arbitrary Groovy, i.e. commands, on the
+# master. Read-only: the check only fetches the page, nothing is executed.
+#
+# Detection (QoD 75):
+#   1. GET /script answers 200 with both "Script Console" and "Groovy script".
+#   2. The server must be Hudson: it sends X-Hudson and no X-Jenkins header (Jenkins, which
+#      also sends X-Hudson for compatibility, has its own console feed).
+#   3. Witness: an absent path (/noctis-<token>/script) must NOT carry the markers, so a
+#      server that answers every URL with the same page is discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/sw_hudson_groovy_console.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.111003, GPL-2.0-only). Improvements over the NASL: Hudson
+# header check instead of relying on a prior app detection, and the absent-path witness.
+uid: 55d6cee4-632d-4cc6-bc09-e081274255a4
+name: "Hudson CI Groovy Script Console accessible without authentication"
+description: |
+  The Hudson continuous-integration server serves its Groovy Script Console to unauthenticated
+  visitors, which lets anyone run arbitrary Groovy code, and therefore operating-system commands,
+  on the Hudson master.
+
+  The check requests /script and reports the exposure when the reply is a 200 page containing both
+  "Script Console" and "Groovy script" and the response headers identify Hudson (X-Hudson present,
+  X-Jenkins absent). A second request to a random, absent path must not return those markers,
+  otherwise the server is just answering every URL alike and is not reported. Nothing is executed
+  on the target: only the page is read.
+cves: []
+category: exposure
+severity: critical
+confidence_base: 0.40
+tags: [hudson, ci, groovy, script-console, exposure, misconfig]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://wiki.jenkins.io/display/JENKINS/Securing+Jenkins"
+  # OpenVAS/Greenbone NASL 2015/sw_hudson_groovy_console.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/script"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: witness
+    action: http_request
+    method: GET
+    path: "/noctis-{{oob_token}}/script"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "probe.status == 200"
+    store_as: wit
+
+  - id: verdict
+    action: script
+    condition: "probe.status == 200"
+    code: |
+      let ok = probe.body.contains("Script Console") && probe.body.contains("Groovy script");
+      let hudson = ("x-hudson" in probe.headers) && !("x-jenkins" in probe.headers);
+      let echo = wit.status == 200 && wit.body.contains("Script Console");
+      let answered = wit.status > 0;
+      #{ exposed: ok && hudson && answered && !echo }
+    store_as: v
+
+  - id: report
+    action: match
+    source: probe.body
+    pattern: "Script Console"
+    condition: "v.exposed"
+    on_match:
+      finding:
+        title: "Hudson Groovy Script Console accessible without authentication"
+        description: "GET /script returned the Hudson Script Console to an unauthenticated request. Anyone can run arbitrary Groovy, and so operating-system commands, on the Hudson master."
+        remediation: "Enable security in Hudson (Configure System > Enable security) and restrict the Script Console to administrators; do not expose Hudson to untrusted networks."
+        confidence_delta: 0.35
+        qod: 75
+        evidence: "GET /script (HTTP {{probe.status}}) returned the Groovy Script Console page; absent-path witness did not echo it"

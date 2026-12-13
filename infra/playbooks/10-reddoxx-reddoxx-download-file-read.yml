@@ -1,0 +1,10 @@
+---
+- name: "reddoxx-download-file-read — REDDOXX download.php traversal"
+  hosts: reddoxx_file_read
+  gather_facts: false
+  vars:
+    cve_id: "reddoxx-download-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/reddoxx/reddoxx-download-file-read.yaml"
+  roles:
+    - common_docker

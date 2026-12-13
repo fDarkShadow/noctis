@@ -1,0 +1,10 @@
+---
+- name: "fibaro-home-center-command-injection — FIBARO Home Center command injection"
+  hosts: fibaro_home_center_command_injection
+  gather_facts: false
+  vars:
+    cve_id: "fibaro-home-center-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/fibaro/fibaro-home-center-command-injection.yaml"
+  roles:
+    - common_docker

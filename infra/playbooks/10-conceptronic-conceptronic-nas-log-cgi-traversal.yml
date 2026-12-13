@@ -1,0 +1,10 @@
+---
+- name: "conceptronic-nas-log-cgi-traversal — Conceptronic NAS log.cgi directory traversal"
+  hosts: conceptronic_nas
+  gather_facts: false
+  vars:
+    cve_id: "conceptronic-nas-log-cgi-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/conceptronic/conceptronic-nas-log-cgi-traversal.yaml"
+  roles:
+    - common_docker

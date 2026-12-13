@@ -6,6 +6,8 @@ TRIBISUR_MODE:
   vuln_version  traversal blocked, scripts.php shows //v2.1 (QoD 70).
   patched       traversal blocked, scripts.php shows //v2.2 (clean).
   decoy         no TRIBISUR name, //v2.1 marker, no include (product gate; clean).
+  passwd        blanket responder: every request returns passwd text (control request
+                for an absent file must expose it; clean).
 """
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -32,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, _, query = self.path.partition("?")
+        if MODE == "passwd":
+            return self._send(200, PASSWD, "text/plain")
         for d in DIRS:
             if path == d + "/modules/hayoo/index.php":
                 if MODE == "vuln" and "../" in query and "etc/passwd" in query:

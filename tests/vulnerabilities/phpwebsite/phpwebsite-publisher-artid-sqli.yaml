@@ -1,0 +1,86 @@
+# phpWebSite (Publisher module) — mod.php?mod=publisher&op=allmedia&artid SQL injection
+#
+# artid is used in a query unescaped, so a UNION SELECT of a constant is returned in the page.
+#
+# Detection (benign, read-only), per install folder (/phpwebsite, /phpWebSite, /phpws, web root): a random
+# marker is hex-encoded into a UNION SELECT of that constant; the check passes only if the decoded marker is
+# printed in the reply. The marker text is never sent (only its hex form), so a server that echoes the
+# request or answers the same thing to every request is not reported. QoD 75.
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_phpwebsite_49354.nasl (OID 1.3.6.1.4.1.25623.1.0.103234, GPL-2.0-only).
+# No CVE is assigned to this issue.
+uid: 1e56fb24-a75e-45f5-bb8d-8cad1986b6dc
+name: "phpWebSite Publisher allmedia artid SQL injection"
+description: |
+  The Publisher module of phpWebSite builds a database query from the artid parameter of
+  mod.php?mod=publisher&op=allmedia without sanitising it. Under /phpwebsite, /phpWebSite, /phpws and the
+  web root, the check sends artid=-1 UNION SELECT of a random marker (sent only as hex digits) and
+  reports the injection when the decoded marker appears in the reply, which a server that merely echoes the
+  request cannot produce. Nothing is written on the target.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [phpwebsite, publisher, php, sqli, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/49354"
+  # Greenbone/OpenVAS NASL: 2011/gb_phpwebsite_49354.nasl
+
+steps:
+  - id: mint
+    action: script
+    code: '"NOCTIS" + rand_hex(8)'
+    store_as: tok
+
+  - id: mint-hex
+    action: script
+    code: 'hexstr(tok)'
+    store_as: tokhex
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["/phpwebsite", "/phpWebSite", "/phpws", ""]
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/mod.php?mod=publisher&op=allmedia&artid=-1%20union%20select%200x{{tokhex}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      r.status == 200 && b.contains(tok)
+    store_as: hit
+
+  - id: report
+    action: match
+    source: tok
+    pattern: "^NOCTIS[0-9a-f]{16}$"
+    condition: "hit == true"
+    on_match:
+      finding:
+        title: "phpWebSite Publisher allmedia artid SQL injection"
+        description: "The artid parameter of mod.php?mod=publisher&op=allmedia is placed in an SQL query unescaped: a UNION SELECT of a random marker (sent as hex) returned the decoded marker in the page. The database can be read through it."
+        remediation: "Upgrade phpWebSite and the Publisher module to a release that validates artid, and restrict database privileges of the web application account."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/mod.php?mod=publisher&op=allmedia&artid=-1 union select 0x<marker hex> printed the marker {{tok}}"
+      stop: true

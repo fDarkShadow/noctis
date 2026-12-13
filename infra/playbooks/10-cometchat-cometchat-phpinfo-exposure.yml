@@ -1,0 +1,10 @@
+---
+- name: "cometchat-phpinfo-exposure — CometChat chatrooms phpinfo disclosure"
+  hosts: cometchat_phpinfo_exposure
+  gather_facts: false
+  vars:
+    cve_id: "cometchat-phpinfo-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cometchat/cometchat-phpinfo-exposure.yaml"
+  roles:
+    - common_docker

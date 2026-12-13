@@ -1,0 +1,95 @@
+# Fake ident (auth) server that answers an empty query with a different random user id each time (no CVE)
+#
+# A real identd answers a query for a connection it does not know with an ERROR, or with the fixed owner of a real
+# connection. Several IRC bots, worms and viruses run a fake identd on TCP 113 that answers the empty query "\r\n"
+# with a "USERID" line carrying a freshly generated random user name each time. Such a host is very likely
+# compromised.
+#
+# Detection (QoD 70, read-only): send the empty query "\r\n" to the ident port on two separate connections five
+# seconds apart. Both replies must be USERID answers (`<ports> : USERID : <os> : <user>`) and the user names must
+# differ. A server that always returns the same user, an ERROR answer or no answer is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/ident_backdoor.nasl.
+uid: b83d4f19-6c7e-4a02-91e5-2f0a8d7c5b36
+name: "Ident server answering with random user ids (possible IRC bot infection)"
+description: |
+  The service on this port speaks the ident (auth) protocol but answers an empty query with a USERID reply whose
+  user name changes from one connection to the next. Real identd servers do not behave this way; IRC bots, worms and
+  viruses that run a fake identd do, so the host is very likely compromised.
+
+  The check sends an empty line on two separate connections, five seconds apart. The finding is raised only when
+  both replies are USERID answers and their user names differ. A constant user name, an ERROR reply or silence is
+  not reported. Nothing but the empty query is sent.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [ident, auth, irc-bot, malware, compromised, detection]
+services: [auth, ident]
+ports: [113]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://datatracker.ietf.org/doc/html/rfc1413"
+  # OpenVAS/Greenbone NASL pre2008/ident_backdoor.nasl
+
+steps:
+  - id: init-q1
+    action: set_var
+    var_name: q1
+    var_value: {connected: false, banner: ""}
+
+  - id: init-q2
+    action: set_var
+    var_name: q2
+    var_value: {connected: false, banner: ""}
+
+  - id: ask1
+    action: tcp_connect
+    port: "{{port}}"
+    send: "\r\n"
+    timeout_secs: 4
+    store_as: q1
+
+  - id: pause
+    action: sleep
+    duration_ms: 5000
+    condition: "q1.connected == true"
+
+  - id: ask2
+    action: tcp_connect
+    port: "{{port}}"
+    send: "\r\n"
+    condition: "q1.connected == true"
+    timeout_secs: 4
+    store_as: q2
+
+  - id: check
+    action: script
+    code: |
+      let b1 = if type_of(q1.banner) == "string" { q1.banner } else { "" };
+      let b2 = if type_of(q2.banner) == "string" { q2.banner } else { "" };
+      let rx = "^[^:\r\n]*:\\s*USERID\\s*:[^:\r\n]*:\\s*([^\r\n]*)";
+      let m1 = eregmatch(rx, b1);
+      let m2 = eregmatch(rx, b2);
+      let ok = false;
+      if type_of(m1) == "array" && m1.len() > 1 && type_of(m2) == "array" && m2.len() > 1 {
+        ok = m1[1] != m2[1];
+      }
+      #{ ok: ok }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Ident server answering with random user ids (possible IRC bot infection)"
+        description: "Two empty ident queries sent five seconds apart were both answered with a USERID reply, but with different user names. A real identd does not do this; fake identd servers run by IRC bots, worms and viruses do, so the host is very likely compromised."
+        remediation: "Treat the host as compromised: isolate it, identify and remove the program that listens on the ident port, change credentials used on the host, and rebuild it from a trusted image if possible."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Two empty queries to the ident port, five seconds apart, were answered with USERID replies carrying different user names"
+      stop: true

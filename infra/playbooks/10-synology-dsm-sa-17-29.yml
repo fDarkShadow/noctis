@@ -1,0 +1,10 @@
+---
+- name: "SA-17:29 — Synology DSM forget_passwd.cgi disclosure (CVE-2017-9553/9554)"
+  hosts: dsm_sa_17_29
+  gather_facts: false
+  vars:
+    cve_id: "dsm-sa-17-29"
+    expected_cves: ["CVE-2017-9553", "CVE-2017-9554"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/synology/dsm-sa-17-29.yaml"
+  roles:
+    - common_docker

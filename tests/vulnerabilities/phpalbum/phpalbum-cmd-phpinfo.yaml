@@ -1,0 +1,88 @@
+# phpAlbum main.php?cmd=phpinfo exposes the PHP configuration page (CVE-2011-4806, CVE-2011-4807).
+#
+# Detection (benign, read-only): fingerprint phpAlbum on main.php (page title), then
+# GET main.php?cmd=phpinfo. The vulnerable application runs phpinfo() for that command
+# without authentication, which proves the unsanitised cmd dispatcher is reachable.
+# QoD 75 (response analysis).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_phpalbum_50437.nasl (GPL-2.0-only).
+# Improvement over the source check: the phpinfo output must carry the "PHP Version"
+# table header, not just a <title>, and the fingerprint must be present on the same dir.
+uid: 5440dc21-0480-4783-9535-da7a74226e02
+name: "phpAlbum cmd parameter phpinfo exposure"
+description: >-
+  Requests main.php in the web root and under /phpalbum, /phpAlbum and /phpAlbumnet and,
+  when the page carries the phpAlbum.net title, requests main.php?cmd=phpinfo. The finding
+  fires when the reply is a phpinfo() page (PHP Version table), which shows that the
+  application passes the cmd parameter to code that is reachable without authentication.
+  The probe is a single read-only GET and changes nothing on the server.
+category: exposure
+cves: [CVE-2011-4806, CVE-2011-4807]
+cvss: 5.0
+severity: medium
+confidence_base: 0.30
+tags: [phpalbum, php, information-disclosure, phpinfo, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4806"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-4807"
+  # OpenVAS/Greenbone NASL 2011/gb_phpalbum_50437.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/phpalbum", "/phpAlbum", "/phpAlbumnet"]
+
+  - id: init-info
+    action: set_var
+    var_name: info
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "{{dir}}/main.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page
+
+  - id: fp
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      page.status == 200 && stridx(b, "<title>phpAlbum.net") >= 0
+    store_as: is_album
+
+  - id: phpinfo
+    action: http_request
+    method: GET
+    path: "{{dir}}/main.php?cmd=phpinfo"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "is_album"
+    store_as: info
+
+  - id: phpinfo-shown
+    action: match
+    source: info.body
+    pattern: "<title>phpinfo\\(\\)</title>[\\s\\S]*PHP Version"
+    condition: "is_album && info.status == 200"
+    on_match:
+      finding:
+        title: "phpAlbum phpinfo exposure via cmd parameter"
+        description: "main.php of phpAlbum answers cmd=phpinfo with the phpinfo() page without authentication, exposing the PHP configuration and showing that the cmd parameter is not restricted."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/main.php?cmd=phpinfo returned a phpinfo() page"
+        remediation: "Upgrade phpAlbum or remove it, and restrict the cmd dispatcher to authenticated administrators."
+      stop: true

@@ -1,0 +1,145 @@
+# Apache httpd with the mod_rootme backdoor module — unauthenticated root shell over the web port
+#
+# mod_rootme answers a "GET root" request line followed by a blank line with the banner
+# "rootme-<version> ready" and then turns the connection into a root shell.
+#
+# Detection (QoD 97):
+#   1. Open the web port, send "GET root HTTP/1.0" and a blank line; the reply must start a line
+#      with "rootme-N.N ready".
+#   2. Send the read-only command "id"; the reply must start with "uid=N(root)".
+#   3. Control: on a fresh connection "id" is sent WITHOUT the trigger; it must not answer with a
+#      root uid, so a honeypot that answers every line alike is not reported.
+#   4. "exit" is sent before closing so the Apache child is not left in the shell loop.
+# Only the read-only "id" command runs on the target.
+#
+# No CVE is assigned; CVSS is left at the heuristic value of the issue.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/mod_rootme_backdoor.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the no-trigger control.
+uid: d434591a-5c5e-4476-9fbc-56095ab93226
+name: "Apache httpd mod_rootme backdoor (unauthenticated root shell)"
+description: |
+  The web server runs the mod_rootme backdoor module, which gives anyone who can reach the web port a
+  root shell. The check opens the port, sends the trigger request "GET root", expects the
+  "rootme-N.N ready" banner and then runs the read-only command id, which must answer with a root
+  uid. A second connection that sends id without the trigger must not answer with a root uid, so a
+  server that answers every line alike is not reported. Nothing else is run on the target.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.20
+tags: [apache, backdoor, mod_rootme, rce]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL pre2008/mod_rootme_backdoor.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {sent: false, responded: false, response: null}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {sent: false, responded: false, response: null}
+
+  - id: init-r3
+    action: set_var
+    var_name: r3
+    var_value: {sent: false, responded: false, response: null}
+
+  - id: init-c1
+    action: set_var
+    var_name: c1
+    var_value: {sent: false, responded: false, response: null}
+
+  - id: open
+    action: tcp_open
+    handle: shell
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: op
+
+  - id: trigger
+    action: tcp_send
+    handle: shell
+    send: "GET root HTTP/1.0\nHost: {{target_host}}\r\n"
+    timeout_secs: 1
+    store_as: r1
+
+  - id: trigger-end
+    action: tcp_send
+    handle: shell
+    send: "\n"
+    timeout_secs: 4
+    store_as: r2
+
+  - id: run-id
+    action: tcp_send
+    handle: shell
+    send: "id\r\n"
+    timeout_secs: 4
+    condition: 'type_of(r1.response) == "string" || type_of(r2.response) == "string"'
+    store_as: r3
+
+  - id: leave
+    action: tcp_send
+    handle: shell
+    send: "exit\r\n"
+    timeout_secs: 1
+    condition: 'type_of(r3.response) == "string"'
+    store_as: bye
+
+  - id: close
+    action: tcp_close
+    handle: shell
+
+  - id: open-control
+    action: tcp_open
+    handle: ctl
+    port: "{{port}}"
+    timeout_secs: 5
+    condition: 'type_of(r3.response) == "string"'
+    store_as: op2
+
+  - id: control
+    action: tcp_send
+    handle: ctl
+    send: "id\r\n"
+    timeout_secs: 3
+    condition: 'type_of(r3.response) == "string"'
+    store_as: c1
+
+  - id: close-control
+    action: tcp_close
+    handle: ctl
+
+  - id: check
+    action: script
+    code: |
+      let a = if type_of(r1.response) == "string" { r1.response } else { "" };
+      let b = if type_of(r2.response) == "string" { r2.response } else { "" };
+      let idr = if type_of(r3.response) == "string" { r3.response } else { "" };
+      let cc = if type_of(c1.response) == "string" { c1.response } else { "" };
+      let banner = ereg("(?m)^rootme-[0-9]+\\.[0-9]+ ready", a + "\n" + b);
+      let root = ereg("(?m)^uid=[0-9]+\\(root\\)", idr);
+      let ctl_root = ereg("uid=[0-9]+\\(root\\)", cc) || ereg("rootme-[0-9]+\\.[0-9]+ ready", cc);
+      #{ ok: banner && root && !ctl_root && c1.sent }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Apache httpd mod_rootme backdoor (unauthenticated root shell)"
+        description: "The web port answered the request \"GET root\" with the mod_rootme banner and then ran the command id as root, while a connection that sent id without the trigger did not."
+        remediation: "The host is compromised: take it offline, rebuild it from trusted media and remove the mod_rootme module from the Apache configuration."
+        confidence_delta: 0.75
+        qod: 97
+        evidence: "GET root returned the rootme banner and id returned a root uid; id without the trigger did not"

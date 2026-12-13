@@ -139,6 +139,12 @@
           "default": false,
           "description": "Skip TLS certificate validation (self-signed certs in test targets). http_request only."
         },
+        "http_version": {
+          "type": "string",
+          "enum": ["1.1", "2"],
+          "default": "1.1",
+          "description": "http_request only. \"2\" speaks HTTP/2 only (ALPN h2 over TLS, prior knowledge over cleartext; the step fails if the server does not). The stored result carries resp.http_version (\"1.1\" or \"2\")."
+        },
         "send": {
           "type": "string",
           "description": "Raw bytes to send after connect. tcp_connect / udp_probe. Supports {{var}} templates."
@@ -181,6 +187,13 @@
           "type": "boolean",
           "default": false,
           "description": "tcp_open only — connect from a reserved source port (512-1023), as BSD r-services (rsh/rlogin) require. Needs root or CAP_NET_BIND_SERVICE; otherwise falls back to an ephemeral port (read the result's local_port)."
+        },
+        "window": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 64240,
+          "description": "tcp_syn only — TCP window advertised in the SYN (default 64240). The reply's TCP options are returned as options_hex."
         },
         "username": {
           "type": "string",

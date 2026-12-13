@@ -1,0 +1,111 @@
+# CubeCart 2.0.7 — SQL injection in the cat_id parameter of index.php (no CVE)
+#
+# index.php?cat_id=' breaks the category query, and the PHP warnings of the failed query
+# (mysql_num_rows(), mysql_fetch_array()) are printed into the page.
+#
+# Detection (QoD 75, category sqli): the store's index.php must carry the CubeCart brand. cat_id=' is then
+# requested, and the finding is reported when both MySQL warnings appear. Control: cat_id=1 (a valid value)
+# must NOT show them, so a page that prints these words for every request is not reported. The requests are
+# plain GETs and store nothing on the server.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_cubecart_mult_xss_and_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement: store brand gate and a valid-value control request.
+uid: eb324513-799a-4fd1-83db-d174c5bafc80
+name: "CubeCart cat_id SQL injection"
+description: |
+  The cat_id parameter of the index.php script of CubeCart 2.0.7 is used in a database query without being
+  quoted or escaped, which allows SQL injection. A quote in the value makes the query fail and the PHP
+  warnings of the failed query appear in the page.
+
+  The test loads the store's home page and requires the CubeCart brand, then requests index.php with a single
+  quote as cat_id and reports a finding when the mysql_num_rows() and mysql_fetch_array() warnings come back,
+  while the same request with a valid cat_id does not show them. The requests are plain GETs and store nothing on
+  the server.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [cubecart, sql-injection, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-home
+    action: set_var
+    var_name: home_r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cubecart", "/store", "/shop"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl_r
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home_r
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?cat_id=%27"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "home_r.status == 200"
+    store_as: probe_r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?cat_id=1"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "home_r.status == 200 && probe_r.status != 0"
+    store_as: ctl_r
+
+  - id: verdict
+    action: script
+    code: |
+      let hb = if type_of(home_r.body) == "string" { home_r.body } else { "" };
+      let pb = if type_of(probe_r.body) == "string" { probe_r.body } else { "" };
+      let cb = if type_of(ctl_r.body) == "string" { ctl_r.body } else { "" };
+      let out = "";
+      let errs = pb.contains("mysql_num_rows()") && pb.contains("mysql_fetch_array()");
+      let cerrs = cb.contains("mysql_num_rows()") || cb.contains("mysql_fetch_array()");
+      if home_r.status == 200 && hb.contains("CubeCart") && errs && ctl_r.status != 0 && !cerrs {
+        out = "cat_id of " + dir + "/index.php leaks MySQL errors";
+      }
+      out
+    store_as: sqli_proof
+
+  - id: report
+    action: match
+    source: sqli_proof
+    pattern: 'leaks MySQL errors$'
+    on_match:
+      finding:
+        title: "CubeCart cat_id SQL injection"
+        description: "A single quote in the cat_id parameter made the category query fail and the MySQL warnings were printed into the page, while a valid cat_id did not. The parameter is injectable."
+        remediation: "Upgrade CubeCart to a release that validates cat_id, and turn off PHP error display."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{sqli_proof}} (mysql_num_rows() and mysql_fetch_array() warnings on a CubeCart page, absent for a valid cat_id)"
+      stop: true

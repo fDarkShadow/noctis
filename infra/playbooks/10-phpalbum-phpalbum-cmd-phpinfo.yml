@@ -1,0 +1,10 @@
+---
+- name: "phpAlbum cmd parameter phpinfo exposure"
+  hosts: phpalbum_cmd_phpinfo
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2011-4806"
+    expected_cves: ["CVE-2011-4806", "CVE-2011-4807"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpalbum/phpalbum-cmd-phpinfo.yaml"
+  roles:
+    - common_docker

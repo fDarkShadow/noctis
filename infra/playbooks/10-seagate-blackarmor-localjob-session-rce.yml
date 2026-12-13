@@ -1,0 +1,10 @@
+---
+- name: "seagate-blackarmor-localjob-session-rce — localJob.php command injection (file proof)"
+  hosts: seagate_blackarmor_localjob_rce
+  gather_facts: false
+  vars:
+    cve_id: "seagate-blackarmor-localjob-session-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/seagate-blackarmor/localjob-session-rce.yaml"
+  roles:
+    - common_docker

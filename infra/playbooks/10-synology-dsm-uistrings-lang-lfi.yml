@@ -1,0 +1,10 @@
+---
+- name: "dsm-uistrings-lang-lfi — Synology DSM uistrings.cgi lang parameter file disclosure"
+  hosts: dsm_uistrings_lang_lfi
+  gather_facts: false
+  vars:
+    cve_id: "dsm-uistrings-lang-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/synology/dsm-uistrings-lang-lfi.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "wepresent-wipg-login-cgi-file-read — wePresent WiPG login.cgi file read"
+  hosts: wepresent_wipg_login_cgi_file_read
+  gather_facts: false
+  vars:
+    cve_id: "wepresent-wipg-login-cgi-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wepresent-wipg/wepresent-wipg-login-cgi-file-read.yaml"
+  roles:
+    - common_docker

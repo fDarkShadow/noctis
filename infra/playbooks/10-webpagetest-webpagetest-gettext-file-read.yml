@@ -1,0 +1,10 @@
+---
+- name: "webpagetest-gettext-file-read — WebPagetest gettext.php directory traversal"
+  hosts: webpagetest_gettext_file_read
+  gather_facts: false
+  vars:
+    cve_id: "webpagetest-gettext-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webpagetest/webpagetest-gettext-file-read.yaml"
+  roles:
+    - common_docker

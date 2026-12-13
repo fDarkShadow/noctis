@@ -1,0 +1,117 @@
+# ARRIS 2307 web console without a password
+#
+# The ARRIS 2307 gateway's web console can be opened with an empty password: a login POST with an
+# empty "pws" field returns the configuration page (LAN address, admin password form).
+#
+# Detection (QoD 75):
+#   1. GET /login.html carries content="ARRIS 2307" (the device is an ARRIS 2307).
+#   2. POST /login.cgi with an empty password is answered with a page holding lan_ipaddr,
+#      http_passwd and userNewPswd.
+#   3. Control: the same POST to a random absent .cgi must not return these markers, so servers
+#      that answer every request alike are discarded.
+# Nothing is changed: the login only opens a read-only session.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_unprotected_arris_2307.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the control request.
+uid: 3f05344a-e379-4495-8d02-ea62e6ae663f
+name: "ARRIS 2307 web console not protected by a password"
+description: |
+  Looks for the login page of an ARRIS 2307 gateway (/login.html carrying content="ARRIS 2307"), then
+  submits the login form with an empty password. The finding fires when the reply is the configuration
+  page, which holds the lan_ipaddr, http_passwd and userNewPswd fields. The same POST sent to a path
+  that does not exist must not return them, so a server that answers every request alike is not reported.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [arris, "2307", gateway, no-password, console]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2013/gb_unprotected_arris_2307.nasl (GPL-2.0-only)
+  - "https://www.exploit-db.com/exploits/25640"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nc" + rand_hex(5) }
+    store_as: q
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/login.html"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: login
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "/login.cgi"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "page=&logout=&action=submit&pws="
+    condition: 'page.status == 200 && stridx(page.body, "content=\"ARRIS 2307\"") >= 0'
+    store_as: login
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "/noctis-{{q.tok}}.cgi"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "page=&logout=&action=submit&pws="
+    condition: "login.status > 0"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let lb = if type_of(login.body) == "string" { login.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let lm = stridx(lb, "lan_ipaddr") >= 0 && stridx(lb, "http_passwd") >= 0 && stridx(lb, "userNewPswd") >= 0;
+      let cm = stridx(cb, "lan_ipaddr") >= 0 && stridx(cb, "http_passwd") >= 0 && stridx(cb, "userNewPswd") >= 0;
+      #{ ok: login.status == 200 && ctl.status > 0 && lm && !cm }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "ARRIS 2307 web console not protected by a password"
+        description: "An empty-password login on /login.cgi of an ARRIS 2307 gateway returned its configuration page (lan_ipaddr, http_passwd, userNewPswd) while the same request to an absent path did not: anyone who can reach the console can administer the device."
+        remediation: "Set an administrator password on the gateway and restrict access to its web console."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST /login.cgi with an empty password returned the ARRIS 2307 configuration page; the control request did not"

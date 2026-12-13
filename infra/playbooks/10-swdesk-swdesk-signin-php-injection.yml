@@ -1,0 +1,10 @@
+---
+- name: "swdesk-signin-php-injection — swDesk signin.php PHP code injection"
+  hosts: swdesk
+  gather_facts: false
+  vars:
+    cve_id: "swdesk-signin-php-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/swdesk/swdesk-signin-php-injection.yaml"
+  roles:
+    - common_docker

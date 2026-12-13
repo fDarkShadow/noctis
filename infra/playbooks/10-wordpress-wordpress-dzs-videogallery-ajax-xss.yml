@@ -1,0 +1,10 @@
+---
+- name: "wordpress-dzs-videogallery-ajax-xss — WordPress DZS Videogallery ajax.php XSS"
+  hosts: wordpress_dzs_videogallery_ajax_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-dzs-videogallery-ajax-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-dzs-videogallery-ajax-xss.yaml"
+  roles:
+    - common_docker

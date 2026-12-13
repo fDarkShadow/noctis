@@ -1,45 +1,85 @@
-# Flag a PostgreSQL server that grants access with no password (trust auth).
-# Sends a protocol-3 StartupMessage (user/database = postgres) as a binary
-# tcp_dialogue frame. If the server answers AuthenticationOk (message 'R',
-# length 8, auth type 0) it accepted the connection without any credentials —
-# a pg_hba.conf "trust" rule exposed to the network. A server requiring a
-# password answers AuthenticationMD5Password/CleartextPassword (auth type != 0).
+# PostgreSQL — trust authentication enabled for the postgres superuser
+#
+# A PostgreSQL server whose pg_hba.conf uses "trust" for remote connections lets anybody log in as the
+# superuser "postgres" without a password.
+#
+# Detection (QoD 97): send a protocol 3.0 StartupMessage for user "postgres" / database "postgres" and
+# walk the reply messages: AuthenticationOk (R, code 0) followed by ReadyForQuery (Z) means a session was
+# opened without any credentials. A password request (R 3/5/10) or an error (E) is not reported, and a
+# role that does not exist is answered by AuthenticationOk then an error, never by ReadyForQuery.
+# Nothing is executed: the connection is closed right after the handshake.
+#
+# Ported from OpenVAS/Greenbone NVT 2021/postgresql/gb_postgresql_trust_auth_vuln.nasl
+# (GPL-2.0-only). Improvement over the NASL: AuthenticationOk alone is not enough, the session must be
+# ready for queries.
 uid: 1f6d9c40-7a28-4e53-b9c1-3d08a265e7f4
 name: "PostgreSQL passwordless access (trust authentication)"
 description: |
-  The PostgreSQL server completed authentication with no password (AuthenticationOk),
-  indicating a 'trust' pg_hba.conf rule reachable from the network — full database
-  access without credentials.
+  A PostgreSQL server configured with trust authentication accepts connections as the superuser postgres
+  without a password. The check sends a protocol 3.0 startup message for user postgres on database
+  postgres and parses the server's messages: an AuthenticationOk followed by ReadyForQuery shows that a
+  session was opened without credentials. No query is sent.
 cves: []
-category: exposure
 severity: critical
-confidence_base: 0.50
-tags: [postgresql, trust, unauthenticated, exposure, misconfig]
+category: exposure
+confidence_base: 0.20
+tags: [postgresql, database, trust-authentication, no-auth, intrusive]
 services: [postgresql]
 author: noctis
 version: "1.0.0"
-references:
-  - "https://www.postgresql.org/docs/current/auth-trust.html"
+# references: none public
+  # OpenVAS/Greenbone NASL 2021/postgresql/gb_postgresql_trust_auth_vuln.nasl (GPL-2.0-only)
+
 steps:
-  - id: pg-startup
+  - id: init-startup
+    action: set_var
+    var_name: startup
+    var_value: {connected: false, response_hex: null}
+
+  # StartupMessage: length 41, protocol 3.0, user=postgres, database=postgres.
+  - id: startup
     action: tcp_dialogue
     port: "{{port}}"
-    read_banner: false
-    timeout_secs: 10
-    # Protocol 3.0 StartupMessage: user=postgres database=postgres.
     send_hex: "00000029000300007573657200706f73746772657300646174616261736500706f7374677265730000"
-    store_as: pg
-  - id: check-auth-ok
+    timeout_secs: 4
+    store_as: startup
+
+  # Walk the backend messages: type byte + int32 length (which counts itself).
+  - id: parse
+    action: script
+    code: |
+      let h = if type_of(startup.response_hex) == "string" { startup.response_hex } else { "" };
+      let pos = 0;
+      let auth_ok = false;
+      let ready = false;
+      let first = true;
+      let bad = false;
+      while pos + 10 <= strlen(h) {
+        let t = substr(h, pos, pos + 1);
+        let n = u32be(substr(h, pos + 2, pos + 9));
+        if n < 4 { bad = true; break; }
+        if first {
+          // The first message must be AuthenticationOk: R, length 8, code 0.
+          auth_ok = t == "52" && n == 8 && substr(h, pos + 10, pos + 17) == "00000000";
+          first = false;
+        }
+        if t == "5a" { ready = true; }
+        if t == "45" { bad = true; }
+        pos += 2 + n * 2;
+      }
+      #{ ok: auth_ok && ready && !bad }
+    store_as: res
+
+  - id: report
     action: match
-    source: pg.response_hex
-    # AuthenticationOk: 'R'(0x52) + length 8 + auth type 0.
-    pattern: "520000000800000000"
-    condition: "pg.connected == true"
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
     on_match:
       finding:
-        title: "PostgreSQL passwordless access (trust authentication)"
-        description: "The server returned AuthenticationOk to an unauthenticated StartupMessage — a 'trust' rule grants passwordless access."
-        remediation: "Replace 'trust' with scram-sha-256 in pg_hba.conf, bind to localhost/limited hosts, and firewall port 5432."
-        confidence_delta: 0.35
-        qod: 75
-        evidence: "startup response (hex): {{pg.response_hex}}"
+        title: "PostgreSQL trust authentication enabled for postgres"
+        description: "The PostgreSQL server opened a session for the superuser 'postgres' on database 'postgres' without asking for a password (AuthenticationOk followed by ReadyForQuery). No query was sent."
+        remediation: "Replace the trust method in pg_hba.conf with scram-sha-256 for all remote connections and restrict the listening addresses."
+        confidence_delta: 0.75
+        qod: 97
+        evidence: "StartupMessage for user postgres answered with AuthenticationOk and ReadyForQuery, no password requested"

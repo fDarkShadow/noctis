@@ -1,0 +1,84 @@
+# BeanShell remote server mode — unauthenticated interpreter shell on a TCP port
+#
+# BeanShell started in remote server mode (default port 1234) gives every client that connects a "bsh %"
+# interpreter prompt with no authentication; anything typed runs as the Java process.
+#
+# Detection (benign): read the "bsh %" prompt, then send a print statement whose argument is the product of
+# two random numbers and match the product in the reply. The product never appears in the request, so a
+# server that echoes input is not reported. QoD 97 (an expression evaluated by the interpreter).
+#
+# Source: OpenVAS/Greenbone NVT 2018/patniemeyer/gb_beanshell_rce_telnet.nasl (GPL-2.0-only).
+uid: 2e719472-c4c7-474f-8681-cdea14a124b3
+name: "BeanShell remote server mode interpreter shell exposed"
+description: |
+  A BeanShell interpreter in remote server mode accepts connections on a TCP port (1234 by default) and gives
+  every client an interpreter prompt without authentication, which is remote code execution as the Java
+  process user.
+
+  The test connects, waits for the "bsh %" prompt, and sends a print statement whose argument is the product
+  of two random numbers. The finding is reported when the product, which never appears in the request,
+  comes back in the reply. No command is run on the host.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [beanshell, java, remote-shell, rce, unauthenticated]
+services: [beanshell]
+ports: [1234]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://github.com/beanshell/beanshell"
+  # OpenVAS/Greenbone NASL 2018/patniemeyer/gb_beanshell_rce_telnet.nasl (GPL-2.0-only)
+
+steps:
+  - id: open
+    action: tcp_open
+    handle: bsh
+    read_banner: true
+    timeout_secs: 5
+    port: "{{port}}"
+    store_as: conn
+
+  - id: prompt
+    action: match
+    source: conn.banner
+    pattern: "bsh %"
+    condition: "conn.connected"
+    store_as: prompt_m
+
+  - id: expr
+    action: script
+    code: |
+      let a = rand_int(1000, 9999);
+      let b = rand_int(1000, 9999);
+      #{ cmd: "print(\"NOCTIS\" + (" + a + " * " + b + "));\n", product: "NOCTIS" + (a * b) }
+    condition: "conn.connected && prompt_m.matched"
+    store_as: ex
+
+  - id: send
+    action: tcp_send
+    handle: bsh
+    send: "{{ex.cmd}}"
+    timeout_secs: 5
+    condition: "conn.connected && prompt_m.matched"
+    store_as: out
+
+  - id: close
+    action: tcp_close
+    handle: bsh
+
+  - id: report
+    action: match
+    source: out.response
+    pattern: "NOCTIS[0-9]+"
+    condition: "conn.connected && prompt_m.matched && out.responded && stridx(out.response, ex.product) >= 0"
+    on_match:
+      finding:
+        title: "BeanShell remote server mode interpreter shell exposed"
+        description: "The BeanShell remote server mode port gave an unauthenticated interpreter prompt and evaluated a print statement whose argument was computed from random numbers, so any client can run code as the Java process."
+        remediation: "Do not run BeanShell in remote server mode on a reachable interface; bind it to localhost or disable it."
+        confidence_delta: 0.67
+        qod: 97
+        evidence: "Interpreter prompt 'bsh %' answered; print of a random product returned {{ex.product}}"
+      stop: true

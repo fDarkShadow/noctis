@@ -1,0 +1,10 @@
+---
+- name: "CVE-2011-3850 — WordPress themes search parameter XSS"
+  hosts: wp_themes_search_xss
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2011-3850 (and related)"
+    expected_cves: ["CVE-2011-3850", "CVE-2011-3852", "CVE-2011-3854", "CVE-2011-3855", "CVE-2011-3856", "CVE-2011-3857", "CVE-2011-3858", "CVE-2011-3860", "CVE-2011-3863"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-themes-search-xss.yaml"
+  roles:
+    - common_docker

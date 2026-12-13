@@ -1,0 +1,139 @@
+# w-CMS 2.0.1 — arbitrary file write through userFunctions.php (no CVE)
+#
+# userFunctions.php?udef=activity&type=<file>&content=<data> writes <data> into /public/<file>
+# without authentication; with a .php name this is remote code execution.
+#
+# Detection (QoD 97, category rce, intrusive): the page must say "Powered by ... w-CMS". The test then
+# writes an inert text file (random name ending in .txt, random marker as content, never PHP) and reads
+# it back from /public/. The marker coming back proves the unauthenticated write. The file is overwritten
+# with the word "removed" afterwards (the script offers no delete). Control: a GET of an absent file next to
+# it must not return the marker, so a server that echoes the query into every page is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_w-cms_rce_08_13.nasl (GPL-2.0-only).
+# Improvement: an inert text file instead of a phpinfo() script, so no code is placed on the target, plus
+# the absent-file control and a /public/ read-back check against an echo.
+uid: 607ac813-4b04-4d0e-9bef-09e9ae5d130f
+name: "w-CMS userFunctions.php unauthenticated file write"
+description: |
+  The userFunctions.php script of w-CMS 2.0.1 writes request data into a file under /public/ without any
+  authentication, which lets a remote attacker place a PHP file and run code on the server.
+
+  The test checks that the site is a w-CMS installation, asks the script to write a short random marker into
+  a new .txt file with a random name and reads the file back. Only text is written (never PHP); the file is
+  overwritten with the word removed afterwards. A request for an absent file is sent as a control.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.25
+tags: [w-cms, file-write, rce, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let f = "noctis" + rand_hex(6);
+      #{ file: f + ".txt", marker: "NOCTIS" + rand_hex(10), absent: "noctis" + rand_hex(6) + ".txt" }
+    store_as: g
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/cms", "/w-cms", "/w_cms", ""]
+
+  - id: init-w
+    action: set_var
+    var_name: w
+    var_value: {status: 0, body: ""}
+
+  - id: init-rd
+    action: set_var
+    var_name: rd
+    var_value: {status: 0, body: ""}
+
+  - id: init-ct
+    action: set_var
+    var_name: ct
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: write
+    action: http_request
+    method: GET
+    path: "{{dir}}/userFunctions.php?udef=activity&type={{g.file}}&content={{g.marker}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "home.status == 200 && type_of(home.body) == \"string\" && egrep(\"Powered by.*w-CMS\", home.body) != \"\""
+    store_as: w
+
+  - id: readback
+    action: http_request
+    method: GET
+    path: "{{dir}}/public/{{g.file}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "w.status != 0"
+    store_as: rd
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/public/{{g.absent}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "rd.status == 200 && type_of(rd.body) == \"string\" && rd.body.contains(g.marker)"
+    store_as: ct
+
+  - id: cleanup
+    action: http_request
+    method: GET
+    path: "{{dir}}/userFunctions.php?udef=activity&type={{g.file}}&content=removed"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "w.status != 0"
+    store_as: cl
+
+  - id: verdict
+    action: script
+    code: |
+      let rb = if type_of(rd.body) == "string" { rd.body } else { "" };
+      let cb = if type_of(ct.body) == "string" { ct.body } else { "" };
+      #{ hit: rd.status == 200 && rb.contains(g.marker) && ct.status != 0 && !cb.contains(g.marker), dir: dir }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "w-CMS userFunctions.php unauthenticated file write"
+        description: "userFunctions.php wrote the supplied data into a new file under /public/ without authentication, and the file could be read back. The same mechanism with a PHP file name gives remote code execution."
+        remediation: "Remove or restrict userFunctions.php, update w-CMS and do not expose the installation to untrusted networks."
+        confidence_delta: 0.70
+        qod: 97
+        evidence: "{{dir}}/userFunctions.php wrote an inert marker into /public/{{g.file}} and it was read back (file overwritten with 'removed' afterwards)"
+      stop: true

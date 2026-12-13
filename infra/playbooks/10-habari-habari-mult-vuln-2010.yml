@@ -1,0 +1,10 @@
+---
+- name: "Habari 0.6.5 — admin dashboard XSS + path disclosure (CVE-2010-4607, CVE-2010-4608)"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "habari-mult-vuln-2010"
+    expected_cves: ["CVE-2010-4607", "CVE-2010-4608"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/habari/habari-mult-vuln-2010.yaml"
+  roles:
+    - common_docker

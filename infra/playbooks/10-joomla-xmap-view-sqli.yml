@@ -1,0 +1,10 @@
+---
+- name: "xmap-view-sqli — Joomla com_xmap view SQL injection"
+  hosts: joomla_xmap
+  gather_facts: false
+  vars:
+    cve_id: "xmap-view-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/xmap-view-sqli.yaml"
+  roles:
+    - common_docker

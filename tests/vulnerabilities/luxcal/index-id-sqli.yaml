@@ -1,0 +1,121 @@
+# LuxCal Web Calendar — SQL injection in index.php (id parameter, event view xP=11)
+#
+# index.php of LuxCal Web Calendar inserts the id parameter of the event page (xP=11) into a query without
+# escaping, so a UNION ALL SELECT over its 27 columns returns attacker-chosen values in the event page.
+# No CVE is assigned.
+#
+# Detection (QoD 75): index.php must carry "LuxCal Web Calendar" (the gate), then
+#   index.php?xP=11&id=-326415+union+all+select+1,2,0x<hex token>,4,5,...,27--
+# must return the page with the decoded random token between tags (">token<") next to the event title label
+# (">Title:<"). The token is only sent as a hex literal, so a page that echoes the URL cannot contain it as
+# text. A control request with a plain id=1 must NOT return it. Only a random marker is selected (the NVT also
+# selects user() and database(); this check does not read them).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_luxcal_web_calendar_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: no database or account data is selected, and the plain-id control.
+uid: 94a7c1d3-6e08-4b52-a3f9-d80e5b2c7146
+name: "LuxCal Web Calendar index.php id parameter SQL injection"
+description: |
+  Detects the SQL injection in the id parameter of the event page (index.php?xP=11) of LuxCal Web Calendar.
+
+  The test checks that index.php is a LuxCal page, then sends a UNION ALL SELECT over the 27 columns of the
+  event query that selects a random token, given as a hex literal, as its third column and reports the
+  finding when the decoded token comes back between tags next to the event title label. A control request
+  with id=1 must not return it. Only the random token is selected; no stored data is read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [luxcal, php, sqli, union, calendar]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(6);
+      let cols = "";
+      let i = 4;
+      while i <= 27 { cols += "," + i; i += 1; }
+      #{ tok: t, inj: "-326415+union+all+select+1,2,0x" + hexstr(t) + cols + "--" }
+    store_as: q
+
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/luxcal", "/cal", ""]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: gate
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?xP=11&id={{q.inj}}"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && stridx(base.body, "LuxCal Web Calendar") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php?xP=11&id=1"
+    condition: 'inj.status == 200 && type_of(inj.body) == "string" && stridx(inj.body, ">" + q.tok + "<") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status == 200 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = ">" + q.tok + "<";
+      #{ ok: stridx(inj.body, ">Title:<") >= 0 && stridx(inj.body, m) >= 0 && stridx(ctl.body, q.tok) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "LuxCal Web Calendar index.php id parameter SQL injection"
+        description: "A UNION ALL SELECT placed in the id parameter of the LuxCal event page returned the random token it selected, while id=1 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read the calendar database."
+        remediation: "Upgrade LuxCal Web Calendar to a release that fixes the id parameter, or restrict access to a trusted network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/index.php?xP=11&id=-326415 union all select 1,2,0x<token>,4,... returned the token on port {{port}}; id=1 did not"
+      stop: true

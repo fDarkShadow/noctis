@@ -1,0 +1,10 @@
+---
+- name: "bugbear-b-backdoor — W32.Bugbear.B worm backdoor"
+  hosts: bugbear_b_backdoor
+  gather_facts: false
+  vars:
+    cve_id: "bugbear-b-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bugbear/bugbear-b-backdoor.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "netgear-dgn2200-currentsetting-exposure — NETGEAR DGN2200 currentsetting.htm information disclosure"
+  hosts: netgear_dgn2200_currentsetting
+  gather_facts: false
+  vars:
+    cve_id: "netgear-dgn2200-currentsetting-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netgear-dgn2200/netgear-dgn2200-currentsetting-exposure.yaml"
+  roles:
+    - common_docker

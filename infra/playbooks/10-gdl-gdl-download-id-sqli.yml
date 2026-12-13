@@ -1,0 +1,10 @@
+---
+- name: "gdl-download-id-sqli — GDL download.php id parameter SQL injection"
+  hosts: gdl_sqli
+  gather_facts: false
+  vars:
+    cve_id: "gdl-download-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/gdl/gdl-download-id-sqli.yaml"
+  roles:
+    - common_docker

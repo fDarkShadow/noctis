@@ -1,0 +1,10 @@
+---
+- name: "tiny-http-server-path-traversal — Tiny HTTP Server path traversal"
+  hosts: tiny_http_server
+  gather_facts: false
+  vars:
+    cve_id: "tiny-http-server-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tiny-http-server/tiny-http-server-path-traversal.yaml"
+  roles:
+    - common_docker

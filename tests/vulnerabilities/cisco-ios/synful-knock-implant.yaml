@@ -1,0 +1,57 @@
+# Cisco router SYNful Knock implant — TCP SYN-ACK option fingerprint.
+#
+# SAFE / INERT detection. One bare SYN (no payload, no connection ever
+# established) is sent to the web port with a TCP window of 1480. A router
+# running the SYNful Knock implant answers with a SYN-ACK whose options are
+# always MSS 1460, NOP, NOP, SACK-permitted, NOP, window scale 5
+# (hex 020405b40101040201030305), whatever the SYN carried; a clean stack that
+# is sent a SYN without options answers without any option.
+#
+# Source: OpenVAS NVT 2015/gb_cisco_router_synful_knock_vuln.nasl
+# (GPL-2.0-only), FireEye "SYNful Knock" research. Needs the raw-socket
+# tcp_syn probe (CAP_NET_RAW in the scanner); without it the step reports
+# state "unprivileged" and the feed stays silent. Not exercised in CI — the
+# Linux kernel of a Docker mock cannot emit these options for an optionless
+# SYN — so the option parsing is covered by unit tests in src/checks/synscan.rs.
+uid: d5213151-9dd5-48a4-b920-651ac54b32dd
+name: "Cisco router SYNful Knock implant (TCP SYN-ACK fingerprint)"
+description: |
+  Sends a single TCP SYN without options and with a window of 1480 to the web
+  port and inspects the options of the SYN-ACK. A Cisco IOS router carrying the
+  SYNful Knock implant replies with the fixed option block MSS 1460, NOP, NOP,
+  SACK-permitted, NOP, window scale 5 even though the SYN offered none; a
+  normal stack replies without options. The connection is never completed and
+  no payload is sent.
+cves: []
+severity: critical
+confidence_base: 0.40
+category: exposure
+tags: [cisco, ios, implant, synful-knock, backdoor, tcp-syn]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.mandiant.com/resources/blog/synful-knock-acis"
+  - "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20150915-synfulknock"
+
+steps:
+  - id: syn
+    action: tcp_syn
+    port: "{{port}}"
+    window: 1480
+    timeout_secs: 5
+    store_as: syn
+
+  - id: check-options
+    action: match
+    source: syn.options_hex
+    pattern: "^020405b40101040201030305$"
+    condition: "syn.state == \"open\""
+    on_match:
+      finding:
+        title: "Cisco router SYNful Knock implant (TCP SYN-ACK fingerprint)"
+        description: "The SYN-ACK sent in answer to an optionless SYN carried the option block MSS 1460, NOP, NOP, SACK-permitted, NOP, window scale 5, the signature of the SYNful Knock implant in a Cisco IOS image (Cisco 1841, 2811, 3825)."
+        remediation: "Treat the router as compromised: reload it from a verified IOS image obtained from Cisco, rotate all credentials and keys it holds, and review its configuration and neighbours."
+        confidence_delta: 0.30
+        qod: 70
+        evidence: "SYN-ACK on TCP {{port}} carried TCP options {{syn.options_hex}} for a SYN without options"

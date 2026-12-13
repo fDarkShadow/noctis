@@ -1,0 +1,10 @@
+---
+- name: "Escortservice show_profile.php custid parameter SQL injection"
+  hosts: escortservice_show_profile_sqli
+  gather_facts: false
+  vars:
+    cve_id: "show-profile-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/escortservice/show-profile-sqli.yaml"
+  roles:
+    - common_docker

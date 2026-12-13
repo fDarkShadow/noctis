@@ -1,0 +1,10 @@
+---
+- name: "asp-php-source-space-disclosure — ASP/PHP source disclosure via %20"
+  hosts: vweb_space
+  gather_facts: false
+  vars:
+    cve_id: "asp-php-source-space-disclosure"
+    expected_cves: ["CVE-2001-1248", "CVE-2007-3407"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vwebserver/asp-php-source-space-disclosure.yaml"
+  roles:
+    - common_docker

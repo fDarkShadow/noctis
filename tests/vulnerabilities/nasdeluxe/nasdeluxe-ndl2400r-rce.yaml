@@ -1,0 +1,100 @@
+# NASdeluxe NDL-2400R NAS — web interface fingerprint of the command-injection-prone firmware (no CVE)
+#
+# The web interface of the NASdeluxe NDL-2400R NAS has an OS command injection weakness. The index page
+# names the product in its <title> and links /usr/usrgetform.html?name=index, a pair that only this firmware
+# serves.
+#
+# Detection (QoD 70, fingerprint only: no command is injected, nothing is written): GET / must answer 200
+# with the title "NASdeluxe NDL-2400R" and the usrgetform.html link. Control: a random path must NOT serve the
+# same markers (a server that returns one page for every URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_nasdeluxe_2400_rce_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.140489, GPL-2.0-only).
+uid: bd64c799-8c90-443d-8944-3af7b4b2ac87
+name: "NASdeluxe NDL-2400R web interface (OS command injection)"
+description: |
+  Detects the web interface of a NASdeluxe NDL-2400R NAS, whose firmware has an OS command injection
+  weakness reachable from the web interface.
+
+  The feed requests the start page and reports the device when it answers 200 with the page title
+  "NASdeluxe NDL-2400R" and a link to /usr/usrgetform.html?name=index. The same markers must not appear on a
+  random path, so a server that answers every URL with one page is not reported. No command is injected, so
+  this is a fingerprint of the exposed device and not a proof of exploitation.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [nasdeluxe, ndl-2400r, nas, command-injection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.nasdeluxe.com/"
+  # OpenVAS/Greenbone NASL 2017/gb_nasdeluxe_2400_rce_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: rnd
+    action: script
+    store_as: rp
+    code: '"/noctis" + rand_hex(6)'
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      #{ ok: probe.status == 200 && stridx(b, "<title>NASdeluxe NDL-2400R</title>") >= 0 && stridx(b, "/usr/usrgetform.html?name=index") >= 0 }
+    store_as: p
+
+  # Control: a random path must not serve the product page.
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{rp}}"
+    port: "{{port}}"
+    condition: "p.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      #{ ok: p.ok && ctrl.status != 0 && stridx(b, "<title>NASdeluxe NDL-2400R</title>") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NASdeluxe NDL-2400R NAS web interface exposed (OS command injection)"
+        description: "The start page of the device identified it as a NASdeluxe NDL-2400R, whose web interface has an OS command injection weakness. The finding is based on the product fingerprint; no command was injected."
+        remediation: "Restrict access to the web interface to a trusted management network and apply the vendor firmware update when one is available."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET / returned the NASdeluxe NDL-2400R title and the usrgetform.html link; a random path did not"
+      stop: true

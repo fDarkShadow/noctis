@@ -1,0 +1,10 @@
+---
+- name: "CubeCart cat_id SQL injection"
+  hosts: cubecart_cat_id_sqli
+  gather_facts: false
+  vars:
+    cve_id: "cubecart-cat-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cubecart/cubecart-cat-id-sqli.yaml"
+  roles:
+    - common_docker

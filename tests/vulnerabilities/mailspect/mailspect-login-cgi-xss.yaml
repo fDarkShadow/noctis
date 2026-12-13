@@ -1,0 +1,116 @@
+# Mailspect Control Panel <= 4.0.5 — login.cgi "login" reflected XSS (no CVE)
+#
+# login.cgi prints the "login" query value into the form without encoding it, so a value that closes the
+# attribute and the tag injects markup. Detection (QoD 75), on the control panel port (20001 by default):
+#   1. GET /login.cgi must answer 200 and hold "<title>Login to Mailspect Control Panel".
+#   2. The same request with login=x"><script>noctis-<token></script> is sent verbatim over a raw socket (an HTTP
+#      client would percent-encode the angle brackets); the reply must hold "<script>noctis-<token></script>"
+#      unescaped and the same title.
+#   3. Control: the same query on a path that cannot exist must NOT hold that markup, so catch-all servers that
+#      print the request are not reported. Read-only.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_mailspect_mult_vuln_06_14.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.105050), which sends an alert(/<token>/) script. Improvement over the NVT:
+# random inert token, nonexistent-path control.
+uid: 2b80fc74-d008-464c-ad65-d837b4fd4f34
+name: "Mailspect Control Panel login.cgi login parameter XSS"
+description: |
+  Mailspect Control Panel 4.0.5 and earlier prints the login parameter of login.cgi into the page without encoding it,
+  which allows cross-site scripting against users who follow a crafted link.
+
+  This check first requests the login page to recognise the product, then requests it with a value that closes the
+  attribute and opens a script element around a random token, and reports the vulnerability when the reply contains
+  that markup unescaped. A second request to a path that does not exist must not contain it, so catch-all pages are
+  not reported. The requests only read.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [mailspect, xss, reflected]
+services: [http, https]
+ports: [20001]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(5);
+      #{ tag: "<script>noctis-" + t + "</script>" }
+    store_as: q
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe_resp
+    var_value: {connected: false, banner: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl_resp
+    var_value: {connected: false, banner: null}
+
+  - id: book-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/login.cgi"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ ok: page.status == 200 && stridx(b, "<title>Login to Mailspect Control Panel") >= 0 }
+    store_as: fp
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "fp.ok"
+    send: "GET /login.cgi?login=x\">{{q.tag}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: probe_resp
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe_resp.banner) == "string" { probe_resp.banner } else { "" };
+      #{ hit: fp.ok && stridx(b, q.tag) >= 0 && stridx(b, "<title>Login to Mailspect Control Panel") >= 0 }
+    store_as: res
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "res.hit"
+    send: "GET /noctis-none/login.cgi?login=x\">{{q.tag}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl_resp
+
+  - id: verdict
+    action: script
+    code: |
+      let echoed = type_of(ctl_resp.banner) == "string" && stridx(ctl_resp.banner, q.tag) >= 0;
+      #{ ok: res.hit && !echoed && ctl_resp.connected }
+    store_as: final
+
+  - id: report
+    action: match
+    source: final.ok
+    pattern: "^true$"
+    condition: "final.ok"
+    on_match:
+      finding:
+        title: "Mailspect Control Panel login.cgi login parameter XSS"
+        description: "login.cgi printed the login value with a closing quote and script tag unescaped, while the same request to a path that does not exist did not, so the value is inserted into the page without encoding and an attacker can run script in a user's browser by luring them to a crafted link."
+        remediation: "Restrict access to the control panel port and encode the login value before printing it; upgrade Mailspect Control Panel to a release after 4.0.5."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /login.cgi with login holding a script tag returned the tag unescaped; the same request to a path that does not exist did not"
+      stop: true

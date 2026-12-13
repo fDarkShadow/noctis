@@ -51,7 +51,7 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libssh2-1-dev pkg-config
+      - run: sudo apt-get update || echo "::warning::apt-get update partially failed (third-party repo); continuing with Ubuntu indexes"; sudo apt-get install -y --no-install-recommends libssh2-1-dev pkg-config
       - uses: dtolnay/rust-toolchain@stable
       - name: Skip if this version is already published
         id: exists

@@ -1,0 +1,10 @@
+---
+- name: "Polycom a_getlog.cgi directory traversal"
+  hosts: polycom_getlog
+  gather_facts: false
+  vars:
+    cve_id: "polycom-a-getlog-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/polycom/polycom-a-getlog-directory-traversal.yaml"
+  roles:
+    - common_docker

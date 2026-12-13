@@ -1,0 +1,10 @@
+---
+- name: "netobserve-unauthenticated-file-access — NETObserve unauthenticated file access"
+  hosts: netobserve_fa
+  gather_facts: false
+  vars:
+    cve_id: "netobserve-unauthenticated-file-access"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netobserve/netobserve-unauthenticated-file-access.yaml"
+  roles:
+    - common_docker

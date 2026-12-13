@@ -1,0 +1,10 @@
+---
+- name: "lotuscms-post-page-code-injection — LotusCMS index.php POST page parameter PHP code injection"
+  hosts: lotuscms_post_page_code_injection
+  gather_facts: false
+  vars:
+    cve_id: "lotuscms-post-page-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lotuscms/lotuscms-post-page-code-injection.yaml"
+  roles:
+    - common_docker

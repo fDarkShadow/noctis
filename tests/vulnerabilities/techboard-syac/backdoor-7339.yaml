@@ -1,0 +1,93 @@
+# Techboard / Syac devices — backdoor service on TCP 7339 (no CVE)
+#
+# Devices from Techboard / Syac run an undocumented service on TCP 7339 that answers the
+# magic string "KNOCK-KNOCK-ANYONETHERE?" (NUL terminated) with a fixed 12-byte reply whose last
+# four bytes are 00 0a ae 60; the service is a vendor backdoor reachable without any login.
+#
+# Detection (QoD 70): send the knock string and expect exactly 12 reply bytes ending in 000aae60.
+# A control probe (a random string of the same length) must NOT get such a reply, so a service
+# that answers every connection with the same bytes is not reported. Read-only: the knock does not
+# change anything on the device.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_techboard_syac_backdoor_07_14.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.105059, GPL-2.0-only).
+uid: 0e40fd3c-452b-4299-bade-9c12c85680a5
+name: "Techboard / Syac devices backdoor service"
+description: |
+  Tests TCP port 7339 for the backdoor service of Techboard / Syac devices. The feed sends the
+  magic string KNOCK-KNOCK-ANYONETHERE? followed by a NUL byte and reports the backdoor when the
+  device answers with exactly 12 bytes whose last four bytes are 00 0a ae 60. A control probe
+  with a random string of the same length must not get such a reply, so a service that answers
+  every connection the same way is not reported. The check only sends the knock string.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [techboard, syac, backdoor, tcp]
+services: [techboard-syac]
+ports: [7339]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctrl: hexstr("NOCTIS" + rand_hex(8) + "??") + "00" }
+    store_as: sc
+
+  - id: init-knock
+    action: set_var
+    var_name: knock
+    var_value: {connected: false, response_hex: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {connected: false, response_hex: ""}
+
+  - id: knock
+    action: tcp_dialogue
+    port: "{{port}}"
+    send_hex: "4b4e4f434b2d4b4e4f434b2d414e594f4e4554484552453f00"
+    read_banner: false
+    timeout_secs: 5
+    store_as: knock
+
+  - id: check
+    action: script
+    code: |
+      let h = if type_of(knock.response_hex) == "string" { knock.response_hex } else { "" };
+      #{ ok: h.len() == 24 && h.sub_string(16, 8) == "000aae60" }
+    store_as: k
+
+  - id: control
+    action: tcp_dialogue
+    port: "{{port}}"
+    send_hex: "{{sc.ctrl}}"
+    read_banner: false
+    timeout_secs: 3
+    condition: "k.ok"
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let h = if type_of(ctrl.response_hex) == "string" { ctrl.response_hex } else { "" };
+      #{ ok: k.ok && !(h.len() >= 8 && h.sub_string(h.len() - 8, 8) == "000aae60") }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Techboard / Syac devices backdoor service"
+        description: "TCP port 7339 answered the vendor knock string KNOCK-KNOCK-ANYONETHERE? with the fixed 12-byte reply of the Techboard / Syac backdoor service, while a random probe got no such reply. The service gives unauthenticated access to the device."
+        remediation: "Block TCP port 7339 at the network edge and apply the vendor firmware update that removes the backdoor service."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP 7339 answered the knock string with a 12-byte reply ending in 000aae60; a random probe did not"
+      stop: true

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Mock rConfig — CVE-2019-16662 command injection + CVE-2020-10220 SQLi.
+"""Mock rConfig — CVE-2019-16662 command injection + CVE-2020-10220 SQLi
++ CVE-2020-9425 settings.php credential disclosure.
 
 Vuln mode: a GET to install/lib/ajaxHandlers/ajaxServerSettingsChk.php whose
 rootUname parameter contains a `;` shell separator "executes" the injected
@@ -51,6 +52,14 @@ def commands_page(rows):
             f'<table id="commandsTable">{trs}</table></body></html>')
 
 
+SETTINGS_PAGE = (
+    "<html><head><title>rConfig - Settings</title></head><body><form>"
+    '<input type="text" value="mockuser" id="defaultNodeUsername"/>'
+    '<input type="password" value="mockpass1" id="defaultNodePassword"/>'
+    '<input type="password" value="mockenable" id="defaultNodeEnable"/>'
+    "</form></body></html>")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -76,6 +85,14 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, f"Settings check...\n{CMD_OUTPUT}")
             else:
                 self._send(200, "Settings check OK")
+            return
+        elif parts.path.endswith("/settings.php"):
+            # CVE-2020-9425: unauthenticated settings page leaks the default
+            # node credentials in its form inputs (vuln mode only).
+            if VULN_MODE:
+                self._send(200, SETTINGS_PAGE)
+            else:
+                self._send(401, "Login required")
             return
         elif parts.path.endswith("/commands.inc.php"):
             column = parse_qs(parts.query).get("searchColumn", [""])[0]

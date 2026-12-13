@@ -1,0 +1,90 @@
+# Redis server compromised by the RedisWannaMine attack (no CVE)
+#
+# The RedisWannaMine campaign abuses unauthenticated Redis servers: it points the working directory at a
+# cron / system directory with CONFIG SET dir and stores helper keys named trojan<N>, backup<N> or crackit.
+# Both traces are visible to anybody who can query the server.
+#
+# Detection (QoD 70, category exposure; read-only):
+#   CONFIG GET dir -> a working directory under /var/spool/cron, /etc/crontabs, /etc, /proc, /tmp or
+#   c:\temp ; KEYS * -> a key whose name starts with trojan<digit>, backup<digit> or crackit.
+#   Control: KEYS for a random non-existent pattern must not report such a key, so a server that answers
+#   every command with the same indicator text is not reported.
+# Only CONFIG GET dir and KEYS are sent; nothing is written or changed.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/redis/gb_rediswannamine.nasl (GPL-2.0-only).
+# Improvement: random-pattern control command (the NASL has none).
+uid: 2674cc2d-6616-403f-a8be-fb1894593f2e
+name: "Redis server compromised by the RedisWannaMine attack"
+description: |
+  A Redis server that answers CONFIG GET dir with a system or cron directory, or that holds keys named
+  trojan<N>, backup<N> or crackit, carries the traces of the RedisWannaMine attack against unauthenticated
+  Redis servers and is probably compromised.
+
+  The test sends CONFIG GET dir and KEYS * to the server and reports it when either reply shows one of these
+  indicators. A KEYS command for a random non-existent pattern is sent as a control: a server that shows the
+  indicators for it too is not reported. The commands only read; nothing is changed on the target.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [redis, rediswannamine, compromise, unauthenticated, malware]
+services: [redis]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ pat: "noctis" + rand_hex(5) + "*" }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, responses: []}
+
+  - id: query
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 10
+    commands:
+      - "CONFIG GET dir"
+      - "KEYS *"
+      - "KEYS {{g.pat}}"
+    store_as: r
+
+  - id: verdict
+    action: script
+    code: |
+      let rs = if type_of(r.responses) == "array" { r.responses } else { [] };
+      let dir_r = if rs.len() > 0 { rs[0] } else { "" };
+      let keys_r = if rs.len() > 1 { rs[1] } else { "" };
+      let ctl_r = if rs.len() > 2 { rs[2] } else { "" };
+      let dir_re = "^(c:[\\/]te?mp|/var/spool/cron|/etc/crontabs|/etc|/proc|/tmp)(/|$)";
+      let key_re = "^(trojan[0-9]|backup[0-9]|crackit)";
+      let found = "";
+      let bad_dir = false;
+      let bad_key = false;
+      let ctl_bad = false;
+      for l in dir_r.split("\r\n") { if egrep(dir_re, tolower(l)) != "" { bad_dir = true; found = l; } }
+      for l in keys_r.split("\r\n") { if egrep(key_re, tolower(l)) != "" { bad_key = true; found = l; } }
+      for l in ctl_r.split("\r\n") { if egrep(key_re, tolower(l)) != "" || egrep(dir_re, tolower(l)) != "" { ctl_bad = true; } }
+      #{ hit: r.connected == true && rs.len() > 2 && (bad_dir || bad_key) && !ctl_bad, found: found, kind: if bad_key { "key" } else { "dir" } }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Redis server compromised by the RedisWannaMine attack"
+        description: "The Redis server shows an indicator of the RedisWannaMine attack (a system or cron working directory in CONFIG GET dir, or a key named trojan<N>, backup<N> or crackit), while a KEYS command for a random pattern showed none."
+        remediation: "Treat the host as compromised: remove the malware and its cron entries, require authentication (requirepass/ACLs), bind Redis to localhost or a private interface and do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "RedisWannaMine indicator ({{res.kind}}): {{res.found}}"
+      stop: true

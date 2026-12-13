@@ -1,0 +1,10 @@
+---
+- name: "cubecart-cart-referer-xss — CubeCart cart.php Referer header reflected cross-site scripting"
+  hosts: cubecart_cart_referer_xss
+  gather_facts: false
+  vars:
+    cve_id: "cubecart-cart-referer-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cubecart/cubecart-cart-referer-xss.yaml"
+  roles:
+    - common_docker

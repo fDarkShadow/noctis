@@ -1,0 +1,112 @@
+# Thomson TWG850-4 wireless VoIP cable modem — GatewaySettings.bin downloadable without authentication
+#
+# The modem serves its configuration backup /GatewaySettings.bin to any client; the file holds
+# the device settings, including wireless and administration credentials.
+#
+# Detection (QoD 75):
+#   1. GET /: 200 with "Thomson" in the body (product gate).
+#   2. GET /GatewaySettings.bin: 200 with "ThomsonAP" and "Broadcom" in the body.
+#   3. Control: a random absent .bin file must not carry the same markers, so a server that answers
+#      every path alike is not reported.
+# The file content is never copied into the finding. Read-only: three GET requests.
+#
+# No CVE is assigned; CVSS is left at the heuristic value of the issue.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_thomson_TWG850-4_2012.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the 200 status check and the absent-file control.
+uid: 8deebde9-8fa4-4567-84d4-99f7abfe5e99
+name: "Thomson TWG850-4 cable modem configuration backup downloadable without authentication"
+description: |
+  The web interface of the Thomson TWG850-4 wireless VoIP cable modem serves its configuration backup
+  /GatewaySettings.bin without a login. This check identifies the device from its home page, requests
+  the file without credentials and reports the device when the download carries the "ThomsonAP" and
+  "Broadcom" markers. A request for a random absent file must not carry the same markers, so a server
+  that answers every path alike is not reported. The content of the file is not recorded.
+cves: []
+severity: critical
+category: auth-bypass
+confidence_base: 0.30
+tags: [thomson, cable-modem, auth-bypass, config-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL 2012/gb_thomson_TWG850-4_2012.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: null}
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_str(10) }
+
+  - id: probe-home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: home
+
+  - id: probe-config
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/GatewaySettings.bin"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'home.status == 200 && type_of(home.body) == "string" && stridx(home.body, "Thomson") >= 0'
+    store_as: cfg
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{rnd.name}}.bin"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'cfg.status == 200'
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(cfg.body) == "string" { cfg.body } else { "" };
+      let bc = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = cfg.status == 200 && stridx(b, "ThomsonAP") >= 0 && stridx(b, "Broadcom") >= 0;
+      let ctl_clean = ctl.status > 0 && !(ctl.status == 200 && stridx(bc, "ThomsonAP") >= 0);
+      #{ ok: hit && ctl_clean }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Thomson TWG850-4 cable modem configuration backup downloadable without authentication"
+        description: "The modem's configuration backup /GatewaySettings.bin was returned without any credentials, while a request for a random absent file did not carry the same content."
+        remediation: "Upgrade the modem firmware, and restrict access to its web interface to the management network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /GatewaySettings.bin returned the configuration backup (ThomsonAP / Broadcom markers) without authentication; an absent file did not"

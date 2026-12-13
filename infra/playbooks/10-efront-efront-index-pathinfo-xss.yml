@@ -1,0 +1,10 @@
+---
+- name: "efront-index-pathinfo-xss — eFront index.php path reflected XSS"
+  hosts: efront_index_pathinfo_xss
+  gather_facts: false
+  vars:
+    cve_id: "efront-index-pathinfo-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/efront/efront-index-pathinfo-xss.yaml"
+  roles:
+    - common_docker

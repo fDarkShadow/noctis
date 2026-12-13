@@ -1,0 +1,10 @@
+---
+- name: "mailspect-login-cgi-xss — Mailspect login.cgi XSS"
+  hosts: mailspect_login_cgi_xss
+  gather_facts: false
+  vars:
+    cve_id: "mailspect-login-cgi-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mailspect/mailspect-login-cgi-xss.yaml"
+  roles:
+    - common_docker

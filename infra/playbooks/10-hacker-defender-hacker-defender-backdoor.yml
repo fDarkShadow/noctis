@@ -1,0 +1,10 @@
+---
+- name: "hacker-defender-backdoor — Hacker Defender rootkit backdoor"
+  hosts: hacker_defender_backdoor
+  gather_facts: false
+  vars:
+    cve_id: "hacker-defender-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hacker-defender/hacker-defender-backdoor.yaml"
+  roles:
+    - common_docker

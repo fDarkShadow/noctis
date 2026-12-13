@@ -1,0 +1,72 @@
+# Korgo worm backdoor — TCP 3067 and TCP 113 both listening (no CVE)
+#
+# The Korgo worm spreads through the LSASS flaw of MS04-011 and leaves backdoor listeners on 3067/tcp and 113/tcp.
+# Detection (QoD 70): a connection to 3067 (the scanned port) succeeds, and a connection to 113 on the same host
+# succeeds too. 113 is taken from the scan's discovered services when it was found elsewhere (`service_ports.auth`),
+# else TCP 113. Both connections only open and close, nothing is sent.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/korgo.nasl (GPL-2.0-only). Open ports are the only evidence the NVT uses,
+# so this stays a QoD 70 heuristic: a host that runs an ident daemon and another service on 3067 is reported too.
+uid: 2f6b9c73-d14a-4e08-a5b2-90c7e3f81d46
+name: "Korgo worm backdoor ports 3067 and 113 open"
+description: |
+  The Korgo worm infects Windows hosts through the LSASS flaw of Microsoft bulletin MS04-011 and opens backdoor
+  listeners on TCP ports 3067 and 113.
+
+  The check runs against port 3067. When it accepts a connection, it tries a connection to port 113 of the same host
+  and reports the host when both are open. Nothing is sent on either connection, so this is a heuristic: a host that
+  legitimately runs an ident service and something else on port 3067 would be reported too.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [korgo, worm, malware, backdoor, windows]
+services: [korgo]
+ports: [3067]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-a
+    action: set_var
+    var_name: a
+    var_value: {connected: false}
+
+  - id: init-b
+    action: set_var
+    var_name: b
+    var_value: {connected: false}
+
+  - id: ident-port
+    action: script
+    code: |
+      if "auth" in service_ports { service_ports["auth"] } else { 113 }
+    store_as: iport
+
+  - id: open-backdoor
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: a
+
+  - id: open-ident
+    action: tcp_connect
+    port: "{{iport}}"
+    condition: "a.connected == true"
+    timeout_secs: 5
+    store_as: b
+
+  - id: report
+    action: match
+    source: b.connected
+    pattern: "^true$"
+    condition: "a.connected == true && b.connected == true"
+    on_match:
+      finding:
+        title: "Korgo worm backdoor ports open on port {{port}}"
+        description: "Ports 3067 and 113 both accept connections on this host, the pair of backdoor listeners the Korgo worm opens after infecting a Windows host through the LSASS flaw (MS04-011). Only the open ports were observed."
+        remediation: "Isolate the host, remove the worm with an up-to-date antivirus tool, apply Microsoft bulletin MS04-011 and reinstall the system if you cannot be sure it is clean."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "TCP port {{port}} and TCP port {{iport}} both accepted a connection"
+      stop: true

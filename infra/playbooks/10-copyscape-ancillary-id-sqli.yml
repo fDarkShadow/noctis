@@ -1,0 +1,10 @@
+---
+- name: "Copyscape store ancillary.asp ID parameter SQL injection"
+  hosts: copyscape_ancillary_id_sqli
+  gather_facts: false
+  vars:
+    cve_id: "ancillary-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/copyscape/ancillary-id-sqli.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,9 @@
+- name: "macOS Finder .DS_Store exposure"
+  hosts: macos_ds_store
+  gather_facts: false
+  vars:
+    cve_id: "macos-finder-ds-store-exposure"
+    expected_cves: ["CVE-2016-1776", "CVE-2018-6470"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/macos-x/macos-finder-ds-store-exposure.yaml"
+  roles:
+    - common_docker

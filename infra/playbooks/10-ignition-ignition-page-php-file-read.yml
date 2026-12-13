@@ -1,0 +1,10 @@
+---
+- name: "Ignition page.php page parameter local file disclosure"
+  hosts: ignition_page_php_file_read
+  gather_facts: false
+  vars:
+    cve_id: "ignition-page-php-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ignition/ignition-page-php-file-read.yaml"
+  roles:
+    - common_docker

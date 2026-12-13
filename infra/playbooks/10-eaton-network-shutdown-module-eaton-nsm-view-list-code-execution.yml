@@ -1,0 +1,9 @@
+- name: "eaton-nsm-view-list-code-execution — eaton-network-shutdown-module"
+  hosts: eaton_nsm_view_list_code_execution
+  gather_facts: false
+  vars:
+    cve_id: "eaton-nsm-view-list-code-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/eaton-network-shutdown-module/eaton-nsm-view-list-code-execution.yaml"
+  roles:
+    - common_docker

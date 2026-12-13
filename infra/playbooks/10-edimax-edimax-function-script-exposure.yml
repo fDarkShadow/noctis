@@ -1,0 +1,10 @@
+---
+- name: "edimax-function-script-exposure — Edimax router /FUNCTION_SCRIPT disclosure"
+  hosts: edimax_function_script
+  gather_facts: false
+  vars:
+    cve_id: "edimax-function-script-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/edimax/edimax-function-script-exposure.yaml"
+  roles:
+    - common_docker

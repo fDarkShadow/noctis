@@ -1,0 +1,10 @@
+---
+- name: "MyNews file manager ZipFileImpl.php basepath local file inclusion"
+  hosts: mynews_lfi
+  gather_facts: false
+  vars:
+    cve_id: "mynews-filemanager-basepath-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mynews/mynews-filemanager-basepath-lfi.yaml"
+  roles:
+    - common_docker

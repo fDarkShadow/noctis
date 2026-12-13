@@ -269,7 +269,14 @@ resp.body        string          ← response body as UTF-8
 resp.headers     map             ← response headers, keys lowercased
                                    e.g. resp.headers["x-powered-by"]
 resp.duration_ms u64             ← request sent → full body read (not just headers)
+resp.http_version string         ← "1.1" or "2" — protocol the reply came over
 ```
+
+`http_version: "2"` on the step forces HTTP/2 only: ALPN `h2` over TLS, prior knowledge
+over cleartext. The step fails (`on_failure`) when the server does not speak it, there is
+never a silent HTTP/1.1 fallback (the legacy OpenSSL retry is HTTP/1.1 only and is skipped).
+Default `"1.1"`. Header values go out verbatim (e.g. a raw `Range: bytes=0-,0-`); on h2
+names are lowercased on the wire.
 
 In `condition:` and `script` code, read a stored result with **dot notation**:
 `resp.status == 200`, `resp.headers["content-type"]`, `resp.body`. The engine does
@@ -359,6 +366,7 @@ resp.connected     bool
 resp.banner        string | null   ← greeting text, when read_banner is true
 resp.banner_hex    string | null   ← greeting bytes as hex
 resp.local_port    int             ← source port used (< 1024 when reserved_source_port got one)
+resp.local_ip      string | null   ← source IP the target sees (for protocols that embed the client address)
 
 # tcp_starttls  (store_as)
 resp.upgraded         bool            ← the handshake completed on the handle
@@ -418,7 +426,9 @@ resp.cert_sans         [string]
 resp.state     string          ← "open" | "closed" | "filtered"
 resp.flags     string | null
 resp.src_port  int
+resp.options_hex string | null ← TCP options of the reply as hex (null when no reply), e.g. "020405b40101040201030305"
 ```
+`window: <u16>` on the step sets the SYN's TCP window (default 64240); the SYN carries no options.
 
 ### `sleep` — pause between steps
 `action: sleep` with `duration_ms: <n>` (async in the runner, capped at 60000). No stored result.
@@ -436,9 +446,13 @@ Use it for write-then-read propagation gaps. (`var_name`/`var_value` belong to `
   `md5_hex` / `sha1_hex` (digest of the raw bytes a hex string decodes to), `rc4_hex(key_hex, data_hex, skip)`
   (RC4 with the first `skip` keystream bytes discarded — one stream over several packets) and
   `rsa_public_le_hex(msg_hex, exp_hex, mod_hex)` (raw RSA m^e mod n, little-endian operands/result padded to
-  the modulus) — RDP Standard Security, see `tests/vulnerabilities/bluekeep/CVE-2019-0708.yaml`
+  the modulus) — RDP Standard Security, see `tests/vulnerabilities/bluekeep/CVE-2019-0708.yaml`.
+  Hand-driven TLS 1.2 (static-RSA suites, over `tcp_open`/`tcp_send`): `aes128_cbc_encrypt_hex(key_hex, iv_hex, data_hex)`
+  (AES-128-CBC, no padding added — the feed pads, data a multiple of 16 bytes),
+  `rsa_pkcs1_encrypt_hex(msg_hex, exp_hex, mod_hex)` (RSA PKCS#1 v1.5 encryption, big-endian, random padding —
+  the ClientKeyExchange) and `tls12_prf_hex(secret_hex, label, seed_hex, len)` (RFC 5246 P_SHA256, hex out)
 - **binary pack / unpack**: pack `p8`/`p16be`/`p16le`/`p32be`/`p32le`/`p64be`/`p64le`, unpack
-  `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`
+  `u8`/`u16be`/`u16le`/`u32be`/`u32le`/`u64be`/`u64le`, plus `rand_int`, `rand_str`, `rand_hex`, and `unixtime()` (current epoch seconds)
 
 ## Test infrastructure (infra/)
 
@@ -645,6 +659,7 @@ npx ajv-cli validate -s schemas/feed.schema.json -d "tests/vulnerabilities/*/*.y
 - **Condition on undefined Rhai var** — accessing an undefined variable in a condition throws, `unwrap_or(false)` silently skips the step. Initialise with `action: set_var` before use
 - **`maven_resp_status`** does not exist — use `maven_resp.status` (dot notation into the stored result). A stored result is in scope under its `store_as` name only; `task feeds-check` fails on any `<store_as>_<field>` in a `condition:` / `code:` / `source:`
 - **`http_request` without `port:`** — if `port:` is omitted the engine defaults to 80/443, ignoring the dynamically allocated test port. Always set `port: "{{port}}"` on every `http_request` step. Without it the request hits port 80/443 (which isn't listening in tests), the HTTP call silently fails, `store_as` is never set, and downstream match steps see the raw `{{resp.body}}` template string — producing 0 findings with no error (or, for a `negate: true` match, a false positive — see below).
+- **`http_request` needs `tls_insecure: true` on https-capable feeds** — the step verifies the certificate by default, so against a self-signed / private-CA HTTPS target it fails silently and the feed reports nothing (#2955, #6424). `task feeds-check` rejects a step without `tls_insecure` in a feed whose `services` include `https` (or is empty); an explicit `tls_insecure: false` opts out.
 - **`evidence:` in `on_match.finding`** must be a string template, not a YAML list. The engine field is `Option<String>`. A YAML sequence causes serde deserialization to fail silently, dropping the finding. Use: `evidence: "label: {{resp.body}}"`. The correct QoD field name is `qod:` (not `quality_of_detection:`).
 - **Debian Bullseye EOL** (httpd:2.4.51, python images using bullseye) — `bullseye-security` does not exist at `archive.debian.org`. Drop the security repo entirely: replace `/etc/apt/sources.list` with `echo "deb http://archive.debian.org/debian bullseye main" > /etc/apt/sources.list`.
 - **`action: set_var` uses `var_name:` / `var_value:` fields, NOT a `vars:` map** — using `vars:` silently drops the step (unknown field ignored by serde), `var_name` is None, `run_set_var` returns `MissingField`, the scan runner swallows the error as `vec![]` findings. Always write `var_name: foo` / `var_value: false` on separate lines.

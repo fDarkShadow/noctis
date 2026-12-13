@@ -1,0 +1,100 @@
+# HCL / IBM / Lotus Domino Web Server Configuration database (domcfg.nsf) readable anonymously.
+#
+# Source: OpenVAS NVT 2013/gb_ibm_lotus_domino_http_server_mult_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.803187, GPL-2.0-only), which requests /domcfg.nsf and reports a
+# 200 reply carrying "Web Server Configuration" plus "NotesView" or "_domino_name".
+# The NVT files the finding under CVE-2012-3301, CVE-2012-3302, CVE-2012-4842 and
+# CVE-2012-4844 (Domino 7.x/8.x < 8.5.4: CRLF injection, XSS, open redirect). None of them is
+# exercised by this probe (their vectors are unspecified in NVD, and none has a v3.x score),
+# so `cves:` stays empty and they are only listed in `references:`.
+#
+# Stricter than the NVT (fewer false positives):
+#   * a random absent database (/noctis-<hex>.nsf) is requested first; if it answers 200 with
+#     the same markers (catch-all / honeypot) nothing is reported;
+#   * the marker "Web Server Configuration" must be in a 200 reply and no login form
+#     ("type=password", "Please identify yourself", "Server Login") may be present.
+uid: 4f1cf306-5b8a-4bc8-99c1-9cc0bb8a8092
+name: "HCL / IBM Lotus Domino Web Server Configuration database (domcfg.nsf) readable anonymously"
+description: >
+  Requests /domcfg.nsf, the Domino Web Server Configuration database that holds the HTTP
+  server's site rules, redirects and mappings, without credentials. A finding is raised when
+  the server answers 200 with the "Web Server Configuration" page carrying the Domino
+  NotesView / _domino_name markup and no login form, while a random absent .nsf database
+  does not answer with that page. A database that asks for credentials is not reported.
+category: exposure
+cves: []
+severity: medium
+confidence_base: 0.30
+tags: [http, domino, lotus, hcl, exposure, acl, domcfg]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - https://nvd.nist.gov/vuln/detail/CVE-2012-3301
+  - https://nvd.nist.gov/vuln/detail/CVE-2012-3302
+  - https://nvd.nist.gov/vuln/detail/CVE-2012-4842
+  - https://nvd.nist.gov/vuln/detail/CVE-2012-4844
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-control
+    action: set_var
+    var_name: control
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: control-name
+    action: script
+    store_as: ctl
+    code: |
+      "noctis-" + rand_hex(8) + ".nsf"
+
+  - id: control-probe
+    action: http_request
+    method: GET
+    path: "/{{ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: true
+    timeout_secs: 5
+    store_as: control
+
+  - id: domcfg-probe
+    action: http_request
+    method: GET
+    path: "/domcfg.nsf"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    store_as: probe
+
+  - id: domcfg-check
+    action: script
+    store_as: hit
+    code: |
+      let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(control.body) == "string" { control.body } else { "" };
+      let rendered = probe.status == 200 && ereg("Web Server Configuration", pb)
+        && (ereg("NotesView", pb) || ereg("_domino_name", pb))
+        && !ereg("(?is)(Please identify yourself|type\\s*=\\s*[\"']?password|<title>\\s*Server Login\\s*</title>)", pb);
+      rendered && !ereg("Web Server Configuration", cb)
+
+  - id: report
+    action: match
+    source: probe.body
+    pattern: "Web Server Configuration"
+    condition: "hit == true"
+    on_match:
+      finding:
+        title: "Domino Web Server Configuration database (domcfg.nsf) readable anonymously"
+        description: "The Domino Web Server Configuration database /domcfg.nsf is served without authentication. It holds the HTTP server's site rules, redirects and mappings, so anonymous users can learn how the server is laid out and, with a weak ACL, change it."
+        remediation: "Set the ACL of domcfg.nsf so that Anonymous and -Default- have No Access, require authentication for the HTTP task, and keep write access to administrators only."
+        severity: medium
+        cves: []
+        confidence_delta: 0.35
+        qod: 70
+        evidence: "GET /domcfg.nsf without credentials → {{probe.status}}, page \"Web Server Configuration\" with Domino NotesView/_domino_name markup and no login form; random control /{{ctl}} → {{control.status}} without it"

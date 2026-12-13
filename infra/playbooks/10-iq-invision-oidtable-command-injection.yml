@@ -1,0 +1,10 @@
+---
+- name: "IQ Invision IQhttp oidtable.cgi command injection"
+  hosts: iq_invision_oidtable
+  gather_facts: false
+  vars:
+    cve_id: "oidtable-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/iq-invision/oidtable-command-injection.yaml"
+  roles:
+    - common_docker

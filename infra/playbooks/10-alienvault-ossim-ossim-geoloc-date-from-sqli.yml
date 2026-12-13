@@ -1,0 +1,10 @@
+---
+- name: "ossim-geoloc-date-from-sqli — AlienVault OSSIM geoloc date_from SQL injection"
+  hosts: ossim_geoloc_date_from_sqli
+  gather_facts: false
+  vars:
+    cve_id: "ossim-geoloc-date-from-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/alienvault-ossim/ossim-geoloc-date-from-sqli.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "bugbear-b-web-backdoor — Bugbear.B web backdoor"
+  hosts: bugbear_b_web
+  gather_facts: false
+  vars:
+    cve_id: "bugbear-b-web-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bugbear/bugbear-b-web-backdoor.yaml"
+  roles:
+    - common_docker

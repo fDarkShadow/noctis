@@ -1,0 +1,90 @@
+# KilerRat remote access trojan — command-and-control listener on TCP 6666 (no CVE)
+#
+# A host running the KilerRat trojan answers its own protocol frame
+# "0|Kiler|<name>|Kiler|<name>|Kiler[endof]" with the same frame prefixed by "ACK".
+#
+# Detection (QoD 75, category exposure): send that frame with a random name and require the reply to be
+# exactly "ACK" + the frame. Control: a random frame that is not in the protocol format must NOT be
+# acknowledged, so a service that acknowledges anything it receives is not reported.
+# Read-only: one short frame, nothing is written or executed.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/gb_kilerrat_trojan_detect.nasl (GPL-2.0-only).
+# Improvement: exact-reply match (the NASL pattern leaves the "|" separators as regex alternation)
+# and a control frame.
+uid: c18dca17-e11d-492e-8db3-0cc635e5f212
+name: "KilerRat trojan listener detected"
+description: |
+  The KilerRat remote access trojan listens on TCP port 6666 and acknowledges the frames of its own
+  protocol. A host answering this way is compromised and is under remote control.
+
+  The test sends one protocol frame with a random name to port 6666 and reports the service when the reply is
+  exactly the same frame prefixed with ACK. A second frame that does not follow the protocol is sent as a
+  control: a service that acknowledges it is not reported. Nothing is written or executed on the target.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [kilerrat, trojan, malware, rat, backdoor]
+services: [kilerrat]
+ports: [6666]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: frames
+    action: script
+    code: |
+      let n = "noctis" + rand_hex(4);
+      let f = "0|Kiler|" + n + "|Kiler|" + n + "|Kiler[endof]";
+      #{ frame: f, hex: hexstr(f), junk: hexstr("noctis" + rand_hex(6)) }
+    store_as: f
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false, responses: []}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, responses: []}
+
+  - id: probe
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{f.hex}}"
+    timeout_secs: 5
+    store_as: p
+
+  - id: control
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    send_hex: "{{f.junk}}"
+    condition: "p.connected == true"
+    timeout_secs: 5
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let a = if type_of(p.responses) == "array" && p.responses.len() > 0 { p.responses[0] } else { "" };
+      let b = if type_of(c.responses) == "array" && c.responses.len() > 0 { c.responses[0] } else { "" };
+      #{ hit: a == "ACK" + f.frame && c.connected == true && !b.starts_with("ACK") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "KilerRat trojan listener"
+        description: "TCP port 6666 acknowledged a KilerRat protocol frame with ACK followed by the same frame, while a frame outside the protocol was not acknowledged."
+        remediation: "Treat the host as compromised: isolate it, remove the trojan and rebuild the system from a trusted source."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "A KilerRat protocol frame was acknowledged with ACK + the same frame"
+      stop: true

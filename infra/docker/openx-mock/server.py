@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Mock for the backdoored OpenX Source 2.8.10 package — CVE-2013-4211.
 
+CVE-2014-2230: GET ck.php?_maxdest=<url> -> 302 Location <url> (vuln); 200 without redirect (patched/reflect).
 Vuln: POST <OPENX_DIR>/www/delivery/fc.php?...script=deliveryLog:vastServeVideoPlayer:player with
 vastPlayer=<urlencoded rot13(reverse(php))>. The real backdoor eval()s the decoded code; the mock
 decodes it and emulates only the feed's snippet `echo md5(A*B);` (prints the md5 of the product).
@@ -34,6 +35,19 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        # CVE-2014-2230: ck.php redirects to _maxdest (vuln); patched ignores it.
+        url = urllib.parse.urlsplit(self.path)
+        if url.path == BASE + "/www/delivery/ck.php":
+            dest = (urllib.parse.parse_qs(url.query).get("_maxdest") or [""])[0]
+            if MODE == "vuln" and dest:
+                self.send_response(302)
+                self.send_header("Location", dest)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if MODE == "reflect" and dest:
+                return self._send(200, "<a href=\"" + dest + "\">" + dest + "</a>")
+            return self._send(200, "")
         self._send(404, "Not found")
 
     def do_POST(self):

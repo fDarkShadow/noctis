@@ -1,0 +1,138 @@
+# BlueSoft Classifieds Script — SQL injection in search.php (parameter "c")
+#
+# The category parameter of search.php goes into a SQL query unescaped, so a quote breaks the query and
+# the page prints the MySQL error.
+#
+# Detection (QoD 75, no data is changed):
+#   1. GET /index.php under the roots "/script", "/demo" and "": 200 and ">BlueSoft Classifieds Script</"
+#      in the page (gate).
+#   2. GET search.php?c=<random word>: the reply must not carry a SQL error.
+#   3. GET search.php?c=' : "error in your SQL syntax;" in the reply while the clean request had none
+#      proves the injection.
+#
+# No CVE is assigned; CVSS is left at the heuristic value of the issue.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_bluesoft_classifieds_script_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: adds the 200 status checks and the clean-request control.
+uid: ac026ab2-eead-4de3-b21f-237efab3276a
+name: "BlueSoft Classifieds Script search.php SQL injection"
+description: |
+  The search page of BlueSoft Classifieds Script does not escape its "c" parameter before using it in a SQL
+  query. The check identifies the script from its index page under /script, /demo and the web root, requests
+  search.php with a random value (no database error expected), then with a single quote, and reports the
+  server when only the second reply carries a MySQL syntax error. The requests change no data.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [bluesoft, classifieds, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL 2011/gb_bluesoft_classifieds_script_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: null}
+
+  - id: init-clean
+    action: set_var
+    var_name: clean
+    var_value: {status: 0, body: null}
+
+  - id: init-bad
+    action: set_var
+    var_name: bad
+    var_value: {status: 0, body: null}
+
+  - id: init-found
+    action: set_var
+    var_name: found
+    var_value: ""
+
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ word: "noctis" + rand_str(8) }
+
+  # ------------------------------------------- one iteration per root directory
+  - id: probe-gate
+    action: http_request
+    loop:
+      over: ["/script", "/demo", ""]
+      var: d
+    method: GET
+    port: "{{port}}"
+    path: "{{d}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'found == ""'
+    store_as: gate
+
+  - id: reset-clean
+    action: set_var
+    var_name: clean
+    var_value: {status: 0, body: null}
+
+  - id: reset-bad
+    action: set_var
+    var_name: bad
+    var_value: {status: 0, body: null}
+
+  - id: probe-clean
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{d}}/search.php?c={{rnd.word}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'found == "" && gate.status == 200 && type_of(gate.body) == "string" && stridx(gate.body, ">BlueSoft Classifieds Script</") >= 0'
+    store_as: clean
+
+  - id: probe-quote
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{d}}/search.php?c=%27"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'found == "" && gate.status == 200 && type_of(gate.body) == "string" && stridx(gate.body, ">BlueSoft Classifieds Script</") >= 0 && clean.status == 200'
+    store_as: bad
+
+  - id: judge
+    action: script
+    condition: 'found == "" && gate.status == 200 && type_of(gate.body) == "string" && stridx(gate.body, ">BlueSoft Classifieds Script</") >= 0 && clean.status == 200 && bad.status > 0'
+    store_as: found
+    code: |
+      let bc = if type_of(clean.body) == "string" { clean.body } else { "" };
+      let bb = if type_of(bad.body) == "string" { bad.body } else { "" };
+      let pat = "error in your SQL syntax;";
+      if stridx(bc, pat) < 0 && stridx(bb, pat) >= 0 { d + "/search.php" } else { "" }
+
+  - id: report
+    action: match
+    source: found
+    pattern: "search\\.php"
+    condition: 'found != ""'
+    on_match:
+      finding:
+        title: "BlueSoft Classifieds Script search.php SQL injection"
+        description: "A quote in the c parameter of search.php produced a MySQL syntax error, while a request with a plain value did not."
+        remediation: "Escape or parameterize the c parameter, or replace the script; restrict access to the application."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{found}}?c=' returned a MySQL syntax error; a request with a plain value did not"
+      stop: true
+
+  # End of the iteration: a gate request that fails in the next one must not see this reply again.
+  - id: reset-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: null}

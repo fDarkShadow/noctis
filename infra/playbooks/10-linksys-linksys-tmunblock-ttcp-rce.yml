@@ -1,0 +1,10 @@
+---
+- name: "linksys-tmunblock-ttcp-rce — Linksys tmUnblock.cgi ttcp_ip command injection"
+  hosts: linksys_tmunblock_ttcp_rce
+  gather_facts: false
+  vars:
+    cve_id: "linksys-tmunblock-ttcp-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/linksys/linksys-tmunblock-ttcp-rce.yaml"
+  roles:
+    - common_docker

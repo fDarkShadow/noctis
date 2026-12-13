@@ -1,0 +1,191 @@
+# Habari 0.6.5 — XSS in system/admin/dash_status.php + dash_additem.php (CVE-2010-4607)
+# and installation path disclosure in system/admin/header.php + comments_items.php
+# (CVE-2010-4608)
+#
+# The admin dashboard scripts print status_data[] / additem_form back unencoded
+# (needs register_globals), and two admin templates, requested directly, die with a
+# PHP error that names the installation path.
+#
+# Detection (per candidate dir: /habari, web root):
+#   0. The home page must carry the Habari title ("My Habari") or generator tag.
+#   1. QoD 75 — dash_status.php?status_data[1]=<script>MARK</script> (or
+#      dash_additem.php?additem_form=…) answers 200 with the tag unencoded.
+#   2. QoD 75 — a direct request for system/admin/header.php or comments_items.php
+#      answers with a PHP error line naming a file path ending in that file.
+#
+# Read-only: GET requests with a random inert marker; nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT `2010/gb_habari_mult_vuln.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.902326, GPL-2.0-only). Differences: the NASL only
+# tests dash_status.php with a fixed alert() payload and requires the title
+# "My Habari"; here a random marker is used, dash_additem.php is also tried, and
+# the path-disclosure half (CVE-2010-4608) gets its own check.
+# CVSS: NVD carries only CVSS v2 scores (4.3 / 5.0) for these CVEs, so none is set.
+uid: cb1c69eb-a1a0-4fef-a00e-a5277cccadb3
+name: "Habari 0.6.5 admin dashboard XSS and path disclosure (CVE-2010-4607, CVE-2010-4608)"
+description: |
+  Habari 0.6.5 prints the status_data[] parameter of system/admin/dash_status.php
+  and the additem_form parameter of system/admin/dash_additem.php back into the
+  page without HTML-encoding it when register_globals is enabled (cross-site
+  scripting), and a direct request for system/admin/header.php or
+  system/admin/comments_items.php fails with a PHP error that reveals the
+  installation path.
+
+  Under /habari and the web root, this check identifies Habari from the title or
+  generator tag of the home page, then requests the dashboard scripts with a
+  harmless script tag carrying a random marker and reports the XSS finding when
+  the tag comes back verbatim. It also requests the two admin templates directly
+  and reports the path disclosure when the reply is a PHP error naming a file path
+  that ends in the requested file. Nothing is written to the target.
+cves: [CVE-2010-4607, CVE-2010-4608]
+severity: medium
+category: xss
+confidence_base: 0.25
+tags: [habari, php, blog, xss, reflected, path-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-4607"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2010-4608"
+
+steps:
+  - id: init-index
+    action: set_var
+    var_name: idx
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/habari", ""]
+      var: hdir
+
+  - id: init-xs
+    action: set_var
+    var_name: xs
+    var_value: {status: 0, body: ""}
+
+  - id: init-xi
+    action: set_var
+    var_name: xi
+    var_value: {status: 0, body: ""}
+
+  - id: init-ph
+    action: set_var
+    var_name: ph
+    var_value: {status: 0, body: ""}
+
+  - id: init-pc
+    action: set_var
+    var_name: pc
+    var_value: {status: 0, body: ""}
+
+  - id: index-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{hdir}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: idx
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(idx.body) == "string" { idx.body } else { "" };
+      #{ ok: idx.status == 200 && (b.contains("<title>My Habari</title>") || ereg("<meta name=.generator. content=.Habari", b)),
+         mk: "NCT" + rand_hex(6) }
+    store_as: g
+
+  - id: xss-status
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{hdir}}/system/admin/dash_status.php?status_data%5B1%5D=%3Cscript%3E{{g.mk}}%3C/script%3E"
+    condition: "g.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xs
+
+  - id: xss-additem
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{hdir}}/system/admin/dash_additem.php?additem_form=%3Cscript%3E{{g.mk}}%3C/script%3E"
+    condition: "g.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xi
+
+  - id: path-header
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{hdir}}/system/admin/header.php"
+    condition: "g.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ph
+
+  - id: path-comments
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{hdir}}/system/admin/comments_items.php"
+    condition: "g.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: pc
+
+  - id: check
+    action: script
+    code: |
+      let tag = "<script>" + g.mk + "</script>";
+      let sb = if type_of(xs.body) == "string" { xs.body } else { "" };
+      let ib = if type_of(xi.body) == "string" { xi.body } else { "" };
+      let hb = if type_of(ph.body) == "string" { ph.body } else { "" };
+      let cb = if type_of(pc.body) == "string" { pc.body } else { "" };
+      let pat = `(?i)(?:fatal error|warning|notice)(?:</b>)?\s*:[^\n]{0,300}?(?:/|[a-z]:)[^\s<>]*system.admin.`;
+      let h_hit = ereg(pat + `header\.php(?:</b>)?\s+on line\s+(?:<b>)?[0-9]+`, hb);
+      let c_hit = ereg(pat + `comments_items\.php(?:</b>)?\s+on line\s+(?:<b>)?[0-9]+`, cb);
+      let x_hit = g.ok && ((xs.status == 200 && sb.contains(tag)) || (xi.status == 200 && ib.contains(tag)));
+      #{ xss: x_hit,
+         xss_url: if xs.status == 200 && sb.contains(tag) { "dash_status.php?status_data[1]" } else { "dash_additem.php?additem_form" },
+         path: g.ok && (h_hit || c_hit),
+         path_file: if h_hit { "header.php" } else { "comments_items.php" } }
+    store_as: res
+
+  - id: report-xss
+    action: match
+    source: res.xss
+    pattern: "^true$"
+    condition: "res.xss"
+    on_match:
+      finding:
+        title: "Habari admin dashboard reflected cross-site scripting (CVE-2010-4607)"
+        description: "A parameter of the Habari admin dashboard scripts (status_data[] of dash_status.php, additem_form of dash_additem.php) was returned inside the page with its <script> tag unencoded, so an attacker can run script in the browser of a user who follows a crafted link."
+        remediation: "Upgrade Habari past 0.6.5, disable register_globals, and HTML-encode these parameters before printing them."
+        cves: [CVE-2010-4607]
+        severity: medium
+        confidence_delta: 0.50
+        qod: 75
+        evidence: "{{hdir}}/system/admin/{{res.xss_url}}=<script>{{g.mk}}</script> came back with the script tag unencoded"
+
+  - id: report-path
+    action: match
+    source: res.path
+    pattern: "^true$"
+    condition: "res.path"
+    on_match:
+      finding:
+        title: "Habari admin template installation path disclosure (CVE-2010-4608)"
+        description: "Requesting a Habari admin template (header.php or comments_items.php under system/admin/) directly produced a PHP error message that names the installation path on the server."
+        remediation: "Upgrade Habari past 0.6.5, block direct requests to the admin templates, and disable display_errors on production servers."
+        cves: [CVE-2010-4608]
+        severity: medium
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{hdir}}/system/admin/{{res.path_file}} answered with a PHP error naming a file path ending in system/admin/{{res.path_file}}"

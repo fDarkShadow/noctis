@@ -20,7 +20,9 @@ members.asp (CVE-2010-4826 / CVE-2010-4827, 3.4.07): GET members.asp?mode=search
 runs  SELECT M_NAME FROM FORUM_MEMBERS WHERE (M_NAME LIKE '<M_NAME>%')  for real and lists the
 matches as pop_profile.asp links; the value is also printed into a hidden input. In patched
 mode quotes are doubled and the value is HTML-encoded. SNITZ_FIX=sqli|xss patches only that
-half in vuln mode; SNITZ_LIST=0 hides the matching members (error text only); SNITZ_PAREN=0 drops the parenthesis around the LIKE clause.
+half in vuln mode (SNITZ_FIX=friend patches pop_send_to_friend.asp); SNITZ_LIST=0 hides the matching members (error text only); SNITZ_PAREN=0 drops the parenthesis around the LIKE clause.
+pop_send_to_friend.asp (CVE-2009-4554, 3.4.07): GET pop_send_to_friend.asp?url=<v> prints the
+value raw into the message textarea (patched: HTML-encoded).
 Options: SNITZ_DIR (default /forum) install dir; SNITZ_LANG=de translates the
 messages (only the database-error path stays recognisable); SNITZ_UNIQUE_EMAIL=0
 skips the e-mail lookup.
@@ -165,8 +167,21 @@ class Handler(BaseHTTPRequestHandler):
                    f"<table>{links}</table>\n" + FOOTER)
         return True
 
+    def _friend(self):
+        path = urllib.parse.urlsplit(self.path)
+        if path.path != BASE + "/pop_send_to_friend.asp":
+            return False
+        url = urllib.parse.parse_qs(path.query, keep_blank_values=True).get("url", [""])[0]
+        if not VULN or FIX == "friend":
+            url = (url.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                   .replace('"', "&quot;"))
+        self._send(200, HEAD + '<form action="pop_send_to_friend.asp?mode=DoIt" method="post">'
+                   '<textarea name="Msg" rows="6" cols="40">I thought you might be interested '
+                   f"in this: {url}</textarea></form>\n" + FOOTER)
+        return True
+
     def do_GET(self):
-        if self._members():
+        if self._members() or self._friend():
             return
         path, qs = self._route()
         if path is None:

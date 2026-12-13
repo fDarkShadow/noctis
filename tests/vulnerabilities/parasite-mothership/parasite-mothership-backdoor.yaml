@@ -1,0 +1,70 @@
+# 4553 Parasite Mothership backdoor (TCP 21227 / 21317)
+#
+# The "4553 Parasite Mothership" backdoor listens on TCP 21227 or 21317. Sending it the string -0x45- makes
+# it answer with a reply that contains "0x53" or an HTML page titled UNAUTHORIZED-ACCESS!.
+#
+# Detection (read-only, QoD 70): send -0x45- to the port (services unknown, ports 21227 and 21317) and
+# require "0x53" or the UNAUTHORIZED-ACCESS! title in the reply. Control: a different probe string must NOT
+# produce that reply, so a service that answers every input with such text is not reported. Nothing is
+# executed or changed on the host.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/4553.nasl (OID 1.3.6.1.4.1.25623.1.0.11072, GPL-2.0-only).
+# No CVE applies, so no cvss.
+uid: 5af7bf44-cc57-4867-967b-9b1b9e900621
+name: "4553 Parasite Mothership backdoor"
+description: |
+  Detects the 4553 Parasite Mothership backdoor on TCP ports 21227 and 21317. The feed sends the string
+  -0x45- and reports the port when the reply contains "0x53" or the title UNAUTHORIZED-ACCESS!. A control
+  connection that sends a different string must not get that reply, so a service that answers every input
+  the same way is not reported. Nothing on the host is changed.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [backdoor, parasite, compromise]
+services: [unknown]
+ports: [21227, 21317]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.openvas.org/"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {banner: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "-0x45-"
+    timeout_secs: 5
+    store_as: probe
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "-noctis-{{oob_token}}-"
+    timeout_secs: 5
+    condition: 'type_of(probe.banner) == "string" && (stridx(probe.banner, "0x53") >= 0 || stridx(probe.banner, "<title>UNAUTHORIZED-ACCESS!</title>") >= 0)'
+    store_as: ctrl
+
+  - id: report
+    action: match
+    source: probe.banner
+    pattern: "0x53|<title>UNAUTHORIZED-ACCESS!</title>"
+    condition: 'type_of(probe.banner) == "string" && ctrl.connected == true && !(type_of(ctrl.banner) == "string" && (stridx(ctrl.banner, "0x53") >= 0 || stridx(ctrl.banner, "<title>UNAUTHORIZED-ACCESS!</title>") >= 0))'
+    on_match:
+      finding:
+        title: "4553 Parasite Mothership backdoor on port {{port}}"
+        description: "The service on port {{port}} answered -0x45- with the 0x53 / UNAUTHORIZED-ACCESS! reply of the 4553 Parasite Mothership backdoor, and a different input did not. The host is very likely compromised."
+        remediation: "Isolate the host, remove the backdoor or reinstall the system, and change the passwords used on it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "-0x45- answered with the backdoor reply on port {{port}}"

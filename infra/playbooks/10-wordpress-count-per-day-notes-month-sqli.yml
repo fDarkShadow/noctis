@@ -1,0 +1,10 @@
+---
+- name: "count-per-day-notes-month-sqli — WordPress Count per Day notes.php month SQL injection"
+  hosts: wp_count_per_day_notes
+  gather_facts: false
+  vars:
+    cve_id: "count-per-day-notes-month-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/count-per-day-notes-month-sqli.yaml"
+  roles:
+    - common_docker

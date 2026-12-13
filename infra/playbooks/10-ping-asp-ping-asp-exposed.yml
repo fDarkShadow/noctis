@@ -1,0 +1,10 @@
+---
+- name: "ping.asp page"
+  hosts: pingasp
+  gather_facts: false
+  vars:
+    cve_id: "ping-asp-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ping-asp/ping-asp-exposed.yaml"
+  roles:
+    - common_docker

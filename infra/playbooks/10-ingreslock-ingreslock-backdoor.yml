@@ -1,0 +1,10 @@
+---
+- name: "Ingreslock backdoor shell (unauthenticated command execution)"
+  hosts: ingreslock_backdoor
+  gather_facts: false
+  vars:
+    cve_id: "ingreslock-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ingreslock/ingreslock-backdoor.yaml"
+  roles:
+    - common_docker

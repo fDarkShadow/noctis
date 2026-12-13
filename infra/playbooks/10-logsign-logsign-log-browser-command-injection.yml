@@ -1,0 +1,10 @@
+---
+- name: "logsign-log-browser-command-injection — Logsign unauthenticated command injection"
+  hosts: logsign_log_browser_command_injection
+  gather_facts: false
+  vars:
+    cve_id: "logsign-log-browser-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/logsign/logsign-log-browser-command-injection.yaml"
+  roles:
+    - common_docker

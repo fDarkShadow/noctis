@@ -11,6 +11,12 @@ SITESCOPE_MODE:
                  is there (canned) — exercises the feed's win.ini branch.
   patched      — fixed release: SOAP calls without credentials get an Axis fault
                  that names the operation (and echoes nothing of the file).
+
+getSiteScopeConfiguration (POST /SiteScope/services/APISiteScopeImpl): vuln modes return a
+MIME multipart reply (SOAP part pointing to cid:<ID>, zip attachment); patched returns a fault.
+getFileInternal (POST /SiteScope/services/APISiteScopeImpl, nil arguments): vuln modes answer an Axis fault
+whose detail names the host (ns3:hostname), patched answers an authentication fault without it.
+SITESCOPE_ATTACH=text makes the attachment a plain-text part (no zip signature).
 """
 import html
 import os
@@ -19,6 +25,10 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from mocklib import serve
 
 MODE = os.environ.get("SITESCOPE_MODE", "patched")
+ATTACH = os.environ.get("SITESCOPE_ATTACH", "zip")
+CONFIG_PATH = "/SiteScope/services/APISiteScopeImpl"
+CFG_RE = re.compile(r"<impl:getSiteScopeConfiguration\b")
+FILE_INTERNAL_RE = re.compile(r"<impl:getFileInternal\b")
 
 SERVICE_PATH = "/SiteScope/services/APIMonitorImpl"
 
@@ -49,6 +59,32 @@ def fault(msg):
         'xmlns:ns1="http://xml.apache.org/axis/">sitescope</ns1:hostname>'
         "</detail></soapenv:Fault>" % html.escape(msg)
     ) + ENV_CLOSE
+
+
+def config_reply():
+    """MIME multipart/related reply the way Axis sends an attachment."""
+    import io
+    import zipfile
+    cid = "A3C1F0B2D4E5"
+    boundary = "----=_Part_7_1083928331.1354000000000"
+    if ATTACH == "zip":
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("persistency/groups/_master.mg", "_name=SiteScope\n")
+            z.writestr("templates.os/Linux.xml", "<template/>\n")
+        attach = buf.getvalue()
+    else:
+        attach = b"configuration unavailable\n"
+    soap = (ENV_OPEN + '<ns1:getSiteScopeConfigurationResponse soapenv:encodingStyle='
+            '"http://schemas.xmlsoap.org/soap/encoding/" xmlns:ns1="http://Api.freshtech.COM">'
+            '<getSiteScopeConfigurationReturn href="cid:%s"/></ns1:getSiteScopeConfigurationResponse>'
+            % cid + ENV_CLOSE)
+    body = (("--%s\r\nContent-Type: text/xml; charset=utf-8\r\nContent-Transfer-Encoding: binary\r\n"
+             "Content-Id: <ROOT123@axis>\r\n\r\n%s\r\n--%s\r\nContent-Type: application/octet-stream\r\n"
+             "Content-Transfer-Encoding: binary\r\nContent-Id: <%s>\r\n\r\n" % (boundary, soap, boundary, cid)).encode()
+            + attach + ("\r\n--%s--\r\n" % boundary).encode())
+    ctype = 'multipart/related; type="text/xml"; start="<ROOT123@axis>"; boundary="%s"' % boundary
+    return body, ctype
 
 
 def read_file(name):
@@ -82,6 +118,23 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length).decode("utf-8", "replace")
+        if self.path.split("?")[0] == CONFIG_PATH and FILE_INTERNAL_RE.search(body):
+            if MODE == "patched":
+                self._send(500, ENV_OPEN + "<soapenv:Fault><faultcode>soapenv:Server.userException</faultcode>"
+                           "<faultstring>Authentication failed</faultstring></soapenv:Fault>" + ENV_CLOSE)
+            else:
+                self._send(500, ENV_OPEN + "<soapenv:Fault><faultcode>soapenv:Server.userException</faultcode>"
+                           "<faultstring>java.lang.NullPointerException</faultstring><detail>"
+                           '<ns3:hostname xmlns:ns3="http://xml.apache.org/axis/">sitescope-host01</ns3:hostname>'
+                           "</detail></soapenv:Fault>" + ENV_CLOSE)
+            return
+        if self.path.split("?")[0] == CONFIG_PATH and CFG_RE.search(body):
+            if MODE == "patched":
+                self._send(500, fault("Authentication failed: getSiteScopeConfiguration requires a valid SiteScope login"))
+            else:
+                data, ctype = config_reply()
+                self._send(200, data, ctype)
+            return
         if self.path.split("?")[0] != SERVICE_PATH:
             self._send(404, "Not found", "text/plain")
             return

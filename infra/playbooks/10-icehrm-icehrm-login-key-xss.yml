@@ -1,0 +1,10 @@
+---
+- name: "icehrm-login-key-xss — IceHrm login.php key parameter XSS"
+  hosts: icehrm_login_key_xss
+  gather_facts: false
+  vars:
+    cve_id: "icehrm-login-key-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/icehrm/icehrm-login-key-xss.yaml"
+  roles:
+    - common_docker

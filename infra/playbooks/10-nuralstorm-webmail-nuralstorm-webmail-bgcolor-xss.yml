@@ -1,0 +1,10 @@
+---
+- name: "nuralstorm-webmail-bgcolor-xss — NuralStorm Webmail BGCOLOR1 XSS"
+  hosts: nuralstorm_webmail_bgcolor_xss
+  gather_facts: false
+  vars:
+    cve_id: "nuralstorm-webmail-bgcolor-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nuralstorm-webmail/nuralstorm-webmail-bgcolor-xss.yaml"
+  roles:
+    - common_docker

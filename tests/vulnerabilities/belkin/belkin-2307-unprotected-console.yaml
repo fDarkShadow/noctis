@@ -1,0 +1,123 @@
+# Belkin 2307 gateway — web console reachable without a password
+#
+# The web console of Belkin 2307 gateways ships with an empty administrator password: posting the login form
+# with an empty password is accepted, after which the administration pages (here the password-change page
+# /ut_sys.html) are served.
+#
+# Detection (QoD 75):
+#   1. GET /login.html must hold content="Belkin 2307" (product fingerprint of the source plugin).
+#   2. Baseline: GET /ut_sys.html before any login must NOT show the password-change form, so a server that
+#      serves the form to everyone is discarded.
+#   3. POST /login.cgi with an empty password (the login form of the source plugin) must answer 200.
+#   4. GET /ut_sys.html must now show the sysPasswd, sysConfirmPasswd and userOldPswd fields.
+# The login only opens an administration session; nothing is changed on the device.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_unprotected_belkin_2307.nasl (GPL-2.0-only).
+# Improvement over the NASL: baseline request before the login.
+uid: 4a9d2e68-f1b7-4c35-8e02-d37b61c9a5f0
+name: "Belkin 2307 web console not protected by a password"
+description: |
+  The web console of a Belkin 2307 gateway accepts a login with an empty password, which gives anyone who
+  can reach it access to the administration pages of the device.
+
+  This check recognises the product from its login page, confirms that the password-change page is not
+  served before logging in, then submits the login form with an empty password and requests that page again.
+  The issue is reported when the page now shows the password-change fields (sysPasswd, sysConfirmPasswd,
+  userOldPswd). Only the login is performed; no setting is changed on the device.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [belkin, "2307", gateway, unauthenticated, web-console]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2013/gb_unprotected_belkin_2307.nasl (GPL-2.0-only)
+  - "https://www.belkin.com/support/"
+
+steps:
+  - id: init-login
+    action: set_var
+    var_name: lp
+    var_value: {status: 0, body: ""}
+
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+
+  - id: init-post
+    action: set_var
+    var_name: post
+    var_value: {status: 0, body: ""}
+
+  - id: init-sys
+    action: set_var
+    var_name: sys
+    var_value: {status: 0, body: ""}
+
+  - id: login-page
+    action: http_request
+    method: GET
+    path: "/login.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: lp
+
+  - id: baseline
+    action: http_request
+    method: GET
+    path: "/ut_sys.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: 'lp.status == 200 && stridx(lp.body, "content=\"Belkin 2307\"") >= 0'
+    store_as: base
+
+  - id: login
+    action: http_request
+    method: POST
+    path: "/login.cgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+      Referer: "{{scheme}}://{{target_host}}/login.html"
+    body: "page=&logout=&action=submit&pws=&itsbutton1=Absenden&h_language=de&is_parent_window=1"
+    condition: 'base.status > 0'
+    store_as: post
+
+  - id: after
+    action: http_request
+    method: GET
+    path: "/ut_sys.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: 'post.status == 200'
+    store_as: sys
+
+  - id: check
+    action: script
+    code: |
+      let marks = |b| stridx(b, "sysPasswd") >= 0 && stridx(b, "sysConfirmPasswd") >= 0 && stridx(b, "userOldPswd") >= 0;
+      #{ ok: base.status > 0 && !marks.call(base.body) && post.status == 200 && sys.status == 200 && marks.call(sys.body) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Belkin 2307 web console not protected by a password"
+        description: "The Belkin 2307 web console accepted a login with an empty password and then served its password-change page, which was not served before the login: anyone who can reach the console can administer the device."
+        remediation: "Set an administrator password on the Belkin 2307 web console and restrict access to the management interface."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST /login.cgi with an empty password, then GET /ut_sys.html returned the password-change form (sysPasswd, sysConfirmPasswd, userOldPswd), which the baseline request did not"
+      stop: true

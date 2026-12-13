@@ -1,0 +1,10 @@
+---
+- name: "WordPress Adsense Extreme plugin adsensextreme[lang] local file inclusion"
+  hosts: wordpress_adsense_lfi
+  gather_facts: false
+  vars:
+    cve_id: "adsense-extreme-lang-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/adsense-extreme-lang-lfi.yaml"
+  roles:
+    - common_docker

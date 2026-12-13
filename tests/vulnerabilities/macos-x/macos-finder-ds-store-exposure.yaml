@@ -1,0 +1,106 @@
+# macOS Finder .DS_Store disclosure (CVE-2016-1776, CVE-2018-6470)
+#
+# Finder writes a hidden .DS_Store file into every directory it has viewed. When
+# the directory is a web root that is served as-is, the file is downloadable and
+# lists the names of the files and subdirectories (including ones not linked
+# from any page). CVE-2016-1776: Apple OS X Server web server did not restrict
+# .DS_Store; CVE-2018-6470: Nibbleblog on macOS leaks it. Fix: delete the files
+# and deny dot-files in the web server configuration.
+#
+# Detection (benign, read-only): GET /.DS_Store and require a 200 whose body
+# starts with the DS_Store header (4-byte version 00 00 00 01, then "Bud1"). A
+# control request for a random absent file must not return that header, so a
+# catch-all server is not reported. QoD 75 (response analysis).
+#
+# Improvements over the source NASL: the NASL accepts "Bud1" anywhere in the
+# reply and has no control request; this feed anchors the marker to the file
+# header position and requires the absent-file control. No file content is kept
+# in the finding.
+#
+# CVSS: NVD v3.0 base score 5.3 for both CVEs.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/osX_apache_finder.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.10756, GPL-2.0-only).
+uid: e82643e4-a7c3-4af8-8b84-f6fd84af658f
+name: "macOS Finder .DS_Store file exposed over HTTP"
+description: |
+  Requests /.DS_Store from the web root and reports it when the reply is a 200
+  whose body starts with the DS_Store file header (version 00 00 00 01 followed
+  by the "Bud1" magic). The file is created by the macOS Finder and lists the
+  names of the files and directories of the folder, so it discloses the
+  structure of the site, including entries that are not linked anywhere. A
+  request for a random absent file is made as a control and must not return
+  that header, so catch-all servers and echo pages report nothing. Nothing is
+  written and no file content is kept in the finding.
+cves: [CVE-2016-1776, CVE-2018-6470]
+cvss: 5.3
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [macos, ds-store, information-disclosure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-1776"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2018-6470"
+  # OpenVAS/Greenbone NASL pre2008/osX_apache_finder.nasl (GPL-2.0-only)
+
+steps:
+  - id: mint
+    action: script
+    code: '"noctis" + rand_hex(6)'
+    store_as: rnd
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    path: "/.DS_Store"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{rnd}}.DS_Store"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+    condition: "type_of(page.body) == \"string\" && page.status == 200 && stridx(page.body, \"Bud1\") >= 0 && stridx(page.body, \"Bud1\") <= 8"
+
+  - id: verdict
+    action: script
+    code: |
+      let i = if type_of(page.body) == "string" { stridx(page.body, "Bud1") } else { -1 };
+      if page.status == 200 && i >= 0 && i <= 8
+         && type_of(ctl.body) == "string" && ctl.status != 0 && stridx(ctl.body, "Bud1") < 0 { "exposed" }
+      else { "" }
+    store_as: proof
+
+  - id: report
+    action: match
+    source: proof
+    pattern: "^exposed$"
+    on_match:
+      finding:
+        title: "macOS Finder .DS_Store file exposed over HTTP"
+        description: "/.DS_Store was returned with the DS_Store file header, while a random absent file was not. The file lists the names of the files and directories of the web root, including entries that are not linked from any page."
+        remediation: "Delete .DS_Store files from the web root and deny access to dot-files in the web server configuration (for Apache, a FilesMatch rule on ^\\.). On Apple OS X Server apply the update fixing CVE-2016-1776."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /.DS_Store returned 200 with the Bud1 file header; a random absent path did not"

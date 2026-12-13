@@ -1,0 +1,10 @@
+---
+- name: "zyxel-nbg6716-ozkerz-command-injection — Zyxel NBG6716 ozkerz command injection"
+  hosts: zyxel_nbg6716_ozkerz_command_injection
+  gather_facts: false
+  vars:
+    cve_id: "zyxel-nbg6716-ozkerz-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zyxel/zyxel-nbg6716-ozkerz-command-injection.yaml"
+  roles:
+    - common_docker

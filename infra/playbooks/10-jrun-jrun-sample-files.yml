@@ -1,0 +1,10 @@
+---
+- name: "jrun-sample-files — Allaire/Macromedia JRun sample files exposed"
+  hosts: jrun_sample_files
+  gather_facts: false
+  vars:
+    cve_id: "jrun-sample-files"
+    expected_cves: ["CVE-2000-0539", "CVE-2000-0540"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jrun/jrun-sample-files.yaml"
+  roles:
+    - common_docker

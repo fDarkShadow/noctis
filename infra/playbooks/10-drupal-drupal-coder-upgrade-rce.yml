@@ -1,0 +1,10 @@
+---
+- name: "drupal-coder-upgrade-rce — Drupal Coder coder_upgrade.run.php RCE (SA-CONTRIB-2016-039)"
+  hosts: drupal_coder_upgrade
+  gather_facts: false
+  vars:
+    cve_id: "drupal-coder-upgrade-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drupal/drupal-coder-upgrade-rce.yaml"
+  roles:
+    - common_docker

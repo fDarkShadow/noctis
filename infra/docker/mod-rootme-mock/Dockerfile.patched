@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV ROOTME_MODE=patched
+EXPOSE 80 443
+# Raw TCP mock (HTTP port + TLS port); the base image CMD runs server.py

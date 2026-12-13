@@ -1,0 +1,108 @@
+# Linksys / Netgear router scfgmgr backdoor (TCP 32764)
+#
+# Several Linksys and Netgear (and rebranded) routers run a "scfgmgr" service on TCP 32764 that has
+# no authentication: a 12-byte request starting with the magic "MMcS" (big endian) or "ScMM"
+# (little endian) makes it answer with a header of the same magic followed by the router's
+# configuration (NVRAM) dump, which holds the administrator password.
+#
+# Detection (QoD 75): send each of the two documented requests on a fresh connection; the reply must
+# start with one of the magics and carry data after the 12-byte header.
+# Control: a 12-byte request that is not the protocol must not be answered with a magic header, so
+# servers echoing or answering every connection alike are discarded.
+# Read-only: the configuration dump is only measured, never stored in the finding.
+#
+# No CVE is assigned; CVSS is left unset.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_netgear_linksys_scfgmgr_information_disclosure.nasl (GPL-2.0-only).
+# Improvement over the NASL: the magic must be at the start of the reply (the NASL accepts it anywhere,
+# so an echo server matches) and a control request is added.
+uid: 265687a2-9680-4620-938f-0ba3b0e80ea9
+name: "Linksys / Netgear router scfgmgr backdoor on TCP 32764"
+description: |
+  Many Linksys and Netgear routers listen on TCP 32764 for an unauthenticated configuration service
+  that answers a 12-byte request starting with the magic MMcS or ScMM with a dump of the router's
+  configuration, including the administrator password.
+
+  This check sends each of the two requests on its own connection and reports the service when the
+  reply starts with the matching magic and carries data after the 12-byte header. A control request
+  that is not part of the protocol must not get a magic reply, so a host that answers every
+  connection alike is not reported. The configuration content is not stored.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [linksys, netgear, router, backdoor, scfgmgr, "32764"]
+services: [scfgmgr]
+ports: [32764]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2014/gb_netgear_linksys_scfgmgr_information_disclosure.nasl (GPL-2.0-only)
+  - "https://github.com/elvanderb/TCP-32764"
+
+steps:
+  - id: init-be
+    action: set_var
+    var_name: be
+    var_value: {response_hex: ""}
+
+  - id: init-le
+    action: set_var
+    var_name: le
+    var_value: {response_hex: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {response_hex: ""}
+
+  - id: probe-be
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "4d4d63530100000000000000"
+    store_as: be
+
+  - id: probe-le
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "53634d4d0000000100000000"
+    store_as: le
+
+  - id: control
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 5
+    send_hex: "4e4f435449532d50524f4245"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(be.response_hex) == "string" { be.response_hex } else { "" };
+      let l = if type_of(le.response_hex) == "string" { le.response_hex } else { "" };
+      let c = if type_of(ctl.response_hex) == "string" { ctl.response_hex } else { "" };
+      let hb = strlen(b) > 24 && (substr(b, 0, 7) == "4d4d6353" || substr(b, 0, 7) == "53634d4d");
+      let hl = strlen(l) > 24 && (substr(l, 0, 7) == "4d4d6353" || substr(l, 0, 7) == "53634d4d");
+      let hc = strlen(c) >= 8 && (substr(c, 0, 7) == "4d4d6353" || substr(c, 0, 7) == "53634d4d");
+      let n = if hb { strlen(b) / 2 } else { if hl { strlen(l) / 2 } else { 0 } };
+      #{ ok: (hb || hl) && !hc, bytes: n }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Linksys / Netgear router scfgmgr backdoor on TCP 32764"
+        description: "TCP 32764 answered the unauthenticated scfgmgr request (magic MMcS/ScMM) with a configuration dump while a non-protocol control request got no magic reply: anyone who can reach the router can read its configuration, including the administrator password."
+        remediation: "Update the router firmware to a release that removes the scfgmgr service, block TCP 32764 and do not expose the router's management interfaces."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "the router returned a {{res.bytes}}-byte scfgmgr configuration reply to the unauthenticated request (content not stored)"

@@ -1,0 +1,10 @@
+---
+- name: "windows-ce-unprotected-telnet — Windows CE Telnet service without authentication"
+  hosts: windows_ce_unprotected_telnet
+  gather_facts: false
+  vars:
+    cve_id: "windows-ce-unprotected-telnet"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/windows-ce/windows-ce-unprotected-telnet.yaml"
+  roles:
+    - common_docker

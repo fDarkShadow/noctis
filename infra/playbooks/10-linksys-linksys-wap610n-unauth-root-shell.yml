@@ -1,0 +1,10 @@
+---
+- name: "linksys-wap610n-unauth-root-shell — Linksys WAP610N unauthenticated root shell"
+  hosts: linksys_wap610n_shell
+  gather_facts: false
+  vars:
+    cve_id: "linksys-wap610n-unauth-root-shell"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/linksys/linksys-wap610n-unauth-root-shell.yaml"
+  roles:
+    - common_docker

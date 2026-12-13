@@ -1,0 +1,102 @@
+# D-Link DCS IP cameras — unauthenticated configuration download (/frame/GetConfig)
+#
+# Several D-Link DCS camera models serve their complete configuration backup (Config.CFG, which
+# holds the administrator credentials) to anyone who requests /frame/GetConfig, with no login.
+#
+# Detection (QoD 75):
+#   1. GET /frame/GetConfig answers 200 with the headers of a binary file download:
+#      Content-Transfer-Encoding: binary and a Content-Disposition naming Config.CFG.
+#   2. Control: GET /frame/noctis-<token> must NOT carry these headers, so servers that answer
+#      every path with a download are discarded.
+# Read-only: the configuration file is not read or stored, only the response headers are checked.
+#
+# No CVE is assigned to this issue; CVSS is left unset.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/dlink/gb_dcs_auth_bypass.nasl (GPL-2.0-only).
+# Improvement over the NASL: it needs the D-Link CPE detected first; this feed probes the path
+# directly, and adds a control request.
+uid: 984e68b8-25fc-42bc-8058-66182e929832
+name: "D-Link DCS IP camera unauthenticated configuration download"
+description: |
+  Several D-Link DCS IP camera models let anyone download the camera's configuration backup
+  (Config.CFG, which contains the administrator credentials) from /frame/GetConfig without logging in.
+
+  This check requests /frame/GetConfig and reports the exposure when the reply is 200 and carries the
+  headers of a binary file download naming Config.CFG. A second request for a path that does not exist
+  must not carry them; a server that answers every path alike is not reported. The file content is
+  not read or stored.
+cves: []
+severity: critical
+category: auth-bypass
+confidence_base: 0.30
+tags: [dlink, dcs, camera, iot, auth-bypass, config-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2013/dlink/gb_dcs_auth_bypass.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/57760"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nc" + rand_hex(5) }
+    store_as: q
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/frame/GetConfig"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/frame/noctis-{{q.tok}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "probe.status == 200"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let pt = if "content-transfer-encoding" in probe.headers { probe.headers["content-transfer-encoding"] } else { "" };
+      let pd = if "content-disposition" in probe.headers { probe.headers["content-disposition"] } else { "" };
+      let ct = if "content-transfer-encoding" in ctl.headers { ctl.headers["content-transfer-encoding"] } else { "" };
+      let cd = if "content-disposition" in ctl.headers { ctl.headers["content-disposition"] } else { "" };
+      let hit = ereg("(?i)binary", pt) && ereg("(?i)filename=\"?Config\\.CFG", pd);
+      let ctl_hit = ereg("(?i)binary", ct) || ereg("(?i)filename=\"?Config\\.CFG", cd);
+      #{ ok: probe.status == 200 && ctl.status > 0 && hit && !ctl_hit }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "D-Link DCS IP camera unauthenticated configuration download"
+        description: "/frame/GetConfig answered without any login with the headers of a binary file download named Config.CFG, while a request for a path that does not exist did not: the camera hands its configuration backup, which contains the administrator credentials, to anyone who can reach it."
+        remediation: "Install a firmware update that requires authentication for /frame/GetConfig, and restrict network access to the camera."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /frame/GetConfig returned a Config.CFG binary download without authentication (content not read); the request for an absent path did not"

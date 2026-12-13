@@ -1,0 +1,10 @@
+---
+- name: "parasite-mothership-backdoor — 4553 Parasite Mothership backdoor"
+  hosts: parasite_mothership
+  gather_facts: false
+  vars:
+    cve_id: "parasite-mothership-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/parasite-mothership/parasite-mothership-backdoor.yaml"
+  roles:
+    - common_docker

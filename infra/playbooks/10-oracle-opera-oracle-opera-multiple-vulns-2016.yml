@@ -1,0 +1,10 @@
+---
+- name: "CVE-2016-5563/5564/5565 — Oracle OPERA exposed Operajserv servlets"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2016-5563"
+    expected_cves: ["CVE-2016-5563", "CVE-2016-5564", "CVE-2016-5565"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-opera/oracle-opera-multiple-vulns-2016.yaml"
+  roles:
+    - common_docker

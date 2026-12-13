@@ -1,0 +1,10 @@
+---
+- name: "belkin-n150-webproc-xss — Belkin N150 router webproc reflected cross-site scripting"
+  hosts: belkin_n150_webproc_xss
+  gather_facts: false
+  vars:
+    cve_id: "belkin-n150-webproc-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/belkin-n150/belkin-n150-webproc-xss.yaml"
+  roles:
+    - common_docker

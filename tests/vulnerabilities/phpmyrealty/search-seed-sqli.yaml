@@ -1,0 +1,110 @@
+# phpMyRealty <= 1.0.7 — SQL injection in search.php (seed parameter)
+#
+# search.php of phpMyRealty inserts the seed parameter into a MySQL query without escaping, so a single quote
+# makes the application print the database syntax error on its "Critical Error" page. BID 49250, no NVD CVE.
+#
+# Detection (QoD 75): index.php must carry "phpMyRealty.com" (the gate), then GET <dir>/search.php?seed=1' must
+# return both "You have an error in your SQL syntax" and "Critical Error". A control request with seed=1 must
+# NOT carry the message, which rules out pages that always print a database error; an unanswered control
+# withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_phpmyrealty_49250.nasl (GPL-2.0-only).
+# Improvement over the NVT: the well-formed-seed control.
+uid: 58e0c7b4-d3a1-4926-8f5e-b1a9c42d6e07
+name: "phpMyRealty search.php seed parameter SQL injection"
+description: |
+  Detects the SQL injection in the seed parameter of search.php in phpMyRealty 1.0.7 and earlier.
+
+  The test checks that index.php is a phpMyRealty page, then requests search.php with seed set to a single
+  quote and reports the finding when the reply carries the MySQL syntax error message on a "Critical Error"
+  page. A control request with seed=1 must not carry the message, which rules out pages that always print a
+  database error. Nothing is read from the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [phpmyrealty, php, sqli, mysql, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/49250"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/phpmyrealty", "/realty"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/search.php?seed=1%27"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && stridx(base.body, "phpMyRealty.com") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/search.php?seed=1"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && stridx(inj.body, "You have an error in your SQL syntax") >= 0 && stridx(inj.body, "Critical Error") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = "You have an error in your SQL syntax";
+      #{ ok: stridx(inj.body, m) >= 0 && stridx(inj.body, "Critical Error") >= 0 && stridx(ctl.body, m) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "phpMyRealty search.php seed parameter SQL injection"
+        description: "A single quote in the seed parameter of search.php made the application print the database syntax error on its Critical Error page, while seed=1 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read or change the database."
+        remediation: "Upgrade phpMyRealty to a release that fixes the seed parameter, or restrict access to a trusted network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/search.php?seed=1' on port {{port}} returned a MySQL syntax error on the Critical Error page; seed=1 did not"
+      stop: true

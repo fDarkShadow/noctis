@@ -1,0 +1,117 @@
+# TRENDnet network cameras — unauthenticated MJPEG stream through /anony/mjpg.cgi
+#
+# Several TRENDnet IP cameras (TV-IP and TV-VS series) protect the web interface with HTTP Basic authentication
+# (realm "netcam") but serve the live video stream at /anony/mjpg.cgi without asking for credentials.
+#
+# Detection (QoD 75, read-only): the camera must answer / with "401 Unauthorized" and the Basic realm "netcam";
+# GET /anony/mjpg.cgi sent without credentials must then answer 200 with a multipart "x-mixed-replace" content
+# type and image/jpeg parts. Control: a random missing script of /anony/ must not stream, so a device that
+# streams for every path is not reported. Only the headers of the stream are read.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_trendnet_cameras_51922.nasl (GPL-2.0-only).
+# Improvement over the NASL: HTTP 200 and the stream markers are read from the header block and a
+# missing-script control is added.
+uid: eb993981-5e9d-4c74-939a-5c401127eef2
+name: "TRENDnet camera unauthenticated /anony/mjpg.cgi video stream"
+description: |
+  Several TRENDnet IP cameras require a login for their web interface but serve the live MJPEG stream of
+  /anony/mjpg.cgi to anyone.
+
+  The feed requires the camera's Basic authentication prompt (realm "netcam") on the home page, then requests
+  /anony/mjpg.cgi without credentials and requires an HTTP 200 reply with an x-mixed-replace content type and
+  image/jpeg parts. A random missing script under /anony/ must not stream, so a device that streams for every path
+  is not reported. Only the response headers are inspected; no video is recorded.
+cves: []
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [trendnet, camera, iot, auth-bypass, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2013/gb_trendnet_cameras_51922.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/51922"
+
+steps:
+  - id: tok
+    action: script
+    code: '"noctis" + rand_hex(6)'
+    store_as: tok
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, headers: {}}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {connected: false, banner: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: gate
+    action: script
+    code: |
+      let w = if type_of(home.headers) == "map" && "www-authenticate" in home.headers { home.headers["www-authenticate"] } else { "" };
+      home.status == 401 && type_of(w) == "string" && stridx(tolower(w), "basic realm=\"netcam\"") >= 0
+    store_as: gated
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /anony/mjpg.cgi HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "gated"
+    timeout_secs: 5
+    store_as: probe
+
+  - id: probe-check
+    action: script
+    code: |
+      let b = if type_of(probe.banner) == "string" { probe.banner } else { "" };
+      gated && probe.connected == true && ereg("^HTTP/1\\.[01] 200", b) && stridx(b, "x-mixed-replace") >= 0 && stridx(b, "image/jpeg") >= 0
+    store_as: hit
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /anony/{{tok}}.cgi HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "hit"
+    timeout_secs: 5
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctrl.banner) == "string" { ctrl.banner } else { "" };
+      #{ ok: hit && ctrl.connected == true && stridx(b, "x-mixed-replace") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "TRENDnet camera unauthenticated /anony/mjpg.cgi video stream"
+        description: "A camera whose web interface asks for credentials served the MJPEG stream of /anony/mjpg.cgi without any: the response was a 200 multipart x-mixed-replace stream of JPEG images, while a missing script under /anony/ did not stream. Anyone who can reach the camera can watch its live video."
+        remediation: "Apply the vendor firmware update that requires authentication for /anony/mjpg.cgi, and keep the camera off untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /anony/mjpg.cgi without credentials returned 200 with an x-mixed-replace image/jpeg stream while / required Basic authentication (realm netcam)"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "zoom-telephonics-toolbox-auth-bypass — Zoom Telephonics toolbox page without login"
+  hosts: zoom_telephonics_toolbox_auth_bypass
+  gather_facts: false
+  vars:
+    cve_id: "zoom-telephonics-toolbox-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zoom-telephonics/zoom-telephonics-toolbox-auth-bypass.yaml"
+  roles:
+    - common_docker

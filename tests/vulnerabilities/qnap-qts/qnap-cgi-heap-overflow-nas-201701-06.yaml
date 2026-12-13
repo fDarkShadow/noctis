@@ -1,0 +1,85 @@
+# QNAP NAS /cgi-bin/cgi.cgi heap overflow with an oversized password (NAS-201701-06, no CVE)
+#
+# The login CGI copies the password parameter p into a fixed heap buffer. A 264 byte value
+# overflows it, the C library aborts the CGI and prints its "Memory map" dump into the reply.
+#
+# Detection (QoD 75):
+#   1. Control: GET /cgi-bin/cgi.cgi?u=admin&p=AAAAAAAA (8 bytes) must not contain the dump
+#      (a service that always prints it is not showing a crash).
+#   2. GET /cgi-bin/cgi.cgi?u=admin&p=<264 x "A"> (the request of the original check) whose reply
+#      holds "======= Memory map: ========".
+# The request only crashes the worker process of the CGI, which the web server restarts for the
+# next request; it is sent over a raw connection so the reply is read whatever its status or
+# framing.
+#
+# Ported from OpenVAS/Greenbone NVT 2017/qnap/gb_qnap_nas_heap_overflow_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.106489, GPL-2.0-only). Improvement over the NASL: the short-password
+# control request.
+uid: 7f3e6001-f4fa-4cca-8555-27a8afe2766a
+name: "QNAP NAS cgi.cgi heap overflow (NAS-201701-06)"
+description: |
+  The login CGI /cgi-bin/cgi.cgi of QNAP NAS devices copies the password parameter into a heap
+  buffer of fixed size, so an oversized password corrupts the heap, which can lead to remote code
+  execution.
+
+  This check sends a login request with a harmless short password, then the same request with a
+  264 byte password, and reports the vulnerability when only the second answer contains the C
+  library's "Memory map" crash dump. Only the worker process of the CGI crashes.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [qnap, nas, heap-overflow, memory-corruption, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2017/qnap/gb_qnap_nas_heap_overflow_vuln.nasl (GPL-2.0-only)
+  - "https://www.qnap.com/en/security-advisory/"
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-big
+    action: set_var
+    var_name: big
+    var_value: {connected: false, banner: ""}
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /cgi-bin/cgi.cgi?u=admin&p=AAAAAAAA HTTP/1.0\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: overflow
+    action: tcp_connect
+    port: "{{port}}"
+    condition: 'ctl.connected == true && type_of(ctl.banner) == "string" && strlen(ctl.banner) > 0 && stridx(ctl.banner, "Memory map") < 0'
+    send: "GET /cgi-bin/cgi.cgi?u=admin&p=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA HTTP/1.0\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: big
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(big.banner) == "string" { big.banner } else { "" };
+      if big.connected == true && stridx(b, "======= Memory map: ========") >= 0 { "QNAPHEAP" } else { "none" }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v
+    pattern: "^QNAPHEAP$"
+    on_match:
+      finding:
+        title: "QNAP NAS cgi.cgi heap overflow (NAS-201701-06)"
+        description: "A login request to /cgi-bin/cgi.cgi with a 264 byte password made the CGI abort and print the C library's heap corruption memory map, while the same request with a short password answered normally. The password is copied into a fixed heap buffer, which can lead to remote code execution."
+        remediation: "Update QNAP QTS to a release that fixes NAS-201701-06 and keep the NAS web interface off untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /cgi-bin/cgi.cgi?u=admin&p=<264 x A> returned a crash dump (======= Memory map: ========); the short password request did not"
+      stop: true

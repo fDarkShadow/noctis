@@ -1,0 +1,10 @@
+---
+- name: "My Dealer CMS admin login SQL injection"
+  hosts: my_dealer_cms_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "login-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/my-dealer-cms/login-sqli.yaml"
+  roles:
+    - common_docker

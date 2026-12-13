@@ -1,0 +1,10 @@
+---
+- name: "sap-configservlet-command-execution — SAP ConfigServlet command execution"
+  hosts: sap_configservlet_command_execution
+  gather_facts: false
+  vars:
+    cve_id: "sap-configservlet-command-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sap-netweaver/sap-configservlet-command-execution.yaml"
+  roles:
+    - common_docker

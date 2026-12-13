@@ -1,0 +1,10 @@
+---
+- name: "oscommerce-photo-gallery-sqli — osCommerce Photo Gallery pID SQL injection"
+  hosts: oscommerce_photo_gallery_sqli
+  gather_facts: false
+  vars:
+    cve_id: "oscommerce-photo-gallery-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oscommerce/oscommerce-photo-gallery-sqli.yaml"
+  roles:
+    - common_docker

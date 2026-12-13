@@ -1,0 +1,10 @@
+---
+- name: "qnap-cgi-heap-overflow-nas-201701-06 — QNAP NAS cgi.cgi heap overflow"
+  hosts: qnap_cgi_heap_overflow
+  gather_facts: false
+  vars:
+    cve_id: "qnap-cgi-heap-overflow-nas-201701-06"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/qnap-qts/qnap-cgi-heap-overflow-nas-201701-06.yaml"
+  roles:
+    - common_docker

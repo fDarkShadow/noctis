@@ -1,0 +1,10 @@
+---
+- name: "dmxready-secure-document-library-itemid-sqli — DmxReady Secure Document Library update.asp ItemID parameter SQL injection"
+  hosts: dmx_sqli
+  gather_facts: false
+  vars:
+    cve_id: "dmxready-secure-document-library-itemid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dmxready/dmxready-secure-document-library-itemid-sqli.yaml"
+  roles:
+    - common_docker

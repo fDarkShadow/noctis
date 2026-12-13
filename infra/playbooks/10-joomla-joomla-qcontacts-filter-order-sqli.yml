@@ -1,0 +1,10 @@
+---
+- name: "Joomla! QContacts filter_order SQL injection"
+  hosts: joomla_qcontacts_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-qcontacts-filter-order-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-qcontacts-filter-order-sqli.yaml"
+  roles:
+    - common_docker

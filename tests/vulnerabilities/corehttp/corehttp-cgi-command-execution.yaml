@@ -1,0 +1,92 @@
+# CoreHTTP <= 0.5.3.1 — CGI support command execution (no CVE)
+#
+# Detection (QoD 70, category rce): the Server header of the home page advertises corehttp-<v> with v up to
+# 0.5.3.1, compared numerically; only the header block is read. A real proof needs CGI support enabled, so
+# only the version is checked and nothing is sent beyond a plain GET /.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/CoreHTTP_37454.nasl (GPL-2.0-only).
+# Improvement: every release up to 0.5.3.1 is reported (not only 0.5.3.1), the version is compared
+# numerically, only Server: lines of the header block are read, and HTTPS services are covered.
+uid: 174c76eb-7cfe-4876-a170-ec688fba1af0
+name: "CoreHTTP <= 0.5.3.1 CGI support command execution"
+description: |
+  CoreHTTP, a small single-process HTTP server, fails to sanitize user-supplied input when it runs CGI
+  scripts, so a remote unauthenticated attacker can run commands on the server when CGI support is enabled.
+  Release 0.5.3.1, the last one, and the releases before it are affected, and there is no fixed version.
+
+  The test sends one plain `GET / HTTP/1.0` request (over TLS on HTTPS services), reads the `Server:`
+  response header and reports the host when it advertises CoreHTTP 0.5.3.1 or older (`corehttp-0.5.3.1`,
+  `corehttp-0.5.3`, ...). Other servers, and a CoreHTTP string appearing only in the page body, are not
+  reported.
+
+  This is a version check, on purpose: whether the flaw can be reached depends on CGI support being enabled
+  and on the scripts installed, which a harmless request cannot show. The test only reads the response headers
+  of the home page.
+cves: []
+severity: high
+confidence_base: 0.30
+category: rce
+tags: [corehttp, command-injection, cgi, version-check, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/exploits/10610"
+  - "https://sourceforge.net/projects/corehttp/"
+
+steps:
+  # 1 — one plain request; only its response headers are used.
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: resp
+
+  # 2 — check every Server: header of the header block and compare the version
+  #     with the last (still vulnerable) release 0.5.3.1, part by part.
+  - id: version
+    action: script
+    store_as: ver
+    code: |
+      let out = #{ vulnerable: false, version: "", server: "" };
+      if type_of(resp.banner) == "string" {
+        let head = resp.banner;
+        let cut = stridx(head, "\r\n\r\n");
+        if cut < 0 { cut = stridx(head, "\n\n"); }
+        if cut >= 0 { head = substr(head, 0, cut); }
+        for raw in split(head, "\n") {
+          if out.vulnerable { break; }
+          let line = eregmatch("^server:[ \\t]*([^\\r]*)", raw, true);
+          if line.len() < 2 { continue; }
+          let m = eregmatch("(^|[^a-z0-9])corehttp-([0-9]{1,6}(\\.[0-9]{1,6})*)", line[1], true);
+          if m.len() < 3 { continue; }
+          let parts = split(m[2], ".");
+          let last = [0, 5, 3, 1];
+          let vuln = true;
+          for i in 0..4 {
+            let n = if i < parts.len() { int(parts[i]) } else { 0 };
+            if n < last[i] { break; }
+            if n > last[i] { vuln = false; break; }
+          }
+          if vuln {
+            out.vulnerable = true;
+            out.version = m[2];
+            out.server = line[1];
+          }
+        }
+      }
+      out
+
+  - id: vulnerable_version
+    action: match
+    condition: "ver.vulnerable == true"
+    source: ver.version
+    pattern: "^[0-9]"
+    on_match:
+      stop: true
+      finding:
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "Server header '{{ver.server}}': CoreHTTP {{ver.version}} is 0.5.3.1 or older (CGI command execution when CGI support is enabled)."
+        remediation: "CoreHTTP is unmaintained and 0.5.3.1 is its last release, so no fixed version exists: replace it with a maintained web server, or restrict network access to it."

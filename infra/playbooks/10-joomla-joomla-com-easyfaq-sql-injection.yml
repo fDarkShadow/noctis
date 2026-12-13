@@ -1,0 +1,10 @@
+---
+- name: "Joomla! com_easyfaq component contact_id SQL injection"
+  hosts: joomla_easyfaq_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-easyfaq-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-easyfaq-sql-injection.yaml"
+  roles:
+    - common_docker

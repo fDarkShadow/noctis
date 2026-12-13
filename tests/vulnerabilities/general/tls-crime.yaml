@@ -1,0 +1,122 @@
+# TLS compression / SPDY (CRIME): HTTPS service that negotiates TLS compression or advertises SPDY < 4.
+#
+# Ported from the "SSL/TLS: TLS/SPDY Protocol Information Disclosure Vulnerability (CRIME)" check
+# (2017/gb_tls_crime.nasl). Instead of replaying a protocol-version sweep, the feed sends one TLS ClientHello that
+# offers the DEFLATE and LZS compression methods (and the null method), the ALPN protocols spdy/3.1, spdy/3, spdy/2,
+# spdy/1, http/1.1 and an empty NPN extension, and reads the ServerHello: a server that selects a compression method
+# really negotiates TLS compression (CVE-2012-4929); one that lists a spdy/ protocol in its NPN or ALPN extension
+# advertises SPDY below version 4 (CVE-2012-4930).
+#
+# ClientHello (record version 3.1, client_version 3.3, no SNI): 15 suites, compression methods 01 (DEFLATE), 40 (LZS),
+# 00 (null); extensions supported_groups, ec_point_formats, signature_algorithms, ALPN (0x0010), NPN (0x3374).
+# ServerHello offsets (byte -> hex offset = byte x 2): record type 0x16 (hex 0-1), handshake type 0x02 at byte 5,
+# session-id length at byte 43 (hex 86-87), then the cipher suite (2 bytes), the compression method (1 byte), the
+# extensions length (2 bytes) and the extensions. A refusing server answers with an alert (record type 0x15) and an
+# echo service reflects the ClientHello (handshake type 0x01): neither matches, so neither is reported.
+#
+# CVSS: NVD publishes only a CVSS v2 base score (2.6) for these CVEs.
+uid: fa268de0-4efa-482f-94fb-20bc8f3db375
+name: "HTTPS negotiates TLS compression or advertises SPDY (CRIME)"
+description: |
+  Sends a single TLS ClientHello to the HTTPS port that offers the DEFLATE and LZS compression methods, the ALPN
+  protocols spdy/3.1 to spdy/1 and an NPN extension, and reads the ServerHello. When the server selects a compression
+  method it compresses TLS records, which lets a man-in-the-middle recover secrets such as session cookies from the
+  observed length of compressed requests (CRIME). When the server lists a spdy/ protocol (below SPDY/4) in its NPN or
+  ALPN extension, the compression of SPDY headers exposes the same weakness. A server that selects no compression, no
+  SPDY protocol, or refuses the hello with an alert produces no finding. Nothing is exchanged after the ServerHello.
+cves: [CVE-2012-4929, CVE-2012-4930]
+cvss: 2.6  # NVD publishes only a CVSS v2 base score (2.6) for these CVEs
+severity: low
+category: hardening
+confidence_base: 0.30
+tags: [tls, ssl, crime, compression, spdy, hardening]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2012-4929"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2012-4930"
+  # OpenVAS/Greenbone NASL 2017/gb_tls_crime.nasl (GPL-2.0-only)
+
+steps:
+  # tls: false — we speak the TLS records ourselves on the raw socket.
+  - id: open
+    action: tcp_open
+    handle: tlscrime
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: hello
+    action: tcp_send
+    handle: tlscrime
+    condition: "conn.connected == true"
+    send_hex: "16030100a20100009e03036e6f637469732d746c732d6372696d652d70726f62652d30313233343536373800001ec02fc030c02bc02c009c009d002f0035000ac013c01400330039003c003d030140000055000a00080006001d00170018000b00020100000d000e000c04010501060104030503060300100029002708737064792f332e3106737064792f3306737064792f3206737064792f3108687474702f312e3133740000"
+    timeout_secs: 5
+    store_as: sh
+
+  - id: parse
+    action: script
+    condition: "conn.connected == true && sh.sent == true"
+    store_as: neg
+    code: |
+      let hex = if type_of(sh.response_hex) == "string" { tolower(sh.response_hex) } else { "" };
+      let ok = strlen(hex) >= 94 && substr(hex, 0, 1) == "16" && substr(hex, 2, 3) == "03" && substr(hex, 10, 11) == "02";
+      let sid = if ok { u8(substr(hex, 86, 87)) } else { 0 };
+      let p = (44 + sid) * 2;
+      let comp = if ok && strlen(hex) >= p + 6 { u8(substr(hex, p + 4, p + 5)) } else { 0 };
+      let spdy = false;
+      let via = "";
+      if ok && strlen(hex) >= p + 10 {
+        let end = p + 10 + u16be(substr(hex, p + 6, p + 9)) * 2;
+        let q = p + 10;
+        while q + 8 <= end && q + 8 <= strlen(hex) {
+          let t = u16be(substr(hex, q, q + 3));
+          let l = u16be(substr(hex, q + 4, q + 7));
+          if (t == 0x3374 || t == 0x0010) && l > 0 {
+            let d = substr(hex, q + 8, q + 7 + l * 2);
+            let i = stridx(d, hexstr("spdy/"));
+            if i >= 0 && i % 2 == 0 {
+              spdy = true;
+              via = if t == 0x3374 { "NPN" } else { "ALPN" };
+            }
+          }
+          q += 8 + l * 2;
+        }
+      }
+      let cname = if comp == 1 { "DEFLATE" } else if comp == 64 { "LZS" } else { "" };
+      #{ compressed: cname != "", compression: cname, spdy: spdy, via: via }
+
+  - id: close
+    action: tcp_close
+    handle: tlscrime
+
+  - id: check-compression
+    action: match
+    source: neg.compressed
+    pattern: "^true$"
+    condition: "neg.compressed == true"
+    on_match:
+      finding:
+        title: "HTTPS service negotiates TLS compression (CRIME)"
+        description: "The server answered a ClientHello offering DEFLATE and LZS with a ServerHello selecting a compression method, so TLS records are compressed and a man-in-the-middle can recover secrets such as session cookies from the length of compressed requests (CRIME)."
+        remediation: "Disable TLS compression in the TLS library or web server (for example SSLCompression off, OPENSSL no-comp) and keep it off."
+        cves: [CVE-2012-4929]
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "ServerHello selected the {{neg.compression}} compression method"
+
+  - id: check-spdy
+    action: match
+    source: neg.spdy
+    pattern: "^true$"
+    condition: "neg.spdy == true"
+    on_match:
+      finding:
+        title: "HTTPS service advertises SPDY below version 4 (CRIME)"
+        description: "The server listed a spdy/ protocol in the NPN or ALPN extension of its ServerHello, so it speaks a SPDY version below 4, whose header compression is exposed to the CRIME attack."
+        remediation: "Disable SPDY (below version 4) and use HTTP/2 instead."
+        cves: [CVE-2012-4930]
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "ServerHello advertised a spdy/ protocol through {{neg.via}}"

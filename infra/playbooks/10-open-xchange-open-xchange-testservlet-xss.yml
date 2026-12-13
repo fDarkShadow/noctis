@@ -1,0 +1,10 @@
+---
+- name: "Open-Xchange Server TestServlet reflected XSS (CVE-2013-1646..1651)"
+  hosts: all
+  gather_facts: false
+  vars:
+    cve_id: "open-xchange-testservlet-xss"
+    expected_cves: ["CVE-2013-1646", "CVE-2013-1647", "CVE-2013-1648", "CVE-2013-1650", "CVE-2013-1651"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/open-xchange/open-xchange-testservlet-xss.yaml"
+  roles:
+    - common_docker

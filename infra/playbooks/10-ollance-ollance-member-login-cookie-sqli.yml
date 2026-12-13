@@ -1,0 +1,10 @@
+---
+- name: "ollance-member-login-cookie-sqli — Ollance Member Login Script cookie SQL injection login bypass"
+  hosts: ollance_member_login_cookie_sqli
+  gather_facts: false
+  vars:
+    cve_id: "ollance-member-login-cookie-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ollance/ollance-member-login-cookie-sqli.yaml"
+  roles:
+    - common_docker

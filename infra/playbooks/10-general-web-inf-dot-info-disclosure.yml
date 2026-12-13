@@ -1,0 +1,10 @@
+---
+- name: "web-inf-dot-info-disclosure — '/WEB-INF./' information disclosure (servlet containers)"
+  hosts: web_inf_dot_info_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "web-inf-dot-info-disclosure"
+    expected_cves: ["CVE-2002-1855", "CVE-2002-1856", "CVE-2002-1857", "CVE-2002-1858", "CVE-2002-1859", "CVE-2002-1860", "CVE-2002-1861", "CVE-2016-0793"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/web-inf-dot-info-disclosure.yaml"
+  roles:
+    - common_docker

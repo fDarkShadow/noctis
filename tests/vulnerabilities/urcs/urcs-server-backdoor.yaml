@@ -1,0 +1,69 @@
+# Unmanarc Remote Control Server (URCS) on TCP 3360
+#
+# URCS is a remote control server that can be installed silently and used as a backdoor. Sending it the
+# string iux makes it answer with a long run of dollar signs (68 characters in the reference check).
+#
+# Detection (read-only, QoD 70): send iux to the port (service unknown, port 3360) and require the run of
+# dollar signs in the reply. Control: a different probe string must NOT produce it, so a service that answers
+# every input with such text is not reported. Nothing is executed or changed on the host.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/JM_urcs.nasl (GPL-2.0-only). No CVE applies, so no cvss.
+uid: 98a7ee39-cfc7-4353-9fa4-f921cecd3923
+name: "Unmanarc Remote Control Server (URCS) detected"
+description: |
+  Detects Unmanarc Remote Control Server, a remote administration tool that is also used as a silent
+  backdoor, on TCP port 3360. The feed sends the string iux and reports the port when the reply holds the
+  long run of dollar signs that URCS sends. A control connection that sends a different string must not get
+  that reply, so a service that answers every input the same way is not reported. Nothing on the host is
+  changed.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [backdoor, remote-control, urcs]
+services: [unknown]
+ports: [3360]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.openvas.org/"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {banner: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "iux"
+    timeout_secs: 5
+    store_as: probe
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "noctis-{{oob_token}}"
+    timeout_secs: 5
+    condition: 'type_of(probe.banner) == "string" && stridx(probe.banner, "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$") >= 0'
+    store_as: ctrl
+
+  - id: report
+    action: match
+    source: probe.banner
+    pattern: "\\${68}"
+    condition: 'type_of(probe.banner) == "string" && ctrl.connected == true && !(type_of(ctrl.banner) == "string" && stridx(ctrl.banner, "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$") >= 0)'
+    on_match:
+      finding:
+        title: "URCS Server on port {{port}}"
+        description: "The service on port {{port}} answered iux with the run of dollar signs that Unmanarc Remote Control Server (URCS) sends, and a different input did not. URCS is a remote administration tool that is also used as a silent backdoor; if it was not installed on purpose, the host is compromised."
+        remediation: "If URCS was not installed on purpose, isolate the host, remove it or reinstall the system, and change the passwords used on it. Otherwise restrict access to the port."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "iux answered with the URCS reply on port {{port}}"

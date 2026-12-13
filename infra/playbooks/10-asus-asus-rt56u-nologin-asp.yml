@@ -1,0 +1,10 @@
+---
+- name: "asus-rt56u-nologin-asp — ASUS RT-N56U Nologin.asp unauthenticated disclosure"
+  hosts: asus_rt56u_nologin_asp
+  gather_facts: false
+  vars:
+    cve_id: "asus-rt56u-nologin-asp"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/asus/asus-rt56u-nologin-asp.yaml"
+  roles:
+    - common_docker

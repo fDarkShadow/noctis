@@ -1,0 +1,10 @@
+---
+- name: "shade-troldesh-well-known-ioc — Shade / Troldesh ransomware files in hidden /.well-known/ folders"
+  hosts: shade_troldesh_well_known_ioc
+  gather_facts: false
+  vars:
+    cve_id: "shade-troldesh-well-known-ioc"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/shade-troldesh/shade-troldesh-well-known-ioc.yaml"
+  roles:
+    - common_docker

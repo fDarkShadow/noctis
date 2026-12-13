@@ -1,0 +1,120 @@
+# Zoom Telephonics ADSL modems/routers (X4, X5) — toolbox page served without login (no CVE)
+#
+# The embedded web server (Nucleus) of the Zoom X4 ADSL modem/router and X5 ADSL modem/4-port router asks for a
+# login on its start page, but /hag/pages/toolbox.htm answers with the advanced setup page (WAN configuration, ADSL
+# status) to anyone, which is the entry point of the advisory's information disclosure and authentication bypass.
+#
+# Detection (QoD 70): GET / must answer 401 with a "Server: Nucleus/" header, then GET /hag/pages/toolbox.htm must
+# answer 200 with "<title>Advanced Setup" and one of "WAN Configuration" or "ADSL Status". Control: a page of the
+# same directory that cannot exist must not return that title, so catch-all servers are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_zoom_telephonics_61044.nasl (GPL-2.0-only). Improvement over the NVT:
+# status check and nonexistent-page control.
+uid: 8f2a4c61-d3b7-4e19-9a05-7c1e6b84d2f3
+name: "Zoom Telephonics ADSL router toolbox page accessible without login"
+description: |
+  Zoom Telephonics X4 and X5 ADSL modems/routers protect their start page with a login but serve the advanced setup
+  toolbox page to anyone, which exposes the WAN configuration and ADSL status and opens the way to the device's
+  other flaws.
+
+  This check requests the start page and expects a 401 from the Nucleus web server, then requests
+  /hag/pages/toolbox.htm and reports the device when it answers with the advanced setup page. A page of the same
+  directory that cannot exist must not return that title, so servers that answer every request are not reported.
+cves: []
+severity: critical
+category: auth-bypass
+confidence_base: 0.30
+tags: [zoom-telephonics, adsl, router, nucleus, authentication-bypass]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) + ".htm" }
+    store_as: g
+
+  - id: init-root
+    action: set_var
+    var_name: root
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-tb
+    action: set_var
+    var_name: tb
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: start-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: root
+
+  - id: nucleus
+    action: script
+    code: |
+      let h = if type_of(root.headers) == "map" && "server" in root.headers { root.headers["server"] } else { "" };
+      #{ ok: root.status == 401 && stridx(h, "Nucleus/") >= 0 }
+    store_as: n
+
+  - id: toolbox
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "n.ok"
+    path: "/hag/pages/toolbox.htm"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: tb
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(tb.body) == "string" { tb.body } else { "" };
+      #{ ok: n.ok && tb.status == 200 && stridx(b, "<title>Advanced Setup") >= 0 && (stridx(b, "WAN Configuration") >= 0 || stridx(b, "ADSL Status") >= 0) }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "m.ok"
+    path: "/hag/pages/{{g.ctl}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "<title>Advanced Setup") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Zoom Telephonics ADSL router toolbox page accessible without login"
+        description: "The device asked for a login on its start page (401, Nucleus web server) but served /hag/pages/toolbox.htm, the advanced setup page with WAN configuration and ADSL status, without one, while a page that does not exist in the same directory returned nothing of the kind."
+        remediation: "Install the vendor's updated firmware, disable remote administration on the WAN side and restrict the web interface to the local network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /hag/pages/toolbox.htm returned the Advanced Setup page without authentication on a Nucleus web server that answers 401 on /"
+      stop: true

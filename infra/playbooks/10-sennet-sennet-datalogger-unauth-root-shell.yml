@@ -1,0 +1,10 @@
+---
+- name: "sennet-datalogger-unauth-root-shell — SenNet DataLogger unauthenticated command shell"
+  hosts: sennet_datalogger_shell
+  gather_facts: false
+  vars:
+    cve_id: "sennet-datalogger-unauth-root-shell"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sennet/sennet-datalogger-unauth-root-shell.yaml"
+  roles:
+    - common_docker

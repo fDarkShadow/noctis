@@ -1,0 +1,10 @@
+---
+- name: "hudson-groovy-console-exposed — Hudson Groovy Script Console accessible"
+  hosts: hudson_groovy_console
+  gather_facts: false
+  vars:
+    cve_id: "hudson-groovy-console-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hudson/groovy-console-exposed.yaml"
+  roles:
+    - common_docker

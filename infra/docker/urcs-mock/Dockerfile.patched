@@ -1,0 +1,5 @@
+FROM noctis/py-mock-base:latest
+COPY server.py /app/server.py
+ENV URCS_MODE=patched
+EXPOSE 3360
+CMD ["python3", "/app/server.py"]

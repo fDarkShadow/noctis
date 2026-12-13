@@ -1,0 +1,10 @@
+---
+- name: "Dasan GPON ONT cookie authentication bypass"
+  hosts: dasan_grant
+  gather_facts: false
+  vars:
+    cve_id: "auth-bypass-grant-cookie"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dasan-gpon/auth-bypass-grant-cookie.yaml"
+  roles:
+    - common_docker

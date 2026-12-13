@@ -59,6 +59,10 @@ pub struct OpenResult {
     /// Local (source) port of the connection; 0 when it could not be opened.
     /// Below 1024 when `reserved_source_port` obtained a reserved port.
     pub local_port: u16,
+    /// Local (source) IP address of the connection — the address the target
+    /// sees; `None` when it could not be opened or read.
+    #[serde(default)]
+    pub local_ip: Option<String>,
     pub duration_ms: u64,
 }
 
@@ -332,6 +336,15 @@ impl Conn {
             Conn::Tls(s) => s.tcp(),
         };
         tcp.local_addr().map(|a| a.port()).unwrap_or(0)
+    }
+
+    /// Local (source) IP of the underlying TCP connection, `None` if unknown.
+    pub fn local_ip(&self) -> Option<String> {
+        let tcp = match self {
+            Conn::Plain(s) => s,
+            Conn::Tls(s) => s.tcp(),
+        };
+        tcp.local_addr().ok().map(|a| a.ip().to_string())
     }
 
     /// Write a frame verbatim.

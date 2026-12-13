@@ -1,0 +1,129 @@
+# Clever Copy 2.0/2.0a — reflected cross-site scripting in results.php,
+# categorysearch.php (CVE-2005-2324) and calendar.php (CVE-2005-2326)
+#
+# results.php and categorysearch.php print the searchtype parameter, and
+# calendar.php prints the yr parameter, back into the page without
+# HTML-encoding. The path disclosure of the same advisory (CVE-2005-2325, direct
+# request to ticker.php / menu.php) is not probed.
+#
+# Detection (per candidate install dir: web root, /clevercopy, /cc):
+#   1. QoD 75 — the vulnerable parameter carries "><script>MARK</script>
+#      (MARK random per run) and the tag comes back unencoded.
+#   2. Witness request: the same payload in a parameter the page does not
+#      read (nct). A server that echoes the whole request, or any parameter,
+#      back would also pass step 1, so a witness that reflects it too means no
+#      finding.
+#
+# Read-only: GET requests with a random inert marker, nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT `pre2008/clevercopy_path_disclosure_xss.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.19392, GPL-2.0-only). Differences: the NASL probes
+# only results.php with a fixed alert() payload; here calendar.php and
+# categorysearch.php are probed too, a random marker is used, and the echo
+# witness above is added.
+# CVSS: NVD carries only a CVSS v2 score (4.3) for CVE-2005-2324 / -2326.
+uid: 5627e179-a5cb-4927-aad5-0a16a9cb5751
+name: "Clever Copy 2.0 results.php / calendar.php reflected cross-site scripting (CVE-2005-2324, CVE-2005-2326)"
+description: |
+  Clever Copy 2.0 and 2.0a print the searchtype parameter of results.php and
+  categorysearch.php and the yr parameter of calendar.php back into the page
+  without HTML-encoding them, so an attacker can run script in the browser of any
+  user who opens a crafted link (cross-site scripting).
+
+  Under the web root, /clevercopy and /cc, this check requests each of those
+  pages with a harmless script tag carrying a random marker in the vulnerable
+  parameter. The finding is reported when the tag comes back verbatim,
+  unencoded, and the same payload sent in an unused parameter is not echoed
+  (which rules out servers that reflect every request). Nothing is written to
+  the target.
+cves: [CVE-2005-2324, CVE-2005-2326]
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [clever-copy, php, cms, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2005-2324"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2005-2325"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2005-2326"
+
+steps:
+  - id: marker
+    action: script
+    code: |
+      #{ mk: "NCT" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: ""}
+    loop:
+      var: it
+      over:
+        - {dir: "", page: "/results.php", param: "searchtype"}
+        - {dir: "", page: "/categorysearch.php", param: "searchtype"}
+        - {dir: "", page: "/calendar.php", param: "yr"}
+        - {dir: "/clevercopy", page: "/results.php", param: "searchtype"}
+        - {dir: "/clevercopy", page: "/categorysearch.php", param: "searchtype"}
+        - {dir: "/clevercopy", page: "/calendar.php", param: "yr"}
+        - {dir: "/cc", page: "/results.php", param: "searchtype"}
+        - {dir: "/cc", page: "/categorysearch.php", param: "searchtype"}
+        - {dir: "/cc", page: "/calendar.php", param: "yr"}
+
+  - id: init-witness
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: reflect
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{it.dir}}{{it.page}}?{{it.param}}=%22%3E%3Cscript%3E{{g.mk}}%3C/script%3E&searchterm=noctis"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: prb
+
+  - id: seen
+    action: script
+    code: |
+      let b = if type_of(prb.body) == "string" { prb.body } else { "" };
+      #{ raw: prb.status == 200 && b.contains("\"><script>" + g.mk + "</script>") }
+    store_as: s1
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{it.dir}}{{it.page}}?nct=%22%3E%3Cscript%3E{{g.mk}}%3C/script%3E&searchterm=noctis"
+    condition: "s1.raw"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit
+
+  - id: check
+    action: script
+    code: |
+      let wb = if type_of(wit.body) == "string" { wit.body } else { "" };
+      #{ hit: s1.raw && wit.status != 0 && !wb.contains("<script>" + g.mk + "</script>") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Clever Copy reflected cross-site scripting (CVE-2005-2324, CVE-2005-2326)"
+        description: "The {{it.param}} parameter of {{it.page}} was returned inside the page with its <script> tag unencoded, while the same payload in an unused parameter was not echoed. An attacker can run script in the browser of a user who follows a crafted link and act with that user's session."
+        remediation: "Upgrade Clever Copy to a release that encodes these parameters, or HTML-encode searchtype and yr before printing them."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{it.dir}}{{it.page}}?{{it.param}}=\"><script>{{g.mk}}</script> came back with the script tag unencoded; the same payload in an unused parameter was not reflected"
+      stop: true

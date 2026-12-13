@@ -1,0 +1,10 @@
+---
+- name: "wordpress-clockstone-upload — WordPress Clockstone theme upload script"
+  hosts: wordpress_clockstone_upload
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-clockstone-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-clockstone-upload.yaml"
+  roles:
+    - common_docker

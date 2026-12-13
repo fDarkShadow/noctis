@@ -1,0 +1,10 @@
+---
+- name: "vpasswd-cgi-exposed — vpasswd.cgi CGI exposed"
+  hosts: vpasswd_cgi
+  gather_facts: false
+  vars:
+    cve_id: "vpasswd-cgi-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vpasswd-cgi/vpasswd-cgi-exposed.yaml"
+  roles:
+    - common_docker

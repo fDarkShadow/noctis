@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-videogallery-itemid-sqli — Joomla! com_videogallery Itemid parameter SQL injection"
+  hosts: vgal_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-videogallery-itemid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-videogallery-itemid-sqli.yaml"
+  roles:
+    - common_docker

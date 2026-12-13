@@ -1,0 +1,10 @@
+---
+- name: "wd-mycloud-dsdkproxy-cmd-injection — Western Digital My Cloud DsdkProxy.php command injection"
+  hosts: wd_mycloud_dsdkproxy_cmd_injection
+  gather_facts: false
+  vars:
+    cve_id: "wd-mycloud-dsdkproxy-cmd-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wd-mycloud/wd-mycloud-dsdkproxy-cmd-injection.yaml"
+  roles:
+    - common_docker

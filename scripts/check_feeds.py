@@ -616,6 +616,77 @@ def check_negated_match_guard(paths: list[str]) -> list[str]:
     return errors
 
 
+def check_http_tls_insecure(paths: list[str]) -> list[str]:
+    """An `http_request` verifies the server certificate unless the step sets
+    `tls_insecure: true`. A feed that runs on https services (or on every
+    service) meets self-signed / private-CA certificates, so a step without it
+    fails silently there: nothing is stored and the feed reports nothing (#2955,
+    #6424). Such a step must set `tls_insecure: true`; an explicit
+    `tls_insecure: false` is the opt-out for a feed that needs the check."""
+    errors = []
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT)
+        try:
+            with open(path) as f:
+                doc = yaml.safe_load(f)
+        except yaml.YAMLError:
+            continue  # reported by the other checks
+        if not isinstance(doc, dict):
+            continue
+        services = doc.get("services")
+        if services and "https" not in services:
+            continue
+        found: list[str] = []
+
+        def visit(d):
+            if d.get("action") == "http_request" and "tls_insecure" not in d:
+                found.append(str(d.get("id", "?")))
+
+        _walk(doc.get("steps"), visit)
+        for step_id in found:
+            errors.append(
+                f"{rel}: `http_request` step `{step_id}` has no `tls_insecure` but the feed "
+                f"runs on https services — a self-signed certificate makes it fail silently; "
+                f"set `tls_insecure: true` (or an explicit `false` to opt out)"
+            )
+    return errors
+
+
+def check_mock_entrypoint() -> list[str]:
+    """A Python mock whose server.py imports `serve` from mocklib must call it,
+    or its container exits at once and no inventory host can be tested (#6768)."""
+    errors = []
+    pattern = os.path.join(REPO_ROOT, "infra", "docker", "*", "server.py")
+    for path in sorted(glob.glob(pattern)):
+        with open(path) as f:
+            src = f.read()
+        if re.search(r"^\s*from\s+mocklib\s+import\b.*\bserve\b", src, re.M) and not re.search(r"\bserve\(", src):
+            errors.append(
+                f"{os.path.relpath(path, REPO_ROOT)}: imports `serve` from mocklib but never calls it — "
+                f"the mock exits at once; add `if __name__ == \"__main__\": serve(Handler, HTTPServer)`"
+            )
+    return errors
+
+
+def check_conflict_markers() -> list[str]:
+    """Git conflict markers committed into a feed, mock, inventory or generated file break the
+    build (the Nortel mock shipped with them on main, #7576)."""
+    errors = []
+    marker = re.compile(r"^(<<<<<<< |>>>>>>> )", re.M)
+    for top in ("tests", "infra", "scripts", "schemas"):
+        for root, _dirs, files in os.walk(os.path.join(REPO_ROOT, top)):
+            for name in files:
+                path = os.path.join(root, name)
+                try:
+                    with open(path, encoding="utf-8") as f:
+                        src = f.read()
+                except (UnicodeDecodeError, OSError):
+                    continue
+                if marker.search(src):
+                    errors.append(f"{os.path.relpath(path, REPO_ROOT)}: unresolved git merge conflict markers")
+    return errors
+
+
 def main() -> int:
     write = "--write" in sys.argv
 
@@ -648,6 +719,9 @@ def main() -> int:
     errors.extend(check_flattened_result_refs(feed_paths() + common_paths()))
     errors.extend(check_regex_arg_order(feed_paths() + common_paths()))
     errors.extend(check_negated_match_guard(feed_paths() + common_paths()))
+    errors.extend(check_http_tls_insecure(feed_paths()))
+    errors.extend(check_mock_entrypoint())
+    errors.extend(check_conflict_markers())
     errors.extend(check_duplicate_keys(feed_paths() + common_paths() + infra_yaml_paths()))
 
     if errors:
@@ -656,7 +730,7 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, no duplicate YAML keys in feeds / inventories / playbooks.")
+    print(f"feeds-check: {len(hashes)} feeds, lockfile in sync, no duplicate uids, all includes resolve, no literal-field templates, no templates in conditions, categories + descriptions set, no NASL/OpenVAS provenance in feed prose, no flattened stored-result refs, regex builtins called pattern-first, negated matches guarded, http_request steps set tls_insecure on https feeds, no duplicate YAML keys in feeds / inventories / playbooks, Python mocks start their server, no merge conflict markers.")
     return 0
 
 

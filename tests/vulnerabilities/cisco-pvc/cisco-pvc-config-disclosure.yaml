@@ -1,0 +1,161 @@
+# Cisco PVC / WVC IP cameras — hardcoded service account reads the device configuration file
+#
+# The cameras' web server (lighttpd, "IP Camera" in its headers) accepts a built-in account on
+# /oamp/System.xml?action=login and returns a session id in the sessionID response header. With that
+# header, /oamp/System.xml?action=downloadConfigurationFile returns the whole device configuration,
+# which includes the administrator user name and password, encoded with base64 using a custom
+# alphabet (value = position in "ACEGIKMOQSUWYBDFHJLNPRTVXZacegikmoqsuwybdfhjlnprtvxz0246813579=+").
+#
+# Detection (read-only, QoD 75):
+#  1. the front page header gate: Server lighttpd and "IP Camera" in the response headers;
+#  2. login with the built-in account; the reply must carry a sessionID header;
+#  3. download the configuration file with that session; it must be a 200 whose body, in the camera's
+#     custom base64, contains the encoding of "admin_name" or "admin_password" (the keys of the
+#     administrator settings). The strings are the custom-alphabet encodings of those words for each of
+#     the three byte alignments, so the body is not decoded and no part of it, only the verdict, goes
+#     into the finding;
+#  4. control: the same download with a made-up session id must NOT return those strings (a catch-all
+#     server would).
+#
+# Source: OpenVAS/Greenbone NVT 2014/gb_cisco_pvc_ip_cams_info_disclosure_11_14.nasl (GPL-2.0-only).
+# No CVE is assigned to this flaw.
+uid: a4a0238a-e916-4a33-84d7-61671bcc8346
+name: "Cisco PVC IP camera hardcoded service account configuration disclosure"
+description: |
+  Cisco PVC and WVC IP cameras ship a built-in service account that is accepted by the web
+  interface's login action (/oamp/System.xml?action=login). The session it returns is enough to
+  download the device configuration file, which holds the administrator credentials, so an attacker
+  who can reach the camera's web server takes it over without knowing any password.
+
+  The test checks that the web server identifies as lighttpd with "IP Camera" in its response headers,
+  logs in with the built-in account, then downloads the configuration with the returned session id
+  and looks for the encoded administrator settings in it. It also repeats the download with a session
+  id it made up, which must not give the same data. The configuration content is never copied into
+  the finding. The login uses an account built into the firmware, not a guessed password.
+cves: []
+severity: critical
+category: default-credentials
+confidence_base: 0.30
+tags: [cisco, ip-camera, pvc, wvc, hardcoded-credentials, information-disclosure, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "http://www.securityfocus.com/bid/70813"
+  # OpenVAS/Greenbone NASL 2014/gb_cisco_pvc_ip_cams_info_disclosure_11_14.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ fake: "noctis" + rand_hex(10) }
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, headers: {}}
+
+  - id: front-page
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: front
+
+  - id: gate
+    action: script
+    store_as: is_cam
+    code: |
+      let t = "";
+      if front.status > 0 { for k in front.headers.keys() { t += k + ": " + front.headers[k] + "\n"; } }
+      front.status > 0 && "server" in front.headers && stridx(front.headers["server"], "lighttpd") >= 0
+        && stridx(t, "IP Camera") >= 0
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {status: 0, headers: {}}
+
+  - id: login-step
+    action: http_request
+    method: GET
+    path: "/oamp/System.xml?action=login&user=L1_admin&password=L1_51"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "is_cam"
+    store_as: login
+
+  - id: session
+    action: script
+    store_as: sess
+    code: |
+      if is_cam && login.status > 0 && "sessionid" in login.headers
+        && type_of(login.headers["sessionid"]) == "string" && ereg("^[A-Za-z0-9_.:-]{1,128}$", login.headers["sessionid"])
+      { login.headers["sessionid"] } else { "" }
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: download
+    action: http_request
+    method: GET
+    path: "/oamp/System.xml?action=downloadConfigurationFile"
+    headers:
+      sessionID: "{{sess}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    condition: 'sess != ""'
+    store_as: cfg
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: download-control
+    action: http_request
+    method: GET
+    path: "/oamp/System.xml?action=downloadConfigurationFile"
+    headers:
+      sessionID: "{{g.fake}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    condition: 'sess != "" && cfg.status == 200'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: ok
+    condition: 'sess != "" && cfg.status == 200 && ctl.status > 0'
+    code: |
+      let pat = "(XTJnaT1kcyKn|ZM2fcw9pXT2w|cTwpV41o|XTJnaT1keMKze6gr|ZM2fcw9tXVBzg49x|cTwpV6Coe6B6c6Su)";
+      let c = if type_of(cfg.body) == "string" { str_replace(str_replace(cfg.body, "\r", ""), "\n", "") } else { "" };
+      let x = if type_of(ctl.body) == "string" { str_replace(str_replace(ctl.body, "\r", ""), "\n", "") } else { "" };
+      ereg(pat, c) && !ereg(pat, x)
+
+  - id: report
+    action: match
+    source: ok
+    pattern: "^true$"
+    condition: 'sess != ""'
+    on_match:
+      finding:
+        title: "Cisco PVC IP camera configuration downloadable with a built-in service account"
+        description: "Logging in at /oamp/System.xml?action=login with the camera's built-in service account returned a session id, and /oamp/System.xml?action=downloadConfigurationFile with that session returned the device configuration (it holds the administrator settings); the same download with an invented session id did not. Anyone who can reach the web interface can read the administrator credentials."
+        remediation: "Apply the vendor firmware update that removes the built-in account, and do not expose the camera's web interface to untrusted networks. Change the administrator password afterwards, since it has been readable."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "login with the built-in account returned a session id; downloadConfigurationFile with it returned the encoded administrator settings; control with a made-up session did not"
+      stop: true

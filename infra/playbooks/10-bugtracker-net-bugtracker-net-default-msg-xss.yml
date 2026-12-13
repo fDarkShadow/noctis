@@ -1,0 +1,10 @@
+---
+- name: "BugTracker.NET default.aspx msg parameter cross-site scripting"
+  hosts: btnet_xss
+  gather_facts: false
+  vars:
+    cve_id: "bugtracker-net-default-msg-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bugtracker-net/bugtracker-net-default-msg-xss.yaml"
+  roles:
+    - common_docker

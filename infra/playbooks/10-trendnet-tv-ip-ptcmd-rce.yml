@@ -1,0 +1,10 @@
+---
+- name: "TRENDnet TV-IP ptcmd.cgi command injection"
+  hosts: tvip_ptcmd
+  gather_facts: false
+  vars:
+    cve_id: "tv-ip-ptcmd-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/trendnet/tv-ip-ptcmd-rce.yaml"
+  roles:
+    - common_docker

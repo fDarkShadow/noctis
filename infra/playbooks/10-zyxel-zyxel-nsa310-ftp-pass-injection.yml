@@ -1,0 +1,10 @@
+---
+- name: "Zyxel NSA310 FTP PASS command injection"
+  hosts: zyxel_nsa310_ftp_injection
+  gather_facts: false
+  vars:
+    cve_id: "zyxel-nsa310-ftp-pass-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zyxel/zyxel-nsa310-ftp-pass-injection.yaml"
+  roles:
+    - common_docker

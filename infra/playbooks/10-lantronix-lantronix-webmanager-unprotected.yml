@@ -1,0 +1,10 @@
+---
+- name: "lantronix-webmanager-unprotected — Lantronix web manager empty password"
+  hosts: lantronix_webmanager_noauth
+  gather_facts: false
+  vars:
+    cve_id: "lantronix-webmanager-unprotected"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lantronix/lantronix-webmanager-unprotected.yaml"
+  roles:
+    - common_docker

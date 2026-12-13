@@ -1,0 +1,10 @@
+---
+- name: "Basilic Config/diff.php file parameter command injection"
+  hosts: basilic_diff_injection
+  gather_facts: false
+  vars:
+    cve_id: "basilic-diff-php-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/basilic/basilic-diff-php-command-injection.yaml"
+  roles:
+    - common_docker

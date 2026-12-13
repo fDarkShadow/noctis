@@ -1,0 +1,10 @@
+---
+- name: "avtech-machine-cgi-exposure — AVTECH Machine.cgi capability disclosure"
+  hosts: avtech_machine_cgi_exposure
+  gather_facts: false
+  vars:
+    cve_id: "avtech-machine-cgi-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/avtech/avtech-machine-cgi-exposure.yaml"
+  roles:
+    - common_docker

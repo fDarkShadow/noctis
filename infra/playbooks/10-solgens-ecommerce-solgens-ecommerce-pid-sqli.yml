@@ -1,0 +1,10 @@
+---
+- name: "solgens-ecommerce-pid-sqli — SolGens E-Commerce product_detail.php pid parameter SQL injection"
+  hosts: solgens_sqli
+  gather_facts: false
+  vars:
+    cve_id: "solgens-ecommerce-pid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/solgens-ecommerce/solgens-ecommerce-pid-sqli.yaml"
+  roles:
+    - common_docker

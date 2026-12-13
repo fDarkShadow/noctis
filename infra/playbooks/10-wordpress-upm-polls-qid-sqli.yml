@@ -1,0 +1,10 @@
+---
+- name: "upm-polls-qid-sqli — WordPress UPM Polls plugin poll_logs.php qid parameter SQL injection"
+  hosts: upm_sqli
+  gather_facts: false
+  vars:
+    cve_id: "upm-polls-qid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/upm-polls-qid-sqli.yaml"
+  roles:
+    - common_docker

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Mock for ASUS routers: GT-AC2900 appGet.cgi authentication bypass
 # (CVE-2021-32030), AiCloud /smb/ file read (CVE-2013-4937, see below) and
-# RT-G32 start_apply.htm next_page reflection (CVE-2015-2676).
+# RT-G32 start_apply.htm next_page reflection (CVE-2015-2676) and
+# RT-N10E /qis/QIS_finish.htm disclosure (CVE-2013-3610).
 #
 # The privileged admin handler (get_cfg_clientlist) is gated on a valid
 # session. On a VULNERABLE router, the asus_token comparison mishandles a token
@@ -87,6 +88,27 @@ class Handler(BaseHTTPRequestHandler):
                 "</script></head><body onload='redirect()'></body></html>",
                 ct="text/html",
             )
+        elif self.path.startswith("/qis/"):
+            # RT-N10E Quick Internet Setup page (CVE-2013-3610): served
+            # without login on vulnerable firmware, behind Basic auth otherwise.
+            if VULN_MODE and self.path == "/qis/QIS_finish.htm":
+                self._send(
+                    200,
+                    "<html><head><title>ASUS Wireless Router RT-N10E - QIS</title></head>"
+                    "<body><form><input name='account_item'><input name='password_item'>"
+                    "<span id='wanip_item'></span></form></body></html>",
+                    ct="text/html",
+                )
+            elif VULN_MODE:
+                self._send(404, "<html><body>404 Not Found</body></html>", ct="text/html")
+            else:
+                body = b"<html><body>401 Unauthorized</body></html>"
+                self.send_response(401)
+                self.send_header("WWW-Authenticate", 'Basic realm="RT-N10E"')
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
         elif self.path.startswith("/smb/"):
             # AiCloud WebDAV tree (CVE-2013-4937).
             if VULN_MODE and self.path == "/smb/tmp/etc/passwd":

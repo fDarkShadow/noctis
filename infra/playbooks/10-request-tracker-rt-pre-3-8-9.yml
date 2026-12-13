@@ -1,0 +1,9 @@
+- name: "CVE-2011-1007 / CVE-2011-1008 — Request Tracker before 3.8.9 (version)"
+  hosts: rt_pre_3_8_9
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2011-1007"
+    expected_cves: ["CVE-2011-1007", "CVE-2011-1008"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/request-tracker/rt-pre-3-8-9.yaml"
+  roles:
+    - common_docker

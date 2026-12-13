@@ -1,0 +1,165 @@
+# Shade / Troldesh ransomware delivery files in the hidden /.well-known/ folders (indicator of compromise, no CVE)
+#
+# Compromised web servers are used to host the Shade (Troldesh) ransomware loaders in
+# /.well-known/acme-challenge/ and /.well-known/pki-validation/: Windows executables named
+# like images or PDFs, zip archives and small HTML pages that load a zip in an iframe.
+#
+# Detection (QoD 70), per folder:
+#   Control: GET <folder><random name> must answer a status that is neither 200 nor a 5xx (so a
+#   server that answers 200 for every URL, or is down, is skipped).
+#   Then GET the known indicator names (msg.jpg, msges.jpg, ssj.jpg, messg.jpg, sserv.jpg,
+#   nba1.jpg, mxr.pdf, inst.htm, thn.htm, error_log, and ten .zip names) and require a 200 whose
+#   body fits the indicator: the Windows "This program cannot be run in DOS mode" text, a zip
+#   header (PK\x03\x04), an HTML page whose iframe loads a .zip, or a PHP error log line.
+#   All requests are plain GETs.
+#
+# Ported from OpenVAS/Greenbone NVT 2019/gb_hidden_well_known_abuse.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.108564, GPL-2.0-only). Improvement over the original check: a random-name control
+# per folder rejects catch-all servers, and the scan stops at the first hit.
+uid: da822bb3-1e24-4f0e-ad1e-585268eb31d4
+name: "Shade / Troldesh ransomware files in hidden /.well-known/ folders"
+description: |
+  The web server hosts files that the Shade (Troldesh) ransomware campaign places in the
+  /.well-known/acme-challenge/ and /.well-known/pki-validation/ folders: executables disguised as
+  images or PDF files, zip archives and iframe loader pages. Their presence shows the web server was
+  compromised and is used to spread the ransomware.
+
+  This check first requires that a random file name in these folders is not answered with a 200
+  status (to skip servers that answer everything), then requests the known indicator names and
+  reports a finding when one answers 200 with content of the expected kind (a Windows executable,
+  a zip header, an iframe loader page or a PHP error log).
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [malware, ransomware, shade, troldesh, indicator-of-compromise]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2019/gb_hidden_well_known_abuse.nasl (GPL-2.0-only)
+  - "https://www.cert.pl/en/news/single/the-hidden-well-known-folders-abused/"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ r: "noctis" + rand_hex(10) }
+    store_as: q
+
+  - id: init-c1
+    action: set_var
+    var_name: c1
+    var_value: {status: 0}
+
+  - id: init-c2
+    action: set_var
+    var_name: c2
+    var_value: {status: 0}
+
+  - id: init-hit
+    action: set_var
+    var_name: ioc
+    var_value: {status: 0, body: ""}
+
+  - id: control-acme
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/.well-known/acme-challenge/{{q.r}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c1
+
+  - id: control-pki
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/.well-known/pki-validation/{{q.r}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c2
+
+  - id: init-verdict
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: item
+      over:
+        - {dir: "/.well-known/acme-challenge/", file: "error_log", want: '^\[[0-9 :a-zA-Z-]+\] '}
+        - {dir: "/.well-known/acme-challenge/", file: "msg.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/acme-challenge/", file: "msges.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/acme-challenge/", file: "ssj.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/acme-challenge/", file: "messg.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/acme-challenge/", file: "sserv.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/acme-challenge/", file: "nba1.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/acme-challenge/", file: "mxr.pdf", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/acme-challenge/", file: "inst.htm", want: '(?is)^<html>.+<iframe src="[^"]+\.zip"'}
+        - {dir: "/.well-known/acme-challenge/", file: "thn.htm", want: '(?is)^<html>.+<iframe src="[^"]+\.zip"'}
+        - {dir: "/.well-known/acme-challenge/", file: "pik.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/acme-challenge/", file: "reso.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/acme-challenge/", file: "tehnikol.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/acme-challenge/", file: "stroi-industr.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/acme-challenge/", file: "gkpik.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/acme-challenge/", file: "major.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/acme-challenge/", file: "rolf.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/acme-challenge/", file: "pic.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/acme-challenge/", file: "kia.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/acme-challenge/", file: "stroi-invest.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "error_log", want: '^\[[0-9 :a-zA-Z-]+\] '}
+        - {dir: "/.well-known/pki-validation/", file: "msg.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/pki-validation/", file: "msges.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/pki-validation/", file: "ssj.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/pki-validation/", file: "messg.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/pki-validation/", file: "sserv.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/pki-validation/", file: "nba1.jpg", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/pki-validation/", file: "mxr.pdf", want: 'This program cannot be run in DOS mode'}
+        - {dir: "/.well-known/pki-validation/", file: "inst.htm", want: '(?is)^<html>.+<iframe src="[^"]+\.zip"'}
+        - {dir: "/.well-known/pki-validation/", file: "thn.htm", want: '(?is)^<html>.+<iframe src="[^"]+\.zip"'}
+        - {dir: "/.well-known/pki-validation/", file: "pik.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "reso.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "tehnikol.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "stroi-industr.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "gkpik.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "major.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "rolf.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "pic.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "kia.zip", want: '^PK\x03\x04'}
+        - {dir: "/.well-known/pki-validation/", file: "stroi-invest.zip", want: '^PK\x03\x04'}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}{{item.file}}"
+    condition: '(item.dir == "/.well-known/acme-challenge/" && c1.status > 0 && c1.status != 200 && c1.status < 500) || (item.dir == "/.well-known/pki-validation/" && c2.status > 0 && c2.status != 200 && c2.status < 500)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ioc
+
+  - id: verdict
+    action: script
+    condition: '(item.dir == "/.well-known/acme-challenge/" && c1.status > 0 && c1.status != 200 && c1.status < 500) || (item.dir == "/.well-known/pki-validation/" && c2.status > 0 && c2.status != 200 && c2.status < 500)'
+    code: |
+      let b = if type_of(ioc.body) == "string" { ioc.body } else { "" };
+      ioc.status == 200 && strlen(b) >= 4 && ereg(item.want, b)
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit == true"
+    on_match:
+      finding:
+        title: "Shade / Troldesh ransomware file {{item.file}} in {{item.dir}}"
+        description: "The web server answered 200 for {{item.dir}}{{item.file}} with content that matches the Shade / Troldesh ransomware delivery files (while a random name in the same folder was not answered with 200). The server hosts files used to spread the ransomware and is likely compromised."
+        remediation: "Treat the web server as compromised: remove the files, find and close the intrusion path, restore from a clean state and rotate credentials."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{item.dir}}{{item.file}} answered HTTP {{ioc.status}} with indicator content; control {{q.r}} was not a 200"
+      stop: true

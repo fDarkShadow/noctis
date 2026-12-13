@@ -1,0 +1,10 @@
+---
+- name: "beanshell-remote-shell-telnet — BeanShell remote server mode shell"
+  hosts: beanshell_remote_shell_telnet
+  gather_facts: false
+  vars:
+    cve_id: "beanshell-remote-shell-telnet"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/beanshell/beanshell-remote-shell-telnet.yaml"
+  roles:
+    - common_docker

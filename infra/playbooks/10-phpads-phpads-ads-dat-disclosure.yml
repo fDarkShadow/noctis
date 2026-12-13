@@ -1,0 +1,10 @@
+---
+- name: "phpads-ads-dat-disclosure — PHPads ads.dat credential file disclosure"
+  hosts: phpads_ads_dat_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "phpads-ads-dat-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpads/phpads-ads-dat-disclosure.yaml"
+  roles:
+    - common_docker

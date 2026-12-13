@@ -1,0 +1,10 @@
+---
+- name: "sicunet-access-controller-file-read — SICUNET Access Controller local file inclusion"
+  hosts: sicunet_access_controller_file_read
+  gather_facts: false
+  vars:
+    cve_id: "sicunet-access-controller-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sicunet-access-controller/sicunet-access-controller-file-read.yaml"
+  roles:
+    - common_docker

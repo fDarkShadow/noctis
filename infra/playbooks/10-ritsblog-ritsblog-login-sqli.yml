@@ -1,0 +1,10 @@
+---
+- name: "ritsblog-login-sqli — RitsBlog jobs.php login SQL injection"
+  hosts: ritsblog_login_sqli
+  gather_facts: false
+  vars:
+    cve_id: "ritsblog-login-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ritsblog/ritsblog-login-sqli.yaml"
+  roles:
+    - common_docker

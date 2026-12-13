@@ -1,0 +1,112 @@
+# BlindBlog <= 1.3.1 comment.php id SQL injection
+#
+# BlindBlog 1.3.1 (and probably earlier) puts the id parameter of comment.php into a SELECT of four columns inside
+# single quotes without escaping them, with no login. The second column is printed as the link text after "Author:".
+#
+# Detection (benign, read-only — no table is read): for /blog, /cbblog, /blindblog and the web root, require that
+# comment.php answers 200 and shows "Author:", then GET
+#   comment.php?id=-1' UNION ALL SELECT NULL,CONCAT(0x4e4f43544953,<a>*<b>,0x454e44),3,4 FROM cblog_users#
+# for two random 6-digit numbers: the product computed by the database ("NOCTIS<a*b>END") as the text of the
+# Author link proves the injection (QoD 97). The value of a constant multiplication cannot come from the request
+# itself, so a page that echoes the query is not reported.
+#
+# Improvement over the source NASL: it injects a fixed hex-encoded string ("SQL-Injection-Test") that a page
+# echoing the request could produce; the feed makes the database compute a random product. The vulnerability has
+# no CVE, so the feed has no cvss. The other flaws of the advisory are not tested.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/gb_blindblog_1_3_1.nasl (GPL-2.0-only).
+uid: 34bc1f41-57d3-4204-b21c-104a6a89778e
+name: "BlindBlog comment.php id SQL injection"
+description: |
+  Tests BlindBlog (1.3.1 and earlier) for the unauthenticated SQL injection in the id parameter of comment.php.
+  In /blog, /cbblog, /blindblog and the web root, the feed first requires comment.php to answer 200 with
+  "Author:", then sends a UNION SELECT of four columns whose second is the concatenation of a marker and the
+  product of two random numbers, and looks for the product computed by the database as the text of the Author
+  link. Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [blindblog, sqli, sql-injection, mysql, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=BlindBlog"
+  # OpenVAS/Greenbone NASL 2009/gb_blindblog_1_3_1.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen-proof
+    action: script
+    code: |
+      let a = rand_int(100000, 999999);
+      let b = rand_int(100000, 999999);
+      let c = "CONCAT(0x4e4f43544953," + a + "*" + b + ",0x454e44)";
+      #{ want: "NOCTIS" + (a * b) + "END",
+         expr: a + "*" + b,
+         union: "-1%27%20UNION%20ALL%20SELECT%20NULL," + c + ",3,4%20FROM%20cblog_users%23" }
+    store_as: sc
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: "/blog"}
+        - {dir: "/cbblog"}
+        - {dir: "/blindblog"}
+        - {dir: ""}
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: ""}
+
+  - id: gate-page
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/comment.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: gate
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/comment.php?id={{sc.union}}"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && gate.status == 200 && type_of(gate.body) == "string" && gate.body.contains("Author:")'
+    store_as: r
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let body = if type_of(r.body) == "string" { r.body } else { "" };
+      if ereg("(?s)Author:.*<a href[^>]*>" + sc.want + "</a>", body) { "union" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^union$"
+    on_match:
+      finding:
+        title: "BlindBlog comment.php id SQL injection"
+        description: "An unauthenticated request to comment.php with the id parameter set to a UNION SELECT of a multiplication of two random numbers returned the product computed by the database as the Author link text: the parameter reaches the SQL query unescaped, so an attacker can read the whole blog database, user password hashes included."
+        remediation: "Remove or update BlindBlog, or make comment.php cast id to an integer and escape it before building its queries."
+        confidence_delta: 0.67
+        qod: 97
+        evidence: "{{v.dir}}/comment.php?id=-1' UNION ALL SELECT NULL,CONCAT(0x4e4f43544953,{{sc.expr}},0x454e44),3,4 FROM cblog_users# returned the database-computed value {{sc.want}} as the Author link text"
+      stop: true

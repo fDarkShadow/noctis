@@ -1,0 +1,10 @@
+---
+- name: "tls-crime — HTTPS negotiates TLS compression or advertises SPDY (CRIME)"
+  hosts: tls_crime
+  gather_facts: false
+  vars:
+    cve_id: "tls-crime"
+    expected_cves: ["CVE-2012-4929", "CVE-2012-4930"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/tls-crime.yaml"
+  roles:
+    - common_docker

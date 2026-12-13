@@ -1,0 +1,10 @@
+---
+- name: "FLIR Systems camera /api/xml arbitrary file read"
+  hosts: flir_api_xml_file_read
+  gather_facts: false
+  vars:
+    cve_id: "api-xml-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/flir-cameras/api-xml-file-read.yaml"
+  roles:
+    - common_docker

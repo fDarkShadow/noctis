@@ -25,6 +25,11 @@ PLIGG_MODE:
   redirect_vuln — 1.0.2 login.php: logout redirects to any return URL.
   redirect_patched — 1.0.3 login.php: a foreign return URL becomes the site base.
   redirect_noform  — not Pligg: any page redirects to the return parameter, no login form.
+  xss_vuln      — 1.0.2 check_referrer(): vote.php with a parameter and a foreign Referer
+                  answers "Wrong Referrer '<Referer>'" with the header echoed raw (CVE-2009-4786).
+  xss_patched   — 1.0.3: the Referer goes through strip_tags first, so tags vanish.
+  xss_escaped   — vulnerable text, but the header is HTML-encoded.
+  xss_noform    — not Pligg: echoes the Referer raw on any page, no login form.
   tarpit        — not vulnerable; any request whose value contains "SLEEP(" is held
                   for the same 9 s (constant-delay WAF) — must stay clean.
 """
@@ -172,6 +177,20 @@ class Handler(BaseHTTPRequestHandler):
                         time.sleep(min(int(m.group(1)), 30))
                 return self._redirect("/group_story.php?id=%s" % gid, set_cookie)
             return self._send(200, "", headers=set_cookie)
+
+        if MODE.startswith("xss_"):
+            ref = self.headers.get("Referer")
+            if MODE == "xss_noform":
+                return self._send(200, "Wrong Referrer '%s'" % (ref or ""))
+            if path == "/login.php":
+                return self._send(200, LOGIN)
+            if path == "/vote.php" and get and ref and "pligg.example" not in ref:
+                if MODE == "xss_patched":
+                    ref = re.sub(r"<[^>]*>?", "", ref)
+                elif MODE == "xss_escaped":
+                    ref = ref.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                return self._send(200, "Wrong Referrer '%s'" % ref)
+            return self._send(404, "Not found", "text/plain")
 
         if path == "/login.php" and MODE.startswith("redirect_"):
             base = "/pligg/" if self.path.startswith("/pligg/") else "/"

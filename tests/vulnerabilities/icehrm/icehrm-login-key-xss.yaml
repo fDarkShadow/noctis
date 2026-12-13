@@ -1,0 +1,121 @@
+# IceHrm <= 7.1 — login.php "key" parameter reflected XSS (no CVE)
+#
+# app/login.php of IceHrm 7.1 and earlier prints the "key" query value inside an inline script of the login page
+# without encoding, so a value that closes the script element injects markup. No CVE is assigned to this part of the
+# multi-issue advisory.
+#
+# Detection (QoD 75), per install folder (web root, /iceHRM, /hrm):
+#   1. GET <dir>/app/login.php must answer 200 and hold ">IceHRM Login<".
+#   2. GET <dir>/app/login.php?key=';</script><script>noctis-<token></script> is sent verbatim over a raw socket (an
+#      HTTP client would percent-encode the angle brackets); the reply holds "</script><script>noctis-<token></script>"
+#      unescaped.
+#   3. Control: the same request to a path that cannot exist must NOT hold that markup, so catch-all pages that print
+#      the request are not reported. Read-only.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_icehrm_multiple_vuln.nasl (GPL-2.0-only), which sends an
+# alert(document.cookie) script. Improvement over the NVT: random inert token, echo-server control request.
+uid: a6a0dad9-62c3-4081-a83d-fc6f4c09b5fb
+name: "IceHrm login.php key parameter XSS"
+description: |
+  IceHrm 7.1 and earlier print the key parameter of app/login.php inside an inline script of the login page without
+  encoding, which allows cross-site scripting against users who follow a crafted link.
+
+  Under the web root and the common install folders, this check first requests app/login.php to recognise the
+  product, then requests it with a value that closes the script element and opens another one around a random token,
+  and reports the vulnerability when the reply contains that markup unescaped. A second request to a path that does
+  not exist must not contain it, so catch-all pages are not reported. The requests only read.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [icehrm, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# References: OpenVAS/Greenbone NASL 2014/gb_icehrm_multiple_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(5);
+      #{ tag: "</script><script>noctis-" + t + "</script>" }
+    store_as: q
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/iceHRM", "/hrm"]
+      var: adir
+
+  - id: init-probe
+    action: set_var
+    var_name: probe_resp
+    var_value: {connected: false, banner: null}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl_resp
+    var_value: {connected: false, banner: null}
+
+  - id: login-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/app/login.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ ok: page.status == 200 && stridx(b, ">IceHRM Login<") >= 0 }
+    store_as: fp
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "fp.ok"
+    send: "GET {{adir}}/app/login.php?key=';{{q.tag}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: probe_resp
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe_resp.banner) == "string" { probe_resp.banner } else { "" };
+      #{ hit: fp.ok && stridx(b, q.tag) >= 0 }
+    store_as: res
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "res.hit"
+    send: "GET {{adir}}/app/noctis-none/login.php?key=';{{q.tag}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl_resp
+
+  - id: verdict
+    action: script
+    code: |
+      let echoed = type_of(ctl_resp.banner) == "string" && stridx(ctl_resp.banner, q.tag) >= 0;
+      #{ ok: res.hit && !echoed && ctl_resp.connected }
+    store_as: final
+
+  - id: report
+    action: match
+    source: final.ok
+    pattern: "^true$"
+    condition: "final.ok"
+    on_match:
+      finding:
+        title: "IceHrm login.php key parameter XSS"
+        description: "login.php printed the key value with a script-closing tag sequence unescaped, while the same request to a path that does not exist did not, so the value is inserted into the page without encoding and an attacker can run script in a user's browser by luring them to a crafted link."
+        remediation: "Upgrade IceHrm to release 7.2 or later, which encodes the key parameter of app/login.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/app/login.php?key= with a script-closing tag sequence returned it unescaped; the same request to a path that does not exist did not"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "netis-router-no-auth — Netis router web interface without authentication"
+  hosts: netis_router
+  gather_facts: false
+  vars:
+    cve_id: "netis-router-no-auth"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netis/netis-router-no-auth.yaml"
+  roles:
+    - common_docker

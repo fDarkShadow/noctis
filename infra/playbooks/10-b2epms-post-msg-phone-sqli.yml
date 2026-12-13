@@ -1,0 +1,10 @@
+---
+- name: "b2ePMS post_msg.php phone_number SQL injection"
+  hosts: b2epms_post_msg_phone_sqli
+  gather_facts: false
+  vars:
+    cve_id: "post-msg-phone-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/b2epms/post-msg-phone-sqli.yaml"
+  roles:
+    - common_docker

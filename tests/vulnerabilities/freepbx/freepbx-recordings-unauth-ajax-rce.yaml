@@ -1,0 +1,91 @@
+# FreePBX 13/14 System Recordings module AJAX commands reachable without a login (SEC-2016-004, no CVE)
+#
+# The Recordings module of FreePBX 13 (13.0.12 - 13.0.26) declares its AJAX commands as not
+# requiring authentication. They include savebrowserrecording (uploads a file to the PBX temp
+# folder) and convert, whose codec / language parameters reach a shell command line, so an
+# unauthenticated user can run commands on the PBX.
+#
+# Detection (QoD 75), per install folder (web root, /freepbx):
+#   POST <dir>/admin/ajax.php with module=recordings&command=checkrecording, a Referer on the
+#   same host (the framework refuses requests without one) and the name of a recording that does
+#   not exist. checkrecording only looks the file up: the module answers JSON with finished and
+#   recording both false, so its handler ran without a session and nothing is written. A patched
+#   module answers 401 Not Authenticated. Neither the upload nor the injection is exercised.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_freepbx_sec_2016_004.nasl, exploit-db 40232
+# (GPL-2.0-only). Improvement over the NASL: no file is uploaded to the PBX, the check relies on
+# the handler's behaviour (no login) rather than on the upload's side effects.
+uid: 52e7156d-3f17-4416-a5cf-83fabd365239
+name: "FreePBX System Recordings AJAX commands without authentication"
+description: |
+  The System Recordings module of FreePBX 13 exposes its AJAX commands (including the file
+  upload and the codec conversion that builds a shell command) without authentication, so an
+  unauthenticated user can write files to the PBX and run commands on it.
+
+  This check posts the harmless checkrecording command for a random recording name to
+  admin/ajax.php (web root and /freepbx) with a same-host Referer, and reports the
+  vulnerability when the module answers with its JSON status for a missing recording, which
+  shows its handler ran without a login. Nothing is uploaded or written.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [freepbx, recordings, asterisk, rce, auth-bypass]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/exploits/40232"
+  # OpenVAS/Greenbone NASL 2016/gb_freepbx_sec_2016_004.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let p = "" + port;
+      let host = if p == "80" || p == "443" { target_host } else { target_host + ":" + p };
+      #{ ref: scheme + "://" + host, name: "noctis" + rand_hex(6) }
+    store_as: q
+
+  - id: init-save
+    action: set_var
+    var_name: save
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/freepbx"]
+      var: adir
+
+  - id: checkrec
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/admin/ajax.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      Referer: "{{q.ref}}{{adir}}/admin/config.php?display=recordings"
+    body: "module=recordings&command=checkrecording&filename={{q.name}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: save
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(save.body) == "string" { save.body } else { "" };
+      if save.status == 200 && ereg("\"finished\"\\s*:\\s*false", b) && ereg("\"recording\"\\s*:\\s*false", b) { "FREEPBXRECORDINGS" } else { "none" }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v
+    pattern: "^FREEPBXRECORDINGS$"
+    on_match:
+      finding:
+        title: "FreePBX System Recordings AJAX commands without authentication"
+        description: "The checkrecording command of the FreePBX System Recordings module ran without a login (it answered with the status of a missing recording). The same module exposes an upload and a conversion command that builds a shell command, so unauthenticated users can write files and run commands on the PBX."
+        remediation: "Update the Recordings module and the FreePBX framework to a release that requires authentication for its AJAX commands and sanitises file names and codecs, and restrict the administration interface to trusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{adir}}/admin/ajax.php module=recordings&command=checkrecording for a missing recording answered with its JSON status without a session"
+      stop: true

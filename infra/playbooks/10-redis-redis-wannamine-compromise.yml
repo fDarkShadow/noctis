@@ -1,0 +1,10 @@
+---
+- name: "redis-wannamine-compromise — Redis server compromised by the RedisWannaMine attack"
+  hosts: redis_wannamine_compromise
+  gather_facts: false
+  vars:
+    cve_id: "redis-wannamine-compromise"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/redis/redis-wannamine-compromise.yaml"
+  roles:
+    - common_docker

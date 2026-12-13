@@ -1,0 +1,94 @@
+# SWEET32: HTTPS service accepting 3DES (64-bit block) cipher suites.
+#
+# Ported from the "SSL/TLS: Report Vulnerable Cipher Suites for HTTPS" check
+# (2016/gb_https_only_weak_ciphers.nasl). Instead of replaying a cipher scan, the
+# feed sends one TLS ClientHello that offers ONLY 3DES suites and reads the
+# ServerHello: if the server selects one, it really negotiates a SWEET32 cipher.
+#
+# ClientHello (record version 3.1, client_version 3.3, no SNI): suites
+#   c012 ECDHE_RSA_3DES, c008 ECDHE_ECDSA_3DES, 0016 DHE_RSA_3DES,
+#   0013 DHE_DSS_3DES, 000a RSA_3DES; extensions supported_groups,
+#   ec_point_formats, signature_algorithms.
+# ServerHello offsets (byte -> hex offset = byte x 2): record type 0x16 (hex 0-1),
+#   handshake type 0x02 at byte 5 (hex 10-11), session-id length at byte 43
+#   (hex 86-87), selected cipher suite right after the session id.
+# A server that refuses answers with a handshake_failure alert (record type 0x15),
+# and an echo service reflects the ClientHello (handshake type 0x01): neither
+# matches, so neither is reported.
+uid: 4e6dcc86-d334-4b85-b2b4-caaab3f8246b
+name: "HTTPS accepts 3DES cipher suites (SWEET32)"
+description: |
+  Sends a single TLS ClientHello that offers only 3DES cipher suites to the
+  HTTPS port and reads the ServerHello. When the server selects one of them it
+  accepts a 64-bit block cipher, which makes long-lived sessions vulnerable to the
+  SWEET32 birthday attack (an attacker who captures about 32 GB of traffic in one
+  session can recover plaintext such as session cookies). A server that rejects
+  the hello with a handshake_failure alert, or that never offers 3DES, produces
+  no finding. Nothing is exchanged after the ServerHello.
+cves: [CVE-2016-2183, CVE-2016-6329, CVE-2020-12872]
+cvss: 7.5
+severity: high
+category: hardening
+confidence_base: 0.30
+tags: [tls, ssl, sweet32, 3des, cipher, crypto, hardening]
+services: [https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-2183"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2016-6329"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2020-12872"
+  - "https://sweet32.info/"
+
+steps:
+  # tls: false — we speak the TLS records ourselves on the raw socket.
+  - id: open
+    action: tcp_open
+    handle: tls3des
+    tls: false
+    timeout_secs: 5
+    store_as: conn
+
+  - id: hello
+    action: tcp_send
+    handle: tls3des
+    condition: "conn.connected == true"
+    send_hex: "16030100650100006103036e6f637469732d737765657433322d70726f62652d303132333435363738396100000ac012c00800160013000a0100002e000a000a0008001700180019001d000b00020100000d001600140601050104010201060305030403020308050804"
+    timeout_secs: 5
+    store_as: sh
+
+  - id: parse
+    action: script
+    condition: "conn.connected == true && sh.sent == true"
+    store_as: neg
+    code: |
+      let hex = if type_of(sh.response_hex) == "string" { tolower(sh.response_hex) } else { "" };
+      let ok = strlen(hex) >= 94 && substr(hex, 0, 1) == "16" && substr(hex, 2, 3) == "03" && substr(hex, 10, 11) == "02";
+      let sid = if ok { u8(substr(hex, 86, 87)) } else { 0 };
+      let off = (44 + sid) * 2;
+      let suite = if ok && strlen(hex) >= off + 4 { u16be(substr(hex, off, off + 3)) } else { 0 };
+      let name = if suite == 0xc012 { "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA" }
+        else if suite == 0xc008 { "TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA" }
+        else if suite == 0x0016 { "TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA" }
+        else if suite == 0x0013 { "TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA" }
+        else if suite == 0x000a { "TLS_RSA_WITH_3DES_EDE_CBC_SHA" }
+        else { "" };
+      #{ accepted: name != "", cipher: name }
+
+  - id: close
+    action: tcp_close
+    handle: tls3des
+
+  - id: check-3des
+    action: match
+    source: neg.accepted
+    pattern: "^true$"
+    condition: "neg.accepted == true"
+    on_match:
+      finding:
+        title: "HTTPS service accepts 3DES cipher suites (SWEET32)"
+        description: "The server answered a ClientHello offering only 3DES suites with a ServerHello selecting a 64-bit block cipher, so sessions using it are exposed to the SWEET32 birthday attack."
+        remediation: "Remove 3DES (DES-CBC3, *_3DES_EDE_CBC_*) from the TLS cipher list of the HTTPS service and keep AES-GCM / ChaCha20 suites only."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "ServerHello selected {{neg.cipher}}"

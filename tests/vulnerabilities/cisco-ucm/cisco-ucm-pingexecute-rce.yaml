@@ -1,0 +1,76 @@
+# Cisco Unified Communications Manager 9.x < 9.2, 10.x < 10.5.2, 11.x < 11.0.1 — unauthenticated pingExecute (no CVE)
+#
+# The pingExecute servlet of the Cisco Unified Communications Manager web interface runs the system ping utility
+# with request-supplied arguments without authentication and returns its output.
+#
+# Detection (QoD 75): per install folder (web root, /ccmadmin, /ccmservice), GET
+#   <dir>/pingExecute?hostname=127.0.0.1&interval=1.0&packetsize=12&count=1&secure=false
+# must return the ping output of the loopback address: "PING", "bytes of data", "bytes from", "icmp_seq" and "time="
+# together with 127.0.0.1. A single echo to the loopback address is sent; nothing leaves the device and nothing is
+# written. The original NVT pings 10.0.0.1 with a count of 1000; the loopback address and a count of 1 keep the probe
+# harmless and the output deterministic. A page that merely reflects the query string never holds "bytes from" and
+# "icmp_seq", so reflecting servers are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_cisco_unified_commu_manager_mult_vuln.nasl (GPL-2.0-only).
+uid: 62ecd4e5-3340-47a9-879a-9aa10b346247
+name: "Cisco Unified Communications Manager pingExecute unauthenticated command execution"
+description: |
+  Detects the unauthenticated pingExecute servlet of Cisco Unified Communications Manager (9.x before 9.2, 10.x before
+  10.5.2, 11.x before 11.0.1), which runs the system ping utility with attacker-supplied arguments and returns its
+  output.
+
+  The test requests pingExecute under the web root and the common application folders with a single ping to the
+  loopback address and reports the vulnerability when the reply holds the ping utility's output (the PING banner,
+  "bytes from", the ICMP sequence number and the round-trip time) for 127.0.0.1. The probe sends one packet to the
+  device itself and changes nothing.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [cisco, unified-communications-manager, cucm, command-execution, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# References: OpenVAS/Greenbone NASL 2015/gb_cisco_unified_commu_manager_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ping
+    action: set_var
+    var_name: ping
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/ccmadmin", "/ccmservice"]
+      var: adir
+
+  - id: ping
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/pingExecute?hostname=127.0.0.1&interval=1.0&packetsize=12&count=1&secure=false"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ping
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ping.body) == "string" { ping.body } else { "" };
+      if ping.status == 200 && stridx(b, "PING") >= 0 && stridx(b, "bytes of data") >= 0
+         && stridx(b, "bytes from") >= 0 && stridx(b, "icmp_seq") >= 0 && stridx(b, "time=") >= 0
+         && stridx(b, "127.0.0.1") >= 0 { "CUCMPINGEXEC" } else { "none" }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v
+    pattern: "^CUCMPINGEXEC$"
+    on_match:
+      finding:
+        title: "Cisco Unified Communications Manager pingExecute unauthenticated command execution"
+        description: "The pingExecute servlet ran the ping utility with request-supplied arguments without authentication and returned its output, so an attacker can make the server run commands of the ping utility and may inject further arguments."
+        remediation: "Upgrade Cisco Unified Communications Manager to 9.2, 10.5.2, 11.0.1 or later and restrict the administrative web interface to trusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/pingExecute with hostname=127.0.0.1 returned the ping output (bytes from, icmp_seq, time=)"
+      stop: true

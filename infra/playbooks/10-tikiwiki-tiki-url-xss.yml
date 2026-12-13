@@ -1,0 +1,10 @@
+---
+- name: "CVE-2011-4454 — Tiki Wiki PATH_INFO XSS"
+  hosts: cve_2011_4454
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2011-4454, CVE-2011-4455"
+    expected_cves: ["CVE-2011-4454", "CVE-2011-4455"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tikiwiki/tiki-url-xss.yaml"
+  roles:
+    - common_docker

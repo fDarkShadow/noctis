@@ -21,12 +21,50 @@ pub struct HttpResult {
     pub body: String,
     pub duration_ms: u64,
     pub url: String,
+    /// Protocol version of the reply: `"1.1"`, `"2"` (or `"1.0"`, `"0.9"`, `"3"`).
+    pub http_version: String,
+}
+
+/// Protocol version a step asks for (`http_version:`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum HttpVersion {
+    #[default]
+    Http11,
+    Http2,
+}
+
+impl HttpVersion {
+    /// Parse a step's `http_version:` (`None` = HTTP/1.1).
+    pub fn parse(s: Option<&str>) -> Result<Self> {
+        match s.map(str::trim) {
+            None | Some("1.1") => Ok(Self::Http11),
+            Some("2") => Ok(Self::Http2),
+            Some(other) => Err(NoctisError::StepError {
+                test: String::new(),
+                step: String::new(),
+                message: format!("invalid http_version: {other:?} (expected \"1.1\" or \"2\")"),
+            }),
+        }
+    }
+}
+
+fn version_label(v: reqwest::Version) -> String {
+    match v {
+        reqwest::Version::HTTP_09 => "0.9",
+        reqwest::Version::HTTP_10 => "1.0",
+        reqwest::Version::HTTP_11 => "1.1",
+        reqwest::Version::HTTP_2 => "2",
+        reqwest::Version::HTTP_3 => "3",
+        _ => "unknown",
+    }
+    .to_string()
 }
 
 pub struct HttpCheck {
     client: Client,
     follow_redirects: bool,
     tls_insecure: bool,
+    version: HttpVersion,
     timeout: Duration,
 }
 
@@ -34,24 +72,38 @@ pub struct HttpCheck {
 const MAX_REDIRECTS: usize = 10;
 
 impl HttpCheck {
-    pub fn new(follow_redirects: bool, tls_insecure: bool, timeout_secs: u64) -> Result<Self> {
+    pub fn new(
+        follow_redirects: bool,
+        tls_insecure: bool,
+        timeout_secs: u64,
+        version: HttpVersion,
+    ) -> Result<Self> {
         let redirect = if follow_redirects {
             Policy::limited(10)
         } else {
             Policy::none()
         };
 
-        let client = Client::builder()
+        let mut builder = Client::builder()
             .redirect(redirect)
             .timeout(Duration::from_secs(timeout_secs))
-            .danger_accept_invalid_certs(tls_insecure)
-            .build()
-            .map_err(NoctisError::Http)?;
+            .danger_accept_invalid_certs(tls_insecure);
+        if version == HttpVersion::Http2 {
+            // ALPN `h2` only over TLS, prior knowledge over cleartext: the
+            // exchange is HTTP/2 or it fails, never a silent HTTP/1.1 fallback.
+            builder = builder.http2_prior_knowledge();
+        } else {
+            // The `http2` feature would otherwise advertise ALPN h2 on every
+            // https step; a default step stays HTTP/1.1 as before.
+            builder = builder.http1_only();
+        }
+        let client = builder.build().map_err(NoctisError::Http)?;
 
         Ok(Self {
             client,
             follow_redirects,
             tls_insecure,
+            version,
             timeout: Duration::from_secs(timeout_secs),
         })
     }
@@ -97,6 +149,7 @@ impl HttpCheck {
                 if e.is_connect()
                     && !e.is_timeout()
                     && self.tls_insecure
+                    && self.version == HttpVersion::Http11
                     && url.starts_with("https://") =>
             {
                 match self.run_legacy(method, url, headers, body).await {
@@ -112,6 +165,7 @@ impl HttpCheck {
 
         let status = resp.status().as_u16();
         let url_final = resp.url().to_string();
+        let http_version = version_label(resp.version());
 
         let mut resp_headers = HashMap::new();
         for (k, v) in resp.headers() {
@@ -130,6 +184,7 @@ impl HttpCheck {
             body,
             duration_ms,
             url: url_final,
+            http_version,
         })
     }
 }
@@ -231,6 +286,7 @@ impl HttpCheck {
             body: String::from_utf8_lossy(&bytes).into_owned(),
             duration_ms,
             url: final_url.to_string(),
+            http_version: "1.1".to_string(),
         })
     }
 }
@@ -322,7 +378,7 @@ mod tests {
             sock.flush().await.unwrap();
         });
 
-        let check = HttpCheck::new(false, true, 10).unwrap();
+        let check = HttpCheck::new(false, true, 10, HttpVersion::Http11).unwrap();
         let res = check
             .run("GET", &format!("http://{addr}/"), &IndexMap::new(), None)
             .await
@@ -344,7 +400,7 @@ mod tests {
     async fn legacy_tls_server_is_queried() {
         for mode in [Mode::RsaKex, Mode::Tls10] {
             let port = spawn(mode).await;
-            let check = HttpCheck::new(true, true, 10).unwrap();
+            let check = HttpCheck::new(true, true, 10, HttpVersion::Http11).unwrap();
             let mut headers = IndexMap::new();
             headers.insert("X-Probe".to_string(), "1".to_string());
             let res = check
@@ -368,7 +424,7 @@ mod tests {
     #[tokio::test]
     async fn legacy_tls_redirects_are_followed() {
         let port = spawn(Mode::RsaKex).await;
-        let check = HttpCheck::new(true, true, 10).unwrap();
+        let check = HttpCheck::new(true, true, 10, HttpVersion::Http11).unwrap();
         let res = check
             .run(
                 "GET",
@@ -386,7 +442,7 @@ mod tests {
         );
         assert_eq!(res.url, format!("https://127.0.0.1:{port}/final"));
 
-        let check = HttpCheck::new(false, true, 10).unwrap();
+        let check = HttpCheck::new(false, true, 10, HttpVersion::Http11).unwrap();
         let res = check
             .run(
                 "GET",
@@ -404,7 +460,7 @@ mod tests {
     #[tokio::test]
     async fn legacy_retry_needs_tls_insecure() {
         let port = spawn(Mode::RsaKex).await;
-        let check = HttpCheck::new(true, false, 10).unwrap();
+        let check = HttpCheck::new(true, false, 10, HttpVersion::Http11).unwrap();
         let res = check
             .run(
                 "GET",
@@ -419,7 +475,7 @@ mod tests {
     #[tokio::test]
     async fn legacy_post_carries_the_body() {
         let port = spawn(Mode::RsaKex).await;
-        let check = HttpCheck::new(true, true, 10).unwrap();
+        let check = HttpCheck::new(true, true, 10, HttpVersion::Http11).unwrap();
         let res = check
             .run(
                 "POST",
@@ -457,7 +513,7 @@ mod tests {
     async fn legacy_redirect_to_other_origin_drops_credentials() {
         let port = spawn(Mode::RsaKex).await;
         let plain = echo_server().await;
-        let check = HttpCheck::new(true, true, 10).unwrap();
+        let check = HttpCheck::new(true, true, 10, HttpVersion::Http11).unwrap();
         let mut headers = IndexMap::new();
         headers.insert("Authorization".to_string(), "Basic c2VjcmV0".to_string());
         headers.insert("Cookie".to_string(), "sid=secret".to_string());
@@ -479,5 +535,106 @@ mod tests {
             assert!(!echoed.contains(gone), "{gone} kept: {echoed}");
         }
         assert_eq!(res.url, format!("http://127.0.0.1:{plain}/landed"));
+    }
+
+    /// A cleartext HTTP/2 server (prior knowledge) that echoes the request's
+    /// `range` header and the protocol version it saw.
+    async fn h2_server() -> std::net::SocketAddr {
+        use hyper::service::service_fn;
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            loop {
+                let (sock, _) = listener.accept().await.unwrap();
+                tokio::spawn(async move {
+                    let svc = service_fn(|req: hyper::Request<hyper::body::Incoming>| async move {
+                        let range = req
+                            .headers()
+                            .get("range")
+                            .and_then(|v| v.to_str().ok())
+                            .unwrap_or("-")
+                            .to_string();
+                        let body = format!("{:?}|{range}", req.version());
+                        Ok::<_, std::convert::Infallible>(hyper::Response::new(Full::new(
+                            Bytes::from(body),
+                        )))
+                    });
+                    let _ = hyper::server::conn::http2::Builder::new(
+                        hyper_util::rt::TokioExecutor::new(),
+                    )
+                    .serve_connection(TokioIo::new(sock), svc)
+                    .await;
+                });
+            }
+        });
+        addr
+    }
+
+    #[test]
+    fn http_version_parsing() {
+        assert_eq!(HttpVersion::parse(None).unwrap(), HttpVersion::Http11);
+        assert_eq!(
+            HttpVersion::parse(Some("1.1")).unwrap(),
+            HttpVersion::Http11
+        );
+        assert_eq!(HttpVersion::parse(Some("2")).unwrap(), HttpVersion::Http2);
+        assert!(HttpVersion::parse(Some("3")).is_err());
+        assert!(HttpVersion::parse(Some("2.0")).is_err());
+        assert!(HttpVersion::parse(Some("h2")).is_err());
+    }
+
+    #[tokio::test]
+    async fn http2_request_keeps_range_header_verbatim() {
+        let addr = h2_server().await;
+        let check = HttpCheck::new(false, true, 10, HttpVersion::Http2).unwrap();
+        let mut headers = IndexMap::new();
+        headers.insert("Range".to_string(), "bytes=0-,0-".to_string());
+        let res = check
+            .run("GET", &format!("http://{addr}/"), &headers, None)
+            .await
+            .unwrap();
+        assert_eq!(res.status, 200);
+        assert_eq!(res.http_version, "2");
+        assert_eq!(res.body, "HTTP/2.0|bytes=0-,0-");
+    }
+
+    /// An h2-only step against an HTTP/1.1 server fails instead of falling back.
+    #[tokio::test]
+    async fn http2_step_fails_against_http11_server() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let (mut sock, _) = listener.accept().await.unwrap();
+            let mut buf = [0u8; 1024];
+            let _ = sock.read(&mut buf).await;
+            let _ = sock
+                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok")
+                .await;
+        });
+        let check = HttpCheck::new(false, true, 5, HttpVersion::Http2).unwrap();
+        assert!(check
+            .run("GET", &format!("http://{addr}/"), &IndexMap::new(), None)
+            .await
+            .is_err());
+    }
+
+    #[tokio::test]
+    async fn default_step_reports_http_1_1() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let (mut sock, _) = listener.accept().await.unwrap();
+            let mut buf = [0u8; 1024];
+            let _ = sock.read(&mut buf).await;
+            let _ = sock
+                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok")
+                .await;
+        });
+        let check = HttpCheck::new(false, true, 5, HttpVersion::Http11).unwrap();
+        let res = check
+            .run("GET", &format!("http://{addr}/"), &IndexMap::new(), None)
+            .await
+            .unwrap();
+        assert_eq!(res.http_version, "1.1");
     }
 }

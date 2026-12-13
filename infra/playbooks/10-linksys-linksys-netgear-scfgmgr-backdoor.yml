@@ -1,0 +1,10 @@
+---
+- name: "linksys-netgear-scfgmgr-backdoor — scfgmgr backdoor on TCP 32764"
+  hosts: linksys_scfgmgr
+  gather_facts: false
+  vars:
+    cve_id: "linksys-netgear-scfgmgr-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/linksys/linksys-netgear-scfgmgr-backdoor.yaml"
+  roles:
+    - common_docker

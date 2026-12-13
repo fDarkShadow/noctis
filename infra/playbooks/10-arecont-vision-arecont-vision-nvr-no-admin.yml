@@ -1,0 +1,10 @@
+---
+- name: "arecont-vision-nvr-no-admin — Arecont Vision NVR without administrator password"
+  hosts: arecont_vision_nvr_no_admin
+  gather_facts: false
+  vars:
+    cve_id: "arecont-vision-nvr-no-admin"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/arecont-vision/arecont-vision-nvr-no-admin.yaml"
+  roles:
+    - common_docker

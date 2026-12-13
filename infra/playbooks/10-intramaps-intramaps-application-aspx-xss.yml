@@ -1,0 +1,10 @@
+---
+- name: "intramaps-application-aspx-xss — Intramaps Application.aspx XSS"
+  hosts: intramaps_application_xss
+  gather_facts: false
+  vars:
+    cve_id: "intramaps-application-aspx-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/intramaps/intramaps-application-aspx-xss.yaml"
+  roles:
+    - common_docker

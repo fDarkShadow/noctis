@@ -1,0 +1,10 @@
+---
+- name: "IceWarp WebMail /server/ phpinfo() disclosure (CVE-2011-3579, CVE-2011-3580)"
+  hosts: icewarp_webmail_info_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2011-3580"
+    expected_cves: ["CVE-2011-3579", "CVE-2011-3580"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/icewarp/webmail-info-disclosure.yaml"
+  roles:
+    - common_docker

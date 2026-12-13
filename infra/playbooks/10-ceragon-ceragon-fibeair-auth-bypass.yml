@@ -1,0 +1,10 @@
+---
+- name: "ceragon-fibeair-auth-bypass — Ceragon IP-10 web management authentication bypass"
+  hosts: ceragon_fibeair
+  gather_facts: false
+  vars:
+    cve_id: "ceragon-fibeair-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ceragon/ceragon-fibeair-auth-bypass.yaml"
+  roles:
+    - common_docker

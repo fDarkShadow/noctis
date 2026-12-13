@@ -1,0 +1,120 @@
+# Moodle 1.6 before 1.6.9, 1.7 before 1.7.7, 1.8 before 1.8.8 and 1.9 before 1.9.4 — forum CSRF,
+# course log / HTML block XSS and calendar export disclosure (CVE-2009-0499 .. CVE-2009-0502).
+#
+# Same footer release read as the other Moodle version feeds (lib/weblib.php, print_footer('home')):
+# 1.8/1.9 emit <a title="Moodle 1.9.3 (Build: 20081217)" href="http://moodle.org/">, 1.6/1.7 emit
+# <a title="moodle 1.7.2 (2006101002)" href="http://moodle.org/">. The flaws need a logged-in
+# session (forum post.php CSRF, log table XSS, block_html XSS) or have no vector in the advisory
+# (calendar export), so there is no harmless in-band trigger: the release is the only signal.
+# NVD publishes only CVSS v2 scores here (6.4, 4.3, 5.0, 4.3); the feed takes the highest (6.4,
+# CVE-2009-0499).
+#
+# Detection (QoD 70): front page of / and /moodle, footer release below the per-branch fix. A "+"
+# weekly build counts as the next patch level (1.9.3+ may already carry the 1.9.4 fixes and is
+# not reported).
+#
+# Ported from OpenVAS/Greenbone NVT `2009/gb_moodle_cms_mult_vuln.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.800240, GPL-2.0-only): version-only check, same fixed versions.
+# Differences: the release is read from the real footer instead of a kb item, an exact tuple
+# compare replaces version_in_range, "+" weekly builds are handled and a footer-anchored regex
+# rejects a page that merely says "Moodle 1.9.3" in its text.
+uid: 4176f644-6c22-4172-95a9-2cbd98f41504
+name: "Moodle < 1.6.9 / 1.7.7 / 1.8.8 / 1.9.4 multiple vulnerabilities"
+description: |
+  Moodle 1.6 before 1.6.9, 1.7 before 1.7.7, 1.8 before 1.8.8 and 1.9 before 1.9.4 contain several
+  flaws: a cross-site request forgery in the forum code that deletes posts through a crafted link
+  (post.php), cross-site scripting in the course log display and in HTML blocks, and a calendar
+  export weakness that discloses information and eases brute force attacks on accounts
+  (CVE-2009-0499, CVE-2009-0500, CVE-2009-0501, CVE-2009-0502). The flaws sit behind sessions or
+  unspecified vectors and have no harmless trigger, so this check reads the release instead.
+
+  Under the web root and /moodle, it fetches the site front page and reads the release from the
+  Moodle link in the page footer (title="Moodle 1.9.3 (Build: 20081217)"). It reports a release
+  older than 1.6.9, 1.7.7, 1.8.8 or 1.9.4 on its branch; a weekly build marked "+" counts as the
+  next patch level. A page that only mentions a Moodle version in its text, or a footer without a
+  version, is ignored.
+cves: [CVE-2009-0499, CVE-2009-0500, CVE-2009-0501, CVE-2009-0502]
+cvss: 6.4 # NVD publishes only CVSS v2 scores for these CVEs; highest is CVE-2009-0499
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [moodle, lms, php, xss, csrf, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-0499"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-0500"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-0501"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2009-0502"
+
+steps:
+  - id: init-ver
+    action: set_var
+    var_name: ver
+    var_value: ""
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {d: ""}
+        - {d: "/moodle"}
+
+  - id: home-page
+    action: http_request
+    method: GET
+    path: "{{v.d}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 5
+    condition: 'ver == ""'
+    store_as: home
+
+  # Footer: <a title="Moodle 1.9.3 (Build: 20081217)" href="http://moodle.org/"> (1.6/1.7: title="moodle 1.7.2 (2006101002)")
+  # → "X.Y.Z at <dir>/" when the release is vulnerable, "" when not or absent.
+  - id: read-release
+    action: script
+    condition: 'ver == ""'
+    code: |
+      let b = if type_of(home.body) == "string" { home.body } else { "" };
+      let m = eregmatch("<a title=\"[Mm]oodle ([0-9]+)\\.([0-9]+)(\\.([0-9]+))?(\\+)? \\((Build: )?[0-9]{8,10}\\)\" href=\"http://moodle\\.org/\"", b);
+      if m.len() < 3 || home.status != 200 { "" } else {
+        let major = int(m[1]);
+        let minor = int(m[2]);
+        let patch = if m.len() > 4 && m[4] != "" { int(m[4]) } else { 0 };
+        let plus = m.len() > 5 && m[5] == "+";
+        let eff = if plus { patch + 1 } else { patch };
+        let fixed = if minor == 6 { 9 } else if minor == 7 { 7 } else if minor == 8 { 8 } else if minor == 9 { 4 } else { 0 };
+        let rel = m[1] + "." + m[2] + (if m.len() > 4 && m[4] != "" { "." + m[4] } else { "" }) + (if plus { "+" } else { "" });
+        if major == 1 && fixed > 0 && eff < fixed { rel + " at " + v.d + "/" } else { "" }
+      }
+    store_as: ver
+
+  # One-pass loop group so the finding runs once, after the per-dir probes.
+  - id: end-probes
+    action: set_var
+    var_name: reported
+    var_value: true
+    loop:
+      var: once
+      over: ["once"]
+
+  - id: report-version
+    action: match
+    source: ver
+    pattern: "^[0-9]+\\.[0-9]+"
+    condition: 'ver != ""'
+    on_match:
+      finding:
+        title: "Moodle 1.6 before 1.6.9 / 1.7 before 1.7.7 / 1.8 before 1.8.8 / 1.9 before 1.9.4 multiple vulnerabilities (version)"
+        description: "The Moodle front page footer reports a release older than 1.6.9, 1.7.7, 1.8.8 or 1.9.4 on its branch. These releases have a forum post deletion request forgery flaw, cross-site scripting in the course log display and in HTML blocks, and a calendar export information disclosure that eases brute force attacks on accounts (CVE-2009-0499 to CVE-2009-0502)."
+        remediation: "Upgrade Moodle to 1.6.9, 1.7.7, 1.8.8, 1.9.4 or later; these branches are long out of support, so move to a maintained release."
+        cves: [CVE-2009-0499, CVE-2009-0500, CVE-2009-0501, CVE-2009-0502]
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "front page footer names moodle release {{ver}}"

@@ -1,0 +1,9 @@
+- name: "drupal-restws-passthru-rce — drupal"
+  hosts: drupal_restws_passthru_rce
+  gather_facts: false
+  vars:
+    cve_id: "drupal-restws-passthru-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/drupal/drupal-restws-passthru-rce.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "koha-help-pl-url-lfi — Koha help.pl url LFI"
+  hosts: koha_help_lfi
+  gather_facts: false
+  vars:
+    cve_id: "koha-help-pl-url-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/koha/koha-help-pl-url-lfi.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "Honeywell IP camera check.cgi local file inclusion"
+  hosts: honeywell_check_cgi_lfi
+  gather_facts: false
+  vars:
+    cve_id: "check-cgi-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/honeywell-ip-camera/check-cgi-lfi.yaml"
+  roles:
+    - common_docker

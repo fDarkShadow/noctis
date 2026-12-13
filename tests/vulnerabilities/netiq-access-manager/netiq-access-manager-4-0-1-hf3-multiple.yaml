@@ -1,0 +1,99 @@
+# NetIQ Access Manager before 4.0.1 HF3 — XXE, credential disclosure and CSRF
+# (CVE-2014-5214, CVE-2014-5215, CVE-2014-5217)
+#
+# These three flaws of the Access Manager 4.x advisory need an administrator session (XXE in
+# nps/servlet/webacc, service-account passwords in two administration JSPs) or a browser victim (CSRF on
+# fw.SetPassword), so they cannot be proven anonymously. All of them were fixed with 4.0.1 Hotfix 3, the build
+# that also encodes the error parameter of /nidp/jsp/x509err.jsp (CVE-2014-5216, owned by
+# netiq-access-manager/CVE-2014-5216.yaml). This feed fingerprints the vulnerable build with the same inert,
+# per-run token and the same control request (another parameter and token must not come back, so a server
+# that prints the request is not reported). QoD 70: a fingerprint of the vulnerable release.
+#
+# CVSS: NVD carries only CVSS v2 scores (4.0, 4.0, 6.8); the highest (CVE-2014-5217) is used.
+# Source: backlog issue for the three CVEs (the Greenbone NVT 2014/gb_netiq_access_manager_mult_vuln_12_14.nasl
+# only proves CVE-2014-5216).
+uid: 3bdd4399-4024-4e03-9215-744e45a70a60
+name: "NetIQ Access Manager before 4.0.1 HF3 XXE, credential disclosure and CSRF (CVE-2014-5214, CVE-2014-5215, CVE-2014-5217)"
+description: |
+  NetIQ Access Manager 4.x before 4.0.1 Hotfix 3 has an XML external entity flaw in the web access servlet,
+  discloses service-account passwords through two administration pages, and lacks CSRF protection on its
+  password change form. All three need an administrator session or a victim's browser, so the check identifies
+  the vulnerable build instead: it requests /nidp/jsp/x509err.jsp with an inert, per-run tag in the error
+  parameter and reports a finding when the tag comes back unencoded while a second token sent in another
+  parameter does not. Nothing is stored on the target.
+cves: [CVE-2014-5214, CVE-2014-5215, CVE-2014-5217]
+cvss: 6.8
+severity: medium
+confidence_base: 0.30
+category: exposure
+tags: [netiq, access-manager, nidp, xxe, csrf, fingerprint]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-5214"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-5215"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2014-5217"
+  - "https://seclists.org/fulldisclosure/2014/Dec/59"
+
+steps:
+  - id: mint
+    action: script
+    code: 'rand_hex(6)'
+    store_as: tok
+
+  - id: xss-probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /nidp/jsp/x509err.jsp?error=%3Cnoctis{{tok}}%3E HTTP/1.0\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: resp
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(resp.banner) == "string" { resp.banner } else { "" };
+      let ct = tolower(b);
+      stridx(ct, "content-type: text/html") >= 0 && stridx(b, "<noctis" + tok + ">") >= 0
+    store_as: reflected
+
+  # Control: same page, a parameter the application does not print, another token.
+  - id: mint-ctl
+    action: script
+    code: 'rand_hex(6)'
+    store_as: tok2
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {banner: null}
+
+  - id: ctl-probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /nidp/jsp/x509err.jsp?noctisctl=%3Cnoctis{{tok2}}%3E HTTP/1.0\r\nHost: {{target_host}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    condition: "reflected == true"
+    store_as: ctl
+
+  - id: ctl-check
+    action: script
+    code: |
+      let cb = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      reflected == true && stridx(cb, "HTTP/1.") == 0 && stridx(cb, "<noctis" + tok2 + ">") < 0
+    store_as: proven
+
+  - id: xss-match
+    action: match
+    source: resp.banner
+    pattern: "^HTTP/1\\.[01] 200[\\s\\S]*<noctis[0-9a-f]{12}>"
+    condition: "proven == true"
+    on_match:
+      finding:
+        title: "NetIQ Access Manager before 4.0.1 HF3: XXE, credential disclosure and CSRF (CVE-2014-5214, CVE-2014-5215, CVE-2014-5217)"
+        description: "The Identity Server returns the error parameter of /nidp/jsp/x509err.jsp unencoded, which identifies an Access Manager build before 4.0.1 HF3. Those builds also carry an authenticated XML external entity flaw, service-account password disclosure through two administration pages, and a CSRF on the password change form."
+        remediation: "Install NetIQ Access Manager 4.0.1 Hotfix 3 or later."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Release before 4.0.1 HF3 identified: the error parameter of x509err.jsp was returned unencoded (inert tag noctis{{tok}}): {{resp.banner}}"
+      stop: true

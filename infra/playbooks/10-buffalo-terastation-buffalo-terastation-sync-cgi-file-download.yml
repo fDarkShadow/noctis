@@ -1,0 +1,10 @@
+---
+- name: "Buffalo TeraStation sync.cgi arbitrary file download"
+  hosts: buffalo_terastation_file_download
+  gather_facts: false
+  vars:
+    cve_id: "buffalo-terastation-sync-cgi-file-download"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/buffalo-terastation/buffalo-terastation-sync-cgi-file-download.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,99 @@
+# LiveZilla mobile translation editor g_language parameter reflected cross-site scripting (CVE-2013-6224, CVE-2013-7002)
+#
+# The mobile translation editor of LiveZilla 5.1.0.0 (mobile/php/translation/index.php) prints the 'g_language' parameter into the page without HTML-encoding it, so an attacker can run script in the browser of a user who follows a crafted link (cross-site scripting).
+#
+# Detection (per candidate install dir: /livezilla, /LiveZilla, web root):
+#   QoD 75 — GET /mobile/php/translation/index.php?g_language=f'><img src=a onerror=void("MARK")>h with an inert random marker (MARK random per run)
+#   returns the tag unencoded, while the same query sent to a path that does not exist is not
+#   reflected (excludes echo servers). No finding when the tag is encoded, dropped, or the page is absent.
+#
+# Read-only: GET requests with a random inert marker, nothing is written.
+#
+# Ported from OpenVAS/Greenbone NVT `2013/gb_livezilla_language_param_xss_vuln.nasl` (OID 1.3.6.1.4.1.25623.1.0.803785, GPL-2.0-only).
+# Difference: the NASL submits an alert() payload; this feed uses an inert random marker and a control request.
+# CVSS: NVD carries only a CVSS v2 score for CVE-2013-6224, CVE-2013-7002.
+uid: 678c8db6-20c2-4e6d-8a1c-60468de8df29
+name: "LiveZilla mobile translation editor g_language parameter reflected cross-site scripting (CVE-2013-6224, CVE-2013-7002)"
+description: |
+  The mobile translation editor of LiveZilla 5.1.0.0 (mobile/php/translation/index.php) prints the 'g_language' parameter into the page without HTML-encoding it, so an attacker can run script in the browser of a user who follows a crafted link (cross-site scripting).
+
+  This check requests the page with a harmless HTML tag carrying a random marker in the
+  'g_language' parameter. The finding is reported when the tag comes back verbatim, unencoded,
+  and the same query sent to a non-existent page is not echoed back. Nothing is written to the target.
+cves: [CVE-2013-6224, CVE-2013-7002]
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2013-6224"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2013-7002"
+  # OpenVAS/Greenbone NASL 2013/gb_livezilla_language_param_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/livezilla", "/LiveZilla", ""]
+      var: cdir
+
+  - id: init-witness
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: mark
+    action: script
+    code: |
+      #{ mk: "NCT" + rand_hex(6) }
+    store_as: g
+
+  - id: reflect
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cdir}}/mobile/php/translation/index.php?g_language=f'><img src=a onerror=void(\"{{g.mk}}\")>h"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: prb
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cdir}}/mobile/php/translation/noctis-{{g.mk}}.php?g_language=f'><img src=a onerror=void(\"{{g.mk}}\")>h"
+    condition: "prb.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(prb.body) == "string" { prb.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      let t = "'><img src=a onerror=void(\"" + g.mk + "\")>";
+      #{ hit: prb.status == 200 && b.contains(t) && !w.contains(t) && b.contains("LiveZilla Mobile") && b.contains("Translation management") }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "LiveZilla mobile translation editor g_language parameter reflected cross-site scripting (CVE-2013-6224, CVE-2013-7002)"
+        description: "The g_language parameter was returned inside the page with its <img> tag unencoded, so an attacker can run script in the browser of a user who follows a crafted link."
+        remediation: "Upgrade LiveZilla past 5.1.0.0 to a release that encodes the 'g_language' parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{cdir}}/mobile/php/translation/index.php?g_language=f'><img src=a onerror=void(\"{{g.mk}}\")>h came back with the img tag unencoded"
+      stop: true

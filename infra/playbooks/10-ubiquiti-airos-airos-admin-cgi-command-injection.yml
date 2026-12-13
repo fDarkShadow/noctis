@@ -1,0 +1,10 @@
+---
+- name: "airos-admin-cgi-command-injection — Ubiquiti AirOS admin.cgi command execution"
+  hosts: airos_admin_cgi
+  gather_facts: false
+  vars:
+    cve_id: "airos-admin-cgi-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ubiquiti-airos/airos-admin-cgi-command-injection.yaml"
+  roles:
+    - common_docker

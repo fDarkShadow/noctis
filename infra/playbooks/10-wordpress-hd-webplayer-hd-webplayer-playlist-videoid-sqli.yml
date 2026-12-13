@@ -1,0 +1,10 @@
+---
+- name: "hd-webplayer-playlist-videoid-sqli — WordPress HD Webplayer playlist.php videoid SQL injection"
+  hosts: hdwp_sqli
+  gather_facts: false
+  vars:
+    cve_id: "hd-webplayer-playlist-videoid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml"
+  roles:
+    - common_docker

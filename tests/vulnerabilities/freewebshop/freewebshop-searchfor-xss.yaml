@@ -1,0 +1,116 @@
+# FreeWebshop - reflected cross-site scripting in index.php (page=browse, searchfor parameter) - BID 55567
+#
+# The browse page of FreeWebshop 2.2.9 and earlier writes the searchfor parameter into its result page without
+# escaping it.
+#
+# Detection (QoD 75, read-only): under the web root, /shop and /freewebshop, index.php must answer 200 and look
+# like FreeWebshop ("FreeWebshop" in the page); then
+# GET <dir>/index.php?page=browse&searchfor=<script>alert(/noctis<random>/)</script>
+# must return 200 with the script tag reflected unescaped, and the same tag sent in an unrelated parameter must
+# NOT come back (so a page that echoes the whole query string is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_freewebshop_55567.nasl (GPL-2.0-only).
+# The SQL injection also mentioned for this product is not covered: the source only sends the XSS request.
+uid: faea826a-6809-4caa-8386-8108a4d1caea
+name: "FreeWebshop index.php searchfor reflected cross-site scripting"
+description: |
+  The browse page of FreeWebshop reflects its searchfor parameter into the result page without escaping it,
+  which allows cross-site scripting.
+
+  This check looks for the shop under the web root, /shop and /freewebshop (index.php answering 200 with the
+  FreeWebshop name), then sends a browse request whose search term is a script tag carrying a random marker. The
+  issue is reported when the reply is HTTP 200 and returns that script tag unescaped, while the same tag in an
+  unrelated parameter is not returned. Nothing is written to the target.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [freewebshop, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2012/gb_freewebshop_55567.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/55567"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert(/" + m + "/)</script>" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/shop", "/freewebshop"]
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: index-page
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: gate
+    action: script
+    store_as: g
+    code: |
+      #{ ok: page.status == 200 && type_of(page.body) == "string" && stridx(page.body, "FreeWebshop") >= 0 }
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?page=browse&searchfor={{sc.tag}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "g.ok"
+    store_as: resp
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?page=browse&noctis_ctl={{sc.tag}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "g.ok"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: g.ok && resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && ctl.status != 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.tag) >= 0) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "FreeWebshop index.php searchfor reflected cross-site scripting"
+        description: "A browse request to FreeWebshop index.php with a script tag in the searchfor parameter returned the tag unescaped, while the same tag in an unrelated parameter was not returned: the shop reflects the search term and is open to cross-site scripting."
+        remediation: "Escape the searchfor parameter in the browse page, update FreeWebshop, or replace the application with a maintained one."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?page=browse&searchfor=<script>alert(/marker/)</script> reflected the script tag unescaped; the same tag in an unrelated parameter was not reflected"
+      stop: true

@@ -1,0 +1,116 @@
+# WiseGiga NAS — default "guest" account accepted by the web login
+#
+# The web interface of WiseGiga NAS devices ships a built-in "guest" account with a fixed password.
+# Posting it to /webfolder/login_check.php returns a small script page that redirects to main.php and
+# sets the PASSWORD and org_name session cookies.
+#
+# Detection (read-only, only a login attempt): POST the default guest login, then a control login with a
+# random account name and password. The finding needs the redirect to main.php plus BOTH cookies for the
+# default login and none of that for the control, so a server that answers every login the same way is
+# not reported (fail-closed: no control reply, no finding). The cookies are read from the raw reply
+# because the HTTP client keeps only the last Set-Cookie header. QoD 70.
+#
+# Source: OpenVAS/Greenbone NVT 2017/gb_wisegiga_nas_multiple_vuln.nasl (GPL-2.0-only).
+uid: c61a37e1-b965-4d9c-9382-d8d776d54845
+name: "WiseGiga NAS default guest account"
+description: |
+  WiseGiga NAS devices accept a built-in guest account with a fixed password on their web login, which
+  gives anyone on the network access to the device's file manager.
+
+  The test posts the default guest login to /webfolder/login_check.php and reports the finding when the
+  reply redirects to main.php and sets both the PASSWORD and org_name session cookies. A control login
+  with a random account name and password must not produce that reply, so a server that accepts any
+  login is not reported. The password is a fixed vendor default and is not repeated in the evidence.
+cves: []
+severity: critical
+category: default-credentials
+confidence_base: 0.30
+tags: [wisegiga, nas, default-credentials, guest]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.wisegiga.com/"
+  # OpenVAS/Greenbone NASL 2017/gb_wisegiga_nas_multiple_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: login
+    action: tcp_connect
+    port: "{{port}}"
+    send: "POST /webfolder/login_check.php HTTP/1.0\r\nHost: {{target_host}}\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 69\r\n\r\nid=guest&passwd=guest09%23%24&remember_check=0&sel_lang=en: undefined"
+    store_as: login
+
+  - id: login-ok
+    action: match
+    source: login.banner
+    condition: "login.connected"
+    pattern: "(?s)^HTTP/1\\.[01] 200.*<script language=\"JavaScript\">.*location\\.href='main\\.php';"
+    store_as: login_m
+
+  - id: login-cookie-pw
+    action: match
+    source: login.banner
+    condition: "login.connected && login_m.matched"
+    pattern: "Set-Cookie: PASSWORD=guest"
+    store_as: pw_m
+
+  - id: login-cookie-org
+    action: match
+    source: login.banner
+    condition: "login.connected && login_m.matched && pw_m.matched"
+    pattern: "Set-Cookie: org_name=guest"
+    store_as: org_m
+
+  # Control: random account and password — must NOT get the same reply.
+  - id: control-name
+    action: script
+    code: |
+      "noctis" + substr(oob_token, 0, 7)
+    condition: "login.connected && login_m.matched && pw_m.matched && org_m.matched"
+    store_as: ctrl_name
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "POST /webfolder/login_check.php HTTP/1.0\r\nHost: {{target_host}}\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 69\r\n\r\nid={{ctrl_name}}&passwd={{ctrl_name}}x&remember_check=0&sel_lang=en"
+    condition: "login.connected && login_m.matched && pw_m.matched && org_m.matched"
+    store_as: ctrl
+
+  - id: control-same
+    action: match
+    source: ctrl.banner
+    pattern: "Set-Cookie: PASSWORD=|location\\.href='main\\.php';"
+    condition: "ctrl.connected"
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: report
+    action: match
+    source: login.banner
+    pattern: "Set-Cookie: org_name=guest"
+    condition: "login.connected && login_m.matched && pw_m.matched && org_m.matched && ctrl.connected && ctrl_hit == false"
+    on_match:
+      finding:
+        title: "WiseGiga NAS default guest account accepted"
+        description: "The default guest account of the WiseGiga NAS web login was accepted: the login reply redirected to main.php and set the PASSWORD and org_name session cookies, while a login with a random account was not accepted."
+        remediation: "Change or disable the built-in guest account and do not expose the NAS web interface to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST /webfolder/login_check.php with the default guest login returned a redirect to main.php and the PASSWORD / org_name cookies; control login with a random account did not"
+      stop: true

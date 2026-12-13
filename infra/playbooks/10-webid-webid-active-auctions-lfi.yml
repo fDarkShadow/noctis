@@ -1,0 +1,10 @@
+---
+- name: "webid-active-auctions-lfi — WeBid active_auctions.php lan local file inclusion"
+  hosts: webid_active_auctions_lfi
+  gather_facts: false
+  vars:
+    cve_id: "webid-active-auctions-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webid/webid-active-auctions-lfi.yaml"
+  roles:
+    - common_docker

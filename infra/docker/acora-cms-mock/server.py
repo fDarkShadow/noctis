@@ -11,11 +11,17 @@ Environment:
                  query value raw (no Acora banner); every .aspx page also
                  redirects any l=http... URL (generic redirector)
 
+ACORA_COOKIE=1 (CVE-2013-4724): the login page also sets ASPSESSIONID... (HttpOnly only in patched mode) and lang (always HttpOnly).
+
 track.aspx (CVE-2013-4723 open redirect, CVE-2013-4728 path disclosure; the
 CVE records give no source, the error wording is reconstructed):
   vuln:    l=http... -> 302 to that URL; l=.. -> 500 "Could not find a part of
            the path 'C:\\Inetpub\\wwwroot\\cm3\\tracking\\..'"
   patched: only site-relative redirects; l=.. -> 400 without a path
+
+Admin/top.aspx (CVE-2013-4727; the CVE record gives no reply, the page is reconstructed):
+  vuln:    200 with the administration top frame, no session needed
+  patched: 302 to Admin/login/default.asp
 """
 import html
 import os
@@ -26,6 +32,10 @@ from mocklib import serve
 MODE = os.environ.get("ACORA_MODE", "patched")
 DIR = os.environ.get("ACORA_DIR", "").rstrip("/")
 PAGE = os.environ.get("ACORA_PAGE", "default")
+# CVE-2013-4724: 1 = the login page sets a session cookie plus a second cookie; vuln omits HttpOnly on the session cookie
+COOKIE = os.environ.get("ACORA_COOKIE", "") == "1"
+# CVE-2013-4726: 1 + patched = the login form carries a hidden anti-forgery token field
+TOKEN = os.environ.get("ACORA_TOKEN", "") == "1" and os.environ.get("ACORA_MODE", "patched") != "vuln"
 
 
 def login_page(user):
@@ -33,8 +43,8 @@ def login_page(user):
     return ('<html><head><title>Acora CMS</title></head><body>'
             '<div class="hdr">Welcome to the Acora CMS web-based administration</div>'
             '<div class="msg">Login failed for %s</div>'
-            '<form method="post"><input name="username"><input type="password" name="password"></form>'
-            '<p>&copy; cm3 Acora CMS</p></body></html>' % val)
+            '<form method="post">%s<input name="username"><input type="password" name="password"></form>'
+            '<p>&copy; cm3 Acora CMS</p></body></html>' % (val, '<input type="hidden" name="csrf_token" value="a1b2c3">' if TOKEN else ''))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -49,6 +59,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         for k, v in (extra or {}).items():
             self.send_header(k, v)
+        for v in getattr(self, "_cookies", []):
+            self.send_header("Set-Cookie", v)
         self.end_headers()
         self.wfile.write(body)
 
@@ -83,10 +95,20 @@ class Handler(BaseHTTPRequestHandler):
         if PAGE != "reflector" and u.path.lower() == DIR.lower() + "/track.aspx":
             self._track(link)
             return
+        if PAGE != "reflector" and u.path.lower() == DIR.lower() + "/admin/top.aspx":
+            if MODE == "vuln":
+                self._send(200, "<html><body><div class=\"top\">Acora CMS administration - site: example, "
+                           "user: admin, build 6.0.6/1a</div></body></html>")
+            else:
+                self._send(302, "", extra={"Location": DIR + "/Admin/login/default.asp"})
+            return
         if u.path == DIR + "/Admin/login/default.asp":
             if PAGE == "reflector":
                 self._send(200, "<html><head><title>Echo</title></head><body>%s</body></html>" % user)
             else:
+                if COOKIE:
+                    flag = "" if MODE == "vuln" else "; HttpOnly"
+                    self._cookies = ["ASPSESSIONIDAQRQTDCC=ABCDEFGHIJKLMNOP; path=/" + flag, "lang=en; path=/; HttpOnly"]
                 self._send(200, login_page(user))
         else:
             self._send(404, "<html><body><h1>Not Found</h1></body></html>")

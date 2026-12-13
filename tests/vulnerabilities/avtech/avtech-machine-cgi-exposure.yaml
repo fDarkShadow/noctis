@@ -1,0 +1,98 @@
+# AVTECH IP cameras / NVRs / DVRs — Machine.cgi device information disclosure without login (no CVE)
+#
+# The web server of AVTECH devices serves /cgi-bin/nobody/Machine.cgi ("nobody" is the unauthenticated area) and
+# answers action=get_capability with the device capability list: firmware version, MAC address, product type and
+# media formats, without a session. The flaw family was used by the Reaper IoT botnet.
+#
+# Detection (QoD 70): GET /cgi-bin/nobody/Machine.cgi?action=get_capability must answer 200 with "Firmware.Version="
+# and one of "MACAddress=", "Product.Type=", "Audio.DownloadFormat=". Control: the same query on a script name that
+# cannot exist must not return the capability text, so catch-all servers are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_avtech_devices_mult_vuln.nasl (GPL-2.0-only). Improvement over the NVT:
+# status check and nonexistent-script control; only the firmware version is kept as evidence.
+uid: 7a30c5e2-91d4-4b86-8f1a-d62e0b4a95c7
+name: "AVTECH device capability disclosure through Machine.cgi"
+description: |
+  AVTECH IP cameras, network video recorders and DVRs serve Machine.cgi from an area that needs no login and return
+  the device capability list, including the firmware version and MAC address, to anyone who asks. The flaw helps
+  attackers pick the right exploit for the firmware and was used by the Reaper botnet.
+
+  This check requests /cgi-bin/nobody/Machine.cgi?action=get_capability and reports the device when the reply holds
+  the firmware version and one more capability field. The same query on a script that cannot exist must not return
+  that text, so servers that answer every request are not reported.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [avtech, camera, dvr, nvr, information-disclosure, reaper]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "Noctis" + rand_hex(6) + ".cgi" }
+    store_as: g
+
+  - id: init-cap
+    action: set_var
+    var_name: cap
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: capability
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/nobody/Machine.cgi?action=get_capability"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: cap
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(cap.body) == "string" { cap.body } else { "" };
+      let fw = eregmatch("Firmware[.]Version=([^\r\n]*)", b);
+      #{ ok: cap.status == 200 && fw.len() > 1 && (stridx(b, "MACAddress=") >= 0 || stridx(b, "Product.Type=") >= 0 || stridx(b, "Audio.DownloadFormat=") >= 0), fw: if fw.len() > 1 { fw[1] } else { "" } }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "m.ok"
+    path: "/cgi-bin/nobody/{{g.ctl}}?action=get_capability"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "Firmware.Version=") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "AVTECH device capability disclosure through Machine.cgi"
+        description: "The device answered /cgi-bin/nobody/Machine.cgi?action=get_capability without a login with its capability list including the firmware version, while the same query on a script that does not exist returned nothing of the kind."
+        remediation: "Update the firmware to the latest release from AVTECH, do not expose the device to the internet and block /cgi-bin/nobody/ at a reverse proxy."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /cgi-bin/nobody/Machine.cgi?action=get_capability returned Firmware.Version={{m.fw}} without authentication"
+      stop: true

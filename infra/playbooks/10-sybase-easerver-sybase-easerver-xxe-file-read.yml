@@ -1,0 +1,9 @@
+- name: "sybase-easerver-xxe-file-read — sybase-easerver"
+  hosts: sybase_easerver_xxe_file_read
+  gather_facts: false
+  vars:
+    cve_id: "sybase-easerver-xxe-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sybase-easerver/sybase-easerver-xxe-file-read.yaml"
+  roles:
+    - common_docker

@@ -89,12 +89,12 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 
 | Action | Purpose |
 |--------|---------|
-| `http_request` | HTTP/HTTPS request; result: `resp.status`, `resp.body`, `resp.headers` |
+| `http_request` | HTTP/HTTPS request; result: `resp.status`, `resp.body`, `resp.headers`, `resp.http_version`; `http_version: "2"` forces HTTP/2 (ALPN `h2`, header values sent verbatim) |
 | `tcp_connect` | Raw TCP connect + banner grab; result: `resp.banner` |
 | `tcp_dialogue` | Multi-line TCP exchange (text) **or** a binary `send_hex` frame; result: `resp.transcript`, `resp.response_hex` |
-| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_send` result: `resp.responded`, `resp.response_hex` |
+| `tcp_open` / `tcp_send` / `tcp_close` | Persistent TCP/TLS socket kept across steps (`handle:`) — for challenge–response protocols where a frame is computed from an earlier reply; `reserved_source_port: true` connects from a port in 512–1023 (rsh/rlogin; needs root or `CAP_NET_BIND_SERVICE`, else an ephemeral port, see `resp.local_port`); `tcp_open` also stores `resp.local_ip` (the source address the target sees); `tcp_send` result: `resp.responded`, `resp.response_hex` |
 | `tcp_starttls` | Upgrades an open `tcp_open` cleartext socket to TLS in place (STARTTLS / mid-stream TLS); later `tcp_send` steps on the handle go over TLS; result: `resp.upgraded`, `resp.protocol_version`, `resp.cipher_suite`, `resp.cert_subject`, `resp.error` |
-| `tcp_syn` | TCP SYN probe (port state) |
+| `tcp_syn` | TCP SYN probe (port state, reply TCP options as `options_hex`, optional `window:`) |
 | `udp_probe` | UDP datagram probe; result: `resp.response`, `resp.response_hex` |
 | `tls_check` | TLS version, cipher, certificate inspection |
 | `ssh_check` | SSH banner + auth methods |
@@ -107,7 +107,7 @@ Feeds in `general/` use only `exposure`, `hardening` or `default-credentials`.
 | `sleep` | Pause between steps (`duration_ms`) |
 
 Expression helpers available in `match`/`script` include string/regex/byte functions, crypto
-(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex` over hex-encoded raw bytes, `base64_*`), binary `pack`/`unpack`, and `rand_*`.
+(`md5`, `sha256`, `hmac_sha256`, `hmac_sha1_hex`, `md5_hex`, `sha1_hex`, `rc4_hex`, `rsa_public_le_hex`, `rsa_pkcs1_encrypt_hex`, `aes128_cbc_encrypt_hex`, `tls12_prf_hex` over hex-encoded raw bytes, `base64_*`), binary `pack`/`unpack`, and `rand_*`.
 
 {: .note }
 > In `condition:` and `script` code, read a stored result with dot notation —

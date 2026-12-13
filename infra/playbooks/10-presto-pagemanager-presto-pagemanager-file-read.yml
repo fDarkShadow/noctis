@@ -1,0 +1,10 @@
+---
+- name: "presto-pagemanager-file-read — Presto! PageManager file service directory traversal"
+  hosts: presto_pagemanager_file_read
+  gather_facts: false
+  vars:
+    cve_id: "presto-pagemanager-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/presto-pagemanager/presto-pagemanager-file-read.yaml"
+  roles:
+    - common_docker

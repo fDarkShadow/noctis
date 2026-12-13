@@ -1,0 +1,10 @@
+---
+- name: "CVE-2010-4348/4349/4350 — MantisBT admin/upgrade_unattended.php db_type file inclusion"
+  hosts: mantis_db_type
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2010-4350"
+    expected_cves: ["CVE-2010-4348", "CVE-2010-4349", "CVE-2010-4350"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mantisbt/upgrade-unattended-db-type.yaml"
+  roles:
+    - common_docker

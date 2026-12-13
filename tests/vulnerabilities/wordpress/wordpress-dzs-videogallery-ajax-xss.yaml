@@ -1,0 +1,94 @@
+# WordPress DZS Videogallery plugin <= 8.60 — ajax.php type reflected XSS (no CVE)
+#
+# wp-content/plugins/dzs-videogallery/ajax.php prints the type query value into the page without encoding, so a value
+# that closes the attribute and opens a script element injects markup. Detection (QoD 75), per WordPress folder (web
+# root, /wordpress, /wp):
+#   1. GET <dir>/wp-content/plugins/dzs-videogallery/ajax.php?height=&source=&type=7934f"><script>noctis-<token></script>99085&width=
+#      is sent verbatim over a raw socket (an HTTP client would percent-encode the angle brackets). The reply must name
+#      "dzs-videogallery" and hold "<script>noctis-<token></script>" unescaped.
+#   2. Control: the same query on a plugin folder that cannot exist must NOT hold that markup, so catch-all servers that
+#      print the request are not reported. Read-only.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_wordpress_dzs_video_gallery_mult_vuln.nasl (GPL-2.0-only), which sends an
+# alert(document.cookie) script. Improvement over the NVT: random inert token, echo-server control request.
+uid: 6b2d9e47-c1f0-4a83-a5d7-8e3f1b7c0924
+name: "WordPress DZS Videogallery ajax.php type XSS"
+description: |
+  The DZS Videogallery plugin for WordPress, version 8.60 and earlier, prints the type parameter of its ajax.php script
+  into the page without encoding it, which allows cross-site scripting against users who follow a crafted link.
+
+  Under the web root and the common WordPress folders, this check requests the script with a value that closes the
+  attribute and opens a script element around a random token, and reports the vulnerability when the reply names the
+  plugin and contains that markup unescaped. A second request to a plugin folder that does not exist must not contain
+  it, so catch-all pages are not reported. The requests only read.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, dzs-videogallery, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(5);
+      #{ tag: "<script>noctis-" + t + "</script>" }
+    store_as: q
+
+  - id: init-probe
+    action: set_var
+    var_name: probe_resp
+    var_value: {connected: false, banner: null}
+    loop:
+      over: ["", "/wordpress", "/wp"]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl_resp
+    var_value: {connected: false, banner: null}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{adir}}/wp-content/plugins/dzs-videogallery/ajax.php?height=&source=&type=7934f\"><{{q.tag}}99085&width= HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: probe_resp
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe_resp.banner) == "string" { probe_resp.banner } else { "" };
+      #{ hit: ereg("^HTTP/1[.][01] 200", b) && stridx(b, "dzs-videogallery") >= 0 && stridx(b, q.tag) >= 0 }
+    store_as: res
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "res.hit"
+    send: "GET {{adir}}/wp-content/plugins/noctis-none/ajax.php?height=&source=&type=7934f\"><{{q.tag}}99085&width= HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl_resp
+
+  - id: verdict
+    action: script
+    code: |
+      let echoed = type_of(ctl_resp.banner) == "string" && stridx(ctl_resp.banner, q.tag) >= 0;
+      #{ ok: res.hit && !echoed && ctl_resp.connected }
+    store_as: final
+
+  - id: report
+    action: match
+    source: final.ok
+    pattern: "^true$"
+    condition: "final.ok"
+    on_match:
+      finding:
+        title: "WordPress DZS Videogallery ajax.php type XSS"
+        description: "ajax.php of the DZS Videogallery plugin printed the type value with a closing quote and script tag unescaped, while the same request to a plugin folder that does not exist did not, so the value is inserted into the page without encoding and an attacker can run script in a user's browser by luring them to a crafted link."
+        remediation: "Update the DZS Videogallery plugin to a release later than 8.60 or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/wp-content/plugins/dzs-videogallery/ajax.php with type holding a script tag returned the tag unescaped; the same request to a plugin folder that does not exist did not"
+      stop: true

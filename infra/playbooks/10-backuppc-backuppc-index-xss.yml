@@ -1,0 +1,10 @@
+---
+- name: "CVE-2011-3361 — BackupPC index.cgi XSS"
+  hosts: backuppc_index_xss
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2011-3361 (and related)"
+    expected_cves: ["CVE-2011-3361", "CVE-2011-4923", "CVE-2011-5081"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/backuppc/backuppc-index-xss.yaml"
+  roles:
+    - common_docker

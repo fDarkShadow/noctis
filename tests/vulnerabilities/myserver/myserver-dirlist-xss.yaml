@@ -1,0 +1,120 @@
+# MyServer 0.4.3 / 0.7 — directory listing (CVE-2005-1658) and cross-site
+# scripting (CVE-2005-1659) on the "/.../" listing path, which echoes the
+# request path into the generated page without encoding it.
+#
+# Proof: the home page is identified by its "<title>MyServer</title>", then
+# "/.../.../"onmouseover="<script>NOCTISXSS</script>"" is requested over a raw
+# socket (the quote and angle brackets must reach the server unencoded) and the
+# marker script tag must come back verbatim. The marker is inert: nothing runs
+# in this check, the reply is only read.
+#
+# Ported from OpenVAS/Greenbone NVT `pre2008/myserver_dir_list_and_xss.nasl`
+# (OID 1.3.6.1.4.1.25623.1.0.18218, GPL-2.0-only).
+# Differences from the NASL:
+#   - the raw request keeps the payload unencoded (no client-side rewriting);
+#   - a control request outside "/.../" with another marker rules out a site
+#     that reflects every path (the NASL's generic-XSS skip, made per-target);
+#   - the reflected marker is a unique string rather than "foo".
+#
+# CVSS: NVD carries only CVSS v2 for these CVEs (5.0 as in the tracking issue).
+uid: 5f8f36b3-0718-4f77-9e24-7569be352114
+name: "MyServer directory listing path cross-site scripting (CVE-2005-1658, CVE-2005-1659)"
+description: |
+  MyServer builds a directory listing for request paths that contain "/.../"
+  and writes the requested path into the page without encoding it, so markup
+  in the path is returned to the browser as is (cross-site scripting).
+
+  The check recognises MyServer by the "<title>MyServer</title>" home page,
+  requests /.../.../"onmouseover="<script>NOCTISXSS</script>" and reports the
+  flaw when the script tag comes back unencoded. A request for another path
+  carrying a different marker must NOT come back, which rules out a server
+  that echoes every path.
+cves: [CVE-2005-1658, CVE-2005-1659]
+cvss: 5.0
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [myserver, xss, directory-listing]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2005-1658"
+  - "https://nvd.nist.gov/vuln/detail/CVE-2005-1659"
+
+steps:
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {banner: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {banner: ""}
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: fetch-home
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: home
+
+  - id: is-myserver
+    action: script
+    code: |
+      type_of(home.banner) == "string" && home.banner.contains("<title>MyServer</title>")
+    store_as: is_ms
+
+  - id: probe-xss
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /.../.../\"onmouseover=\"<script>NOCTISXSS</script>\" HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: "is_ms == true"
+    store_as: probe
+
+  - id: probe-control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /zz.../\"onmouseover=\"<script>NOCTISCTL</script>\" HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: "is_ms == true"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    condition: "is_ms == true"
+    code: |
+      let p = if type_of(probe.banner) == "string" { probe.banner } else { "" };
+      let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      if p.contains("<script>NOCTISXSS</script>") && !c.contains("<script>NOCTISCTL</script>") {
+        "MyServer echoes the /.../ path unencoded"
+      } else {
+        ""
+      }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "MyServer echoes"
+    on_match:
+      finding:
+        title: "MyServer directory listing path cross-site scripting (CVE-2005-1658, CVE-2005-1659)"
+        description: "MyServer returns the request path of a /.../ directory listing without encoding it: a request carrying a script tag in that path came back with the tag intact, while the same kind of request elsewhere was not echoed. A crafted link runs script in a victim's browser in the context of the site."
+        remediation: "Upgrade MyServer to a release that encodes the request path in directory listings, and disable directory browsing where it is not needed."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{hit}}"
+      stop: true

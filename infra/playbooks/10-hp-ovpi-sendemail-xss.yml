@@ -1,0 +1,10 @@
+---
+- name: "CVE-2011-2410 — HP OpenView Performance Insight sendEmail.jsp HTML/script injection"
+  hosts: hp_ovpi_cve_2011_2410
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2011-2410"
+    expected_cves: ["CVE-2011-2410", "CVE-2011-2406", "CVE-2011-2407"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-ovpi/hp-ovpi-sendemail-xss.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,158 @@
+# WordPress themes — reflected XSS through the search parameter "s" (CVE-2011-3850 and eight more)
+#
+# Several third-party WordPress themes (Atahualpa, EvoLve, ZenLite, Cover WP, F8 Lite, Elegant
+# Grunge, Antisnews, Pixiv Custom, RedLine) print the search term of /?s= into their search form
+# without encoding it (CVE-2011-3850, -3852, -3854, -3855, -3856, -3857, -3858, -3860, -3863).
+#
+# Detection (QoD 75), per WordPress base (web root, /wordpress, /blog, /wp):
+#   1. A baseline GET <base>/ answers 200, is a WordPress page (wp-content) and does not contain
+#      the marker.
+#   2. <base>/?s="%20><script>noctis-<token></script> answers 200 and contains the markup verbatim
+#      (variant 1), or <base>/?s=&#039;+noctis-<token>+&#039 comes back as
+#      this.value='&#039;+noctis-<token>+&amp;#039' (variant 2, an unescaped onfocus/onblur value).
+#   3. Witness: the same markup in an unrelated parameter must NOT be reflected, so servers that
+#      echo any query value are discarded.
+# Read-only: the payload is a script tag / string around a random token; nothing is stored.
+#
+# CVSS: NVD publishes only CVSS v2 base scores (4.3) for these CVEs.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_wordpress_mult_themes_xss_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.802341, GPL-2.0-only). Improvements over the NASL: a random token, a
+# WordPress gate and an echo-server witness, and several install bases.
+uid: c57aa378-930c-4877-8d70-66873b30dd5c
+name: "WordPress themes search parameter cross-site scripting (CVE-2011-3850 and related)"
+description: |
+  Several third-party WordPress themes (Atahualpa before 3.6.8, EvoLve before 1.2.6, ZenLite
+  before 4.4, Cover WP before 1.6.6, F8 Lite before 4.2.2, Elegant Grunge before 1.0.4, Antisnews
+  before 1.10, Pixiv Custom before 2.1.6 and RedLine before 1.66) insert the search term of the
+  s parameter into their search form without HTML encoding, which allows reflected cross-site
+  scripting against visitors of the site.
+
+  Under the usual install locations (the web root, /wordpress, /blog and /wp) this check first
+  requests the home page and requires a 200 WordPress page. It then requests the page with s set
+  to a quote, a closing bracket and a script tag around a random token, and a second time with s
+  set to an encoded quote entity string. It reports the vulnerability when a reply contains the
+  script tag unescaped, or the entity string unescaped in the search box value. The same markup in
+  an unrelated parameter must not be reflected, so servers that simply echo the query are not
+  reported. Nothing is stored on the target.
+cves: [CVE-2011-3850, CVE-2011-3852, CVE-2011-3854, CVE-2011-3855, CVE-2011-3856, CVE-2011-3857, CVE-2011-3858, CVE-2011-3860, CVE-2011-3863]
+cvss: 4.3  # NVD publishes only CVSS v2 base scores (4.3) for these CVEs
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, theme, php, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/vuln/detail/CVE-2011-3850"
+  # OpenVAS/Greenbone NASL 2011/gb_wordpress_mult_themes_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(5);
+      #{ tok: t,
+         p1: "s=%22%20%3E%3Cscript%3Enoctis-" + t + "%3C/script%3E",
+         p2: "s=%26%23039;%2bnoctis-" + t + "%2b%26%23039",
+         wit: "x=%22%20%3E%3Cscript%3Enoctis-" + t + "%3C/script%3E",
+         tag1: "\" ><script>noctis-" + t + "</script>",
+         tag2: "this.value='&#039;+noctis-" + t + "+&amp;#039'" }
+    store_as: q
+
+  - id: init-base
+    action: set_var
+    var_name: base_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/wordpress", "/blog", "/wp"]
+      var: wdir
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {status: 0, body: null}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {status: 0, body: null}
+
+  - id: init-wit
+    action: set_var
+    var_name: wit_resp
+    var_value: {status: 0, body: null}
+
+  - id: baseline
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{wdir}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base_resp
+
+  - id: probe1
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{wdir}}/?{{q.p1}}"
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string" && stridx(base_resp.body, "wp-content") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r1
+
+  - id: probe2
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{wdir}}/?{{q.p2}}"
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string" && stridx(base_resp.body, "wp-content") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r2
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{wdir}}/?{{q.wit}}"
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string" && stridx(base_resp.body, "wp-content") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit_resp
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(base_resp.body) == "string" { base_resp.body } else { "" };
+      let x1 = if type_of(r1.body) == "string" { r1.body } else { "" };
+      let x2 = if type_of(r2.body) == "string" { r2.body } else { "" };
+      let w = if type_of(wit_resp.body) == "string" { wit_resp.body } else { "" };
+      let gate = base_resp.status == 200 && wit_resp.status != 0 && stridx(b, "wp-content") >= 0
+                 && stridx(b, q.tag1) < 0 && stridx(b, q.tag2) < 0
+                 && stridx(w, q.tag1) < 0 && stridx(w, q.tag2) < 0;
+      let v1 = r1.status == 200 && stridx(x1, q.tag1) >= 0;
+      let v2 = r2.status == 200 && stridx(x2, q.tag2) >= 0;
+      #{ ok: gate && (v1 || v2), variant: if v1 { "script tag" } else { "quote entity" } }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WordPress theme search parameter reflected XSS (CVE-2011-3850 and related)"
+        description: "The s search parameter of a WordPress site came back in the page unescaped (a script tag or an unescaped quote entity in the search box value), while the same markup in an unrelated parameter did not: the theme inserts the search term into its HTML without encoding, so an attacker can run script in a visitor's browser by luring them to a crafted link."
+        remediation: "Update the theme to a release that encodes the search term (for example Atahualpa 3.6.8, EvoLve 1.2.6, ZenLite 4.4, Cover WP 1.6.6, F8 Lite 4.2.2, Elegant Grunge 1.0.4, Antisnews 1.10, Pixiv Custom 2.1.6, RedLine 1.66) or switch to another theme."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{wdir}}/?s= reflected the {{res.variant}} unescaped in a WordPress page; the same markup in another parameter was not reflected"
+      stop: true

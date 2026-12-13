@@ -1,0 +1,96 @@
+# Arecont Vision NVR — no administrator password set (no CVE)
+#
+# The web server of Arecont Vision NVR software answers /cgi-bin/get.cgi?account.admin.&account.user without a login
+# when no administrator password was ever set, and the reply shows the admin account with an empty password:
+# "account.admin.id":["ok","admin","",""]. An installation in that state lets anyone log in as the administrator.
+#
+# Detection (QoD 75): the get.cgi query must answer 200 with the admin record above. Control: the same query on a
+# script that cannot exist must not return it, so catch-all servers are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2018/arecont/gb_arecont_vision_nvr_no_admin.nasl (GPL-2.0-only). Improvement
+# over the NVT: status check and nonexistent-script control.
+uid: 9d3e5f18-47a2-4b60-a1c9-0e8f72d4b365
+name: "Arecont Vision NVR without administrator password"
+description: |
+  Arecont Vision NVR software that was never given an administrator password lets anyone read its account list
+  through get.cgi, which shows the admin account with an empty password, and so lets anyone log in as the
+  administrator.
+
+  This check requests /cgi-bin/get.cgi?account.admin.&account.user and reports the device when the reply holds the
+  admin record with an empty password. The same query on a script that cannot exist must not return that record,
+  so servers that answer every request are not reported.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [arecont-vision, nvr, camera, missing-authentication]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) + ".cgi" }
+    store_as: g
+
+  - id: init-acc
+    action: set_var
+    var_name: acc
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: accounts
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/cgi-bin/get.cgi?account.admin.&account.user"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: acc
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(acc.body) == "string" { acc.body } else { "" };
+      #{ ok: acc.status == 200 && stridx(b, "\"account.admin.id\":[\"ok\",\"admin\",\"\",\"\"]") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "m.ok"
+    path: "/cgi-bin/{{g.ctl}}?account.admin.&account.user"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "account.admin.id") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Arecont Vision NVR without administrator password"
+        description: "The NVR answered /cgi-bin/get.cgi?account.admin.&account.user without a login with the admin account record showing an empty password, while the same query on a script that does not exist returned nothing of the kind."
+        remediation: "Set a strong administrator password on the NVR immediately, do not expose the web interface to the internet and restrict it to the management network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /cgi-bin/get.cgi?account.admin.&account.user returned the admin account with an empty password"
+      stop: true

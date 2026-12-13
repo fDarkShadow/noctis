@@ -1,0 +1,10 @@
+---
+- name: "articlesetup-search-xss-sqli — ArticleSetup search.php SQL injection and XSS"
+  hosts: articlesetup_search_xss_sqli
+  gather_facts: false
+  vars:
+    cve_id: "articlesetup-search-xss-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/articlesetup/articlesetup-search-xss-sqli.yaml"
+  roles:
+    - common_docker

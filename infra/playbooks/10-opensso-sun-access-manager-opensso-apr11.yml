@@ -1,0 +1,10 @@
+---
+- name: "CVE-2011-0844, CVE-2011-0847 — Java System Access Manager / OpenSSO unspecified vulnerabilities (Apr 2011)"
+  hosts: cve_2011_0844
+  gather_facts: false
+  vars:
+    cve_id: "sun-access-manager-opensso-apr11"
+    expected_cves: ["CVE-2011-0844", "CVE-2011-0847"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opensso/sun-access-manager-opensso-apr11.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "HP SiteScope SOAP getFileInternal reachable without authentication"
+  hosts: sitescope_soap_getfile
+  gather_facts: false
+  vars:
+    cve_id: "sitescope-soap-getfileinternal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-sitescope/sitescope-soap-getfileinternal.yaml"
+  roles:
+    - common_docker

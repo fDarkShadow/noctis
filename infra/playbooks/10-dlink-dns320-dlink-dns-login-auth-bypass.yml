@@ -1,0 +1,10 @@
+---
+- name: "dlink-dns-login-auth-bypass — D-Link DNS NAS login_mgr.cgi authentication bypass"
+  hosts: dlink_dns_login_auth_bypass
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dns-login-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dns320/dlink-dns-login-auth-bypass.yaml"
+  roles:
+    - common_docker

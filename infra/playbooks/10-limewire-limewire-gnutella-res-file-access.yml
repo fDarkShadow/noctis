@@ -1,0 +1,10 @@
+---
+- name: "CVE-2005-0788 / CVE-2005-0789 — LimeWire unauthorized file access"
+  hosts: limewire_file_access
+  gather_facts: false
+  vars:
+    cve_id: "CVE-2005-0788"
+    expected_cves: ["CVE-2005-0788", "CVE-2005-0789"]
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/limewire/limewire-gnutella-res-file-access.yaml"
+  roles:
+    - common_docker

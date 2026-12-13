@@ -1,0 +1,10 @@
+---
+- name: "easyio-bacnet-discover-devices-command-injection — EasyIO FG bacnet.php command injection"
+  hosts: easyio_bacnet_injection
+  gather_facts: false
+  vars:
+    cve_id: "easyio-bacnet-discover-devices-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/easyio/easyio-bacnet-discover-devices-command-injection.yaml"
+  roles:
+    - common_docker

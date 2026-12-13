@@ -1,0 +1,140 @@
+# Exodus Android spyware — remote shell on TCP 6200 / 6842 (no CVE)
+#
+# The Exodus implant listens on 6200/tcp (a shell that starts after the line "sh") and 6842/tcp (a shell that
+# answers at once). Detection (QoD 97), per matched port:
+#   1. The port is read first (6842 prints its prompt at connect); when nothing shell-like came, "sh" is sent (6200).
+#      The reply must end in a shell prompt (":/ $", ":~#", ...).
+#   2. `echo NOCTIS$((a+b))` with two random integers is sent; the shell must print the sum, which never appears in
+#      what is sent, so an echo service or a prompt-only banner is not reported. A second line using expr is tried when
+#      the first gave no sum (shells without arithmetic expansion).
+# Nothing but `echo` and `expr` runs on the device.
+#
+# Ported from OpenVAS/Greenbone NVT 2019/gb_exodus_spyware.nasl (GPL-2.0-only), which runs a list of Linux probe
+# commands after the prompt. Improvement over the NVT: computed sum instead of fixed command output patterns.
+uid: c3f7a2d1-6e84-4b5a-8d0f-2a9e51b7c4d3
+name: "Exodus Android spyware remote shell"
+description: |
+  The Exodus Android spyware opens a remote shell without authentication on TCP port 6200 (after the line sh) or
+  6842. The check connects to the port, sends sh when it stays silent, requires a shell prompt in the reply and then sends an
+  echo command that makes the shell add two random numbers. The device is reported when the sum comes back,
+  which proves a command interpreter that runs what it receives. Only echo and expr run.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [exodus, android, spyware, malware, backdoor, intrusive]
+services: [unknown]
+ports: [6200, 6842]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let a = rand_int(100000, 999999);
+      let b = rand_int(100000, 999999);
+      #{ a: "" + a, b: "" + b, sum: "NOCTIS" + (a + b) }
+    store_as: p
+
+  - id: init-open
+    action: set_var
+    var_name: first
+    var_value: {responded: false, response: null}
+
+  - id: init-second
+    action: set_var
+    var_name: second
+    var_value: {responded: false, response: null}
+
+  - id: init-proof1
+    action: set_var
+    var_name: proof1
+    var_value: {responded: false, response: null}
+
+  - id: init-proof2
+    action: set_var
+    var_name: proof2
+    var_value: {responded: false, response: null}
+
+  - id: open
+    action: tcp_open
+    handle: sh
+    port: "{{port}}"
+    read_banner: false
+    timeout_secs: 3
+    store_as: conn
+
+  # 6842 answers with its prompt at connect; 6200 stays silent until it gets the line "sh".
+  - id: read-greeting
+    action: tcp_send
+    handle: sh
+    condition: "conn.connected == true"
+    send: ""
+    timeout_secs: 3
+    store_as: first
+
+  - id: gate1
+    action: script
+    code: |
+      let r = if type_of(first.response) == "string" { first.response } else { "" };
+      #{ prompt: conn.connected && ereg(":[/~].*[$#]", r) }
+    store_as: g1
+
+  - id: send-sh
+    action: tcp_send
+    handle: sh
+    condition: "conn.connected == true && !g1.prompt"
+    send: "sh\n"
+    timeout_secs: 3
+    store_as: second
+
+  - id: gate
+    action: script
+    code: |
+      let r = if type_of(second.response) == "string" { second.response } else { "" };
+      #{ prompt: g1.prompt || (conn.connected && ereg(":[/~].*[$#]", r)) }
+    store_as: g
+
+  - id: echo-sum
+    action: tcp_send
+    handle: sh
+    condition: "g.prompt"
+    send: "echo NOCTIS$(({{p.a}}+{{p.b}}))\n"
+    timeout_secs: 3
+    store_as: proof1
+
+  - id: expr-sum
+    action: tcp_send
+    handle: sh
+    condition: "g.prompt && !(type_of(proof1.response) == \"string\" && stridx(proof1.response, p.sum) >= 0)"
+    send: "echo NOCTIS`expr {{p.a}} + {{p.b}}`\n"
+    timeout_secs: 3
+    store_as: proof2
+
+  - id: verdict
+    action: script
+    code: |
+      let r1 = if type_of(proof1.response) == "string" { proof1.response } else { "" };
+      let r2 = if type_of(proof2.response) == "string" { proof2.response } else { "" };
+      #{ ok: g.prompt && (stridx(r1, p.sum) >= 0 || stridx(r2, p.sum) >= 0) }
+    store_as: v
+
+  - id: close
+    action: tcp_close
+    handle: sh
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Exodus Android spyware remote shell"
+        description: "A command shell answered on this port without authentication and computed the sum of two random numbers sent in an echo command, the behaviour of the Exodus Android spyware, which gives an attacker remote command execution on the device."
+        remediation: "Isolate the device, back up the data you need, reset it to factory settings and change every credential used on it."
+        confidence_delta: 0.67
+        qod: 97
+        evidence: "Shell prompt in the reply and the computed sum returned for echo NOCTIS$((a+b)) on port {{port}}"
+      stop: true
