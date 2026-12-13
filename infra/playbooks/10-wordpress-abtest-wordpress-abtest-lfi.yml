@@ -1,0 +1,10 @@
+---
+- name: "wordpress-abtest-lfi — WordPress Abtest plugin local file inclusion"
+  hosts: wordpress_abtest_lfi
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-abtest-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-abtest/wordpress-abtest-lfi.yaml"
+  roles:
+    - common_docker
