@@ -1023,6 +1023,7 @@ group "default" {
     "ioserver-4680-mock",
     "ip-video-camera-server-mock",
     "ipb-1578-mock",
+    "ipb-debug-mock",
     "ipmi-mock",
     "ipmi-v15-mock",
     "ipmux-2l-telnet-mock",
@@ -1337,6 +1338,7 @@ group "default" {
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mango-automation-mock",
+    "manpage-index-command-file-read-mock",
     "mantisbt-12419-mock",
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
@@ -1706,6 +1708,7 @@ group "default" {
     "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
+    "oracle-one-hour-install-mock",
     "oracle-opera-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
@@ -1827,6 +1830,7 @@ group "default" {
     "phpauctions-sqli-mock",
     "phpbazar-mock",
     "phpbb-mypage-mock",
+    "phpbugtracker-bug-sqli-mock",
     "phpcdb-mock",
     "phpcms-mock",
     "phpcommunity2-mock",
@@ -1868,6 +1872,7 @@ group "default" {
     "phpmyadmin-9219-mock",
     "phpmyadmin-mock",
     "phpmyagenda-mock",
+    "phpmychat-mock",
     "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
@@ -1883,6 +1888,7 @@ group "default" {
     "phprecipebook-mock",
     "phproxy-2604-mock",
     "phpscheduleit-mock",
+    "phpshop-cart-mock",
     "phpshop-mock",
     "phpsound-8954-mock",
     "phpsurveyor-2398-mock",
@@ -2421,6 +2427,7 @@ group "default" {
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
     "uebimiau-mock",
+    "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
     "unifi-mock",
@@ -2444,6 +2451,7 @@ group "default" {
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
     "vbulletin-forumrunner-mock",
+    "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
@@ -12000,6 +12008,15 @@ target "ipb-1578-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ipb-debug-mock" {
+  name       = "ipb-debug-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ipb-debug-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ipb-debug-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ipmi-mock" {
   name       = "ipmi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14803,6 +14820,15 @@ target "mango-automation-mock" {
   context    = "../docker/mango-automation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mango-automation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manpage-index-command-file-read-mock" {
+  name       = "manpage-index-command-file-read-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manpage-index-command-file-read-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manpage-index-command-file-read-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18107,6 +18133,15 @@ target "oracle-oam-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "oracle-one-hour-install-mock" {
+  name       = "oracle-one-hour-install-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-one-hour-install-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-one-hour-install-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "oracle-opera-mock" {
   name       = "oracle-opera-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19191,6 +19226,15 @@ target "phpbb-mypage-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpbugtracker-bug-sqli-mock" {
+  name       = "phpbugtracker-bug-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpbugtracker-bug-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpbugtracker-bug-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpcdb-mock" {
   name       = "phpcdb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19560,6 +19604,15 @@ target "phpmyagenda-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmychat-mock" {
+  name       = "phpmychat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmychat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmychat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmydirectory-mock" {
   name       = "phpmydirectory-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19692,6 +19745,15 @@ target "phpscheduleit-mock" {
   context    = "../docker/phpscheduleit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpscheduleit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpshop-cart-mock" {
+  name       = "phpshop-cart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpshop-cart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpshop-cart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24499,6 +24561,15 @@ target "uebimiau-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "uhttp-traversal-mock" {
+  name       = "uhttp-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uhttp-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uhttp-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ultra-protect-mock" {
   name       = "ultra-protect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24702,6 +24773,15 @@ target "vbulletin-forumrunner-mock" {
   context    = "../docker/vbulletin-forumrunner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-forumrunner-mock:${variant}"]
+}
+
+target "vbulletin-last10-mock" {
+  name       = "vbulletin-last10-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-last10-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-last10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vbulletin-search-sqli-mock" {

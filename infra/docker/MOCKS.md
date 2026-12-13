@@ -3191,6 +3191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ipb-1578-mock
 - invision-power-board/CVE-2004-1578
 
+## ipb-debug-mock
+- invision-power-board/ipb-sql-debug-disclosure
+
 ## ipmi-mock
 - ipmi/ipmi-cipher-zero-auth-bypass
 - ipmi/ipmi-default-credentials
@@ -4152,6 +4155,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mango-automation-mock
 - mango-automation/mango-automation-login-username-xss
+
+## manpage-index-command-file-read-mock
+- manpage/manpage-index-command-file-read
 
 ## mantisbt-12419-mock
 - mantisbt/CVE-2017-12419
@@ -5294,6 +5300,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-oam-mock
 - oracle-oam/CVE-2021-35587
 
+## oracle-one-hour-install-mock
+- oracle-one-hour-install/one-hour-install-exposed
+
 ## oracle-opera-mock
 - oracle-opera/oracle-opera-multiple-vulns-2016
 
@@ -5663,6 +5672,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpbb-mypage-mock
 - phpbb-mypage/phpbb-mypage-plugin-id-sqli
 
+## phpbugtracker-bug-sqli-mock
+- phpbugtracker/phpbugtracker-bug-vote-bugid-sqli
+
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
 
@@ -5791,6 +5803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmyagenda-mock
 - phpmyagenda/CVE-2006-2009
 
+## phpmychat-mock
+- phpmychat/phpmychat-setup-disclosure
+
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
 
@@ -5836,6 +5851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpscheduleit-mock
 - phpscheduleit/CVE-2008-6132
+
+## phpshop-cart-mock
+- phpshop/phpshop-cart-sqli
 
 ## phpshop-mock
 - phpshop/CVE-2009-4570
@@ -7522,6 +7540,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
 
+## uhttp-traversal-mock
+- uhttp/uhttp-directory-traversal
+
 ## ultra-protect-mock
 - ultra-protect/ultra-protect-login-realm-traversal
 
@@ -7595,6 +7616,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
+
+## vbulletin-last10-mock
+- vbulletin/vbulletin-last10-ftitle-sql-injection
 
 ## vbulletin-search-sqli-mock
 - vbulletin/search-socialgroup-sqli
