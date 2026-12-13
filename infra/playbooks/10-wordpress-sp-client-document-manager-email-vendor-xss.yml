@@ -1,0 +1,10 @@
+---
+- name: "sp-client-document-manager-email-vendor-xss — WordPress SP Projects & Document Manager email-vendor reflected XSS"
+  hosts: spcdm_xss
+  gather_facts: false
+  vars:
+    cve_id: "sp-client-document-manager-email-vendor-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/sp-client-document-manager-email-vendor-xss.yaml"
+  roles:
+    - common_docker

@@ -159,6 +159,7 @@ group "default" {
     "aviatrix-mock",
     "avigilon-camera-default-mock",
     "avirt-gateway-mock",
+    "avtech-avc787-login-mock",
     "avtech-dvr-mock",
     "avtech-machine-cgi-mock",
     "awcm-1668-mock",
@@ -704,6 +705,7 @@ group "default" {
     "freeswitch-mock",
     "freeway-3739-mock",
     "freewebshop-mock",
+    "freznoshop-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
     "froxlor-mock",
@@ -811,6 +813,7 @@ group "default" {
     "hosting-controller-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
+    "hp-jetadmin-about-mock",
     "hp-jetdirect-snmp-mock",
     "hp-jetdirect-telnet-mock",
     "hp-laserjet-password-mock",
@@ -1337,6 +1340,7 @@ group "default" {
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
+    "nortel-annex-telnet-mock",
     "nortel-baystack-telnet-mock",
     "nortel-webadmin-mock",
     "nostromo-0751-mock",
@@ -1709,6 +1713,7 @@ group "default" {
     "qwikiwiki-mock",
     "rabbitmq-9494-mock",
     "raidenftpd-mock",
+    "raidenhttpd-mock",
     "raidsonic-nas-mock",
     "rails-3224-mock",
     "rails-mock",
@@ -1859,6 +1864,7 @@ group "default" {
     "smb-mock",
     "smbghost-mock",
     "smbind-mock",
+    "smc2804wbr-mock",
     "smc8024l2-mock",
     "smtp-mock",
     "smtp-starttls-mock",
@@ -1893,6 +1899,7 @@ group "default" {
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
+    "sp-client-document-manager-mock",
     "spamass-milter-mock",
     "spark-mock",
     "specview-mock",
@@ -3848,6 +3855,15 @@ target "avirt-gateway-mock" {
   context    = "../docker/avirt-gateway-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/avirt-gateway-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "avtech-avc787-login-mock" {
+  name       = "avtech-avc787-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/avtech-avc787-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/avtech-avc787-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8733,6 +8749,15 @@ target "freewebshop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "freznoshop-mock" {
+  name       = "freznoshop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freznoshop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freznoshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "fritzbox-mock" {
   name       = "fritzbox-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9688,6 +9713,15 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-jetadmin-about-mock" {
+  name       = "hp-jetadmin-about-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-jetadmin-about-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-jetadmin-about-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14382,6 +14416,15 @@ target "nordex-nc2-5408-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nortel-annex-telnet-mock" {
+  name       = "nortel-annex-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-annex-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-annex-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nortel-baystack-telnet-mock" {
   name       = "nortel-baystack-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17711,6 +17754,15 @@ target "raidenftpd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "raidenhttpd-mock" {
+  name       = "raidenhttpd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raidenhttpd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raidenhttpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "raidsonic-nas-mock" {
   name       = "raidsonic-nas-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19048,6 +19100,15 @@ target "smbind-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smc2804wbr-mock" {
+  name       = "smc2804wbr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smc2804wbr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smc2804wbr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "smc8024l2-mock" {
   name       = "smc8024l2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19349,6 +19410,15 @@ target "sophos-web-appliance-mock" {
   context    = "../docker/sophos-web-appliance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-web-appliance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sp-client-document-manager-mock" {
+  name       = "sp-client-document-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sp-client-document-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sp-client-document-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

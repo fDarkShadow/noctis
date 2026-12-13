@@ -1,0 +1,10 @@
+---
+- name: "RaidenHTTPD directory traversal"
+  hosts: raidenhttpd_directory_traversal
+  gather_facts: false
+  vars:
+    cve_id: "directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/raidenhttpd/directory-traversal.yaml"
+  roles:
+    - common_docker
