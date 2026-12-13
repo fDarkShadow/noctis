@@ -2047,6 +2047,7 @@
   "simply-classified/simply-classified-adverts-sqli.yaml": "19ee14f5e9833d3529086eafb343bca526373f60fcda5fc62575091c6d7dac79",
   "simpnews/CVE-2010-2858.yaml": "8c8194b4dd1b0d96e8418e795f66961404f0898a5984820060c4c5526096841e",
   "sinecms/CVE-2008-7163.yaml": "873f98661a1e57d0b68cd778988b95c8e5630ac1376ca729325a1b39ee913d70",
+  "singapore/singapore-adminusers-csv-disclosure.yaml": "f5f4fd005adf73dcb3801d4a5819e7226ba21e3e67b8c7e81345bb2152823604",
   "site2nite-boat-classifieds/site2nite-boat-classifieds-id-sqli.yaml": "b2449a83469ece7a6a3f044af6604b717714b4d424a210a716b9e528107595b1",
   "sitecom/hard-coded-telnet-credentials.yaml": "f3db31f9933dc0c46044a67e60ea447539cb5ac445b78ba1b56be1807a141088",
   "sitecore/CVE-2014-100004.yaml": "36b05d00dd0acb0de3fc6023bd158155870d8eb6b9ab3148c64bd503346fff5a",
