@@ -1,0 +1,95 @@
+# LISTSERV wa.exe SHOWTPL reflected cross-site scripting (no CVE)
+#
+# wa.exe of LISTSERV 16 and earlier prints the SHOWTPL parameter in its "template could not be found" error without
+# encoding it, so script can be injected through a crafted link.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests), under /cgi-bin/listserv, /listserv and the web root:
+#   1. wa.exe must answer 200.
+#   2. wa.exe?SHOWTPL=<script>alert('<random token>')</script> must answer with that script text unencoded and the
+#      "template could not be found" error.
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_listserv_55082.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.103545); improvement: random token instead of a fixed marker.
+uid: 122b0735-30d3-4bd8-bb0d-7e6a8ddb140b
+name: "LISTSERV wa.exe SHOWTPL cross-site scripting"
+description: |
+  wa.exe of LISTSERV reflects the SHOWTPL parameter into its template error message without encoding it, which allows
+  script injection through a crafted link.
+
+  The check requests wa.exe under the usual LISTSERV directories (it must answer 200), then requests it with a SHOWTPL
+  value holding a script that calls alert() with a random token. The finding is reported when the reply holds that
+  script text unencoded together with the "template could not be found" error. The requests only read.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [listserv, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.lsoft.com/products/listserv.asp"
+  # OpenVAS/Greenbone NASL 2012/gb_listserv_55082.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/cgi-bin/listserv", "/listserv", ""]
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-base
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wa.exe"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wa.exe?SHOWTPL=<script>alert('{{g.tok}}')</script>"
+    condition: "base.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(xss.body) == "string" { xss.body } else { "" };
+      #{ ok: base.status == 200 && xss.status == 200 && stridx(b, "<script>alert('" + g.tok + "')</script>") >= 0 && stridx(b, "template could not be found") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "LISTSERV wa.exe SHOWTPL cross-site scripting"
+        description: "wa.exe reflected a script payload in the SHOWTPL parameter unencoded in its template error message."
+        remediation: "Upgrade LISTSERV to a release that encodes the SHOWTPL parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/wa.exe with a script payload in SHOWTPL returned the script text unencoded"
+      stop: true
