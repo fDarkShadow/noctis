@@ -319,6 +319,7 @@
   "bonza-digital-cart/bonza-digital-cart-searchresults-xss.yaml": "44631a6d25975ea2458486a4c33afdfe7b231b66c8cc5ec1bab0ac78bac3b3f4",
   "booked-scheduler/booked-scheduler-index-from-xss.yaml": "13f5b1ac83f8b2392574e6e9104fbd91d4c43f964ec0a33540d0cd2a3df9d9e8",
   "bookreview/CVE-2005-1782.yaml": "c503dc234306434c089c75107e39f0bfc337143361564df374045c19e7add946",
+  "brainkeeper/brainkeeper-corp-search-xss.yaml": "126da7e6e79015df482b70a1089ca7f4e67ebdf380a93ab22eff6bc03acbc491",
   "brekeke-pbx/CVE-2010-2114.yaml": "210e6cc1c3ccdde2d6fdb259e7e036bec5b027436973512ac76359457f80d64a",
   "brewthology/brewthology-beerxml-sqli.yaml": "33a268a3153894ee855fcbfe0c53dd06953c81dff800c3a898825a32e0b932e7",
   "brickcom/brickcom-default-credentials.yaml": "cba7b1aa06667a525931df8d10825d7b01d2800d1c8c13491d3a0d42c3ad456b",
