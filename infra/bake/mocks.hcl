@@ -1057,6 +1057,7 @@ group "default" {
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
     "hosting-controller-mock",
+    "hotel-portal-xss-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
     "hp-ip-console-switch-default-credentials-mock",
@@ -12755,6 +12756,15 @@ target "hosting-controller-mock" {
   context    = "../docker/hosting-controller-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hosting-controller-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hotel-portal-xss-mock" {
+  name       = "hotel-portal-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hotel-portal-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hotel-portal-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

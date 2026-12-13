@@ -3285,6 +3285,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hosting-controller-mock
 - hosting-controller/CVE-2002-0466
 
+## hotel-portal-xss-mock
+- hotel-portal/city-xss
+
 ## hotex-billing-manager-mock
 - hotex-billing-manager/CVE-2015-2781
 
