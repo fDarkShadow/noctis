@@ -2513,6 +2513,7 @@ group "default" {
     "truc-mock",
     "trustport-webfilter-mock",
     "tt-web-site-manager-mock",
+    "turnkey-ebook-store-mock",
     "turnkeyforms-classifieds-mock",
     "tutos-mock",
     "tvt-dvr-mock",
@@ -25457,6 +25458,15 @@ target "tt-web-site-manager-mock" {
   context    = "../docker/tt-web-site-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tt-web-site-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "turnkey-ebook-store-mock" {
+  name       = "turnkey-ebook-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/turnkey-ebook-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/turnkey-ebook-store-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
