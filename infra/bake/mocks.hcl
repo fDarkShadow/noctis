@@ -1975,6 +1975,7 @@ group "default" {
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
     "phplinkadmin-mock",
+    "phplist-forward-mock",
     "phplistpro-mock",
     "phplive-mock",
     "phpmailer-10033-mock",
@@ -20716,6 +20717,15 @@ target "phplinkadmin-mock" {
   context    = "../docker/phplinkadmin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phplinkadmin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phplist-forward-mock" {
+  name       = "phplist-forward-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phplist-forward-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phplist-forward-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
