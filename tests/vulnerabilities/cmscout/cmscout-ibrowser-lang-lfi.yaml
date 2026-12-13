@@ -49,17 +49,17 @@ steps:
   - id: init-pw
     action: set_var
     var_name: pw
-    var_value: {banner: ""}
+    var_value: {connected: false, banner: ""}
 
   - id: init-wi
     action: set_var
     var_name: wi
-    var_value: {banner: ""}
+    var_value: {connected: false, banner: ""}
 
   - id: init-ctl
     action: set_var
     var_name: ctl
-    var_value: {banner: ""}
+    var_value: {connected: false, banner: ""}
 
   - id: read-passwd
     action: tcp_connect
