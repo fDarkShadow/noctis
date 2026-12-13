@@ -1959,6 +1959,7 @@ group "default" {
     "oracle-ebs-mock",
     "oracle-forms-mock",
     "oracle-http-server-expect-header-xss-mock",
+    "oracle-idm-forgotpassword-mock",
     "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
@@ -20874,6 +20875,15 @@ target "oracle-http-server-expect-header-xss-mock" {
   context    = "../docker/oracle-http-server-expect-header-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-http-server-expect-header-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-idm-forgotpassword-mock" {
+  name       = "oracle-idm-forgotpassword-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-idm-forgotpassword-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-idm-forgotpassword-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
