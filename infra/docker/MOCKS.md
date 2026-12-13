@@ -7621,6 +7621,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-jsmultihotel-mock
 - wordpress/js-multihotel-delete-img-xss
 
+## wordpress-nmedia-uploader-53132-mock
+- wordpress/nmedia-uploader-upload-version
+
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
 

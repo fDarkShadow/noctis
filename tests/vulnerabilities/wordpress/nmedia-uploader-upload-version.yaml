@@ -1,0 +1,80 @@
+# WordPress Nmedia Users File Uploader plugin 1.8 — unauthenticated arbitrary file upload (version check)
+#
+# doupload.php of the Nmedia Users File Uploader plugin (1.8) stores any uploaded file, PHP included, under
+# wp-content/uploads/user_uploads/, so the upload leads to code execution.
+#
+# Detection (read-only): nothing is uploaded. Per install folder (/wordpress, /wp, /blog, web root) the plugin's
+# readme.txt (wp-content/plugins/nmedia-user-file-uploader/readme.txt) must name the Nmedia Users File Uploader
+# plugin ("=== ... File Uploader" title line) and its "Stable tag" must be 1.8 or lower. QoD 70 (version match), because the upload itself writes a file on
+# the target and is not sent.
+#
+# Source: Greenbone/OpenVAS NASL 2012/gb_wordpress_nmedia_users_file_upload_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.802643, GPL-2.0-only). The source proves the flaw by uploading a PHP file; this
+# feed deliberately only reads the plugin version. No CVE is assigned to this issue.
+uid: 857b6cc7-bd2f-43c3-b5fa-046afa7408f2
+name: "WordPress Nmedia Users File Uploader plugin 1.8 arbitrary file upload"
+description: |
+  The Nmedia Users File Uploader plugin for WordPress, version 1.8 and earlier, lets anyone upload files, PHP
+  scripts included, through wp-content/plugins/nmedia-user-file-uploader/doupload.php into a web-readable folder, which leads to
+  code execution. Under /wordpress, /wp, /blog and the web root, the check reads the plugin's readme.txt and
+  reports the plugin when it is the Nmedia Users File Uploader readme and its stable tag is 1.8 or lower. No file is
+  uploaded or written on the target, so the result rests on the version only.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.30
+tags: [wordpress, nmedia-user-file-uploader, php, file-upload, version-check, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/53132"
+  # Greenbone/OpenVAS NASL: 2012/gb_wordpress_nmedia_users_file_upload_vuln.nasl
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/wordpress", "/wp", "/blog", ""]
+
+  - id: init-readme
+    action: set_var
+    var_name: readme
+    var_value: {status: 0, body: ""}
+
+  - id: readme-request
+    action: http_request
+    method: GET
+    path: "{{dir}}/wp-content/plugins/nmedia-user-file-uploader/readme.txt"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: readme
+
+  - id: version-check
+    action: script
+    code: |
+      let b = if type_of(readme.body) == "string" { readme.body } else { "" };
+      if readme.status == 200 && ereg("(?i)===[^=\\r\\n]*File Uploader[^=\\r\\n]*===", b) {
+        let m = eregmatch("(?im)^\\s*Stable tag:\\s*([0-9][0-9.]*)\\s*$", b);
+        if m.len() > 1 { m[1] } else { "" }
+      } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^(?:0(?:\\.[0-9]+)*|1(?:\\.[0-7](?:\\.[0-9]+)*|\\.8(?:\\.0+)?)?)$"
+    on_match:
+      finding:
+        title: "WordPress Nmedia Users File Uploader plugin arbitrary file upload"
+        description: "The Nmedia Users File Uploader plugin under {{dir}}/wp-content/plugins/nmedia-user-file-uploader is version {{hit}} (1.8 and earlier accept uploads of any file, PHP scripts included, through doupload.php), which leads to remote code execution. Detected from the plugin readme; nothing was uploaded."
+        remediation: "Remove the Nmedia Users File Uploader plugin, or upgrade it to a release that restricts uploads, and delete files under wp-content/uploads/user_uploads/."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/wp-content/plugins/nmedia-user-file-uploader/readme.txt: Nmedia Users File Uploader, Stable tag {{hit}}"
+      stop: true
