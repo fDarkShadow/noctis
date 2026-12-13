@@ -1053,6 +1053,7 @@ group "default" {
     "joomla-minitek-faqbook-mock",
     "joomla-mock",
     "joomla-morfeoshow-mock",
+    "joomla-multi-components-sqli-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-qcontacts-48959-mock",
     "joomla-rsform-mock",
@@ -12024,6 +12025,15 @@ target "joomla-morfeoshow-mock" {
   context    = "../docker/joomla-morfeoshow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-morfeoshow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-multi-components-sqli-mock" {
+  name       = "joomla-multi-components-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-multi-components-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-multi-components-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

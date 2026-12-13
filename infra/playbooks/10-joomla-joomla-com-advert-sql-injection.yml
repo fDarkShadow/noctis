@@ -1,0 +1,10 @@
+---
+- name: "Joomla! com_advert component SQL injection"
+  hosts: joomla_advert_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-advert-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-advert-sql-injection.yaml"
+  roles:
+    - common_docker
