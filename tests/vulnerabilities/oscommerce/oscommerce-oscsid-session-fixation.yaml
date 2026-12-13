@@ -1,0 +1,105 @@
+# osCommerce session fixation through the osCsid parameter (no CVE)
+#
+# osCommerce takes the session id from the osCsid request parameter without issuing a new one, so an
+# attacker can hand a victim a link carrying an id the attacker chose and later reuse the session.
+# The page proves it by writing the chosen id into its own links instead of issuing a new one.
+#
+# Detection (QoD 70, read-only), per install folder (web root, /catalog, /oscommerce, /shop):
+#   1. GET <dir>/?osCsid=<random 32 hex> must answer 200, show the osCommerce footer ("Powered by" and
+#      "osCommerce") and hold a link `<script>.php?osCsid=<id>` with the chosen id (the server kept the
+#      foreign id instead of issuing its own). The cookie header is not used: PHP also sends the kept id
+#      back as a cookie, and only the last Set-Cookie header of a reply is visible to a feed.
+#   2. Witness: the same query on a script that cannot exist must not hold the id in such a link, so servers
+#      that echo any query are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/oscommerce_34348.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.100099), which uses a fixed id and no product check or witness.
+uid: 3596c387-53b1-4330-9c14-d29547d08e4f
+name: "osCommerce osCsid session fixation"
+description: |
+  osCommerce accepts the session id given in the osCsid request parameter and keeps using it in the links of
+  its pages instead of issuing a new one, which allows session fixation: an attacker can send a victim a link
+  with a known id and take over the session once the victim logs in.
+
+  Under the web root and the common install folders, this check requests the shop with a random session id and
+  requires a 200 osCommerce page whose links carry that id, which shows the shop kept the foreign id. The same
+  query sent to a script that does not exist must not produce such a link, so catch-all servers are not
+  reported. The requests change nothing.
+cves: []
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [oscommerce, shop, session-fixation, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/34348"
+  # OpenVAS/Greenbone NASL 2009/oscommerce_34348.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = rand_hex(16);
+      #{ sid: t, link: "\\.php\\?osCsid=" + t }
+    store_as: q
+
+  - id: init-fix
+    action: set_var
+    var_name: fix
+    var_value: {status: 0, body: null, headers: {}}
+    loop:
+      var: odir
+      over: ["", "/catalog", "/oscommerce", "/shop"]
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: null, headers: {}}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{odir}}/?osCsid={{q.sid}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: fix
+
+  - id: witness
+    action: http_request
+    condition: 'fix.status == 200 && type_of(fix.body) == "string" && ereg("[a-zA-Z]+" + q.link, fix.body)'
+    method: GET
+    port: "{{port}}"
+    path: "{{odir}}/noctis-absent-{{q.sid}}.php?osCsid={{q.sid}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit
+
+  - id: check
+    action: script
+    code: |
+      let x = if type_of(fix.body) == "string" { fix.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      #{ ok: fix.status == 200 && stridx(x, "Powered by") >= 0 && stridx(x, "osCommerce") >= 0
+            && ereg("[a-zA-Z]+" + q.link, x)
+            && wit.status > 0 && !ereg("[a-zA-Z]+" + q.link, w) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "osCommerce osCsid session fixation"
+        description: "An osCommerce page requested with a session id chosen by the client wrote that id into its links, while the same query sent to a non-existent script did not: the shop keeps a foreign session id, so an attacker can fix a victim's session."
+        remediation: "Regenerate the session id when a session starts or a customer logs in, and upgrade osCommerce to a release that does so."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{odir}}/?osCsid=<random id> returned the osCommerce page with links carrying that id; the absent-script control did not"
+      stop: true

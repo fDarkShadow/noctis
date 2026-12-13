@@ -1,0 +1,9 @@
+- name: "oscommerce-oscsid-session-fixation — osCommerce osCsid session fixation"
+  hosts: oscommerce_oscsid_session_fixation
+  gather_facts: false
+  vars:
+    cve_id: "oscommerce-oscsid-session-fixation"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oscommerce/oscommerce-oscsid-session-fixation.yaml"
+  roles:
+    - common_docker

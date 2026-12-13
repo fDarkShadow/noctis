@@ -1453,6 +1453,7 @@ group "default" {
     "oscommerce-4543-mock",
     "oscommerce-malware-mock",
     "oscommerce-mock",
+    "oscommerce-session-fixation-mock",
     "oscss-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
@@ -15397,6 +15398,15 @@ target "oscommerce-mock" {
   context    = "../docker/oscommerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-session-fixation-mock" {
+  name       = "oscommerce-session-fixation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-session-fixation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-session-fixation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
