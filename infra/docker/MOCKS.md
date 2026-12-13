@@ -2419,6 +2419,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ezcontents-mock
 - ezcontents/CVE-2004-0070
 
+## ezcourses-admin-mock
+- ezcourses/ezcourses-admin-profile-auth-bypass
+
 ## ezpublish-mock
 - ezpublish/CVE-2003-0310
 

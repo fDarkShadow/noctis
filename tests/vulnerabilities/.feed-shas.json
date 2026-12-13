@@ -822,6 +822,7 @@
   "eyesofnetwork/CVE-2020-9465.yaml": "1ad2f26a51d07cc13cd9900de4a719a879ad0e561257c7e5e397b810c600142e",
   "ez-blog/CVE-2009-4805.yaml": "8a0a4d731da8eff6382f3add6fba33d61009d7e746acb56650aec7fd7a784c25",
   "ezcontents/CVE-2004-0070.yaml": "bb1315285bdb459a824b8596d05ea92ca58ccf0f46dbb5397441ec4467c2c74e",
+  "ezcourses/ezcourses-admin-profile-auth-bypass.yaml": "09bd0362568f97ba809469d8fb6eb449d7a59cc859e5583d853e045fe1802fd0",
   "ezpublish/CVE-2003-0310.yaml": "56c48732c89470516f4cfc0e2b5b2fd73bed9c8f331086beacf3488174016e7b",
   "f-secure-gatekeeper/CVE-2011-0453.yaml": "90953032c99ea33a84823f132bc81b387aac8c681d1eb69e00b6457e661e4595",
   "f-secure-policy-manager/CVE-2011-1102.yaml": "33bf0dec03f6f6002c5de429aeedc8940de5ace3c9a01143cb69367c6e839df1",
