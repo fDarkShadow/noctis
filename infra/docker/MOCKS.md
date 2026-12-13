@@ -4164,6 +4164,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nordex-nc2-5408-mock
 - nordex-nc2/CVE-2014-5408
 
+## nortel-passport-telnet-mock
+- nortel-passport/nortel-passport-telnet-default-passwords
+
 ## nortel-webadmin-mock
 - nortel-web-management/default-credentials
 
