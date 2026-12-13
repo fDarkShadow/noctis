@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
         parts = urlsplit(self.path)
         q = dict(parse_qsl(parts.query, keep_blank_values=True))
         if MODE == "echo":
-            return self._send(200, "<html><body>%s</body></html>" % " ".join(q.values()))
+            return self._send(200, "[{ id:%s1, name:'tree1'}]" % " ".join(q.values()))
         if parts.path != DIR + PAGE:
             return self._send(404, "<html><body>Not found</body></html>")
         v = q.get("id", "")

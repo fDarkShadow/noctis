@@ -1,0 +1,10 @@
+---
+- name: "Reflected cross-site scripting on a page that does not exist"
+  hosts: generic_xss
+  gather_facts: false
+  vars:
+    cve_id: "generic-xss-unknown-page"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/generic-http/generic-xss-unknown-page.yaml"
+  roles:
+    - common_docker

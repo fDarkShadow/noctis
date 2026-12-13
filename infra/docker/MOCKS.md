@@ -3035,6 +3035,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## generic-http-dir-trav-mock
 - generic-http/generic-http-param-dir-traversal
 
+## generic-http-xss-mock
+- generic-http/generic-xss-unknown-page
+
 ## genixcms-mock
 - genixcms/CVE-2015-3933
 

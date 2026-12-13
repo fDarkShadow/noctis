@@ -975,6 +975,7 @@ group "default" {
     "gemitel-mock",
     "geneko-confile-mock",
     "generic-http-dir-trav-mock",
+    "generic-http-xss-mock",
     "genixcms-mock",
     "geoclassifieds-49475-mock",
     "geoserver-mock",
@@ -12138,6 +12139,15 @@ target "generic-http-dir-trav-mock" {
   context    = "../docker/generic-http-dir-trav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/generic-http-dir-trav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "generic-http-xss-mock" {
+  name       = "generic-http-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/generic-http-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/generic-http-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
