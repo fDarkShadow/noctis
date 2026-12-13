@@ -2465,6 +2465,7 @@ group "default" {
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
     "siestta-mock",
+    "silex-sitemap-xss-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
     "silverstream-dirlisting-mock",
@@ -25373,6 +25374,15 @@ target "siestta-mock" {
   context    = "../docker/siestta-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siestta-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silex-sitemap-xss-mock" {
+  name       = "silex-sitemap-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silex-sitemap-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silex-sitemap-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
