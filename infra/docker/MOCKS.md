@@ -4586,6 +4586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-cgi-mock
 - php-cgi/CVE-2024-4577
 
+## php-charts-wizard-mock
+- php-charts/php-charts-wizard-code-injection
+
 ## php-fi-mock
 - php-fi/mlog-mylog-file-read
 

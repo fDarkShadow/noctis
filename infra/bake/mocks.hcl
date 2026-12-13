@@ -1471,6 +1471,7 @@ group "default" {
     "php-cgi-1823-mock",
     "php-cgi-2029-mock",
     "php-cgi-mock",
+    "php-charts-wizard-mock",
     "php-fi-mock",
     "php-fpm-mock",
     "php-fusion-0512-mock",
@@ -15493,6 +15494,15 @@ target "php-cgi-mock" {
   context    = "../docker/php-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-charts-wizard-mock" {
+  name       = "php-charts-wizard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-charts-wizard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-charts-wizard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
