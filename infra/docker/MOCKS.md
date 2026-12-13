@@ -7780,6 +7780,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tt-web-site-manager-mock
 - tt-web-site-manager/CVE-2009-4732
 
+## turnkey-ebook-store-mock
+- turnkey-ebook-store/turnkey-ebook-store-keywords-xss
+
 ## turnkeyforms-classifieds-mock
 - turnkeyforms-classifieds/CVE-2008-6302
 
