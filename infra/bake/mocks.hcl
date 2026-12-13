@@ -1122,6 +1122,7 @@ group "default" {
     "ibm-wcm-6735-mock",
     "iboutique-mock",
     "ibproarcade-mock",
+    "ibsng-show-multistr-xss-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-55507-mock",
     "icewarp-webmail-mock",
@@ -1132,6 +1133,7 @@ group "default" {
     "idealbb-mock",
     "ident-bot-4207-mock",
     "idoit-lang-mock",
+    "igallery-xss-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
     "ignition-page-mock",
@@ -13346,6 +13348,15 @@ target "ibproarcade-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibsng-show-multistr-xss-mock" {
+  name       = "ibsng-show-multistr-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibsng-show-multistr-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibsng-show-multistr-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icehrm-login-key-xss-mock" {
   name       = "icehrm-login-key-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13433,6 +13444,15 @@ target "idoit-lang-mock" {
   context    = "../docker/idoit-lang-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/idoit-lang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "igallery-xss-mock" {
+  name       = "igallery-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/igallery-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/igallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
