@@ -661,6 +661,7 @@ group "default" {
     "foxweb-mock",
     "free-articles-directory-mock",
     "free-directory-script-mock",
+    "free-hosting-manager-mock",
     "freebsd-telnetd-mock",
     "freenac-mock",
     "freenas-mock",
@@ -8250,6 +8251,15 @@ target "free-directory-script-mock" {
   context    = "../docker/free-directory-script-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/free-directory-script-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "free-hosting-manager-mock" {
+  name       = "free-hosting-manager-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/free-hosting-manager-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/free-hosting-manager-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
