@@ -1,0 +1,10 @@
+---
+- name: "amsi-download-file-read — AMSI download.php file read"
+  hosts: amsi_download_file_read
+  gather_facts: false
+  vars:
+    cve_id: "amsi-download-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/amsi/amsi-download-file-read.yaml"
+  roles:
+    - common_docker

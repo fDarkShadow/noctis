@@ -1,0 +1,10 @@
+---
+- name: "wordpress-optinfirex-id-xss — WordPress Optinfirex id cross-site scripting"
+  hosts: wordpress_optinfirex_id_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-optinfirex-id-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-optinfirex-id-xss.yaml"
+  roles:
+    - common_docker

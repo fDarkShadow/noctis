@@ -96,6 +96,7 @@ group "default" {
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-mock",
+    "amsi-download-mock",
     "an-guestbook-mock",
     "an-image-gallery-mock",
     "anaconda-mock",
@@ -956,6 +957,7 @@ group "default" {
     "greenbone-gsad-mock",
     "greenbone-gvm-creds-mock",
     "greenbone-omp-mock",
+    "greenstone-users-gdb-mock",
     "greymatter-2816-mock",
     "gscripts-dns-tools-mock",
     "guppy-2853-mock",
@@ -1978,6 +1980,7 @@ group "default" {
     "php-script-directory-mock",
     "php-support-tickets-page-mock",
     "php-version-mock",
+    "php-video-conference-mock",
     "phpaacms-mock",
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
@@ -2647,6 +2650,7 @@ group "default" {
     "typo3-default-admin-mock",
     "typo3-fileadmin-download-mock",
     "typo3-mock",
+    "typo3-scripts-download-mock",
     "typo3-translations-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
@@ -2964,6 +2968,7 @@ group "default" {
     "wp-nmedia-conversation-3577-mock",
     "wp-nmedia-website-contact-form-upload-mock",
     "wp-omni-secure-files-upload-mock",
+    "wp-optinfirex-mock",
     "wp-paypal-converter-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
@@ -3011,6 +3016,7 @@ group "default" {
     "wp-zingiri-initinc-mock",
     "wpquiz-mock",
     "wpstorecart-3576-mock",
+    "wptouch-path-disclosure-mock",
     "wptouch-redirect-mock",
     "wsn-software-directory-3820-mock",
     "wso2-29464-mock",
@@ -3978,6 +3984,15 @@ target "amcrest-mock" {
   context    = "../docker/amcrest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amcrest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amsi-download-mock" {
+  name       = "amsi-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amsi-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amsi-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11685,6 +11700,15 @@ target "greenbone-omp-mock" {
   context    = "../docker/greenbone-omp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/greenbone-omp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "greenstone-users-gdb-mock" {
+  name       = "greenstone-users-gdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/greenstone-users-gdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/greenstone-users-gdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20831,6 +20855,15 @@ target "php-version-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-video-conference-mock" {
+  name       = "php-video-conference-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-video-conference-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-video-conference-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpaacms-mock" {
   name       = "phpaacms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26812,6 +26845,15 @@ target "typo3-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "typo3-scripts-download-mock" {
+  name       = "typo3-scripts-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-scripts-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-scripts-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "typo3-translations-mock" {
   name       = "typo3-translations-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29656,6 +29698,15 @@ target "wp-omni-secure-files-upload-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-optinfirex-mock" {
+  name       = "wp-optinfirex-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-optinfirex-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-optinfirex-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-paypal-converter-mock" {
   name       = "wp-paypal-converter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30076,6 +30127,15 @@ target "wpstorecart-3576-mock" {
   context    = "../docker/wpstorecart-3576-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wpstorecart-3576-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wptouch-path-disclosure-mock" {
+  name       = "wptouch-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wptouch-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wptouch-path-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

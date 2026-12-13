@@ -1,0 +1,104 @@
+# WPtouch (WordPress plugin) — full path disclosure through a direct request to wptouch.php
+#
+# Requested directly, wp-content/plugins/wptouch/wptouch.php runs outside WordPress and, with PHP errors displayed,
+# returns a fatal error that names the absolute path of the file (the call to load_plugin_textdomain() fails).
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests). For each of the web root, /wordpress, /blog and /wp:
+#   1. Control: a random file name in the same plugin directory must NOT return the fatal error, so a server that
+#      answers every path with it is discarded; an unanswered control skips the directory.
+#   2. GET {dir}/wp-content/plugins/wptouch/wptouch.php must carry "Fatal error" and a load_plugin_textdomain()
+#      message that points at wptouch.php. The disclosed path itself is not copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_wp_wptouch_path_disc_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the random-file control (the NVT matches the page alone).
+uid: 83ce073a-2ba5-4d02-9197-1878f50f3fe2
+name: "WPtouch wptouch.php full path disclosure"
+description: |
+  Detects the full path disclosure of the WPtouch WordPress plugin.
+
+  For the web root and the /wordpress, /blog and /wp directories, the test requests a random file name in the
+  plugin directory as a control, then requests wp-content/plugins/wptouch/wptouch.php. The finding is reported when
+  only the second reply is a PHP fatal error about load_plugin_textdomain() in wptouch.php, which exposes the
+  absolute path of the installation. The disclosed path is not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, wptouch, path-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL 2013/gb_wp_wptouch_path_disc_vuln.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/blog", "/wp"]
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/wptouch/{{g.w}}.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/wptouch/wptouch.php"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0 && hit.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("(?is)Fatal error.*load_plugin_textdomain\\(\\).*wptouch\\.php", b)
+      };
+      #{ ok: has.call(hit) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WPtouch wptouch.php full path disclosure"
+        description: "{{dir}}/wp-content/plugins/wptouch/wptouch.php returned a PHP fatal error about load_plugin_textdomain() in wptouch.php, which discloses the absolute path of the installation, while a random file in the same directory did not."
+        remediation: "Update WPtouch, disable display_errors in production, or block direct access to the plugin's PHP files."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/wp-content/plugins/wptouch/wptouch.php on port {{port}} returned a PHP fatal error naming wptouch.php (load_plugin_textdomain()); a random file in the same directory did not"
+      stop: true

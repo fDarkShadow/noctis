@@ -298,6 +298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## amcrest-mock
 - amcrest/amcrest-sha1account1-credential-disclosure
 
+## amsi-download-mock
+- amsi/amsi-download-file-read
+
 ## an-guestbook-mock
 - an-guestbook/CVE-2009-2224
 
@@ -2979,6 +2982,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## greenbone-omp-mock
 - greenbone/CVE-2013-6765
+
+## greenstone-users-gdb-mock
+- greenstone/greenstone-users-gdb-disclosure
 
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
@@ -6117,6 +6123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php/CVE-2004-0594
 - php/php-mail-function-injection
 
+## php-video-conference-mock
+- php-video-conference/php-video-conference-rtmp-login-lfi
+
 ## phpaacms-mock
 - phpaacms/phpaacms-id-sqli
 
@@ -8203,6 +8212,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - typo3/CVE-2011-4614
 - typo3/typo3-core-sa-2011-001
 
+## typo3-scripts-download-mock
+- typo3/typo3-scripts-download-path-traversal
+
 ## typo3-translations-mock
 - typo3/typo3-translations-php-file-disclosure
 
@@ -9170,6 +9182,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-omni-secure-files-upload-mock
 - wordpress/wp-omni-secure-files-upload-php-upload
 
+## wp-optinfirex-mock
+- wordpress/wordpress-optinfirex-id-xss
+
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
 
@@ -9310,6 +9325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wpstorecart-3576-mock
 - wordpress/CVE-2012-3576
+
+## wptouch-path-disclosure-mock
+- wordpress/wptouch-path-disclosure
 
 ## wptouch-redirect-mock
 - wordpress/wptouch-url-redirection
