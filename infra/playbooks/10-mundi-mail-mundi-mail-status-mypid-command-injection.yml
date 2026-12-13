@@ -1,0 +1,10 @@
+---
+- name: "mundi-mail-status-mypid-command-injection — Mundi Mail admin status command injection"
+  hosts: mundi_mail_injection
+  gather_facts: false
+  vars:
+    cve_id: "mundi-mail-status-mypid-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mundi-mail/mundi-mail-status-mypid-command-injection.yaml"
+  roles:
+    - common_docker

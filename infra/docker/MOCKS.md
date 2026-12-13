@@ -3945,6 +3945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## multiple-dvr-webgui-mock
 - multiple-dvr/multiple-dvr-webgui-shell-auth-bypass
 
+## mundi-mail-mypid-injection-mock
+- mundi-mail/mundi-mail-status-mypid-command-injection
+
 ## music-daemon-mock
 - music-daemon/CVE-2004-1740
 
