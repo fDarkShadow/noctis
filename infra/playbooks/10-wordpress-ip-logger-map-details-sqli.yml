@@ -1,0 +1,10 @@
+---
+- name: "ip-logger-map-details-sqli — WordPress IP Logger map-details.php lat SQL injection"
+  hosts: wp_ip_logger_map_details
+  gather_facts: false
+  vars:
+    cve_id: "ip-logger-map-details-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/ip-logger-map-details-sqli.yaml"
+  roles:
+    - common_docker
