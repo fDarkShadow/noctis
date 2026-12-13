@@ -3631,6 +3631,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## interactive-story-mock
 - interactive-story/CVE-2001-0804
 
+## interleave-xss-mock
+- interleave/basicstats-xss
+
 ## interlogix-truvision-mock
 - interlogix-truvision/default-credentials
 

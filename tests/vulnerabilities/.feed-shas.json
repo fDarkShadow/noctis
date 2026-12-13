@@ -1290,6 +1290,7 @@
   "intelbras/intelbras-ncloud300-telnet-default-credentials.yaml": "5d8b4db65d329b1c6fd63e531064c3cd2eb175031b829a32445a951fe6fc411b",
   "intellio-visus/default-credentials.yaml": "cac0a7d1067331d61811b85df2a8a22ca53dc379301e6d26475eca50671a094b",
   "interactive-story/CVE-2001-0804.yaml": "60c8bfe4ee36bcdc68749aed0c9d9ed02d4e1f40fa376103b62608a8bc03ce69",
+  "interleave/basicstats-xss.yaml": "f39bbc51f129cc4f17f387ee8060aeaaf5491f392c1864f8f07961e89866134f",
   "interlogix-truvision/default-credentials.yaml": "03fe7e44f3518615cde77c9c1631d5ad3598679cbce50b13d44ebb0b2e0b2be4",
   "interscan-viruswall/CVE-2001-0432.yaml": "820d8482d9bf2c30c49835834f2045263ad093868cccff2556bdf96d3138e371",
   "interscan-viruswall/CVE-2001-0958.yaml": "75c203d0b4ebd828cb1c3aae61d495b5a62ae21ee6797252dc6e46c7c6e8c0af",
