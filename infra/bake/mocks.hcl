@@ -1314,6 +1314,7 @@ group "default" {
     "muster-mock",
     "mvnforum-1183-mock",
     "my-dealer-cms-mock",
+    "myauth3-gateway-mock",
     "mybackup-mock",
     "mybb-1840-mock",
     "mybb-4522-mock",
@@ -14275,6 +14276,15 @@ target "my-dealer-cms-mock" {
   context    = "../docker/my-dealer-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/my-dealer-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "myauth3-gateway-mock" {
+  name       = "myauth3-gateway-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/myauth3-gateway-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/myauth3-gateway-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
