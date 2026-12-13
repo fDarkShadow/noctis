@@ -1,0 +1,10 @@
+---
+- name: "opennetadmin-add-module-log-code-execution — OpenNetAdmin add_module log code execution"
+  hosts: opennetadmin_log_poison
+  gather_facts: false
+  vars:
+    cve_id: "opennetadmin-add-module-log-code-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opennetadmin/opennetadmin-add-module-log-code-execution.yaml"
+  roles:
+    - common_docker

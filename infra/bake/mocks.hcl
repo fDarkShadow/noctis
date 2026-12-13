@@ -177,6 +177,7 @@ group "default" {
     "barracuda-mock",
     "basilic-diff-mock",
     "basilix-mock",
+    "basler-ip-camera-mock",
     "bblog-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -245,6 +246,7 @@ group "default" {
     "canon-11692-mock",
     "canon-12111-mock",
     "canon-4613-mock",
+    "canon-camera-default-credentials-mock",
     "canon-lbp6030w-mock",
     "canon-mf-access-bypass-mock",
     "carel-pcoweb-http-user-mock",
@@ -347,6 +349,7 @@ group "default" {
     "coloradoftp-mock",
     "comersus-0301-mock",
     "comersus-0681-mock",
+    "cometchat-phpinfo-mock",
     "comicshout-mock",
     "community-cms-mock",
     "commvault-mock",
@@ -408,6 +411,7 @@ group "default" {
     "dahua-2017-mock",
     "dahua-33045-mock",
     "dahua-9680-mock",
+    "dahua-default-creds-mock",
     "dahua-mock",
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
@@ -570,6 +574,7 @@ group "default" {
     "elasticsearch-3337-mock",
     "elasticsearch-mock",
     "elastix-6608-mock",
+    "elastix-vtigercrm-upload-mock",
     "elearning-server-mock",
     "electro-industries-12921-mock",
     "elfinder-26960-mock",
@@ -1370,6 +1375,7 @@ group "default" {
     "openmairie-openregistrecil-mock",
     "openmeetings-mock",
     "openmrs-mock",
+    "opennetadmin-log-poison-mock",
     "opennms-mock",
     "openpresse-mock",
     "openpro-mock",
@@ -1481,6 +1487,7 @@ group "default" {
     "php-cgi-1823-mock",
     "php-cgi-2029-mock",
     "php-cgi-mock",
+    "php-charts-57448-mock",
     "php-charts-wizard-mock",
     "php-fi-mock",
     "php-fpm-mock",
@@ -1595,6 +1602,7 @@ group "default" {
     "plesk-4878-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
+    "plone-gpg-services-mock",
     "plume-cms-mock",
     "pmwiki-4748-mock",
     "pmwiki-mock",
@@ -1609,6 +1617,7 @@ group "default" {
     "posh-mock",
     "postgres-mock",
     "postgresql-trust-mock",
+    "postgresql-weak-password-mock",
     "power-phlogger-mock",
     "powerportal-mock",
     "powerup-html-mock",
@@ -1763,6 +1772,7 @@ group "default" {
     "siemens-climatix-4174-mock",
     "siemens-gigaset-sx762-mock",
     "siemens-ip-camera-mock",
+    "siemens-scalance-login-mock",
     "siemens-scalance-mock",
     "sierra-aleos-6479-mock",
     "siestta-1711-mock",
@@ -3938,6 +3948,15 @@ target "basilix-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "basler-ip-camera-mock" {
+  name       = "basler-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/basler-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/basler-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bblog-mock" {
   name       = "bblog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -4544,6 +4563,15 @@ target "canon-4613-mock" {
   context    = "../docker/canon-4613-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/canon-4613-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "canon-camera-default-credentials-mock" {
+  name       = "canon-camera-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/canon-camera-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/canon-camera-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5460,6 +5488,15 @@ target "comersus-0681-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cometchat-phpinfo-mock" {
+  name       = "cometchat-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cometchat-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cometchat-phpinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "comicshout-mock" {
   name       = "comicshout-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6003,6 +6040,15 @@ target "dahua-9680-mock" {
   context    = "../docker/dahua-9680-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-9680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dahua-default-creds-mock" {
+  name       = "dahua-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dahua-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dahua-default-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7455,6 +7501,15 @@ target "elastix-6608-mock" {
   context    = "../docker/elastix-6608-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elastix-6608-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elastix-vtigercrm-upload-mock" {
+  name       = "elastix-vtigercrm-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elastix-vtigercrm-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elastix-vtigercrm-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14603,6 +14658,15 @@ target "openmrs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opennetadmin-log-poison-mock" {
+  name       = "opennetadmin-log-poison-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opennetadmin-log-poison-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opennetadmin-log-poison-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opennms-mock" {
   name       = "opennms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15595,6 +15659,15 @@ target "php-cgi-mock" {
   context    = "../docker/php-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-charts-57448-mock" {
+  name       = "php-charts-57448-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-charts-57448-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-charts-57448-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16622,6 +16695,15 @@ target "pligg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "plone-gpg-services-mock" {
+  name       = "plone-gpg-services-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plone-gpg-services-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plone-gpg-services-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "plume-cms-mock" {
   name       = "plume-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16743,6 +16825,14 @@ target "postgresql-trust-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/postgresql-trust-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "postgresql-weak-password-mock" {
+  name       = "postgresql-weak-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/postgresql-weak-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/postgresql-weak-password-mock:${variant}"]
 }
 
 target "power-phlogger-mock" {
@@ -18111,6 +18201,15 @@ target "siemens-ip-camera-mock" {
   context    = "../docker/siemens-ip-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siemens-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "siemens-scalance-login-mock" {
+  name       = "siemens-scalance-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/siemens-scalance-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/siemens-scalance-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

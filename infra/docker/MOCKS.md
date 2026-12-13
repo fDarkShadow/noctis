@@ -562,6 +562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## basilix-mock
 - basilix/CVE-2001-1045
 
+## basler-ip-camera-mock
+- basler-ip-camera/default-credentials
+
 ## bblog-mock
 - bblog/CVE-2004-1570
 
@@ -773,6 +776,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## canon-4613-mock
 - canon/CVE-2013-4613
+
+## canon-camera-default-credentials-mock
+- canon-network-camera/default-credentials
 
 ## canon-lbp6030w-mock
 - canon/CVE-2018-12049
@@ -1088,6 +1094,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## comersus-0681-mock
 - comersus/CVE-2004-0681
 
+## cometchat-phpinfo-mock
+- cometchat/cometchat-phpinfo-exposure
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
@@ -1272,6 +1281,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dahua-9680-mock
 - dahua/CVE-2019-9680
+
+## dahua-default-creds-mock
+- dahua/dahua-default-credentials
 
 ## dahua-mock
 - dahua/CVE-2021-33044
@@ -1771,6 +1783,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## elastix-6608-mock
 - elastix/CVE-2012-6608
+
+## elastix-vtigercrm-upload-mock
+- elastix/elastix-vtigercrm-graph-upload-rce
 
 ## elearning-server-mock
 - elearning-server/CVE-2012-2923
@@ -4274,6 +4289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmrs/CVE-2018-19276
 - openmrs/CVE-2020-5733
 
+## opennetadmin-log-poison-mock
+- opennetadmin/opennetadmin-add-module-log-code-execution
+
 ## opennms-mock
 - opennms/CVE-2015-0975
 
@@ -4616,6 +4634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-cgi-mock
 - php-cgi/CVE-2024-4577
+
+## php-charts-57448-mock
+- php-charts/CVE-2013-10070
 
 ## php-charts-wizard-mock
 - php-charts/php-charts-wizard-code-injection
@@ -4975,6 +4996,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
 
+## plone-gpg-services-mock
+- plone/plone-formgen-gpg-services-command-injection
+
 ## plume-cms-mock
 - plume-cms/CVE-2006-0725
 
@@ -5015,6 +5039,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## postgresql-trust-mock
 - general/postgres-trust-auth
+
+## postgresql-weak-password-mock
+- postgresql/postgresql-weak-password
 
 ## power-phlogger-mock
 - power-phlogger/CVE-2009-4253
@@ -5158,6 +5185,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raidsonic-nas-mock
 - raidsonic-ib-nas/raidsonic-nas-timehandler-rce
+- raidsonic-ib-nas/raidsonic-nas-user-auth-bypass
 
 ## rails-3224-mock
 - rails/CVE-2015-3224
@@ -5508,6 +5536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siemens-ip-camera-mock
 - siemens-ip-camera/CVE-2016-9155
+
+## siemens-scalance-login-mock
+- siemens-scalance/siemens-scalance-http-default-credentials
 
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
