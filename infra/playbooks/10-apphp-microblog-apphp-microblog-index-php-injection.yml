@@ -1,0 +1,10 @@
+---
+- name: "apphp-microblog-index-php-injection — ApPHP MicroBlog index.php PHP code injection"
+  hosts: apphp_microblog
+  gather_facts: false
+  vars:
+    cve_id: "apphp-microblog-index-php-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/apphp-microblog/apphp-microblog-index-php-injection.yaml"
+  roles:
+    - common_docker

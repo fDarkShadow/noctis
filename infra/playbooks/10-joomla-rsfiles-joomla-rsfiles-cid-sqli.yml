@@ -1,0 +1,10 @@
+---
+- name: "joomla-rsfiles-cid-sqli — Joomla! RSFiles component cid SQL injection"
+  hosts: joomla_rsfiles_cid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-rsfiles-cid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-rsfiles/joomla-rsfiles-cid-sqli.yaml"
+  roles:
+    - common_docker

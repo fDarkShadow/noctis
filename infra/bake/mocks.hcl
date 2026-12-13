@@ -118,6 +118,7 @@ group "default" {
     "apisix-24112-mock",
     "apoll-lostpass-mock",
     "apoll-mock",
+    "apphp-microblog-mock",
     "apprain-mock",
     "appweb-3008-mock",
     "aproxengine-include-mock",
@@ -1047,6 +1048,7 @@ group "default" {
     "joomla-gigcal-mock",
     "joomla-googlemaps-mock",
     "joomla-ignitegallery-sqli-mock",
+    "joomla-inneradmission-mock",
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
@@ -1069,6 +1071,7 @@ group "default" {
     "joomla-multi-components-sqli-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-qcontacts-48959-mock",
+    "joomla-rsfiles-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
     "joomla-sanpham-mock",
@@ -1775,6 +1778,7 @@ group "default" {
     "phpunit-mock",
     "phpunity-newsmanager-mock",
     "phpvidz-mock",
+    "phpvms-popupnews-sqli-mock",
     "phpwebgallery-mock",
     "phpweblog-mock",
     "phpwebsite-49354-mock",
@@ -1944,6 +1948,7 @@ group "default" {
     "scrutinizer-mock",
     "seagate-blackarmor-mock",
     "seagate-central-mock",
+    "seagate-nas-default-credentials-mock",
     "seagate-personal-cloud-18263-mock",
     "seagull-mock",
     "searchblox-3597-mock",
@@ -2357,6 +2362,7 @@ group "default" {
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
+    "watson-lfi-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -2468,6 +2474,7 @@ group "default" {
     "wordpress-jsmultihotel-mock",
     "wordpress-nmedia-uploader-53132-mock",
     "wordpress-nospampti-mock",
+    "wordpress-omni-secure-files-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-php-speedy-mock",
     "wordpress-pma-mod-mock",
@@ -3717,6 +3724,15 @@ target "apoll-mock" {
   context    = "../docker/apoll-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apoll-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apphp-microblog-mock" {
+  name       = "apphp-microblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apphp-microblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apphp-microblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12033,6 +12049,15 @@ target "joomla-ignitegallery-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-inneradmission-mock" {
+  name       = "joomla-inneradmission-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-inneradmission-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-inneradmission-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-j2store-mock" {
   name       = "joomla-j2store-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12228,6 +12253,15 @@ target "joomla-qcontacts-48959-mock" {
   context    = "../docker/joomla-qcontacts-48959-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-qcontacts-48959-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-rsfiles-mock" {
+  name       = "joomla-rsfiles-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-rsfiles-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-rsfiles-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18550,6 +18584,15 @@ target "phpvidz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpvms-popupnews-sqli-mock" {
+  name       = "phpvms-popupnews-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpvms-popupnews-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpvms-popupnews-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpwebgallery-mock" {
   name       = "phpwebgallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20051,6 +20094,15 @@ target "seagate-central-mock" {
   context    = "../docker/seagate-central-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-central-mock:${variant}"]
+}
+
+target "seagate-nas-default-credentials-mock" {
+  name       = "seagate-nas-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-nas-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-nas-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "seagate-personal-cloud-18263-mock" {
@@ -23745,6 +23797,15 @@ target "wanscam-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "watson-lfi-mock" {
+  name       = "watson-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/watson-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/watson-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wd-mybooklive-mock" {
   name       = "wd-mybooklive-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24740,6 +24801,15 @@ target "wordpress-nospampti-mock" {
   context    = "../docker/wordpress-nospampti-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-nospampti-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-omni-secure-files-mock" {
+  name       = "wordpress-omni-secure-files-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-omni-secure-files-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-omni-secure-files-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
