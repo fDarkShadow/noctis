@@ -2435,6 +2435,7 @@
   "seagate-personal-cloud/CVE-2017-18263.yaml": "41798b916d1ca070bc4e917b27544616d6824c8b3bd319ea2ecbb20ebe53693f",
   "seagate-personal-cloud/seagate-personal-cloud-folderview-sqli.yaml": "85b8e3ad887bc376e46e446199751e6e84b7029fe27aae51e7c10af4e7c5ecaa",
   "seagull/CVE-2010-3212.yaml": "2ccd8ae2479cecdd0854d0d8365dc37c6fdb3dca6d5821260c4a44dd1e522bcb",
+  "search-network/search-network-query-xss.yaml": "e9cc13c81605143ae0290261237fce96c792a07fee16a31c23e16555612674cc",
   "searchblox/CVE-2013-3590.yaml": "0dfd54b70ffc255b3e42c75771af2f9a8c000f26ae35c4f6631f1ab549565b8f",
   "searchblox/CVE-2013-3597.yaml": "c723cbde7ee27972afd3383fbdd57a174997306cc489b48d3a4b2bc6556e4d79",
   "searchblox/CVE-2013-3598.yaml": "e0e2b39495bd9b772aee19b957a9a602ba714c72f8ddcbc20b96d5af15345f62",

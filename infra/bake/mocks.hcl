@@ -2239,6 +2239,7 @@ group "default" {
     "seagate-personal-cloud-18263-mock",
     "seagate-personal-cloud-sqli-mock",
     "seagull-mock",
+    "search-network-query-xss-mock",
     "searchblox-3597-mock",
     "securitydbdata-xml-disclosure-mock",
     "segue-cms-mock",
@@ -23094,6 +23095,15 @@ target "seagull-mock" {
   context    = "../docker/seagull-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagull-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "search-network-query-xss-mock" {
+  name       = "search-network-query-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/search-network-query-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/search-network-query-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
