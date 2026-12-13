@@ -1,0 +1,10 @@
+---
+- name: "daloradius-dologin-reflected-xss — daloRADIUS dologin.php reflected XSS"
+  hosts: daloradius_dologin_xss
+  gather_facts: false
+  vars:
+    cve_id: "daloradius-dologin-reflected-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/daloradius/daloradius-dologin-reflected-xss.yaml"
+  roles:
+    - common_docker
