@@ -431,6 +431,7 @@
   "civicrm/CVE-2013-5957.yaml": "c142bb0a4555acf9f62790ff1cb07cde0d438e12c57b1acedd0b8a725577f717",
   "cjoverkill/CVE-2004-2193.yaml": "1d5bac26377d6a30e8d76e2413c81ccb91d2558b698787840614a378f8bdf504",
   "ckeditor/ckeditor-sample-posteddata-xss.yaml": "3cc477ae02ccb28fd684df3610c4609fcc4f4c81aa088acaf5b599ba01d4f20a",
+  "clamav/clamav-scan-command-file-disclosure.yaml": "9b97e872173ec236116370e5c1c313c0e77e5e33e1e6d8153017a43c94179f31",
   "clanlite/clanlite-calendrier-xss-profil-sqli.yaml": "31ab05f8ab8b841e1d1a2c39138c45f7b4d94938f3046fde1f9a2f821db5c412",
   "clansphere/CVE-2014-100010.yaml": "8b6e94e2cfe91d635d577d5eb442013234be314db321ad10ffa5a381679f57c4",
   "claroline/CVE-2009-1907.yaml": "c49ffb5670d3bf25c48ad6b51cebbe8f081c17d5dbbe564cbf83b576907304c2",

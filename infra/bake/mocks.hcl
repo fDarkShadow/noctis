@@ -399,6 +399,7 @@ group "default" {
     "civicrm-mock",
     "cjoverkill-2193-mock",
     "ckeditor-posteddata-mock",
+    "clamav-scan-mock",
     "clanlite-mock",
     "clansphere-100010-mock",
     "claroline-mock",
@@ -6714,6 +6715,15 @@ target "ckeditor-posteddata-mock" {
   context    = "../docker/ckeditor-posteddata-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ckeditor-posteddata-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clamav-scan-mock" {
+  name       = "clamav-scan-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clamav-scan-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clamav-scan-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -1,0 +1,104 @@
+# ClamAV clamd 0.99.2 SCAN command accepted from the network for any path on the host
+#
+# A clamd daemon listening on TCP (default 3310) without access restriction accepts "SCAN <path>" for any file of the
+# host, so any client can learn whether a given file exists and that it was scanned ("<path>: OK").
+#
+# Detection (read-only, QoD 75): control "SCAN /foo/bar/<random>.txt" must answer "No such file or directory" (a real
+# clamd answering the SCAN command); then "SCAN /etc/passwd", "SCAN /windows/win.ini" and "SCAN /boot.ini" are sent on
+# separate connections and a reply holding "<path>: OK" confirms the scan of a system file. Nothing is written and the
+# file content is never read back.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_clamav_service_command_vuln_06_2016.nasl (GPL-2.0-only).
+# Improvement over the NVT: it needs no prior product detection (the daemon is recognised by its own reply).
+uid: 8d41f6a3-72be-4c05-9e1a-b3f07d6c2a94
+name: "ClamAV clamd SCAN command accepted for arbitrary host files"
+description: |
+  Detects a ClamAV clamd daemon reachable over TCP (default port 3310) that accepts the SCAN command for any path of
+  the host, as ClamAV 0.99.2 and earlier do when the daemon is exposed.
+
+  The check first sends SCAN for a random absent file and requires the clamd reply "No such file or directory", then
+  sends SCAN for well-known system files (/etc/passwd, /windows/win.ini, /boot.ini) and reports the daemon when it
+  answers "<path>: OK". The scan is read-only and no file content is returned.
+cves: []
+cvss: 5.0
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [clamav, clamd, exposure, tcp-3310]
+services: [clamd]
+ports: [3310]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "SCAN /foo/bar/{{q.name}}.txt"
+    timeout_secs: 5
+    store_as: ctl
+
+  - id: init-ok
+    action: set_var
+    var_name: ok
+    var_value: false
+
+  - id: gate
+    action: script
+    store_as: ok
+    code: |
+      type_of(ctl.banner) == "string" && ctl.banner.contains("No such file or directory") && !ctl.banner.contains(": OK")
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: file
+      over: ["etc/passwd", "windows/win.ini", "boot.ini"]
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "SCAN /{{file}}"
+    condition: "ok"
+    timeout_secs: 5
+    store_as: res
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let rb = if type_of(res.banner) == "string" { res.banner } else { "" };
+      ok && rb.contains("/" + file + ": OK")
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "ClamAV clamd SCAN command accepted for arbitrary host files"
+        description: "The clamd daemon on port {{port}} accepted the SCAN command for /{{file}}, a file outside any scan directory, and answered that it is scanned, while a random absent path got the clamd 'No such file or directory' reply. Any client can probe and scan files of the host."
+        remediation: "Update ClamAV, bind clamd to a local socket or to localhost, and restrict network access to its TCP port."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "SCAN /{{file}} answered '/{{file}}: OK' by the clamd daemon on port {{port}}"
+      stop: true
