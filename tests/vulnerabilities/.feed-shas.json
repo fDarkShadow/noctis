@@ -3285,6 +3285,7 @@
   "wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi.yaml": "a2f4bb47e0c530c88f5635a8affff0499711d19a40d67d045ef41bb76063111f",
   "wordpress-hb-audio-gallery/wordpress-hb-audio-gallery-download-traversal.yaml": "a2f86603c1fa66cadb2c397ed301372f5120db54c7dd06253ef46e6afe09c121",
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",
+  "wordpress-iframe-admin-pages/iframe-admin-pages-url-xss.yaml": "9652d242ff4ec9220e1d0f66d00b37acc81f348078da0797d0e172ad3be847f4",
   "wordpress-image-export/wordpress-image-export-download-traversal.yaml": "32c32055db1ca77330b9ec59c45a2987f1b8e1707f62d1da93a5addc42ee0c59",
   "wordpress-import-csv/wordpress-import-csv-fichier-traversal.yaml": "62b4a2500d6baf7e671820dd4deddfa64dd0953ed8f174ce81076a58a50d4576",
   "wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss.yaml": "e30dbc1c6a470412910dd6de39fbb54b940d6720cdc9fbcd3d7b2d2b20d5cc30",

@@ -1,0 +1,10 @@
+---
+- name: "WordPress iFrame Admin Pages url parameter cross-site scripting"
+  hosts: wp_iframe
+  gather_facts: false
+  vars:
+    cve_id: "iframe-admin-pages-url-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-iframe-admin-pages/iframe-admin-pages-url-xss.yaml"
+  roles:
+    - common_docker
