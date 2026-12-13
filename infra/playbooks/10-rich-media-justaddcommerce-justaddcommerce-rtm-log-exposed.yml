@@ -1,0 +1,10 @@
+---
+- name: "justaddcommerce-rtm-log-exposed — JustAddCommerce rtm.log exposed"
+  hosts: justaddcommerce_rtm_log
+  gather_facts: false
+  vars:
+    cve_id: "justaddcommerce-rtm-log-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/rich-media-justaddcommerce/justaddcommerce-rtm-log-exposed.yaml"
+  roles:
+    - common_docker

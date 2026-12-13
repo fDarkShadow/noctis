@@ -4107,6 +4107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jupyter-mock
 - general/jupyter-no-auth
 
+## justaddcommerce-rtm-log-mock
+- rich-media-justaddcommerce/justaddcommerce-rtm-log-exposed
+
 ## justvisual-mock
 - justvisual/CVE-2010-1268
 
