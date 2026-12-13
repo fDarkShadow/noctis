@@ -109,5 +109,5 @@ steps:
         remediation: "Update the JA T3 Framework extension to a release that validates the file parameter, or do not expose it to untrusted networks."
         confidence_delta: 0.45
         qod: 75
-        evidence: "GET {{dir}}/index.php?file=../../../../../../../../../../../../../../../etc/passwd%00 (or boot.ini, windows/win.ini) returned system file content; a random non-existent file did not"
+        evidence: "GET {{dir}}/index.php?file=<15 x ../>etc/passwd&jat3action=gzip&type=css&v=1 (or boot.ini, windows/win.ini) returned system file content; a random non-existent file did not"
       stop: true
