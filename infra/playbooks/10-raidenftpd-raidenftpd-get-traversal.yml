@@ -1,0 +1,10 @@
+---
+- name: "raidenftpd-get-traversal — RaidenFTPD GET command directory traversal"
+  hosts: raidenftpd_get_traversal
+  gather_facts: false
+  vars:
+    cve_id: "raidenftpd-get-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/raidenftpd/raidenftpd-get-traversal.yaml"
+  roles:
+    - common_docker
