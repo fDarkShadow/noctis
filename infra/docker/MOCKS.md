@@ -4141,6 +4141,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-mock
 - mybb/CVE-2011-10018
 
+## mybb-mystatus-mock
+- mybb/mystatus-statid-sqli
+
 ## mybb-mytabs-mock
 - mybb/mytabs-tab-sqli
 
