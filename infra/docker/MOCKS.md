@@ -6293,6 +6293,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-support-tickets-page-mock
 - php-support-tickets/php-support-tickets-page-code-injection
 
+## php-topsites-setup-mock
+- php-topsites/php-topsites-admin-setup-exposure
+
 ## php-utility-belt-ajax-code-execution-mock
 - php-utility-belt/php-utility-belt-ajax-code-execution
 

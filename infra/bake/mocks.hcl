@@ -2037,6 +2037,7 @@ group "default" {
     "php-rocket-addin-mock",
     "php-script-directory-mock",
     "php-support-tickets-page-mock",
+    "php-topsites-setup-mock",
     "php-utility-belt-ajax-code-execution-mock",
     "php-version-mock",
     "php-video-conference-mock",
@@ -21457,6 +21458,15 @@ target "php-support-tickets-page-mock" {
   context    = "../docker/php-support-tickets-page-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-support-tickets-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-topsites-setup-mock" {
+  name       = "php-topsites-setup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-topsites-setup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-topsites-setup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
