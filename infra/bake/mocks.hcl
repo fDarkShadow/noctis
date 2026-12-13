@@ -3113,6 +3113,7 @@ group "default" {
     "wowbb-mock",
     "wp-adrotate-mock",
     "wp-all-in-one-event-calendar-1835-mock",
+    "wp-amazon-associate-callback-xss-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
     "wp-bib2html-3870-mock",
@@ -31202,6 +31203,15 @@ target "wp-all-in-one-event-calendar-1835-mock" {
   context    = "../docker/wp-all-in-one-event-calendar-1835-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-all-in-one-event-calendar-1835-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-amazon-associate-callback-xss-mock" {
+  name       = "wp-amazon-associate-callback-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-amazon-associate-callback-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-amazon-associate-callback-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
