@@ -2383,6 +2383,7 @@ group "default" {
     "torrentvolve-mock",
     "totalcalendar-mock",
     "totaljs-mock",
+    "towerblog-admin-bypass-mock",
     "tp-link-3949-mock",
     "tp-link-mock",
     "tp-link-wr841n-mock",
@@ -24157,6 +24158,15 @@ target "totaljs-mock" {
   context    = "../docker/totaljs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/totaljs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "towerblog-admin-bypass-mock" {
+  name       = "towerblog-admin-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/towerblog-admin-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/towerblog-admin-bypass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

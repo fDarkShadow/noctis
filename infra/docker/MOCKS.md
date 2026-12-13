@@ -7401,6 +7401,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## totaljs-mock
 - totaljs/CVE-2019-8903
 
+## towerblog-admin-bypass-mock
+- towerblog/admin-cookie-bypass
+
 ## tp-link-3949-mock
 - tp-link/CVE-2018-3949
 
