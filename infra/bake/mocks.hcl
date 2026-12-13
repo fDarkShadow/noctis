@@ -1821,6 +1821,7 @@ group "default" {
     "network-query-tool-1964-mock",
     "newscoop-1935-mock",
     "nextgen-gallery-filetree-mock",
+    "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
     "nexxt-router-mock",
     "nforum-mock",
@@ -19675,6 +19676,15 @@ target "nextgen-gallery-filetree-mock" {
   context    = "../docker/nextgen-gallery-filetree-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextgen-gallery-filetree-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nextgen-smooth-gallery-xss-mock" {
+  name       = "nextgen-smooth-gallery-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nextgen-smooth-gallery-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nextgen-smooth-gallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

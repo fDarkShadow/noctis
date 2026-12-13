@@ -3312,6 +3312,7 @@
   "wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss.yaml": "12a3a25dcce40aff73289dff722eee3640e5722b4b5a82cf7ad022d00cd78697",
   "wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss.yaml": "b8fa93aef672494025b9b4689e326ed637cfdfc52257ee535ade83bc54de7922",
   "wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal.yaml": "e0c7b6a44e2e9ddcf9b8c124c57e212d9b32bd200b8f993571f930297826c2ef",
+  "wordpress-nextgen-smooth-gallery/nextgen-smooth-gallery-galleryid-xss.yaml": "81ab6e5d764b2cacace0835297108b319676089ae96bb25142a97620acb2fdcb",
   "wordpress-old-post-spinner/old-post-spinner-logview-lfi.yaml": "302153617df67d9decb69c6e4ad461efa309a77ff9331f0afdf192a7bd6f9483",
   "wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure.yaml": "e5c1004e254cc29de1590f07915163cc0f589a51870baeb9a343280d01335991",
   "wordpress-photosmash/photosmash-galleries-action-xss.yaml": "0f26db28efcc57344b92384ed5337060da934f7f54d1b96d9cffbf7d103845fe",
