@@ -1081,6 +1081,7 @@ group "default" {
     "joomla-sanpham-mock",
     "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
+    "joomla-spidercalendar-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
     "joomla-techfolio-mock",
@@ -1563,6 +1564,7 @@ group "default" {
     "openmairie-openfoncier-mock",
     "openmairie-openplanning-mock",
     "openmairie-openregistrecil-mock",
+    "openmediavault-default-credentials-mock",
     "openmeetings-mock",
     "openmrs-mock",
     "opennetadmin-log-poison-mock",
@@ -2433,6 +2435,7 @@ group "default" {
     "whd-26399-mock",
     "whd-28987-mock",
     "whd-mock",
+    "whmcs-dl-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
     "wificam-mock",
@@ -2507,6 +2510,7 @@ group "default" {
     "wp-aprils-100026-mock",
     "wp-bib2html-3870-mock",
     "wp-bradesco-5916-mock",
+    "wp-browser-rejector-lfi-mock",
     "wp-catgrid-4117-mock",
     "wp-cforms-3977-mock",
     "wp-cm-download-manager-mock",
@@ -12355,6 +12359,15 @@ target "joomla-session-rce-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-spidercalendar-mock" {
+  name       = "joomla-spidercalendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-spidercalendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-spidercalendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-sqli-may17-mock" {
   name       = "joomla-sqli-may17-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16661,6 +16674,15 @@ target "openmairie-openregistrecil-mock" {
   context    = "../docker/openmairie-openregistrecil-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmairie-openregistrecil-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openmediavault-default-credentials-mock" {
+  name       = "openmediavault-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openmediavault-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openmediavault-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24445,6 +24467,15 @@ target "whd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "whmcs-dl-mock" {
+  name       = "whmcs-dl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whmcs-dl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whmcs-dl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wiccle-web-builder-mock" {
   name       = "wiccle-web-builder-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25107,6 +25138,15 @@ target "wp-bradesco-5916-mock" {
   context    = "../docker/wp-bradesco-5916-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-bradesco-5916-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-browser-rejector-lfi-mock" {
+  name       = "wp-browser-rejector-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-browser-rejector-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-browser-rejector-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

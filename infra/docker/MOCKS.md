@@ -3378,6 +3378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-session-rce-mock
 - joomla/CVE-2015-8562
 
+## joomla-spidercalendar-mock
+- joomla/spidercalendar-calendar-id-sqli
+
 ## joomla-sqli-may17-mock
 - joomla/CVE-2017-8917
 
@@ -4855,6 +4858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openmairie-openregistrecil-mock
 - openmairie-openregistrecil/CVE-2010-1946
 - openmairie-openregistrecil/CVE-2010-1947
+
+## openmediavault-default-credentials-mock
+- openmediavault/openmediavault-default-credentials
 
 ## openmeetings-mock
 - openmeetings/CVE-2016-3089
@@ -7569,6 +7575,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whd-mock
 - whd/CVE-2024-28986
 
+## whmcs-dl-mock
+- whmcs/whmcs-dl-invoice-id-sqli
+
 ## wiccle-web-builder-mock
 - wiccle-web-builder/CVE-2010-3208
 
@@ -7794,6 +7803,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-bradesco-5916-mock
 - wordpress/CVE-2013-5916
+
+## wp-browser-rejector-lfi-mock
+- wordpress/wp-browser-rejector-wppath-local-file-inclusion
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
