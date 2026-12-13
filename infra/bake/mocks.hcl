@@ -2047,6 +2047,7 @@ group "default" {
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
     "sourcebans-xajax-mock",
+    "sourcefire-report-cgi-lfi-mock",
     "sp-client-document-manager-mock",
     "spamass-milter-mock",
     "spark-mock",
@@ -20919,6 +20920,15 @@ target "sourcebans-xajax-mock" {
   context    = "../docker/sourcebans-xajax-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sourcebans-xajax-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sourcefire-report-cgi-lfi-mock" {
+  name       = "sourcefire-report-cgi-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sourcefire-report-cgi-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sourcefire-report-cgi-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
