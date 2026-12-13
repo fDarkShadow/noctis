@@ -1929,6 +1929,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-44620-mock
 - dolphin/dolphin-gzip-loader-traversal
 
+## dolphin-auth-bypass-mock
+- dolphin/dolphin-admin-auth-bypass
+
 ## dolphin-flash-xml-mock
 - dolphin/dolphin-flash-xml-membership-sqli
 
@@ -2916,6 +2919,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## home-assistant-nopw-mock
 - home-assistant/no-password
+
+## home-ftp-server-mock
+- home-ftp-server/home-ftp-server-retr-traversal
 
 ## homematic-ccu-mock
 - homematic/homematic-ccu2-rega-script-rce
@@ -4760,6 +4766,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nagios-log-server-session-mock
 - nagios-log-server/nagios-log-server-session-forgery
 
+## nagios-looking-glass-mock
+- nagios-looking-glass/nagios-looking-glass-s3-download-config-disclosure
+
 ## nagios-xi-mock
 - nagios-xi/CVE-2013-6875
 - nagios-xi/CVE-2018-10735
@@ -5323,6 +5332,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opensis-mock
 - opensis/CVE-2014-8366
+
+## opensite-content-db-driver-lfi-mock
+- opensite/opensite-content-db-driver-lfi
 
 ## opensmtpd-mock
 - opensmtpd/CVE-2020-7247
@@ -8940,6 +8952,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
 - zen-cart/CVE-2009-4321
+
+## zen-cart-redirect-goto-open-redirect-mock
+- zen-cart/zen-cart-redirect-goto-open-redirect
 
 ## zen-load-balancer-config-mock
 - zen-load-balancer/zen-load-balancer-config-disclosure

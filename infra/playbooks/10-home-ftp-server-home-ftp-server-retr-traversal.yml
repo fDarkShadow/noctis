@@ -1,0 +1,13 @@
+---
+- name: "home-ftp-server-retr-traversal — Home Ftp Server RETR directory traversal"
+  hosts: homeftp_trav
+  gather_facts: false
+  # The passive data port 30340 is published on the same fixed host port for every host: one at a time.
+  serial: 1
+  vars:
+    scan_timeout: 120
+    cve_id: "home-ftp-server-retr-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/home-ftp-server/home-ftp-server-retr-traversal.yaml"
+  roles:
+    - common_docker

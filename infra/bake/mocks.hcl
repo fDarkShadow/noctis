@@ -624,6 +624,7 @@ group "default" {
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
     "dolphin-44620-mock",
+    "dolphin-auth-bypass-mock",
     "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
@@ -935,6 +936,7 @@ group "default" {
     "hisilicon-telnet-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
+    "home-ftp-server-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
     "honeywell-ipcam-mock",
@@ -1536,6 +1538,7 @@ group "default" {
     "nagios-1523-mock",
     "nagios-2214-mock",
     "nagios-log-server-session-mock",
+    "nagios-looking-glass-mock",
     "nagios-xi-mock",
     "nagios-xi-nagiosim-mock",
     "nakid-cms-mock",
@@ -1718,6 +1721,7 @@ group "default" {
     "openpresse-mock",
     "openpro-mock",
     "opensis-mock",
+    "opensite-content-db-driver-lfi-mock",
     "opensmtpd-mock",
     "openssl-ccs-mock",
     "openssl-heartbleed-mock",
@@ -2886,6 +2890,7 @@ group "default" {
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
     "zen-cart-mock",
+    "zen-cart-redirect-goto-open-redirect-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
     "zenphoto-mock",
@@ -8514,6 +8519,15 @@ target "dolphin-44620-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dolphin-auth-bypass-mock" {
+  name       = "dolphin-auth-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-auth-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-auth-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dolphin-flash-xml-mock" {
   name       = "dolphin-flash-xml-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11297,6 +11311,15 @@ target "home-assistant-nopw-mock" {
   context    = "../docker/home-assistant-nopw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/home-assistant-nopw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "home-ftp-server-mock" {
+  name       = "home-ftp-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-ftp-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-ftp-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16671,6 +16694,15 @@ target "nagios-log-server-session-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nagios-looking-glass-mock" {
+  name       = "nagios-looking-glass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nagios-looking-glass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nagios-looking-glass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nagios-xi-mock" {
   name       = "nagios-xi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18296,6 +18328,15 @@ target "opensis-mock" {
   context    = "../docker/opensis-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opensis-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opensite-content-db-driver-lfi-mock" {
+  name       = "opensite-content-db-driver-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opensite-content-db-driver-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opensite-content-db-driver-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28755,6 +28796,15 @@ target "zen-cart-mock" {
   context    = "../docker/zen-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-cart-redirect-goto-open-redirect-mock" {
+  name       = "zen-cart-redirect-goto-open-redirect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-cart-redirect-goto-open-redirect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-cart-redirect-goto-open-redirect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

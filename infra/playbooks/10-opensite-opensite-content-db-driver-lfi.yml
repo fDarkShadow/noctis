@@ -1,0 +1,10 @@
+---
+- name: "opensite-content-db-driver-lfi — openSite content.php db_driver parameter local file inclusion"
+  hosts: opensite_content_db_driver_lfi
+  gather_facts: false
+  vars:
+    cve_id: "opensite-content-db-driver-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/opensite/opensite-content-db-driver-lfi.yaml"
+  roles:
+    - common_docker

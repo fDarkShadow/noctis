@@ -1,0 +1,10 @@
+---
+- name: "dolphin-admin-auth-bypass — Dolphin admin panel authentication bypass"
+  hosts: dolphin_admin_auth_bypass
+  gather_facts: false
+  vars:
+    cve_id: "dolphin-admin-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dolphin/dolphin-admin-auth-bypass.yaml"
+  roles:
+    - common_docker
