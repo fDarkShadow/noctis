@@ -30,6 +30,7 @@ group "default" {
     "activemq-jolokia-mock",
     "activemq-mock",
     "activemq-web-default-creds-mock",
+    "actualanalyzer-4409-mock",
     "acute-control-panel-mock",
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
@@ -2675,6 +2676,15 @@ target "activemq-web-default-creds-mock" {
   context    = "../docker/activemq-web-default-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-web-default-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "actualanalyzer-4409-mock" {
+  name       = "actualanalyzer-4409-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/actualanalyzer-4409-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/actualanalyzer-4409-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

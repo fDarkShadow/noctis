@@ -95,6 +95,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-web-default-creds-mock
 - activemq/web-console-default-credentials
 
+## actualanalyzer-4409-mock
+- actualanalyzer/actualanalyzer-lite-ant-cookie-rce
+
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
