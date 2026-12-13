@@ -6324,6 +6324,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## psnews-1665-mock
 - psnews/CVE-2004-1665
 
+## psychoblogger-mock
+- psychoblogger/psychoblogger-shouts-sqli
+
 ## psychostats-1417-mock
 - psychostats/CVE-2004-1417
 

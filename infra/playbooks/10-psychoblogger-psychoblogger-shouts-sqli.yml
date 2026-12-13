@@ -1,0 +1,10 @@
+---
+- name: "psychoblogger-shouts-sqli — Psychoblogger shouts.php SQL injection"
+  hosts: psychoblogger_shouts_sqli
+  gather_facts: false
+  vars:
+    cve_id: "psychoblogger-shouts-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/psychoblogger/psychoblogger-shouts-sqli.yaml"
+  roles:
+    - common_docker

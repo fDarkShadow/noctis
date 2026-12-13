@@ -1,0 +1,120 @@
+# Psychoblogger shouts.php shoutlimit parameter SQL injection (no CVE)
+#
+# shouts.php of Psychoblogger places the shoutlimit parameter in a SQL query without sanitising it; a quote makes
+# MySQL's syntax error appear in the page.
+#
+# Detection (QoD 75, non-intrusive: GET requests only), under the web root and the usual blog directories:
+#   1. index.php must carry the "Powered by ... Psychoblogger" footer.
+#   2. Control: shouts.php?shoutlimit=1 must answer without a SQL syntax error.
+#   3. shouts.php?shoutlimit=' must answer with "You have an error in your SQL syntax".
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/psychoblogger_sql_injection.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.11961); improvement: control request.
+uid: 9c4a7e13-0b6d-4f82-a5e1-72d8f30b6c95
+name: "Psychoblogger shouts.php shoutlimit parameter SQL injection"
+description: |
+  shouts.php of Psychoblogger places its shoutlimit parameter in a SQL query without sanitising it, so a single quote
+  makes the database error appear in the page.
+
+  The check first recognises Psychoblogger from the "Powered by ... Psychoblogger" footer of index.php under the web
+  root and the usual blog directories, then requests shouts.php with shoutlimit=1 (the page must not print a SQL
+  error) and with shoutlimit=' and reports the blog when the reply holds "You have an error in your SQL syntax".
+  Both requests only read.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [psychoblogger, sqli, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=psychoblogger"
+  # OpenVAS/Greenbone NASL pre2008/psychoblogger_sql_injection.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/psychoblogger", "/blog"]
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-front
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: front
+
+  - id: front-gate
+    action: script
+    code: |
+      let b = if type_of(front.body) == "string" { front.body } else { "" };
+      #{ ok: front.status == 200 && ereg("Powered by.+>Psychoblogger<", b) }
+    store_as: fg
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/shouts.php?shoutlimit=1"
+    condition: "fg.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: fg.ok && ctl.status == 200 && stridx(b, "You have an error in your SQL syntax") < 0 }
+    store_as: gt
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/shouts.php?shoutlimit=%27"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      #{ ok: gt.ok && inj.status > 0 && stridx(b, "You have an error in your SQL syntax") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Psychoblogger shouts.php shoutlimit parameter SQL injection"
+        description: "shouts.php printed a SQL syntax error for a quote in the shoutlimit parameter, which the request with shoutlimit=1 did not."
+        remediation: "Upgrade Psychoblogger or sanitise the shoutlimit parameter of shouts.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/shouts.php?shoutlimit=' on port {{port}} printed a SQL syntax error"
+      stop: true

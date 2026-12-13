@@ -2215,6 +2215,7 @@
   "promotic/CVE-2011-4518.yaml": "54c014839ae8cf7da382dd7b307dc729f06f6e00dfec3be05b7c1d30c248c99b",
   "proquiz/proquiz-admin-login-sqli.yaml": "853aaa3adb984c210d61758a3b204dd50b822a19dfc0e7314034825bd903b90c",
   "psnews/CVE-2004-1665.yaml": "462214f92328ca91acfa36d008648c6e37f2c23b9ca4016dee4e90a9b8e7303a",
+  "psychoblogger/psychoblogger-shouts-sqli.yaml": "16b497a7bbd0ceccba47b20936ec581ef827f722b9ae1f11c978d9c9e1035ee3",
   "psychostats/CVE-2004-1417.yaml": "39eb78d245c925cde85087e088b7d914c421aa406a6a4670639c7b5c680b6079",
   "ptzoptics/CVE-2024-8956.yaml": "1a9c3bee44c1042d5ce429ee5f9250b9f43dcfbac413d1288e6719cd679d6f2c",
   "pulse-cms/CVE-2010-4330.yaml": "deac786f67aae90aee6b1ba42b84e98627bf7befee6510931edafe8bd9423292",
