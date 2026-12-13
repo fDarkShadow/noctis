@@ -8884,6 +8884,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vanilla-mock
 - vanilla/CVE-2009-1845
 
+## vbexperience-sortorder-xss-mock
+- vbulletin/vbexperience-sortorder-xss
+
 ## vbseo-mock
 - vbseo/CVE-2012-5223
 

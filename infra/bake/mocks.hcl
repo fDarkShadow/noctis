@@ -2872,6 +2872,7 @@ group "default" {
     "vanderbilt-chklogin-mock",
     "vanilla-forum-lfi-mock",
     "vanilla-mock",
+    "vbexperience-sortorder-xss-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
     "vbulletin-1824-mock",
@@ -29068,6 +29069,15 @@ target "vanilla-mock" {
   context    = "../docker/vanilla-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanilla-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vbexperience-sortorder-xss-mock" {
+  name       = "vbexperience-sortorder-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbexperience-sortorder-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbexperience-sortorder-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
