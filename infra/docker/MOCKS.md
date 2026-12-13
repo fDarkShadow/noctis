@@ -3463,6 +3463,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ilias-default-credentials-mock
 - ilias/ilias-default-credentials
 
+## ilohamail-conf-mock
+- ilohamail/ilohamail-conf-files-readable
+
 ## ilohamail-lang-mock
 - ilohamail/ilohamail-lang-arbitrary-file-access
 

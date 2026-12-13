@@ -1,0 +1,10 @@
+---
+- name: "ilohamail-conf-files-readable — IlohaMail configuration files readable over the web"
+  hosts: ilohamail_conf
+  gather_facts: false
+  vars:
+    cve_id: "ilohamail-conf-files-readable"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ilohamail/ilohamail-conf-files-readable.yaml"
+  roles:
+    - common_docker
