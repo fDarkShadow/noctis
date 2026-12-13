@@ -2109,6 +2109,7 @@ group "default" {
     "planet-ip-camera-mock",
     "planex-mock",
     "plantvisor-mock",
+    "platform-cgi-mock",
     "play-framework-mock",
     "playsms-mock",
     "playsms-page-forgot-mock",
@@ -22035,6 +22036,15 @@ target "plantvisor-mock" {
   context    = "../docker/plantvisor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plantvisor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "platform-cgi-mock" {
+  name       = "platform-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/platform-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/platform-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
