@@ -306,6 +306,7 @@ group "default" {
     "bookreview-mock",
     "brainkeeper-corp-search-xss-mock",
     "breach-3587-mock",
+    "breakcalendar-version-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
     "brickcom-camera-mock",
@@ -6137,6 +6138,15 @@ target "breach-3587-mock" {
   context    = "../docker/breach-3587-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/breach-3587-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "breakcalendar-version-mock" {
+  name       = "breakcalendar-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/breakcalendar-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/breakcalendar-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
