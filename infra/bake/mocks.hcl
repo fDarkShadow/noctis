@@ -2385,6 +2385,7 @@ group "default" {
     "status2k-mock",
     "sths-mock",
     "stoneware-4352-mock",
+    "storecalc-traversal-mock",
     "stronghold-mock",
     "struts-0094-mock",
     "struts-0838-mock",
@@ -24370,6 +24371,15 @@ target "stoneware-4352-mock" {
   context    = "../docker/stoneware-4352-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/stoneware-4352-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "storecalc-traversal-mock" {
+  name       = "storecalc-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/storecalc-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/storecalc-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

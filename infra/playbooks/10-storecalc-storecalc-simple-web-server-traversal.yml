@@ -1,0 +1,10 @@
+---
+- name: "storecalc-simple-web-server-traversal — Storecalc Simple Web-Server directory traversal"
+  hosts: storecalc_simple_web_server_traversal
+  gather_facts: false
+  vars:
+    cve_id: "storecalc-simple-web-server-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/storecalc/storecalc-simple-web-server-traversal.yaml"
+  roles:
+    - common_docker
