@@ -1,0 +1,94 @@
+# PHP-Nuke article.php sid parameter SQL injection (no CVE)
+#
+# article.php of PHP-Nuke does not sanitise its sid parameter, so a quote in it breaks the query and PHP prints the
+# resulting MySQL warning ("mysql_fetch_row(): supplied argument is not a valid MySQL result resource").
+#
+# Detection (QoD 75), under /nuke, /phpnuke, /php-nuke and the web root: GET article.php?sid=sid=24%27 (the NVT's
+# request, verbatim) must print both "mysql_fetch_row()" and "MySQL result". Control: GET article.php?sid=24 (no
+# quote) must not print them, so a page that always shows the warning is not reported (fail-closed). Only reads.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_php_nuke_sid_sql_inj_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.801920 family); improvement: quote-free control request.
+uid: 5fce31a5-d937-482f-9c9d-8c6950b80750
+name: "PHP-Nuke article.php sid parameter SQL injection"
+description: |
+  article.php of PHP-Nuke does not sanitise the sid parameter, which lets an attacker alter the SQL query.
+
+  This check requests article.php?sid=sid=24%27 under /nuke, /phpnuke, /php-nuke and the web root and reports the
+  application when the reply shows the MySQL warning "mysql_fetch_row()" together with "MySQL result". The same
+  request with a plain number must not show it. The requests only read.
+cves: []
+severity: medium
+category: sqli
+confidence_base: 0.30
+tags: [php-nuke, php, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.phpnuke.org/"
+  # OpenVAS/Greenbone NASL 2011/gb_php_nuke_sid_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/nuke", "/phpnuke", "/php-nuke", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inj
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/article.php?sid=sid=24%27"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inj
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      #{ ok: inj.status > 0 && stridx(b, "mysql_fetch_row()") >= 0 && stridx(b, "MySQL result") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/article.php?sid=24"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "mysql_fetch_row()") < 0 && stridx(b, "MySQL result") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "PHP-Nuke article.php sid parameter SQL injection"
+        description: "A quote in the sid parameter of article.php made PHP print a MySQL warning (mysql_fetch_row, MySQL result), while the same request with a plain number did not."
+        remediation: "Upgrade PHP-Nuke and sanitise the sid parameter, or remove article.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/article.php?sid=sid=24%27 on port {{port}} printed a MySQL warning; sid=24 did not"
+      stop: true

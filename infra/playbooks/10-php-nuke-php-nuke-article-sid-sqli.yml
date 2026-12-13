@@ -1,0 +1,10 @@
+---
+- name: "php-nuke-article-sid-sqli — PHP-Nuke article.php sid SQL injection"
+  hosts: php_nuke_article_sid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "php-nuke-article-sid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-nuke/php-nuke-article-sid-sqli.yaml"
+  roles:
+    - common_docker
