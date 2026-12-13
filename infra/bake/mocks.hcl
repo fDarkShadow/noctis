@@ -663,6 +663,7 @@ group "default" {
     "fibaro-home-center-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
+    "filemaker-pro-auth-mock",
     "finger-mock",
     "firebird-4330-mock",
     "fishcart-mock",
@@ -8378,6 +8379,15 @@ target "file-read-honeypot-mock" {
   context    = "../docker/file-read-honeypot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/file-read-honeypot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "filemaker-pro-auth-mock" {
+  name       = "filemaker-pro-auth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filemaker-pro-auth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filemaker-pro-auth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
