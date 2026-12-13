@@ -4446,6 +4446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nec-isp-mock
 - nec-enterprise-server/nec-isp-backdoor-account
 
+## neobill-install-lfi-mock
+- neobill/neobill-install-language-cookie-lfi
+
 ## nessus-mock
 - nessus/CVE-2014-4980
 

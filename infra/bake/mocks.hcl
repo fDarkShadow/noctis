@@ -1431,6 +1431,7 @@ group "default" {
     "navis-webaccess-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
+    "neobill-install-lfi-mock",
     "nessus-mock",
     "net2ftp-mock",
     "netart-car-portal-login-mock",
@@ -15514,6 +15515,15 @@ target "nec-isp-mock" {
   context    = "../docker/nec-isp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nec-isp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "neobill-install-lfi-mock" {
+  name       = "neobill-install-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/neobill-install-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/neobill-install-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
