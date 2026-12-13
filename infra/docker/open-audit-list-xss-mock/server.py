@@ -4,7 +4,7 @@
 OPENAUDIT_XSS_MODE:
   vuln     /openaudit/list.php reflects view unescaped
   patched  view is HTML-escaped
-  echo     honeypot: list.php answers a fixed page (no reflection)
+  echo     honeypot: any path answers 200 and reflects the view parameter
 """
 import html
 import os
@@ -30,11 +30,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlsplit(self.path)
-        if u.path != "/openaudit/list.php":
-            return self._send(404, "Not found")
         q = parse_qs(u.query).get("view", [""])[0]
         if MODE == "echo":
-            return self._send(200, "<html><body>Search results</body></html>")
+            return self._send(200, "<html><body>Results for %s</body></html>" % q)
+        if u.path != "/openaudit/list.php":
+            return self._send(404, "Not found")
         if MODE == "vuln":
             return self._send(200, "<html><body>Results for %s</body></html>" % q)
         self._send(200, "<html><body>Results for %s</body></html>" % html.escape(q))

@@ -4,7 +4,8 @@
 #
 # Detection (QoD 70, read-only): under /openaudit, /open-audit and the web root, GET
 # <dir>/list.php?view=<script>alert('noctis<random>')</script> must answer 200 with that script tag
-# reflected unescaped.
+# reflected unescaped, while the same request to a random non-existent script must not reflect it (a server
+# that echoes any URL is not reported).
 #
 # Ported from OpenVAS/Greenbone NVT 2010/gb_openaudit_40315.nasl (GPL-2.0-only).
 # Improvement over the NASL: the payload carries a random marker, so a page that happens to contain a fixed
@@ -17,7 +18,8 @@ description: |
 
   This check requests list.php under /openaudit, /open-audit and the web root with a view value that is a
   script tag carrying a random marker. The issue is reported when the reply is HTTP 200 and returns that
-  script tag unescaped. Nothing is written to the target.
+  script tag unescaped, and a control request to a random script name does not return it (which rules out
+  servers that echo any request). Nothing is written to the target.
 cves: []
 severity: high
 category: xss
@@ -36,7 +38,7 @@ steps:
     store_as: sc
     code: |
       let m = "noctis" + rand_hex(6);
-      #{ tag: "<script>alert('" + m + "')</script>" }
+      #{ tag: "<script>alert('" + m + "')</script>", ctl: "/" + m + ".php" }
 
   - id: init-resp
     action: set_var
@@ -45,6 +47,20 @@ steps:
     loop:
       var: dir
       over: ["/openaudit", "/open-audit", ""]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}{{sc.ctl}}?view={{sc.tag}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
 
   - id: inject
     action: http_request
@@ -59,7 +75,7 @@ steps:
     action: script
     store_as: v
     code: |
-      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 }
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.tag) >= 0) }
 
   - id: report
     action: match
