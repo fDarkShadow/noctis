@@ -1989,6 +1989,7 @@ group "default" {
     "quick-polls-mock",
     "quickshare-mock",
     "quicksilver-forums-mock",
+    "quixplorer-download-mock",
     "quixplorer-mock",
     "qwerty-cms-mock",
     "qwikiwiki-mock",
@@ -20634,6 +20635,15 @@ target "quicksilver-forums-mock" {
   context    = "../docker/quicksilver-forums-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quicksilver-forums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quixplorer-download-mock" {
+  name       = "quixplorer-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quixplorer-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quixplorer-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
