@@ -5971,6 +5971,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oscommerce-4543-mock
 - oscommerce/CVE-2011-4543
 
+## oscommerce-categories-mock
+- oscommerce/oscommerce-categories-login-bypass
+
 ## oscommerce-malware-mock
 - oscommerce/osc-injected-malware
 
