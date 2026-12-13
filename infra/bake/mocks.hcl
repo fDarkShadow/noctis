@@ -3082,6 +3082,7 @@ group "default" {
     "zen-cart-typefilter-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
+    "zencart-install-sql-mock",
     "zend-application-ini-mock",
     "zenphoto-mock",
     "zenworks-mobile-1081-mock",
@@ -30713,6 +30714,15 @@ target "zen-time-tracking-mock" {
   context    = "../docker/zen-time-tracking-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-time-tracking-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zencart-install-sql-mock" {
+  name       = "zencart-install-sql-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zencart-install-sql-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zencart-install-sql-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
