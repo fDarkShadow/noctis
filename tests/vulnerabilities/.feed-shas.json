@@ -2689,6 +2689,7 @@
   "tecomat-foxtrot/tecomat-foxtrot-default-credentials.yaml": "c415bcc76e5e4a43cece9f543199c9063fe7dfd1bedac88de383bcb2806a6fcf",
   "teekai-tracking-online/CVE-2002-2055.yaml": "6815cfcb755262159e7df0dc2432938e19913bf8a9d00e4988c3eaaca914eaa5",
   "telaen/CVE-2013-2621.yaml": "d8b86404e22dd90cf4aa4c34f7f9a45dacbeb73f1c0f158ec78b203e98b47772",
+  "tele-data/tele-data-contact-management-server-traversal.yaml": "29865a07406fccb0c6a764810ab887c52eab9f8d54a3662ea7370fa4abd0c3e3",
   "telepark-wiki/CVE-2009-4088.yaml": "7cc17f1371a6c4c08dcde183fd72d5b85e08ddfaf5fcc87507d4d8461857c8b2",
   "telerik-report/CVE-2024-4358.yaml": "7358fab708e1f28517fd4846bb6956c71ff4543712f1f0730e6d46c2a9ccd706",
   "teles/teles-voip-default-credentials.yaml": "1d2c6ef860e08ae25cc892ae337a634e0daf6a7b82e93421a5a615e90d82787e",

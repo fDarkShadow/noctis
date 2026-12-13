@@ -7678,6 +7678,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## telaen-mock
 - telaen/CVE-2013-2621
 
+## tele-data-traversal-mock
+- tele-data/tele-data-contact-management-server-traversal
+
 ## telepark-wiki-mock
 - telepark-wiki/CVE-2009-4088
 
