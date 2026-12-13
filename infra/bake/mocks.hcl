@@ -1401,6 +1401,7 @@ group "default" {
     "mybb-mock",
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
+    "mybb-search-sqli-mock",
     "mybb-sid-sqli-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
@@ -15241,6 +15242,15 @@ target "mybb-mytabs-mock" {
   context    = "../docker/mybb-mytabs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-mytabs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-search-sqli-mock" {
+  name       = "mybb-search-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-search-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-search-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
