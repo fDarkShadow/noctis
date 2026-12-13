@@ -7191,6 +7191,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webedition-mock
 - webedition/CVE-2009-1222
 
+## weberp-xss-mock
+- weberp/weberp-accountsections-xss
+
 ## webfileexplorer-mock
 - webfileexplorer/CVE-2009-1323
 

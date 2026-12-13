@@ -2308,6 +2308,7 @@ group "default" {
     "webcollab-2652-mock",
     "webdiscount-eshop-mock",
     "webedition-mock",
+    "weberp-xss-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
     "webid-4873-mock",
@@ -23190,6 +23191,15 @@ target "webedition-mock" {
   context    = "../docker/webedition-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webedition-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weberp-xss-mock" {
+  name       = "weberp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weberp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weberp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
