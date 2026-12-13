@@ -180,6 +180,7 @@ group "default" {
     "atutor-6528-mock",
     "atutor-acontent-lfi-mock",
     "atutor-mock",
+    "atutor-social-index-public-xss-mock",
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
     "authenex-asas-mock",
@@ -4623,6 +4624,15 @@ target "atutor-mock" {
   context    = "../docker/atutor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atutor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-social-index-public-xss-mock" {
+  name       = "atutor-social-index-public-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-social-index-public-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-social-index-public-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
