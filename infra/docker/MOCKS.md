@@ -4277,6 +4277,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - openmrs/CVE-2018-19276
 - openmrs/CVE-2020-5733
 
+## opennetadmin-log-poison-mock
+- opennetadmin/opennetadmin-add-module-log-code-execution
+
 ## opennms-mock
 - opennms/CVE-2015-0975
 

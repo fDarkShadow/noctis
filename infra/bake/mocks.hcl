@@ -1371,6 +1371,7 @@ group "default" {
     "openmairie-openregistrecil-mock",
     "openmeetings-mock",
     "openmrs-mock",
+    "opennetadmin-log-poison-mock",
     "opennms-mock",
     "openpresse-mock",
     "openpro-mock",
@@ -14611,6 +14612,15 @@ target "openmrs-mock" {
   context    = "../docker/openmrs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/openmrs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opennetadmin-log-poison-mock" {
+  name       = "opennetadmin-log-poison-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opennetadmin-log-poison-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opennetadmin-log-poison-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
