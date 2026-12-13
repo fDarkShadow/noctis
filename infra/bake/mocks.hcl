@@ -1347,6 +1347,7 @@ group "default" {
     "nec-isp-mock",
     "nessus-mock",
     "net2ftp-mock",
+    "netart-car-portal-login-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
@@ -14568,6 +14569,15 @@ target "net2ftp-mock" {
   context    = "../docker/net2ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/net2ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netart-car-portal-login-mock" {
+  name       = "netart-car-portal-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netart-car-portal-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netart-car-portal-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

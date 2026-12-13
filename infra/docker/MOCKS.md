@@ -4193,6 +4193,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## net2ftp-mock
 - net2ftp/net2ftp-admin1-template-lfi
 
+## netart-car-portal-login-mock
+- netart-car-portal/login-sqli
+
 ## netart-car-portal-mock
 - netart-car-portal/CVE-2010-3418
 
