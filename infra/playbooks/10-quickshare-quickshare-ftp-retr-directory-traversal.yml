@@ -1,0 +1,13 @@
+---
+- name: "QuickShare FTP RETR directory traversal"
+  hosts: quickshare_ftp_retr_traversal
+  gather_facts: false
+  # The passive data port 30984 is published on the same fixed host port for every host: one at a time.
+  serial: 1
+  vars:
+    scan_timeout: 120
+    cve_id: "quickshare-ftp-retr-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/quickshare/quickshare-ftp-retr-directory-traversal.yaml"
+  roles:
+    - common_docker
