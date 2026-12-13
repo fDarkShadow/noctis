@@ -998,6 +998,7 @@ group "default" {
     "joomla-5956-mock",
     "joomla-6939-mock",
     "joomla-artforms-mock",
+    "joomla-astra-mock",
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
     "joomla-contenthistory-mock",
@@ -11432,6 +11433,15 @@ target "joomla-artforms-mock" {
   context    = "../docker/joomla-artforms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-artforms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-astra-mock" {
+  name       = "joomla-astra-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-astra-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-astra-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
