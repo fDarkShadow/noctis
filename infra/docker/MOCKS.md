@@ -9538,6 +9538,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-store-locator-plus-mock
 - wordpress/wordpress-store-locator-plus-downloadcsv-sqli
 
+## wordpress-tagninja-mock
+- wordpress-tagninja/wordpress-tagninja-profile-xss
+
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
 

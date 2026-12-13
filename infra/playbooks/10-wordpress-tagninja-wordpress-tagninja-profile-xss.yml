@@ -1,0 +1,10 @@
+---
+- name: "WordPress TagNinja id parameter cross-site scripting"
+  hosts: wp_tagninja
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-tagninja-profile-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-tagninja/wordpress-tagninja-profile-xss.yaml"
+  roles:
+    - common_docker
