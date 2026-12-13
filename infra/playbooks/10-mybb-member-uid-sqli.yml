@@ -1,0 +1,10 @@
+---
+- name: "member-uid-sqli — MyBB member.php uid SQL injection"
+  hosts: mybb_member
+  gather_facts: false
+  vars:
+    cve_id: "member-uid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mybb/member-uid-sqli.yaml"
+  roles:
+    - common_docker

@@ -1353,6 +1353,7 @@ group "default" {
     "mybb-5277-mock",
     "mybb-6936-mock",
     "mybb-kingchat-mock",
+    "mybb-member-mock",
     "mybb-mock",
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
@@ -14702,6 +14703,15 @@ target "mybb-kingchat-mock" {
   context    = "../docker/mybb-kingchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-kingchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-member-mock" {
+  name       = "mybb-member-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-member-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-member-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
