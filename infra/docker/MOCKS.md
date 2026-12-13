@@ -4964,6 +4964,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
+## opac-kpwinsql-zaznam-mock
+- opac-kpwinsql/opac-kpwinsql-zaznam-detail-num-sqli
+
 ## open-audit-list-xss-mock
 - open-audit/open-audit-list-view-xss
 
