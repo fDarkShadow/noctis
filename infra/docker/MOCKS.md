@@ -2087,6 +2087,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## free-directory-script-mock
 - free-directory-script/CVE-2008-6305
 
+## free-hosting-manager-mock
+- free-hosting-manager/clients-packages-id-sqli
+
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
 
@@ -5271,6 +5274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 
+## sambar-default-accounts-mock
+- sambar/sambar-default-accounts
+
 ## sambar-mock
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
@@ -6061,6 +6067,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## thinkphp-20062-mock
 - thinkphp/CVE-2018-20062
 
+## thomson-twg-mock
+- thomson-twg/thomson-twg850-gatewaysettings
+
 ## thttpd-2628-mock
 - thttpd/CVE-2004-2628
 
@@ -6781,6 +6790,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
+
+## wordpress-dzs-videogallery-xss-mock
+- wordpress/wordpress-dzs-videogallery-ajax-xss
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
