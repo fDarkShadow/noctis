@@ -1,0 +1,129 @@
+# Dragan Mitic Apoll admin/lost-pass.php SQL injection
+#
+# The password-recovery form of Apoll (admin/lost-pass.php) puts the "username" field straight into a
+# SQL query. A quote in that field breaks the query and the page prints the database error.
+#
+# Detection (QoD 75, no data is changed):
+#   1. GET /admin/lost-pass.php under the roots "", "/apoll" and "/poll": 200 and a "username" field.
+#   2. POST the form with a random unknown username: the reply must not carry a SQL error.
+#   3. POST the form with the same username followed by a single quote: a SQL error message in the
+#      reply (MySQL syntax error, mysql_* warning) while the clean request had none proves the injection.
+# The injection used by the original check ("... or 1=1") would generate a new password for the account(s)
+# matched; this test sends only a lone quote, which makes the query fail and changes nothing.
+#
+# No CVE is assigned; CVSS is left at the heuristic value of the issue.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/apoll_7_5_sql_injection.nasl (GPL-2.0-only).
+# Improvement over the NASL: error-based proof that does not reset any password.
+uid: d39a429c-60b8-471c-b3c2-076c37405d9a
+name: "Dragan Mitic Apoll lost-pass.php SQL injection"
+description: |
+  The password-recovery page admin/lost-pass.php of Dragan Mitic Apoll does not sanitize its "username" field
+  before using it in a SQL query. The check finds the page under /, /apoll and /poll, submits it with a random
+  unknown username (no database error expected), then with the same username followed by a single quote and
+  reports the server when only the second reply carries a SQL error message. The request changes no data.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [apoll, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# references: none public
+  # OpenVAS/Greenbone NASL 2009/apoll_7_5_sql_injection.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-form
+    action: set_var
+    var_name: form
+    var_value: {status: 0, body: null}
+
+  - id: init-clean
+    action: set_var
+    var_name: clean
+    var_value: {status: 0, body: null}
+
+  - id: init-bad
+    action: set_var
+    var_name: bad
+    var_value: {status: 0, body: null}
+
+  - id: init-found
+    action: set_var
+    var_name: found
+    var_value: ""
+
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ user: "noctis" + rand_str(8) }
+
+  # ------------------------------------------- one iteration per root directory
+  - id: probe-form
+    action: http_request
+    loop:
+      over: ["", "/apoll", "/poll"]
+      var: d
+    method: GET
+    port: "{{port}}"
+    path: "{{d}}/admin/lost-pass.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'found == ""'
+    store_as: form
+
+  - id: probe-clean
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{d}}/admin/lost-pass.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "username={{rnd.user}}&email={{rnd.user}}@example.invalid"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'found == "" && form.status == 200 && type_of(form.body) == "string" && stridx(form.body, "username") >= 0'
+    store_as: clean
+
+  - id: probe-quote
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{d}}/admin/lost-pass.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "username={{rnd.user}}%27&email={{rnd.user}}@example.invalid"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'found == "" && clean.status == 200'
+    store_as: bad
+
+  - id: judge
+    action: script
+    condition: 'found == "" && clean.status == 200'
+    store_as: found
+    code: |
+      let bc = if type_of(clean.body) == "string" { clean.body } else { "" };
+      let bb = if type_of(bad.body) == "string" { bad.body } else { "" };
+      let pat = "(?i)(You have an error in your SQL syntax|mysql_(fetch|num_rows|query|result)|supplied argument is not a valid MySQL)";
+      if bad.status > 0 && !ereg(pat, bc) && ereg(pat, bb) { d + "/admin/lost-pass.php" } else { "" }
+
+  - id: report
+    action: match
+    source: found
+    pattern: "lost-pass"
+    condition: 'found != ""'
+    on_match:
+      finding:
+        title: "Dragan Mitic Apoll lost-pass.php SQL injection"
+        description: "A quote added to the username field of admin/lost-pass.php produced a SQL error message, while the same request without the quote did not."
+        remediation: "Upgrade or replace Apoll; it is no longer maintained. Restrict access to the admin directory."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{found}} with a trailing quote in username returned a SQL error; the request without it did not"
+      stop: true

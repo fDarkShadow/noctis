@@ -111,6 +111,7 @@ group "default" {
     "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
+    "apoll-lostpass-mock",
     "apoll-mock",
     "apprain-mock",
     "appweb-3008-mock",
@@ -3428,6 +3429,15 @@ target "apisix-24112-mock" {
   context    = "../docker/apisix-24112-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apisix-24112-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apoll-lostpass-mock" {
+  name       = "apoll-lostpass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apoll-lostpass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apoll-lostpass-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
