@@ -598,6 +598,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## belkin-mock
 - belkin/CVE-2014-2962
 
+## belkin-n150-webproc-mock
+- belkin-n150/belkin-n150-webproc-xss
+
 ## berta-cms-mock
 - berta-cms/CVE-2015-2780
 

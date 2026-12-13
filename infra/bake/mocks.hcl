@@ -189,6 +189,7 @@ group "default" {
     "beanshell-telnet-mock",
     "belkin-2307-mock",
     "belkin-mock",
+    "belkin-n150-webproc-mock",
     "berta-cms-mock",
     "beward-mock",
     "beyondtrust-mock",
@@ -4101,6 +4102,15 @@ target "belkin-mock" {
   context    = "../docker/belkin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/belkin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "belkin-n150-webproc-mock" {
+  name       = "belkin-n150-webproc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/belkin-n150-webproc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/belkin-n150-webproc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
