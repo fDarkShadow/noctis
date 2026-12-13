@@ -5223,6 +5223,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## newscoop-1935-mock
 - newscoop/CVE-2012-1935
 
+## nextgen-gallery-filetree-mock
+- wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal
+
 ## nextjs-mock
 - nextjs/CVE-2025-29927
 
