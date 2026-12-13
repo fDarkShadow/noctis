@@ -1,0 +1,119 @@
+# WordPress SS Downloads plugin templates/emailform.php file reflected XSS (no CVE)
+#
+# templates/emailform.php of the SS Downloads WordPress plugin prints its file parameter into a markup attribute
+# value without encoding it, so a value that closes the attribute and opens a <script> element comes back as markup (reflected
+# cross-site scripting).
+#
+# Detection (QoD 75, read-only), per candidate WordPress directory (web root, /wordpress, /wp, /blog):
+#   1. A baseline GET <dir>/wp-content/plugins/ss-downloads/templates/emailform.php?file=noctis answers 200.
+#   2. The same request with file="/><script>noctis<random></script> answers 200 and returns
+#      "/><script>noctis<random></script> unencoded.
+#   3. Witness: the same value in an unrelated parameter must NOT be reflected, so servers that echo any query value
+#      are discarded. The script body is a random identifier, never alert() or a real payload.
+#
+# Ported from OpenVAS/Greenbone NASL 2013/gb_wp_ss_downloads_plugin_xss_vuln.nasl (GPL-2.0-only);
+# improvements: a random marker instead of alert(document.cookie), a baseline and an echo-server witness.
+uid: 99292929-b2ac-4152-b935-113edc51ec36
+name: "WordPress SS Downloads plugin templates/emailform.php file reflected cross-site scripting"
+description: |
+  The templates/emailform.php script of the SS Downloads WordPress plugin writes its file parameter
+  into an attribute value without encoding it, which allows reflected cross-site scripting against anyone who follows a
+  crafted link.
+
+  Under the usual locations (web root, /wordpress, /wp, /blog), this check first requests the script and requires a
+  200 reply. It then repeats the request with file set to a value that closes the attribute and opens a script
+  element holding a random identifier, and reports the issue when the reply contains that markup unencoded. The
+  same value in an unrelated parameter must not be reflected, otherwise the server is only echoing its query and
+  nothing is reported. Nothing is written to the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, ss-downloads, plugin, php, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ m: m, mark: "\"/><script>" + m + "</script>" }
+
+  - id: init-base
+    action: set_var
+    var_name: base_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/wordpress", "/wp", "/blog"]
+      var: adir
+
+  - id: init-xss
+    action: set_var
+    var_name: xss_resp
+    var_value: {status: 0, body: null}
+
+  - id: init-wit
+    action: set_var
+    var_name: wit_resp
+    var_value: {status: 0, body: null}
+
+  - id: baseline
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/plugins/ss-downloads/templates/emailform.php?file=noctis"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base_resp
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/plugins/ss-downloads/templates/emailform.php?file=%22/%3E%3Cscript%3E{{q.m}}%3C/script%3E"
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string"'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss_resp
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/plugins/ss-downloads/templates/emailform.php?nosearch=%22/%3E%3Cscript%3E{{q.m}}%3C/script%3E"
+    condition: 'xss_resp.status == 200 && type_of(xss_resp.body) == "string" && stridx(xss_resp.body, q.mark) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit_resp
+
+  - id: check
+    action: script
+    store_as: res
+    code: |
+      let b = if type_of(base_resp.body) == "string" { base_resp.body } else { "" };
+      let x = if type_of(xss_resp.body) == "string" { xss_resp.body } else { "" };
+      let w = if type_of(wit_resp.body) == "string" { wit_resp.body } else { "" };
+      #{ ok: base_resp.status == 200 && xss_resp.status == 200 && wit_resp.status == 200
+            && stridx(b, q.mark) < 0 && stridx(x, q.mark) >= 0 && stridx(w, q.mark) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WordPress SS Downloads plugin templates/emailform.php file reflected cross-site scripting"
+        description: "The file parameter of templates/emailform.php came back in the page as an intact script element, while the same value in an unrelated parameter did not: the value is inserted into the page without encoding, so an attacker can run script in a visitor's browser by luring them to a crafted link."
+        remediation: "Upgrade the SS Downloads plugin to a release that encodes the file parameter, or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/wp-content/plugins/ss-downloads/templates/emailform.php?file=\"/><script><marker></script> reflected the markup unencoded; the same value in another parameter was not reflected"
+      stop: true
