@@ -1,0 +1,10 @@
+---
+- name: "WordPress Slider Revolution arbitrary file download"
+  hosts: wp_slider_revolution
+  gather_facts: false
+  vars:
+    cve_id: "wp-slider-revolution-file-download"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-slider-revolution-file-download.yaml"
+  roles:
+    - common_docker
