@@ -2971,6 +2971,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## greenbone-omp-mock
 - greenbone/CVE-2013-6765
 
+## greenstone-users-gdb-mock
+- greenstone/greenstone-users-gdb-disclosure
+
 ## greymatter-2816-mock
 - greymatter/CVE-2005-2816
 
