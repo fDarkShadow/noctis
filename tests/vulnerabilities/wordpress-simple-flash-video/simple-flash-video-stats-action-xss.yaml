@@ -1,0 +1,105 @@
+# WordPress Simple Flash Video plugin — reflected cross-site scripting in the stats page (action parameter)
+#
+# The stats page of the plugin writes the action parameter into the page without encoding it, so a value that
+# closes the attribute and adds a script element runs in the visitor's browser.
+#
+# Detection (QoD 75, read-only): under the web root and /wordpress, GET
+# wp-content/plugins/simple-flash-video/stats/?action="/><script>alert(<token>)</script> and report when the reply
+# is 200, holds <script>alert(<token>)</script> unchanged and the page title text ">Simple Stats". A control GET of
+# the same query on a random absent .php name in the same directory must not echo it (fail-closed; suppresses
+# servers that reflect every request).
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_wordpress_simple_flash_video_xss_vuln.nasl (GPL-2.0-only).
+# Differences from the NASL: the alert carries a random token instead of document.cookie, a 200 status is
+# required, the absent-page control is added, the installation directory (taken from the detection KB there) is
+# searched among the root and /wordpress.
+uid: d5cb2829-5d04-4751-ab33-7776addd9266
+name: "WordPress Simple Flash Video plugin stats page action parameter cross-site scripting"
+description: |
+  The statistics page of the Simple Flash Video plugin for WordPress writes the action parameter into its output
+  without encoding it, which allows reflected cross-site scripting.
+
+  This check requests the stats page with an action value that closes the attribute and adds a script element
+  carrying a random token, and reports the issue when the 200 reply contains the element unchanged together with
+  the page's own title text. A control request to a page that does not exist must not echo it. Nothing is stored
+  on the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, simple-flash-video, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2013/gb_wordpress_simple_flash_video_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      let q = "action=%22/%3E%3Cscript%3Ealert(" + t + ")%3C/script%3E";
+      #{ q: q, needle: "<script>alert(" + t + ")</script>", absent: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/wordpress"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/simple-flash-video/stats/?{{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/simple-flash-video/stats/{{sc.absent}}.php?{{sc.q}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "probe.status == 200 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.needle) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let ok = probe.status == 200 && stridx(b, sc.needle) >= 0 && stridx(b, ">Simple Stats") >= 0;
+      let clean = ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.needle) >= 0);
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress Simple Flash Video plugin stats page action parameter cross-site scripting"
+        description: "A GET to the plugin's stats page with an action value adding a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        remediation: "Update or remove the Simple Flash Video plugin."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/wp-content/plugins/simple-flash-video/stats/ with a script element carrying a random token returned it unencoded"
+      stop: true

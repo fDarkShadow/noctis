@@ -1,0 +1,10 @@
+---
+- name: "flagem-flagit-cid-xss — WordPress FlagEm XSS"
+  hosts: flagem_grp
+  gather_facts: false
+  vars:
+    cve_id: "flagem-flagit-cid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-flagem/flagem-flagit-cid-xss.yaml"
+  roles:
+    - common_docker

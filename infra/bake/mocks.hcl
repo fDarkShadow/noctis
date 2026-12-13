@@ -871,6 +871,7 @@ group "default" {
     "family-connections-mock",
     "faqmanager-mock",
     "fckeditor-connectors-mock",
+    "fckeditor-spellchecker-xss-mock",
     "femitter-ftp-mock",
     "femitter-ftp-rootrel-mock",
     "femitter-http-dot-mock",
@@ -2021,6 +2022,7 @@ group "default" {
     "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
+    "ossec-wui-searchid-mock",
     "ossim-download-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
@@ -2515,6 +2517,7 @@ group "default" {
     "silverstripe-dev-build-mock",
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
+    "simple-flash-video-xss-mock",
     "simple-invoices-4932-mock",
     "simple-search-mock",
     "simple-webserver-mock",
@@ -3096,6 +3099,7 @@ group "default" {
     "wordpress-author-enum-mock",
     "wordpress-avada-2340-mock",
     "wordpress-bonuspressx-xss-mock",
+    "wordpress-booking-system-eventslist-xss-mock",
     "wordpress-buddystream-sharebox-content-xss-mock",
     "wordpress-cf7integrations-6445-mock",
     "wordpress-clockstone-upload-mock",
@@ -3194,6 +3198,7 @@ group "default" {
     "wp-feedlist-4637-mock",
     "wp-fgallery-plus-album-xss-mock",
     "wp-file-manager-25213-mock",
+    "wp-flagem-cid-xss-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
     "wp-flexolio-thumb-xss-mock",
@@ -11190,6 +11195,15 @@ target "fckeditor-connectors-mock" {
   context    = "../docker/fckeditor-connectors-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/fckeditor-connectors-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fckeditor-spellchecker-xss-mock" {
+  name       = "fckeditor-spellchecker-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fckeditor-spellchecker-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fckeditor-spellchecker-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21485,6 +21499,15 @@ target "oscss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ossec-wui-searchid-mock" {
+  name       = "ossec-wui-searchid-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossec-wui-searchid-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossec-wui-searchid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ossim-download-mock" {
   name       = "ossim-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25897,6 +25920,15 @@ target "simple-filemanager-mock" {
   context    = "../docker/simple-filemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simple-filemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simple-flash-video-xss-mock" {
+  name       = "simple-flash-video-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simple-flash-video-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simple-flash-video-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31103,6 +31135,15 @@ target "wordpress-bonuspressx-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-booking-system-eventslist-xss-mock" {
+  name       = "wordpress-booking-system-eventslist-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-booking-system-eventslist-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-booking-system-eventslist-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-buddystream-sharebox-content-xss-mock" {
   name       = "wordpress-buddystream-sharebox-content-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31982,6 +32023,15 @@ target "wp-file-manager-25213-mock" {
   context    = "../docker/wp-file-manager-25213-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-file-manager-25213-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-flagem-cid-xss-mock" {
+  name       = "wp-flagem-cid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-flagem-cid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-flagem-cid-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

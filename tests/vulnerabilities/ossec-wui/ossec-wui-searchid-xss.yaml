@@ -1,0 +1,117 @@
+# OSSEC Web UI — index.php searchid parameter reflected cross-site scripting
+#
+# index.php of the OSSEC Web UI prints the posted searchid value inside its form without
+# encoding it, so a quote and a closing bracket break out of the attribute and inject markup.
+#
+# Detection (benign, nothing is stored): per location (web root, /ossec), POST
+# .../index.php?f=s with searchid set to a quote, a closing bracket and an
+# inert random tag (plus the usual search fields). The page must answer 200, carry the OSSEC product
+# name and repeat the tag verbatim. The same POST through a script that does not exist must not repeat
+# it, so a server that echoes every request is not reported. QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2015/sw_ossec-wui_55714.nasl (GPL-2.0-only).
+uid: 1966d810-61ab-4e30-86ec-4f4663414875
+name: "OSSEC Web UI searchid parameter cross-site scripting"
+description: |
+  The index.php script of the OSSEC Web UI prints the posted searchid parameter without
+  encoding it. Under the web root and /ossec the check posts a searchid made of a quote, a closing
+  bracket and an inert, per-run HTML tag, and reports the flaw when the search page returns the tag as markup.
+  A control post through a script that does not exist must not repeat the tag. Nothing is stored on the
+  target and no script is sent.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [ossec, ossec-wui, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2015/sw_ossec-wui_55714.nasl
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis" + rand_hex(8);
+      #{ tag: t, payload: "\"><b id=\"" + t + "\">", body: "monitoring=0&level=7&grouppattern=ALL&logpattern=ALL&max_alerts_per_page=1000&search=Search&searchid=%22%3E%3Cb%20id%3D%22" + t + "%22%3E" }
+    store_as: sc
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/ossec"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-clean
+    action: set_var
+    var_name: clean
+    var_value: false
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/index.php?f=s"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      probe.status == 200 && b.contains("OSSEC") && b.contains(sc.payload)
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/noctis-absent-{{sc.tag}}.php?f=s"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    condition: "hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: control-check
+    action: script
+    code: |
+      let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      ctrl.status > 0 && !b.contains(sc.payload)
+    condition: "hit"
+    store_as: clean
+
+  - id: report
+    action: match
+    source: sc.payload
+    pattern: "noctis"
+    condition: "hit && clean"
+    on_match:
+      finding:
+        title: "OSSEC Web UI searchid parameter cross-site scripting"
+        description: "The searchid posted to {{dir}}/index.php?f=s comes back unencoded in the search page: an inert tag after a quote and closing bracket was returned as markup, while the same post through an absent script did not repeat it, so script can be injected the same way."
+        remediation: "Upgrade OSSEC Web UI to a release that encodes the searchid parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{dir}}/index.php?f=s searchid={{sc.payload}} answered {{probe.status}} with the tag unescaped; the control post did not"
+      stop: true

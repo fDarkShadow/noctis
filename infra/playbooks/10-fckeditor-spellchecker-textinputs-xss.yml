@@ -1,0 +1,10 @@
+---
+- name: "spellchecker-textinputs-xss — FCKeditor spellchecker.php textinputs reflected cross-site scripting"
+  hosts: fck_xss
+  gather_facts: false
+  vars:
+    cve_id: "spellchecker-textinputs-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/fckeditor/spellchecker-textinputs-xss.yaml"
+  roles:
+    - common_docker
