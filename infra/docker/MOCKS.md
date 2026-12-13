@@ -351,6 +351,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
+## arecont-vision-nvr-default-mock
+- arecont-vision/arecont-vision-nvr-default-credentials
+
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 
