@@ -1,0 +1,10 @@
+---
+- name: "WordPress Floating Social Media Links plugin wpp parameter local file inclusion"
+  hosts: wordpress_fsml_hideshow_wpp_lfi
+  gather_facts: false
+  vars:
+    cve_id: "fsml-hideshow-wpp-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi.yaml"
+  roles:
+    - common_docker

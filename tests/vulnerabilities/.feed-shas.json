@@ -2644,6 +2644,7 @@
   "woltlab-burning-board/info-db-fileid-sqli.yaml": "f710bfa4ee6ce4446215115adb6df147d5e97c598fe6391fda0e9207416e7642",
   "wonderdesk/CVE-2012-1788.yaml": "0975318fe28fa3e568fc5472862ba128c8555923003a761a1ca9d4eae7405d9b",
   "wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read.yaml": "053537437f1da9a9e2b37ffe006a1efe1b5840719d930299e83d4be66b3c76c9",
+  "wordpress-floating-social-media-links/fsml-hideshow-wpp-lfi.yaml": "a2f4bb47e0c530c88f5635a8affff0499711d19a40d67d045ef41bb76063111f",
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",
   "wordpress-pretty-link/pretty-link-pretty-bar-xss.yaml": "285c349c0c60c2f70376db6c912bcd467790075407d82743db62ca7a4a20c0a5",
   "wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read.yaml": "8d99c00ce61d66ffb4cdb2ffcfac2b6ae33af7c556b539faca64db5a19e85ef6",
