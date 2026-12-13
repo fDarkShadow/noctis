@@ -737,6 +737,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
+## blackstratus-logstorm-mock
+- blackstratus/logstorm-hardcoded-credentials
+
 ## blindblog-mock
 - blindblog/blindblog-comment-id-sqli
 
@@ -1839,6 +1842,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-44620-mock
 - dolphin/dolphin-gzip-loader-traversal
 
+## dolphin-flash-xml-mock
+- dolphin/dolphin-flash-xml-membership-sqli
+
 ## dolphin-getlist-mock
 - dolphin/dolphin-get-list-sqli
 
@@ -2691,6 +2697,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
 
+## graylog-default-credentials-mock
+- graylog/graylog-default-credentials
+
 ## greenbone-gos-25047-mock
 - greenbone-gos/CVE-2019-25047
 
@@ -3330,11 +3339,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-astra-mock
 - joomla/joomla-com-astra-sqli
 
+## joomla-availcal-sqli-mock
+- joomla/joomla-com-availcal-sql-injection
+
 ## joomla-barter-sites-mock
 - joomla/CVE-2011-4829
 
 ## joomla-bfquiz-mock
 - joomla/CVE-2010-5032
+
+## joomla-bt-media-categories-sqli-mock
+- joomla/joomla-bt-media-categories-sqli
 
 ## joomla-com-aist-mock
 - joomla/joomla-com-aist-contact-id-sqli
@@ -3362,6 +3377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-estateagent-mock
 - joomla/CVE-2011-4571
+
+## joomla-event-booking-mock
+- joomla-event-booking/joomla-event-booking-date-sqli
 
 ## joomla-filter-order-mock
 - joomla/joomla-filter-order-sqli
@@ -8488,6 +8506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zebra-printserver-default-credentials-mock
 - zebra-printserver/zebra-printserver-default-credentials
+
+## zebra-printserver-telnet-mock
+- zebra-printserver/zebra-printserver-telnet-default-password
 
 ## zen-cart-mock
 - zen-cart/CVE-2009-2254
