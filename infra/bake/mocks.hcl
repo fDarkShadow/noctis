@@ -1271,6 +1271,7 @@ group "default" {
     "joomla-com-br-controller-lfi-mock",
     "joomla-com-bulkenquery-controller-lfi-mock",
     "joomla-com-car-mock",
+    "joomla-com-contact-category-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
     "joomla-com-some-controller-lfi-mock",
@@ -14673,6 +14674,15 @@ target "joomla-com-car-mock" {
   context    = "../docker/joomla-com-car-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-com-car-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-com-contact-category-mock" {
+  name       = "joomla-com-contact-category-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-contact-category-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-contact-category-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
