@@ -2032,6 +2032,7 @@ group "default" {
     "seagate-personal-cloud-18263-mock",
     "seagull-mock",
     "searchblox-3597-mock",
+    "securitydbdata-xml-disclosure-mock",
     "segue-cms-mock",
     "selena-sol-guestbook-mock",
     "semantic-mediawiki-1212-mock",
@@ -20960,6 +20961,15 @@ target "searchblox-3597-mock" {
   context    = "../docker/searchblox-3597-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/searchblox-3597-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "securitydbdata-xml-disclosure-mock" {
+  name       = "securitydbdata-xml-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/securitydbdata-xml-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/securitydbdata-xml-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

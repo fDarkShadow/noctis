@@ -6319,6 +6319,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - searchblox/CVE-2013-3597
 - searchblox/CVE-2013-3598
 
+## securitydbdata-xml-disclosure-mock
+- general/securitydbdata-xml-disclosure
+
 ## segue-cms-mock
 - segue-cms/CVE-2006-5497
 
