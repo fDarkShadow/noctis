@@ -8867,6 +8867,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## weblogic-4852-mock
 - weblogic/CVE-2015-4852
 
+## weblogic-js70-jsp-source-disclosure-mock
+- weblogic/weblogic-js70-jsp-source-disclosure
+
 ## weblogic-mock
 - weblogic/CVE-2024-21182
 

@@ -2865,6 +2865,7 @@ group "default" {
     "weblogic-21371-mock",
     "weblogic-2725-mock",
     "weblogic-4852-mock",
+    "weblogic-js70-jsp-source-disclosure-mock",
     "weblogic-mock",
     "webmaid-mock",
     "webmedia-explorer-mock",
@@ -28843,6 +28844,15 @@ target "weblogic-4852-mock" {
   context    = "../docker/weblogic-4852-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weblogic-4852-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weblogic-js70-jsp-source-disclosure-mock" {
+  name       = "weblogic-js70-jsp-source-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-js70-jsp-source-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-js70-jsp-source-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
