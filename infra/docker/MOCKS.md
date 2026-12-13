@@ -3209,6 +3209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
+## joomla-com-videogallery-mock
+- joomla/joomla-com-videogallery-itemid-sqli
+
 ## joomla-com-xeslidegalfx-mock
 - joomla/joomla-com-xeslidegalfx-id-sqli
 
@@ -3827,6 +3830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
+
+## manageengine-secmgr-store-mock
+- manageengine/manageengine-security-manager-plus-store-traversal
 
 ## manageupsnet-ftp-mock
 - manageupsnet/manageupsnet-ftp-default-credentials
@@ -7109,6 +7115,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vertrigoserv-5102-mock
 - vertrigoserv/CVE-2012-5102
+
+## viart-shop-lfi-mock
+- viart-shop/viart-shop-admin-header-file-inclusion
 
 ## viart-shop-mock
 - viart-shop/sips-response-rce

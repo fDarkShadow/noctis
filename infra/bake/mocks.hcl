@@ -1025,6 +1025,7 @@ group "default" {
     "joomla-bfquiz-mock",
     "joomla-com-aist-mock",
     "joomla-com-car-mock",
+    "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contenthistory-mock",
     "joomla-easyfaq-sqli-mock",
@@ -1229,6 +1230,7 @@ group "default" {
     "manageengine-sdp-domain-mock",
     "manageengine-sdp-filedownload-mock",
     "manageengine-sdp-fosagent-mock",
+    "manageengine-secmgr-store-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mantisbt-12419-mock",
@@ -2282,6 +2284,7 @@ group "default" {
     "verizon-fios-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
+    "viart-shop-lfi-mock",
     "viart-shop-mock",
     "vicidial-4468-mock",
     "vicidial-mock",
@@ -11784,6 +11787,15 @@ target "joomla-com-car-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-videogallery-mock" {
+  name       = "joomla-com-videogallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-videogallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-videogallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-xeslidegalfx-mock" {
   name       = "joomla-com-xeslidegalfx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13606,6 +13618,15 @@ target "manageengine-sdp-fosagent-mock" {
   context    = "../docker/manageengine-sdp-fosagent-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-sdp-fosagent-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-secmgr-store-mock" {
+  name       = "manageengine-secmgr-store-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-secmgr-store-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-secmgr-store-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23018,6 +23039,15 @@ target "vertrigoserv-5102-mock" {
   context    = "../docker/vertrigoserv-5102-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viart-shop-lfi-mock" {
+  name       = "viart-shop-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viart-shop-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viart-shop-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
