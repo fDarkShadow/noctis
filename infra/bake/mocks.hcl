@@ -1628,6 +1628,7 @@ group "default" {
     "netbilling-2732-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
+    "netdecision-traversal-mock",
     "netdynamics-mock",
     "netgain-download-mock",
     "netgear-dgn2200-17373-mock",
@@ -17649,6 +17650,15 @@ target "netdecision-mock" {
   context    = "../docker/netdecision-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netdecision-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netdecision-traversal-mock" {
+  name       = "netdecision-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netdecision-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netdecision-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
