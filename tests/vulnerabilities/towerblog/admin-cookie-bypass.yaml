@@ -1,0 +1,95 @@
+# TowerBlog — administration pages open to a forged login cookie
+#
+# TowerBlog decides that the visitor is logged in from the cookie TowerBlog_LoggedIn=1, which anybody can send, so the
+# administration page /index.php?x=admin is shown without a login.
+#
+# Detection (QoD 75, non-intrusive: two GET requests per directory, nothing is changed). For each of /, /towerblog, /blog
+# and /tb:
+#   1. Control: GET {dir}/index.php?x=admin WITHOUT the cookie must NOT show the administration title; an unanswered
+#      control skips the directory.
+#   2. GET the same URL with the cookie TowerBlog_LoggedIn=1: a reply with <title>TowerBlog &gt;&gt; admin</title>
+#      is the finding.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/towerblog_admin_bypass.nasl (GPL-2.0-only).
+# Improvement over the NVT: the no-cookie control, so a page that shows its admin title to everybody is discarded.
+uid: 6253d18e-35ea-417d-96a1-ca6aa7f8b6a7
+name: "TowerBlog administration login bypass"
+description: |
+  Detects the TowerBlog administration login bypass: the application trusts a forged TowerBlog_LoggedIn cookie.
+
+  For the web root and the /towerblog, /blog and /tb directories, the test requests /index.php?x=admin without a
+  cookie as a control, then with the cookie TowerBlog_LoggedIn=1. The finding is reported when only the request
+  with the cookie returns the administration page (the title TowerBlog admin). The test only reads the page.
+cves: []
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [towerblog, auth-bypass, cookie]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/towerblog", "/blog", "/tb"]
+
+  - id: init-adm
+    action: set_var
+    var_name: adm
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?x=admin"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: forged-cookie
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?x=admin"
+    condition: 'ctl.status > 0'
+    headers:
+      Cookie: "TowerBlog_LoggedIn=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: adm
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && adm.status > 0'
+    code: |
+      let shows = |r| { r.status == 200 && type_of(r.body) == "string" && stridx(r.body, "<title>TowerBlog &gt;&gt; admin</title>") >= 0 };
+      #{ ok: shows.call(adm) && !shows.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "TowerBlog administration login bypass"
+        description: "{{dir}}/index.php?x=admin returned the TowerBlog administration page to a request carrying the forged cookie TowerBlog_LoggedIn=1, and not to the same request without it: anyone can reach the administration pages."
+        remediation: "Update TowerBlog or replace it; the login state must be kept server-side and never decided from a client-set cookie."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?x=admin on port {{port}} with the cookie TowerBlog_LoggedIn=1 returned the administration title; without the cookie it did not"
+      stop: true
