@@ -1,0 +1,94 @@
+# WordPress WP e-Commerce / WooCommerce Predictive Search plugin — reflected cross-site scripting via rs (no CVE)
+#
+# The plugin prints the rs query parameter into a page that hosts its search form without escaping it
+# (WooCommerce Predictive Search <= 1.0.5, WP e-Commerce Predictive Search <= 1.1.1).
+#
+# Detection (QoD 75, category xss): /?page_id=4 or 5 under /, /wordpress or /wp with rs="><script>alert(/<random>/)</script>
+# must answer HTTP 200 with the script tag returned unescaped on a page that names Predictive Search. Control: the same
+# request with rs set to the bare marker must reflect it without the markup on a Predictive Search page.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_predictive_search_plugins_xss_vuln.nasl (GPL-2.0-only).
+# Improvement: random marker instead of document.cookie, and a control request.
+uid: b3d36fdc-990a-46b2-90ac-e4409f01f758
+name: "WordPress Predictive Search plugin rs cross-site scripting"
+description: |
+  The Predictive Search plugins for WordPress WP e-Commerce (1.1.1 and earlier) and WooCommerce (1.0.5 and earlier)
+  write the rs request parameter into the page that hosts their search form without escaping it, so a crafted link
+  runs script in the browser of whoever opens it.
+
+  The test requests the site with an rs value that closes an attribute and injects a script tag carrying a random
+  marker, and reports the server when the page names Predictive Search and returns the markup unescaped. Nothing is
+  stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, predictive-search, woocommerce, wp-e-commerce, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ m: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+    loop:
+      var: t
+      over: [{d: "", i: "4"}, {d: "", i: "5"}, {d: "/wordpress", i: "4"}, {d: "/wordpress", i: "5"}, {d: "/wp", i: "4"}, {d: "/wp", i: "5"}]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{t.d}}/?page_id={{t.i}}&rs=\"><script>alert(/{{g.m}}/)</script>"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{t.d}}/?page_id={{t.i}}&rs={{g.m}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'p.status == 200 && type_of(p.body) == "string" && p.body.contains("Predictive Search") && p.body.contains("<script>alert(/" + g.m + "/)</script>")'
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let inj = "<script>alert(/" + g.m + "/)</script>";
+      let pb = if type_of(p.body) == "string" { p.body } else { "" };
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      #{ hit: p.status == 200 && pb.contains("Predictive Search") && pb.contains(inj) && c.status == 200 && cb.contains("Predictive Search") && !cb.contains(inj) && cb.contains(g.m) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "WordPress Predictive Search plugin rs cross-site scripting"
+        description: "The page returned the injected script markup from the rs parameter unescaped, while a request with a plain value was reflected as text."
+        remediation: "Update the WP e-Commerce or WooCommerce Predictive Search plugin to a release that escapes the rs parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{t.d}}/?page_id={{t.i}} reflected the injected script carrying the random marker unescaped"
+      stop: true

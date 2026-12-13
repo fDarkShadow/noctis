@@ -1,0 +1,10 @@
+---
+- name: "Andromeda MP3 Server andromeda.php cross-site scripting"
+  hosts: andromeda_xss
+  gather_facts: false
+  vars:
+    cve_id: "andromeda-mp3-server-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/andromeda-mp3-server/andromeda-mp3-server-xss.yaml"
+  roles:
+    - common_docker

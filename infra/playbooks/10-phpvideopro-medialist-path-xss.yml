@@ -1,0 +1,10 @@
+---
+- name: "medialist-path-xss — phpVideoPro medialist.php reflected cross-site scripting"
+  hosts: pvp_xss
+  gather_facts: false
+  vars:
+    cve_id: "medialist-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpvideopro/medialist-path-xss.yaml"
+  roles:
+    - common_docker

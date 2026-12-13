@@ -1,0 +1,10 @@
+---
+- name: "joomla-aclassif-query-xss — Joomla! Aclassif XSS"
+  hosts: joomla_aclassif_xss
+  gather_facts: false
+  vars:
+    cve_id: "joomla-aclassif-query-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-aclassif/joomla-aclassif-query-xss.yaml"
+  roles:
+    - common_docker

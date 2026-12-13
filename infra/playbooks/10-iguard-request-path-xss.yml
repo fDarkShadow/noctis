@@ -1,0 +1,10 @@
+---
+- name: "request-path-xss — iGuard request path XSS"
+  hosts: iguard_xss
+  gather_facts: false
+  vars:
+    cve_id: "request-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/iguard/request-path-xss.yaml"
+  roles:
+    - common_docker

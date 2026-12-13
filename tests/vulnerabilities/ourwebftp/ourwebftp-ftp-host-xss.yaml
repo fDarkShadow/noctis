@@ -1,0 +1,126 @@
+# OurWebFTP — reflected cross-site scripting in the login form (ftp_host parameter)
+#
+# index.php writes the ftp_host value into the "Unable to connect to FTP server" message without encoding it, so
+# a script element in the value runs in the visitor's browser.
+#
+# Detection (QoD 75): under /ourwebftp and the web root, index.php must answer 200 with the OurWebFTP markers
+# (">OurWebFTP" and ">Online FTP Login<"); then POST index.php with ftp_host=<script>alert(<token>)</script>
+# (login operation, no user or password) and report when the reply is 200 and holds
+# <script>alert(<token>)</script> unchanged together with ">Unable to connect to FTP server <". The host name is
+# not resolvable, so the application only fails to connect and nothing is stored. A control POST of the same body to
+# a random absent .php name must not echo it (fail-closed; suppresses servers that reflect every request).
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_ourwebftp_mult_xss_vuln.nasl (GPL-2.0-only).
+# Differences from the NASL: the alert carries a random token instead of document.cookie, the absent-page control
+# is added.
+uid: 76614318-e60a-4cc1-8107-7c7b31a3491c
+name: "OurWebFTP login form ftp_host parameter cross-site scripting"
+description: |
+  The login form of OurWebFTP writes the ftp_host value into its connection error message without encoding it,
+  which allows reflected cross-site scripting.
+
+  This check first recognises the application by the markers of its login page, then posts the form with an
+  ftp_host value that is a script element carrying a random token, and reports the issue when the 200 reply
+  contains the element unchanged together with the connection error message. The host name cannot be resolved, so
+  the application only fails to connect. A control request to a page that does not exist must not echo it.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [ourwebftp, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2012/gb_ourwebftp_mult_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      let body = "ftp_host=%3Cscript%3Ealert%28" + t + "%29%3C%2Fscript%3E&ftp_user=&ftp_pass=&dir=&mwa_control2=op%3Alogin&mwb_control2=Enter";
+      #{ body: body, needle: "<script>alert(" + t + ")</script>", absent: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["/ourwebftp", ""]
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: home
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "home.status == 200 && type_of(home.body) == \"string\" && stridx(home.body, \">OurWebFTP\") >= 0 && stridx(home.body, \">Online FTP Login<\") >= 0"
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/{{sc.absent}}.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "probe.status == 200 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.needle) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let ok = probe.status == 200 && stridx(b, sc.needle) >= 0 && stridx(b, ">Unable to connect to FTP server <") >= 0;
+      let clean = ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.needle) >= 0);
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "OurWebFTP login form ftp_host parameter cross-site scripting"
+        description: "A POST of the login form with an ftp_host value that is a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        remediation: "Encode the ftp_host value before writing it into the error message, or restrict access to the application."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{dir}}/index.php with a script element carrying a random token in ftp_host returned it unencoded"
+      stop: true

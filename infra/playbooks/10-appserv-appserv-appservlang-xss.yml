@@ -1,0 +1,10 @@
+---
+- name: "AppServ Open Project appservlang parameter cross-site scripting"
+  hosts: appserv_xss
+  gather_facts: false
+  vars:
+    cve_id: "appserv-appservlang-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/appserv/appserv-appservlang-xss.yaml"
+  roles:
+    - common_docker

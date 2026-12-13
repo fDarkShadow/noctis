@@ -1,0 +1,10 @@
+---
+- name: "liferay-upload-progress-poller-xss — Liferay Portal upload_progress_poller.jsp uploadProgressId reflected cross-site scripting"
+  hosts: lup_xss
+  gather_facts: false
+  vars:
+    cve_id: "liferay-upload-progress-poller-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/liferay/liferay-upload-progress-poller-xss.yaml"
+  roles:
+    - common_docker

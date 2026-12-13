@@ -1,0 +1,10 @@
+---
+- name: "wordpress-iwantonebutton-post-id-xss — IWantOneButton updateAJAX.php post_id parameter reflected XSS"
+  hosts: wp_iwantonebutton_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-iwantonebutton-post-id-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss.yaml"
+  roles:
+    - common_docker

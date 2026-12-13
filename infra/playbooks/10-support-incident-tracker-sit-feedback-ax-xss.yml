@@ -1,0 +1,10 @@
+---
+- name: "Support Incident Tracker feedback.php cross-site scripting"
+  hosts: sit_feedback_ax
+  gather_facts: false
+  vars:
+    cve_id: "sit-feedback-ax-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/support-incident-tracker/sit-feedback-ax-xss.yaml"
+  roles:
+    - common_docker
