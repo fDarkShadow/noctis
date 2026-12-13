@@ -1,0 +1,10 @@
+---
+- name: "Nameko Webmail fontsize parameter cross-site scripting"
+  hosts: nameko_xss
+  gather_facts: false
+  vars:
+    cve_id: "nameko-webmail-fontsize-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/nameko-webmail/nameko-webmail-fontsize-xss.yaml"
+  roles:
+    - common_docker

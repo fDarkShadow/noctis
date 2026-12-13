@@ -1,0 +1,110 @@
+# Nameko Webmail — nameko.php fontsize parameter reflected cross-site scripting
+#
+# nameko.php prints the fontsize parameter into the page without encoding it, so injected markup is
+# rendered by the browser.
+#
+# Detection (benign, nothing is stored): per location (web root, '/NamekoWebmail', '/webmail'),
+# GET /nameko.php?fontsize=<prefix><b id="noctis<token>"> must answer 200, carry the product markers and repeat the
+# inert tag verbatim. The same request to a script that does not exist must not repeat it, so a server that
+# echoes every query value is not reported. QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2013/gb_nameko_webmail_xss_vuln.nasl (GPL-2.0-only).
+uid: 9e058e16-49fa-4e74-b0eb-a2a4baa79f64
+name: "Nameko Webmail fontsize parameter cross-site scripting"
+description: |
+  nameko.php of Nameko Webmail prints its fontsize parameter without encoding it. The check requests the page
+  with fontsize set to an inert, per-run HTML tag and reports the flaw when the response names the product and
+  returns the tag as markup. A control request to a script that does not exist must not repeat the tag. Nothing
+  is stored on the target and no script is sent.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [nameko-webmail, xss, reflected, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2013/gb_nameko_webmail_xss_vuln.nasl
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let s = rand_hex(8);
+      let t = "noctis" + s;
+      #{ tag_suffix: s, tag: t, html: "<b id=\"" + t + "\">" }
+    store_as: sc
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/NamekoWebmail", "/webmail"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: init-clean
+    action: set_var
+    var_name: clean
+    var_value: false
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/nameko.php?fontsize=22pt%3B%7D%3C%2Fstyle%3E%3Cb%20id%3D%22noctis{{sc.tag_suffix}}%22%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      probe.status == 200 && b.contains(">Nameko") && b.contains("Shelf<") && b.contains("font-size:22pt") && b.contains(sc.html)
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/noctis-absent-{{sc.tag_suffix}}.php?fontsize=22pt%3B%7D%3C%2Fstyle%3E%3Cb%20id%3D%22noctis{{sc.tag_suffix}}%22%3E"
+    condition: "hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: control-check
+    action: script
+    code: |
+      let b = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      ctrl.status > 0 && !b.contains(sc.tag)
+    condition: "hit"
+    store_as: clean
+
+  - id: report
+    action: match
+    source: sc.html
+    pattern: "noctis"
+    condition: "hit && clean"
+    on_match:
+      finding:
+        title: "Nameko Webmail fontsize parameter cross-site scripting"
+        description: "The fontsize parameter of {{dir}}/nameko.php comes back unencoded in the page: an inert tag was returned as markup, while the same request to a script that does not exist did not repeat it, so script can be injected the same way."
+        remediation: "Upgrade Nameko Webmail to a release that encodes the fontsize parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/nameko.php?fontsize=... returned {{probe.status}} with the tag <b id=noctis{{sc.tag_suffix}}> unescaped; the control request did not"
+      stop: true
