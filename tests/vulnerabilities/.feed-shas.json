@@ -1943,6 +1943,7 @@
   "siedle/door-controller-default-credentials.yaml": "8f2016716d729293db6ec91197631fbab9db338fd8ad818ed2f5449949f073f8",
   "sielco-winlog/winlog-runtime-multiple-vulns.yaml": "8c6eb92c2ee00da4b5cb0f6afe3525bfbe62f0a620f7c0064e11518c6ac7441e",
   "siemens-climatix/CVE-2015-4174.yaml": "1736c72d73a9e2ca9c7668c7f2b77bc2564b06a88b0141b68ddcc3901d3a6a39",
+  "siemens-gigaset/siemens-gigaset-sx762-default-password.yaml": "e57965cd1a00e00cc75e3d8a4bdd515687d9f3511cb67ec517142de066af1b52",
   "siemens-ip-camera/CVE-2016-9155.yaml": "c4bf5c9316582080adc22b0eafea089df7a468591bd7f594dea67fe37d54a026",
   "siemens-scalance/CVE-2013-5709.yaml": "1b43836566f080bc31535e2c32ac5c7242c68d90f0705199aef3ca81d3f1d6b2",
   "sierra-wireless-aleos/CVE-2015-6479.yaml": "0f258f760c845c87bc69fb13f04992b0adb1db60e936f499cc644b07e8a32faa",

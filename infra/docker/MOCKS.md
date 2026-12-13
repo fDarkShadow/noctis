@@ -5469,6 +5469,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-climatix-4174-mock
 - siemens-climatix/CVE-2015-4174
 
+## siemens-gigaset-sx762-mock
+- siemens-gigaset/siemens-gigaset-sx762-default-password
+
 ## siemens-ip-camera-mock
 - siemens-ip-camera/CVE-2016-9155
 
