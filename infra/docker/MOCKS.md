@@ -6509,6 +6509,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - sysaid/CVE-2015-2996
 - sysaid/CVE-2015-2997
 
+## ta-cms-lang-lfi-mock
+- ta-cms/ta-cms-lang-local-file-inclusion
+
 ## taifajobs-mock
 - taifajobs/CVE-2009-0727
 

@@ -2088,6 +2088,7 @@ group "default" {
     "synology-mock",
     "syntax-desktop-mock",
     "sysaid-mock",
+    "ta-cms-lang-lfi-mock",
     "taifajobs-mock",
     "tandberg-telnet-mock",
     "tangocms-mock",
@@ -21217,6 +21218,15 @@ target "sysaid-mock" {
   context    = "../docker/sysaid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sysaid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ta-cms-lang-lfi-mock" {
+  name       = "ta-cms-lang-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ta-cms-lang-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ta-cms-lang-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
