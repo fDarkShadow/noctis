@@ -1475,6 +1475,7 @@ group "default" {
     "netscaler-19781-mock",
     "netscaler-5777-mock",
     "netscaler-6037-mock",
+    "netscaler-default-credentials-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
     "netsweeper-mock",
@@ -15904,6 +15905,15 @@ target "netscaler-6037-mock" {
   context    = "../docker/netscaler-6037-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscaler-6037-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netscaler-default-credentials-mock" {
+  name       = "netscaler-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscaler-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscaler-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

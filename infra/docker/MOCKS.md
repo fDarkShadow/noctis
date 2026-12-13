@@ -4581,6 +4581,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscaler-6037-mock
 - netscaler/CVE-2007-6037
 
+## netscaler-default-credentials-mock
+- netscaler/netscaler-default-credentials
+
 ## netscaler-mock
 - netscaler/CVE-2023-4966
 
