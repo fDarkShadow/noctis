@@ -1,0 +1,10 @@
+---
+- name: "mango-automation-login-username-xss — Mango Automation login username XSS"
+  hosts: mango_automation_xss
+  gather_facts: false
+  vars:
+    cve_id: "mango-automation-login-username-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mango-automation/mango-automation-login-username-xss.yaml"
+  roles:
+    - common_docker

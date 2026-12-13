@@ -117,6 +117,7 @@ group "default" {
     "apache-tika-mock",
     "apache-tiles-mock",
     "apc-nmc-telnet-mock",
+    "apc-web-default-credentials-mock",
     "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
@@ -1291,6 +1292,7 @@ group "default" {
     "manageengine-secmgr-store-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
+    "mango-automation-mock",
     "mantisbt-12419-mock",
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
@@ -1380,6 +1382,7 @@ group "default" {
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
     "monkey-httpd-mock",
+    "monsta-ftp-openfolder-xss-mock",
     "monster-top-list-mock",
     "moodle-1711-mock",
     "moodle-1978-mock",
@@ -1885,6 +1888,7 @@ group "default" {
     "powerportal-mock",
     "powerup-html-mock",
     "ppim-mock",
+    "pppblog-search-xss-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
     "preprojects-sqli-mock",
@@ -3791,6 +3795,15 @@ target "apc-nmc-telnet-mock" {
   context    = "../docker/apc-nmc-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apc-nmc-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apc-web-default-credentials-mock" {
+  name       = "apc-web-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apc-web-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apc-web-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14302,6 +14315,15 @@ target "manageupsnet-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mango-automation-mock" {
+  name       = "mango-automation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mango-automation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mango-automation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mantisbt-12419-mock" {
   name       = "mantisbt-12419-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15094,6 +15116,15 @@ target "monkey-httpd-mock" {
   context    = "../docker/monkey-httpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/monkey-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "monsta-ftp-openfolder-xss-mock" {
+  name       = "monsta-ftp-openfolder-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monsta-ftp-openfolder-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monsta-ftp-openfolder-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19615,6 +19646,15 @@ target "ppim-mock" {
   context    = "../docker/ppim-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ppim-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pppblog-search-xss-mock" {
+  name       = "pppblog-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pppblog-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pppblog-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
