@@ -3150,6 +3150,7 @@ group "default" {
     "wordpress-whois-5194-mock",
     "wordpress-work-the-flow-mock",
     "wordpress-wp-js-external-link-info-mock",
+    "wordpress-wp-members-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
     "wordpress-xili-language-lang-xss-mock",
@@ -31589,6 +31590,15 @@ target "wordpress-wp-js-external-link-info-mock" {
   context    = "../docker/wordpress-wp-js-external-link-info-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wp-js-external-link-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wp-members-mock" {
+  name       = "wordpress-wp-members-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-members-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-members-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
