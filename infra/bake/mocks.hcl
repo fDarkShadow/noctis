@@ -1909,6 +1909,7 @@ group "default" {
     "oracle-reports-3153-mock",
     "oracle-sjs-3514-mock",
     "oracle-web-listener-mock",
+    "oracle9ias-soapdocs-documentation-exposed-mock",
     "oraclejsp-demos-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
@@ -20308,6 +20309,15 @@ target "oracle-web-listener-mock" {
   context    = "../docker/oracle-web-listener-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-web-listener-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle9ias-soapdocs-documentation-exposed-mock" {
+  name       = "oracle9ias-soapdocs-documentation-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle9ias-soapdocs-documentation-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle9ias-soapdocs-documentation-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

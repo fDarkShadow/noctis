@@ -5905,6 +5905,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-web-listener-mock
 - oracle-web-listener/CVE-2000-0169
 
+## oracle9ias-soapdocs-documentation-exposed-mock
+- oracle-9ias/oracle9ias-soapdocs-documentation-exposed
+
 ## oraclejsp-demos-mock
 - oracle-jsp/oraclejsp-demos-connstr-xss
 
