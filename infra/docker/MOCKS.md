@@ -2299,6 +2299,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## habari-mock
 - habari/habari-mult-vuln-2010
 
+## hacker-defender-mock
+- hacker-defender/hacker-defender-backdoor
+
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
 
