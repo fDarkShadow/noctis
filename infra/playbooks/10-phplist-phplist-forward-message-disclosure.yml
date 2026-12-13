@@ -1,0 +1,10 @@
+---
+- name: "phpList forward page message subject disclosure"
+  hosts: phplist_forward
+  gather_facts: false
+  vars:
+    cve_id: "phplist-forward-message-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phplist/phplist-forward-message-disclosure.yaml"
+  roles:
+    - common_docker
