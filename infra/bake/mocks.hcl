@@ -768,6 +768,7 @@ group "default" {
     "gemitel-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
+    "geoclassifieds-49475-mock",
     "geoserver-mock",
     "geovision-login-mock",
     "geovision-psia-4176-mock",
@@ -1028,6 +1029,7 @@ group "default" {
     "joomla-jresearch-mock",
     "joomla-kp-mock",
     "joomla-maianmedia-mock",
+    "joomla-minitek-faqbook-mock",
     "joomla-mock",
     "joomla-multicalendar-5953-mock",
     "joomla-rsform-mock",
@@ -9399,6 +9401,15 @@ target "genixcms-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geoclassifieds-49475-mock" {
+  name       = "geoclassifieds-49475-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geoclassifieds-49475-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geoclassifieds-49475-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geoserver-mock" {
   name       = "geoserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11715,6 +11726,15 @@ target "joomla-maianmedia-mock" {
   context    = "../docker/joomla-maianmedia-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-maianmedia-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-minitek-faqbook-mock" {
+  name       = "joomla-minitek-faqbook-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-minitek-faqbook-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-minitek-faqbook-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
