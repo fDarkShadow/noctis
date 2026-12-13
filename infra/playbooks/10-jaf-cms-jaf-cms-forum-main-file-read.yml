@@ -1,5 +1,5 @@
 ---
-- name: "jaf-cms-forum-main-file-read — jaf-cms show.php file parameter local file disclosure"
+- name: "JAF CMS forum main.php website parameter local file disclosure"
   hosts: jaf_cms_forum_main_file_read
   gather_facts: false
   vars:
