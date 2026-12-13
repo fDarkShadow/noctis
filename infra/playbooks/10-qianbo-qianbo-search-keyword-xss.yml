@@ -1,0 +1,10 @@
+---
+- name: "qianbo-search-keyword-xss — Qianbo Search.Asp XSS"
+  hosts: qianbo_search_xss
+  gather_facts: false
+  vars:
+    cve_id: "qianbo-search-keyword-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/qianbo/qianbo-search-keyword-xss.yaml"
+  roles:
+    - common_docker

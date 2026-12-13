@@ -2060,6 +2060,7 @@ group "default" {
     "phlymail-lite-mock",
     "phorum-4561-mock",
     "photopost-mock",
+    "photosmash-action-xss-mock",
     "php-17082-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
@@ -2289,6 +2290,7 @@ group "default" {
     "pydio-mock",
     "pyftpd-mock",
     "qianbo-search-mock",
+    "qianbo-search-xss-mock",
     "qlik-sense-mock",
     "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
@@ -2490,6 +2492,7 @@ group "default" {
     "sinecms-mock",
     "singapore-adminusers-mock",
     "sit-2235-mock",
+    "sit-feedback-xss-mock",
     "sit-kb-start-sqli-mock",
     "sit-mock",
     "site2nite-boat-classifieds-mock",
@@ -2736,6 +2739,7 @@ group "default" {
     "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
     "timthumb-mock",
+    "tine-jama-xss-mock",
     "tinx-cms-mock",
     "tiny-http-server-mock",
     "tinybb-mock",
@@ -2856,6 +2860,7 @@ group "default" {
     "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
     "vbulletin-vb-test-mock",
+    "vbulletin-vbtube-xss-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
@@ -2907,6 +2912,7 @@ group "default" {
     "vtiger-crm-mock",
     "vtiger-graph-lfi-mock",
     "vtiger-graph-mock",
+    "vtiger-service-xss-mock",
     "vtls-virtua-mock",
     "vwebserver-mock",
     "vxworks-wdb-mock",
@@ -3006,6 +3012,7 @@ group "default" {
     "whizzy-cms-index-traversal-mock",
     "whmcs-cart-templatefile-traversal-mock",
     "whmcs-dl-mock",
+    "wiccle-member-search-xss-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
     "wificam-mock",
@@ -3070,6 +3077,7 @@ group "default" {
     "wordpress-hb-audio-gallery-mock",
     "wordpress-hd-webplayer-mock",
     "wordpress-image-export-download-traversal-mock",
+    "wordpress-inline-gallery-browser-do-xss-mock",
     "wordpress-iwantonebutton-xss-mock",
     "wordpress-jsmultihotel-mock",
     "wordpress-levelfour-storefront-mock",
@@ -21764,6 +21772,15 @@ target "photopost-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "photosmash-action-xss-mock" {
+  name       = "photosmash-action-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/photosmash-action-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/photosmash-action-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-17082-mock" {
   name       = "php-17082-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23811,6 +23828,15 @@ target "qianbo-search-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "qianbo-search-xss-mock" {
+  name       = "qianbo-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qianbo-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qianbo-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "qlik-sense-mock" {
   name       = "qlik-sense-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25604,6 +25630,15 @@ target "sit-2235-mock" {
   context    = "../docker/sit-2235-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sit-2235-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sit-feedback-xss-mock" {
+  name       = "sit-feedback-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sit-feedback-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sit-feedback-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27804,6 +27839,15 @@ target "timthumb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tine-jama-xss-mock" {
+  name       = "tine-jama-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tine-jama-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tine-jama-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tinx-cms-mock" {
   name       = "tinx-cms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28882,6 +28926,15 @@ target "vbulletin-vb-test-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vbulletin-vbtube-xss-mock" {
+  name       = "vbulletin-vbtube-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-vbtube-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-vbtube-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vbulletin-widget-mock" {
   name       = "vbulletin-widget-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -29334,6 +29387,15 @@ target "vtiger-graph-mock" {
   context    = "../docker/vtiger-graph-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vtiger-graph-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vtiger-service-xss-mock" {
+  name       = "vtiger-service-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vtiger-service-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vtiger-service-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30227,6 +30289,15 @@ target "whmcs-dl-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wiccle-member-search-xss-mock" {
+  name       = "wiccle-member-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wiccle-member-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wiccle-member-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wiccle-web-builder-mock" {
   name       = "wiccle-web-builder-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -30798,6 +30869,15 @@ target "wordpress-image-export-download-traversal-mock" {
   context    = "../docker/wordpress-image-export-download-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-image-export-download-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-inline-gallery-browser-do-xss-mock" {
+  name       = "wordpress-inline-gallery-browser-do-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-inline-gallery-browser-do-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-inline-gallery-browser-do-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

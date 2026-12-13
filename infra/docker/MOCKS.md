@@ -6361,6 +6361,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - photopost/CVE-2005-0273
 - photopost/CVE-2005-0274
 
+## photosmash-action-xss-mock
+- wordpress-photosmash/photosmash-galleries-action-xss
+
 ## php-17082-mock
 - php/CVE-2018-17082
 
@@ -7064,6 +7067,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qianbo-search-mock
 - qianbo/qianbo-search-xss
 
+## qianbo-search-xss-mock
+- qianbo/qianbo-search-keyword-xss
+
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
@@ -7700,6 +7706,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sit-2235-mock
 - support-incident-tracker/CVE-2012-2235
+
+## sit-feedback-xss-mock
+- support-incident-tracker/sit-feedback-ax-xss
 
 ## sit-kb-start-sqli-mock
 - support-incident-tracker/sit-portal-kb-start-sqli
@@ -8462,6 +8471,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## timthumb-mock
 - wordpress/CVE-2014-4663
 
+## tine-jama-xss-mock
+- tine/tine-jama-download-xss
+
 ## tinx-cms-mock
 - tinx-cms/CVE-2009-0825
 
@@ -8836,6 +8848,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-vb-test-mock
 - vbulletin/vbulletin-vb-test-accessible
 
+## vbulletin-vbtube-xss-mock
+- vbulletin/vbtube-uname-xss
+
 ## vbulletin-widget-mock
 - vbulletin/CVE-2020-17496
 
@@ -8991,6 +9006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vtiger-graph-mock
 - vtiger/vtiger-graph-php-auth-bypass
+
+## vtiger-service-xss-mock
+- vtiger-crm/vtigerservice-xss
 
 ## vtls-virtua-mock
 - vtls-virtua/CVE-2014-2081
@@ -9294,6 +9312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## whmcs-dl-mock
 - whmcs/whmcs-dl-invoice-id-sqli
 
+## wiccle-member-search-xss-mock
+- wiccle-web-builder/wiccle-member-search-xss
+
 ## wiccle-web-builder-mock
 - wiccle-web-builder/CVE-2010-3208
 
@@ -9486,6 +9507,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-image-export-download-traversal-mock
 - wordpress-image-export/wordpress-image-export-download-traversal
+
+## wordpress-inline-gallery-browser-do-xss-mock
+- wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss
 
 ## wordpress-iwantonebutton-xss-mock
 - wordpress-iwantonebutton/wordpress-iwantonebutton-post-id-xss

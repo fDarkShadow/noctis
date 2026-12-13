@@ -1,0 +1,10 @@
+---
+- name: "photosmash-galleries-action-xss — PhotoSmash Galleries action XSS"
+  hosts: photosmash_action_xss
+  gather_facts: false
+  vars:
+    cve_id: "photosmash-galleries-action-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-photosmash/photosmash-galleries-action-xss.yaml"
+  roles:
+    - common_docker
