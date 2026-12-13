@@ -1,0 +1,10 @@
+---
+- name: "lovecms-modules-install-lfi — LoveCMS modules.php install parameter local file inclusion"
+  hosts: lovecms_modules_install_lfi
+  gather_facts: false
+  vars:
+    cve_id: "lovecms-modules-install-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lovecms/lovecms-modules-install-lfi.yaml"
+  roles:
+    - common_docker

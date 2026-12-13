@@ -1,0 +1,168 @@
+# Freefloat FTP Server — CWD directory traversal out of the FTP root
+#
+# Freefloat FTP Server lets a logged-in user change to a directory outside the FTP root with "CWD ../../../../Windows".
+#
+# Detection (read-only, QoD 75): the greeting must name "FreeFloat Ftp Server"; the check logs in as anonymous, sends
+# CWD ../../../../../../Windows (WINNT when that fails) and then PWD: a 250 answer to the CWD and a PWD reply naming
+# Windows / WINNT show that the server left its root. Control: CWD to a random absent directory with the same ../ prefix
+# must be refused (rules out servers that accept every CWD). Nothing is read or written; only the working directory of
+# the session changes. A server that does not allow anonymous login is not tested.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_freefloat_ftp_server_dir_trav_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: it logged in with credentials of the scan, here anonymous access is used, and a control CWD
+# is added.
+uid: 4a9c1e63-7d28-4b05-a3f7-0c85e2d9b146
+name: "Freefloat FTP Server CWD directory traversal"
+description: |
+  Detects the directory traversal of Freefloat FTP Server, where a logged-in user can change the working directory to
+  the Windows folder outside the FTP root.
+
+  The check connects to an FTP service that announces itself as FreeFloat Ftp Server, logs in as anonymous, sends
+  CWD ../../../../../../Windows (then WINNT) and PWD, and reports the server when the CWD succeeds and the reported
+  directory names Windows or WINNT. A CWD to a random absent directory with the same prefix must be refused, which
+  rules out servers that accept every CWD. Only the working directory of the session changes; no file is read or
+  written. Servers that refuse anonymous login are not tested.
+cves: []
+severity: medium
+cvss: 6.4
+category: file-read
+confidence_base: 0.30
+tags: [freefloat, ftp, directory-traversal]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "noctis" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {responded: false, response: ""}
+
+  - id: init-cwd1
+    action: set_var
+    var_name: cwd1
+    var_value: {responded: false, response: ""}
+
+  - id: init-cwd2
+    action: set_var
+    var_name: cwd2
+    var_value: {responded: false, response: ""}
+
+  - id: init-pwd
+    action: set_var
+    var_name: pwd
+    var_value: {responded: false, response: ""}
+
+  - id: init-usr
+    action: set_var
+    var_name: usr
+    var_value: {responded: false, response: ""}
+
+  - id: init-pas
+    action: set_var
+    var_name: pas
+    var_value: {responded: false, response: ""}
+
+  - id: init-login
+    action: set_var
+    var_name: login
+    var_value: ""
+
+  - id: open
+    action: tcp_open
+    handle: ftp
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    store_as: ftpo
+
+  - id: gate
+    action: script
+    store_as: fp
+    code: |
+      let b = if type_of(ftpo.banner) == "string" { ftpo.banner } else { "" };
+      ftpo.connected && ereg("(?i)FreeFloat Ftp Server", b)
+
+  - id: user
+    action: tcp_send
+    handle: ftp
+    send: "USER anonymous\r\n"
+    condition: "fp"
+    store_as: usr
+
+  - id: pass
+    action: tcp_send
+    handle: ftp
+    send: "PASS noctis@example.com\r\n"
+    condition: "fp"
+    store_as: pas
+
+  - id: login-state
+    action: script
+    store_as: login
+    code: |
+      let u = if type_of(usr.response) == "string" { usr.response } else { "" };
+      let p = if type_of(pas.response) == "string" { pas.response } else { "" };
+      if fp && (ereg("(^|\\n)230", p) || ereg("(^|\\n)230", u)) { "ok" } else { "" }
+
+  - id: control-cwd
+    action: tcp_send
+    handle: ftp
+    send: "CWD ../../../../../../{{q.name}}\r\n"
+    condition: 'login == "ok"'
+    store_as: ctl
+
+  - id: cwd-windows
+    action: tcp_send
+    handle: ftp
+    send: "CWD ../../../../../../Windows\r\n"
+    condition: 'login == "ok"'
+    store_as: cwd1
+
+  - id: cwd-winnt
+    action: tcp_send
+    handle: ftp
+    send: "CWD ../../../../../../WINNT\r\n"
+    condition: 'login == "ok" && !ereg("(^|\\n)250", cwd1.response)'
+    store_as: cwd2
+
+  - id: pwd-after
+    action: tcp_send
+    handle: ftp
+    send: "PWD\r\n"
+    condition: 'login == "ok"'
+    store_as: pwd
+
+  - id: close
+    action: tcp_close
+    handle: ftp
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let s = |r| if type_of(r.response) == "string" { r.response } else { "" };
+      let ok1 = ereg("(^|\\n)250 ", s.call(cwd1));
+      let ok2 = ereg("(^|\\n)250 ", s.call(cwd2));
+      let w = if ok1 { "Windows" } else if ok2 { "WINNT" } else { "" };
+      login == "ok" && ctl.responded && ereg("(^|\\n)5[0-9][0-9]", s.call(ctl)) && w != "" && ereg("(^|\\n)257 ", s.call(pwd)) && ereg("(?i)" + w, s.call(pwd))
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Freefloat FTP Server CWD directory traversal"
+        description: "The FreeFloat FTP server on port {{port}} let an anonymous session change its working directory to the Windows folder outside the FTP root (CWD ../../../../../../Windows), while a CWD to an absent directory was refused: a logged-in user can browse the whole disk."
+        remediation: "Replace Freefloat FTP Server with a maintained FTP server and disable anonymous access."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "On port {{port}}, CWD ../../../../../../Windows answered 250 and PWD named the Windows folder; a CWD to a random absent directory was refused"

@@ -1096,6 +1096,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ddr2200-mock
 - cisco-ddr2200/cisco-ddr2200-multiple-vulnerabilities
 
+## cisco-dpc2420-config-disclosure-mock
+- cisco-dpc2420/cisco-dpc2420-config-disclosure
+
 ## cisco-hyperflex-1497-mock
 - cisco-hyperflex/CVE-2021-1497
 
@@ -1926,6 +1929,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-44620-mock
 - dolphin/dolphin-gzip-loader-traversal
 
+## dolphin-auth-bypass-mock
+- dolphin/dolphin-admin-auth-bypass
+
 ## dolphin-flash-xml-mock
 - dolphin/dolphin-flash-xml-membership-sqli
 
@@ -2371,6 +2377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## faqmanager-mock
 - faqmanager/CVE-2002-2033
 
+## femitter-ftp-mock
+- femitter-ftp/femitter-ftp-retr-traversal
+
 ## feng-office-5744-mock
 - feng-office/CVE-2013-5744
 
@@ -2542,6 +2551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freebsd-telnetd-mock
 - freebsd/CVE-2011-4862
+
+## freefloat-ftp-mock
+- freefloat-ftp/freefloat-ftp-cwd-traversal
 
 ## freenac-mock
 - freenac/CVE-2012-6559
@@ -3259,6 +3271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ion-p-mock
 - ion-p/CVE-2002-1559
+
+## ioncube-wizard-mock
+- ioncube/ioncube-wizard-phpinfo
 
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
@@ -4082,6 +4097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lotuscms-system-lfi-mock
 - lotuscms/lotuscms-system-lfi
 
+## lovecms-modules-install-lfi-mock
+- lovecms/lovecms-modules-install-lfi
+
 ## loxone-crlf-xss-mock
 - loxone/loxone-dev-cfg-version-crlf-xss
 
@@ -4747,6 +4765,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nagios-log-server-session-mock
 - nagios-log-server/nagios-log-server-session-forgery
+
+## nagios-looking-glass-mock
+- nagios-looking-glass/nagios-looking-glass-s3-download-config-disclosure
 
 ## nagios-xi-mock
 - nagios-xi/CVE-2013-6875
@@ -5706,6 +5727,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-fi-mock
 - php-fi/mlog-mylog-file-read
 
+## php-file-manager-backdoor-mock
+- php-file-manager/backdoor-account
+
 ## php-fpm-mock
 - php-fpm/CVE-2019-11043
 
@@ -6316,6 +6340,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## quick-polls-mock
 - quick-polls/CVE-2011-1099
+
+## quickshare-ftp-traversal-mock
+- quickshare/quickshare-ftp-retr-directory-traversal
 
 ## quickshare-mock
 - quickshare/CVE-2010-3488
