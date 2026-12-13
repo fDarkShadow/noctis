@@ -1,0 +1,10 @@
+---
+- name: "WordPress Browser Rejector plugin wppath local file inclusion"
+  hosts: wp_browser_rejector_lfi
+  gather_facts: false
+  vars:
+    cve_id: "wp-browser-rejector-wppath-local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-browser-rejector-wppath-local-file-inclusion.yaml"
+  roles:
+    - common_docker
