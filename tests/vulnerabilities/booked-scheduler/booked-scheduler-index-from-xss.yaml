@@ -1,0 +1,82 @@
+# Booked Scheduler index.php "from" parameter reflected cross-site scripting (no CVE)
+#
+# index.php of Booked Scheduler writes the "from" parameter into the page without encoding it, so a value that closes
+# the attribute and opens a script element is returned as markup.
+#
+# Detection (QoD 75, read-only): GET /index.php (and /Web/index.php) with from=";></><script>alert(/<token>/)</script>,
+# where <token> is random. The reply must be a 200 that carries that script element unescaped and the Booked
+# Scheduler product name, so echo servers that reflect every parameter into unrelated pages are not reported
+# (fail-closed). Only a harmless alert call is reflected; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_booked_scheduler_xss_04_15.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: random marker and product-name check.
+uid: 22044892-9deb-4e57-bc96-c15352026c13
+name: "Booked Scheduler index.php reflected cross-site scripting"
+description: |
+  The index.php page of Booked Scheduler returns the from parameter without encoding it, which allows script injection
+  into the page of a user who follows a crafted link.
+
+  This check requests index.php with a from value that closes the attribute and opens a script element with a random
+  marker, and reports the application when the 200 reply carries that element unescaped on a page that names Booked
+  Scheduler. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [booked-scheduler, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.bookedscheduler.com/"
+  # OpenVAS/Greenbone NASL 2015/gb_booked_scheduler_xss_04_15.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - path: /index.php
+        - path: /Web/index.php
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.path}}?from=%22%3E%3C%2F%3E%3Cscript%3Ealert(/{{g.tok}}/)%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let mark = "<script>alert(/" + g.tok + "/)</script>";
+      #{ ok: probe.status == 200 && b.contains(mark) && ereg("(?i)booked", b) }
+    store_as: m
+
+  - id: report
+    action: match
+    source: m.ok
+    pattern: "^true$"
+    condition: "m.ok"
+    on_match:
+      finding:
+        title: "Booked Scheduler reflected cross-site scripting: {{item.path}}"
+        description: "{{item.path}} returned the from parameter inside a script element without encoding it, on a page that names Booked Scheduler."
+        remediation: "Update Booked Scheduler to a release that encodes the from parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{item.path}} with a marker script element in from on port {{port}} returned the element unescaped"
+      stop: true

@@ -288,6 +288,7 @@ group "default" {
     "boltwire-2651-mock",
     "bonita-mock",
     "bonza-digital-cart-xss-mock",
+    "booked-scheduler-from-xss-mock",
     "bookreview-mock",
     "breach-3587-mock",
     "brekeke-pbx-mock",
@@ -5829,6 +5830,15 @@ target "bonza-digital-cart-xss-mock" {
   context    = "../docker/bonza-digital-cart-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bonza-digital-cart-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "booked-scheduler-from-xss-mock" {
+  name       = "booked-scheduler-from-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booked-scheduler-from-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booked-scheduler-from-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
