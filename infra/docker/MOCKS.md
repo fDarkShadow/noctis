@@ -7141,6 +7141,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagate-personal-cloud-sqli-mock
 - seagate-personal-cloud/seagate-personal-cloud-folderview-sqli
 
+## seagate-personal-cloud-users-mock
+- seagate-personal-cloud/seagate-personal-cloud-list-users-disclosure
+
 ## seagull-mock
 - seagull/CVE-2010-3212
 
