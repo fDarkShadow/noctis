@@ -2279,6 +2279,7 @@ group "default" {
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
     "wisegiga-nas-mock",
+    "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
     "wonderdesk-1788-mock",
     "woocommerce-blocks-mock",
@@ -22850,6 +22851,15 @@ target "wisegiga-nas-mock" {
   context    = "../docker/wisegiga-nas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wisegiga-nas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "woltlab-hilfsmittel-sqli-mock" {
+  name       = "woltlab-hilfsmittel-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/woltlab-hilfsmittel-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/woltlab-hilfsmittel-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
