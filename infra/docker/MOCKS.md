@@ -4364,6 +4364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-search-sqli-mock
 - mybb/mybb-search-keywords-sqli-aug14
 
+## mybb-shutdown-functions-mock
+- mybb/mybb-shutdown-functions-rce
+
 ## mybb-sid-sqli-mock
 - mybb/mybb-search-sid-sql-injection
 
