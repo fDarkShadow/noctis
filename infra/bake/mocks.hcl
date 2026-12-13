@@ -844,6 +844,7 @@ group "default" {
     "gitlab-ci-mock",
     "gitlab-mock",
     "gitlab-password-reset-mock",
+    "gitlab-uninitialized-admin-mock",
     "gitlist-mock",
     "glassfish-0807-mock",
     "glassfish-default-credentials-mock",
@@ -10379,6 +10380,15 @@ target "gitlab-password-reset-mock" {
   context    = "../docker/gitlab-password-reset-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gitlab-password-reset-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "gitlab-uninitialized-admin-mock" {
+  name       = "gitlab-uninitialized-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-uninitialized-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-uninitialized-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
