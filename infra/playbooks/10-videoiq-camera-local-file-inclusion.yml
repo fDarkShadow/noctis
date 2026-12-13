@@ -1,0 +1,10 @@
+---
+- name: "VideoIQ camera local file inclusion"
+  hosts: videoiq_lfi
+  gather_facts: false
+  vars:
+    cve_id: "local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/videoiq-camera/local-file-inclusion.yaml"
+  roles:
+    - common_docker

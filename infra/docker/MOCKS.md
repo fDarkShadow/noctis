@@ -6602,6 +6602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vicon-mock
 - vicon/CVE-2018-14019
 
+## videoiq-camera-lfi-mock
+- videoiq-camera/local-file-inclusion
+
 ## videoiq-camera-mock
 - videoiq-camera/default-credentials
 
