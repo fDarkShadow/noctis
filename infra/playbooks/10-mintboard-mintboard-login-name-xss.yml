@@ -1,0 +1,10 @@
+---
+- name: "MintBoard login cross-site scripting"
+  hosts: mintboard_login
+  gather_facts: false
+  vars:
+    cve_id: "mintboard-login-name-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/mintboard/mintboard-login-name-xss.yaml"
+  roles:
+    - common_docker
