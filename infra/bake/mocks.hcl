@@ -2753,6 +2753,7 @@ group "default" {
     "vordel-traversal-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
+    "vpet-engine-mock",
     "vsftpd-mock",
     "vtiger-4670-mock",
     "vtiger-crm-2269-mock",
@@ -27793,6 +27794,15 @@ target "vpasswd-cgi-mock" {
   context    = "../docker/vpasswd-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vpasswd-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vpet-engine-mock" {
+  name       = "vpet-engine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vpet-engine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vpet-engine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

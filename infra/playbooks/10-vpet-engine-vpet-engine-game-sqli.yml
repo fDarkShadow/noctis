@@ -1,0 +1,10 @@
+---
+- name: "vpet-engine-game-sqli — vPet Engine game parameter SQL injection"
+  hosts: vpet_engine_game_sqli
+  gather_facts: false
+  vars:
+    cve_id: "vpet-engine-game-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/vpet-engine/vpet-engine-game-sqli.yaml"
+  roles:
+    - common_docker

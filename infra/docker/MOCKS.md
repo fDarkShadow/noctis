@@ -8528,6 +8528,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vpasswd-cgi-mock
 - vpasswd-cgi/vpasswd-cgi-exposed
 
+## vpet-engine-mock
+- vpet-engine/vpet-engine-game-sqli
+
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
 
