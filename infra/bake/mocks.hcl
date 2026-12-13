@@ -198,6 +198,7 @@ group "default" {
     "backwpup-mock",
     "baconmap-mock",
     "bacula-web-mock",
+    "balero-cms-mock",
     "bamboo-5229-mock",
     "barracuda-esg-mock",
     "barracuda-mock",
@@ -4495,6 +4496,15 @@ target "bacula-web-mock" {
   context    = "../docker/bacula-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bacula-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "balero-cms-mock" {
+  name       = "balero-cms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/balero-cms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/balero-cms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

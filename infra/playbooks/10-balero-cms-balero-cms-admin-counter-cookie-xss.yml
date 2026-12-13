@@ -1,0 +1,10 @@
+---
+- name: "balero-cms-admin-counter-cookie-xss — Balero CMS admin counter cookie XSS"
+  hosts: balero_cms_xss
+  gather_facts: false
+  vars:
+    cve_id: "balero-cms-admin-counter-cookie-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/balero-cms/balero-cms-admin-counter-cookie-xss.yaml"
+  roles:
+    - common_docker
