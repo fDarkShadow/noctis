@@ -739,6 +739,7 @@ group "default" {
     "geovision-psia-4176-mock",
     "gestioip-mock",
     "getsimple-6621-mock",
+    "getsimple-user-xml-mock",
     "gforge-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
@@ -9062,6 +9063,15 @@ target "getsimple-6621-mock" {
   context    = "../docker/getsimple-6621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/getsimple-6621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "getsimple-user-xml-mock" {
+  name       = "getsimple-user-xml-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/getsimple-user-xml-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/getsimple-user-xml-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
