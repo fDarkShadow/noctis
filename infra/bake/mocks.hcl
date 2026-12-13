@@ -38,6 +38,7 @@ group "default" {
     "activemq-6092-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
+    "activemq-queuebrowse-xss-mock",
     "activemq-web-default-creds-mock",
     "actualanalyzer-4409-mock",
     "acute-control-panel-mock",
@@ -3583,6 +3584,15 @@ target "activemq-mock" {
   context    = "../docker/activemq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activemq-queuebrowse-xss-mock" {
+  name       = "activemq-queuebrowse-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-queuebrowse-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-queuebrowse-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
