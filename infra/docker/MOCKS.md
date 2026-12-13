@@ -5805,6 +5805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
+## php-nuke-sid-sqli-mock
+- php-nuke/php-nuke-article-sid-sqli
+
 ## php-petition-sqli-mock
 - php-petition/login-sqli
 
