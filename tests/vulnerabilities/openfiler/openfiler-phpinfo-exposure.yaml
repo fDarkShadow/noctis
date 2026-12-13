@@ -23,7 +23,6 @@ category: exposure
 confidence_base: 0.30
 tags: [openfiler, phpinfo, information-disclosure, unauthenticated]
 services: [https, http]
-ports: [446]
 author: noctis
 version: "1.0.0"
 # Greenbone/OpenVAS NASL: 2012/gb_openfiler_mult_vuln.nasl
