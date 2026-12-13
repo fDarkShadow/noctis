@@ -2143,6 +2143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
+## exagrid-default-credentials-mock
+- exagrid/default-credentials
+
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
 
@@ -2602,6 +2605,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## glassfish-0807-mock
 - glassfish/CVE-2011-0807
 - glassfish/CVE-2011-1511
+
+## glassfish-default-credentials-mock
+- glassfish/glassfish-admin-default-credentials
 
 ## glassfish-mock
 - glassfish/CVE-2017-1000028
@@ -3909,6 +3915,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## magicinfo-mock
 - magicinfo/CVE-2024-7399
 
+## magmi-download-file-mock
+- magmi/magmi-download-file-local-file-disclosure
+
 ## magmi-mock
 - magmi/CVE-2015-2067
 
@@ -5058,6 +5067,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opensso/CVE-2010-4444
 - opensso/sun-access-manager-opensso-apr11
 
+## openstage-sip-default-credentials-mock
+- openstage-sip/openstage-sip-default-credentials
+
 ## opentaps-mock
 - opentaps/opentaps-default-credentials
 
@@ -5827,6 +5839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## polycom-hdx-telnet-mock
 - polycom/polycom-hdx-telnet-default-credentials
 
+## polycom-soundpoint-mock
+- polycom-soundpoint/polycom-soundpoint-web-default-credentials
+
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
 
@@ -6415,6 +6430,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## siestta-mock
 - siestta/CVE-2010-1710
+
+## silex-usb-telnet-mock
+- silex-usb/silex-usb-telnet-default-accounts
 
 ## silverstripe-5062-mock
 - silverstripe/CVE-2015-5063
@@ -7966,6 +7984,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-whois-5194-mock
 - wordpress/CVE-2011-5194
+
+## wordpress-work-the-flow-mock
+- wordpress/work-the-flow-file-upload-version
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
