@@ -713,6 +713,7 @@ group "default" {
     "etiko-cms-mock",
     "etomite-mock",
     "etouch-samepage-mock",
+    "evaria-ecms-poll-config-traversal-mock",
     "event-horizon-mock",
     "everfocus-lfi-mock",
     "exagrid-default-credentials-mock",
@@ -1292,6 +1293,7 @@ group "default" {
     "lotus-domino-mock",
     "lotuscms-mock",
     "lotuscms-post-mock",
+    "lotuscms-system-lfi-mock",
     "loxone-crlf-xss-mock",
     "loxone-default-login-mock",
     "lucee-mock",
@@ -2801,6 +2803,7 @@ group "default" {
     "xhp-cms-mock",
     "xibo-mock",
     "xiongmai-dvr-mock",
+    "xm-easy-ftp-35239-mock",
     "xm-events-diary-mock",
     "xoda-mock",
     "xoops-2756-mock",
@@ -9260,6 +9263,15 @@ target "etouch-samepage-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "evaria-ecms-poll-config-traversal-mock" {
+  name       = "evaria-ecms-poll-config-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/evaria-ecms-poll-config-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/evaria-ecms-poll-config-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "event-horizon-mock" {
   name       = "event-horizon-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14433,6 +14445,15 @@ target "lotuscms-post-mock" {
   context    = "../docker/lotuscms-post-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotuscms-post-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lotuscms-system-lfi-mock" {
+  name       = "lotuscms-system-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lotuscms-system-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lotuscms-system-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27940,6 +27961,15 @@ target "xiongmai-dvr-mock" {
   context    = "../docker/xiongmai-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xiongmai-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xm-easy-ftp-35239-mock" {
+  name       = "xm-easy-ftp-35239-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xm-easy-ftp-35239-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xm-easy-ftp-35239-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

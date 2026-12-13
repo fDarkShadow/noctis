@@ -2205,6 +2205,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## etouch-samepage-mock
 - etouch-samepage/CVE-2015-2070
 
+## evaria-ecms-poll-config-traversal-mock
+- evaria-ecms/evaria-ecms-poll-config-traversal
+
 ## event-horizon-mock
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
@@ -4015,6 +4018,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lotuscms-post-mock
 - lotuscms/lotuscms-post-page-code-injection
+
+## lotuscms-system-lfi-mock
+- lotuscms/lotuscms-system-lfi
 
 ## loxone-crlf-xss-mock
 - loxone/loxone-dev-cfg-version-crlf-xss
@@ -8677,6 +8683,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xiongmai-dvr-mock
 - xiongmai-dvr/CVE-2016-1000245
+
+## xm-easy-ftp-35239-mock
+- xm-easy-ftp/xm-easy-ftp-multiple-command-buffer-overflow
 
 ## xm-events-diary-mock
 - xm-events-diary/CVE-2008-5925

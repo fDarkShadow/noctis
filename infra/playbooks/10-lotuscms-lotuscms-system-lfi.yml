@@ -1,0 +1,10 @@
+---
+- name: "lotuscms-system-lfi — LotusCMS index.php system parameter local file inclusion"
+  hosts: lotuscms_system_lfi
+  gather_facts: false
+  vars:
+    cve_id: "lotuscms-system-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/lotuscms/lotuscms-system-lfi.yaml"
+  roles:
+    - common_docker
