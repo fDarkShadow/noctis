@@ -279,6 +279,7 @@ group "default" {
     "blackstratus-logstorm-mock",
     "blindblog-mock",
     "blob-blog-mock",
+    "blogcms-mock",
     "blogengine-mock",
     "bloggeruniverse-mock",
     "bluadmin-sqli-mock",
@@ -5775,6 +5776,15 @@ target "blob-blog-mock" {
   context    = "../docker/blob-blog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blob-blog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blogcms-mock" {
+  name       = "blogcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blogcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blogcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
