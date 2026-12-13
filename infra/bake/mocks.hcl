@@ -1756,6 +1756,7 @@ group "default" {
     "sennet-datalogger-mock",
     "sentinel-6534-mock",
     "seo-panel-4331-mock",
+    "seowonintech-lfi-mock",
     "seowonintech-mock",
     "seportal-mock",
     "serendipity-2525-mock",
@@ -18078,6 +18079,15 @@ target "seo-panel-4331-mock" {
   context    = "../docker/seo-panel-4331-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seo-panel-4331-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seowonintech-lfi-mock" {
+  name       = "seowonintech-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seowonintech-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seowonintech-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

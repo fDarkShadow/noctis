@@ -5488,6 +5488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seo-panel-4331-mock
 - seo-panel/CVE-2010-4331
 
+## seowonintech-lfi-mock
+- seowonintech/system-config-lfi
+
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
 

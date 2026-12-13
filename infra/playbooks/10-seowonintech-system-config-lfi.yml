@@ -1,0 +1,10 @@
+---
+- name: "Seowon Intech router system_config.cgi local file inclusion"
+  hosts: seowon_system_config_lfi
+  gather_facts: false
+  vars:
+    cve_id: "system-config-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/seowonintech/system-config-lfi.yaml"
+  roles:
+    - common_docker
