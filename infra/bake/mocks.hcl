@@ -639,6 +639,7 @@ group "default" {
     "enigma2-mock",
     "episodex-guestbook-mock",
     "epmm-mock",
+    "epractize-showimg-mock",
     "erlang-otp-ssh-mock",
     "escortservice-sqli-mock",
     "esesix-thintune-mock",
@@ -8296,6 +8297,15 @@ target "epmm-mock" {
   context    = "../docker/epmm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/epmm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "epractize-showimg-mock" {
+  name       = "epractize-showimg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/epractize-showimg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/epractize-showimg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

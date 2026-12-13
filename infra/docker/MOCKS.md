@@ -1981,6 +1981,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## epmm-mock
 - ivanti-epmm/CVE-2025-4427
 
+## epractize-showimg-mock
+- epractize-subscription-manager/epractize-subscription-manager-showimg-code-injection
+
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
 
