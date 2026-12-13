@@ -171,6 +171,7 @@ group "default" {
     "atomcms-mock",
     "atutor-2649-mock",
     "atutor-6528-mock",
+    "atutor-acontent-lfi-mock",
     "atutor-mock",
     "audemat-fmb80-telnet-mock",
     "audistat-mock",
@@ -4397,6 +4398,15 @@ target "atutor-6528-mock" {
   context    = "../docker/atutor-6528-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/atutor-6528-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "atutor-acontent-lfi-mock" {
+  name       = "atutor-acontent-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/atutor-acontent-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/atutor-acontent-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

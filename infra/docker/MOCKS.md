@@ -536,6 +536,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## atutor-6528-mock
 - atutor/CVE-2012-6528
 
+## atutor-acontent-lfi-mock
+- atutor-acontent/atutor-acontent-lti-local-file-inclusion
+
 ## atutor-mock
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws

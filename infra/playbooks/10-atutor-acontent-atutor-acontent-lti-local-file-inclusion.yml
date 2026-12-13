@@ -1,0 +1,10 @@
+---
+- name: "Atutor AContent tool_provider_outcome.php local file inclusion"
+  hosts: atutor_acontent_lfi
+  gather_facts: false
+  vars:
+    cve_id: "atutor-acontent-lti-local-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/atutor-acontent/atutor-acontent-lti-local-file-inclusion.yaml"
+  roles:
+    - common_docker
