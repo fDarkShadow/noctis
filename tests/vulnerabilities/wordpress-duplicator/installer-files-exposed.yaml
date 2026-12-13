@@ -1,0 +1,134 @@
+# WordPress Duplicator / Duplicator Pro — installer and database files left on the web server
+#
+# Duplicator leaves its installer (installer.php, installer-backup.php) and database dump (database.sql) in the web
+# root after a site migration. The installer can be run by anyone to overwrite the site, and the dump discloses
+# the database content.
+#
+# Detection (QoD 75, non-intrusive: plain GET requests):
+#   1. Control: GET /<random>.php and GET /<random>.sql must NOT return the Duplicator markers, so a server that
+#      answers every path with the same content is discarded; an unanswered control withholds the finding.
+#   2. For each of /, /blog, /wordpress, /wp: GET installer.php, installer-backup.php and database.sql. A 200 reply whose
+#      body holds the Duplicator installer title / EOF marker (installer files) or the Duplicator MySQL dump header
+#      (database.sql) is the finding. The installer is never run and the dump content is never copied.
+#
+# Ported from OpenVAS/Greenbone NVT 2021/wordpress/gb_wordpress_duplicator_installer_files_exposed.nasl (GPL-2.0-only).
+# Improvements over the NVT: the random-path control, and no dependency on a separate PHP-hosting check.
+uid: c4ad6676-2336-42d6-b12f-c1e6c1d4c353
+name: "WordPress Duplicator installer files exposed"
+description: |
+  Detects Duplicator or Duplicator Pro installer and database files left on a WordPress web server.
+
+  The test requests installer.php, installer-backup.php and database.sql in the web root and in the /blog,
+  /wordpress and /wp directories and reports the finding when a reply is the Duplicator installer page (its
+  title or its installer end-of-file marker) or the Duplicator MySQL dump header. A control request for random
+  .php and .sql names must not return those markers. The installer is not run and the dump is not downloaded
+  beyond the first reply.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, duplicator, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: rand_hex(8) }
+
+  - id: init-c1
+    action: set_var
+    var_name: c1
+    var_value: {status: 0, body: ""}
+
+  - id: init-c2
+    action: set_var
+    var_name: c2
+    var_value: {status: 0, body: ""}
+
+  - id: control-php
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{q.name}}.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c1
+
+  - id: control-sql
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{q.name}}.sql"
+    condition: 'c1.status > 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: c2
+
+  - id: control-check
+    action: script
+    store_as: cc
+    condition: 'c1.status > 0 && c2.status > 0'
+    code: |
+      let inst = "(<title>Duplicator[^>]+Installer</title>|DUPLICATOR[^>]*_INSTALLER_EOF\\s*-->)";
+      let dump = "/\\*\\s*DUPLICATOR[^/]+MYSQL[^/]+\\*/";
+      let b1 = if type_of(c1.body) == "string" { c1.body } else { "" };
+      let b2 = if type_of(c2.body) == "string" { c2.body } else { "" };
+      #{ clean: !(ereg(inst, b1) || ereg(dump, b2)) }
+
+  - id: init-found
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: path
+      over: ["/installer.php", "/installer-backup.php", "/database.sql", "/blog/installer.php", "/blog/installer-backup.php", "/blog/database.sql", "/wordpress/installer.php", "/wordpress/installer-backup.php", "/wordpress/database.sql", "/wp/installer.php", "/wp/installer-backup.php", "/wp/database.sql"]
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: fetch
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{path}}"
+    condition: 'cc.clean'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'cc.clean && probe.status > 0'
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let hit = if stridx(path, ".sql") >= 0 {
+        ereg("/\\*\\s*DUPLICATOR[^/]+MYSQL[^/]+\\*/", b)
+      } else {
+        ereg("(<title>Duplicator[^>]+Installer</title>|DUPLICATOR[^>]*_INSTALLER_EOF\\s*-->)", b)
+      };
+      #{ ok: probe.status == 200 && hit }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WordPress Duplicator installer files exposed"
+        description: "A Duplicator installer or database dump file is served from the web root ({{path}}): anyone can run the installer to overwrite the site or read the database dump, while random file names returned nothing of the kind."
+        remediation: "Delete installer.php, installer-backup.php, database.sql and the archive files left by Duplicator from the web server, and change any credentials they held."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{path}} on port {{port}} returned a Duplicator installer or dump; random .php and .sql names did not"
+      stop: true

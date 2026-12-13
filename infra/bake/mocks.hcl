@@ -1328,10 +1328,12 @@ group "default" {
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
+    "mantisbt-default-credentials-mock",
     "mantisbt-mock",
     "march-networks-visionweb-default-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
+    "maygion-ipcamera-mock",
     "maygion-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
@@ -2590,6 +2592,7 @@ group "default" {
     "wordpress-cron-22622-mock",
     "wordpress-designfolio-plus-mock",
     "wordpress-dirtrav-mock",
+    "wordpress-duplicator-installer-mock",
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-foxypress-mock",
@@ -14705,6 +14708,15 @@ target "mantisbt-4350-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mantisbt-default-credentials-mock" {
+  name       = "mantisbt-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mantisbt-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mantisbt-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mantisbt-mock" {
   name       = "mantisbt-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14738,6 +14750,15 @@ target "matt-wright-guestbook-mock" {
   context    = "../docker/matt-wright-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/matt-wright-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "maygion-ipcamera-mock" {
+  name       = "maygion-ipcamera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maygion-ipcamera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maygion-ipcamera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25989,6 +26010,15 @@ target "wordpress-dirtrav-mock" {
   context    = "../docker/wordpress-dirtrav-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-dirtrav-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-duplicator-installer-mock" {
+  name       = "wordpress-duplicator-installer-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-duplicator-installer-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-duplicator-installer-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
