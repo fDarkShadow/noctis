@@ -3254,6 +3254,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icehrm-login-key-xss-mock
 - icehrm/icehrm-login-key-xss
 
+## icewarp-55507-mock
+- icewarp/webmail-pda-raw-phpinfo
+
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
 
