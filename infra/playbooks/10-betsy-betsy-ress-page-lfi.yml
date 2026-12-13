@@ -1,0 +1,10 @@
+---
+- name: "betsy-ress-page-lfi — Betsy page parameter LFI"
+  hosts: betsy_ress_page_lfi
+  gather_facts: false
+  vars:
+    cve_id: "betsy-ress-page-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/betsy/betsy-ress-page-lfi.yaml"
+  roles:
+    - common_docker
