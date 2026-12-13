@@ -1,0 +1,10 @@
+---
+- name: "web-at-all-404-url-xss — web@all 404 XSS"
+  hosts: web_at_all_404_url_xss
+  gather_facts: false
+  vars:
+    cve_id: "web-at-all-404-url-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/web-at-all/web-at-all-404-url-xss.yaml"
+  roles:
+    - common_docker
