@@ -95,6 +95,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acute-control-panel-mock
 - acute-control-panel/CVE-2009-1247
 
+## adaptbb-box-injection-mock
+- adaptbb/adaptbb-profile-box-code-injection
+
 ## adaptcms-mock
 - adaptcms/CVE-2009-0526
 - adaptcms/CVE-2010-2618
@@ -411,6 +414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asus/CVE-2015-2676
 - asus/CVE-2021-32030
 
+## asus-rt56u-mock
+- asus/asus-rt56u-nologin-asp
+
 ## asustor-adm-auth-bypass-mock
 - asustor/asustor-adm-auth-bypass
 
@@ -543,6 +549,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## barracuda-mock
 - barracuda/CVE-2010-20109
+
+## basilic-diff-mock
+- basilic/basilic-diff-php-command-injection
 
 ## basilix-mock
 - basilix/CVE-2001-1045
@@ -4072,6 +4081,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nullam-blog/CVE-2009-3664
 - nullam-blog/CVE-2009-3665
 - nullam-blog/CVE-2009-3666
+
+## nuralstorm-webmail-xss-mock
+- nuralstorm-webmail/nuralstorm-webmail-bgcolor-xss
 
 ## nuuo-1338-mock
 - nuuo/CVE-2025-1338
