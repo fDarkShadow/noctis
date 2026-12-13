@@ -1269,6 +1269,7 @@
   "kace/CVE-2025-32975.yaml": "ebf319f85232b956f22b6fb2e589fc9984e5703dfed4efc6f2fe4c958cc79148",
   "kajona/kajona-downloads-systemid-xss.yaml": "7ae365bd255a6ae094ad2d051e958c1312bb84839c9102a9702df10f755f3bae",
   "kaltura/CVE-2016-15044.yaml": "49b684be3d911f4ff53178532414d23dca3255fd7dc7b6dad5fa50590b819ab1",
+  "kanboard/default-credentials.yaml": "42e943b2317f01586824ad45d966a69b51731dc0318d3073729bdde54dfb2295",
   "kaseya-vsa/CVE-2015-2863.yaml": "bb7b92ce14da068bf3aa291b8956ab3a55a514fa621f96b1e940eb157d7eec61",
   "kayako/CVE-2004-1412.yaml": "96392ffd4552f82c96416363cafe6654d9bf941811b883d9d6c1546b110c88ff",
   "kbpublisher/kbpublisher-sid-xss.yaml": "38a15751864ed47acae365d0ee2f6a5ba9959b40a2fbf3d77b1dec776e590ed6",

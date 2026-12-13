@@ -1145,6 +1145,7 @@ group "default" {
     "kace-mock",
     "kajona-4742-mock",
     "kaltura-mock",
+    "kanboard-default-credentials-mock",
     "kaseya-vsa-2863-mock",
     "kayako-mock",
     "kbpublisher-52252-mock",
@@ -13006,6 +13007,15 @@ target "kaltura-mock" {
   context    = "../docker/kaltura-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kaltura-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kanboard-default-credentials-mock" {
+  name       = "kanboard-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kanboard-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kanboard-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

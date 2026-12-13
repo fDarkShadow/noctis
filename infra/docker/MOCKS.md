@@ -3571,6 +3571,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kaltura-mock
 - kaltura/CVE-2016-15044
 
+## kanboard-default-credentials-mock
+- kanboard/default-credentials
+
 ## kaseya-vsa-2863-mock
 - kaseya-vsa/CVE-2015-2863
 
