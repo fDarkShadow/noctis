@@ -3296,6 +3296,7 @@
   "wordpress-old-post-spinner/old-post-spinner-logview-lfi.yaml": "302153617df67d9decb69c6e4ad461efa309a77ff9331f0afdf192a7bd6f9483",
   "wordpress-paid-memberships-pro/paid-memberships-pro-memberslist-csv-disclosure.yaml": "e5c1004e254cc29de1590f07915163cc0f589a51870baeb9a343280d01335991",
   "wordpress-photosmash/photosmash-galleries-action-xss.yaml": "0f26db28efcc57344b92384ed5337060da934f7f54d1b96d9cffbf7d103845fe",
+  "wordpress-predictive-search/wordpress-predictive-search-rs-xss.yaml": "f5e014ac3dc3d9bf75b287a7e7da0dba90d2e71f1d744a57758c5e04f2d9fffe",
   "wordpress-pretty-link/pretty-link-pretty-bar-xss.yaml": "285c349c0c60c2f70376db6c912bcd467790075407d82743db62ca7a4a20c0a5",
   "wordpress-reflex-gallery/wordpress-reflex-gallery-fileuploader-exposure.yaml": "898a51aed2b6b05dea0af1047d327ec59cb174dc474bf4f9f53ed2b74ef3d284",
   "wordpress-register-plus-redux/register-plus-redux-register-form-xss.yaml": "84e5e72112ab6c1cfbae59efd28cd13bea40ddd7fde0fd6b9126be9e3f872033",
