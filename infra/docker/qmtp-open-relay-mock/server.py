@@ -5,7 +5,7 @@ QMTP_MODE
   vuln      accepts a well-formed QMTP message ("Kok 1 qp 1234"); a malformed frame is closed without a reply
   patched   a well-formed message is refused ("Drelaying denied", permanent failure)
   blanket   answers "Kok" to any bytes (the malformed-frame control must catch it)
-QMTP_PORT   listen port, default 209; port 628 behaves as QMQP (message wrapped in one more netstring)
+QMTP_PORT   listen port, default 209; port 628 behaves as QMQP (one outer netstring, plain recipient netstrings)
 """
 import os
 import socket
@@ -31,13 +31,16 @@ def read_netstring(buf):
 
 
 def well_formed(data):
-    qmqp = PORT == 628
-    if qmqp:
+    if PORT == 628:  # QMQP: ns( ns(message) ns(sender) ns(rcpt) ... )
         r = read_netstring(data)
-        if r is None:
+        if r is None or r[1]:
             return False
-        data = r[0]
-    body = read_netstring(data)
+        body = read_netstring(r[0])
+        if body is None:
+            return False
+        sender = read_netstring(body[1])
+        return sender is not None and read_netstring(sender[1]) is not None
+    body = read_netstring(data)  # QMTP package: ns(message) ns(sender) ns( ns(rcpt) ... )
     if body is None:
         return False
     sender = read_netstring(body[1])

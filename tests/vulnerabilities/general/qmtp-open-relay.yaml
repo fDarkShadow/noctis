@@ -4,7 +4,8 @@
 # message for a recipient outside its own domains, from any client, is an open relay that spammers can use.
 #
 # Detection (QoD 70, no real mail leaves the host): send one QMTP message (a netstring of the mail, the envelope
-# sender and the recipient list; wrapped in one more netstring on 628, QMQP) whose sender and recipient are on the
+# sender and the recipient list; QMQP on 628 uses one outer netstring and plain recipient netstrings, as in the
+# protocol documents) whose sender and recipient are on the
 # reserved domain "noctis-relay.invalid", which can never be delivered anywhere, and report the finding when the
 # reply is a netstring starting with "K" (accepted). A malformed frame sent on a second connection must not be
 # answered with K, so a server that acknowledges every byte string is not reported.
@@ -47,9 +48,9 @@ steps:
       let rcpt = "postmaster@" + dom;
       let ns = |s| { "" + strlen(s) + ":" + s + "," };
       let body = "\nMessage-ID: <" + tok + ".1@" + dom + ">\nFrom: " + sender + "\nTo: " + rcpt + "\nThis is a relay probe of the mail server's acceptance policy; it cannot be delivered.\n";
-      let msg = ns.call(body) + ns.call(sender) + ns.call(ns.call(rcpt));
       let is_qmqp = ("" + port) == "628";
-      let frame = if is_qmqp { ns.call(msg) } else { msg };
+      // QMTP package: ns(message) ns(sender) ns(ns(rcpt) ...); QMQP: ns( ns(message) ns(sender) ns(rcpt) ... )
+      let frame = if is_qmqp { ns.call(ns.call(body) + ns.call(sender) + ns.call(rcpt)) } else { ns.call(body) + ns.call(sender) + ns.call(ns.call(rcpt)) };
       #{ frame_hex: hexstr(frame), bad_hex: hexstr("noctis" + tok + "?") }
 
   - id: init-relay
@@ -76,7 +77,7 @@ steps:
     read_banner: false
     timeout_secs: 4
     send_hex: "{{m.bad_hex}}"
-    condition: "type_of(relay.response_hex) == \"string\""
+    condition: "relay.connected"
     store_as: bad
 
   - id: judge
