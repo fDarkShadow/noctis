@@ -2184,6 +2184,7 @@ group "default" {
     "polycom-hdx-telnet-mock",
     "polycom-soundpoint-mock",
     "polyfill-cdn-mock",
+    "pop2-mock",
     "pop3-mock",
     "poprelayd-mock",
     "poptop-pptpd-mock",
@@ -22806,6 +22807,14 @@ target "polyfill-cdn-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/polyfill-cdn-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pop2-mock" {
+  name       = "pop2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pop2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pop2-mock:${variant}"]
 }
 
 target "pop3-mock" {
