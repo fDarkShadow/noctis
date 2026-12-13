@@ -1695,6 +1695,7 @@ group "default" {
     "saprouter-7093-mock",
     "saurus-cms-1562-mock",
     "savant-mock",
+    "sawmill-users-cfg-mock",
     "schneider-quantum-ftp-mock",
     "screenconnect-mock",
     "scripteen-image-hosting-mock",
@@ -17476,6 +17477,15 @@ target "savant-mock" {
   context    = "../docker/savant-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/savant-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sawmill-users-cfg-mock" {
+  name       = "sawmill-users-cfg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sawmill-users-cfg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sawmill-users-cfg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

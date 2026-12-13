@@ -5292,6 +5292,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## savant-mock
 - savant/CVE-2000-0521
 
+## sawmill-users-cfg-mock
+- sawmill/sawmill-users-cfg-disclosure
+
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
 
