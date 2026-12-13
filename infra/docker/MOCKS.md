@@ -387,6 +387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - apache-httpd/CVE-2004-0700
 - apache-httpd/CVE-2004-0940
 
+## apache-perl-status-mock
+- apache-httpd/apache-perl-status-accessible
+
 ## apache-server-info-mock
 - apache-httpd/apache-server-info-accessible
 
