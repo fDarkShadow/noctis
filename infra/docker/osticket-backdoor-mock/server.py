@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         base = DIR + "/attachments/"
         if path == base:
-            row = '<IMG SRC="/icons/text.gif" ALT="[TXT]"> <A HREF="shell.php">shell.php</A>\n' if MODE == "vuln" else ""
+            row = '<IMG SRC="/icons/text.gif" ALT="[TXT]"> <A HREF="shell.php">shell.php</A>\n' if MODE in ("vuln", "reflector") else ""
             self._send(200, LIST % row)
         elif path.startswith(base) and path.endswith(".php") and (MODE == "reflector" or (MODE == "vuln" and path == base + "shell.php")):
             self._send(200, SHELL)
