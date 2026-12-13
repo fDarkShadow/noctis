@@ -921,6 +921,7 @@ group "default" {
     "irokez-cms-mock",
     "isc-bind-3143-mock",
     "iscripts-autohoster-mock",
+    "ispcp-net2ftp-mock",
     "ispworker-mock",
     "ivanti-csa-44529-mock",
     "ivanti-csa-mock",
@@ -10719,6 +10720,15 @@ target "iscripts-autohoster-mock" {
   context    = "../docker/iscripts-autohoster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iscripts-autohoster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ispcp-net2ftp-mock" {
+  name       = "ispcp-net2ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ispcp-net2ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ispcp-net2ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
