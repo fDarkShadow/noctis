@@ -324,6 +324,7 @@ group "default" {
     "calendar-express-mock",
     "calendarix-cal-login-xss-mock",
     "calendarix-mock",
+    "cambium-nss-sensitive-files-disclosure-mock",
     "campaign-enterprise-mock",
     "campsite-mock",
     "candid-mock",
@@ -2359,6 +2360,7 @@ group "default" {
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
     "silverstripe-5062-mock",
+    "silverstripe-dev-build-mock",
     "simple-ads-manager-mock",
     "simple-filemanager-mock",
     "simple-invoices-4932-mock",
@@ -6075,6 +6077,15 @@ target "calendarix-mock" {
   context    = "../docker/calendarix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/calendarix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cambium-nss-sensitive-files-disclosure-mock" {
+  name       = "cambium-nss-sensitive-files-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cambium-nss-sensitive-files-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cambium-nss-sensitive-files-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24289,6 +24300,15 @@ target "silverstripe-5062-mock" {
   context    = "../docker/silverstripe-5062-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/silverstripe-5062-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silverstripe-dev-build-mock" {
+  name       = "silverstripe-dev-build-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silverstripe-dev-build-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silverstripe-dev-build-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
