@@ -1,0 +1,110 @@
+# IP Power 9258 — unauthenticated access to the tgi/iocontrol.tgi power control page
+#
+# The web interface of the Aviosys IP Power 9258 serves its tgi scripts without asking for a login, so anyone
+# who can reach the device can open the I/O control page and switch its power outlets.
+#
+# Detection (QoD 70, read-only): under the web root, the front page must carry <title>IP9258 and
+# GET <dir>/tgi/iocontrol.tgi must answer with the "I/O Control" page listing the Power1 outlet, with no
+# credentials sent. The same request for a random missing .tgi script must not return it (a server that answers
+# the same page for any URL is not reported).
+#
+# The source posts an outlet-switching form to the page, which changes the state of the device's power
+# outlets; that request is deliberately not sent. Reading the page needs no login either, which is the same
+# access flaw without touching the outlets.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_ip_power_9258_48104.nasl (GPL-2.0-only).
+uid: b50355a0-98c7-4619-9047-68319e7feba9
+name: "IP Power 9258 unauthenticated power control page access"
+description: |
+  The web interface of the IP Power 9258 serves the tgi/iocontrol.tgi power control page without
+  authentication, which lets any visitor open the page used to switch the power outlets of the device.
+
+  This check confirms that the front page is an IP Power 9258 interface, then requests
+  tgi/iocontrol.tgi without credentials and reports the issue when the reply is the "I/O Control" page listing
+  the Power1 outlet, while a request for a random missing script does not return it. Only GET requests are
+  sent: the outlets are not switched and nothing is written to the target.
+cves: []
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [ip-power, ip9258, auth-bypass, iot]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_ip_power_9258_48104.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/tgi/noctis" + rand_hex(6) + ".tgi" }
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: [""]
+
+  - id: init-ioc
+    action: set_var
+    var_name: ioc
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: front
+    action: http_request
+    method: GET
+    path: "{{dir}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: front
+
+  - id: iocontrol
+    action: http_request
+    method: GET
+    path: "{{dir}}/tgi/iocontrol.tgi"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "front.status > 0 && type_of(front.body) == \"string\" && stridx(front.body, \"<title>IP9258\") >= 0"
+    store_as: ioc
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{dir}}{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "ioc.status > 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |r| r.status == 200 && type_of(r.body) == "string" && ereg("<title>I/O Control", r.body) && ereg("<td>Power1</td>", r.body);
+      #{ ok: stridx(front.body, "<title>IP9258") >= 0 && hit.call(ioc) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IP Power 9258 unauthenticated power control page access"
+        description: "The tgi/iocontrol.tgi page of an IP Power 9258 answered without credentials with the I/O Control page listing the power outlets, while a request for a random missing script did not: the power control scripts are reachable by any visitor."
+        remediation: "Restrict access to the device web interface to trusted networks and enable authentication on the tgi scripts, or upgrade the firmware if a fixed release exists."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/tgi/iocontrol.tgi without credentials returned the I/O Control page listing Power1"
+      stop: true
