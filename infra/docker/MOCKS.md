@@ -7801,6 +7801,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tftgallery-mock
 - tftgallery/CVE-2009-3912
 
+## thecartpress-mock
+- wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion
+
 ## theserver-mock
 - theserver/CVE-2002-2389
 

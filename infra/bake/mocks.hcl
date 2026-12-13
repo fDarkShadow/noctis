@@ -2516,6 +2516,7 @@ group "default" {
     "textpattern-4737-mock",
     "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
+    "thecartpress-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
     "thomson-twg-mock",
@@ -25571,6 +25572,15 @@ target "tftgallery-mock" {
   context    = "../docker/tftgallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tftgallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thecartpress-mock" {
+  name       = "thecartpress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thecartpress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thecartpress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
