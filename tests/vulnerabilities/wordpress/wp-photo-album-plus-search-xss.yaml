@@ -1,0 +1,127 @@
+# WordPress WP Photo Album Plus plugin <= 4.8.11 search photos reflected XSS (no CVE)
+#
+# The "Search Photos" box of the WP Photo Album Plus plugin prints the posted wppa-searchstring value into the album
+# page without encoding it, so a <script> element supplied there comes back as markup (reflected cross-site
+# scripting).
+#
+# Detection (QoD 75, read-only: a search request, nothing is stored), per candidate WordPress directory (web root,
+# /wordpress, /blog):
+#   1. A baseline GET <dir>/?page_id=8 answers 200.
+#   2. POST <dir>/?page_id=8 with wppa-searchstring=<script>noctis<random></script> answers 200, contains the
+#      plugin's wppaPreviousPhoto script and returns <script>noctis<random></script> unencoded.
+#   3. Witness: the same value posted in an unrelated field must NOT be reflected, so servers that echo any posted
+#      value are discarded. The script body is a random identifier, never alert(document.cookie).
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_wordpress_photo_album_plus_xss_vuln.nasl (GPL-2.0-only);
+# improvements: a random marker instead of alert(document.cookie), a baseline and an echo-server witness.
+uid: 247e9ff2-c340-421f-949d-25af7c0e5aa4
+name: "WordPress WP Photo Album Plus search photos reflected cross-site scripting"
+description: |
+  The Search Photos feature of the WP Photo Album Plus plugin 4.8.11 and earlier writes the posted wppa-searchstring
+  value into the album page without encoding it, which allows reflected cross-site scripting.
+
+  Under the usual locations (web root, /wordpress, /blog), this check first requests the album page (page_id 8, the
+  page the plugin documents for its album) and requires a 200 reply. It then posts a search whose string is a script
+  element holding a random identifier and reports the issue when the 200 reply, which must contain the plugin's
+  wppaPreviousPhoto script, returns that element unencoded. The same value posted in an unrelated field must not be
+  reflected, otherwise the server is only echoing its form data and nothing is reported. Nothing is stored on the
+  target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, wp-photo-album-plus, plugin, php, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ m: m, mark: "<script>" + m + "</script>" }
+
+  - id: init-base
+    action: set_var
+    var_name: base_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/wordpress", "/blog"]
+      var: adir
+
+  - id: init-xss
+    action: set_var
+    var_name: xss_resp
+    var_value: {status: 0, body: null}
+
+  - id: init-wit
+    action: set_var
+    var_name: wit_resp
+    var_value: {status: 0, body: null}
+
+  - id: baseline
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/?page_id=8"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base_resp
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/?page_id=8"
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "wppa-searchstring=%3Cscript%3E{{q.m}}%3C%2Fscript%3E"
+    condition: 'base_resp.status == 200 && type_of(base_resp.body) == "string"'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss_resp
+
+  - id: witness
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{adir}}/?page_id=8"
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "nosearch=%3Cscript%3E{{q.m}}%3C%2Fscript%3E"
+    condition: 'xss_resp.status == 200 && type_of(xss_resp.body) == "string" && stridx(xss_resp.body, q.mark) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit_resp
+
+  - id: check
+    action: script
+    store_as: res
+    code: |
+      let b = if type_of(base_resp.body) == "string" { base_resp.body } else { "" };
+      let x = if type_of(xss_resp.body) == "string" { xss_resp.body } else { "" };
+      let w = if type_of(wit_resp.body) == "string" { wit_resp.body } else { "" };
+      #{ ok: base_resp.status == 200 && xss_resp.status == 200 && wit_resp.status == 200
+            && stridx(x, "wppaPreviousPhoto") >= 0
+            && stridx(b, q.mark) < 0 && stridx(x, q.mark) >= 0 && stridx(w, q.mark) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WordPress WP Photo Album Plus search photos reflected cross-site scripting"
+        description: "The wppa-searchstring field of the photo search came back in the album page as an intact script element, while the same value in an unrelated parameter did not: the value is inserted into the page without encoding, so an attacker can run script in a visitor's browser by luring them to a crafted link."
+        remediation: "Upgrade the WP Photo Album Plus plugin to a release newer than 4.8.11 that encodes the search string."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{adir}}/?page_id=8 with wppa-searchstring=<script><marker></script> returned the script element unencoded on a WP Photo Album Plus page; the same value in another field was not reflected"
+      stop: true
