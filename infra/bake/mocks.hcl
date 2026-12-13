@@ -1650,6 +1650,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "rockmongo-mock",
+    "rompager-rom0-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
     "rpi-cam-control-mock",
@@ -17053,6 +17054,15 @@ target "rockmongo-mock" {
   context    = "../docker/rockmongo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rockmongo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rompager-rom0-mock" {
+  name       = "rompager-rom0-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rompager-rom0-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rompager-rom0-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
