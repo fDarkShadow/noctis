@@ -1,0 +1,10 @@
+---
+- name: "Joomla! com_yvhotels component id SQL injection"
+  hosts: joomla_yvhotels_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-yvhotels-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-yvhotels-sql-injection.yaml"
+  roles:
+    - common_docker
