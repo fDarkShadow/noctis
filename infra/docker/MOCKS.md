@@ -5096,6 +5096,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
 
+## ovidentia-mult-vuln-mock
+- ovidentia/ovidentia-gantt-xss
+
 ## owa-1456-mock
 - open-web-analytics/CVE-2014-1456
 
