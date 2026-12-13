@@ -3235,6 +3235,7 @@
   "wordpress/js-restaurant-restuarant-id-sqli.yaml": "5315403906c7d139d4b5aac7f697814be0959c8f5b4010dfacffbd362dbd706b",
   "wordpress/levelfourstorefront-id-sqli.yaml": "35a6f33752008cf7196d1eb43191c1a0f3d788254fca3acdaff7eb2eab9b1f1c",
   "wordpress/media-library-categories-termid-sqli.yaml": "0cb95e3c4ecd91c3777d12db6214bba36885e38427f6c89ce266b355baa282ea",
+  "wordpress/memphis-documents-library-traversal.yaml": "a9bde01cc685e53c2cf9785a70ea792a665a1b2f680c4643e41d02d2019fe459",
   "wordpress/nmedia-uploader-upload-version.yaml": "3d255d6207d975c0127c1dcbcdbca7a705af9e25fba5110c1a009c1996517b79",
   "wordpress/paypal-currency-converter-proxy-file-read.yaml": "1ccad6f9b5d02e2f851c7cc86459a3212cd3afb954cbd2dca9cf2316d95bffb2",
   "wordpress/proplayer-pp-playlist-id-sqli.yaml": "62ace19093d52817f1fe5e0bd8ba79f7cb53478c4bb4c527ea60834b8f690b63",
