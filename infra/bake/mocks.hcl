@@ -3175,6 +3175,7 @@ group "default" {
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
     "wp-feedlist-4637-mock",
+    "wp-fgallery-plus-album-xss-mock",
     "wp-file-manager-25213-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
@@ -31793,6 +31794,15 @@ target "wp-feedlist-4637-mock" {
   context    = "../docker/wp-feedlist-4637-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-feedlist-4637-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-fgallery-plus-album-xss-mock" {
+  name       = "wp-fgallery-plus-album-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-fgallery-plus-album-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-fgallery-plus-album-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

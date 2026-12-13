@@ -9805,6 +9805,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-feedlist-4637-mock
 - wordpress/CVE-2010-4637
 
+## wp-fgallery-plus-album-xss-mock
+- wordpress-fgallery-plus/fgallery-plus-fim-rss-album-xss
+
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213
 
