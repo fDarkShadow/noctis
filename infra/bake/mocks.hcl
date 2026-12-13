@@ -420,6 +420,7 @@ group "default" {
     "coldfusion-authbypass-mock",
     "coldfusion-mock",
     "coldusergroup-mock",
+    "collabnet-svn-edge-mock",
     "collabtive-mock",
     "coloradoftp-mock",
     "comersus-0301-mock",
@@ -6663,6 +6664,15 @@ target "coldusergroup-mock" {
   context    = "../docker/coldusergroup-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/coldusergroup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "collabnet-svn-edge-mock" {
+  name       = "collabnet-svn-edge-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/collabnet-svn-edge-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/collabnet-svn-edge-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
