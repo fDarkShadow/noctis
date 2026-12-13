@@ -3179,6 +3179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-mock
 - horde/CVE-2014-1691
 
+## horde-test-php-mock
+- horde/test-php-disclosure
+
 ## horizon-qcms-mock
 - horizon-qcms/CVE-2013-7138
 - horizon-qcms/CVE-2013-7139
