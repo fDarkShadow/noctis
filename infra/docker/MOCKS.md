@@ -354,6 +354,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arecont-vision-nvr-default-mock
 - arecont-vision/arecont-vision-nvr-default-credentials
 
+## arecont-vision-nvr-mock
+- arecont-vision/arecont-vision-nvr-no-admin
+
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 
@@ -5500,6 +5503,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seo-panel-4331-mock
 - seo-panel/CVE-2010-4331
 
+## seowonintech-lfi-mock
+- seowonintech/system-config-lfi
+
 ## seowonintech-mock
 - seowonintech/CVE-2013-7179
 
@@ -5631,6 +5637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## simpleid-mock
 - simpleid/CVE-2009-4972
+
+## simply-classified-mock
+- simply-classified/simply-classified-adverts-sqli
 
 ## simpnews-mock
 - simpnews/CVE-2010-2858
@@ -6799,6 +6808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webtrees-100006-mock
 - webtrees/CVE-2014-100006
+
+## wedgeos-ssgimages-mock
+- wedgeos/wedgeos-ssgimages-name-traversal
 
 ## wepresent-wipg-mock
 - wepresent-wipg/wepresent-wipg-login-cgi-file-read

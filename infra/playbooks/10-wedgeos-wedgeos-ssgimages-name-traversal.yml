@@ -1,0 +1,10 @@
+---
+- name: "wedgeos-ssgimages-name-traversal — Wedge Networks WedgeOS ssgimages name parameter file disclosure"
+  hosts: wedgeos_ssgimages
+  gather_facts: false
+  vars:
+    cve_id: "wedgeos-ssgimages-name-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wedgeos/wedgeos-ssgimages-name-traversal.yaml"
+  roles:
+    - common_docker

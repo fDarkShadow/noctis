@@ -113,6 +113,7 @@ group "default" {
     "appweb-3008-mock",
     "arbor-peakflow-4685-mock",
     "arecont-vision-nvr-default-mock",
+    "arecont-vision-nvr-mock",
     "argus-dvr-mock",
     "arkeia-arkeiad-mock",
     "arkeia-ava-mock",
@@ -1760,6 +1761,7 @@ group "default" {
     "sennet-datalogger-mock",
     "sentinel-6534-mock",
     "seo-panel-4331-mock",
+    "seowonintech-lfi-mock",
     "seowonintech-mock",
     "seportal-mock",
     "serendipity-2525-mock",
@@ -1803,6 +1805,7 @@ group "default" {
     "simplehelp-mock",
     "simplehrm-mock",
     "simpleid-mock",
+    "simply-classified-mock",
     "simpnews-mock",
     "sinecms-mock",
     "sit-2235-mock",
@@ -2178,6 +2181,7 @@ group "default" {
     "websvn-5221-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
+    "wedgeos-ssgimages-mock",
     "wepresent-wipg-mock",
     "whatsupgold-2531-mock",
     "whatsupgold-maincfgret-mock",
@@ -3397,6 +3401,15 @@ target "arecont-vision-nvr-default-mock" {
   context    = "../docker/arecont-vision-nvr-default-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arecont-vision-nvr-default-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "arecont-vision-nvr-mock" {
+  name       = "arecont-vision-nvr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/arecont-vision-nvr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/arecont-vision-nvr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18123,6 +18136,15 @@ target "seo-panel-4331-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "seowonintech-lfi-mock" {
+  name       = "seowonintech-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seowonintech-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seowonintech-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "seowonintech-mock" {
   name       = "seowonintech-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18503,6 +18525,15 @@ target "simpleid-mock" {
   context    = "../docker/simpleid-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/simpleid-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "simply-classified-mock" {
+  name       = "simply-classified-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/simply-classified-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/simply-classified-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21857,6 +21888,15 @@ target "webtrees-100006-mock" {
   context    = "../docker/webtrees-100006-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webtrees-100006-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wedgeos-ssgimages-mock" {
+  name       = "wedgeos-ssgimages-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wedgeos-ssgimages-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wedgeos-ssgimages-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
