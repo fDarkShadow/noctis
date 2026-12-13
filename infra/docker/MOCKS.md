@@ -2143,6 +2143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
+## exagrid-default-credentials-mock
+- exagrid/default-credentials
+
 ## exchange-0420-mock
 - exchange/CVE-2005-0420
 
