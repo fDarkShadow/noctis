@@ -1,0 +1,10 @@
+---
+- name: "QNAP QTS appRequest.cgi qname cross-site scripting"
+  hosts: qnap_qname
+  gather_facts: false
+  vars:
+    cve_id: "qnap-qts-qname-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/qnap-qts/qnap-qts-qname-xss.yaml"
+  roles:
+    - common_docker

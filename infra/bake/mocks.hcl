@@ -889,6 +889,7 @@ group "default" {
     "file-replication-pro-lfi-mock",
     "filecopa-ftp-mock",
     "filemaker-pro-auth-mock",
+    "finderview-api-callback-xss-mock",
     "finger-mock",
     "firebird-4330-mock",
     "firestats-xss-mock",
@@ -2342,6 +2343,7 @@ group "default" {
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
     "qnap-qts-mock",
+    "qnap-qts-qname-mock",
     "qnap-user-index-xss-mock",
     "qnap-viostor-0142-mock",
     "qnap-viostor-0143-mock",
@@ -11380,6 +11382,15 @@ target "filemaker-pro-auth-mock" {
   context    = "../docker/filemaker-pro-auth-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/filemaker-pro-auth-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "finderview-api-callback-xss-mock" {
+  name       = "finderview-api-callback-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/finderview-api-callback-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/finderview-api-callback-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24381,6 +24392,15 @@ target "qnap-qts-mock" {
   context    = "../docker/qnap-qts-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qnap-qts-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qnap-qts-qname-mock" {
+  name       = "qnap-qts-qname-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qnap-qts-qname-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qnap-qts-qname-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
