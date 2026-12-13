@@ -2907,6 +2907,7 @@ group "default" {
     "wordpress-work-the-flow-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
+    "wordpress-xili-language-lang-xss-mock",
     "wordpress-zingiri-tickets-mock",
     "workspace-one-mock",
     "wowbb-mock",
@@ -29145,6 +29146,15 @@ target "wordpress-wptouch-4779-mock" {
   context    = "../docker/wordpress-wptouch-4779-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-wptouch-4779-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-xili-language-lang-xss-mock" {
+  name       = "wordpress-xili-language-lang-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-xili-language-lang-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-xili-language-lang-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

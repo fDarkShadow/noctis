@@ -1,0 +1,10 @@
+---
+- name: "wordpress-xili-language-lang-xss — Xili Language lang XSS"
+  hosts: wordpress_xili_language_lang_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-xili-language-lang-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-xili-language/wordpress-xili-language-lang-xss.yaml"
+  roles:
+    - common_docker

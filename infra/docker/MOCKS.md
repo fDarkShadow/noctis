@@ -8997,6 +8997,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-wptouch-4779-mock
 - wordpress/CVE-2010-4779
 
+## wordpress-xili-language-lang-xss-mock
+- wordpress-xili-language/wordpress-xili-language-lang-xss
+
 ## wordpress-zingiri-tickets-mock
 - wordpress-zingiri-tickets/wordpress-zingiri-tickets-log-disclosure
 
