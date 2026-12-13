@@ -29,8 +29,7 @@ severity: medium
 category: exposure
 confidence_base: 0.30
 tags: [sybase, sql-anywhere, asa, database, udp, information-disclosure]
-services: [sybase, sqlanywhere, asa, sybase-asa]
-ports: [2638]
+services: [sybase, sybaseanywhere, sqlanywhere, asa, sybase-asa]
 author: noctis
 version: "1.0.0"
 # Source: OpenVAS/Greenbone NASL 2008/sybase_asa_ping.nasl (GPL-2.0-only)
@@ -82,7 +81,7 @@ steps:
               let name = substr(h, 2 * 0x28, 2 * end - 1);
               if ereg("^([2-6][0-9a-f]|7[0-9a-e])+$", name) {
                 let p = u16be(substr(h, 2 * (end + 3), 2 * (end + 3) + 3));
-                if p > 0 && p < 65536 {
+                if p > 0 {
                   out = #{ ok: true, port: p, name_hex: name };
                 }
               }
