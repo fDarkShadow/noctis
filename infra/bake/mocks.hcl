@@ -1116,6 +1116,7 @@ group "default" {
     "ibm-wcm-6735-mock",
     "iboutique-mock",
     "ibproarcade-mock",
+    "ibsng-show-multistr-xss-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-55507-mock",
     "icewarp-webmail-mock",
@@ -13283,6 +13284,15 @@ target "ibproarcade-mock" {
   context    = "../docker/ibproarcade-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ibproarcade-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ibsng-show-multistr-xss-mock" {
+  name       = "ibsng-show-multistr-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibsng-show-multistr-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibsng-show-multistr-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
