@@ -1939,6 +1939,7 @@ group "default" {
     "raidsonic-nas-mock",
     "rails-3224-mock",
     "rails-mock",
+    "rainloop-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
@@ -20106,6 +20107,15 @@ target "rails-mock" {
   context    = "../docker/rails-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rails-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rainloop-mock" {
+  name       = "rainloop-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rainloop-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rainloop-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

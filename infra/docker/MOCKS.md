@@ -6019,6 +6019,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - rails/CVE-2013-0156
 - rails/CVE-2019-5418
 
+## rainloop-mock
+- rainloop/rainloop-admin-default-credentials
+
 ## raritan-poweriq-mock
 - raritan-poweriq/CVE-2014-9095
 
