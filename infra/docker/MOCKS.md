@@ -7626,6 +7626,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sentinel-6534-mock
 - novell-sentinel/CVE-2012-6534
 
+## seo-link-rotator-xss-mock
+- wordpress-seo-link-rotator/seo-link-rotator-pusher-title-xss
+
 ## seo-panel-4331-mock
 - seo-panel/CVE-2010-4331
 
