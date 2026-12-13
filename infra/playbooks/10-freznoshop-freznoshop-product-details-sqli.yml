@@ -1,0 +1,9 @@
+- name: "freznoshop-product-details-sqli — FreznoShop product_details.php SQL injection"
+  hosts: freznoshop_product_details_sqli
+  gather_facts: false
+  vars:
+    cve_id: "freznoshop-product-details-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/freznoshop/freznoshop-product-details-sqli.yaml"
+  roles:
+    - common_docker

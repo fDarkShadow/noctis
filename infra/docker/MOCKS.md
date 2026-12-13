@@ -501,6 +501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avirt-gateway-mock
 - avirt-gateway/CVE-2002-0134
 
+## avtech-avc787-login-mock
+- avtech/avtech-avc787-default-credentials
+
 ## avtech-dvr-mock
 - avtech/avtech-dvr-captcha-bypass
 
@@ -2215,6 +2218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## freewebshop-mock
 - freewebshop/CVE-2009-2338
+
+## freznoshop-mock
+- freznoshop/freznoshop-product-details-sqli
 
 ## fritzbox-mock
 - fritzbox/CVE-2014-9727
