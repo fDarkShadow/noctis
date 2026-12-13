@@ -3184,6 +3184,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-mpa-mock
 - hp-mpa/hp-managed-printing-admin-multi
 
+## hp-officejet-contacts-mock
+- hp-printers/hp-officejet-devmgmt-contacts-exposed
+
 ## hp-ovpi-2410-mock
 - hp-ovpi/hp-ovpi-sendemail-xss
 

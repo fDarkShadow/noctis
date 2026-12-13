@@ -1,0 +1,10 @@
+---
+- name: "hp-officejet-devmgmt-contacts-exposed — HP OfficeJet Pro device management contacts exposed without authentication"
+  hosts: hp_oj_contacts
+  gather_facts: false
+  vars:
+    cve_id: "hp-officejet-devmgmt-contacts-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-printers/hp-officejet-devmgmt-contacts-exposed.yaml"
+  roles:
+    - common_docker
