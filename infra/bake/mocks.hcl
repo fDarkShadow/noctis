@@ -2011,6 +2011,7 @@ group "default" {
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
+    "sourcebans-xajax-mock",
     "sp-client-document-manager-mock",
     "spamass-milter-mock",
     "spark-mock",
@@ -20535,6 +20536,15 @@ target "sophos-web-appliance-mock" {
   context    = "../docker/sophos-web-appliance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-web-appliance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sourcebans-xajax-mock" {
+  name       = "sourcebans-xajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sourcebans-xajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sourcebans-xajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
