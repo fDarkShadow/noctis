@@ -1,0 +1,10 @@
+---
+- name: "joomla-spider-video-player-theme-sqli — Joomla! Spider Video Player theme SQL injection"
+  hosts: joomla_spider_video_player
+  gather_facts: false
+  vars:
+    cve_id: "joomla-spider-video-player-theme-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-spider-video-player-theme-sqli.yaml"
+  roles:
+    - common_docker
