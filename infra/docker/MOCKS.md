@@ -1089,6 +1089,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## clipshare-ugroup-sqli-mock
+- clipshare/clipshare-ugroup-videos-sqli
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
