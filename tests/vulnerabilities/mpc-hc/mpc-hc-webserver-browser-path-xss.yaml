@@ -1,0 +1,99 @@
+# Media Player Classic (MPC-HC) web interface — reflected XSS in browser.html
+#
+# The web interface of MPC-HC 1.6.4 and earlier (default port 13579) writes the path parameter of browser.html into
+# the file browser page without HTML encoding, which allows reflected cross-site scripting.
+#
+# Detection (QoD 75, read-only): the server must identify itself with a "Server: MPC-HC WebServer" header; the feed
+# then requests /browser.html?path=<script>noctis-<token></script> and requires the markup unescaped in a page
+# carrying the file browser markers. A baseline request with a plain path must not contain the markup. Nothing is
+# stored on the target.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_media_player_classic_webserver_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a random inert marker instead of alert(document.cookie) and a baseline request.
+uid: 87fa6ec3-9b08-400d-a2d1-c624c7e64b38
+name: "Media Player Classic web interface browser.html path reflected XSS"
+description: |
+  Tests the Media Player Classic Home Cinema web interface (1.6.4 and earlier, default port 13579) for reflected
+  cross-site scripting in the path parameter of browser.html.
+
+  The feed requires the "MPC-HC WebServer" Server header, requests browser.html with a plain path as a baseline,
+  then with a script tag around a random token, and reports the vulnerability when the reply carries the file
+  browser markers and the tag appears unescaped only in the second reply. Nothing is stored on the target.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [mpc-hc, media-player-classic, xss, reflected]
+services: [http, https]
+ports: [13579]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2012/gb_media_player_classic_webserver_mult_vuln.nasl (GPL-2.0-only)
+  - "https://github.com/clsid2/mpc-hc"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(6);
+      #{ tok: t, qs: "%3Cscript%3Enoctis-" + t + "%3C/script%3E", tag: "<script>noctis-" + t + "</script>" }
+    store_as: q
+
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: baseline
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/browser.html?path=C%3A%5C"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/browser.html?path={{q.qs}}"
+    condition: 'base.status == 200'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss
+
+  - id: verdict
+    action: script
+    code: |
+      let sv = if type_of(xss.headers) == "map" && "server" in xss.headers { xss.headers["server"] } else { "" };
+      let b = if type_of(base.body) == "string" { base.body } else { "" };
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      #{ ok: base.status == 200 && xss.status == 200
+            && type_of(sv) == "string" && stridx(sv, "MPC-HC WebServer") >= 0
+            && stridx(x, "File Browser") >= 0 && stridx(x, "MPC-HC WebServer") >= 0
+            && stridx(b, q.tag) < 0 && stridx(x, q.tag) >= 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Media Player Classic web interface browser.html path reflected XSS"
+        description: "The MPC-HC web interface returned a script tag passed in the path parameter of browser.html unescaped, while the baseline page did not contain it: the parameter is inserted into the HTML without encoding, so an attacker can run script in the browser of anyone who follows a crafted link."
+        remediation: "Upgrade Media Player Classic Home Cinema to a release newer than 1.6.4, and do not expose its web interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "/browser.html?path=<script>noctis-token</script> reflected the markup unescaped on a page served by MPC-HC WebServer; the baseline request did not contain it"
+      stop: true

@@ -1222,6 +1222,7 @@ group "default" {
     "moxa-nport-noauth-mock",
     "mozilla-nss-sslv2-mock",
     "mozilo-mock",
+    "mpc-hc-webserver-mock",
     "mqtt-mock",
     "mrtg-mock",
     "ms4w-mock",
@@ -13325,6 +13326,15 @@ target "mozilo-mock" {
   context    = "../docker/mozilo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mozilo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mpc-hc-webserver-mock" {
+  name       = "mpc-hc-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mpc-hc-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mpc-hc-webserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
