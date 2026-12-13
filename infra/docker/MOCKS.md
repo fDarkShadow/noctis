@@ -6518,6 +6518,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webnms-mock
 - webnms/CVE-2016-6601
 
+## webpagetest-gettext-mock
+- webpagetest/webpagetest-gettext-file-read
+
 ## websense-triton-mock
 - websense-triton/CVE-2015-2748
 

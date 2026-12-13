@@ -2090,6 +2090,7 @@ group "default" {
     "webmedia-explorer-mock",
     "webmin-mock",
     "webnms-mock",
+    "webpagetest-gettext-mock",
     "websense-triton-mock",
     "webserver-4d-1521-mock",
     "webshop-hun-mock",
@@ -20980,6 +20981,15 @@ target "webnms-mock" {
   context    = "../docker/webnms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webnms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webpagetest-gettext-mock" {
+  name       = "webpagetest-gettext-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webpagetest-gettext-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webpagetest-gettext-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
