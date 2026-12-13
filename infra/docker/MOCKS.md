@@ -6580,6 +6580,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - w-agora/CVE-2005-2648
 - w-agora/CVE-2010-4868
 
+## w-cms-userfunctions-mock
+- w-cms/w-cms-userfunctions-file-write
+
 ## wackowiki-2624-mock
 - wackowiki/CVE-2004-2624
 
