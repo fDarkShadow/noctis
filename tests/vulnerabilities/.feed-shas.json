@@ -3027,6 +3027,7 @@
   "weborf/weborf-traversal.yaml": "34ab55126d3f6894754dd139fa035460cb3495f4df7dc09849b24c94172be594",
   "webpagetest/webpagetest-gettext-file-read.yaml": "5ec5191da9459037925b178ef606fb1a9ae0d7e8795142f707d1b1bb3aba4e06",
   "websense-triton/CVE-2015-2748.yaml": "72440446d24f661ab0a29271ce0b5a43e2f890b5d633136ad4f699e2ce00543f",
+  "websense-triton/websense-triton-jsp-source-disclosure.yaml": "cc38e3d3193e93ebb28ab73ef0ede452deeb0e59f2c428ca6d86ae9d36967140",
   "webserver-4d/CVE-2002-1521.yaml": "ad3f66e93033f542278f12780c7df880f8e0a3e998b8bf3cc9c6325ddcfd8c7b",
   "webshop-hun/CVE-2015-2244.yaml": "49659af6aecde5c2bc3e98511633c8a4a253d3b8de0f61a3aaa142bf5899f92d",
   "websphere/CVE-2015-7450.yaml": "890f7f588cdc247cb1b428d71d8796ccb06dcf1d7e5a40fa5c6c27212f2a636f",

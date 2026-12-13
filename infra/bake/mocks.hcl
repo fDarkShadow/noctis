@@ -2808,6 +2808,7 @@ group "default" {
     "webnms-mock",
     "weborf-mock",
     "webpagetest-gettext-mock",
+    "websense-triton-jsp-mock",
     "websense-triton-mock",
     "webserver-4d-1521-mock",
     "webshop-hun-mock",
@@ -28260,6 +28261,15 @@ target "webpagetest-gettext-mock" {
   context    = "../docker/webpagetest-gettext-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webpagetest-gettext-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "websense-triton-jsp-mock" {
+  name       = "websense-triton-jsp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/websense-triton-jsp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/websense-triton-jsp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
