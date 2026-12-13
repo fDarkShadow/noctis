@@ -1,0 +1,10 @@
+---
+- name: "home-folder-ssh-files-exposed — Linux home folder SSH files accessible over HTTP"
+  hosts: home_folder_ssh_files_exposed
+  gather_facts: false
+  vars:
+    cve_id: "home-folder-ssh-files-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/home-folder-ssh-files-exposed.yaml"
+  roles:
+    - common_docker
