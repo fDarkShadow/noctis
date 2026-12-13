@@ -1,0 +1,10 @@
+---
+- name: "wordpress-import-csv-fichier-traversal — WordPress Import CSV upload-process.php directory traversal"
+  hosts: wp_import_csv
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-import-csv-fichier-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-import-csv/wordpress-import-csv-fichier-traversal.yaml"
+  roles:
+    - common_docker
