@@ -2682,6 +2682,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gravityboardx-mock
 - gravityboardx/CVE-2009-1277
 
+## graylog-default-credentials-mock
+- graylog/graylog-default-credentials
+
 ## greenbone-gos-25047-mock
 - greenbone-gos/CVE-2019-25047
 

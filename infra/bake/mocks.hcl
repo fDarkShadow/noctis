@@ -857,6 +857,7 @@ group "default" {
     "grandstream-web-mock",
     "graphite-mock",
     "gravityboardx-mock",
+    "graylog-default-credentials-mock",
     "greenbone-gos-25047-mock",
     "greenbone-gsa-creds-mock",
     "greenbone-gsad-mock",
@@ -10442,6 +10443,15 @@ target "gravityboardx-mock" {
   context    = "../docker/gravityboardx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gravityboardx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "graylog-default-credentials-mock" {
+  name       = "graylog-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/graylog-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/graylog-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
