@@ -2833,6 +2833,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ignition-mock
 - inductive-automation-ignition/ignition-multiple-vulnerabilities
 
+## ignition-page-mock
+- ignition/ignition-page-php-file-read
+
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 

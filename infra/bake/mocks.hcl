@@ -904,6 +904,7 @@ group "default" {
     "idealbb-mock",
     "ident-bot-4207-mock",
     "ignition-mock",
+    "ignition-page-mock",
     "igss-dataserver-mock",
     "iis-global-asa-mock",
     "ike-aggressive-mock",
@@ -10605,6 +10606,15 @@ target "ignition-mock" {
   context    = "../docker/ignition-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ignition-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ignition-page-mock" {
+  name       = "ignition-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ignition-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ignition-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
