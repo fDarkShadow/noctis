@@ -1399,6 +1399,7 @@
   "multiple-dvr/CVE-2018-10676.yaml": "44d35d672367b0c8a443797e24d8740976f29627cc43cce57fd440bfd6747c6b",
   "multiple-dvr/multiple-dvr-thttpd-directory-traversal.yaml": "22b5d8e4039c563f65806b69de7e3e5c92b98c339163eeab5a81d5ae47f3473f",
   "multiple-dvr/multiple-dvr-webgui-shell-auth-bypass.yaml": "dc8e19c3df0f80c936d5e10e2dbf3f6ac3eff95cd0087f573072f9f72c52c4f7",
+  "mundi-mail/mundi-mail-status-mypid-command-injection.yaml": "e00e0be2728c28c737f57329a579627222a611994843de0f40abc996ebf92581",
   "music-daemon/CVE-2004-1740.yaml": "a022eef90b5b6b754c036bfc63cefab78104f3ab3b7c06a707d1a33cd11826b3",
   "muster/CVE-2011-4714.yaml": "8c41ad730b4f2445ecfc4d8514d600923654963e45864cfafba75b53312e7b62",
   "mvnforum/CVE-2005-1183.yaml": "3803ad81fba2422b4dde3dc23c3c18e83c5e48ce52c28cc6a4dbc3fb5dc5e78a",

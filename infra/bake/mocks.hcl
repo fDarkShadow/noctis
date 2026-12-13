@@ -1270,6 +1270,7 @@ group "default" {
     "multiple-dvr-mock",
     "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
+    "mundi-mail-mypid-injection-mock",
     "music-daemon-mock",
     "muster-mock",
     "mvnforum-1183-mock",
@@ -13832,6 +13833,15 @@ target "multiple-dvr-webgui-mock" {
   context    = "../docker/multiple-dvr-webgui-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/multiple-dvr-webgui-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mundi-mail-mypid-injection-mock" {
+  name       = "mundi-mail-mypid-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mundi-mail-mypid-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mundi-mail-mypid-injection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
