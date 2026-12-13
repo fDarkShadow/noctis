@@ -1,0 +1,104 @@
+# DotNetNuke feedback/slideshow modules ajaxfbs/browser.html file browser exposure (no CVE)
+#
+# Several third-party DotNetNuke modules (FeedbackDesigner, FlashSlide, TellMyFriends, Complete Feedback Designer,
+# FlashBoard) ship an AJAX file browser, DesktopModules/<module>/ajaxfbs/browser.html, that is reachable without a
+# login and is part of the multiple vulnerabilities of DotNetNuke before 5.0 (it offers to "create the folder").
+#
+# Detection (QoD 75): browser.html of one of the modules answers 200 and holds "create the folder". Control: the
+# same path under a module name that cannot exist must not, so catch-all servers are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_dotnetnuke_mult_vuln.nasl (GPL-2.0-only). Improvement over the NVT:
+# status check, nonexistent-module control and no dependency on a prior product detection.
+uid: b73228d0-b66a-498a-aa22-2f46bed439e8
+name: "DotNetNuke module ajaxfbs file browser exposed"
+description: |
+  Several DotNetNuke modules install an AJAX file browser (ajaxfbs/browser.html) that anyone can open without a
+  login, which lets visitors browse and create folders on the server's module upload area.
+
+  This check requests DesktopModules/<module>/ajaxfbs/browser.html for the FeedbackDesigner, FlashSlide,
+  TellMyFriends, Complete Feedback Designer and FlashBoard modules and reports the site when a page answers 200 with
+  the text "create the folder". The same path under a module name that cannot exist must not return it, so servers
+  that answer every request alike are not reported.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [dotnetnuke, dnn, file-browser, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "Noctis" + rand_hex(5) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe-mod
+    action: set_var
+    var_name: mod
+    var_value: ""
+    loop:
+      var: mod
+      over: ["FeedbackDesigner", "FlashSlide", "TellMyFriends", "Complete%20Feedback%20Designer", "FlashBoard"]
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/DesktopModules/{{mod}}/ajaxfbs/browser.html"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      #{ ok: r.status == 200 && stridx(b, "create the folder") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "m.ok"
+    path: "/DesktopModules/{{g.ctl}}/ajaxfbs/browser.html"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "create the folder") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "DotNetNuke module ajaxfbs file browser exposed"
+        description: "DesktopModules/<module>/ajaxfbs/browser.html answered with the file browser page (\"create the folder\") without a login, while the same path under a module name that does not exist did not."
+        remediation: "Upgrade DotNetNuke to 5.0 or later, remove the affected feedback and slideshow modules, or block DesktopModules/*/ajaxfbs/ at the web server."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /DesktopModules/{{mod}}/ajaxfbs/browser.html returned the file browser page"
+      stop: true
