@@ -2397,6 +2397,7 @@ group "default" {
     "wordpress-jsmultihotel-mock",
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
+    "wordpress-php-speedy-mock",
     "wordpress-pma-mod-mock",
     "wordpress-rb-agency-mock",
     "wordpress-register-plus-4402-mock",
@@ -2497,6 +2498,7 @@ group "default" {
     "xclassified-mock",
     "xedus-1645-mock",
     "xedus-mock",
+    "xenon-sqli-mock",
     "xerox-docushare-mock",
     "xerver-3562-mock",
     "xerver-mock",
@@ -24007,6 +24009,15 @@ target "wordpress-photocrati-100016-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-php-speedy-mock" {
+  name       = "wordpress-php-speedy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-php-speedy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-php-speedy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-pma-mod-mock" {
   name       = "wordpress-pma-mod-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24903,6 +24914,15 @@ target "xedus-mock" {
   context    = "../docker/xedus-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xedus-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xenon-sqli-mock" {
+  name       = "xenon-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xenon-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xenon-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

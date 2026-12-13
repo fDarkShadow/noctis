@@ -1,0 +1,10 @@
+---
+- name: "wordpress-php-speedy-admin-container-rce — WordPress PHP Speedy code execution"
+  hosts: wp_php_speedy
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-php-speedy-admin-container-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-php-speedy-admin-container-rce.yaml"
+  roles:
+    - common_docker
