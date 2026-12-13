@@ -4180,6 +4180,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nortel-annex-telnet-mock
 - nortel-annex/nortel-annex-default-password
 
+## nortel-baystack-telnet-mock
+- nortel/nortel-baystack-telnet-default-password
+
 ## nortel-webadmin-mock
 - nortel-web-management/default-credentials
 
