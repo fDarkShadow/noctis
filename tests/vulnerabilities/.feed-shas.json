@@ -491,6 +491,7 @@
   "cruxcms/CVE-2010-2717.yaml": "04bb2995ca098af0d684d111fcc66f02729eff57477c9cc8c95c05a9c164281e",
   "cruxcms/cruxcms-template-style-lfi.yaml": "689e4d84da5fedb2e42c6a723693ced445d6c439eb6fdf8747f292eec9dc67d7",
   "cruxpa/CVE-2010-2718.yaml": "1174d9807144dce409f3bbcf8bd525435d3f628d1c94339e3eccd80767cc59ce",
+  "cryptographp/cryptographp-lfi.yaml": "36155cba6893501d4f01c1f4bdbb68a99f286e95f4d8bdaacd071964321c6d12",
   "cs-whois-lookup/cs-whois-lookup-command-execution.yaml": "3cd3ac2908acb278cfedda7c50ae575bcbcd273a554a427bcf803b370925e433",
   "cs121-ups/cs121-ups-default-credentials.yaml": "c9ba603c77eacd70e0a0b5a672394cfbc9b4b080fd4ae4d3d70d1839dd76dd00",
   "cslu/CVE-2024-20439.yaml": "faf025390ef0b27cb744ddaa9d150d2c7293f2925fd2027cd9e2a876c5d336ae",

@@ -1,0 +1,100 @@
+# Cryptographp — local file inclusion in cryptographp.inc.php (cfg parameter)
+#
+# cryptographp.inc.php includes the file named by the cfg parameter. Naming the verifier script itself makes PHP
+# include a file that redeclares functions, so the page carries the PHP error "Cannot redeclare".
+#
+# Detection (QoD 75, non-intrusive: two GET requests per directory, nothing is changed). For each of /crypt,
+# /cryptographp and the web root:
+#   1. Control: GET {dir}/cryptographp.inc.php?cfg=cryptographp.cfg.php&sn=PHPSESSID& (the default configuration)
+#      must NOT show "Cannot redeclare"; an unanswered control skips the directory.
+#   2. GET {dir}/cryptographp.inc.php?cfg=verifier.php&sn=PHPSESSID& with the cookie cryptcookietest=1: a reply with
+#      "Cannot redeclare" shows that the file named by cfg was included, which is the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/Cryptographp_local_file_include.nasl (GPL-2.0-only).
+# Improvement over the NVT: the default-configuration control, so a server that prints that error whatever the
+# cfg value is discarded; the NVT looks only in /crypt, the test also checks /cryptographp and the web root.
+uid: 1e5a3c0b-7d64-4b8e-9a1f-3c2d6f4e8b17
+name: "Cryptographp cfg parameter local file inclusion"
+description: |
+  Detects the local file inclusion in the Cryptographp captcha script cryptographp.inc.php.
+
+  For the /crypt and /cryptographp directories and the web root, the test requests cryptographp.inc.php with its
+  default configuration as a control, then with cfg=verifier.php. The finding is reported when only the second
+  reply carries the PHP error "Cannot redeclare", which proves that the file given in the cfg parameter was
+  included by the script. The test only reads the page.
+cves: []
+severity: medium
+cvss: 6.8
+category: file-read
+confidence_base: 0.30
+tags: [cryptographp, lfi, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["/crypt", "/cryptographp", ""]
+
+  - id: init-inc
+    action: set_var
+    var_name: inc
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/cryptographp.inc.php?cfg=cryptographp.cfg.php&sn=PHPSESSID&"
+    headers:
+      Cookie: "cryptcookietest=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: include
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/cryptographp.inc.php?cfg=verifier.php&sn=PHPSESSID&"
+    condition: 'ctl.status > 0'
+    headers:
+      Cookie: "cryptcookietest=1"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inc
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && inc.status > 0'
+    code: |
+      let has = |r| { type_of(r.body) == "string" && stridx(r.body, "Cannot redeclare") >= 0 };
+      #{ ok: has.call(inc) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Cryptographp cfg parameter local file inclusion"
+        description: "{{dir}}/cryptographp.inc.php included the file named in its cfg parameter: with cfg=verifier.php the reply carries the PHP error \"Cannot redeclare\", which the default configuration does not produce. An attacker can make the script include other local files."
+        remediation: "Update Cryptographp or remove the script; the cfg parameter must never be used as a file name."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/cryptographp.inc.php?cfg=verifier.php on port {{port}} returned \"Cannot redeclare\"; the default configuration did not"
+      stop: true

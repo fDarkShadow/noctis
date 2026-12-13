@@ -1,0 +1,10 @@
+---
+- name: "cryptographp-lfi — Cryptographp cfg parameter local file inclusion"
+  hosts: cryptographp_lfi
+  gather_facts: false
+  vars:
+    cve_id: "cryptographp-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cryptographp/cryptographp-lfi.yaml"
+  roles:
+    - common_docker
