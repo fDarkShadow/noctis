@@ -3505,6 +3505,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## juniper-screenos-mock
 - juniper-screenos/CVE-2015-7754
 
+## junos-space-default-credentials-mock
+- juniper-junos/junos-space-default-credentials
+
 ## jupyter-mock
 - general/jupyter-no-auth
 
