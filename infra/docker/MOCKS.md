@@ -9116,6 +9116,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-spider-calendar-sqli-mock
 - wordpress/wp-spider-calendar-sql-injection
 
+## wp-stats-dashboard-mock
+- wordpress-wp-stats-dashboard/wp-stats-dashboard-select-trend-xss
+
 ## wp-survey-poll-mock
 - wordpress/CVE-2015-2090
 
