@@ -7222,6 +7222,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## refbase-mock
 - refbase/CVE-2015-6007
 
+## register-plus-redux-xss-mock
+- wordpress-register-plus-redux/register-plus-redux-register-form-xss
+
 ## regresshion-mock
 - regresshion/CVE-2024-6387
 
@@ -9529,6 +9532,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-php-speedy-mock
 - wordpress/wordpress-php-speedy-admin-container-rce
 
+## wordpress-php-speedy-title-xss-mock
+- wordpress/wordpress-php-speedy-title-xss
+
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 
@@ -9552,6 +9558,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-store-locator-plus-mock
 - wordpress/wordpress-store-locator-plus-downloadcsv-sqli
+
+## wordpress-tagninja-mock
+- wordpress-tagninja/wordpress-tagninja-profile-xss
 
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
@@ -9954,6 +9963,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xampp-2586-mock
 - xampp/CVE-2013-2586
+
+## xampp-cds-mock
+- xampp/xampp-cds-xss
 
 ## xampp-phonebook-mock
 - xampp/xampp-phonebook-xss

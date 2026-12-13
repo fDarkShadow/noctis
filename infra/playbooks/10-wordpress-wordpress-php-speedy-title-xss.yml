@@ -1,0 +1,10 @@
+---
+- name: "wordpress-php-speedy-title-xss — WordPress PHP Speedy plugin admin_container.php title reflected cross-site scripting"
+  hosts: wpst_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-php-speedy-title-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-php-speedy-title-xss.yaml"
+  roles:
+    - common_docker
