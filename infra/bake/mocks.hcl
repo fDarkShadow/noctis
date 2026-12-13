@@ -2317,6 +2317,7 @@ group "default" {
     "vmware-3733-mock",
     "vmware-5331-mock",
     "vnc-mock",
+    "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
     "vsftpd-mock",
     "vtiger-4670-mock",
@@ -2440,6 +2441,7 @@ group "default" {
     "wordpress-dirtrav-mock",
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
+    "wordpress-foxypress-mock",
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
     "wordpress-ghost-mock",
@@ -23353,6 +23355,15 @@ target "vnc-mock" {
   tags       = ["noctis/vnc-mock:${variant}"]
 }
 
+target "voxlog-getphp-mock" {
+  name       = "voxlog-getphp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/voxlog-getphp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/voxlog-getphp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vpasswd-cgi-mock" {
   name       = "vpasswd-cgi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24454,6 +24465,15 @@ target "wordpress-fbpromotions-4528-mock" {
   context    = "../docker/wordpress-fbpromotions-4528-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-fbpromotions-4528-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-foxypress-mock" {
+  name       = "wordpress-foxypress-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-foxypress-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-foxypress-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

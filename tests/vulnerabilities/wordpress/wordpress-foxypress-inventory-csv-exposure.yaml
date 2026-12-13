@@ -1,0 +1,110 @@
+# WordPress FoxyPress plugin — Inventory.csv exposed without authentication
+#
+# The FoxyPress e-commerce plugin keeps its inventory export at wp-content/plugins/foxypress/Inventory.csv, a file
+# served to anyone because it lives under the web root without access control.
+#
+# Detection (response analysis, QoD 75, read-only): under the web root, /wordpress, /blog and /wp,
+# wp-content/plugins/foxypress/dialog.htm must answer 200 with the FoxyPress dialog markers (">FoxyPress Plugin<" and
+# "FoxyPressDialog.insert"); the feed then requests wp-content/plugins/foxypress/Inventory.csv and requires the CSV
+# header columns ("Item Code", "Item Name", "Item Category", "Subscription Start Date"). Control: a request for a
+# random absent file in the same folder must not carry them, so a server that answers every request alike is not
+# reported. The CSV content is never put in the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_foxypress_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: HTTP 200 required, all header columns required and an absent-file control.
+uid: 383292e5-d8ae-487b-842c-4dfe9295f9a9
+name: "WordPress FoxyPress plugin Inventory.csv exposed"
+description: |
+  Tests the WordPress FoxyPress plugin for an inventory export that is readable without authentication.
+
+  Under the web root, /wordpress, /blog and /wp, the feed first checks that the plugin dialog page is present, then
+  requests wp-content/plugins/foxypress/Inventory.csv and requires an HTTP 200 reply carrying the inventory column
+  names. A request for a random absent file in the same folder must not return them. Only the presence of the column
+  names is checked; the file content is not recorded.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, wp-plugin, foxypress, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+steps:
+  - id: tok
+    action: script
+    code: '"noctis-absent-" + rand_hex(6) + ".csv"'
+    store_as: tok
+
+  - id: init-dlg
+    action: set_var
+    var_name: dlg
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/blog", "/wp"]
+      var: wdir
+
+  - id: init-csv
+    action: set_var
+    var_name: csv
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: dialog
+    action: http_request
+    method: GET
+    path: "{{wdir}}/wp-content/plugins/foxypress/dialog.htm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: dlg
+
+  - id: csv
+    action: http_request
+    method: GET
+    path: "{{wdir}}/wp-content/plugins/foxypress/Inventory.csv"
+    port: "{{port}}"
+    condition: 'dlg.status == 200 && type_of(dlg.body) == "string" && dlg.body.contains(">FoxyPress Plugin<") && dlg.body.contains("FoxyPressDialog.insert")'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: csv
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{wdir}}/wp-content/plugins/foxypress/{{tok}}"
+    port: "{{port}}"
+    condition: "csv.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(csv.body) == "string" { csv.body } else { "" };
+      let c = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      let hit = csv.status == 200 && b.contains("\"Item Code\"") && b.contains("\"Item Name\",") && b.contains(",\"Item Category\",") && b.contains("\"Subscription Start Date\"");
+      #{ ok: hit && ctrl.status != 0 && !c.contains("\"Item Code\"") }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress FoxyPress plugin Inventory.csv exposed"
+        description: "The FoxyPress plugin inventory export wp-content/plugins/foxypress/Inventory.csv was served without authentication and carried the inventory column names, while a request for an absent file in the same folder did not. Anyone can download the store inventory."
+        remediation: "Remove Inventory.csv from the plugin folder, deny direct access to exported files, and update FoxyPress to a release that does not store exports under the web root."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{wdir}}/wp-content/plugins/foxypress/Inventory.csv returned the inventory column names without authentication; an absent file in the same folder did not"
+      stop: true
