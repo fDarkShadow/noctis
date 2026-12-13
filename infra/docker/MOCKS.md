@@ -4736,6 +4736,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nagios-log-server-session-mock
 - nagios-log-server/nagios-log-server-session-forgery
 
+## nagios-looking-glass-mock
+- nagios-looking-glass/nagios-looking-glass-s3-download-config-disclosure
+
 ## nagios-xi-mock
 - nagios-xi/CVE-2013-6875
 - nagios-xi/CVE-2018-10735
