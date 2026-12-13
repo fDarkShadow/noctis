@@ -63,6 +63,7 @@ group "default" {
     "airflow-13927-mock",
     "airlink101-skyipcam-mock",
     "airlive-mock",
+    "ajax-store-locator-download-lfi-mock",
     "ajaxplorer-10013-mock",
     "ajaxplorer-mock",
     "ajaxportal-2262-mock",
@@ -3566,6 +3567,15 @@ target "airlive-mock" {
   context    = "../docker/airlive-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/airlive-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ajax-store-locator-download-lfi-mock" {
+  name       = "ajax-store-locator-download-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ajax-store-locator-download-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ajax-store-locator-download-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

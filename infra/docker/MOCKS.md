@@ -198,6 +198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## airlive-mock
 - airlive/airlive-cgi-command-injection
 
+## ajax-store-locator-download-lfi-mock
+- wordpress-ajax-store-locator/ajax-store-locator-download-lfi
+
 ## ajaxplorer-10013-mock
 - ajaxplorer/CVE-2010-10013
 

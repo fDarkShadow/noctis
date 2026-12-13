@@ -1,0 +1,10 @@
+---
+- name: "ajax-store-locator-download-lfi — WordPress Ajax Store Locator sl_file_download.php directory traversal"
+  hosts: ajax_store_locator_download_lfi
+  gather_facts: false
+  vars:
+    cve_id: "ajax-store-locator-download-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-ajax-store-locator/ajax-store-locator-download-lfi.yaml"
+  roles:
+    - common_docker
