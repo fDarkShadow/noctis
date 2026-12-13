@@ -1,0 +1,75 @@
+# W32.Dabber worm backdoor — detection (no CVE)
+#
+# W32.Dabber spreads through the FTP server component of W32.Sasser (TCP 5554) and installs a backdoor that listens
+# on the first free port from 9898 to 9999. A host that answers on port 5554 and has one of those ports open and
+# talking is infected.
+#
+# Detection (QoD 70, read-only): the Sasser FTP port (5554, or a service nmap names sgi-esp) must accept a
+# connection. Then ports 9898 to 9999 are tried in turn: a
+# port that accepts a connection, receives a single "C" and answers with any data is reported. Only a "C" is sent.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/dabber_worm.nasl (OID 1.3.6.1.4.1.25623.1.0.12266, GPL-2.0-only).
+# Same probe as the NASL (port 5554 gate, "C", any reply); the port gate is a real connection here.
+uid: 99a1252c-0a87-4196-9ef1-9e30764abcdb
+name: "W32.Dabber worm backdoor detected"
+description: |
+  Detects a host infected by the W32.Dabber worm. Dabber spreads through the FTP server of W32.Sasser (port 5554)
+  and installs a backdoor that listens on the first free TCP port from 9898 to 9999.
+
+  The check connects to port 5554, then tries ports 9898 to 9999 in turn: a port that accepts the connection and
+  answers a single "C" with any data is reported as the Dabber backdoor. Nothing else is sent.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [dabber, sasser, worm, backdoor, malware, detection]
+services: [sgi-esp]
+ports: [5554]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.symantec.com/security_response/writeup.jsp?docid=2004-051815-3526-99"
+  # OpenVAS/Greenbone NASL pre2008/dabber_worm.nasl
+
+steps:
+  - id: init-ctl
+    action: set_var
+    var_name: sasser
+    var_value: {connected: false}
+
+  - id: sasser
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 3
+    store_as: sasser
+
+  - id: init-probe
+    action: set_var
+    var_name: bd
+    var_value: {connected: false, banner: null}
+    loop:
+      over: [9898, 9899, 9900, 9901, 9902, 9903, 9904, 9905, 9906, 9907, 9908, 9909, 9910, 9911, 9912, 9913, 9914, 9915, 9916, 9917, 9918, 9919, 9920, 9921, 9922, 9923, 9924, 9925, 9926, 9927, 9928, 9929, 9930, 9931, 9932, 9933, 9934, 9935, 9936, 9937, 9938, 9939, 9940, 9941, 9942, 9943, 9944, 9945, 9946, 9947, 9948, 9949, 9950, 9951, 9952, 9953, 9954, 9955, 9956, 9957, 9958, 9959, 9960, 9961, 9962, 9963, 9964, 9965, 9966, 9967, 9968, 9969, 9970, 9971, 9972, 9973, 9974, 9975, 9976, 9977, 9978, 9979, 9980, 9981, 9982, 9983, 9984, 9985, 9986, 9987, 9988, 9989, 9990, 9991, 9992, 9993, 9994, 9995, 9996, 9997, 9998, 9999]
+      var: bport
+
+  - id: backdoor
+    action: tcp_connect
+    port: "{{bport}}"
+    send: "C"
+    condition: "sasser.connected == true"
+    timeout_secs: 2
+    store_as: bd
+
+  - id: report
+    action: match
+    source: bd.banner
+    pattern: "[\\s\\S]+"
+    condition: 'sasser.connected == true && bd.connected == true && type_of(bd.banner) == "string" && strlen(bd.banner) > 0'
+    on_match:
+      finding:
+        title: "W32.Dabber worm backdoor detected"
+        description: "A TCP port between 9898 and 9999 answered a single byte with data on a host whose Sasser FTP port 5554 is open, which matches the backdoor that the W32.Dabber worm installs."
+        remediation: "Treat the host as compromised: isolate it, remove the worm with an up-to-date antivirus tool, install the MS04-011 patch and rebuild the system if needed."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Port 5554 open; port {{bport}} answered the probe byte with data"
+      stop: true

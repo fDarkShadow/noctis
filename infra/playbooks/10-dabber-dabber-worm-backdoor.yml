@@ -1,0 +1,11 @@
+---
+- name: "W32.Dabber worm backdoor detected"
+  hosts: dabber_worm_backdoor
+  gather_facts: false
+  serial: 1
+  vars:
+    cve_id: "dabber-worm-backdoor"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dabber/dabber-worm-backdoor.yaml"
+  roles:
+    - common_docker
