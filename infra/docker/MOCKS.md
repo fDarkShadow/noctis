@@ -7723,6 +7723,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## struts-9805-mock
 - struts/CVE-2017-9805
 
+## struts-config-browser-exposed-mock
+- struts/struts-config-browser-exposed
+
 ## struts-mock
 - struts/CVE-2024-53677
 
