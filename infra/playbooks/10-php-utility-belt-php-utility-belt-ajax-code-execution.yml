@@ -1,0 +1,10 @@
+---
+- name: "php-utility-belt-ajax-code-execution — PHP Utility Belt ajax.php remote PHP code execution"
+  hosts: php_utility_belt_ajax_code_execution
+  gather_facts: false
+  vars:
+    cve_id: "php-utility-belt-ajax-code-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-utility-belt/php-utility-belt-ajax-code-execution.yaml"
+  roles:
+    - common_docker
