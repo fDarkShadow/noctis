@@ -2407,6 +2407,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## femitter-http-dot-mock
 - femitter-http/trailing-dot-file-disclosure
 
+## femitter-traversal-mock
+- femitter-http/femitter-http-backslash-traversal
+
 ## feng-office-5744-mock
 - feng-office/CVE-2013-5744
 

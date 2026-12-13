@@ -1,0 +1,10 @@
+---
+- name: "femitter-http-backslash-traversal — Femitter HTTP server directory traversal"
+  hosts: femitter_http_backslash_traversal
+  gather_facts: false
+  vars:
+    cve_id: "femitter-http-backslash-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/femitter-http/femitter-http-backslash-traversal.yaml"
+  roles:
+    - common_docker
