@@ -1441,6 +1441,7 @@
   "lotuscms/CVE-2011-0518.yaml": "1c594bcef79b0decd1a401df59a13fa12cf0a37da4f571f1f46093fad46ad72e",
   "lotuscms/lotuscms-post-page-code-injection.yaml": "928ee2873a41768bbb6c5cd11863205faa5773ddc0fdfac4fbd91e6495bbb4a6",
   "lotuscms/lotuscms-system-lfi.yaml": "33ec4063535963468d654e5195f17ccc7992e5d29c6defde03e260b65ba2cb48",
+  "lovecms/lovecms-modules-install-lfi.yaml": "01a8bb2c2b444d0b2cc4a0bb5b05a0cfb3b2cf22da5f3225eeacd472899e58ce",
   "loxone/loxone-default-admin-login.yaml": "7bbf5b400ebe722d87309ad2b6007eb0acbbd03d29260a5daced51793ff3845a",
   "loxone/loxone-dev-cfg-version-crlf-xss.yaml": "c5bb40bde09148e8dd4bf1aa7ad110454b7557f5466f52e31bf06348c231c025",
   "lucee/CVE-2021-21307.yaml": "7f424376557bf08195aff0c9980afe3fed5d39c74fecdb6f384ba0fd93d6a1c8",
