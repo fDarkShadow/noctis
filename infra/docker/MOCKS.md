@@ -7560,6 +7560,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## snapstream-pvs-mock
 - snapstream-pvs/CVE-2001-1108
 
+## snif-version-mock
+- snif/snif-index-version-file-disclosure
+
 ## snipegallery-mock
 - snipe-gallery/CVE-2010-2126
 
