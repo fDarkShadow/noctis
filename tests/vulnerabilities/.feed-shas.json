@@ -649,6 +649,7 @@
   "edimax/CVE-2004-1791.yaml": "8df5ba45dfdd75c01f1205f8b7b20b52c25b2502ae47d6c15a93392a2162bf08",
   "edimax/edimax-function-script-exposure.yaml": "e3ce4de0d7b9fd2f89a7eb4135fe349e527361bc24fb4491a320e927b5437f09",
   "editeurscripts/CVE-2008-6868.yaml": "0b1e73cb5b8c76e5c0c1f4f589d7942644e8d37923fae2efab3223780b7faa5d",
+  "editwrx/editwrx-wrx-cgi-download-command-injection.yaml": "7ef92405b71f342d99fcac822eef6050d676a8da19795d92a4e61953921130ed",
   "edutrac/CVE-2013-7097.yaml": "ff8eedfb0f339802ae931706aa27e6f875765f08ac8fc26eaace998bc7cbb7fa",
   "efront/CVE-2009-3660.yaml": "70976f268417d08a8f0942a199f48391b0dfe89d37a36d19be09e1655bfd3e58",
   "efront/CVE-2010-1003.yaml": "4711d7750554014a8433b42f90ddd54555c64f45131c1c668936e67a4237c4b5",
