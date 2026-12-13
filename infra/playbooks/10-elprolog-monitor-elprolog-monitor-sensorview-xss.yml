@@ -1,0 +1,10 @@
+---
+- name: "elprolog-monitor-sensorview-xss — elproLOG MONITOR-WebAccess sensorview.php data reflected cross-site scripting"
+  hosts: elp_xss
+  gather_facts: false
+  vars:
+    cve_id: "elprolog-monitor-sensorview-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/elprolog-monitor/elprolog-monitor-sensorview-xss.yaml"
+  roles:
+    - common_docker

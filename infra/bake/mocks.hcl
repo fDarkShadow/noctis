@@ -798,6 +798,7 @@ group "default" {
     "elite-bulletin-board-mock",
     "elitecms-mock",
     "elog-mock",
+    "elprolog-sensorview-xss-mock",
     "emby-traversal-mock",
     "emby-win-traversal-mock",
     "emc-cta-mock",
@@ -10517,6 +10518,15 @@ target "elog-mock" {
   context    = "../docker/elog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/elog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "elprolog-sensorview-xss-mock" {
+  name       = "elprolog-sensorview-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/elprolog-sensorview-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/elprolog-sensorview-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
