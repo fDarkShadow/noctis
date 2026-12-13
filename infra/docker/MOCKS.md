@@ -378,6 +378,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-httpd-9798-mock
 - apache-httpd/CVE-2017-9798
 
+## apache-mod-negotiation-multiviews-disclosure-mock
+- apache-httpd/apache-mod-negotiation-multiviews-disclosure
+
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
@@ -1011,6 +1014,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## calendarix-mock
 - calendarix/CVE-2005-1865
 
+## cambium-nss-sensitive-files-disclosure-mock
+- cambium-nss/cambium-nss-sensitive-files-disclosure
+
 ## campaign-enterprise-mock
 - campaign-enterprise/campaign-enterprise-user-edit
 
@@ -1296,6 +1302,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## clipshare-ugroup-sqli-mock
 - clipshare/clipshare-ugroup-videos-sqli
+
+## cloudera-manager-config-mock
+- cloudera-manager/cloudera-manager-client-config-download
 
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
@@ -3187,6 +3196,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-mpa-mock
 - hp-mpa/hp-managed-printing-admin-multi
 
+## hp-officejet-contacts-mock
+- hp-printers/hp-officejet-devmgmt-contacts-exposed
+
 ## hp-ovpi-2410-mock
 - hp-ovpi/hp-ovpi-sendemail-xss
 
@@ -4061,6 +4073,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kanboard-default-credentials-mock
 - kanboard/default-credentials
+
+## kaseya-install-page-mock
+- kaseya-vsa/install-page-info-disclosure
 
 ## kaseya-vsa-2863-mock
 - kaseya-vsa/CVE-2015-2863
@@ -5934,6 +5949,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## owncloud-5666-mock
 - owncloud/CVE-2012-5666
 
+## owncloud-datadir-mock
+- owncloud/owncloud-unprotected-datadir
+
 ## owncloud-graphapi-mock
 - owncloud-graphapi/CVE-2023-49103
 
@@ -7112,6 +7130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## schneider-quantum-ftp-mock
 - schneider-modicon/quantum-ethernet-ftp-hardcoded-credentials
 
+## scm-files-mock
+- general/scm-files-accessible-http
+
 ## screenconnect-mock
 - screenconnect/CVE-2024-1709
 
@@ -7305,6 +7326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## silverstripe-5062-mock
 - silverstripe/CVE-2015-5063
+
+## silverstripe-dev-build-mock
+- silverstripe/dev-build-path-disclosure
 
 ## simple-ads-manager-mock
 - simple-ads-manager/CVE-2015-2825
@@ -7959,6 +7983,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## teles-voip-default-credentials-mock
 - teles/teles-voip-default-credentials
+
+## telesquare-sdt-cs3b1-systemutil-info-disclosure-mock
+- telesquare-sdt-cs3b1/telesquare-sdt-cs3b1-systemutil-info-disclosure
 
 ## telestar-airmusic-mock
 - telestar/CVE-2019-13474
@@ -8667,6 +8694,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mynet-5006-mock
 - wd-mynet/CVE-2013-5006
 
+## wd-sharespace-config-mock
+- wd-sharespace/wd-sharespace-config-xml-disclosure
+
 ## web-file-browser-4831-mock
 - web-file-browser/CVE-2011-4831
 
@@ -9274,6 +9304,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-html5avmanager-upload-mock
 - wordpress/wp-html5avmanager-custom-php-upload
+
+## wp-import-csv-mock
+- wordpress-import-csv/wordpress-import-csv-fichier-traversal
 
 ## wp-instasqueeze-9176-mock
 - wordpress/CVE-2014-9176
