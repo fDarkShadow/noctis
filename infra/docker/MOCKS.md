@@ -3209,6 +3209,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-car-mock
 - joomla/joomla-com-car-markid-sqli
 
+## joomla-com-videogallery-mock
+- joomla/joomla-com-videogallery-itemid-sqli
+
 ## joomla-com-xeslidegalfx-mock
 - joomla/joomla-com-xeslidegalfx-id-sqli
 
@@ -3292,6 +3295,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-morfeoshow-mock
 - joomla/joomla-morfeoshow-idm-sqli
+
+## joomla-multi-components-sqli-mock
+- joomla/joomla-com-advert-sql-injection
+- joomla/joomla-com-jomdirectory-sql-injection
 
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
@@ -3397,6 +3404,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kayako-mock
 - kayako/CVE-2004-1412
+
+## kbpublisher-52252-mock
+- kbpublisher/kbpublisher-sid-xss
 
 ## kentico-10068-mock
 - kentico/CVE-2019-10068
@@ -3644,6 +3654,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## loganalyzer-3790-mock
 - loganalyzer/CVE-2012-3790
+
+## loganalyzer-filter-xss-mock
+- adiscon-loganalyzer/adiscon-loganalyzer-filter-xss
 
 ## logrhythm-netmon-mock
 - logrhythm/logrhythm-netmon-forged-token-auth-bypass
@@ -4216,6 +4229,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-kingchat-mock
 - mybb/kingchat-username-sqli
 
+## mybb-member-mock
+- mybb/member-uid-sqli
+
 ## mybb-mock
 - mybb/CVE-2011-10018
 
@@ -4668,6 +4684,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## omnistar-dms-xss-mock
 - omnistar-document-manager/omnistar-document-manager-interface-xss
 
+## omnistar-mailer-sqli-mock
+- omnistar-mailer/register-nav-id-sqli
+
 ## onecms-mock
 - onecms/CVE-2010-4877
 
@@ -4689,6 +4708,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## open-ftpd-mock
 - open-ftpd/CVE-2010-2620
 - open-ftpd/open-ftpd-retr-traversal
+
+## open-realty-mock
+- open-realty/open-realty-select-users-template-lfi
 
 ## open-web-analytics-mock
 - open-web-analytics/CVE-2014-1206
@@ -6293,6 +6315,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## solarwinds-storage-manager-upload-mock
 - solarwinds-storage-manager/solarwinds-storage-manager-upload-rce
+
+## solgens-ecommerce-mock
+- solgens-ecommerce/solgens-ecommerce-pid-sqli
 
 ## sollae-mock
 - sollae/CVE-2018-12924

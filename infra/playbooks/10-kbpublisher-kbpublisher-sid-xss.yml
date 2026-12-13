@@ -1,0 +1,10 @@
+---
+- name: "KBPublisher sid parameter cross-site scripting"
+  hosts: kbpublisher_xss
+  gather_facts: false
+  vars:
+    cve_id: "kbpublisher-sid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kbpublisher/kbpublisher-sid-xss.yaml"
+  roles:
+    - common_docker
