@@ -1852,6 +1852,7 @@
   "omnistar-mailer/register-nav-id-sqli.yaml": "676f39b49d095fe9f70f6474a125f12e21cf9402365956abd3279246f58b4efa",
   "oncam-ip360/oncam-ip360-default-credentials.yaml": "3bfa57f420ce4f68a6f5f2bcacf095d99537b68b4076b4d8d4274be6bd68a990",
   "onecms/CVE-2010-4877.yaml": "b01e8a98f7649a35914e73d5ec8145f913b707d6aa414a70b4c5bfb069d0ebba",
+  "onehttpd/onehttpd-traversal.yaml": "54575adca073081762142e3393c19cd36a52ef7e90798c26d4a82ab9271363d1",
   "oneorzero/CVE-2009-0886.yaml": "84ceaa4233e67449282646eaf1301d8ebe1f281e6133dbe7617ad3d38bbfdd52",
   "oneorzero/CVE-2011-4215.yaml": "d3e1392310d47b45255cb762ef0a6b863f92723b20f49992fce666f21acceeea",
   "online-grades/CVE-2009-2037.yaml": "1c75d2aa3436de018d2e0aff361a1a62d2a390064211c2703024687442c73e56",

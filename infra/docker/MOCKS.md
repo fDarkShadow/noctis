@@ -5279,6 +5279,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## onecms-mock
 - onecms/CVE-2010-4877
 
+## onehttpd-mock
+- onehttpd/onehttpd-traversal
+
 ## oneorzero-0886-mock
 - oneorzero/CVE-2009-0886
 
