@@ -1,0 +1,92 @@
+# Twonky Server web console without authentication (no CVE)
+#
+# The Twonky media server answers GET /rpc/info_status with a pipe-separated status list (serverkind|, serverplatform|,
+# version|...) to anyone when its web console is not protected by a user name and password; with a password set the
+# same request is answered with 401.
+#
+# Detection (QoD 75, category exposure): /rpc/info_status must answer 200 with one of those keys. Control: a random
+# sibling path under /rpc/ must NOT answer 200 with them, so a server that returns the same content for every
+# request is not reported. The port 9000 Twonky uses by default is probed whatever its service name.
+#
+# Ported from OpenVAS/Greenbone NVT gb_twonky_unprotected_web.nasl (GPL-2.0-only).
+# Improvement: random-path control request.
+uid: 2cdfaf75-9233-4899-8650-65d7a0689df7
+name: "Twonky Server unprotected web console"
+description: |
+  The web console of the Twonky media server is reachable without a user name and password: the status RPC
+  /rpc/info_status answers with the server kind, platform and version to any visitor.
+
+  The test requests /rpc/info_status and reports the server when the answer is a 200 carrying the status keys,
+  while a random neighbouring path returns none of them. Only a status read is performed; nothing is changed on the
+  target.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [twonky, media-server, exposure, no-authentication]
+services: [http, https]
+ports: [9000]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: '#{ ab: "noctis-" + rand_hex(6) }'
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: status
+    action: http_request
+    method: GET
+    path: "/rpc/info_status"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: r
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/rpc/{{g.ab}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "r.status == 200"
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let rb = if type_of(r.body) == "string" { r.body } else { "" };
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      let keys = rb.contains("serverkind|") || rb.contains("serverplatform|") || rb.contains("version|");
+      let ckeys = cb.contains("serverkind|") || cb.contains("serverplatform|") || cb.contains("version|");
+      #{ hit: r.status == 200 && keys && c.status != 0 && !ckeys }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Twonky Server unprotected web console"
+        description: "/rpc/info_status answered 200 with the Twonky status keys without any authentication, while a random neighbouring path did not."
+        remediation: "Set a user name and password on the Twonky Server web console and restrict access to trusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /rpc/info_status returned 200 with the Twonky server status keys and no authentication"
+      stop: true

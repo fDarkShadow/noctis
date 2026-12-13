@@ -869,6 +869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 
+## bugport-attachment-mock
+- bugport/bugport-attachment-handling-flaw
+
 ## bugs-online-sqli-mock
 - bugs-online/sqli-help-asp
 
@@ -1301,6 +1304,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## compaq-wbem-mock
 - compaq-wbem/CVE-2001-0374
+
+## compaq-web-mgmt-mock
+- compaq-wbem/compaq-web-management-default-password
 
 ## comparison-engine-power-mock
 - comparison-engine-power/comparison-engine-power-sqli
@@ -7461,6 +7467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## twonky-7171-mock
 - twonky/CVE-2018-7171
+
+## twonky-console-mock
+- twonky/twonky-unprotected-web-console
 
 ## twonky-mock
 - twonky/CVE-2025-13315

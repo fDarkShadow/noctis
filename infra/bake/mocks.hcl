@@ -279,6 +279,7 @@ group "default" {
     "bugbear-b-1080-mock",
     "bugbear-b-web-mock",
     "bugbear-mock",
+    "bugport-attachment-mock",
     "bugs-online-sqli-mock",
     "bugtracker-net-52279-mock",
     "bugtracker-net-mock",
@@ -418,6 +419,7 @@ group "default" {
     "community-cms-mock",
     "commvault-mock",
     "compaq-wbem-mock",
+    "compaq-web-mgmt-mock",
     "comparison-engine-power-mock",
     "conceptronic-nas-mock",
     "concrete5-mock",
@@ -2403,6 +2405,7 @@ group "default" {
     "twiki-9367-mock",
     "twiki-mock",
     "twonky-7171-mock",
+    "twonky-console-mock",
     "twonky-mock",
     "typo3-default-admin-mock",
     "typo3-mock",
@@ -5326,6 +5329,15 @@ target "bugbear-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bugport-attachment-mock" {
+  name       = "bugport-attachment-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugport-attachment-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugport-attachment-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bugs-online-sqli-mock" {
   name       = "bugs-online-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6569,6 +6581,15 @@ target "compaq-wbem-mock" {
   context    = "../docker/compaq-wbem-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/compaq-wbem-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "compaq-web-mgmt-mock" {
+  name       = "compaq-web-mgmt-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/compaq-web-mgmt-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/compaq-web-mgmt-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24324,6 +24345,15 @@ target "twonky-7171-mock" {
   context    = "../docker/twonky-7171-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/twonky-7171-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "twonky-console-mock" {
+  name       = "twonky-console-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/twonky-console-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/twonky-console-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
