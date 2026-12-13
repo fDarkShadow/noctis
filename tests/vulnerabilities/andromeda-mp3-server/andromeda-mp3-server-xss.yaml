@@ -1,0 +1,101 @@
+# Andromeda Streaming MP3 Server <= 1.9.3.6 — reflected cross-site scripting in andromeda.php (no CVE)
+#
+# andromeda.php?q=s&s=<value> prints the s parameter into the search page without escaping.
+#
+# Detection (QoD 75, category xss): andromeda.php under /andromeda, /streams, /music, /mp3 or the web root must answer
+# HTTP 200 with the Andromeda page markers and not echo the request; andromeda.php?q=s&s="><script>alert(/<random>/)</script>
+# must then answer HTTP 200 with the script tag returned unescaped. Control: the same request with s set to the bare
+# marker must reflect it without the markup.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_andromeda_streaming_mp3_server_xss_vuln.nasl (GPL-2.0-only).
+# Improvement: random marker instead of document.cookie, and a control request.
+uid: 9adb3dd1-06b7-4192-9f97-8c5395078059
+name: "Andromeda MP3 Server andromeda.php cross-site scripting"
+description: |
+  The andromeda.php search page of Andromeda Streaming MP3 Server 1.9.3.6 and earlier writes the s request parameter
+  into its page without escaping it, so a crafted link runs script in the browser of whoever opens it.
+
+  The test checks that the Andromeda page is served, requests it with an s value that closes an attribute and injects
+  a script tag carrying a random marker, and reports the server when the markup is returned unescaped. Nothing is
+  stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [andromeda, mp3, php, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ m: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["/andromeda", "/streams", "/music", "/mp3", ""]
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false, banner: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
+  - id: landing
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/andromeda.php?x={{g.m}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: l
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/andromeda.php?q=s&s=\"><script>alert(/{{g.m}}/)</script> HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "l.connected == true && type_of(l.banner) == \"string\" && (l.banner.starts_with(\"HTTP/1.0 200\") || l.banner.starts_with(\"HTTP/1.1 200\")) && (l.banner.contains(\"powered by Andromeda\") || l.banner.contains(\"<title>andromeda\")) && l.banner.contains(\"Andromeda:\") && !l.banner.contains(g.m)"
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/andromeda.php?q=s&s={{g.m}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "p.connected == true && type_of(p.banner) == \"string\" && p.banner.contains(\"<script>alert(/\" + g.m + \"/)</script>\")"
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let inj = "<script>alert(/" + g.m + "/)</script>";
+      let pb = if type_of(p.banner) == "string" { p.banner } else { "" };
+      let cb = if type_of(c.banner) == "string" { c.banner } else { "" };
+      let hit_p = (pb.starts_with("HTTP/1.0 200") || pb.starts_with("HTTP/1.1 200")) && pb.contains(inj);
+      #{ hit: hit_p && c.connected == true && !cb.contains(inj) && cb.contains(g.m) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Andromeda MP3 Server andromeda.php cross-site scripting"
+        description: "andromeda.php returned the injected script markup from the s parameter unescaped, while a request with a plain value was reflected as text."
+        remediation: "Escape the s parameter in andromeda.php, or restrict the page."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/andromeda.php reflected the injected script carrying the random marker unescaped"
+      stop: true

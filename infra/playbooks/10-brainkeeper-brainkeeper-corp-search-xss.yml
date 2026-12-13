@@ -1,0 +1,10 @@
+---
+- name: "brainkeeper-corp-search-xss — BrainKeeper search XSS"
+  hosts: brainkeeper_corp_search_xss
+  gather_facts: false
+  vars:
+    cve_id: "brainkeeper-corp-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/brainkeeper/brainkeeper-corp-search-xss.yaml"
+  roles:
+    - common_docker

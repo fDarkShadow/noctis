@@ -329,6 +329,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## analogx-simpleserver-mock
 - analogx-simpleserver/CVE-2001-1586
 
+## andromeda-xss-mock
+- andromeda-mp3-server/andromeda-mp3-server-xss
+
 ## anima-gallery-mock
 - anima-gallery/CVE-2015-4415
 
@@ -456,6 +459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apprain-mock
 - apprain/CVE-2011-5228
 - apprain/CVE-2012-1153
+
+## appserv-appservlang-mock
+- appserv/appserv-appservlang-xss
 
 ## appweb-3008-mock
 - mbedthis-appweb/CVE-2007-3008
@@ -928,6 +934,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bookreview-mock
 - bookreview/CVE-2005-1782
+
+## brainkeeper-corp-search-xss-mock
+- brainkeeper/brainkeeper-corp-search-xss
 
 ## breach-3587-mock
 - general/CVE-2013-3587
@@ -3211,6 +3220,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## helpcenterlive-mock
 - helpcenterlive/CVE-2005-3639
 
+## helpdesk-knowledgebase-xss-mock
+- helpdesk/helpdesk-knowledgebase-searchvalue-xss
+
 ## helpdezk-logo-upload-mock
 - helpdezk/helpdezk-logo-upload-exposure
 
@@ -3549,6 +3561,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
+
+## iguard-path-xss-mock
+- iguard/request-path-xss
 
 ## iis-404-fingerprint-mock
 - microsoft-iis/iis-service-pack-404-fingerprint
@@ -3924,6 +3939,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-6939-mock
 - joomla/CVE-2015-6939
 
+## joomla-aclassif-xss-mock
+- joomla-aclassif/joomla-aclassif-query-xss
+
 ## joomla-ajax-shoutbox-mock
 - joomla/joomla-ajax-shoutbox-lastid-sqli
 
@@ -4036,6 +4054,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-j2store-mock
 - joomla/CVE-2015-6513
+
+## joomla-ja-t3-framework-file-traversal-mock
+- joomla-ja-t3-framework/joomla-ja-t3-framework-file-traversal
 
 ## joomla-jclassifieds-1477-mock
 - joomla/CVE-2015-1477
@@ -4360,6 +4381,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
+
+## labwiki-recentchanges-xss-mock
+- labwiki/labwiki-recentchanges-page-no-xss
 
 ## labwiki-xss-mock
 - labwiki/index-from-parameter-xss
@@ -9610,6 +9634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
 
+## wp-amazon-associate-callback-xss-mock
+- wordpress-amazon-associate/amazon-associate-callback-xss
+
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515
 
@@ -9687,6 +9714,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-easypost-4524-mock
 - wordpress/CVE-2014-4524
+
+## wp-ecommerce-cart-messages-xss-mock
+- wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss
 
 ## wp-ezpz-backup-mock
 - wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
