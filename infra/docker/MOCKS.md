@@ -1335,6 +1335,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cs-whois-lookup-mock
 - cs-whois-lookup/cs-whois-lookup-command-execution
 
+## cs121-ups-mock
+- cs121-ups/cs121-ups-default-credentials
+
 ## cslu-mock
 - cslu/CVE-2024-20439
 
