@@ -958,6 +958,7 @@ group "default" {
     "joomla-maianmedia-mock",
     "joomla-mock",
     "joomla-multicalendar-5953-mock",
+    "joomla-s5clanroster-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
@@ -1840,6 +1841,7 @@ group "default" {
     "softbiz-classifieds-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
+    "solarwinds-storage-manager-upload-mock",
     "sollae-mock",
     "sonicwall-aventail-mock",
     "sonicwall-gms-0332-mock",
@@ -10955,6 +10957,15 @@ target "joomla-multicalendar-5953-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-s5clanroster-mock" {
+  name       = "joomla-s5clanroster-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-s5clanroster-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-s5clanroster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-session-rce-mock" {
   name       = "joomla-session-rce-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18830,6 +18841,15 @@ target "solarwinds-srm-mock" {
   context    = "../docker/solarwinds-srm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-srm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-storage-manager-upload-mock" {
+  name       = "solarwinds-storage-manager-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-storage-manager-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-storage-manager-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
