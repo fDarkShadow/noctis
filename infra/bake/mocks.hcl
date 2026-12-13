@@ -1156,6 +1156,7 @@ group "default" {
     "interspire-iem-mock",
     "interworx-2035-mock",
     "intramaps-application-xss-mock",
+    "inverseflow-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invision-top-site-list-offset-sqli-mock",
@@ -2822,6 +2823,7 @@ group "default" {
     "verizon-fios-mock",
     "versa-concerto-mock",
     "vertrigoserv-5102-mock",
+    "viart-cms-version-mock",
     "viart-shop-lfi-mock",
     "viart-shop-mock",
     "vicftps-mock",
@@ -13623,6 +13625,15 @@ target "intramaps-application-xss-mock" {
   context    = "../docker/intramaps-application-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intramaps-application-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "inverseflow-mock" {
+  name       = "inverseflow-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inverseflow-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inverseflow-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28524,6 +28535,15 @@ target "vertrigoserv-5102-mock" {
   context    = "../docker/vertrigoserv-5102-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vertrigoserv-5102-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "viart-cms-version-mock" {
+  name       = "viart-cms-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/viart-cms-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/viart-cms-version-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

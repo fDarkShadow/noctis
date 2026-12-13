@@ -1,0 +1,93 @@
+# ViArt CMS 3.6 — cross-site scripting in admin_articles.php (no CVE), version check
+#
+# ViArt CMS / Shop 3.6 does not sanitise a parameter of admin_articles.php, which allows script injection in the
+# administrator's browser. The flaw sits behind the administration login and the page reflects only for a
+# logged-in administrator, so it cannot be exercised unauthenticated; the installed version is checked instead.
+#
+# Detection (QoD 70, category xss): viart_shop.xml, which the product publishes at its root, must answer HTTP 200
+# with the ">ViArt Shop PHP Shopping Cart<" title and report <Program_Version>3.6<. Control: an absent XML of the
+# same directory must NOT carry the title, so a server that answers every request with the same page is not
+# reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2010/gb_viart_cms_xss_vuln.nasl (GPL-2.0-only).
+# Improvement: HTTP 200 anchoring, exact version capture and absent-file control request.
+uid: 2a00669d-9cfb-493b-969e-1d40d54c26c6
+name: "ViArt CMS 3.6 admin_articles.php cross-site scripting"
+description: |
+  ViArt CMS version 3.6 does not filter input to admin_articles.php, which allows cross-site scripting against
+  administrators of the site.
+
+  The flaw is only reachable after an administrator login, so the test identifies the installation instead: it
+  requests viart_shop.xml, the product descriptor served at the root of ViArt installations, and reports the server
+  when it names ViArt Shop PHP Shopping Cart at version 3.6, while a request for an absent XML file in the same
+  directory does not. Only the descriptor is requested; nothing is changed on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.25
+tags: [viart, viart-cms, xss, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ab: "noctis-absent-" + rand_hex(5) }
+    store_as: g
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["/viart_shop", "/viart_cms", ""]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/viart_shop.xml HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/{{g.ab}}.xml HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "p.connected == true && type_of(p.banner) == \"string\" && p.banner.contains(\">ViArt Shop PHP Shopping Cart<\")"
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(p.banner) == "string" { p.banner } else { "" };
+      let cb = if type_of(c.banner) == "string" { c.banner } else { "" };
+      let ok = p.connected == true && (pb.starts_with("HTTP/1.0 200") || pb.starts_with("HTTP/1.1 200")) && pb.contains(">ViArt Shop PHP Shopping Cart<");
+      let v = eregmatch("<Program_Version>([0-9.]+)<", pb);
+      let ver = if ok && type_of(v) == "array" && v.len() > 1 { v[1] } else { "" };
+      let ctl_dirty = cb.contains(">ViArt Shop PHP Shopping Cart<");
+      #{ hit: ver == "3.6" && c.connected == true && !ctl_dirty, ver: ver }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "ViArt CMS 3.6 admin_articles.php cross-site scripting"
+        description: "viart_shop.xml identifies ViArt Shop PHP Shopping Cart version {{res.ver}}, a release whose admin_articles.php does not filter its input, while a request for an absent XML file did not return the product descriptor."
+        remediation: "Upgrade ViArt CMS to a release later than 3.6 and restrict access to the administration area."
+        confidence_delta: 0.45
+        qod: 70
+        evidence: "{{dir}}/viart_shop.xml reports Program_Version {{res.ver}}"
+      stop: true
