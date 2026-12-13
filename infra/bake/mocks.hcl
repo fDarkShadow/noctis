@@ -692,6 +692,7 @@ group "default" {
     "etouch-samepage-mock",
     "event-horizon-mock",
     "everfocus-lfi-mock",
+    "exagrid-default-credentials-mock",
     "exchange-0420-mock",
     "exchange-0660-mock",
     "exchange-34473-mock",
@@ -8957,6 +8958,15 @@ target "everfocus-lfi-mock" {
   context    = "../docker/everfocus-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/everfocus-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "exagrid-default-credentials-mock" {
+  name       = "exagrid-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/exagrid-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/exagrid-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
