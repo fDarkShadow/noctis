@@ -2029,6 +2029,7 @@
   "squidclamav/CVE-2012-4667.yaml": "b1bba3217a5a58c0e3b5a7d467d9786c08420ac5f012714f96df0693b4ef92c5",
   "squirrelmail/squirrelmail-read-body-xss.yaml": "e3b224bc229e19bc4f92333b1303e13d8fbdb9dbdfc76d2a9585d7af63b19271",
   "ssh-terrapin/CVE-2023-48795.yaml": "faa31224942e8ef2530ef928bb230f8393a3fd2ca4a69d0ca0c5ee9568a7d3b0",
+  "star57/star57-cgi-command-execution.yaml": "89aa57beeb6b6c17e7ac40ba612bab83e3f6ed85ee5eed1de7816e5b82f36101",
   "status2k/status2k-multiple-vulnerabilities.yaml": "982964abe1f51629980bebfe878d07b50385ea2d97fe60b78961122760690a56",
   "sths/CVE-2012-1217.yaml": "2a8a5d3293f438d60c1d036b4bdecf02b30d0c15869c0c35b02bcb81d4f55ff5",
   "stoneware/CVE-2012-4352.yaml": "efb39cb3ba7491dc9970cbce4ec36d7ca0ef5d86dc0cb644ea1479f31e676395",

@@ -1,0 +1,10 @@
+---
+- name: "STAR57 star57.cgi command execution"
+  hosts: star57_rce
+  gather_facts: false
+  vars:
+    cve_id: "star57-cgi-command-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/star57/star57-cgi-command-execution.yaml"
+  roles:
+    - common_docker
