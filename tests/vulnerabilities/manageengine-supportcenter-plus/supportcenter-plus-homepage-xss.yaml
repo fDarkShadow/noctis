@@ -73,7 +73,7 @@ steps:
     action: script
     store_as: v
     code: |
-      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, ">ManageEngine SupportCenter Plus</") >= 0 && stridx(resp.body, sc.stmt) >= 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.stmt) >= 0) }
+      #{ ok: resp.status == 200 && ctl.status > 0 && type_of(resp.body) == "string" && stridx(resp.body, ">ManageEngine SupportCenter Plus</") >= 0 && stridx(resp.body, sc.stmt) >= 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.stmt) >= 0) }
 
   - id: report
     action: match
