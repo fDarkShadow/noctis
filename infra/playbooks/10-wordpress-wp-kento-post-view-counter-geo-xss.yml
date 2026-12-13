@@ -1,0 +1,10 @@
+---
+- name: "wp-kento-post-view-counter-geo-xss — Kento Post View Counter geo XSS"
+  hosts: wp_kento_post_view_counter_geo_xss
+  gather_facts: false
+  vars:
+    cve_id: "wp-kento-post-view-counter-geo-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-kento-post-view-counter-geo-xss.yaml"
+  roles:
+    - common_docker

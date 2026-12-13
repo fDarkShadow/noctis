@@ -5380,6 +5380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## openwebmail-userstat-command-exec-mock
 - openwebmail/openwebmail-userstat-command-exec
 
+## openwga-contentmanager-mock
+- openwga/openwga-contentmanager-user-agent-xss
+
 ## openx-mock
 - openx/CVE-2013-4211
 - openx/CVE-2014-2230
@@ -6138,6 +6141,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## plantvisor-mock
 - plantvisor/CVE-2011-3487
+
+## play-framework-mock
+- play-framework/play-framework-public-traversal
 
 ## playsms-mock
 - playsms/CVE-2004-2263
@@ -7382,6 +7388,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tdiary-mock
 - tdiary/CVE-2010-0726
 
+## teachpress-feed-root-lfi-mock
+- wordpress-teachpress/teachpress-feed-root-lfi
+
 ## teamcity-27199-mock
 - teamcity/CVE-2024-27199
 
@@ -8609,6 +8618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-jsrestaurant-mock
 - wordpress/js-restaurant-restuarant-id-sqli
+
+## wp-kento-post-view-counter-geo-xss-mock
+- wordpress/wp-kento-post-view-counter-geo-xss
 
 ## wp-keyword-strategy-4537-mock
 - wp-keyword-strategy/CVE-2014-4537
