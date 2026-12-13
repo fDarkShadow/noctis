@@ -458,6 +458,7 @@ group "default" {
     "dhcart-mock",
     "didiwiki-mock",
     "digital-scribe-mock",
+    "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
     "direct-news-mock",
     "directory-listing-mock",
@@ -6544,6 +6545,15 @@ target "digital-scribe-mock" {
   context    = "../docker/digital-scribe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/digital-scribe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "digital-scribe-sqli-mock" {
+  name       = "digital-scribe-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digital-scribe-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digital-scribe-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
