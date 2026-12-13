@@ -1325,6 +1325,7 @@ group "default" {
     "march-networks-visionweb-default-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
+    "maygion-ipcamera-mock",
     "maygion-mock",
     "mcafee-mycio-mock",
     "mcshoutbox-mock",
@@ -14664,6 +14665,15 @@ target "matt-wright-guestbook-mock" {
   context    = "../docker/matt-wright-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/matt-wright-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "maygion-ipcamera-mock" {
+  name       = "maygion-ipcamera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/maygion-ipcamera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/maygion-ipcamera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
