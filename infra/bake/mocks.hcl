@@ -1391,6 +1391,7 @@ group "default" {
     "koha-9446-mock",
     "koha-help-lfi-mock",
     "koha-mock",
+    "koha-opac-xss-mock",
     "kolibri-mock",
     "konica-ftp-utility-mock",
     "koobi-cms-mock",
@@ -15753,6 +15754,15 @@ target "koha-mock" {
   context    = "../docker/koha-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "koha-opac-xss-mock" {
+  name       = "koha-opac-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koha-opac-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koha-opac-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

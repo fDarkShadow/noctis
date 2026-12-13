@@ -1,0 +1,115 @@
+# Koha OPAC < 3.4.2 — opac-review.pl 'biblionumber' parameter reflected cross-site scripting
+#
+# Source: OpenVAS/Greenbone NASL 2011/gb_koha_opac_mult_xss_vuln.nasl.
+# The NASL sends a <script>alert()</script> payload; this feed sends a harmless random tag instead:
+#   0. GET /cgi-bin/koha/opac-review.pl?biblionumber="><random tag> must return the tag unescaped (QoD 75).
+#   1. Control: the same payload sent to a non-existent .pl script, and a harmless value sent in
+#      another parameter of opac-review.pl, must NOT be repeated unescaped (an echo server is not the product).
+# Directories tried: /cgi-bin/koha.
+uid: 5a9d2e7c-84b1-4c36-b0f5-3e7a1c9d6b24
+name: "Koha opac-review.pl biblionumber parameter reflected XSS"
+description: |
+  The Koha OPAC before 3.4.2 prints the biblionumber parameter of
+  opac-review.pl back in the page without encoding it, so a crafted link runs
+  script in the context of the library catalogue.
+
+  This check requests opac-review.pl with a biblionumber value made of a quote
+  and a random, harmless HTML tag and confirms the page repeats that markup
+  verbatim. As controls, a script name that does not exist and an unrelated
+  parameter of opac-review.pl must not repeat the markup. Nothing is changed
+  on the server and no script is sent.
+cves: []
+severity: medium
+confidence_base: 0.30
+category: xss
+tags: [koha, opac, library, xss, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://koha-community.org/"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(8);
+      #{ tag: "\"><" + t + ">", enc: "%22%3E%3C" + t + "%3E", miss: "noctis" + rand_hex(6) }
+    store_as: sc
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+    loop:
+      over: ["/cgi-bin/koha"]
+      var: base
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: init-ctl2
+    action: set_var
+    var_name: ctl2
+    var_value: {status: 0, body: null, headers: {}, duration_ms: 0}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/opac-review.pl?biblionumber={{sc.enc}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/{{sc.miss}}.pl?biblionumber={{sc.enc}}"
+    condition: "probe.status > 0 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.tag) >= 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: ctl
+
+  - id: control2
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{base}}/opac-review.pl?noctis_x={{sc.enc}}"
+    condition: "probe.status > 0 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.tag) >= 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 20
+    store_as: ctl2
+
+  - id: check
+    action: script
+    code: |
+      let hit = probe.status > 0 && type_of(probe.body) == "string"
+        && stridx(probe.body, sc.tag) >= 0
+        && ctl.status > 0 && type_of(ctl.body) == "string"
+        && stridx(ctl.body, sc.tag) < 0
+        && ctl2.status > 0 && type_of(ctl2.body) == "string"
+        && stridx(ctl2.body, sc.tag) < 0;
+      #{ hit: hit, found: if hit { "REFLECTED" } else { "" } }
+    store_as: pr
+
+  - id: report
+    action: match
+    source: pr.found
+    pattern: "^REFLECTED$"
+    condition: "pr.hit"
+    on_match:
+      finding:
+        title: "Koha opac-review.pl biblionumber parameter reflected XSS"
+        description: "{{base}}/opac-review.pl repeats the biblionumber parameter unescaped, so injected markup is rendered by the browser."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/opac-review.pl?biblionumber={{sc.tag}} answered {{probe.status}} containing the markup verbatim"
+        remediation: "Update Koha to 3.4.2 or later that encodes biblionumber, or filter opac-review.pl input."
+      stop: true

@@ -4312,6 +4312,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - koha/CVE-2011-4715
 - koha/CVE-2014-1922
 
+## koha-opac-xss-mock
+- koha/opac-review-xss
+
 ## kolibri-mock
 - kolibri/CVE-2010-5301
 
