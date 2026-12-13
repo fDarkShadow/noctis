@@ -1,0 +1,10 @@
+---
+- name: "wordpress-foxypress-uploadify-upload — WordPress FoxyPress plugin uploadify script"
+  hosts: wordpress_foxypress_uploadify_upload
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-foxypress-uploadify-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-foxypress-uploadify-upload.yaml"
+  roles:
+    - common_docker

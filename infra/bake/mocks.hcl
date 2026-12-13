@@ -2449,6 +2449,7 @@ group "default" {
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
     "wordpress-foxypress-mock",
+    "wordpress-foxypress-upload-mock",
     "wordpress-garagesale-4532-mock",
     "wordpress-gd-star-rating-mock",
     "wordpress-ghost-mock",
@@ -24551,6 +24552,15 @@ target "wordpress-foxypress-mock" {
   context    = "../docker/wordpress-foxypress-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-foxypress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-foxypress-upload-mock" {
+  name       = "wordpress-foxypress-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-foxypress-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-foxypress-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

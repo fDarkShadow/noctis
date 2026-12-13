@@ -7618,6 +7618,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-foxypress-mock
 - wordpress/wordpress-foxypress-inventory-csv-exposure
 
+## wordpress-foxypress-upload-mock
+- wordpress/wordpress-foxypress-uploadify-upload
+
 ## wordpress-garagesale-4532-mock
 - wordpress/CVE-2014-4532
 
