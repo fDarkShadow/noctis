@@ -2284,6 +2284,7 @@ group "default" {
     "telestar-radio-mock",
     "telnet-ftp-server-6240-mock",
     "telnet-mock",
+    "telpho10-backup-mock",
     "tematres-mock",
     "tembria-3684-mock",
     "terramaster-13329-mock",
@@ -23219,6 +23220,15 @@ target "telnet-mock" {
   context    = "../docker/telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telnet-mock:${variant}"]
+}
+
+target "telpho10-backup-mock" {
+  name       = "telpho10-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/telpho10-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/telpho10-backup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "tematres-mock" {
