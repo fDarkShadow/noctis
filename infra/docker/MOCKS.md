@@ -620,6 +620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## b2epms-sqli-mock
 - b2epms/post-msg-phone-sqli
 
+## b2evolution-title-sqli-mock
+- b2evolution/b2evolution-title-sqli
+
 ## ba-systems-mock
 - ba-systems/CVE-2017-17974
 
@@ -1754,6 +1757,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dsl320b-config-mock
 - dlink-dsl/dlink-dsl-320b-config-bin-disclosure
 
+## dlink-dsr-default-credentials-mock
+- dlink-dsr/dlink-dsr-default-credentials
+
 ## dlink-dsr-mock
 - dlink-dsr/CVE-2013-5945
 
@@ -2641,6 +2647,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-password-reset-mock
 - gitlab/CVE-2023-7028
 
+## gitlab-uninitialized-admin-mock
+- gitlab/uninitialized-admin-password
+
 ## gitlist-mock
 - gitlist/CVE-2014-4511
 
@@ -3098,6 +3107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## inim-smartlan-mock
 - inim/inim-smartlan-http-default-credentials
 
+## inim-smartlan-telnet-mock
+- inim-smartlan/inim-smartlan-telnet-hardcoded-credentials
+
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
 
@@ -3109,6 +3121,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## intelbras-ncloud-mock
 - intelbras/CVE-2018-11094
+
+## intelbras-ncloud300-telnet-mock
+- intelbras/intelbras-ncloud300-telnet-default-credentials
 
 ## intelbras-wrn-mock
 - intelbras/CVE-2017-14942
@@ -3725,6 +3740,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## koschtit-mock
 - koschtit/CVE-2009-1510
+
+## kronos-telnet-mock
+- kronos/kronos-4500-telnet-default-credentials
 
 ## kuang2-mock
 - kuang2/kuang2-virus-backdoor
@@ -5014,6 +5032,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## omnistar-mailer-sqli-mock
 - omnistar-mailer/register-nav-id-sqli
+
+## oncam-ip360-web-mock
+- oncam-ip360/oncam-ip360-default-credentials
 
 ## onecms-mock
 - onecms/CVE-2010-4877

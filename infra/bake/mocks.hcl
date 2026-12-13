@@ -197,6 +197,7 @@ group "default" {
     "axis2-xsd-traversal-mock",
     "aztek-forum-2725-mock",
     "b2epms-sqli-mock",
+    "b2evolution-title-sqli-mock",
     "ba-systems-mock",
     "babygekko-mock",
     "backupbuddy-mock",
@@ -566,6 +567,7 @@ group "default" {
     "dlink-dsl-15655-mock",
     "dlink-dsl-15656-mock",
     "dlink-dsl320b-config-mock",
+    "dlink-dsr-default-credentials-mock",
     "dlink-dsr-mock",
     "dlink-dwr-mock",
     "dlink-exportsettings-mock",
@@ -844,6 +846,7 @@ group "default" {
     "gitlab-ci-mock",
     "gitlab-mock",
     "gitlab-password-reset-mock",
+    "gitlab-uninitialized-admin-mock",
     "gitlist-mock",
     "glassfish-0807-mock",
     "glassfish-default-credentials-mock",
@@ -992,10 +995,12 @@ group "default" {
     "ingreslock-mock",
     "ingress-nginx-mock",
     "inim-smartlan-mock",
+    "inim-smartlan-telnet-mock",
     "innoedit-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
+    "intelbras-ncloud300-telnet-mock",
     "intelbras-wrn-mock",
     "intellio-visus-mock",
     "interactive-story-mock",
@@ -1196,6 +1201,7 @@ group "default" {
     "koobi-cms-mock",
     "korgo-worm-mock",
     "koschtit-mock",
+    "kronos-telnet-mock",
     "kuang2-mock",
     "kubernetes-mock",
     "kyocera-1026-mock",
@@ -1618,6 +1624,7 @@ group "default" {
     "omnipro-httpd-mock",
     "omnistar-dms-xss-mock",
     "omnistar-mailer-sqli-mock",
+    "oncam-ip360-web-mock",
     "onecms-mock",
     "oneorzero-0886-mock",
     "oneorzero-mock",
@@ -4581,6 +4588,15 @@ target "b2epms-sqli-mock" {
   context    = "../docker/b2epms-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/b2epms-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "b2evolution-title-sqli-mock" {
+  name       = "b2evolution-title-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/b2evolution-title-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/b2evolution-title-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7893,6 +7909,15 @@ target "dlink-dsl320b-config-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dsr-default-credentials-mock" {
+  name       = "dlink-dsr-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsr-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsr-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dsr-mock" {
   name       = "dlink-dsr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10383,6 +10408,15 @@ target "gitlab-password-reset-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "gitlab-uninitialized-admin-mock" {
+  name       = "gitlab-uninitialized-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/gitlab-uninitialized-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/gitlab-uninitialized-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "gitlist-mock" {
   name       = "gitlist-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11704,6 +11738,14 @@ target "inim-smartlan-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "inim-smartlan-telnet-mock" {
+  name       = "inim-smartlan-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inim-smartlan-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inim-smartlan-telnet-mock:${variant}"]
+}
+
 target "innoedit-mock" {
   name       = "innoedit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11737,6 +11779,15 @@ target "intelbras-ncloud-mock" {
   context    = "../docker/intelbras-ncloud-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-ncloud-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intelbras-ncloud300-telnet-mock" {
+  name       = "intelbras-ncloud300-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intelbras-ncloud300-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intelbras-ncloud300-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13524,6 +13575,15 @@ target "koschtit-mock" {
   context    = "../docker/koschtit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koschtit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kronos-telnet-mock" {
+  name       = "kronos-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kronos-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kronos-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17295,6 +17355,15 @@ target "omnistar-mailer-sqli-mock" {
   context    = "../docker/omnistar-mailer-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/omnistar-mailer-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oncam-ip360-web-mock" {
+  name       = "oncam-ip360-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oncam-ip360-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oncam-ip360-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
