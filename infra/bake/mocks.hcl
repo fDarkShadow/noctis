@@ -1317,6 +1317,7 @@ group "default" {
     "multiple-dvr-webgui-mock",
     "mundi-mail-mypid-injection-mock",
     "music-daemon-mock",
+    "musicbox-xss-mock",
     "muster-mock",
     "mvnforum-1183-mock",
     "my-dealer-cms-mock",
@@ -14312,6 +14313,15 @@ target "music-daemon-mock" {
   context    = "../docker/music-daemon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/music-daemon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "musicbox-xss-mock" {
+  name       = "musicbox-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/musicbox-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/musicbox-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

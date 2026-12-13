@@ -1446,6 +1446,7 @@
   "multiple-dvr/multiple-dvr-webgui-shell-auth-bypass.yaml": "dc8e19c3df0f80c936d5e10e2dbf3f6ac3eff95cd0087f573072f9f72c52c4f7",
   "mundi-mail/mundi-mail-status-mypid-command-injection.yaml": "e00e0be2728c28c737f57329a579627222a611994843de0f40abc996ebf92581",
   "music-daemon/CVE-2004-1740.yaml": "a022eef90b5b6b754c036bfc63cefab78104f3ab3b7c06a707d1a33cd11826b3",
+  "musicbox/musicbox-index-search-xss.yaml": "5ebd9bb6d2d8d77710759d16dd6e0bb1ae36641ced41cf875c92be3907c59d5f",
   "muster/CVE-2011-4714.yaml": "8c41ad730b4f2445ecfc4d8514d600923654963e45864cfafba75b53312e7b62",
   "mvnforum/CVE-2005-1183.yaml": "3803ad81fba2422b4dde3dc23c3c18e83c5e48ce52c28cc6a4dbc3fb5dc5e78a",
   "my-dealer-cms/login-sqli.yaml": "617ab2b3cf0673745270d7d7251e2af75932a5de5cfbf37958b0abd0f57e0931",
