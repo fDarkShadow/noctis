@@ -1,0 +1,10 @@
+---
+- name: "codemeter-webadmin-help-traversal — CodeMeter WebAdmin directory traversal"
+  hosts: codemeter_help_traversal
+  gather_facts: false
+  vars:
+    cve_id: "codemeter-webadmin-help-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/codemeter/codemeter-webadmin-help-traversal.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,113 @@
+# Apache HTTP Server /server-info accessible (no CVE)
+#
+# The mod_info status handler at /server-info is reachable by anyone and shows
+# the server information page of mod_info (configuration, loaded modules, build options).
+#
+# Detection (benign, read-only): GET /server-info must answer 200 with
+# ">Apache Server Information<" or "<title>Server Information</title>". QoD 75.
+#
+# Improvements over the reference check (apache_server_info.nasl):
+#   - A control request (an absent random path with the same prefix) must not carry
+#     the same markers, so a responder that serves them on every request is not
+#     reported (fail-closed).
+#   - The page content is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT apache_server_info.nasl (GPL-2.0-only).
+uid: f6f6aab2-a1a2-4a18-bd0e-d9edd3691a63
+name: "Apache HTTP Server /server-info accessible"
+description: |
+  Tests web servers for the mod_info status handler left open at /server-info. The
+  feed requests /server-info and reports the server when the reply is a 200 carrying
+  ">Apache Server Information<" or "<title>Server Information</title>", which are specific to the handler. A control request for an absent
+  random path with the same prefix must not carry them, so a server that answers
+  every request the same way is not reported. The content of the page is not copied
+  into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [apache, httpd, mod_info, server-info, information-disclosure, exposure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: read-page
+    action: http_request
+    method: GET
+    path: "/server-info"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page_r
+
+  - id: page-content
+    action: match
+    source: page_r.body
+    pattern: "(?s)(>Apache Server Information<|<title>Server Information</title>)"
+    condition: 'page_r.status == 200'
+    on_match:
+      set_vars:
+        hit: true
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/server-info-noctis-{{oob_token}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'hit'
+    store_as: ctrl_r
+
+  - id: control-content
+    action: match
+    source: ctrl_r.body
+    pattern: "(?s)(>Apache Server Information<|<title>Server Information</title>)"
+    condition: 'hit && ctrl_r.status != 0'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: verdict
+    action: script
+    code: |
+      #{ ok: hit && ctrl_r.status != 0 && !ctrl_hit }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Apache HTTP Server /server-info accessible"
+        description: "An unauthenticated request for /server-info returned the server information page of mod_info (configuration, loaded modules, build options), while a request for an absent path with the same prefix did not."
+        remediation: "Restrict the mod_info /server-info handler to administrators (Require ip / authentication) or remove LoadModule info_module."
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "/server-info returned HTTP 200 with the mod_info status page markers; the control request for an absent path returned none (content not copied)"
+      stop: true

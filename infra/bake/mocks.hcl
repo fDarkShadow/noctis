@@ -124,6 +124,7 @@ group "default" {
     "apache-httpd-9798-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
+    "apache-server-info-mock",
     "apache-solr-8796-mock",
     "apache-tika-mock",
     "apache-tiles-mock",
@@ -427,6 +428,7 @@ group "default" {
     "cobalt-qube-webmail-mock",
     "cobalt-raq-cgiwrap-mock",
     "cobalt-raq-mock",
+    "codemeter-help-traversal-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
     "codoforum-hybridauth-mock",
@@ -992,6 +994,7 @@ group "default" {
     "hisilicon-telnet-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
+    "home-folder-ssh-mock",
     "home-ftp-server-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
@@ -1920,6 +1923,7 @@ group "default" {
     "pagekit-8069-mock",
     "pagekit-mock",
     "pages-pro-mock",
+    "pagespeed-admin-mock",
     "paid-memberships-pro-mock",
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
@@ -2495,6 +2499,7 @@ group "default" {
     "struts-6505-mock",
     "struts-9791-mock",
     "struts-9805-mock",
+    "struts-config-browser-exposed-mock",
     "struts-mock",
     "subrion-9120-mock",
     "subversion-mock",
@@ -2601,6 +2606,7 @@ group "default" {
     "tikiwiki-4454-mock",
     "tikiwiki-4551-mock",
     "tikiwiki-4602-mock",
+    "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
     "timthumb-mock",
     "tinx-cms-mock",
@@ -2718,6 +2724,7 @@ group "default" {
     "vbulletin-forumrunner-mock",
     "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
+    "vbulletin-vb-test-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
@@ -2757,6 +2764,7 @@ group "default" {
     "vordel-traversal-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
+    "vpet-engine-mock",
     "vsftpd-mock",
     "vtiger-4670-mock",
     "vtiger-crm-2269-mock",
@@ -3096,6 +3104,7 @@ group "default" {
     "xplode-search-xss-mock",
     "xrms-mock",
     "xtreamerpro-traversal-mock",
+    "xuezhuli-filesharing-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
@@ -3112,6 +3121,7 @@ group "default" {
     "your-online-shop-6618-mock",
     "yusasp-asset-manager-mock",
     "zabbix-4498-mock",
+    "zabbix-guest-account-dashboard-mock",
     "zabbix-locales-mock",
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
@@ -4272,6 +4282,15 @@ target "apache-modssl-mock" {
   context    = "../docker/apache-modssl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-modssl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-server-info-mock" {
+  name       = "apache-server-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-server-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-server-info-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6986,6 +7005,15 @@ target "cobalt-raq-mock" {
   context    = "../docker/cobalt-raq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cobalt-raq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codemeter-help-traversal-mock" {
+  name       = "codemeter-help-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codemeter-help-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codemeter-help-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12051,6 +12079,15 @@ target "home-assistant-nopw-mock" {
   context    = "../docker/home-assistant-nopw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/home-assistant-nopw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "home-folder-ssh-mock" {
+  name       = "home-folder-ssh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-folder-ssh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-folder-ssh-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20357,6 +20394,15 @@ target "pages-pro-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pagespeed-admin-mock" {
+  name       = "pagespeed-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pagespeed-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pagespeed-admin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "paid-memberships-pro-mock" {
   name       = "paid-memberships-pro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25495,6 +25541,15 @@ target "struts-9805-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "struts-config-browser-exposed-mock" {
+  name       = "struts-config-browser-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/struts-config-browser-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/struts-config-browser-exposed-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "struts-mock" {
   name       = "struts-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26438,6 +26493,15 @@ target "tikiwiki-4602-mock" {
   context    = "../docker/tikiwiki-4602-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-4602-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tikiwiki-flv-stream-mock" {
+  name       = "tikiwiki-flv-stream-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-flv-stream-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-flv-stream-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27492,6 +27556,15 @@ target "vbulletin-search-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vbulletin-vb-test-mock" {
+  name       = "vbulletin-vb-test-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-vb-test-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-vb-test-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vbulletin-widget-mock" {
   name       = "vbulletin-widget-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27837,6 +27910,15 @@ target "vpasswd-cgi-mock" {
   context    = "../docker/vpasswd-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vpasswd-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vpet-engine-mock" {
+  name       = "vpet-engine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vpet-engine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vpet-engine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30886,6 +30968,15 @@ target "xtreamerpro-traversal-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "xuezhuli-filesharing-mock" {
+  name       = "xuezhuli-filesharing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xuezhuli-filesharing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xuezhuli-filesharing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "xwiki-4640-mock" {
   name       = "xwiki-4640-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31027,6 +31118,15 @@ target "zabbix-4498-mock" {
   context    = "../docker/zabbix-4498-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-4498-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zabbix-guest-account-dashboard-mock" {
+  name       = "zabbix-guest-account-dashboard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-guest-account-dashboard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-guest-account-dashboard-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

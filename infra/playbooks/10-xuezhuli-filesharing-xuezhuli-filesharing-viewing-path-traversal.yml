@@ -1,0 +1,10 @@
+---
+- name: "XuezhuLi FileSharing viewing.php path traversal"
+  hosts: xuezhuli_filesharing
+  gather_facts: false
+  vars:
+    cve_id: "xuezhuli-filesharing-viewing-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xuezhuli-filesharing/xuezhuli-filesharing-viewing-path-traversal.yaml"
+  roles:
+    - common_docker
