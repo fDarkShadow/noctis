@@ -2126,6 +2126,7 @@ group "default" {
     "sametime-1038-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
+    "samsung-ipolis-default-credentials-mock",
     "samsung-printer-snmp-mock",
     "samsung-srn-mock",
     "samsung-syncthru-mock",
@@ -21965,6 +21966,15 @@ target "samsung-dvr-mock" {
   context    = "../docker/samsung-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/samsung-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "samsung-ipolis-default-credentials-mock" {
+  name       = "samsung-ipolis-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samsung-ipolis-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samsung-ipolis-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
