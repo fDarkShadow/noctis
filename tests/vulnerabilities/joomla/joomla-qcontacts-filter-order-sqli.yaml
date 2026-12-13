@@ -1,0 +1,95 @@
+# Joomla! QContacts component 1.0.6 — filter_order parameter SQL injection
+#
+# index.php?option=com_qcontacts&filter_order=<value> of the QContacts component places the sort column into
+# an ORDER BY clause without validation; a stray quote makes MySQL fail and PHP prints
+# "mysql_num_rows(): supplied argument is not a valid MySQL result resource".
+#
+# Detection (benign, read-only), per install folder (web root, /joomla): GET
+# index.php?option=com_qcontacts&catid=0&filter_order=%27 must print the mysql_num_rows warning while the
+# control filter_order=id (a plain column name) must not (a page that prints the warning for everything is not
+# reported). QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2011/gb_joomla_qcontacts_filter_order_sql_inj_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.902594, GPL-2.0-only). No CVE is assigned to this issue.
+uid: 7a36022b-8e33-4b27-888f-c917fe4b0ab5
+name: "Joomla! QContacts component filter_order parameter SQL injection"
+description: |
+  The QContacts component 1.0.6 of Joomla! passes the filter_order parameter into an ORDER BY clause without
+  validation. Under the web root and /joomla, the check requests index.php?option=com_qcontacts with a
+  stray quote in filter_order and reports the flaw when PHP prints the mysql_num_rows() warning about an
+  invalid MySQL result, while the same request with a plain column name does not print it. Nothing is stored
+  or modified on the target.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, qcontacts, php, sql-injection, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/48959"
+  # Greenbone/OpenVAS NASL: 2011/gb_joomla_qcontacts_filter_order_sql_inj_vuln.nasl
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/joomla"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: sqli-probe
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?option=com_qcontacts&catid=0&filter_order=%27&filter_order_Dir="
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: sqli-control
+    action: http_request
+    method: GET
+    path: "{{dir}}/index.php?option=com_qcontacts&catid=0&filter_order=id&filter_order_Dir="
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: "probe.status > 0"
+    store_as: ctrl
+
+  - id: check
+    action: script
+    code: |
+      let a = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let c = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      let m = "mysql_num_rows(): supplied argument is not a valid MySQL";
+      if probe.status > 0 && ctrl.status > 0 && a.contains(m) && !c.contains(m) { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "Joomla! QContacts component filter_order parameter SQL injection"
+        description: "The filter_order parameter of the QContacts component under {{dir}}/index.php reaches an SQL query unvalidated: a stray quote made PHP print the mysql_num_rows() warning about an invalid MySQL result, while the same request with a plain column name did not."
+        remediation: "Remove or upgrade the QContacts component to a release that validates filter_order, and turn off PHP and database error display."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/index.php?option=com_qcontacts&catid=0&filter_order=' printed the mysql_num_rows() warning; filter_order=id did not"
+      stop: true

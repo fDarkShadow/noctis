@@ -1035,6 +1035,7 @@ group "default" {
     "joomla-mock",
     "joomla-morfeoshow-mock",
     "joomla-multicalendar-5953-mock",
+    "joomla-qcontacts-48959-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
     "joomla-session-rce-mock",
@@ -11789,6 +11790,15 @@ target "joomla-multicalendar-5953-mock" {
   context    = "../docker/joomla-multicalendar-5953-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-multicalendar-5953-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-qcontacts-48959-mock" {
+  name       = "joomla-qcontacts-48959-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-qcontacts-48959-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-qcontacts-48959-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
