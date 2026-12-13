@@ -1,0 +1,103 @@
+# Belkin N150 router cgi-bin/webproc reflected XSS (no CVE)
+#
+# The mini_httpd based web interface of the Belkin N150 WiFi N router writes the language parameter posted to
+# /cgi-bin/webproc back into the page without escaping, so a script injected there runs in the admin's browser.
+#
+# Detection (QoD 75): the POST of the NVT with a random marker in place of alert(document.cookie) must answer 200
+# with the injected script tags unescaped on a mini_httpd server. Control: the same POST to a script that cannot
+# exist must not echo it, so servers that reflect every request are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_belkin_router_multiple_vuln.nasl (GPL-2.0-only). Improvement over the
+# NVT: random marker and nonexistent-script control.
+uid: fdca3442-5c1f-44eb-9419-45e590715504
+name: "Belkin N150 router webproc reflected cross-site scripting"
+description: |
+  The web interface of the Belkin N150 WiFi N router reflects the language parameter posted to /cgi-bin/webproc
+  without escaping it, which lets an attacker run script in the browser of a logged-in administrator.
+
+  This check posts the form with a script element carrying a random marker as language value to a mini_httpd
+  server and reports the router when the reply holds that script unescaped. The same post to a script that cannot
+  exist must not echo it, so servers that reflect every request are not reported.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [belkin, n150, router, xss, mini_httpd]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ tok: t, inj: "\"><script>alert(" + t + ")</script><script>\"", ctl: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: post
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "/cgi-bin/webproc"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: ":InternetGatewayDevice.DeviceInfo.X_TWSZ-COM_Language={{g.inj}}&obj-action=set&var:page=deviceinfo&var:errorpage=deviceinfo&getpage=html/index.html&errorpage=html/index.html&var:CacheLastData=U1BBTl9UaW1lTnVtMT0="
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let s = if "server" in r.headers { r.headers["server"] } else { "" };
+      #{ ok: r.status == 200 && ereg("mini_httpd", s) && stridx(b, g.inj) >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    condition: "m.ok"
+    path: "/cgi-bin/{{g.ctl}}"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: ":InternetGatewayDevice.DeviceInfo.X_TWSZ-COM_Language={{g.inj}}&obj-action=set&var:page=deviceinfo&var:errorpage=deviceinfo&getpage=html/index.html&errorpage=html/index.html&var:CacheLastData=U1BBTl9UaW1lTnVtMT0="
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, g.tok) < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Belkin N150 router webproc reflected cross-site scripting"
+        description: "A script element posted in the language parameter of /cgi-bin/webproc came back unescaped in the reply, while the same post to a script that does not exist was not echoed."
+        remediation: "Update the router firmware, or replace the device, and do not expose its web interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST /cgi-bin/webproc returned the injected script element unescaped"
+      stop: true

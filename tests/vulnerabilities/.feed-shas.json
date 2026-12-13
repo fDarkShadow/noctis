@@ -206,6 +206,7 @@
   "beanshell/beanshell-remote-server-rce.yaml": "3c75dec02e57c6bbec50720a7c01629672b7029e575643766143ca562fc4649f",
   "beanshell/beanshell-remote-session-http.yaml": "5bf2fd655dd083bfd34d2da3401831c9c9d8fd6b22f975ffcfa3add64e9e7116",
   "beanshell/beanshell-remote-shell-telnet.yaml": "822170496b2c1da04d201bca954a2fa4f60fb028014f05d228df364e27d30ceb",
+  "belkin-n150/belkin-n150-webproc-xss.yaml": "cff2da14ef03b97a199fe59ea9f7d7e372834db8407c07d3a042b445037d6afc",
   "belkin/CVE-2014-2962.yaml": "942e2fa972b53ad8b81c5357c743b7b8608ddea2cb703fc192f7c27dbfa615b8",
   "belkin/belkin-2307-unprotected-console.yaml": "2214b082912e21ba8a9cd11463434220376c50e4a22ad3a3659e6258e6502af5",
   "berta-cms/CVE-2015-2780.yaml": "69b2d092481e90a6f53bd0ec4b431e6315df1311df726da8aea9bde9658aaedf",
