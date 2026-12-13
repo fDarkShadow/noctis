@@ -9688,6 +9688,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-work-the-flow-mock
 - wordpress/work-the-flow-file-upload-version
 
+## wordpress-wp-js-external-link-info-mock
+- wordpress-wp-js-external-link-info/wp-js-external-link-info-redirect-xss
+
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
 - wordpress/CVE-2014-8364
