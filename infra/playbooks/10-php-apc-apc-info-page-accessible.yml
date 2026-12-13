@@ -1,0 +1,10 @@
+---
+- name: "apc-info-page-accessible — APC / APCu INFO page accessible"
+  hosts: apc_info_page_accessible
+  gather_facts: false
+  vars:
+    cve_id: "apc-info-page-accessible"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/php-apc/apc-info-page-accessible.yaml"
+  roles:
+    - common_docker

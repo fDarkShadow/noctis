@@ -1,0 +1,10 @@
+---
+- name: "winmail-chgpwd-error-disclosure — Winmail Server PHP error disclosure"
+  hosts: winmail_chgpwd_error_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "winmail-chgpwd-error-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/winmail-server/winmail-chgpwd-error-disclosure.yaml"
+  roles:
+    - common_docker

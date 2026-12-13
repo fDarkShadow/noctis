@@ -6205,6 +6205,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-address-book-mock
 - php-address-book/CVE-2009-2608
 
+## php-apc-info-mock
+- php-apc/apc-info-page-accessible
+
 ## php-bible-search-mock
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
@@ -7115,6 +7118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - roundcube/CVE-2023-43770
 - roundcube/CVE-2025-49113
 
+## roxen-counter-mock
+- roxen/roxen-counter-module-enabled
+
 ## rpi-cam-control-mock
 - rpi-cam-control/rpi-cam-control-preview-file-read
 
@@ -7443,6 +7449,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## silex-usb-web-mock
 - silex-usb/silex-usb-web-default-credentials
+
+## silverstream-dirlisting-mock
+- silverstream/silverstream-directory-listing
 
 ## silverstream-meta-tables-mock
 - silverstream/database-structure-disclosure
@@ -8512,6 +8521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
 
+## uebimiau-session-listing-mock
+- uebimiau/uebimiau-session-directory-listing
+
 ## uhttp-traversal-mock
 - uhttp/uhttp-directory-traversal
 
@@ -8773,6 +8785,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vxworks-wdb-mock
 - vxworks/CVE-2010-2965
+
+## w-agora-fm-file-traversal-mock
+- w-agora/w-agora-fm-file-traversal
 
 ## w-agora-mock
 - w-agora/CVE-2005-2648
@@ -9097,6 +9112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
+
+## winmail-server-mock
+- winmail-server/winmail-chgpwd-error-disclosure
 
 ## winsatan-ftp-mock
 - winsatan/winsatan-backdoor-ftp-login

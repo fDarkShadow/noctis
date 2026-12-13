@@ -2008,6 +2008,7 @@ group "default" {
     "php-17082-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
+    "php-apc-info-mock",
     "php-bible-search-mock",
     "php-booking-calendar-5045-mock",
     "php-calendar-mock",
@@ -2299,6 +2300,7 @@ group "default" {
     "rompager-rom0-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
+    "roxen-counter-mock",
     "rpi-cam-control-mock",
     "rsa-authentication-agent-1118-mock",
     "rstatd-mock",
@@ -2405,6 +2407,7 @@ group "default" {
     "siestta-mock",
     "silex-usb-telnet-mock",
     "silex-usb-web-mock",
+    "silverstream-dirlisting-mock",
     "silverstream-meta-tables-mock",
     "silverstripe-5062-mock",
     "silverstripe-dev-build-mock",
@@ -2750,6 +2753,7 @@ group "default" {
     "ubiquiti-unifi-video-default-mock",
     "uebimiau-install-stage-lfi-mock",
     "uebimiau-mock",
+    "uebimiau-session-listing-mock",
     "uhttp-traversal-mock",
     "ultra-protect-mock",
     "ultraseek-mock",
@@ -2835,6 +2839,7 @@ group "default" {
     "vtls-virtua-mock",
     "vwebserver-mock",
     "vxworks-wdb-mock",
+    "w-agora-fm-file-traversal-mock",
     "w-agora-mock",
     "w-cms-p-parameter-xss-mock",
     "w-cms-userfunctions-mock",
@@ -2941,6 +2946,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "winmail-server-mock",
     "winsatan-ftp-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
@@ -21212,6 +21218,15 @@ target "php-address-book-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-apc-info-mock" {
+  name       = "php-apc-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-apc-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-apc-info-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-bible-search-mock" {
   name       = "php-bible-search-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23814,6 +23829,15 @@ target "roundcube-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "roxen-counter-mock" {
+  name       = "roxen-counter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/roxen-counter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/roxen-counter-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "rpi-cam-control-mock" {
   name       = "rpi-cam-control-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24757,6 +24781,15 @@ target "silex-usb-web-mock" {
   context    = "../docker/silex-usb-web-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/silex-usb-web-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "silverstream-dirlisting-mock" {
+  name       = "silverstream-dirlisting-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/silverstream-dirlisting-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/silverstream-dirlisting-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27847,6 +27880,15 @@ target "uebimiau-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "uebimiau-session-listing-mock" {
+  name       = "uebimiau-session-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uebimiau-session-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uebimiau-session-listing-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uhttp-traversal-mock" {
   name       = "uhttp-traversal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -28603,6 +28645,15 @@ target "vxworks-wdb-mock" {
   context    = "../docker/vxworks-wdb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vxworks-wdb-mock:${variant}"]
+}
+
+target "w-agora-fm-file-traversal-mock" {
+  name       = "w-agora-fm-file-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/w-agora-fm-file-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/w-agora-fm-file-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "w-agora-mock" {
@@ -29555,6 +29606,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "winmail-server-mock" {
+  name       = "winmail-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winmail-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winmail-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
