@@ -1103,6 +1103,7 @@ group "default" {
     "iis-index-allocation-mock",
     "iis-tilde-mock",
     "iis-welcome-page-mock",
+    "iis5-sample-servervariables-mock",
     "ike-aggressive-mock",
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
@@ -13082,6 +13083,15 @@ target "iis-welcome-page-mock" {
   context    = "../docker/iis-welcome-page-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/iis-welcome-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "iis5-sample-servervariables-mock" {
+  name       = "iis5-sample-servervariables-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/iis5-sample-servervariables-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/iis5-sample-servervariables-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
