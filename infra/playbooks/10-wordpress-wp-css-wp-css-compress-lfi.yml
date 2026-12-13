@@ -1,0 +1,10 @@
+---
+- name: "wp-css-compress-lfi — WordPress WP CSS wp-css-compress.php f parameter local file inclusion"
+  hosts: wp_css_compress_lfi
+  gather_facts: false
+  vars:
+    cve_id: "wp-css-compress-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-wp-css/wp-css-compress-lfi.yaml"
+  roles:
+    - common_docker

@@ -339,12 +339,14 @@ group "default" {
     "checkpoint-mock",
     "checkpoint-securemote-mock",
     "cherokee-3902-mock",
+    "cherokee-40831-mock",
     "chipmunk-board-mock",
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
     "chyrp-2743-mock",
     "chyrp-2744-mock",
     "chyrp-mock",
+    "cilem-haber-mock",
     "cis-manager-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
@@ -798,6 +800,7 @@ group "default" {
     "fitnesse-mock",
     "fiyo-cms-4032-mock",
     "flashcard-mock",
+    "flashchat-topcmm-mock",
     "flashlight-mock",
     "flatchat-mock",
     "flexwatch-mock",
@@ -2803,6 +2806,7 @@ group "default" {
     "wp-count-per-day-mock",
     "wp-count-per-day-notes-mock",
     "wp-cp-multiview-calendar-mock",
+    "wp-css-compress-lfi-mock",
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
@@ -6018,6 +6022,15 @@ target "cherokee-3902-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cherokee-40831-mock" {
+  name       = "cherokee-40831-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cherokee-40831-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cherokee-40831-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "chipmunk-board-mock" {
   name       = "chipmunk-board-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6069,6 +6082,15 @@ target "chyrp-mock" {
   context    = "../docker/chyrp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chyrp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cilem-haber-mock" {
+  name       = "cilem-haber-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cilem-haber-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cilem-haber-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10131,6 +10153,15 @@ target "flashcard-mock" {
   context    = "../docker/flashcard-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flashcard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flashchat-topcmm-mock" {
+  name       = "flashchat-topcmm-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flashchat-topcmm-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flashchat-topcmm-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28068,6 +28099,15 @@ target "wp-cp-multiview-calendar-mock" {
   context    = "../docker/wp-cp-multiview-calendar-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-cp-multiview-calendar-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-css-compress-lfi-mock" {
+  name       = "wp-css-compress-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-css-compress-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-css-compress-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

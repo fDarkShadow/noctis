@@ -1058,6 +1058,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cherokee-3902-mock
 - cherokee/CVE-2009-3902
 
+## cherokee-40831-mock
+- cherokee/cherokee-backslash-traversal
+
 ## chipmunk-board-mock
 - chipmunk-board/CVE-2005-3514
 
@@ -1075,6 +1078,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chyrp-mock
 - chyrp/CVE-2011-2780
+
+## cilem-haber-mock
+- cilem-haber/cilem-haber-database-disclosure
 
 ## cis-manager-mock
 - cis-manager/CVE-2014-2847
@@ -2495,6 +2501,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flashcard-mock
 - flashcard/CVE-2010-1872
+
+## flashchat-topcmm-mock
+- flash-chat/flash-chat-error-page-xss
 
 ## flashlight-mock
 - flashlight/CVE-2009-4204
@@ -8684,6 +8693,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586
+
+## wp-css-compress-lfi-mock
+- wordpress-wp-css/wp-css-compress-lfi
 
 ## wp-custom-pages-mock
 - wordpress/CVE-2011-1669
