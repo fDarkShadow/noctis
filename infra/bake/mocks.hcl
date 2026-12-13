@@ -1194,6 +1194,7 @@ group "default" {
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-xshop-mock",
+    "joomla-yjcontactus-view-lfi-mock",
     "joomla-youtube-gallery-mock",
     "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
@@ -13600,6 +13601,15 @@ target "joomla-xshop-mock" {
   context    = "../docker/joomla-xshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-xshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-yjcontactus-view-lfi-mock" {
+  name       = "joomla-yjcontactus-view-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-yjcontactus-view-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-yjcontactus-view-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
