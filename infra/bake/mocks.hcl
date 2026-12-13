@@ -2597,6 +2597,7 @@ group "default" {
     "zabbix-4498-mock",
     "zabbix-locales-mock",
     "zabbix-mock",
+    "zabbix-popup-bitem-sqli-mock",
     "zavio-mock",
     "zen-cart-mock",
     "zen-load-balancer-config-mock",
@@ -25870,6 +25871,15 @@ target "zabbix-mock" {
   context    = "../docker/zabbix-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zabbix-popup-bitem-sqli-mock" {
+  name       = "zabbix-popup-bitem-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zabbix-popup-bitem-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zabbix-popup-bitem-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
