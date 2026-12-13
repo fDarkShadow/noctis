@@ -1,0 +1,10 @@
+---
+- name: "serva32-backslash-traversal — Serva32 web server backslash directory traversal"
+  hosts: serva32_backslash_traversal
+  gather_facts: false
+  vars:
+    cve_id: "serva32-backslash-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/serva32/serva32-backslash-traversal.yaml"
+  roles:
+    - common_docker

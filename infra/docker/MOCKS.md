@@ -4446,6 +4446,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## notftp-mock
 - notftp/CVE-2009-1407
 
+## noticeboardpro-version-mock
+- noticeboardpro/noticeboardpro-1-0-vulnerable-release
+
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
 
@@ -5127,6 +5130,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## php-script-directory-mock
 - php-script-directory/php-script-directory-showcats-sbcat-id-sqli
+
+## php-support-tickets-page-mock
+- php-support-tickets/php-support-tickets-page-code-injection
 
 ## php-version-mock
 - php/CVE-2004-0594
@@ -5950,6 +5956,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serendipity-research-sqli-mock
 - serendipity-research/research-display-sqli
 
+## serva32-traversal-mock
+- serva32/serva32-backslash-traversal
+
 ## servicenow-fileread-mock
 - servicenow/CVE-2024-5217
 
@@ -6258,6 +6267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sophos-web-appliance-mock
 - sophos-web-appliance/CVE-2013-2641
 - sophos-web-appliance/CVE-2013-4983
+
+## sourcebans-xajax-mock
+- sourcebans/xajax-refreshserver-sqli
 
 ## sp-client-document-manager-mock
 - wordpress/sp-client-document-manager-email-vendor-xss
@@ -7505,6 +7517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-count-per-day-mock
 - wordpress/count-per-day-ajax-vulnerable-release
+
+## wp-count-per-day-notes-mock
+- wordpress/count-per-day-notes-month-sqli
 
 ## wp-cp-multiview-calendar-mock
 - wordpress/CVE-2014-8586

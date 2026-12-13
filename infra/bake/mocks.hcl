@@ -1430,6 +1430,7 @@ group "default" {
     "nostromo-0751-mock",
     "nostromo-16278-mock",
     "notftp-mock",
+    "noticeboardpro-version-mock",
     "novell-file-reporter-mock",
     "novell-groupwise-0341-mock",
     "novell-groupwise-0410-mock",
@@ -1650,6 +1651,7 @@ group "default" {
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
     "php-script-directory-mock",
+    "php-support-tickets-page-mock",
     "php-version-mock",
     "phpaacms-mock",
     "phpads-ads-dat-mock",
@@ -1909,6 +1911,7 @@ group "default" {
     "serendipity-2762-mock",
     "serendipity-mock",
     "serendipity-research-sqli-mock",
+    "serva32-traversal-mock",
     "servicenow-fileread-mock",
     "servicenow-ssti-mock",
     "servision-mock",
@@ -2009,6 +2012,7 @@ group "default" {
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
     "sophos-web-appliance-mock",
+    "sourcebans-xajax-mock",
     "sp-client-document-manager-mock",
     "spamass-milter-mock",
     "spark-mock",
@@ -2411,6 +2415,7 @@ group "default" {
     "wp-contus-video-gallery-mock",
     "wp-conversionninja-4017-mock",
     "wp-count-per-day-mock",
+    "wp-count-per-day-notes-mock",
     "wp-cp-multiview-calendar-mock",
     "wp-custom-pages-mock",
     "wp-download-shortcode-mock",
@@ -15340,6 +15345,15 @@ target "notftp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "noticeboardpro-version-mock" {
+  name       = "noticeboardpro-version-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/noticeboardpro-version-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/noticeboardpro-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "novell-file-reporter-mock" {
   name       = "novell-file-reporter-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17310,6 +17324,15 @@ target "php-script-directory-mock" {
   context    = "../docker/php-script-directory-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-script-directory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-support-tickets-page-mock" {
+  name       = "php-support-tickets-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-support-tickets-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-support-tickets-page-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19625,6 +19648,15 @@ target "serendipity-research-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "serva32-traversal-mock" {
+  name       = "serva32-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/serva32-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/serva32-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "servicenow-fileread-mock" {
   name       = "servicenow-fileread-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20514,6 +20546,15 @@ target "sophos-web-appliance-mock" {
   context    = "../docker/sophos-web-appliance-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-web-appliance-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sourcebans-xajax-mock" {
+  name       = "sourcebans-xajax-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sourcebans-xajax-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sourcebans-xajax-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24114,6 +24155,15 @@ target "wp-count-per-day-mock" {
   context    = "../docker/wp-count-per-day-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-count-per-day-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-count-per-day-notes-mock" {
+  name       = "wp-count-per-day-notes-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-count-per-day-notes-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-count-per-day-notes-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
