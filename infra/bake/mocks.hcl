@@ -1010,6 +1010,7 @@ group "default" {
     "intramaps-application-xss-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
+    "invision-top-site-list-offset-sqli-mock",
     "invohost-mock",
     "ion-p-mock",
     "ioserver-4680-mock",
@@ -11866,6 +11867,15 @@ target "invision-power-board-mock" {
   context    = "../docker/invision-power-board-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/invision-power-board-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "invision-top-site-list-offset-sqli-mock" {
+  name       = "invision-top-site-list-offset-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invision-top-site-list-offset-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invision-top-site-list-offset-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
