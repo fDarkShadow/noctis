@@ -1706,6 +1706,7 @@ group "default" {
     "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
+    "oracle-one-hour-install-mock",
     "oracle-opera-mock",
     "oracle-reports-3152-mock",
     "oracle-reports-3153-mock",
@@ -18106,6 +18107,15 @@ target "oracle-oam-mock" {
   context    = "../docker/oracle-oam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-oam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-one-hour-install-mock" {
+  name       = "oracle-one-hour-install-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-one-hour-install-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-one-hour-install-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
