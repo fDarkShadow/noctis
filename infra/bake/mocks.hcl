@@ -2847,6 +2847,7 @@ group "default" {
     "wing-ftp-mock",
     "winsatan-ftp-mock",
     "wisegiga-nas-mock",
+    "wiser-sip-backup-mock",
     "wodwebserver-mock",
     "woltlab-hilfsmittel-sqli-mock",
     "woltlab-info-db-mock",
@@ -28611,6 +28612,15 @@ target "wisegiga-nas-mock" {
   context    = "../docker/wisegiga-nas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wisegiga-nas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wiser-sip-backup-mock" {
+  name       = "wiser-sip-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wiser-sip-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wiser-sip-backup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

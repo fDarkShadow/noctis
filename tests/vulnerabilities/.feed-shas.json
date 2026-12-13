@@ -3068,6 +3068,7 @@
   "wing-ftp/CVE-2015-4107.yaml": "42608cf2033297f31d7fade780b125692aa380aef59cca3e9de6b4e83dfe2177",
   "winsatan/winsatan-backdoor-ftp-login.yaml": "60407c40bc1200b93369b9f2fb051b37e9762563d4c68d3c7903293ce901b465",
   "wisegiga-nas/wisegiga-nas-default-guest-login.yaml": "d0e09a3917a1020426792d44e3b8b006d37a5c1b71de55f037d86c5154357032",
+  "wiser-sip/wiser-sip-backup-disclosure.yaml": "49b22f4c0c03c1605f34d36770ae577f9d694fca4243feb95493b61075b59c47",
   "wodwebserver/wodwebserver-dir-traversal.yaml": "9e87358525dfebfb5ed200dafa1621793f2f89b350d09186f4b40bb6f8b12517",
   "woltlab-burning-board/hilfsmittel-katid-sqli.yaml": "3c1d11c1fa2d6955bd60691bdf63e69bf0ed5f600a531b7bdb0fa9ed9da156b8",
   "woltlab-burning-board/info-db-fileid-sqli.yaml": "f710bfa4ee6ce4446215115adb6df147d5e97c598fe6391fda0e9207416e7642",
