@@ -1,0 +1,89 @@
+# Beward IP cameras — unauthenticated live image (and RTSP stream) disclosure
+#
+# Beward IP cameras serve their live JPEG snapshot at /cgi-bin/view/image to anyone, without any login; the same
+# camera also exposes its RTSP stream unauthenticated.
+#
+# Detection (QoD 70, read-only): GET /cgi-bin/view/image must return a 200 reply whose Content-Type is image/jpeg and
+# that does not say "Your client does not have permission"; a request for a random absent page of the same folder
+# must not return an image (an echo/honeypot server is not reported). The image itself is not stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2019/beward/gb_beward_ip_cameras_unauthenticated_rtsp_stream_disclosure.nasl
+# (GPL-2.0-only). Improvement over the NASL: it needs the Beward CPE detected first; this feed probes the path
+# directly, and adds a control request for an absent page.
+uid: a58978a4-2da9-489b-b6fa-a807d9986f9b
+name: "Beward IP camera unauthenticated image disclosure"
+description: |
+  Beward IP cameras return their live JPEG snapshot at /cgi-bin/view/image without asking for authentication, and the
+  RTSP video stream of the same camera is also open, so anyone who can reach the camera can watch what it sees.
+
+  This check requests /cgi-bin/view/image and reports the camera when the reply is a 200 image/jpeg response that is
+  not an access-denied message, while a request for a random absent page of the same folder does not return an
+  image. The image is not recorded. Nothing is changed on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [beward, ip-camera, unauthenticated-access, rtsp]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2019/beward/gb_beward_ip_cameras_unauthenticated_rtsp_stream_disclosure.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/cgi-bin/view/noctis" + rand_hex(6) }
+
+  - id: init-img
+    action: set_var
+    var_name: img
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: read-image
+    action: http_request
+    method: GET
+    path: "/cgi-bin/view/image"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: img
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "img.status == 200"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ct = |r| if type_of(r.headers) == "map" && type_of(r.headers["content-type"]) == "string" { r.headers["content-type"] } else { "" };
+      let hit = |r| r.status == 200 && stridx(tolower(ct.call(r)), "image/jpeg") >= 0 && !(type_of(r.body) == "string" && stridx(r.body, "Your client does not have permission") >= 0);
+      #{ ok: hit.call(img) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Beward IP camera unauthenticated image disclosure"
+        description: "/cgi-bin/view/image returned a JPEG image without authentication, while a request for a random absent page did not: the live view of the camera is open to anyone."
+        remediation: "Require authentication on the camera web interface and RTSP stream, or do not expose the camera to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Unauthenticated GET /cgi-bin/view/image returned a 200 image/jpeg response (image not stored)"
+      stop: true
