@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sitecom WLM-3500 mock. SCOM_MODE: vuln (the backdoor accounts get /romfile.cfg), patched (backdoor refused),
-open (the configuration is served to anyone -> the random-credential control suppresses)."""
+open (any credentials are accepted -> the random-credential control suppresses)."""
 import base64
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -34,7 +34,7 @@ class Handler(BaseHTTPRequestHandler):
             cred = base64.b64decode(auth.split(" ", 1)[1]).decode("latin-1") if auth.startswith("Basic ") else ""
         except Exception:
             cred = ""
-        if MODE == "open" or (MODE == "vuln" and cred in BACKDOOR):
+        if (MODE == "open" and cred) or (MODE == "vuln" and cred in BACKDOOR):
             return self._send(200, ROMFILE)
         self._send(401, b"Unauthorized", [("WWW-Authenticate", 'Basic realm="ADSL Modem"'), ("Set-Cookie", "SESSIONID=abc123; path=/")])
 
