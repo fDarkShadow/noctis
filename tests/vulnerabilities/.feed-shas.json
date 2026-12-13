@@ -1249,6 +1249,7 @@
   "joomla/joomla-machine-itemid-sqli.yaml": "e4b9b3aa1a409a43294946d65f4aa9b507f09c30d4956bc02cd6f41df105e3c6",
   "joomla/joomla-morfeoshow-idm-sqli.yaml": "e31805dc65c765bb98703eec7ab5ec1144d0f6527c25f8a546ebf634fb86b045",
   "joomla/joomla-multiple-components-sqli.yaml": "71dc8940b36af0eaed102a0eed390b4c2a27c8b8b8806fa9a5700210477be86c",
+  "joomla/joomla-payplans-group-id-sqli.yaml": "63e9913eab2e14c8971bd168ea8e5f9c1947be9b12639a092bb955799cfaa8ce",
   "joomla/joomla-qcontacts-filter-order-sqli.yaml": "94ea4c5b770e5f5296312e881313a3e1c628b9fb21c788729e08ae94a870a448",
   "joomla/joomla-s5clanroster-id-sqli.yaml": "96b18c886d1b72e0be8479e7ba86f80462f28220deb5d815790e92cf88dd4839",
   "joomla/joomla-scriptegrator-cssloader-lfi.yaml": "98d91cd3011ae7660c7d2879e7910ba8a8d65b4e2bdaab21fa3a9e2dcd5b2d28",
