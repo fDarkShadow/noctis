@@ -1340,6 +1340,7 @@ group "default" {
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
+    "nortel-bay-router-telnet-mock",
     "nortel-webadmin-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
@@ -14412,6 +14413,14 @@ target "nordex-nc2-5408-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nordex-nc2-5408-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nortel-bay-router-telnet-mock" {
+  name       = "nortel-bay-router-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-bay-router-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-bay-router-telnet-mock:${variant}"]
 }
 
 target "nortel-webadmin-mock" {
