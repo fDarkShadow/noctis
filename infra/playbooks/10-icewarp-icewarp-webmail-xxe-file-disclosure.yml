@@ -1,0 +1,10 @@
+---
+- name: "icewarp-webmail-xxe-file-disclosure — IceWarp WebMail XXE file disclosure"
+  hosts: icewarp_xxe
+  gather_facts: false
+  vars:
+    cve_id: "icewarp-webmail-xxe-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/icewarp/icewarp-webmail-xxe-file-disclosure.yaml"
+  roles:
+    - common_docker
