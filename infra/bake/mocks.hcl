@@ -729,6 +729,7 @@ group "default" {
     "gosmart-mock",
     "grafana-26148-mock",
     "grafana-mock",
+    "grandstream-gxp-mock",
     "grandstream-telnet-mock",
     "graphite-mock",
     "gravityboardx-mock",
@@ -8860,6 +8861,15 @@ target "grafana-mock" {
   context    = "../docker/grafana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/grafana-mock:${variant}"]
+}
+
+target "grandstream-gxp-mock" {
+  name       = "grandstream-gxp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/grandstream-gxp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/grandstream-gxp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "grandstream-telnet-mock" {
