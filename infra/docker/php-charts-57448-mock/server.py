@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """PHP-Charts 1.0 mock — wizard/url.php GET parameter NAME evaluated as PHP (CVE-2013-10070).
 
-Vuln: a parameter named ${print("<TAG>".(<a>*<b>))} prints the tag and the product
+Vuln: a parameter named ${print(md5(<n>))} prints the MD5 of n
 (the only expression emulated; ${phpinfo()} prints a phpinfo title). Patched: the
 names are ignored. Reflect (PCHARTS_MODE=reflect): honeypot echoing the raw query.
 PCHARTS_DIR = install directory.
 """
+import hashlib
 import os
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -15,7 +16,7 @@ from mocklib import serve  # provided by noctis/py-mock-base
 
 MODE = os.environ.get("PCHARTS_MODE", "patched")
 BASE = os.environ.get("PCHARTS_DIR", "").rstrip("/")
-PRINT_RE = re.compile(r'\$\{print\("([A-Za-z]+)"\.\((\d+)\*(\d+)\)\)\}')
+PRINT_RE = re.compile(r"\$\{print\(md5\((\d+)\)\)\}")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -32,8 +33,8 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "reflect":
             out = q
         elif MODE == "vuln":
-            for tag, a, b in PRINT_RE.findall(q):
-                out += tag + str(int(a) * int(b))
+            for n in PRINT_RE.findall(q):
+                out += hashlib.md5(n.encode()).hexdigest()
             if "${phpinfo()}" in q:
                 out += "<title>phpinfo()</title>"
         self._send(200, "<html><head><title>PHP-Charts Wizard</title></head><body>%s"
