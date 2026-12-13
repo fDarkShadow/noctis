@@ -1,0 +1,10 @@
+---
+- name: "oracle9ias-soapdocs-documentation-exposed — Oracle 9iAS SOAP documentation"
+  hosts: oracle9ias_soapdocs_documentation_exposed
+  gather_facts: false
+  vars:
+    cve_id: "oracle9ias-soapdocs-documentation-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/oracle-9ias/oracle9ias-soapdocs-documentation-exposed.yaml"
+  roles:
+    - common_docker
