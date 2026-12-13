@@ -1,0 +1,10 @@
+---
+- name: "aproxengine-v6-vulnerable-release — AproxEngine V6 vulnerable release"
+  hosts: aproxengine_v6_vulnerable_release
+  gather_facts: false
+  vars:
+    cve_id: "aproxengine-v6-vulnerable-release"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/aproxengine/aproxengine-v6-vulnerable-release.yaml"
+  roles:
+    - common_docker

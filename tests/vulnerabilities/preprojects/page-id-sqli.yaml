@@ -1,0 +1,110 @@
+# PreProjects Pre Studio Business Cards Designer — SQL injection in page.php (id parameter)
+#
+# page.php of the PreProjects "Pre Studio Business Cards Designer" inserts the id parameter into a MySQL query
+# without escaping, so a single quote makes the database answer with its syntax error. BID 50309, no NVD CVE.
+#
+# Detection (QoD 75): index.php must be a 200 page carrying the PreProjects strings (PreProjects.com, page.php or
+# prod_desn.php), then GET <dir>/page.php?id=' must return the MySQL message "You have an error in your SQL
+# syntax". A control request with a valid-looking id (page.php?id=1) must NOT carry it, which rules out pages
+# that always print a database error; an unanswered control withholds the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_PreProjects_50309.nasl (GPL-2.0-only).
+# Improvement over the NVT: the control request with a well-formed id.
+uid: 3f6d8b25-91c4-4a7e-8d03-e5a2b4c97f16
+name: "PreProjects Pre Studio Business Cards Designer page.php id SQL injection"
+description: |
+  Detects the SQL injection in the id parameter of page.php in PreProjects Pre Studio Business Cards Designer.
+
+  The test checks that index.php is a PreProjects page, then requests page.php with id set to a single quote
+  and reports the finding when the reply carries the MySQL syntax error message. A control request with id=1
+  must not carry the message, which rules out pages that always print a database error. Nothing is read from
+  the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [preprojects, php, sqli, mysql, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/50309"
+
+steps:
+  - id: init-base
+    action: set_var
+    var_name: base
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/preprojects", "/studio", "/cards"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: landing
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: base
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/page.php?id=%27"
+    condition: 'base.status == 200 && type_of(base.body) == "string" && (ereg("PreProjects\\.com", base.body) || ereg("page\\.php", base.body) || ereg("prod_desn\\.php", base.body))'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/page.php?id=1"
+    condition: 'inj.status > 0 && type_of(inj.body) == "string" && ereg("You have an error in your SQL syntax", inj.body)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    code: |
+      let m = "You have an error in your SQL syntax";
+      #{ ok: ereg(m, inj.body) && !ereg(m, ctl.body) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "PreProjects Pre Studio Business Cards Designer page.php id SQL injection"
+        description: "A single quote in the id parameter of page.php made the database answer with its SQL syntax error, while id=1 did not: the parameter is inserted into a SQL query without escaping, so an attacker can read or change the database."
+        remediation: "Remove the application or restrict access to a trusted network; cast or escape the id parameter before it reaches the query."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{adir}}/page.php?id=' on port {{port}} returned a MySQL syntax error; id=1 did not"
+      stop: true
