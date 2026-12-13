@@ -312,6 +312,7 @@
   "cisco-ucm/cisco-ucm-pingexecute-rce.yaml": "23877198fc212f656682b001209b8803bf2499bde9e5f72346903a5f3066fe1f",
   "cisco-ucs/cisco-ucs-manager-shellshock.yaml": "ea2074d4a6f4e6ffce05443e5b0488d9c6deeac1f91a40a1b94632c886c99161",
   "cisco-unity-express/CVE-2013-1114.yaml": "5540d7385ee092e1fdb0631459831c463ae3df026b7a93b4e2f46221f77e04cb",
+  "cisco-unity-express/CVE-2013-1120.yaml": "233b32158162780af2ea417b2217e44d237eb2dbeb1d43a8d1984199cba83cb6",
   "cisco-vg248/vg248-telnet-no-password.yaml": "1a536af76c042dea2266aeb3626fb0f28bc2b8258add3679719e56b0bfa21a53",
   "cisco-vpn3000/CVE-2002-1094.yaml": "537f8d2f5b654b037bfe043545cb273dbeed28c960098e8c1f324cab49163438",
   "cisco-vsm/CVE-2013-3429.yaml": "79a9774104b953ed227b3c5bbbae535eab40ae49ddb61e640ff2126328112500",
