@@ -102,6 +102,7 @@ group "default" {
     "apache-solr-8796-mock",
     "apache-tika-mock",
     "apache-tiles-mock",
+    "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
     "apoll-mock",
@@ -449,6 +450,7 @@ group "default" {
     "dlink-dcs-getconfig-mock",
     "dlink-dcs-mock",
     "dlink-dir100-7051-mock",
+    "dlink-dir100-7055-mock",
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
     "dlink-dir645-7389-mock",
@@ -1065,6 +1067,7 @@ group "default" {
     "manageengine-7390-mock",
     "manageengine-8249-mock",
     "manageengine-applications-manager-mock",
+    "manageengine-appmgr-schedule-mock",
     "manageengine-eventlog-5103-mock",
     "manageengine-eventlog-6037-mock",
     "manageengine-eventlog-6038-mock",
@@ -1414,6 +1417,7 @@ group "default" {
     "owncloud-5666-mock",
     "owncloud-graphapi-mock",
     "page-layout-builder-1000141-mock",
+    "pagekit-8069-mock",
     "pagekit-mock",
     "pandora-fms-mock",
     "pandora-mock",
@@ -1656,6 +1660,7 @@ group "default" {
     "rips-scanner-mock",
     "risearch-mock",
     "rockmongo-mock",
+    "rompager-rom0-mock",
     "roundcube-12641-mock",
     "roundcube-mock",
     "rpi-cam-control-mock",
@@ -3224,6 +3229,15 @@ target "apache-tiles-mock" {
   context    = "../docker/apache-tiles-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-tiles-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aphpkb-4212-mock" {
+  name       = "aphpkb-4212-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aphpkb-4212-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aphpkb-4212-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6332,6 +6346,15 @@ target "dlink-dir100-7051-mock" {
   context    = "../docker/dlink-dir100-7051-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dir100-7051-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir100-7055-mock" {
+  name       = "dlink-dir100-7055-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir100-7055-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir100-7055-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11837,6 +11860,15 @@ target "manageengine-applications-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manageengine-appmgr-schedule-mock" {
+  name       = "manageengine-appmgr-schedule-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-appmgr-schedule-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-appmgr-schedule-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "manageengine-eventlog-5103-mock" {
   name       = "manageengine-eventlog-5103-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14958,6 +14990,15 @@ target "page-layout-builder-1000141-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pagekit-8069-mock" {
+  name       = "pagekit-8069-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pagekit-8069-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pagekit-8069-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "pagekit-mock" {
   name       = "pagekit-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17115,6 +17156,15 @@ target "rockmongo-mock" {
   context    = "../docker/rockmongo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rockmongo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "rompager-rom0-mock" {
+  name       = "rompager-rom0-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/rompager-rom0-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/rompager-rom0-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

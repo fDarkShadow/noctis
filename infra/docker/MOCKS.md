@@ -51,6 +51,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acora-cms-mock
 - acora-cms/CVE-2013-4722
 - acora-cms/CVE-2013-4723
+- acora-cms/CVE-2013-4724
 - acora-cms/CVE-2013-4728
 
 ## acti-camera-mock
@@ -316,6 +317,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## apache-tiles-mock
 - apache-tiles/CVE-2009-1275
+
+## aphpkb-4212-mock
+- aphpkb/aphpkb-step5-code-execution
 
 ## aphpkb-mock
 - aphpkb/CVE-2011-1546
@@ -900,6 +904,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-unity-express-mock
 - cisco-unity-express/CVE-2013-1114
+- cisco-unity-express/CVE-2013-1120
 
 ## cisco-vg248-telnet-mock
 - cisco-vg248/vg248-telnet-no-password
@@ -1393,6 +1398,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir100-7051-mock
 - dlink-routers/CVE-2013-7051
+
+## dlink-dir100-7055-mock
+- dlink-routers/CVE-2013-7055
 
 ## dlink-dir100-mock
 - dlink-routers/CVE-2013-7052
@@ -3325,6 +3333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageengine-applications-manager-mock
 - manageengine/CVE-2012-1062
 
+## manageengine-appmgr-schedule-mock
+- manageengine/applications-manager-maintenance-schedule-disclosure
+
 ## manageengine-eventlog-5103-mock
 - manageengine/CVE-2014-5103
 
@@ -4403,6 +4414,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## page-layout-builder-1000141-mock
 - wordpress/CVE-2016-1000141
 
+## pagekit-8069-mock
+- pagekit/CVE-2014-8069
+
 ## pagekit-mock
 - pagekit/CVE-2014-8070
 
@@ -5026,6 +5040,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## qnap-viostor-0142-mock
 - qnap-viostor/CVE-2013-0142
+- qnap-viostor/CVE-2013-0144
 
 ## qnap-viostor-0143-mock
 - qnap-viostor/CVE-2013-0143
@@ -5164,6 +5179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
 
+## rompager-rom0-mock
+- allegro-rompager/rompager-rom-0-config-disclosure
+
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
 
@@ -5284,6 +5302,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - seagull/CVE-2010-3212
 
 ## searchblox-3597-mock
+- searchblox/CVE-2013-3590
 - searchblox/CVE-2013-3597
 
 ## segue-cms-mock
