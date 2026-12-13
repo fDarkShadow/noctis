@@ -131,6 +131,7 @@ group "default" {
     "arris-muhttpd-mock",
     "arsc-mock",
     "articlefr-mock",
+    "articlesetup-mock",
     "artmedic-links-mock",
     "asaancart-mock",
     "asp-dev-xm-forum-1008-mock",
@@ -428,6 +429,7 @@ group "default" {
     "cubecart-3152-mock",
     "cubecart-catid-sqli-mock",
     "cubecart-mock",
+    "cubecart-referer-xss-mock",
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
@@ -3759,6 +3761,15 @@ target "articlefr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "articlesetup-mock" {
+  name       = "articlesetup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/articlesetup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/articlesetup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "artmedic-links-mock" {
   name       = "artmedic-links-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6416,6 +6427,15 @@ target "cubecart-mock" {
   context    = "../docker/cubecart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cubecart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cubecart-referer-xss-mock" {
+  name       = "cubecart-referer-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubecart-referer-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubecart-referer-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
