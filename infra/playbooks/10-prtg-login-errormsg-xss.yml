@@ -1,0 +1,10 @@
+---
+- name: "login-errormsg-xss — PRTG login errormsg XSS"
+  hosts: prtg_xss
+  gather_facts: false
+  vars:
+    cve_id: "login-errormsg-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/prtg/login-errormsg-xss.yaml"
+  roles:
+    - common_docker

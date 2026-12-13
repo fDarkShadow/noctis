@@ -1,0 +1,103 @@
+# PRTG Network Monitor — reflected XSS through the "errormsg" parameter of the login page
+#
+# The public login page of PRTG Network Monitor (8.1.2.1809 and earlier) writes the "errormsg" parameter into the page
+# without encoding, so a script element in the value is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests):
+#   1. GET /public/login.htm?errormsg=<script>alert('noctis-<random>')</script> must answer 200, mention the product
+#      ("PRTG") and carry the script element verbatim.
+#   2. Witness: the same query sent to a random .htm page of the same directory must NOT be reflected, so servers
+#      that echo the query of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_prtg_network_monitor_46029.nasl (GPL-2.0-only), which only compares the
+# detected version. Improvement over the NVT: the flaw is proven with a random token and the echo-server witness,
+# without relying on a version string.
+uid: cbeafd5a-8b70-4378-8ed4-5493c2a56988
+name: "PRTG Network Monitor login page errormsg parameter reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the errormsg parameter of the public login page of PRTG Network
+  Monitor 8.1.2.1809 and earlier.
+
+  The test requests the login page with an errormsg value that is a script element carrying a random token, and
+  reports the vulnerability when the reply is a 200 for a PRTG page containing that element with its angle brackets and
+  quotes unescaped. A second request sends the same query to a random .htm page of the same directory; a server that
+  reflects it as well is only echoing the query and is not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [prtg, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis-" + rand_hex(5);
+      #{ tok: t, w: "noctis" + rand_hex(8), tag: "<script>alert('" + t + "')</script>", q: "errormsg=%3Cscript%3Ealert%28%27" + t + "%27%29%3C/script%3E" }
+    store_as: g
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: [""]
+
+  - id: init-wit
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/public/login.htm?{{g.q}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: xss
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/public/{{g.w}}.htm?{{g.q}}"
+    condition: 'xss.status == 200 && type_of(xss.body) == "string" && stridx(xss.body, g.tag) >= 0 && stridx(xss.body, "PRTG") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: wit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'xss.status == 200 && wit.status > 0'
+    code: |
+      let x = if type_of(xss.body) == "string" { xss.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      #{ ok: stridx(x, g.tag) >= 0 && stridx(x, "PRTG") >= 0 && stridx(w, g.tag) < 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "PRTG Network Monitor login page errormsg parameter reflected XSS"
+        description: "{{dir}}/public/login.htm wrote its errormsg parameter into the page with its markup unescaped (a script element carrying a random token came back verbatim), while the same query sent to a random .htm page was not reflected: an attacker can run script in a visitor's browser through a crafted link."
+        remediation: "Update PRTG Network Monitor to a release that encodes the errormsg parameter of login.htm."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/public/login.htm?errormsg=<script>alert('noctis-token')</script> on port {{port}} was reflected with its markup unescaped; the same query on a random .htm page was not"
+      stop: true
