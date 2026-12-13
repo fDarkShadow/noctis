@@ -1,0 +1,10 @@
+---
+- name: "coursems-download-file-path-traversal — Course Registration Management System download_file.php path traversal"
+  hosts: coursems_lfi
+  gather_facts: false
+  vars:
+    cve_id: "coursems-download-file-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/coursems/coursems-download-file-path-traversal.yaml"
+  roles:
+    - common_docker
