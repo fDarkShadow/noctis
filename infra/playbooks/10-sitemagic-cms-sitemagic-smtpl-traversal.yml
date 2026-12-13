@@ -1,0 +1,10 @@
+---
+- name: "sitemagic-smtpl-traversal — Sitemagic SMTpl traversal"
+  hosts: sitemagic_smtpl_traversal
+  gather_facts: false
+  vars:
+    cve_id: "sitemagic-smtpl-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sitemagic-cms/sitemagic-smtpl-traversal.yaml"
+  roles:
+    - common_docker
