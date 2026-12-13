@@ -35,6 +35,16 @@ steps:
       #{ ab: "noctis_absent_" + rand_hex(5) }
     store_as: g
 
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {status: 0, body: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
   - id: probe
     action: http_request
     method: POST
