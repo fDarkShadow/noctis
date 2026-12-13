@@ -5728,6 +5728,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ortro-mock
 - ortro/CVE-2009-4519
 
+## osclass-52336-mock
+- osclass/combine-traversal-config-disclosure
+
 ## osclass-mock
 - osclass/CVE-2012-0973
 

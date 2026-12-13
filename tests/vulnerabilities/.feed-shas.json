@@ -2011,6 +2011,7 @@
   "orion/CVE-2009-4493.yaml": "75f7bbe071d6cfcf3c2f29741905adbf028d7685cebca2c2349b6abab8b72cdd",
   "ortro/CVE-2009-4519.yaml": "4207f54e4d010958dddd755c42521176051f4439204e32bef61e8775766f18fb",
   "osclass/CVE-2012-0973.yaml": "a98dd85c34fc678b08113a79896cee7187aeed40e938316b03385b337d949c0c",
+  "osclass/combine-traversal-config-disclosure.yaml": "26bf9b25d73a92ceffeacfe978971005c37f7f9c0afac212b3a88a5139116ef1",
   "oscmax/CVE-2012-1664.yaml": "0bbeaa9ea631e3a5e4f42093c56f8a51c52093504cc2af079c149da7bae09bde",
   "oscommerce/CVE-2003-1219.yaml": "73f69e9bc0e5c2a0e3a7f4ecbdcd84bfe3ea6f7527bfa89e7c2b3376f293e81e",
   "oscommerce/CVE-2004-2021.yaml": "692b599e322d6bb02bcf44bcee9e72ada25ec2047af31e5b65fd61f39b644eb1",

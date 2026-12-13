@@ -1850,6 +1850,7 @@ group "default" {
     "orientdb-default-creds-mock",
     "orion-4493-mock",
     "ortro-mock",
+    "osclass-52336-mock",
     "osclass-mock",
     "oscmax-mock",
     "oscommerce-1219-mock",
@@ -19657,6 +19658,15 @@ target "ortro-mock" {
   context    = "../docker/ortro-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ortro-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "osclass-52336-mock" {
+  name       = "osclass-52336-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osclass-52336-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osclass-52336-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
