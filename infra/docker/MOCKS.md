@@ -363,6 +363,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-tiles-mock
 - apache-tiles/CVE-2009-1275
 
+## apc-nmc-telnet-mock
+- apc-nmc/apc-nmc-telnet-default-credentials
+
 ## aphpkb-4212-mock
 - aphpkb/aphpkb-step5-code-execution
 
@@ -1189,6 +1192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## codethat-shoppingcart-mock
 - codethat-shoppingcart/codethat-shoppingcart-catalog-sqli-xss
+
+## codoforum-hybridauth-mock
+- codoforum/codoforum-hybridauth-install-xss
 
 ## codoforum-mock
 - codoforum/CVE-2014-9261

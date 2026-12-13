@@ -116,6 +116,7 @@ group "default" {
     "apache-solr-8796-mock",
     "apache-tika-mock",
     "apache-tiles-mock",
+    "apc-nmc-telnet-mock",
     "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
@@ -381,6 +382,7 @@ group "default" {
     "cobalt-raq-mock",
     "codesys-mock",
     "codethat-shoppingcart-mock",
+    "codoforum-hybridauth-mock",
     "codoforum-mock",
     "cogent-datahub-mock",
     "cohu-camera-mock",
@@ -3773,6 +3775,15 @@ target "apache-tiles-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "apc-nmc-telnet-mock" {
+  name       = "apc-nmc-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apc-nmc-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apc-nmc-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aphpkb-4212-mock" {
   name       = "aphpkb-4212-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6143,6 +6154,15 @@ target "codethat-shoppingcart-mock" {
   context    = "../docker/codethat-shoppingcart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/codethat-shoppingcart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "codoforum-hybridauth-mock" {
+  name       = "codoforum-hybridauth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/codoforum-hybridauth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/codoforum-hybridauth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
