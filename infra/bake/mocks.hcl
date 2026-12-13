@@ -684,6 +684,7 @@ group "default" {
     "doc-browsable-mock",
     "docebo-mock",
     "docker-api-mock",
+    "docuform-mercury-fstate-mock",
     "docusafe-mock",
     "dokeos-3363-mock",
     "dokeos-mock",
@@ -9409,6 +9410,15 @@ target "docker-api-mock" {
   context    = "../docker/docker-api-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/docker-api-mock:${variant}"]
+}
+
+target "docuform-mercury-fstate-mock" {
+  name       = "docuform-mercury-fstate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docuform-mercury-fstate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docuform-mercury-fstate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "docusafe-mock" {

@@ -2108,6 +2108,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## docker-api-mock
 - general/docker-api-exposed
 
+## docuform-mercury-fstate-mock
+- docuform-mercury/docuform-mercury-f-state-xss
+
 ## docusafe-mock
 - docusafe/CVE-2010-4736
 
