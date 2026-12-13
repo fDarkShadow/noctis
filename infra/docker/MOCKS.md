@@ -562,6 +562,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## basilix-mock
 - basilix/CVE-2001-1045
 
+## basler-ip-camera-mock
+- basler-ip-camera/default-credentials
+
 ## bblog-mock
 - bblog/CVE-2004-1570
 
