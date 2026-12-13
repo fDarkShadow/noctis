@@ -14,6 +14,7 @@
   "acidcat-cms/acidcat-cms-install-database-exposure.yaml": "d993af7a8aa10bc955eff25c01e96946859b1f13e31823e48ff407f6c21a7a9a",
   "acora-cms/CVE-2013-4722.yaml": "4424ca4ff18adb61dc879059d378934ade08cf5740e412f4a39621c4c9149c29",
   "acora-cms/CVE-2013-4723.yaml": "774f2412cec6f90cdb85ae45b3b1552d248e9e8606463376f94b32efabdfdcd3",
+  "acora-cms/CVE-2013-4724.yaml": "2a8d5fc9c90dbdfaab8a2cd2bf540cfab9c291796aa79ff3929257626bce3459",
   "acora-cms/CVE-2013-4728.yaml": "f92fc4cf18d4a2964a57e6ee6b3c4ed0d273b8fed085831ca86e43e09e2ba976",
   "acti/CVE-2017-3184.yaml": "f22195258eb2435818dda8a966a87efb7433c7d69c217473acc604373e27ec4c",
   "actiontec/actiontec-c1000a-telnet-backdoor.yaml": "f25f09f8efd0ba717faf91c89e4687fbd99806c67b45332fdaa96898086bd2a0",
