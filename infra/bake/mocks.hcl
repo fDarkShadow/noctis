@@ -382,6 +382,7 @@ group "default" {
     "clipshare-ugroup-sqli-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
+    "cmscout-ibrowser-mock",
     "cmscout-mock",
     "cmsimple-2392-mock",
     "cmsms-0334-mock",
@@ -6279,6 +6280,15 @@ target "cms-made-simple-mock" {
   context    = "../docker/cms-made-simple-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cms-made-simple-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cmscout-ibrowser-mock" {
+  name       = "cmscout-ibrowser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cmscout-ibrowser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cmscout-ibrowser-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

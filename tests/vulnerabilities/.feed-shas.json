@@ -419,6 +419,7 @@
   "cms-made-simple/CVE-2016-2784.yaml": "c69fcdcbf4de773da792745b15e4aadcca87524619f18eb94b8fbf7acbc12c79",
   "cms-made-simple/cms-made-simple-printing-local-file-inclusion.yaml": "061611ab7d36b6d91475ef0c1cc57b40a4297a18f3193645d2f48e7a7ed55a46",
   "cmscout/CVE-2010-2154.yaml": "f4f18762485a0597a3f5a1f5b1de8310a227b122df77b76ba5aa3abab67f114d",
+  "cmscout/cmscout-ibrowser-lang-lfi.yaml": "464757c5e31e0168d53b6a759ffa728ccfdc10d4fd009abfb5f59d63604fdda4",
   "cmsimple/CVE-2005-2392.yaml": "7c8910fb35d805d656eb8f2f175e4c53ee88b59ae3d1c2aba9a98ac49dff6125",
   "cmsqlite/CVE-2010-2095.yaml": "94d919d59a8c1ed5c76337b6d2c46488e032bb5830320f6b855fdfdd5afd27d4",
   "cmsqlite/CVE-2010-2096.yaml": "5c7d5f6b04e4e52106bcf1c64de8ee7b44c3fcb855979588a6523bfcab21f014",

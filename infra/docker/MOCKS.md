@@ -1192,6 +1192,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cms-made-simple-mock
 - cms-made-simple/CVE-2010-2797
 
+## cmscout-ibrowser-mock
+- cmscout/cmscout-ibrowser-lang-lfi
+
 ## cmscout-mock
 - cmscout/CVE-2010-2154
 
