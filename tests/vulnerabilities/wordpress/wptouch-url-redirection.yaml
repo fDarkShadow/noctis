@@ -1,0 +1,113 @@
+# WPtouch (WordPress plugin) — open redirect through the wptouch_redirect parameter
+#
+# With wptouch_view=normal the plugin sets the wptouch_switch_toggle cookie and answers 302 with a Location taken from
+# the wptouch_redirect parameter, without checking it.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests; the redirect is not followed). For each of the web root,
+# /wordpress, /blog and /wp:
+#   1. Gate: {dir}/wp-content/plugins/wptouch/admin-css/wptouch-admin.css answers 200 and holds wptouch-head-title,
+#      wptouch-pages and wptouch-head-links; otherwise the directory is skipped.
+#   2. Control: GET {dir}/?wptouch_view=normal&other_param=<path> (a parameter the plugin does not read) must NOT
+#      redirect to <path>; an unanswered control withholds the finding.
+#   3. GET {dir}/?wptouch_view=normal&wptouch_redirect=<random path> sent over a raw socket (so every response header
+#      is visible) must answer 302 with a Location header holding that path and a wptouch_switch_toggle=normal cookie.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_wordpress_wptouch_url_redirection_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random path instead of /readme.html, and the unrelated-parameter control.
+uid: b6fa838e-8275-4264-9a44-820a8229f023
+name: "WPtouch wptouch_redirect open redirect"
+description: |
+  Detects the open redirect of the WPtouch WordPress plugin.
+
+  For the web root and the /wordpress, /blog and /wp directories, the test checks that the plugin's admin stylesheet
+  is present, then requests the site with wptouch_view=normal and a wptouch_redirect value made of a random path. The
+  finding is reported when the reply is a 302 whose Location header holds that path and which sets the
+  wptouch_switch_toggle cookie; an unrelated parameter with the same value is sent as a control and must not be
+  redirected to. The test only reads pages and does not follow the redirect.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, wptouch, open-redirect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ p: "/noctis-" + rand_hex(8) + ".html" }
+    store_as: g
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/wordpress", "/blog", "/wp"]
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: {connected: false, banner: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: gate-css
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/wp-content/plugins/wptouch/admin-css/wptouch-admin.css"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: gate
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: 'gate.status == 200 && type_of(gate.body) == "string" && stridx(gate.body, "wptouch-head-title") >= 0 && stridx(gate.body, "wptouch-pages") >= 0 && stridx(gate.body, "wptouch-head-links") >= 0'
+    send: "GET {{dir}}/?wptouch_view=normal&noctis_param={{g.p}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl
+
+  - id: redirect
+    action: tcp_connect
+    port: "{{port}}"
+    condition: 'ctl.connected && type_of(ctl.banner) == "string" && ctl.banner != ""'
+    send: "GET {{dir}}/?wptouch_view=normal&wptouch_redirect={{g.p}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'ctl.connected && type_of(ctl.banner) == "string" && ctl.banner != "" && hit.connected'
+    code: |
+      let b = |r| { if type_of(r.banner) == "string" { r.banner } else { "" } };
+      let redir = |r| { ereg("^HTTP/1\\.[01] 302", b.call(r)) && ereg("(?mi)^Location:[^\\r\\n]*" + g.p, b.call(r)) };
+      let ck = ereg("(?mi)^Set-Cookie: *wptouch_switch_toggle=normal", b.call(hit));
+      #{ ok: redir.call(hit) && ck && !redir.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WPtouch wptouch_redirect open redirect"
+        description: "{{dir}}/?wptouch_view=normal&wptouch_redirect=<path> answered 302 with a Location header holding the supplied path and set the wptouch_switch_toggle cookie, while an unrelated parameter with the same value was not followed: the plugin redirects to a location chosen by the requester."
+        remediation: "Update the WPtouch plugin to a release that validates the wptouch_redirect parameter, or remove the plugin."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/?wptouch_view=normal&wptouch_redirect=<random path> on port {{port}} answered 302 to that path with the wptouch_switch_toggle cookie; an unrelated parameter did not"
+      stop: true
