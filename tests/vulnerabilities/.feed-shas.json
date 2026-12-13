@@ -1474,6 +1474,7 @@
   "linksys/linksys-tmunblock-ttcp-rce.yaml": "3e6088202cfdbe72b3980a308aae0b83b7455efd5cabd9c6311e5b4afe411226",
   "linksys/linksys-wap610n-unauth-root-shell.yaml": "2be259f45b095e7fa7bbba96c3088456d9211b5331f0fbe4352ed9999a2214e6",
   "linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection.yaml": "bd1ba43930697fbce913644db073d21e2b8cee9298e53aa75a9c1163aeb05e7b",
+  "listserv/listserv-showtpl-xss.yaml": "ce9369b24055dc92c5b9986c6b5627e126f3fa3b46daa563396e963d18471cd5",
   "literadius/literadius-locator-sqli.yaml": "872eabea55b84f73d2cc4e79b6d1c6415117d193f58ce31887533c6f99b59898",
   "litespeed/CVE-2010-2333.yaml": "0d743ff466d54f1729b3d0f967033f6fdbe2ebabca6a74ea615cb9e24e80cfb3",
   "littlephpgallery/CVE-2010-4406.yaml": "3b1fc0608eb34dd8dcd7533e8ca7a62ea5b52e15ef9d5c820617ac8b4d06f291",

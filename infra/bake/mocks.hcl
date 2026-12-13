@@ -1346,6 +1346,7 @@ group "default" {
     "linksys-tmunblock-mock",
     "linksys-wap610n-mock",
     "linux-rootkit-nginx-mock",
+    "listserv-showtpl-mock",
     "literadius-mock",
     "litespeed-2333-mock",
     "littlephpgallery-mock",
@@ -15131,6 +15132,15 @@ target "linux-rootkit-nginx-mock" {
   context    = "../docker/linux-rootkit-nginx-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linux-rootkit-nginx-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "listserv-showtpl-mock" {
+  name       = "listserv-showtpl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/listserv-showtpl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/listserv-showtpl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

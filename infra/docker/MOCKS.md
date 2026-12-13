@@ -4179,6 +4179,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## linux-rootkit-nginx-mock
 - linux-rootkit-nginx/linux-rootkit-nginx-iframe-injection
 
+## listserv-showtpl-mock
+- listserv/listserv-showtpl-xss
+
 ## literadius-mock
 - literadius/literadius-locator-sqli
 
