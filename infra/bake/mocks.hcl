@@ -230,6 +230,7 @@ group "default" {
     "belkin-n150-webproc-mock",
     "berta-cms-mock",
     "beward-fileread-mock",
+    "beward-ip-camera-default-credentials-mock",
     "beward-mock",
     "beyondtrust-mock",
     "bigforum-mock",
@@ -5003,6 +5004,15 @@ target "beward-fileread-mock" {
   context    = "../docker/beward-fileread-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/beward-fileread-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "beward-ip-camera-default-credentials-mock" {
+  name       = "beward-ip-camera-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/beward-ip-camera-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/beward-ip-camera-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
