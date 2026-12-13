@@ -1,0 +1,10 @@
+---
+- name: "xplode-module-wrapper-search-xss — Xplode CMS module_wrapper.asp XSS"
+  hosts: xplode_search_xss
+  gather_facts: false
+  vars:
+    cve_id: "xplode-module-wrapper-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/xplode/xplode-module-wrapper-search-xss.yaml"
+  roles:
+    - common_docker

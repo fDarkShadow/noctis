@@ -1,0 +1,10 @@
+---
+- name: "Wili-CMS content_dir local file inclusion"
+  hosts: wili_cms_lfi
+  gather_facts: false
+  vars:
+    cve_id: "wili-cms-lfi-content-dir"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wili-cms/wili-cms-lfi-content-dir.yaml"
+  roles:
+    - common_docker

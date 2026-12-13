@@ -213,6 +213,7 @@ group "default" {
     "blackboard-lc3000-mock",
     "blackboard-newsboard-mock",
     "blackjumbodog-ftp-mock",
+    "blindblog-mock",
     "blob-blog-mock",
     "blogengine-mock",
     "bloggeruniverse-mock",
@@ -579,6 +580,7 @@ group "default" {
     "easy-file-sharing-mock",
     "easycafe-mock",
     "easyio-bacnet-injection-mock",
+    "easysiteedit-lfi-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "eclime-mock",
@@ -2268,6 +2270,7 @@ group "default" {
     "wikiwebhelp-mock",
     "wikkawiki-5586-mock",
     "wikyblog-0754-mock",
+    "wili-cms-4475-mock",
     "wimax-mt711x-mock",
     "wincc-mock",
     "windows-ce-telnet-mock",
@@ -2412,6 +2415,7 @@ group "default" {
     "xoops-celepar-mock",
     "xoops-content-mock",
     "xoops-glossaire-mock",
+    "xplode-search-xss-mock",
     "xrms-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
@@ -4368,6 +4372,15 @@ target "blackjumbodog-ftp-mock" {
   context    = "../docker/blackjumbodog-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blackjumbodog-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blindblog-mock" {
+  name       = "blindblog-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blindblog-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blindblog-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7648,6 +7661,15 @@ target "easyio-bacnet-injection-mock" {
   context    = "../docker/easyio-bacnet-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/easyio-bacnet-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "easysiteedit-lfi-mock" {
+  name       = "easysiteedit-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easysiteedit-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easysiteedit-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22748,6 +22770,15 @@ target "wikyblog-0754-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wili-cms-4475-mock" {
+  name       = "wili-cms-4475-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wili-cms-4475-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wili-cms-4475-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wimax-mt711x-mock" {
   name       = "wimax-mt711x-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24039,6 +24070,15 @@ target "xoops-glossaire-mock" {
   context    = "../docker/xoops-glossaire-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xoops-glossaire-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xplode-search-xss-mock" {
+  name       = "xplode-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xplode-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xplode-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

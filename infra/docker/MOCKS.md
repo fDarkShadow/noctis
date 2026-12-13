@@ -670,6 +670,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
+## blindblog-mock
+- blindblog/blindblog-comment-id-sqli
+
 ## blob-blog-mock
 - blob-blog/CVE-2009-3594
 
@@ -1796,6 +1799,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
+
+## easysiteedit-lfi-mock
+- easysiteedit/sublink-lfi
 
 ## eaton-nsm-54161-mock
 - eaton-network-shutdown-module/eaton-nsm-view-list-code-execution
@@ -7074,6 +7080,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
 
+## wili-cms-4475-mock
+- wili-cms/wili-cms-lfi-content-dir
+
 ## wimax-mt711x-mock
 - wimax-mt711x/wimax-mt711x-multi-wifi-cgi
 
@@ -7512,6 +7521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xoops-glossaire-mock
 - xoops/CVE-2014-3935
+
+## xplode-search-xss-mock
+- xplode/xplode-module-wrapper-search-xss
 
 ## xrms-mock
 - xrms/CVE-2008-3664
