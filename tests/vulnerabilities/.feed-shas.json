@@ -829,6 +829,7 @@
   "elite-bulletin-board/CVE-2012-5874.yaml": "5e571fbebb45dfe693866385eb73d304cf7441d92ba59c13df2d8c612d40067e",
   "elitecms/CVE-2008-4046.yaml": "3c6565d9130bf632ca719acbf1be0637a0228e1157e8473aff7816171193684b",
   "elog/elog-config-file-disclosure.yaml": "cd30c62399da14945923a4b3328512b4dbdc270902e351a5cd4b5facc637d401",
+  "elprolog-monitor/elprolog-monitor-sensorview-xss.yaml": "93f24f9d0ab88a729da4b6bf383028afb74eadec72f0970abe2da900775a58e3",
   "emby/emby-dir-traversal-linux.yaml": "180d1504e81850fdf7b13b2f9fc06f66809412b7f8202ae960c4391c488b878d",
   "emby/emby-swagger-ui-directory-traversal-windows.yaml": "eec10a018c16c60d4494750e2eccb0cc058a6cada76bfc14edbbcc81573d21fd",
   "emc-cta/CVE-2014-0644.yaml": "e359a725c1de69174f8e906475ad581be1ba21b4a76aa941b885675d0c09c860",

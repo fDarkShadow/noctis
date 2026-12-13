@@ -2453,6 +2453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elog-mock
 - elog/elog-config-file-disclosure
 
+## elprolog-sensorview-xss-mock
+- elprolog-monitor/elprolog-monitor-sensorview-xss
+
 ## emby-traversal-mock
 - emby/emby-dir-traversal-linux
 
