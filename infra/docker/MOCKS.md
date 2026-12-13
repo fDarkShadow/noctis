@@ -6227,6 +6227,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## uaepd-mock
 - uaepd-shopping-cart/CVE-2014-1618
 
+## ubiquiti-airos-mock
+- ubiquiti-airos/airos-admin-cgi-command-injection
+
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
 

@@ -1994,6 +1994,7 @@ group "default" {
     "twonky-mock",
     "typo3-mock",
     "uaepd-mock",
+    "ubiquiti-airos-mock",
     "uebimiau-mock",
     "ultraseek-mock",
     "unifi-mock",
@@ -20141,6 +20142,15 @@ target "uaepd-mock" {
   context    = "../docker/uaepd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uaepd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ubiquiti-airos-mock" {
+  name       = "ubiquiti-airos-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ubiquiti-airos-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ubiquiti-airos-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
