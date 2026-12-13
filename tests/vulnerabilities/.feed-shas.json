@@ -2391,6 +2391,7 @@
   "ruby-drb/drb-instance-eval-rce.yaml": "c437d078da2688473d5df4ca79bd4c9870372ff6cb47994ae3582f4525f4051e",
   "ruby-webrick/CVE-2009-4492.yaml": "fd4c1df7763d8a268d49d431d4b0443cdb6faee30a64b7ad5c54e97bfdeeb1f1",
   "ruckus-unleashed/CVE-2019-19843.yaml": "58ef17ec9330beb15b276f137858ab63f79af55ed88328898e2a751b4e1c3694",
+  "ruubikcms/ruubikcms-image-traversal.yaml": "ce7a4965267e068cd5c062c39276df71572a1503c3c02517b6efd7a417228120",
   "s40-cms/search-field-xss.yaml": "cc5fc2c90d34813e147f9bd86161ba0f0a72c53111937366d02938ab50c5a70e",
   "safenet-sas/CVE-2014-5359.yaml": "795852125b2889e71301c6375297288cd8cc1f661e7712cd6db3c16ccfba6b8a",
   "safenet-sentinel/CVE-2007-6483.yaml": "4303d67c922df7d900a9f38a9dba82b661ef48e30a1a13fe715f53dea7dba1a2",
