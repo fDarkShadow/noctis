@@ -1914,6 +1914,7 @@ group "default" {
     "snapstream-pvs-mock",
     "snipegallery-mock",
     "snitz-forums-mock",
+    "snitz-forums-xff-mock",
     "snmp-mock",
     "snmpxdmid-mock",
     "snort-report-mock",
@@ -19594,6 +19595,15 @@ target "snitz-forums-mock" {
   context    = "../docker/snitz-forums-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/snitz-forums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "snitz-forums-xff-mock" {
+  name       = "snitz-forums-xff-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/snitz-forums-xff-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/snitz-forums-xff-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
