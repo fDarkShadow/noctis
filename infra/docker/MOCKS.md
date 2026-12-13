@@ -897,6 +897,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-unity-express-mock
 - cisco-unity-express/CVE-2013-1114
+- cisco-unity-express/CVE-2013-1120
 
 ## cisco-vg248-telnet-mock
 - cisco-vg248/vg248-telnet-no-password
@@ -1390,6 +1391,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dir100-7051-mock
 - dlink-routers/CVE-2013-7051
+
+## dlink-dir100-7055-mock
+- dlink-routers/CVE-2013-7055
 
 ## dlink-dir100-mock
 - dlink-routers/CVE-2013-7052
