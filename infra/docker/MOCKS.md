@@ -1096,6 +1096,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cisco-ddr2200-mock
 - cisco-ddr2200/cisco-ddr2200-multiple-vulnerabilities
 
+## cisco-dpc2420-config-disclosure-mock
+- cisco-dpc2420/cisco-dpc2420-config-disclosure
+
 ## cisco-hyperflex-1497-mock
 - cisco-hyperflex/CVE-2021-1497
 
