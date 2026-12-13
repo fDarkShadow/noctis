@@ -1,0 +1,131 @@
+# APC / APCu INFO page accessible (no CVE)
+#
+# The apc.php script shipped with the APC / APCu PHP extensions (often copied as
+# index.php, apcu.php or apcinfo.php) prints an INFO page with the cache contents,
+# configuration and PHP version to any client when left in the web root.
+#
+# Detection (benign, read-only): for /index.php, /apc.php, /apcu.php and
+# /apcinfo.php under the web root, /apc and /cache, GET must answer 200 with
+# "<title>APC INFO" or "<title>APCu INFO". QoD 75.
+#
+# Improvements over the reference check (sw_apcu_info.nasl):
+#   - A control request (an absent random file name in the same directory) must not
+#     carry the same title, so a responder that serves it on every request is not
+#     reported (fail-closed).
+#   - The page content is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT sw_apcu_info.nasl (GPL-2.0-only).
+uid: fa356afa-1ef0-432b-9679-c3bc329a969c
+name: "APC / APCu INFO page accessible"
+description: |
+  Tests web servers for an APC / APCu INFO page left reachable. The feed requests
+  /index.php, /apc.php, /apcu.php and /apcinfo.php under the web root, /apc and
+  /cache, and reports the server when a reply is a 200 carrying "<title>APC INFO"
+  or "<title>APCu INFO". A control request for an absent random file in the same
+  directory must not carry the title, so a server that answers every request the
+  same way is not reported. The content of the page is not copied into the finding.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [php, apc, apcu, information-disclosure, exposure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  # ── Loop group: every following step runs once per candidate path. ─────────
+  - id: init-page
+    action: set_var
+    var_name: page_r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: t
+      over:
+        - {d: "", f: "/index.php"}
+        - {d: "", f: "/apc.php"}
+        - {d: "", f: "/apcu.php"}
+        - {d: "", f: "/apcinfo.php"}
+        - {d: "/apc", f: "/index.php"}
+        - {d: "/apc", f: "/apc.php"}
+        - {d: "/apc", f: "/apcu.php"}
+        - {d: "/apc", f: "/apcinfo.php"}
+        - {d: "/cache", f: "/index.php"}
+        - {d: "/cache", f: "/apc.php"}
+        - {d: "/cache", f: "/apcu.php"}
+        - {d: "/cache", f: "/apcinfo.php"}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl_r
+    var_value: {status: 0, body: ""}
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: read-page
+    action: http_request
+    method: GET
+    path: "{{t.d}}{{t.f}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: page_r
+
+  - id: page-content
+    action: match
+    source: page_r.body
+    pattern: "<title>APC(u)? INFO"
+    condition: 'page_r.status == 200'
+    on_match:
+      set_vars:
+        hit: true
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{t.d}}/noctis-absent-{{oob_token}}.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    condition: 'hit'
+    store_as: ctrl_r
+
+  - id: control-content
+    action: match
+    source: ctrl_r.body
+    pattern: "<title>APC(u)? INFO"
+    condition: 'hit && ctrl_r.status != 0'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: verdict
+    action: script
+    code: |
+      #{ ok: hit && ctrl_r.status != 0 && !ctrl_hit }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "APC / APCu INFO page accessible"
+        description: "An unauthenticated request for {{t.d}}{{t.f}} returned an APC / APCu INFO page (it carries the title 'APC INFO' or 'APCu INFO'), while a request for an absent file in the same directory did not."
+        remediation: "Remove apc.php (and copies named index.php, apcu.php or apcinfo.php) from the web root, or restrict it to administrator addresses."
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "{{t.d}}{{t.f}} returned HTTP 200 with an APC INFO page title; the control request for an absent file in the same directory returned none (content not copied)"
+      stop: true

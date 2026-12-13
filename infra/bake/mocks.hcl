@@ -2008,6 +2008,7 @@ group "default" {
     "php-17082-mock",
     "php-address-book-2903-mock",
     "php-address-book-mock",
+    "php-apc-info-mock",
     "php-bible-search-mock",
     "php-booking-calendar-5045-mock",
     "php-calendar-mock",
@@ -21213,6 +21214,15 @@ target "php-address-book-mock" {
   context    = "../docker/php-address-book-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-address-book-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-apc-info-mock" {
+  name       = "php-apc-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-apc-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-apc-info-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
