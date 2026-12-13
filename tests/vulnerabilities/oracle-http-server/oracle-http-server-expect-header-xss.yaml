@@ -1,0 +1,88 @@
+# Oracle HTTP Server — Expect request header reflected into the reply (cross-site scripting)
+#
+# Oracle HTTP Server (Apache based) puts the value of an unexpected Expect request header into its reply without
+# escaping it, so a script tag sent in that header comes back in the reply to the page.
+#
+# Detection (QoD 70, read-only): GET /index.html with the request line and headers sent verbatim and
+# "Expect: <script>alert('noctis<random>')</script>"; the reply must be a 200 that carries that exact header line
+# back, as the source checks. A second request carries the same kind of script tag in a different, harmless header
+# (X-Noctis-Probe) and must NOT be reflected, so a server that echoes the whole request back is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_oracle_http_server_xss_header_injection_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: the payload carries a random marker and a control header rules out echo servers.
+uid: 55952443-8071-451c-8575-2649129b7955
+name: "Oracle HTTP Server Expect header reflected cross-site scripting"
+description: |
+  Oracle HTTP Server reflects the value of the Expect request header into its reply without escaping it, which
+  allows cross-site scripting through header injection.
+
+  This check requests /index.html with an Expect header holding a script tag that carries a random marker, and
+  reports the issue when the reply is HTTP 200 and carries that Expect header line back unescaped, while a script
+  tag sent in a different header is not reflected. Nothing is written to the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [oracle, oracle-http-server, xss, header-injection]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_oracle_http_server_xss_header_injection_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      let c = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>", ctl: "<script>alert('" + c + "')</script>" }
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /index.html HTTP/1.1\r\nHost: {{target_host}}\r\nExpect: {{sc.tag}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: probe
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /index.html HTTP/1.1\r\nHost: {{target_host}}\r\nX-Noctis-Probe: {{sc.ctl}}\r\nConnection: close\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let txt = |r| if r.connected && type_of(r.banner) == "string" { r.banner } else { "" };
+      let p = txt.call(probe);
+      let c = txt.call(ctl);
+      let hit = ereg("^HTTP/1\\.[01] 200", p) && stridx(p, "Expect: " + sc.tag) >= 0;
+      #{ ok: hit && ctl.connected && stridx(c, sc.ctl) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Oracle HTTP Server Expect header reflected cross-site scripting"
+        description: "A request with a script tag in its Expect header was answered with HTTP 200 carrying that header back unescaped, while a script tag in another header was not reflected: the Expect header is open to header-injection cross-site scripting."
+        remediation: "Apply the Oracle patch that fixes the handling of the Expect header, or filter the header in front of the server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /index.html with Expect: <script>alert('marker')</script> returned HTTP 200 reflecting the Expect header line unescaped"
+      stop: true

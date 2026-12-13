@@ -1813,6 +1813,7 @@ group "default" {
     "oracle-ats-mock",
     "oracle-ebs-mock",
     "oracle-forms-mock",
+    "oracle-http-server-expect-header-xss-mock",
     "oracle-iplanet-mock",
     "oracle-jsp-mock",
     "oracle-oam-mock",
@@ -19260,6 +19261,15 @@ target "oracle-forms-mock" {
   context    = "../docker/oracle-forms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oracle-forms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oracle-http-server-expect-header-xss-mock" {
+  name       = "oracle-http-server-expect-header-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oracle-http-server-expect-header-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oracle-http-server-expect-header-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

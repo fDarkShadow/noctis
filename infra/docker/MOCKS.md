@@ -5617,6 +5617,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## oracle-forms-mock
 - oracle-forms/CVE-2014-4278
 
+## oracle-http-server-expect-header-xss-mock
+- oracle-http-server/oracle-http-server-expect-header-xss
+
 ## oracle-iplanet-mock
 - oracle-iplanet/CVE-2012-0516
 
