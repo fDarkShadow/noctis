@@ -1314,6 +1314,7 @@ group "default" {
     "netis-backdoor-mock",
     "netis-noauth-mock",
     "netmaster-modem-snmp-mock",
+    "netobserve-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -14179,6 +14180,15 @@ target "netmaster-modem-snmp-mock" {
   context    = "../docker/netmaster-modem-snmp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netmaster-modem-snmp-mock:${variant}"]
+}
+
+target "netobserve-mock" {
+  name       = "netobserve-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netobserve-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netobserve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "netpet-cms-mock" {

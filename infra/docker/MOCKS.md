@@ -4095,6 +4095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netmaster-modem-snmp-mock
 - netmaster-cable-modem/CVE-2014-4862
 
+## netobserve-mock
+- netobserve/netobserve-unauthenticated-file-access
+
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
 
