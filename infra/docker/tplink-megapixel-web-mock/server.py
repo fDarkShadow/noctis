@@ -36,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
             cred = None
         if MODE == "open" or (cred is not None and (MODE == "acceptall" or (MODE == "vuln" and cred == "admin:admin"))):
             return self._send(200, "root.General.Brand.ProdFullName=Wireless N Camera\nroot.Properties.Firmware.Version=1.2.3\n")
-        self._send(401, "Unauthorized", [("WWW-Authenticate", 'Basic realm="IP360"')])
+        self._send(401, "Unauthorized", [("WWW-Authenticate", 'Basic realm="Megapixel Camera"')])
 
     def do_POST(self):
         self._send(404, "Not found")
