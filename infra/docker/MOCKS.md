@@ -2102,6 +2102,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokeos-3363-mock
 - dokeos/CVE-2008-3363
 
+## dokeos-latex-xss-mock
+- dokeos/latex-code-parameter-xss
+
 ## dokeos-mock
 - dokeos/CVE-2013-6341
 

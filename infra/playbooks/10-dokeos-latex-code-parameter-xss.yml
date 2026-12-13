@@ -1,0 +1,10 @@
+---
+- name: "latex-code-parameter-xss — Dokeos latex.php code XSS"
+  hosts: dokeos_xss
+  gather_facts: false
+  vars:
+    cve_id: "latex-code-parameter-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dokeos/latex-code-parameter-xss.yaml"
+  roles:
+    - common_docker
