@@ -4439,6 +4439,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## modx-8992-mock
 - modx/CVE-2014-8992
 
+## modx-browsercheck-path-disclosure-mock
+- modx/modx-browsercheck-path-disclosure
+
 ## modx-mock
 - modx/CVE-2006-5730
 

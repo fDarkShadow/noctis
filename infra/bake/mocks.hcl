@@ -1432,6 +1432,7 @@ group "default" {
     "modula-9003-mock",
     "modx-4883-mock",
     "modx-8992-mock",
+    "modx-browsercheck-path-disclosure-mock",
     "modx-mock",
     "moinmoin-mock",
     "mojolicious-mock",
@@ -15692,6 +15693,15 @@ target "modx-8992-mock" {
   context    = "../docker/modx-8992-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/modx-8992-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "modx-browsercheck-path-disclosure-mock" {
+  name       = "modx-browsercheck-path-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modx-browsercheck-path-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modx-browsercheck-path-disclosure-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
