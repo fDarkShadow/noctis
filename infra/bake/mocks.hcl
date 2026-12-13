@@ -2188,6 +2188,7 @@ group "default" {
     "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
+    "pligg-search-xss-mock",
     "plone-gpg-services-mock",
     "plume-cms-mock",
     "pmwiki-4748-mock",
@@ -2664,6 +2665,7 @@ group "default" {
     "testlink-sqli-mock",
     "textor-listrec-mock",
     "textpattern-4737-mock",
+    "textpattern-q-xss-mock",
     "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
     "thecartpress-mock",
@@ -3245,6 +3247,7 @@ group "default" {
     "zervit-mock",
     "zeus-mock",
     "zeuscart-mock",
+    "zeuscart-post-body-xss-mock",
     "zeuscms-mock",
     "zikula-6168-mock",
     "zikula-mock",
@@ -22861,6 +22864,15 @@ target "pligg-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "pligg-search-xss-mock" {
+  name       = "pligg-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pligg-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pligg-search-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "plone-gpg-services-mock" {
   name       = "plone-gpg-services-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27102,6 +27114,15 @@ target "textpattern-4737-mock" {
   context    = "../docker/textpattern-4737-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/textpattern-4737-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "textpattern-q-xss-mock" {
+  name       = "textpattern-q-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/textpattern-q-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/textpattern-q-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -32318,6 +32339,15 @@ target "zeuscart-mock" {
   context    = "../docker/zeuscart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zeuscart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zeuscart-post-body-xss-mock" {
+  name       = "zeuscart-post-body-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zeuscart-post-body-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zeuscart-post-body-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

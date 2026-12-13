@@ -6762,6 +6762,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - pligg/CVE-2010-2577
 - pligg/CVE-2010-3013
 
+## pligg-search-xss-mock
+- pligg/search-xss
+
 ## plone-gpg-services-mock
 - plone/plone-formgen-gpg-services-command-injection
 
@@ -7023,6 +7026,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raidenhttpd-mock
 - raidenhttpd/directory-traversal
+- raidenhttpd/raidenhttpd-webadmin-version
 
 ## raidsonic-nas-mock
 - raidsonic-ib-nas/raidsonic-nas-timehandler-rce
@@ -8244,6 +8248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## textpattern-4737-mock
 - textpattern/CVE-2014-4737
+
+## textpattern-q-xss-mock
+- textpattern/textpattern-q-parameter-xss
 
 ## tftgallery-adminlangfile-lfi-mock
 - tftgallery/tftgallery-adminlangfile-lfi
@@ -10022,6 +10029,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## zeuscart-mock
 - zeuscart/CVE-2009-4940
 - zeuscart/CVE-2015-2184
+
+## zeuscart-post-body-xss-mock
+- zeuscart/zeuscart-post-body-xss
 
 ## zeuscms-mock
 - zeuscms/CVE-2010-0680
