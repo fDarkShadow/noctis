@@ -1,0 +1,10 @@
+---
+- name: "ultra-protect-login-realm-traversal — Ultra Protect login.cgi realm traversal"
+  hosts: ultra_protect_realm_traversal
+  gather_facts: false
+  vars:
+    cve_id: "ultra-protect-login-realm-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ultra-protect/ultra-protect-login-realm-traversal.yaml"
+  roles:
+    - common_docker

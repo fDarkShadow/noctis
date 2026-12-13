@@ -2535,6 +2535,7 @@
   "ubiquiti-airos/airos-admin-cgi-command-injection.yaml": "2514a3b5575f9319448b184856dda1807e42aecd069132a6fd07f1deb149f233",
   "ubiquiti-unifi-video/ubiquiti-unifi-video-default-credentials.yaml": "f9c17e3538e06fbfa72cc549d2a030a0162fcdb42cc3d616fbe9026dcdd63281",
   "uebimiau/CVE-2009-3199.yaml": "bf28e1d3af2f3713b4268eab5835574738862745864103c9170ddc023adb620e",
+  "ultra-protect/ultra-protect-login-realm-traversal.yaml": "dad989ff58fa8f19f62ab688d5fd180dd9fffdb4d0cb4acd3f9f2f51126236f6",
   "ultraseek/CVE-2004-0050.yaml": "068663b86963c1898befad0b24c7c26801d70aa7cb6de8cea0791508df0680c5",
   "unifi/CVE-2026-34910.yaml": "000cedb522c78c16b36d0f7dde01f1516b1f427e2a3145ec1ddd203fa7045974",
   "uniform-server/CVE-2010-2113.yaml": "0367e7feeb94192690c0e2e385d6275cf14416b84eac7727730913fb28ae0dd3",

@@ -1,0 +1,98 @@
+# Ultra Electronics AEP Ultra Protect login.cgi realm directory traversal (no CVE)
+#
+# /preauth/login.cgi of the Ultra Electronics (AEP) Ultra Protect appliance builds a directory from the realm
+# parameter without filtering it, so a traversal makes the script fail with a Perl error naming the path.
+#
+# Detection (QoD 75, read-only):
+#   1. GET /preauth/login.cgi answers with the stylesheet reference /preauth/styles.css (the product's login page).
+#   2. GET /preauth/login.cgi?realm=../../../../bin/ answers with an "Error" page that shows the failed mkdir and
+#      ": Permission denied at" (the NVT's check), proving the traversal reached the file system.
+#   3. Control: a plain realm value must not produce that error page, so catch-all error servers are not reported.
+# The raw request is sent verbatim (HTTP/1.0) because an HTTP client would normalise the ../ sequence.
+#
+# Ported from OpenVAS/Greenbone NASL 2014/gb_ultra_electronics_aep_ultra_protect_mult_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.804491); improvement: plain-realm control.
+uid: 5a7d2e90-c3f1-4b68-a4e5-0d19b8c6f732
+name: "Ultra Electronics AEP Ultra Protect login.cgi realm directory traversal"
+description: |
+  The pre-authentication login script of the Ultra Electronics (AEP) Ultra Protect appliance uses the realm
+  parameter to build a directory name without filtering path separators, so ../ sequences reach arbitrary
+  locations and the script reports the failure with the path in its error page.
+
+  This check recognises the login page from its stylesheet reference, requests login.cgi with realm=../../../../bin/
+  and reports the flaw when the reply is the error page showing the failed mkdir and "Permission denied at". A plain
+  realm value must not produce that page. The requests only read.
+cves: []
+severity: high
+category: file-read
+confidence_base: 0.30
+tags: [ultra-electronics, aep, ultra-protect, traversal]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=ultra+protect"
+  # OpenVAS/Greenbone NASL 2014/gb_ultra_electronics_aep_ultra_protect_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-trav
+    action: set_var
+    var_name: trav
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: login
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /preauth/login.cgi HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: lg
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(lg.banner) == "string" { lg.banner } else { "" };
+      #{ ok: lg.connected && stridx(b, "/preauth/styles.css") >= 0 }
+    store_as: gt
+
+  - id: traversal
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "gt.ok"
+    send: "GET /preauth/login.cgi?realm=../../../../bin/ HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: trav
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "gt.ok"
+    send: "GET /preauth/login.cgi?realm=noctis HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    store_as: ctl
+
+  - id: check
+    action: script
+    code: |
+      let t = if type_of(trav.banner) == "string" { trav.banner } else { "" };
+      let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      let hit = stridx(t, "<title>Error</title>") >= 0 && stridx(t, ">mkdir") >= 0 && stridx(t, ": Permission denied at") >= 0;
+      let bad = stridx(c, "<title>Error</title>") >= 0 && stridx(c, ">mkdir") >= 0;
+      #{ ok: gt.ok && hit && ctl.connected && !bad }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Ultra Electronics AEP Ultra Protect login.cgi realm directory traversal"
+        description: "login.cgi of the Ultra Protect appliance returned an error page showing a failed mkdir with Permission denied for a traversal in realm, while a plain realm did not."
+        remediation: "Update the Ultra Protect appliance to a release that filters the realm parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /preauth/login.cgi?realm=../../../../bin/ returned an error page naming the failed mkdir"
+      stop: true
