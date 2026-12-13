@@ -1484,6 +1484,7 @@
   "nordex-nc2/CVE-2014-5408.yaml": "1f2037922a453ba66f4176dc2f07c6111e040d4f990a887b256ded4e676e59f4",
   "nortel-annex/nortel-annex-default-password.yaml": "d59c2ce2cf63b240d685166230fdc15c9f9c05d9ba6032dcd461b6edf76e19c4",
   "nortel-bay-router/nortel-bay-router-passwordless-user-telnet.yaml": "0a8bd0408bb2dbf3f45b577e056d82c3321c8c4ea9ec555e603b1cc091ba1420",
+  "nortel-passport/nortel-passport-telnet-default-passwords.yaml": "33a8f819f202fcc0a6574b8bd0b5f9c4ed6732cb592c965b7787abc01b62e15e",
   "nortel-web-management/default-credentials.yaml": "bd12aa0df34bd26443d1b157a45c661b3a87ab042bc9bd89cf59ba8cfebb761a",
   "nortel/nortel-baystack-telnet-default-password.yaml": "80cddc9f2db06b7d70dede17c0fa51b4ef45848b539468b712a1576ce70a3d02",
   "nostromo/CVE-2011-0751.yaml": "0a5182f6ee9c82f7d7c362f1df867e1b0b66dc805d15b02dcc552482293c2a7f",
