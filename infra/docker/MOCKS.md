@@ -6492,6 +6492,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-web-security-mock
 - symantec-web-security/CVE-2007-0563
 
+## syndeocms-scroll-mock
+- syndeocms/syndeocms-scroll-page-xss
+
 ## synology-4656-mock
 - synology/CVE-2015-4656
 
