@@ -821,6 +821,7 @@ group "default" {
     "ibproarcade-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-webmail-mock",
+    "icewarp-xxe-mock",
     "icinga-2179-mock",
     "icingaweb2-24368-mock",
     "icingaweb2-mock",
@@ -970,6 +971,7 @@ group "default" {
     "kimai-mock",
     "kiwix-1032-mock",
     "kloxo-mock",
+    "knowledge-builder-mock",
     "kodak-insite-1427-mock",
     "kodi-mock",
     "koha-9446-mock",
@@ -9694,6 +9696,15 @@ target "icewarp-webmail-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icewarp-xxe-mock" {
+  name       = "icewarp-xxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icewarp-xxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icewarp-xxe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icinga-2179-mock" {
   name       = "icinga-2179-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11015,6 +11026,15 @@ target "kloxo-mock" {
   context    = "../docker/kloxo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kloxo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "knowledge-builder-mock" {
+  name       = "knowledge-builder-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/knowledge-builder-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/knowledge-builder-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

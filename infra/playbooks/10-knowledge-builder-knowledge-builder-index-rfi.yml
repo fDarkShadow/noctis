@@ -1,0 +1,10 @@
+---
+- name: "Knowledge Builder index.php page RFI"
+  hosts: knowledge_builder_index_rfi
+  gather_facts: false
+  vars:
+    cve_id: "knowledge-builder-index-rfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/knowledge-builder/knowledge-builder-index-rfi.yaml"
+  roles:
+    - common_docker

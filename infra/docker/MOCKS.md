@@ -2579,6 +2579,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icewarp-webmail-mock
 - icewarp/webmail-info-disclosure
 
+## icewarp-xxe-mock
+- icewarp/icewarp-webmail-xxe-file-disclosure
+
 ## icinga-2179-mock
 - icinga/CVE-2011-2179
 
@@ -3040,6 +3043,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kloxo-mock
 - kloxo/CVE-2014-125124
+
+## knowledge-builder-mock
+- knowledge-builder/knowledge-builder-index-rfi
 
 ## kodak-insite-1427-mock
 - kodak-insite/CVE-2011-1427
