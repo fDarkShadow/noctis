@@ -2520,6 +2520,7 @@ group "default" {
     "vcms-mock",
     "vdg-security-sense-mock",
     "veeam-mock",
+    "vegadns-axfr-get-mock",
     "verax-nms-1350-mock",
     "verizon-fios-mock",
     "versa-concerto-mock",
@@ -25463,6 +25464,15 @@ target "veeam-mock" {
   context    = "../docker/veeam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/veeam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vegadns-axfr-get-mock" {
+  name       = "vegadns-axfr-get-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vegadns-axfr-get-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vegadns-axfr-get-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

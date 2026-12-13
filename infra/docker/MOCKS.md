@@ -7826,6 +7826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## veeam-mock
 - veeam/CVE-2024-40711
 
+## vegadns-axfr-get-mock
+- vegadns/vegadns-axfr-get-command-injection
+
 ## verax-nms-1350-mock
 - verax-nms/CVE-2013-1350
 
