@@ -4165,6 +4165,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mymsg-mock
 - mymsg/CVE-2009-3528
 
+## mynews-49818-mock
+- mynews/mynews-filemanager-basepath-lfi
+
 ## myphpnuke-mock
 - myphpnuke/CVE-2002-1913
 
@@ -4419,8 +4422,10 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nortel-annex-telnet-mock
 - nortel-annex/nortel-annex-default-password
 
-## nortel-bay-router-telnet-mock
+## nortel-bay-router-manager-mock
 - nortel-bay-router/nortel-bay-router-manager-no-password
+
+## nortel-bay-router-telnet-mock
 - nortel-bay-router/nortel-bay-router-passwordless-user-telnet
 
 ## nortel-baystack-telnet-mock
@@ -4647,6 +4652,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openemr-mock
 - openemr/CVE-2018-1000020
+
+## openengine-website-mock
+- openengine/openengine-website-id-sqli
 
 ## openfire-11688-mock
 - openfire/CVE-2018-11688
@@ -5084,6 +5092,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-inventory-mock
 - php-inventory/CVE-2009-4597
 
+## php-link-directory-sbcat-sqli-mock
+- php-link-directory/php-link-directory-sbcat-id-sql-injection
+
 ## php-microcms-3481-mock
 - php-microcms/CVE-2010-3481
 
@@ -5136,6 +5147,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpbazar-mock
 - phpbazar/CVE-2009-4221
 - phpbazar/CVE-2009-4222
+
+## phpbb-mypage-mock
+- phpbb-mypage/phpbb-mypage-plugin-id-sqli
 
 ## phpcdb-mock
 - phpcdb/CVE-2010-1537
