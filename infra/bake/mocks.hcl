@@ -1651,6 +1651,7 @@ group "default" {
     "netatalk-mock",
     "netautor-mock",
     "netbilling-2732-mock",
+    "netcat-cms-redir-open-redirect-mock",
     "netdecision-1464-mock",
     "netdecision-mock",
     "netdecision-traversal-mock",
@@ -17915,6 +17916,15 @@ target "netbilling-2732-mock" {
   context    = "../docker/netbilling-2732-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netbilling-2732-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netcat-cms-redir-open-redirect-mock" {
+  name       = "netcat-cms-redir-open-redirect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netcat-cms-redir-open-redirect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netcat-cms-redir-open-redirect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

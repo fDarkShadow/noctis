@@ -1,0 +1,10 @@
+---
+- name: "netcat-cms-redir-open-redirect — NetCat CMS redir open redirect"
+  hosts: netcat_cms_redir_open_redirect
+  gather_facts: false
+  vars:
+    cve_id: "netcat-cms-redir-open-redirect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netcat-cms/netcat-cms-redir-open-redirect.yaml"
+  roles:
+    - common_docker

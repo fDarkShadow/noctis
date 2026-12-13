@@ -1,0 +1,110 @@
+# NetCat CMS — open redirect in the redir module
+#
+# The redir module of NetCat CMS redirects the browser to any address given in the site parameter, which lets an
+# attacker send victims to a hostile site through a link on the legitimate host.
+#
+# Detection (QoD 75, read-only): under the web root, /netcat, /netcatcms and /cms, the home page must carry the
+# ">NetCat" marker; then GET /modules/redir/?&site=http://<random>.example.com must answer 302 with a Location
+# header to that address, while the same query on a random module name must not redirect to it (a server that
+# redirects any URL is not reported). The redirect is not followed.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_netcat_cms_mul_vul.nasl (GPL-2.0-only).
+# Improvement over the NASL: the target address carries a random marker and a control request rules out
+# catch-all redirectors.
+uid: 363b43a1-a740-4d71-af66-20a71eb8037c
+name: "NetCat CMS redir module open redirect"
+description: |
+  The redir module of NetCat CMS redirects to any address passed in its site parameter, which allows open
+  redirection to a hostile site.
+
+  This check confirms NetCat CMS from the home page under the web root, /netcat, /netcatcms and /cms, then requests
+  /modules/redir/ with a site parameter holding an address with a random host name. The issue is reported when the
+  reply is a 302 whose Location header is that address, while the same query on a random module name does not
+  redirect to it. The redirect is not followed and nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [netcat, cms, open-redirect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2015/gb_netcat_cms_mul_vul.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let h = "noctis" + rand_hex(6) + ".example.com";
+      #{ target: "http://" + h, ctl: "/modules/noctis" + rand_hex(4) + "/" }
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/netcat", "/netcatcms", "/cms"]
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: "", headers: {}}
+
+  - id: home
+    action: http_request
+    method: GET
+    path: "{{base}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: home
+
+  - id: redir
+    action: http_request
+    method: GET
+    path: "{{base}}/modules/redir/?&site={{sc.target}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "home.status == 200 && type_of(home.body) == \"string\" && stridx(home.body, \">NetCat\") >= 0"
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}?&site={{sc.target}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "resp.status == 302"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let loc = |r| if type_of(r.headers) == "map" && type_of(r.headers["location"]) == "string" { r.headers["location"] } else { "" };
+      let hit = |r| r.status == 302 && stridx(loc.call(r), sc.target) >= 0;
+      #{ ok: home.status == 200 && type_of(home.body) == "string" && stridx(home.body, ">NetCat") >= 0 && hit.call(resp) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "NetCat CMS redir module open redirect"
+        description: "The redir module of NetCat CMS answered 302 with a Location header set to the address given in its site parameter, while the same query on a random module name did not: the module redirects to any address."
+        remediation: "Update NetCat CMS to a release that restricts the redirect target, or disable the redir module."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{base}}/modules/redir/?&site=http://marker.example.com returned 302 with Location pointing to that address"
+      stop: true
