@@ -1,0 +1,80 @@
+# RaidenHTTPD <= 2.0.26 WebAdmin cross-site scripting and local file include (no CVE), version fingerprint
+#
+# RaidenHTTPD 2.0 build 26 and earlier do not sanitise user input in the WebAdmin component, which allows
+# cross-site scripting and local file inclusion. The advisory gives no request that is safe to replay on an
+# unknown install, so the check reads the version the server announces in its Server header (QoD 70, read-only).
+#
+# Detection: GET / must answer with "Server: RaidenHTTPD/<version>" and the version must be <= 2.0.26.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/RaidenHTTPD_35781.nasl (GPL-2.0-only); improvement: the version is
+# compared number by number, not as a string, and only a reply that carries the header is considered.
+uid: ecde8f4a-6dc3-4ff1-8dca-ee39e037a362
+name: "RaidenHTTPD WebAdmin cross-site scripting and local file include (version check)"
+description: |
+  RaidenHTTPD 2.0 build 26 and earlier are affected by cross-site scripting and local file inclusion flaws in the
+  WebAdmin component, caused by missing sanitisation of user supplied input.
+
+  This check requests the web root and reads the Server header. When the header names RaidenHTTPD with a version
+  of 2.0.26 or lower the server is reported. This is a version fingerprint: no exploit request is sent and only the
+  announced version is recorded.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [raidenhttpd, windows, version-check, xss, lfi]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/35781"
+
+steps:
+  - id: init-landing
+    action: set_var
+    var_name: landing
+    var_value: {status: 0, headers: {}}
+
+  - id: landing
+    action: http_request
+    method: GET
+    path: "/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: landing
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let out = #{ ok: false, ver: "" };
+      if landing.status > 0 && type_of(landing.headers) == "map" && "server" in landing.headers {
+        let sv = landing.headers["server"];
+        if type_of(sv) == "string" {
+          let m = eregmatch("^RaidenHTTPD/([0-9]+)\\.([0-9]+)(?:\\.([0-9]+))?", sv);
+          if type_of(m) == "array" && m.len() > 2 {
+            let maj = int(m[1]);
+            let min = int(m[2]);
+            let pat = if m.len() > 3 && m[3] != "" { int(m[3]) } else { 0 };
+            let le = maj < 2 || (maj == 2 && (min < 0 || (min == 0 && pat <= 26)));
+            out = #{ ok: le, ver: m[1] + "." + m[2] + (if m.len() > 3 && m[3] != "" { "." + m[3] } else { "" }) };
+          }
+        }
+      }
+      out
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "RaidenHTTPD WebAdmin cross-site scripting and local file include (version check)"
+        description: "The server announces RaidenHTTPD 2.0.26 or earlier in its Server header; these versions do not sanitise input in the WebAdmin component, which allows cross-site scripting and local file inclusion."
+        remediation: "Upgrade RaidenHTTPD to a release newer than 2.0 build 26, or disable the WebAdmin component."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Server header announces RaidenHTTPD version {{v.ver}}"
+      stop: true
