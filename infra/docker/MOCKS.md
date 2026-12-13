@@ -4910,6 +4910,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## noticeboardpro-version-mock
 - noticeboardpro/noticeboardpro-1-0-vulnerable-release
 
+## novaboard-nova-lang-mock
+- novaboard/novaboard-nova-lang-lfi
+
 ## novell-file-reporter-mock
 - novell-file-reporter/nfragent-file-read
 

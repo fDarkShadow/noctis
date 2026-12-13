@@ -1,0 +1,10 @@
+---
+- name: "novaboard-nova-lang-lfi — NovaBoard nova_lang cookie LFI"
+  hosts: novaboard_nova_lang_lfi
+  gather_facts: false
+  vars:
+    cve_id: "novaboard-nova-lang-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/novaboard/novaboard-nova-lang-lfi.yaml"
+  roles:
+    - common_docker
