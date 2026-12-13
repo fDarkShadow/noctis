@@ -1314,6 +1314,7 @@ group "default" {
     "joomla-ja-t3-framework-file-traversal-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
+    "joomla-jdownloads-xss-mock",
     "joomla-jek2-submit-lfi-mock",
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
@@ -15129,6 +15130,15 @@ target "joomla-jclassifieds-mock" {
   context    = "../docker/joomla-jclassifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jclassifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jdownloads-xss-mock" {
+  name       = "joomla-jdownloads-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jdownloads-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jdownloads-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
