@@ -1432,6 +1432,7 @@ group "default" {
     "navis-webaccess-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
+    "neobill-install-lfi-mock",
     "nessus-mock",
     "net2ftp-mock",
     "netart-car-portal-login-mock",
@@ -1476,6 +1477,7 @@ group "default" {
     "netscaler-19781-mock",
     "netscaler-5777-mock",
     "netscaler-6037-mock",
+    "netscaler-default-credentials-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
     "netsweeper-mock",
@@ -2168,6 +2170,7 @@ group "default" {
     "sunftp-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
+    "supermicro-ipmi-psblock-mock",
     "superset-mock",
     "supportcenter-plus-homepage-xss-mock",
     "surgeldap-mock",
@@ -2314,6 +2317,7 @@ group "default" {
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
     "uebimiau-mock",
+    "ultra-protect-mock",
     "ultraseek-mock",
     "unifi-mock",
     "uniform-server-2113-mock",
@@ -2593,6 +2597,7 @@ group "default" {
     "wp-shop-styling-mock",
     "wp-sicaptcha-5190-mock",
     "wp-simple-ads-manager-mock",
+    "wp-slider-revolution-mock",
     "wp-social-connect-4551-mock",
     "wp-social-invitations-4597-mock",
     "wp-social-login-4576-mock",
@@ -15524,6 +15529,15 @@ target "nec-isp-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "neobill-install-lfi-mock" {
+  name       = "neobill-install-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/neobill-install-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/neobill-install-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nessus-mock" {
   name       = "nessus-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15912,6 +15926,15 @@ target "netscaler-6037-mock" {
   context    = "../docker/netscaler-6037-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscaler-6037-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netscaler-default-credentials-mock" {
+  name       = "netscaler-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscaler-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscaler-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22103,6 +22126,15 @@ target "sunsolve-cd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "supermicro-ipmi-psblock-mock" {
+  name       = "supermicro-ipmi-psblock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/supermicro-ipmi-psblock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/supermicro-ipmi-psblock-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "superset-mock" {
   name       = "superset-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23408,6 +23440,15 @@ target "uebimiau-mock" {
   context    = "../docker/uebimiau-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uebimiau-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ultra-protect-mock" {
+  name       = "ultra-protect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultra-protect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultra-protect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25911,6 +25952,15 @@ target "wp-simple-ads-manager-mock" {
   context    = "../docker/wp-simple-ads-manager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-simple-ads-manager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-slider-revolution-mock" {
+  name       = "wp-slider-revolution-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-slider-revolution-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-slider-revolution-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

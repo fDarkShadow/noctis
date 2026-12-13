@@ -4449,6 +4449,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nec-isp-mock
 - nec-enterprise-server/nec-isp-backdoor-account
 
+## neobill-install-lfi-mock
+- neobill/neobill-install-language-cookie-lfi
+
 ## nessus-mock
 - nessus/CVE-2014-4980
 
@@ -4583,6 +4586,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netscaler-6037-mock
 - netscaler/CVE-2007-6037
+
+## netscaler-default-credentials-mock
+- netscaler/netscaler-default-credentials
 
 ## netscaler-mock
 - netscaler/CVE-2023-4966
@@ -6740,6 +6746,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sunsolve-cd-mock
 - solaris/CVE-2002-0436
 
+## supermicro-ipmi-psblock-mock
+- supermicro-ipmi/plaintext-password-disclosure
+
 ## superset-mock
 - superset/CVE-2023-27524
 
@@ -7199,6 +7208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
+
+## ultra-protect-mock
+- ultra-protect/ultra-protect-login-realm-traversal
 
 ## ultraseek-mock
 - ultraseek/CVE-2004-0050
@@ -8052,6 +8064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-simple-ads-manager-mock
 - wordpress/CVE-2015-2824
+
+## wp-slider-revolution-mock
+- wordpress/wp-slider-revolution-file-download
 
 ## wp-social-connect-4551-mock
 - wp-social-connect/CVE-2014-4551
