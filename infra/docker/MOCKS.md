@@ -9719,6 +9719,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-spider-calendar-xss-mock
 - wordpress-spider-calendar/wordpress-spider-calendar-date-xss
 
+## wordpress-ss-downloads-emailform-xss-mock
+- wordpress/wordpress-ss-downloads-emailform-xss
+
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
 
@@ -10507,6 +10510,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zte-zxv10-mock
 - zte-zxv10/CVE-2014-0329
+
+## ztree-mock
+- ztree/ztree-getnodesforbigdata-xss
 
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce
