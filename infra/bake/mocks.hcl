@@ -348,6 +348,7 @@ group "default" {
     "clipbucket-2102-mock",
     "clipbucket-4187-mock",
     "clipbucket-mock",
+    "clipshare-ugroup-sqli-mock",
     "cms-faethon-mock",
     "cms-made-simple-mock",
     "cmscout-mock",
@@ -870,6 +871,7 @@ group "default" {
     "hosting-controller-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
+    "hp-ip-console-switch-default-credentials-mock",
     "hp-jetadmin-about-mock",
     "hp-jetdirect-snmp-mock",
     "hp-jetdirect-telnet-mock",
@@ -2470,6 +2472,7 @@ group "default" {
     "wordpress-stageshow-mock",
     "wordpress-store-locator-plus-mock",
     "wordpress-themes-xss-mock",
+    "wordpress-toolspack-53366-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-whois-5194-mock",
     "wordpress-wpss-mock",
@@ -2529,6 +2532,7 @@ group "default" {
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-platinum-seo-5918-mock",
+    "wp-property-uploadify-upload-mock",
     "wp-proplayer-mock",
     "wp-recommend-7276-mock",
     "wp-related-posts-exit-popup-mock",
@@ -5764,6 +5768,15 @@ target "clipbucket-mock" {
   context    = "../docker/clipbucket-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clipbucket-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "clipshare-ugroup-sqli-mock" {
+  name       = "clipshare-ugroup-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/clipshare-ugroup-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/clipshare-ugroup-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10443,6 +10456,15 @@ target "hp-data-protector-mock" {
   context    = "../docker/hp-data-protector-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hp-data-protector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hp-ip-console-switch-default-credentials-mock" {
+  name       = "hp-ip-console-switch-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hp-ip-console-switch-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hp-ip-console-switch-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24750,6 +24772,15 @@ target "wordpress-themes-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-toolspack-53366-mock" {
+  name       = "wordpress-toolspack-53366-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-toolspack-53366-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-toolspack-53366-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-twitter-feed-4825-mock" {
   name       = "wordpress-twitter-feed-4825-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25278,6 +25309,15 @@ target "wp-platinum-seo-5918-mock" {
   context    = "../docker/wp-platinum-seo-5918-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-platinum-seo-5918-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-property-uploadify-upload-mock" {
+  name       = "wp-property-uploadify-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-property-uploadify-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-property-uploadify-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

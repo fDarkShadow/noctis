@@ -1089,6 +1089,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - clipbucket/CVE-2012-5849
 - clipbucket/clipbucket-multiple-vulns
 
+## clipshare-ugroup-sqli-mock
+- clipshare/clipshare-ugroup-videos-sqli
+
 ## cms-faethon-mock
 - cms-faethon/CVE-2009-5094
 
@@ -2722,6 +2725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## hp-data-protector-mock
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
+
+## hp-ip-console-switch-default-credentials-mock
+- hp-ip-console-switch/default-credentials
 
 ## hp-jetadmin-about-mock
 - hp-web-jetadmin/hp-web-jetadmin-vulnerable-release
@@ -7681,6 +7687,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
 
+## wordpress-toolspack-53366-mock
+- wordpress/toolspack-backdoor-rce
+
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
 
@@ -7860,6 +7869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-platinum-seo-5918-mock
 - wordpress/CVE-2013-5918
+
+## wp-property-uploadify-upload-mock
+- wordpress/wp-property-uploadify-php-upload
 
 ## wp-proplayer-mock
 - wordpress/proplayer-pp-playlist-id-sqli
