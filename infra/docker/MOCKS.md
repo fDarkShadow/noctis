@@ -4516,6 +4516,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - mediawiki/CVE-2014-9479
 - mediawiki/CVE-2014-9480
 
+## megafilemanager-cimages-traversal-mock
+- megafilemanager/megafilemanager-cimages-traversal
+
 ## megapolis-8381-mock
 - megapolis-portal/CVE-2014-8381
 

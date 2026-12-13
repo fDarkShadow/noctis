@@ -1457,6 +1457,7 @@ group "default" {
     "mediawiki-9276-mock",
     "mediawiki-9477-mock",
     "mediawiki-version-mock",
+    "megafilemanager-cimages-traversal-mock",
     "megapolis-8381-mock",
     "memcached-mock",
     "memcached-tcp-mock",
@@ -16110,6 +16111,15 @@ target "mediawiki-version-mock" {
   context    = "../docker/mediawiki-version-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mediawiki-version-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "megafilemanager-cimages-traversal-mock" {
+  name       = "megafilemanager-cimages-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/megafilemanager-cimages-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/megafilemanager-cimages-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
