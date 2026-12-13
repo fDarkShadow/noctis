@@ -2239,6 +2239,7 @@ group "default" {
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
     "vbulletin-forumrunner-mock",
+    "vbulletin-search-sqli-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
@@ -2441,9 +2442,11 @@ group "default" {
     "wp-google-maps-10692-mock",
     "wp-html5-mp3-9177-mock",
     "wp-instasqueeze-9176-mock",
+    "wp-ip-logger-mock",
     "wp-is-human-mock",
     "wp-keyword-strategy-4537-mock",
     "wp-mailpoet-4725-mock",
+    "wp-medialib-categories-mock",
     "wp-mobile-pack-5337-mock",
     "wp-nmedia-conversation-3577-mock",
     "wp-paypal-converter-mock",
@@ -22588,6 +22591,15 @@ target "vbulletin-forumrunner-mock" {
   tags       = ["noctis/vbulletin-forumrunner-mock:${variant}"]
 }
 
+target "vbulletin-search-sqli-mock" {
+  name       = "vbulletin-search-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-search-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-search-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vbulletin-widget-mock" {
   name       = "vbulletin-widget-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24400,6 +24412,15 @@ target "wp-instasqueeze-9176-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-ip-logger-mock" {
+  name       = "wp-ip-logger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ip-logger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ip-logger-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-is-human-mock" {
   name       = "wp-is-human-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24424,6 +24445,15 @@ target "wp-mailpoet-4725-mock" {
   context    = "../docker/wp-mailpoet-4725-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-mailpoet-4725-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-medialib-categories-mock" {
+  name       = "wp-medialib-categories-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-medialib-categories-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-medialib-categories-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

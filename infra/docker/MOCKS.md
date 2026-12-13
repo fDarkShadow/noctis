@@ -6979,6 +6979,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
 
+## vbulletin-search-sqli-mock
+- vbulletin/search-socialgroup-sqli
+
 ## vbulletin-widget-mock
 - vbulletin/CVE-2020-17496
 
@@ -7596,6 +7599,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-instasqueeze-9176-mock
 - wordpress/CVE-2014-9176
 
+## wp-ip-logger-mock
+- wordpress/ip-logger-map-details-sqli
+
 ## wp-is-human-mock
 - wordpress/is-human-code-injection
 
@@ -7604,6 +7610,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-mailpoet-4725-mock
 - wordpress/CVE-2014-4725
+
+## wp-medialib-categories-mock
+- wordpress/media-library-categories-termid-sqli
 
 ## wp-mobile-pack-5337-mock
 - wordpress/CVE-2014-5337

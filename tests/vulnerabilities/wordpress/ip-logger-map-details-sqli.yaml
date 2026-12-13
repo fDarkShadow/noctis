@@ -1,0 +1,98 @@
+# WordPress IP Logger plugin map-details.php "lat" SQL injection (no CVE)
+#
+# map-details.php of the ip-logger plugin pastes the lat parameter into an SQL query, so a quote breaks the
+# query and the page prints the MySQL error.
+#
+# Detection (QoD 75, nothing is changed), per WordPress location (web root, /wordpress, /blog):
+#   1. Control: GET <dir>/wp-content/plugins/ip-logger/map-details.php?lat=<random number> must answer
+#      without a MySQL error.
+#   2. GET the same page with lat=-1' : "error in your SQL syntax;" (or the mysql_fetch_assoc() warning) in
+#      the reply while the control had none proves the injection. A server that prints the error for every
+#      request fails the control.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_wordpress_ip_logger_plugin_sql_inj_vuln.nasl (GPL-2.0-only);
+# improvement: a no-injection control.
+uid: 4e35a23f-6cde-4cda-a46f-c7b3dabc99bb
+name: "WordPress IP Logger plugin map-details.php lat parameter SQL injection"
+description: |
+  The IP Logger plugin for WordPress builds an SQL query from the lat parameter of map-details.php without
+  escaping it. Under the web root, /wordpress and /blog, this check requests the page with a plain number,
+  then with a single quote, and reports the site when only the second reply carries a MySQL syntax error or
+  a failed mysql_fetch_assoc() warning. The requests change no data.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [wordpress, php, mysql, sqli, error-based, ip-logger]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/49671"
+  # OpenVAS/Greenbone NASL 2011/gb_wordpress_ip_logger_plugin_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ n: "" + rand_int(100000, 999999) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/blog"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/plugins/ip-logger/map-details.php?lat={{g.n}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/plugins/ip-logger/map-details.php?lat=-1%27"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status == 200 && type_of(ctl.body) == "string" && stridx(ctl.body, "error in your SQL syntax;") < 0 && stridx(ctl.body, "mysql_fetch_assoc()") < 0'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let e_inj = stridx(b, "error in your SQL syntax;") >= 0 || stridx(b, "mysql_fetch_assoc()") >= 0;
+      let e_ctl = stridx(c, "error in your SQL syntax;") >= 0 || stridx(c, "mysql_fetch_assoc()") >= 0;
+      #{ ok: inj.status == 200 && e_inj && !e_ctl }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WordPress IP Logger plugin map-details.php SQL injection"
+        description: "A quote in the lat parameter of the IP Logger plugin's map-details.php produced a MySQL error, while a request with a plain number did not: the value reaches an SQL query unescaped."
+        remediation: "Update the IP Logger plugin to a fixed release or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/wp-content/plugins/ip-logger/map-details.php?lat=-1' returned a MySQL error; lat={{g.n}} did not"
+      stop: true
