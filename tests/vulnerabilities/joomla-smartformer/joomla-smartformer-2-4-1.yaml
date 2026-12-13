@@ -1,0 +1,76 @@
+# Joomla SmartFormer component 2.4.1 — arbitrary file (shell) upload, no fixed release
+#
+# The Joomla SmartFormer component 2.4.1 accepts uploaded files without checking their type, which allows
+# an upload of a PHP script. Triggering the flaw means writing a file on the target, so this check only reads the
+# component's public manifest and compares the version.
+#
+# Detection (QoD 70, read-only, version only — an upload proof would write a file on the target): under the web
+# root and /joomla, GET administrator/components/com_smartformer/smartformer_joomla1.5.xml; the reply must be 200,
+# an XML document naming Smart Former, and its <version> must be exactly 2.4.1.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_joo_smf_sh_up.nasl (GPL-2.0-only).
+# Differences from the NASL: the product gate requires the XML declaration and the name together (the NASL's
+# gate uses && between negations), a 200 status is required, the installation directory (taken from the
+# detection KB there) is searched among the root and /joomla.
+uid: 2f6c8b13-7e49-4a05-b1d2-9c3e5a7f0d68
+name: "Joomla SmartFormer component 2.4.1 file upload"
+description: |
+  Version 2.4.1 of the SmartFormer component for Joomla does not restrict the type of the files it accepts, so
+  a remote user can upload a script and run it on the server. No fixed release exists.
+
+  This check does not upload anything. It requests the component's public manifest
+  (administrator/components/com_smartformer/smartformer_joomla1.5.xml) under the web root and /joomla and
+  reports the issue when the 200 reply is an XML document for Smart Former declaring exactly version 2.4.1.
+cves: []
+cvss: 4.3
+severity: medium
+category: rce
+confidence_base: 0.30
+tags: [joomla, smartformer, upload, version-check]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2016/gb_joo_smf_sh_up.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-xml
+    action: set_var
+    var_name: xml
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/joomla"]
+
+  - id: xml
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/administrator/components/com_smartformer/smartformer_joomla1.5.xml"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: xml
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(xml.body) == "string" { xml.body } else { "" };
+      let m = eregmatch("<version>\\s*([0-9]+\\.[0-9]+\\.[0-9]+)\\s*</version>", b);
+      let ver = if type_of(m) == "array" && m.len() > 1 { m[1] } else { "" };
+      let named = ereg("(?i)Smart\\s?Former", b) && stridx(b, "<?xml") >= 0;
+      #{ ok: xml.status == 200 && named && ver == "2.4.1", ver: ver }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Joomla SmartFormer component 2.4.1 file upload"
+        description: "The component manifest at {{dir}}/administrator/components/com_smartformer/smartformer_joomla1.5.xml declares version 2.4.1, which accepts uploaded scripts; no fixed release exists. The upload itself was not tried."
+        remediation: "Remove the SmartFormer component; no fixed release is available."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "smartformer_joomla1.5.xml declares version {{v.ver}}"
+      stop: true
