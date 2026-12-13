@@ -1,0 +1,10 @@
+---
+- name: "kerio-winroute-php-source-disclosure — Kerio WinRoute PHP source disclosure"
+  hosts: kerio_winroute
+  gather_facts: false
+  vars:
+    cve_id: "kerio-winroute-php-source-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/kerio-control/kerio-winroute-php-source-disclosure.yaml"
+  roles:
+    - common_docker

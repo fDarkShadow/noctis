@@ -413,6 +413,7 @@ group "default" {
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
     "cyclope-mock",
+    "dabber-4393-mock",
     "dada-mail-2595-mock",
     "dagger-mock",
     "dahua-13130-mock",
@@ -997,6 +998,7 @@ group "default" {
     "kentico-10068-mock",
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
+    "kerio-winroute-mock",
     "kibana-mock",
     "kilerrat-mock",
     "kimai-mock",
@@ -1121,6 +1123,7 @@ group "default" {
     "manageengine-netflow-mock",
     "manageengine-sdp-2757-mock",
     "manageengine-sdp-domain-mock",
+    "manageengine-sdp-filedownload-mock",
     "manageengine-sdp-fosagent-mock",
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
@@ -1585,6 +1588,7 @@ group "default" {
     "phpmyagenda-mock",
     "phpmydirectory-mock",
     "phpmyfaq-mock",
+    "phpmygallery-conf-mock",
     "phpmyrealty-mock",
     "phpmyrecipes-mock",
     "phpmyspace-mock",
@@ -2049,6 +2053,7 @@ group "default" {
     "transform-fs-2577-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
+    "trendnet-anony-mjpg-mock",
     "trendnet-camera-default-mock",
     "trendnet-print-server-mock",
     "trendnet-tv-ip-ptcmd-mock",
@@ -2110,6 +2115,7 @@ group "default" {
     "vicidial-4468-mock",
     "vicidial-mock",
     "vicon-mock",
+    "videoiq-camera-lfi-mock",
     "videoiq-camera-mock",
     "viewcvs-mock",
     "viewvc-0736-mock",
@@ -6101,6 +6107,15 @@ target "cyclope-mock" {
   context    = "../docker/cyclope-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyclope-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dabber-4393-mock" {
+  name       = "dabber-4393-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dabber-4393-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dabber-4393-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11325,6 +11340,15 @@ target "kerio-control-dologin-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kerio-winroute-mock" {
+  name       = "kerio-winroute-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kerio-winroute-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kerio-winroute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kibana-mock" {
   name       = "kibana-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12431,6 +12455,15 @@ target "manageengine-sdp-domain-mock" {
   context    = "../docker/manageengine-sdp-domain-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/manageengine-sdp-domain-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "manageengine-sdp-filedownload-mock" {
+  name       = "manageengine-sdp-filedownload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manageengine-sdp-filedownload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manageengine-sdp-filedownload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16586,6 +16619,15 @@ target "phpmyfaq-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phpmygallery-conf-mock" {
+  name       = "phpmygallery-conf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmygallery-conf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmygallery-conf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phpmyrealty-mock" {
   name       = "phpmyrealty-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20725,6 +20767,15 @@ target "trendnet-7034-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trendnet-anony-mjpg-mock" {
+  name       = "trendnet-anony-mjpg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-anony-mjpg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-anony-mjpg-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trendnet-camera-default-mock" {
   name       = "trendnet-camera-default-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21268,6 +21319,15 @@ target "vicon-mock" {
   context    = "../docker/vicon-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vicon-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "videoiq-camera-lfi-mock" {
+  name       = "videoiq-camera-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/videoiq-camera-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/videoiq-camera-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

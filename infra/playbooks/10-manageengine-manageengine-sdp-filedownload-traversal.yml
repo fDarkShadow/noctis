@@ -1,0 +1,9 @@
+- name: "manageengine-sdp-filedownload-traversal — ServiceDesk Plus FileDownload.jsp path traversal"
+  hosts: manageengine_sdp_filedownload_traversal
+  gather_facts: false
+  vars:
+    cve_id: "manageengine-sdp-filedownload-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine/manageengine-sdp-filedownload-traversal.yaml"
+  roles:
+    - common_docker

@@ -1288,6 +1288,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cyclope-mock
 - cyclope/CVE-2012-10047
 
+## dabber-4393-mock
+- dabber/dabber-worm-backdoor
+
 ## dada-mail-2595-mock
 - dada-mail/CVE-2005-2595
 
@@ -3123,6 +3126,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kerio-control-dologin-xss-mock
 - kerio-control/kerio-control-dologin-hash-xss
 
+## kerio-winroute-mock
+- kerio-control/kerio-winroute-php-source-disclosure
+
 ## kibana-mock
 - kibana/CVE-2019-7609
 
@@ -3500,6 +3506,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-sdp-domain-mock
 - manageengine/servicedesk-plus-ajaxdomainservlet-user-enumeration
+
+## manageengine-sdp-filedownload-mock
+- manageengine/manageengine-sdp-filedownload-traversal
 
 ## manageengine-sdp-fosagent-mock
 - manageengine/servicedesk-plus-fosagent-file-download
@@ -4936,6 +4945,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyfaq-mock
 - phpmyfaq/CVE-2010-4558
+
+## phpmygallery-conf-mock
+- phpmygallery/phpmygallery-conf-file-disclosure
 
 ## phpmyrealty-mock
 - phpmyrealty/CVE-2008-3861
@@ -6394,6 +6406,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
 
+## trendnet-anony-mjpg-mock
+- trendnet/trendnet-camera-anony-mjpg-auth-bypass
+
 ## trendnet-camera-default-mock
 - trendnet/trendnet-camera-default-credentials
 
@@ -6589,6 +6604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vicon-mock
 - vicon/CVE-2018-14019
+
+## videoiq-camera-lfi-mock
+- videoiq-camera/local-file-inclusion
 
 ## videoiq-camera-mock
 - videoiq-camera/default-credentials
