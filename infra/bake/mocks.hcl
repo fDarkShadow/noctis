@@ -2139,6 +2139,7 @@ group "default" {
     "rails-3224-mock",
     "rails-mock",
     "rainloop-mock",
+    "raja-guestbook-lfi-mock",
     "raritan-poweriq-mock",
     "raritan-poweriq-secret-token-mock",
     "rcblog-mock",
@@ -22177,6 +22178,15 @@ target "rainloop-mock" {
   context    = "../docker/rainloop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rainloop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "raja-guestbook-lfi-mock" {
+  name       = "raja-guestbook-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/raja-guestbook-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/raja-guestbook-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
