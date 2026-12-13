@@ -29,7 +29,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, "<html>%s</html>" % title)
         if p.startswith(DIR + "/index.php/"):
             info = p[len(DIR + "/index.php"):]
-            if MODE != "vuln":
+            if MODE not in ("vuln", "nogate"):
                 info = info.replace("<", "&lt;").replace(">", "&gt;")
             return self._send(200, "<html>%s <a href='%s'>x</a></html>" % (title, info))
         self._send(404, "Not found")
