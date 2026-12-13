@@ -1,0 +1,10 @@
+---
+- name: "Joomla! com_publisher component Itemid SQL injection"
+  hosts: joomla_publisher_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-publisher-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-publisher-sql-injection.yaml"
+  roles:
+    - common_docker
