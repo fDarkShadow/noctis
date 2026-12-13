@@ -13,7 +13,7 @@ from mocklib import serve
 MODE = os.environ.get("T3_MODE", "patched")
 DIR = os.environ.get("T3_DIR", "")
 REAL = "password" if MODE == "vuln" else "S3cret-" + "x" * 8
-CHALLENGES = set()
+CHALLENGES = {}
 
 
 def md5(s):
@@ -36,8 +36,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _form(self):
         ch = "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(32))
-        CHALLENGES.add(ch)
         sid = "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(26))
+        CHALLENGES[ch] = sid
         html = ('<html><body><form action="index.php" method="post"><input type="hidden" name="login_status" value="login">'
                 '<input type="hidden" name="challenge" value="%s"><input name="username"><input name="p_field"></form></body></html>' % ch)
         self._send(200, html, [("Set-Cookie", "be_typo_user=%s; path=/" % sid), ("Set-Cookie", "PHPSESSID=%s; path=/" % sid)])
@@ -55,8 +55,9 @@ class Handler(BaseHTTPRequestHandler):
         ch = (f.get("challenge") or [""])[0]
         ui = (f.get("userident") or [""])[0]
         user = (f.get("username") or [""])[0]
-        ok = ch in CHALLENGES and (MODE == "acceptall" or (user == "admin" and ui == md5("admin:" + md5(REAL) + ":" + ch)))
-        CHALLENGES.discard(ch)
+        cookie = self.headers.get("Cookie") or ""
+        ok = ch in CHALLENGES and ("be_typo_user=" + CHALLENGES.get(ch, "")) in cookie and (MODE == "acceptall" or (user == "admin" and ui == md5("admin:" + md5(REAL) + ":" + ch)))
+        CHALLENGES.pop(ch, None)
         if ok:
             return self._send(302, "", [("Location", "alt_main.php")])
         self._form()
