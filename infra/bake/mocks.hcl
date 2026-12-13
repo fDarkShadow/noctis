@@ -769,6 +769,7 @@ group "default" {
     "edutrac-mock",
     "efront-1003-mock",
     "efront-3660-mock",
+    "efront-crossword-xss-mock",
     "efront-lesson-info-xss-mock",
     "efront-mock",
     "efront-pathinfo-mock",
@@ -1130,6 +1131,7 @@ group "default" {
     "icewarp-webmail-mock",
     "icewarp-xxe-mock",
     "icinga-2179-mock",
+    "icinga-statusmap-mock",
     "icingaweb2-24368-mock",
     "icingaweb2-mock",
     "idealbb-mock",
@@ -1393,6 +1395,7 @@ group "default" {
     "koha-9446-mock",
     "koha-help-lfi-mock",
     "koha-mock",
+    "koha-opac-xss-mock",
     "kolibri-mock",
     "konica-ftp-utility-mock",
     "koobi-cms-mock",
@@ -2016,6 +2019,7 @@ group "default" {
     "paltalk-admin-bot-mock",
     "panasonic-camera-mock",
     "pandora-fms-mock",
+    "pandora-fms-search-xss-mock",
     "pandora-mock",
     "panos-0108-mock",
     "panos-15944-mock",
@@ -10193,6 +10197,15 @@ target "efront-3660-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "efront-crossword-xss-mock" {
+  name       = "efront-crossword-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-crossword-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-crossword-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "efront-lesson-info-xss-mock" {
   name       = "efront-lesson-info-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13428,6 +13441,15 @@ target "icinga-2179-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "icinga-statusmap-mock" {
+  name       = "icinga-statusmap-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/icinga-statusmap-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/icinga-statusmap-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icingaweb2-24368-mock" {
   name       = "icingaweb2-24368-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15774,6 +15796,15 @@ target "koha-mock" {
   context    = "../docker/koha-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koha-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "koha-opac-xss-mock" {
+  name       = "koha-opac-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/koha-opac-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/koha-opac-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21351,6 +21382,15 @@ target "pandora-fms-mock" {
   context    = "../docker/pandora-fms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pandora-fms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pandora-fms-search-xss-mock" {
+  name       = "pandora-fms-search-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pandora-fms-search-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pandora-fms-search-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

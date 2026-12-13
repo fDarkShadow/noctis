@@ -1,0 +1,107 @@
+# Icinga classic UI — statusmap.cgi "layer" parameter reflected XSS (no CVE)
+#
+# Icinga 1.3.0 and earlier print the "layer" parameter of cgi-bin/statusmap.cgi into the page
+# without encoding, so a quote closes the attribute and injects an event handler.
+#
+# Detection (QoD 75), per usual UI location (/icinga/cgi-bin, /cgi-bin/icinga, /icinga-web/cgi-bin, /cgi-bin):
+#   1. statusmap.cgi?layer=' onmouseover="noctis-<token>" answers 200, the page carries an Icinga
+#      marker and contains that text verbatim (quote not encoded).
+#   2. Witness: the same text in an unrelated parameter must NOT be reflected, so servers that echo
+#      any query value are discarded.
+# Read-only: the handler value is a random token, no script is sent; nothing is stored.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_icinga_mult_xss_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.801866, GPL-2.0-only). Improvement over the NASL: a random token,
+# an Icinga page marker and an echo-server witness request.
+uid: 67f6fb5d-24b7-4ca9-a807-f66603e120a5
+name: "Icinga statusmap.cgi layer parameter reflected XSS"
+description: |
+  The classic web interface of Icinga 1.3.0 and earlier inserts the layer parameter of
+  cgi-bin/statusmap.cgi into the page without HTML encoding, which allows reflected cross-site
+  scripting against operators who open a crafted link.
+
+  Under the usual CGI locations (/icinga/cgi-bin, /cgi-bin/icinga, /icinga-web/cgi-bin, /cgi-bin),
+  this check requests statusmap.cgi with layer set to a quote followed by an event attribute
+  holding a random token. It reports the vulnerability when the reply is 200, carries an Icinga
+  marker and contains that text with the quote unescaped. A second request puts the same text in
+  an unrelated parameter; a server that reflects it as well is simply echoing the query and is
+  not reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [icinga, monitoring, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://exchange.icinga.com/"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(5);
+      #{ tok: t,
+         sc: "layer=%27%20onmouseover=%22noctis-" + t + "%22",
+         wit: "nolayer=%27%20onmouseover=%22noctis-" + t + "%22",
+         tag: "' onmouseover=\"noctis-" + t + "\"" }
+    store_as: q
+
+  - id: init-xss
+    action: set_var
+    var_name: xss_resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["/icinga/cgi-bin", "/cgi-bin/icinga", "/icinga-web/cgi-bin", "/cgi-bin"]
+      var: adir
+
+  - id: init-wit
+    action: set_var
+    var_name: wit_resp
+    var_value: {status: 0, body: null}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/statusmap.cgi?{{q.sc}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss_resp
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/statusmap.cgi?{{q.wit}}"
+    condition: 'xss_resp.status == 200 && type_of(xss_resp.body) == "string" && stridx(xss_resp.body, q.tag) >= 0 && stridx(xss_resp.body, "Icinga") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit_resp
+
+  - id: check
+    action: script
+    code: |
+      let x = if type_of(xss_resp.body) == "string" { xss_resp.body } else { "" };
+      let w = if type_of(wit_resp.body) == "string" { wit_resp.body } else { "" };
+      #{ ok: xss_resp.status == 200 && wit_resp.status == 200
+            && stridx(x, "Icinga") >= 0 && stridx(x, q.tag) >= 0 && stridx(w, q.tag) < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Icinga statusmap.cgi layer parameter reflected XSS"
+        description: "The layer parameter of the Icinga classic interface's statusmap.cgi came back in the page with its quote and an injected event attribute intact, while the same markup in an unrelated parameter did not: the value is inserted into the HTML without encoding, so an attacker can run script in an operator's browser by luring them to a crafted link."
+        remediation: "Upgrade Icinga to a release later than 1.3.0 that encodes the layer parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/statusmap.cgi?layer=' onmouseover=\"noctis-token\" came back with the quote and attribute unescaped on an Icinga page; the same text in another parameter was not reflected"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "pandora-fms-estado-agente-search-xss — Pandora FMS agent status search parameter reflected XSS"
+  hosts: pandora_fms_search_xss
+  gather_facts: false
+  vars:
+    cve_id: "pandora-fms-estado-agente-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/pandora-fms/pandora-fms-estado-agente-search-xss.yaml"
+  roles:
+    - common_docker

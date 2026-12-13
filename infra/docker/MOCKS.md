@@ -2369,6 +2369,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## efront-3660-mock
 - efront/CVE-2009-3660
 
+## efront-crossword-xss-mock
+- efront/efront-crossword-submitscore-xss
+
 ## efront-lesson-info-xss-mock
 - efront/efront-lesson-info-xss
 
@@ -3512,6 +3515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## icinga-2179-mock
 - icinga/CVE-2011-2179
 
+## icinga-statusmap-mock
+- icinga/statusmap-layer-xss
+
 ## icingaweb2-24368-mock
 - icingaweb2/CVE-2020-24368
 
@@ -4317,6 +4323,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koha-mock
 - koha/CVE-2011-4715
 - koha/CVE-2014-1922
+
+## koha-opac-xss-mock
+- koha/opac-review-xss
 
 ## kolibri-mock
 - kolibri/CVE-2010-5301
@@ -6227,6 +6236,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pandora-fms-mock
 - pandora-fms/CVE-2010-4278
+
+## pandora-fms-search-xss-mock
+- pandora-fms/pandora-fms-estado-agente-search-xss
 
 ## pandora-mock
 - pandora-fms/CVE-2014-125115
