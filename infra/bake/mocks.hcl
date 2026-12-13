@@ -993,6 +993,7 @@ group "default" {
     "hisilicon-telnet-mock",
     "home-assistant-mock",
     "home-assistant-nopw-mock",
+    "home-folder-ssh-mock",
     "home-ftp-server-mock",
     "homematic-ccu-mock",
     "homeseer-hs2-mock",
@@ -12067,6 +12068,15 @@ target "home-assistant-nopw-mock" {
   context    = "../docker/home-assistant-nopw-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/home-assistant-nopw-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "home-folder-ssh-mock" {
+  name       = "home-folder-ssh-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/home-folder-ssh-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/home-folder-ssh-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

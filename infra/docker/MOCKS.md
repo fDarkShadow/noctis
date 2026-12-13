@@ -3092,6 +3092,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## home-assistant-nopw-mock
 - home-assistant/no-password
 
+## home-folder-ssh-mock
+- general/home-folder-ssh-files-exposed
+
 ## home-ftp-server-mock
 - home-ftp-server/home-ftp-server-retr-traversal
 
