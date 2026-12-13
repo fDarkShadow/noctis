@@ -479,6 +479,7 @@ group "default" {
     "dd-wrt-mock",
     "deepofix-mock",
     "delegate-mock",
+    "dell-drac-default-credentials-mock",
     "dell-equallogic-mock",
     "dell-kvm-default-credentials-mock",
     "dell-laser-mfp-15748-mock",
@@ -514,6 +515,7 @@ group "default" {
     "dlink-dcs-9517-mock",
     "dlink-dcs-getconfig-mock",
     "dlink-dcs-mock",
+    "dlink-dir-session-cgi-mock",
     "dlink-dir100-7051-mock",
     "dlink-dir100-7055-mock",
     "dlink-dir100-mock",
@@ -1080,6 +1082,7 @@ group "default" {
     "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
     "joomla-spider-video-player-mock",
+    "joomla-spidercalendar-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
     "joomla-techfolio-mock",
@@ -2023,6 +2026,7 @@ group "default" {
     "sit-mock",
     "site2nite-boat-classifieds-mock",
     "sitecom-telnet-mock",
+    "sitecom-wlm3500-backdoor-mock",
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
@@ -2430,6 +2434,7 @@ group "default" {
     "whd-26399-mock",
     "whd-28987-mock",
     "whd-mock",
+    "whmcs-dl-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
     "wificam-mock",
@@ -6967,6 +6972,15 @@ target "delegate-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dell-drac-default-credentials-mock" {
+  name       = "dell-drac-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dell-drac-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dell-drac-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dell-equallogic-mock" {
   name       = "dell-equallogic-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7279,6 +7293,15 @@ target "dlink-dcs-mock" {
   context    = "../docker/dlink-dcs-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dcs-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dir-session-cgi-mock" {
+  name       = "dlink-dir-session-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir-session-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir-session-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12340,6 +12363,15 @@ target "joomla-spider-video-player-mock" {
   context    = "../docker/joomla-spider-video-player-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-spider-video-player-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-spidercalendar-mock" {
+  name       = "joomla-spidercalendar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-spidercalendar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-spidercalendar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20773,6 +20805,15 @@ target "sitecom-telnet-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "sitecom-wlm3500-backdoor-mock" {
+  name       = "sitecom-wlm3500-backdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitecom-wlm3500-backdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitecom-wlm3500-backdoor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "sitecore-100004-mock" {
   name       = "sitecore-100004-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24412,6 +24453,15 @@ target "whd-mock" {
   context    = "../docker/whd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/whd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whmcs-dl-mock" {
+  name       = "whmcs-dl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whmcs-dl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whmcs-dl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

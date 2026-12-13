@@ -1,0 +1,10 @@
+---
+- name: "spidercalendar-calendar-id-sqli — Joomla Spider Calendar calendar_id SQL injection"
+  hosts: joomla_spidercalendar
+  gather_facts: false
+  vars:
+    cve_id: "spidercalendar-calendar-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/spidercalendar-calendar-id-sqli.yaml"
+  roles:
+    - common_docker

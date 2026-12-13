@@ -1488,6 +1488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## delegate-mock
 - delegate/CVE-2005-0861
 
+## dell-drac-default-credentials-mock
+- dell-drac/dell-drac-default-credentials
+
 ## dell-equallogic-mock
 - dell-equallogic/CVE-2013-3304
 
@@ -1594,6 +1597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
+
+## dlink-dir-session-cgi-mock
+- dlink-routers/dlink-dir-default-credentials
 
 ## dlink-dir100-7051-mock
 - dlink-routers/CVE-2013-7051
@@ -3374,6 +3380,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-spider-video-player-mock
 - joomla/joomla-spider-video-player-theme-sqli
+
+## joomla-spidercalendar-mock
+- joomla/spidercalendar-calendar-id-sqli
 
 ## joomla-sqli-may17-mock
 - joomla/CVE-2017-8917
@@ -6296,6 +6305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitecom-telnet-mock
 - sitecom/hard-coded-telnet-credentials
 
+## sitecom-wlm3500-backdoor-mock
+- sitecom/wlm3500-backdoor-accounts
+
 ## sitecore-100004-mock
 - sitecore/CVE-2014-100004
 
@@ -7559,6 +7571,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whd-mock
 - whd/CVE-2024-28986
+
+## whmcs-dl-mock
+- whmcs/whmcs-dl-invoice-id-sqli
 
 ## wiccle-web-builder-mock
 - wiccle-web-builder/CVE-2010-3208
