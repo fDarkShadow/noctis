@@ -1,0 +1,10 @@
+---
+- name: "solarwinds-storage-manager-upload-rce — SolarWinds Storage Manager upload code execution"
+  hosts: solarwinds_storage_manager_upload
+  gather_facts: false
+  vars:
+    cve_id: "solarwinds-storage-manager-upload-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/solarwinds-storage-manager/solarwinds-storage-manager-upload-rce.yaml"
+  roles:
+    - common_docker

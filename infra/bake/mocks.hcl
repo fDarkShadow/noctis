@@ -1841,6 +1841,7 @@ group "default" {
     "softbiz-classifieds-mock",
     "solarwinds-fsm-mock",
     "solarwinds-srm-mock",
+    "solarwinds-storage-manager-upload-mock",
     "sollae-mock",
     "sonicwall-aventail-mock",
     "sonicwall-gms-0332-mock",
@@ -18839,6 +18840,15 @@ target "solarwinds-srm-mock" {
   context    = "../docker/solarwinds-srm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/solarwinds-srm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "solarwinds-storage-manager-upload-mock" {
+  name       = "solarwinds-storage-manager-upload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/solarwinds-storage-manager-upload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/solarwinds-storage-manager-upload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
