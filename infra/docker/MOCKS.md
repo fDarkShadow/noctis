@@ -48,6 +48,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## acemanager-mock
 - sierra-wireless-aleos/acemanager-default-password
 
+## achecker-4501-mock
+- achecker/achecker-sqli-xss
+
 ## acidcat-cms-mock
 - acidcat-cms/acidcat-cms-install-database-exposure
 

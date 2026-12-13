@@ -16,6 +16,7 @@ group "default" {
     "acc-tigris-telnet-mock",
     "accellion-fta-mock",
     "acemanager-mock",
+    "achecker-4501-mock",
     "acidcat-cms-mock",
     "acora-cms-4725-mock",
     "acora-cms-mock",
@@ -2622,6 +2623,15 @@ target "acemanager-mock" {
   context    = "../docker/acemanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/acemanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "achecker-4501-mock" {
+  name       = "achecker-4501-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/achecker-4501-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/achecker-4501-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
