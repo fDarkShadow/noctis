@@ -1472,6 +1472,7 @@ group "default" {
     "netscaler-mock",
     "netscaler-saml-mock",
     "netsweeper-mock",
+    "netsynt-crd-telnet-mock",
     "nette-mock",
     "netwave-mock",
     "netwin-webnews-mock",
@@ -15865,6 +15866,15 @@ target "netsweeper-mock" {
   context    = "../docker/netsweeper-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netsweeper-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netsynt-crd-telnet-mock" {
+  name       = "netsynt-crd-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netsynt-crd-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netsynt-crd-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

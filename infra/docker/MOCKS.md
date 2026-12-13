@@ -4572,6 +4572,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
 
+## netsynt-crd-telnet-mock
+- netsynt/crd-telnet-default-password
+
 ## nette-mock
 - nette/CVE-2020-15227
 
