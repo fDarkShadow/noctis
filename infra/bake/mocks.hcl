@@ -1816,6 +1816,7 @@ group "default" {
     "phpads-ads-dat-mock",
     "phpadsnew-0791-mock",
     "phpalbum-mock",
+    "phpauction-admin-mock",
     "phpauctions-sqli-mock",
     "phpbazar-mock",
     "phpbb-mypage-mock",
@@ -19081,6 +19082,15 @@ target "phpalbum-mock" {
   context    = "../docker/phpalbum-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpalbum-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpauction-admin-mock" {
+  name       = "phpauction-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpauction-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpauction-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
