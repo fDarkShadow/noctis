@@ -2645,6 +2645,7 @@
   "wonderdesk/CVE-2012-1788.yaml": "0975318fe28fa3e568fc5472862ba128c8555923003a761a1ca9d4eae7405d9b",
   "wordpress-flash-album-gallery/wordpress-flash-album-gallery-news-file-read.yaml": "053537437f1da9a9e2b37ffe006a1efe1b5840719d930299e83d4be66b3c76c9",
   "wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli.yaml": "a0ea21e1e3aadcb70c510819f240bc1367ae5b144312a054cede32fbdbeb5d60",
+  "wordpress-pretty-link/pretty-link-pretty-bar-xss.yaml": "285c349c0c60c2f70376db6c912bcd467790075407d82743db62ca7a4a20c0a5",
   "wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read.yaml": "8d99c00ce61d66ffb4cdb2ffcfac2b6ae33af7c556b539faca64db5a19e85ef6",
   "wordpress/CVE-2007-6369.yaml": "d83d2f3155ce212b90d06d8cc0185c2499f2871f12f9b4f290a77bcad15fc05e",
   "wordpress/CVE-2009-2122.yaml": "2b1549ee0c81d51f596fe5fb81c73ffaa321db32aef838b0fe07badae3b975e8",

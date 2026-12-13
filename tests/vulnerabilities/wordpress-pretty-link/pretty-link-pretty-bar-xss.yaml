@@ -1,0 +1,101 @@
+# WordPress Pretty Link plugin pretty-bar.php url reflected cross-site scripting
+#
+# pretty-bar.php of the Pretty Link plugin writes the url parameter back into the page without HTML-encoding it.
+#
+# Detection, per candidate install dir (web root, /wordpress, /blog):
+#   QoD 75 - /wp-content/plugins/pretty-link/pretty-bar.php?url=<script>MARK</script> (MARK random per run)
+#   comes back with the tag unencoded on a page that names Pretty Link or WordPress, while the same query on a page
+#   that does not exist is not reflected (excludes echo servers).
+#   No finding when the tag is encoded or dropped.
+#
+# Read-only: two GETs with a random inert marker; nothing is written.
+# Improvement over the source NASL: it matched a fixed alert() payload only; this proves the unencoded reflection with a
+# random marker and a non-existent-page witness, so a server echoing every query is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_wordpress_pretty_link_plugin_mult_vuln.nasl (GPL-2.0-only).
+uid: d7a04048-b32f-4054-a4a7-f0dd9d8d1d1b
+name: "WordPress Pretty Link plugin pretty-bar.php url reflected cross-site scripting"
+description: |
+  The pretty-bar.php script of the WordPress Pretty Link plugin writes the url parameter back into the page without
+  HTML-encoding it, so an attacker can run script in the browser of any user who opens a crafted link (cross-site
+  scripting).
+
+  Under the web root, /wordpress and /blog, this check requests pretty-bar.php with a harmless script tag containing a
+  random marker in url. The finding is reported when the tag comes back verbatim, unencoded, on a page that names Pretty
+  Link or WordPress, and the same query on a non-existent page does not echo it back. Nothing is written to the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, pretty-link, xss, reflected, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2012/gb_wordpress_pretty_link_plugin_mult_vuln.nasl (GPL-2.0-only)
+  - "https://www.exploit-db.com/search?q=Pretty+Link"
+
+steps:
+  - id: gen-marker
+    action: script
+    code: |
+      #{ mk: "NCT" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/blog"]
+      var: cdir
+
+  - id: init-witness
+    action: set_var
+    var_name: wit
+    var_value: {status: 0, body: ""}
+
+  - id: reflect
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cdir}}/wp-content/plugins/pretty-link/pretty-bar.php?url=%3Cscript%3E{{g.mk}}%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: prb
+
+  - id: witness
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{cdir}}/noctis-{{g.mk}}.php?url=%3Cscript%3E{{g.mk}}%3C/script%3E"
+    condition: "prb.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: wit
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(prb.body) == "string" { prb.body } else { "" };
+      let w = if type_of(wit.body) == "string" { wit.body } else { "" };
+      let t = "<script>" + g.mk + "</script>";
+      #{ hit: prb.status == 200 && wit.status != 0 && b.contains(t) && !w.contains(t) && ereg("(?i)(pretty[ _-]*link|wordpress)", b) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "WordPress Pretty Link plugin pretty-bar.php reflected cross-site scripting"
+        description: "The url parameter of the Pretty Link plugin pretty-bar.php was returned inside the page with its <script> tag unencoded, so an attacker can run script in the browser of a user who follows a crafted link and act with that user's session."
+        remediation: "Update the Pretty Link plugin to a release that HTML-encodes the url parameter of pretty-bar.php, or remove the plugin."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{cdir}}/wp-content/plugins/pretty-link/pretty-bar.php?url=<script>{{g.mk}}</script> came back with the script tag unencoded"
+      stop: true
