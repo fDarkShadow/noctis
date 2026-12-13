@@ -5940,6 +5940,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pppblog-search-xss-mock
 - pppblog/pppblog-search-q-xss
 
+## pqi-air-pen-mock
+- pqi-air-pen/pqi-air-pen-exportsettings-disclosure
+
 ## pragmamx-2452-mock
 - pragmamx/CVE-2012-2452
 
