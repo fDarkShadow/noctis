@@ -28,7 +28,7 @@ services: [http, https]
 author: noctis
 version: "1.0.0"
 references:
-  - "https://www.securityfocus.com/bid/47670"
+  - "https://www.exploit-db.com/search?q=cdscriptegrator"
   # OpenVAS/Greenbone NASL 2011/gb_joomla_scriptegrator_plugin_lfi_vuln.nasl (GPL-2.0-only)
 
 steps:
