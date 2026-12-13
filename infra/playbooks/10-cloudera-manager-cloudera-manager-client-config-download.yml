@@ -1,0 +1,10 @@
+---
+- name: "Cloudera Manager unauthenticated client configuration download"
+  hosts: cloudera_manager_config
+  gather_facts: false
+  vars:
+    cve_id: "cloudera-manager-client-config-download"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cloudera-manager/cloudera-manager-client-config-download.yaml"
+  roles:
+    - common_docker
