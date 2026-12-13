@@ -1,0 +1,87 @@
+# WebLogic Server — directory listing through /%2e/, /%2f/, /%5c/ and /%00/
+#
+# Old WebLogic Server versions list the content of the web root when the request path is replaced by an encoded dot,
+# slash, backslash or NUL character, bypassing the default page.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests, sent verbatim over a raw socket so the encoded path is not
+# normalised).
+#   1. Control: GET / must NOT already be a directory listing ("directory listing of" or "index of"), so a server that
+#      lists its root for every request is discarded; an unanswered control stops the test.
+#   2. For each of /%2e/, /%2f/, /%5c/ and /%00/, a reply that contains "directory listing of" or "index of" is
+#      reported. The listing itself is not copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/weblogic_percent.nasl (GPL-2.0-only).
+uid: 623abd63-db57-414b-b32b-60c375d05916
+name: "WebLogic Server directory listing through encoded paths"
+description: |
+  Detects a web server that returns a directory listing when the request path is an encoded dot (/%2e/), slash
+  (/%2f/), backslash (/%5c/) or NUL (/%00/), a behaviour of old WebLogic Server versions.
+
+  The test first requests / as a control and stops when the root page is itself a directory listing, then requests the
+  four encoded paths verbatim over a raw socket. The finding is reported when one reply contains "directory listing of"
+  or "index of". The listing is not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [weblogic, directory-listing]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL pre2008/weblogic_percent.nasl (GPL-2.0-only)"
+
+steps:
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: root
+
+  - id: init-ctl
+    action: set_var
+    var_name: hit
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: p
+      over: ["/%2e/", "/%2f/", "/%5c/", "/%00/"]
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{p}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "root.connected"
+    timeout_secs: 10
+    store_as: hit
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "root.connected && hit.connected"
+    code: |
+      let lst = |r| {
+        let b = if type_of(r.banner) == "string" { tolower(r.banner) } else { "" };
+        ereg("directory listing of", b) || ereg("index of", b)
+      };
+      #{ ok: lst.call(hit) && !lst.call(root) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "WebLogic Server directory listing through encoded paths"
+        description: "The request path {{p}} returned a directory listing, while the root page did not."
+        remediation: "Upgrade WebLogic Server to a release that no longer lists directories for encoded dot, slash, backslash or NUL paths, and disable directory listing."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{p}} on port {{port}} returned a directory listing (Index of / Directory Listing Of); the root page did not"
+      stop: true

@@ -2890,6 +2890,7 @@ group "default" {
     "weblogic-21371-mock",
     "weblogic-2725-mock",
     "weblogic-4852-mock",
+    "weblogic-encoded-listing-mock",
     "weblogic-js70-jsp-source-disclosure-mock",
     "weblogic-mock",
     "webmaid-mock",
@@ -29092,6 +29093,15 @@ target "weblogic-4852-mock" {
   context    = "../docker/weblogic-4852-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/weblogic-4852-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weblogic-encoded-listing-mock" {
+  name       = "weblogic-encoded-listing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weblogic-encoded-listing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weblogic-encoded-listing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

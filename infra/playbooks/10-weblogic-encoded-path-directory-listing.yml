@@ -1,0 +1,10 @@
+---
+- name: "encoded-path-directory-listing — WebLogic encoded path directory listing"
+  hosts: weblogic_listing
+  gather_facts: false
+  vars:
+    cve_id: "encoded-path-directory-listing"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/weblogic/encoded-path-directory-listing.yaml"
+  roles:
+    - common_docker
