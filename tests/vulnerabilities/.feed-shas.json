@@ -2230,6 +2230,7 @@
   "sap-netweaver/webdynpro-unauth-user-disclosure.yaml": "2eeb5c30af475deed7a9546e1e64701feef44895ad2b9e439875d4864d9d148f",
   "sap-router/CVE-2013-7093.yaml": "eb1c0a2fcedd88c938f40ad07038a1ea522491180085de548b73a2c160d4c464",
   "sap-solman/CVE-2020-6207.yaml": "30130b51683bc75ad1153ac01a14297c80e2437db44310758cc324230847cf9d",
+  "sato-printers/sato-printers-default-credentials.yaml": "1f57ea4fb91016cfd1d02ad87a90c21dc996204d5fd5e5c1bc7f8a9c18c56c5b",
   "saurus-cms/CVE-2015-1562.yaml": "59c829104628da6fb3ee8b1fd7204a3d33555e3178a039bc3c6e5a30ae1285ef",
   "savant/CVE-2000-0521.yaml": "6a8537656d07997d04d5db988b338ff2e8aab9a933b6daa013a27282e10b4a38",
   "sawmill/sawmill-users-cfg-disclosure.yaml": "14bae78f74f45c1f6eec104e0c1b45c1bba132eee14197cbde317c03c07c7def",
