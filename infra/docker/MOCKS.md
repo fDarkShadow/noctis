@@ -3200,6 +3200,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
 
+## joomla-easyfaq-sqli-mock
+- joomla/joomla-com-easyfaq-sql-injection
+
 ## joomla-eq-calendar-mock
 - joomla/CVE-2015-4654
 
