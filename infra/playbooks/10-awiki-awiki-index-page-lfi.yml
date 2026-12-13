@@ -1,0 +1,10 @@
+---
+- name: "awiki-index-page-lfi — awiki page parameter LFI"
+  hosts: awiki_index_page_lfi
+  gather_facts: false
+  vars:
+    cve_id: "awiki-index-page-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/awiki/awiki-index-page-lfi.yaml"
+  roles:
+    - common_docker

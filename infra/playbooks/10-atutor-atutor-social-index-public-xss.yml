@@ -1,0 +1,10 @@
+---
+- name: "atutor-social-index-public-xss — ATutor social module reflected XSS"
+  hosts: atutor_social_index_public_xss
+  gather_facts: false
+  vars:
+    cve_id: "atutor-social-index-public-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/atutor/atutor-social-index-public-xss.yaml"
+  roles:
+    - common_docker

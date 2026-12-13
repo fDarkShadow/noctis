@@ -564,6 +564,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
 
+## atutor-social-index-public-xss-mock
+- atutor/atutor-social-index-public-xss
+
 ## audemat-fmb80-telnet-mock
 - audemat/fmb80-telnet-default-credentials
 
@@ -616,6 +619,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## awcm-mock
 - awcm/CVE-2010-4810
 - awcm/CVE-2011-0903
+
+## awiki-index-page-lfi-mock
+- awiki/awiki-index-page-lfi
 
 ## awstats-mock
 - awstats/CVE-2006-3682
@@ -1346,6 +1352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldfusion-authbypass-mock
 - coldfusion/CVE-2013-0632
 
+## coldfusion-formatjdbcurl-mock
+- coldfusion/coldfusion-formatjdbcurl-path-disclosure
+
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
 
@@ -1458,6 +1467,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## count-per-day-3434-mock
 - wordpress/CVE-2012-3434
+
+## count-per-day-download-lfi-mock
+- wordpress-count-per-day/count-per-day-download-lfi
 
 ## coursems-download-mock
 - coursems/coursems-download-file-path-traversal
@@ -2096,6 +2108,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
+
+## dynmedia-downloadfile-mock
+- dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
 
 ## dynpage-load-mock
 - dynpage/dynpage-dynpage-load-local-file-disclosure
@@ -3250,6 +3265,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ident-bot-4207-mock
 - ident-bot/ident-bot-random-userid
 
+## idoit-lang-mock
+- idoit/idoit-lang-lfi
+
 ## ignition-comment-blog-lfi-mock
 - ignition/ignition-comment-blog-lfi
 
@@ -3549,6 +3567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jgs-portal-mock
 - jgs-portal/CVE-2005-1633
 
+## jhttpd-traversal-mock
+- jhttpd/jhttpd-directory-traversal
+
 ## jira-8442-mock
 - jira/CVE-2019-8442
 
@@ -3694,6 +3715,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-jclassifieds-mock
 - joomla/CVE-2015-1478
+
+## joomla-jek2-submit-lfi-mock
+- joomla/jek2-story-submit-lfi
 
 ## joomla-jevents-mock
 - joomla/jevents-year-sqli
@@ -9264,6 +9288,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zervit-mock
 - zervit/CVE-2009-1353
+- zervit/zervit-trailing-dot-source-disclosure
 
 ## zeus-mock
 - zeus/CVE-2010-0359
