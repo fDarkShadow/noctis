@@ -521,6 +521,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asustor/CVE-2018-11509
 - asustor/asustor-adm-snmp-password-disclosure
 
+## at-tftp-mock
+- at-tftp/at-tftp-dir-traversal
+
 ## atcom-pbx-auth-bypass-mock
 - atcom-pbx/atcom-pbx-auth-bypass
 
@@ -2186,6 +2189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## electro-industries-12921-mock
 - electro-industries/CVE-2018-12921
 
+## elemata-cms-sqli-mock
+- elemata/elemata-cms-id-sql-injection
+
 ## elfinder-26960-mock
 - elfinder/CVE-2022-26960
 
@@ -3685,6 +3691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
 
+## joomla-nonumber-lfi-mock
+- joomla/nonumber-extension-manager-lfi
+
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
 
@@ -3843,6 +3852,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kerio-winroute-mock
 - kerio-control/kerio-winroute-php-source-disclosure
+
+## kf-webserver-mock
+- kf-webserver/kf-webserver-percent00-directory-listing
 
 ## kibana-mock
 - kibana/CVE-2019-7609
@@ -4505,6 +4517,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## miniweb-mock
 - miniweb/CVE-2013-10047
 
+## miniwebsvr-mock
+- miniwebsvr/miniwebsvr-traversal
+
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 
@@ -4774,6 +4789,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mysqldumper-mock
 - mysqldumper/CVE-2012-4253
+
+## mysqldumper-sql-php-mock
+- mysqldumper/mysqldumper-sql-php-db-sqli
 
 ## n-13-news-0642-mock
 - n-13-news/CVE-2011-0642
@@ -5296,6 +5314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## openemr-mock
 - openemr/CVE-2018-1000020
+
+## openengine-template-mock
+- openengine/openengine-website-template-lfi
 
 ## openengine-website-mock
 - openengine/openengine-website-id-sqli
@@ -7828,6 +7849,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ultraseek-mock
 - ultraseek/CVE-2004-0050
+
+## ungallery-source-pic-lfi-mock
+- wordpress-ungallery/ungallery-source-pic-lfi
 
 ## unifi-mock
 - unifi/CVE-2026-34910
