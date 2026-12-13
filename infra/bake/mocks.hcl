@@ -401,6 +401,7 @@ group "default" {
     "cisco-vsm-root-creds-mock",
     "cisco-wsa-default-credentials-mock",
     "cisco-wsma-mock",
+    "citrix-ica-browser-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
     "citrusdb-mock",
@@ -2209,6 +2210,7 @@ group "default" {
     "pydio-mock",
     "pyftpd-mock",
     "qlik-sense-mock",
+    "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
     "qnap-photostation-7195-mock",
     "qnap-qts-7192-mock",
@@ -6795,6 +6797,14 @@ target "cisco-wsma-mock" {
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-wsma-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "citrix-ica-browser-mock" {
+  name       = "citrix-ica-browser-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/citrix-ica-browser-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/citrix-ica-browser-mock:${variant}"]
 }
 
 target "citrix-nfuse-1157-mock" {
@@ -22978,6 +22988,15 @@ target "qlik-sense-mock" {
   context    = "../docker/qlik-sense-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/qlik-sense-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qmtp-open-relay-mock" {
+  name       = "qmtp-open-relay-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qmtp-open-relay-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qmtp-open-relay-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
