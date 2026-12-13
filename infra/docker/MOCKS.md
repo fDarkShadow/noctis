@@ -432,6 +432,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aphpkb-4212-mock
 - aphpkb/aphpkb-step5-code-execution
 
+## aphpkb-login-xss-mock
+- andys-php-knowledgebase/aphpkb-login-xss
+
 ## aphpkb-mock
 - aphpkb/CVE-2011-1546
 

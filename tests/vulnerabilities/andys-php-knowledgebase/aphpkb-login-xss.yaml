@@ -1,0 +1,106 @@
+# Andy's PHP Knowledgebase — reflected cross-site scripting in the login form
+#
+# login.php echoes the submitted username without encoding it, so a value that closes the attribute and adds a
+# script element runs in the visitor's browser.
+#
+# Detection (QoD 75, read-only): POST username="><script>alert("<token>")</script> to login.php under the web
+# root and the usual installation directories; reported when the reply is 200 and holds the injected text unchanged.
+# A control POST of the same body to a random absent .php name must not echo it (fail-closed, suppresses servers
+# that reflect every request).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_aphpkb_mult_xss_vuln.nasl (GPL-2.0-only).
+# Differences from the NASL: the alert carries a random token, the application directory (taken from the detection
+# KB there) is searched among /aphpkb, /kb, /knowledgebase and the root, and the absent-page control is added.
+uid: 5d1960b0-cc2a-4b49-b807-2644bd23c514
+name: "Andy's PHP Knowledgebase login form cross-site scripting"
+description: |
+  The login page of Andy's PHP Knowledgebase echoes the submitted username without encoding it, which allows
+  reflected cross-site scripting.
+
+  This check posts a username that closes the attribute and adds a script element carrying a random token to
+  login.php, and reports the issue when the 200 reply contains the injected markup unchanged. A control request to
+  a page that does not exist must not echo it. Nothing is stored on the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [andys-php-knowledgebase, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_aphpkb_mult_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ tok: t, body: "username=%22%3E%3Cscript%3Ealert(%22" + t + "%22)%3C%2Fscript%3E&password=&submit=Login", needle: "\"><script>alert(\"" + t + "\")</script>", absent: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["/aphpkb", "/kb", "/knowledgebase", ""]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/login.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/{{sc.absent}}.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "probe.status == 200 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.needle) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ok = probe.status == 200 && type_of(probe.body) == "string" && stridx(probe.body, sc.needle) >= 0;
+      let clean = ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.needle) >= 0);
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Andy's PHP Knowledgebase login form cross-site scripting"
+        description: "A POST to login.php with a username closing an attribute and adding a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        remediation: "Encode the username before writing it into the login page, or upgrade to a release that does."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{dir}}/login.php with a script element carrying a random token returned it unencoded"
+      stop: true
