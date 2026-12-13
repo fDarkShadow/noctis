@@ -1,0 +1,69 @@
+# phpMyChat setup.php3 information disclosure
+#
+# The installer script setup.php3 of phpMyChat, left reachable, answers with its configuration form that
+# contains the names of the database settings (C_DB_NAME, C_DB_USER, C_DB_PASS), and with them the stored
+# values. A plain GET with next=1 is enough, nothing is written.
+#
+# Detection (QoD 70, category exposure, read-only): GET <dir>/setup.php3?next=1 for the web root, /forum,
+# /forum/chat, /chat and /chat/chat; reported when the body contains C_DB_NAME, C_DB_USER or C_DB_PASS.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/phpmychat_information_disclosure.nasl (GPL-2.0-only).
+uid: 3b8d6e0a-5f1c-4c62-9a37-8e1f0c2b7d45
+name: "phpMyChat setup.php3 configuration disclosure"
+description: |
+  Requests setup.php3?next=1 of phpMyChat (web root, /forum, /forum/chat, /chat, /chat/chat). The page is
+  reported when its body shows the database configuration settings C_DB_NAME, C_DB_USER or C_DB_PASS, which
+  means the installer is reachable and discloses the database name, user and password and the administrative
+  settings. The test only reads the page.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [phpmychat, php, chat, information-disclosure, web-application]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://sourceforge.net/projects/phpmychat/"
+  # OpenVAS/Greenbone NASL pre2008/phpmychat_information_disclosure.nasl (GPL-2.0-only)
+
+steps:
+  - id: init
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/forum", "/forum/chat", "/chat", "/chat/chat"]
+
+  - id: get
+    action: http_request
+    method: GET
+    path: "{{dir}}/setup.php3?next=1"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      #{ ok: probe.status == 200 && (stridx(b, "C_DB_NAME") >= 0 || stridx(b, "C_DB_USER") >= 0 || stridx(b, "C_DB_PASS") >= 0) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "phpMyChat setup.php3 discloses its configuration"
+        description: "The installer script setup.php3 of phpMyChat answered with its configuration settings (C_DB_NAME, C_DB_USER, C_DB_PASS), which exposes the database credentials and administrative settings."
+        remediation: "Delete or restrict access to setup.php3 after installation, and change the database and administrator passwords."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/setup.php3?next=1 on port {{port}} returned the phpMyChat configuration settings"
+      stop: true

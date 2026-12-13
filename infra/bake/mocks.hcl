@@ -918,6 +918,7 @@ group "default" {
     "horde-3077-mock",
     "horde-4182-mock",
     "horde-backdoor-0209-mock",
+    "horde-chora-mock",
     "horde-go-redirect-mock",
     "horde-imp-0463-mock",
     "horde-imp-mock",
@@ -949,6 +950,7 @@ group "default" {
     "htdig-2010-mock",
     "htdig-mock",
     "html5-video-player-4534-mock",
+    "http-put-delete-mock",
     "httpdx-35006-mock",
     "httpdx-mock",
     "huawei-hg659-traversal-mock",
@@ -1000,6 +1002,7 @@ group "default" {
     "inim-smartlan-mock",
     "inim-smartlan-telnet-mock",
     "innoedit-mock",
+    "inserter-cgi-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
@@ -1015,6 +1018,7 @@ group "default" {
     "intramaps-application-xss-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
+    "invision-top-site-list-offset-sqli-mock",
     "invohost-mock",
     "ion-p-mock",
     "ioserver-4680-mock",
@@ -1062,6 +1066,7 @@ group "default" {
     "jenkins-1000861-mock",
     "jenkins-8103-mock",
     "jenkins-cli-mock",
+    "jenkins-default-credentials-mock",
     "jenkins-mock",
     "jenkins-script-console-mock",
     "jetspeed-mock",
@@ -1333,6 +1338,7 @@ group "default" {
     "manageupsnet-ftp-mock",
     "manageupsnet-telnet-mock",
     "mango-automation-mock",
+    "manpage-index-command-file-read-mock",
     "mantisbt-12419-mock",
     "mantisbt-3070-mock",
     "mantisbt-3335-mock",
@@ -1367,6 +1373,7 @@ group "default" {
     "merak-webmail-mock",
     "mercur-imap-mock",
     "metabase-mock",
+    "metadot-session-sqli-mock",
     "meteocontrol-weblog-mock",
     "micollab-mock",
     "microfocus-obr-22502-mock",
@@ -1862,6 +1869,7 @@ group "default" {
     "phpmyadmin-9219-mock",
     "phpmyadmin-mock",
     "phpmyagenda-mock",
+    "phpmychat-mock",
     "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
@@ -2438,6 +2446,7 @@ group "default" {
     "vbulletin-6200-mock",
     "vbulletin-7808-mock",
     "vbulletin-forumrunner-mock",
+    "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
@@ -11057,6 +11066,15 @@ target "horde-backdoor-0209-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "horde-chora-mock" {
+  name       = "horde-chora-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horde-chora-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horde-chora-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "horde-go-redirect-mock" {
   name       = "horde-go-redirect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11330,6 +11348,15 @@ target "html5-video-player-4534-mock" {
   context    = "../docker/html5-video-player-4534-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/html5-video-player-4534-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "http-put-delete-mock" {
+  name       = "http-put-delete-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/http-put-delete-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/http-put-delete-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11787,6 +11814,15 @@ target "innoedit-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "inserter-cgi-mock" {
+  name       = "inserter-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inserter-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inserter-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "instantforum-9468-mock" {
   name       = "instantforum-9468-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11919,6 +11955,15 @@ target "invision-power-board-mock" {
   context    = "../docker/invision-power-board-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/invision-power-board-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "invision-top-site-list-offset-sqli-mock" {
+  name       = "invision-top-site-list-offset-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/invision-top-site-list-offset-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/invision-top-site-list-offset-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12335,6 +12380,15 @@ target "jenkins-cli-mock" {
   context    = "../docker/jenkins-cli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jenkins-cli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jenkins-default-credentials-mock" {
+  name       = "jenkins-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jenkins-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jenkins-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14764,6 +14818,15 @@ target "mango-automation-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "manpage-index-command-file-read-mock" {
+  name       = "manpage-index-command-file-read-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/manpage-index-command-file-read-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/manpage-index-command-file-read-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mantisbt-12419-mock" {
   name       = "mantisbt-12419-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15064,6 +15127,15 @@ target "metabase-mock" {
   context    = "../docker/metabase-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/metabase-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "metadot-session-sqli-mock" {
+  name       = "metadot-session-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/metadot-session-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/metadot-session-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19497,6 +19569,15 @@ target "phpmyagenda-mock" {
   context    = "../docker/phpmyagenda-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmyagenda-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmychat-mock" {
+  name       = "phpmychat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmychat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmychat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24642,6 +24723,15 @@ target "vbulletin-forumrunner-mock" {
   context    = "../docker/vbulletin-forumrunner-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vbulletin-forumrunner-mock:${variant}"]
+}
+
+target "vbulletin-last10-mock" {
+  name       = "vbulletin-last10-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-last10-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-last10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "vbulletin-search-sqli-mock" {

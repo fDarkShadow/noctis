@@ -1,0 +1,136 @@
+# Web server with the HTTP PUT method enabled (unauthenticated file upload)
+#
+# A web server that accepts PUT lets anyone store files in its document tree. This test proves it with a harmless
+# file and removes the file again.
+#
+# Detection (QoD 75, intrusive: a small text file is written to the server and then deleted). For each of /, /uploads,
+# /upload, /files and /webdav:
+#   1. Control: GET /<dir>/puttest<random>.html must NOT already return the random marker (so a server that echoes
+#      the request path is discarded; an unanswered control skips the directory).
+#   2. PUT the file with the body "NOCTIS-PUT-<random>" (a text line, no script).
+#   3. GET the file again: a 200 reply holding the marker proves the upload.
+#   4. DELETE the file to clean up, whatever the result of step 3 was.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/http_methods.nasl (GPL-2.0-only).
+# Improvements over the NVT: a random marker and path control, and a guaranteed clean-up DELETE.
+uid: cccf6071-6146-4016-9a2a-9826d6b9bed4
+name: "HTTP PUT method enabled (file upload)"
+description: |
+  Detects web servers that accept the HTTP PUT method to store a file without authentication.
+
+  For the web root and the /uploads, /upload, /files and /webdav directories, the test first checks that a random
+  file name holding a random marker does not already exist, then sends a PUT request with a one-line text file
+  and fetches it back. The finding is reported when the marker is returned. The file is then deleted with a DELETE
+  request. This test writes a file on the server, so it is intrusive.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.30
+tags: [http, put, upload, webdav, intrusive]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: "puttest" + rand_hex(8) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/uploads", "/upload", "/files", "/webdav"]
+
+  - id: init-put
+    action: set_var
+    var_name: put
+    var_value: {status: 0}
+
+  - id: init-got
+    action: set_var
+    var_name: got
+    var_value: {status: 0, body: ""}
+
+  - id: init-del
+    action: set_var
+    var_name: del
+    var_value: {status: 0}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{q.name}}.html"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: upload
+    action: http_request
+    method: PUT
+    port: "{{port}}"
+    path: "{{dir}}/{{q.name}}.html"
+    condition: 'ctl.status > 0 && ctl.status < 500 && type_of(ctl.body) == "string" && stridx(ctl.body, q.name) < 0'
+    headers:
+      Content-Type: "text/html"
+    body: "NOCTIS-PUT-{{q.name}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: put
+
+  - id: fetch
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{q.name}}.html"
+    condition: 'put.status > 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: got
+
+  - id: cleanup
+    action: http_request
+    method: DELETE
+    port: "{{port}}"
+    path: "{{dir}}/{{q.name}}.html"
+    condition: 'put.status > 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: del
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'put.status > 0 && got.status > 0'
+    code: |
+      let b = if type_of(got.body) == "string" { got.body } else { "" };
+      #{ ok: got.status == 200 && stridx(b, "NOCTIS-PUT-" + q.name) >= 0 }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "HTTP PUT method enabled (file upload)"
+        description: "The web server stored a file sent with the PUT method and returned it on a GET request ({{dir}}/{{q.name}}.html), while the same name did not exist before. Anyone who can reach the server can store files in its document tree. The test file was deleted again with a DELETE request."
+        remediation: "Disable the PUT and DELETE methods (or require authentication for them), and remove any file left on the server by this test."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "PUT {{dir}}/{{q.name}}.html on port {{port}} stored the file and GET returned its random marker; a GET before the PUT did not"
+      stop: true

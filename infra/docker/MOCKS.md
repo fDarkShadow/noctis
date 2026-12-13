@@ -2866,6 +2866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horde-backdoor-0209-mock
 - horde/horde-source-package-backdoor
 
+## horde-chora-mock
+- horde/horde-chora-diff-command-injection
+
 ## horde-go-redirect-mock
 - horde/horde-webmail-go-open-redirect
 
@@ -2962,6 +2965,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## html5-video-player-4534-mock
 - wordpress/CVE-2014-4534
+
+## http-put-delete-mock
+- http-methods/put-delete-enabled
 
 ## httpdx-35006-mock
 - httpdx/httpdx-ftp-multiple-buffer-overflow
@@ -3122,6 +3128,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
 
+## inserter-cgi-mock
+- inserter-cgi/inserter-cgi-file-inclusion
+
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
 
@@ -3166,6 +3175,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## invision-power-board-mock
 - invision-power-board/CVE-2012-5692
+
+## invision-top-site-list-offset-sqli-mock
+- invision-power-top-site-list/invision-top-site-list-offset-sqli
 
 ## invohost-mock
 - invohost/CVE-2010-1336
@@ -3315,6 +3327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jenkins-cli-mock
 - jenkins/CVE-2024-23897
+
+## jenkins-default-credentials-mock
+- jenkins/jenkins-default-credentials
 
 ## jenkins-mock
 - general/jenkins-anonymous
@@ -4141,6 +4156,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mango-automation-mock
 - mango-automation/mango-automation-login-username-xss
 
+## manpage-index-command-file-read-mock
+- manpage/manpage-index-command-file-read
+
 ## mantisbt-12419-mock
 - mantisbt/CVE-2017-12419
 
@@ -4243,6 +4261,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## metabase-mock
 - metabase/CVE-2021-41277
+
+## metadot-session-sqli-mock
+- metadot/metadot-session-key-sqli
 
 ## meteocontrol-weblog-mock
 - meteocontrol-weblog/CVE-2016-2296
@@ -5772,6 +5793,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## phpmyagenda-mock
 - phpmyagenda/CVE-2006-2009
+
+## phpmychat-mock
+- phpmychat/phpmychat-setup-disclosure
 
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
@@ -7577,6 +7601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vbulletin-forumrunner-mock
 - vbulletin/CVE-2016-6195
+
+## vbulletin-last10-mock
+- vbulletin/vbulletin-last10-ftitle-sql-injection
 
 ## vbulletin-search-sqli-mock
 - vbulletin/search-socialgroup-sqli
