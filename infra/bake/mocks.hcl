@@ -1376,6 +1376,7 @@ group "default" {
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
     "monkey-httpd-mock",
+    "monsta-ftp-openfolder-xss-mock",
     "monster-top-list-mock",
     "moodle-1711-mock",
     "moodle-1978-mock",
@@ -15052,6 +15053,15 @@ target "monkey-httpd-mock" {
   context    = "../docker/monkey-httpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/monkey-httpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "monsta-ftp-openfolder-xss-mock" {
+  name       = "monsta-ftp-openfolder-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/monsta-ftp-openfolder-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/monsta-ftp-openfolder-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

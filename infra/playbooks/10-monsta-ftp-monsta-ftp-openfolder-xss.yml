@@ -1,0 +1,10 @@
+---
+- name: "monsta-ftp-openfolder-xss — Monsta FTP openFolder XSS"
+  hosts: monsta_ftp_openfolder_xss
+  gather_facts: false
+  vars:
+    cve_id: "monsta-ftp-openfolder-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/monsta-ftp/monsta-ftp-openfolder-xss.yaml"
+  roles:
+    - common_docker
