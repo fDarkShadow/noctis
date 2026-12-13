@@ -3,7 +3,7 @@
 
 Pure protocol simulation: the console greets with an "IPmux-2L" banner and a "user name:" prompt,
 asks for a password and, on a successful login, shows the "main menu" (Inventory, Configuration...).
-It reads user name and password from one pipelined frame, like the real console does.
+It reads the user name and the password line by line (a pipelined frame works too).
 
 IPMUX_MODE
   vuln     SU / 1234 opens the main menu.
