@@ -96,6 +96,7 @@ group "default" {
     "amcrest-12984-mock",
     "amcrest-3948-mock",
     "amcrest-mock",
+    "amsi-download-mock",
     "an-guestbook-mock",
     "an-image-gallery-mock",
     "anaconda-mock",
@@ -3981,6 +3982,15 @@ target "amcrest-mock" {
   context    = "../docker/amcrest-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/amcrest-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "amsi-download-mock" {
+  name       = "amsi-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/amsi-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/amsi-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
