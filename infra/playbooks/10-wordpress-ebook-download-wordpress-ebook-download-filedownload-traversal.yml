@@ -1,0 +1,10 @@
+---
+- name: "wordpress-ebook-download-filedownload-traversal — Ebook Download filedownload.php traversal"
+  hosts: wordpress_ebook_download_traversal
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-ebook-download-filedownload-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-ebook-download/wordpress-ebook-download-filedownload-traversal.yaml"
+  roles:
+    - common_docker
