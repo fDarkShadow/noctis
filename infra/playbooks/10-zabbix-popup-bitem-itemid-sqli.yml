@@ -1,0 +1,10 @@
+---
+- name: "Zabbix popup_bitem.php itemid parameter SQL injection"
+  hosts: zabbix_popup_bitem_itemid_sqli
+  gather_facts: false
+  vars:
+    cve_id: "popup-bitem-itemid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zabbix/popup-bitem-itemid-sqli.yaml"
+  roles:
+    - common_docker
