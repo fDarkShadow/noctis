@@ -88,7 +88,7 @@ steps:
   - id: check
     action: script
     store_as: res
-    condition: 'ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    condition: 'ctl.status == 200 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
     code: |
       let m = "You have an error in your SQL syntax";
       #{ ok: stridx(inj.body, m + " near") >= 0 && stridx(inj.body, "mehaha!!!") >= 0 && stridx(inj.body, ">PublisherID:</") >= 0 && stridx(ctl.body, m) < 0 }
