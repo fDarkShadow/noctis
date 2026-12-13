@@ -1473,6 +1473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dell-equallogic-mock
 - dell-equallogic/CVE-2013-3304
 
+## dell-kvm-default-credentials-mock
+- dell-kvm/default-credentials
+
 ## dell-laser-mfp-15748-mock
 - dell-laser-mfp/CVE-2018-15748
 
@@ -5133,6 +5136,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
+## phd-help-desk-mock
+- phd-help-desk/phd-help-desk-login-sqli
+
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
 
@@ -7222,6 +7228,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vnc-mock
 - general/vnc-no-auth
 
+## voipnow-mock
+- voipnow/voipnow-help-screen-lfi
+
 ## voxlog-getphp-mock
 - voxtronic-voxlog/voxtronic-voxlog-get-php-file-read
 
@@ -7818,6 +7827,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
+
+## wp-omni-secure-files-upload-mock
+- wordpress/wp-omni-secure-files-upload-php-upload
 
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
