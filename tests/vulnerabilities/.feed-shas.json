@@ -1297,6 +1297,7 @@
   "joomla-event-booking/joomla-event-booking-date-sqli.yaml": "2c78c34f6b82013b1cb75b1b37d08cd19b30516b7f876da1c49150018a3f3bdb",
   "joomla-jomtube/joomla-jomtube-id-sqli.yaml": "b73ebd734b738f1137cee1fd94380a459cc8a9268daa89c211ba131be5a5c73e",
   "joomla-joomtouch/joomla-joomtouch-controller-lfi.yaml": "4f590d7b081f5d1b4d650827282beedb440f3b77e36e18a5d6933474bcb90820",
+  "joomla-mac-gallery/joomla-mac-gallery-file-download.yaml": "46c1dd89bf513bdae1b5b4324552a05e69edba6dab9e882fcf6124fa680ae7a3",
   "joomla-minitek-faqbook/joomla-minitek-faqbook-sqli.yaml": "8a2810cc477507446b822e4d69dee39cd0ce74eb3d1601fa8c54ef5a249fd7c5",
   "joomla-rsfiles/joomla-rsfiles-cid-sqli.yaml": "41802d0b4bdd81d44bd05d791022230b42f00a4959302c66b04043dfc8f21837",
   "joomla-sanpham/joomla-sanpham-kindid-sqli.yaml": "83522450dae9db9a716a501810c480d6a7d8ec88f7dd1e337c0fad8d073fe3d5",

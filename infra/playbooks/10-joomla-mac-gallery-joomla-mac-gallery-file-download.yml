@@ -1,0 +1,10 @@
+---
+- name: "joomla-mac-gallery-file-download — Mac Gallery albumid file download"
+  hosts: joomla_mac_gallery_file_download
+  gather_facts: false
+  vars:
+    cve_id: "joomla-mac-gallery-file-download"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-mac-gallery/joomla-mac-gallery-file-download.yaml"
+  roles:
+    - common_docker
