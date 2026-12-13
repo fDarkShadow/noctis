@@ -1119,6 +1119,7 @@
   "httpdx/CVE-2009-4769.yaml": "245a76bf1072ad08979265d3629a54a2c5ba2897409b27d98bd261973dbbf060",
   "httpdx/CVE-2009-4770.yaml": "867732a901d3b921ad50fc024fa11c3c31c967c370d7dda2145953d15646b6f4",
   "httpdx/httpdx-1-5-2-user-format-string.yaml": "68ed009f90e36b04e5ec87f4c064e8cd627ba56ecbc916175cb67c4e2c0b0ed2",
+  "httpdx/httpdx-1-5-space-character-file-disclosure.yaml": "0d70b67160172afd13df16de945e62960cd2f184ac10deefccd0229c7bc6fd8c",
   "httpdx/httpdx-ftp-multiple-buffer-overflow.yaml": "c9fa4513109328b7c8f1908a6c9f15f6e7c3af2271fa87ff0bde35f70e0fa874",
   "huawei-hg659/huawei-hg659-lib-traversal.yaml": "e24d082760ebb905520c33357e8453bc6042fb2116b3985c4c7229e24f06b9b2",
   "huawei-vrp/huawei-vrp-telnet-default-credentials.yaml": "17d034ac0eec55b81470a1b25c3a1449785500f9df7966f98b60100b973c08f8",
