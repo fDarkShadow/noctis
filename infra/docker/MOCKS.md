@@ -2770,6 +2770,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## filemaker-pro-auth-mock
 - filemaker/filemaker-pro-auth-password-disclosure
 
+## finderview-api-callback-xss-mock
+- finderview/finderview-api-callback-xss
+
 ## finger-mock
 - general/CVE-1999-0197
 - general/CVE-1999-0259
@@ -4238,6 +4241,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-simplephotogallery-mock
 - joomla/joomla-simplephotogallery-uploadfile-exposure
+
+## joomla-smartformer-mock
+- joomla-smartformer/joomla-smartformer-2-4-1
 
 ## joomla-spider-faq-mock
 - joomla/joomla-spider-faq-theme-sqli
@@ -7224,6 +7230,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - qnap-qts/CVE-2017-6361
 - qnap-qts/CVE-2023-47218
 
+## qnap-qts-qname-mock
+- qnap-qts/qnap-qts-qname-xss
+
 ## qnap-user-index-xss-mock
 - qnap-qts/user-index-sid-xss
 
@@ -7686,6 +7695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## serendipity-research-sqli-mock
 - serendipity-research/research-display-sqli
 
+## serimux-syslog-xss-mock
+- serimux/syslog-page-xss
+
 ## serva32-traversal-mock
 - serva32/serva32-backslash-traversal
 
@@ -8077,6 +8089,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sophos-utm-25223-mock
 - sophos-utm/CVE-2020-25223
+
+## sophos-utm-blocked-xss-mock
+- sophos-utm/sophos-utm-blocked-page-url-xss
 
 ## sophos-web-appliance-mock
 - sophos-web-appliance/CVE-2013-2641

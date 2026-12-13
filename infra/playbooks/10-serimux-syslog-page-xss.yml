@@ -1,0 +1,10 @@
+---
+- name: "syslog-page-xss — Serimux SSH Console Switch syslog.asp reflected cross-site scripting"
+  hosts: serix_xss
+  gather_facts: false
+  vars:
+    cve_id: "syslog-page-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/serimux/syslog-page-xss.yaml"
+  roles:
+    - common_docker
