@@ -40,6 +40,7 @@ group "default" {
     "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
+    "adcon-a840-telnet-mock",
     "admentor-mock",
     "admidio-mock",
     "admin-news-tools-mock",
@@ -3068,6 +3069,15 @@ target "adaptcms-mock" {
   context    = "../docker/adaptcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adaptcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adcon-a840-telnet-mock" {
+  name       = "adcon-a840-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adcon-a840-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adcon-a840-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
