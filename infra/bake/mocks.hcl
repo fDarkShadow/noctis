@@ -294,6 +294,7 @@ group "default" {
     "cauposhop-mock",
     "cctiddly-mock",
     "celerbb-mock",
+    "centreon-login-injection-mock",
     "centreon-mock",
     "centrestack-mock",
     "ceragon-fibeair-mock",
@@ -5322,6 +5323,15 @@ target "celerbb-mock" {
   context    = "../docker/celerbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/celerbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "centreon-login-injection-mock" {
+  name       = "centreon-login-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/centreon-login-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/centreon-login-injection-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -321,6 +321,7 @@
   "celerbb/CVE-2009-0711.yaml": "62d7390bb38e3688acafa0d7b33bb3e1fc51081e379c06f225d9a2853ec6be6c",
   "centreon/CVE-2014-3828.yaml": "2f5443c276034d64beb71f85a9fc9097de166dc0f7fe87e5402fb765e29a9041",
   "centreon/CVE-2015-1560.yaml": "8bb0471346fad6dd26234fcf94800770ecb65f9effe9efd84193f7171447ce8b",
+  "centreon/centreon-login-useralias-command-injection.yaml": "b589fe02fcc56e7d86baa78d4b63d5f39045c50273f377b87e2e7f59b6295ead",
   "centrestack/CVE-2025-30406.yaml": "bfbeb6f067451f42b318c2ae24ab92dd2a7a0a86272c6e35489726d954c1bfc6",
   "ceragon/ceragon-fibeair-auth-bypass.yaml": "3b870462101079c7361c5135137b72c0675f9da79c7b2e1f0d81ef3cbde4efee",
   "cgi-irc/CVE-2011-0050.yaml": "8f7dd755207344588c742783a1b42b7641add0f9fabf2976d6aee3c4ca6076bc",

@@ -1,0 +1,10 @@
+---
+- name: "centreon-login-useralias-command-injection — Centreon login useralias command injection"
+  hosts: centreon_login_injection
+  gather_facts: false
+  vars:
+    cve_id: "centreon-login-useralias-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/centreon/centreon-login-useralias-command-injection.yaml"
+  roles:
+    - common_docker
