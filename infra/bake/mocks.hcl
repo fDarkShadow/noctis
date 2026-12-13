@@ -567,6 +567,7 @@ group "default" {
     "ea-gbook-mock",
     "easy-file-sharing-mock",
     "easycafe-mock",
+    "easyio-bacnet-injection-mock",
     "eaton-nsm-54161-mock",
     "ecava-integraxor-mock",
     "eclime-mock",
@@ -803,6 +804,7 @@ group "default" {
     "horde-imp-mock",
     "horde-mock",
     "horizon-qcms-mock",
+    "horos-web-portal-traversal-mock",
     "hosting-controller-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
@@ -1637,6 +1639,7 @@ group "default" {
     "plantvisor-mock",
     "playsms-mock",
     "plesk-4878-mock",
+    "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
     "plone-gpg-services-mock",
@@ -2305,6 +2308,7 @@ group "default" {
     "wp-mailpoet-4725-mock",
     "wp-mobile-pack-5337-mock",
     "wp-nmedia-conversation-3577-mock",
+    "wp-paypal-converter-mock",
     "wp-photo-gallery-mock",
     "wp-photoracer-mock",
     "wp-platinum-seo-5918-mock",
@@ -7496,6 +7500,15 @@ target "easycafe-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "easyio-bacnet-injection-mock" {
+  name       = "easyio-bacnet-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/easyio-bacnet-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/easyio-bacnet-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eaton-nsm-54161-mock" {
   name       = "eaton-nsm-54161-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9607,6 +9620,15 @@ target "horizon-qcms-mock" {
   context    = "../docker/horizon-qcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/horizon-qcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "horos-web-portal-traversal-mock" {
+  name       = "horos-web-portal-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/horos-web-portal-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/horos-web-portal-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -17065,6 +17087,15 @@ target "plesk-4878-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "plesk-relay-xxe-mock" {
+  name       = "plesk-relay-xxe-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-relay-xxe-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-relay-xxe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "plesk-sitebuilder-4155-mock" {
   name       = "plesk-sitebuilder-4155-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23030,6 +23061,15 @@ target "wp-nmedia-conversation-3577-mock" {
   context    = "../docker/wp-nmedia-conversation-3577-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-nmedia-conversation-3577-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-paypal-converter-mock" {
+  name       = "wp-paypal-converter-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-paypal-converter-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-paypal-converter-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

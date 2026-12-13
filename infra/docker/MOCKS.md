@@ -1760,6 +1760,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easycafe-mock
 - easycafe/CVE-2025-34119
 
+## easyio-bacnet-injection-mock
+- easyio/easyio-bacnet-discover-devices-command-injection
+
 ## eaton-nsm-54161-mock
 - eaton-network-shutdown-module/eaton-nsm-view-list-code-execution
 
@@ -2519,6 +2522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## horizon-qcms-mock
 - horizon-qcms/CVE-2013-7138
 - horizon-qcms/CVE-2013-7139
+
+## horos-web-portal-traversal-mock
+- horos/horos-web-portal-directory-traversal
 
 ## hosting-controller-mock
 - hosting-controller/CVE-2002-0466
@@ -5099,6 +5105,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## plesk-4878-mock
 - plesk/CVE-2013-4878
 
+## plesk-relay-xxe-mock
+- plesk/plesk-relay-saml-xxe
+
 ## plesk-sitebuilder-4155-mock
 - plesk/plesk-sitebuilder-wizard-auth-bypass
 
@@ -7184,6 +7193,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
+
+## wp-paypal-converter-mock
+- wordpress/paypal-currency-converter-proxy-file-read
 
 ## wp-photo-gallery-mock
 - wordpress/CVE-2015-1055

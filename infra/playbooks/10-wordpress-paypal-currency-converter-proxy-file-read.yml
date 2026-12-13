@@ -1,0 +1,10 @@
+---
+- name: "paypal-currency-converter-proxy-file-read — WordPress PayPal Currency Converter proxy.php file read"
+  hosts: wp_paypal_converter
+  gather_facts: false
+  vars:
+    cve_id: "paypal-currency-converter-proxy-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/paypal-currency-converter-proxy-file-read.yaml"
+  roles:
+    - common_docker
