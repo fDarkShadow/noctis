@@ -2506,6 +2506,7 @@
   "tomcat/CVE-2020-1938.yaml": "a160161512bdb406271e8e3bd290eec0c1295bb20af00e11e4cc9f08c18c6cb6",
   "tomcat/CVE-2025-24813.yaml": "19830383f663f2af5bf9c6fca0c393337c5a6d584708fa34d59b33b157218007",
   "tomcat/tomcat-invoker-jsp-source-disclosure.yaml": "2dfcdb81252dcbf39b22a250f3daaa8ec00e023fc9e1333767a1b374f2069877",
+  "tornado-cms/tornado-cms-products-category-id-sqli.yaml": "9632b7534f99e8d90ad2dca15e28c29ccf93efa89ba22b95245e5a13d204ec7d",
   "torrenttrader/CVE-2009-2157.yaml": "9fc544a41e635c72614aec39241ab1a6a61f978d18c476044a5a0eadbeeb7e5b",
   "torrentvolve/CVE-2009-2101.yaml": "b8a8f0616f04024c872ecedbee21860d3544cf06dfe31c5061c6b7b99a5e1a35",
   "totalcalendar/CVE-2009-4973.yaml": "d032b0978ad8feea164c4aa88b5cd7543a660b2878855fa689dd8061208342fd",
