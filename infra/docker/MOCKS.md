@@ -8738,6 +8738,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-inf-doubleslash-mock
 - generic-http/web-inf-doubleslash-disclosure
 
+## web-installers-mock
+- general/unprotected-web-app-installers
+
 ## web-remote-viewer-mock
 - web-remote-viewer/default-credentials
 
