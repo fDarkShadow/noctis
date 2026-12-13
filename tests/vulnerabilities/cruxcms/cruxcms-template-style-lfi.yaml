@@ -26,7 +26,6 @@ description: |
   the Windows files while a request for a random non-existent file holds none of them. Nothing is written to
   the target.
 cves: []
-cvss: 7.5
 severity: high
 category: file-read
 confidence_base: 0.30
