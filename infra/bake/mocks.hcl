@@ -2751,6 +2751,7 @@ group "default" {
     "webdiscount-eshop-mock",
     "webedition-mock",
     "webedition-openbrowser-xss-mock",
+    "weberp-pathprefix-lfi-mock",
     "weberp-xss-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
@@ -27707,6 +27708,15 @@ target "webedition-openbrowser-xss-mock" {
   context    = "../docker/webedition-openbrowser-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webedition-openbrowser-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weberp-pathprefix-lfi-mock" {
+  name       = "weberp-pathprefix-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weberp-pathprefix-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weberp-pathprefix-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
