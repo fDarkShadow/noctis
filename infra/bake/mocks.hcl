@@ -131,6 +131,7 @@ group "default" {
     "arris-muhttpd-mock",
     "arsc-mock",
     "articlefr-mock",
+    "articlesetup-mock",
     "artmedic-links-mock",
     "asaancart-mock",
     "asp-dev-xm-forum-1008-mock",
@@ -3755,6 +3756,15 @@ target "articlefr-mock" {
   context    = "../docker/articlefr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/articlefr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "articlesetup-mock" {
+  name       = "articlesetup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/articlesetup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/articlesetup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

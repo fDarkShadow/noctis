@@ -139,6 +139,7 @@
   "arsc/CVE-2011-2470.yaml": "0cfd283939109f49bb217f5b4caa9e4c550bd9a2a67bbe1907430bdabcefdf97",
   "articlefr/CVE-2014-5097.yaml": "87173bd40089febae3f8791828c8ee81c79a816ee110e0baf6dfb48487507013",
   "articlefr/CVE-2015-1363.yaml": "491c0e1e2921d69886988bb54a5b6153bc3ac1a51cc7347573a0e1469feb00fa",
+  "articlesetup/articlesetup-search-xss-sqli.yaml": "c39607bc4a130f5ae9ee0f6fadd277bba614deb387dc0e78c092876603072469",
   "artmedic-links/artmedic-links-index-file-read.yaml": "e2ce1b7c725ce713597c7bd1634d72360392017ef142fea1c3e54dc51cd0bd46",
   "asaancart/asaancart-smarty-ajax.yaml": "a19f822647a2325d463b562ba7cfb31c6a13d9328796c31c1e1cc5d50acab2dd",
   "asp-dev-xm-forum/CVE-2005-1008.yaml": "82025f452fe5f224b08a4e06a8bc1ec770fe3469d9322ccee9e7b9803729d877",

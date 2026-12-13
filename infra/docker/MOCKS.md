@@ -411,6 +411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - articlefr/CVE-2014-5097
 - articlefr/CVE-2015-1363
 
+## articlesetup-mock
+- articlesetup/articlesetup-search-xss-sqli
+
 ## artmedic-links-mock
 - artmedic-links/artmedic-links-index-file-read
 
