@@ -3571,6 +3571,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## kaltura-mock
 - kaltura/CVE-2016-15044
 
+## kanboard-default-credentials-mock
+- kanboard/default-credentials
+
 ## kaseya-vsa-2863-mock
 - kaseya-vsa/CVE-2015-2863
 
@@ -8140,6 +8143,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
+
+## wp-nmedia-website-contact-form-upload-mock
+- wordpress/wp-nmedia-website-contact-form-upload-php-upload
 
 ## wp-omni-secure-files-upload-mock
 - wordpress/wp-omni-secure-files-upload-php-upload
