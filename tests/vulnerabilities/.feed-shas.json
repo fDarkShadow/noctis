@@ -133,6 +133,7 @@
   "argus-surveillance-dvr/CVE-2018-15745.yaml": "3595762fc9e5f6f94caf7307bf2b8fcf97a744a701c52b43469ae94cc88c1576",
   "arkeia/CVE-2014-2846.yaml": "7d929ad6ccdbe3fc7f259be4d9b73600a10e5a73d1383a241fc6c936902fc746",
   "arkeia/CVE-2015-7709.yaml": "17b65027132fa766f3f76555a6712c89f58b6b1d5ecc1d3c27e09df7e3aca797",
+  "arkeia/arkeia-appliance-lang-cookie-traversal.yaml": "eb3230de4f899423ea3f1a03906ff794b9cf6c52f4d9636941c21f0027760c72",
   "arris/CVE-2014-4863.yaml": "ccdf4c4edab6e27aba7b86f90e98982494ccb5886b92355dc74639d852aeaeb0",
   "arris/CVE-2022-31793.yaml": "1deefdc0e70cdf56d5958c534c5cec03829a59ea6e95fdc714da4a1ef5862ac8",
   "arris/arris-2307-unprotected-console.yaml": "b2e7f67bb9138c3307e8670046c7f84c916e3f2a0344571f7515adf40fdffb3c",
