@@ -1,0 +1,10 @@
+---
+- name: "adcon-a840-telnet-default-adv — Adcon A840 Telnet default account"
+  hosts: adcon_a840_telnet_adv
+  gather_facts: false
+  vars:
+    cve_id: "adcon-a840-telnet-default-adv"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/adcon-a840/adcon-a840-telnet-default-adv.yaml"
+  roles:
+    - common_docker

@@ -40,6 +40,7 @@ group "default" {
     "ad-manager-pro-mock",
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
+    "adcon-a840-telnet-mock",
     "admentor-mock",
     "admidio-mock",
     "admin-news-tools-mock",
@@ -321,9 +322,11 @@ group "default" {
     "cis-manager-mock",
     "cisco-asa-3398-mock",
     "cisco-asa-mock",
+    "cisco-asyncos-default-credentials-mock",
     "cisco-ata-mock",
     "cisco-collaboration-server-0641-mock",
     "cisco-collaboration-server-mock",
+    "cisco-csm-default-creds-mock",
     "cisco-ddr2200-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
@@ -2317,6 +2320,7 @@ group "default" {
     "twonky-7171-mock",
     "twonky-mock",
     "typo3-mock",
+    "typo3-translations-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
@@ -2567,6 +2571,7 @@ group "default" {
     "wp-file-manager-25213-mock",
     "wp-flash-album-gallery-4624-mock",
     "wp-flash-album-gallery-mock",
+    "wp-flexolio-thumb-xss-mock",
     "wp-forum-server-1047-mock",
     "wp-fsml-lfi-mock",
     "wp-gametabs-4531-mock",
@@ -3074,6 +3079,15 @@ target "adaptcms-mock" {
   context    = "../docker/adaptcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/adaptcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "adcon-a840-telnet-mock" {
+  name       = "adcon-a840-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/adcon-a840-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/adcon-a840-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5592,6 +5606,15 @@ target "cisco-asa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-asyncos-default-credentials-mock" {
+  name       = "cisco-asyncos-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-asyncos-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-asyncos-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-ata-mock" {
   name       = "cisco-ata-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5616,6 +5639,15 @@ target "cisco-collaboration-server-mock" {
   context    = "../docker/cisco-collaboration-server-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-collaboration-server-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-csm-default-creds-mock" {
+  name       = "cisco-csm-default-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-csm-default-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-csm-default-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23448,6 +23480,15 @@ target "typo3-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "typo3-translations-mock" {
+  name       = "typo3-translations-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-translations-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-translations-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "uaepd-mock" {
   name       = "uaepd-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25687,6 +25728,15 @@ target "wp-flash-album-gallery-mock" {
   context    = "../docker/wp-flash-album-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-flash-album-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-flexolio-thumb-xss-mock" {
+  name       = "wp-flexolio-thumb-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-flexolio-thumb-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-flexolio-thumb-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
