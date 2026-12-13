@@ -1,0 +1,10 @@
+---
+- name: "webcookbook-searchrecipe-title-xss — Web Cookbook searchrecipe.php title reflected cross-site scripting"
+  hosts: webcookbook_searchrecipe_title_xss
+  gather_facts: false
+  vars:
+    cve_id: "webcookbook-searchrecipe-title-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webcookbook/webcookbook-searchrecipe-title-xss.yaml"
+  roles:
+    - common_docker

@@ -7465,6 +7465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webcollab-2652-mock
 - webcollab/CVE-2013-2652
 
+## webcookbook-xss-mock
+- webcookbook/webcookbook-searchrecipe-title-xss
+
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 
