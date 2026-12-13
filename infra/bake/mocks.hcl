@@ -518,6 +518,7 @@ group "default" {
     "cwp-48703-mock",
     "cyberpanel-mock",
     "cyberstrong-eshop-mock",
+    "cyclope-help-lfi-mock",
     "cyclope-mock",
     "cyrus-imsp-abook-overflow-mock",
     "dabber-4393-mock",
@@ -1734,6 +1735,7 @@ group "default" {
     "ofbiz-45195-mock",
     "ofbiz-default-credentials-mock",
     "ofbiz-mock",
+    "officewatch-traversal-mock",
     "offiria-2689-mock",
     "oim-mock",
     "old-post-spinner-logview-lfi-mock",
@@ -2541,6 +2543,7 @@ group "default" {
     "tinywebgallery-admin-mock",
     "tls-crime-mock",
     "tls-sweet32-mock",
+    "todoyu-jscalendar-xss-mock",
     "tomatocart-mock",
     "tomcat-0042-mock",
     "tomcat-0682-mock",
@@ -2587,6 +2590,7 @@ group "default" {
     "trendnet-tv-ip-ptcmd-mock",
     "tribiq-2727-mock",
     "tribisur-mock",
+    "trixbox-panel-variables-disclosure-mock",
     "trombinoscope-mock",
     "truc-mock",
     "trustport-webfilter-mock",
@@ -2625,12 +2629,14 @@ group "default" {
     "unrealircd-mock",
     "upb-2217-mock",
     "upb-mock",
+    "uptime-firsttime-mock",
     "urcs-mock",
     "usvn-4719-mock",
     "v-webmail-mock",
     "vacron-mock",
     "valarsoft-webmatic-mock",
     "vanderbilt-chklogin-mock",
+    "vanilla-forum-lfi-mock",
     "vanilla-mock",
     "vbseo-mock",
     "vbulletin-16759-mock",
@@ -2778,6 +2784,7 @@ group "default" {
     "whd-28987-mock",
     "whd-mock",
     "whizzy-cms-index-traversal-mock",
+    "whmcs-cart-templatefile-traversal-mock",
     "whmcs-dl-mock",
     "wiccle-web-builder-mock",
     "wideimage-5519-mock",
@@ -7702,6 +7709,15 @@ target "cyberstrong-eshop-mock" {
   context    = "../docker/cyberstrong-eshop-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cyberstrong-eshop-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cyclope-help-lfi-mock" {
+  name       = "cyclope-help-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cyclope-help-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cyclope-help-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18584,6 +18600,15 @@ target "ofbiz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "officewatch-traversal-mock" {
+  name       = "officewatch-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/officewatch-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/officewatch-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "offiria-2689-mock" {
   name       = "offiria-2689-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -25802,6 +25827,15 @@ target "tls-sweet32-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "todoyu-jscalendar-xss-mock" {
+  name       = "todoyu-jscalendar-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/todoyu-jscalendar-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/todoyu-jscalendar-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "tomatocart-mock" {
   name       = "tomatocart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26216,6 +26250,15 @@ target "tribisur-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "trixbox-panel-variables-disclosure-mock" {
+  name       = "trixbox-panel-variables-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trixbox-panel-variables-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trixbox-panel-variables-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trombinoscope-mock" {
   name       = "trombinoscope-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26557,6 +26600,15 @@ target "upb-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "uptime-firsttime-mock" {
+  name       = "uptime-firsttime-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uptime-firsttime-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uptime-firsttime-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "urcs-mock" {
   name       = "urcs-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26608,6 +26660,15 @@ target "vanderbilt-chklogin-mock" {
   context    = "../docker/vanderbilt-chklogin-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vanderbilt-chklogin-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vanilla-forum-lfi-mock" {
+  name       = "vanilla-forum-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vanilla-forum-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vanilla-forum-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27925,6 +27986,15 @@ target "whizzy-cms-index-traversal-mock" {
   context    = "../docker/whizzy-cms-index-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/whizzy-cms-index-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "whmcs-cart-templatefile-traversal-mock" {
+  name       = "whmcs-cart-templatefile-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/whmcs-cart-templatefile-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/whmcs-cart-templatefile-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
