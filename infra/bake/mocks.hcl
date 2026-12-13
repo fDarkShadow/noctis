@@ -1237,6 +1237,7 @@ group "default" {
     "jamwiki-1983-mock",
     "jamwiki-5054-mock",
     "jaow-add-ons-mock",
+    "jasig-cas-openid-username-xss-mock",
     "java-rmi-mock",
     "jaws-1800-mock",
     "jaws-2179-mock",
@@ -14458,6 +14459,15 @@ target "jaow-add-ons-mock" {
   context    = "../docker/jaow-add-ons-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jaow-add-ons-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jasig-cas-openid-username-xss-mock" {
+  name       = "jasig-cas-openid-username-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jasig-cas-openid-username-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jasig-cas-openid-username-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

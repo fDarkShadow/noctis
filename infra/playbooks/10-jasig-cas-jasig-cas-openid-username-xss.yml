@@ -1,0 +1,10 @@
+---
+- name: "jasig-cas-openid-username-xss — Jasig CAS XSS"
+  hosts: jasig_cas_openid_username_xss
+  gather_facts: false
+  vars:
+    cve_id: "jasig-cas-openid-username-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jasig-cas/jasig-cas-openid-username-xss.yaml"
+  roles:
+    - common_docker
