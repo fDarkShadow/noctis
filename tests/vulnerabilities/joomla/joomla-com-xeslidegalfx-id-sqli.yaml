@@ -1,0 +1,87 @@
+# Joomla! com_xeslidegalfx component — index.php id parameter SQL injection
+#
+# The id parameter of index.php?option=com_xeslidegalfx&func=detail is placed in an SQL query without escaping, so a
+# single quote makes the PHP/MySQL error appear in the page.
+#
+# Detection (error-based proof, QoD 75): under /joomla and the web root, the feed requests
+# index.php?option=com_xeslidegalfx&Itemid=&func=detail&id=' and requires the MySQL warning "mysql_fetch_row():
+# supplied argument is not a valid MySQL result resource" in the 200 reply, while a control request with id=1 must
+# answer without it. Read-only: no table is touched.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_joomla_com_xeslidegalf_sql_inj_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: HTTP 200 required and a control request with a normal id.
+uid: b25230c4-200d-4e23-83ea-b28517501870
+name: "Joomla! com_xeslidegalfx component id parameter SQL injection"
+description: |
+  Tests the Joomla! com_xeslidegalfx (XE Slide Gallery) component for the SQL injection in the id parameter of
+  index.php?option=com_xeslidegalfx&func=detail.
+
+  Under /joomla and the web root, the feed requests index.php with a single quote as id. The injection is confirmed
+  when the page shows the PHP warning for an invalid MySQL result resource and a control request with a normal id
+  does not. No table is read or written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, com_xeslidegalfx, php, sqli]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/joomla", ""]
+      var: adir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php?option=com_xeslidegalfx&Itemid=&func=detail&id=%27"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{adir}}/index.php?option=com_xeslidegalfx&Itemid=&func=detail&id=1"
+    port: "{{port}}"
+    condition: "probe.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let cb = if type_of(ctrl.body) == "string" { ctrl.body } else { "" };
+      let pat = "mysql_fetch_row(): supplied argument is not a valid MySQL result resource";
+      #{ ok: probe.status == 200 && ctrl.status != 0 && pb.contains(pat) && !cb.contains(pat) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Joomla! com_xeslidegalfx component id parameter SQL injection"
+        description: "The id parameter of index.php?option=com_xeslidegalfx&func=detail was placed in an SQL query without escaping: a single quote made the page show a PHP warning for an invalid MySQL result resource, while a request with a normal id did not. An attacker can read or modify the application database."
+        remediation: "Cast or escape the id parameter (use prepared statements) in the com_xeslidegalfx component, or remove the component, as no fixed release is known."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/index.php?option=com_xeslidegalfx&Itemid=&func=detail&id=' returned an invalid MySQL result resource warning; id=1 did not"
+      stop: true
