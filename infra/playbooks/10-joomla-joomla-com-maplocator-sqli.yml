@@ -1,0 +1,10 @@
+---
+- name: "joomla-com-maplocator-sqli — Joomla! com_maplocator cid parameter SQL injection"
+  hosts: maploc_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-com-maplocator-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-com-maplocator-sqli.yaml"
+  roles:
+    - common_docker
