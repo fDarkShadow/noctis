@@ -95,7 +95,7 @@ steps:
     on_match:
       finding:
         title: "ntop rrdPlugin arbfile parameter reflected XSS"
-        description: "{{dir}}/rrdPlugin wrote its arbfile parameter into the page with its markup unescaped (a script element carrying a random token came back verbatim), while the same query sent to a random page under /plugins/ was not reflected: an attacker can run script in a visitor's browser through a crafted link."
+        description: "{{dir}}/plugins/rrdPlugin wrote its arbfile parameter into the page with its markup unescaped (a script element carrying a random token came back verbatim), while the same query sent to a random page under /plugins/ was not reflected: an attacker can run script in a visitor's browser through a crafted link."
         remediation: "Update ntop to a release that encodes the arbfile parameter of rrdPlugin."
         confidence_delta: 0.45
         qod: 75
