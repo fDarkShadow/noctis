@@ -1,0 +1,10 @@
+---
+- name: "cart-engine-index-xss — Cart Engine index.php reflected XSS"
+  hosts: cart_engine_xss
+  gather_facts: false
+  vars:
+    cve_id: "cart-engine-index-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cart-engine/cart-engine-index-xss.yaml"
+  roles:
+    - common_docker

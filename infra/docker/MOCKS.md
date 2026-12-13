@@ -515,6 +515,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - atutor/CVE-2005-2954
 - atutor/atutor-multiple-flaws
 
+## audemat-fmb80-telnet-mock
+- audemat/fmb80-telnet-default-credentials
+
 ## audistat-mock
 - audistat/CVE-2010-1050
 - audistat/CVE-2010-1052
@@ -902,6 +905,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## carello-mock
 - carello/carello-vbexe-command-execution
+
+## cart-engine-mock
+- cart-engine/cart-engine-index-xss
 
 ## cart32-mock
 - cart32/CVE-2004-0675
@@ -1337,6 +1343,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cs-whois-lookup-mock
 - cs-whois-lookup/cs-whois-lookup-command-execution
+
+## cs121-ups-mock
+- cs121-ups/cs121-ups-default-credentials
 
 ## cslu-mock
 - cslu/CVE-2024-20439
@@ -3021,6 +3030,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ioserver-4680-mock
 - ioserver/CVE-2012-4680
+
+## ip-video-camera-server-mock
+- ip-video-camera-server/default-credentials
 
 ## ipb-1578-mock
 - invision-power-board/CVE-2004-1578
@@ -5086,6 +5098,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
+
+## ovidentia-mult-vuln-mock
+- ovidentia/ovidentia-gantt-xss
 
 ## owa-1456-mock
 - open-web-analytics/CVE-2014-1456
@@ -7468,6 +7483,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webcollab-2652-mock
 - webcollab/CVE-2013-2652
 
+## webcookbook-xss-mock
+- webcookbook/webcookbook-searchrecipe-title-xss
+
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 
@@ -7744,9 +7762,6 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-nospampti-mock
 - wordpress/CVE-2013-5917
 
-## wordpress-omni-secure-files-mock
-- wordpress/omni-secure-files-upload-version
-
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
 
@@ -7836,6 +7851,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-comment-rating-xss-mock
 - wordpress/wp-comment-rating-path-xss
+
+## wp-complete-gallery-upload-mock
+- wordpress/wp-complete-gallery-manager-upload-php-upload
 
 ## wp-contactme-4518-mock
 - wordpress/CVE-2014-4518
@@ -8007,6 +8025,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-social-network-tabs-20555-mock
 - wordpress/CVE-2018-20555
+
+## wp-spicy-blogroll-lfi-mock
+- wordpress/wp-spicy-blogroll-var2-local-file-inclusion
 
 ## wp-spider-calendar-mock
 - wordpress/CVE-2015-2196

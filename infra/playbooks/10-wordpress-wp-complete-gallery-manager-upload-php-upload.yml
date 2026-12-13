@@ -1,0 +1,10 @@
+---
+- name: "wp-complete-gallery-manager-upload-php-upload — WordPress Complete Gallery Manager upload-images.php upload code execution"
+  hosts: wp_complete_gallery_upload
+  gather_facts: false
+  vars:
+    cve_id: "wp-complete-gallery-manager-upload-php-upload"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-complete-gallery-manager-upload-php-upload.yaml"
+  roles:
+    - common_docker
