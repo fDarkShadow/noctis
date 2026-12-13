@@ -1,0 +1,10 @@
+---
+- name: "jserv-jsp-path-xss — Apache JServ .jsp path parameter reflected XSS"
+  hosts: jserv_jsp_xss
+  gather_facts: false
+  vars:
+    cve_id: "jserv-jsp-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jserv/jserv-jsp-path-xss.yaml"
+  roles:
+    - common_docker
