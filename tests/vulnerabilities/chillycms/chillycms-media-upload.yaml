@@ -75,7 +75,7 @@ steps:
       let ok = false;
       if idx.status == 200 && type_of(idx.body) == "string" {
         let b = idx.body;
-        if stridx(b, "\">chillyCMS</a>") >= 0 || stridx(b, "Template by <a href=\"http://arcsin.se/\">Arcsin</a>") >= 0 || stridx(b, "designed by <a href=\"http://FrozenPepper.de\"> FrozenPepper </a>") >= 0 || stridx(b, "Design by <a href=\"http://www.styleshout.com/\">styleshout</a>") >= 0 {
+        if stridx(b, "\">chillyCMS</a>") >= 0 || (stridx(b, "chillyCMS") >= 0 && (stridx(b, "Template by <a href=\"http://arcsin.se/\">Arcsin</a>") >= 0 || stridx(b, "designed by <a href=\"http://FrozenPepper.de\"> FrozenPepper </a>") >= 0 || stridx(b, "Design by <a href=\"http://www.styleshout.com/\">styleshout</a>") >= 0)) {
           ok = true;
         }
       }
