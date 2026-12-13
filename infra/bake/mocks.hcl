@@ -2498,6 +2498,7 @@ group "default" {
     "sitescope-1726-mock",
     "sitescope-mgmt-mock",
     "sitex-mock",
+    "skadate-blogs-xss-mock",
     "skalinks-mock",
     "skybox-view-mock",
     "smallftpd-mock",
@@ -25668,6 +25669,15 @@ target "sitex-mock" {
   context    = "../docker/sitex-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sitex-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "skadate-blogs-xss-mock" {
+  name       = "skadate-blogs-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/skadate-blogs-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/skadate-blogs-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
