@@ -1793,6 +1793,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
 
+## easysiteedit-lfi-mock
+- easysiteedit/sublink-lfi
+
 ## eaton-nsm-54161-mock
 - eaton-network-shutdown-module/eaton-nsm-view-list-code-execution
 
