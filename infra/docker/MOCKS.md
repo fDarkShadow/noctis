@@ -691,6 +691,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluekeep-mock
 - bluekeep/CVE-2019-0708
 
+## bluesoft-auction-mock
+- bluesoft/bluesoft-auction-item-id-sqli
+
 ## boa-0920-mock
 - boa/CVE-2000-0920
 
@@ -4064,6 +4067,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nessus-mock
 - nessus/CVE-2014-4980
 
+## net2ftp-mock
+- net2ftp/net2ftp-admin1-template-lfi
+
 ## netart-car-portal-mock
 - netart-car-portal/CVE-2010-3418
 
@@ -5305,6 +5311,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## pragyan-cms-mock
 - pragyan-cms/CVE-2015-1471
+
+## preprojects-sqli-mock
+- preprojects/page-id-sqli
 
 ## prestashop-1175-mock
 - prestashop/CVE-2015-1175

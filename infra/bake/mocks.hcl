@@ -220,6 +220,7 @@ group "default" {
     "bloggeruniverse-mock",
     "bluedragon-5370-mock",
     "bluekeep-mock",
+    "bluesoft-auction-mock",
     "boa-0920-mock",
     "boa-4496-mock",
     "boa-camera-mock",
@@ -1304,6 +1305,7 @@ group "default" {
     "nec-aterm-mock",
     "nec-isp-mock",
     "nessus-mock",
+    "net2ftp-mock",
     "netart-car-portal-mock",
     "netartmedia-websiteadmin-mock",
     "netatalk-mock",
@@ -1704,6 +1706,7 @@ group "default" {
     "ppim-mock",
     "pragmamx-2452-mock",
     "pragyan-cms-mock",
+    "preprojects-sqli-mock",
     "prestashop-1175-mock",
     "prestashop-bamegamenu-mock",
     "presto-pagemanager-mock",
@@ -4437,6 +4440,15 @@ target "bluekeep-mock" {
   context    = "../docker/bluekeep-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bluekeep-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bluesoft-auction-mock" {
+  name       = "bluesoft-auction-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bluesoft-auction-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bluesoft-auction-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14135,6 +14147,15 @@ target "nessus-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "net2ftp-mock" {
+  name       = "net2ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/net2ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/net2ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netart-car-portal-mock" {
   name       = "netart-car-portal-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -17714,6 +17735,15 @@ target "pragyan-cms-mock" {
   context    = "../docker/pragyan-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pragyan-cms-mock:${variant}"]
+}
+
+target "preprojects-sqli-mock" {
+  name       = "preprojects-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/preprojects-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/preprojects-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "prestashop-1175-mock" {
