@@ -1506,6 +1506,7 @@
   "jung-smart-visu/jung-smart-visu-path-traversal.yaml": "322ad4e0076b17ed8b221a5459d5975691aff66a911ba282cc4f531eb4b5da9b",
   "juniper-junos/CVE-2023-36845.yaml": "6ae27f35c7b3bf4db7c0d88436d3f22b7023471a5bf114a6024305e1766b0803",
   "juniper-junos/junos-space-default-credentials.yaml": "28ae7bdb8d87ce82087f4cb5b3165c5cd6d90825b1b2a3552de08e4478f78ac9",
+  "juniper-junos/junos-web-login-xss.yaml": "29d5c47a5ac0f1b52927d7d1e1ec5560a9263c7d7c828403ebd8b77127bb1e4b",
   "juniper-screenos/CVE-2015-7754.yaml": "108e860315d63616d4e35ee6aaf8869ae484b35ba9a76a7e30c9859d6842343a",
   "justvisual/CVE-2010-1268.yaml": "3374ec90e18191ee8da6240ca7d3459efe421a98ab7898f5bcb766706ece2ac5",
   "jv2-folder-gallery/CVE-2010-2127.yaml": "e7bd99a11ae0a276d385bcc61d04d527c5453527cc3cb297e1c060048d2efbe8",
