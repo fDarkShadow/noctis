@@ -2193,6 +2193,7 @@ group "default" {
     "rconfig-mock",
     "rconfig-sqli-mock",
     "realty-web-base-mock",
+    "redatam-rpwebutilities-traversal-mock",
     "redaxscript-language-lfi-mock",
     "redaxscript-mock",
     "reddoxx-traversal-mock",
@@ -22749,6 +22750,15 @@ target "realty-web-base-mock" {
   context    = "../docker/realty-web-base-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/realty-web-base-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "redatam-rpwebutilities-traversal-mock" {
+  name       = "redatam-rpwebutilities-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/redatam-rpwebutilities-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/redatam-rpwebutilities-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -6785,6 +6785,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## realty-web-base-mock
 - realty-web-base/CVE-2009-1658
 
+## redatam-rpwebutilities-traversal-mock
+- redatam/redatam-rpwebutilities-traversal
+
 ## redaxscript-language-lfi-mock
 - redaxscript/redaxscript-language-lfi
 
