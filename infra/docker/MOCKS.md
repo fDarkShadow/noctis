@@ -7964,6 +7964,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-whois-5194-mock
 - wordpress/CVE-2011-5194
 
+## wordpress-work-the-flow-mock
+- wordpress/work-the-flow-file-upload-version
+
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
 - wordpress/CVE-2014-8364
