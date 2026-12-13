@@ -321,6 +321,7 @@ group "default" {
     "carello-mock",
     "cart-engine-mock",
     "cart32-mock",
+    "cartweaver-adminhelp-lfi-mock",
     "cassandra-mock",
     "cauposhop-mock",
     "cctiddly-mock",
@@ -5862,6 +5863,15 @@ target "cart32-mock" {
   context    = "../docker/cart32-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cart32-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cartweaver-adminhelp-lfi-mock" {
+  name       = "cartweaver-adminhelp-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cartweaver-adminhelp-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cartweaver-adminhelp-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
