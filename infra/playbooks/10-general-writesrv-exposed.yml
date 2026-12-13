@@ -1,5 +1,5 @@
 ---
-- name: "writesrv-exposed — writesrv service exposed"
+- name: "writesrv-exposed — writesrv-style service exposed"
   hosts: writesrv_exposed
   gather_facts: false
   vars:

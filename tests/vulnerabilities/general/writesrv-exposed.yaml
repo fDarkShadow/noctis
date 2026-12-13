@@ -11,14 +11,15 @@
 # Ported from OpenVAS/Greenbone NASL pre2008/writesrv.nasl (GPL-2.0-only) (OID 1.3.6.1.4.1.25623.1.0.11222);
 # improvement: the echo control above.
 uid: 15725acb-3aba-4988-b676-a66bfa60d5a0
-name: "writesrv service exposed"
+name: "writesrv-style service exposed"
 description: |
-  A writesrv terminal-write daemon answers on this port. The service accepts unauthenticated frames asking it to
-  write to a user's terminal, which can be abused to spam or social-engineer logged-in users.
+  A service on this port answers like a writesrv terminal-write daemon. The daemon has no authentication, so
+  anyone who can reach it may be able to send messages to logged-in users.
 
-  The test sends the daemon's request frame and reports the finding when the reply is a block of at least 512 bytes
-  whose bytes 16 to 511 are all zero. A control frame carrying a marker inside that range must get the same zero block, which
-  rules out servers that echo the request back. Nothing is written to any terminal.
+  The test sends the daemon's request frame and reports the finding when the reply is at least 512 bytes whose
+  bytes 16 to 511 are all zero. A control frame carrying a marker inside that range must get the same zero block,
+  which rules out servers that echo the request back. This is a heuristic on the reply shape; it does not check
+  what the service does with the frame.
 cves: []
 category: exposure
 severity: medium
@@ -55,9 +56,9 @@ steps:
     condition: 'probe.connected == true && ctrl.connected == true && type_of(ctrl.response_hex) == "string" && strlen(ctrl.response_hex) >= 1024 && ereg("^.{32}0{992}", ctrl.response_hex)'
     on_match:
       finding:
-        title: "writesrv service exposed"
-        description: "A writesrv daemon answered its request frame with the expected 512 byte zero block, and a control frame carrying a marker gave the same block (no echo)."
-        remediation: "Disable the writesrv service or restrict it with a firewall; it has no authentication."
-        confidence_delta: 0.40
+        title: "Service answering like writesrv exposed"
+        description: "A service answered the writesrv request frame with a reply of at least 512 bytes whose bytes 16 to 511 are zero, and gave the same reply to a control frame carrying a marker."
+        remediation: "If this is a writesrv daemon, disable it or restrict it with a firewall."
+        confidence_delta: 0.35
         qod: 70
-        evidence: "writesrv-style reply received on port {{port}}"
+        evidence: "A zero-block reply to the writesrv frame was received on port {{port}}"
