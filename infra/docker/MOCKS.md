@@ -1557,6 +1557,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
 
+## dolibarr-sall-sqli-mock
+- dolibarr/CVE-2011-4802
+
 ## dolphin-mock
 - dolphin/CVE-2011-3728
 
