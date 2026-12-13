@@ -869,6 +869,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## blackboard-newsboard-mock
 - blackboard-newsboard/CVE-2004-1582
 
+## blackcat-cms-cattranslate-msg-xss-mock
+- blackcat-cms/blackcat-cms-cattranslate-msg-xss
+
 ## blackjumbodog-ftp-mock
 - blackjumbodog/CVE-2004-1439
 
@@ -2459,6 +2462,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## elog-mock
 - elog/elog-config-file-disclosure
 
+## elprolog-sensorview-xss-mock
+- elprolog-monitor/elprolog-monitor-sensorview-xss
+
 ## emby-traversal-mock
 - emby/emby-dir-traversal-linux
 
@@ -3238,6 +3244,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## herberlin-bremsserver-mock
 - herberlin-bremsserver/herberlin-bremsserver-traversal
 
+## hero-framework-login-xss-mock
+- hero-framework/hero-framework-login-username-xss
+
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
 
@@ -3544,6 +3553,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## icingaweb2-mock
 - icingaweb2/CVE-2022-24716
+
+## icy-phoenix-xss-mock
+- icy-phoenix/icy-phoenix-index-query-xss
 
 ## idealbb-mock
 - idealbb/CVE-2004-2207
@@ -4079,6 +4091,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-jclassifieds-mock
 - joomla/CVE-2015-1478
 
+## joomla-jdownloads-xss-mock
+- joomla-jdownloads/joomla-jdownloads-search-xss
+
 ## joomla-jek2-submit-lfi-mock
 - joomla/jek2-story-submit-lfi
 
@@ -4274,6 +4289,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## junos-space-default-credentials-mock
 - juniper-junos/junos-space-default-credentials
+
+## junos-web-login-mock
+- juniper-junos/junos-web-login-xss
 
 ## jupyter-mock
 - general/jupyter-no-auth
@@ -5083,6 +5101,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## modx-browsercheck-path-disclosure-mock
 - modx/modx-browsercheck-path-disclosure
 
+## modx-findcore-xss-mock
+- modx/findcore-path-xss
+
 ## modx-mock
 - modx/CVE-2006-5730
 
@@ -5374,6 +5395,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nakivo-mock
 - nakivo/CVE-2024-48248
+
+## nameko-webmail-mock
+- nameko-webmail/nameko-webmail-fontsize-xss
 
 ## nanocms-pagesdata-mock
 - nanocms/nanocms-pagesdata-password-hash-disclosure
@@ -9601,6 +9625,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-levelfour-storefront-mock
 - wordpress/wordpress-levelfour-storefront-backup-sqli
 
+## wordpress-mobilechief-captcha-xss-mock
+- wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
+
 ## wordpress-nmedia-uploader-53132-mock
 - wordpress/nmedia-uploader-upload-version
 
@@ -9792,6 +9819,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-feedlist-4637-mock
 - wordpress/CVE-2010-4637
+
+## wp-fgallery-plus-album-xss-mock
+- wordpress-fgallery-plus/fgallery-plus-fim-rss-album-xss
 
 ## wp-file-manager-25213-mock
 - wordpress/CVE-2020-25213

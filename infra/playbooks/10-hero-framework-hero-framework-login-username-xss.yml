@@ -1,0 +1,10 @@
+---
+- name: "hero-framework-login-username-xss — Hero Framework login username parameter reflected XSS"
+  hosts: hero_framework_login_xss
+  gather_facts: false
+  vars:
+    cve_id: "hero-framework-login-username-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hero-framework/hero-framework-login-username-xss.yaml"
+  roles:
+    - common_docker

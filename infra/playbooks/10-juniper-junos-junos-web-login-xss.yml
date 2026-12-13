@@ -1,0 +1,10 @@
+---
+- name: "Juniper JunOS Web Login error parameter cross-site scripting"
+  hosts: junos_wl
+  gather_facts: false
+  vars:
+    cve_id: "junos-web-login-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/juniper-junos/junos-web-login-xss.yaml"
+  roles:
+    - common_docker

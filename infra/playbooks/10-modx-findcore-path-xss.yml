@@ -1,0 +1,10 @@
+---
+- name: "findcore-path-xss — MODX Revolution findcore.php reflected cross-site scripting"
+  hosts: modx_xss
+  gather_facts: false
+  vars:
+    cve_id: "findcore-path-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/modx/findcore-path-xss.yaml"
+  roles:
+    - common_docker

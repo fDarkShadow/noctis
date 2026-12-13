@@ -1,0 +1,10 @@
+---
+- name: "icy-phoenix-index-query-xss — Icy Phoenix index.php query string XSS"
+  hosts: icy_phoenix_xss
+  gather_facts: false
+  vars:
+    cve_id: "icy-phoenix-index-query-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/icy-phoenix/icy-phoenix-index-query-xss.yaml"
+  roles:
+    - common_docker

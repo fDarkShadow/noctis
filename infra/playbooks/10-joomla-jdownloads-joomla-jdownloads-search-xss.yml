@@ -1,0 +1,10 @@
+---
+- name: "Joomla jDownloads search cross-site scripting"
+  hosts: joomla_jdownloads
+  gather_facts: false
+  vars:
+    cve_id: "joomla-jdownloads-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-jdownloads/joomla-jdownloads-search-xss.yaml"
+  roles:
+    - common_docker
