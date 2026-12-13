@@ -2922,6 +2922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - izon/CVE-2013-6236
 - philips-insight/CVE-2015-2882
 
+## jaf-cms-forum-mock
+- jaf-cms/jaf-cms-forum-main-file-read
+
 ## jag-mock
 - jag/CVE-2010-0665
 

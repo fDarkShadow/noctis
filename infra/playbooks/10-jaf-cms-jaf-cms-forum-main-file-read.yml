@@ -1,0 +1,10 @@
+---
+- name: "jaf-cms-forum-main-file-read — jaf-cms show.php file parameter local file disclosure"
+  hosts: jaf_cms_forum_main_file_read
+  gather_facts: false
+  vars:
+    cve_id: "jaf-cms-forum-main-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/jaf-cms/jaf-cms-forum-main-file-read.yaml"
+  roles:
+    - common_docker
