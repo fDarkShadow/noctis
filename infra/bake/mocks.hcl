@@ -997,6 +997,7 @@ group "default" {
     "inim-smartlan-mock",
     "inim-smartlan-telnet-mock",
     "innoedit-mock",
+    "inserter-cgi-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
@@ -11752,6 +11753,15 @@ target "innoedit-mock" {
   context    = "../docker/innoedit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/innoedit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "inserter-cgi-mock" {
+  name       = "inserter-cgi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/inserter-cgi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/inserter-cgi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

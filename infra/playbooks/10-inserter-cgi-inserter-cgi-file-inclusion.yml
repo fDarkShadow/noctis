@@ -1,0 +1,10 @@
+---
+- name: "inserter-cgi-file-inclusion — inserter.cgi file inclusion"
+  hosts: inserter_lfi
+  gather_facts: false
+  vars:
+    cve_id: "inserter-cgi-file-inclusion"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/inserter-cgi/inserter-cgi-file-inclusion.yaml"
+  roles:
+    - common_docker

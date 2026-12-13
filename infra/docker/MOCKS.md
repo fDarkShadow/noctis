@@ -3113,6 +3113,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
 
+## inserter-cgi-mock
+- inserter-cgi/inserter-cgi-file-inclusion
+
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
 

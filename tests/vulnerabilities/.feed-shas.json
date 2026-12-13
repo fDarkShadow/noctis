@@ -1110,6 +1110,7 @@
   "inim-smartlan/inim-smartlan-telnet-hardcoded-credentials.yaml": "12cd53e6889e6f7452090bfe63bd65e0302f7553f5a7ecb592c45a08a5bb283e",
   "inim/inim-smartlan-http-default-credentials.yaml": "47f333b98f59fd2e09c35bbdd472a47c4a90f0ca779b416e7812b7ad684dfa0a",
   "innoedit/innoedit-cgi-command-execution.yaml": "7c863fb886e46df6f82b45f83309d07e64bf7477b0a8a460a3deee760d23e622",
+  "inserter-cgi/inserter-cgi-file-inclusion.yaml": "29614bf1210aedfbc2e872096ee90be68c446d55e27534e2d5fd36c1fe3f927c",
   "instantforum/CVE-2014-9468.yaml": "662c28094fff447ba1250260508473fe98365a169a641009f130107b07d8d398",
   "intel-amt/CVE-2017-5689.yaml": "b67c71e89a1240aa760776c5a5fd0985103a9fd1c9683fa8ef3dd2e928c46897",
   "intelbras/CVE-2017-14942.yaml": "d9fac6e1d539d14ee0897a45cf50fce6ba916b0b2079eb45b8123c1c15bc79fa",
