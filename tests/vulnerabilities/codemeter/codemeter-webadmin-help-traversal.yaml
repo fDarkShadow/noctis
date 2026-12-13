@@ -5,8 +5,8 @@
 #
 # Detection (QoD 75, read-only): a verbatim HTTP/1.0 request for /$help/ + ../ x120 + WINDOWS/setuplog.txt is sent
 # with tcp_connect, because an HTTP client normalises the path; the reply must be a 200 that carries the
-# "Time,File,Line,Tag,Message" header of that log. WINDOWS/SoftwareDistribution/SelfUpdate/wuident.txt and its
-# Default/ variant are tried the same way and must carry "[SusClientUpdate]". Control: the same request for a random
+# "Time,File,Line,Tag,Message" header of that log. WINDOWS/SoftwareDistribution/SelfUpdate/wuident.txt is tried
+# the same way and must carry "[SusClientUpdate]". Control: the same request for a random
 # absent file must not carry the signature, so blanket responders are not reported (fail-closed). It also runs on TCP
 # port 22350, the default of the WebAdmin.
 #
