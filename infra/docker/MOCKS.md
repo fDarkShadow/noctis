@@ -7810,6 +7810,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-nmedia-conversation-3577-mock
 - wordpress/CVE-2012-3577
 
+## wp-omni-secure-files-upload-mock
+- wordpress/wp-omni-secure-files-upload-php-upload
+
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
 
