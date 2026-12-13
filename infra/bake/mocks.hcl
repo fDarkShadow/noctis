@@ -30,6 +30,7 @@ group "default" {
     "activemq-jolokia-mock",
     "activemq-mock",
     "activemq-web-default-creds-mock",
+    "actualanalyzer-4409-mock",
     "acute-control-panel-mock",
     "adaptbb-box-injection-mock",
     "adaptcms-mock",
@@ -423,6 +424,7 @@ group "default" {
     "dahua-9680-mock",
     "dahua-default-creds-mock",
     "dahua-mock",
+    "dalim-es-password-jsp-mock",
     "daloradius-dologin-xss-mock",
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
@@ -2689,6 +2691,15 @@ target "activemq-web-default-creds-mock" {
   context    = "../docker/activemq-web-default-creds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-web-default-creds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "actualanalyzer-4409-mock" {
+  name       = "actualanalyzer-4409-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/actualanalyzer-4409-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/actualanalyzer-4409-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -6208,6 +6219,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dalim-es-password-jsp-mock" {
+  name       = "dalim-es-password-jsp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dalim-es-password-jsp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dalim-es-password-jsp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

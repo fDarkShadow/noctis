@@ -1,0 +1,10 @@
+---
+- name: "ActualAnalyzer Lite aa.php ant cookie command injection"
+  hosts: actualanalyzer_ant_cookie_rce
+  gather_facts: false
+  vars:
+    cve_id: "actualanalyzer-lite-ant-cookie-rce"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/actualanalyzer/actualanalyzer-lite-ant-cookie-rce.yaml"
+  roles:
+    - common_docker
