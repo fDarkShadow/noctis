@@ -768,6 +768,7 @@ group "default" {
     "gemitel-mock",
     "generic-http-dir-trav-mock",
     "genixcms-mock",
+    "geoclassifieds-49475-mock",
     "geoserver-mock",
     "geovision-login-mock",
     "geovision-psia-4176-mock",
@@ -9396,6 +9397,15 @@ target "genixcms-mock" {
   context    = "../docker/genixcms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/genixcms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "geoclassifieds-49475-mock" {
+  name       = "geoclassifieds-49475-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geoclassifieds-49475-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geoclassifieds-49475-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -866,6 +866,7 @@
   "generic-http/web-inf-doubleslash-disclosure.yaml": "ca8c9b3623396b1585c427b5d67dc0fbe0a1cd9d44a4f3067f2176babe3446d2",
   "generic-http/web-inf-slashdotdot-disclosure.yaml": "7d131b0abb57225e8c220e8ddf3fdd2273541b3e3dbc14753f7b84d22fdabf6e",
   "genixcms/CVE-2015-3933.yaml": "0e41bc35aa23c90a0544a2e92af0e6151f9d90b254b47dcf9960c56a7be3fa4f",
+  "geoclassifieds/geoclassifieds-lite-c-xss.yaml": "631e26e70b4b76cb21eeb5f6f87f54447b1a6ce3d1b92febc24e7429b396168e",
   "geoserver/CVE-2024-36401.yaml": "421e30ccfb9523d4919b7c1c3ea9665cad6fca8e3fb06f37363e2fe49e37dcee",
   "geovision/geovision-default-credentials.yaml": "3129b8715a2a1edd59e2c2e1bc9282636cb9da6f7ec0783bfbf436ef1fed34b8",
   "geovision/geovision-ip-camera-psia-exposure.yaml": "a8b3ef94f253d3bcf8f741eaaf02fd517fcb9c6a4f51132b2feec98c79560543",
