@@ -1250,6 +1250,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cruxpa-mock
 - cruxpa/CVE-2010-2718
 
+## cs-whois-lookup-mock
+- cs-whois-lookup/cs-whois-lookup-command-execution
+
 ## cslu-mock
 - cslu/CVE-2024-20439
 

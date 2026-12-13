@@ -401,6 +401,7 @@ group "default" {
     "crushftp-mock",
     "cruxcms-2717-mock",
     "cruxpa-mock",
+    "cs-whois-lookup-mock",
     "cslu-mock",
     "csnews-mock",
     "csp-mysql-user-manager-mock",
@@ -6035,6 +6036,15 @@ target "cruxpa-mock" {
   context    = "../docker/cruxpa-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cruxpa-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cs-whois-lookup-mock" {
+  name       = "cs-whois-lookup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cs-whois-lookup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cs-whois-lookup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
