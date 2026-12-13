@@ -122,6 +122,7 @@
   "apache-solr/CVE-2015-8796.yaml": "8485fd296065e127130adab869fb9049cba96638e688224d11fba96d0b5ccb99",
   "apache-tika/CVE-2015-3271.yaml": "e07f42d266d3554805056d6eb56776a56e27b807f8e38733d07fd21ff4d13ce7",
   "apache-tiles/CVE-2009-1275.yaml": "4f15574bd41d5c6e2e023166012e9406b9b0f97cb8109d001b4886ff11e1c47e",
+  "apc/apc-web-default-credentials.yaml": "db95e4e2c6fc1c019d9c766c6e36aac8e0beb3b07c75b169f92dd45631f5e3c8",
   "aphpkb/CVE-2011-1546.yaml": "1182ee8f9ee0c23b6523e41e224fd57bc748e8b5de85d73ec0bac27164755fc4",
   "aphpkb/aphpkb-step5-code-execution.yaml": "87062e5ca5e60bbeb1ac97ef50197ce78ac8a376d48bf02737d8fc2336d2f212",
   "apisix/CVE-2022-24112.yaml": "13f101929e77601b95716c9c1a0470b8135c3ec16c55f480f6586f239d072a58",
