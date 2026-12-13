@@ -1178,6 +1178,7 @@
   "horizon-qcms/CVE-2013-7139.yaml": "3ed3faebde301ecea7e763789f538ec350169d996c0eab36aea20c13310f69e7",
   "horos/horos-web-portal-directory-traversal.yaml": "0f8d2f06942bfc6fe8c2e0cb6c06a28659f5b75afb654a5db2e59bd360845db5",
   "hosting-controller/CVE-2002-0466.yaml": "062541b9fced96ddc4fb13b675ec6cd8325fab20d295c610c29fb443e67207d0",
+  "hotel-portal/city-xss.yaml": "29c812f53e6ab36609e7578b1d91a50f9ab45519e6218bcfef64f998938cf9db",
   "hotex-billing-manager/CVE-2015-2781.yaml": "6f1e8aeb63981c89870cd314ff47b7ec0c878d5a99b16c73c8d1a0c6c5e68d73",
   "hp-data-protector/CVE-2016-2004.yaml": "49f3e59cf3226798283c8d4e8c920d9e93b742dbcaf25d7c9e1ad8fe14268a77",
   "hp-data-protector/hp-data-protector-exec-bar-rce.yaml": "d185905289471256125db51f11b8f95d1d43c86bd0b88cbe9da99c409821caf4",
