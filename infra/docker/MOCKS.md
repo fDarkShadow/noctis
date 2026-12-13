@@ -2811,6 +2811,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## froxlor-mock
 - froxlor/CVE-2015-5959
 
+## ftp-cleartext-login-mock
+- general/ftp-cleartext-login
+
 ## ftp-client-config-files-exposed-mock
 - general/ftp-client-config-files-exposed
 
