@@ -831,6 +831,7 @@ group "default" {
     "gitlab-password-reset-mock",
     "gitlist-mock",
     "glassfish-0807-mock",
+    "glassfish-default-credentials-mock",
     "glassfish-mock",
     "glfusion-1466-mock",
     "glfusion-mock",
@@ -10208,6 +10209,15 @@ target "glassfish-0807-mock" {
   context    = "../docker/glassfish-0807-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/glassfish-0807-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "glassfish-default-credentials-mock" {
+  name       = "glassfish-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/glassfish-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/glassfish-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

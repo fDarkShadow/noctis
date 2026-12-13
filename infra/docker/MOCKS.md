@@ -2603,6 +2603,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - glassfish/CVE-2011-0807
 - glassfish/CVE-2011-1511
 
+## glassfish-default-credentials-mock
+- glassfish/glassfish-admin-default-credentials
+
 ## glassfish-mock
 - glassfish/CVE-2017-1000028
 
