@@ -2106,6 +2106,7 @@
   "phpalbum/phpalbum-main-var3-xss.yaml": "6d5b26feeb8e88ca80ea5174784112b5038a16e79d5432e77cbf48d22405662a",
   "phpauction/phpauction-admin-auth-bypass.yaml": "1ddd0b1df75988906c927abf546893999cf05115b1d34d0bc3c9be85ce2c9757",
   "phpauctions/viewfaqs-cat-sqli.yaml": "e1ff25238b901862f4b0a64a539c8fa89d1a6023963f74ba7b7d9559c92723ec",
+  "phpb2b/phpb2b-offer-search-xss.yaml": "dff78faf024c0253bdfc61c2a58f62b3596817064eb563b2869466b12ae9e12b",
   "phpbazar/CVE-2009-4221.yaml": "e76e8375df1be2acfd20ddfbd5fb5667301a5a6361f582edba9f3ad1c61d95d4",
   "phpbazar/CVE-2009-4222.yaml": "5e1bda6a34efff82471e6d6abeeab92edfb098c2b754c1b74a7a629c817c8a21",
   "phpbb-fetch-all/phpbb-fetch-all-sqli.yaml": "aeb3a64b903d5486f671dcd05d152c26621f01cca3a03e25c8daeab76b505384",
