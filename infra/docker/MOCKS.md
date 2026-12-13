@@ -7885,6 +7885,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-easypost-4524-mock
 - wordpress/CVE-2014-4524
 
+## wp-ezpz-backup-mock
+- wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
+
 ## wp-fancybox-1494-mock
 - wordpress/CVE-2015-1494
 
