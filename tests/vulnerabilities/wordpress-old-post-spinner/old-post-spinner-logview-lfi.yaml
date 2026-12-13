@@ -3,12 +3,12 @@
 # the WordPress OPS Old Post Spinner plugin reads the file named by the ops_file parameter of wp-content/plugins/old-post-spinner/logview.php with no check on the value; a NUL byte (%00) cuts off the extension the script appends, so a ../ sequence includes any file the web server user can read.
 #
 # Detection (benign, read-only), for each usual folder (web root, /wordpress, /blog):
-#   GET <dir>/wp-content/plugins/old-post-spinner/logview.php?ops_file=<14 x ../>etc/passwd%00 (windows/win.ini when no passwd
+#   GET <dir>/wp-content/plugins/old-post-spinner/logview.php?ops_file=<15 x ..%2f>etc/passwd%00 (windows/win.ini when no passwd
 #   line comes back). The content of the file in the reply confirms the
 #   inclusion. QoD 75.
 #
 # Improvements over the reference check (2011/gb_wordpress_ops_old_post_spinner_plugin_ops_file_dir_trav.nasl):
-#   - Fourteen "../" levels; windows/win.ini is tried too.
+#   - Fifteen "..%2f" levels; windows/win.ini is tried too.
 #   - A control request (same vector, a path in an absent random directory that
 #     still ends with the file that hit) must come back WITHOUT any of these
 #     files and with the same HTTP status; a blanket responder is not reported
@@ -201,7 +201,7 @@ steps:
         remediation: "Update or remove the WordPress OPS Old Post Spinner plugin: make the ops_file parameter accept only a fixed list of names, never pass request input to file functions, and run PHP 5.3.4 or later, which no longer cuts paths at a NUL byte."
         confidence_delta: 0.55
         qod: 75
-        evidence: "{{rq.label}} set to ../../../../../../../../../../../../../../etc/passwd returned /etc/passwd; control for an absent file returned no file content ({{lin_proof}})"
+        evidence: "{{rq.label}} set to 15 x ..%2f followed by etc/passwd returned /etc/passwd; control for an absent file returned no file content ({{lin_proof}})"
       stop: true
 
   - id: report-winini
@@ -216,5 +216,5 @@ steps:
         remediation: "Update or remove the WordPress OPS Old Post Spinner plugin: make the ops_file parameter accept only a fixed list of names, never pass request input to file functions, and run PHP 5.3.4 or later, which no longer cuts paths at a NUL byte."
         confidence_delta: 0.55
         qod: 75
-        evidence: "{{rq.label}} set to ../../../../../../../../../../../../../../windows/win.ini returned the content of win.ini; control for an absent file returned no file content"
+        evidence: "{{rq.label}} set to ..%2f..%2f.. (15 levels, URL-encoded) windows/win.ini returned the content of win.ini; control for an absent file returned no file content"
       stop: true
