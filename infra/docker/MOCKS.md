@@ -2321,6 +2321,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## getsimple-6621-mock
 - getsimple/CVE-2012-6621
 
+## getsimple-user-xml-mock
+- getsimple/getsimple-user-xml-disclosure
+
 ## gforge-mock
 - gforge/CVE-2008-6189
 
