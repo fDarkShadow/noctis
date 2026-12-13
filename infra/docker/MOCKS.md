@@ -620,6 +620,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## b2epms-sqli-mock
 - b2epms/post-msg-phone-sqli
 
+## b2evolution-title-sqli-mock
+- b2evolution/b2evolution-title-sqli
+
 ## ba-systems-mock
 - ba-systems/CVE-2017-17974
 
