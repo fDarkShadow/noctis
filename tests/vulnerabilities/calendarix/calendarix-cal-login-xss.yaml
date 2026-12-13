@@ -82,7 +82,9 @@ steps:
     action: script
     code: |
       let b = if type_of(r.banner) == "string" { r.banner } else { "" };
-      #{ ok: r.connected && ereg("^HTTP/1\\.[01] 200", b) && stridx(b, g.inj) >= 0 }
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let cal = page.status == 200 && (stridx(pb, "About Calendarix") >= 0 || stridx(pb, "Calendarix version") >= 0);
+      #{ ok: cal && r.connected && ereg("^HTTP/1\\.[01] 200", b) && stridx(b, g.inj) >= 0 }
     store_as: m
 
   - id: control
