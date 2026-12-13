@@ -1,0 +1,101 @@
+# Red Hat Stronghold sample search script discloses the web server installation path (no CVE)
+#
+# The sample Swish search script shipped with the Stronghold web server, reachable as /search, returns a form whose
+# hidden "sourcedir" field holds the absolute path of the document tree (".../stronghold/...").
+#
+# Detection (QoD 70, read-only GET requests, web root and the usual CGI folders):
+#   GET <dir>/search must answer 200 with a "sourcedir value=" field whose path contains "stronghold".
+#   Control: GET <dir>/<random name> must not hold that field.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/stronghold_swish.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.11230); improvement: 200 status requirement and nonexistent-path control.
+uid: 8557a3be-aa69-42bb-ab4b-0b59579c2fb2
+name: "Stronghold sample search script discloses the installation path"
+description: |
+  The sample Swish search script of the Red Hat Stronghold web server is installed. It returns a search form whose
+  sourcedir field holds the absolute path of the document tree, which reveals the layout of the server.
+
+  The test requests /search in the web root and in the usual CGI folders and reports the finding when a 200 reply holds
+  a sourcedir field with a stronghold path. A request for a random name in the same folder must not hold such a field.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [stronghold, swish, information-disclosure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.redhat.com/"
+  # OpenVAS/Greenbone NASL pre2008/stronghold_swish.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ rnd: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cgi-bin", "/scripts", "/cgi"]
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {status: 0, body: ""}
+
+  - id: fetch
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/search"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: r
+
+  - id: pat
+    action: script
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      let pat = "sourcedir value=?.?/[^\\n]*stronghold";
+      #{ p: pat, hit: r.status == 200 && ereg(pat, b) }
+    store_as: pt
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{g.rnd}}"
+    condition: "pt.hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: c
+
+  - id: check
+    action: script
+    code: |
+      let cb = if type_of(c.body) == "string" { c.body } else { "" };
+      #{ ok: pt.hit && c.status > 0 && !ereg(pt.p, cb) }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Stronghold sample search script discloses the installation path"
+        description: "The /search script returned a form with a sourcedir field holding a stronghold path, while a random name in the same folder did not."
+        remediation: "Remove the sample scripts from the Stronghold installation and upgrade to a supported web server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/search on port {{port}} returned a sourcedir field with a stronghold path"
+      stop: true

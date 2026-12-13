@@ -2525,6 +2525,7 @@ group "default" {
     "stop-user-enumeration-mock",
     "storecalc-traversal-mock",
     "stronghold-mock",
+    "stronghold-swish-mock",
     "struts-0094-mock",
     "struts-0838-mock",
     "struts-1007-mock",
@@ -25820,6 +25821,15 @@ target "stronghold-mock" {
   context    = "../docker/stronghold-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/stronghold-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "stronghold-swish-mock" {
+  name       = "stronghold-swish-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/stronghold-swish-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/stronghold-swish-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
