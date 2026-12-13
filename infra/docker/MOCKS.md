@@ -4397,6 +4397,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## page-layout-builder-1000141-mock
 - wordpress/CVE-2016-1000141
 
+## pagekit-8069-mock
+- pagekit/CVE-2014-8069
+
 ## pagekit-mock
 - pagekit/CVE-2014-8070
 
