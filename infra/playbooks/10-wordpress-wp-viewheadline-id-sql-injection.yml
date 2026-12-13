@@ -1,0 +1,10 @@
+---
+- name: "WordPress viewheadline.php id SQL injection"
+  hosts: wp_viewheadline_sqli
+  gather_facts: false
+  vars:
+    cve_id: "wp-viewheadline-id-sql-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wp-viewheadline-id-sql-injection.yaml"
+  roles:
+    - common_docker

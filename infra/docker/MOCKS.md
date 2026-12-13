@@ -8237,6 +8237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-videowhisper-4569-mock
 - wordpress/CVE-2014-4569
 
+## wp-viewheadline-sqli-mock
+- wordpress/wp-viewheadline-id-sql-injection
+
 ## wp-vwpresent-4570-mock
 - wordpress/CVE-2014-4570
 
