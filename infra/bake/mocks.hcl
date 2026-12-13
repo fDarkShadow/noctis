@@ -128,6 +128,7 @@ group "default" {
     "apache-tiles-mock",
     "apc-nmc-telnet-mock",
     "apc-web-default-credentials-mock",
+    "apexis-tutk-mock",
     "aphpkb-4212-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
@@ -4276,6 +4277,15 @@ target "apc-web-default-credentials-mock" {
   context    = "../docker/apc-web-default-credentials-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apc-web-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apexis-tutk-mock" {
+  name       = "apexis-tutk-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apexis-tutk-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apexis-tutk-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

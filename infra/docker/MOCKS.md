@@ -399,6 +399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
 
+## apexis-tutk-mock
+- apexis/apexis-tutk-account-disclosure
+
 ## aphpkb-4212-mock
 - aphpkb/aphpkb-step5-code-execution
 
