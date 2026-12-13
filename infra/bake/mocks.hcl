@@ -216,6 +216,7 @@ group "default" {
     "bigip-22986-mock",
     "bigip-46747-mock",
     "bigip-5902-mock",
+    "bigip-default-credentials-mock",
     "bigip-mock",
     "bigtree-4879-mock",
     "bisonftp-mock",
@@ -734,6 +735,7 @@ group "default" {
     "flexwatch-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
+    "flussonic-traversal-lfi-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
@@ -2546,6 +2548,7 @@ group "default" {
     "wp-dzs-videogallery-9094-mock",
     "wp-easycart-4942-mock",
     "wp-easypost-4524-mock",
+    "wp-ezpz-backup-mock",
     "wp-fancybox-1494-mock",
     "wp-feed-news-dt-mock",
     "wp-feedlist-4637-mock",
@@ -4632,6 +4635,15 @@ target "bigip-5902-mock" {
   context    = "../docker/bigip-5902-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigip-5902-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bigip-default-credentials-mock" {
+  name       = "bigip-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigip-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigip-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -9275,6 +9287,15 @@ target "flir-camera-mock" {
   context    = "../docker/flir-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flir-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flussonic-traversal-lfi-mock" {
+  name       = "flussonic-traversal-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flussonic-traversal-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flussonic-traversal-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25481,6 +25502,15 @@ target "wp-easypost-4524-mock" {
   context    = "../docker/wp-easypost-4524-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-easypost-4524-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-ezpz-backup-mock" {
+  name       = "wp-ezpz-backup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-ezpz-backup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-ezpz-backup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

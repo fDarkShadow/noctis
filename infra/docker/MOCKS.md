@@ -679,6 +679,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigip-5902-mock
 - bigip/CVE-2020-5902
 
+## bigip-default-credentials-mock
+- bigip/bigip-default-credentials
+
 ## bigip-mock
 - bigip/CVE-2022-1388
 
@@ -2303,6 +2306,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flir-camera-mock
 - flir-cameras/api-xml-file-read
+
+## flussonic-traversal-lfi-mock
+- flussonic/flussonic-media-server-path-traversal
 
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
@@ -7911,6 +7917,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-easypost-4524-mock
 - wordpress/CVE-2014-4524
+
+## wp-ezpz-backup-mock
+- wp-ezpz-one-click-backup/wp-ezpz-one-click-backup-cmd-exec
 
 ## wp-fancybox-1494-mock
 - wordpress/CVE-2015-1494
