@@ -1,0 +1,10 @@
+---
+- name: "phpShop cartAdd product_id SQL injection"
+  hosts: phpshop_cart_sqli
+  gather_facts: false
+  vars:
+    cve_id: "phpshop-cart-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpshop/phpshop-cart-sqli.yaml"
+  roles:
+    - common_docker

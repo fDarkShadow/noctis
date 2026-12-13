@@ -1887,6 +1887,7 @@ group "default" {
     "phprecipebook-mock",
     "phproxy-2604-mock",
     "phpscheduleit-mock",
+    "phpshop-cart-mock",
     "phpshop-mock",
     "phpsound-8954-mock",
     "phpsurveyor-2398-mock",
@@ -19734,6 +19735,15 @@ target "phpscheduleit-mock" {
   context    = "../docker/phpscheduleit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpscheduleit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpshop-cart-mock" {
+  name       = "phpshop-cart-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpshop-cart-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpshop-cart-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
