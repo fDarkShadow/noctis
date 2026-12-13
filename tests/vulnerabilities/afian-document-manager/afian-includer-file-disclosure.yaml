@@ -1,0 +1,103 @@
+# Afian Document Manager — file disclosure through css/includer.php (no CVE)
+#
+# css/includer.php?files=<name> returns the named file of the application, so the application's own PHP files
+# (Zend-encoded) can be read.
+#
+# Detection (QoD 75, category file-read): index.php under /filemanager or /fileserver must answer HTTP 200 with the
+# "Afian Document Manager - Login" page; css/includer.php?files=includer.php must then answer HTTP 200 with a body
+# naming Zend (the encoder header of the shipped source). Control: the same script asked for an absent file must
+# NOT, so a server that answers every request with the same page is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2009/afian_directory_traversal_vulnerability.nasl (GPL-2.0-only).
+# Improvement: HTTP 200 anchoring and absent-file control request.
+uid: 644ca214-6e00-4afd-a6e5-626bbbbf7a1f
+name: "Afian Document Manager includer.php file disclosure"
+description: |
+  The css/includer.php script of Afian Document Manager returns the content of the file named in the files request
+  parameter without restricting it to the style sheets, so a remote attacker can read the application's own files.
+
+  The test checks for the Afian Document Manager login page under /filemanager and /fileserver, requests
+  css/includer.php for includer.php itself and reports the server when the script's own file comes back, while the
+  same request for an absent file does not. Only a file shipped with the application is read; nothing is changed
+  on the target.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [afian, document-manager, file-disclosure, file-read]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ab: "noctis-absent-" + rand_hex(5) }
+    store_as: g
+
+  - id: init-l
+    action: set_var
+    var_name: l
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: dir
+      over: ["/filemanager", "/fileserver"]
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false, banner: ""}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
+  - id: landing
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/index.php HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: l
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/css/includer.php?files=includer.php HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "l.connected == true && type_of(l.banner) == \"string\" && (l.banner.starts_with(\"HTTP/1.0 200\") || l.banner.starts_with(\"HTTP/1.1 200\")) && l.banner.contains(\"Afian Document Manager - Login\")"
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{dir}}/css/includer.php?files={{g.ab}}.php HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "p.connected == true && type_of(p.banner) == \"string\" && p.banner.contains(\"Zend\")"
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(p.banner) == "string" { p.banner } else { "" };
+      let cb = if type_of(c.banner) == "string" { c.banner } else { "" };
+      let hit_p = p.connected == true && (pb.starts_with("HTTP/1.0 200") || pb.starts_with("HTTP/1.1 200")) && pb.contains("Zend");
+      let ctl_dirty = cb.contains("Zend");
+      #{ hit: hit_p && c.connected == true && !ctl_dirty }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "Afian Document Manager includer.php file disclosure"
+        description: "css/includer.php returned the application's own includer.php file selected through the files parameter, while the same request for an absent file returned none of it."
+        remediation: "Restrict css/includer.php to the style sheets of the application, or remove the script; update Afian Document Manager if a fixed release is available."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{dir}}/css/includer.php?files=includer.php returned the script's own file"
+      stop: true

@@ -1,0 +1,10 @@
+---
+- name: "Afian Document Manager includer.php file disclosure"
+  hosts: afian_includer
+  gather_facts: false
+  vars:
+    cve_id: "afian-includer-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/afian-document-manager/afian-includer-file-disclosure.yaml"
+  roles:
+    - common_docker
