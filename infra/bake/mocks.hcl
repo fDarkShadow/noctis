@@ -2184,6 +2184,7 @@ group "default" {
     "web-inf-doubleslash-mock",
     "web-remote-viewer-mock",
     "web-shopper-mock",
+    "webadmin-php-show-mock",
     "webalbum-mock",
     "webalizer-mock",
     "webapp-mock",
@@ -21957,6 +21958,15 @@ target "web-shopper-mock" {
   context    = "../docker/web-shopper-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/web-shopper-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webadmin-php-show-mock" {
+  name       = "webadmin-php-show-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webadmin-php-show-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webadmin-php-show-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
