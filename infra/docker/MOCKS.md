@@ -204,6 +204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## alienvault-ossim-7955-mock
 - alienvault-ossim/CVE-2016-7955
 
+## alienvault-ossim-geoloc-mock
+- alienvault-ossim/ossim-geoloc-date-from-sqli
+
 ## alienvault-ossim-mock
 - alienvault-ossim/ossim-av-centerd-soap-rce
 
