@@ -66,6 +66,7 @@ group "default" {
     "alienform-mock",
     "alienvault-ossim-5967-mock",
     "alienvault-ossim-7955-mock",
+    "alienvault-ossim-geoloc-mock",
     "alienvault-ossim-mock",
     "allegro-rompager-6786-mock",
     "allegro-rompager-mock",
@@ -2934,6 +2935,15 @@ target "alienvault-ossim-7955-mock" {
   context    = "../docker/alienvault-ossim-7955-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/alienvault-ossim-7955-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "alienvault-ossim-geoloc-mock" {
+  name       = "alienvault-ossim-geoloc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/alienvault-ossim-geoloc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/alienvault-ossim-geoloc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
