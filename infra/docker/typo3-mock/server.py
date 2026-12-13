@@ -46,7 +46,8 @@ under TYPO3_VERSION_DIR (default "") + "/typo3/index.php". Unset (default): the 
 TYPO3_VERSION_NOTICE=generator-only prints only the <meta generator> "TYPO3 4.2 CMS" (no exact
 version: must stay clean).
 TYPO3_SELECTIMG (env, independent of the others) — typo3/sysext/rtehtmlarea/mod4/select_image.php
-(TYPO3 <= 6.1.7): needs the backend session of TYPO3_REDIRECT's login; RTEtsConfigParams is printed in the page
+(TYPO3 <= 6.1.7): needs a backend session; the admin login described under TYPO3_REDIRECT is also accepted
+when this is set. RTEtsConfigParams is printed in the page
   none     (default) no such script: 404
   vuln     the parameter is written unescaped
   patched  the parameter is HTML-escaped
