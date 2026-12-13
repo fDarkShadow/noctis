@@ -537,6 +537,7 @@ group "default" {
     "dewes-mock",
     "dhcart-mock",
     "didiwiki-mock",
+    "dienstplan-predictable-password-mock",
     "digital-college-49830-mock",
     "digital-scribe-mock",
     "digital-scribe-sqli-mock",
@@ -7705,6 +7706,15 @@ target "didiwiki-mock" {
   context    = "../docker/didiwiki-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/didiwiki-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dienstplan-predictable-password-mock" {
+  name       = "dienstplan-predictable-password-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dienstplan-predictable-password-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dienstplan-predictable-password-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
