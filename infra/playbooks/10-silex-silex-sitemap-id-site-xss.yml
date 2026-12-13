@@ -1,0 +1,10 @@
+---
+- name: "silex-sitemap-id-site-xss — Silex sitemap.php id_site parameter reflected XSS"
+  hosts: silex_sitemap_xss
+  gather_facts: false
+  vars:
+    cve_id: "silex-sitemap-id-site-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/silex/silex-sitemap-id-site-xss.yaml"
+  roles:
+    - common_docker

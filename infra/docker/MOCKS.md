@@ -7637,6 +7637,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siestta-mock
 - siestta/CVE-2010-1710
 
+## silex-sitemap-xss-mock
+- silex/silex-sitemap-id-site-xss
+
 ## silex-usb-telnet-mock
 - silex-usb/silex-usb-telnet-default-accounts
 
