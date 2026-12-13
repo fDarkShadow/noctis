@@ -104,7 +104,7 @@ steps:
   - id: check
     action: script
     store_as: res
-    condition: 'inj.status == 200 && ctl.status > 0 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
+    condition: 'inj.status == 200 && ctl.status == 200 && type_of(inj.body) == "string" && type_of(ctl.body) == "string"'
     code: |
       let m1 = "logout\\.php[^>]*>Log Out</a>";
       let m2 = "add-topic\\.php[^>]*>Add Topic</a>";
