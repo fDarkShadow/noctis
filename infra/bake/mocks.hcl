@@ -2529,6 +2529,7 @@ group "default" {
     "wordpress-clockstone-upload-mock",
     "wordpress-crawlrate-yolink-mock",
     "wordpress-cron-22622-mock",
+    "wordpress-designfolio-plus-mock",
     "wordpress-dirtrav-mock",
     "wordpress-dzs-videogallery-xss-mock",
     "wordpress-fbpromotions-4528-mock",
@@ -25371,6 +25372,15 @@ target "wordpress-cron-22622-mock" {
   context    = "../docker/wordpress-cron-22622-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-cron-22622-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-designfolio-plus-mock" {
+  name       = "wordpress-designfolio-plus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-designfolio-plus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-designfolio-plus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
