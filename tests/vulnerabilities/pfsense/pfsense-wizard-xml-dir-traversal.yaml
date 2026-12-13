@@ -1,0 +1,217 @@
+# pfSense <= 2.2.5 wizard XML directory traversal (no CVE)
+#
+# pfSense up to 2.2.5 lets an authenticated administrator POST a crafted XML wizard file to
+# wizard.php / edit.php and write files outside the intended directory, which gives command execution.
+# Exploiting it writes a file on the firewall, so this feed does not: it identifies the vulnerable release.
+#
+# Detection (QoD 70, version based, nothing is written):
+#   1. Log in to the web interface with the factory account admin / pfsense (CSRF token + session cookie),
+#      as the default-credentials feed does; the dashboard must be reached and a random password must not.
+#   2. Read the version from the dashboard's system information ("<n>.<n>[.<n>]-RELEASE") and report
+#      when it is 2.2.5 or earlier.
+# A firewall whose administrator password was changed is not reported: the version is only visible after login.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/gb_pfsense_wizard_xml_dir_trav_vuln.nasl (GPL-2.0-only).
+# The NASL logs in with the default credentials and writes a test file; the file write is replaced by a
+# version read, a non-intrusive QoD 70 detection.
+uid: add73913-47ab-41fa-85d7-aeca0ccbe4aa
+name: "pfSense 2.2.5 and earlier wizard XML directory traversal"
+description: |
+  pfSense releases up to 2.2.5 handle the XML of the setup wizard in a way that lets an authenticated
+  administrator write files outside the intended directory and execute commands on the firewall.
+
+  This check logs in to the web interface with the factory account admin / pfsense, using the CSRF token and
+  session cookie of the login page, and reads the release number shown on the dashboard. The issue is reported
+  when that number is 2.2.5 or earlier while a login with a random password does not reach the dashboard.
+  Nothing is written to the firewall. The attempt counts as a login and may be logged by the device.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.30
+tags: [pfsense, firewall, directory-traversal, wizard, authenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.pfsense.org/security/advisories/"
+
+steps:
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: "", headers: {}}
+  - id: init-login_d
+    action: set_var
+    var_name: login_d
+    var_value: {status: 0, body: "", headers: {}}
+  - id: init-dash_d
+    action: set_var
+    var_name: dash_d
+    var_value: {status: 0, body: ""}
+  - id: init-page_c
+    action: set_var
+    var_name: page_c
+    var_value: {status: 0, body: "", headers: {}}
+  - id: init-login_c
+    action: set_var
+    var_name: login_c
+    var_value: {status: 0, body: "", headers: {}}
+  - id: init-dash_c
+    action: set_var
+    var_name: dash_c
+    var_value: {status: 0, body: ""}
+
+  - id: wrong
+    action: script
+    store_as: wr
+    code: '"noctis" + rand_hex(6)'
+
+  - id: first-page
+    action: http_request
+    method: GET
+    path: /
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: parse-page
+    action: script
+    store_as: pg
+    code: |
+      let sc = if page.status > 0 && "set-cookie" in page.headers { page.headers["set-cookie"] } else { "" };
+      let ck = eregmatch("([A-Za-z0-9_]+=[^; ]+)", sc);
+      let tk = eregmatch("var csrfMagicToken = \"([^\"]*)\";var csrfMagicName", page.body);
+      let nm = eregmatch("var csrfMagicName = \"([^\"]*)\";", page.body);
+      #{
+        cookie: if type_of(ck) == "array" && ck.len() >= 2 { ck[1] } else { "" },
+        token: if type_of(tk) == "array" && tk.len() >= 2 { tk[1] } else { "" },
+        name: if type_of(nm) == "array" && nm.len() >= 2 { nm[1] } else { "__csrf_magic" },
+        dashboard: page.status == 200 && stridx(page.body, "Status: Dashboard</title>") >= 0
+      }
+
+  - id: login-default
+    action: http_request
+    method: POST
+    path: /
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      Cookie: "{{pg.cookie}}"
+    body: "{{pg.name}}={{pg.token}}&usernamefld=admin&passwordfld=pfsense&login=Sign+In"
+    condition: "page.status == 200 && pg.cookie != \"\" && !pg.dashboard"
+    store_as: login_d
+
+  - id: session-default
+    action: script
+    store_as: ck_d
+    code: |
+      let sc = if login_d.status > 0 && "set-cookie" in login_d.headers { login_d.headers["set-cookie"] } else { "" };
+      let ck = eregmatch("([A-Za-z0-9_]+=[^; ]+)", sc);
+      if type_of(ck) == "array" && ck.len() >= 2 { ck[1] } else { pg.cookie }
+
+  - id: dashboard-default
+    action: http_request
+    method: GET
+    path: /
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Cookie: "{{ck_d}}"
+    condition: "login_d.status > 0"
+    store_as: dash_d
+
+  # Control: a fresh session logging in with a random password must not reach the dashboard.
+  - id: control-page
+    action: http_request
+    method: GET
+    path: /
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: "login_d.status > 0 && stridx(dash_d.body, \"Status: Dashboard</title>\") >= 0"
+    store_as: page_c
+
+  - id: parse-control
+    action: script
+    store_as: pc
+    code: |
+      let sc = if page_c.status > 0 && "set-cookie" in page_c.headers { page_c.headers["set-cookie"] } else { "" };
+      let ck = eregmatch("([A-Za-z0-9_]+=[^; ]+)", sc);
+      let tk = eregmatch("var csrfMagicToken = \"([^\"]*)\";var csrfMagicName", page_c.body);
+      let nm = eregmatch("var csrfMagicName = \"([^\"]*)\";", page_c.body);
+      #{
+        cookie: if type_of(ck) == "array" && ck.len() >= 2 { ck[1] } else { "" },
+        token: if type_of(tk) == "array" && tk.len() >= 2 { tk[1] } else { "" },
+        name: if type_of(nm) == "array" && nm.len() >= 2 { nm[1] } else { "__csrf_magic" }
+      }
+
+  - id: login-control
+    action: http_request
+    method: POST
+    path: /
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+      Cookie: "{{pc.cookie}}"
+    body: "{{pc.name}}={{pc.token}}&usernamefld=admin&passwordfld={{wr}}&login=Sign+In"
+    condition: "page_c.status == 200 && pc.cookie != \"\""
+    store_as: login_c
+
+  - id: session-control
+    action: script
+    store_as: ck_c
+    code: |
+      let sc = if login_c.status > 0 && "set-cookie" in login_c.headers { login_c.headers["set-cookie"] } else { "" };
+      let ck = eregmatch("([A-Za-z0-9_]+=[^; ]+)", sc);
+      if type_of(ck) == "array" && ck.len() >= 2 { ck[1] } else { pc.cookie }
+
+  - id: dashboard-control
+    action: http_request
+    method: GET
+    path: /
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    headers:
+      Cookie: "{{ck_c}}"
+    condition: "login_c.status > 0"
+    store_as: dash_c
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let shown = |b| type_of(b) == "string" && stridx(b, "Status: Dashboard</title>") >= 0;
+      let body = if type_of(dash_d.body) == "string" { dash_d.body } else { "" };
+      let m = eregmatch("Version[^0-9]{0,200}?([0-9]+)\\.([0-9]+)(?:\\.([0-9]+))?-RELEASE", body);
+      let have = type_of(m) == "array" && m.len() >= 3;
+      let n = if have { int(m[1]) * 1000000 + int(m[2]) * 1000 + (if m.len() >= 4 && m[3] != "" { int(m[3]) } else { 0 }) } else { 0 };
+      let logged = !pg.dashboard && dash_d.status == 200 && shown.call(dash_d.body) && dash_c.status > 0 && !shown.call(dash_c.body);
+      #{ ok: logged && have && n <= 2002005, ver: if have { m[1] + "." + m[2] + (if m.len() >= 4 && m[3] != "" { "." + m[3] } else { "" }) } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "pfSense Wizard XML directory traversal (version 2.2.5 or earlier)"
+        description: "The pfSense web interface is version 2.2.5 or earlier, whose wizard XML handling lets an authenticated administrator write files outside the intended directory and run commands. The version was read from the dashboard after logging in with the default account, while a random-password login did not reach the dashboard."
+        remediation: "Upgrade pfSense to version 2.2.6 or later, change the administrator password and restrict the web interface to a trusted management network."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "Dashboard of the default-credential session reports pfSense version {{v.ver}} (2.2.5 or earlier); a random password did not log in"
+      stop: true
