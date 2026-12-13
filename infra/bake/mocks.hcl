@@ -1844,6 +1844,7 @@ group "default" {
     "php-charts-wizard-mock",
     "php-coupon-script-mock",
     "php-fi-mock",
+    "php-file-manager-backdoor-mock",
     "php-fpm-mock",
     "php-fusion-0512-mock",
     "php-fusion-1803-mock",
@@ -19422,6 +19423,15 @@ target "php-fi-mock" {
   context    = "../docker/php-fi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/php-fi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "php-file-manager-backdoor-mock" {
+  name       = "php-file-manager-backdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-file-manager-backdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-file-manager-backdoor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

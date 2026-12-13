@@ -5712,6 +5712,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-fi-mock
 - php-fi/mlog-mylog-file-read
 
+## php-file-manager-backdoor-mock
+- php-file-manager/backdoor-account
+
 ## php-fpm-mock
 - php-fpm/CVE-2019-11043
 
