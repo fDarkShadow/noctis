@@ -415,6 +415,7 @@ group "default" {
     "claroline-mock",
     "clearbudget-mock",
     "clearsite-mock",
+    "cleartext-login-mock",
     "cleo-55956-mock",
     "cleo-mock",
     "clever-copy-mock",
@@ -6969,6 +6970,15 @@ target "clearsite-mock" {
   context    = "../docker/clearsite-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/clearsite-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cleartext-login-mock" {
+  name       = "cleartext-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cleartext-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cleartext-login-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

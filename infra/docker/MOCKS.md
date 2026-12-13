@@ -1290,6 +1290,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## clearsite-mock
 - clearsite/CVE-2009-3306
 
+## cleartext-login-mock
+- general/http-cleartext-credentials-submit
+
 ## cleo-55956-mock
 - cleo/CVE-2024-55956
 
