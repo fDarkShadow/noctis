@@ -119,6 +119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## activemq-mock
 - activemq/CVE-2023-46604
 
+## activemq-queuebrowse-xss-mock
+- activemq/queuebrowse-xss
+
 ## activemq-web-default-creds-mock
 - activemq/web-console-default-credentials
 
@@ -895,6 +898,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## bonza-digital-cart-xss-mock
 - bonza-digital-cart/bonza-digital-cart-searchresults-xss
+
+## booked-scheduler-from-xss-mock
+- booked-scheduler/booked-scheduler-index-from-xss
 
 ## bookreview-mock
 - bookreview/CVE-2005-1782
@@ -2434,6 +2440,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
 
+## eventum-forgot-password-xss-mock
+- eventum/eventum-forgot-password-xss
+
 ## everfocus-lfi-mock
 - everfocus/directory-traversal
 
@@ -2813,6 +2822,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## froxlor-mock
 - froxlor/CVE-2015-5959
+
+## ftp-cleartext-login-mock
+- general/ftp-cleartext-login
 
 ## ftp-client-config-files-exposed-mock
 - general/ftp-client-config-files-exposed
@@ -4225,6 +4237,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## kyocera-1026-mock
 - kyocera/CVE-2022-1026
+
+## labwiki-xss-mock
+- labwiki/index-from-parameter-xss
 
 ## land-down-under-mock
 - land-down-under/CVE-2005-2675
@@ -5684,6 +5699,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## opencart-error-log-mock
 - opencart/opencart-error-log-exposure
 
+## opencart-fckeditor-connector-mock
+- opencart/opencart-fckeditor-upload-connector
+
 ## opencart-mock
 - opencart/CVE-2010-0956
 
@@ -5970,6 +5988,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscommerce-4543-mock
 - oscommerce/CVE-2011-4543
+
+## oscommerce-categories-mock
+- oscommerce/oscommerce-categories-login-bypass
 
 ## oscommerce-malware-mock
 - oscommerce/osc-injected-malware
@@ -6743,6 +6764,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## polyfill-cdn-mock
 - polyfill/malicious-polyfill-cdn
+
+## pop2-mock
+- general/pop2-cleartext-login
 
 ## pop3-mock
 - general/pop3-cleartext-auth
@@ -7541,6 +7565,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitescope-1726-mock
 - hp-sitescope/CVE-2011-1726
 
+## sitescope-mgmt-mock
+- hp-sitescope/sitescope-management-server-exposed
+
 ## sitex-mock
 - sitex/CVE-2009-1846
 
@@ -7924,6 +7951,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sugarcrm-mock
 - sugarcrm/sugarcrm-acceptdecline-beanfiles-inclusion
+
+## sun-cobalt-adaptive-firewall-exposed-mock
+- sun-cobalt/sun-cobalt-adaptive-firewall-exposed
 
 ## sun-portal-4187-mock
 - sun-portal-server/CVE-2009-4187
@@ -8426,6 +8456,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tribisur-mock
 - tribisur/CVE-2010-0958
+
+## tripwire-webpages-mock
+- tripwire-webpages/tripwire-webpages-detect
 
 ## trixbox-panel-variables-disclosure-mock
 - fonality-trixbox/trixbox-panel-variables-disclosure
@@ -8977,6 +9010,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## weblogic-4852-mock
 - weblogic/CVE-2015-4852
+
+## weblogic-encoded-listing-mock
+- weblogic/encoded-path-directory-listing
 
 ## weblogic-js70-jsp-source-disclosure-mock
 - weblogic/weblogic-js70-jsp-source-disclosure
@@ -9674,6 +9710,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wptouch-redirect-mock
 - wordpress/wptouch-url-redirection
 
+## writesrv-mock
+- general/writesrv-exposed
+
 ## wsn-software-directory-3820-mock
 - wsn-software-directory/CVE-2011-3820
 
@@ -9821,6 +9860,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## yapig-mock
 - yapig/yapig-multiple-flaws
+
+## yapig-version-mock
+- yapig/yapig-version-password-directory-access
 
 ## yawcam-mock
 - yawcam/CVE-2005-1230
@@ -10000,6 +10042,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zoom-telephonics-toolbox-mock
 - zoom-telephonics/zoom-telephonics-toolbox-auth-bypass
+
+## zope-error-page-path-disclosure-mock
+- zope/zope-error-page-path-disclosure
 
 ## zpanel-mock
 - zpanel/CVE-2013-2097
