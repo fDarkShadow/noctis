@@ -676,6 +676,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
 
+## bugbear-b-web-mock
+- bugbear/bugbear-b-web-backdoor
+
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 

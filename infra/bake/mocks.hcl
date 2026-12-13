@@ -216,6 +216,7 @@ group "default" {
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "bugbear-b-1080-mock",
+    "bugbear-b-web-mock",
     "bugbear-mock",
     "bugtracker-net-mock",
     "bugzilla-mock",
@@ -4228,6 +4229,15 @@ target "bugbear-b-1080-mock" {
   context    = "../docker/bugbear-b-1080-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bugbear-b-1080-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bugbear-b-web-mock" {
+  name       = "bugbear-b-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugbear-b-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugbear-b-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
