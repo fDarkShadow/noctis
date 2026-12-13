@@ -1560,6 +1560,7 @@
   "netis/netis-router-no-auth.yaml": "93c6d3deea095f4cb5c51c0c7a89e791d33b0b05e189bb02d3b7bedf6f0fd47b",
   "netmaster-cable-modem/CVE-2014-4862.yaml": "a708610c65b9174645176af4bfc29380b01e41a463ca9a5713c2867adb610c3a",
   "netobserve/netobserve-unauthenticated-file-access.yaml": "87de294a02abf6f846e927313ca6cd74594ac358f609071edf5a1d7cdb034287",
+  "netoffice/netoffice-dwins-approveexpense-sqli.yaml": "48be5a840d6396e7bc2cb357b01fd5f28dd695c1b14e54fabae998eb9dec24e5",
   "netpet-cms/CVE-2009-4723.yaml": "455774ec7c814e0afc43e1732222179faf120edf2f6a2aa9716c53d6db427e89",
   "netref/CVE-2005-1222.yaml": "4d166ec0dacb15b862c41d8756c13d380e7e0c7d812554053839663ae3f4b99e",
   "netrisk/CVE-2008-7155.yaml": "88f5472b3c26a863baeab10a0dcf9bc98e71441c490b268b355bd4641a71be4e",

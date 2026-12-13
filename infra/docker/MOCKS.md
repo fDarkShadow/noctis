@@ -4425,6 +4425,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netobserve-mock
 - netobserve/netobserve-unauthenticated-file-access
 
+## netoffice-dwins-mock
+- netoffice/netoffice-dwins-approveexpense-sqli
+
 ## netpet-cms-mock
 - netpet-cms/CVE-2009-4723
 

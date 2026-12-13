@@ -1,0 +1,10 @@
+---
+- name: "netoffice-dwins-approveexpense-sqli — netOffice Dwins approveexpense.php SQL injection"
+  hosts: netoffice_dwins
+  gather_facts: false
+  vars:
+    cve_id: "netoffice-dwins-approveexpense-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/netoffice/netoffice-dwins-approveexpense-sqli.yaml"
+  roles:
+    - common_docker

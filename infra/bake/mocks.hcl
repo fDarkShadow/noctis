@@ -1423,6 +1423,7 @@ group "default" {
     "netis-noauth-mock",
     "netmaster-modem-snmp-mock",
     "netobserve-mock",
+    "netoffice-dwins-mock",
     "netpet-cms-mock",
     "netref-mock",
     "netrisk-mock",
@@ -15334,6 +15335,15 @@ target "netobserve-mock" {
   context    = "../docker/netobserve-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netobserve-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netoffice-dwins-mock" {
+  name       = "netoffice-dwins-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netoffice-dwins-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netoffice-dwins-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
