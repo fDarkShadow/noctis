@@ -3334,6 +3334,7 @@
   "wordpress-theme-method/wordpress-theme-method-dl-skin-file-read.yaml": "881c5bb6cad3d572f44b4198e0f6e82dbdb4abab45ff8ce5cd77f5741f0d5e59",
   "wordpress-ungallery/ungallery-source-pic-lfi.yaml": "8631b341dd3a90b8b53385810c62eab8843046b4b40597d2a67409b60f46a7f4",
   "wordpress-ungallery/ungallery-source-zip-lfi.yaml": "090283ac75a888d4e6322fedf5ada67a50d0682ec7a855afa35749aeafa43c61",
+  "wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss.yaml": "bc76ad69a824d18850cedad34e905c4e8d340b32e04539af489d79c9f7b4b886",
   "wordpress-wp-css/wp-css-compress-lfi.yaml": "46d2846c0adbb64f4193478b14a62d260fcf8f69f6c96063061b936fbd0ead51",
   "wordpress-wp-e-commerce/wp-e-commerce-cart-messages-xss.yaml": "b3650d76e61d3678b1c63ec912bce1b9d4ab20a5d35fcaaae763b7ce98ab59e6",
   "wordpress-wp-js-external-link-info/wp-js-external-link-info-redirect-xss.yaml": "fc5a9bdff76e6c9a86c86b2241b9c54c9782ab0bee0ada9c12ef268df324406f",

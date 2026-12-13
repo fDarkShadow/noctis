@@ -9748,6 +9748,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-aprils-100026-mock
 - wordpress/CVE-2014-100026
 
+## wp-banners-lite-cid-xss-mock
+- wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss
+
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
 
