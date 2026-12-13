@@ -2771,6 +2771,7 @@
   "wordpress/wordpress-multi-vuln-jul09.yaml": "6f4baf2274c7d6da03438ebf702e496f84bb96bd60de4670b0dcc97e531f701a",
   "wordpress/wordpress-php-speedy-admin-container-rce.yaml": "7cd2acbb6f7fd4073fef7dfdcb652251858630fbac642a1d436bbca6821a40ab",
   "wordpress/wordpress-setup-config-xss.yaml": "74426697e934d35ce1e288d09674b2be5ee1862b79840e5121b3c5c50f9a03be",
+  "wordpress/wordpress-store-locator-plus-downloadcsv-sqli.yaml": "ba0acb4ca11102535c815359fd658c51507bdd9b93218438be5843cc74ba1099",
   "wordpress/wp-comment-rating-id-sql-injection.yaml": "c3a6ae245479706c8d50987cc916230cf4663307ea525a65d461bdea1f77433a",
   "wordpress/wp-comment-rating-path-xss.yaml": "ae69aea7ce541279c3f45eeae8304364750806295e4fbbf001bb896e1b31103a",
   "wordpress/wp-light-post-abspath-local-file-inclusion.yaml": "6b895afc38e1fdd2040c298b9af9a2a460fb045c17e2e7326b78608107080d69",
