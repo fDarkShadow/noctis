@@ -18,6 +18,10 @@ CVE records give no source, the error wording is reconstructed):
   vuln:    l=http... -> 302 to that URL; l=.. -> 500 "Could not find a part of
            the path 'C:\\Inetpub\\wwwroot\\cm3\\tracking\\..'"
   patched: only site-relative redirects; l=.. -> 400 without a path
+
+Admin/top.aspx (CVE-2013-4727; the CVE record gives no reply, the page is reconstructed):
+  vuln:    200 with the administration top frame, no session needed
+  patched: 302 to Admin/login/default.asp
 """
 import html
 import os
@@ -88,6 +92,13 @@ class Handler(BaseHTTPRequestHandler):
             return
         if PAGE != "reflector" and u.path.lower() == DIR.lower() + "/track.aspx":
             self._track(link)
+            return
+        if PAGE != "reflector" and u.path.lower() == DIR.lower() + "/admin/top.aspx":
+            if MODE == "vuln":
+                self._send(200, "<html><body><div class=\"top\">Acora CMS administration - site: example, "
+                           "user: admin, build 6.0.6/1a</div></body></html>")
+            else:
+                self._send(302, "", extra={"Location": DIR + "/Admin/login/default.asp"})
             return
         if u.path == DIR + "/Admin/login/default.asp":
             if PAGE == "reflector":
