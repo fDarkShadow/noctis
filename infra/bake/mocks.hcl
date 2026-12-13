@@ -216,6 +216,7 @@ group "default" {
     "buffalo-20090-mock",
     "buffalo-linkstation-mock",
     "bugbear-b-1080-mock",
+    "bugbear-b-web-mock",
     "bugbear-mock",
     "bugtracker-net-mock",
     "bugzilla-mock",
@@ -989,6 +990,7 @@ group "default" {
     "limny-mock",
     "linear-emerge-7256-mock",
     "linknat-vos-mock",
+    "linknat-vos-sqli-mock",
     "linkspheric-mock",
     "linksys-17411-mock",
     "linksys-camera-2508-mock",
@@ -2089,6 +2091,7 @@ group "default" {
     "webmedia-explorer-mock",
     "webmin-mock",
     "webnms-mock",
+    "webpagetest-gettext-mock",
     "websense-triton-mock",
     "webserver-4d-1521-mock",
     "webshop-hun-mock",
@@ -4229,6 +4232,15 @@ target "bugbear-b-1080-mock" {
   context    = "../docker/bugbear-b-1080-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bugbear-b-1080-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "bugbear-b-web-mock" {
+  name       = "bugbear-b-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bugbear-b-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bugbear-b-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11140,6 +11152,15 @@ target "linknat-vos-mock" {
   context    = "../docker/linknat-vos-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/linknat-vos-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "linknat-vos-sqli-mock" {
+  name       = "linknat-vos-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/linknat-vos-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/linknat-vos-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -20970,6 +20991,15 @@ target "webnms-mock" {
   context    = "../docker/webnms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webnms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webpagetest-gettext-mock" {
+  name       = "webpagetest-gettext-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webpagetest-gettext-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webpagetest-gettext-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

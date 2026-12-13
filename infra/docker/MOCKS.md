@@ -676,6 +676,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bugbear-b-1080-mock
 - bugbear/bugbear-b-backdoor
 
+## bugbear-b-web-mock
+- bugbear/bugbear-b-web-backdoor
+
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 
@@ -3094,6 +3097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linknat-vos-mock
 - linknat-vos/CVE-2025-34118
+
+## linknat-vos-sqli-mock
+- linknat-vos/linknat-vos-login-sqli
 
 ## linkspheric-mock
 - linkspheric/CVE-2009-3510
@@ -6514,6 +6520,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webnms-mock
 - webnms/CVE-2016-6601
+
+## webpagetest-gettext-mock
+- webpagetest/webpagetest-gettext-file-read
 
 ## websense-triton-mock
 - websense-triton/CVE-2015-2748
