@@ -31,8 +31,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         parts = urlsplit(self.path)
         q = dict(parse_qsl(parts.query, keep_blank_values=True))
-        if parts.path.rstrip("/") != DIR + "/lists" or q.get("p") != "forward":
+        if parts.path.rstrip("/") != DIR + "/lists":
             return self._send(404, "<html><body>Not found</body></html>")
+        if q.get("p") != "forward":
+            return self._send(200, "<html><body>phpList subscribe page</body></html>")
         if MODE == "vuln" and q.get("mid") == "7":
             return self._send(200, "<html><body><h2>Forwarding the message with subject Monthly newsletter</h2></body></html>")
         if MODE == "other" and q.get("mid") == "7":
