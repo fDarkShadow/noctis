@@ -445,6 +445,7 @@ group "default" {
     "dlink-dcs-9517-mock",
     "dlink-dcs-getconfig-mock",
     "dlink-dcs-mock",
+    "dlink-dir100-7051-mock",
     "dlink-dir100-mock",
     "dlink-dir3040-mock",
     "dlink-dir645-7389-mock",
@@ -810,6 +811,7 @@ group "default" {
     "icingaweb2-24368-mock",
     "icingaweb2-mock",
     "idealbb-mock",
+    "ident-bot-4207-mock",
     "ignition-mock",
     "igss-dataserver-mock",
     "ike-aggressive-mock",
@@ -6292,6 +6294,15 @@ target "dlink-dcs-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dlink-dir100-7051-mock" {
+  name       = "dlink-dir100-7051-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dir100-7051-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dir100-7051-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dlink-dir100-mock" {
   name       = "dlink-dir100-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9555,6 +9566,15 @@ target "idealbb-mock" {
   context    = "../docker/idealbb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/idealbb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ident-bot-4207-mock" {
+  name       = "ident-bot-4207-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ident-bot-4207-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ident-bot-4207-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

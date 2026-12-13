@@ -1382,6 +1382,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
 
+## dlink-dir100-7051-mock
+- dlink-routers/CVE-2013-7051
+
 ## dlink-dir100-mock
 - dlink-routers/CVE-2013-7052
 
@@ -2541,6 +2544,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idealbb/CVE-2004-2207
 - idealbb/CVE-2004-2208
 - idealbb/CVE-2004-2209
+
+## ident-bot-4207-mock
+- ident-bot/ident-bot-random-userid
 
 ## ignition-mock
 - inductive-automation-ignition/ignition-multiple-vulnerabilities
