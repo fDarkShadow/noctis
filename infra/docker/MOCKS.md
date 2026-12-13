@@ -7701,6 +7701,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mycloud-9951-mock
 - wd-mycloud/CVE-2019-9951
 
+## wd-mycloud-default-creds-mock
+- wd-mycloud/wd-mycloud-default-credentials
+
 ## wd-mycloud-dropbox-4163-mock
 - wd-mycloud/wd-mycloud-dropbox-rce
 
