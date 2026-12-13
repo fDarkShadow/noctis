@@ -421,6 +421,7 @@ group "default" {
     "dahua-9680-mock",
     "dahua-default-creds-mock",
     "dahua-mock",
+    "daloradius-dologin-xss-mock",
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
@@ -6171,6 +6172,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "daloradius-dologin-xss-mock" {
+  name       = "daloradius-dologin-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/daloradius-dologin-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/daloradius-dologin-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
