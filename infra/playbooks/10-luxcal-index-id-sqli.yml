@@ -1,0 +1,10 @@
+---
+- name: "LuxCal Web Calendar index.php id parameter SQL injection"
+  hosts: luxcal_index_id_sqli
+  gather_facts: false
+  vars:
+    cve_id: "index-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/luxcal/index-id-sqli.yaml"
+  roles:
+    - common_docker
