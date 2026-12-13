@@ -1,0 +1,10 @@
+---
+- name: "D-Link DNS NAS unauthenticated information disclosure CGIs"
+  hosts: dlink_dns_info
+  gather_facts: false
+  vars:
+    cve_id: "dlink-dns-cgi-information-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dlink-dns320/dlink-dns-cgi-information-disclosure.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,92 @@
+# D-Link DNS-320 / DNS-320L / DNS-325 / DNS-327L — unauthenticated information disclosure CGIs (no CVE)
+#
+# /cgi-bin/info.cgi, /cgi-bin/discovery.cgi and /cgi-bin/status_mgr.cgi?cmd=cgi_get_status answer without any login
+# and return the product model, the network configuration and the device status.
+#
+# Detection (QoD 75, category exposure): each of the three requests must answer HTTP 200 with its two markers
+# (Product= and Model=, <entry> and <ConnectType>, <status> and <uptime>). Control: an absent CGI of the same
+# directory must NOT carry them, so a server that answers every request with the same page is not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_dlink_dns_info_discl_vuln.nasl (GPL-2.0-only).
+# Improvement: HTTP 200 anchoring and absent-CGI control request.
+uid: 4c5b2028-709b-41db-805c-1d3769b3e795
+name: "D-Link DNS NAS unauthenticated information disclosure CGIs"
+description: |
+  Several CGI scripts of the D-Link DNS-320, DNS-320L, DNS-325 and DNS-327L network storage devices answer
+  unauthenticated requests: info.cgi returns the product and model, discovery.cgi the network configuration and
+  status_mgr.cgi the device status.
+
+  The test requests /cgi-bin/info.cgi, /cgi-bin/discovery.cgi and /cgi-bin/status_mgr.cgi?cmd=cgi_get_status and
+  reports the device when one of them returns its characteristic fields, while a request for an absent CGI of the
+  same directory does not. Only read-only status pages are requested; nothing is changed on the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [dlink, dns-320, nas, information-disclosure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ab: "noctis-absent-" + rand_hex(5) }
+    store_as: g
+
+  - id: init-p
+    action: set_var
+    var_name: p
+    var_value: {connected: false, banner: ""}
+    loop:
+      var: u
+      over:
+        - {p: "/cgi-bin/info.cgi", a: "Product=", b: "Model="}
+        - {p: "/cgi-bin/discovery.cgi", a: "<entry>", b: "<ConnectType>"}
+        - {p: "/cgi-bin/status_mgr.cgi?cmd=cgi_get_status", a: "<status>", b: "<uptime>"}
+
+  - id: init-c
+    action: set_var
+    var_name: c
+    var_value: {connected: false, banner: ""}
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET {{u.p}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: p
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /cgi-bin/{{g.ab}}.cgi HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    condition: "p.connected == true && type_of(p.banner) == \"string\" && (p.banner.starts_with(\"HTTP/1.0 200\") || p.banner.starts_with(\"HTTP/1.1 200\")) && p.banner.contains(u.a) && p.banner.contains(u.b)"
+    timeout_secs: 10
+    store_as: c
+
+  - id: verdict
+    action: script
+    code: |
+      let pb = if type_of(p.banner) == "string" { p.banner } else { "" };
+      let cb = if type_of(c.banner) == "string" { c.banner } else { "" };
+      let hit_p = (pb.starts_with("HTTP/1.0 200") || pb.starts_with("HTTP/1.1 200")) && pb.contains(u.a) && pb.contains(u.b);
+      let ctl_dirty = cb.contains(u.a) || cb.contains(u.b);
+      #{ hit: hit_p && c.connected == true && !ctl_dirty }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.hit
+    pattern: "^true$"
+    condition: "res.hit"
+    on_match:
+      finding:
+        title: "D-Link DNS unauthenticated information disclosure"
+        description: "A D-Link DNS CGI script (info.cgi, discovery.cgi or status_mgr.cgi) answered an unauthenticated request with the device's model, network or status fields, while a request for an absent CGI returned none of them."
+        remediation: "Update the D-Link DNS firmware to a release that requires authentication for these CGI scripts, and do not expose the device's web interface to untrusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{u.p}} returned the device information fields"
+      stop: true

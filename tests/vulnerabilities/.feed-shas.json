@@ -647,6 +647,7 @@
   "dlink-dir8xx/dlink-dir850l-hedwig-account-disclosure.yaml": "ddba2806f292018d400a97e84298154d38884006fdc39a2ff785c88f62ef12e7",
   "dlink-dns320/CVE-2019-16057.yaml": "5f31bf335a5d2199cbb244b08001637abe700c982d4014b81574688b66dbd468",
   "dlink-dns320/CVE-2020-25506.yaml": "aa5bb6cb067aa3630ddecd53e35c566e87a009cabc6c3377dfab5b908bc8946c",
+  "dlink-dns320/dlink-dns-cgi-information-disclosure.yaml": "2a6104a546d81f296053a299d4957071b0e04815c56c1260352ea4cca68236db",
   "dlink-dns320/dlink-dns-cgi-sms-test-rce.yaml": "7743ab8b9e4da7927545d3ffdd5b0f2a0438fefab889d9c9bbe8c9da8dee08c0",
   "dlink-dns320/dlink-dns-login-auth-bypass.yaml": "a761ea40e087cb20a2bac59f6f0e952e3f0fe94ec3e34fd2b4197317cef92a00",
   "dlink-dns320/dlink-nas-sharing-backdoor-rce.yaml": "c1b2f7aa84794c76c8659a680722339242035ed33333ea73c1141fea2897b5b3",
