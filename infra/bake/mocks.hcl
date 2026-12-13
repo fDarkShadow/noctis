@@ -612,6 +612,7 @@ group "default" {
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-mock",
+    "efront-save-template-mock",
     "eftp-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
@@ -7986,6 +7987,15 @@ target "efront-mock" {
   context    = "../docker/efront-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/efront-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "efront-save-template-mock" {
+  name       = "efront-save-template-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-save-template-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-save-template-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
