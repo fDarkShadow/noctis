@@ -458,6 +458,7 @@ group "default" {
     "contenido-9433-mock",
     "coppermine-4693-mock",
     "copyscape-sqli-mock",
+    "core-ftp-mock",
     "corehttp-mock",
     "cotonti-mock",
     "coturn-mock",
@@ -1499,6 +1500,7 @@ group "default" {
     "mongodb-rest-mock",
     "mongodb-startup-log-mock",
     "mongoose-4535-mock",
+    "mongoose-traversal-mock",
     "monit-default-creds-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
@@ -1816,6 +1818,7 @@ group "default" {
     "oscommerce-session-fixation-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
+    "ossim-download-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
     "osticket-backdoor-mock",
@@ -1862,6 +1865,7 @@ group "default" {
     "pccs-mysqladm-mock",
     "pdg-shopping-cart-mock",
     "pearl-ip-camera-mock",
+    "pecio-cms-xss-mock",
     "pelco-videoxpert-mock",
     "pentaho-43939-mock",
     "pentaho-5099-mock",
@@ -2028,6 +2032,7 @@ group "default" {
     "play-framework-mock",
     "playsms-mock",
     "plesk-4878-mock",
+    "plesk-help-servlet-mock",
     "plesk-relay-xxe-mock",
     "plesk-sitebuilder-4155-mock",
     "pligg-mock",
@@ -7096,6 +7101,15 @@ target "copyscape-sqli-mock" {
   context    = "../docker/copyscape-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/copyscape-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "core-ftp-mock" {
+  name       = "core-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/core-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/core-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -16415,6 +16429,15 @@ target "mongoose-4535-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mongoose-traversal-mock" {
+  name       = "mongoose-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mongoose-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mongoose-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "monit-default-creds-mock" {
   name       = "monit-default-creds-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19254,6 +19277,15 @@ target "oscss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ossim-download-mock" {
+  name       = "ossim-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossim-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossim-download-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "osticket-14396-mock" {
   name       = "osticket-14396-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19662,6 +19694,15 @@ target "pearl-ip-camera-mock" {
   context    = "../docker/pearl-ip-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pearl-ip-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "pecio-cms-xss-mock" {
+  name       = "pecio-cms-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/pecio-cms-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/pecio-cms-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21153,6 +21194,15 @@ target "plesk-4878-mock" {
   context    = "../docker/plesk-4878-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/plesk-4878-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "plesk-help-servlet-mock" {
+  name       = "plesk-help-servlet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/plesk-help-servlet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/plesk-help-servlet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
