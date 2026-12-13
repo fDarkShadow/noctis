@@ -1,0 +1,10 @@
+---
+- name: "cPassMan downloadFile.php path local file disclosure"
+  hosts: cpassman_downloadfile
+  gather_facts: false
+  vars:
+    cve_id: "cpassman-downloadfile-path-local-file-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cpassman/cpassman-downloadfile-path-local-file-disclosure.yaml"
+  roles:
+    - common_docker

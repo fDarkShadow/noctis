@@ -447,6 +447,7 @@ group "default" {
     "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
+    "cpassman-downloadfile-mock",
     "cpassman-uploadify-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
@@ -6868,6 +6869,15 @@ target "cpanel-whm-mock" {
   context    = "../docker/cpanel-whm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cpanel-whm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cpassman-downloadfile-mock" {
+  name       = "cpassman-downloadfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cpassman-downloadfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cpassman-downloadfile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
