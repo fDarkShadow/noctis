@@ -1891,6 +1891,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - egroupware/CVE-2010-3314
 - egroupware/CVE-2011-4948
 
+## ehcp-applyforaccount-mock
+- ehcp/ehcp-applyforaccount-ftp-account-bypass
+
 ## ektron-mock
 - ektron/CVE-2012-5357
 

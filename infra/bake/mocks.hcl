@@ -609,6 +609,7 @@ group "default" {
     "efront-mock",
     "eftp-mock",
     "egroupware-mock",
+    "ehcp-applyforaccount-mock",
     "ektron-mock",
     "elasticsearch-1427-mock",
     "elasticsearch-3120-mock",
@@ -7950,6 +7951,15 @@ target "egroupware-mock" {
   context    = "../docker/egroupware-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/egroupware-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ehcp-applyforaccount-mock" {
+  name       = "ehcp-applyforaccount-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ehcp-applyforaccount-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ehcp-applyforaccount-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
