@@ -1949,6 +1949,7 @@ group "default" {
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
+    "oscommerce-shop-file-manager-download-mock",
     "oscommerce-uninstall-lfi-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
@@ -20711,6 +20712,15 @@ target "oscommerce-session-fixation-mock" {
   context    = "../docker/oscommerce-session-fixation-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-session-fixation-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-shop-file-manager-download-mock" {
+  name       = "oscommerce-shop-file-manager-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-shop-file-manager-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-shop-file-manager-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
