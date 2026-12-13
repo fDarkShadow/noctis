@@ -5152,6 +5152,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## raidsonic-nas-mock
 - raidsonic-ib-nas/raidsonic-nas-timehandler-rce
+- raidsonic-ib-nas/raidsonic-nas-user-auth-bypass
 
 ## rails-3224-mock
 - rails/CVE-2015-3224
