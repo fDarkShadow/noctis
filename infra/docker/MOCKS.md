@@ -204,6 +204,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ajaxplorer-10013-mock
 - ajaxplorer/CVE-2010-10013
 
+## ajaxplorer-display-doc-mock
+- ajaxplorer/ajaxplorer-display-doc-local-file-disclosure
+
 ## ajaxplorer-mock
 - ajaxplorer/CVE-2013-6226
 - ajaxplorer/CVE-2013-6227
