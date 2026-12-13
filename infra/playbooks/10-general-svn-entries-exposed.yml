@@ -1,0 +1,10 @@
+---
+- name: "svn-entries-exposed — Subversion .svn/entries metadata exposed over HTTP"
+  hosts: svn_entries
+  gather_facts: false
+  vars:
+    cve_id: "svn-entries-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/svn-entries-exposed.yaml"
+  roles:
+    - common_docker
