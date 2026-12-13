@@ -2772,6 +2772,7 @@
   "wordpress/ip-logger-map-details-sqli.yaml": "3e853b45dc0c72169a1f6a229775e1e8de857473d11fde26361ace2772c39c04",
   "wordpress/is-human-code-injection.yaml": "e150bf9d6649a56a4a1627acbd1edd02753ed84f531fed97aa089bd2000c3458",
   "wordpress/js-multihotel-delete-img-xss.yaml": "49df3e36fb419d264fecf833a604a13646ed78fedd6784d6e19754e105fb1600",
+  "wordpress/js-restaurant-restuarant-id-sqli.yaml": "5315403906c7d139d4b5aac7f697814be0959c8f5b4010dfacffbd362dbd706b",
   "wordpress/levelfourstorefront-id-sqli.yaml": "35a6f33752008cf7196d1eb43191c1a0f3d788254fca3acdaff7eb2eab9b1f1c",
   "wordpress/media-library-categories-termid-sqli.yaml": "0cb95e3c4ecd91c3777d12db6214bba36885e38427f6c89ce266b355baa282ea",
   "wordpress/nmedia-uploader-upload-version.yaml": "3d255d6207d975c0127c1dcbcdbca7a705af9e25fba5110c1a009c1996517b79",
