@@ -6202,6 +6202,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-address-book-mock
 - php-address-book/CVE-2009-2608
 
+## php-apc-info-mock
+- php-apc/apc-info-page-accessible
+
 ## php-bible-search-mock
 - php-bible-search/CVE-2010-2616
 - php-bible-search/CVE-2010-2617
