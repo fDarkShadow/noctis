@@ -1,0 +1,105 @@
+# Horde Webmail <= 5.1 — open redirect through util/go.php
+#
+# util/go.php of Horde Webmail (5.1 and earlier) redirects to the address given in the url parameter without
+# checking it: the reply is a 200 page whose Refresh header sends the browser to the attacker-chosen site.
+#
+# Detection (QoD 75, read-only): under the usual install locations (/horde, /webmail, the web root) GET
+#   util/go.php?url=http://noctis-<token>.invalid/x
+# must answer 200 with a Refresh header "0; URL=" pointing at that random address. Control: the same query on a
+# random missing script of util/ must not carry the header, so a server that refreshes every request is not
+# reported. Nothing is stored on the target.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_horde_webmail_open_redirect_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a random per-scan address instead of a fixed external site, a header-scoped match
+# and a missing-script control.
+uid: 8bcb6dca-a0ae-459c-92ab-5903233095e9
+name: "Horde Webmail util/go.php open redirect"
+description: |
+  Horde Webmail 5.1 and earlier redirect visitors to any address passed in the url parameter of util/go.php.
+
+  Under /horde, /webmail and the web root, this check requests util/go.php with a random never-resolving address
+  in the url parameter and requires an HTTP 200 reply whose Refresh header sends the browser to that address. The
+  same query on a random missing script must not return such a header, so a server that refreshes every request
+  alike is not reported. Nothing is stored on the target.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [horde, webmail, open-redirect]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2014/gb_horde_webmail_open_redirect_vuln.nasl (GPL-2.0-only)
+  - "https://www.horde.org/apps/webmail"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "nc" + rand_hex(6);
+      #{ tok: t, url: "http://noctis-" + t + ".invalid/x", ctl: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, headers: {}}
+    loop:
+      over: ["/horde", "/webmail", ""]
+      var: adir
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {status: 0, headers: {}}
+
+  - id: redirect
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/util/go.php?url={{g.url}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: probe-check
+    action: script
+    code: |
+      let r = if type_of(probe.headers) == "map" && "refresh" in probe.headers { probe.headers["refresh"] } else { "" };
+      probe.status == 200 && type_of(r) == "string" && ereg("^0;\\s*URL=" + g.url + "$", r)
+    store_as: hit
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/util/{{g.ctl}}.php?url={{g.url}}"
+    condition: "hit"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctrl
+
+  - id: verdict
+    action: script
+    code: |
+      let r = if type_of(ctrl.headers) == "map" && "refresh" in ctrl.headers { ctrl.headers["refresh"] } else { "" };
+      #{ ok: hit && ctrl.status > 0 && !(ctrl.status == 200 && type_of(r) == "string" && stridx(r, g.url) >= 0) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Horde Webmail util/go.php open redirect"
+        description: "util/go.php redirected the browser to an arbitrary address given in the url parameter through a Refresh header, while a missing script on the same path did not: visitors can be sent to attacker-controlled sites from a trusted Horde URL."
+        remediation: "Upgrade Horde Webmail to a release newer than 5.1 that validates the target of util/go.php."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/util/go.php?url=<random .invalid address> answered 200 with a Refresh header pointing at that address; a missing util script did not"
+      stop: true

@@ -889,6 +889,7 @@
   "horde/CVE-2010-3447.yaml": "f7653c638300dd76404ea71ed7a480ea5bb558eaeddbd4c3e1bbf73b37ac6087",
   "horde/CVE-2014-1691.yaml": "9ae056617c08db6a249ef943b1fd227cad9f5c87342baaa180730046ef47ade5",
   "horde/horde-source-package-backdoor.yaml": "4a06378b45df97556f51f82ab93ec1cdc611a78c9a157d539f0ebb5aa457cb0d",
+  "horde/horde-webmail-go-open-redirect.yaml": "207955fb9690af677bcc78c22868cf1cbfaa2bd32c75994f78fd840a1c9a3635",
   "horizon-qcms/CVE-2013-7138.yaml": "110c56e53dd939a75eaeb85c7ddab7c4ed1b6325916056e81a8203a0e6f46e37",
   "horizon-qcms/CVE-2013-7139.yaml": "3ed3faebde301ecea7e763789f538ec350169d996c0eab36aea20c13310f69e7",
   "hosting-controller/CVE-2002-0466.yaml": "062541b9fced96ddc4fb13b675ec6cd8325fab20d295c610c29fb443e67207d0",
