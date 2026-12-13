@@ -7830,6 +7830,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## xenon-sqli-mock
 - xenon/viewstory-id-sqli
 
+## xenserver-dvsc-mock
+- citrix-xenserver/citrix-xenserver-dvsc-missing-csrf
+
 ## xerox-docushare-mock
 - xerox-docushare/CVE-2014-3138
 

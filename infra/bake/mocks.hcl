@@ -2519,6 +2519,7 @@ group "default" {
     "xedus-1645-mock",
     "xedus-mock",
     "xenon-sqli-mock",
+    "xenserver-dvsc-mock",
     "xerox-docushare-mock",
     "xerver-3562-mock",
     "xerver-mock",
@@ -25123,6 +25124,15 @@ target "xenon-sqli-mock" {
   context    = "../docker/xenon-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xenon-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xenserver-dvsc-mock" {
+  name       = "xenserver-dvsc-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xenserver-dvsc-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xenserver-dvsc-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

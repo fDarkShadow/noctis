@@ -1,0 +1,10 @@
+---
+- name: "citrix-xenserver-dvsc-missing-csrf — Citrix XenServer vSwitch Controller web UI without CSRF protection"
+  hosts: citrix_xenserver_dvsc_missing_csrf
+  gather_facts: false
+  vars:
+    cve_id: "citrix-xenserver-dvsc-missing-csrf"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/citrix-xenserver/citrix-xenserver-dvsc-missing-csrf.yaml"
+  roles:
+    - common_docker
