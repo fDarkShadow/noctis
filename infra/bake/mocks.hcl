@@ -38,6 +38,7 @@ group "default" {
     "activemq-6092-mock",
     "activemq-jolokia-mock",
     "activemq-mock",
+    "activemq-queuebrowse-xss-mock",
     "activemq-web-default-creds-mock",
     "actualanalyzer-4409-mock",
     "acute-control-panel-mock",
@@ -288,6 +289,7 @@ group "default" {
     "boltwire-2651-mock",
     "bonita-mock",
     "bonza-digital-cart-xss-mock",
+    "booked-scheduler-from-xss-mock",
     "bookreview-mock",
     "breach-3587-mock",
     "brekeke-pbx-mock",
@@ -413,6 +415,7 @@ group "default" {
     "claroline-mock",
     "clearbudget-mock",
     "clearsite-mock",
+    "cleartext-login-mock",
     "cleo-55956-mock",
     "cleo-mock",
     "clever-copy-mock",
@@ -533,6 +536,7 @@ group "default" {
     "cups-mock",
     "cutenews-1659-mock",
     "cutenews-mock",
+    "cutenews-search-path-xss-mock",
     "cwmail-mock",
     "cwp-44877-mock",
     "cwp-48703-mock",
@@ -1842,6 +1846,7 @@ group "default" {
     "openbb-mock",
     "opencart-1621-mock",
     "opencart-error-log-mock",
+    "opencart-fckeditor-connector-mock",
     "opencart-mock",
     "opencart-route-lfi-mock",
     "opencast-login-mock",
@@ -1933,6 +1938,7 @@ group "default" {
     "oscommerce-1219-mock",
     "oscommerce-2021-mock",
     "oscommerce-4543-mock",
+    "oscommerce-categories-mock",
     "oscommerce-malware-mock",
     "oscommerce-mock",
     "oscommerce-photogallery-mock",
@@ -3590,6 +3596,15 @@ target "activemq-mock" {
   context    = "../docker/activemq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/activemq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "activemq-queuebrowse-xss-mock" {
+  name       = "activemq-queuebrowse-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/activemq-queuebrowse-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/activemq-queuebrowse-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -5832,6 +5847,15 @@ target "bonza-digital-cart-xss-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "booked-scheduler-from-xss-mock" {
+  name       = "booked-scheduler-from-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/booked-scheduler-from-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/booked-scheduler-from-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bookreview-mock" {
   name       = "bookreview-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6951,6 +6975,15 @@ target "clearsite-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cleartext-login-mock" {
+  name       = "cleartext-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cleartext-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cleartext-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cleo-55956-mock" {
   name       = "cleo-55956-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8025,6 +8058,15 @@ target "cutenews-mock" {
   context    = "../docker/cutenews-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cutenews-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cutenews-search-path-xss-mock" {
+  name       = "cutenews-search-path-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cutenews-search-path-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cutenews-search-path-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19739,6 +19781,15 @@ target "opencart-error-log-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "opencart-fckeditor-connector-mock" {
+  name       = "opencart-fckeditor-connector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-fckeditor-connector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-fckeditor-connector-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "opencart-mock" {
   name       = "opencart-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20555,6 +20606,15 @@ target "oscommerce-4543-mock" {
   context    = "../docker/oscommerce-4543-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-4543-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-categories-mock" {
+  name       = "oscommerce-categories-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-categories-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-categories-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

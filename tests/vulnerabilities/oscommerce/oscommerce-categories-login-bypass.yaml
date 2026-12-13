@@ -1,0 +1,118 @@
+# osCommerce admin authentication bypass through categories.php/login.php (no CVE)
+#
+# osCommerce's admin/includes/application_top.php skips the login redirect when basename($PHP_SELF) is login.php, and
+# $PHP_SELF carries the PATH_INFO. The path /admin/categories.php/login.php therefore renders the categories
+# administration page without a session, which is the entry point of the products image upload flaw of the same page.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests, nothing is uploaded or modified). For the web root and
+# /catalog, /oscommerce, /shop, /store:
+#   1. GET {dir}/admin/categories.php/login.php must answer 200 with an osCommerce admin menu link
+#      (href=...http...gID=...&selected_box=...&osCAdminID=...).
+#   2. GET {dir}/admin/categories.php must NOT carry such a link (a login redirect), so a directory that is open
+#      altogether is left to the unprotected admin feed.
+#   3. Control: GET {dir}/admin/<random>.php/login.php must not carry such a link.
+#
+# Ported from OpenVAS/Greenbone NASL 2010/gb_oscommerce_44995.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.100913). The NASL uploads a file through that path; this feed proves the
+# bypass it relies on with read-only requests (QoD 70) instead of writing to the target.
+uid: fd524d48-04c3-4968-89e8-9547fd676dd2
+name: "osCommerce admin authentication bypass through categories.php/login.php"
+description: |
+  The osCommerce administration page categories.php is served without a session when the path ends with /login.php,
+  because the login check only looks at the last path segment. The same path gives access to the product image
+  upload of the page, which lets an attacker store arbitrary files in the shop.
+
+  The test requests admin/categories.php/login.php in the usual shop directories and reports the finding when the
+  reply is a 200 carrying the admin menu links while the plain admin/categories.php does not, and a random admin page
+  with the same suffix does not either. The requests only read and nothing is uploaded.
+cves: []
+severity: medium
+category: auth-bypass
+confidence_base: 0.30
+tags: [oscommerce, admin, auth-bypass, file-upload]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.oscommerce.com/"
+  # OpenVAS/Greenbone NASL 2010/gb_oscommerce_44995.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ name: rand_hex(8) }
+
+  - id: init-byp
+    action: set_var
+    var_name: byp
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/catalog", "/oscommerce", "/shop", "/store"]
+
+  - id: init-plain
+    action: set_var
+    var_name: plain
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: bypass
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/categories.php/login.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: byp
+
+  - id: plain-page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/categories.php"
+    condition: "byp.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: plain
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/admin/{{q.name}}.php/login.php"
+    condition: "byp.status == 200 && plain.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "byp.status == 200 && plain.status > 0 && ctl.status > 0"
+    code: |
+      let has = |r| { r.status == 200 && type_of(r.body) == "string" && ereg("href=[^>]*http[^>]*gID=[^>]*&selected_box=[^>]*&osCAdminID=", r.body) };
+      #{ ok: has.call(byp) && !has.call(plain) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "osCommerce admin authentication bypass through categories.php/login.php"
+        description: "{{dir}}/admin/categories.php/login.php was served with the admin menu links without a session, while the plain page and a random page with the same suffix were not."
+        remediation: "Upgrade osCommerce to a release that checks the script name without the path info, and protect the admin directory with a password or an address restriction."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/admin/categories.php/login.php on port {{port}} returned the admin menu links without authentication"
+      stop: true
