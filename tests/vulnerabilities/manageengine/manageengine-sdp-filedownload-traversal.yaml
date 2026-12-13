@@ -8,8 +8,8 @@
 # Detection (read-only, QoD 75): seven "..%2f" followed by etc%2fpasswd%00 must return
 # a root passwd line; windows%2fwin.ini%00 must return a win.ini section header.
 # Control: the same traversal to a random absent file must return neither, so a server
-# that answers every request with the same file is not reported. root's password field
-# is redacted from the evidence.
+# that answers every request with the same file is not reported. No file content is
+# copied into the finding.
 #
 # Ported from OpenVAS/Greenbone NVT 2015/gb_manage_engine_servicedesk_plus_path_traversal_vuln_oct15.nasl
 # (GPL-2.0-only). The NASL probes only the detected install directory; the web root is used
@@ -23,7 +23,7 @@ description: |
   the server when a root entry of the passwd file or a win.ini section header comes back. A
   request for a random absent file with the same traversal must return neither, so a server that
   serves the same content for every request is not reported. Only world-readable system files are
-  requested; root's password field is redacted from the evidence.
+  requested and no file content is put in the finding.
 cves: []
 severity: high
 category: file-read
@@ -41,6 +41,11 @@ steps:
     action: script
     code: '#{ rnd: "noctis" + rand_hex(6) }'
     store_as: g
+
+  - id: init-proof
+    action: set_var
+    var_name: proof
+    var_value: ""
 
   - id: init-ctl
     action: set_var
@@ -80,6 +85,7 @@ steps:
 
   - id: verdict
     action: script
+    condition: 'type_of(ctl.banner) == "string" && ctl.banner != ""'
     code: |
       let c = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
       let p = if type_of(pw.banner) == "string" { pw.banner } else { "" };
@@ -107,5 +113,5 @@ steps:
         remediation: "Update ServiceDesk Plus to a release that validates the fName parameter, and restrict access to the web interface to trusted networks."
         confidence_delta: 0.45
         qod: 75
-        evidence: "GET /workorder/FileDownload.jsp with fName traversal to {{proof}} returned the file content (root's password field redacted); an absent file did not"
+        evidence: "GET /workorder/FileDownload.jsp with fName traversal to {{proof}} returned the file content (content not shown); an absent file did not"
       stop: true
