@@ -1,0 +1,118 @@
+# pppBLOG 0.3.11 search.php q parameter reflected XSS (no CVE)
+#
+# search.php prints the q parameter into the page without encoding it, so
+# search.php?q=1'()&%<ScRiPt >prompt(<marker>)</ScRiPt> puts the script into the reply.
+#
+# Detection (QoD 75), per install location (web root, /pppblog, /ppp, /blog): index.php must hold "Powered by
+# pppBlog" and 'content="pppBLOG'; the request of the NVT with a random marker in prompt() must return the injected
+# script unescaped with HTTP 200 on a page that still names ">pppBLOG". Control: the same payload on a script that
+# does not exist must not be reflected, so servers that echo every URL are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_pppblog_multiple_vuln.nasl (GPL-2.0-only). Improvement over the NVT:
+# random marker instead of document.cookie and an echo-everything control. Only the XSS of the NVT is tested.
+uid: 980baf20-45d6-4078-83c0-ead56151f520
+name: "pppBLOG search.php q parameter reflected cross-site scripting"
+description: |
+  pppBLOG 0.3.11 prints the q parameter of its search page into the reply without encoding it, which lets an attacker
+  run script in the browser of a user who follows a crafted link.
+
+  This check opens index.php under the web root, /pppblog, /ppp and /blog to recognise pppBLOG (its footer and
+  generator tag), then requests search.php with a script element carrying a random marker in q. It reports the
+  application when that script comes back unescaped. The same payload on a script name that does not exist must not
+  be reflected, so servers that echo every URL are not reported.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [pppblog, xss, reflected, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ tok: t, inj: "<ScRiPt >prompt(" + t + ")</ScRiPt>", ctl: "noctis" + rand_hex(4) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-dir
+    action: set_var
+    var_name: dir
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/pppblog", "/ppp", "/blog", ""]
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "page.status == 200 && stridx(page.body, \"Powered by pppBlog\") >= 0 && stridx(page.body, \"content=\\\"pppBLOG\") >= 0"
+    send: "GET {{dir}}/search.php?q=1%27()%26%25%3CScRiPt%20%3Eprompt({{g.tok}})%3C/ScRiPt%3E HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let cal = page.status == 200 && stridx(pb, "Powered by pppBlog") >= 0 && stridx(pb, "content=\"pppBLOG") >= 0;
+      #{ ok: cal && r.connected && ereg("^HTTP/1[.][01] 200", b) && stridx(b, g.inj) >= 0 && stridx(b, ">pppBLOG") >= 0 }
+    store_as: m
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "m.ok"
+    send: "GET {{dir}}/{{g.ctl}}.php?q=1%27()%26%25%3CScRiPt%20%3Eprompt({{g.tok}})%3C/ScRiPt%3E HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      #{ ok: m.ok && ctl.connected && stridx(b, g.inj) < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "pppBLOG search.php q parameter reflected cross-site scripting"
+        description: "A script element sent in the q parameter of pppBLOG search.php came back unescaped in the reply, while the same payload on a script name that does not exist was not reflected."
+        remediation: "Replace pppBLOG with a maintained blog application or add output encoding for the q parameter, and restrict access to the application."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/search.php with a script element carrying a random marker in q returned the script unescaped"
+      stop: true

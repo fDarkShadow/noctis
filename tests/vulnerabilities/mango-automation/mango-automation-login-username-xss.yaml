@@ -1,0 +1,102 @@
+# Mango Automation login.htm username reflected cross-site scripting (no CVE)
+#
+# login.htm of Mango Automation prints the submitted user name back into the login form without encoding it, so a
+# quote and script tag in the user name come back as markup.
+#
+# Detection (QoD 75, read-only), on the web root:
+#   1. GET /login.htm names the product (content="Mango Automation") and holds the login form (id="loginForm").
+#   2. POST /login.htm with username="><script>alert('<random token>');</script> answers 200 with the "welcomeToMango"
+#      page and the script text unencoded. The token is random per run, so a static page cannot contain it.
+#
+# Ported from OpenVAS/Greenbone NASL 2015/gb_mango_automation_mult_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.806065); improvement: random token instead of document.cookie.
+uid: a50d7c19-3e86-4b24-9f71-0c8b64d2e5a7
+name: "Mango Automation login username reflected cross-site scripting"
+description: |
+  The login page of Mango Automation reflects the submitted user name into the page without encoding it, which allows
+  script injection through a crafted form post.
+
+  This check recognises Mango Automation from /login.htm, then posts a user name made of a quote, a closing bracket
+  and a script tag calling alert() with a random token. The finding is reported when the reply holds that script
+  text unencoded. The request only reads.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [mango-automation, scada, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=mango+automation"
+  # OpenVAS/Greenbone NASL 2015/gb_mango_automation_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+
+  - id: init-xss
+    action: set_var
+    var_name: xss
+    var_value: {status: 0, body: ""}
+
+  - id: fetch-front
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/login.htm"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: front
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(front.body) == "string" { front.body } else { "" };
+      #{ ok: front.status == 200 && stridx(b, "content=\"Mango Automation") >= 0 && stridx(b, "id=\"loginForm") >= 0 }
+    store_as: gt
+
+  - id: inject
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "/login.htm"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "username=%22%3E%3Cscript%3Ealert%28%27{{g.tok}}%27%29%3B%3C%2Fscript%3E&password=sd"
+    condition: "gt.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: xss
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(xss.body) == "string" { xss.body } else { "" };
+      #{ ok: gt.ok && xss.status == 200 && stridx(b, "welcomeToMango") >= 0 && stridx(b, "\"><script>alert('" + g.tok + "');</script>\"") >= 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Mango Automation login username reflected cross-site scripting"
+        description: "The Mango Automation login page returned the submitted user name as unencoded script text."
+        remediation: "Upgrade Mango Automation to a release that encodes the user name in the login page."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST /login.htm with a script tag in username returned it unencoded in the login page"
+      stop: true

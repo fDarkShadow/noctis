@@ -4015,6 +4015,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## manageupsnet-telnet-mock
 - manageupsnet/manageupsnet-telnet-default-credentials
 
+## mango-automation-mock
+- mango-automation/mango-automation-login-username-xss
+
 ## mantisbt-12419-mock
 - mantisbt/CVE-2017-12419
 
@@ -4264,6 +4267,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mongodb-rest-mock
 - mongodb/mongodb-rest-ssjs-execution
+
+## mongodb-startup-log-mock
+- mongodb/mongodb-legacy-startup-log-exposure
 
 ## mongoose-4535-mock
 - mongoose/CVE-2009-4535
@@ -5847,6 +5853,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ppim-mock
 - ppim/CVE-2008-4425
 
+## pppblog-search-xss-mock
+- pppblog/pppblog-search-q-xss
+
 ## pragmamx-2452-mock
 - pragmamx/CVE-2012-2452
 
@@ -7151,6 +7160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## topic-calendar-0872-mock
 - phpbb-topic-calendar/CVE-2005-0872
 
+## tornado-cms-mock
+- tornado-cms/tornado-cms-products-category-id-sqli
+
 ## torrenttrader-mock
 - torrenttrader/CVE-2009-2157
 
@@ -7966,6 +7978,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-browser-rejector-lfi-mock
 - wordpress/wp-browser-rejector-wppath-local-file-inclusion
+
+## wp-business-intelligence-mock
+- wordpress/wp-business-intelligence-lite-t-sqli
 
 ## wp-catgrid-4117-mock
 - wordpress/CVE-2013-4117
