@@ -6203,6 +6203,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## otrs-faq-mock
 - otrs/CVE-2016-5843
 
+## ourwebftp-xss-mock
+- ourwebftp/ourwebftp-ftp-host-xss
+
 ## outreach-project-tool-mock
 - outreach-project-tool/CVE-2009-4082
 

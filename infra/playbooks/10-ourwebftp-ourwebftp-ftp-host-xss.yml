@@ -1,0 +1,10 @@
+---
+- name: "ourwebftp-ftp-host-xss — OurWebFTP ftp_host XSS"
+  hosts: ourwebftp_xss
+  gather_facts: false
+  vars:
+    cve_id: "ourwebftp-ftp-host-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ourwebftp/ourwebftp-ftp-host-xss.yaml"
+  roles:
+    - common_docker

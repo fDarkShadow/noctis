@@ -2008,6 +2008,7 @@ group "default" {
     "otrs-3894-mock",
     "otrs-default-credentials-mock",
     "otrs-faq-mock",
+    "ourwebftp-xss-mock",
     "outreach-project-tool-mock",
     "ovidentia-mult-vuln-mock",
     "owa-1456-mock",
@@ -21319,6 +21320,15 @@ target "otrs-faq-mock" {
   context    = "../docker/otrs-faq-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/otrs-faq-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ourwebftp-xss-mock" {
+  name       = "ourwebftp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ourwebftp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ourwebftp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
