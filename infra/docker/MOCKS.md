@@ -7840,6 +7840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-symposium-mock
 - wp-symposium/CVE-2015-6522
 
+## wp-taggedalbums-mock
+- wordpress/tagged-albums-id-sqli
+
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
 

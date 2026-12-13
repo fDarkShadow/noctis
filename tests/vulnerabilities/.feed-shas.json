@@ -2757,6 +2757,7 @@
   "wordpress/paypal-currency-converter-proxy-file-read.yaml": "1ccad6f9b5d02e2f851c7cc86459a3212cd3afb954cbd2dca9cf2316d95bffb2",
   "wordpress/proplayer-pp-playlist-id-sqli.yaml": "62ace19093d52817f1fe5e0bd8ba79f7cb53478c4bb4c527ea60834b8f690b63",
   "wordpress/sp-client-document-manager-email-vendor-xss.yaml": "afbc7f9ee8f5303dec702f8227c8b7c4ef7878462cb7723af5e42d7834e2dd16",
+  "wordpress/tagged-albums-id-sqli.yaml": "c501743f823df589a82a6b1afacf5fbdd06ea2febfc3a572f253daaf5e46ca9b",
   "wordpress/upm-polls-qid-sqli.yaml": "8900c6a8342ee30d63fb342d2bde81c5fb310b72c478d744ba654bd88704853a",
   "wordpress/wordpress-clockstone-upload.yaml": "789163e3b0b1cf4a74bde684cd3da9884c689ecc294ce73a5ec024e34fa60c71",
   "wordpress/wordpress-crawlrate-yolink-sqli.yaml": "ce0180d7cc8a67ad523c6b1aed5dd5a068c80f8d17840bcc6f1eae0f6dbbc1d0",
