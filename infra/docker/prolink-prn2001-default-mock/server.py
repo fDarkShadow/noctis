@@ -4,6 +4,8 @@
 PROLINK_DEF_MODE:
   vuln     Basic admin:password opens /
   patched  every Basic login is refused (401)
+  acceptall honeypot: 401 realm PRN2001 without a login, the page for any Basic login
+  otherrealm another device: realm "Other", admin:password opens the page
   echo     honeypot: the home page is served to everyone
 """
 import base64
@@ -35,15 +37,17 @@ class Handler(BaseHTTPRequestHandler):
         if not a.startswith("Basic "):
             return False
         try:
+            if MODE == "acceptall":
+                return True
             return base64.b64decode(a[6:]).decode() == "admin:password"
         except Exception:
             return False
 
     def do_GET(self):
         if self.path == "/":
-            if MODE == "echo" or (MODE == "vuln" and self._authed()):
+            if MODE == "echo" or (MODE in ("vuln", "acceptall", "otherrealm") and self._authed()):
                 return self._send(200, PAGE)
-            return self._send(401, "Unauthorized", {"WWW-Authenticate": 'Basic realm="PRN2001"'})
+            return self._send(401, "Unauthorized", {"WWW-Authenticate": 'Basic realm="%s"' % ("Other" if MODE == "otherrealm" else "PRN2001")})
         self._send(404, "Not found")
 
 
