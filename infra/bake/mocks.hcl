@@ -2390,6 +2390,7 @@ group "default" {
     "smarterstats-2153-mock",
     "smarterstats-mock",
     "smartertrack-mock",
+    "smartweares-home-easy-data-dat-disclosure-mock",
     "smartweares-home-easy-system-page-auth-bypass-mock",
     "smb-mock",
     "smbghost-mock",
@@ -2601,6 +2602,7 @@ group "default" {
     "tikiwiki-4454-mock",
     "tikiwiki-4551-mock",
     "tikiwiki-4602-mock",
+    "tikiwiki-flv-stream-mock",
     "timelive-filedownload-mock",
     "timthumb-mock",
     "tinx-cms-mock",
@@ -2718,6 +2720,7 @@ group "default" {
     "vbulletin-forumrunner-mock",
     "vbulletin-last10-mock",
     "vbulletin-search-sqli-mock",
+    "vbulletin-vb-test-mock",
     "vbulletin-widget-mock",
     "vcenter-vsan-21972-mock",
     "vcenter-vsan-mock",
@@ -2757,6 +2760,7 @@ group "default" {
     "vordel-traversal-mock",
     "voxlog-getphp-mock",
     "vpasswd-cgi-mock",
+    "vpet-engine-mock",
     "vsftpd-mock",
     "vtiger-4670-mock",
     "vtiger-crm-2269-mock",
@@ -3095,6 +3099,7 @@ group "default" {
     "xplode-search-xss-mock",
     "xrms-mock",
     "xtreamerpro-traversal-mock",
+    "xuezhuli-filesharing-mock",
     "xwiki-4640-mock",
     "xwiki-mock",
     "xzeres-442sr-mock",
@@ -24558,6 +24563,15 @@ target "smartertrack-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "smartweares-home-easy-data-dat-disclosure-mock" {
+  name       = "smartweares-home-easy-data-dat-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smartweares-home-easy-data-dat-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smartweares-home-easy-data-dat-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "smartweares-home-easy-system-page-auth-bypass-mock" {
   name       = "smartweares-home-easy-system-page-auth-bypass-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26440,6 +26454,15 @@ target "tikiwiki-4602-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "tikiwiki-flv-stream-mock" {
+  name       = "tikiwiki-flv-stream-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tikiwiki-flv-stream-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tikiwiki-flv-stream-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "timelive-filedownload-mock" {
   name       = "timelive-filedownload-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27491,6 +27514,15 @@ target "vbulletin-search-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "vbulletin-vb-test-mock" {
+  name       = "vbulletin-vb-test-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vbulletin-vb-test-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vbulletin-vb-test-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "vbulletin-widget-mock" {
   name       = "vbulletin-widget-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -27836,6 +27868,15 @@ target "vpasswd-cgi-mock" {
   context    = "../docker/vpasswd-cgi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/vpasswd-cgi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "vpet-engine-mock" {
+  name       = "vpet-engine-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/vpet-engine-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/vpet-engine-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30873,6 +30914,15 @@ target "xtreamerpro-traversal-mock" {
   context    = "../docker/xtreamerpro-traversal-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xtreamerpro-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xuezhuli-filesharing-mock" {
+  name       = "xuezhuli-filesharing-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xuezhuli-filesharing-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xuezhuli-filesharing-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

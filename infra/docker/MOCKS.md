@@ -7400,6 +7400,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## smartertrack-mock
 - smartertrack/CVE-2009-4994
 
+## smartweares-home-easy-data-dat-disclosure-mock
+- smartweares/smartweares-home-easy-data-dat-disclosure
+
 ## smartweares-home-easy-system-page-auth-bypass-mock
 - smartweares/smartweares-home-easy-system-page-auth-bypass
 
@@ -8056,6 +8059,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tikiwiki-4602-mock
 - tikiwiki/CVE-2006-4602
 
+## tikiwiki-flv-stream-mock
+- tikiwiki/tiki-flv-stream-config-disclosure
+
 ## timelive-filedownload-mock
 - timelive/timelive-filedownload-web-config-disclosure
 
@@ -8421,6 +8427,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vbulletin-search-sqli-mock
 - vbulletin/search-socialgroup-sqli
 
+## vbulletin-vb-test-mock
+- vbulletin/vbulletin-vb-test-accessible
+
 ## vbulletin-widget-mock
 - vbulletin/CVE-2020-17496
 
@@ -8539,6 +8548,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## vpasswd-cgi-mock
 - vpasswd-cgi/vpasswd-cgi-exposed
+
+## vpet-engine-mock
+- vpet-engine/vpet-engine-game-sqli
 
 ## vsftpd-mock
 - vsftpd/CVE-2011-2523
@@ -9565,6 +9577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xtreamerpro-traversal-mock
 - xtreamer/xtreamerpro-download-directory-traversal
+
+## xuezhuli-filesharing-mock
+- xuezhuli-filesharing/xuezhuli-filesharing-viewing-path-traversal
 
 ## xwiki-4640-mock
 - xwiki/CVE-2010-4640
