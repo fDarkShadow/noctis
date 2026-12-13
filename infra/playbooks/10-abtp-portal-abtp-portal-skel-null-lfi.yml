@@ -1,0 +1,10 @@
+---
+- name: "abtp-portal-skel-null-lfi — Abtp Portal Project skel_null.php file inclusion"
+  hosts: abtp_lfi
+  gather_facts: false
+  vars:
+    cve_id: "abtp-portal-skel-null-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/abtp-portal/abtp-portal-skel-null-lfi.yaml"
+  roles:
+    - common_docker
