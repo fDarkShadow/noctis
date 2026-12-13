@@ -3024,6 +3024,7 @@
   "wd-mycloud/wd-mycloud-dsdkproxy-cmd-injection.yaml": "c8118b0fcd6c6111a744d452d6ca765e3c11dab2ff99e95948d07f9cf3e49bd2",
   "wd-mycloud/wd-mycloud-unauth-cmd-injection.yaml": "bec2cc0d4212f7ea8ad1bb6368e131aed938edc4af5e61de050a7b3c9c2298e8",
   "wd-mynet/CVE-2013-5006.yaml": "846ad05db9294f3b0137acf7a710721e5db19040cf2a1347b68d6a391467345e",
+  "wd-sharespace/wd-sharespace-config-xml-disclosure.yaml": "12d1a7e6066264d505eb45f423956e082a4e7caafa46a48a8a491aef851fc711",
   "web-file-browser/CVE-2011-4831.yaml": "f5c666e9e151b1a7e52b67e408a50c0a49119a33d73ffd424485887e5eaebaa5",
   "web-remote-viewer/default-credentials.yaml": "789ed91ca45c504d1ebef8d31f39f6958c08cbc69609fa397d1d79ac3ac4c4c3",
   "web-shopper/CVE-2000-0922.yaml": "9e12abf8d004133cecc7a7750bd7e9886614bf533bc1c8ca1657bb871fee1856",

@@ -8682,6 +8682,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mynet-5006-mock
 - wd-mynet/CVE-2013-5006
 
+## wd-sharespace-config-mock
+- wd-sharespace/wd-sharespace-config-xml-disclosure
+
 ## web-file-browser-4831-mock
 - web-file-browser/CVE-2011-4831
 
