@@ -4052,6 +4052,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-j2store-mock
 - joomla/CVE-2015-6513
 
+## joomla-ja-t3-framework-file-traversal-mock
+- joomla-ja-t3-framework/joomla-ja-t3-framework-file-traversal
+
 ## joomla-jclassifieds-1477-mock
 - joomla/CVE-2015-1477
 
@@ -9627,6 +9630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-all-in-one-event-calendar-1835-mock
 - wordpress/CVE-2012-1835
+
+## wp-amazon-associate-callback-xss-mock
+- wordpress-amazon-associate/amazon-associate-callback-xss
 
 ## wp-anyfont-4515-mock
 - wordpress/CVE-2014-4515
