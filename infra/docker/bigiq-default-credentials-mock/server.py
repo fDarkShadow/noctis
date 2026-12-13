@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """F5 BIG-IQ login mock. BIGIQ_MODE: vuln (admin/admin returns a token over JSON), patched (refused with
-"Authentication failed"), acceptall (every login returns a token -> random-password control suppresses)."""
+"Authentication failed"), acceptall (every login returns a token -> random-password control suppresses), other (not BIG-IQ: the
+endpoint answers 404 and the default login must not even be tried)."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -25,6 +26,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, b"Not found", "text/plain")
 
     def do_POST(self):
+        if MODE == "other":
+            return self._send(404, b"Not found", "text/plain")
         if urlsplit(self.path).path != "/mgmt/shared/authn/login":
             return self._send(404, b"Not found", "text/plain")
         n = int(self.headers.get("Content-Length") or 0)
