@@ -2040,6 +2040,7 @@ group "default" {
     "promotic-mock",
     "proquiz-mock",
     "psnews-1665-mock",
+    "psychoblogger-mock",
     "psychostats-1417-mock",
     "ptzoptics-mock",
     "pulse-cms-mock",
@@ -21201,6 +21202,15 @@ target "psnews-1665-mock" {
   context    = "../docker/psnews-1665-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/psnews-1665-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "psychoblogger-mock" {
+  name       = "psychoblogger-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/psychoblogger-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/psychoblogger-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
