@@ -1,7 +1,7 @@
 # Netscape/iPlanet web server /.perf accessible (no CVE)
 #
 # The Netscape/iPlanet /.perf monitor page at /.perf is reachable by anyone and shows
-# the performance monitoring page of the Netscape/iPlanet web server (listen sockets, thread and connection statistics).
+# the Netscape/iPlanet performance monitor output (listen sockets).
 #
 # Detection (benign, read-only): GET /.perf must answer 200 with
 # "ListenSocket". QoD 75.
@@ -18,7 +18,7 @@ name: "Netscape/iPlanet web server /.perf accessible"
 description: |
   Tests web servers for the Netscape/iPlanet /.perf monitor page left open at /.perf. The
   feed requests /.perf and reports the server when the reply is a 200 carrying
-  "ListenSocket", which is specific to that page. A control request for an absent
+  "ListenSocket", which the Netscape/iPlanet /.perf page contains. A control request for an absent
   random path with the same prefix must not carry them, so a server that answers
   every request the same way is not reported. The content of the page is not copied
   into the finding.
@@ -26,7 +26,7 @@ cves: []
 severity: medium
 category: exposure
 confidence_base: 0.30
-tags: [netscape, iplanet, perf, information-disclosure, information-disclosure, exposure, unauthenticated]
+tags: [netscape, iplanet, perf, information-disclosure, exposure, unauthenticated]
 services: [http, https]
 author: noctis
 version: "1.0.0"
@@ -105,9 +105,9 @@ steps:
     on_match:
       finding:
         title: "Netscape/iPlanet web server /.perf accessible"
-        description: "An unauthenticated request for /.perf returned the performance monitoring page of the Netscape/iPlanet web server (listen sockets, thread and connection statistics), while a request for an absent path with the same prefix did not."
+        description: "An unauthenticated request for /.perf returned a page containing 'ListenSocket' (as served by the Netscape/iPlanet /.perf monitor), while a request for an absent path with the same prefix did not."
         remediation: "Disable the /.perf performance monitoring URI on the web server, or restrict it to administrator addresses."
         confidence_delta: 0.55
         qod: 75
-        evidence: "/.perf returned HTTP 200 with the Netscape/iPlanet /.perf monitor page marker; the control request for an absent path returned none (content not copied)"
+        evidence: "/.perf returned HTTP 200 containing 'ListenSocket'; the control request for an absent path returned none (content not copied)"
       stop: true
