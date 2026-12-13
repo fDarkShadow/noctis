@@ -522,6 +522,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avirt-gateway-mock
 - avirt-gateway/CVE-2002-0134
 
+## avocent-kvm-default-credentials-mock
+- avocent-kvm/default-credentials
+
 ## avtech-avc787-login-mock
 - avtech/avtech-avc787-default-credentials
 
