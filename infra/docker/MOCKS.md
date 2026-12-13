@@ -8543,6 +8543,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webedition-openbrowser-xss-mock
 - webedition/openbrowser-xss
 
+## weberp-pathprefix-lfi-mock
+- weberp/weberp-pathprefix-lfi
+
 ## weberp-xss-mock
 - weberp/weberp-accountsections-xss
 
