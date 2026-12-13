@@ -1650,6 +1650,7 @@ group "default" {
     "php-ping-mock",
     "php-quick-arcade-mock",
     "php-rocket-addin-mock",
+    "php-script-directory-mock",
     "php-support-tickets-page-mock",
     "php-version-mock",
     "phpaacms-mock",
@@ -2187,6 +2188,7 @@ group "default" {
     "traffic-analyzer-3526-mock",
     "trane-tracer-0870-mock",
     "transform-fs-2577-mock",
+    "traq-plugin-injection-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
@@ -2313,6 +2315,7 @@ group "default" {
     "webcollab-2652-mock",
     "webdiscount-eshop-mock",
     "webedition-mock",
+    "weberp-xss-mock",
     "webfileexplorer-mock",
     "webgrind-mock",
     "webid-4873-mock",
@@ -17323,6 +17326,15 @@ target "php-rocket-addin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-script-directory-mock" {
+  name       = "php-script-directory-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-script-directory-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-script-directory-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-support-tickets-page-mock" {
   name       = "php-support-tickets-page-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22119,6 +22131,15 @@ target "transform-fs-2577-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "traq-plugin-injection-mock" {
+  name       = "traq-plugin-injection-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/traq-plugin-injection-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/traq-plugin-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "trend-micro-officescan-mock" {
   name       = "trend-micro-officescan-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23243,6 +23264,15 @@ target "webedition-mock" {
   context    = "../docker/webedition-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/webedition-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "weberp-xss-mock" {
+  name       = "weberp-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/weberp-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/weberp-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
