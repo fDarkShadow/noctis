@@ -1,0 +1,10 @@
+---
+- name: "WordPress WP Js External link Info plugin blog parameter cross-site scripting"
+  hosts: wp_jsel
+  gather_facts: false
+  vars:
+    cve_id: "wp-js-external-link-info-redirect-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-wp-js-external-link-info/wp-js-external-link-info-redirect-xss.yaml"
+  roles:
+    - common_docker

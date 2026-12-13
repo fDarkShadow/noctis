@@ -3840,6 +3840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jaow-add-ons-mock
 - jaow/jaow-add-ons-xss
 
+## jasig-cas-openid-username-xss-mock
+- jasig-cas/jasig-cas-openid-username-xss
+
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
@@ -4024,6 +4027,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-com-resman-xss-mock
 - joomla-com-resman/joomla-com-resman-city-xss
+
+## joomla-com-smf-xss-mock
+- joomla-com-smf/itemid-xss
 
 ## joomla-com-some-controller-lfi-mock
 - joomla-com-some/joomla-com-some-controller-lfi
@@ -9637,6 +9643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-mobilechief-captcha-xss-mock
 - wordpress-mobilechief/wordpress-mobilechief-captcha-demo-xss
 
+## wordpress-newsletter-subscription-xss-mock
+- wordpress/wordpress-newsletter-subscription-xss
+
 ## wordpress-nmedia-uploader-53132-mock
 - wordpress/nmedia-uploader-upload-version
 
@@ -9670,6 +9679,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
 
+## wordpress-silverorchid-xss-mock
+- wordpress-silverorchid/wordpress-silverorchid-search-xss
+
 ## wordpress-social-discussions-mock
 - wordpress/wordpress-social-discussions-path-disclosure
 
@@ -9694,11 +9706,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-twitter-feed-4825-mock
 - wordpress/CVE-2010-4825
 
+## wordpress-videowall-xss-mock
+- wordpress-videowall/wordpress-videowall-page-id-xss
+
 ## wordpress-whois-5194-mock
 - wordpress/CVE-2011-5194
 
 ## wordpress-work-the-flow-mock
 - wordpress/work-the-flow-file-upload-version
+
+## wordpress-wp-js-external-link-info-mock
+- wordpress-wp-js-external-link-info/wp-js-external-link-info-redirect-xss
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
@@ -9741,6 +9759,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-aprils-100026-mock
 - wordpress/CVE-2014-100026
+
+## wp-banners-lite-cid-xss-mock
+- wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss
 
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
@@ -9840,6 +9861,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-filemanager-mock
 - wp-filemanager/wordpress-wp-filemanager-file-download
+
+## wp-flagem-cid-xss-mock
+- wordpress-flagem/flagem-flagit-cid-xss
 
 ## wp-flash-album-gallery-4624-mock
 - wordpress/CVE-2011-4624
