@@ -1139,6 +1139,7 @@ group "default" {
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
+    "luxcal-sqli-mock",
     "lyris-5188-mock",
     "machform-mock",
     "macos-ds-store-mock",
@@ -12694,6 +12695,15 @@ target "lutron-telnet-mock" {
   context    = "../docker/lutron-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lutron-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "luxcal-sqli-mock" {
+  name       = "luxcal-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/luxcal-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/luxcal-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

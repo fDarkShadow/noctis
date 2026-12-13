@@ -3555,6 +3555,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
 
+## luxcal-sqli-mock
+- luxcal/index-id-sqli
+
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188
 
