@@ -1,0 +1,105 @@
+# Cisco DPC2420 cable modem — configuration file disclosure through /filename.gwc
+#
+# The web interface of the Cisco DPC2420 cable modem serves its configuration backup /filename.gwc to anyone, without
+# a login. The file holds the model and serial numbers and the user password of the modem.
+#
+# Detection (QoD 70, read-only): GET /webstar.html must carry <TITLE>Cisco Cable Modem, then GET /filename.gwc must
+# answer with a body holding "Model Number", "Serial Number" and "User Password", as the source checks. The same
+# request for a random missing .gwc file must not (a server that answers the same page for any URL is not
+# reported). The password value is not copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_cisco_DPC2420_12_12.nasl (GPL-2.0-only), its configuration
+# disclosure part; the XSS part of the advisory is not covered.
+# Improvement over the NASL: a control request rules out catch-all servers.
+uid: d1013535-7690-4c74-b9b7-17ec3c92fc62
+name: "Cisco DPC2420 filename.gwc configuration disclosure"
+description: |
+  The web interface of the Cisco DPC2420 cable modem serves its configuration file /filename.gwc without
+  authentication. The file lists the model and serial numbers and the user password of the modem.
+
+  This check confirms that /webstar.html is the Cisco Cable Modem interface, then requests /filename.gwc
+  and reports the issue when the reply holds the Model Number, Serial Number and User Password fields, while a
+  request for a random missing .gwc file does not. The password value is not stored in the finding. Only
+  GET requests are sent and nothing is written to the target.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [cisco, dpc2420, cable-modem, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2012/gb_cisco_DPC2420_12_12.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/noctis" + rand_hex(6) + ".gwc" }
+
+  - id: init-front
+    action: set_var
+    var_name: front
+    var_value: {status: 0, body: ""}
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: front
+    action: http_request
+    method: GET
+    path: "/webstar.html"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: front
+
+  - id: config
+    action: http_request
+    method: GET
+    path: "/filename.gwc"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "front.status == 200 && type_of(front.body) == \"string\" && stridx(front.body, \"<TITLE>Cisco Cable Modem\") >= 0"
+    store_as: cfg
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "cfg.status > 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |r| r.status == 200 && type_of(r.body) == "string" && stridx(r.body, "Model Number") >= 0 && stridx(r.body, "Serial Number") >= 0 && stridx(r.body, "User Password") >= 0;
+      #{ ok: stridx(front.body, "<TITLE>Cisco Cable Modem") >= 0 && hit.call(cfg) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cisco DPC2420 filename.gwc configuration disclosure"
+        description: "The /filename.gwc file of a Cisco DPC2420 cable modem answered without credentials with the model, serial number and user password fields, while a request for a random missing .gwc file did not: the modem configuration is disclosed to any visitor."
+        remediation: "Restrict access to the modem web interface to trusted networks, change the user password and apply the firmware update of the provider if one exists."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /filename.gwc returned the Model Number, Serial Number and User Password fields (values not recorded)"
+      stop: true

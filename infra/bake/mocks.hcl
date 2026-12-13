@@ -351,6 +351,7 @@ group "default" {
     "cisco-collaboration-server-mock",
     "cisco-csm-default-creds-mock",
     "cisco-ddr2200-mock",
+    "cisco-dpc2420-config-disclosure-mock",
     "cisco-hyperflex-1497-mock",
     "cisco-hyperflex-1498-mock",
     "cisco-ios-ftp-mock",
@@ -623,6 +624,7 @@ group "default" {
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
     "dolphin-44620-mock",
+    "dolphin-auth-bypass-mock",
     "dolphin-flash-xml-mock",
     "dolphin-getlist-mock",
     "dolphin-mock",
@@ -768,6 +770,7 @@ group "default" {
     "facilcms-albums-mock",
     "family-connections-mock",
     "faqmanager-mock",
+    "femitter-ftp-mock",
     "feng-office-5744-mock",
     "feng-office-mock",
     "fex-0869-mock",
@@ -1046,6 +1049,7 @@ group "default" {
     "invision-top-site-list-offset-sqli-mock",
     "invohost-mock",
     "ion-p-mock",
+    "ioncube-wizard-mock",
     "ioserver-4680-mock",
     "ip-power-9258-iocontrol-unauth-mock",
     "ip-video-camera-server-mock",
@@ -1314,6 +1318,7 @@ group "default" {
     "lotuscms-mock",
     "lotuscms-post-mock",
     "lotuscms-system-lfi-mock",
+    "lovecms-modules-install-lfi-mock",
     "loxone-crlf-xss-mock",
     "loxone-default-login-mock",
     "lucee-mock",
@@ -1842,6 +1847,7 @@ group "default" {
     "php-charts-wizard-mock",
     "php-coupon-script-mock",
     "php-fi-mock",
+    "php-file-manager-backdoor-mock",
     "php-fpm-mock",
     "php-fusion-0512-mock",
     "php-fusion-1803-mock",
@@ -2040,6 +2046,7 @@ group "default" {
     "quest-kace-11138-mock",
     "quest-kace-4046-mock",
     "quick-polls-mock",
+    "quickshare-ftp-traversal-mock",
     "quickshare-mock",
     "quicksilver-forums-mock",
     "quixplorer-download-mock",
@@ -6059,6 +6066,15 @@ target "cisco-ddr2200-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cisco-dpc2420-config-disclosure-mock" {
+  name       = "cisco-dpc2420-config-disclosure-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-dpc2420-config-disclosure-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-dpc2420-config-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cisco-hyperflex-1497-mock" {
   name       = "cisco-hyperflex-1497-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -8499,6 +8515,15 @@ target "dolphin-44620-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dolphin-auth-bypass-mock" {
+  name       = "dolphin-auth-bypass-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolphin-auth-bypass-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolphin-auth-bypass-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dolphin-flash-xml-mock" {
   name       = "dolphin-flash-xml-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9795,6 +9820,15 @@ target "faqmanager-mock" {
   context    = "../docker/faqmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/faqmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "femitter-ftp-mock" {
+  name       = "femitter-ftp-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/femitter-ftp-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/femitter-ftp-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12285,6 +12319,15 @@ target "ion-p-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ioncube-wizard-mock" {
+  name       = "ioncube-wizard-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ioncube-wizard-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ioncube-wizard-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ioserver-4680-mock" {
   name       = "ioserver-4680-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14675,6 +14718,15 @@ target "lotuscms-system-lfi-mock" {
   context    = "../docker/lotuscms-system-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lotuscms-system-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lovecms-modules-install-lfi-mock" {
+  name       = "lovecms-modules-install-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lovecms-modules-install-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lovecms-modules-install-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19405,6 +19457,15 @@ target "php-fi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "php-file-manager-backdoor-mock" {
+  name       = "php-file-manager-backdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/php-file-manager-backdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/php-file-manager-backdoor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "php-fpm-mock" {
   name       = "php-fpm-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21171,6 +21232,15 @@ target "quick-polls-mock" {
   context    = "../docker/quick-polls-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/quick-polls-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "quickshare-ftp-traversal-mock" {
+  name       = "quickshare-ftp-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/quickshare-ftp-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/quickshare-ftp-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

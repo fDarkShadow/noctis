@@ -1,0 +1,10 @@
+---
+- name: "cisco-dpc2420-config-disclosure — Cisco DPC2420 configuration disclosure"
+  hosts: cisco_dpc2420_config_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "cisco-dpc2420-config-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cisco-dpc2420/cisco-dpc2420-config-disclosure.yaml"
+  roles:
+    - common_docker
