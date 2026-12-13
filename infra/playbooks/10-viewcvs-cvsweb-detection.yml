@@ -1,0 +1,10 @@
+---
+- name: "cvsweb-detection — CVSweb repository browser detection"
+  hosts: cvsweb_detect
+  gather_facts: false
+  vars:
+    cve_id: "cvsweb-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/viewcvs/cvsweb-detection.yaml"
+  roles:
+    - common_docker
