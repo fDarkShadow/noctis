@@ -2801,6 +2801,7 @@ group "default" {
     "xhp-cms-mock",
     "xibo-mock",
     "xiongmai-dvr-mock",
+    "xm-easy-ftp-35239-mock",
     "xm-events-diary-mock",
     "xoda-mock",
     "xoops-2756-mock",
@@ -27940,6 +27941,15 @@ target "xiongmai-dvr-mock" {
   context    = "../docker/xiongmai-dvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xiongmai-dvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xm-easy-ftp-35239-mock" {
+  name       = "xm-easy-ftp-35239-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xm-easy-ftp-35239-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xm-easy-ftp-35239-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

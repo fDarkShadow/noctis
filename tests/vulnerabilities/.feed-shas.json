@@ -3047,6 +3047,7 @@
   "xhp-cms/CVE-2006-1371.yaml": "4b547c26d8c2e45aac9e18ed98c4446d98a718c64249c29cdfc2036462a71385",
   "xibo/CVE-2013-5979.yaml": "b4c7283a4fc35b81a05e46e1408875640cad18f8fd0f119fc2814ac02de138a9",
   "xiongmai-dvr/CVE-2016-1000245.yaml": "0159138cb042cf40254b4b2bbe7265cb248060a5e5af940d8876ae78ebd2c57d",
+  "xm-easy-ftp/xm-easy-ftp-multiple-command-buffer-overflow.yaml": "3e5621516f484c4fe69e6229f4f347c75804438845eab4e41deed6d589e74b56",
   "xm-events-diary/CVE-2008-5925.yaml": "eae14c02fd9334eeeaef1f3055d808687339e626a7370709530799dac0827ff1",
   "xm-events-diary/xm-events-diary-cat-sqli.yaml": "15f86a8abd763daf8180d6e1cc43df2a8761f6170592a9f5b8ddb5d494681ccd",
   "xoda/CVE-2012-10045.yaml": "cf2a2ee8c90a4d4336b7608fca5163d4e484420912c383a5a962e0982a04ad25",
