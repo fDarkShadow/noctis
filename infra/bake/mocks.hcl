@@ -919,6 +919,7 @@ group "default" {
     "fortiweb-25257-mock",
     "foscam-default-credentials-mock",
     "foscam-mock",
+    "fotoweb-login-xss-mock",
     "foxweb-mock",
     "free-articles-directory-mock",
     "free-directory-script-mock",
@@ -11630,6 +11631,15 @@ target "foscam-mock" {
   context    = "../docker/foscam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/foscam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "fotoweb-login-xss-mock" {
+  name       = "fotoweb-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fotoweb-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fotoweb-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

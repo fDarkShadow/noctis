@@ -2862,6 +2862,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## foscam-mock
 - foscam/CVE-2013-2560
 
+## fotoweb-login-xss-mock
+- fotoweb/fotoweb-login-to-xss
+
 ## foxweb-mock
 - foxweb/CVE-2003-0762
 
