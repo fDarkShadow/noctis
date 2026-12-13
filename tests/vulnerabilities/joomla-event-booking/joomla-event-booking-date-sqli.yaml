@@ -1,0 +1,108 @@
+# Joomla Event Booking component weekly calendar date SQL injection (no CVE)
+#
+# The date parameter of index.php?option=com_eventbooking&view=calendar&layout=weekly is placed in an SQL query without
+# sanitising, so a quote in it makes the database error appear in the page.
+#
+# Detection (QoD 75, error-based, no data is read or changed): request the weekly calendar under the web root and
+# /joomla with date='NOCTIS<random>. The page must show "You have an error in your SQL syntax", the random token
+# (inside the quoted part of the error), and either "1064 - Error: 1064" or "FROM #__eb_events AS". A control request
+# with a valid date must not show the SQL error, which rules out pages that always print one.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_joomla_com_event_booking_sql_injection_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed string, and the valid-date control.
+uid: 8f3a6d52-1b94-4c07-a2e8-5d70c9b1f364
+name: "Joomla Event Booking weekly calendar date SQL injection"
+description: |
+  The Event Booking component for Joomla builds an SQL query from the date parameter of the weekly calendar view
+  without sanitising it, so a single quote in the parameter produces a database error in the page.
+
+  This check requests index.php?option=com_eventbooking&view=calendar&layout=weekly under the web root and /joomla
+  with a date that is a quote followed by a random token. It reports the finding when the page shows the SQL syntax
+  error, the token and an Event Booking query, while the same page with a valid date shows no SQL error.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, eventbooking, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      #{ tok: "NOCTIS" + rand_hex(6) }
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: probe-dir
+    action: set_var
+    var_name: dir
+    var_value: ""
+    loop:
+      var: dir
+      over: ["", "/joomla"]
+
+  - id: reset-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: reset-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?option=com_eventbooking&view=calendar&layout=weekly&date=%27{{g.tok}}&Itemid=354"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: inj
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php?option=com_eventbooking&view=calendar&layout=weekly&date=2020-01-01&Itemid=354"
+    condition: 'inj.status == 200 && type_of(inj.body) == "string" && stridx(inj.body, "You have an error in your SQL syntax") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: inj.status == 200 && ctl.status == 200 && stridx(b, "You have an error in your SQL syntax") >= 0 && stridx(b, g.tok) >= 0 && (stridx(b, "1064 - Error: 1064") >= 0 || stridx(b, "FROM #__eb_events AS") >= 0) && stridx(c, "You have an error in your SQL syntax") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Joomla Event Booking weekly calendar date SQL injection"
+        description: "A quote and a random token injected into the date parameter of the Event Booking weekly calendar produced an SQL syntax error that includes the token and an Event Booking query, while a valid date did not, so the parameter reaches an SQL query unsanitised."
+        remediation: "Update the Event Booking component to a version that validates the date parameter, or put a filtering layer in front of the calendar view."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "The date parameter of index.php?option=com_eventbooking&view=calendar&layout=weekly with a quote and the token {{g.tok}} produced an SQL syntax error in the page; a valid date did not"
+      stop: true
