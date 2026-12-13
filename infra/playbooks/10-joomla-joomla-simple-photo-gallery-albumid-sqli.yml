@@ -1,0 +1,10 @@
+---
+- name: "joomla-simple-photo-gallery-albumid-sqli — Joomla! Simple Photo Gallery albumid SQL injection"
+  hosts: joomla_simple_photo_gallery
+  gather_facts: false
+  vars:
+    cve_id: "joomla-simple-photo-gallery-albumid-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/joomla-simple-photo-gallery-albumid-sqli.yaml"
+  roles:
+    - common_docker

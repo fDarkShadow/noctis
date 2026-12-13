@@ -1215,6 +1215,7 @@
   "joomla/joomla-qcontacts-filter-order-sqli.yaml": "94ea4c5b770e5f5296312e881313a3e1c628b9fb21c788729e08ae94a870a448",
   "joomla/joomla-s5clanroster-id-sqli.yaml": "96b18c886d1b72e0be8479e7ba86f80462f28220deb5d815790e92cf88dd4839",
   "joomla/joomla-scriptegrator-cssloader-lfi.yaml": "98d91cd3011ae7660c7d2879e7910ba8a8d65b4e2bdaab21fa3a9e2dcd5b2d28",
+  "joomla/joomla-simple-photo-gallery-albumid-sqli.yaml": "ed0207a34b88b1c5e4f5692af05617663e229dcfc4bb64e76a769251f839ea27",
   "joomla/joomla-spider-video-player-theme-sqli.yaml": "3b682df1d33ab819fbc52feb8d5d80b1ec99be03784b669e3f645e41a36ba53b",
   "joomla/joomla-weblinks-categories-id-sqli.yaml": "8ac29ffc6998217b5b4c81c7906c3ad441da1c8ab75c315926a2e73710ae6ade",
   "joomla/joomnik-album-sqli.yaml": "3cfe19f2a88f9fb8a8b3b739ad1f1924cfa99cb5853b2242eea25820fb8455ab",
