@@ -1,0 +1,10 @@
+---
+- name: "wordpress-filedownload-path-traversal — WordPress Filedownload plugin path traversal"
+  hosts: wordpress_filedownload_traversal
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-filedownload-path-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-filedownload-path-traversal.yaml"
+  roles:
+    - common_docker
