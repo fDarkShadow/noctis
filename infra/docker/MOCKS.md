@@ -821,6 +821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bigace-cms-404-url-xss-mock
+- bigace-cms/bigace-cms-404-url-xss
+
 ## bigforum-mock
 - bigforum/CVE-2010-0948
 
