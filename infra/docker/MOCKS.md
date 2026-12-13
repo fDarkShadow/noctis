@@ -1839,6 +1839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dolphin-44620-mock
 - dolphin/dolphin-gzip-loader-traversal
 
+## dolphin-flash-xml-mock
+- dolphin/dolphin-flash-xml-membership-sqli
+
 ## dolphin-getlist-mock
 - dolphin/dolphin-get-list-sqli
 
