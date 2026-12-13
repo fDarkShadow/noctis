@@ -2378,6 +2378,7 @@ group "default" {
     "safenet-sentinel-mock",
     "sahana-accesscontroller-approot-lfi-mock",
     "sahana-mock",
+    "sahana-stream-lfi-mock",
     "sahana-xml-mock",
     "salescart-login-mock",
     "saltstack-16846-mock",
@@ -24598,6 +24599,15 @@ target "sahana-mock" {
   context    = "../docker/sahana-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sahana-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sahana-stream-lfi-mock" {
+  name       = "sahana-stream-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sahana-stream-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sahana-stream-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
