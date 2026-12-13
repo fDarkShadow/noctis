@@ -1313,6 +1313,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dahua-mock
 - dahua/CVE-2021-33044
 
+## daloradius-dologin-xss-mock
+- daloradius/daloradius-dologin-reflected-xss
+
 ## dangerous-cgis-mock
 - general/dangerous-cgi-scripts
 
@@ -3844,6 +3847,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## multiple-dvr-mock
 - multiple-dvr/CVE-2013-1391
 
+## multiple-dvr-thttpd-traversal-mock
+- multiple-dvr/multiple-dvr-thttpd-directory-traversal
+
 ## multiple-dvr-webgui-mock
 - multiple-dvr/multiple-dvr-webgui-shell-auth-bypass
 
@@ -4529,6 +4535,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
+
+## oscommerce-session-fixation-mock
+- oscommerce/oscommerce-oscsid-session-fixation
 
 ## oscss-mock
 - oscss/CVE-2011-4713

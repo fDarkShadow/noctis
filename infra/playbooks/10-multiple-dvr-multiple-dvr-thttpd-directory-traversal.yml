@@ -1,0 +1,10 @@
+---
+- name: "DVR thttpd directory traversal"
+  hosts: dvr_thttpd_traversal
+  gather_facts: false
+  vars:
+    cve_id: "multiple-dvr-thttpd-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/multiple-dvr/multiple-dvr-thttpd-directory-traversal.yaml"
+  roles:
+    - common_docker

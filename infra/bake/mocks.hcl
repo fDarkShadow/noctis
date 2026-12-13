@@ -421,6 +421,7 @@ group "default" {
     "dahua-9680-mock",
     "dahua-default-creds-mock",
     "dahua-mock",
+    "daloradius-dologin-xss-mock",
     "dangerous-cgis-mock",
     "darwin-streaming-server-mock",
     "dasan-gpon-10562-mock",
@@ -1233,6 +1234,7 @@ group "default" {
     "mssql-mock",
     "multiple-dvr-10676-mock",
     "multiple-dvr-mock",
+    "multiple-dvr-thttpd-traversal-mock",
     "multiple-dvr-webgui-mock",
     "music-daemon-mock",
     "muster-mock",
@@ -1453,6 +1455,7 @@ group "default" {
     "oscommerce-4543-mock",
     "oscommerce-malware-mock",
     "oscommerce-mock",
+    "oscommerce-session-fixation-mock",
     "oscss-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
@@ -6170,6 +6173,15 @@ target "dahua-mock" {
   context    = "../docker/dahua-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dahua-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "daloradius-dologin-xss-mock" {
+  name       = "daloradius-dologin-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/daloradius-dologin-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/daloradius-dologin-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13430,6 +13442,15 @@ target "multiple-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "multiple-dvr-thttpd-traversal-mock" {
+  name       = "multiple-dvr-thttpd-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/multiple-dvr-thttpd-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/multiple-dvr-thttpd-traversal-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "multiple-dvr-webgui-mock" {
   name       = "multiple-dvr-webgui-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15397,6 +15418,15 @@ target "oscommerce-mock" {
   context    = "../docker/oscommerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-session-fixation-mock" {
+  name       = "oscommerce-session-fixation-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-session-fixation-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-session-fixation-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
