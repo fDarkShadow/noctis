@@ -1,0 +1,98 @@
+# WordPress Social Discussions plugin 6.1.1 social-discussions-networkpub.php full path disclosure (no CVE)
+#
+# social-discussions-networkpub.php of the Social Discussions plugin can be requested directly, outside WordPress, and
+# then dies with a PHP fatal error ("Call to undefined function ... in <path>/social-discussions-networkpub.php"),
+# which discloses the absolute path of the file on the server.
+#
+# Detection (QoD 70, read-only), per candidate WordPress directory (web root, /wordpress, /blog):
+#   1. GET <dir>/wp-content/plugins/social-discussions/social-discussions-networkpub.php answers with a PHP
+#      "Fatal error: Call to undefined function" message naming social-discussions-networkpub.php.
+#   2. Control: a GET of a random absent file of the same plugin directory must not return such a message, so a server
+#      printing the same error everywhere is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2012/gb_wordpress_social_discussions_plugin_mult_vuln.nasl (GPL-2.0-only);
+# improvements: a control request on an absent file of the plugin directory.
+uid: c7afb751-5595-4a4f-8371-1138b6829746
+name: "WordPress Social Discussions plugin social-discussions-networkpub.php path disclosure"
+description: |
+  The social-discussions-networkpub.php script of the Social Discussions WordPress plugin 6.1.1 can be requested
+  directly and then fails with a PHP fatal error that includes the absolute path of the script on the server.
+
+  Under the usual locations (web root, /wordpress, /blog), this check requests that script and reports the issue when
+  the reply carries a "Call to undefined function" fatal error naming the script. A request for a random absent file
+  of the same plugin directory must not return such a message. Only the error text is matched; nothing is written to
+  the target.
+cves: []
+cvss: 4.3
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [wordpress, social-discussions, plugin, php, path-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ re: "Fatal error</b>:\\s+Call to undefined function [^\\r\\n]*social-discussions-networkpub\\.php", ctl: "/wp-content/plugins/social-discussions/" + m + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: null}
+    loop:
+      over: ["", "/wordpress", "/blog"]
+      var: adir
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: null}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/plugins/social-discussions/social-discussions-networkpub.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}{{q.ctl}}"
+    condition: 'type_of(resp.body) == "string" && ereg(q.re, resp.body)'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: ereg(q.re, b) && ctl.status > 0 && !ereg(q.re, c) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress Social Discussions plugin social-discussions-networkpub.php path disclosure"
+        description: "Requesting social-discussions-networkpub.php of the Social Discussions plugin directly returned a PHP fatal error naming the script and its absolute path, while a request for an absent file of the same directory did not: the plugin script discloses the server's file system path."
+        remediation: "Remove or update the Social Discussions plugin, and set display_errors to Off in production so PHP errors are not sent to visitors."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{adir}}/wp-content/plugins/social-discussions/social-discussions-networkpub.php returned a PHP fatal error (call to undefined function) naming the script; the absent-file control did not"
+      stop: true
