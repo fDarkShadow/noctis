@@ -700,6 +700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bluesoft-relcms-mock
 - bluesoft/bluesoft-relcms-search-realtor-sqli
 
+## bluesoft-sn-cms-mock
+- bluesoft-sn-cms/bluesoft-social-networking-cms-photo-id-sqli
+
 ## boa-0920-mock
 - boa/CVE-2000-0920
 
@@ -1210,6 +1213,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## coppermine-4693-mock
 - coppermine/CVE-2010-4693
+
+## copyscape-sqli-mock
+- copyscape/ancillary-id-sqli
 
 ## corehttp-mock
 - corehttp/CVE-2009-3586
@@ -3161,6 +3167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-teams-mock
 - joomla/CVE-2010-4941
 
+## joomla-xmap-mock
+- joomla/xmap-view-sqli
+
 ## joomla-xobbix-mock
 - joomla/CVE-2010-5053
 
@@ -4450,6 +4459,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## op5-monitor-mock
 - op5-monitor/op5-monitor-license-welcome-rce
 
+## open-audit-list-xss-mock
+- open-audit/open-audit-list-view-xss
+
 ## open-ftpd-mock
 - open-ftpd/CVE-2010-2620
 - open-ftpd/open-ftpd-retr-traversal
@@ -5653,6 +5665,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - samsung-syncthru/CVE-2018-14904
 - samsung-syncthru/CVE-2018-14908
 
+## sandbox-admin-lfi-mock
+- sandbox/sandbox-admin-lfi
+
 ## sangoma-nsc-mock
 - sangoma-nsc/CVE-2017-17430
 
@@ -5975,6 +5990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - snitz-forums/CVE-2009-4554
 - snitz-forums/CVE-2010-4826
 - snitz-forums/CVE-2010-4827
+
+## snitz-forums-xff-mock
+- snitz-forums/snitz-forums-xff-sqli-version
 
 ## snmp-mock
 - general/snmp-default-community

@@ -1,0 +1,10 @@
+---
+- name: "sandbox-admin-lfi — Sandbox admin.php local file inclusion"
+  hosts: sandbox_admin_lfi
+  gather_facts: false
+  vars:
+    cve_id: "sandbox-admin-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sandbox/sandbox-admin-lfi.yaml"
+  roles:
+    - common_docker
