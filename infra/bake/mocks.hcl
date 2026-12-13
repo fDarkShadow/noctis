@@ -1043,6 +1043,7 @@ group "default" {
     "invohost-mock",
     "ion-p-mock",
     "ioserver-4680-mock",
+    "ip-power-9258-iocontrol-unauth-mock",
     "ip-video-camera-server-mock",
     "ipb-1578-mock",
     "ipb-debug-mock",
@@ -12240,6 +12241,15 @@ target "ioserver-4680-mock" {
   context    = "../docker/ioserver-4680-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ioserver-4680-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ip-power-9258-iocontrol-unauth-mock" {
+  name       = "ip-power-9258-iocontrol-unauth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ip-power-9258-iocontrol-unauth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ip-power-9258-iocontrol-unauth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
