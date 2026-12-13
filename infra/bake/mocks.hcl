@@ -778,6 +778,7 @@ group "default" {
     "emule-mock",
     "energine-mock",
     "enigma2-mock",
+    "eocms-index-theme-lfi-mock",
     "episodex-guestbook-mock",
     "epmm-mock",
     "epractize-showimg-mock",
@@ -10229,6 +10230,15 @@ target "enigma2-mock" {
   context    = "../docker/enigma2-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/enigma2-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "eocms-index-theme-lfi-mock" {
+  name       = "eocms-index-theme-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/eocms-index-theme-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/eocms-index-theme-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
