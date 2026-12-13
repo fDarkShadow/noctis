@@ -4216,6 +4216,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## measuresoft-scadapro-mock
 - measuresoft-scadapro/scadapro-service-multiple-vulns
 
+## media-in-spot-page-lfi-mock
+- media-in-spot/media-in-spot-page-lfi
+
 ## mediahouse-statistics-server-mock
 - mediahouse-statistics-server/CVE-2000-0776
 
