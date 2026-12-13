@@ -1089,6 +1089,7 @@ group "default" {
     "kaltura-mock",
     "kaseya-vsa-2863-mock",
     "kayako-mock",
+    "kbpublisher-52252-mock",
     "kentico-10068-mock",
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
@@ -1358,6 +1359,7 @@ group "default" {
     "mybb-5277-mock",
     "mybb-6936-mock",
     "mybb-kingchat-mock",
+    "mybb-member-mock",
     "mybb-mock",
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
@@ -1504,6 +1506,7 @@ group "default" {
     "oim-mock",
     "ollance-member-login-mock",
     "omnipro-httpd-mock",
+    "omnistar-mailer-sqli-mock",
     "onecms-mock",
     "oneorzero-0886-mock",
     "oneorzero-mock",
@@ -1511,6 +1514,7 @@ group "default" {
     "op5-monitor-mock",
     "open-audit-list-xss-mock",
     "open-ftpd-mock",
+    "open-realty-mock",
     "open-web-analytics-mock",
     "open-xchange-mock",
     "openbb-mock",
@@ -12352,6 +12356,15 @@ target "kayako-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "kbpublisher-52252-mock" {
+  name       = "kbpublisher-52252-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kbpublisher-52252-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kbpublisher-52252-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "kentico-10068-mock" {
   name       = "kentico-10068-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14757,6 +14770,15 @@ target "mybb-kingchat-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mybb-member-mock" {
+  name       = "mybb-member-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-member-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-member-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybb-mock" {
   name       = "mybb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16060,6 +16082,15 @@ target "omnipro-httpd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "omnistar-mailer-sqli-mock" {
+  name       = "omnistar-mailer-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/omnistar-mailer-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/omnistar-mailer-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "onecms-mock" {
   name       = "onecms-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16120,6 +16151,15 @@ target "open-ftpd-mock" {
   context    = "../docker/open-ftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/open-ftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "open-realty-mock" {
+  name       = "open-realty-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/open-realty-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/open-realty-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
