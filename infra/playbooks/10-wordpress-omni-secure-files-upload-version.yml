@@ -1,0 +1,10 @@
+---
+- name: "WordPress Omni Secure Files plugin 0.1.13 arbitrary file upload"
+  hosts: osf_upload
+  gather_facts: false
+  vars:
+    cve_id: "omni-secure-files-upload-version"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/omni-secure-files-upload-version.yaml"
+  roles:
+    - common_docker
