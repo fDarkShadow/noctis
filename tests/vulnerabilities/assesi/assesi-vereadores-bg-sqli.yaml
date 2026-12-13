@@ -1,0 +1,140 @@
+# Assesi vereadores.php bg SQL injection (error based)
+#
+# vereadores.php of the Assesi CMS puts the bg parameter into a query without escaping it, so a single quote makes
+# the database print a syntax error that echoes the injected text:
+#   vereadores.php?bg='SQL-Injection-Test
+#
+# Detection (benign, read-only): in the web root, /assesi and /cms, first require the Assesi home page, then GET the
+# URL above and require the MySQL "You have an error in your SQL syntax" text with the echoed marker, then send the
+# same request with bg=1 as a control: the error must be absent there. QoD 70 (error message analysis), nothing is
+# read or written.
+#
+# Improvement over the source NASL: it reports any reply with those strings; the feed also requires the control
+# request to come back without a SQL error, so a page that always prints one is not reported.
+# The vulnerability has no CVE, so the feed has no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_assesi_sql_inj_vuln.nasl (GPL-2.0-only).
+uid: be3bbe04-274c-4413-b7da-db677e940981
+name: "Assesi vereadores.php bg SQL injection"
+description: |
+  Tests the Assesi CMS for the unauthenticated SQL injection in the bg parameter of vereadores.php. In the web
+  root, /assesi and /cms, the feed first checks for the Assesi home page, then sends a bg value with a single quote
+  and looks for the MySQL "You have an error in your SQL syntax" text echoing the injected marker. A control request
+  with bg=1 must not show a SQL error, so a page that prints the same error on every request is not reported.
+  Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [assesi, cms, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=assesi+sql+injection"
+  # OpenVAS/Greenbone NASL 2014/gb_assesi_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-app
+    action: set_var
+    var_name: app
+    var_value: ""
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/assesi"}
+        - {dir: "/cms"}
+
+  - id: init-g
+    action: set_var
+    var_name: g
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: gate
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/index.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: g
+
+  - id: gate-check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(g.body) == "string" { g.body } else { "" };
+      if g.status == 200 && b.contains(">Assesi") { "app" } else { "" }
+    store_as: app
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/vereadores.php?bg=%27SQL-Injection-Test"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && app == "app"'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if app == "app" && b.contains("You have an error in your SQL syntax") && b.contains("'SQL-Injection-Test") { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/vereadores.php?bg=1"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status == 200 && !b.contains("You have an error in your SQL syntax") { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "Assesi vereadores.php bg SQL injection"
+        description: "An unauthenticated request to vereadores.php of the Assesi CMS with a single quote in the bg parameter made the database print a MySQL syntax error echoing the injected text, while the same request with bg=1 did not: the parameter reaches the SQL query unescaped, so an attacker can read the application database, user password hashes included."
+        remediation: "Update Assesi to a release that escapes the bg parameter, or remove the application."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.dir}}/vereadores.php?bg='SQL-Injection-Test returned a MySQL syntax error echoing the marker; the control with bg=1 did not"
+      stop: true

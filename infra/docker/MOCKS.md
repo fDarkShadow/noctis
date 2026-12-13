@@ -41,6 +41,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aastra-opencom-1000-login-mock
 - aastra-opencom/aastra-opencom-1000-default-credentials
 
+## aastra-telnet-mock
+- aastra/aastra-ip-telephone-telnet-hardcoded-credentials
+
 ## acc-tigris-telnet-mock
 - acc-tigris/CVE-1999-0383
 
@@ -446,6 +449,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## aspupload-mock
 - aspupload/CVE-2001-0938
+
+## assesi-cms-mock
+- assesi/assesi-vereadores-bg-sqli
 
 ## asterisk-2536-mock
 - asterisk/CVE-2011-2536
@@ -1482,6 +1488,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## delegate-mock
 - delegate/CVE-2005-0861
 
+## dell-drac-default-credentials-mock
+- dell-drac/dell-drac-default-credentials
+
 ## dell-equallogic-mock
 - dell-equallogic/CVE-2013-3304
 
@@ -1588,6 +1597,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
+
+## dlink-dir-session-cgi-mock
+- dlink-routers/dlink-dir-default-credentials
 
 ## dlink-dir100-7051-mock
 - dlink-routers/CVE-2013-7051
@@ -3219,6 +3231,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-6939-mock
 - joomla/CVE-2015-6939
 
+## joomla-ajax-shoutbox-mock
+- joomla/joomla-ajax-shoutbox-lastid-sqli
+
 ## joomla-alameda-mock
 - joomla/joomla-alameda-storeid-sqli
 
@@ -3362,6 +3377,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-session-rce-mock
 - joomla/CVE-2015-8562
+
+## joomla-spidercalendar-mock
+- joomla/spidercalendar-calendar-id-sqli
 
 ## joomla-sqli-may17-mock
 - joomla/CVE-2017-8917
@@ -4168,6 +4186,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## moosocial-tags-view-xss-mock
 - moosocial/moosocial-tags-view-xss
 
+## motion-webcontrol-xss-mock
+- motion/motion-webcontrol-config-set-xss
+
 ## movabletype-mock
 - movabletype/CVE-2013-0209
 - movabletype/CVE-2021-20837
@@ -4354,6 +4375,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## narcissus-mock
 - narcissus/CVE-2012-10033
+
+## nas4free-default-credentials-mock
+- nas4free/nas4free-default-credentials
 
 ## nasdeluxe-ndl2400r-mock
 - nasdeluxe/nasdeluxe-ndl2400r-rce
@@ -6281,6 +6305,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sitecom-telnet-mock
 - sitecom/hard-coded-telnet-credentials
 
+## sitecom-wlm3500-backdoor-mock
+- sitecom/wlm3500-backdoor-accounts
+
 ## sitecore-100004-mock
 - sitecore/CVE-2014-100004
 
@@ -7544,6 +7571,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## whd-mock
 - whd/CVE-2024-28986
+
+## whmcs-dl-mock
+- whmcs/whmcs-dl-invoice-id-sqli
 
 ## wiccle-web-builder-mock
 - wiccle-web-builder/CVE-2010-3208
