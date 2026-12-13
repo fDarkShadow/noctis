@@ -3840,6 +3840,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## jaow-add-ons-mock
 - jaow/jaow-add-ons-xss
 
+## jasig-cas-openid-username-xss-mock
+- jasig-cas/jasig-cas-openid-username-xss
+
 ## java-rmi-mock
 - java-rmi/CVE-2011-3556
 - java-rmi/rmi-registry-commons-collections-deserialization-rce
