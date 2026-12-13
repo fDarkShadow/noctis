@@ -399,6 +399,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apc-web-default-credentials-mock
 - apc/apc-web-default-credentials
 
+## apexis-tutk-mock
+- apexis/apexis-tutk-account-disclosure
+
 ## aphpkb-4212-mock
 - aphpkb/aphpkb-step5-code-execution
 
@@ -8818,6 +8821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wisegiga-nas-mock
 - wisegiga-nas/wisegiga-nas-default-guest-login
+
+## wiser-sip-backup-mock
+- wiser-sip/wiser-sip-backup-disclosure
 
 ## wodwebserver-mock
 - wodwebserver/wodwebserver-dir-traversal

@@ -1,0 +1,131 @@
+# Apexis IP camera get_tutk_account.cgi account disclosure (no CVE)
+#
+# Apexis IP cameras (APM-H models) answer get_tutk_account.cgi without any login, and the reply holds the cloud
+# (TUTK) account user name and password of the camera.
+#
+# Detection (QoD 75, read-only), under the web root and /cgi-bin: get_status.cgi must answer 200 with the
+# "ret_prot_mode='APM-H" marker of the camera, then get_tutk_account.cgi must answer 200 with the ret_tutk_user= and
+# ret_tutk_pwd= fields. Control: a random absent .cgi in the same folder must not return those fields, so servers that
+# return the same content for every path are not reported (fail-closed). The values are never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_apexis_ip_cam_info_disc_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: absent-file control.
+uid: 876e52d3-5699-48b9-9f36-8d316620ed38
+name: "Apexis IP camera get_tutk_account.cgi account disclosure"
+description: |
+  Apexis IP cameras return the cloud account user name and password from get_tutk_account.cgi without requiring a login,
+  which lets anyone take over the camera account.
+
+  This check first recognises an Apexis camera from get_status.cgi (the ret_prot_mode='APM-H marker) under the web root
+  and /cgi-bin, then requests get_tutk_account.cgi and reports the camera when the 200 reply holds the ret_tutk_user= and
+  ret_tutk_pwd= fields. A request for a random absent .cgi must not return those fields. The requests only read and the
+  account values are not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [apexis, ip-camera, information-disclosure, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL 2015/gb_apexis_ip_cam_info_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-status
+    action: set_var
+    var_name: status_r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/cgi-bin"]
+
+  - id: init-cam
+    action: set_var
+    var_name: cam
+    var_value: {ok: false}
+
+  - id: init-acc
+    action: set_var
+    var_name: acc
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: status
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/get_status.cgi"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: status_r
+
+  - id: cam
+    action: script
+    code: |
+      let b = if type_of(status_r.body) == "string" { status_r.body } else { "" };
+      #{ ok: status_r.status == 200 && stridx(b, "ret_prot_mode='APM-H") >= 0 }
+    store_as: cam
+
+  - id: account
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/get_tutk_account.cgi"
+    condition: "cam.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: acc
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(acc.body) == "string" { acc.body } else { "" };
+      #{ ok: acc.status == 200 && stridx(b, "ret_tutk_user=") >= 0 && stridx(b, "ret_tutk_pwd=") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{g.ctl}}.cgi"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && stridx(b, "ret_tutk_user=") < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Apexis IP camera get_tutk_account.cgi account disclosure"
+        description: "get_tutk_account.cgi of an Apexis IP camera returned the cloud account fields (ret_tutk_user, ret_tutk_pwd) without a login, while a random absent .cgi did not. The values are not recorded."
+        remediation: "Update the camera firmware, restrict access to the web interface and change the cloud account password."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/get_tutk_account.cgi on port {{port}} returned the ret_tutk_user and ret_tutk_pwd fields (values not recorded); a random absent .cgi did not"
+      stop: true
