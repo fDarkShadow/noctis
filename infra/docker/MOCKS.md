@@ -3908,6 +3908,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## loxone-crlf-xss-mock
 - loxone/loxone-dev-cfg-version-crlf-xss
 
+## loxone-default-login-mock
+- loxone/loxone-default-admin-login
+
 ## lucee-mock
 - lucee/CVE-2021-21307
 
