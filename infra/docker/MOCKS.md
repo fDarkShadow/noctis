@@ -2271,6 +2271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ds3-authserver-mock
 - ds3-authserver/ds3-authserver-mult-vuln
 
+## dscribe-register-xss-mock
+- digital-scribe/register-xss
+
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
 

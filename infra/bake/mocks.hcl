@@ -738,6 +738,7 @@ group "default" {
     "drupal-restws-4106-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
+    "dscribe-register-xss-mock",
     "dsx-communication-mock",
     "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
@@ -9898,6 +9899,15 @@ target "ds3-authserver-mock" {
   context    = "../docker/ds3-authserver-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ds3-authserver-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dscribe-register-xss-mock" {
+  name       = "dscribe-register-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dscribe-register-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dscribe-register-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
