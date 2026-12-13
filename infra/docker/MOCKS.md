@@ -6117,6 +6117,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - php/CVE-2004-0594
 - php/php-mail-function-injection
 
+## php-video-conference-mock
+- php-video-conference/php-video-conference-rtmp-login-lfi
+
 ## phpaacms-mock
 - phpaacms/phpaacms-id-sqli
 
