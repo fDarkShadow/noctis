@@ -1859,6 +1859,7 @@
   "muster/CVE-2011-4714.yaml": "8c41ad730b4f2445ecfc4d8514d600923654963e45864cfafba75b53312e7b62",
   "mvnforum/CVE-2005-1183.yaml": "3803ad81fba2422b4dde3dc23c3c18e83c5e48ce52c28cc6a4dbc3fb5dc5e78a",
   "my-dealer-cms/login-sqli.yaml": "617ab2b3cf0673745270d7d7251e2af75932a5de5cfbf37958b0abd0f57e0931",
+  "my-little-forum/my-little-forum-email-xss.yaml": "bab18cec864f55eba5f310b74410afcc0f1ae1b8190c034d4a9f1699c5a366f5",
   "myauth3/myauth3-gateway-pass-sqli.yaml": "c94bcb1512a9de3f3fd16121413de870c84795e316c0857a1a278af0146d1fdd",
   "mybackup/CVE-2009-4977.yaml": "342cabfd57445d879d4368f43ab492ab717f100134d49c4fe8e423c437e9c4dc",
   "mybackup/CVE-2009-4978.yaml": "7983945986e5f7eafc3d4b943ed7947a9176902965515c4e635112558fa25b84",

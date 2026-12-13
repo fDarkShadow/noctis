@@ -5302,6 +5302,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## my-dealer-cms-mock
 - my-dealer-cms/login-sqli
 
+## my-little-forum-email-xss-mock
+- my-little-forum/my-little-forum-email-xss
+
 ## myauth3-gateway-mock
 - myauth3/myauth3-gateway-pass-sqli
 
