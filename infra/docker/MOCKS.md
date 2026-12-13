@@ -2667,6 +2667,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freenas-mock
 - freenas/CVE-2010-20059
 
+## freepbx-amp-conf-mock
+- freepbx/freepbx-gen-amp-conf-disclosure
+
 ## freepbx-hotelwakeup-mock
 - freepbx/freepbx-hotelwakeup-savecall-rce
 

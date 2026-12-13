@@ -854,6 +854,7 @@ group "default" {
     "freefloat-ftp-mock",
     "freenac-mock",
     "freenas-mock",
+    "freepbx-amp-conf-mock",
     "freepbx-hotelwakeup-mock",
     "freepbx-mock",
     "freepbx-music-upload-mock",
@@ -10732,6 +10733,15 @@ target "freenas-mock" {
   context    = "../docker/freenas-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/freenas-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "freepbx-amp-conf-mock" {
+  name       = "freepbx-amp-conf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/freepbx-amp-conf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/freepbx-amp-conf-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
