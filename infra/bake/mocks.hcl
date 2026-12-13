@@ -1816,6 +1816,7 @@ group "default" {
     "oscommerce-session-fixation-mock",
     "oscommerce-unprotected-admin-mock",
     "oscss-mock",
+    "ossim-download-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
     "osticket-backdoor-mock",
@@ -19250,6 +19251,15 @@ target "oscss-mock" {
   context    = "../docker/oscss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ossim-download-mock" {
+  name       = "ossim-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ossim-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ossim-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
