@@ -1374,6 +1374,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
 
+## digital-watchdog-spectrum-mock
+- digital-watchdog-spectrum/spectrum-default-credentials
+
 ## direct-news-mock
 - direct-news/CVE-2010-1342
 
