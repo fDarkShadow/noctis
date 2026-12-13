@@ -7657,6 +7657,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tp-link-wr841n-mock
 - tp-link-wr841n/CVE-2012-5687
 
+## tplink-megapixel-web-mock
+- tp-link/tplink-megapixel-default-credentials
+
 ## tplink-td-w8951nd-mock
 - tp-link/tplink-td-w8951nd-referer-xss
 
