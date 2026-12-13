@@ -5050,6 +5050,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## miniwebsvr-mock
 - miniwebsvr/miniwebsvr-traversal
 
+## mintboard-login-xss-mock
+- mintboard/mintboard-login-name-xss
+
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 

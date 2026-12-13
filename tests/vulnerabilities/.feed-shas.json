@@ -1778,6 +1778,7 @@
   "minishare/CVE-2004-2271.yaml": "9c197902a79b490d11b9e9d978b76839fc8dfcaef3a80f3d4c72ee16f4f552e5",
   "miniweb/CVE-2013-10047.yaml": "279f80170faefc05d85e124f995f8e9c50f90538af6cd68036e8a24165bb82e1",
   "miniwebsvr/miniwebsvr-traversal.yaml": "09573e5f4205b1f1640c42836b56dbe640d7c8b5a31bfdf5b19f2e90c7c65707",
+  "mintboard/mintboard-login-name-xss.yaml": "9c2742655252f6a1918f96393a2bb7ce3ac605f669c7c2cec961531e8652eb7d",
   "mirth-connect/CVE-2023-43208.yaml": "66c177a0ca9de3470f4195410bd7b306c7870c3c9f80932e2dc21e44ab925ceb",
   "mitel-awc/mitel-awc-vcs-command-execution.yaml": "fae355957c6f4f37d2e600404226b297e72574f49ba6cbe835467b2afdb2651c",
   "mldonkey/CVE-2009-0753.yaml": "571d048dce874214e09f207f0ac65865c6d6e5948bda237ca896407d03705788",

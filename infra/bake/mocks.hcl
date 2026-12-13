@@ -1635,6 +1635,7 @@ group "default" {
     "minishare-mock",
     "miniweb-mock",
     "miniwebsvr-mock",
+    "mintboard-login-xss-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
     "mldonkey-mock",
@@ -18003,6 +18004,15 @@ target "miniwebsvr-mock" {
   context    = "../docker/miniwebsvr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/miniwebsvr-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mintboard-login-xss-mock" {
+  name       = "mintboard-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mintboard-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mintboard-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
