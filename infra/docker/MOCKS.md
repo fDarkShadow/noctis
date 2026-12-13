@@ -7832,6 +7832,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ungallery-source-pic-lfi-mock
 - wordpress-ungallery/ungallery-source-pic-lfi
 
+## ungallery-source-zip-lfi-mock
+- wordpress-ungallery/ungallery-source-zip-lfi
+
 ## unifi-mock
 - unifi/CVE-2026-34910
 

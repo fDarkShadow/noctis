@@ -2524,6 +2524,7 @@ group "default" {
     "ultra-protect-mock",
     "ultraseek-mock",
     "ungallery-source-pic-lfi-mock",
+    "ungallery-source-zip-lfi-mock",
     "unifi-mock",
     "uniform-server-2113-mock",
     "unitrends-bpserverd-mock",
@@ -25543,6 +25544,15 @@ target "ungallery-source-pic-lfi-mock" {
   context    = "../docker/ungallery-source-pic-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ungallery-source-pic-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ungallery-source-zip-lfi-mock" {
+  name       = "ungallery-source-zip-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ungallery-source-zip-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ungallery-source-zip-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

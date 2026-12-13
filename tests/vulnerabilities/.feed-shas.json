@@ -2937,6 +2937,7 @@
   "wordpress-teachpress/teachpress-feed-root-lfi.yaml": "a84e2f67c28d74b821e994f23ea0f5eaacf52b1b3848f82b3fb0ac8e5f2d52e0",
   "wordpress-theme-method/wordpress-theme-method-dl-skin-file-read.yaml": "881c5bb6cad3d572f44b4198e0f6e82dbdb4abab45ff8ce5cd77f5741f0d5e59",
   "wordpress-ungallery/ungallery-source-pic-lfi.yaml": "8631b341dd3a90b8b53385810c62eab8843046b4b40597d2a67409b60f46a7f4",
+  "wordpress-ungallery/ungallery-source-zip-lfi.yaml": "d06c1eb94e45825a0560f1e50cfd7b01fdefacbb9f6a4a54adffb821e5fdc383",
   "wordpress-zingiri-web-shop/wordpress-zingiri-web-shop-init-inc-file-read.yaml": "8d99c00ce61d66ffb4cdb2ffcfac2b6ae33af7c556b539faca64db5a19e85ef6",
   "wordpress/CVE-2007-6369.yaml": "d83d2f3155ce212b90d06d8cc0185c2499f2871f12f9b4f290a77bcad15fc05e",
   "wordpress/CVE-2009-2122.yaml": "2b1549ee0c81d51f596fe5fb81c73ffaa321db32aef838b0fe07badae3b975e8",
