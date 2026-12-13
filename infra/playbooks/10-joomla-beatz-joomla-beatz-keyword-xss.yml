@@ -1,0 +1,10 @@
+---
+- name: "joomla-beatz-keyword-xss — Joomla Beatz keyword parameter reflected XSS"
+  hosts: joomla_beatz_xss
+  gather_facts: false
+  vars:
+    cve_id: "joomla-beatz-keyword-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-beatz/joomla-beatz-keyword-xss.yaml"
+  roles:
+    - common_docker

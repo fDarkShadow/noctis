@@ -1275,6 +1275,7 @@ group "default" {
     "joomla-astra-mock",
     "joomla-availcal-sqli-mock",
     "joomla-barter-sites-mock",
+    "joomla-beatz-xss-mock",
     "joomla-bfquiz-mock",
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
@@ -14761,6 +14762,15 @@ target "joomla-barter-sites-mock" {
   context    = "../docker/joomla-barter-sites-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-barter-sites-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-beatz-xss-mock" {
+  name       = "joomla-beatz-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-beatz-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-beatz-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
