@@ -889,6 +889,7 @@ group "default" {
     "fritzbox-mock",
     "frontaccounting-mock",
     "froxlor-mock",
+    "ftp-client-config-files-exposed-mock",
     "ftp-mock",
     "ftpd-glob-mock",
     "ftpxq-mock",
@@ -11146,6 +11147,15 @@ target "froxlor-mock" {
   context    = "../docker/froxlor-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/froxlor-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ftp-client-config-files-exposed-mock" {
+  name       = "ftp-client-config-files-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftp-client-config-files-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftp-client-config-files-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
