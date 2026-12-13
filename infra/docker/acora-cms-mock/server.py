@@ -30,6 +30,8 @@ DIR = os.environ.get("ACORA_DIR", "").rstrip("/")
 PAGE = os.environ.get("ACORA_PAGE", "default")
 # CVE-2013-4724: 1 = the login page sets a session cookie plus a second cookie; vuln omits HttpOnly on the session cookie
 COOKIE = os.environ.get("ACORA_COOKIE", "") == "1"
+# CVE-2013-4726: 1 + patched = the login form carries a hidden anti-forgery token field
+TOKEN = os.environ.get("ACORA_TOKEN", "") == "1" and os.environ.get("ACORA_MODE", "patched") != "vuln"
 
 
 def login_page(user):
@@ -37,8 +39,8 @@ def login_page(user):
     return ('<html><head><title>Acora CMS</title></head><body>'
             '<div class="hdr">Welcome to the Acora CMS web-based administration</div>'
             '<div class="msg">Login failed for %s</div>'
-            '<form method="post"><input name="username"><input type="password" name="password"></form>'
-            '<p>&copy; cm3 Acora CMS</p></body></html>' % val)
+            '<form method="post">%s<input name="username"><input type="password" name="password"></form>'
+            '<p>&copy; cm3 Acora CMS</p></body></html>' % (val, '<input type="hidden" name="csrf_token" value="a1b2c3">' if TOKEN else ''))
 
 
 class Handler(BaseHTTPRequestHandler):
