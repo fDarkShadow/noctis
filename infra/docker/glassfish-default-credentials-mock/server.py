@@ -59,12 +59,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/j_security_check":
             return self._send(404, "Not found")
         ok = MODE == "always" or (MODE == "vuln" and form.get("j_username") == "admin" and form.get("j_password") in ("admin", ""))
-        extra = [("Location", "/")]
+        extra = [("Location", "/" if ok else "/loginError.jsf")]
         if ok:
             sid = "s%d" % next(COUNTER)
             AUTHED.add(sid)
             extra.append(("Set-Cookie", "JSESSIONID=%s; Path=/; HttpOnly" % sid))
-        self._send(302, "<a href=\"/\">here</a>", extra)
+        self._send(302, "<a href=\"/\">here</a>" if ok else "<a href=\"/loginError.jsf\">here</a>", extra)
 
 
 if __name__ == "__main__":
