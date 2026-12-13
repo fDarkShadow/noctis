@@ -7095,6 +7095,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## vtiger-crm-mock
 - vtiger-crm/CVE-2013-3215
 
+## vtiger-graph-mock
+- vtiger/vtiger-graph-php-auth-bypass
+
 ## vtls-virtua-mock
 - vtls-virtua/CVE-2014-2081
 

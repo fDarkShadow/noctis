@@ -1,0 +1,110 @@
+# vtiger CRM graph.php authentication bypass - BID 51192
+#
+# graph.php of vtiger CRM 5.x does not require a session, and it dispatches the same module/action parameters as
+# index.php, so the administrative settings pages render without a login:
+#   graph.php?module=Settings&action=OrganizationConfig&parenttab=Settings
+#
+# Detection (benign, read-only): for the web root, /vtigercrm and /vtiger, GET the URL above and require the
+# organization settings page ("Company Details", "EditCompanyDetails" and "Company Name"), then send the same
+# request with an absent random action as a control: the settings page markers must be absent there, so a page
+# that shows them on every request is not reported. QoD 70 (response analysis), nothing is written.
+#
+# Improvement over the source NASL: the feed adds a control request. The vulnerability has no CVE, so the feed has no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_vtiger_51192.nasl (GPL-2.0-only).
+uid: ae58e111-ae6e-47a1-a9e2-b7ef3c95d1ac
+name: "vtiger CRM graph.php authentication bypass"
+description: |
+  Tests vtiger CRM for the authentication bypass in graph.php, which serves the administrative Settings module
+  without a session. In the web root, /vtigercrm and /vtiger, the feed requests graph.php with module=Settings
+  and action=OrganizationConfig and looks for the organization settings page ("Company Details",
+  "EditCompanyDetails" and "Company Name"). A control request with an absent random action must not show those
+  markers, so a page that shows them on every request is not reported. Nothing is written.
+cves: []
+severity: high
+category: auth-bypass
+confidence_base: 0.30
+tags: [vtiger, vtiger-crm, graph-php, auth-bypass, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.securityfocus.com/bid/51192"
+  # OpenVAS/Greenbone NASL 2011/gb_vtiger_51192.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/vtigercrm"}
+        - {dir: "/vtiger"}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/graph.php?module=Settings&action=OrganizationConfig&parenttab=Settings"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if r.status == 200 && type_of(r.body) == "string" { r.body } else { "" };
+      if b.contains("Company Details") && b.contains("EditCompanyDetails") && b.contains("Company Name") { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/graph.php?module=Settings&action=NoctisAbsent{{oob_token}}&parenttab=Settings"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status != 0 && !b.contains("Company Details") && !b.contains("EditCompanyDetails") && !b.contains("Company Name") { "bypass" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^bypass$"
+    on_match:
+      finding:
+        title: "vtiger CRM graph.php authentication bypass"
+        description: "An unauthenticated GET to vtiger CRM graph.php with module=Settings and action=OrganizationConfig returned the organization settings page (Company Details), while the same request with an absent action did not: graph.php serves administrative pages without a session, so an attacker can read and change CRM settings."
+        remediation: "Update vtiger CRM to a version that enforces authentication in graph.php, or block graph.php at the web server."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{v.dir}}/graph.php?module=Settings&action=OrganizationConfig&parenttab=Settings returned the organization settings page without a session; the control with an absent action did not"
+      stop: true
