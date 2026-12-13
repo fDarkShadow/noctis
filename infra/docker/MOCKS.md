@@ -5133,6 +5133,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pgpmail-mock
 - pgpmail/CVE-2001-0937
 
+## phd-help-desk-mock
+- phd-help-desk/phd-help-desk-login-sqli
+
 ## phorum-4561-mock
 - phorum/CVE-2011-4561
 

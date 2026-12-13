@@ -1,0 +1,146 @@
+# PHD Help Desk login.php operador SQL injection (error based)
+#
+# login.php of PHD Help Desk puts the operador field of the sign-in form into a query without escaping it, so a
+# single quote makes the database print a syntax error (with a PHP notice naming login.php):
+#   POST login.php  operador='&captcha=&contrasenia=pass&submit=Enter
+#
+# Detection (benign, read-only): in the web root, /phd and /helpdesk, require the PHD Help Desk sign-in page, POST
+# the form above and require the MySQL "You have an error in your SQL syntax;" text together with the PHP notice
+# for login.php, then POST the same form with a harmless operador as a control: the error must be absent there.
+# QoD 70 (error message analysis), nothing is read or written.
+#
+# Improvement over the source NASL: it reports any reply with those strings; the feed also requires the control
+# request to come back without a SQL error, so a page that always prints one is not reported.
+# The vulnerability has no CVE, so the feed has no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_phd_help_desk_sql_inj_vuln.nasl (GPL-2.0-only).
+uid: 774d8b36-d83e-441f-a5e8-5ecdab925511
+name: "PHD Help Desk login.php SQL injection"
+description: |
+  Tests PHD Help Desk for the unauthenticated SQL injection in the operador field of login.php. In the web root,
+  /phd and /helpdesk, the feed first checks for the PHD Help Desk sign-in page, then posts the form with a single
+  quote as operador and looks for the MySQL "SQL syntax;" error together with the PHP notice naming login.php. A
+  control sign-in with a harmless operador must not show a SQL error, so a page that prints the same error on every
+  request is not reported. Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [phd-help-desk, helpdesk, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=phd+help+desk"
+  # OpenVAS/Greenbone NASL 2013/gb_phd_help_desk_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-app
+    action: set_var
+    var_name: app
+    var_value: ""
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/phd"}
+        - {dir: "/helpdesk"}
+
+  - id: init-g
+    action: set_var
+    var_name: g
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: gate
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: g
+
+  - id: gate-check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(g.body) == "string" { g.body } else { "" };
+      if g.status == 200 && b.contains(">PHD Help Desk") && b.contains("request access<") { "app" } else { "" }
+    store_as: app
+
+  - id: probe
+    action: http_request
+    method: POST
+    path: "{{v.dir}}/login.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "operador=%27&captcha=&contrasenia=pass&submit=Enter"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && app == "app"'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if app == "app" && b.contains("You have an error in your SQL syntax;") && ereg("<b>Notice</b>:.*login.php", b) { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "{{v.dir}}/login.php"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "operador=noctis&captcha=&contrasenia=pass&submit=Enter"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status == 200 && !b.contains("You have an error in your SQL syntax;") { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "PHD Help Desk login.php SQL injection"
+        description: "An unauthenticated sign-in request to PHD Help Desk login.php with a single quote in the operador field made the database print a MySQL syntax error with a PHP notice for login.php, while the same request with a harmless operador did not: the field reaches the SQL query unescaped, so an attacker can read the application database, user password hashes included."
+        remediation: "Upgrade PHD Help Desk to a release that escapes the sign-in fields, or remove the application."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "POST {{v.dir}}/login.php with operador=' returned a MySQL syntax error and a PHP notice for login.php; the control with a harmless operador did not"
+      stop: true
