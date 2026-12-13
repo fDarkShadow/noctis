@@ -393,6 +393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## argus-dvr-mock
 - argus-surveillance-dvr/CVE-2018-15745
 
+## arkeia-appliance-58348-mock
+- arkeia/arkeia-appliance-lang-cookie-traversal
+
 ## arkeia-arkeiad-mock
 - arkeia/CVE-2015-7709
 
@@ -1893,6 +1896,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## easyio-bacnet-injection-mock
 - easyio/easyio-bacnet-discover-devices-command-injection
 
+## easyphp-phpinfo-exposure-mock
+- easyphp/easyphp-phpinfo-exposure
+
 ## easysiteedit-lfi-mock
 - easysiteedit/sublink-lfi
 
@@ -2841,6 +2847,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ibm-director-mock
 - ibm-director/CVE-2009-0880
+
+## ibm-gcm-default-credentials-mock
+- ibm-gcm/default-credentials
 
 ## ibm-gcm-mock
 - ibm-gcm/CVE-2014-3080

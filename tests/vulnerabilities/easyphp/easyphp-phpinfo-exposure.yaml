@@ -1,0 +1,86 @@
+# EasyPHP Webserver — phpinfo.php information disclosure
+#
+# EasyPHP Webserver up to 12.1 ships a /phpinfo.php page that prints the PHP configuration of the server to
+# anyone who requests it, including install paths and loaded modules.
+#
+# Detection (QoD 70, read-only): GET /phpinfo.php must answer 200 with a page that names [EasyPHP] and holds the
+# ">Configuration<" and ">PHP Core<" section headings and a "php.ini" entry, while the same request for a
+# random non-existent .php page must not (a server that answers the same page for any URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_easyphp_web_server_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: a control request for a random missing page rules out catch-all servers.
+uid: 24e92000-308c-4fe9-8e28-64dd9f4e3fc3
+name: "EasyPHP Webserver phpinfo.php information disclosure"
+description: |
+  EasyPHP Webserver up to 12.1 exposes a phpinfo.php page that prints the full PHP configuration to any
+  visitor.
+
+  This check requests /phpinfo.php and reports the issue when the reply is HTTP 200 and holds the EasyPHP name
+  together with the Configuration and PHP Core headings and a php.ini entry, while a request for a random
+  non-existent .php page does not. Nothing is written to the target.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [easyphp, phpinfo, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2013/gb_easyphp_web_server_mult_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      #{ ctl: "/noctis" + rand_hex(6) + ".php" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "/phpinfo.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{sc.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let hit = |r| r.status == 200 && type_of(r.body) == "string" && stridx(r.body, "[EasyPHP]") >= 0 && stridx(r.body, ">Configuration<") >= 0 && stridx(r.body, ">PHP Core<") >= 0 && stridx(r.body, "php.ini") >= 0;
+      #{ ok: hit.call(resp) && ctl.status > 0 && !hit.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "EasyPHP Webserver phpinfo.php information disclosure"
+        description: "The /phpinfo.php page of an EasyPHP Webserver answered with the PHP configuration listing, while a request for a random non-existent page did not: the server configuration is disclosed to any visitor."
+        remediation: "Remove phpinfo.php from the web root and upgrade EasyPHP Webserver, or do not expose it to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /phpinfo.php returned the PHP configuration listing of an EasyPHP server"
+      stop: true
