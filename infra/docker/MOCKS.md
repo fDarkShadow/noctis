@@ -4603,6 +4603,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## osticket-4744-mock
 - osticket/CVE-2014-4744
 
+## osticket-backdoor-mock
+- osticket/osticket-attachments-php-shell
+
 ## osticket-mock
 - osticket/CVE-2004-0613
 - osticket/CVE-2004-0614

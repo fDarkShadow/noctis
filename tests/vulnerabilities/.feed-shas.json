@@ -1630,6 +1630,7 @@
   "osticket/CVE-2004-0614.yaml": "2de786824ac3f3a23b7203ef36c9863c42d152b0a7f1b7c3e219730cbcd66df7",
   "osticket/CVE-2014-4744.yaml": "27cabfbc21d13bb87c24c7f5ea875dd2798b97f5c889dfe469675a6556eb2eb8",
   "osticket/CVE-2017-14396.yaml": "58c276037cbbddcc09e297a2116d3cf05fb478bb81cc03558b86d2f56500539a",
+  "osticket/osticket-attachments-php-shell.yaml": "7f52901639bfcc3c1203b61be9be0b601944a763cce7150b0557648856a624ce",
   "otrs/CVE-2005-3894.yaml": "52a758fcf466c26ed4ed596aa118892d45e30034dfce3c2d2e149fe5e66f2336",
   "otrs/CVE-2007-2524.yaml": "187fc87eb37b921bb4faa09792637b8eff87b5ad3fb940a76b28fef96655dc51",
   "otrs/CVE-2016-5843.yaml": "235fead86fc02adfb3cc1e1707e03d9fb8bdf81c198fec8ff0d45cbaa3e0d5cd",
