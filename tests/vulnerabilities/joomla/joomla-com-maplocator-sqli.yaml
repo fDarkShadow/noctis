@@ -4,7 +4,7 @@
 # UNION SELECT with eighteen columns shows its values in the page.
 #
 # Detection (benign real-exploitation proof, QoD 75): under the web root
-# and /joomla, index.php must be a Joomla! page (generator meta). The feed then requests
+# and /joomla, index.php must answer 200 and mention Joomla. The feed then requests
 #   index.php?option=com_maplocator&view=state&cid=null AND 1=0 union select 1,2,CONCAT(0x4e4f43544953,A*B),4,5,6,7,8,9,10,11,12,13,14,15,16,17,18-- 
 # with two random numbers A and B. The page must show NOCTIS followed by A*B, a value computed by the database that
 # appears nowhere in the request, so a page that merely echoes the query cannot match. A control request with cid=1
