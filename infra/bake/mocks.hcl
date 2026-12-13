@@ -1256,6 +1256,7 @@ group "default" {
     "magento-mock",
     "magento-xmlrpc-xxe-mock",
     "magicinfo-mock",
+    "magmi-download-file-mock",
     "magmi-mock",
     "magnolia-4621-mock",
     "maian-gallery-mock",
@@ -14002,6 +14003,15 @@ target "magicinfo-mock" {
   context    = "../docker/magicinfo-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/magicinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "magmi-download-file-mock" {
+  name       = "magmi-download-file-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/magmi-download-file-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/magmi-download-file-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
