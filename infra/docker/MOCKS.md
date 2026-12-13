@@ -4951,6 +4951,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 
+## prolink-prn2001-default-mock
+- prolink/prolink-prn2001-default-credentials
+
 ## prometheus-mock
 - general/prometheus-exposed
 
