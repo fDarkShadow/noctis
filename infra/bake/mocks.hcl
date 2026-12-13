@@ -2161,6 +2161,7 @@ group "default" {
     "sunftp-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
+    "supermicro-ipmi-psblock-mock",
     "superset-mock",
     "supportcenter-plus-homepage-xss-mock",
     "surgeldap-mock",
@@ -22028,6 +22029,15 @@ target "sunsolve-cd-mock" {
   context    = "../docker/sunsolve-cd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sunsolve-cd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "supermicro-ipmi-psblock-mock" {
+  name       = "supermicro-ipmi-psblock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/supermicro-ipmi-psblock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/supermicro-ipmi-psblock-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
