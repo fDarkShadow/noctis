@@ -1900,6 +1900,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## efront-mock
 - efront/CVE-2010-1918
 
+## efront-pathinfo-mock
+- efront/efront-index-pathinfo-xss
+
+## efront-save-template-mock
+- efront/efront-save-template-code-injection
+
 ## eftp-mock
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
@@ -2833,6 +2839,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ignition-mock
 - inductive-automation-ignition/ignition-multiple-vulnerabilities
 
+## ignition-page-mock
+- ignition/ignition-page-php-file-read
+
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
@@ -3152,6 +3161,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-bfquiz-mock
 - joomla/CVE-2010-5032
 
+## joomla-com-aist-mock
+- joomla/joomla-com-aist-contact-id-sqli
+
 ## joomla-contenthistory-mock
 - joomla/CVE-2015-7297
 
@@ -3190,6 +3202,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-jobprofile-mock
 - joomla/jobprofile-id-sqli
+
+## joomla-joomnik-mock
+- joomla/joomnik-album-sqli
 
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633
@@ -3235,6 +3250,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-youtube-gallery-mock
 - joomla/CVE-2014-4960
+
+## joomla-yvhotels-sqli-mock
+- joomla/joomla-com-yvhotels-sql-injection
 
 ## joomla-zimbcomment-mock
 - joomla/CVE-2010-1602
@@ -3566,6 +3584,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## lutron-telnet-mock
 - lutron/lutron-telnet-default-credentials
+
+## luxcal-sqli-mock
+- luxcal/index-id-sqli
 
 ## lyris-5188-mock
 - lyris-listmanager/CVE-2014-5188

@@ -613,6 +613,8 @@ group "default" {
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-mock",
+    "efront-pathinfo-mock",
+    "efront-save-template-mock",
     "eftp-mock",
     "egroupware-mock",
     "ehcp-applyforaccount-mock",
@@ -904,6 +906,7 @@ group "default" {
     "idealbb-mock",
     "ident-bot-4207-mock",
     "ignition-mock",
+    "ignition-page-mock",
     "igss-dataserver-mock",
     "iis-global-asa-mock",
     "ike-aggressive-mock",
@@ -1006,6 +1009,7 @@ group "default" {
     "joomla-astra-mock",
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
+    "joomla-com-aist-mock",
     "joomla-contenthistory-mock",
     "joomla-eq-calendar-mock",
     "joomla-estateagent-mock",
@@ -1019,6 +1023,7 @@ group "default" {
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-jobprofile-mock",
+    "joomla-joomnik-mock",
     "joomla-joomradio-mock",
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
@@ -1034,6 +1039,7 @@ group "default" {
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
+    "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
     "jpgraph-mock",
     "jquery-file-upload-mock",
@@ -1143,6 +1149,7 @@ group "default" {
     "lucent-vitalsuite-mock",
     "lutron-quantum-7276-mock",
     "lutron-telnet-mock",
+    "luxcal-sqli-mock",
     "lyris-5188-mock",
     "machform-mock",
     "macos-ds-store-mock",
@@ -8003,6 +8010,24 @@ target "efront-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "efront-pathinfo-mock" {
+  name       = "efront-pathinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-pathinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-pathinfo-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "efront-save-template-mock" {
+  name       = "efront-save-template-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-save-template-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-save-template-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "eftp-mock" {
   name       = "eftp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10609,6 +10634,15 @@ target "ignition-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ignition-page-mock" {
+  name       = "ignition-page-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ignition-page-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ignition-page-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "igss-dataserver-mock" {
   name       = "igss-dataserver-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11515,6 +11549,15 @@ target "joomla-bfquiz-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-aist-mock" {
+  name       = "joomla-com-aist-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-aist-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-aist-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-contenthistory-mock" {
   name       = "joomla-contenthistory-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11627,6 +11670,15 @@ target "joomla-jobprofile-mock" {
   context    = "../docker/joomla-jobprofile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jobprofile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-joomnik-mock" {
+  name       = "joomla-joomnik-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-joomnik-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-joomnik-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11762,6 +11814,15 @@ target "joomla-youtube-gallery-mock" {
   context    = "../docker/joomla-youtube-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-youtube-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-yvhotels-sqli-mock" {
+  name       = "joomla-yvhotels-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-yvhotels-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-yvhotels-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12734,6 +12795,15 @@ target "lutron-telnet-mock" {
   context    = "../docker/lutron-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/lutron-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "luxcal-sqli-mock" {
+  name       = "luxcal-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/luxcal-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/luxcal-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
