@@ -2006,6 +2006,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-routers-6026-mock
 - dlink-routers/CVE-2013-6026
 
+## dlink-webproc-errorpage-mock
+- dlink-dsl/dlink-webproc-errorpage-file-disclosure
+
 ## dlxspot-mock
 - dlxspot/dlxspot-verify-sqli-login-bypass
 
