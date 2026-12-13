@@ -1,0 +1,107 @@
+# Websense Triton certificateDone.jsp source code disclosure (no CVE)
+#
+# Websense Triton 7.7 and 7.8.3 (Tomcat front end) hand out the source of the
+# login JSP pages when the requested JSP name ends in a double quote (%22): the
+# request no longer maps to the JSP servlet and the file is served as plain text.
+#
+# Detection (benign, read-only): a verbatim HTTP/1.0 request for
+# /triton/login/pages/certificateDone.jsp%22 must answer 200 with the page
+# directive `<%@page import="com.websense.java.eip.client.login.BBLogin"%>` in the
+# reply. QoD 75.
+#
+# Improvements over the reference check (2015/gb_websense_triton_code_disclosure_vuln.nasl):
+#   - A control request (an absent random JSP name with the same %22 ending) must
+#     not carry a page directive, so a responder that returns JSP-looking text for
+#     every request is not reported (fail-closed).
+#   - The source is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_websense_triton_code_disclosure_vuln.nasl (GPL-2.0-only).
+uid: e366b670-8bf6-44ef-8b87-2e856ba249f6
+name: "Websense Triton certificateDone.jsp source code disclosure"
+description: |
+  Tests Websense Triton (7.7 and 7.8.3) for the disclosure of JSP source code
+  through a trailing double quote in the page name. The feed requests
+  /triton/login/pages/certificateDone.jsp%22, sent verbatim over HTTP/1.0, and
+  reports the server when the reply is a 200 carrying the page directive that
+  imports com.websense.java.eip.client.login.BBLogin, which is the raw JSP source
+  and never appears in an executed page. A control request for an absent random
+  JSP name with the same ending must not carry a page directive, so a server that
+  answers every request the same way is not reported. The source is not copied
+  into the finding.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [websense, triton, jsp, source-disclosure, file-read, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctrl
+    action: set_var
+    var_name: ctrl
+    var_value: {connected: false, banner: ""}
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+
+  - id: init-ctrl-hit
+    action: set_var
+    var_name: ctrl_hit
+    var_value: false
+
+  - id: read-source
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /triton/login/pages/certificateDone.jsp%22 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: probe
+
+  - id: source-content
+    action: match
+    source: probe.banner
+    pattern: "(?s)^HTTP/1\\.[01] 200.*<%@\\s*page\\s+import=\"com\\.websense\\.java\\.eip\\.client\\.login\\.BBLogin\""
+    condition: 'probe.connected'
+    on_match:
+      set_vars:
+        hit: true
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /triton/login/pages/noctis-{{oob_token}}.jsp%22 HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'hit'
+    store_as: ctrl
+
+  - id: control-content
+    action: match
+    source: ctrl.banner
+    pattern: "<%@\\s*page"
+    condition: 'hit && ctrl.connected'
+    on_match:
+      set_vars:
+        ctrl_hit: true
+
+  - id: report
+    action: match
+    source: probe.banner
+    pattern: "com\\.websense\\.java\\.eip\\.client\\.login\\.BBLogin"
+    condition: 'hit && ctrl.connected && stridx(ctrl.banner, "HTTP/") == 0 && ctrl_hit == false'
+    on_match:
+      finding:
+        title: "Websense Triton certificateDone.jsp source code disclosure"
+        description: "An unauthenticated request for /triton/login/pages/certificateDone.jsp with a trailing double quote returned the raw source of the JSP page (its page directive importing the Websense login classes) instead of executing it, while the same request for an absent JSP name did not return a page directive."
+        remediation: "Apply the vendor fix for Websense Triton 7.7 / 7.8.3, or filter requests containing a double quote in the path at a front-end proxy."
+        confidence_delta: 0.55
+        qod: 75
+        evidence: "/triton/login/pages/certificateDone.jsp%22 returned the JSP source (page directive); control request for an absent JSP returned none (source not copied)"
+      stop: true
