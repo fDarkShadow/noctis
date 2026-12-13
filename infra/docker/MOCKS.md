@@ -6465,6 +6465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## pfsense-default-credentials-mock
 - pfsense/default-admin-credentials
 
+## pfsense-squidclamav-xss-mock
+- pfsense/pfsense-squidclamav-virus-xss
+
 ## pfsense-wizard-xml-mock
 - pfsense/pfsense-wizard-xml-dir-traversal
 
