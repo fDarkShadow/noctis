@@ -1,0 +1,10 @@
+---
+- name: "iis-index-allocation-auth-bypass — IIS INDEX_ALLOCATION authentication bypass"
+  hosts: iis_ia
+  gather_facts: false
+  vars:
+    cve_id: "iis-index-allocation-auth-bypass"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/iis-index-allocation-auth-bypass.yaml"
+  roles:
+    - common_docker
