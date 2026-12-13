@@ -2000,6 +2000,7 @@ group "default" {
     "phpmyadmin-mock",
     "phpmyagenda-mock",
     "phpmychat-mock",
+    "phpmychat-plus-avatar-mock",
     "phpmydirectory-mock",
     "phpmyfaq-mock",
     "phpmygallery-conf-mock",
@@ -20942,6 +20943,15 @@ target "phpmychat-mock" {
   context    = "../docker/phpmychat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/phpmychat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "phpmychat-plus-avatar-mock" {
+  name       = "phpmychat-plus-avatar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phpmychat-plus-avatar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phpmychat-plus-avatar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

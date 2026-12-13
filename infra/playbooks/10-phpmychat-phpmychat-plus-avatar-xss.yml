@@ -1,0 +1,10 @@
+---
+- name: "phpmychat-plus-avatar-xss — phpMyChat-Plus avatar.php cross-site scripting"
+  hosts: phpmychat_plus_avatar_xss
+  gather_facts: false
+  vars:
+    cve_id: "phpmychat-plus-avatar-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/phpmychat/phpmychat-plus-avatar-xss.yaml"
+  roles:
+    - common_docker
