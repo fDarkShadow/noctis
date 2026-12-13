@@ -409,6 +409,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asustor/CVE-2018-11509
 - asustor/asustor-adm-snmp-password-disclosure
 
+## atcom-pbx-auth-bypass-mock
+- atcom-pbx/atcom-pbx-auth-bypass
+
 ## athena-web-registration-mock
 - athena-web-registration/CVE-2004-1782
 
