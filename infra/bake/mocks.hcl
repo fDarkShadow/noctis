@@ -656,6 +656,7 @@ group "default" {
     "dnalims-mock",
     "dnet-live-stats-mock",
     "dns-axfr-mock",
+    "dns-cache-snooping-mock",
     "dns-mock",
     "doc-browsable-mock",
     "docebo-mock",
@@ -9066,6 +9067,14 @@ target "dns-axfr-mock" {
   context    = "../docker/dns-axfr-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dns-axfr-mock:${variant}"]
+}
+
+target "dns-cache-snooping-mock" {
+  name       = "dns-cache-snooping-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dns-cache-snooping-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dns-cache-snooping-mock:${variant}"]
 }
 
 target "dns-mock" {
