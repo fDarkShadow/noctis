@@ -1,0 +1,10 @@
+---
+- name: "watson-management-console-lfi — Watson Management Console path traversal file read"
+  hosts: watson_lfi
+  gather_facts: false
+  vars:
+    cve_id: "watson-management-console-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/watson-management-console/watson-management-console-lfi.yaml"
+  roles:
+    - common_docker

@@ -2356,6 +2356,7 @@ group "default" {
     "wampserver-mock",
     "wanem-mock",
     "wanscam-mock",
+    "watson-lfi-mock",
     "wd-mybooklive-mock",
     "wd-mycloud-17153-mock",
     "wd-mycloud-17560-mock",
@@ -23732,6 +23733,15 @@ target "wanscam-mock" {
   context    = "../docker/wanscam-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wanscam-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "watson-lfi-mock" {
+  name       = "watson-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/watson-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/watson-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

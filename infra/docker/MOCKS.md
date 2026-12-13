@@ -7334,6 +7334,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wanscam-mock
 - wanscam/CVE-2017-11510
 
+## watson-lfi-mock
+- watson-management-console/watson-management-console-lfi
+
 ## wd-mybooklive-mock
 - wd-mybooklive/CVE-2018-18472
 
