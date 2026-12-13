@@ -1713,6 +1713,7 @@ group "default" {
     "muster-mock",
     "mvnforum-1183-mock",
     "my-dealer-cms-mock",
+    "my-little-forum-email-xss-mock",
     "myauth3-gateway-mock",
     "mybackup-mock",
     "mybb-1840-mock",
@@ -18733,6 +18734,15 @@ target "my-dealer-cms-mock" {
   context    = "../docker/my-dealer-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/my-dealer-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "my-little-forum-email-xss-mock" {
+  name       = "my-little-forum-email-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/my-little-forum-email-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/my-little-forum-email-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
