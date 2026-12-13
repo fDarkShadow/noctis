@@ -2932,6 +2932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftpd-glob-mock
 - wu-ftpd/ftpd-glob-heap-corruption
 
+## ftplocate-flsearch-xss-mock
+- ftplocate/flsearch-fsite-xss
+
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
 
@@ -9562,6 +9565,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-hd-webplayer-mock
 - wordpress-hd-webplayer/hd-webplayer-playlist-videoid-sqli
 
+## wordpress-iframe-admin-pages-mock
+- wordpress-iframe-admin-pages/iframe-admin-pages-url-xss
+
 ## wordpress-image-export-download-traversal-mock
 - wordpress-image-export/wordpress-image-export-download-traversal
 
@@ -9610,6 +9616,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
 
+## wordpress-spider-calendar-xss-mock
+- wordpress-spider-calendar/wordpress-spider-calendar-date-xss
+
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
 
@@ -9654,6 +9663,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - wowbb/CVE-2004-2180
 - wowbb/CVE-2004-2181
 - wowbb/CVE-2005-1554
+
+## wp-2click-xing-url-xss-mock
+- wordpress-2click-socialmedia-buttons/2click-socialmedia-buttons-xing-url-xss
 
 ## wp-adrotate-mock
 - wordpress/CVE-2014-1854
@@ -9846,6 +9858,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-paypal-converter-mock
 - wordpress/paypal-currency-converter-proxy-file-read
+
+## wp-photo-album-plus-search-xss-mock
+- wordpress/wp-photo-album-plus-search-xss
 
 ## wp-photo-gallery-mock
 - wordpress/CVE-2015-1055

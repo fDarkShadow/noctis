@@ -1,0 +1,10 @@
+---
+- name: "flsearch-fsite-xss — FtpLocate flsearch.pl reflected cross-site scripting"
+  hosts: ftplocate_xss
+  gather_facts: false
+  vars:
+    cve_id: "flsearch-fsite-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ftplocate/flsearch-fsite-xss.yaml"
+  roles:
+    - common_docker
