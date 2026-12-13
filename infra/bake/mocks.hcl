@@ -1964,6 +1964,7 @@ group "default" {
     "sgx-sp-3926-mock",
     "shade-well-known-mock",
     "shareaza-mock",
+    "sharebar-mock",
     "sharepoint-0817-mock",
     "sharp-mx-m850-mock",
     "shellshock-mock",
@@ -20196,6 +20197,15 @@ target "shareaza-mock" {
   context    = "../docker/shareaza-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/shareaza-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sharebar-mock" {
+  name       = "sharebar-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sharebar-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sharebar-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
