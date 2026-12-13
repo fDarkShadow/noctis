@@ -338,6 +338,7 @@ group "default" {
     "cisco-vg248-telnet-mock",
     "cisco-vpn3000-mock",
     "cisco-vsm-mock",
+    "cisco-vsm-root-creds-mock",
     "cisco-wsma-mock",
     "citrix-nfuse-1157-mock",
     "citrix-nfuse-mock",
@@ -5718,6 +5719,15 @@ target "cisco-vsm-mock" {
   context    = "../docker/cisco-vsm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cisco-vsm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cisco-vsm-root-creds-mock" {
+  name       = "cisco-vsm-root-creds-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cisco-vsm-root-creds-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cisco-vsm-root-creds-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
