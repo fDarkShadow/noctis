@@ -9107,6 +9107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wing-ftp-mock
 - wing-ftp/CVE-2015-4107
 
+## winmail-server-mock
+- winmail-server/winmail-chgpwd-error-disclosure
+
 ## winsatan-ftp-mock
 - winsatan/winsatan-backdoor-ftp-login
 
