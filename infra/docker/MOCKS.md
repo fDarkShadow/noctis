@@ -7064,6 +7064,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## qianbo-search-mock
 - qianbo/qianbo-search-xss
 
+## qianbo-search-xss-mock
+- qianbo/qianbo-search-keyword-xss
+
 ## qlik-sense-mock
 - qlik-sense/CVE-2023-41266
 
