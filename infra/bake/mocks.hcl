@@ -7,6 +7,7 @@ group "default" {
     "12planet-chat-0678-mock",
     "3com-nbx-1977-mock",
     "4images-mock",
+    "68kb-show-mock",
     "a-blog-mock",
     "a2billing-entity-backup-mock",
     "a4desk-event-calendar-mock",
@@ -2516,6 +2517,15 @@ target "4images-mock" {
   context    = "../docker/4images-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/4images-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "68kb-show-mock" {
+  name       = "68kb-show-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/68kb-show-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/68kb-show-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
