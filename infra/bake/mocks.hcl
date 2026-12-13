@@ -169,6 +169,7 @@ group "default" {
     "astrospaces-mock",
     "asus-1437-mock",
     "asus-4497-mock",
+    "asus-dsl-n55u-mock",
     "asus-mock",
     "asus-rt56u-mock",
     "asustor-adm-auth-bypass-mock",
@@ -4651,6 +4652,15 @@ target "asus-4497-mock" {
   context    = "../docker/asus-4497-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asus-4497-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asus-dsl-n55u-mock" {
+  name       = "asus-dsl-n55u-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asus-dsl-n55u-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asus-dsl-n55u-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

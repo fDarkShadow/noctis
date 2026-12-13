@@ -1,0 +1,87 @@
+# ASUS DSL-N55U router reflected cross-site scripting through the request path (no CVE)
+#
+# The web interface of the ASUS DSL-N55U router prints the requested URL path, unescaped, in its error / redirect page
+# (a page that also carries the cloud_sync.asp?flag link and a location redirect), so a script tag in the path runs in
+# the administrator's browser.
+#
+# Detection (QoD 75, read-only): GET / must answer with a WWW-Authenticate Basic realm naming DSL-N55U; then
+# GET /<39 x 1><script>alert('noctis<random>')</script> must return the script tag unescaped together with the
+# "cloud_sync.asp?flag" link and the ">location" text of that page. The raw request goes through tcp_connect so the
+# characters reach the server unchanged. Nothing is written to the device.
+#
+# Ported from OpenVAS/Greenbone NASL 2016/gb_asus_dsl_n55u_router_xss_nd_info_disc_vuln.nasl (GPL-2.0-only);
+# improvements: a random marker instead of a cookie-reading payload and an HTTP 200/4xx-agnostic body check.
+uid: d2a03716-b678-4704-a45b-0fb068df94e9
+name: "ASUS DSL-N55U reflected cross-site scripting"
+description: |
+  The web interface of the ASUS DSL-N55U router reflects the requested URL path into its page without escaping it,
+  which allows cross-site scripting against the router administrator.
+
+  This check first confirms that the device answers with a Basic authentication realm naming DSL-N55U, then
+  requests a path made of digits followed by a script tag carrying a random marker. The issue is reported when the
+  reply returns the script tag unescaped together with the cloud_sync.asp?flag link and the location text of the
+  router page. Nothing is written to the device.
+cves: []
+severity: medium
+cvss: 5.0
+category: xss
+confidence_base: 0.30
+tags: [asus, dsl-n55u, router, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>" }
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {connected: false, banner: ""}
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {connected: false, banner: ""}
+
+  - id: gate
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET / HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: gate
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    send: "GET /111111111111111111111111111111111111111{{sc.tag}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    condition: 'gate.connected && type_of(gate.banner) == "string" && ereg("WWW-Authenticate: *Basic realm=.DSL-N55U", gate.banner)'
+    store_as: probe
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(probe.banner) == "string" { probe.banner } else { "" };
+      #{ ok: stridx(b, sc.tag) >= 0 && stridx(b, "cloud_sync.asp?flag") >= 0 && stridx(b, ">location") >= 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ASUS DSL-N55U reflected cross-site scripting"
+        description: "A request whose path ends with a script tag returned the tag unescaped on the DSL-N55U router page: the requested URL is reflected and the router web interface is open to cross-site scripting."
+        remediation: "Update the DSL-N55U firmware to a release that escapes the requested URL, and restrict the web interface to a management network."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /<digits><script>alert(marker)</script> returned the script tag unescaped with the cloud_sync.asp?flag link on a DSL-N55U realm"
+      stop: true
