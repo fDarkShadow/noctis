@@ -1,0 +1,10 @@
+---
+- name: "wordpress-dzs-videogallery-source-xss — WordPress DZS Video Gallery plugin ajax.php eid reflected cross-site scripting"
+  hosts: wdz_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-dzs-videogallery-source-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-dzs-videogallery-source-xss.yaml"
+  roles:
+    - common_docker

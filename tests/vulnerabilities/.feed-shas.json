@@ -3476,6 +3476,7 @@
   "wordpress/wordpress-crawlrate-yolink-sqli.yaml": "ce0180d7cc8a67ad523c6b1aed5dd5a068c80f8d17840bcc6f1eae0f6dbbc1d0",
   "wordpress/wordpress-designfolio-plus-upload-file.yaml": "e9f901a0507b1a6c72f0e4ec5c13635773ab8a4664d232ddfaac70f79723190d",
   "wordpress/wordpress-dzs-videogallery-ajax-xss.yaml": "a44aed5a3cf598f625cbad7c5ef66a4767dd24165c62416728b4371c881037c3",
+  "wordpress/wordpress-dzs-videogallery-source-xss.yaml": "d1a6e6327937f1506a8c7b730834c67dcee1eae3b097edf93a54b6ac2ad61959",
   "wordpress/wordpress-filedownload-path-traversal.yaml": "b5e414f6faa56d65161dfb125ba14a225fb444a9f88c3cb9b53edaee6d97ea2b",
   "wordpress/wordpress-foxypress-inventory-csv-exposure.yaml": "5c28e89a7de5f231d3ac5a673d54e2dc6d630f252128a51c6032d5e6f68813b6",
   "wordpress/wordpress-foxypress-uploadify-upload.yaml": "147c1f5657c7982ac4f5cec27eab4826d1b33076f7f56eca3870c68b823c0cb4",
