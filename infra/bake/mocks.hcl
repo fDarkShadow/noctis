@@ -2940,6 +2940,7 @@ group "default" {
     "wincc-mock",
     "windows-ce-telnet-mock",
     "wing-ftp-mock",
+    "winmail-server-mock",
     "winsatan-ftp-mock",
     "wisegiga-nas-mock",
     "wiser-sip-backup-mock",
@@ -29545,6 +29546,15 @@ target "wing-ftp-mock" {
   context    = "../docker/wing-ftp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wing-ftp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "winmail-server-mock" {
+  name       = "winmail-server-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/winmail-server-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/winmail-server-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
