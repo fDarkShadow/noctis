@@ -1,0 +1,10 @@
+---
+- name: "evaria-ecms-poll-config-traversal — Evaria ECMS poll.php config directory traversal"
+  hosts: evaria_ecms_poll_config_traversal
+  gather_facts: false
+  vars:
+    cve_id: "evaria-ecms-poll-config-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/evaria-ecms/evaria-ecms-poll-config-traversal.yaml"
+  roles:
+    - common_docker

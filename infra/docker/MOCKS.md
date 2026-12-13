@@ -2193,6 +2193,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## etouch-samepage-mock
 - etouch-samepage/CVE-2015-2070
 
+## evaria-ecms-poll-config-traversal-mock
+- evaria-ecms/evaria-ecms-poll-config-traversal
+
 ## event-horizon-mock
 - event-horizon/CVE-2010-2854
 - event-horizon/CVE-2010-2855
