@@ -218,6 +218,7 @@ group "default" {
     "bigip-5902-mock",
     "bigip-default-credentials-mock",
     "bigip-mock",
+    "bigiq-default-credentials-mock",
     "bigtree-4879-mock",
     "bisonftp-mock",
     "bitdefender-mock",
@@ -1093,6 +1094,7 @@ group "default" {
     "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
     "joomla-simple-photo-gallery-mock",
+    "joomla-spider-random-article-mock",
     "joomla-spider-video-player-mock",
     "joomla-spidercalendar-mock",
     "joomla-sqli-may17-mock",
@@ -1403,6 +1405,7 @@ group "default" {
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
     "mybb-search-sqli-mock",
+    "mybb-shutdown-functions-mock",
     "mybb-sid-sqli-mock",
     "mybloggie-mock",
     "myeasybackup-mock",
@@ -1431,6 +1434,7 @@ group "default" {
     "navis-webaccess-mock",
     "nec-aterm-mock",
     "nec-isp-mock",
+    "neobill-install-lfi-mock",
     "nessus-mock",
     "net2ftp-mock",
     "netart-car-portal-login-mock",
@@ -1475,6 +1479,7 @@ group "default" {
     "netscaler-19781-mock",
     "netscaler-5777-mock",
     "netscaler-6037-mock",
+    "netscaler-default-credentials-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
     "netsweeper-mock",
@@ -2167,6 +2172,7 @@ group "default" {
     "sunftp-mock",
     "sunny-webbox-mock",
     "sunsolve-cd-mock",
+    "supermicro-ipmi-psblock-mock",
     "superset-mock",
     "supportcenter-plus-homepage-xss-mock",
     "surgeldap-mock",
@@ -2314,6 +2320,7 @@ group "default" {
     "ubiquiti-airos-mock",
     "ubiquiti-unifi-video-default-mock",
     "uebimiau-mock",
+    "ultra-protect-mock",
     "ultraseek-mock",
     "unifi-mock",
     "uniform-server-2113-mock",
@@ -2593,6 +2600,7 @@ group "default" {
     "wp-shop-styling-mock",
     "wp-sicaptcha-5190-mock",
     "wp-simple-ads-manager-mock",
+    "wp-slider-revolution-mock",
     "wp-social-connect-4551-mock",
     "wp-social-invitations-4597-mock",
     "wp-social-login-4576-mock",
@@ -2605,6 +2613,7 @@ group "default" {
     "wp-symposium-3841-mock",
     "wp-symposium-mock",
     "wp-taggedalbums-mock",
+    "wp-theme-method-mock",
     "wp-theme-tuner-mock",
     "wp-titan-6444-mock",
     "wp-upm-polls-mock",
@@ -4657,6 +4666,15 @@ target "bigip-mock" {
   context    = "../docker/bigip-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/bigip-mock:${variant}"]
+}
+
+target "bigiq-default-credentials-mock" {
+  name       = "bigiq-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigiq-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigiq-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "bigtree-4879-mock" {
@@ -12493,6 +12511,15 @@ target "joomla-simple-photo-gallery-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-spider-random-article-mock" {
+  name       = "joomla-spider-random-article-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-spider-random-article-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-spider-random-article-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-spider-video-player-mock" {
   name       = "joomla-spider-video-player-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15265,6 +15292,15 @@ target "mybb-search-sqli-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mybb-shutdown-functions-mock" {
+  name       = "mybb-shutdown-functions-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-shutdown-functions-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-shutdown-functions-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mybb-sid-sqli-mock" {
   name       = "mybb-sid-sqli-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15512,6 +15548,15 @@ target "nec-isp-mock" {
   context    = "../docker/nec-isp-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nec-isp-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "neobill-install-lfi-mock" {
+  name       = "neobill-install-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/neobill-install-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/neobill-install-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15903,6 +15948,15 @@ target "netscaler-6037-mock" {
   context    = "../docker/netscaler-6037-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/netscaler-6037-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "netscaler-default-credentials-mock" {
+  name       = "netscaler-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscaler-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscaler-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22094,6 +22148,15 @@ target "sunsolve-cd-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "supermicro-ipmi-psblock-mock" {
+  name       = "supermicro-ipmi-psblock-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/supermicro-ipmi-psblock-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/supermicro-ipmi-psblock-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "superset-mock" {
   name       = "superset-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -23408,6 +23471,15 @@ target "uebimiau-mock" {
   context    = "../docker/uebimiau-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/uebimiau-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ultra-protect-mock" {
+  name       = "ultra-protect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ultra-protect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ultra-protect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25914,6 +25986,15 @@ target "wp-simple-ads-manager-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wp-slider-revolution-mock" {
+  name       = "wp-slider-revolution-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-slider-revolution-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-slider-revolution-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wp-social-connect-4551-mock" {
   name       = "wp-social-connect-4551-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -26019,6 +26100,15 @@ target "wp-taggedalbums-mock" {
   context    = "../docker/wp-taggedalbums-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-taggedalbums-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-theme-method-mock" {
+  name       = "wp-theme-method-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-theme-method-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-theme-method-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

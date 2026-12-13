@@ -685,6 +685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## bigip-mock
 - bigip/CVE-2022-1388
 
+## bigiq-default-credentials-mock
+- bigiq/bigiq-default-credentials
+
 ## bigtree-4879-mock
 - bigtree/CVE-2013-4879
 
@@ -3414,6 +3417,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-simple-photo-gallery-mock
 - joomla/joomla-simple-photo-gallery-albumid-sqli
 
+## joomla-spider-random-article-mock
+- joomla/joomla-spider-random-article-catid-sqli
+
 ## joomla-spider-video-player-mock
 - joomla/joomla-spider-video-player-theme-sqli
 
@@ -4358,6 +4364,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mybb-search-sqli-mock
 - mybb/mybb-search-keywords-sqli-aug14
 
+## mybb-shutdown-functions-mock
+- mybb/mybb-shutdown-functions-rce
+
 ## mybb-sid-sqli-mock
 - mybb/mybb-search-sid-sql-injection
 
@@ -4445,6 +4454,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nec-isp-mock
 - nec-enterprise-server/nec-isp-backdoor-account
+
+## neobill-install-lfi-mock
+- neobill/neobill-install-language-cookie-lfi
 
 ## nessus-mock
 - nessus/CVE-2014-4980
@@ -4580,6 +4592,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netscaler-6037-mock
 - netscaler/CVE-2007-6037
+
+## netscaler-default-credentials-mock
+- netscaler/netscaler-default-credentials
 
 ## netscaler-mock
 - netscaler/CVE-2023-4966
@@ -6737,6 +6752,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## sunsolve-cd-mock
 - solaris/CVE-2002-0436
 
+## supermicro-ipmi-psblock-mock
+- supermicro-ipmi/plaintext-password-disclosure
+
 ## superset-mock
 - superset/CVE-2023-27524
 
@@ -7199,6 +7217,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## uebimiau-mock
 - uebimiau/CVE-2009-3199
+
+## ultra-protect-mock
+- ultra-protect/ultra-protect-login-realm-traversal
 
 ## ultraseek-mock
 - ultraseek/CVE-2004-0050
@@ -8053,6 +8074,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-simple-ads-manager-mock
 - wordpress/CVE-2015-2824
 
+## wp-slider-revolution-mock
+- wordpress/wp-slider-revolution-file-download
+
 ## wp-social-connect-4551-mock
 - wp-social-connect/CVE-2014-4551
 
@@ -8088,6 +8112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-taggedalbums-mock
 - wordpress/tagged-albums-id-sqli
+
+## wp-theme-method-mock
+- wordpress-theme-method/wordpress-theme-method-dl-skin-file-read
 
 ## wp-theme-tuner-mock
 - wordpress/CVE-2012-0934
