@@ -2358,6 +2358,7 @@ group "default" {
     "trane-tracer-0870-mock",
     "transform-fs-2577-mock",
     "traq-plugin-injection-mock",
+    "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
@@ -23895,6 +23896,15 @@ target "traq-plugin-injection-mock" {
   context    = "../docker/traq-plugin-injection-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/traq-plugin-injection-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-micro-iwsva-mock" {
+  name       = "trend-micro-iwsva-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-micro-iwsva-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-micro-iwsva-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
