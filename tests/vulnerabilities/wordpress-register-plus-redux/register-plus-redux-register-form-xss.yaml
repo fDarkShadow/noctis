@@ -1,0 +1,113 @@
+# WordPress Register Plus Redux plugin — reflected cross-site scripting in the registration form
+#
+# With the plugin active, the registration form (wp-login.php?action=register) writes the submitted user_login,
+# user_email, first_name and last_name values back into the form without encoding them, so a value that closes
+# the attribute and adds a script element runs in the visitor's browser.
+#
+# Detection (QoD 75): under the web root and /wordpress, POST wp-login.php?action=register with those four
+# fields set to "><script>alert(<token>)</script>; reported when the reply is 200 and holds
+# "><script>alert(<token>)</script> unchanged. The submitted login contains characters WordPress rejects, so no
+# account is created. A control POST of the same body to a random absent .php name must not echo it (fail-closed;
+# suppresses servers that reflect every request).
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_wordpress_register_plus_redux_mult_xss_vuln.nasl (GPL-2.0-only).
+# Differences from the NASL: the alert carries a random token instead of document.cookie, the absent-page
+# control is added, the installation directory (taken from the detection KB there) is searched among the root and
+# /wordpress.
+uid: 5436c790-f0ff-4690-b8ac-6e6a977447c9
+name: "WordPress Register Plus Redux plugin registration form cross-site scripting"
+description: |
+  The registration form of WordPress with the Register Plus Redux plugin writes the submitted user name, e-mail,
+  first name and last name back into the page without encoding them, which allows reflected cross-site
+  scripting.
+
+  This check posts the registration form with values that close the attribute and add a script element carrying
+  a random token, and reports the issue when the 200 reply contains the element unchanged. The submitted user
+  name is not a valid WordPress login, so no account is created. A control request to a page that does not exist
+  must not echo it.
+cves: []
+cvss: 4.3
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [wordpress, register-plus-redux, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL 2011/gb_wordpress_register_plus_redux_mult_xss_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let t = "noctis" + rand_hex(6);
+      let v1 = "%22%3E%3Cscript%3Ealert%28" + t + "%29%3C%2Fscript%3E";
+      let body = "user_login=" + v1 + "&user_email=" + v1 + "&first_name=" + v1 + "&last_name=" + v1 + "&url=&aim=&yahoo=&jabber=&description=&redirect_to=&wp-submit=Register";
+      #{ body: body, needle: "\"><script>alert(" + t + ")</script>", absent: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/wordpress"]
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/wp-login.php?action=register"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    follow_redirects: false
+    tls_insecure: true
+    store_as: probe
+
+  - id: control
+    action: http_request
+    method: POST
+    port: "{{port}}"
+    path: "{{dir}}/{{sc.absent}}.php?action=register"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.body}}"
+    follow_redirects: false
+    tls_insecure: true
+    condition: "probe.status == 200 && type_of(probe.body) == \"string\" && stridx(probe.body, sc.needle) >= 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let ok = probe.status == 200 && type_of(probe.body) == "string" && stridx(probe.body, sc.needle) >= 0;
+      let clean = ctl.status > 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.needle) >= 0);
+      #{ ok: ok && clean }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress Register Plus Redux plugin registration form cross-site scripting"
+        description: "A POST of the registration form with values adding a script element was echoed unencoded in the 200 reply, while a control page did not echo it."
+        remediation: "Update the Register Plus Redux plugin to a release that encodes the submitted values, or remove it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{dir}}/wp-login.php?action=register with a script element carrying a random token returned it unencoded"
+      stop: true

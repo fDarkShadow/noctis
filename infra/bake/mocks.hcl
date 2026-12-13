@@ -2337,6 +2337,7 @@ group "default" {
     "redis-mock",
     "redis-wannamine-mock",
     "refbase-mock",
+    "register-plus-redux-xss-mock",
     "regresshion-mock",
     "remotenc-4202-mock",
     "reolink-ip-camera-default-credentials-mock",
@@ -24246,6 +24247,15 @@ target "refbase-mock" {
   context    = "../docker/refbase-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/refbase-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "register-plus-redux-xss-mock" {
+  name       = "register-plus-redux-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/register-plus-redux-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/register-plus-redux-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
