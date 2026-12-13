@@ -1,0 +1,10 @@
+---
+- name: "Zabbix locales.php extlang PHP code injection"
+  hosts: zabbix_locales_injection
+  gather_facts: false
+  vars:
+    cve_id: "locales-extlang-code-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/zabbix/locales-extlang-code-injection.yaml"
+  roles:
+    - common_docker

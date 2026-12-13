@@ -1,0 +1,10 @@
+---
+- name: "applications-manager-maintenance-schedule-disclosure — ManageEngine Applications Manager maintenance schedule disclosure"
+  hosts: meam_schedule
+  gather_facts: false
+  vars:
+    cve_id: "applications-manager-maintenance-schedule-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/manageengine/applications-manager-maintenance-schedule-disclosure.yaml"
+  roles:
+    - common_docker

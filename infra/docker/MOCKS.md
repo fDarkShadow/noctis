@@ -465,6 +465,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## avtech-dvr-mock
 - avtech/avtech-dvr-captcha-bypass
 
+## avtech-machine-cgi-mock
+- avtech/avtech-machine-cgi-exposure
+
 ## awcm-1668-mock
 - awcm/CVE-2011-1668
 
@@ -825,6 +828,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## chyrp-2743-mock
 - chyrp/CVE-2011-2743
+
+## chyrp-2744-mock
+- chyrp/CVE-2011-2744
 
 ## chyrp-mock
 - chyrp/CVE-2011-2780
@@ -1385,6 +1391,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
 
+## dlink-dir100-7051-mock
+- dlink-routers/CVE-2013-7051
+
+## dlink-dir100-7055-mock
+- dlink-routers/CVE-2013-7055
+
 ## dlink-dir100-mock
 - dlink-routers/CVE-2013-7052
 
@@ -1855,6 +1867,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## extent-rbs-mock
 - extent-rbs/CVE-2000-1036
+
+## extplorer-login-mock
+- extplorer/extplorer-login-auth-bypass
 
 ## extropia-webstore-mock
 - extropia-webstore/CVE-2000-1005
@@ -3312,6 +3327,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-applications-manager-mock
 - manageengine/CVE-2012-1062
+
+## manageengine-appmgr-schedule-mock
+- manageengine/applications-manager-maintenance-schedule-disclosure
 
 ## manageengine-eventlog-5103-mock
 - manageengine/CVE-2014-5103
@@ -5152,6 +5170,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
 
+## rompager-rom0-mock
+- allegro-rompager/rompager-rom-0-config-disclosure
+
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
 
@@ -6609,6 +6630,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
 
+## wimax-mt711x-mock
+- wimax-mt711x/wimax-mt711x-multi-wifi-cgi
+
 ## wincc-mock
 - wincc/simatic-hmi-default-admin-password
 - wincc/simatic-wincc-input-validation
@@ -7085,6 +7109,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zabbix-4498-mock
 - zabbix/CVE-2009-4498
+
+## zabbix-locales-mock
+- zabbix/locales-extlang-code-injection
 
 ## zabbix-mock
 - zabbix/CVE-2011-4674
