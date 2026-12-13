@@ -1113,6 +1113,7 @@ group "default" {
     "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "ilohamail-lang-mock",
+    "ilohamail-session-arbitrary-file-access-mock",
     "image-hosting-dpi-mock",
     "imageview-admin-page-lfi-mock",
     "imap-mock",
@@ -1732,6 +1733,7 @@ group "default" {
     "netscaler-default-credentials-mock",
     "netscaler-mock",
     "netscaler-saml-mock",
+    "netscape-perf-mock",
     "netsweeper-mock",
     "netsynt-crd-telnet-mock",
     "nette-mock",
@@ -2193,6 +2195,7 @@ group "default" {
     "presto-pagemanager-mock",
     "pretty-link-mock",
     "primefaces-1000486-mock",
+    "printenv-cgi-exposed-mock",
     "prochatrooms-mock",
     "proftpd-backdoor-mock",
     "proftpd-mock",
@@ -2693,6 +2696,7 @@ group "default" {
     "traq-plugin-injection-mock",
     "trend-micro-iwsva-mock",
     "trend-micro-officescan-mock",
+    "trend-scanmail-databases-mock",
     "trendnet-7034-mock",
     "trendnet-anony-mjpg-mock",
     "trendnet-camera-default-mock",
@@ -13186,6 +13190,15 @@ target "ilohamail-lang-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ilohamail-session-arbitrary-file-access-mock" {
+  name       = "ilohamail-session-arbitrary-file-access-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ilohamail-session-arbitrary-file-access-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ilohamail-session-arbitrary-file-access-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "image-hosting-dpi-mock" {
   name       = "image-hosting-dpi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18715,6 +18728,15 @@ target "netscaler-saml-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "netscape-perf-mock" {
+  name       = "netscape-perf-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/netscape-perf-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/netscape-perf-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "netsweeper-mock" {
   name       = "netsweeper-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22845,6 +22867,15 @@ target "primefaces-1000486-mock" {
   context    = "../docker/primefaces-1000486-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/primefaces-1000486-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "printenv-cgi-exposed-mock" {
+  name       = "printenv-cgi-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/printenv-cgi-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/printenv-cgi-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27312,6 +27343,15 @@ target "trend-micro-officescan-mock" {
   context    = "../docker/trend-micro-officescan-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trend-micro-officescan-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trend-scanmail-databases-mock" {
+  name       = "trend-scanmail-databases-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trend-scanmail-databases-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trend-scanmail-databases-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

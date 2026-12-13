@@ -3463,6 +3463,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ilohamail-lang-mock
 - ilohamail/ilohamail-lang-arbitrary-file-access
 
+## ilohamail-session-arbitrary-file-access-mock
+- ilohamail/ilohamail-session-arbitrary-file-access
+
 ## image-hosting-dpi-mock
 - image-hosting-dpi/CVE-2009-4252
 
@@ -5355,6 +5358,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netscaler-saml-mock
 - netscaler/CVE-2026-3055
 
+## netscape-perf-mock
+- netscape-enterprise/netscape-perf-accessible
+
 ## netsweeper-mock
 - netsweeper/CVE-2014-9612
 
@@ -6775,6 +6781,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## primefaces-1000486-mock
 - primefaces/CVE-2017-1000486
+
+## printenv-cgi-exposed-mock
+- general/printenv-cgi-exposed
 
 ## prochatrooms-mock
 - prochatrooms/CVE-2008-6501
@@ -8333,6 +8342,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## trend-micro-officescan-mock
 - trend-micro-officescan/CVE-2017-14085
+
+## trend-scanmail-databases-mock
+- trend-scanmail/scanmail-databases-exposed
 
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034

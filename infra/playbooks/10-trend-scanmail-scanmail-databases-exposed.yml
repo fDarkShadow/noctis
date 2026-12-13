@@ -1,0 +1,10 @@
+---
+- name: "scanmail-databases-exposed — Trend ScanMail databases exposed"
+  hosts: trend_scanmail_databases
+  gather_facts: false
+  vars:
+    cve_id: "scanmail-databases-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/trend-scanmail/scanmail-databases-exposed.yaml"
+  roles:
+    - common_docker

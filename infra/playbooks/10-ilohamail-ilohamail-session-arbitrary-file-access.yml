@@ -1,0 +1,10 @@
+---
+- name: "ilohamail-session-arbitrary-file-access — IlohaMail session file access"
+  hosts: ilohamail_session_arbitrary_file_access
+  gather_facts: false
+  vars:
+    cve_id: "ilohamail-session-arbitrary-file-access"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ilohamail/ilohamail-session-arbitrary-file-access.yaml"
+  roles:
+    - common_docker
