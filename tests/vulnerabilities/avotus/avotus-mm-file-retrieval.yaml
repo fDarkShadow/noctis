@@ -1,0 +1,123 @@
+# Avotus CDR mm service arbitrary file retrieval (no CVE)
+#
+# The mm service of Avotus CDR (TCP 1570) answers "INC /<path>" with the content of the named file, whatever the path.
+#
+# Detection (QoD 75, non-intrusive: reads one file), on port 1570:
+#   1. "INC /etc/passwd" must be answered with passwd-formatted lines (root:...:0:0).
+#   2. Control: "INC /etc/<random name>" must not be answered with such lines, so a service that returns the same
+#      text for every request is not reported.
+# The file content is never copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/avotus_mm.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.11948); improvement: nonexistent-file control.
+uid: f60b17a3-2d85-4e9c-a431-8c7d5e0b92f6
+name: "Avotus CDR mm service arbitrary file retrieval"
+description: |
+  The mm service of Avotus CDR answers an INC command with the content of any file the service account can read.
+
+  The check connects to the service port, sends "INC /etc/passwd" and reports the host when the answer holds
+  passwd-formatted lines. The same command for a file name that cannot exist must not return such lines. The file
+  content is not stored in the finding.
+cves: []
+severity: high
+category: file-read
+confidence_base: 0.30
+tags: [avotus, cdr, file-disclosure]
+services: [avotus_mm]
+ports: [1570]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.avotus.com/"
+  # OpenVAS/Greenbone NASL pre2008/avotus_mm.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) }
+    store_as: g
+
+  - id: init-c1
+    action: set_var
+    var_name: c1
+    var_value: {connected: false}
+
+  - id: init-r1
+    action: set_var
+    var_name: r1
+    var_value: {responded: false, response: ""}
+
+  - id: init-c2
+    action: set_var
+    var_name: c2
+    var_value: {connected: false}
+
+  - id: init-r2
+    action: set_var
+    var_name: r2
+    var_value: {responded: false, response: ""}
+
+  - id: open
+    action: tcp_open
+    handle: mm
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: c1
+
+  - id: inc-passwd
+    action: tcp_send
+    handle: mm
+    condition: "c1.connected"
+    send: "INC /etc/passwd\n"
+    timeout_secs: 5
+    store_as: r1
+
+  - id: close
+    action: tcp_close
+    handle: mm
+
+  - id: open-ctl
+    action: tcp_open
+    handle: mm2
+    port: "{{port}}"
+    condition: "r1.responded"
+    timeout_secs: 5
+    store_as: c2
+
+  - id: inc-ctl
+    action: tcp_send
+    handle: mm2
+    condition: "c2.connected"
+    send: "INC /etc/{{g.ctl}}\n"
+    timeout_secs: 5
+    store_as: r2
+
+  - id: close-ctl
+    action: tcp_close
+    handle: mm2
+
+  - id: check
+    action: script
+    code: |
+      let a = if type_of(r1.response) == "string" { r1.response } else { "" };
+      let b = if type_of(r2.response) == "string" { r2.response } else { "" };
+      let hit = ereg("(?m)^root:.*:0:[01]:", a);
+      let bad = ereg("(?m)^root:.*:0:[01]:", b);
+      #{ ok: hit && c2.connected && r2.responded && !bad }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Avotus CDR mm service arbitrary file retrieval"
+        description: "The mm service answered INC /etc/passwd with the content of the file, while the same command for a file that does not exist did not return one."
+        remediation: "Restrict access to the mm service port and update the Avotus CDR software."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "INC /etc/passwd on port {{port}} returned passwd-formatted lines"
+      stop: true
