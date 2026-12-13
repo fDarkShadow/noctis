@@ -2623,6 +2623,7 @@ group "default" {
     "unrealircd-mock",
     "upb-2217-mock",
     "upb-mock",
+    "uptime-firsttime-mock",
     "urcs-mock",
     "usvn-4719-mock",
     "v-webmail-mock",
@@ -26531,6 +26532,15 @@ target "upb-mock" {
   context    = "../docker/upb-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/upb-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "uptime-firsttime-mock" {
+  name       = "uptime-firsttime-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/uptime-firsttime-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/uptime-firsttime-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
