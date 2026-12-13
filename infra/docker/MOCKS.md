@@ -821,6 +821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beyondtrust-mock
 - beyondtrust/CVE-2024-12356
 
+## bigace-cms-404-url-xss-mock
+- bigace-cms/bigace-cms-404-url-xss
+
 ## bigforum-mock
 - bigforum/CVE-2010-0948
 
@@ -1147,6 +1150,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ceragon-fibeair-mock
 - ceragon/ceragon-fibeair-auth-bypass
+
+## cetil-logon-xss-mock
+- cetil/logon-senha-uid-xss
 
 ## cgi-irc-0050-mock
 - cgi-irc/CVE-2011-0050
@@ -5062,6 +5068,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## miniwebsvr-mock
 - miniwebsvr/miniwebsvr-traversal
 
+## mintboard-login-xss-mock
+- mintboard/mintboard-login-name-xss
+
 ## mirth-connect-mock
 - mirth-connect/CVE-2023-43208
 
@@ -5615,6 +5624,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## nextgen-gallery-filetree-mock
 - wordpress-nextgen-gallery/nextgen-gallery-jqueryfiletree-directory-traversal
+
+## nextgen-smooth-gallery-xss-mock
+- wordpress-nextgen-smooth-gallery/nextgen-smooth-gallery-galleryid-xss
 
 ## nextjs-mock
 - nextjs/CVE-2025-29927
@@ -9661,6 +9673,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-setup-config-mock
 - wordpress/wordpress-setup-config-xss
 
+## wordpress-silverorchid-xss-mock
+- wordpress-silverorchid/wordpress-silverorchid-search-xss
+
 ## wordpress-social-discussions-mock
 - wordpress/wordpress-social-discussions-path-disclosure
 
@@ -9690,6 +9705,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-work-the-flow-mock
 - wordpress/work-the-flow-file-upload-version
+
+## wordpress-wp-js-external-link-info-mock
+- wordpress-wp-js-external-link-info/wp-js-external-link-info-redirect-xss
 
 ## wordpress-wpss-mock
 - wordpress/CVE-2014-8363
@@ -9732,6 +9750,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-aprils-100026-mock
 - wordpress/CVE-2014-100026
+
+## wp-banners-lite-cid-xss-mock
+- wordpress-wp-banners-lite/wp-banners-lite-show-cid-xss
 
 ## wp-bib2html-3870-mock
 - wordpress/CVE-2014-3870
@@ -9786,6 +9807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-custom-pages-mock
 - wordpress/CVE-2011-1669
+
+## wp-dhtmlxspreadsheet-page-xss-mock
+- wordpress-dhtmlxspreadsheet/dhtmlxspreadsheet-page-xss
 
 ## wp-download-shortcode-mock
 - wordpress/CVE-2014-5465

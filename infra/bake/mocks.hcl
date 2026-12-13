@@ -263,6 +263,7 @@ group "default" {
     "beward-ip-camera-default-credentials-mock",
     "beward-mock",
     "beyondtrust-mock",
+    "bigace-cms-404-url-xss-mock",
     "bigforum-mock",
     "bigip-22986-mock",
     "bigip-46747-mock",
@@ -369,6 +370,7 @@ group "default" {
     "centreon-mock",
     "centrestack-mock",
     "ceragon-fibeair-mock",
+    "cetil-logon-xss-mock",
     "cgi-irc-0050-mock",
     "cgiemail-mock",
     "cgimail-mock",
@@ -1639,6 +1641,7 @@ group "default" {
     "minishare-mock",
     "miniweb-mock",
     "miniwebsvr-mock",
+    "mintboard-login-xss-mock",
     "mirth-connect-mock",
     "mitel-awc-vcs-mock",
     "mldonkey-mock",
@@ -1819,6 +1822,7 @@ group "default" {
     "network-query-tool-1964-mock",
     "newscoop-1935-mock",
     "nextgen-gallery-filetree-mock",
+    "nextgen-smooth-gallery-xss-mock",
     "nextjs-mock",
     "nexxt-router-mock",
     "nforum-mock",
@@ -3128,6 +3132,7 @@ group "default" {
     "wordpress-register-plus-redux-path-disclosure-mock",
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
+    "wordpress-silverorchid-xss-mock",
     "wordpress-social-discussions-mock",
     "wordpress-spider-calendar-xss-mock",
     "wordpress-stageshow-mock",
@@ -3138,6 +3143,7 @@ group "default" {
     "wordpress-twitter-feed-4825-mock",
     "wordpress-whois-5194-mock",
     "wordpress-work-the-flow-mock",
+    "wordpress-wp-js-external-link-info-mock",
     "wordpress-wpss-mock",
     "wordpress-wptouch-4779-mock",
     "wordpress-xili-language-lang-xss-mock",
@@ -3151,6 +3157,7 @@ group "default" {
     "wp-amerisale-re-edit-xss-mock",
     "wp-anyfont-4515-mock",
     "wp-aprils-100026-mock",
+    "wp-banners-lite-cid-xss-mock",
     "wp-bib2html-3870-mock",
     "wp-bradesco-5916-mock",
     "wp-browser-rejector-lfi-mock",
@@ -3169,6 +3176,7 @@ group "default" {
     "wp-cp-multiview-calendar-mock",
     "wp-css-compress-lfi-mock",
     "wp-custom-pages-mock",
+    "wp-dhtmlxspreadsheet-page-xss-mock",
     "wp-download-shortcode-mock",
     "wp-dsidxpress-4521-mock",
     "wp-duplicator-17207-mock",
@@ -5731,6 +5739,15 @@ target "beyondtrust-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "bigace-cms-404-url-xss-mock" {
+  name       = "bigace-cms-404-url-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/bigace-cms-404-url-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/bigace-cms-404-url-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bigforum-mock" {
   name       = "bigforum-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6680,6 +6697,15 @@ target "ceragon-fibeair-mock" {
   context    = "../docker/ceragon-fibeair-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ceragon-fibeair-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cetil-logon-xss-mock" {
+  name       = "cetil-logon-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cetil-logon-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cetil-logon-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -18051,6 +18077,15 @@ target "miniwebsvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mintboard-login-xss-mock" {
+  name       = "mintboard-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mintboard-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mintboard-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "mirth-connect-mock" {
   name       = "mirth-connect-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -19655,6 +19690,15 @@ target "nextgen-gallery-filetree-mock" {
   context    = "../docker/nextgen-gallery-filetree-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nextgen-gallery-filetree-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nextgen-smooth-gallery-xss-mock" {
+  name       = "nextgen-smooth-gallery-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nextgen-smooth-gallery-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nextgen-smooth-gallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31379,6 +31423,15 @@ target "wordpress-setup-config-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "wordpress-silverorchid-xss-mock" {
+  name       = "wordpress-silverorchid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-silverorchid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-silverorchid-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "wordpress-social-discussions-mock" {
   name       = "wordpress-social-discussions-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -31466,6 +31519,15 @@ target "wordpress-work-the-flow-mock" {
   context    = "../docker/wordpress-work-the-flow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-work-the-flow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-wp-js-external-link-info-mock" {
+  name       = "wordpress-wp-js-external-link-info-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-wp-js-external-link-info-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-wp-js-external-link-info-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31583,6 +31645,15 @@ target "wp-aprils-100026-mock" {
   context    = "../docker/wp-aprils-100026-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-aprils-100026-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-banners-lite-cid-xss-mock" {
+  name       = "wp-banners-lite-cid-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-banners-lite-cid-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-banners-lite-cid-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -31745,6 +31816,15 @@ target "wp-custom-pages-mock" {
   context    = "../docker/wp-custom-pages-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-custom-pages-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-dhtmlxspreadsheet-page-xss-mock" {
+  name       = "wp-dhtmlxspreadsheet-page-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-dhtmlxspreadsheet-page-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-dhtmlxspreadsheet-page-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

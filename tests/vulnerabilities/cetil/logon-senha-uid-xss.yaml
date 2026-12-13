@@ -1,0 +1,121 @@
+# CETIL — reflected XSS through the "UID" field of logon_senha.asp
+#
+# logon_senha.asp of CETIL (the payment/gpweb login) writes the posted "UID" field back into the page without encoding,
+# so a script element in the value is returned as live markup.
+#
+# Detection (QoD 75, non-intrusive: the POST only carries a login field and stores nothing). For each of the web root,
+# /cetil, /payment and /gpweb:
+#   1. GET {dir}/logon_senha.asp must be a CETIL page (">CETIL -").
+#   2. POST {dir}/logon_senha.asp with UID=<script>alert('noctis-<random>')</script>&senha=&Submit=ok must answer 200
+#      with the script element verbatim and ">CETIL".
+#   3. Control: the same POST to a random .asp script of the same directory must NOT reflect it, so servers that echo
+#      the body of any request are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_cetil_login_xss_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: a random token instead of a fixed marker, and the control request.
+uid: 640965fe-2d84-412a-a760-a6bbd4725501
+name: "CETIL logon_senha.asp UID reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the UID field of logon_senha.asp of CETIL.
+
+  For the web root, /cetil, /payment and /gpweb, the test first requires logon_senha.asp to be a CETIL page. It then
+  posts the login form with a UID value that is a script element carrying a random token and an empty password, and
+  reports the vulnerability when the reply is a 200 for a CETIL page containing that element with its angle brackets
+  unescaped. A control request posts the same form to a random .asp script of the same directory; a server that reflects
+  it as well is only echoing the request and is not reported. No account is accessed and nothing is stored on the
+  target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [cetil, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis-" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>", enc: "UID=%3Cscript%3Ealert(%27" + m + "%27)%3C/script%3E&senha=&Submit=ok", ctl: "/" + "noctis" + rand_hex(8) + ".asp" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["", "/cetil", "/payment", "/gpweb"]
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false}
+
+  - id: gate
+    action: http_request
+    method: GET
+    path: "{{base}}/logon_senha.asp"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: inject
+    action: http_request
+    method: POST
+    path: "{{base}}/logon_senha.asp"
+    port: "{{port}}"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.enc}}"
+    condition: 'page.status == 200 && type_of(page.body) == "string" && stridx(page.body, ">CETIL -") >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "{{base}}{{sc.ctl}}"
+    port: "{{port}}"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    body: "{{sc.enc}}"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && stridx(resp.body, ">CETIL") >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "CETIL logon_senha.asp UID reflected XSS"
+        description: "Posting a script element in the UID field of {{base}}/logon_senha.asp returned it with its markup unescaped (the same form posted to a random script was not reflected): the field is reflected and the page is open to cross-site scripting."
+        remediation: "Update CETIL to a release that encodes the UID field of logon_senha.asp."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST {{base}}/logon_senha.asp UID=<script>alert('noctis-token')</script> on port {{port}} reflected the script element unescaped on a CETIL page; the same form on a random script was not reflected"
+      stop: true
