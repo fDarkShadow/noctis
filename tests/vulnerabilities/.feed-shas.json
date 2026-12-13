@@ -1209,6 +1209,7 @@
   "joomla/joomla-com-car-markid-sqli.yaml": "f85317580911236b12c4790fafd543d31f8c6b9977be3a34d3140dd3e189fd48",
   "joomla/joomla-com-easyfaq-sql-injection.yaml": "01f6c19143d6562980e2f8ef0762a2f9ec254b2d8a88029569521c4426cf351b",
   "joomla/joomla-com-ignitegallery-sql-injection.yaml": "a53f03e36f0febd6aba3a0512f7a1502f39356b6dea5769e1b2dd0853b8c30e5",
+  "joomla/joomla-com-informations-sql-injection.yaml": "756dfe368fd3b35b9a76936f4499438989098a337108d62f6603a0ab64b01e45",
   "joomla/joomla-com-jomdirectory-sql-injection.yaml": "46f5c704a4161cc4007868389fe14021de97627de597d2befd8d5b10ec316847",
   "joomla/joomla-com-maplocator-sqli.yaml": "fd5ab469578746e334cf3dea390b779f1e28079b9257cf00db5b8dbc29ec487c",
   "joomla/joomla-com-timereturns-sql-injection.yaml": "cdb0c7974815e898c4ed070ef12bfd163d14cf94a4601e6b3809914a18f0b994",

@@ -3333,6 +3333,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-ignitegallery-sqli-mock
 - joomla/joomla-com-ignitegallery-sql-injection
 
+## joomla-informations-sqli-mock
+- joomla/joomla-com-informations-sql-injection
+
 ## joomla-inneradmission-mock
 - joomla/joomla-inneradmission-id-sqli
 
