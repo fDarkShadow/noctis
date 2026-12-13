@@ -1252,6 +1252,7 @@
   "icewarp/webmail-info-disclosure.yaml": "7f105d8c353544b8c68bcde1c33b90ae63026678e31009c2024efd06291cfe8b",
   "icewarp/webmail-pda-raw-phpinfo.yaml": "a51fbb429103aa809f10ca716c1dab032e2973c0ab351ad61ed8326798bfea58",
   "icinga/CVE-2011-2179.yaml": "10f2d212e5bf2ab28ecced6b51742de816d95aa525d5f8d9a4176a929311f3f8",
+  "icinga/statusmap-layer-xss.yaml": "80e75630249d0fe6709db65558ae6b5cd263de4e6eaafb7f96ddb45c70e0c079",
   "icingaweb2/CVE-2020-24368.yaml": "45e60966ed97bed45726a566e588429a9b9f62f172f3c9342bf3eb9cad265d40",
   "icingaweb2/CVE-2022-24716.yaml": "42c1c3cfaa60e154ad7a2b8e7d8f2b4f3dff6b04743c7b98114fa066f92e3ea2",
   "idealbb/CVE-2004-2207.yaml": "10d882ee849d15eed1cf93d86cb1abb8ec9887c1f14fda5fb17fc4ca0c852013",
