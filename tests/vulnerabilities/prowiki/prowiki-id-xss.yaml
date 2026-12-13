@@ -34,7 +34,7 @@ cves: []
 severity: medium
 category: xss
 confidence_base: 0.30
-tags: [prowiki, wiki, xss, reflected, php]
+tags: [prowiki, wiki, xss, reflected, cgi]
 services: [http, https]
 author: noctis
 version: "1.0.0"

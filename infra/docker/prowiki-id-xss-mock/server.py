@@ -3,7 +3,7 @@
 
 Modes (PROWIKI_MODE):
   vuln     query written back raw.
-  echo     look-alike behind a reflector: query raw on index.php AND every
+  echo     look-alike behind a reflector: id raw on wiki.cgi AND every
            other path also echoes the query (TN: witness).
   patched  query HTML-encoded.
 PROWIKI_DIR (default /prowiki): install directory ("" = web root).
