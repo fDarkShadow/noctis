@@ -6829,6 +6829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## resin-caucho-status-mock
 - resin/resin-caucho-status-exposed
 
+## resin-doc-viewfile-mock
+- resin/resin-doc-viewfile-source-disclosure
+
 ## reviewpost-mock
 - reviewpost/CVE-2004-2175
 

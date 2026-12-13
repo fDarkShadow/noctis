@@ -1,0 +1,100 @@
+# Caucho Resin resin-doc viewfile source disclosure (no CVE)
+#
+# The documentation web application of Caucho Resin (resin-doc) ships a viewfile servlet that returns the source of any
+# file of the application named by its file parameter, which discloses the JSP source and server details.
+#
+# Detection (QoD 75, read-only): GET /resin-doc/viewfile/?file=index.jsp must answer 200 with the source of the resin-doc
+# home page (it names resin-doc and default-homepage and holds the calls getServerName, hasResinDoc and hasOrientation).
+# Control: the same request for a random absent file must not return those markers, so servers that return the same
+# content for every path are not reported (fail-closed). It also runs on TCP port 8080, the default of Resin.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_resin_app_server_info_disc_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: absent-file control, no prior detection needed.
+uid: 7a7707bf-0a6c-4abd-bfb4-8350cb7b864d
+name: "Caucho Resin resin-doc viewfile source disclosure"
+description: |
+  The resin-doc web application of Caucho Resin 4.0.36 and earlier exposes a viewfile servlet that returns the source of
+  files of the application, which discloses internal details of the server.
+
+  This check requests /resin-doc/viewfile/?file=index.jsp and reports the server when the 200 reply is the source of the
+  documentation home page (it names resin-doc and default-homepage and holds getServerName, hasResinDoc and
+  hasOrientation). A request for a random absent file must not return those markers. The requests only read.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [resin, caucho, information-disclosure, jsp]
+services: [http, https]
+ports: [8080]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://nvd.nist.gov/"
+  # OpenVAS/Greenbone NASL 2013/gb_resin_app_server_info_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-doc
+    action: set_var
+    var_name: doc
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: doc
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/resin-doc/viewfile/?file=index.jsp"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: doc
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(doc.body) == "string" { doc.body } else { "" };
+      #{ ok: doc.status == 200 && ereg("(?s)resin-doc.*default-homepage", b) && stridx(b, "getServerName") >= 0 && stridx(b, "hasResinDoc") >= 0 && stridx(b, "hasOrientation") >= 0 }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/resin-doc/viewfile/?file={{g.ctl}}.jsp"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && !(stridx(b, "getServerName") >= 0 && stridx(b, "hasResinDoc") >= 0) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Caucho Resin resin-doc viewfile source disclosure"
+        description: "/resin-doc/viewfile/?file=index.jsp returned the source of the resin-doc home page (getServerName, hasResinDoc, hasOrientation), while a random absent file did not."
+        remediation: "Remove the resin-doc web application from production servers, or update Caucho Resin to a release that fixes the issue."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /resin-doc/viewfile/?file=index.jsp on port {{port}} returned the resin-doc home page source; a random absent file did not"
+      stop: true
