@@ -1,0 +1,10 @@
+---
+- name: "Seagate Personal Cloud folderViewAllFiles.psp SQL injection"
+  hosts: seagate_personal_cloud_sqli
+  gather_facts: false
+  vars:
+    cve_id: "seagate-personal-cloud-folderview-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/seagate-personal-cloud/seagate-personal-cloud-folderview-sqli.yaml"
+  roles:
+    - common_docker

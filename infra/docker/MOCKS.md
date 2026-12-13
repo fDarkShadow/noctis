@@ -1429,6 +1429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cpassman-downloadfile-mock
 - cpassman/cpassman-downloadfile-path-local-file-disclosure
 
+## cpassman-index-language-lfi-mock
+- cpassman/cpassman-index-language-lfi
+
 ## cpassman-uploadify-mock
 - cpassman/cpassman-uploadify-code-execution
 
@@ -3795,6 +3798,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## jv2-folder-gallery-mock
 - jv2-folder-gallery/CVE-2010-2127
+
+## jvc-camera-mock
+- jvc/jvc-network-camera-default-credentials
 
 ## kace-mock
 - kace/CVE-2025-32975
@@ -6463,6 +6469,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## remotenc-4202-mock
 - remotenc/remotenc-backdoor-detection
 
+## reolink-ip-camera-default-credentials-mock
+- reolink/reolink-ip-camera-default-credentials
+
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-0009
@@ -6592,6 +6601,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## samsung-dvr-mock
 - samsung-dvr/web-viewer-cookie-auth-bypass
 
+## samsung-ipolis-default-credentials-mock
+- samsung-ipolis/default-credentials
+
 ## samsung-printer-snmp-mock
 - samsung-printer/CVE-2012-4964
 
@@ -6664,6 +6676,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## seagate-personal-cloud-18263-mock
 - seagate-personal-cloud/CVE-2017-18263
+
+## seagate-personal-cloud-sqli-mock
+- seagate-personal-cloud/seagate-personal-cloud-folderview-sqli
 
 ## seagull-mock
 - seagull/CVE-2010-3212
@@ -7619,6 +7634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## tomcat-jk-mock
 - tomcat/CVE-2018-11759
+
+## tomcat-jk-status-mock
+- tomcat/tomcat-jk-status-exposure
 
 ## tomcat-put-mock
 - tomcat/CVE-2025-24813
@@ -8972,6 +8990,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zabbix-popup-bitem-sqli-mock
 - zabbix/popup-bitem-itemid-sqli
+
+## zavio-ip-camera-mock
+- zavio/zavio-ip-camera-default-credentials
 
 ## zavio-mock
 - zavio/CVE-2013-2567

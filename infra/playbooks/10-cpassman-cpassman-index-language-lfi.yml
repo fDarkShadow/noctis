@@ -1,0 +1,10 @@
+---
+- name: "cpassman-index-language-lfi — cPassMan index.php language parameter local file inclusion"
+  hosts: cpassman_index_language_lfi
+  gather_facts: false
+  vars:
+    cve_id: "cpassman-index-language-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cpassman/cpassman-index-language-lfi.yaml"
+  roles:
+    - common_docker

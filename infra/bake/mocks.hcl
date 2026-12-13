@@ -460,6 +460,7 @@ group "default" {
     "cp-creator-mock",
     "cpanel-whm-mock",
     "cpassman-downloadfile-mock",
+    "cpassman-index-language-lfi-mock",
     "cpassman-uploadify-mock",
     "craftcms-56145-mock",
     "craftcms-mock",
@@ -1220,6 +1221,7 @@ group "default" {
     "jupyter-mock",
     "justvisual-mock",
     "jv2-folder-gallery-mock",
+    "jvc-camera-mock",
     "kace-mock",
     "kajona-4742-mock",
     "kaltura-mock",
@@ -2085,6 +2087,7 @@ group "default" {
     "refbase-mock",
     "regresshion-mock",
     "remotenc-4202-mock",
+    "reolink-ip-camera-default-credentials-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
     "resin-0281-mock",
@@ -2125,6 +2128,7 @@ group "default" {
     "sametime-1038-mock",
     "sami-http-mock",
     "samsung-dvr-mock",
+    "samsung-ipolis-default-credentials-mock",
     "samsung-printer-snmp-mock",
     "samsung-srn-mock",
     "samsung-syncthru-mock",
@@ -2148,6 +2152,7 @@ group "default" {
     "seagate-central-mock",
     "seagate-nas-default-credentials-mock",
     "seagate-personal-cloud-18263-mock",
+    "seagate-personal-cloud-sqli-mock",
     "seagull-mock",
     "searchblox-3597-mock",
     "securitydbdata-xml-disclosure-mock",
@@ -2456,6 +2461,7 @@ group "default" {
     "tomcat-default-files-mock",
     "tomcat-invoker-mock",
     "tomcat-jk-mock",
+    "tomcat-jk-status-mock",
     "tomcat-put-mock",
     "topic-calendar-0872-mock",
     "tornado-cms-mock",
@@ -2897,6 +2903,7 @@ group "default" {
     "zabbix-locales-mock",
     "zabbix-mock",
     "zabbix-popup-bitem-sqli-mock",
+    "zavio-ip-camera-mock",
     "zavio-mock",
     "zebra-printserver-default-credentials-mock",
     "zebra-printserver-telnet-mock",
@@ -7056,6 +7063,15 @@ target "cpassman-downloadfile-mock" {
   context    = "../docker/cpassman-downloadfile-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cpassman-downloadfile-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cpassman-index-language-lfi-mock" {
+  name       = "cpassman-index-language-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cpassman-index-language-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cpassman-index-language-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13859,6 +13875,15 @@ target "jv2-folder-gallery-mock" {
   context    = "../docker/jv2-folder-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/jv2-folder-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "jvc-camera-mock" {
+  name       = "jvc-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/jvc-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/jvc-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -21599,6 +21624,15 @@ target "remotenc-4202-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "reolink-ip-camera-default-credentials-mock" {
+  name       = "reolink-ip-camera-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reolink-ip-camera-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reolink-ip-camera-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "request-tracker-mock" {
   name       = "request-tracker-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21958,6 +21992,15 @@ target "samsung-dvr-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "samsung-ipolis-default-credentials-mock" {
+  name       = "samsung-ipolis-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/samsung-ipolis-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/samsung-ipolis-default-credentials-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "samsung-printer-snmp-mock" {
   name       = "samsung-printer-snmp-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22159,6 +22202,15 @@ target "seagate-personal-cloud-18263-mock" {
   context    = "../docker/seagate-personal-cloud-18263-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/seagate-personal-cloud-18263-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "seagate-personal-cloud-sqli-mock" {
+  name       = "seagate-personal-cloud-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/seagate-personal-cloud-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/seagate-personal-cloud-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24912,6 +24964,15 @@ target "tomcat-jk-mock" {
   context    = "../docker/tomcat-jk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-jk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-jk-status-mock" {
+  name       = "tomcat-jk-status-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-jk-status-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-jk-status-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -28871,6 +28932,15 @@ target "zabbix-popup-bitem-sqli-mock" {
   context    = "../docker/zabbix-popup-bitem-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zabbix-popup-bitem-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zavio-ip-camera-mock" {
+  name       = "zavio-ip-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zavio-ip-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zavio-ip-camera-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
