@@ -1429,6 +1429,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cpassman-downloadfile-mock
 - cpassman/cpassman-downloadfile-path-local-file-disclosure
 
+## cpassman-index-language-lfi-mock
+- cpassman/cpassman-index-language-lfi
+
 ## cpassman-uploadify-mock
 - cpassman/cpassman-uploadify-code-execution
 

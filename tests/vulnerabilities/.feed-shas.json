@@ -493,6 +493,7 @@
   "cp-creator/CVE-2009-3330.yaml": "e7105323e854bd5e50ace0887e1e5a613deb8933c3805c599e317dc3f40a835d",
   "cpanel-whm/CVE-2026-41940.yaml": "93577210131533ef016346c8562c13b3b46559cb1f2c80c897e482b0512f58d2",
   "cpassman/cpassman-downloadfile-path-local-file-disclosure.yaml": "c8a3bda2c4ed71aafdeb6e099f0aae6cef1c9b0d4ff54e03f0c443624d397249",
+  "cpassman/cpassman-index-language-lfi.yaml": "995e942994d3268d555af7887f73098b7db70034594bd008fbb54dd7fd7d49e1",
   "cpassman/cpassman-uploadify-code-execution.yaml": "475dd966f824459f746aeb237c33490897c1f739ad68be948c8aa086b6535825",
   "craftcms/CVE-2024-56145.yaml": "be85e43d094c59a238dab84224393ecbef39fa85788785e4f3f23e9ec8901cc7",
   "craftcms/CVE-2025-32432.yaml": "1572fb6e663a7a10d9dc831a9cdc9e98251d49559d961e841722c0f6292aa636",
