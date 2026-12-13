@@ -1,0 +1,116 @@
+# docuFORM Mercury Web Application 5.20 / 6.16a f_state.php reflected cross-site scripting (no CVE)
+#
+# /Mercury/f_state.php echoes the aa_sfunc POST parameter into its reply without encoding, so a <script> element
+# supplied there comes back as markup (reflected cross-site scripting).
+#
+# Detection (QoD 75, read-only):
+#   1. GET /Mercury/login.php must contain <title>Mercury</title>.
+#   2. POST /Mercury/f_state.php with aa_sfunc=1<script>noctis<random></script> (plus the aa_afunc / aa_cfunc fields
+#      of the original request) must answer HTTP 200 and return <script>noctis<random></script> unencoded.
+#      Control: the same POST to a random absent script of /Mercury/ must not return it, so a server echoing every
+#      request is not reported. The script body is a random identifier, never alert() or a real payload.
+#
+# Ported from OpenVAS/Greenbone NASL 2011/gb_docuform_mercury_webapp_xss_vuln.nasl (GPL-2.0-only);
+# improvements: a random marker instead of alert('XSS-ATTACK') and a control request on an absent script.
+uid: 93b36ac8-ddb4-4b77-9416-4298738f8777
+name: "docuFORM Mercury f_state.php reflected cross-site scripting"
+description: |
+  The /Mercury/f_state.php script of the docuFORM Mercury web application (6.16a and 5.20) writes its aa_sfunc
+  parameter into the reply without encoding, which allows reflected cross-site scripting.
+
+  This check confirms the Mercury login page, then posts a <script> element holding a random identifier in aa_sfunc
+  and reports the issue when the HTTP 200 reply returns the element unencoded. A post to a random absent script of
+  the same directory must not return it. Nothing is written to the target.
+cves: []
+severity: medium
+cvss: 4.3
+category: xss
+confidence_base: 0.30
+tags: [docuform, mercury, php, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: g
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ m: m, el: "<script>" + m + "</script>", ctl: "/Mercury/" + m + ".php" }
+
+  - id: init-gate
+    action: set_var
+    var_name: gate
+    var_value: {status: 0, body: ""}
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: gate
+    action: http_request
+    method: GET
+    path: "/Mercury/login.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: gate
+
+  - id: inject
+    action: http_request
+    method: POST
+    path: "/Mercury/f_state.php"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "aa_afunc=call&aa_sfunc=1%3Cscript%3E{{g.m}}%3C%2Fscript%3E&aa_cfunc=OnAgentGetDeviceList&aa_sfunc_args%255B%255D=0"
+    condition: 'gate.status == 200 && type_of(gate.body) == "string" && stridx(gate.body, "<title>Mercury</title>") >= 0'
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: POST
+    path: "{{g.ctl}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "aa_afunc=call&aa_sfunc=1%3Cscript%3E{{g.m}}%3C%2Fscript%3E&aa_cfunc=OnAgentGetDeviceList&aa_sfunc_args%255B%255D=0"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, g.el) >= 0'
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if type_of(resp.body) == "string" { resp.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: resp.status == 200 && stridx(b, g.el) >= 0 && ctl.status > 0 && stridx(c, g.el) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "docuFORM Mercury f_state.php reflected cross-site scripting"
+        description: "A POST to /Mercury/f_state.php with a script element in aa_sfunc returned that element unencoded, while the same POST to an absent script did not: the parameter is reflected without encoding and the page is open to cross-site scripting."
+        remediation: "Upgrade docuFORM Mercury to a release that encodes the aa_sfunc parameter, and restrict the web interface to trusted networks."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "POST /Mercury/f_state.php with aa_sfunc=1<script><marker></script> returned the script element unencoded; the absent-script control did not"
+      stop: true

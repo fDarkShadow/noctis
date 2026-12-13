@@ -687,6 +687,7 @@ group "default" {
     "docebo-mock",
     "docker-api-mock",
     "docmgr-history-mock",
+    "docuform-mercury-fstate-mock",
     "docusafe-mock",
     "dokeos-3363-mock",
     "dokeos-latex-xss-mock",
@@ -738,6 +739,7 @@ group "default" {
     "drupal-restws-4106-mock",
     "drupal-sqli-mock",
     "ds3-authserver-mock",
+    "dscribe-register-xss-mock",
     "dsx-communication-mock",
     "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
@@ -767,6 +769,7 @@ group "default" {
     "efront-1003-mock",
     "efront-3660-mock",
     "efront-crossword-xss-mock",
+    "efront-lesson-info-xss-mock",
     "efront-mock",
     "efront-pathinfo-mock",
     "efront-save-template-mock",
@@ -1019,6 +1022,7 @@ group "default" {
     "guppy-2853-mock",
     "gw-security-camera-default-mock",
     "ha-bridge-mock",
+    "habari-config-path-mock",
     "habari-mock",
     "hacker-defender-mock",
     "hadoop-yarn-mock",
@@ -1059,6 +1063,7 @@ group "default" {
     "horizon-qcms-mock",
     "horos-web-portal-traversal-mock",
     "hosting-controller-mock",
+    "hotel-portal-xss-mock",
     "hotex-billing-manager-mock",
     "hp-data-protector-mock",
     "hp-ip-console-switch-default-credentials-mock",
@@ -1118,6 +1123,7 @@ group "default" {
     "ibm-wcm-6735-mock",
     "iboutique-mock",
     "ibproarcade-mock",
+    "ibsng-show-multistr-xss-mock",
     "icehrm-login-key-xss-mock",
     "icewarp-55507-mock",
     "icewarp-webmail-mock",
@@ -1128,6 +1134,7 @@ group "default" {
     "idealbb-mock",
     "ident-bot-4207-mock",
     "idoit-lang-mock",
+    "igallery-xss-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
     "ignition-page-mock",
@@ -9444,6 +9451,15 @@ target "docmgr-history-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "docuform-mercury-fstate-mock" {
+  name       = "docuform-mercury-fstate-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/docuform-mercury-fstate-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/docuform-mercury-fstate-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "docusafe-mock" {
   name       = "docusafe-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9900,6 +9916,15 @@ target "ds3-authserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dscribe-register-xss-mock" {
+  name       = "dscribe-register-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dscribe-register-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dscribe-register-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dsx-communication-mock" {
   name       = "dsx-communication-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -10158,6 +10183,15 @@ target "efront-crossword-xss-mock" {
   context    = "../docker/efront-crossword-xss-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/efront-crossword-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "efront-lesson-info-xss-mock" {
+  name       = "efront-lesson-info-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/efront-lesson-info-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/efront-lesson-info-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12420,6 +12454,15 @@ target "ha-bridge-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "habari-config-path-mock" {
+  name       = "habari-config-path-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/habari-config-path-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/habari-config-path-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "habari-mock" {
   name       = "habari-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12775,6 +12818,15 @@ target "hosting-controller-mock" {
   context    = "../docker/hosting-controller-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hosting-controller-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hotel-portal-xss-mock" {
+  name       = "hotel-portal-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hotel-portal-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hotel-portal-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -13306,6 +13358,15 @@ target "ibproarcade-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "ibsng-show-multistr-xss-mock" {
+  name       = "ibsng-show-multistr-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ibsng-show-multistr-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ibsng-show-multistr-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "icehrm-login-key-xss-mock" {
   name       = "icehrm-login-key-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13393,6 +13454,15 @@ target "idoit-lang-mock" {
   context    = "../docker/idoit-lang-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/idoit-lang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "igallery-xss-mock" {
+  name       = "igallery-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/igallery-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/igallery-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
