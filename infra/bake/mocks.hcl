@@ -3081,6 +3081,7 @@ group "default" {
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
     "wordpress-php-speedy-mock",
+    "wordpress-php-speedy-title-xss-mock",
     "wordpress-pma-mod-mock",
     "wordpress-rb-agency-mock",
     "wordpress-register-plus-4402-mock",
@@ -30901,6 +30902,15 @@ target "wordpress-php-speedy-mock" {
   context    = "../docker/wordpress-php-speedy-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-php-speedy-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-php-speedy-title-xss-mock" {
+  name       = "wordpress-php-speedy-title-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-php-speedy-title-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-php-speedy-title-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
