@@ -527,6 +527,7 @@ group "default" {
     "dlxspot-mock",
     "dm-filemanager-mock",
     "dmanager-mock",
+    "dmxready-sdl-mock",
     "dnalims-mock",
     "dnet-live-stats-mock",
     "dns-axfr-mock",
@@ -7210,6 +7211,15 @@ target "dmanager-mock" {
   context    = "../docker/dmanager-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dmanager-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dmxready-sdl-mock" {
+  name       = "dmxready-sdl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dmxready-sdl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dmxready-sdl-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
