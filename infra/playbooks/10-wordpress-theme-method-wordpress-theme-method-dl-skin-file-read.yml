@@ -1,0 +1,10 @@
+---
+- name: "wordpress-theme-method-dl-skin-file-read — WordPress Method theme dl-skin.php arbitrary file download"
+  hosts: wordpress_theme_method_dl_skin_file_read
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-theme-method-dl-skin-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-theme-method/wordpress-theme-method-dl-skin-file-read.yaml"
+  roles:
+    - common_docker
