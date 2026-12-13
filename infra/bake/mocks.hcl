@@ -1275,6 +1275,7 @@ group "default" {
     "joomla-astra-mock",
     "joomla-availcal-sqli-mock",
     "joomla-barter-sites-mock",
+    "joomla-beatz-xss-mock",
     "joomla-bfquiz-mock",
     "joomla-bt-media-categories-sqli-mock",
     "joomla-com-aist-mock",
@@ -1655,6 +1656,7 @@ group "default" {
     "monit-default-creds-mock",
     "monitorix-httpd-mock",
     "moniwiki-1632-mock",
+    "moniwiki-login-xss-mock",
     "monkey-httpd-mock",
     "monsta-ftp-openfolder-xss-mock",
     "monster-top-list-mock",
@@ -2731,6 +2733,7 @@ group "default" {
     "tftgallery-adminlangfile-lfi-mock",
     "tftgallery-mock",
     "thecartpress-mock",
+    "thecartpress-postids-xss-mock",
     "theserver-mock",
     "thinkphp-20062-mock",
     "thomson-cablehome-snmp-mock",
@@ -14763,6 +14766,15 @@ target "joomla-barter-sites-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-beatz-xss-mock" {
+  name       = "joomla-beatz-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-beatz-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-beatz-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-bfquiz-mock" {
   name       = "joomla-bfquiz-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -18160,6 +18172,15 @@ target "moniwiki-1632-mock" {
   context    = "../docker/moniwiki-1632-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/moniwiki-1632-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "moniwiki-login-xss-mock" {
+  name       = "moniwiki-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moniwiki-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moniwiki-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -27784,6 +27805,15 @@ target "thecartpress-mock" {
   context    = "../docker/thecartpress-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/thecartpress-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "thecartpress-postids-xss-mock" {
+  name       = "thecartpress-postids-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/thecartpress-postids-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/thecartpress-postids-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

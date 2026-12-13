@@ -3962,6 +3962,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-barter-sites-mock
 - joomla/CVE-2011-4829
 
+## joomla-beatz-xss-mock
+- joomla-beatz/joomla-beatz-keyword-xss
+
 ## joomla-bfquiz-mock
 - joomla/CVE-2010-5032
 
@@ -5109,6 +5112,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## moniwiki-1632-mock
 - moniwiki/CVE-2004-1632
+
+## moniwiki-login-xss-mock
+- moniwiki/moniwiki-login-id-xss
 
 ## monkey-httpd-mock
 - monkey-httpd/CVE-2003-0218
@@ -8446,6 +8452,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## thecartpress-mock
 - wordpress-thecartpress/thecartpress-tcp-class-path-file-inclusion
+
+## thecartpress-postids-xss-mock
+- wordpress-thecartpress/thecartpress-tcp-post-ids-xss
 
 ## theserver-mock
 - theserver/CVE-2002-2389

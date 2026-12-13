@@ -1,0 +1,10 @@
+---
+- name: "thecartpress-tcp-post-ids-xss — WordPress CartPress XSS"
+  hosts: tcpids_grp
+  gather_facts: false
+  vars:
+    cve_id: "thecartpress-tcp-post-ids-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-thecartpress/thecartpress-tcp-post-ids-xss.yaml"
+  roles:
+    - common_docker
