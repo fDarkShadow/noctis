@@ -1,0 +1,10 @@
+---
+- name: "calibre-static-traversal — Calibre content server /static path traversal"
+  hosts: calibre_static_traversal
+  gather_facts: false
+  vars:
+    cve_id: "calibre-static-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/calibre/calibre-static-traversal.yaml"
+  roles:
+    - common_docker
