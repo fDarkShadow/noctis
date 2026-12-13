@@ -1,0 +1,10 @@
+---
+- name: "hp-web-jetadmin-vulnerable-release — HP Web JetAdmin vulnerable release"
+  hosts: hp_web_jetadmin_vulnerable_release
+  gather_facts: false
+  vars:
+    cve_id: "hp-web-jetadmin-vulnerable-release"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/hp-web-jetadmin/hp-web-jetadmin-vulnerable-release.yaml"
+  roles:
+    - common_docker

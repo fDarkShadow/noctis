@@ -2551,6 +2551,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-data-protector/CVE-2016-2004
 - hp-data-protector/hp-data-protector-exec-bar-rce
 
+## hp-jetadmin-about-mock
+- hp-web-jetadmin/hp-web-jetadmin-vulnerable-release
+
 ## hp-jetdirect-snmp-mock
 - hp-printers/CVE-2002-1048
 
@@ -2585,6 +2588,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - hp-sim/CVE-2010-3286
 
 ## hp-sitescope-mock
+- hp-sitescope/sitescope-soap-getfileinternal
 - hp-sitescope/sitescope-soap-getsitescopeconfiguration
 - hp-sitescope/sitescope-soap-loadfilecontent-file-read
 
@@ -4173,6 +4177,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nordex-nc2-5408-mock
 - nordex-nc2/CVE-2014-5408
 
+## nortel-annex-telnet-mock
+- nortel-annex/nortel-annex-default-password
+
 ## nortel-webadmin-mock
 - nortel-web-management/default-credentials
 
@@ -4307,6 +4314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ofbiz-45195-mock
 - ofbiz/CVE-2024-45195
+
+## ofbiz-default-credentials-mock
+- ofbiz/default-credentials
 
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
