@@ -1037,6 +1037,7 @@ group "default" {
     "joomla-multicalendar-5953-mock",
     "joomla-rsform-mock",
     "joomla-s5clanroster-mock",
+    "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
@@ -11802,6 +11803,15 @@ target "joomla-s5clanroster-mock" {
   context    = "../docker/joomla-s5clanroster-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-s5clanroster-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-scriptegrator-mock" {
+  name       = "joomla-scriptegrator-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-scriptegrator-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-scriptegrator-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
