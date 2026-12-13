@@ -1159,6 +1159,7 @@ group "default" {
     "mobileiron-mock",
     "mobotix-webcam-mock",
     "mod-rootme-mock",
+    "modicon-m340-web-mock",
     "modula-9003-mock",
     "modx-4883-mock",
     "modx-8992-mock",
@@ -12706,6 +12707,15 @@ target "mod-rootme-mock" {
   context    = "../docker/mod-rootme-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mod-rootme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "modicon-m340-web-mock" {
+  name       = "modicon-m340-web-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/modicon-m340-web-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/modicon-m340-web-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
