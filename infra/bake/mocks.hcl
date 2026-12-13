@@ -959,6 +959,7 @@ group "default" {
     "koobi-cms-mock",
     "korgo-worm-mock",
     "koschtit-mock",
+    "kuang2-mock",
     "kubernetes-mock",
     "kyocera-1026-mock",
     "land-down-under-mock",
@@ -10873,6 +10874,15 @@ target "koschtit-mock" {
   context    = "../docker/koschtit-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/koschtit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kuang2-mock" {
+  name       = "kuang2-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kuang2-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kuang2-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

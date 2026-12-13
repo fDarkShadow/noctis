@@ -1,0 +1,58 @@
+# Kuang2 the Virus — backdoor listening on TCP 17300
+#
+# Kuang2 is a Windows virus that opens a server on TCP port 17300; on connect it sends a greeting that
+# starts with "YOK2".
+#
+# Detection (read-only, QoD 70): connect to the port and read the greeting; it must contain "YOK2". Nothing
+# is sent. Control: a service that echoes or greets with arbitrary text is not matched, since the marker
+# must be at the start of the greeting.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/kuang2_the_virus.nasl (OID 1.3.6.1.4.1.25623.1.0.11056,
+# GPL-2.0-only). No CVE applies, so no cvss.
+uid: 42a967d9-dec2-4bc5-aae3-137cbdaaf63e
+name: "Kuang2 virus backdoor"
+description: |
+  Detects the server opened by the Kuang2 virus on TCP port 17300 of an infected Windows host. The feed
+  connects to the port, reads the greeting without sending anything, and reports the host when the greeting
+  starts with "YOK2". A service that sends a different greeting, or none, is not reported.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [backdoor, virus, kuang2, compromise]
+services: [unknown]
+ports: [17300]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.openvas.org/"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {banner: ""}
+
+  - id: probe
+    action: tcp_open
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 5
+    store_as: probe
+
+  - id: close
+    action: tcp_close
+
+  - id: report
+    action: match
+    source: probe.banner
+    pattern: "^\\s*YOK2"
+    condition: 'type_of(probe.banner) == "string"'
+    on_match:
+      finding:
+        title: "Kuang2 virus backdoor on port {{port}}"
+        description: "The service on port {{port}} greeted with the 'YOK2' banner that the Kuang2 virus server sends. The host is very likely infected."
+        remediation: "Isolate the host, remove the virus with an up-to-date antivirus tool or reinstall the system, and change the passwords used on it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "greeting starts with YOK2 on port {{port}}"
