@@ -2,7 +2,8 @@
 """TeamPass login mock. TPW_MODE: vuln (admin/admin logs in) | patched (admin needs another password) |
 acceptall (every login succeeds -> the random-password control suppresses it) | encrypted (login page has
 encryptClientServer=1) | other (no TeamPass page). TPW_POST: which login script exists, main.queries.php
-(default) or identify.php. TPW_DIR: install folder, default /teampass."""
+(default) or identify.php. TPW_TWO_COOKIES: also send a second Set-Cookie after the session
+cookie (the engine keeps only the last one). TPW_DIR: install folder, default /teampass."""
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -33,8 +34,10 @@ class Handler(BaseHTTPRequestHandler):
         if MODE == "other" or p != DIR + "/index.php":
             return self._send(404, "Not found")
         enc = "1" if MODE == "encrypted" else "0"
-        self._send(200, '<html><body><input type="hidden" id="encryptClientServer" value="%s"></body></html>' % enc,
-                   [("Set-Cookie", "PHPSESSID=abc123def456; path=/")])
+        ck = [("Set-Cookie", "PHPSESSID=abc123def456; path=/")]
+        if os.environ.get("TPW_TWO_COOKIES"):
+            ck.append(("Set-Cookie", "csrf=1a2b3c; path=/"))
+        self._send(200, '<html><body><input type="hidden" id="encryptClientServer" value="%s"></body></html>' % enc, ck)
 
     def do_POST(self):
         if urlsplit(self.path).path != DIR + POST:
