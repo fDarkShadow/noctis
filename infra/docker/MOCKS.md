@@ -3682,6 +3682,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-multicalendar-5953-mock
 - joomla/CVE-2013-5953
 
+## joomla-nonumber-lfi-mock
+- joomla/nonumber-extension-manager-lfi
+
 ## joomla-payplans-group-id-sqli-mock
 - joomla/joomla-payplans-group-id-sqli
 

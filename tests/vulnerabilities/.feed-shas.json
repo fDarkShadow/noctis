@@ -1331,6 +1331,7 @@
   "joomla/joomla-weblinks-categories-id-sqli.yaml": "8ac29ffc6998217b5b4c81c7906c3ad441da1c8ab75c315926a2e73710ae6ade",
   "joomla/joomnik-album-sqli.yaml": "3cfe19f2a88f9fb8a8b3b739ad1f1924cfa99cb5853b2242eea25820fb8455ab",
   "joomla/jooproperty-product-id-sqli.yaml": "d7155a061a7de18a1d0869606edbcf6fd926c6b67217f157fa2280dc173f72cf",
+  "joomla/nonumber-extension-manager-lfi.yaml": "5e8b861eec3261e889009c7faaa46497c9fa248528a8301453b382ac9dce4c28",
   "joomla/rsform-com-forme-lang-file-inclusion.yaml": "61e1c3796d9f77aea14e78dd4f3f06f4a2eb3ec090c9a4ebc3023f7041b092eb",
   "joomla/spidercalendar-calendar-id-sqli.yaml": "3119544fcd38c2df44d159eebeabca35ed2ee8273e2a82b7ca1a21b3ccaa7af2",
   "joomla/xmap-view-sqli.yaml": "1abd1a3203e873d8b6c3cd6dcfdc9dd74c53074f8f15076eaa95789521242e4d",

@@ -1,0 +1,10 @@
+---
+- name: "nonumber-extension-manager-lfi — Joomla NoNumber! Extension Manager file parameter local file inclusion"
+  hosts: joomla_nonumber_lfi
+  gather_facts: false
+  vars:
+    cve_id: "nonumber-extension-manager-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla/nonumber-extension-manager-lfi.yaml"
+  roles:
+    - common_docker
