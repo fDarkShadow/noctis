@@ -2277,6 +2277,7 @@ group "default" {
     "pwsphp-mock",
     "pydio-mock",
     "pyftpd-mock",
+    "qianbo-search-mock",
     "qlik-sense-mock",
     "qmtp-open-relay-mock",
     "qnap-cgi-heap-mock",
@@ -23681,6 +23682,15 @@ target "pyftpd-mock" {
   context    = "../docker/pyftpd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/pyftpd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "qianbo-search-mock" {
+  name       = "qianbo-search-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/qianbo-search-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/qianbo-search-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
