@@ -1,0 +1,115 @@
+# MyBB KingChat plugin username SQL injection (error based)
+#
+# kingchat.php of the KingChat plugin for MyBB puts the username parameter into a query without escaping it, so a
+# single quote makes MyBB stop with its SQL error page, which echoes the failed query:
+#   kingchat.php?send=Red_Hat&username='SQL-INJECTION-TEST
+#
+# Detection (benign, read-only): for the web root, /Upload, /forum and /mybb (and their /Upload folders), GET the
+# URL above and require the MyBB internal SQL error page with the echoed quote and marker, then send the same
+# request with a harmless username as a control: the error must be absent there. QoD 70 (error message
+# analysis), nothing is read or written.
+#
+# Improvement over the source NASL: it reports any reply with the error text; the feed also requires the
+# control request to come back without it, so a page that always prints an SQL error is not reported.
+# The vulnerability has no CVE, so the feed has no cvss.
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_mybb_kingchat_plugin_sql_inj_vuln.nasl (GPL-2.0-only).
+uid: a2ae1146-6b50-437b-adb8-0dc94c9f4821
+name: "MyBB KingChat plugin username parameter SQL injection"
+description: |
+  Tests the KingChat plugin for MyBB for the unauthenticated SQL injection in the username parameter of
+  kingchat.php. In the web root, /Upload, /forum, /mybb and their Upload folders, the feed sends a username with
+  a single quote and looks for the MyBB SQL error page ("MyBB has experienced an internal SQL error") echoing the
+  injected value. A control request with a harmless username must not show the error, so a page that prints the
+  same error on every request is not reported. Nothing is read from a table and nothing is written.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [mybb, mybb-plugin, kingchat, sqli, sql-injection, error-based, unauthenticated]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=mybb+kingchat"
+  # OpenVAS/Greenbone NASL 2012/gb_mybb_kingchat_plugin_sql_inj_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: ""
+
+  - id: init-warn
+    action: set_var
+    var_name: warn
+    var_value: ""
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {status: 0, body: ""}
+    loop:
+      var: v
+      over:
+        - {dir: ""}
+        - {dir: "/Upload"}
+        - {dir: "/forum"}
+        - {dir: "/forum/Upload"}
+        - {dir: "/mybb"}
+        - {dir: "/mybb/Upload"}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/kingchat.php?send=Red_Hat&username=%27SQL-INJECTION-TEST"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == ""'
+    store_as: r
+
+  - id: probe-check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(r.body) == "string" { r.body } else { "" };
+      if r.status == 200 && b.contains("MyBB has experienced an internal SQL error") && b.contains("'SQL-INJECTION-TEST") { "warn" } else { "" }
+    store_as: warn
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{v.dir}}/kingchat.php?send=Red_Hat&username=noctis"
+    port: "{{port}}"
+    tls_insecure: true
+    timeout_secs: 15
+    condition: 'hit == "" && warn == "warn"'
+    store_as: ctl
+
+  - id: check
+    action: script
+    condition: 'hit == ""'
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      if warn == "warn" && ctl.status == 200 && !b.contains("MyBB has experienced an internal SQL error") { "sqli" } else { "" }
+    store_as: hit
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^sqli$"
+    on_match:
+      finding:
+        title: "MyBB KingChat plugin username parameter SQL injection"
+        description: "An unauthenticated request to the MyBB KingChat plugin (kingchat.php) with a single quote in the username parameter made MyBB stop with its internal SQL error page echoing the injected value, while the same request with a harmless username did not: the parameter reaches the SQL query unescaped, so an attacker can read the forum database, user password hashes included."
+        remediation: "Update or remove the KingChat plugin, or make it escape the username parameter before building its query."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{v.dir}}/kingchat.php?send=Red_Hat&username='SQL-INJECTION-TEST returned the MyBB internal SQL error page; the control with a harmless username did not"
+      stop: true
