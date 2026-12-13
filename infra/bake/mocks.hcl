@@ -2456,6 +2456,7 @@ group "default" {
     "tomcat-default-files-mock",
     "tomcat-invoker-mock",
     "tomcat-jk-mock",
+    "tomcat-jk-status-mock",
     "tomcat-put-mock",
     "topic-calendar-0872-mock",
     "tornado-cms-mock",
@@ -24911,6 +24912,15 @@ target "tomcat-jk-mock" {
   context    = "../docker/tomcat-jk-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tomcat-jk-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tomcat-jk-status-mock" {
+  name       = "tomcat-jk-status-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tomcat-jk-status-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tomcat-jk-status-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

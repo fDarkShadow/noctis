@@ -1,0 +1,10 @@
+---
+- name: "tomcat-jk-status-exposure — Tomcat JK status page exposure"
+  hosts: tomcat_jk_status
+  gather_facts: false
+  vars:
+    cve_id: "tomcat-jk-status-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tomcat/tomcat-jk-status-exposure.yaml"
+  roles:
+    - common_docker
