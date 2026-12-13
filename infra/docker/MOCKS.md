@@ -3550,6 +3550,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## igss-dataserver-mock
 - igss/igss-dataserver-multiple-vulns
 
+## iguard-path-xss-mock
+- iguard/request-path-xss
+
 ## iis-404-fingerprint-mock
 - microsoft-iis/iis-service-pack-404-fingerprint
 
