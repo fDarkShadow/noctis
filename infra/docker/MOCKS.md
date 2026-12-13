@@ -6118,6 +6118,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## shareaza-mock
 - shareaza/CVE-2008-7164
 
+## sharebar-mock
+- wordpress-sharebar/sharebar-admin-status-xss
+
 ## sharepoint-0817-mock
 - sharepoint/CVE-2010-0817
 
