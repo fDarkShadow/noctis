@@ -1861,6 +1861,7 @@ group "default" {
     "smb-mock",
     "smbghost-mock",
     "smbind-mock",
+    "smc2804wbr-mock",
     "smc8024l2-mock",
     "smtp-mock",
     "smtp-starttls-mock",
@@ -19066,6 +19067,15 @@ target "smbind-mock" {
   context    = "../docker/smbind-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/smbind-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "smc2804wbr-mock" {
+  name       = "smc2804wbr-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/smc2804wbr-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/smc2804wbr-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
