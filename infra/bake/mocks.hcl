@@ -2052,6 +2052,7 @@ group "default" {
     "transform-fs-2577-mock",
     "trend-micro-officescan-mock",
     "trendnet-7034-mock",
+    "trendnet-anony-mjpg-mock",
     "trendnet-camera-default-mock",
     "trendnet-print-server-mock",
     "trendnet-tv-ip-ptcmd-mock",
@@ -20752,6 +20753,15 @@ target "trendnet-7034-mock" {
   context    = "../docker/trendnet-7034-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/trendnet-7034-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "trendnet-anony-mjpg-mock" {
+  name       = "trendnet-anony-mjpg-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/trendnet-anony-mjpg-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/trendnet-anony-mjpg-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

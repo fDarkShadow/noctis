@@ -6403,6 +6403,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## trendnet-7034-mock
 - trendnet/CVE-2018-7034
 
+## trendnet-anony-mjpg-mock
+- trendnet/trendnet-camera-anony-mjpg-auth-bypass
+
 ## trendnet-camera-default-mock
 - trendnet/trendnet-camera-default-credentials
 
