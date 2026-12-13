@@ -770,6 +770,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## betsy-ress-page-lfi-mock
 - betsy/betsy-ress-page-lfi
 
+## beward-cgi-view-image-unauthenticated-mock
+- beward/beward-cgi-view-image-unauthenticated
+
 ## beward-fileread-mock
 - beward/beward-ip-camera-file-disclosure
 
