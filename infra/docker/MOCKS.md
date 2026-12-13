@@ -2298,6 +2298,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## flir-camera-mock
 - flir-cameras/api-xml-file-read
 
+## flussonic-traversal-lfi-mock
+- flussonic/flussonic-media-server-path-traversal
+
 ## fog-server-sqli-mock
 - fog-server/fog-server-updates-sqli
 

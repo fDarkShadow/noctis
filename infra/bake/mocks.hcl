@@ -732,6 +732,7 @@ group "default" {
     "flexwatch-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
+    "flussonic-traversal-lfi-mock",
     "fog-server-sqli-mock",
     "fonality-trixbox-mock",
     "forgerock-openam-mock",
@@ -9249,6 +9250,15 @@ target "flir-camera-mock" {
   context    = "../docker/flir-camera-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flir-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flussonic-traversal-lfi-mock" {
+  name       = "flussonic-traversal-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flussonic-traversal-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flussonic-traversal-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
