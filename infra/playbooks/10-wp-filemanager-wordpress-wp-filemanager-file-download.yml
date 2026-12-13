@@ -1,0 +1,10 @@
+---
+- name: "WordPress wp-FileManager arbitrary file download"
+  hosts: wp_filemanager
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-wp-filemanager-file-download"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wp-filemanager/wordpress-wp-filemanager-file-download.yaml"
+  roles:
+    - common_docker

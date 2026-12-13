@@ -1,0 +1,10 @@
+---
+- name: "OSSEC Web UI searchid parameter cross-site scripting"
+  hosts: ossec_xss
+  gather_facts: false
+  vars:
+    cve_id: "ossec-wui-searchid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ossec-wui/ossec-wui-searchid-xss.yaml"
+  roles:
+    - common_docker

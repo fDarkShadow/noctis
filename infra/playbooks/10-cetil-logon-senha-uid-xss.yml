@@ -1,0 +1,10 @@
+---
+- name: "logon-senha-uid-xss — CETIL logon_senha.asp reflected cross-site scripting"
+  hosts: cetil_xss
+  gather_facts: false
+  vars:
+    cve_id: "logon-senha-uid-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/cetil/logon-senha-uid-xss.yaml"
+  roles:
+    - common_docker

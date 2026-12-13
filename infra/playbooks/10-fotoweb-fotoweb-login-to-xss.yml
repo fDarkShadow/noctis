@@ -1,0 +1,10 @@
+---
+- name: "fotoweb-login-to-xss — FotoWeb login to parameter reflected XSS"
+  hosts: fotoweb_login_xss
+  gather_facts: false
+  vars:
+    cve_id: "fotoweb-login-to-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/fotoweb/fotoweb-login-to-xss.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,10 @@
+---
+- name: "wordpress-booking-system-eventslist-xss — WordPress Booking System plugin events_facualty_list.php eid reflected cross-site scripting"
+  hosts: wbs_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-booking-system-eventslist-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress/wordpress-booking-system-eventslist-xss.yaml"
+  roles:
+    - common_docker

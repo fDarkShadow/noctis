@@ -1,0 +1,10 @@
+---
+- name: "bigace-cms-404-url-xss — BigACE CMS XSS"
+  hosts: bigace_cms_404_url_xss
+  gather_facts: false
+  vars:
+    cve_id: "bigace-cms-404-url-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/bigace-cms/bigace-cms-404-url-xss.yaml"
+  roles:
+    - common_docker

@@ -1,0 +1,99 @@
+# QNAP Turbo NAS (TS-x09) — reflected XSS through the sid parameter of user_index.cgi
+#
+# user_index.cgi of the QNAP Turbo NAS web interface (TS-x09 series) writes the sid parameter into a JavaScript
+# string without encoding, so a value that closes the string and appends a statement is returned as live script.
+#
+# Detection (QoD 75, non-intrusive: read-only GET requests):
+#   1. GET /user_index.cgi?sid=%22%3Balert%28noctis<random>%29%2F%2F must answer 200, mention "QNAP Turbo NAS"
+#      and contain the statement ";alert(noctis<random>)// verbatim (quote and parentheses unescaped).
+#   2. Control: the same sid on a random .cgi script of the same server must NOT be reflected, so servers that echo
+#      the query string of any URL are discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_qnap_turbo_nas_reflected_xss_vuln.nasl (GPL-2.0-only).
+# Improvements over the NVT: it does not depend on a model detected beforehand (the reflection itself and the
+# product text are checked), a random token replaces document.cookie, and the control request is added.
+uid: 7caebd4f-e365-4b78-9c00-3674044ce0e8
+name: "QNAP Turbo NAS user_index.cgi sid reflected XSS"
+description: |
+  Detects the reflected cross-site scripting through the sid parameter of user_index.cgi on QNAP Turbo NAS devices
+  (TS-x09 series, July 2015 advisory).
+
+  The test requests user_index.cgi with a sid value that closes the JavaScript string it is written into and appends
+  an alert call carrying a random token, and reports the vulnerability when the reply is a 200 that names the QNAP
+  Turbo NAS interface and contains the injected statement with its quote and parentheses unescaped. A control request
+  sends the same sid to a random .cgi script; a server that reflects it as well is only echoing the query and is not
+  reported. Nothing is stored on the target.
+cves: []
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [qnap, nas, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2015/gb_qnap_turbo_nas_reflected_xss_vuln.nasl (GPL-2.0-only)
+  - "https://www.qnap.com/en/security-advisories"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "\";alert(" + m + ")//", enc: "%22%3Balert%28" + m + "%29%2F%2F", ctl: "noctis" + rand_hex(8) + ".cgi" }
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: init-v
+    action: set_var
+    var_name: v
+    var_value: {ok: false}
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "/user_index.cgi?sid={{sc.enc}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: resp
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{sc.ctl}}?sid={{sc.enc}}"
+    port: "{{port}}"
+    condition: 'resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0'
+    tls_insecure: true
+    follow_redirects: false
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && stridx(resp.body, "QNAP Turbo NAS") >= 0 && type_of(ctl.body) == "string" && ctl.status > 0 && stridx(ctl.body, sc.tag) < 0 }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "QNAP Turbo NAS user_index.cgi sid reflected XSS"
+        description: "A request to /user_index.cgi with a sid value that closes the JavaScript string and appends an alert call returned the statement unescaped on a QNAP Turbo NAS page (the same query sent to a random script was not reflected): the sid parameter is written into the page without encoding and is open to cross-site scripting."
+        remediation: "Update the QNAP Turbo NAS firmware to a release that encodes the sid parameter in user_index.cgi."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /user_index.cgi?sid={{sc.enc}} returned the injected statement unescaped on a QNAP Turbo NAS page; the same query on a random .cgi script did not"
+      stop: true

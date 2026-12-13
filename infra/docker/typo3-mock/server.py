@@ -45,6 +45,13 @@ under TYPO3_VERSION_DIR (default "") + "/typo3/index.php". Unset (default): the 
   4.2.0  an affected release (CVE-2008-2717 / CVE-2008-2718); 4.2.1 / 4.1.7 / 4.0.9: fixed
 TYPO3_VERSION_NOTICE=generator-only prints only the <meta generator> "TYPO3 4.2 CMS" (no exact
 version: must stay clean).
+TYPO3_SELECTIMG (env, independent of the others) — typo3/sysext/rtehtmlarea/mod4/select_image.php
+(TYPO3 <= 6.1.7): needs a backend session; the admin login described under TYPO3_REDIRECT is also accepted
+when this is set. RTEtsConfigParams is printed in the page
+  none     (default) no such script: 404
+  vuln     the parameter is written unescaped
+  patched  the parameter is HTML-escaped
+  echo     any script under mod4/ reflects the parameter unescaped, with or without a session
 TYPO3_REDIRECT (env, independent of the others) — typo3/tce_file.php?redirect=<url> (CVE-2010-3661),
 served under "/typo3/tce_file.php". Needs a backend session: a backend login (POST /typo3/index.php,
 login_status=login, username=admin, userident=<TYPO3_ADMIN_PASSWORD>) answers 302 with the
@@ -113,6 +120,8 @@ LOCALCONF = ("<?php\n$TYPO3_CONF_VARS['SYS']['sitename'] = 'New TYPO3 site';\n"
 REDIRECT = os.environ.get("TYPO3_REDIRECT", "none")
 REDIRECT_PATH = "/typo3/tce_file.php"
 FELOGIN = os.environ.get("TYPO3_FELOGIN", "none")
+SELIMG = os.environ.get("TYPO3_SELECTIMG", "none")
+SELIMG_PATH = "/typo3/sysext/rtehtmlarea/mod4/select_image.php"
 ADMIN_USER = "admin"
 ADMIN_PASSWORD = os.environ.get("TYPO3_ADMIN_PASSWORD", "t3-admin-pw")
 ADMIN_SESSION = "be_typo_user=a7c3d1e5f9b2486c0d3e7f1a5b9c2d4e"
@@ -246,6 +255,19 @@ class Handler(BaseHTTPRequestHandler):
             local = target.startswith("/") and not target.startswith("//")
             self._redirect(target if local else "backend.php")
 
+    def _select_image(self):
+        """rtehtmlarea mod4/select_image.php: RTEtsConfigParams reflected in the page (TYPO3 <= 6.1.7)."""
+        q = dict(parse_qsl(urlsplit(self.path).query, keep_blank_values=True))
+        val = q.get("RTEtsConfigParams", "")
+        logged_in = ADMIN_SESSION in (self.headers.get("Cookie") or "")
+        if SELIMG != "echo" and not logged_in:
+            self._redirect("../../../index.php?redirect_url=select_image.php")
+            return
+        shown = val if SELIMG in ("vuln", "echo") else html.escape(val, quote=True)
+        self._send(200, "<html><head><title>Select image</title></head><body>"
+                        "<form name=\"selector\"><input type=\"hidden\" name=\"RTEtsConfigParams\" "
+                        "value=\"\" /></form><div class=\"typo3-selectimage\">%s</div></body></html>" % shown)
+
     def _felogin(self):
         """/typo3/?L=OUT&redirect_url=<url>: the logout redirect (CVE-2010-3669)."""
         q = dict(parse_qsl(urlsplit(self.path).query, keep_blank_values=True))
@@ -346,6 +368,10 @@ class Handler(BaseHTTPRequestHandler):
             self._felogin()
         elif REDIRECT != "none" and self._route() == REDIRECT_PATH:
             self._tce_file()
+        elif SELIMG != "none" and self._route() == SELIMG_PATH:
+            self._select_image()
+        elif SELIMG == "echo" and self._route().startswith("/typo3/sysext/rtehtmlarea/mod4/"):
+            self._select_image()
         elif JUMPURL != "none" and self._route() in (JUMPURL_DIR + "/", JUMPURL_DIR + "/index.php"):
             self._jumpurl()
         elif LFI != "none" and self._route() == LFI_PATH:
@@ -369,7 +395,7 @@ class Handler(BaseHTTPRequestHandler):
         get = lambda k: (form.get(k) or [""])[0]
         login = get("login_status") == "login"
         username, command_li = get("username"), get("commandLI")
-        if (REDIRECT != "none" and login and username == ADMIN_USER
+        if ((REDIRECT != "none" or SELIMG != "none") and login and username == ADMIN_USER
                 and get("userident") == ADMIN_PASSWORD):
             host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
             if (urlparse(self.headers.get("Referer") or "").hostname or "") == host:
