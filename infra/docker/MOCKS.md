@@ -1930,6 +1930,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## erlang-otp-ssh-mock
 - erlang-otp-ssh/CVE-2025-32433
 
+## escortservice-sqli-mock
+- escortservice/show-profile-sqli
+
 ## esesix-thintune-mock
 - esesix-thintune/CVE-2004-2048
 

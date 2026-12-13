@@ -622,6 +622,7 @@ group "default" {
     "episodex-guestbook-mock",
     "epmm-mock",
     "erlang-otp-ssh-mock",
+    "escortservice-sqli-mock",
     "esesix-thintune-mock",
     "espocrm-mock",
     "esva-mock",
@@ -8055,6 +8056,15 @@ target "erlang-otp-ssh-mock" {
   context    = "../docker/erlang-otp-ssh-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/erlang-otp-ssh-mock:${variant}"]
+}
+
+target "escortservice-sqli-mock" {
+  name       = "escortservice-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/escortservice-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/escortservice-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
 target "esesix-thintune-mock" {
