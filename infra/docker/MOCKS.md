@@ -5055,6 +5055,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - opensso/CVE-2010-4444
 - opensso/sun-access-manager-opensso-apr11
 
+## openstage-sip-default-credentials-mock
+- openstage-sip/openstage-sip-default-credentials
+
 ## opentaps-mock
 - opentaps/opentaps-default-credentials
 

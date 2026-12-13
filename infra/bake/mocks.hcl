@@ -1627,6 +1627,7 @@ group "default" {
     "openssl-heartbleed-mock",
     "openssl-padding-oracle-mock",
     "opensso-mock",
+    "openstage-sip-default-credentials-mock",
     "opentaps-mock",
     "openurgence-vaccin-mock",
     "openvas-administrator-mock",
@@ -17313,6 +17314,15 @@ target "opensso-mock" {
   context    = "../docker/opensso-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opensso-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "openstage-sip-default-credentials-mock" {
+  name       = "openstage-sip-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/openstage-sip-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/openstage-sip-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
