@@ -563,6 +563,7 @@ group "default" {
     "eclime-mock",
     "eclipse-help-4647-mock",
     "eclipse-help-7271-mock",
+    "edgecore-es3526xa-mock",
     "edimax-function-script-mock",
     "edimax-router-mock",
     "editeurscripts-mock",
@@ -7424,6 +7425,15 @@ target "eclipse-help-7271-mock" {
   context    = "../docker/eclipse-help-7271-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/eclipse-help-7271-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "edgecore-es3526xa-mock" {
+  name       = "edgecore-es3526xa-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/edgecore-es3526xa-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/edgecore-es3526xa-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
