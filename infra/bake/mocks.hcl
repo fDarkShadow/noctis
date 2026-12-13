@@ -412,6 +412,7 @@ group "default" {
     "ctek-skyrouter-mock",
     "cubecart-3152-mock",
     "cubecart-mock",
+    "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
     "cuppa-cms-mock",
@@ -6166,6 +6167,15 @@ target "cubecart-mock" {
   context    = "../docker/cubecart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cubecart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cubecart-salecat-xss-mock" {
+  name       = "cubecart-salecat-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cubecart-salecat-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cubecart-salecat-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
