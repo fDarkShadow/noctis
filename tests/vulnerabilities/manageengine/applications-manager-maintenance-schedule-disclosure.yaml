@@ -1,0 +1,93 @@
+# ManageEngine Applications Manager — maintenance schedule list disclosed without authentication
+#
+# Applications Manager (before build 12710) serves the downtime scheduler list view without any login:
+# GET /downTimeScheduler.do?method=maintenanceTaskListView&tabtoLoad=downtimeSchedulersDiv returns the HTML
+# table of the scheduled maintenance tasks (Schedule Name, Status, Occurrence columns, Zoho Corp footer).
+#
+# Detection (QoD 70, read-only):
+#   1. GET the URL above without credentials: HTTP 200 with "Schedule Name", "Status", "Occurrence" and "Zoho Corp".
+#   2. Control: the same query on a random missing .do page must not show these markers, so a server that answers
+#      every request with the same page is discarded.
+#
+# Ported from OpenVAS/Greenbone NVT 2016/gb_manage_engine_appli_manager_mult_vuln.nasl (GPL-2.0-only).
+# Improvement over the NASL: HTTP 200 required, all four markers required and a missing-page control.
+uid: a9d2d3cc-892b-4516-9aba-989909e67971
+name: "ManageEngine Applications Manager maintenance schedule disclosure"
+description: |
+  Older ManageEngine Applications Manager builds serve the downtime scheduler list without authentication, which
+  discloses the names, status and recurrence of the maintenance windows of the monitored infrastructure.
+
+  This check requests /downTimeScheduler.do?method=maintenanceTaskListView&tabtoLoad=downtimeSchedulersDiv
+  without credentials and requires an HTTP 200 reply showing the table markers "Schedule Name", "Status",
+  "Occurrence" and "Zoho Corp". A request for a random missing .do page must not show them, so a server that
+  answers every path with the same page is not reported.
+cves: []
+severity: high
+category: exposure
+confidence_base: 0.30
+tags: [manageengine, applications-manager, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2016/gb_manage_engine_appli_manager_mult_vuln.nasl (GPL-2.0-only)
+  - "https://www.manageengine.com/products/applications_manager/"
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: schedule-list
+    action: http_request
+    method: GET
+    path: "/downTimeScheduler.do?method=maintenanceTaskListView&tabtoLoad=downtimeSchedulersDiv"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: probe
+
+  - id: ctl-name
+    action: script
+    store_as: ctl_name
+    code: '"noctis" + rand_hex(6)'
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "/{{ctl_name}}.do?method=maintenanceTaskListView&tabtoLoad=downtimeSchedulersDiv"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "probe.status > 0"
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let shown = |r| r.status == 200 && type_of(r.body) == "string"
+        && stridx(r.body, "Schedule Name") >= 0 && stridx(r.body, "Status") >= 0
+        && stridx(r.body, "Occurrence") >= 0 && stridx(r.body, "Zoho Corp") >= 0;
+      #{ ok: probe.status > 0 && ctl.status > 0 && shown.call(probe) && !shown.call(ctl) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "ManageEngine Applications Manager maintenance schedule disclosure"
+        description: "The ManageEngine Applications Manager downtime scheduler list is served without authentication: the table of maintenance schedules was returned, while a missing page did not return it."
+        remediation: "Upgrade ManageEngine Applications Manager to build 12710 or later, and do not expose its web interface to untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /downTimeScheduler.do?method=maintenanceTaskListView&tabtoLoad=downtimeSchedulersDiv returned the maintenance schedule table (Schedule Name, Status, Occurrence) without credentials"
+      stop: true

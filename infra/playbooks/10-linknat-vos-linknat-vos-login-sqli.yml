@@ -1,0 +1,10 @@
+---
+- name: "linknat-vos-login-sqli — Linknat VOS login SQL injection"
+  hosts: linknat_vos_sqli
+  gather_facts: false
+  vars:
+    cve_id: "linknat-vos-login-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/linknat-vos/linknat-vos-login-sqli.yaml"
+  roles:
+    - common_docker

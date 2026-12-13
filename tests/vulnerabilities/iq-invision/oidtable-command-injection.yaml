@@ -60,11 +60,25 @@ steps:
     timeout_secs: 10
     store_as: rce
 
+  # The verdict is computed here so the account line (it can hold a password hash) is never copied into
+  # the finding: the match below reads a plain boolean.
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: check
+    action: script
+    store_as: res
+    condition: 'rce.connected == true && type_of(rce.banner) == "string"'
+    code: |
+      #{ ok: ereg("root:[^:\\r\\n]*:0:[01]:", rce.banner) }
+
   - id: report
     action: match
-    source: rce.banner
-    pattern: "root:[^:\\r\\n]*:0:[01]:"
-    condition: 'rce.connected == true && type_of(rce.banner) == "string"'
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
     on_match:
       finding:
         title: "IQ Invision IQhttp oidtable.cgi command injection"

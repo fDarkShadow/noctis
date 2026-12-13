@@ -1,0 +1,52 @@
+# RemoteNC backdoor listener (default port 19340) — detection (no CVE)
+#
+# RemoteNC is a remote administration trojan / backdoor that lets an intruder take control of a Windows machine.
+# Its listener greets every TCP client on the control port (19340 by default) with a password prompt.
+#
+# Detection (QoD 70, read-only): connect to the port and read the greeting. It must contain the product's prompt
+# "RemoteNC Control Password:". Nothing is sent to the service.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/JM_RemoteNC.nasl.
+uid: 0e6b2d84-7a31-4c59-b8f2-a95c13d7e6a0
+name: "RemoteNC backdoor listener detected"
+description: |
+  Detects a RemoteNC backdoor listener. RemoteNC is a remote control trojan: a host that runs it can be taken over
+  by an intruder who knows or guesses its control password.
+
+  The check connects to the service (port 19340 by default, or any port identified as remotenc) and reads the
+  greeting the listener sends on connect. The finding is raised when the greeting contains the prompt
+  "RemoteNC Control Password:". Nothing is sent to the service.
+cves: []
+severity: critical
+category: exposure
+confidence_base: 0.30
+tags: [remotenc, backdoor, trojan, malware, detection]
+services: [remotenc]
+ports: [19340]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.symantec.com/security_response/writeup.jsp?docid=2003-052512-2551-99"
+  # OpenVAS/Greenbone NASL pre2008/JM_RemoteNC.nasl
+
+steps:
+  - id: greet
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 8
+    store_as: greet
+
+  - id: report
+    action: match
+    source: greet.banner
+    pattern: "RemoteNC Control Password:"
+    condition: 'greet.connected == true && type_of(greet.banner) == "string"'
+    on_match:
+      finding:
+        title: "RemoteNC backdoor listener detected"
+        description: "The service on this port greeted the connection with the RemoteNC control password prompt, which identifies a RemoteNC remote control backdoor running on the host."
+        remediation: "Treat the host as compromised: isolate it, remove the RemoteNC program and its startup entries, change all credentials used on it, and rebuild it from a trusted image if possible."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "The service greeted the connection with the RemoteNC Control Password prompt"
+      stop: true

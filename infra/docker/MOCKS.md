@@ -409,6 +409,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - asustor/CVE-2018-11509
 - asustor/asustor-adm-snmp-password-disclosure
 
+## atcom-pbx-auth-bypass-mock
+- atcom-pbx/atcom-pbx-auth-bypass
+
 ## athena-web-registration-mock
 - athena-web-registration/CVE-2004-1782
 
@@ -458,6 +461,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## avtech-dvr-mock
 - avtech/avtech-dvr-captcha-bypass
+
+## avtech-machine-cgi-mock
+- avtech/avtech-machine-cgi-exposure
 
 ## awcm-1668-mock
 - awcm/CVE-2011-1668
@@ -670,6 +676,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## buffalo-linkstation-mock
 - buffalo-linkstation/CVE-2025-26167
 
+## bugbear-b-1080-mock
+- bugbear/bugbear-b-backdoor
+
+## bugbear-b-web-mock
+- bugbear/bugbear-b-web-backdoor
+
 ## bugbear-mock
 - bugbear/CVE-2001-0154
 
@@ -690,6 +702,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## butterfly-organizer-mock
 - butterfly-organizer/CVE-2008-6328
+
+## c2s-dvr-mock
+- c2s-dvr/c2s-dvr-credentials-disclosure
 
 ## ca-arcserve-d2d-3011-mock
 - ca-arcserve-d2d/CVE-2011-3011
@@ -811,6 +826,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chyrp-2743-mock
 - chyrp/CVE-2011-2743
 
+## chyrp-2744-mock
+- chyrp/CVE-2011-2744
+
 ## chyrp-mock
 - chyrp/CVE-2011-2780
 
@@ -879,6 +897,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cisco-unity-express-mock
 - cisco-unity-express/CVE-2013-1114
+- cisco-unity-express/CVE-2013-1120
 
 ## cisco-vg248-telnet-mock
 - cisco-vg248/vg248-telnet-no-password
@@ -1370,6 +1389,12 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dlink-dcs-mock
 - dlink-dcs/CVE-2020-25078
 
+## dlink-dir100-7051-mock
+- dlink-routers/CVE-2013-7051
+
+## dlink-dir100-7055-mock
+- dlink-routers/CVE-2013-7055
+
 ## dlink-dir100-mock
 - dlink-routers/CVE-2013-7052
 
@@ -1841,6 +1866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## extent-rbs-mock
 - extent-rbs/CVE-2000-1036
 
+## extplorer-login-mock
+- extplorer/extplorer-login-auth-bypass
+
 ## extropia-webstore-mock
 - extropia-webstore/CVE-2000-1005
 
@@ -2278,11 +2306,17 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## guppy-2853-mock
 - guppy/CVE-2005-2853
 
+## gw-security-camera-default-mock
+- gw-security/gw-security-camera-default-credentials
+
 ## ha-bridge-mock
 - ha-bridge/CVE-2018-12923
 
 ## habari-mock
 - habari/habari-mult-vuln-2010
+
+## hacker-defender-mock
+- hacker-defender/hacker-defender-backdoor
 
 ## hadoop-yarn-mock
 - general/hadoop-yarn-exposed
@@ -2523,6 +2557,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - idealbb/CVE-2004-2207
 - idealbb/CVE-2004-2208
 - idealbb/CVE-2004-2209
+
+## ident-bot-4207-mock
+- ident-bot/ident-bot-random-userid
 
 ## ignition-mock
 - inductive-automation-ignition/ignition-multiple-vulnerabilities
@@ -2983,8 +3020,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## koobi-cms-mock
 - koobi-cms/CVE-2005-1373
 
+## korgo-worm-mock
+- korgo/korgo-worm-backdoor
+
 ## koschtit-mock
 - koschtit/CVE-2009-1510
+
+## kuang2-mock
+- kuang2/kuang2-virus-backdoor
 
 ## kubernetes-mock
 - general/kubernetes-anonymous
@@ -3076,6 +3119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## linknat-vos-mock
 - linknat-vos/CVE-2025-34118
+
+## linknat-vos-sqli-mock
+- linknat-vos/linknat-vos-login-sqli
 
 ## linkspheric-mock
 - linkspheric/CVE-2009-3510
@@ -3279,6 +3325,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## manageengine-applications-manager-mock
 - manageengine/CVE-2012-1062
+
+## manageengine-appmgr-schedule-mock
+- manageengine/applications-manager-maintenance-schedule-disclosure
 
 ## manageengine-eventlog-5103-mock
 - manageengine/CVE-2014-5103
@@ -3774,6 +3823,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## netgear-dgn2200-currentsetting-mock
 - netgear-dgn2200/netgear-dgn2200-currentsetting-exposure
 
+## netgear-dgnd3700-mock
+- netgear-dgnd3700/netgear-dgnd3700-password-recovery
+
 ## netgear-gs108e-mock
 - netgear-prosafe/netgear-gs108e-default-password
 
@@ -3814,6 +3866,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## netgear-wnr1000-mock
 - netgear-wnr1000/CVE-2013-3316
+
+## netgear-wnr1000v3-password-mock
+- netgear-wnr1000/wnr1000v3-password-disclosure
 
 ## netiq-access-manager-mock
 - netiq-access-manager/CVE-2014-5216
@@ -4921,6 +4976,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## projectsend-mock
 - projectsend/CVE-2024-11680
 
+## prolink-prn2001-default-mock
+- prolink/prolink-prn2001-default-credentials
+
 ## prometheus-mock
 - general/prometheus-exposed
 
@@ -5061,6 +5119,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## regresshion-mock
 - regresshion/CVE-2024-6387
 
+## remotenc-4202-mock
+- remotenc/remotenc-backdoor-detection
+
 ## request-tracker-mock
 - request-tracker/CVE-2009-3585
 - request-tracker/CVE-2011-0009
@@ -5106,6 +5167,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## rockmongo-mock
 - rockmongo/CVE-2013-5108
+
+## rompager-rom0-mock
+- allegro-rompager/rompager-rom-0-config-disclosure
 
 ## roundcube-12641-mock
 - roundcube/CVE-2020-12641
@@ -5310,6 +5374,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## sgx-sp-3926-mock
 - sgx-sp/CVE-2010-3926
+
+## shade-well-known-mock
+- shade-troldesh/shade-troldesh-well-known-ioc
 
 ## shareaza-mock
 - shareaza/CVE-2008-7164
@@ -6485,6 +6552,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webnms-mock
 - webnms/CVE-2016-6601
 
+## webpagetest-gettext-mock
+- webpagetest/webpagetest-gettext-file-read
+
 ## websense-triton-mock
 - websense-triton/CVE-2015-2748
 
@@ -6558,6 +6628,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
 
+## wimax-mt711x-mock
+- wimax-mt711x/wimax-mt711x-multi-wifi-cgi
+
 ## wincc-mock
 - wincc/simatic-hmi-default-admin-password
 - wincc/simatic-wincc-input-validation
@@ -6627,6 +6700,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-cf7integrations-6445-mock
 - wordpress/CVE-2014-6445
+
+## wordpress-clockstone-upload-mock
+- wordpress/wordpress-clockstone-upload
 
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
@@ -7031,6 +7107,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zabbix-4498-mock
 - zabbix/CVE-2009-4498
+
+## zabbix-locales-mock
+- zabbix/locales-extlang-code-injection
 
 ## zabbix-mock
 - zabbix/CVE-2011-4674

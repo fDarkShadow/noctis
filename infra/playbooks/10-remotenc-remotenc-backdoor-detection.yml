@@ -1,0 +1,9 @@
+- name: "remotenc-backdoor-detection — remotenc"
+  hosts: remotenc_backdoor_detection
+  gather_facts: false
+  vars:
+    cve_id: "remotenc-backdoor-detection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/remotenc/remotenc-backdoor-detection.yaml"
+  roles:
+    - common_docker
