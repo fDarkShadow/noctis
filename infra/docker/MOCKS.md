@@ -387,6 +387,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## arbor-peakflow-4685-mock
 - arbor-peakflow/CVE-2012-4685
 
+## areca-raid-default-credentials-mock
+- areca-raid/default-credentials
+
 ## arecont-vision-nvr-default-mock
 - arecont-vision/arecont-vision-nvr-default-credentials
 
@@ -3378,6 +3381,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-session-rce-mock
 - joomla/CVE-2015-8562
 
+## joomla-spider-video-player-mock
+- joomla/joomla-spider-video-player-theme-sqli
+
 ## joomla-spidercalendar-mock
 - joomla/spidercalendar-calendar-id-sqli
 
@@ -4183,6 +4189,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - moodle/moodle-1-9-4-multiple-vulnerabilities
 - moodle/moodle-1-9-9-xss-csrf
 
+## moosocial-tags-view-xss-mock
+- moosocial/moosocial-tags-view-xss
+
 ## motion-webcontrol-xss-mock
 - motion/motion-webcontrol-config-set-xss
 
@@ -4798,6 +4807,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## opencart-1621-mock
 - opencart/CVE-2009-1621
+
+## opencart-error-log-mock
+- opencart/opencart-error-log-exposure
 
 ## opencart-mock
 - opencart/CVE-2010-0956
@@ -7456,6 +7468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webcollab-2652-mock
 - webcollab/CVE-2013-2652
 
+## webcookbook-xss-mock
+- webcookbook/webcookbook-searchrecipe-title-xss
+
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 
@@ -7540,6 +7555,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## websvn-5221-mock
 - websvn/CVE-2011-5221
+
+## webtester-phpinfo-mock
+- webtester/webtester-phpinfo-exposure
 
 ## webtitan-mock
 - webtitan/CVE-2014-4306

@@ -1,0 +1,118 @@
+# Web Cookbook <= 0.9.9 searchrecipe.php title reflected XSS (no CVE)
+#
+# searchrecipe.php prints the title parameter into the page without encoding it, so
+# searchrecipe.php?mode=1&title=<script>alert('<marker>')</script> puts the script into the reply.
+#
+# Detection (QoD 75): index.php (under /cookbook, /webcookbook and the web root) must reference
+# "/projects/webcookbook/", and the request of the NVT with a random marker in the alert must return the injected
+# script unescaped with HTTP 200. Control: the same payload on a script that does not exist must not be reflected,
+# so servers that echo every URL are not reported.
+#
+# Ported from OpenVAS/Greenbone NVT 2013/gb_web_cookbook_mult_vuln.nasl (GPL-2.0-only). Improvement over the NVT:
+# random marker and echo-everything control. Only the XSS of the NVT is tested.
+uid: 1559de1b-cff0-4ec3-b931-16c890777319
+name: "Web Cookbook searchrecipe.php title reflected cross-site scripting"
+description: |
+  Web Cookbook 0.9.9 and earlier prints the title parameter of its recipe search into the page without encoding it,
+  which lets an attacker run script in the browser of a user who follows a crafted link.
+
+  This check opens index.php under /cookbook, /webcookbook and the web root to recognise Web Cookbook (reference to
+  its project path), then requests searchrecipe.php?mode=1 with a script element carrying a random marker in title.
+  It reports the application when that script comes back unescaped. The same payload on a script name that does not
+  exist must not be reflected, so servers that echo every URL are not reported.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [webcookbook, xss, reflected, php]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      let t = "noctis" + rand_hex(6);
+      #{ tok: t, inj: "<script>alert('" + t + "')</script>", ctl: "noctis" + rand_hex(4) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-r
+    action: set_var
+    var_name: r
+    var_value: {connected: false, banner: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {connected: false, banner: ""}
+
+  - id: probe-dir
+    action: set_var
+    var_name: dir
+    var_value: ""
+    loop:
+      var: dir
+      over: ["/cookbook", "/webcookbook", ""]
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/index.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: probe
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "page.status == 200 && stridx(page.body, \"/projects/webcookbook/\") >= 0"
+    send: "GET {{dir}}/searchrecipe.php?mode=1&title={{g.inj}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: r
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(r.banner) == "string" { r.banner } else { "" };
+      let pb = if type_of(page.body) == "string" { page.body } else { "" };
+      let cal = page.status == 200 && stridx(pb, "/projects/webcookbook/") >= 0;
+      #{ ok: cal && r.connected && ereg("^HTTP/1\\.[01] 200", b) && stridx(b, g.inj) >= 0 }
+    store_as: m
+
+  - id: control
+    action: tcp_connect
+    port: "{{port}}"
+    condition: "m.ok"
+    send: "GET {{dir}}/{{g.ctl}}.php?mode=1&title={{g.inj}} HTTP/1.0\r\nHost: {{target_host}}\r\n\r\n"
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.banner) == "string" { ctl.banner } else { "" };
+      #{ ok: m.ok && ctl.connected && stridx(b, g.inj) < 0 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Web Cookbook searchrecipe.php title reflected cross-site scripting"
+        description: "A script element sent in the title parameter of the Web Cookbook recipe search came back unescaped in the reply, while the same payload on a script name that does not exist was not reflected."
+        remediation: "Replace Web Cookbook with a maintained recipe application or add output encoding for the title parameter, and restrict access to the application."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/searchrecipe.php?mode=1 with a script element carrying a random marker in title returned the script unescaped"
+      stop: true

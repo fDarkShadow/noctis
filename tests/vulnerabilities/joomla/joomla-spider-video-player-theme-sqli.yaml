@@ -1,0 +1,95 @@
+# Joomla! Spider Video Player "theme" SQL injection (no CVE)
+#
+# The settings view of the Spider Video Player component pastes the theme parameter into an SQL query, so a
+# quote breaks the query and the page prints the MySQL error with the rest of the query text.
+#
+# Detection (QoD 75, nothing is changed), per Joomla! location (web root, /joomla):
+#   1. Control: GET <dir>/component/spidervideoplayer/?view=settings&format=row&typeselect=0&playlist=1,&theme=<random token>
+#      must answer without a MySQL syntax error.
+#   2. GET the same URL with theme='<random token> : "You have an error in your SQL syntax" followed by the
+#      token in the reply, while the control had no such error, proves the injection. A server that prints
+#      the error for every request fails the control.
+#
+# Ported from OpenVAS/Greenbone NVT 2014/gb_joomla_spider_video_player_sql_inj_vuln.nasl (GPL-2.0-only);
+# improvement: a random token and a no-injection control instead of a fixed marker.
+uid: 6945ba69-a430-47cf-a14f-d83436f77046
+name: "Joomla! Spider Video Player theme parameter SQL injection"
+description: |
+  The Spider Video Player component for Joomla! builds an SQL query from the theme parameter of its settings
+  view without escaping it. Under the web root and /joomla, this check requests the view with a random token
+  as the theme, then with the same token preceded by a single quote, and reports the site when only the
+  second reply carries a MySQL syntax error followed by the token. The requests change no data.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [joomla, php, mysql, sqli, error-based, spider-video-player]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ n: "nc" + rand_hex(6) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/joomla"]
+      var: adir
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/component/spidervideoplayer/?view=settings&format=row&typeselect=0&playlist=1,&theme={{g.n}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/component/spidervideoplayer/?view=settings&format=row&typeselect=0&playlist=1,&theme=%27{{g.n}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    condition: 'ctl.status == 200 && type_of(ctl.body) == "string" && stridx(ctl.body, "You have an error in your SQL syntax") < 0'
+    store_as: inj
+
+  - id: check
+    action: script
+    code: |
+      let b = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let e_inj = stridx(b, "You have an error in your SQL syntax") >= 0 && stridx(b, "'" + g.n) >= 0;
+      let e_ctl = stridx(c, "You have an error in your SQL syntax") >= 0;
+      #{ ok: inj.status == 200 && e_inj && !e_ctl }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Joomla! Spider Video Player theme parameter SQL injection"
+        description: "A quote before the theme value of the Spider Video Player settings view produced a MySQL syntax error that echoes the injected value, while the same request without the quote did not: the theme value reaches an SQL query unescaped."
+        remediation: "Remove the Spider Video Player component or update it to a release that escapes the theme parameter."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "{{adir}}/component/spidervideoplayer/ settings view with theme='{{g.n}} returned a MySQL syntax error echoing the value; theme={{g.n}} did not"
+      stop: true

@@ -124,6 +124,7 @@ group "default" {
     "appweb-3008-mock",
     "aproxengine-include-mock",
     "arbor-peakflow-4685-mock",
+    "areca-raid-default-credentials-mock",
     "arecont-vision-nvr-default-mock",
     "arecont-vision-nvr-mock",
     "argus-dvr-mock",
@@ -1081,6 +1082,7 @@ group "default" {
     "joomla-sanpham-mock",
     "joomla-scriptegrator-mock",
     "joomla-session-rce-mock",
+    "joomla-spider-video-player-mock",
     "joomla-spidercalendar-mock",
     "joomla-sqli-may17-mock",
     "joomla-teams-mock",
@@ -1346,6 +1348,7 @@ group "default" {
     "moodle-1711-mock",
     "moodle-1978-mock",
     "moodle-mock",
+    "moosocial-tags-view-xss-mock",
     "motion-webcontrol-xss-mock",
     "movabletype-mock",
     "moveit-mock",
@@ -1546,6 +1549,7 @@ group "default" {
     "open-xchange-mock",
     "openbb-mock",
     "opencart-1621-mock",
+    "opencart-error-log-mock",
     "opencart-mock",
     "opencast-login-mock",
     "opencatalogue-mock",
@@ -2396,6 +2400,7 @@ group "default" {
     "webcalendar-2247-mock",
     "webcalendar-viewentry-mock",
     "webcollab-2652-mock",
+    "webcookbook-xss-mock",
     "webdiscount-eshop-mock",
     "webedition-mock",
     "weberp-xss-mock",
@@ -2424,6 +2429,7 @@ group "default" {
     "webspirs-mock",
     "websvn-1236-mock",
     "websvn-5221-mock",
+    "webtester-phpinfo-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
     "wedgeos-ssgimages-mock",
@@ -3791,6 +3797,15 @@ target "arbor-peakflow-4685-mock" {
   context    = "../docker/arbor-peakflow-4685-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/arbor-peakflow-4685-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "areca-raid-default-credentials-mock" {
+  name       = "areca-raid-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/areca-raid-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/areca-raid-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12359,6 +12374,15 @@ target "joomla-session-rce-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-spider-video-player-mock" {
+  name       = "joomla-spider-video-player-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-spider-video-player-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-spider-video-player-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-spidercalendar-mock" {
   name       = "joomla-spidercalendar-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14729,6 +14753,15 @@ target "moodle-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "moosocial-tags-view-xss-mock" {
+  name       = "moosocial-tags-view-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/moosocial-tags-view-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/moosocial-tags-view-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "motion-webcontrol-xss-mock" {
   name       = "motion-webcontrol-xss-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -16512,6 +16545,15 @@ target "opencart-1621-mock" {
   context    = "../docker/opencart-1621-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/opencart-1621-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "opencart-error-log-mock" {
+  name       = "opencart-error-log-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/opencart-error-log-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/opencart-error-log-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -24116,6 +24158,15 @@ target "webcollab-2652-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "webcookbook-xss-mock" {
+  name       = "webcookbook-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webcookbook-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webcookbook-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "webdiscount-eshop-mock" {
   name       = "webdiscount-eshop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -24365,6 +24416,15 @@ target "websvn-5221-mock" {
   context    = "../docker/websvn-5221-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/websvn-5221-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webtester-phpinfo-mock" {
+  name       = "webtester-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webtester-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webtester-phpinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
