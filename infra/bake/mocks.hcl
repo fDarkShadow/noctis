@@ -2426,6 +2426,7 @@ group "default" {
     "webspirs-mock",
     "websvn-1236-mock",
     "websvn-5221-mock",
+    "webtester-phpinfo-mock",
     "webtitan-mock",
     "webtrees-100006-mock",
     "wedgeos-ssgimages-mock",
@@ -24385,6 +24386,15 @@ target "websvn-5221-mock" {
   context    = "../docker/websvn-5221-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/websvn-5221-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "webtester-phpinfo-mock" {
+  name       = "webtester-phpinfo-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/webtester-phpinfo-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/webtester-phpinfo-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

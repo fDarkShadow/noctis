@@ -7547,6 +7547,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## websvn-5221-mock
 - websvn/CVE-2011-5221
 
+## webtester-phpinfo-mock
+- webtester/webtester-phpinfo-exposure
+
 ## webtitan-mock
 - webtitan/CVE-2014-4306
 - webtitan/CVE-2014-4307
