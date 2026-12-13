@@ -6,7 +6,7 @@
 #
 # Detection (QoD 75, read-only): GET /cgi-bin/sync.cgi?gSSS=foo&gRRR=foo&gPage=information&gMode=log&gType=save
 # &gKey=/<file> for /etc/passwd and, as the NASL's traversal list does, a Windows win.ini. The finding fires when
-# the reply holds the file's content (a passwd line "root:...:0:0:" or the win.ini "[fonts]" / "[extensions]"
+# the reply holds the file's content (a passwd line "root:...:0:0:" or the win.ini "[fonts]" and "[extensions]"
 # section). The request only names the file, so a page that merely echoes the query cannot match.
 #
 # Ported from OpenVAS/Greenbone NVT 2013/gb_buffalo_teraStation_57634.nasl (OID 1.3.6.1.4.1.25623.1.0.103650,
@@ -61,7 +61,7 @@ steps:
       let hit = "";
       if probe.status == 200 {
         if tfile == "etc/passwd" && eregmatch("root:[^:\r\n]*:0:0:", b).len() > 0 { hit = "passwd"; }
-        if tfile != "etc/passwd" && (stridx(b, "[fonts]") >= 0 || stridx(b, "[extensions]") >= 0) { hit = "win.ini"; }
+        if tfile != "etc/passwd" && stridx(b, "[fonts]") >= 0 && stridx(b, "[extensions]") >= 0 { hit = "win.ini"; }
       }
       hit
     store_as: hit
