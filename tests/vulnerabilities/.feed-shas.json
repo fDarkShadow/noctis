@@ -822,6 +822,7 @@
   "femitter-ftp/femitter-ftp-retr-root-relative-disclosure.yaml": "58046592045550e54024c4e01d664488b5a12f15bb06658649a471032cce1405",
   "femitter-ftp/femitter-ftp-retr-traversal.yaml": "78750150fe0ba544b291396279a03bcfa3287e23add20217f9260570b761b4be",
   "femitter-http/femitter-http-backslash-traversal.yaml": "b584f3353cc67d4ad7b23e28a69c1229e8d3a8509b07d90a090ab904e30e6659",
+  "femitter-http/femitter-http-slashrun-traversal.yaml": "3f8ab00697672d62542b24e4252df07a5aad45e695e9ee3beb5964964234003e",
   "femitter-http/trailing-dot-file-disclosure.yaml": "fd52fa209fcbe69315b55f1a9ce7070d9ccaf2196340f541bb8e3b6aa0bea9c1",
   "feng-office/CVE-2011-3738.yaml": "0676e98ce6626ee36b54efd5f9fbd08f40fe432095f138d512f2572f88ac6d5c",
   "feng-office/CVE-2013-5744.yaml": "c10b12536de1d7f7c3b8aac95ccfe5bb66b309e15f13a9ee002035059717980a",
