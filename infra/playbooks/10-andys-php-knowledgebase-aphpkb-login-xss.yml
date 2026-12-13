@@ -1,0 +1,10 @@
+---
+- name: "aphpkb-login-xss — Andy's PHP Knowledgebase login XSS"
+  hosts: aphpkb_login_xss
+  gather_facts: false
+  vars:
+    cve_id: "aphpkb-login-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/andys-php-knowledgebase/aphpkb-login-xss.yaml"
+  roles:
+    - common_docker

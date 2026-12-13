@@ -140,6 +140,7 @@ group "default" {
     "apc-web-default-credentials-mock",
     "apexis-tutk-mock",
     "aphpkb-4212-mock",
+    "aphpkb-login-xss-mock",
     "aphpkb-mock",
     "apisix-24112-mock",
     "apoll-lostpass-mock",
@@ -279,6 +280,7 @@ group "default" {
     "blackstratus-logstorm-mock",
     "blindblog-mock",
     "blob-blog-mock",
+    "blogcms-mock",
     "blogengine-mock",
     "bloggeruniverse-mock",
     "bluadmin-sqli-mock",
@@ -478,6 +480,7 @@ group "default" {
     "comfortable-mexican-sofa-default-credentials-mock",
     "comicshout-mock",
     "community-cms-mock",
+    "community-server-tagselector-mock",
     "commvault-mock",
     "compaq-wbem-mock",
     "compaq-web-mgmt-mock",
@@ -873,6 +876,7 @@ group "default" {
     "flashchat-topcmm-mock",
     "flashlight-mock",
     "flatchat-mock",
+    "flatpress-xss-mock",
     "flexwatch-mock",
     "flir-brickstream-mock",
     "flir-camera-mock",
@@ -4534,6 +4538,15 @@ target "aphpkb-4212-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "aphpkb-login-xss-mock" {
+  name       = "aphpkb-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aphpkb-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aphpkb-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "aphpkb-mock" {
   name       = "aphpkb-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -5774,6 +5787,15 @@ target "blob-blog-mock" {
   context    = "../docker/blob-blog-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/blob-blog-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "blogcms-mock" {
+  name       = "blogcms-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/blogcms-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/blogcms-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -7559,6 +7581,15 @@ target "community-cms-mock" {
   context    = "../docker/community-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/community-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "community-server-tagselector-mock" {
+  name       = "community-server-tagselector-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/community-server-tagselector-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/community-server-tagselector-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11098,6 +11129,15 @@ target "flatchat-mock" {
   context    = "../docker/flatchat-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/flatchat-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "flatpress-xss-mock" {
+  name       = "flatpress-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/flatpress-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/flatpress-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

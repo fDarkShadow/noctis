@@ -435,6 +435,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aphpkb-4212-mock
 - aphpkb/aphpkb-step5-code-execution
 
+## aphpkb-login-xss-mock
+- andys-php-knowledgebase/aphpkb-login-xss
+
 ## aphpkb-mock
 - aphpkb/CVE-2011-1546
 
@@ -868,6 +871,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## blob-blog-mock
 - blob-blog/CVE-2009-3594
+
+## blogcms-mock
+- blogcms/xss-confirm-tpl
 
 ## blogengine-mock
 - blogengine/CVE-2013-6953
@@ -1481,6 +1487,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## community-cms-mock
 - community-cms/CVE-2009-4794
+
+## community-server-tagselector-mock
+- community-server/community-server-tagselector-xss
 
 ## commvault-mock
 - commvault/CVE-2025-34028
@@ -2722,6 +2731,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## flatchat-mock
 - flatchat/CVE-2009-1486
+
+## flatpress-xss-mock
+- flatpress/comment-name-xss
 
 ## flexwatch-mock
 - flexwatch/CVE-2003-1160
