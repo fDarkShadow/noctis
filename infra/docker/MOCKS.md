@@ -1250,6 +1250,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cruxpa-mock
 - cruxpa/CVE-2010-2718
 
+## cs-whois-lookup-mock
+- cs-whois-lookup/cs-whois-lookup-command-execution
+
 ## cslu-mock
 - cslu/CVE-2024-20439
 
@@ -1430,6 +1433,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
+
+## digital-scribe-sqli-mock
+- digital-scribe/digital-scribe-stuworkdisplay-sqli
 
 ## digital-watchdog-spectrum-mock
 - digital-watchdog-spectrum/spectrum-default-credentials
@@ -2091,6 +2097,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - webnms/CVE-2016-6601
 - wordpress/CVE-2007-6369
 - zimbra/CVE-2019-9621
+
+## filemaker-pro-auth-mock
+- filemaker/filemaker-pro-auth-password-disclosure
 
 ## finger-mock
 - general/CVE-1999-0197
@@ -4199,10 +4208,14 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - nortel-annex/nortel-annex-default-password
 
 ## nortel-bay-router-telnet-mock
+- nortel-bay-router/nortel-bay-router-manager-no-password
 - nortel-bay-router/nortel-bay-router-passwordless-user-telnet
 
 ## nortel-baystack-telnet-mock
 - nortel/nortel-baystack-telnet-default-password
+
+## nortel-passport-telnet-mock
+- nortel-passport/nortel-passport-telnet-default-passwords
 
 ## nortel-webadmin-mock
 - nortel-web-management/default-credentials

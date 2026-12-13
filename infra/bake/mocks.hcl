@@ -401,6 +401,7 @@ group "default" {
     "crushftp-mock",
     "cruxcms-2717-mock",
     "cruxpa-mock",
+    "cs-whois-lookup-mock",
     "cslu-mock",
     "csnews-mock",
     "csp-mysql-user-manager-mock",
@@ -460,6 +461,7 @@ group "default" {
     "dhcart-mock",
     "didiwiki-mock",
     "digital-scribe-mock",
+    "digital-scribe-sqli-mock",
     "digital-watchdog-spectrum-mock",
     "direct-news-mock",
     "directory-listing-mock",
@@ -665,6 +667,7 @@ group "default" {
     "fibaro-home-center-mock",
     "fiberhome-15647-mock",
     "file-read-honeypot-mock",
+    "filemaker-pro-auth-mock",
     "finger-mock",
     "firebird-4330-mock",
     "fishcart-mock",
@@ -1350,6 +1353,7 @@ group "default" {
     "nortel-annex-telnet-mock",
     "nortel-bay-router-telnet-mock",
     "nortel-baystack-telnet-mock",
+    "nortel-passport-telnet-mock",
     "nortel-webadmin-mock",
     "nostromo-0751-mock",
     "nostromo-16278-mock",
@@ -6039,6 +6043,15 @@ target "cruxpa-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "cs-whois-lookup-mock" {
+  name       = "cs-whois-lookup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cs-whois-lookup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cs-whois-lookup-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "cslu-mock" {
   name       = "cslu-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6567,6 +6580,15 @@ target "digital-scribe-mock" {
   context    = "../docker/digital-scribe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/digital-scribe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "digital-scribe-sqli-mock" {
+  name       = "digital-scribe-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digital-scribe-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digital-scribe-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8403,6 +8425,15 @@ target "file-read-honeypot-mock" {
   context    = "../docker/file-read-honeypot-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/file-read-honeypot-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "filemaker-pro-auth-mock" {
+  name       = "filemaker-pro-auth-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/filemaker-pro-auth-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/filemaker-pro-auth-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14518,6 +14549,15 @@ target "nortel-baystack-telnet-mock" {
   context    = "../docker/nortel-baystack-telnet-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/nortel-baystack-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "nortel-passport-telnet-mock" {
+  name       = "nortel-passport-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-passport-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-passport-telnet-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
