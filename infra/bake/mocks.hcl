@@ -1180,6 +1180,7 @@ group "default" {
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
+    "joomla-com-some-controller-lfi-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contactformmaker-mock",
@@ -1980,6 +1981,7 @@ group "default" {
     "phpldapadmin-4427-mock",
     "phpldapadmin-mock",
     "phplinkadmin-mock",
+    "phplist-forward-mock",
     "phplistpro-mock",
     "phplive-mock",
     "phpmailer-10033-mock",
@@ -2063,6 +2065,7 @@ group "default" {
     "plantvisor-mock",
     "play-framework-mock",
     "playsms-mock",
+    "playsms-page-forgot-mock",
     "plesk-4878-mock",
     "plesk-help-servlet-mock",
     "plesk-relay-xxe-mock",
@@ -2167,6 +2170,7 @@ group "default" {
     "regresshion-mock",
     "remotenc-4202-mock",
     "reolink-ip-camera-default-credentials-mock",
+    "reos-jobs-lang-lfi-mock",
     "request-tracker-mock",
     "reservo-5705-mock",
     "resin-0281-mock",
@@ -2197,6 +2201,7 @@ group "default" {
     "ruby-webrick-mock",
     "ruckus-unleashed-mock",
     "rusersd-mock",
+    "s40-cms-xss-mock",
     "safenet-sas-owa-mock",
     "safenet-sentinel-mock",
     "sahana-mock",
@@ -2308,6 +2313,7 @@ group "default" {
     "sitecore-100004-mock",
     "sitecore-mock",
     "siteengine-mock",
+    "sitemagic-smtpl-traversal-mock",
     "siteminder-mock",
     "sitescope-1726-mock",
     "sitex-mock",
@@ -2483,6 +2489,7 @@ group "default" {
     "tecomat-foxtrot-mock",
     "teekai-2055-mock",
     "telaen-mock",
+    "tele-data-traversal-mock",
     "telepark-wiki-mock",
     "telerik-report-mock",
     "teles-voip-default-credentials-mock",
@@ -13613,6 +13620,15 @@ target "joomla-com-redirect-lfi-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-some-controller-lfi-mock" {
+  name       = "joomla-com-some-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-some-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-some-controller-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-videogallery-mock" {
   name       = "joomla-com-videogallery-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -20776,6 +20792,15 @@ target "phplinkadmin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "phplist-forward-mock" {
+  name       = "phplist-forward-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/phplist-forward-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/phplist-forward-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "phplistpro-mock" {
   name       = "phplistpro-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -21519,6 +21544,15 @@ target "playsms-mock" {
   context    = "../docker/playsms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/playsms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "playsms-page-forgot-mock" {
+  name       = "playsms-page-forgot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/playsms-page-forgot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/playsms-page-forgot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -22444,6 +22478,15 @@ target "reolink-ip-camera-default-credentials-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "reos-jobs-lang-lfi-mock" {
+  name       = "reos-jobs-lang-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/reos-jobs-lang-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/reos-jobs-lang-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "request-tracker-mock" {
   name       = "request-tracker-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -22710,6 +22753,15 @@ target "rusersd-mock" {
   context    = "../docker/rusersd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/rusersd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "s40-cms-xss-mock" {
+  name       = "s40-cms-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/s40-cms-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/s40-cms-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23701,6 +23753,15 @@ target "siteengine-mock" {
   context    = "../docker/siteengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/siteengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sitemagic-smtpl-traversal-mock" {
+  name       = "sitemagic-smtpl-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sitemagic-smtpl-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sitemagic-smtpl-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -25262,6 +25323,15 @@ target "telaen-mock" {
   context    = "../docker/telaen-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/telaen-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "tele-data-traversal-mock" {
+  name       = "tele-data-traversal-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/tele-data-traversal-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/tele-data-traversal-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

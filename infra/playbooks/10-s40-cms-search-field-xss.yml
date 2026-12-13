@@ -1,0 +1,10 @@
+---
+- name: "search-field-xss — S40 CMS search field reflected XSS"
+  hosts: s40_search_xss
+  gather_facts: false
+  vars:
+    cve_id: "search-field-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/s40-cms/search-field-xss.yaml"
+  roles:
+    - common_docker
