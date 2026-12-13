@@ -924,6 +924,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## celerbb-mock
 - celerbb/CVE-2009-0711
 
+## centreon-login-injection-mock
+- centreon/centreon-login-useralias-command-injection
+
 ## centreon-mock
 - centreon/CVE-2014-3828
 - centreon/CVE-2015-1560
