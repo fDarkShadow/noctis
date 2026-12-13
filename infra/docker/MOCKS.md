@@ -7077,6 +7077,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wikyblog-0754-mock
 - wikyblog/CVE-2010-0754
 
+## wili-cms-4475-mock
+- wili-cms/wili-cms-lfi-content-dir
+
 ## wimax-mt711x-mock
 - wimax-mt711x/wimax-mt711x-multi-wifi-cgi
 
