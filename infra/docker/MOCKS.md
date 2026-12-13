@@ -2382,6 +2382,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - eftp/CVE-2001-1109
 - eftp/CVE-2001-1112
 
+## egroupware-jscalendar-xss-mock
+- egroupware/egroupware-jscalendar-test-xss
+
 ## egroupware-mock
 - egroupware/CVE-2010-3313
 - egroupware/CVE-2010-3314

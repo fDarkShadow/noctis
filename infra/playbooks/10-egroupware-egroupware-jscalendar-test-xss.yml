@@ -1,0 +1,10 @@
+---
+- name: "egroupware-jscalendar-test-xss — EGroupware jscalendar test page XSS"
+  hosts: egroupware_jscalendar_xss
+  gather_facts: false
+  vars:
+    cve_id: "egroupware-jscalendar-test-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/egroupware/egroupware-jscalendar-test-xss.yaml"
+  roles:
+    - common_docker
