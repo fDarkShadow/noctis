@@ -2410,6 +2410,7 @@ group "default" {
     "tikiwiki-4454-mock",
     "tikiwiki-4551-mock",
     "tikiwiki-4602-mock",
+    "timelive-filedownload-mock",
     "timthumb-mock",
     "tinx-cms-mock",
     "tiny-http-server-mock",
@@ -24466,6 +24467,15 @@ target "tikiwiki-4602-mock" {
   context    = "../docker/tikiwiki-4602-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/tikiwiki-4602-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "timelive-filedownload-mock" {
+  name       = "timelive-filedownload-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/timelive-filedownload-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/timelive-filedownload-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
