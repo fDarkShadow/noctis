@@ -2458,6 +2458,7 @@ group "default" {
     "wordpress-sagepay-4549-mock",
     "wordpress-setup-config-mock",
     "wordpress-stageshow-mock",
+    "wordpress-store-locator-plus-mock",
     "wordpress-themes-xss-mock",
     "wordpress-twitter-feed-4825-mock",
     "wordpress-whois-5194-mock",
@@ -24622,6 +24623,15 @@ target "wordpress-stageshow-mock" {
   context    = "../docker/wordpress-stageshow-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-stageshow-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-store-locator-plus-mock" {
+  name       = "wordpress-store-locator-plus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-store-locator-plus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-store-locator-plus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

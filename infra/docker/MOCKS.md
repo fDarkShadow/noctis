@@ -7645,6 +7645,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-stageshow-mock
 - wordpress/CVE-2015-5461
 
+## wordpress-store-locator-plus-mock
+- wordpress/wordpress-store-locator-plus-downloadcsv-sqli
+
 ## wordpress-themes-xss-mock
 - wordpress/wp-themes-search-xss
 
