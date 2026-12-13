@@ -1,0 +1,10 @@
+---
+- name: "joomla-xshop-idd-sqli — Joomla com_x-shop idd parameter SQL injection"
+  hosts: xshop_sqli
+  gather_facts: false
+  vars:
+    cve_id: "joomla-xshop-idd-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/joomla-xshop/joomla-xshop-idd-sqli.yaml"
+  roles:
+    - common_docker
