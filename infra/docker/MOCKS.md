@@ -685,6 +685,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## brewthology-mock
 - brewthology/brewthology-beerxml-sqli
 
+## brickcom-camera-mock
+- brickcom/brickcom-default-credentials
+
 ## brother-1056-mock
 - brother/CVE-2015-1056
 
@@ -1376,6 +1379,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## digital-scribe-mock
 - digital-scribe/CVE-2005-2987
+
+## digital-watchdog-spectrum-mock
+- digital-watchdog-spectrum/spectrum-default-credentials
 
 ## direct-news-mock
 - direct-news/CVE-2010-1342
@@ -2240,6 +2246,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## geoserver-mock
 - geoserver/CVE-2024-36401
 
+## geovision-login-mock
+- geovision/geovision-default-credentials
+
 ## geovision-psia-4176-mock
 - geovision/geovision-ip-camera-psia-exposure
 
@@ -2413,6 +2422,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## hikvision-7921-mock
 - hikvision/CVE-2017-7921
+
+## hikvision-default-credentials-mock
+- hikvision/hikvision-default-credentials
 
 ## hisilicon-encoder-mock
 - hisilicon-encoder/CVE-2020-24219
@@ -2683,6 +2695,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## intelbras-wrn-mock
 - intelbras/CVE-2017-14942
+
+## intellio-visus-mock
+- intellio-visus/default-credentials
 
 ## interactive-story-mock
 - interactive-story/CVE-2001-0804
@@ -3356,6 +3371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mailreader-mock
 - mailreader/mailreader-configlanguage-traversal
 
+## mailspect-login-xss-mock
+- mailspect/mailspect-login-cgi-xss
+
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
 
@@ -3455,6 +3473,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
+
+## march-networks-visionweb-default-mock
+- march-networks/march-networks-visionweb-default-credentials
 
 ## mathopd-1050-mock
 - mathopd/CVE-2012-1050

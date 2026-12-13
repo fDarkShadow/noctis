@@ -218,6 +218,7 @@ group "default" {
     "breach-3587-mock",
     "brekeke-pbx-mock",
     "brewthology-mock",
+    "brickcom-camera-mock",
     "brother-1056-mock",
     "brother-debut-mock",
     "brother-mock",
@@ -442,6 +443,7 @@ group "default" {
     "dhcart-mock",
     "didiwiki-mock",
     "digital-scribe-mock",
+    "digital-watchdog-spectrum-mock",
     "direct-news-mock",
     "directory-listing-mock",
     "directory-manager-mock",
@@ -711,6 +713,7 @@ group "default" {
     "generic-http-dir-trav-mock",
     "genixcms-mock",
     "geoserver-mock",
+    "geovision-login-mock",
     "geovision-psia-4176-mock",
     "gestioip-mock",
     "getsimple-6621-mock",
@@ -768,6 +771,7 @@ group "default" {
     "hfs-mock",
     "hikvision-36260-mock",
     "hikvision-7921-mock",
+    "hikvision-default-credentials-mock",
     "hisilicon-encoder-mock",
     "hisilicon-telnet-mock",
     "home-assistant-mock",
@@ -855,6 +859,7 @@ group "default" {
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
     "intelbras-wrn-mock",
+    "intellio-visus-mock",
     "interactive-story-mock",
     "interscan-emanager-mock",
     "interscan-viruswall-mock",
@@ -1073,6 +1078,7 @@ group "default" {
     "mailenable-0389-mock",
     "mailgust-mock",
     "mailreader-mock",
+    "mailspect-login-xss-mock",
     "majordomo2-mock",
     "mako-server-examples-mock",
     "mambo-1203-mock",
@@ -1106,6 +1112,7 @@ group "default" {
     "mantisbt-3335-mock",
     "mantisbt-4350-mock",
     "mantisbt-mock",
+    "march-networks-visionweb-default-mock",
     "mathopd-1050-mock",
     "matt-wright-guestbook-mock",
     "maygion-mock",
@@ -4320,6 +4327,15 @@ target "brewthology-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "brickcom-camera-mock" {
+  name       = "brickcom-camera-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/brickcom-camera-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/brickcom-camera-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "brother-1056-mock" {
   name       = "brother-1056-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6325,6 +6341,15 @@ target "digital-scribe-mock" {
   context    = "../docker/digital-scribe-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/digital-scribe-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "digital-watchdog-spectrum-mock" {
+  name       = "digital-watchdog-spectrum-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/digital-watchdog-spectrum-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/digital-watchdog-spectrum-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8737,6 +8762,15 @@ target "geoserver-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "geovision-login-mock" {
+  name       = "geovision-login-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/geovision-login-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/geovision-login-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "geovision-psia-4176-mock" {
   name       = "geovision-psia-4176-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9243,6 +9277,15 @@ target "hikvision-7921-mock" {
   context    = "../docker/hikvision-7921-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/hikvision-7921-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "hikvision-default-credentials-mock" {
+  name       = "hikvision-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/hikvision-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/hikvision-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10019,6 +10062,15 @@ target "intelbras-wrn-mock" {
   context    = "../docker/intelbras-wrn-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/intelbras-wrn-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "intellio-visus-mock" {
+  name       = "intellio-visus-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intellio-visus-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intellio-visus-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -11965,6 +12017,15 @@ target "mailreader-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mailspect-login-xss-mock" {
+  name       = "mailspect-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailspect-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailspect-login-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "majordomo2-mock" {
   name       = "majordomo2-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12258,6 +12319,15 @@ target "mantisbt-mock" {
   context    = "../docker/mantisbt-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mantisbt-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "march-networks-visionweb-default-mock" {
+  name       = "march-networks-visionweb-default-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/march-networks-visionweb-default-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/march-networks-visionweb-default-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
