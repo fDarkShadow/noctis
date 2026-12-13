@@ -262,6 +262,7 @@ group "default" {
     "chipmunk-guestbook-mock",
     "chipmunk-pwngame-mock",
     "chyrp-2743-mock",
+    "chyrp-2744-mock",
     "chyrp-mock",
     "cis-manager-mock",
     "cisco-asa-3398-mock",
@@ -4648,6 +4649,15 @@ target "chyrp-2743-mock" {
   context    = "../docker/chyrp-2743-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/chyrp-2743-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "chyrp-2744-mock" {
+  name       = "chyrp-2744-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/chyrp-2744-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/chyrp-2744-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

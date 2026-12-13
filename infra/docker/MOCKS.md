@@ -823,6 +823,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## chyrp-2743-mock
 - chyrp/CVE-2011-2743
 
+## chyrp-2744-mock
+- chyrp/CVE-2011-2744
+
 ## chyrp-mock
 - chyrp/CVE-2011-2780
 
