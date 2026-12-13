@@ -2500,6 +2500,7 @@ group "default" {
     "wp-platinum-seo-5918-mock",
     "wp-proplayer-mock",
     "wp-recommend-7276-mock",
+    "wp-related-posts-exit-popup-mock",
     "wp-rss-feed-reader-0740-mock",
     "wp-safe-search-4518-mock",
     "wp-shop-styling-mock",
@@ -24981,6 +24982,15 @@ target "wp-recommend-7276-mock" {
   context    = "../docker/wp-recommend-7276-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wp-recommend-7276-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wp-related-posts-exit-popup-mock" {
+  name       = "wp-related-posts-exit-popup-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wp-related-posts-exit-popup-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wp-related-posts-exit-popup-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

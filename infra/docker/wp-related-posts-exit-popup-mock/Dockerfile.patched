@@ -1,0 +1,3 @@
+FROM noctis/py-mock-base:idest
+COPY server.py /app/server.py
+ENV RPEP_MODE=patched
