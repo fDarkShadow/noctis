@@ -1,0 +1,10 @@
+---
+- name: "openinferno-oiblogs-loadscripts-lfi — OpenInferno OI.Blogs loadScripts.php LFI"
+  hosts: oiblogs_loadscripts_lfi
+  gather_facts: false
+  vars:
+    cve_id: "openinferno-oiblogs-loadscripts-lfi"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/openinferno/openinferno-oiblogs-loadscripts-lfi.yaml"
+  roles:
+    - common_docker

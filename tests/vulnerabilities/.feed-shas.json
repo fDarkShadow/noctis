@@ -1815,6 +1815,7 @@
   "openengine/openengine-website-id-sqli.yaml": "9561adc87fd99186aeb80dd06276285441d4451097518b530a157c317a9cf9a9",
   "openfire/CVE-2018-11688.yaml": "ed627cd62325d5db748872141591d1ba319a18b88ab4d047a50dae2b0d18d09d",
   "openforum/CVE-2008-7066.yaml": "d83a317929e1ee3bb3f0c091051c20b0dbd34ce1a7f4dfb62772d2fedc861e9e",
+  "openinferno/openinferno-oiblogs-loadscripts-lfi.yaml": "ec9628ba4f5b7e9fa9e11b3efc5f6ab79ed3a98b29822e67e1a4c1dce40683fc",
   "openmairie-openannuaire/CVE-2010-1920.yaml": "ebad5560224065b06322ad9751f070c95b9241904ba97e37fa55eede4c39b17f",
   "openmairie-openannuaire/CVE-2010-1921.yaml": "1522da1bdbad4cfb940b1add6f59e39f1fd634f35976f29ef0532381d1a3730c",
   "openmairie-opencatalogue/CVE-2010-1999.yaml": "70e7f7d1f7bb3ce9af68641255f70c2e24a7d034d05b551af5b319d4dfd3fa81",
