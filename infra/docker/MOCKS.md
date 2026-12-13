@@ -2393,6 +2393,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
 
+## fujitsu-kvm-default-credentials-mock
+- fujitsu-kvm/default-credentials
+
 ## fusetalk-1594-mock
 - fusetalk/CVE-2004-1594
 
