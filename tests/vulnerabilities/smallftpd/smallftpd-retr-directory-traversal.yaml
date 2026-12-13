@@ -1,0 +1,103 @@
+# smallftpd RETR directory traversal (no CVE)
+#
+# smallftpd lets a logged-in FTP user read files outside its root: RETR ../../boot.ini is answered with
+# "150 Data connection ready." although the file is above the FTP root.
+#
+# Detection (QoD 75, non-intrusive: the file is requested but no data connection is opened), on the FTP service:
+#   1. The greeting must name smallftpd.
+#   2. An anonymous login must succeed (230) and RETR ../../boot.ini must be answered with "150 Data connection
+#      ready.".
+#   3. Control: in a second session RETR ../../<random name> must NOT be answered with 150, so a server that opens
+#      every transfer is not reported.
+# No file content is read.
+#
+# Ported from OpenVAS/Greenbone NASL 2010/gb_small_ftpd_server_dir_trav_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.801534); the NVT logs in with the scanner's FTP account, this feed with anonymous.
+uid: 6b2d8f15-e3a7-4c09-91d4-a5f0c7e83b62
+name: "smallftpd RETR directory traversal"
+description: |
+  smallftpd accepts a RETR command that climbs out of the FTP root, so a logged-in user can read files such as
+  boot.ini.
+
+  The check reads the FTP greeting, which must name smallftpd, logs in anonymously and sends RETR ../../boot.ini; the
+  server is reported when it answers "150 Data connection ready.". A second session asks for ../../ followed by a
+  random name, which must not be answered with 150. No data connection is opened and no file content is read.
+cves: []
+severity: medium
+category: file-read
+confidence_base: 0.30
+tags: [smallftpd, ftp, directory-traversal]
+services: [ftp]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://www.exploit-db.com/search?q=smallftpd"
+  # OpenVAS/Greenbone NASL 2010/gb_small_ftpd_server_dir_trav_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ tok: "nc" + rand_hex(6) }
+    store_as: g
+
+  - id: init-t1
+    action: set_var
+    var_name: t1
+    var_value: {banner: "", responses: []}
+
+  - id: init-t2
+    action: set_var
+    var_name: t2
+    var_value: {banner: "", responses: []}
+
+  - id: traversal
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    commands:
+      - "USER anonymous"
+      - "PASS noctis@example.com"
+      - "RETR ../../boot.ini"
+      - "QUIT"
+    store_as: t1
+
+  - id: control
+    action: tcp_dialogue
+    port: "{{port}}"
+    read_banner: true
+    timeout_secs: 10
+    condition: 'type_of(t1.banner) == "string" && ereg("smallftpd", t1.banner)'
+    commands:
+      - "USER anonymous"
+      - "PASS noctis@example.com"
+      - "RETR ../../{{g.tok}}"
+      - "QUIT"
+    store_as: t2
+
+  - id: check
+    action: script
+    code: |
+      let rb = if type_of(t1.banner) == "string" { t1.banner } else { "" };
+      let login = if t1.responses.len() > 1 { t1.responses[1] } else { "" };
+      let r1 = if t1.responses.len() > 2 { t1.responses[2] } else { "" };
+      let r2 = if t2.responses.len() > 2 { t2.responses[2] } else { "" };
+      let hit = ereg("smallftpd", rb) && ereg("^230", login) && stridx(r1, "150 Data connection ready.") >= 0;
+      #{ ok: hit && t2.responses.len() > 2 && stridx(r2, "150") < 0 }
+    store_as: res
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "smallftpd RETR directory traversal"
+        description: "smallftpd answered RETR ../../boot.ini with 150 Data connection ready., while a second session asking for a random name outside the FTP root did not get a 150."
+        remediation: "Upgrade smallftpd to a release that confines RETR to the FTP root, or replace it."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "RETR ../../boot.ini was answered with 150 Data connection ready. on port {{port}}; a random name outside the root was not (no file read)"
+      stop: true

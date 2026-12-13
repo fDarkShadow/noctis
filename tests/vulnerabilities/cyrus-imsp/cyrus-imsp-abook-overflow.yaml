@@ -1,0 +1,64 @@
+# Cyrus IMSP — abook_dbname buffer overflow, detected by the greeting version
+#
+# Cyrus IMSP releases up to 1.7 (before 1.7a) copy the abook_dbname value of a command into a fixed buffer, which
+# overflows and may allow code execution. The overflow is not triggered: only the greeting is read.
+#
+# Detection (QoD 70, read-only): connect to the IMSP port (406) and read the greeting line. The finding fires
+# when it reads "<text> Cyrus IMSP version <v> ready" with <v> in 0.x, 1.0 to 1.5, 1.6, 1.6a0 to 1.6a3 or 1.7,
+# as the source checks.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/cyrus_imsp_overflow.nasl (GPL-2.0-only).
+uid: 1e1bd75e-3ce3-4d96-9020-e790fc83c542
+name: "Cyrus IMSP abook_dbname buffer overflow"
+description: |
+  Cyrus IMSP versions up to 1.7 contain a buffer overflow in the handling of the abook_dbname value, which
+  can allow a remote user to execute code with the privileges of the IMSP daemon.
+
+  This check connects to the IMSP port and reads the greeting line without sending any command. It reports
+  the issue when the greeting announces a Cyrus IMSP version earlier than 1.7a. The finding is based on the
+  banner only. Nothing is written to the target.
+cves: []
+severity: high
+category: rce
+confidence_base: 0.30
+tags: [cyrus-imsp, buffer-overflow, version]
+services: [imsp]
+ports: [406]
+author: noctis
+version: "1.0.0"
+# Source: OpenVAS/Greenbone NASL pre2008/cyrus_imsp_overflow.nasl (GPL-2.0-only)
+
+steps:
+  - id: init-g
+    action: set_var
+    var_name: g
+    var_value: {connected: false, banner: ""}
+
+  - id: greeting
+    action: tcp_connect
+    port: "{{port}}"
+    timeout_secs: 5
+    store_as: g
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      let b = if g.connected && type_of(g.banner) == "string" { g.banner } else { "" };
+      let m = eregmatch(".* Cyrus IMSP version (0\\..*|1\\.[0-5]|1\\.6|1\\.6a[0-3]|1\\.7) ready", b);
+      #{ ok: m.len() >= 2, version: if m.len() >= 2 { m[1] } else { "" } }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Cyrus IMSP abook_dbname buffer overflow"
+        description: "The IMSP greeting announces a Cyrus IMSP version earlier than 1.7a, a release with a buffer overflow in the handling of the abook_dbname value that can allow code execution. Based on the banner only."
+        remediation: "Upgrade Cyrus IMSP to version 1.7a or later, or stop using the IMSP daemon."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "IMSP greeting announces Cyrus IMSP version {{v.version}}"
+      stop: true

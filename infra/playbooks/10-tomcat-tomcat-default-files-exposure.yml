@@ -1,0 +1,10 @@
+---
+- name: "tomcat-default-files-exposure — Apache Tomcat default files exposed"
+  hosts: tomcat_files
+  gather_facts: false
+  vars:
+    cve_id: "tomcat-default-files-exposure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/tomcat/tomcat-default-files-exposure.yaml"
+  roles:
+    - common_docker

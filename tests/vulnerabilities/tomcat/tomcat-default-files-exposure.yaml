@@ -1,0 +1,98 @@
+# Apache Tomcat default documentation and example files exposed (no CVE)
+#
+# A Tomcat install that keeps its sample web application and documentation answers pages such as
+# /examples/servlets/index.html or /examples/jsp/snp/snoop.jsp, which list servlet and JSP examples and echo
+# request details back. They give an attacker version and path information and some examples are known to be
+# abusable.
+#
+# Detection (QoD 70, read-only): GET each of /tomcat-docs/index.html, /examples/servlets/index.html,
+# /examples/servlet/SnoopServlet, /examples/jsp/snp/snoop.jsp and /examples/jsp/index.html and look for the
+# page-specific text pairs of the stock pages ("The Jakarta Project" + "Documentation Index", "Examples with
+# Code" + "Servlet API", "Snoop Servlet" + "Servlet Name", "JSP Request Method" + "Servlet path",
+# "Java Server Pages" + "session scoped beans"). Control: a random absent page must not carry any such pair, so
+# a server that answers every URL with one of them is not reported.
+#
+# Ported from OpenVAS/Greenbone NASL pre2008/tomcat_server_default_files.nasl (GPL-2.0-only);
+# improvement: an absent-page control.
+uid: bec7bb36-b1c2-4d1b-a367-72cffd8eebb6
+name: "Apache Tomcat default documentation and example files exposed"
+description: |
+  The Apache Tomcat servlet/JSP container still serves the default documentation and example applications,
+  which disclose version and path information and expose example servlets and JSPs.
+
+  This check requests the stock documentation index and the servlet and JSP example pages and reports the
+  server when a reply carries the page-specific text of one of them, while a request for a random absent page
+  carries none of it. Nothing is written to the target.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [tomcat, default-files, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: rnd
+    code: |
+      #{ name: "noctis" + rand_str(10) }
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/{{rnd.name}}.html"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: init-probe
+    action: set_var
+    var_name: probe
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["/tomcat-docs/index.html", "/examples/servlets/index.html", "/examples/servlet/SnoopServlet", "/examples/jsp/snp/snoop.jsp", "/examples/jsp/index.html"]
+      var: tc_url
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{tc_url}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: probe
+
+  - id: check
+    action: script
+    store_as: res
+    code: |
+      let pairs = [["The Jakarta Project", "Documentation Index"], ["Examples with Code", "Servlet API"], ["Snoop Servlet", "Servlet Name"], ["JSP Request Method", "Servlet path"], ["Java Server Pages", "session scoped beans"]];
+      let b = if type_of(probe.body) == "string" { probe.body } else { "" };
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      let hit = false;
+      let ctl_hit = false;
+      for p in pairs {
+        if stridx(b, p[0]) >= 0 && stridx(b, p[1]) >= 0 { hit = true; }
+        if stridx(c, p[0]) >= 0 && stridx(c, p[1]) >= 0 { ctl_hit = true; }
+      }
+      #{ ok: probe.status == 200 && ctl.status > 0 && hit && !ctl_hit }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Apache Tomcat default documentation and example files exposed"
+        description: "A stock Tomcat documentation or example page answered with its page-specific text, while a random absent page did not: the default files are still installed."
+        remediation: "Remove the docs and examples web applications from the Tomcat installation."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{tc_url}} returned a stock Tomcat default page"
+      stop: true

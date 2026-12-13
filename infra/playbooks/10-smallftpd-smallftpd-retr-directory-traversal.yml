@@ -1,0 +1,10 @@
+---
+- name: "smallftpd-retr-directory-traversal — smallftpd RETR directory traversal"
+  hosts: smallftpd_retr_traversal
+  gather_facts: false
+  vars:
+    cve_id: "smallftpd-retr-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/smallftpd/smallftpd-retr-directory-traversal.yaml"
+  roles:
+    - common_docker
