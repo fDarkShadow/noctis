@@ -1180,6 +1180,7 @@ group "default" {
     "joomla-com-car-mock",
     "joomla-com-img-controller-lfi-mock",
     "joomla-com-redirect-lfi-mock",
+    "joomla-com-some-controller-lfi-mock",
     "joomla-com-videogallery-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contactformmaker-mock",
@@ -13615,6 +13616,15 @@ target "joomla-com-redirect-lfi-mock" {
   context    = "../docker/joomla-com-redirect-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-com-redirect-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-com-some-controller-lfi-mock" {
+  name       = "joomla-com-some-controller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-some-controller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-some-controller-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
