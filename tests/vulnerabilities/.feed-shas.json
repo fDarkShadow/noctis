@@ -1910,6 +1910,7 @@
   "phpmyrealty/search-seed-sqli.yaml": "aa3a0f92c778bd91de081e4eb628d43fc753631fb486037586998965e09072a5",
   "phpmyrecipes/CVE-2014-9347.yaml": "6c5eb2d1e1e6e28f01494142bcd661c0dc65ce506b6380cb20203111bede0525",
   "phpmyrecipes/CVE-2014-9440.yaml": "d3ccbf3fb0f5c62251ef8772a2a422c02721101514874d25155da65e8ee19209",
+  "phpmyrecipes/phpmyrecipes-viewrecipe-rid-sqli.yaml": "9c87d998a689875377ea3944616a0f14174d80c785f01af87f9b90bd2d60365e",
   "phpmyspace/CVE-2010-0377.yaml": "504f9da4e36eaf9edd637a74e810b4c417fb4f9d5741a6f704fc59256626ef00",
   "phpmyvisites/CVE-2009-4763.yaml": "7bdc259ed6b8b7ce53954cd44cd78becaece0bef92acadd1ba7eaac2400b59ac",
   "phpnagios/CVE-2009-4626.yaml": "562fdaf6bed3703b8fbaefb259218a8cff6d26f8cf634f5b48c6ee80d1b618e3",
