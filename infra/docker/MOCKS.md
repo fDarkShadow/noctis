@@ -2604,6 +2604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
 
+## innoedit-mock
+- innoedit/innoedit-cgi-command-execution
+
 ## instantforum-9468-mock
 - instantforum/CVE-2014-9468
 
@@ -3574,6 +3577,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mobotix-webcam-mock
 - mobotix/mobotix-webcam-default-credentials
 
+## mod-rootme-mock
+- apache-httpd/mod-rootme-backdoor
+
 ## modula-9003-mock
 - wordpress/CVE-2020-9003
 
@@ -4455,6 +4461,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## papercut-mock
 - papercut/CVE-2023-27351
+
+## parasite-mothership-mock
+- parasite-mothership/parasite-mothership-backdoor
 
 ## particle-wiki-mock
 - particle-wiki/CVE-2006-2861
@@ -7255,6 +7264,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zte-zxv10-mock
 - zte-zxv10/CVE-2014-0329
+
+## zycoo-system-cmd-mock
+- zycoo-ip-phone-system/zycoo-ip-phone-system-rce
 
 ## zyxel-28770-mock
 - zyxel/zyxel-export-log-file-read

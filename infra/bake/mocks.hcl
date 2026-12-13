@@ -829,6 +829,7 @@ group "default" {
     "infusionsoft-gravityforms-mock",
     "ingreslock-mock",
     "ingress-nginx-mock",
+    "innoedit-mock",
     "instantforum-9468-mock",
     "intel-amt-5689-mock",
     "intelbras-ncloud-mock",
@@ -1146,6 +1147,7 @@ group "default" {
     "mnogosearch-mock",
     "mobileiron-mock",
     "mobotix-webcam-mock",
+    "mod-rootme-mock",
     "modula-9003-mock",
     "modx-4883-mock",
     "modx-8992-mock",
@@ -1429,6 +1431,7 @@ group "default" {
     "panos-ztp-mock",
     "papercut-27350-mock",
     "papercut-mock",
+    "parasite-mothership-mock",
     "particle-wiki-mock",
     "passwiki-mock",
     "password-protect-mock",
@@ -2327,6 +2330,7 @@ group "default" {
     "zte-zxr10-telnet-mock",
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
+    "zycoo-system-cmd-mock",
     "zyxel-28770-mock",
     "zyxel-30525-mock",
     "zyxel-4093-mock",
@@ -9740,6 +9744,15 @@ target "ingress-nginx-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "innoedit-mock" {
+  name       = "innoedit-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/innoedit-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/innoedit-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "instantforum-9468-mock" {
   name       = "instantforum-9468-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12569,6 +12582,15 @@ target "mobotix-webcam-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "mod-rootme-mock" {
+  name       = "mod-rootme-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mod-rootme-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mod-rootme-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "modula-9003-mock" {
   name       = "modula-9003-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -15097,6 +15119,15 @@ target "papercut-mock" {
   context    = "../docker/papercut-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/papercut-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "parasite-mothership-mock" {
+  name       = "parasite-mothership-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/parasite-mothership-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/parasite-mothership-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -23128,6 +23159,15 @@ target "zte-zxv10-mock" {
   context    = "../docker/zte-zxv10-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zte-zxv10-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zycoo-system-cmd-mock" {
+  name       = "zycoo-system-cmd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zycoo-system-cmd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zycoo-system-cmd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
