@@ -1,0 +1,10 @@
+---
+- name: "dotProject gantt.php local file inclusion"
+  hosts: dotproject_gantt_lfi
+  gather_facts: false
+  vars:
+    cve_id: "dotproject-gantt-local-file-include"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dotproject/dotproject-gantt-local-file-include.yaml"
+  roles:
+    - common_docker

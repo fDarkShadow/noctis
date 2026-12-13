@@ -1,0 +1,10 @@
+---
+- name: "horde-webmail-go-open-redirect — Horde Webmail util/go.php open redirect"
+  hosts: horde_go_redirect
+  gather_facts: false
+  vars:
+    cve_id: "horde-webmail-go-open-redirect"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/horde/horde-webmail-go-open-redirect.yaml"
+  roles:
+    - common_docker
