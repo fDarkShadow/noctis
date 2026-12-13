@@ -7458,6 +7458,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wordpress-photocrati-100016-mock
 - wordpress/CVE-2014-100016
 
+## wordpress-php-speedy-mock
+- wordpress/wordpress-php-speedy-admin-container-rce
+
 ## wordpress-pma-mod-mock
 - wordpress/CVE-2012-5469
 

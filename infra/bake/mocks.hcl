@@ -2396,6 +2396,7 @@ group "default" {
     "wordpress-jsmultihotel-mock",
     "wordpress-nospampti-mock",
     "wordpress-photocrati-100016-mock",
+    "wordpress-php-speedy-mock",
     "wordpress-pma-mod-mock",
     "wordpress-rb-agency-mock",
     "wordpress-register-plus-4402-mock",
@@ -23994,6 +23995,15 @@ target "wordpress-photocrati-100016-mock" {
   context    = "../docker/wordpress-photocrati-100016-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/wordpress-photocrati-100016-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "wordpress-php-speedy-mock" {
+  name       = "wordpress-php-speedy-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/wordpress-php-speedy-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/wordpress-php-speedy-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
