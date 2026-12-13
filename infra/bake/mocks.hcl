@@ -227,6 +227,7 @@ group "default" {
     "basilic-diff-mock",
     "basilix-mock",
     "basler-ip-camera-mock",
+    "batavi-mock",
     "bblog-mock",
     "beanshell-http-mock",
     "beanshell-server-mock",
@@ -434,6 +435,7 @@ group "default" {
     "coldfusion-3960-mock",
     "coldfusion-48282-mock",
     "coldfusion-authbypass-mock",
+    "coldfusion-formatjdbcurl-mock",
     "coldfusion-mock",
     "coldusergroup-mock",
     "collabnet-svn-edge-mock",
@@ -471,6 +473,7 @@ group "default" {
     "couchdb-erlang-mock",
     "couchdb-mock",
     "count-per-day-3434-mock",
+    "count-per-day-download-lfi-mock",
     "coursems-download-mock",
     "cp-creator-mock",
     "cpanel-whm-mock",
@@ -503,6 +506,7 @@ group "default" {
     "cubecart-salecat-xss-mock",
     "cucm-3315-mock",
     "cucm-mock",
+    "cultbooking-lang-lfi-mock",
     "cuppa-cms-mock",
     "cups-1748-mock",
     "cups-2856-mock",
@@ -639,6 +643,7 @@ group "default" {
     "dokuwiki-2129-mock",
     "dokuwiki-3727-mock",
     "dokuwiki-debian-default-admin-mock",
+    "dolibarr-document-xss-mock",
     "dolibarr-mock",
     "dolibarr-sall-sqli-mock",
     "dolphin-44620-mock",
@@ -681,6 +686,7 @@ group "default" {
     "drupal-sqli-mock",
     "ds3-authserver-mock",
     "dsx-communication-mock",
+    "dynmedia-downloadfile-mock",
     "dynpage-load-mock",
     "e-vision-cms-mock",
     "e-xoopport-mock",
@@ -784,6 +790,7 @@ group "default" {
     "eyesofnetwork-mock",
     "ez-blog-mock",
     "ezcontents-mock",
+    "ezcourses-admin-mock",
     "ezpublish-mock",
     "f-secure-gatekeeper-0453-mock",
     "f-secure-policy-manager-1102-mock",
@@ -1043,6 +1050,7 @@ group "default" {
     "icingaweb2-mock",
     "idealbb-mock",
     "ident-bot-4207-mock",
+    "idoit-lang-mock",
     "ignition-comment-blog-lfi-mock",
     "ignition-mock",
     "ignition-page-mock",
@@ -1189,6 +1197,7 @@ group "default" {
     "joomla-j2store-mock",
     "joomla-jclassifieds-1477-mock",
     "joomla-jclassifieds-mock",
+    "joomla-jek2-submit-lfi-mock",
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
     "joomla-jobprofile-mock",
@@ -1350,6 +1359,7 @@ group "default" {
     "logrhythm-netmon-mock",
     "logrover-mock",
     "logsign-mock",
+    "lokomedia-downlot-mock",
     "lotus-domino-0009-mock",
     "lotus-domino-1567-mock",
     "lotus-domino-3015-mock",
@@ -1812,6 +1822,7 @@ group "default" {
     "oracle-web-listener-mock",
     "orange-livebox-default-mock",
     "orange-livebox-mock",
+    "orangehrm-plugincontroller-lfi-mock",
     "orbis-cms-mock",
     "orientdb-default-creds-mock",
     "orion-4493-mock",
@@ -5051,6 +5062,15 @@ target "basler-ip-camera-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "batavi-mock" {
+  name       = "batavi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/batavi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/batavi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "bblog-mock" {
   name       = "bblog-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -6906,6 +6926,15 @@ target "coldfusion-authbypass-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "coldfusion-formatjdbcurl-mock" {
+  name       = "coldfusion-formatjdbcurl-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/coldfusion-formatjdbcurl-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/coldfusion-formatjdbcurl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "coldfusion-mock" {
   name       = "coldfusion-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7236,6 +7265,15 @@ target "count-per-day-3434-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "count-per-day-download-lfi-mock" {
+  name       = "count-per-day-download-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/count-per-day-download-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/count-per-day-download-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "coursems-download-mock" {
   name       = "coursems-download-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -7521,6 +7559,15 @@ target "cucm-mock" {
   context    = "../docker/cucm-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/cucm-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "cultbooking-lang-lfi-mock" {
+  name       = "cultbooking-lang-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/cultbooking-lang-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/cultbooking-lang-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8744,6 +8791,15 @@ target "dokuwiki-debian-default-admin-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "dolibarr-document-xss-mock" {
+  name       = "dolibarr-document-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dolibarr-document-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dolibarr-document-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "dolibarr-mock" {
   name       = "dolibarr-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9116,6 +9172,15 @@ target "dsx-communication-mock" {
   context    = "../docker/dsx-communication-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dsx-communication-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dynmedia-downloadfile-mock" {
+  name       = "dynmedia-downloadfile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dynmedia-downloadfile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dynmedia-downloadfile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -10040,6 +10105,15 @@ target "ezcontents-mock" {
   context    = "../docker/ezcontents-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ezcontents-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ezcourses-admin-mock" {
+  name       = "ezcourses-admin-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ezcourses-admin-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ezcourses-admin-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -12364,6 +12438,15 @@ target "ident-bot-4207-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "idoit-lang-mock" {
+  name       = "idoit-lang-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/idoit-lang-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/idoit-lang-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ignition-comment-blog-lfi-mock" {
   name       = "ignition-comment-blog-lfi-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -13660,6 +13743,15 @@ target "joomla-jclassifieds-mock" {
   context    = "../docker/joomla-jclassifieds-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jclassifieds-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jek2-submit-lfi-mock" {
+  name       = "joomla-jek2-submit-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jek2-submit-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jek2-submit-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15100,6 +15192,15 @@ target "logsign-mock" {
   context    = "../docker/logsign-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/logsign-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "lokomedia-downlot-mock" {
+  name       = "lokomedia-downlot-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/lokomedia-downlot-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/lokomedia-downlot-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -19237,6 +19338,15 @@ target "orange-livebox-mock" {
   context    = "../docker/orange-livebox-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/orange-livebox-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "orangehrm-plugincontroller-lfi-mock" {
+  name       = "orangehrm-plugincontroller-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/orangehrm-plugincontroller-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/orangehrm-plugincontroller-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

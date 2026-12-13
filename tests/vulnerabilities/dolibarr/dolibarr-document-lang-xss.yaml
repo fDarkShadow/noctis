@@ -1,0 +1,101 @@
+# Dolibarr <= 3.0.0 reflected cross-site scripting in document.php (lang parameter) (no CVE)
+#
+# document.php of Dolibarr ERP/CRM up to 3.0.0 prints the "lang" parameter back into the page without encoding it.
+#
+# Detection (read-only, QoD 75): GET <dir>/document.php?lang="><script>noctis<random></script> must answer 200, name
+# Dolibarr in the page and carry the script tag back verbatim, unencoded. Control: the same payload sent to a random
+# absent page of the same folder must not come back as a script tag, which rules out echo servers. The script is inert (it
+# holds only a random token); the usual install folders (/, /dolibarr, /htdocs, /dolibarr/htdocs) are tried.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_dolibarr_47542.nasl (GPL-2.0-only).
+# Improvement over the NVT: an inert random marker instead of alert(), the absent-page control, and the
+# Dolibarr fingerprint on the page itself.
+uid: a47c2e19-5d38-4b60-9f13-e08b6d2a7c51
+name: "Dolibarr document.php lang parameter reflected cross-site scripting"
+description: |
+  Detects a Dolibarr ERP/CRM whose document.php prints the lang parameter back into the page without encoding it,
+  which allows cross-site scripting (fixed after version 3.0.0).
+
+  The check requests document.php in the usual install folders with a lang value that carries a script tag holding a
+  random token. A finding is reported when the server answers 200, the page names Dolibarr and the tag comes back
+  unencoded; the same payload sent to a random absent page must not come back as a script tag. The script is inert and
+  nothing is written to the target.
+cves: []
+cvss: 5.0
+severity: medium
+category: xss
+confidence_base: 0.30
+tags: [dolibarr, xss, reflected]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    store_as: q
+    code: |
+      #{ tok: "noctis" + rand_hex(6) }
+
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/dolibarr", "/htdocs", "/dolibarr/htdocs"]
+
+  - id: init-probe
+    action: set_var
+    var_name: prb
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/document.php?lang=%22%3E%3Cscript%3E{{q.tok}}%3C/script%3E"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: prb
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{q.tok}}.php?lang=%22%3E%3Cscript%3E{{q.tok}}%3C/script%3E"
+    condition: "prb.status == 200"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let pb = if type_of(prb.body) == "string" { prb.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      prb.status == 200 && ctl.status > 0 && ereg("(?i)dolibarr", pb)
+        && pb.contains("\"><script>" + q.tok + "</script>") && !cb.contains("<script>" + q.tok)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "Dolibarr document.php reflected cross-site scripting"
+        description: "document.php?lang= on port {{port}} (folder '{{dir}}') returned the lang value inside a script tag unencoded, while the same payload sent to an absent page did not come back: the page reflects its lang parameter without encoding."
+        remediation: "Update Dolibarr to a release newer than 3.0.0."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/document.php?lang= with an inert script tag returned it unencoded on port {{port}}; an absent page did not reflect it"
+      stop: true

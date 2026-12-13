@@ -1,0 +1,10 @@
+---
+- name: "dolibarr-document-lang-xss — Dolibarr document.php lang reflected XSS"
+  hosts: dolibarr_docxss
+  gather_facts: false
+  vars:
+    cve_id: "dolibarr-document-lang-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/dolibarr/dolibarr-document-lang-xss.yaml"
+  roles:
+    - common_docker

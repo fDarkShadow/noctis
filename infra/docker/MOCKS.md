@@ -713,6 +713,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## basler-ip-camera-mock
 - basler-ip-camera/default-credentials
 
+## batavi-mock
+- batavi/batavi-info-module-lfi
+
 ## bblog-mock
 - bblog/CVE-2004-1570
 
@@ -1349,6 +1352,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coldfusion-authbypass-mock
 - coldfusion/CVE-2013-0632
 
+## coldfusion-formatjdbcurl-mock
+- coldfusion/coldfusion-formatjdbcurl-path-disclosure
+
 ## coldfusion-mock
 - coldfusion/CVE-2024-20767
 
@@ -1462,6 +1468,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## count-per-day-3434-mock
 - wordpress/CVE-2012-3434
 
+## count-per-day-download-lfi-mock
+- wordpress-count-per-day/count-per-day-download-lfi
+
 ## coursems-download-mock
 - coursems/coursems-download-file-path-traversal
 
@@ -1558,6 +1567,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## cucm-mock
 - cucm/CVE-2026-20230
+
+## cultbooking-lang-lfi-mock
+- cultbooking/cultbooking-lang-lfi
 
 ## cuppa-cms-mock
 - cuppa-cms/cuppa-cms-alertconfigfield-file-inclusion
@@ -1973,6 +1985,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## dokuwiki-debian-default-admin-mock
 - dokuwiki/dokuwiki-debian-default-admin
 
+## dolibarr-document-xss-mock
+- dolibarr/dolibarr-document-lang-xss
+
 ## dolibarr-mock
 - dolibarr/CVE-2011-4814
 - dolibarr/dolibarr-404-mult-vuln
@@ -2099,6 +2114,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dsx-communication-mock
 - dsx/dsx-communication-device-default-credentials
+
+## dynmedia-downloadfile-mock
+- dynmedia/dynmedia-pro-downloadfile-local-file-disclosure
 
 ## dynpage-load-mock
 - dynpage/dynpage-dynpage-load-local-file-disclosure
@@ -2418,6 +2436,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ezcontents-mock
 - ezcontents/CVE-2004-0070
+
+## ezcourses-admin-mock
+- ezcourses/ezcourses-admin-profile-auth-bypass
 
 ## ezpublish-mock
 - ezpublish/CVE-2003-0310
@@ -3253,6 +3274,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ident-bot-4207-mock
 - ident-bot/ident-bot-random-userid
 
+## idoit-lang-mock
+- idoit/idoit-lang-lfi
+
 ## ignition-comment-blog-lfi-mock
 - ignition/ignition-comment-blog-lfi
 
@@ -3703,6 +3727,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-jclassifieds-mock
 - joomla/CVE-2015-1478
+
+## joomla-jek2-submit-lfi-mock
+- joomla/jek2-story-submit-lfi
 
 ## joomla-jevents-mock
 - joomla/jevents-year-sqli
@@ -4191,6 +4218,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## logsign-mock
 - logsign/logsign-log-browser-command-injection
+
+## lokomedia-downlot-mock
+- lokomedia/lokomedia-downlot-file-download
 
 ## lotus-domino-0009-mock
 - lotus-domino/CVE-2001-0009
@@ -5613,6 +5643,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## orange-livebox-mock
 - orange-livebox/CVE-2018-20377
+
+## orangehrm-plugincontroller-lfi-mock
+- orangehrm/plugincontroller-path-lfi
 
 ## orbis-cms-mock
 - orbis-cms/CVE-2010-2669

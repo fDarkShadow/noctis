@@ -1,0 +1,69 @@
+# Adobe ColdFusion 9 and earlier — CFIDE/adminapi/_datasource/formatjdbcurl.cfm path disclosure
+#
+# The administrator API sample page /CFIDE/adminapi/_datasource/formatjdbcurl.cfm fails when it is requested
+# directly, and its error page names the file it failed in, which discloses the install path of the server.
+#
+# Detection (benign, read-only): GET /CFIDE/adminapi/_datasource/formatjdbcurl.cfm must answer with the ColdFusion
+# text "Unable to display error's location in a CFML template." and an absolute Windows path ending in
+# wwwroot\CFIDE\adminapi\_datasource\formatjdbcurl.cfm. QoD 75 (response analysis).
+#
+# Source: Greenbone/OpenVAS NASL 2011/adobe/gb_coldfusion_multiple_path_disc_vuln.nasl
+# (OID 1.3.6.1.4.1.25623.1.0.902586, GPL-2.0-only). No CVE is assigned to this issue. Difference: the NASL accepts
+# the path fragment anywhere in the page; this feed requires a drive-letter path.
+uid: efda1dd0-0dcf-4d22-a1a7-0f398bb32227
+name: "Adobe ColdFusion formatjdbcurl.cfm path disclosure"
+description: |
+  The sample page /CFIDE/adminapi/_datasource/formatjdbcurl.cfm of Adobe ColdFusion 9 and earlier returns an error
+  page when it is requested without parameters. The check requests it and reports the flaw when the reply carries
+  the ColdFusion text "Unable to display error's location in a CFML template." together with an absolute
+  drive-letter path that ends in wwwroot\CFIDE\adminapi\_datasource\formatjdbcurl.cfm, which discloses the install
+  directory. Only an error message is read; nothing is changed on the server.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [coldfusion, adobe, information-disclosure, path-disclosure]
+services: [http, https]
+ports: [8500]
+author: noctis
+version: "1.0.0"
+# Greenbone/OpenVAS NASL: 2011/adobe/gb_coldfusion_multiple_path_disc_vuln.nasl
+
+steps:
+  - id: init-probe
+    action: set_var
+    var_name: probe_r
+    var_value: {status: 0, body: ""}
+
+  - id: probe
+    action: http_request
+    method: GET
+    path: "/CFIDE/adminapi/_datasource/formatjdbcurl.cfm"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: probe_r
+
+  - id: leak
+    action: script
+    code: |
+      if type_of(probe_r.body) != "string" { return ""; }
+      if !probe_r.body.contains("Unable to display error's location in a CFML template.") { return ""; }
+      let m = eregmatch("([A-Za-z]:\\\\[^\r\n<\"]*\\\\wwwroot\\\\CFIDE\\\\adminapi\\\\_datasource\\\\formatjdbcurl\\.cfm)", probe_r.body);
+      if m.len() > 1 { m[1] } else { "" }
+    store_as: path
+
+  - id: report
+    action: match
+    source: path
+    pattern: "formatjdbcurl\\.cfm$"
+    on_match:
+      finding:
+        title: "Adobe ColdFusion formatjdbcurl.cfm path disclosure"
+        description: "Requesting /CFIDE/adminapi/_datasource/formatjdbcurl.cfm returned a ColdFusion error page that discloses the absolute install path of the file on the server."
+        remediation: "Remove or block the CFIDE sample and administrator API pages, disable verbose error pages, and apply the vendor patches for ColdFusion."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET /CFIDE/adminapi/_datasource/formatjdbcurl.cfm disclosed the file path: {{path}}"
+      stop: true
