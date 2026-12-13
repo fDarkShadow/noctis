@@ -2804,6 +2804,7 @@
   "sony/network-camera-default-credentials.yaml": "7fc5129977b210dd3b15633e4bb3f80d1888c1a14840179fa019ca24b049600a",
   "sophos-utm/CVE-2016-2046.yaml": "c9e8a54f80c76e24eb9a6a4e163be43e794bbde763cec80d5da76f0dbbaa1dc9",
   "sophos-utm/CVE-2020-25223.yaml": "0a8ed7147b7d125ac276eaa47804d26cd89c0723d183845e81aed85a8a062e74",
+  "sophos-utm/sophos-utm-blocked-page-url-xss.yaml": "4c0e701d137af08e079197c4b6e97bc241dd994711ec2da280bcb85ffa605b48",
   "sophos-web-appliance/CVE-2013-2641.yaml": "d9f516d41fa15f92f0aa9822b2922f83299a8231bd38026d0a6198dbdfc5f7bd",
   "sophos-web-appliance/CVE-2013-4983.yaml": "aac756bbb8535a220b098ee90e890a974dfbee69dcb7a29621a2714def23c576",
   "sourcebans/xajax-refreshserver-sqli.yaml": "e486932116ea5e363ba420d0b947bc472a05d8370480edbad6757e276c35fc2d",

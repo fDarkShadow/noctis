@@ -2609,6 +2609,7 @@ group "default" {
     "sony-network-camera-default-credentials-mock",
     "sophos-utm-2046-mock",
     "sophos-utm-25223-mock",
+    "sophos-utm-blocked-xss-mock",
     "sophos-web-appliance-mock",
     "sourcebans-xajax-mock",
     "sourcefire-report-cgi-lfi-mock",
@@ -26757,6 +26758,15 @@ target "sophos-utm-25223-mock" {
   context    = "../docker/sophos-utm-25223-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/sophos-utm-25223-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "sophos-utm-blocked-xss-mock" {
+  name       = "sophos-utm-blocked-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/sophos-utm-blocked-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/sophos-utm-blocked-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

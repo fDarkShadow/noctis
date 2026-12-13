@@ -1,0 +1,10 @@
+---
+- name: "sophos-utm-blocked-page-url-xss — Sophos UTM blocked-request page URL parameter reflected XSS"
+  hosts: sophos_utm_xss
+  gather_facts: false
+  vars:
+    cve_id: "sophos-utm-blocked-page-url-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sophos-utm/sophos-utm-blocked-page-url-xss.yaml"
+  roles:
+    - common_docker
