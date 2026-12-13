@@ -1,0 +1,10 @@
+---
+- name: "wordpress-inline-gallery-browser-do-xss — Inline Gallery do XSS"
+  hosts: wordpress_inline_gallery_browser_do_xss
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-inline-gallery-browser-do-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-inline-gallery/wordpress-inline-gallery-browser-do-xss.yaml"
+  roles:
+    - common_docker
