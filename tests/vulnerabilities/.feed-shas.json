@@ -2551,6 +2551,7 @@
   "smtp-starttls/smtp-starttls-plaintext-injection.yaml": "43a4e031ba617608c59248c1b6a6e4f67d0e02f0afe358440b37cb16b8e05687",
   "snapstream-pvs/CVE-2001-1108.yaml": "bc9778fcedf618edafe0368e2f1fce95102cb451bff7a525f0231e5f0e0a4710",
   "snipe-gallery/CVE-2010-2126.yaml": "3c84cc2bf1ab55c3a1a2b373e9bd78e62542a74072c97070122d44f6ae76c2c3",
+  "snipsnap/search-query-xss.yaml": "29956fea29340e3caf0a153dbc445abaab65d2c032dffe021d573347c241dc78",
   "snitz-forums/CVE-2003-0286.yaml": "0278f2e4bf7b4efd8613891d8cf0939475cb627b2b9cb10f19e49dac808fc1bd",
   "snitz-forums/CVE-2009-4554.yaml": "13a9c5e1cfe43645a28c7d1aa2bab8cebaa50e1d1ee34034aff0b591673028d8",
   "snitz-forums/CVE-2010-4826.yaml": "ca5e2306b3a9f3dca721494aa35df8defbf221ad64749c265ab4fb95f2c11f50",
