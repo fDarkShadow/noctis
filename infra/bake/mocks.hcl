@@ -2904,6 +2904,7 @@ group "default" {
     "xampp-webdav-mock",
     "xataface-48552-mock",
     "xataface-dataface-lfi-mock",
+    "xboard-view-post-lfi-mock",
     "xcart-5455-mock",
     "xceedium-xsuite-mock",
     "xclassified-mock",
@@ -28982,6 +28983,15 @@ target "xataface-dataface-lfi-mock" {
   context    = "../docker/xataface-dataface-lfi-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/xataface-dataface-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "xboard-view-post-lfi-mock" {
+  name       = "xboard-view-post-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/xboard-view-post-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/xboard-view-post-lfi-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
