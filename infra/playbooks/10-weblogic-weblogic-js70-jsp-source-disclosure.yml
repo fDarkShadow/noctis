@@ -1,0 +1,10 @@
+---
+- name: "weblogic-js70-jsp-source-disclosure — WebLogic .js%70 JSP source disclosure"
+  hosts: weblogic_js70_jsp_source_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "weblogic-js70-jsp-source-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/weblogic/weblogic-js70-jsp-source-disclosure.yaml"
+  roles:
+    - common_docker

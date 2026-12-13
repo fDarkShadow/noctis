@@ -1,0 +1,10 @@
+---
+- name: "web-inf-lowdot-webxml-disclosure — WEB-INf. web.xml disclosure"
+  hosts: web_inf_lowdot_webxml_disclosure
+  gather_facts: false
+  vars:
+    cve_id: "web-inf-lowdot-webxml-disclosure"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/general/web-inf-lowdot-webxml-disclosure.yaml"
+  roles:
+    - common_docker

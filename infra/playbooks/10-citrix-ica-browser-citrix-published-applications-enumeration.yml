@@ -1,0 +1,10 @@
+---
+- name: "citrix-published-applications-enumeration — Citrix published applications enumeration over UDP"
+  hosts: citrix_published_applications_enumeration
+  gather_facts: false
+  vars:
+    cve_id: "citrix-published-applications-enumeration"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/citrix-ica-browser/citrix-published-applications-enumeration.yaml"
+  roles:
+    - common_docker

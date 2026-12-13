@@ -1,0 +1,121 @@
+# Horde / IMP — test.php page left in place (phpinfo plus Horde/IMP version)
+#
+# Horde and IMP ship a test.php script that prints the PHP configuration (phpinfo) together with the Horde or IMP
+# version. Left reachable, it discloses the full server configuration to anyone.
+#
+# Detection (QoD 70, non-intrusive: read-only GET requests). For each of the web root, /imp, /horde and /horde/imp:
+#   1. Control: GET {dir}/<random>.php must NOT look like the test page, so a server that answers every path with it is
+#      discarded; an unanswered control skips the directory.
+#   2. GET {dir}/test.php and {dir}/test.php3 must carry "PHP Version" and "Horde Version" or "IMP Version". Only the
+#      fact is reported, none of the configuration is copied into the finding.
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/horde_test_disclosure.nasl (GPL-2.0-only).
+# Differences from the NVT: the NVT tests the location of a detected Horde installation; this feed tests a fixed list of
+# common locations. Improvement: the random-path control.
+uid: a6c39077-db20-4b49-8af1-4f870b50a5fa
+name: "Horde / IMP test.php information disclosure"
+description: |
+  Detects a Horde or IMP installation whose test.php page is reachable.
+
+  For the web root and the /imp, /horde and /horde/imp directories, the test requests a random .php page as a control,
+  then requests test.php and test.php3. The finding is reported when one of them shows the "PHP Version" banner of
+  phpinfo together with a "Horde Version" or "IMP Version" line and the control does not. No configuration value is
+  recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [horde, imp, information-disclosure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "OpenVAS/Greenbone NASL pre2008/horde_test_disclosure.nasl (GPL-2.0-only)"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ w: "noctis" + rand_hex(8) }
+    store_as: g
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      var: dir
+      over: ["", "/imp", "/horde", "/horde/imp"]
+
+  - id: init-t1
+    action: set_var
+    var_name: t1
+    var_value: {status: 0, body: ""}
+
+  - id: init-t2
+    action: set_var
+    var_name: t2
+    var_value: {status: 0, body: ""}
+
+  - id: init-res
+    action: set_var
+    var_name: res
+    var_value: {ok: false}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/{{g.w}}.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: probe-php
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/test.php"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: t1
+
+  - id: probe-php3
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/test.php3"
+    condition: "ctl.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: t2
+
+  - id: check
+    action: script
+    store_as: res
+    condition: "ctl.status > 0"
+    code: |
+      let has = |r| {
+        let b = if type_of(r.body) == "string" { r.body } else { "" };
+        ereg("PHP Version", b) && (ereg("Horde Version", b) || ereg("IMP Version", b))
+      };
+      #{ ok: (has.call(t1) || has.call(t2)) && !has.call(ctl) }
+
+  - id: report
+    action: match
+    source: res.ok
+    pattern: "^true$"
+    condition: "res.ok"
+    on_match:
+      finding:
+        title: "Horde / IMP test.php information disclosure"
+        description: "{{dir}}/test.php (or test.php3) is reachable and shows the PHP configuration together with the Horde or IMP version, while a random .php page did not."
+        remediation: "Delete test.php from the Horde and IMP directories, or deny web access to it."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{dir}}/test.php (or test.php3) on port {{port}} returned the phpinfo banner with a Horde or IMP version line; a random .php page did not"
+      stop: true

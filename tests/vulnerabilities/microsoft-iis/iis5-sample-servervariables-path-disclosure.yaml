@@ -1,0 +1,100 @@
+# IIS 5.0 sample application ServerVariables_Jscript.asp discloses the physical path of the web root (no CVE)
+#
+# IIS 5.0 installs the IISSamples tree. ServerVariables_Jscript.asp of that tree prints the server variables of the
+# request, among them PATH_TRANSLATED and APPL_PHYSICAL_PATH, which disclose the physical path of the web root.
+#
+# Detection (QoD 70, read-only): GET /iissamples/sdk/asp/interaction/ServerVariables_Jscript.asp must return 200 with a
+# page that lists the server variables (PATH_TRANSLATED and SERVER_SOFTWARE). The path itself is not recorded.
+# Control: a random absent .asp of the same directory must not list them, so servers that answer every URL with the
+# same page are not reported (fail-closed).
+#
+# Ported from OpenVAS/Greenbone NVT pre2008/iis5_sample_path.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: the page content is checked (the NVT only tests that the
+# URL exists) and an absent-file control is sent.
+uid: aaa5ecff-94b7-4d69-ab58-ecbb73d8cdf9
+name: "IIS sample application discloses the physical path of the web root"
+description: |
+  The IISSamples tree installed by IIS 5.0 contains ServerVariables_Jscript.asp, which prints the server variables of
+  the request, including the physical path of the web root. The path helps an attacker to prepare further attacks.
+
+  This check requests the sample page and reports the server when the 200 reply lists the server variables. A request
+  for a random absent ASP page of the same directory must not list them. The requests only read, and the disclosed
+  path is not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [iis, sample-application, path-disclosure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://learn.microsoft.com/en-us/iis/"
+  # OpenVAS/Greenbone NASL pre2008/iis5_sample_path.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(5) }
+    store_as: g
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: page
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/iissamples/sdk/asp/interaction/ServerVariables_Jscript.asp"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: page
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(page.body) == "string" { page.body } else { "" };
+      #{ ok: page.status == 200 && b.contains("PATH_TRANSLATED") && b.contains("SERVER_SOFTWARE") }
+    store_as: m
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "/iissamples/sdk/asp/interaction/{{g.ctl}}.asp"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let b = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && !b.contains("PATH_TRANSLATED") }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "IIS sample application discloses the physical path of the web root"
+        description: "The IIS sample page ServerVariables_Jscript.asp lists the server variables of the request, including the physical path of the web root, while a random absent ASP page does not."
+        remediation: "Remove the IISSamples tree from production servers."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET /iissamples/sdk/asp/interaction/ServerVariables_Jscript.asp on port {{port}} returned the server variables listing; a random absent ASP page did not (path not recorded)"
+      stop: true
