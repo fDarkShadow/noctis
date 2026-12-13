@@ -6604,6 +6604,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## symantec-web-security-mock
 - symantec-web-security/CVE-2007-0563
 
+## symphony-retrieve-password-mock
+- symphony/symphony-retrieve-password-email-xss
+
 ## syndeocms-scroll-mock
 - syndeocms/syndeocms-scroll-page-xss
 
