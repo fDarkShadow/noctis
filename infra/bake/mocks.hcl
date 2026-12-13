@@ -2642,6 +2642,7 @@ group "default" {
     "typo3-default-admin-mock",
     "typo3-fileadmin-download-mock",
     "typo3-mock",
+    "typo3-scripts-download-mock",
     "typo3-translations-mock",
     "uaepd-mock",
     "ubiquiti-airos-mock",
@@ -26757,6 +26758,15 @@ target "typo3-mock" {
   context    = "../docker/typo3-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/typo3-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "typo3-scripts-download-mock" {
+  name       = "typo3-scripts-download-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/typo3-scripts-download-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/typo3-scripts-download-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
