@@ -1,0 +1,10 @@
+---
+- name: "fgallery-plus-fim-rss-album-xss — WordPress fgallery_plus XSS"
+  hosts: fgplus_grp
+  gather_facts: false
+  vars:
+    cve_id: "fgallery-plus-fim-rss-album-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-fgallery-plus/fgallery-plus-fim-rss-album-xss.yaml"
+  roles:
+    - common_docker
