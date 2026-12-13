@@ -1,0 +1,110 @@
+# WebDepo CMS — SQL injection in the wood parameter of text.asp (error based)
+#
+# text.asp of WebDepo CMS puts the wood parameter into an SQL statement without escaping, so a single quote makes
+# the database answer with its error text.
+#
+# Detection (read-only, QoD 75): per install folder (web root, /webdepot, /webdepo), the home page must carry the
+# CMS marker "webdepot<". Then text.asp?wood=12' must answer with a database error ("You have an error in your SQL
+# syntax", "Microsoft JET Database Engine" or "Microsoft VBScript runtime"), while text.asp?wood=12 (the same value
+# without the quote) must not carry any of them. Only error strings are matched; no data is read.
+#
+# Ported from OpenVAS/Greenbone NVT 2015/gb_webdepo_cms_sql_vuln.nasl (GPL-2.0-only).
+# Improvement over the NVT: the quote-free control, which rules out pages that always print an error.
+uid: f71c8328-8f58-4ff5-ab2a-e49a0bc73a7d
+name: "WebDepo CMS text.asp wood parameter SQL injection"
+description: |
+  Detects the SQL injection in the wood parameter of text.asp in WebDepo CMS.
+
+  Under the web root and the folders /webdepot and /webdepo, the check first confirms the CMS on the home page, then
+  requests text.asp with wood=12 followed by a single quote and reports the finding when the answer contains a
+  database error message (MySQL syntax error, Microsoft JET Database Engine or VBScript runtime error). The same
+  request without the quote must not return any of these messages. Only the error text is matched; nothing is read
+  from or written to the database.
+cves: []
+severity: high
+category: sqli
+confidence_base: 0.30
+tags: [webdepo, cms, asp, sqli, error-based]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: init-hit
+    action: set_var
+    var_name: hit
+    var_value: false
+    loop:
+      var: dir
+      over: ["", "/webdepot", "/webdepo"]
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+
+  - id: init-inj
+    action: set_var
+    var_name: inj
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: home-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: inject-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/text.asp?wood=12%27"
+    condition: 'home.status == 200 && type_of(home.body) == "string" && home.body.contains("webdepot<")'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: inj
+
+  - id: control-request
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{dir}}/text.asp?wood=12"
+    condition: "inj.status > 0"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    store_as: hit
+    code: |
+      let err = |s| s.contains("You have an error in your SQL syntax") || s.contains("Microsoft JET Database Engine") || s.contains("Microsoft VBScript runtime");
+      let ib = if type_of(inj.body) == "string" { inj.body } else { "" };
+      let cb = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      inj.status > 0 && ctl.status > 0 && err.call(ib) && !err.call(cb)
+
+  - id: report
+    action: match
+    source: hit
+    pattern: "^true$"
+    condition: "hit"
+    on_match:
+      finding:
+        title: "WebDepo CMS text.asp wood parameter SQL injection"
+        description: "text.asp of the WebDepo CMS under {{dir}} on port {{port}} answered a single quote in the wood parameter with a database error message, while the same request without the quote did not: the parameter is put into an SQL statement unescaped."
+        remediation: "Validate and parameterise the wood parameter of text.asp, or replace the CMS with a maintained release."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{dir}}/text.asp?wood=12' returned a database error message on port {{port}}; wood=12 did not"
+      stop: true

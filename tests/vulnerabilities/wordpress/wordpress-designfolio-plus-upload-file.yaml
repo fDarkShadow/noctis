@@ -1,0 +1,119 @@
+# WordPress DesignFolio Plus theme — admin/upload-file.php arbitrary file upload (no CVE)
+#
+# The DesignFolio Plus theme (1.2 and earlier) ships admin/upload-file.php, which accepts a file and an upload path
+# from anyone, so a PHP file can be stored in the web tree and run. Detection (QoD 70, nothing is uploaded), per
+# WordPress folder (web root, /wordpress, /wp):
+#   1. GET <dir>/wp-content/themes/designfolio-plus/style.css must answer 200 and name the theme
+#      (Theme Name: DesignFolio Plus).
+#   2. GET <dir>/wp-content/themes/designfolio-plus/admin/upload-file.php must answer 200 with the PHP notice
+#      "Undefined index: <name> in" that the NVT's own first request reads (the script exists and runs without a login).
+#   3. Control: a script name that cannot exist in the same folder must answer 404, so catch-all servers are not
+#      reported.
+#
+# Ported from OpenVAS/Greenbone NASL 2015/gb_wordpress_designfolio_arbit_file_upload_vuln.nasl (GPL-2.0-only)
+# (OID 1.3.6.1.4.1.25623.1.0.805156), which posts a phpinfo() file and fetches it. Per the project rule for upload/RCE
+# checks that cannot prove execution safely, this version only fingerprints the theme and the exposed script.
+uid: b7e21d94-6a05-4c3f-8d1e-93f4a0c52b86
+name: "WordPress DesignFolio Plus theme upload script exposed"
+description: |
+  The DesignFolio Plus theme for WordPress (1.2 and earlier) includes a script, admin/upload-file.php, that accepts
+  file uploads and an upload path from anyone, which allows uploading and running PHP code.
+
+  Under the web root and the common WordPress folders, this check confirms that the theme is installed from its
+  stylesheet, then requests the upload script and reports it when it answers 200 with the PHP notice that shows the
+  script runs without a login. A script name that cannot exist in the same folder must answer 404, so servers that
+  answer 200 to everything are not reported. Nothing is uploaded.
+cves: []
+severity: critical
+category: rce
+confidence_base: 0.30
+tags: [wordpress, designfolio-plus, upload, rce]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "noctis" + rand_hex(6) + ".php" }
+    store_as: g
+
+  - id: init-css
+    action: set_var
+    var_name: css
+    var_value: {status: 0, body: ""}
+
+  - id: init-up
+    action: set_var
+    var_name: up
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+    loop:
+      over: ["", "/wordpress", "/wp"]
+      var: adir
+
+  - id: theme
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{adir}}/wp-content/themes/designfolio-plus/style.css"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: css
+
+  - id: gate
+    action: script
+    code: |
+      let b = if type_of(css.body) == "string" { css.body } else { "" };
+      #{ ok: css.status == 200 && ereg("Theme Name:[ ]*DesignFolio Plus", b) }
+    store_as: fp
+
+  - id: upload
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "fp.ok"
+    path: "{{adir}}/wp-content/themes/designfolio-plus/admin/upload-file.php"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: up
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    condition: "fp.ok && up.status == 200"
+    path: "{{adir}}/wp-content/themes/designfolio-plus/admin/{{g.ctl}}"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 15
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let ub = if type_of(up.body) == "string" { up.body } else { "" };
+      #{ ok: fp.ok && up.status == 200 && ereg("Undefined index: [0-9a-z_]+ in", ub) && ctl.status == 404 }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "WordPress DesignFolio Plus theme upload script exposed"
+        description: "The DesignFolio Plus theme is installed and its upload script admin/upload-file.php answers 200 while a script name that cannot exist answers 404, so the upload endpoint that lets anyone store and run PHP files is reachable. Nothing was uploaded."
+        remediation: "Remove the DesignFolio Plus theme or delete admin/upload-file.php, then check the theme folder for files that were uploaded."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "{{adir}}/wp-content/themes/designfolio-plus/admin/upload-file.php answered 200; a script name that cannot exist answered 404"
+      stop: true

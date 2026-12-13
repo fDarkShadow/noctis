@@ -1263,6 +1263,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## cometchat-phpinfo-mock
 - cometchat/cometchat-phpinfo-exposure
 
+## comfortable-mexican-sofa-default-credentials-mock
+- comfortable-mexican-sofa/comfy-default-credentials
+
 ## comicshout-mock
 - comicshout/CVE-2008-6425
 
@@ -5720,6 +5723,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpwiki-mock
 - phpwiki/CVE-2014-5519
 
+## phpwiki-pagename-xss-mock
+- phpwiki/phpwiki-pagename-xss
+
 ## phpx-mock
 - phpx/CVE-2008-5000
 
@@ -7628,6 +7634,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webcookbook-xss-mock
 - webcookbook/webcookbook-searchrecipe-title-xss
 
+## webdepo-cms-text-asp-mock
+- webdepo-cms/webdepo-cms-text-asp-wood-sqli
+
 ## webdiscount-eshop-mock
 - webdiscount-eshop/CVE-2001-1014
 
@@ -7722,6 +7731,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## webtrees-100006-mock
 - webtrees/CVE-2014-100006
+
+## webui-mock
+- webui/webui-mainfile-logon-rce
 
 ## wedgeos-ssgimages-mock
 - wedgeos/wedgeos-ssgimages-name-traversal
@@ -7867,6 +7879,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-cron-22622-mock
 - wordpress/CVE-2023-22622
+
+## wordpress-designfolio-plus-mock
+- wordpress/wordpress-designfolio-plus-upload-file
 
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
@@ -8147,6 +8162,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wp-recommend-7276-mock
 - wordpress/CVE-2013-7276
 
+## wp-reflex-gallery-mock
+- wordpress-reflex-gallery/wordpress-reflex-gallery-fileuploader-exposure
+
 ## wp-related-posts-exit-popup-mock
 - wordpress/related-posts-exit-popup-id-sqli
 
@@ -8230,6 +8248,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wp-videowhisper-4569-mock
 - wordpress/CVE-2014-4569
+
+## wp-viewheadline-sqli-mock
+- wordpress/wp-viewheadline-id-sql-injection
 
 ## wp-vwpresent-4570-mock
 - wordpress/CVE-2014-4570
@@ -8454,6 +8475,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zerocms-mock
 - zerocms/CVE-2014-4034
+
+## zerocms-union-sqli-mock
+- zerocms/zerocms-article-id-union-sqli
 
 ## zeroshell-12725-mock
 - zeroshell/CVE-2019-12725
