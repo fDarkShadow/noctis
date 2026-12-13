@@ -6922,6 +6922,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## seagull-mock
 - seagull/CVE-2010-3212
 
+## search-network-query-xss-mock
+- search-network/search-network-query-xss
+
 ## searchblox-3597-mock
 - searchblox/CVE-2013-3590
 - searchblox/CVE-2013-3597
