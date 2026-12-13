@@ -2888,6 +2888,7 @@ group "default" {
     "zebra-printserver-telnet-mock",
     "zeeways-cms-createpdf-file-read-mock",
     "zen-cart-mock",
+    "zen-cart-redirect-goto-open-redirect-mock",
     "zen-load-balancer-config-mock",
     "zen-time-tracking-mock",
     "zenphoto-mock",
@@ -28775,6 +28776,15 @@ target "zen-cart-mock" {
   context    = "../docker/zen-cart-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zen-cart-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zen-cart-redirect-goto-open-redirect-mock" {
+  name       = "zen-cart-redirect-goto-open-redirect-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zen-cart-redirect-goto-open-redirect-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zen-cart-redirect-goto-open-redirect-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

@@ -3144,6 +3144,7 @@
   "zeeways-cms/zeeways-cms-createpdf-file-read.yaml": "c26230b1680cc08edee2bd80e9f6e0201ea9d92702b72464b26c08e3cc287357",
   "zen-cart/CVE-2009-2254.yaml": "5451dfb02de6f336cd96f8f11395e6d18d38ee3bc355769b9d5afc507fdfe8a0",
   "zen-cart/CVE-2009-4321.yaml": "ed796ed4c9292ea3cf65522b1ebe0f80d901588ac32c6b56433909d8f3c39ef0",
+  "zen-cart/zen-cart-redirect-goto-open-redirect.yaml": "97bc4ba47d16da01859c85118940a18dd44427e16b07568a2461b3068833fb26",
   "zen-load-balancer/zen-load-balancer-config-disclosure.yaml": "9058222d2952aff1ff52286aba6eccda99a5dbf6a6046ef795eb8fc65c77a0a1",
   "zen-time-tracking/CVE-2010-1053.yaml": "fb97e9817205357261193f97ee4bba93f8f7aeb2642ec3b0077e6e8cf61dc6f9",
   "zenphoto/CVE-2012-0993.yaml": "861e5a29e345123aa7a5511247e9fc2236e21854155a65af1ad1232e1507aae3",
