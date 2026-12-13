@@ -1237,6 +1237,7 @@ group "default" {
     "kentico-mock",
     "kerio-control-dologin-xss-mock",
     "kerio-winroute-mock",
+    "kf-webserver-mock",
     "kibana-mock",
     "kilerrat-mock",
     "kimai-mock",
@@ -14032,6 +14033,15 @@ target "kerio-winroute-mock" {
   context    = "../docker/kerio-winroute-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/kerio-winroute-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "kf-webserver-mock" {
+  name       = "kf-webserver-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/kf-webserver-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/kf-webserver-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
