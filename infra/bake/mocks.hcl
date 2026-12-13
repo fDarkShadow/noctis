@@ -1036,6 +1036,7 @@ group "default" {
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-youtube-gallery-mock",
+    "joomla-yvhotels-sqli-mock",
     "joomla-zimbcomment-mock",
     "jpgraph-mock",
     "jquery-file-upload-mock",
@@ -11783,6 +11784,15 @@ target "joomla-youtube-gallery-mock" {
   context    = "../docker/joomla-youtube-gallery-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-youtube-gallery-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-yvhotels-sqli-mock" {
+  name       = "joomla-yvhotels-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-yvhotels-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-yvhotels-sqli-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
