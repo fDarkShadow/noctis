@@ -3,7 +3,7 @@
 # cPassMan includes the language file named by the language parameter of index.php with no check on the value; a NUL byte (%00) cuts off the extension the script appends, so a ../ sequence sent in a POST request includes any file the web server user can read.
 #
 # Detection (benign, read-only), for each usual folder (/cpassman, /passman, web root):
-#   GET <dir>/index.php?language=<14 x ../>etc/passwd%00 (windows/win.ini when no passwd
+#   POST <dir>/index.php with the form field language=<14 x ../>etc/passwd%00 (windows/win.ini when no passwd
 #   line comes back). The content of the file in the reply confirms the
 #   inclusion. QoD 75.
 #
