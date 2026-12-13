@@ -3200,6 +3200,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-com-aist-mock
 - joomla/joomla-com-aist-contact-id-sqli
 
+## joomla-com-videogallery-mock
+- joomla/joomla-com-videogallery-itemid-sqli
+
 ## joomla-com-xeslidegalfx-mock
 - joomla/joomla-com-xeslidegalfx-id-sqli
 

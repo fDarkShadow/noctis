@@ -1172,6 +1172,7 @@
   "joomla/joomla-com-easyfaq-sql-injection.yaml": "01f6c19143d6562980e2f8ef0762a2f9ec254b2d8a88029569521c4426cf351b",
   "joomla/joomla-com-maplocator-sqli.yaml": "fd5ab469578746e334cf3dea390b779f1e28079b9257cf00db5b8dbc29ec487c",
   "joomla/joomla-com-timereturns-sql-injection.yaml": "cdb0c7974815e898c4ed070ef12bfd163d14cf94a4601e6b3809914a18f0b994",
+  "joomla/joomla-com-videogallery-itemid-sqli.yaml": "d2fb4df01053d1a1653be97184c9dc6f8588a3be32c572a535558fc7295b0aec",
   "joomla/joomla-com-xeslidegalfx-id-sqli.yaml": "b46cf7d61444245eaf57f056daad23165cabda09c84cbacb4a16dc7a75cf7ed8",
   "joomla/joomla-com-yvhotels-sql-injection.yaml": "2227ab154614e91aa4a245cf21e67c756b86fa25aa863fe1b9669f6e90c4466f",
   "joomla/joomla-filter-order-sqli.yaml": "1e81c16f43a8ae82268868d3e11e8dcce1c92cb30828a584b63e464f5ef0ee77",
