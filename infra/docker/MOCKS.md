@@ -405,6 +405,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## aspjar-guestbook-mock
 - aspjar-guestbook/CVE-2005-0423
 
+## aspnet-trace-axd-mock
+- microsoft-iis/aspnet-trace-axd-exposed
+
 ## aspupload-mock
 - aspupload/CVE-2001-0938
 

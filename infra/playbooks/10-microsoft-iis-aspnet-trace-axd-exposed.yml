@@ -1,0 +1,10 @@
+---
+- name: "aspnet-trace-axd-exposed — ASP.NET application trace exposed"
+  hosts: aspnet_trace
+  gather_facts: false
+  vars:
+    cve_id: "aspnet-trace-axd-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/microsoft-iis/aspnet-trace-axd-exposed.yaml"
+  roles:
+    - common_docker

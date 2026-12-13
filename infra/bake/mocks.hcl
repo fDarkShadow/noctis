@@ -129,6 +129,7 @@ group "default" {
     "asp-inline-calendar-mock",
     "aspen-mock",
     "aspjar-guestbook-mock",
+    "aspnet-trace-axd-mock",
     "aspupload-mock",
     "asterisk-2536-mock",
     "astium-mock",
@@ -3553,6 +3554,15 @@ target "aspjar-guestbook-mock" {
   context    = "../docker/aspjar-guestbook-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/aspjar-guestbook-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "aspnet-trace-axd-mock" {
+  name       = "aspnet-trace-axd-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/aspnet-trace-axd-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/aspnet-trace-axd-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
