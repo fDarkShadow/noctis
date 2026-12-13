@@ -5493,6 +5493,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## siemens-ip-camera-mock
 - siemens-ip-camera/CVE-2016-9155
 
+## siemens-scalance-login-mock
+- siemens-scalance/siemens-scalance-http-default-credentials
+
 ## siemens-scalance-mock
 - siemens-scalance/CVE-2013-5709
 
