@@ -3238,6 +3238,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## herberlin-bremsserver-mock
 - herberlin-bremsserver/herberlin-bremsserver-traversal
 
+## hero-framework-login-xss-mock
+- hero-framework/hero-framework-login-username-xss
+
 ## hesk-5287-mock
 - hesk/CVE-2011-5287
 
