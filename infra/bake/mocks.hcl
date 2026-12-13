@@ -900,6 +900,7 @@ group "default" {
     "igss-dataserver-mock",
     "iis-global-asa-mock",
     "ike-aggressive-mock",
+    "ileys-sqli-mock",
     "ilias-default-credentials-mock",
     "image-hosting-dpi-mock",
     "imap-mock",
@@ -1008,6 +1009,7 @@ group "default" {
     "joomla-jclassifieds-mock",
     "joomla-jevents-mock",
     "joomla-jimtawl-mock",
+    "joomla-jobprofile-mock",
     "joomla-joomradio-mock",
     "joomla-jooproperty-mock",
     "joomla-jresearch-mock",
@@ -10560,6 +10562,15 @@ target "ike-aggressive-mock" {
   tags       = ["noctis/ike-aggressive-mock:${variant}"]
 }
 
+target "ileys-sqli-mock" {
+  name       = "ileys-sqli-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ileys-sqli-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ileys-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "ilias-default-credentials-mock" {
   name       = "ilias-default-credentials-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11516,6 +11527,15 @@ target "joomla-jimtawl-mock" {
   context    = "../docker/joomla-jimtawl-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-jimtawl-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-jobprofile-mock" {
+  name       = "joomla-jobprofile-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-jobprofile-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-jobprofile-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

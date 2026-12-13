@@ -2821,6 +2821,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ike-aggressive-mock
 - ike/CVE-2002-1623
 
+## ileys-sqli-mock
+- ileys-web-control/view-id-sqli
+
 ## ilias-default-credentials-mock
 - ilias/ilias-default-credentials
 
@@ -3157,6 +3160,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## joomla-jimtawl-mock
 - joomla/CVE-2010-4769
+
+## joomla-jobprofile-mock
+- joomla/jobprofile-id-sqli
 
 ## joomla-joomradio-mock
 - joomla/CVE-2008-2633
