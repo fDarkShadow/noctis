@@ -2647,6 +2647,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## gitlab-password-reset-mock
 - gitlab/CVE-2023-7028
 
+## gitlab-uninitialized-admin-mock
+- gitlab/uninitialized-admin-password
+
 ## gitlist-mock
 - gitlist/CVE-2014-4511
 
