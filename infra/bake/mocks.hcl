@@ -154,6 +154,7 @@ group "default" {
     "artmedic-links-mock",
     "asaancart-mock",
     "asbru-cms-mock",
+    "asp-cms-mdb-mock",
     "asp-dev-xm-forum-1008-mock",
     "asp-inline-calendar-mock",
     "aspen-mock",
@@ -3088,6 +3089,7 @@ group "default" {
     "zte-zxv10-4019-mock",
     "zte-zxv10-mock",
     "zycoo-system-cmd-mock",
+    "zywall-usg-export-mock",
     "zyxel-28770-mock",
     "zyxel-30525-mock",
     "zyxel-4093-mock",
@@ -4459,6 +4461,15 @@ target "asbru-cms-mock" {
   context    = "../docker/asbru-cms-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/asbru-cms-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "asp-cms-mdb-mock" {
+  name       = "asp-cms-mdb-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/asp-cms-mdb-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/asp-cms-mdb-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -30728,6 +30739,15 @@ target "zycoo-system-cmd-mock" {
   context    = "../docker/zycoo-system-cmd-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/zycoo-system-cmd-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "zywall-usg-export-mock" {
+  name       = "zywall-usg-export-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/zywall-usg-export-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/zywall-usg-export-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

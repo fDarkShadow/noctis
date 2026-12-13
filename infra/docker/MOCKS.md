@@ -481,6 +481,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## asbru-cms-mock
 - asbru-cms/asbru-webinf-path-traversal
 
+## asp-cms-mdb-mock
+- asp-cms/asp-cms-news-database-exposure
+
 ## asp-dev-xm-forum-1008-mock
 - asp-dev-xm-forum/CVE-2005-1008
 
@@ -9553,6 +9556,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## zycoo-system-cmd-mock
 - zycoo-ip-phone-system/zycoo-ip-phone-system-rce
+
+## zywall-usg-export-mock
+- zywall-usg/zywall-usg-export-cgi-config-disclosure
 
 ## zyxel-28770-mock
 - zyxel/zyxel-export-log-file-read
