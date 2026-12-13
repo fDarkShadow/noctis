@@ -1,0 +1,10 @@
+---
+- name: "installer-files-exposed — WordPress Duplicator installer files exposed"
+  hosts: duplicator_installer_files_exposed
+  gather_facts: false
+  vars:
+    cve_id: "installer-files-exposed"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-duplicator/installer-files-exposed.yaml"
+  roles:
+    - common_docker

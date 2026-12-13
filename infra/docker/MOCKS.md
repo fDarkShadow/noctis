@@ -3092,6 +3092,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ingress-nginx-mock
 - ingress-nginx/CVE-2025-1974
 
+## inim-smartlan-mock
+- inim/inim-smartlan-http-default-credentials
+
 ## innoedit-mock
 - innoedit/innoedit-cgi-command-execution
 
@@ -4120,6 +4123,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mantisbt-4350-mock
 - mantisbt/upgrade-unattended-db-type
 
+## mantisbt-default-credentials-mock
+- mantisbt/mantisbt-default-credentials
+
 ## mantisbt-mock
 - mantisbt/CVE-2017-7615
 
@@ -4131,6 +4137,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## matt-wright-guestbook-mock
 - matt-wright-guestbook/CVE-1999-1053
+
+## maygion-ipcamera-mock
+- maygion/maygion-ipcamera-default-credentials
 
 ## maygion-mock
 - maygion/CVE-2013-1604
@@ -7725,6 +7734,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## wd-mycloud-9951-mock
 - wd-mycloud/CVE-2019-9951
 
+## wd-mycloud-default-creds-mock
+- wd-mycloud/wd-mycloud-default-credentials
+
 ## wd-mycloud-dropbox-4163-mock
 - wd-mycloud/wd-mycloud-dropbox-rce
 
@@ -8035,6 +8047,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
+
+## wordpress-duplicator-installer-mock
+- wordpress-duplicator/installer-files-exposed
 
 ## wordpress-dzs-videogallery-xss-mock
 - wordpress/wordpress-dzs-videogallery-ajax-xss
