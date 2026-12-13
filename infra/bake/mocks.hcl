@@ -1540,6 +1540,7 @@ group "default" {
     "myserver-mock",
     "mysql-mock",
     "mysqldumper-mock",
+    "mysqldumper-sql-php-mock",
     "n-13-news-0642-mock",
     "n8n-mock",
     "nagios-1523-mock",
@@ -16735,6 +16736,15 @@ target "mysqldumper-mock" {
   context    = "../docker/mysqldumper-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mysqldumper-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mysqldumper-sql-php-mock" {
+  name       = "mysqldumper-sql-php-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mysqldumper-sql-php-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mysqldumper-sql-php-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
