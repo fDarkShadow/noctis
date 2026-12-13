@@ -5271,6 +5271,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## saltstack-16846-mock
 - saltstack/CVE-2020-16846
 
+## sambar-default-accounts-mock
+- sambar/sambar-default-accounts
+
 ## sambar-mock
 - sambar/CVE-2001-1010
 - sambar/CVE-2003-1284
@@ -6784,6 +6787,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-dirtrav-mock
 - wordpress/CVE-2007-6369
+
+## wordpress-dzs-videogallery-xss-mock
+- wordpress/wordpress-dzs-videogallery-ajax-xss
 
 ## wordpress-fbpromotions-4528-mock
 - wordpress/CVE-2014-4528
