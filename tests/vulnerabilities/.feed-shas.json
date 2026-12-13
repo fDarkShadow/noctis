@@ -1322,6 +1322,7 @@
   "koobi-cms/CVE-2005-1373.yaml": "3749f7bf64f1e451bc7b9c15d3927c6b0d828d037a14b0ffb31d345d0962a510",
   "korgo/korgo-worm-backdoor.yaml": "44f6b01e6095406bd167f53209ee3d8464d7b98d91ca082199053b14bdbcd7cb",
   "koschtit/CVE-2009-1510.yaml": "a2f10de8407ddc0f46b53754702c94544ea3228a30c15e96a74975a3263cabf8",
+  "kronos/kronos-4500-telnet-default-credentials.yaml": "e0d730bc65f4fa26886d98c7a601dfb211961637f25bf5817211fe0e4012b760",
   "kuang2/kuang2-virus-backdoor.yaml": "fa72dee880f21c226a985a54668b39b4023de1a9af7365b09e6980334a3749df",
   "kyocera/CVE-2022-1026.yaml": "2b31ae191ff4229bdd99a29ae29e1c33bcc046d5b4577f7560cb621133d629a3",
   "land-down-under/CVE-2005-2675.yaml": "7674f52a0d164f59be9efb7669ef733660c865d6679ed6dc056fcac619d27bda",
