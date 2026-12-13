@@ -941,6 +941,7 @@ group "default" {
     "ftp-client-config-files-exposed-mock",
     "ftp-mock",
     "ftpd-glob-mock",
+    "ftplocate-flsearch-xss-mock",
     "ftpxq-mock",
     "fujitsu-kvm-default-credentials-mock",
     "fusetalk-1594-mock",
@@ -11783,6 +11784,15 @@ target "ftpd-glob-mock" {
   context    = "../docker/ftpd-glob-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ftpd-glob-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ftplocate-flsearch-xss-mock" {
+  name       = "ftplocate-flsearch-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ftplocate-flsearch-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ftplocate-flsearch-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

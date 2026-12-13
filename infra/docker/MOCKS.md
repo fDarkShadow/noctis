@@ -2932,6 +2932,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## ftpd-glob-mock
 - wu-ftpd/ftpd-glob-heap-corruption
 
+## ftplocate-flsearch-xss-mock
+- ftplocate/flsearch-fsite-xss
+
 ## ftpxq-mock
 - ftpxq/CVE-2006-5569
 
