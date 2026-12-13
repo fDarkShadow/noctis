@@ -4174,6 +4174,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## nordex-nc2-5408-mock
 - nordex-nc2/CVE-2014-5408
 
+## nortel-annex-telnet-mock
+- nortel-annex/nortel-annex-default-password
+
 ## nortel-bay-router-telnet-mock
 - nortel-bay-router/nortel-bay-router-passwordless-user-telnet
 
@@ -4311,6 +4314,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## ofbiz-45195-mock
 - ofbiz/CVE-2024-45195
+
+## ofbiz-default-credentials-mock
+- ofbiz/default-credentials
 
 ## ofbiz-mock
 - ofbiz/CVE-2024-38856
@@ -4596,6 +4602,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## osticket-4744-mock
 - osticket/CVE-2014-4744
+
+## osticket-backdoor-mock
+- osticket/osticket-attachments-php-shell
 
 ## osticket-mock
 - osticket/CVE-2004-0613

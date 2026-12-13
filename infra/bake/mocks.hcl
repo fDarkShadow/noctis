@@ -1340,6 +1340,7 @@ group "default" {
     "nodebb-9286-mock",
     "nodesforum-mock",
     "nordex-nc2-5408-mock",
+    "nortel-annex-telnet-mock",
     "nortel-bay-router-telnet-mock",
     "nortel-webadmin-mock",
     "nostromo-0751-mock",
@@ -1385,6 +1386,7 @@ group "default" {
     "ofbiz-0432-mock",
     "ofbiz-32113-mock",
     "ofbiz-45195-mock",
+    "ofbiz-default-credentials-mock",
     "ofbiz-mock",
     "offiria-2689-mock",
     "oim-mock",
@@ -1475,6 +1477,7 @@ group "default" {
     "oscss-mock",
     "osticket-14396-mock",
     "osticket-4744-mock",
+    "osticket-backdoor-mock",
     "osticket-mock",
     "otrs-2524-mock",
     "otrs-3894-mock",
@@ -14415,6 +14418,15 @@ target "nordex-nc2-5408-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "nortel-annex-telnet-mock" {
+  name       = "nortel-annex-telnet-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/nortel-annex-telnet-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/nortel-annex-telnet-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "nortel-bay-router-telnet-mock" {
   name       = "nortel-bay-router-telnet-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -14815,6 +14827,15 @@ target "ofbiz-45195-mock" {
   context    = "../docker/ofbiz-45195-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/ofbiz-45195-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ofbiz-default-credentials-mock" {
+  name       = "ofbiz-default-credentials-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ofbiz-default-credentials-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ofbiz-default-credentials-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15625,6 +15646,15 @@ target "osticket-4744-mock" {
   context    = "../docker/osticket-4744-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/osticket-4744-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "osticket-backdoor-mock" {
+  name       = "osticket-backdoor-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/osticket-backdoor-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/osticket-backdoor-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
