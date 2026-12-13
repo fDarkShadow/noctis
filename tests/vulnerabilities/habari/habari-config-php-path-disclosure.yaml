@@ -1,0 +1,122 @@
+# Habari config.php installation path disclosure (no CVE)
+#
+# Requested directly, config.php of Habari dies with a PHP fatal error ("Class 'Config' not found") that names the
+# installation path of the application on the server.
+#
+# Detection (QoD 75, read-only): for each of "", /habari and /myhabari, the home page must carry the Habari title
+# ("<title>My Habari</title>") and GET <dir>/config.php must return a body with the fatal error "Class 'Config' not
+# found in ... config.php". Control: a random absent .php page of the same directory must not return that error, so
+# servers that answer every URL with an error page are not reported (fail-closed). The disclosed path is not recorded.
+#
+# Ported from OpenVAS/Greenbone NVT 2011/gb_habari_install_path_disc_vuln.nasl (GPL-2.0-only)
+# (the NVT body is the source of this check); improvement: absent-page control, no prior detection plugin needed.
+uid: 05572296-1d8c-4864-8d0a-3819eefdd758
+name: "Habari config.php installation path disclosure"
+description: |
+  Habari config.php, requested directly, ends in a PHP fatal error that discloses the installation path of the
+  application on the server. The path helps an attacker to prepare further attacks.
+
+  This check requests the home page of each candidate directory, confirms it carries the Habari title, requests
+  config.php and reports the application when the reply holds the fatal error. A random absent PHP page of the same
+  directory must not return it. The requests only read, and the disclosed path is not recorded.
+cves: []
+severity: medium
+category: exposure
+confidence_base: 0.30
+tags: [habari, path-disclosure, exposure]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  - "https://habariproject.org/"
+  # OpenVAS/Greenbone NASL 2011/gb_habari_install_path_disc_vuln.nasl (GPL-2.0-only)
+
+steps:
+  - id: gen
+    action: script
+    code: |
+      #{ ctl: "nx" + rand_hex(6) }
+    store_as: g
+
+  - id: init-home
+    action: set_var
+    var_name: home
+    var_value: {status: 0, body: ""}
+    loop:
+      var: item
+      over:
+        - dir: ""
+        - dir: /habari
+        - dir: /myhabari
+
+  - id: home
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: home
+
+  - id: init-cfg
+    action: set_var
+    var_name: cfg
+    var_value: {status: 0, body: ""}
+
+  - id: cfg
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/config.php"
+    condition: 'type_of(home.body) == "string" && home.body.contains("<title>My Habari</title>")'
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: cfg
+
+  - id: gate
+    action: script
+    code: |
+      let h = if type_of(home.body) == "string" { home.body } else { "" };
+      let c = if type_of(cfg.body) == "string" { cfg.body } else { "" };
+      #{ ok: h.contains("<title>My Habari</title>") && ereg("<b>Fatal error</b>:\\s+Class 'Config' not found in.*config\\.php", c) }
+    store_as: m
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: control
+    action: http_request
+    method: GET
+    port: "{{port}}"
+    path: "{{item.dir}}/{{g.ctl}}.php"
+    condition: "m.ok"
+    tls_insecure: true
+    follow_redirects: false
+    timeout_secs: 10
+    store_as: ctl
+
+  - id: verdict
+    action: script
+    code: |
+      let c = if type_of(ctl.body) == "string" { ctl.body } else { "" };
+      #{ ok: m.ok && ctl.status > 0 && !ereg("Class 'Config' not found", c) }
+    store_as: v
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Habari installation path disclosure: {{item.dir}}/config.php"
+        description: "{{item.dir}}/config.php ended in a PHP fatal error that names the installation path of Habari, while a random absent PHP page did not."
+        remediation: "Block direct access to config.php and the other PHP include files, and disable display_errors on production servers."
+        confidence_delta: 0.45
+        qod: 75
+        evidence: "GET {{item.dir}}/config.php on port {{port}} returned the Habari fatal error; a random absent PHP page did not (path not recorded)"
+      stop: true
