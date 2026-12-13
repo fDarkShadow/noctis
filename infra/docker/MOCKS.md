@@ -6198,6 +6198,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## phpmychat-mock
 - phpmychat/phpmychat-setup-disclosure
 
+## phpmychat-plus-avatar-mock
+- phpmychat/phpmychat-plus-avatar-xss
+
 ## phpmydirectory-mock
 - phpmydirectory/CVE-2012-5288
 

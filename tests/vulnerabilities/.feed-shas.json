@@ -2170,6 +2170,7 @@
   "phpmyadmin/CVE-2016-2044.yaml": "73163645da829aa236b301b42a9c4cf3fcfbec79aee82a8b5fef670dd83cbf82",
   "phpmyadmin/phpmyadmin-error-report-path-disclosure.yaml": "73e818e8b397596c2ca9313cba34bcf1222e41a77a6bb81e6ff56265045bdcb4",
   "phpmyagenda/CVE-2006-2009.yaml": "7040d4f8c9271cc13e5d20238f5988a37543820efa201410417bce366c150699",
+  "phpmychat/phpmychat-plus-avatar-xss.yaml": "ed77a1914a1e75223531926e3a16bab289331e7af19d8df92378662f08b4ee12",
   "phpmychat/phpmychat-setup-disclosure.yaml": "25d34dfc29365cb8ae957617a6d36bc99a4407680ed5d0a492d4b989c26f9afe",
   "phpmydirectory/CVE-2012-5288.yaml": "ec23713906ee19157c7ef6f50b33dd0d84ff4a78a70e460734c609d20e15f02c",
   "phpmyfaq/CVE-2010-4558.yaml": "979ddaf7d1258714a42b5985826c0017c21af1401cec624f8cdc35902584e241",
