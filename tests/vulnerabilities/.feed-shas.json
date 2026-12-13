@@ -2014,6 +2014,7 @@
   "phpwebthings/CVE-2009-2081.yaml": "60c661baafd79f6fd7c9f71da14344e4219380373aec4db94df81bc787444aee",
   "phpwebthings/forum-sqli.yaml": "69e00387a63c53e2990af04a548a2f0b7761c6cb2c0ff6776641fce720b3e7b1",
   "phpwiki/CVE-2014-5519.yaml": "3ae5fcef300ae516c1d4ec172db6f7866b3546296b3b2fe175997442b77f5c0b",
+  "phpwiki/phpwiki-pagename-xss.yaml": "3dc26a81aad41cb3398f59d065ed5830f9a9ce8fd6d08546628d7c3dec13b84f",
   "phpx/CVE-2008-5000.yaml": "2bc28e435f9d322cf7f8c2a320f6920148322ed289aae3358bf7756e3326e95b",
   "phux-download-manager/CVE-2012-0980.yaml": "1a00e1bd0444c0ec3442608f1d1c9aa49768e131a4b8f87e866281b335ec5df0",
   "pineapp/CVE-2013-6827.yaml": "8fe93659f1e21268a47983d6c4a3d282b2fb524013a5b0aa87e327c75737f7a9",
