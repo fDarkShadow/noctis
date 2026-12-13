@@ -1,0 +1,10 @@
+---
+- name: "whmcs-dl-invoice-id-sqli — WHMCS dl.php id SQL injection"
+  hosts: whmcs_dl_sqli
+  gather_facts: false
+  vars:
+    cve_id: "whmcs-dl-invoice-id-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/whmcs/whmcs-dl-invoice-id-sqli.yaml"
+  roles:
+    - common_docker
