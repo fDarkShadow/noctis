@@ -1,0 +1,10 @@
+---
+- name: "akips-login-username-command-injection — AKIPS login username command injection"
+  hosts: akips_login_username_command_injection
+  gather_facts: false
+  vars:
+    cve_id: "akips-login-username-command-injection"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/akips/akips-login-username-command-injection.yaml"
+  roles:
+    - common_docker
