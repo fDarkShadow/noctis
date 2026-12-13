@@ -1,0 +1,10 @@
+---
+- name: "webadmin-php-show-file-read — webadmin.php show parameter local file disclosure"
+  hosts: webadmin_php_show_file_read
+  gather_facts: false
+  vars:
+    cve_id: "webadmin-php-show-file-read"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/webadmin-php/webadmin-php-show-file-read.yaml"
+  roles:
+    - common_docker

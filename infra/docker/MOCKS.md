@@ -6829,6 +6829,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## web-shopper-mock
 - web-shopper/CVE-2000-0922
 
+## webadmin-php-show-mock
+- webadmin-php/webadmin-php-show-file-read
+
 ## webalbum-mock
 - webalbum/CVE-2006-1480
 

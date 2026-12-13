@@ -2409,6 +2409,7 @@
   "web-file-browser/CVE-2011-4831.yaml": "f5c666e9e151b1a7e52b67e408a50c0a49119a33d73ffd424485887e5eaebaa5",
   "web-remote-viewer/default-credentials.yaml": "789ed91ca45c504d1ebef8d31f39f6958c08cbc69609fa397d1d79ac3ac4c4c3",
   "web-shopper/CVE-2000-0922.yaml": "9e12abf8d004133cecc7a7750bd7e9886614bf533bc1c8ca1657bb871fee1856",
+  "webadmin-php/webadmin-php-show-file-read.yaml": "d17536cf0c2119f9c0e7a0b7221edfc0553cb0b37b04bb4a977b12a8bf6cdc06",
   "webalbum/CVE-2006-1480.yaml": "4c91892045c105badb62d67ca986547e2a8d920a179702ce10180abe2579cffd",
   "webalizer/CVE-2001-0835.yaml": "c147ed9494e4122ea3d4584916c4a8b7ac2ee0140d9aab0310859b2e228aa63f",
   "webapp/CVE-2005-1628.yaml": "835f67d6d08a667065b0abb559f0b0256c99c653afe8198f1503a842bf6dafb6",
