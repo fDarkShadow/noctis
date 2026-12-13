@@ -2895,6 +2895,7 @@
   "wordpress/wp-omni-secure-files-upload-php-upload.yaml": "c9d7a000b1a6deab7421a9d36b6a7ccf0ee82d2ed6acd948ba71de06e77ae446",
   "wordpress/wp-property-uploadify-php-upload.yaml": "408ff487a12abcc26c7193d190e8dbafe9da1db5fcc67c7840c2fe28fd38910d",
   "wordpress/wp-rb-agency-forcedownload-file-read.yaml": "af1d109fd8cd56caafe29874b122f1eec82d3708215780899532797147fda92c",
+  "wordpress/wp-simple-photo-gallery-gallery-id-sqli.yaml": "29c526fb08038e8d7f7af61d77604ce9cb228a43f5d58dc2d2323c10d12e9b56",
   "wordpress/wp-slider-revolution-file-download.yaml": "fe6d489f197eeb9d6a249f9cec6a50865ca723bd37c0899bbc932bbf60468e75",
   "wordpress/wp-spicy-blogroll-var2-local-file-inclusion.yaml": "75e9b0c0dad626988104de6698d225ff8353631d721814bee169c9644f878384",
   "wordpress/wp-spider-calendar-sql-injection.yaml": "59539186df3fd9e43cf433ca171a7f8e713f6e28c6dfa79b5a10bd72d14d2552",
