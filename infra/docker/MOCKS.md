@@ -381,6 +381,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## apache-mod-negotiation-multiviews-disclosure-mock
 - apache-httpd/apache-mod-negotiation-multiviews-disclosure
 
+## apache-mod-perl-status-exposed-mock
+- apache-httpd/apache-mod-perl-status-exposed
+
 ## apache-mod-proxy-mock
 - apache-httpd/CVE-2021-40438
 
@@ -1954,6 +1957,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## dlink-dsl320b-config-mock
 - dlink-dsl/dlink-dsl-320b-config-bin-disclosure
+
+## dlink-dsl6850u-mock
+- dlink-dsl/dlink-dsl6850u-default-credentials
 
 ## dlink-dsr-default-credentials-mock
 - dlink-dsr/dlink-dsr-default-credentials

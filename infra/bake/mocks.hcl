@@ -123,6 +123,7 @@ group "default" {
     "apache-httpd-3368-mock",
     "apache-httpd-9798-mock",
     "apache-mod-negotiation-multiviews-disclosure-mock",
+    "apache-mod-perl-status-exposed-mock",
     "apache-mod-proxy-mock",
     "apache-modssl-mock",
     "apache-perl-status-mock",
@@ -633,6 +634,7 @@ group "default" {
     "dlink-dsl-15656-mock",
     "dlink-dsl-password-cgi-auth-bypass-mock",
     "dlink-dsl320b-config-mock",
+    "dlink-dsl6850u-mock",
     "dlink-dsr-default-credentials-mock",
     "dlink-dsr-mock",
     "dlink-dwr-mock",
@@ -4284,6 +4286,15 @@ target "apache-mod-negotiation-multiviews-disclosure-mock" {
   context    = "../docker/apache-mod-negotiation-multiviews-disclosure-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/apache-mod-negotiation-multiviews-disclosure-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "apache-mod-perl-status-exposed-mock" {
+  name       = "apache-mod-perl-status-exposed-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/apache-mod-perl-status-exposed-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/apache-mod-perl-status-exposed-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -8857,6 +8868,15 @@ target "dlink-dsl320b-config-mock" {
   context    = "../docker/dlink-dsl320b-config-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/dlink-dsl320b-config-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "dlink-dsl6850u-mock" {
+  name       = "dlink-dsl6850u-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/dlink-dsl6850u-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/dlink-dsl6850u-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
