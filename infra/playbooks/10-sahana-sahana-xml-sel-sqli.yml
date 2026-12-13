@@ -1,0 +1,10 @@
+---
+- name: "sahana-xml-sel-sqli — Sahana xml.php sel SQL injection"
+  hosts: sahana
+  gather_facts: false
+  vars:
+    cve_id: "sahana-xml-sel-sqli"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/sahana/sahana-xml-sel-sqli.yaml"
+  roles:
+    - common_docker
