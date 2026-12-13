@@ -945,6 +945,7 @@ group "default" {
     "interspire-articlelive-0881-mock",
     "interspire-iem-mock",
     "interworx-2035-mock",
+    "intramaps-application-xss-mock",
     "invision-power-board-1785-mock",
     "invision-power-board-mock",
     "invohost-mock",
@@ -1023,6 +1024,7 @@ group "default" {
     "joomla-barter-sites-mock",
     "joomla-bfquiz-mock",
     "joomla-com-aist-mock",
+    "joomla-com-car-mock",
     "joomla-com-xeslidegalfx-mock",
     "joomla-contenthistory-mock",
     "joomla-easyfaq-sqli-mock",
@@ -1062,6 +1064,7 @@ group "default" {
     "joomla-teams-mock",
     "joomla-techfolio-mock",
     "joomla-timereturns-sqli-mock",
+    "joomla-xball-mock",
     "joomla-xmap-mock",
     "joomla-xobbix-mock",
     "joomla-xshop-mock",
@@ -1351,6 +1354,7 @@ group "default" {
     "mybb-4569-mock",
     "mybb-5277-mock",
     "mybb-6936-mock",
+    "mybb-kingchat-mock",
     "mybb-mock",
     "mybb-mystatus-mock",
     "mybb-mytabs-mock",
@@ -11059,6 +11063,15 @@ target "interworx-2035-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "intramaps-application-xss-mock" {
+  name       = "intramaps-application-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/intramaps-application-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/intramaps-application-xss-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "invision-power-board-1785-mock" {
   name       = "invision-power-board-1785-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -11753,6 +11766,15 @@ target "joomla-com-aist-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "joomla-com-car-mock" {
+  name       = "joomla-com-car-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-com-car-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-com-car-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "joomla-com-xeslidegalfx-mock" {
   name       = "joomla-com-xeslidegalfx-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -12099,6 +12121,15 @@ target "joomla-timereturns-sqli-mock" {
   context    = "../docker/joomla-timereturns-sqli-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/joomla-timereturns-sqli-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "joomla-xball-mock" {
+  name       = "joomla-xball-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/joomla-xball-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/joomla-xball-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -14682,6 +14713,15 @@ target "mybb-6936-mock" {
   context    = "../docker/mybb-6936-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mybb-6936-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mybb-kingchat-mock" {
+  name       = "mybb-kingchat-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mybb-kingchat-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mybb-kingchat-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

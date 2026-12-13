@@ -1,0 +1,110 @@
+# Intramaps — reflected cross-site scripting in ApplicationEngine/Application.aspx (project parameter)
+#
+# Application.aspx of the Intramaps ApplicationEngine writes the project parameter into its page without
+# escaping it.
+#
+# Detection (QoD 70, read-only): under the usual Intramaps directories, the ApplicationEngine page must answer
+# 200 with an IntraMaps title; then GET Application.aspx?project=<script>alert('noctis<random>')</script>
+# must reflect that script tag unescaped, while the same request to a random page of the same directory must
+# not reflect it (a server that echoes any URL is not reported).
+#
+# Ported from OpenVAS/Greenbone NVT 2012/gb_intramaps_56473.nasl (GPL-2.0-only).
+# Improvement over the NASL: the payload carries a random marker and a control request rules out echo servers.
+uid: 43b3b012-54df-4fc4-ae0d-93b3c42ac084
+name: "Intramaps ApplicationEngine Application.aspx reflected cross-site scripting"
+description: |
+  The Application.aspx page of the Intramaps ApplicationEngine reflects its project parameter into the
+  page without escaping it, which allows cross-site scripting.
+
+  This check looks for the ApplicationEngine page (HTTP 200 and an IntraMaps title) under /IntraMaps,
+  /intramaps75, /IntraMaps70 and the web root, then requests Application.aspx with a project value that is a
+  script tag carrying a random marker. The issue is reported when the reply returns that script tag unescaped
+  and a control request to a random page of the same directory does not return it. Nothing is written to the
+  target.
+cves: []
+severity: high
+category: xss
+confidence_base: 0.30
+tags: [intramaps, xss]
+services: [http, https]
+author: noctis
+version: "1.0.0"
+references:
+  # OpenVAS/Greenbone NASL 2012/gb_intramaps_56473.nasl (GPL-2.0-only)
+  - "https://www.securityfocus.com/bid/56473"
+
+steps:
+  - id: gen
+    action: script
+    store_as: sc
+    code: |
+      let m = "noctis" + rand_hex(6);
+      #{ tag: "<script>alert('" + m + "')</script>", ctl: "/" + m + ".aspx" }
+
+  - id: init-page
+    action: set_var
+    var_name: page
+    var_value: {status: 0, body: ""}
+    loop:
+      var: base
+      over: ["/IntraMaps/applicationengine", "/IntraMaps/ApplicationEngine", "/intramaps75/applicationengine", "/intramaps75/ApplicationEngine", "/IntraMaps70/applicationengine", "/IntraMaps70/ApplicationEngine", "/applicationengine", "/ApplicationEngine"]
+
+  - id: init-resp
+    action: set_var
+    var_name: resp
+    var_value: {status: 0, body: ""}
+
+  - id: init-ctl
+    action: set_var
+    var_name: ctl
+    var_value: {status: 0, body: ""}
+
+  - id: gate
+    action: http_request
+    method: GET
+    path: "{{base}}/"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    store_as: page
+
+  - id: control
+    action: http_request
+    method: GET
+    path: "{{base}}{{sc.ctl}}?project={{sc.tag}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "page.status == 200 && type_of(page.body) == \"string\" && stridx(page.body, \"<title>IntraMaps\") >= 0"
+    store_as: ctl
+
+  - id: inject
+    action: http_request
+    method: GET
+    path: "{{base}}/Application.aspx?project={{sc.tag}}"
+    port: "{{port}}"
+    tls_insecure: true
+    follow_redirects: false
+    condition: "page.status == 200 && type_of(page.body) == \"string\" && stridx(page.body, \"<title>IntraMaps\") >= 0"
+    store_as: resp
+
+  - id: verdict
+    action: script
+    store_as: v
+    code: |
+      #{ ok: page.status == 200 && type_of(page.body) == "string" && stridx(page.body, "<title>IntraMaps") >= 0 && resp.status == 200 && type_of(resp.body) == "string" && stridx(resp.body, sc.tag) >= 0 && !(type_of(ctl.body) == "string" && stridx(ctl.body, sc.tag) >= 0) }
+
+  - id: report
+    action: match
+    source: v.ok
+    pattern: "^true$"
+    condition: "v.ok"
+    on_match:
+      finding:
+        title: "Intramaps Application.aspx reflected cross-site scripting"
+        description: "A request to Application.aspx with a script tag in the project parameter returned the tag unescaped: the Intramaps ApplicationEngine reflects the parameter and is open to cross-site scripting."
+        remediation: "Upgrade Intramaps to a release that escapes the project parameter, or remove the ApplicationEngine from untrusted networks."
+        confidence_delta: 0.40
+        qod: 70
+        evidence: "GET {{base}}/Application.aspx?project=<script>alert('marker')</script> reflected the script tag unescaped"
+      stop: true
