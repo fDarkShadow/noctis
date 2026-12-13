@@ -1,0 +1,10 @@
+---
+- name: "WordPress Ajax Category Dropdown category_id cross-site scripting"
+  hosts: wp_ajax_category_dropdown
+  gather_facts: false
+  vars:
+    cve_id: "wordpress-ajax-category-dropdown-request-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/wordpress-ajax-category-dropdown/wordpress-ajax-category-dropdown-request-xss.yaml"
+  roles:
+    - common_docker
