@@ -804,6 +804,7 @@ group "default" {
     "exponent-cms-9284-mock",
     "exposed-paths-mock",
     "expressionengine-mock",
+    "expressjs-devmode-mock",
     "extcalendar-mock",
     "extent-rbs-mock",
     "extplorer-login-mock",
@@ -10393,6 +10394,15 @@ target "expressionengine-mock" {
   context    = "../docker/expressionengine-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/expressionengine-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "expressjs-devmode-mock" {
+  name       = "expressjs-devmode-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/expressjs-devmode-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/expressjs-devmode-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
