@@ -197,6 +197,7 @@
   "axis-camera/axis-camera-srv-auth-bypass.yaml": "2f54310801df1227f4385703b97ad9e457acf285d18c63178282425a3e745be9",
   "axis2/CVE-2010-0219.yaml": "a75525813f22da5b542c4b9e3bd7126a43d0c2b7728deb2ba62488d89e6e6c7e",
   "aztek-forum/CVE-2004-2725.yaml": "2e1f20da6ee840651d5e42ec87f097d4cbdef65cd7f49941a78afb448d5c61da",
+  "b2epms/post-msg-phone-sqli.yaml": "95afdebbe80d294b1c2fcae3206bc901b8b035a043e7b1d6d2d50baccc593da3",
   "ba-systems/CVE-2017-17974.yaml": "a80a44043f4a1a86c0e2cff3365c3c7e1ec722c272f5e5dd1e5317e054696664",
   "babygekko/CVE-2012-5699.yaml": "f1b0282c86c0d751e771a5c66f19dffc5f10b3c55491302af53ad02c629d76c4",
   "babygekko/CVE-2012-5700.yaml": "702d59df5f1f24ee4669f2063f263760241ee216b6153de2c44490520fa0af50",
