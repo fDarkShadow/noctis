@@ -453,6 +453,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 - arsc/CVE-2011-2181
 - arsc/CVE-2011-2470
 
+## artica-mailattach-mock
+- artica/artica-listener-mailattach-traversal
+
 ## articlefr-mock
 - articlefr/CVE-2014-5097
 - articlefr/CVE-2015-1363

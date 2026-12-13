@@ -154,6 +154,7 @@
   "arsc/CVE-2011-2180.yaml": "6cd5702e75c46b1fc9e45c96aa5e4335d875f26b30e61d28cce37de48ecefc6b",
   "arsc/CVE-2011-2181.yaml": "31b9a4274cc2e7b333d1a1a394305f76a8dd4f6989f7f47e4a22123348c21603",
   "arsc/CVE-2011-2470.yaml": "0cfd283939109f49bb217f5b4caa9e4c550bd9a2a67bbe1907430bdabcefdf97",
+  "artica/artica-listener-mailattach-traversal.yaml": "dad9d4193e2e46e06cf64125e73771c9d2e994a670774602e1727d5a57af51d9",
   "articlefr/CVE-2014-5097.yaml": "87173bd40089febae3f8791828c8ee81c79a816ee110e0baf6dfb48487507013",
   "articlefr/CVE-2015-1363.yaml": "491c0e1e2921d69886988bb54a5b6153bc3ac1a51cc7347573a0e1469feb00fa",
   "articlesetup/articlesetup-search-xss-sqli.yaml": "c39607bc4a130f5ae9ee0f6fadd277bba614deb387dc0e78c092876603072469",
