@@ -1,0 +1,10 @@
+---
+- name: "CoreHTTP CGI support command execution"
+  hosts: corehttp_cgi
+  gather_facts: false
+  vars:
+    cve_id: "corehttp-cgi-command-execution"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/corehttp/corehttp-cgi-command-execution.yaml"
+  roles:
+    - common_docker

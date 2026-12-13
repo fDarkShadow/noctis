@@ -1195,6 +1195,7 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## corehttp-mock
 - corehttp/CVE-2009-3586
+- corehttp/corehttp-cgi-command-execution
 
 ## cotonti-mock
 - cotonti/CVE-2013-4789
@@ -2243,6 +2244,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## freewebshop-mock
 - freewebshop/CVE-2009-2338
 
+## fretsweb-lfi-mock
+- fretsweb/charts-lfi
+
 ## freznoshop-mock
 - freznoshop/freznoshop-product-details-sqli
 
@@ -2344,6 +2348,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## gforge-mock
 - gforge/CVE-2008-6189
+
+## ghostscripter-amazon-shop-xss-mock
+- ghostscripter-amazon-shop/ghostscripter-amazon-shop-search-xss
 
 ## gigs-6901-mock
 - gigs/CVE-2008-6901
@@ -4640,6 +4647,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## oscommerce-mock
 - oscommerce/CVE-2009-20006
+
+## oscommerce-photogallery-mock
+- oscommerce/oscommerce-photo-gallery-sqli
 
 ## oscommerce-session-fixation-mock
 - oscommerce/oscommerce-oscsid-session-fixation

@@ -713,6 +713,7 @@ group "default" {
     "freeswitch-mock",
     "freeway-3739-mock",
     "freewebshop-mock",
+    "fretsweb-lfi-mock",
     "freznoshop-mock",
     "fritzbox-mock",
     "frontaccounting-mock",
@@ -746,6 +747,7 @@ group "default" {
     "getsimple-6621-mock",
     "getsimple-user-xml-mock",
     "gforge-mock",
+    "ghostscripter-amazon-shop-xss-mock",
     "gigs-6901-mock",
     "github-enterprise-mock",
     "gitlab-4191-mock",
@@ -1489,6 +1491,7 @@ group "default" {
     "oscommerce-4543-mock",
     "oscommerce-malware-mock",
     "oscommerce-mock",
+    "oscommerce-photogallery-mock",
     "oscommerce-session-fixation-mock",
     "oscss-mock",
     "osticket-14396-mock",
@@ -8845,6 +8848,15 @@ target "freewebshop-mock" {
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
+target "fretsweb-lfi-mock" {
+  name       = "fretsweb-lfi-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/fretsweb-lfi-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/fretsweb-lfi-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
 target "freznoshop-mock" {
   name       = "freznoshop-mock-${variant}"
   matrix     = { variant = ["vuln", "patched"] }
@@ -9138,6 +9150,15 @@ target "gforge-mock" {
   context    = "../docker/gforge-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/gforge-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "ghostscripter-amazon-shop-xss-mock" {
+  name       = "ghostscripter-amazon-shop-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/ghostscripter-amazon-shop-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/ghostscripter-amazon-shop-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 
@@ -15776,6 +15797,15 @@ target "oscommerce-mock" {
   context    = "../docker/oscommerce-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/oscommerce-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "oscommerce-photogallery-mock" {
+  name       = "oscommerce-photogallery-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/oscommerce-photogallery-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/oscommerce-photogallery-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

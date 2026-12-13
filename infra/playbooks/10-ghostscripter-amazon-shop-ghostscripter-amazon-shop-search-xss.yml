@@ -1,0 +1,10 @@
+---
+- name: "ghostscripter-amazon-shop-search-xss — GhostScripter Amazon Shop search.php XSS"
+  hosts: ghostscripter_amazon_shop_xss
+  gather_facts: false
+  vars:
+    cve_id: "ghostscripter-amazon-shop-search-xss"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/ghostscripter-amazon-shop/ghostscripter-amazon-shop-search-xss.yaml"
+  roles:
+    - common_docker
