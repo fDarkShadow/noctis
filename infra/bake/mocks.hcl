@@ -1078,6 +1078,7 @@ group "default" {
     "mailenable-0389-mock",
     "mailgust-mock",
     "mailreader-mock",
+    "mailspect-login-xss-mock",
     "majordomo2-mock",
     "mako-server-examples-mock",
     "mambo-1203-mock",
@@ -12012,6 +12013,15 @@ target "mailreader-mock" {
   context    = "../docker/mailreader-mock"
   dockerfile = "Dockerfile.${variant}"
   tags       = ["noctis/mailreader-mock:${variant}"]
+  contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
+}
+
+target "mailspect-login-xss-mock" {
+  name       = "mailspect-login-xss-mock-${variant}"
+  matrix     = { variant = ["vuln", "patched"] }
+  context    = "../docker/mailspect-login-xss-mock"
+  dockerfile = "Dockerfile.${variant}"
+  tags       = ["noctis/mailspect-login-xss-mock:${variant}"]
   contexts   = { "noctis/py-mock-base" = "target:py-mock-base" }
 }
 

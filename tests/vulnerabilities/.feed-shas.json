@@ -1200,6 +1200,7 @@
   "mailenable/CVE-2012-0389.yaml": "09945c1ed1a872d80525b4717d875f1bec22bfc10a0cc1be3d89c1a5404a812f",
   "mailgust/CVE-2005-3063.yaml": "ba2630ec3da8f1d3fc841f776cba54f257300c0c159afc16ce1dd2db5a21aa7a",
   "mailreader/mailreader-configlanguage-traversal.yaml": "bd8e8a00c50410352acd0eb00ecd2bfc89ca871acf0845e4dd01c6ef1656ce36",
+  "mailspect/mailspect-login-cgi-xss.yaml": "16fc42700a935522f4a6b1857efb3aacc787691c353a06b5693a2161ecf8e02e",
   "majordomo2/majordomo2-help-traversal.yaml": "3a8eec609f054b075ddd96d8e833dc444f2e9c4b67a7cb8fc056a37e41555ba5",
   "mako-server/mako-examples-save-lsp-rce.yaml": "fcf095038ccccb203fee76ab6bfce3fc42509a5a645c7ecddd16d41b1ef1e986",
   "mambo-site-server/CVE-2003-1203.yaml": "960f6f28231a8b2d3bc4aa49c71b9c48fe0257d9e087e5d60e0242ee3b4024dd",

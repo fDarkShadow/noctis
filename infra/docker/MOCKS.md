@@ -3371,6 +3371,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## mailreader-mock
 - mailreader/mailreader-configlanguage-traversal
 
+## mailspect-login-xss-mock
+- mailspect/mailspect-login-cgi-xss
+
 ## majordomo2-mock
 - majordomo2/majordomo2-help-traversal
 
