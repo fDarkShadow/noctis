@@ -1,0 +1,10 @@
+---
+- name: "QuiXplorer download item directory traversal"
+  hosts: quixplorer_download
+  gather_facts: false
+  vars:
+    cve_id: "quixplorer-download-item-directory-traversal"
+    expected_cves: []
+    feed_path: "{{ noctis_feeds_dir }}/vulnerabilities/quixplorer/quixplorer-download-item-directory-traversal.yaml"
+  roles:
+    - common_docker

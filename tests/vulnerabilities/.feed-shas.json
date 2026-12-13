@@ -2174,6 +2174,7 @@
   "quixplorer/CVE-2011-5005.yaml": "be1ca637f76a9ff8e8c8920978a91571da20a2b73a5ecda85598d49e8a19cc0b",
   "quixplorer/CVE-2013-1641.yaml": "dabe789438d52a5f015574edaafecd55361c97010783798f5f17a38f3a785a8e",
   "quixplorer/CVE-2013-1642.yaml": "919ad8056b2d23ec18498de92e809ef2a5b3664a8246eb737a6bc9ab055eed22",
+  "quixplorer/quixplorer-download-item-directory-traversal.yaml": "e2573bece9d30ae62e9c20e98cde219dc90b97ab8c322b7db4be98f3171df7f8",
   "qwerty-cms/qwerty-cms-sqli.yaml": "18c71354290b4fe6016d9f055947f9f87ac5cfa589c7e329a9d193a9a7de2630",
   "qwikiwiki/CVE-2005-0283.yaml": "c0fa6e494971cd876195dd9fd6d6acfdcdac47664ce45802142b112a46ac3d56",
   "rabbitmq/CVE-2014-9494.yaml": "8dc965f506063430f32a266b3d85dee516ad5147c36a749f14484883141d062d",
