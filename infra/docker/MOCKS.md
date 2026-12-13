@@ -1208,6 +1208,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## coppermine-4693-mock
 - coppermine/CVE-2010-4693
 
+## copyscape-sqli-mock
+- copyscape/ancillary-id-sqli
+
 ## corehttp-mock
 - corehttp/CVE-2009-3586
 - corehttp/corehttp-cgi-command-execution
