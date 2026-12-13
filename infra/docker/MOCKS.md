@@ -725,6 +725,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## beward-fileread-mock
 - beward/beward-ip-camera-file-disclosure
 
+## beward-ip-camera-default-credentials-mock
+- beward/beward-ip-camera-default-credentials
+
 ## beward-mock
 - beward/CVE-2025-34042
 
@@ -2646,6 +2649,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## fxc-router-default-mock
 - fxc/fxc-router-default-credentials
+
+## galilery-index-d-traversal-mock
+- galilery/galilery-index-d-traversal
 
 ## gallarific-1326-mock
 - gallarific/CVE-2008-1326
@@ -5802,6 +5808,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## php-nuke-mock
 - php-nuke/CVE-2001-0320
 
+## php-nuke-sid-sqli-mock
+- php-nuke/php-nuke-article-sid-sqli
+
 ## php-petition-sqli-mock
 - php-petition/login-sqli
 
@@ -6317,6 +6326,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## psnews-1665-mock
 - psnews/CVE-2004-1665
+
+## psychoblogger-mock
+- psychoblogger/psychoblogger-shouts-sqli
 
 ## psychostats-1417-mock
 - psychostats/CVE-2004-1417
@@ -7678,6 +7690,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## tp-link-wr841n-mock
 - tp-link-wr841n/CVE-2012-5687
 
+## tplink-megapixel-web-mock
+- tp-link/tplink-megapixel-default-credentials
+
 ## tplink-td-w8951nd-mock
 - tp-link/tplink-td-w8951nd-referer-xss
 
@@ -8221,6 +8236,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## webnms-mock
 - webnms/CVE-2016-6601
 
+## weborf-mock
+- weborf/weborf-traversal
+
 ## webpagetest-gettext-mock
 - webpagetest/webpagetest-gettext-file-read
 
@@ -8393,6 +8411,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## wordpress-asset-manager-52326-mock
 - wordpress/asset-manager-upload-version
+
+## wordpress-author-enum-mock
+- wordpress/author-id-user-disclosure
 
 ## wordpress-avada-2340-mock
 - wordpress/CVE-2024-2340
@@ -8858,6 +8879,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 
 ## xataface-48552-mock
 - xataface/xataface-webauction-librariandb
+
+## xataface-dataface-lfi-mock
+- xataface/xataface-dataface-action-local-file-inclusion
 
 ## xcart-5455-mock
 - x-cart/CVE-2015-5455
