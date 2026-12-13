@@ -3302,6 +3302,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## joomla-timereturns-sqli-mock
 - joomla/joomla-com-timereturns-sql-injection
 
+## joomla-xball-mock
+- joomla/joomla-com-xball-sqli
+
 ## joomla-xmap-mock
 - joomla/xmap-view-sqli
 
