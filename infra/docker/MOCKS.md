@@ -544,6 +544,9 @@ and re-run `task test ID=<id>` for each of them, not just the one you're adding.
 ## barracuda-mock
 - barracuda/CVE-2010-20109
 
+## basilic-diff-mock
+- basilic/basilic-diff-php-command-injection
+
 ## basilix-mock
 - basilix/CVE-2001-1045
 

@@ -192,6 +192,7 @@
   "bacula-web/CVE-2017-15367.yaml": "11024300c15ff4bb4af7bf9a701bb03f1b9c219d1f50637805b79389e0250cfd",
   "barracuda-esg/CVE-2023-2868.yaml": "3f3b7f60d427f5ed0166b66e80331476a349b3bb34ed92876eb0213916cd247a",
   "barracuda/CVE-2010-20109.yaml": "2ec07c4c1fa0ce832691f460d99b949cabc16be985a78cdfa276e035ced0c113",
+  "basilic/basilic-diff-php-command-injection.yaml": "5a057b4ab508b972601df359c9812cb4ec3184ddd5fe5cffcdccc6333cbd0de4",
   "basilix/CVE-2001-1045.yaml": "fdebcf9d18e74c2a6225ed0e24c3514b3a87d0b4040178cf5dc1b20d6db736e3",
   "bblog/CVE-2004-1570.yaml": "7381ad91291e14f8095f1261907d0c5180f368afbf0ca2576f8c2c539eef62a5",
   "beanshell/beanshell-remote-server-rce.yaml": "3c75dec02e57c6bbec50720a7c01629672b7029e575643766143ca562fc4649f",
